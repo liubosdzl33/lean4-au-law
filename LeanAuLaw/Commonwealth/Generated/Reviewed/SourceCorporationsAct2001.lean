@@ -12624,6 +12624,549 @@ theorem corp_oppression_strict_liability_depends_on_offenceBasedOnSubsection1 :
 theorem corp_oppression_strict_liability_rejecting_assignment :
     corp_oppression_strict_liability false = false := rfl
 
+/- Reviewed on 2026-12-18. Paragraph (1)(a) covers members, former members and persons entitled to registration of the company or a related body corporate, and officers or former officers of the company.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2F — Members’ rights and remedies / Part 2F.1A — Proceedings on behalf of a company by members and others / section 236 Bringing, or intervening in, proceedings on behalf of a company / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: f7f5d2604e4471b92d7754ee7b47139da85ca7b3addce4c3b30e7fd05ecfa277. -/
+def corp_derivative_eligible (memberFormerOrEntitledCompanyOrRelated officerOrFormerOfficerCompany : Bool) : Bool :=
+  (memberFormerOrEntitledCompanyOrRelated || officerOrFormerOfficerCompany)
+theorem corp_derivative_eligible_satisfying_assignment :
+    corp_derivative_eligible false true = true := rfl
+theorem corp_derivative_eligible_depends_on_memberFormerOrEntitledCompanyOrRelated :
+    (corp_derivative_eligible false false = false) ∧
+      corp_derivative_eligible true false = true := by constructor <;> rfl
+theorem corp_derivative_eligible_depends_on_officerOrFormerOfficerCompany :
+    (corp_derivative_eligible false false = false) ∧
+      corp_derivative_eligible false true = true := by constructor <;> rfl
+theorem corp_derivative_eligible_rejecting_assignment :
+    corp_derivative_eligible false false = false := rfl
+
+/- Reviewed on 2026-12-18. Paragraphs (1)(a) and (b) require an eligible person acting with leave under section 237 to bring or intervene on behalf of the company.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2F — Members’ rights and remedies / Part 2F.1A — Proceedings on behalf of a company by members and others / section 236 Bringing, or intervening in, proceedings on behalf of a company / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: f7f5d2604e4471b92d7754ee7b47139da85ca7b3addce4c3b30e7fd05ecfa277. -/
+def corp_derivative_leave_required (eligible leaveGranted : Bool) : Bool :=
+  (eligible && leaveGranted)
+theorem corp_derivative_leave_required_satisfying_assignment :
+    corp_derivative_leave_required true true = true := rfl
+theorem corp_derivative_leave_required_depends_on_eligible :
+    (corp_derivative_leave_required false true = false) ∧
+      corp_derivative_leave_required true true = true := by constructor <;> rfl
+theorem corp_derivative_leave_required_depends_on_leaveGranted :
+    (corp_derivative_leave_required true false = false) ∧
+      corp_derivative_leave_required true true = true := by constructor <;> rfl
+theorem corp_derivative_leave_required_rejecting_assignment :
+    corp_derivative_leave_required false false = false := rfl
+
+/- Reviewed on 2026-12-18. Proceedings brought on behalf of the company must be brought in its name.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2F — Members’ rights and remedies / Part 2F.1A — Proceedings on behalf of a company by members and others / section 236 Bringing, or intervening in, proceedings on behalf of a company / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: f7f5d2604e4471b92d7754ee7b47139da85ca7b3addce4c3b30e7fd05ecfa277. -/
+def corp_derivative_company_name (proceedingsOnCompanyBehalf inCompanyName : Bool) : Bool :=
+  (proceedingsOnCompanyBehalf && inCompanyName)
+theorem corp_derivative_company_name_satisfying_assignment :
+    corp_derivative_company_name true true = true := rfl
+theorem corp_derivative_company_name_depends_on_proceedingsOnCompanyBehalf :
+    (corp_derivative_company_name false true = false) ∧
+      corp_derivative_company_name true true = true := by constructor <;> rfl
+theorem corp_derivative_company_name_depends_on_inCompanyName :
+    (corp_derivative_company_name true false = false) ∧
+      corp_derivative_company_name true true = true := by constructor <;> rfl
+theorem corp_derivative_company_name_rejecting_assignment :
+    corp_derivative_company_name false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection (3) abolishes the general-law right to bring or intervene on behalf of a company. Personal rights remain distinct.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2F — Members’ rights and remedies / Part 2F.1A — Proceedings on behalf of a company by members and others / section 236 Bringing, or intervening in, proceedings on behalf of a company / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: f7f5d2604e4471b92d7754ee7b47139da85ca7b3addce4c3b30e7fd05ecfa277. -/
+def corp_derivative_general_law_abolished (generalLawCorporateRight : Bool) : Bool :=
+  generalLawCorporateRight
+theorem corp_derivative_general_law_abolished_satisfying_assignment :
+    corp_derivative_general_law_abolished true = true := rfl
+theorem corp_derivative_general_law_abolished_depends_on_generalLawCorporateRight :
+    (corp_derivative_general_law_abolished false = false) ∧
+      corp_derivative_general_law_abolished true = true := by constructor <;> rfl
+theorem corp_derivative_general_law_abolished_rejecting_assignment :
+    corp_derivative_general_law_abolished false = false := rfl
+
+/- Reviewed on 2026-12-18. A person within paragraph 236(1)(a) may apply for leave to bring or intervene in proceedings.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2F — Members’ rights and remedies / Part 2F.1A — Proceedings on behalf of a company by members and others / section 237 Applying for and granting leave / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: c249fb465a3354b19ed1267d96c0e03ae3a8efef77732ffff478abe2a9ec0530. -/
+def corp_derivative_apply (personWithin236a : Bool) : Bool :=
+  personWithin236a
+theorem corp_derivative_apply_satisfying_assignment :
+    corp_derivative_apply true = true := rfl
+theorem corp_derivative_apply_depends_on_personWithin236a :
+    (corp_derivative_apply false = false) ∧
+      corp_derivative_apply true = true := by constructor <;> rfl
+theorem corp_derivative_apply_rejecting_assignment :
+    corp_derivative_apply false = false := rfl
+
+/- Reviewed on 2026-12-18. Paragraph (2)(e)(i) requires written notice of intention and reasons at least 14 days before application.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2F — Members’ rights and remedies / Part 2F.1A — Proceedings on behalf of a company by members and others / section 237 Applying for and granting leave / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: c249fb465a3354b19ed1267d96c0e03ae3a8efef77732ffff478abe2a9ec0530. -/
+def corp_derivative_notice (writtenNotice intentionAndReasons atLeast14DaysBefore : Bool) : Bool :=
+  (writtenNotice && intentionAndReasons && atLeast14DaysBefore)
+theorem corp_derivative_notice_satisfying_assignment :
+    corp_derivative_notice true true true = true := rfl
+theorem corp_derivative_notice_depends_on_writtenNotice :
+    (corp_derivative_notice false true true = false) ∧
+      corp_derivative_notice true true true = true := by constructor <;> rfl
+theorem corp_derivative_notice_depends_on_intentionAndReasons :
+    (corp_derivative_notice true false true = false) ∧
+      corp_derivative_notice true true true = true := by constructor <;> rfl
+theorem corp_derivative_notice_depends_on_atLeast14DaysBefore :
+    (corp_derivative_notice true true false = false) ∧
+      corp_derivative_notice true true true = true := by constructor <;> rfl
+theorem corp_derivative_notice_rejecting_assignment :
+    corp_derivative_notice false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Paragraph (2)(d) requires a serious question to be tried when leave is sought to bring proceedings.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2F — Members’ rights and remedies / Part 2F.1A — Proceedings on behalf of a company by members and others / section 237 Applying for and granting leave / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: c249fb465a3354b19ed1267d96c0e03ae3a8efef77732ffff478abe2a9ec0530. -/
+def corp_derivative_serious_question (bringingProceedings seriousQuestion : Bool) : Bool :=
+  ((!bringingProceedings) || seriousQuestion)
+theorem corp_derivative_serious_question_satisfying_assignment :
+    corp_derivative_serious_question false false = true := rfl
+theorem corp_derivative_serious_question_depends_on_bringingProceedings :
+    (corp_derivative_serious_question false false = true) ∧
+      corp_derivative_serious_question true false = false := by constructor <;> rfl
+theorem corp_derivative_serious_question_depends_on_seriousQuestion :
+    (corp_derivative_serious_question true false = false) ∧
+      corp_derivative_serious_question true true = true := by constructor <;> rfl
+theorem corp_derivative_serious_question_rejecting_assignment :
+    corp_derivative_serious_question true false = false := rfl
+
+/- Reviewed on 2026-12-18. The Court must grant leave when satisfied of the conditions in (2)(a)–(e). The serious-question condition applies to bringing proceedings. Appropriate leave despite absent notice is an alternative.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2F — Members’ rights and remedies / Part 2F.1A — Proceedings on behalf of a company by members and others / section 237 Applying for and granting leave / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: c249fb465a3354b19ed1267d96c0e03ae3a8efef77732ffff478abe2a9ec0530. -/
+def corp_derivative_leave (companyUnlikelyProperlyAct goodFaith bestInterests seriousQuestionCondition noticeSatisfied appropriateWithoutNotice : Bool) : Bool :=
+  ((companyUnlikelyProperlyAct && goodFaith && bestInterests && seriousQuestionCondition) && (noticeSatisfied || appropriateWithoutNotice))
+theorem corp_derivative_leave_satisfying_assignment :
+    corp_derivative_leave true true true true false true = true := rfl
+theorem corp_derivative_leave_depends_on_companyUnlikelyProperlyAct :
+    (corp_derivative_leave false true true true false true = false) ∧
+      corp_derivative_leave true true true true false true = true := by constructor <;> rfl
+theorem corp_derivative_leave_depends_on_goodFaith :
+    (corp_derivative_leave true false true true false true = false) ∧
+      corp_derivative_leave true true true true false true = true := by constructor <;> rfl
+theorem corp_derivative_leave_depends_on_bestInterests :
+    (corp_derivative_leave true true false true false true = false) ∧
+      corp_derivative_leave true true true true false true = true := by constructor <;> rfl
+theorem corp_derivative_leave_depends_on_seriousQuestionCondition :
+    (corp_derivative_leave true true true false false true = false) ∧
+      corp_derivative_leave true true true true false true = true := by constructor <;> rfl
+theorem corp_derivative_leave_depends_on_noticeSatisfied :
+    (corp_derivative_leave true true true true false false = false) ∧
+      corp_derivative_leave true true true true true false = true := by constructor <;> rfl
+theorem corp_derivative_leave_depends_on_appropriateWithoutNotice :
+    (corp_derivative_leave true true true true false false = false) ∧
+      corp_derivative_leave true true true true false true = true := by constructor <;> rfl
+theorem corp_derivative_leave_rejecting_assignment :
+    corp_derivative_leave false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Paragraph (3)(b) lists decisions not to bring or defend, or to discontinue, settle or compromise.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2F — Members’ rights and remedies / Part 2F.1A — Proceedings on behalf of a company by members and others / section 237 Applying for and granting leave / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: c249fb465a3354b19ed1267d96c0e03ae3a8efef77732ffff478abe2a9ec0530. -/
+def corp_derivative_decision (decidedNotBring decidedNotDefend decidedDiscontinue decidedSettleOrCompromise : Bool) : Bool :=
+  (decidedNotBring || decidedNotDefend || decidedDiscontinue || decidedSettleOrCompromise)
+theorem corp_derivative_decision_satisfying_assignment :
+    corp_derivative_decision false false false true = true := rfl
+theorem corp_derivative_decision_depends_on_decidedNotBring :
+    (corp_derivative_decision false false false false = false) ∧
+      corp_derivative_decision true false false false = true := by constructor <;> rfl
+theorem corp_derivative_decision_depends_on_decidedNotDefend :
+    (corp_derivative_decision false false false false = false) ∧
+      corp_derivative_decision false true false false = true := by constructor <;> rfl
+theorem corp_derivative_decision_depends_on_decidedDiscontinue :
+    (corp_derivative_decision false false false false = false) ∧
+      corp_derivative_decision false false true false = true := by constructor <;> rfl
+theorem corp_derivative_decision_depends_on_decidedSettleOrCompromise :
+    (corp_derivative_decision false false false false = false) ∧
+      corp_derivative_decision false false false true = true := by constructor <;> rfl
+theorem corp_derivative_decision_rejecting_assignment :
+    corp_derivative_decision false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. A director’s belief that the decision was in the company’s best interests is rational unless no reasonable person in their position would hold it.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2F — Members’ rights and remedies / Part 2F.1A — Proceedings on behalf of a company by members and others / section 237 Applying for and granting leave / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: c249fb465a3354b19ed1267d96c0e03ae3a8efef77732ffff478abe2a9ec0530. -/
+def corp_derivative_director_belief (believedBest noReasonablePersonWouldHold : Bool) : Bool :=
+  (believedBest && (!noReasonablePersonWouldHold))
+theorem corp_derivative_director_belief_satisfying_assignment :
+    corp_derivative_director_belief true false = true := rfl
+theorem corp_derivative_director_belief_depends_on_believedBest :
+    (corp_derivative_director_belief false false = false) ∧
+      corp_derivative_director_belief true false = true := by constructor <;> rfl
+theorem corp_derivative_director_belief_depends_on_noReasonablePersonWouldHold :
+    (corp_derivative_director_belief true false = true) ∧
+      corp_derivative_director_belief true true = false := by constructor <;> rfl
+theorem corp_derivative_director_belief_rejecting_assignment :
+    corp_derivative_director_belief false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection (3) creates a rebuttable presumption against best interests where proceedings are with a third party, the company made a listed decision and all participating directors meet the four conditions.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2F — Members’ rights and remedies / Part 2F.1A — Proceedings on behalf of a company by members and others / section 237 Applying for and granting leave / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: c249fb465a3354b19ed1267d96c0e03ae3a8efef77732ffff478abe2a9ec0530. -/
+def corp_derivative_presumption (companyAgainstThird thirdAgainstCompany qualifyingDecision allGoodFaithProper allNoMaterialInterest allReasonablyInformed allRationalBelief : Bool) : Bool :=
+  ((companyAgainstThird || thirdAgainstCompany) && (qualifyingDecision && allGoodFaithProper && allNoMaterialInterest && allReasonablyInformed && allRationalBelief))
+theorem corp_derivative_presumption_satisfying_assignment :
+    corp_derivative_presumption false true true true true true true = true := rfl
+theorem corp_derivative_presumption_depends_on_companyAgainstThird :
+    (corp_derivative_presumption false false true true true true true = false) ∧
+      corp_derivative_presumption true false true true true true true = true := by constructor <;> rfl
+theorem corp_derivative_presumption_depends_on_thirdAgainstCompany :
+    (corp_derivative_presumption false false true true true true true = false) ∧
+      corp_derivative_presumption false true true true true true true = true := by constructor <;> rfl
+theorem corp_derivative_presumption_depends_on_qualifyingDecision :
+    (corp_derivative_presumption false true false true true true true = false) ∧
+      corp_derivative_presumption false true true true true true true = true := by constructor <;> rfl
+theorem corp_derivative_presumption_depends_on_allGoodFaithProper :
+    (corp_derivative_presumption false true true false true true true = false) ∧
+      corp_derivative_presumption false true true true true true true = true := by constructor <;> rfl
+theorem corp_derivative_presumption_depends_on_allNoMaterialInterest :
+    (corp_derivative_presumption false true true true false true true = false) ∧
+      corp_derivative_presumption false true true true true true true = true := by constructor <;> rfl
+theorem corp_derivative_presumption_depends_on_allReasonablyInformed :
+    (corp_derivative_presumption false true true true true false true = false) ∧
+      corp_derivative_presumption false true true true true true true = true := by constructor <;> rfl
+theorem corp_derivative_presumption_depends_on_allRationalBelief :
+    (corp_derivative_presumption false true true true true true false = false) ∧
+      corp_derivative_presumption false true true true true true true = true := by constructor <;> rfl
+theorem corp_derivative_presumption_rejecting_assignment :
+    corp_derivative_presumption false false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Paragraph (4)(a) distinguishes a public company’s related parties from the hypothetical public-company test for other companies. Paragraph (4)(b) includes appeals.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2F — Members’ rights and remedies / Part 2F.1A — Proceedings on behalf of a company by members and others / section 237 Applying for and granting leave / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: c249fb465a3354b19ed1267d96c0e03ae3a8efef77732ffff478abe2a9ec0530. -/
+def corp_derivative_third_party (publicCompany relatedParty relatedIfPublic : Bool) : Bool :=
+  ((publicCompany && (!relatedParty)) || ((!publicCompany) && (!relatedIfPublic)))
+theorem corp_derivative_third_party_satisfying_assignment :
+    corp_derivative_third_party false false false = true := rfl
+theorem corp_derivative_third_party_depends_on_publicCompany :
+    (corp_derivative_third_party false false true = false) ∧
+      corp_derivative_third_party true false true = true := by constructor <;> rfl
+theorem corp_derivative_third_party_depends_on_relatedParty :
+    (corp_derivative_third_party true false false = true) ∧
+      corp_derivative_third_party true true false = false := by constructor <;> rfl
+theorem corp_derivative_third_party_depends_on_relatedIfPublic :
+    (corp_derivative_third_party false false false = true) ∧
+      corp_derivative_third_party false false true = false := by constructor <;> rfl
+theorem corp_derivative_third_party_rejecting_assignment :
+    corp_derivative_third_party false false true = false := rfl
+
+/- Reviewed on 2026-12-18. A member, former member or person entitled to registration of the company or a related body corporate, or an officer or former officer of the company, may apply for substitution.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2F — Members’ rights and remedies / Part 2F.1A — Proceedings on behalf of a company by members and others / section 238 Substitution of another person for the person granted leave / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 04cf1a1e74c93483e578f1d2865878c5d84ae8ae3e8dd184d4fc75e9e9fbb67c. -/
+def corp_derivative_substitute_eligible (memberFormerOrEntitledCompanyOrRelated officerOrFormerOfficerCompany : Bool) : Bool :=
+  (memberFormerOrEntitledCompanyOrRelated || officerOrFormerOfficerCompany)
+theorem corp_derivative_substitute_eligible_satisfying_assignment :
+    corp_derivative_substitute_eligible false true = true := rfl
+theorem corp_derivative_substitute_eligible_depends_on_memberFormerOrEntitledCompanyOrRelated :
+    (corp_derivative_substitute_eligible false false = false) ∧
+      corp_derivative_substitute_eligible true false = true := by constructor <;> rfl
+theorem corp_derivative_substitute_eligible_depends_on_officerOrFormerOfficerCompany :
+    (corp_derivative_substitute_eligible false false = false) ∧
+      corp_derivative_substitute_eligible false true = true := by constructor <;> rfl
+theorem corp_derivative_substitute_eligible_rejecting_assignment :
+    corp_derivative_substitute_eligible false false = false := rfl
+
+/- Reviewed on 2026-12-18. The Court may make the substitution order if satisfied of good faith and appropriateness in all the circumstances.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2F — Members’ rights and remedies / Part 2F.1A — Proceedings on behalf of a company by members and others / section 238 Substitution of another person for the person granted leave / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 04cf1a1e74c93483e578f1d2865878c5d84ae8ae3e8dd184d4fc75e9e9fbb67c. -/
+def corp_derivative_substitute_order (goodFaith appropriateInAllCircumstances : Bool) : Bool :=
+  (goodFaith && appropriateInAllCircumstances)
+theorem corp_derivative_substitute_order_satisfying_assignment :
+    corp_derivative_substitute_order true true = true := rfl
+theorem corp_derivative_substitute_order_depends_on_goodFaith :
+    (corp_derivative_substitute_order false true = false) ∧
+      corp_derivative_substitute_order true true = true := by constructor <;> rfl
+theorem corp_derivative_substitute_order_depends_on_appropriateInAllCircumstances :
+    (corp_derivative_substitute_order true false = false) ∧
+      corp_derivative_substitute_order true true = true := by constructor <;> rfl
+theorem corp_derivative_substitute_order_rejecting_assignment :
+    corp_derivative_substitute_order false false = false := rfl
+
+/- Reviewed on 2026-12-18. An order substitutes the person as beneficiary of the grant of leave.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2F — Members’ rights and remedies / Part 2F.1A — Proceedings on behalf of a company by members and others / section 238 Substitution of another person for the person granted leave / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 04cf1a1e74c93483e578f1d2865878c5d84ae8ae3e8dd184d4fc75e9e9fbb67c. -/
+def corp_derivative_leave_effect (substitutionOrder : Bool) : Bool :=
+  substitutionOrder
+theorem corp_derivative_leave_effect_satisfying_assignment :
+    corp_derivative_leave_effect true = true := rfl
+theorem corp_derivative_leave_effect_depends_on_substitutionOrder :
+    (corp_derivative_leave_effect false = false) ∧
+      corp_derivative_leave_effect true = true := by constructor <;> rfl
+theorem corp_derivative_leave_effect_rejecting_assignment :
+    corp_derivative_leave_effect false = false := rfl
+
+/- Reviewed on 2026-12-18. Where proceedings have already been brought or intervention made, the substituted person is taken to have brought or intervened.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2F — Members’ rights and remedies / Part 2F.1A — Proceedings on behalf of a company by members and others / section 238 Substitution of another person for the person granted leave / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 04cf1a1e74c93483e578f1d2865878c5d84ae8ae3e8dd184d4fc75e9e9fbb67c. -/
+def corp_derivative_proceedings_effect (substitutionOrder priorPersonBroughtOrIntervened : Bool) : Bool :=
+  (substitutionOrder && priorPersonBroughtOrIntervened)
+theorem corp_derivative_proceedings_effect_satisfying_assignment :
+    corp_derivative_proceedings_effect true true = true := rfl
+theorem corp_derivative_proceedings_effect_depends_on_substitutionOrder :
+    (corp_derivative_proceedings_effect false true = false) ∧
+      corp_derivative_proceedings_effect true true = true := by constructor <;> rfl
+theorem corp_derivative_proceedings_effect_depends_on_priorPersonBroughtOrIntervened :
+    (corp_derivative_proceedings_effect true false = false) ∧
+      corp_derivative_proceedings_effect true true = true := by constructor <;> rfl
+theorem corp_derivative_proceedings_effect_rejecting_assignment :
+    corp_derivative_proceedings_effect false false = false := rfl
+
+/- Reviewed on 2026-12-18. Ratification or approval does not prevent applying for leave or bringing or intervening with leave.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2F — Members’ rights and remedies / Part 2F.1A — Proceedings on behalf of a company by members and others / section 239 Effect of ratification by members / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 9de986d228fc756f9dac115183bc10c394d4e83f8e1fdba68acb1c97fbbb4c3a. -/
+def corp_derivative_no_bar (memberRatificationOrApproval : Bool) : Bool :=
+  memberRatificationOrApproval
+theorem corp_derivative_no_bar_satisfying_assignment :
+    corp_derivative_no_bar true = true := rfl
+theorem corp_derivative_no_bar_depends_on_memberRatificationOrApproval :
+    (corp_derivative_no_bar false = false) ∧
+      corp_derivative_no_bar true = true := by constructor <;> rfl
+theorem corp_derivative_no_bar_rejecting_assignment :
+    corp_derivative_no_bar false = false := rfl
+
+/- Reviewed on 2026-12-18. Ratification or approval does not require judgment for the defendant or refusal of leave.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2F — Members’ rights and remedies / Part 2F.1A — Proceedings on behalf of a company by members and others / section 239 Effect of ratification by members / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 9de986d228fc756f9dac115183bc10c394d4e83f8e1fdba68acb1c97fbbb4c3a. -/
+def corp_derivative_no_automatic_outcome (memberRatificationOrApproval : Bool) : Bool :=
+  memberRatificationOrApproval
+theorem corp_derivative_no_automatic_outcome_satisfying_assignment :
+    corp_derivative_no_automatic_outcome true = true := rfl
+theorem corp_derivative_no_automatic_outcome_depends_on_memberRatificationOrApproval :
+    (corp_derivative_no_automatic_outcome false = false) ∧
+      corp_derivative_no_automatic_outcome true = true := by constructor <;> rfl
+theorem corp_derivative_no_automatic_outcome_rejecting_assignment :
+    corp_derivative_no_automatic_outcome false = false := rfl
+
+/- Reviewed on 2026-12-18. The Court may consider ratification or approval when deciding an order, judgment or leave application.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2F — Members’ rights and remedies / Part 2F.1A — Proceedings on behalf of a company by members and others / section 239 Effect of ratification by members / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 9de986d228fc756f9dac115183bc10c394d4e83f8e1fdba68acb1c97fbbb4c3a. -/
+def corp_derivative_consideration (memberRatificationOrApproval courtConsidersEffect : Bool) : Bool :=
+  (memberRatificationOrApproval && courtConsidersEffect)
+theorem corp_derivative_consideration_satisfying_assignment :
+    corp_derivative_consideration true true = true := rfl
+theorem corp_derivative_consideration_depends_on_memberRatificationOrApproval :
+    (corp_derivative_consideration false true = false) ∧
+      corp_derivative_consideration true true = true := by constructor <;> rfl
+theorem corp_derivative_consideration_depends_on_courtConsidersEffect :
+    (corp_derivative_consideration true false = false) ∧
+      corp_derivative_consideration true true = true := by constructor <;> rfl
+theorem corp_derivative_consideration_rejecting_assignment :
+    corp_derivative_consideration false false = false := rfl
+
+/- Reviewed on 2026-12-18. In considering ratification, the Court must have regard to how well informed members were and whether they acted for proper purposes.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2F — Members’ rights and remedies / Part 2F.1A — Proceedings on behalf of a company by members and others / section 239 Effect of ratification by members / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 9de986d228fc756f9dac115183bc10c394d4e83f8e1fdba68acb1c97fbbb4c3a. -/
+def corp_derivative_mandatory_factors (informedLevelConsidered properPurposesConsidered : Bool) : Bool :=
+  (informedLevelConsidered && properPurposesConsidered)
+theorem corp_derivative_mandatory_factors_satisfying_assignment :
+    corp_derivative_mandatory_factors true true = true := rfl
+theorem corp_derivative_mandatory_factors_depends_on_informedLevelConsidered :
+    (corp_derivative_mandatory_factors false true = false) ∧
+      corp_derivative_mandatory_factors true true = true := by constructor <;> rfl
+theorem corp_derivative_mandatory_factors_depends_on_properPurposesConsidered :
+    (corp_derivative_mandatory_factors true false = false) ∧
+      corp_derivative_mandatory_factors true true = true := by constructor <;> rfl
+theorem corp_derivative_mandatory_factors_rejecting_assignment :
+    corp_derivative_mandatory_factors false false = false := rfl
+
+/- Reviewed on 2026-12-18. Proceedings brought or intervened in with leave cannot be discontinued, compromised or settled without Court leave.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2F — Members’ rights and remedies / Part 2F.1A — Proceedings on behalf of a company by members and others / section 240 Leave to discontinue, compromise or settle proceedings brought, or intervened in, with leave.
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 3f552bf2fdb55e0ff509107b6314bf38c1d4c3ee72a3e6b9139a67484f8098f0. -/
+def corp_derivative_disposal (broughtOrIntervenedWithLeave courtLeave : Bool) : Bool :=
+  (broughtOrIntervenedWithLeave && courtLeave)
+theorem corp_derivative_disposal_satisfying_assignment :
+    corp_derivative_disposal true true = true := rfl
+theorem corp_derivative_disposal_depends_on_broughtOrIntervenedWithLeave :
+    (corp_derivative_disposal false true = false) ∧
+      corp_derivative_disposal true true = true := by constructor <;> rfl
+theorem corp_derivative_disposal_depends_on_courtLeave :
+    (corp_derivative_disposal true false = false) ∧
+      corp_derivative_disposal true true = true := by constructor <;> rfl
+theorem corp_derivative_disposal_rejecting_assignment :
+    corp_derivative_disposal false false = false := rfl
+
+/- Reviewed on 2026-12-18. The Court may make orders or give directions it considers appropriate in relation to proceedings with leave or an application for leave. Examples include interim, conduct, company/officer and investigation orders.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2F — Members’ rights and remedies / Part 2F.1A — Proceedings on behalf of a company by members and others / section 241 General powers of the Court / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 8f2852568600194e874f44efd8eaf1af736d89f54304570a953ded5cdf4a8fb1. -/
+def corp_derivative_general_power (leaveProceedingsOrApplication courtAppropriate : Bool) : Bool :=
+  (leaveProceedingsOrApplication && courtAppropriate)
+theorem corp_derivative_general_power_satisfying_assignment :
+    corp_derivative_general_power true true = true := rfl
+theorem corp_derivative_general_power_depends_on_leaveProceedingsOrApplication :
+    (corp_derivative_general_power false true = false) ∧
+      corp_derivative_general_power true true = true := by constructor <;> rfl
+theorem corp_derivative_general_power_depends_on_courtAppropriate :
+    (corp_derivative_general_power true false = false) ∧
+      corp_derivative_general_power true true = true := by constructor <;> rfl
+theorem corp_derivative_general_power_rejecting_assignment :
+    corp_derivative_general_power false false = false := rfl
+
+/- Reviewed on 2026-12-18. A person appointed under paragraph (1)(d) may inspect company books for a connected purpose on giving reasonable notice.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2F — Members’ rights and remedies / Part 2F.1A — Proceedings on behalf of a company by members and others / section 241 General powers of the Court / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 8f2852568600194e874f44efd8eaf1af736d89f54304570a953ded5cdf4a8fb1. -/
+def corp_derivative_inspection (appointedInvestigator reasonableNotice connectedPurpose : Bool) : Bool :=
+  (appointedInvestigator && reasonableNotice && connectedPurpose)
+theorem corp_derivative_inspection_satisfying_assignment :
+    corp_derivative_inspection true true true = true := rfl
+theorem corp_derivative_inspection_depends_on_appointedInvestigator :
+    (corp_derivative_inspection false true true = false) ∧
+      corp_derivative_inspection true true true = true := by constructor <;> rfl
+theorem corp_derivative_inspection_depends_on_reasonableNotice :
+    (corp_derivative_inspection true false true = false) ∧
+      corp_derivative_inspection true true true = true := by constructor <;> rfl
+theorem corp_derivative_inspection_depends_on_connectedPurpose :
+    (corp_derivative_inspection true true false = false) ∧
+      corp_derivative_inspection true true true = true := by constructor <;> rfl
+theorem corp_derivative_inspection_rejecting_assignment :
+    corp_derivative_inspection false false false = false := rfl
+
+/- Reviewed on 2026-12-18. On appointing a person under (1)(d), the Court must order who is liable for remuneration and expenses.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2F — Members’ rights and remedies / Part 2F.1A — Proceedings on behalf of a company by members and others / section 241 General powers of the Court / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 8f2852568600194e874f44efd8eaf1af736d89f54304570a953ded5cdf4a8fb1. -/
+def corp_derivative_remuneration_order (investigatorAppointed : Bool) : Bool :=
+  investigatorAppointed
+theorem corp_derivative_remuneration_order_satisfying_assignment :
+    corp_derivative_remuneration_order true = true := rfl
+theorem corp_derivative_remuneration_order_depends_on_investigatorAppointed :
+    (corp_derivative_remuneration_order false = false) ∧
+      corp_derivative_remuneration_order true = true := by constructor <;> rfl
+theorem corp_derivative_remuneration_order_rejecting_assignment :
+    corp_derivative_remuneration_order false = false := rfl
+
+/- Reviewed on 2026-12-18. The order may make parties to the proceedings or application, or the company, liable.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2F — Members’ rights and remedies / Part 2F.1A — Proceedings on behalf of a company by members and others / section 241 General powers of the Court / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 8f2852568600194e874f44efd8eaf1af736d89f54304570a953ded5cdf4a8fb1. -/
+def corp_derivative_liable_person (partyToProceedingsOrApplication company : Bool) : Bool :=
+  (partyToProceedingsOrApplication || company)
+theorem corp_derivative_liable_person_satisfying_assignment :
+    corp_derivative_liable_person false true = true := rfl
+theorem corp_derivative_liable_person_depends_on_partyToProceedingsOrApplication :
+    (corp_derivative_liable_person false false = false) ∧
+      corp_derivative_liable_person true false = true := by constructor <;> rfl
+theorem corp_derivative_liable_person_depends_on_company :
+    (corp_derivative_liable_person false false = false) ∧
+      corp_derivative_liable_person false true = true := by constructor <;> rfl
+theorem corp_derivative_liable_person_rejecting_assignment :
+    corp_derivative_liable_person false false = false := rfl
+
+/- Reviewed on 2026-12-18. The Court may vary the remuneration and expenses order at any time.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2F — Members’ rights and remedies / Part 2F.1A — Proceedings on behalf of a company by members and others / section 241 General powers of the Court / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 8f2852568600194e874f44efd8eaf1af736d89f54304570a953ded5cdf4a8fb1. -/
+def corp_derivative_vary (remunerationOrder : Bool) : Bool :=
+  remunerationOrder
+theorem corp_derivative_vary_satisfying_assignment :
+    corp_derivative_vary true = true := rfl
+theorem corp_derivative_vary_depends_on_remunerationOrder :
+    (corp_derivative_vary false = false) ∧
+      corp_derivative_vary true = true := by constructor <;> rfl
+theorem corp_derivative_vary_rejecting_assignment :
+    corp_derivative_vary false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection (3) does not affect the Court’s powers as to costs.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2F — Members’ rights and remedies / Part 2F.1A — Proceedings on behalf of a company by members and others / section 241 General powers of the Court / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 8f2852568600194e874f44efd8eaf1af736d89f54304570a953ded5cdf4a8fb1. -/
+def corp_derivative_costs_preserved (remunerationProvision : Bool) : Bool :=
+  remunerationProvision
+theorem corp_derivative_costs_preserved_satisfying_assignment :
+    corp_derivative_costs_preserved true = true := rfl
+theorem corp_derivative_costs_preserved_depends_on_remunerationProvision :
+    (corp_derivative_costs_preserved false = false) ∧
+      corp_derivative_costs_preserved true = true := by constructor <;> rfl
+theorem corp_derivative_costs_preserved_rejecting_assignment :
+    corp_derivative_costs_preserved false = false := rfl
+
+/- Reviewed on 2026-12-18. The Court may make appropriate costs orders at any time for the leave applicant or grantee, company or another party in relation to the proceedings or application.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2F — Members’ rights and remedies / Part 2F.1A — Proceedings on behalf of a company by members and others / section 242 Power of the Court to make costs orders.
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: b0384dff0b870fc87f36904800a5744a80ddb8dc035a2fb769a6fae659259885. -/
+def corp_derivative_costs (leaveProceedingsOrApplication personWithinSpecifiedClasses courtAppropriate : Bool) : Bool :=
+  (leaveProceedingsOrApplication && personWithinSpecifiedClasses && courtAppropriate)
+theorem corp_derivative_costs_satisfying_assignment :
+    corp_derivative_costs true true true = true := rfl
+theorem corp_derivative_costs_depends_on_leaveProceedingsOrApplication :
+    (corp_derivative_costs false true true = false) ∧
+      corp_derivative_costs true true true = true := by constructor <;> rfl
+theorem corp_derivative_costs_depends_on_personWithinSpecifiedClasses :
+    (corp_derivative_costs true false true = false) ∧
+      corp_derivative_costs true true true = true := by constructor <;> rfl
+theorem corp_derivative_costs_depends_on_courtAppropriate :
+    (corp_derivative_costs true true false = false) ∧
+      corp_derivative_costs true true true = true := by constructor <;> rfl
+theorem corp_derivative_costs_rejecting_assignment :
+    corp_derivative_costs false false false = false := rfl
+
+/- Reviewed on 2026-12-18. An order under section 242 may require indemnification for costs.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2F — Members’ rights and remedies / Part 2F.1A — Proceedings on behalf of a company by members and others / section 242 Power of the Court to make costs orders.
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: b0384dff0b870fc87f36904800a5744a80ddb8dc035a2fb769a6fae659259885. -/
+def corp_derivative_indemnity (costsOrder requiresIndemnification : Bool) : Bool :=
+  (costsOrder && requiresIndemnification)
+theorem corp_derivative_indemnity_satisfying_assignment :
+    corp_derivative_indemnity true true = true := rfl
+theorem corp_derivative_indemnity_depends_on_costsOrder :
+    (corp_derivative_indemnity false true = false) ∧
+      corp_derivative_indemnity true true = true := by constructor <;> rfl
+theorem corp_derivative_indemnity_depends_on_requiresIndemnification :
+    (corp_derivative_indemnity true false = false) ∧
+      corp_derivative_indemnity true true = true := by constructor <;> rfl
+theorem corp_derivative_indemnity_rejecting_assignment :
+    corp_derivative_indemnity false false = false := rfl
+
 def corporations_act_2001_section_1041h_scope_truth_table : List Bool :=
   (booleanAssignments 5).map (fun inputs =>
     match inputs with
@@ -20483,5 +21026,353 @@ theorem corp_oppression_strict_liability_input_assignments_are_distinct : (boole
 theorem corp_oppression_strict_liability_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
 theorem corp_oppression_strict_liability_truth_table_true_count : booleanTrueCount corp_oppression_strict_liability_truth_table = 1 := by decide
 theorem corp_oppression_strict_liability_truth_table_false_count : booleanFalseCount corp_oppression_strict_liability_truth_table = 1 := by decide
+
+def corp_derivative_eligible_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [memberFormerOrEntitledCompanyOrRelated, officerOrFormerOfficerCompany] =>
+        corp_derivative_eligible memberFormerOrEntitledCompanyOrRelated officerOrFormerOfficerCompany
+    | _ => false)
+theorem corp_derivative_eligible_truth_table_row_count : corp_derivative_eligible_truth_table.length = 4 := by simp [corp_derivative_eligible_truth_table, booleanAssignments_length]
+theorem corp_derivative_eligible_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_derivative_eligible_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_derivative_eligible_truth_table_true_count : booleanTrueCount corp_derivative_eligible_truth_table = 3 := by decide
+theorem corp_derivative_eligible_truth_table_false_count : booleanFalseCount corp_derivative_eligible_truth_table = 1 := by decide
+
+def corp_derivative_leave_required_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [eligible, leaveGranted] =>
+        corp_derivative_leave_required eligible leaveGranted
+    | _ => false)
+theorem corp_derivative_leave_required_truth_table_row_count : corp_derivative_leave_required_truth_table.length = 4 := by simp [corp_derivative_leave_required_truth_table, booleanAssignments_length]
+theorem corp_derivative_leave_required_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_derivative_leave_required_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_derivative_leave_required_truth_table_true_count : booleanTrueCount corp_derivative_leave_required_truth_table = 1 := by decide
+theorem corp_derivative_leave_required_truth_table_false_count : booleanFalseCount corp_derivative_leave_required_truth_table = 3 := by decide
+
+def corp_derivative_company_name_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [proceedingsOnCompanyBehalf, inCompanyName] =>
+        corp_derivative_company_name proceedingsOnCompanyBehalf inCompanyName
+    | _ => false)
+theorem corp_derivative_company_name_truth_table_row_count : corp_derivative_company_name_truth_table.length = 4 := by simp [corp_derivative_company_name_truth_table, booleanAssignments_length]
+theorem corp_derivative_company_name_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_derivative_company_name_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_derivative_company_name_truth_table_true_count : booleanTrueCount corp_derivative_company_name_truth_table = 1 := by decide
+theorem corp_derivative_company_name_truth_table_false_count : booleanFalseCount corp_derivative_company_name_truth_table = 3 := by decide
+
+def corp_derivative_general_law_abolished_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [generalLawCorporateRight] =>
+        corp_derivative_general_law_abolished generalLawCorporateRight
+    | _ => false)
+theorem corp_derivative_general_law_abolished_truth_table_row_count : corp_derivative_general_law_abolished_truth_table.length = 2 := by simp [corp_derivative_general_law_abolished_truth_table, booleanAssignments_length]
+theorem corp_derivative_general_law_abolished_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_derivative_general_law_abolished_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_derivative_general_law_abolished_truth_table_true_count : booleanTrueCount corp_derivative_general_law_abolished_truth_table = 1 := by decide
+theorem corp_derivative_general_law_abolished_truth_table_false_count : booleanFalseCount corp_derivative_general_law_abolished_truth_table = 1 := by decide
+
+def corp_derivative_apply_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [personWithin236a] =>
+        corp_derivative_apply personWithin236a
+    | _ => false)
+theorem corp_derivative_apply_truth_table_row_count : corp_derivative_apply_truth_table.length = 2 := by simp [corp_derivative_apply_truth_table, booleanAssignments_length]
+theorem corp_derivative_apply_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_derivative_apply_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_derivative_apply_truth_table_true_count : booleanTrueCount corp_derivative_apply_truth_table = 1 := by decide
+theorem corp_derivative_apply_truth_table_false_count : booleanFalseCount corp_derivative_apply_truth_table = 1 := by decide
+
+def corp_derivative_notice_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [writtenNotice, intentionAndReasons, atLeast14DaysBefore] =>
+        corp_derivative_notice writtenNotice intentionAndReasons atLeast14DaysBefore
+    | _ => false)
+theorem corp_derivative_notice_truth_table_row_count : corp_derivative_notice_truth_table.length = 8 := by simp [corp_derivative_notice_truth_table, booleanAssignments_length]
+theorem corp_derivative_notice_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corp_derivative_notice_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corp_derivative_notice_truth_table_true_count : booleanTrueCount corp_derivative_notice_truth_table = 1 := by decide
+theorem corp_derivative_notice_truth_table_false_count : booleanFalseCount corp_derivative_notice_truth_table = 7 := by decide
+
+def corp_derivative_serious_question_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [bringingProceedings, seriousQuestion] =>
+        corp_derivative_serious_question bringingProceedings seriousQuestion
+    | _ => false)
+theorem corp_derivative_serious_question_truth_table_row_count : corp_derivative_serious_question_truth_table.length = 4 := by simp [corp_derivative_serious_question_truth_table, booleanAssignments_length]
+theorem corp_derivative_serious_question_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_derivative_serious_question_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_derivative_serious_question_truth_table_true_count : booleanTrueCount corp_derivative_serious_question_truth_table = 3 := by decide
+theorem corp_derivative_serious_question_truth_table_false_count : booleanFalseCount corp_derivative_serious_question_truth_table = 1 := by decide
+
+def corp_derivative_leave_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [companyUnlikelyProperlyAct, goodFaith, bestInterests, seriousQuestionCondition, noticeSatisfied, appropriateWithoutNotice] =>
+        corp_derivative_leave companyUnlikelyProperlyAct goodFaith bestInterests seriousQuestionCondition noticeSatisfied appropriateWithoutNotice
+    | _ => false)
+theorem corp_derivative_leave_truth_table_row_count : corp_derivative_leave_truth_table.length = 64 := by simp [corp_derivative_leave_truth_table, booleanAssignments_length]
+theorem corp_derivative_leave_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem corp_derivative_leave_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem corp_derivative_leave_truth_table_true_count : booleanTrueCount corp_derivative_leave_truth_table = 3 := by decide
+theorem corp_derivative_leave_truth_table_false_count : booleanFalseCount corp_derivative_leave_truth_table = 61 := by decide
+
+def corp_derivative_decision_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [decidedNotBring, decidedNotDefend, decidedDiscontinue, decidedSettleOrCompromise] =>
+        corp_derivative_decision decidedNotBring decidedNotDefend decidedDiscontinue decidedSettleOrCompromise
+    | _ => false)
+theorem corp_derivative_decision_truth_table_row_count : corp_derivative_decision_truth_table.length = 16 := by simp [corp_derivative_decision_truth_table, booleanAssignments_length]
+theorem corp_derivative_decision_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem corp_derivative_decision_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem corp_derivative_decision_truth_table_true_count : booleanTrueCount corp_derivative_decision_truth_table = 15 := by decide
+theorem corp_derivative_decision_truth_table_false_count : booleanFalseCount corp_derivative_decision_truth_table = 1 := by decide
+
+def corp_derivative_director_belief_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [believedBest, noReasonablePersonWouldHold] =>
+        corp_derivative_director_belief believedBest noReasonablePersonWouldHold
+    | _ => false)
+theorem corp_derivative_director_belief_truth_table_row_count : corp_derivative_director_belief_truth_table.length = 4 := by simp [corp_derivative_director_belief_truth_table, booleanAssignments_length]
+theorem corp_derivative_director_belief_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_derivative_director_belief_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_derivative_director_belief_truth_table_true_count : booleanTrueCount corp_derivative_director_belief_truth_table = 1 := by decide
+theorem corp_derivative_director_belief_truth_table_false_count : booleanFalseCount corp_derivative_director_belief_truth_table = 3 := by decide
+
+def corp_derivative_presumption_truth_table : List Bool :=
+  (booleanAssignments 7).map (fun inputs =>
+    match inputs with
+    | [companyAgainstThird, thirdAgainstCompany, qualifyingDecision, allGoodFaithProper, allNoMaterialInterest, allReasonablyInformed, allRationalBelief] =>
+        corp_derivative_presumption companyAgainstThird thirdAgainstCompany qualifyingDecision allGoodFaithProper allNoMaterialInterest allReasonablyInformed allRationalBelief
+    | _ => false)
+theorem corp_derivative_presumption_truth_table_row_count : corp_derivative_presumption_truth_table.length = 128 := by simp [corp_derivative_presumption_truth_table, booleanAssignments_length]
+theorem corp_derivative_presumption_input_assignments_are_distinct : (booleanAssignments 7).Nodup := booleanAssignments_nodup 7
+theorem corp_derivative_presumption_input_rows_have_expected_width : (booleanAssignments 7).all (fun row => row.length == 7) = true := booleanAssignments_width_all 7
+theorem corp_derivative_presumption_truth_table_true_count : booleanTrueCount corp_derivative_presumption_truth_table = 3 := by decide
+theorem corp_derivative_presumption_truth_table_false_count : booleanFalseCount corp_derivative_presumption_truth_table = 125 := by decide
+
+def corp_derivative_third_party_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [publicCompany, relatedParty, relatedIfPublic] =>
+        corp_derivative_third_party publicCompany relatedParty relatedIfPublic
+    | _ => false)
+theorem corp_derivative_third_party_truth_table_row_count : corp_derivative_third_party_truth_table.length = 8 := by simp [corp_derivative_third_party_truth_table, booleanAssignments_length]
+theorem corp_derivative_third_party_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corp_derivative_third_party_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corp_derivative_third_party_truth_table_true_count : booleanTrueCount corp_derivative_third_party_truth_table = 4 := by decide
+theorem corp_derivative_third_party_truth_table_false_count : booleanFalseCount corp_derivative_third_party_truth_table = 4 := by decide
+
+def corp_derivative_substitute_eligible_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [memberFormerOrEntitledCompanyOrRelated, officerOrFormerOfficerCompany] =>
+        corp_derivative_substitute_eligible memberFormerOrEntitledCompanyOrRelated officerOrFormerOfficerCompany
+    | _ => false)
+theorem corp_derivative_substitute_eligible_truth_table_row_count : corp_derivative_substitute_eligible_truth_table.length = 4 := by simp [corp_derivative_substitute_eligible_truth_table, booleanAssignments_length]
+theorem corp_derivative_substitute_eligible_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_derivative_substitute_eligible_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_derivative_substitute_eligible_truth_table_true_count : booleanTrueCount corp_derivative_substitute_eligible_truth_table = 3 := by decide
+theorem corp_derivative_substitute_eligible_truth_table_false_count : booleanFalseCount corp_derivative_substitute_eligible_truth_table = 1 := by decide
+
+def corp_derivative_substitute_order_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [goodFaith, appropriateInAllCircumstances] =>
+        corp_derivative_substitute_order goodFaith appropriateInAllCircumstances
+    | _ => false)
+theorem corp_derivative_substitute_order_truth_table_row_count : corp_derivative_substitute_order_truth_table.length = 4 := by simp [corp_derivative_substitute_order_truth_table, booleanAssignments_length]
+theorem corp_derivative_substitute_order_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_derivative_substitute_order_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_derivative_substitute_order_truth_table_true_count : booleanTrueCount corp_derivative_substitute_order_truth_table = 1 := by decide
+theorem corp_derivative_substitute_order_truth_table_false_count : booleanFalseCount corp_derivative_substitute_order_truth_table = 3 := by decide
+
+def corp_derivative_leave_effect_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [substitutionOrder] =>
+        corp_derivative_leave_effect substitutionOrder
+    | _ => false)
+theorem corp_derivative_leave_effect_truth_table_row_count : corp_derivative_leave_effect_truth_table.length = 2 := by simp [corp_derivative_leave_effect_truth_table, booleanAssignments_length]
+theorem corp_derivative_leave_effect_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_derivative_leave_effect_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_derivative_leave_effect_truth_table_true_count : booleanTrueCount corp_derivative_leave_effect_truth_table = 1 := by decide
+theorem corp_derivative_leave_effect_truth_table_false_count : booleanFalseCount corp_derivative_leave_effect_truth_table = 1 := by decide
+
+def corp_derivative_proceedings_effect_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [substitutionOrder, priorPersonBroughtOrIntervened] =>
+        corp_derivative_proceedings_effect substitutionOrder priorPersonBroughtOrIntervened
+    | _ => false)
+theorem corp_derivative_proceedings_effect_truth_table_row_count : corp_derivative_proceedings_effect_truth_table.length = 4 := by simp [corp_derivative_proceedings_effect_truth_table, booleanAssignments_length]
+theorem corp_derivative_proceedings_effect_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_derivative_proceedings_effect_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_derivative_proceedings_effect_truth_table_true_count : booleanTrueCount corp_derivative_proceedings_effect_truth_table = 1 := by decide
+theorem corp_derivative_proceedings_effect_truth_table_false_count : booleanFalseCount corp_derivative_proceedings_effect_truth_table = 3 := by decide
+
+def corp_derivative_no_bar_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [memberRatificationOrApproval] =>
+        corp_derivative_no_bar memberRatificationOrApproval
+    | _ => false)
+theorem corp_derivative_no_bar_truth_table_row_count : corp_derivative_no_bar_truth_table.length = 2 := by simp [corp_derivative_no_bar_truth_table, booleanAssignments_length]
+theorem corp_derivative_no_bar_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_derivative_no_bar_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_derivative_no_bar_truth_table_true_count : booleanTrueCount corp_derivative_no_bar_truth_table = 1 := by decide
+theorem corp_derivative_no_bar_truth_table_false_count : booleanFalseCount corp_derivative_no_bar_truth_table = 1 := by decide
+
+def corp_derivative_no_automatic_outcome_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [memberRatificationOrApproval] =>
+        corp_derivative_no_automatic_outcome memberRatificationOrApproval
+    | _ => false)
+theorem corp_derivative_no_automatic_outcome_truth_table_row_count : corp_derivative_no_automatic_outcome_truth_table.length = 2 := by simp [corp_derivative_no_automatic_outcome_truth_table, booleanAssignments_length]
+theorem corp_derivative_no_automatic_outcome_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_derivative_no_automatic_outcome_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_derivative_no_automatic_outcome_truth_table_true_count : booleanTrueCount corp_derivative_no_automatic_outcome_truth_table = 1 := by decide
+theorem corp_derivative_no_automatic_outcome_truth_table_false_count : booleanFalseCount corp_derivative_no_automatic_outcome_truth_table = 1 := by decide
+
+def corp_derivative_consideration_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [memberRatificationOrApproval, courtConsidersEffect] =>
+        corp_derivative_consideration memberRatificationOrApproval courtConsidersEffect
+    | _ => false)
+theorem corp_derivative_consideration_truth_table_row_count : corp_derivative_consideration_truth_table.length = 4 := by simp [corp_derivative_consideration_truth_table, booleanAssignments_length]
+theorem corp_derivative_consideration_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_derivative_consideration_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_derivative_consideration_truth_table_true_count : booleanTrueCount corp_derivative_consideration_truth_table = 1 := by decide
+theorem corp_derivative_consideration_truth_table_false_count : booleanFalseCount corp_derivative_consideration_truth_table = 3 := by decide
+
+def corp_derivative_mandatory_factors_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [informedLevelConsidered, properPurposesConsidered] =>
+        corp_derivative_mandatory_factors informedLevelConsidered properPurposesConsidered
+    | _ => false)
+theorem corp_derivative_mandatory_factors_truth_table_row_count : corp_derivative_mandatory_factors_truth_table.length = 4 := by simp [corp_derivative_mandatory_factors_truth_table, booleanAssignments_length]
+theorem corp_derivative_mandatory_factors_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_derivative_mandatory_factors_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_derivative_mandatory_factors_truth_table_true_count : booleanTrueCount corp_derivative_mandatory_factors_truth_table = 1 := by decide
+theorem corp_derivative_mandatory_factors_truth_table_false_count : booleanFalseCount corp_derivative_mandatory_factors_truth_table = 3 := by decide
+
+def corp_derivative_disposal_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [broughtOrIntervenedWithLeave, courtLeave] =>
+        corp_derivative_disposal broughtOrIntervenedWithLeave courtLeave
+    | _ => false)
+theorem corp_derivative_disposal_truth_table_row_count : corp_derivative_disposal_truth_table.length = 4 := by simp [corp_derivative_disposal_truth_table, booleanAssignments_length]
+theorem corp_derivative_disposal_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_derivative_disposal_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_derivative_disposal_truth_table_true_count : booleanTrueCount corp_derivative_disposal_truth_table = 1 := by decide
+theorem corp_derivative_disposal_truth_table_false_count : booleanFalseCount corp_derivative_disposal_truth_table = 3 := by decide
+
+def corp_derivative_general_power_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [leaveProceedingsOrApplication, courtAppropriate] =>
+        corp_derivative_general_power leaveProceedingsOrApplication courtAppropriate
+    | _ => false)
+theorem corp_derivative_general_power_truth_table_row_count : corp_derivative_general_power_truth_table.length = 4 := by simp [corp_derivative_general_power_truth_table, booleanAssignments_length]
+theorem corp_derivative_general_power_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_derivative_general_power_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_derivative_general_power_truth_table_true_count : booleanTrueCount corp_derivative_general_power_truth_table = 1 := by decide
+theorem corp_derivative_general_power_truth_table_false_count : booleanFalseCount corp_derivative_general_power_truth_table = 3 := by decide
+
+def corp_derivative_inspection_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [appointedInvestigator, reasonableNotice, connectedPurpose] =>
+        corp_derivative_inspection appointedInvestigator reasonableNotice connectedPurpose
+    | _ => false)
+theorem corp_derivative_inspection_truth_table_row_count : corp_derivative_inspection_truth_table.length = 8 := by simp [corp_derivative_inspection_truth_table, booleanAssignments_length]
+theorem corp_derivative_inspection_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corp_derivative_inspection_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corp_derivative_inspection_truth_table_true_count : booleanTrueCount corp_derivative_inspection_truth_table = 1 := by decide
+theorem corp_derivative_inspection_truth_table_false_count : booleanFalseCount corp_derivative_inspection_truth_table = 7 := by decide
+
+def corp_derivative_remuneration_order_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [investigatorAppointed] =>
+        corp_derivative_remuneration_order investigatorAppointed
+    | _ => false)
+theorem corp_derivative_remuneration_order_truth_table_row_count : corp_derivative_remuneration_order_truth_table.length = 2 := by simp [corp_derivative_remuneration_order_truth_table, booleanAssignments_length]
+theorem corp_derivative_remuneration_order_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_derivative_remuneration_order_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_derivative_remuneration_order_truth_table_true_count : booleanTrueCount corp_derivative_remuneration_order_truth_table = 1 := by decide
+theorem corp_derivative_remuneration_order_truth_table_false_count : booleanFalseCount corp_derivative_remuneration_order_truth_table = 1 := by decide
+
+def corp_derivative_liable_person_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [partyToProceedingsOrApplication, company] =>
+        corp_derivative_liable_person partyToProceedingsOrApplication company
+    | _ => false)
+theorem corp_derivative_liable_person_truth_table_row_count : corp_derivative_liable_person_truth_table.length = 4 := by simp [corp_derivative_liable_person_truth_table, booleanAssignments_length]
+theorem corp_derivative_liable_person_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_derivative_liable_person_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_derivative_liable_person_truth_table_true_count : booleanTrueCount corp_derivative_liable_person_truth_table = 3 := by decide
+theorem corp_derivative_liable_person_truth_table_false_count : booleanFalseCount corp_derivative_liable_person_truth_table = 1 := by decide
+
+def corp_derivative_vary_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [remunerationOrder] =>
+        corp_derivative_vary remunerationOrder
+    | _ => false)
+theorem corp_derivative_vary_truth_table_row_count : corp_derivative_vary_truth_table.length = 2 := by simp [corp_derivative_vary_truth_table, booleanAssignments_length]
+theorem corp_derivative_vary_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_derivative_vary_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_derivative_vary_truth_table_true_count : booleanTrueCount corp_derivative_vary_truth_table = 1 := by decide
+theorem corp_derivative_vary_truth_table_false_count : booleanFalseCount corp_derivative_vary_truth_table = 1 := by decide
+
+def corp_derivative_costs_preserved_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [remunerationProvision] =>
+        corp_derivative_costs_preserved remunerationProvision
+    | _ => false)
+theorem corp_derivative_costs_preserved_truth_table_row_count : corp_derivative_costs_preserved_truth_table.length = 2 := by simp [corp_derivative_costs_preserved_truth_table, booleanAssignments_length]
+theorem corp_derivative_costs_preserved_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_derivative_costs_preserved_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_derivative_costs_preserved_truth_table_true_count : booleanTrueCount corp_derivative_costs_preserved_truth_table = 1 := by decide
+theorem corp_derivative_costs_preserved_truth_table_false_count : booleanFalseCount corp_derivative_costs_preserved_truth_table = 1 := by decide
+
+def corp_derivative_costs_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [leaveProceedingsOrApplication, personWithinSpecifiedClasses, courtAppropriate] =>
+        corp_derivative_costs leaveProceedingsOrApplication personWithinSpecifiedClasses courtAppropriate
+    | _ => false)
+theorem corp_derivative_costs_truth_table_row_count : corp_derivative_costs_truth_table.length = 8 := by simp [corp_derivative_costs_truth_table, booleanAssignments_length]
+theorem corp_derivative_costs_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corp_derivative_costs_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corp_derivative_costs_truth_table_true_count : booleanTrueCount corp_derivative_costs_truth_table = 1 := by decide
+theorem corp_derivative_costs_truth_table_false_count : booleanFalseCount corp_derivative_costs_truth_table = 7 := by decide
+
+def corp_derivative_indemnity_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [costsOrder, requiresIndemnification] =>
+        corp_derivative_indemnity costsOrder requiresIndemnification
+    | _ => false)
+theorem corp_derivative_indemnity_truth_table_row_count : corp_derivative_indemnity_truth_table.length = 4 := by simp [corp_derivative_indemnity_truth_table, booleanAssignments_length]
+theorem corp_derivative_indemnity_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_derivative_indemnity_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_derivative_indemnity_truth_table_true_count : booleanTrueCount corp_derivative_indemnity_truth_table = 1 := by decide
+theorem corp_derivative_indemnity_truth_table_false_count : booleanFalseCount corp_derivative_indemnity_truth_table = 3 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

@@ -1,0 +1,1209 @@
+{
+  "source": {
+    "key": "corporations-act-2001",
+    "version_id": "C2026C00545",
+    "sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+    "url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub"
+  },
+  "model": "qwen3:8b",
+  "max_chars": 6000,
+  "selection": "Evenly spaced across eligible extracted segments in source order.",
+  "policies": {
+    "baseline": "existing campaign prompt",
+    "refined": "refined prompt and evidence-line enum"
+  },
+  "limits": "One attempt per policy and segment. Checked drafts remain unreviewed. Small samples do not establish legal fidelity or general throughput.",
+  "rows": [
+    {
+      "segment": {
+        "id": "0598b39f7788cf5b38822e584addcbc5d88c44d0af34e5df084433b6de3fb4cf",
+        "provision": "1",
+        "provision_key": "v3:7fd1c6817b5a9bde316f58fa0ec79f52aaec98483f69f1d7c362d9e3874613cd",
+        "locator": "Chapter 1 — Introductory / Part 1.1 — Preliminary / section 1 Short title",
+        "provision_sha256": "5353cffeba22d463d187a8a9d7ee6f368f0fd91c2a546b9c6622ae9d56da21c1",
+        "start": 0,
+        "end": 66,
+        "sha256": "5353cffeba22d463d187a8a9d7ee6f368f0fd91c2a546b9c6622ae9d56da21c1"
+      },
+      "policies": {
+        "baseline": {
+          "usage": {
+            "elapsed_ms": 1974.81,
+            "prompt_sha256": "08f7c6f88a3c36440e7bbe11f5a607abb227afd0618eb21f6de68a93564e0807",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 293,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 154,
+            "load_duration_ns": 132286697
+          },
+          "status": "checked_unreviewed",
+          "candidate": {
+            "name": "short_title_cited",
+            "meaning": "The Act is officially named and referred to as 'the Corporations Act 2001'.",
+            "inputs": [
+              "cited_as_corporations_act_2001"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "cited_as_corporations_act_2001",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L2",
+            "limitations": [
+              "The full legal citation and context of the Act's application and scope are not modeled.",
+              "The implications of the short title on legal interpretation and enforcement are not modeled."
+            ]
+          },
+          "formula": {
+            "var": "cited_as_corporations_act_2001"
+          },
+          "evidence": {
+            "start": 14,
+            "end": 66,
+            "sha256": "32ec7728775e316ca51f8bb39b9703e9c58a72a4eb4071c1afb04a87a3bbdae7",
+            "truth_table_rows": 2,
+            "true_rows": 1
+          }
+        },
+        "refined": {
+          "usage": {
+            "elapsed_ms": 1482.52,
+            "prompt_sha256": "96efd5ec097641e1037533b3b6629c0fece49e8abd65f640e60820cc18db450b",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 318,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 122,
+            "load_duration_ns": 137643254
+          },
+          "status": "failed",
+          "error": "unknown or repeated input, or non-Boolean literal"
+        }
+      }
+    },
+    {
+      "segment": {
+        "id": "c80301f9110774f9c79b8970171b701e73e8c951f5732ab8fe0db0ee949f8285",
+        "provision": "250W",
+        "provision_key": "v3:1c8d0973d1b9ce36301ebd32367ec5e3ceedac680924365889980e59b2cb3c82",
+        "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 9 — Meetings arising from concerns about remuneration reports / section 250W Consequences of spill resolution being passed",
+        "provision_sha256": "4f730705ebde4cb0c46ec313e92e0dcd48e4a113ce16b567af098acdf3c0bf62",
+        "start": 0,
+        "end": 2787,
+        "sha256": "4f730705ebde4cb0c46ec313e92e0dcd48e4a113ce16b567af098acdf3c0bf62"
+      },
+      "policies": {
+        "refined": {
+          "usage": {
+            "elapsed_ms": 1585.92,
+            "prompt_sha256": "44e66990df963da45eb87a394d692dd5afd3d66023cc54b2ce8183e14535c8c3",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 1038,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 120,
+            "load_duration_ns": 140020231
+          },
+          "status": "checked_unreviewed",
+          "candidate": {
+            "name": "must_hold_spill_meeting_within_90_days",
+            "meaning": "true means the company must hold the spill meeting within 90 days after the spill resolution was passed",
+            "inputs": [
+              "spill_resolution_passed"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "spill_resolution_passed",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L2",
+            "limitations": [
+              "the company need not hold the spill meeting if relevant directors cease to hold office before the deadline",
+              "the company need not hold the spill meeting if subsection (4) applies"
+            ]
+          },
+          "formula": {
+            "var": "spill_resolution_passed"
+          },
+          "evidence": {
+            "start": 51,
+            "end": 110,
+            "sha256": "2a9b307644a0c8650fef3143ee92cd014c539e487cfafa2297bce8e73ca3558a",
+            "truth_table_rows": 2,
+            "true_rows": 1
+          }
+        },
+        "baseline": {
+          "usage": {
+            "elapsed_ms": 2091.57,
+            "prompt_sha256": "d22fceef1a36391263bf399306f318e7c4775dae0b64e3c5bcf2a708072fa45f",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 1013,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 173,
+            "load_duration_ns": 130890193
+          },
+          "status": "checked_unreviewed",
+          "candidate": {
+            "name": "must_hold_spill_meeting_within_90_days",
+            "meaning": "true means the company must hold the spill meeting within 90 days after the spill resolution was passed",
+            "inputs": [
+              "spill_resolution_passed"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "spill_resolution_passed",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L2",
+            "limitations": [
+              "the condition does not account for subsection (4) which may exempt the company from holding the meeting",
+              "the condition does not account for subsection (7) and (8) which may exclude certain directors from liability",
+              "the condition does not account for the constitutional requirements in subsection (3)(b)"
+            ]
+          },
+          "formula": {
+            "var": "spill_resolution_passed"
+          },
+          "evidence": {
+            "start": 51,
+            "end": 110,
+            "sha256": "2a9b307644a0c8650fef3143ee92cd014c539e487cfafa2297bce8e73ca3558a",
+            "truth_table_rows": 2,
+            "true_rows": 1
+          }
+        }
+      }
+    },
+    {
+      "segment": {
+        "id": "db4c58da5e32c6884ca269ba088c1403d5652ec98a76ea2492cc586f22029544",
+        "provision": "447C",
+        "provision_key": "v3:a5381b4d637cb4221569914b1d413435fb36565c4e71a7cf1a9a615e48487de5",
+        "locator": "Chapter 5 — External administration / Part 5.3A — Administration of a company’s affairs with a view to executing a deed of company arrangement / Division 13 — Powers of Court / section 447C Court may declare whether administrator validly appointed",
+        "provision_sha256": "067462a961f49d21c7fe44ebb4d3f352bea43371b401e42b1c8a86467f2983e2",
+        "start": 0,
+        "end": 531,
+        "sha256": "067462a961f49d21c7fe44ebb4d3f352bea43371b401e42b1c8a86467f2983e2"
+      },
+      "policies": {
+        "baseline": {
+          "usage": {
+            "elapsed_ms": 2043.98,
+            "prompt_sha256": "ed6cbb1a1e76ecac90a9c7a7fc367f095a87e03c3b6ed0bebf1ed4f4331375ed",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 424,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 166,
+            "load_duration_ns": 127026829
+          },
+          "status": "checked_unreviewed",
+          "candidate": {
+            "name": "administrator_validly_appointed",
+            "meaning": "true means the administrator was validly appointed according to the law",
+            "inputs": [
+              "notice_given",
+              "application_made",
+              "court_order_issued"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "notice_given",
+                  "value": true
+                },
+                {
+                  "input": "application_made",
+                  "value": true
+                },
+                {
+                  "input": "court_order_issued",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3",
+            "limitations": [
+              "the specific ground of doubt is not modeled",
+              "the nature of the application is not modeled",
+              "the court's reasoning is not modeled"
+            ]
+          },
+          "formula": {
+            "and": [
+              {
+                "var": "notice_given"
+              },
+              {
+                "var": "application_made"
+              },
+              {
+                "var": "court_order_issued"
+              }
+            ]
+          },
+          "evidence": {
+            "start": 0,
+            "end": 531,
+            "sha256": "067462a961f49d21c7fe44ebb4d3f352bea43371b401e42b1c8a86467f2983e2",
+            "truth_table_rows": 8,
+            "true_rows": 1,
+            "line_ids": [
+              "L1",
+              "L2",
+              "L3"
+            ]
+          }
+        },
+        "refined": {
+          "usage": {
+            "elapsed_ms": 1863.14,
+            "prompt_sha256": "e703e8243e25321c6c7ac72b79d61b7ab563afb2b797e37493279d083159cc8a",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 449,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 164,
+            "load_duration_ns": 127893034
+          },
+          "status": "checked_unreviewed",
+          "candidate": {
+            "name": "administrator_validity",
+            "meaning": "true means the court has declared the administrator validly appointed",
+            "inputs": [
+              "application_submitted",
+              "court_order_made"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "application_submitted",
+                  "value": true
+                },
+                {
+                  "input": "court_order_made",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3",
+            "limitations": [
+              "the specific ground for doubt is not modeled",
+              "the validity of the appointment is determined by the court, not directly by the inputs",
+              "the court may declare validity or invalidity, but the gate only captures the 'true' outcome"
+            ]
+          },
+          "formula": {
+            "and": [
+              {
+                "var": "application_submitted"
+              },
+              {
+                "var": "court_order_made"
+              }
+            ]
+          },
+          "evidence": {
+            "start": 0,
+            "end": 531,
+            "sha256": "067462a961f49d21c7fe44ebb4d3f352bea43371b401e42b1c8a86467f2983e2",
+            "truth_table_rows": 4,
+            "true_rows": 1,
+            "line_ids": [
+              "L1",
+              "L2",
+              "L3"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "segment": {
+        "id": "a0feaf709f2ac01ba8414c74a08a1137e604261df598f5e46fd76d61faf79070",
+        "provision": "601KC",
+        "provision_key": "v3:1502dcb875e5e8ca04e5a52b68b742c2d226995f66392dab6a5104b9a0b3706e",
+        "locator": "Chapter 5C — Managed investment schemes / Part 5C.6 — Members’ rights to withdraw from a scheme / section 601KC Non ‑ liquid schemes—only one withdrawal offer to be open at any time",
+        "provision_sha256": "ff625c5acc44f56759ba03986ba966054213f83cc5a90d1af091a81457dd44d5",
+        "start": 0,
+        "end": 205,
+        "sha256": "ff625c5acc44f56759ba03986ba966054213f83cc5a90d1af091a81457dd44d5"
+      },
+      "policies": {
+        "refined": {
+          "usage": {
+            "elapsed_ms": 2028.24,
+            "prompt_sha256": "125bc496516dbe599d5b65c42a85136182bea039dd8e01e60808efaee7c54868",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 374,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 197,
+            "load_duration_ns": 129991405
+          },
+          "status": "checked_unreviewed",
+          "candidate": {
+            "name": "single_withdrawal_offer_open",
+            "meaning": "true means exactly one withdrawal offer is permitted to be active at any time for a non-liquid scheme",
+            "inputs": [
+              "withdrawal_offer_active",
+              "non_liquid_scheme",
+              "single_offer_allowed"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "withdrawal_offer_active",
+                  "value": true
+                },
+                {
+                  "input": "non_liquid_scheme",
+                  "value": true
+                },
+                {
+                  "input": "single_offer_allowed",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2",
+            "limitations": [
+              "Does not model the mechanism for determining when a withdrawal offer is active",
+              "Does not model the definition of a 'registered scheme' or 'non-liquid scheme'",
+              "Does not model the conditions under which a withdrawal offer may be opened or closed"
+            ]
+          },
+          "formula": {
+            "and": [
+              {
+                "var": "withdrawal_offer_active"
+              },
+              {
+                "var": "non_liquid_scheme"
+              },
+              {
+                "var": "single_offer_allowed"
+              }
+            ]
+          },
+          "evidence": {
+            "start": 0,
+            "end": 205,
+            "sha256": "ff625c5acc44f56759ba03986ba966054213f83cc5a90d1af091a81457dd44d5",
+            "truth_table_rows": 8,
+            "true_rows": 1,
+            "line_ids": [
+              "L1",
+              "L2"
+            ]
+          }
+        },
+        "baseline": {
+          "usage": {
+            "elapsed_ms": 2019.08,
+            "prompt_sha256": "9ad0d212205519341bbfa13250a42c63e804c64195c82a425d2663c34aac4055",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 349,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 178,
+            "load_duration_ns": 127668012
+          },
+          "status": "checked_unreviewed",
+          "candidate": {
+            "name": "single_withdrawal_offer_open",
+            "meaning": "true means exactly one withdrawal offer is permitted to be active at any time for a non-liquid scheme",
+            "inputs": [
+              "withdrawal_offer_active",
+              "non_liquid_scheme"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "withdrawal_offer_active",
+                  "value": true
+                },
+                {
+                  "input": "non_liquid_scheme",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2",
+            "limitations": [
+              "does not model the mechanism for determining when a withdrawal offer is active",
+              "does not model the definition of a 'registered scheme' or 'non-liquid scheme'",
+              "does not model the conditions under which a withdrawal offer may be opened or closed"
+            ]
+          },
+          "formula": {
+            "and": [
+              {
+                "var": "withdrawal_offer_active"
+              },
+              {
+                "var": "non_liquid_scheme"
+              }
+            ]
+          },
+          "evidence": {
+            "start": 0,
+            "end": 205,
+            "sha256": "ff625c5acc44f56759ba03986ba966054213f83cc5a90d1af091a81457dd44d5",
+            "truth_table_rows": 4,
+            "true_rows": 1,
+            "line_ids": [
+              "L1",
+              "L2"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "segment": {
+        "id": "e4337cc76184632b992e57c3d6ff4efb83fe02260ba21298a64e38e593230d53",
+        "provision": "823BA",
+        "provision_key": "v3:896603120c5388bb515ccf077bfc4c0fe145b5bd8b57054ceaff9b839cc62c56",
+        "locator": "Chapter 7 — Financial services and markets / Part 7.3 — Licensing of clearing and settlement facilities / Division 2 — Regulation of CS facility licensees / Subdivision C — Powers of ASIC and the Reserve Bank in relation to licensees / section 823BA Reserve Bank’s power to require special report",
+        "provision_sha256": "e05e77cda78316136953df9a214f0e2002be76a67387eeea93cbbe32131f4475",
+        "start": 0,
+        "end": 399,
+        "sha256": "e05e77cda78316136953df9a214f0e2002be76a67387eeea93cbbe32131f4475"
+      },
+      "policies": {
+        "baseline": {
+          "usage": {
+            "elapsed_ms": 1557.47,
+            "prompt_sha256": "8819d3ea5927b172bd8a67f4a14d8c5da2ac118e273d8411273d001c6f50c8a3",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 413,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 129,
+            "load_duration_ns": 132904250
+          },
+          "status": "checked_unreviewed",
+          "candidate": {
+            "name": "report_required",
+            "meaning": "true means the licensee is required to provide a special report as per the notice",
+            "inputs": [
+              "notice_given"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "notice_given",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L2",
+            "limitations": [
+              "the content of the special report is not modeled",
+              "the time required by the notice is not modeled",
+              "the consequence of non-compliance is referenced but not modeled"
+            ]
+          },
+          "formula": {
+            "var": "notice_given"
+          },
+          "evidence": {
+            "start": 53,
+            "end": 209,
+            "sha256": "141b259415869b2a1c4e235198335e4689cdbb39c25b8a46c240c11dd8576014",
+            "truth_table_rows": 2,
+            "true_rows": 1
+          }
+        },
+        "refined": {
+          "usage": {
+            "elapsed_ms": 1815.69,
+            "prompt_sha256": "7afb25a3e4c7c3a2d776b99642ca19584f6129394da8bdcf14d9af6799e556cd",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 438,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 151,
+            "load_duration_ns": 126922285
+          },
+          "status": "checked_unreviewed",
+          "candidate": {
+            "name": "report_required",
+            "meaning": "true means the licensee is required to provide a special report as per the notice",
+            "inputs": [
+              "notice_given",
+              "report_submitted"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "notice_given",
+                  "value": true
+                },
+                {
+                  "input": "report_submitted",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L2, L3",
+            "limitations": [
+              "the content of the special report is not modeled",
+              "the time required by the notice is not modeled",
+              "the consequence of non-compliance is modeled as an offence but not explicitly stated here"
+            ]
+          },
+          "formula": {
+            "and": [
+              {
+                "var": "notice_given"
+              },
+              {
+                "var": "report_submitted"
+              }
+            ]
+          },
+          "evidence": {
+            "start": 53,
+            "end": 315,
+            "sha256": "534ebd9bd763ceed129c318ed7089dc57882f10e8390933659e4f0efec281003",
+            "truth_table_rows": 4,
+            "true_rows": 1,
+            "line_ids": [
+              "L2",
+              "L3"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "segment": {
+        "id": "7635f96db0f6a0f9c65a2392b9f64a21389581bbc9d8bae0032533d25688a048",
+        "provision": "921W",
+        "provision_key": "v3:4447b694e45dda5cb10077a0927badfacddc526ec66e070a7a4acfcb5de423ca",
+        "locator": "Chapter 7 — Financial services and markets / Part 7.6 — Licensing of providers of financial services / Division 8B — Action against relevant providers / Subdivision F — Electronic communication / section 921W Electronic communication of documents given by Financial Services and Credit Panels etc.",
+        "provision_sha256": "7e65d621ca0c5a4fb818a89142bb8c446ebde4611db4c4ba0695f5f9fecd3e8f",
+        "start": 0,
+        "end": 1304,
+        "sha256": "7e65d621ca0c5a4fb818a89142bb8c446ebde4611db4c4ba0695f5f9fecd3e8f"
+      },
+      "policies": {
+        "refined": {
+          "usage": {
+            "elapsed_ms": 2054.96,
+            "prompt_sha256": "a743dba3163a9aeeacf0a7e555077420cdee0cbb0a05bb90d942c313c737ead2",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 651,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 192,
+            "load_duration_ns": 133055545
+          },
+          "status": "checked_unreviewed",
+          "candidate": {
+            "name": "electronic_communication_allowed",
+            "meaning": "true means the document may be given by electronic communication as permitted by the Act",
+            "inputs": [
+              "document_required_or_permitted",
+              "nominated_electronic_address_exists",
+              "reasonable_to_expect_accessibility"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "document_required_or_permitted",
+                  "value": true
+                },
+                {
+                  "input": "nominated_electronic_address_exists",
+                  "value": true
+                },
+                {
+                  "input": "reasonable_to_expect_accessibility",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L9, L10, L11",
+            "limitations": [
+              "Does not model the specific type of document",
+              "Does not model the specific recipient",
+              "Does not model the specific provision of the Act that requires or permits the document"
+            ]
+          },
+          "formula": {
+            "and": [
+              {
+                "var": "document_required_or_permitted"
+              },
+              {
+                "var": "nominated_electronic_address_exists"
+              },
+              {
+                "var": "reasonable_to_expect_accessibility"
+              }
+            ]
+          },
+          "evidence": {
+            "start": 637,
+            "end": 1103,
+            "sha256": "4b31b3c62f019d3a39537081dad3ad580e759d9a2cf8ab4912c25a74e02f654f",
+            "truth_table_rows": 8,
+            "true_rows": 1,
+            "line_ids": [
+              "L9",
+              "L10",
+              "L11"
+            ]
+          }
+        },
+        "baseline": {
+          "usage": {
+            "elapsed_ms": 2089.26,
+            "prompt_sha256": "9774fee844cdc128ead4b7024378c6b16f1036e92cbe22eef5e4a74b49a002fa",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 626,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 176,
+            "load_duration_ns": 128100235
+          },
+          "status": "checked_unreviewed",
+          "candidate": {
+            "name": "electronic_communication_allowed",
+            "meaning": "true means the document may be given by electronic communication as permitted by the Act",
+            "inputs": [
+              "reasonableness_expected",
+              "nominated_electronic_address_exists"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "reasonableness_expected",
+                  "value": true
+                },
+                {
+                  "input": "nominated_electronic_address_exists",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L11, L12, L13",
+            "limitations": [
+              "the context of 'reasonableness' is not explicitly defined in the segment",
+              "the definition of 'nominated electronic address' is not provided in the segment"
+            ]
+          },
+          "formula": {
+            "and": [
+              {
+                "var": "reasonableness_expected"
+              },
+              {
+                "var": "nominated_electronic_address_exists"
+              }
+            ]
+          },
+          "evidence": {
+            "start": 919,
+            "end": 1304,
+            "sha256": "bc1802d11fc47ce2942204aa562448840dee5a0b9bd793c37646d73941993db6",
+            "truth_table_rows": 4,
+            "true_rows": 1,
+            "line_ids": [
+              "L11",
+              "L12",
+              "L13"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "segment": {
+        "id": "9a79285de8dd6a88fe90732262c4d37cb949da9ed9489b72831e3ba2b679b7a9",
+        "provision": "1053B",
+        "provision_key": "v3:8d55cbdcbba3b94221939177414b9f50424f38a72e116fc12a5df07ea8d40892",
+        "locator": "Chapter 7 — Financial services and markets / Part 7.10A — External dispute resolution / Division 3 — Additional provisions relating to superannuation complaints / Subdivision A — Preliminary / section 1053B This Division does not restrict ability to make other complaints",
+        "provision_sha256": "458f7e08eaee1673bfcfac6e191cf7a724740b33a0494d8ff69c8e14988aedfb",
+        "start": 0,
+        "end": 594,
+        "sha256": "458f7e08eaee1673bfcfac6e191cf7a724740b33a0494d8ff69c8e14988aedfb"
+      },
+      "policies": {
+        "baseline": {
+          "usage": {
+            "elapsed_ms": 1904.37,
+            "prompt_sha256": "908168c744683b0b66971d369f379f6edf8b8e5e16c4cd06a3f2abe742389ae7",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 450,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 170,
+            "load_duration_ns": 136633920
+          },
+          "status": "checked_unreviewed",
+          "candidate": {
+            "name": "can_complain_under_afca_scheme",
+            "meaning": "true means the person is allowed to make a complaint under the AFCA scheme that is not a superannuation complaint",
+            "inputs": [
+              "is_not_superannuation_complaint"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "is_not_superannuation_complaint",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L2",
+            "limitations": [
+              "the nature of the complaint is not explicitly defined beyond being 'not a superannuation complaint'",
+              "the reference to the AFCA scheme does not specify the exact scope or conditions of the scheme",
+              "the legal context and implications of the complaint are not modeled"
+            ]
+          },
+          "formula": {
+            "var": "is_not_superannuation_complaint"
+          },
+          "evidence": {
+            "start": 71,
+            "end": 272,
+            "sha256": "e2d5ee367c2687a961d314fcfc4dc7d70ca651ed701ad7b5079068555c1bcc10",
+            "truth_table_rows": 2,
+            "true_rows": 1
+          }
+        },
+        "refined": {
+          "usage": {
+            "elapsed_ms": 1987.02,
+            "prompt_sha256": "a1c42e70e96d7a75e42d6c437bbb50542c0efb14267e020102c893701971dde1",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 475,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 156,
+            "load_duration_ns": 140079860
+          },
+          "status": "checked_unreviewed",
+          "candidate": {
+            "name": "can_complain_under_afca",
+            "meaning": "true means the person is allowed to make a complaint under the AFCA scheme that is not a superannuation complaint",
+            "inputs": [
+              "complaint_not_superannuation"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "complaint_not_superannuation",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2",
+            "limitations": [
+              "the text does not specify what constitutes a 'superannuation complaint'",
+              "the text does not specify what constitutes a 'complaint under the AFCA scheme'",
+              "the text does not specify what constitutes a 'person'"
+            ]
+          },
+          "formula": {
+            "var": "complaint_not_superannuation"
+          },
+          "evidence": {
+            "start": 0,
+            "end": 272,
+            "sha256": "8b9ebe0992d18c96cc92ca0d6540c2907c92e10c96dc36bbaeebd2a48374d755",
+            "truth_table_rows": 2,
+            "true_rows": 1,
+            "line_ids": [
+              "L1",
+              "L2"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "segment": {
+        "id": "da7ec6379f3bb0828e366c615a1e312e0dc39b6ba7369f5e6c62dbe1208381b1",
+        "provision": "1241P",
+        "provision_key": "v3:c0cada44db996047d85c24c3d915f6dc54af73a3afcf410e0638389c369ad1bd",
+        "locator": "Chapter 8B — Corporate collective investment vehicles / Part 8B.7 — Control, financial services and disclosure / Division 4 — Financial services and markets / section 1241P Modifications of Part 7.8A",
+        "provision_sha256": "da69c070725ba7e1c61bcaa95dccf36c616d4612261758588fe798954bf99d45",
+        "start": 0,
+        "end": 543,
+        "sha256": "da69c070725ba7e1c61bcaa95dccf36c616d4612261758588fe798954bf99d45"
+      },
+      "policies": {
+        "refined": {
+          "usage": {
+            "elapsed_ms": 2412.26,
+            "prompt_sha256": "3e3eb4fc901f5f8098f58f9581de44e4a3a9b25ae160990bd223eba1fdde1740",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 487,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 196,
+            "load_duration_ns": 130968860
+          },
+          "status": "checked_unreviewed",
+          "candidate": {
+            "name": "gate_1241p_01",
+            "meaning": "the exception in 994B(3)(d) does not apply to fully paid ordinary shares in a CCIV",
+            "inputs": [
+              "exception_applies",
+              "fully_paid_ordinary_share",
+              "cciv_involved"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "exception_applies",
+                  "value": false
+                },
+                {
+                  "input": "fully_paid_ordinary_share",
+                  "value": true
+                },
+                {
+                  "input": "cciv_involved",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L2",
+            "limitations": [
+              "the nature of the contravention is not modeled",
+              "the definition of 'target market determination' is not modeled",
+              "the implications of subsection 994M(1) are not modeled"
+            ]
+          },
+          "formula": {
+            "and": [
+              {
+                "not": {
+                  "var": "exception_applies"
+                }
+              },
+              {
+                "var": "fully_paid_ordinary_share"
+              },
+              {
+                "var": "cciv_involved"
+              }
+            ]
+          },
+          "evidence": {
+            "start": 33,
+            "end": 199,
+            "sha256": "afd8ef87efa7185dc00081cae1c46d32df55002f5dcbccd4ed3246f06f3d51d4",
+            "truth_table_rows": 8,
+            "true_rows": 1
+          }
+        },
+        "baseline": {
+          "usage": {
+            "elapsed_ms": 1843.34,
+            "prompt_sha256": "fb972feea5a8d2afff0859d8de48a306a5703919664ddcc8cbf5a9b92aa087cd",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 462,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 161,
+            "load_duration_ns": 131616820
+          },
+          "status": "checked_unreviewed",
+          "candidate": {
+            "name": "gate_1",
+            "meaning": "true means the exception in paragraph 994B(3)(d) does not apply to a fully paid ordinary share in a CCIV",
+            "inputs": [
+              "exception_applies"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "exception_applies",
+                  "value": false
+                }
+              ]
+            ],
+            "evidence": "L2",
+            "limitations": [
+              "the definition of 'CCIV' is not provided in the segment",
+              "the full context of paragraph 994B(3)(d) is not included",
+              "the implications of 'fully paid ordinary share' are not elaborated"
+            ]
+          },
+          "formula": {
+            "not": {
+              "var": "exception_applies"
+            }
+          },
+          "evidence": {
+            "start": 33,
+            "end": 199,
+            "sha256": "afd8ef87efa7185dc00081cae1c46d32df55002f5dcbccd4ed3246f06f3d51d4",
+            "truth_table_rows": 2,
+            "true_rows": 1
+          }
+        }
+      }
+    },
+    {
+      "segment": {
+        "id": "e55f4db31b4eff3a30cee42cd70a980f23a8095283d4e83a3003b96c358fb215",
+        "provision": "1558",
+        "provision_key": "v3:a6c1a24204d9818d81c1655c50b920e220a1a77309fddc9163fa0867889bea3c",
+        "locator": "Chapter 10 — Transitional provisions / Part 10.25 — Transitional provisions relating to the Insolvency Practice Schedule (Corporations) / Division 2 — Application of Part 2 of the Insolvency Practice Schedule (Corporations) and related consequential amendments / Subdivision A — Registering liquidators / section 1558 Current conditions for old Act registrants—undertakings under the ASIC Act",
+        "provision_sha256": "71d638f8d18b420bbc5a134e6c745930ac333ec85ea9f2864b781dbff68d69a4",
+        "start": 0,
+        "end": 905,
+        "sha256": "71d638f8d18b420bbc5a134e6c745930ac333ec85ea9f2864b781dbff68d69a4"
+      },
+      "policies": {
+        "baseline": {
+          "usage": {
+            "elapsed_ms": 2419.02,
+            "prompt_sha256": "e68f94c6c58f8255baa808bc28e00fe4b1af4bb918ad1f9b4be33329d342c91b",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 566,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 212,
+            "load_duration_ns": 130990333
+          },
+          "status": "checked_unreviewed",
+          "candidate": {
+            "name": "condition_of_registration",
+            "meaning": "the old Act registrant’s registration under the Insolvency Practice Schedule (Corporations) is subject to compliance with the undertaking",
+            "inputs": [
+              "undertaking_given",
+              "undertaking_in_force"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "undertaking_given",
+                  "value": true
+                },
+                {
+                  "input": "undertaking_in_force",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L4, L5, L6",
+            "limitations": [
+              "the exact nature of the conduct as a liquidator or liquidator of a specified body corporate is not modeled",
+              "the definition of 'old Act registrant' is not modeled",
+              "the definition of 'commencement day' is not modeled",
+              "the consequences of non-compliance are not modeled"
+            ]
+          },
+          "formula": {
+            "and": [
+              {
+                "var": "undertaking_given"
+              },
+              {
+                "var": "undertaking_in_force"
+              }
+            ]
+          },
+          "evidence": {
+            "start": 0,
+            "end": 588,
+            "sha256": "74cf62c0c632409fcea1629e51facd0693f20a2da05d10b49241733bfb7dfbbe",
+            "truth_table_rows": 4,
+            "true_rows": 1,
+            "line_ids": [
+              "L1",
+              "L4",
+              "L5",
+              "L6"
+            ]
+          }
+        },
+        "refined": {
+          "usage": {
+            "elapsed_ms": 2242.47,
+            "prompt_sha256": "0f96ba778f8a1ba36b45870e2f5d2bfff034d885f472ae89aab825e9d25599a8",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 591,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 173,
+            "load_duration_ns": 126800884
+          },
+          "status": "checked_unreviewed",
+          "candidate": {
+            "name": "condition_for_old_act_registrant",
+            "meaning": "true means the old Act registrant must comply with the undertaking under the ASIC Act",
+            "inputs": [
+              "undertaking_given",
+              "undertaking_in_force"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "undertaking_given",
+                  "value": true
+                },
+                {
+                  "input": "undertaking_in_force",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3",
+            "limitations": [
+              "the exact nature of the conduct as a liquidator or liquidator of a specified body corporate is not modeled",
+              "the definition of 'old Act registrant' is not modeled",
+              "the commencement day is not modeled"
+            ]
+          },
+          "formula": {
+            "and": [
+              {
+                "var": "undertaking_given"
+              },
+              {
+                "var": "undertaking_in_force"
+              }
+            ]
+          },
+          "evidence": {
+            "start": 0,
+            "end": 119,
+            "sha256": "fce1b58f1b622d6cffa102989c034d73f3971e52c3e18934ff83440962461da0",
+            "truth_table_rows": 4,
+            "true_rows": 1,
+            "line_ids": [
+              "L1",
+              "L2",
+              "L3"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "segment": {
+        "id": "4a93a5ad822501b0a2a001066075d8603bdec8e92d9080ea8e30613d98fc1544",
+        "provision": "39",
+        "provision_key": "v3:ebdec6d88e2fa02cc0b885c5663869ee7001a69dbbb46be2c8d646d687d45a2f",
+        "locator": "Schedule 4 — Transfer of financial institutions and friendly societies / Part 7 — Transitional provisions / section 39 Regulations may deal with transitional, saving or application matters",
+        "provision_sha256": "4932cbb1cf9bc39e72a50f79baac21e0a1f3d58ddea327ff3a423a8aa95b415a",
+        "start": 0,
+        "end": 2940,
+        "sha256": "4932cbb1cf9bc39e72a50f79baac21e0a1f3d58ddea327ff3a423a8aa95b415a"
+      },
+      "policies": {
+        "refined": {
+          "usage": {
+            "elapsed_ms": 1622.33,
+            "prompt_sha256": "a7d6d8d96ec6c84b505fb55c8b2890a02e452ca728e6b0187ee199126e3941aa",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 1014,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 127,
+            "load_duration_ns": 127755889
+          },
+          "status": "checked_unreviewed",
+          "candidate": {
+            "name": "regulations_may_deal_with_matters",
+            "meaning": "true means the regulations are permitted to address transitional, saving, or application issues as defined in the clause",
+            "inputs": [
+              "regulations_may_deal_with_matters"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "regulations_may_deal_with_matters",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1",
+            "limitations": [
+              "The clause does not specify what constitutes a transitional, saving, or application matter, which is referenced in subclause (1) but not explicitly defined in this segment."
+            ]
+          },
+          "formula": {
+            "var": "regulations_may_deal_with_matters"
+          },
+          "evidence": {
+            "start": 0,
+            "end": 72,
+            "sha256": "32d57637a66a24bb127ae4fa996910343a877a9e1c15ac10f0f3a33f37008319",
+            "truth_table_rows": 2,
+            "true_rows": 1
+          }
+        },
+        "baseline": {
+          "usage": {
+            "elapsed_ms": 1651.13,
+            "prompt_sha256": "68fe0faae34cf875660dde3b66e1e8f76cb6f252bd4aeebd460d020ee2b70167",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 989,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 127,
+            "load_duration_ns": 126817107
+          },
+          "status": "failed",
+          "error": "unknown or repeated input, or non-Boolean literal"
+        }
+      }
+    }
+  ],
+  "summary": {
+    "baseline": {
+      "attempts": 10,
+      "checked_unreviewed": 9,
+      "errors": {
+        "unknown or repeated input, or non-Boolean literal": 1
+      },
+      "usage": {
+        "prompt_tokens": {
+          "sum": 5585,
+          "missing": 0
+        },
+        "generated_tokens": {
+          "sum": 1646,
+          "missing": 0
+        },
+        "elapsed_ms": {
+          "sum": 19594.03,
+          "missing": 0
+        },
+        "load_duration_ns": {
+          "sum": 1304934396,
+          "missing": 0
+        }
+      }
+    },
+    "refined": {
+      "attempts": 10,
+      "checked_unreviewed": 9,
+      "errors": {
+        "unknown or repeated input, or non-Boolean literal": 1
+      },
+      "usage": {
+        "prompt_tokens": {
+          "sum": 5835,
+          "missing": 0
+        },
+        "generated_tokens": {
+          "sum": 1598,
+          "missing": 0
+        },
+        "elapsed_ms": {
+          "sum": 19094.55,
+          "missing": 0
+        },
+        "load_duration_ns": {
+          "sum": 1321131247,
+          "missing": 0
+        }
+      }
+    }
+  }
+}

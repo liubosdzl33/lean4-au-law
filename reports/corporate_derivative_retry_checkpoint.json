@@ -1,0 +1,12 @@
+{
+  "updated_at_utc": "2026-12-18T10:23:04.612001+00:00",
+  "jobs_sha256": "d4591ab824a3bb600c5a39e006c3c27b21e4bfe7178cb08162635bf3581407ac",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "corp-derivative-237-not-bring",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "2e15c508fac77c4db3fe7a507d64db4463581d6ada44c0cb73ecb56fc5ea84e1"
+    }
+  ]
+}

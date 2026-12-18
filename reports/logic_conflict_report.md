@@ -11,7 +11,7 @@ Australian legislation.
 
 
 The [configured interaction audit](rule_conflict_checks.json) passes all
-1,170 checks. Of these, 191 have expected overlapping routes or effects.
+1,183 checks. Of these, 194 have expected overlapping routes or effects.
 Overlap may indicate a statutory override or distinct effects. It does not
 establish a contradiction. This audit does not cover every Australian law.
 
@@ -5483,3 +5483,12 @@ The [oppression model](../docs/CORPORATE_OPPRESSION.md) adds eight configured
 checks. They cover alternative grounds, standing, constitutional changes and
 timely lodgement. Two scenarios permit overlap between independent findings.
 These checks do not determine judicial discretion.
+
+
+## Corporate derivative proceedings
+
+The [derivative model](../docs/CORPORATE_DERIVATIVE_PROCEEDINGS.md) adds
+13 configured checks for leave, notice, director findings, substitution,
+ratification and disposal. Some overlaps represent separate effects or
+missing findings in a partial screen. The checks do not resolve judicial
+discretion or establish a contradiction in the Act.

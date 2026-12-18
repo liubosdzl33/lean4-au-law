@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "8d10727ff480a48eec712c16892c51220256d662eb9eef5400e2a7c8a16ba1e1",
+  "scenarios_sha256": "5853ad606a4a20d25fe1b008ff07ece8ba96795dce1cb213bf0b8a7739f3b2c5",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -28770,6 +28770,386 @@
           "source_key": "corporations-act-2001",
           "provision": "233",
           "sha256": "400f161e2533dcebf282179383f12e992998b311519f6924c9bf165417c6d350"
+        }
+      ]
+    },
+    {
+      "id": "corp-derivative-leave-required",
+      "interpretation": "Eligibility alone cannot satisfy the section 236 leave requirement.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 3,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "corp_derivative_eligible",
+          "source_key": "corporations-act-2001",
+          "provision": "236",
+          "sha256": "4a8ff464a2ce8bdd197f266c21dc6f669df6eddf70ef1ab471c3f4ecd9d1d198"
+        },
+        {
+          "id": "corp_derivative_leave_required",
+          "source_key": "corporations-act-2001",
+          "provision": "236",
+          "sha256": "5c36511576bea170b31ee69042ae7b786ff0efcd28a3812cc8be7f8f1c2338b5"
+        }
+      ]
+    },
+    {
+      "id": "corp-derivative-notice-or-exception",
+      "interpretation": "The notice route or appropriate leave without notice is required.",
+      "expect": "disjoint",
+      "assignments": 512,
+      "enabled": 27,
+      "barred": 224,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "corp_derivative_leave",
+          "source_key": "corporations-act-2001",
+          "provision": "237",
+          "sha256": "e74c1a9d6a15ba81aa6ecf20b3fed79df0260ec1cee27f97f5e9a0142b9d7351"
+        },
+        {
+          "id": "corp_derivative_notice",
+          "source_key": "corporations-act-2001",
+          "provision": "237",
+          "sha256": "d498c4380d65a00fbc6c4b1aa8c67f00f54b9d17199992e365c0ea06b3449e8b"
+        },
+        {
+          "id": "corp_derivative_serious_question",
+          "source_key": "corporations-act-2001",
+          "provision": "237",
+          "sha256": "90ec5b7d6dfc4183840369b520b3d358fa7eea121de0d3b81184ff1d2f653786"
+        }
+      ]
+    },
+    {
+      "id": "corp-derivative-serious-question",
+      "interpretation": "A serious question is required for leave to bring proceedings.",
+      "expect": "disjoint",
+      "assignments": 512,
+      "enabled": 27,
+      "barred": 128,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "corp_derivative_leave",
+          "source_key": "corporations-act-2001",
+          "provision": "237",
+          "sha256": "e74c1a9d6a15ba81aa6ecf20b3fed79df0260ec1cee27f97f5e9a0142b9d7351"
+        },
+        {
+          "id": "corp_derivative_notice",
+          "source_key": "corporations-act-2001",
+          "provision": "237",
+          "sha256": "d498c4380d65a00fbc6c4b1aa8c67f00f54b9d17199992e365c0ea06b3449e8b"
+        },
+        {
+          "id": "corp_derivative_serious_question",
+          "source_key": "corporations-act-2001",
+          "provision": "237",
+          "sha256": "90ec5b7d6dfc4183840369b520b3d358fa7eea121de0d3b81184ff1d2f653786"
+        }
+      ]
+    },
+    {
+      "id": "corp-derivative-intervention",
+      "interpretation": "The serious-question condition applies to bringing proceedings, not intervention.",
+      "expect": "overlap",
+      "assignments": 512,
+      "enabled": 27,
+      "barred": 128,
+      "overlap": 9,
+      "witnesses": [
+        {
+          "unlikely": true,
+          "good": true,
+          "best": true,
+          "bringing": false,
+          "serious": false,
+          "written": false,
+          "reasons": false,
+          "days": false,
+          "exception": true
+        },
+        {
+          "unlikely": true,
+          "good": true,
+          "best": true,
+          "bringing": false,
+          "serious": false,
+          "written": false,
+          "reasons": false,
+          "days": true,
+          "exception": true
+        },
+        {
+          "unlikely": true,
+          "good": true,
+          "best": true,
+          "bringing": false,
+          "serious": false,
+          "written": false,
+          "reasons": true,
+          "days": false,
+          "exception": true
+        },
+        {
+          "unlikely": true,
+          "good": true,
+          "best": true,
+          "bringing": false,
+          "serious": false,
+          "written": false,
+          "reasons": true,
+          "days": true,
+          "exception": true
+        },
+        {
+          "unlikely": true,
+          "good": true,
+          "best": true,
+          "bringing": false,
+          "serious": false,
+          "written": true,
+          "reasons": false,
+          "days": false,
+          "exception": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "corp_derivative_leave",
+          "source_key": "corporations-act-2001",
+          "provision": "237",
+          "sha256": "e74c1a9d6a15ba81aa6ecf20b3fed79df0260ec1cee27f97f5e9a0142b9d7351"
+        },
+        {
+          "id": "corp_derivative_notice",
+          "source_key": "corporations-act-2001",
+          "provision": "237",
+          "sha256": "d498c4380d65a00fbc6c4b1aa8c67f00f54b9d17199992e365c0ea06b3449e8b"
+        },
+        {
+          "id": "corp_derivative_serious_question",
+          "source_key": "corporations-act-2001",
+          "provision": "237",
+          "sha256": "90ec5b7d6dfc4183840369b520b3d358fa7eea121de0d3b81184ff1d2f653786"
+        }
+      ]
+    },
+    {
+      "id": "corp-derivative-presumption-directors",
+      "interpretation": "The presumption requires rational belief of all participating directors.",
+      "expect": "disjoint",
+      "assignments": 128,
+      "enabled": 3,
+      "barred": 64,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "corp_derivative_presumption",
+          "source_key": "corporations-act-2001",
+          "provision": "237",
+          "sha256": "c5fc34ef53925ce1746e67be9221558bb969058302e628ce4dccd8a0d1dc5c87"
+        }
+      ]
+    },
+    {
+      "id": "corp-derivative-belief",
+      "interpretation": "A belief no reasonable person would hold cannot satisfy the rational-belief finding.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "corp_derivative_director_belief",
+          "source_key": "corporations-act-2001",
+          "provision": "237",
+          "sha256": "6312c40296a56352c6a2d060db3cb930a74a7d4745f407f9d04927d8f4673d7b"
+        }
+      ]
+    },
+    {
+      "id": "corp-derivative-public-third",
+      "interpretation": "A public company’s related party is excluded from the third-party definition.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 4,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "corp_derivative_third_party",
+          "source_key": "corporations-act-2001",
+          "provision": "237",
+          "sha256": "b986a0e122929c13170c4c685cab2340e43e363b8d1db7176e8a7a8df5c808c8"
+        }
+      ]
+    },
+    {
+      "id": "corp-derivative-private-third",
+      "interpretation": "The hypothetical public-company related-party test applies to other companies.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 4,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "corp_derivative_third_party",
+          "source_key": "corporations-act-2001",
+          "provision": "237",
+          "sha256": "b986a0e122929c13170c4c685cab2340e43e363b8d1db7176e8a7a8df5c808c8"
+        }
+      ]
+    },
+    {
+      "id": "corp-derivative-substitution-good-faith",
+      "interpretation": "A substitution order requires good faith and appropriateness.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "corp_derivative_substitute_order",
+          "source_key": "corporations-act-2001",
+          "provision": "238",
+          "sha256": "476597cca0b2813eda0f31d3c86dd3578d0f84a292f390a65406f5d2c07fc7b1"
+        }
+      ]
+    },
+    {
+      "id": "corp-derivative-disposal",
+      "interpretation": "Proceedings with leave cannot be discontinued, compromised or settled without Court leave.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "corp_derivative_disposal",
+          "source_key": "corporations-act-2001",
+          "provision": "240",
+          "sha256": "c60bb4b207a3af97c12ea00d47169897f3bf3cae17eacd4b928978f90d3f47ce"
+        }
+      ]
+    },
+    {
+      "id": "corp-derivative-inspection",
+      "interpretation": "Inspection by an appointed investigator requires reasonable notice.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "corp_derivative_inspection",
+          "source_key": "corporations-act-2001",
+          "provision": "241",
+          "sha256": "d39dfa0682920a2103bd5fb0cf6d557fafd82d92b0b3ab32986ca4af5f8dd245"
+        }
+      ]
+    },
+    {
+      "id": "corp-derivative-ratification-factors",
+      "interpretation": "If the Court considers ratification, it must have regard to both factors. The consideration screen alone does not establish that this duty was met.",
+      "expect": "overlap",
+      "assignments": 16,
+      "enabled": 4,
+      "barred": 12,
+      "overlap": 3,
+      "witnesses": [
+        {
+          "ratified": true,
+          "considers": true,
+          "informed": false,
+          "proper": false
+        },
+        {
+          "ratified": true,
+          "considers": true,
+          "informed": false,
+          "proper": true
+        },
+        {
+          "ratified": true,
+          "considers": true,
+          "informed": true,
+          "proper": false
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "corp_derivative_consideration",
+          "source_key": "corporations-act-2001",
+          "provision": "239",
+          "sha256": "75879d5ac764353f9a92710fa5b60193e2940ab042d03a25af5e664353038058"
+        },
+        {
+          "id": "corp_derivative_mandatory_factors",
+          "source_key": "corporations-act-2001",
+          "provision": "239",
+          "sha256": "404ff9e473756dccb132d8e961b461cad579fd7fd249c7925aa7b406992982db"
+        }
+      ]
+    },
+    {
+      "id": "corp-derivative-ratification-effects",
+      "interpretation": "Ratification both leaves the leave route open and does not dictate the outcome.",
+      "expect": "overlap",
+      "assignments": 2,
+      "enabled": 1,
+      "barred": 1,
+      "overlap": 1,
+      "witnesses": [
+        {
+          "ratified": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "corp_derivative_no_automatic_outcome",
+          "source_key": "corporations-act-2001",
+          "provision": "239",
+          "sha256": "7f4ddb30b11f3e7869f3b78a1a744103605ceaa4493a9e2cd3de53be0181b7f1"
+        },
+        {
+          "id": "corp_derivative_no_bar",
+          "source_key": "corporations-act-2001",
+          "provision": "239",
+          "sha256": "9998e2dffc23ba4247575504027dd177da9c87bc28bf031c3b9c9d3f1b2d41ef"
         }
       ]
     }

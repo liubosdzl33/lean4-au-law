@@ -1,0 +1,312 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "237",
+  "provision_key": "v3:6968bfbba2e037ba5f4ebc6fb25dd68e94d2afcab1a259522781771973bd7cbb",
+  "provision_sha256": "c249fb465a3354b19ed1267d96c0e03ae3a8efef77732ffff478abe2a9ec0530",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "237": {
+      "start": 0,
+      "end": 2416,
+      "sha256": "c249fb465a3354b19ed1267d96c0e03ae3a8efef77732ffff478abe2a9ec0530"
+    },
+    "237(1)": {
+      "start": 36,
+      "end": 160,
+      "sha256": "952e0f070948d177652cd6e59f9c51856b381922a0beb1c4d70c204ce7b5384b"
+    },
+    "237(2)": {
+      "start": 160,
+      "end": 887,
+      "sha256": "00287160230d52b3f9f177beb6bc7a581d7b0d9a906ad8d551cd6fac668679de"
+    },
+    "237(3)": {
+      "start": 887,
+      "end": 1872,
+      "sha256": "ae3cb3c2dceecc782cd6d4573f1cbb23c7fafc75dd5f70fa792da8136033f932"
+    },
+    "237(4)": {
+      "start": 1872,
+      "end": 2416,
+      "sha256": "ef0ac6731ab35546e35fe0c484e3522ff0f875379354dc90207b9f7a455d1355"
+    }
+  },
+  "rules": [
+    {
+      "id": "corp_derivative_apply",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "personWithin236a"
+      ],
+      "formula": {
+        "var": "personWithin236a"
+      },
+      "review_note": "A person within paragraph 236(1)(a) may apply for leave to bring or intervene in proceedings.",
+      "passage_ids": [
+        "237",
+        "237(1)"
+      ]
+    },
+    {
+      "id": "corp_derivative_notice",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "writtenNotice",
+        "intentionAndReasons",
+        "atLeast14DaysBefore"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "writtenNotice"
+          },
+          {
+            "var": "intentionAndReasons"
+          },
+          {
+            "var": "atLeast14DaysBefore"
+          }
+        ]
+      },
+      "review_note": "Paragraph (2)(e)(i) requires written notice of intention and reasons at least 14 days before application.",
+      "passage_ids": [
+        "237",
+        "237(2)"
+      ]
+    },
+    {
+      "id": "corp_derivative_serious_question",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "bringingProceedings",
+        "seriousQuestion"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "bringingProceedings"
+            }
+          },
+          {
+            "var": "seriousQuestion"
+          }
+        ]
+      },
+      "review_note": "Paragraph (2)(d) requires a serious question to be tried when leave is sought to bring proceedings.",
+      "passage_ids": [
+        "237",
+        "237(2)"
+      ]
+    },
+    {
+      "id": "corp_derivative_leave",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "companyUnlikelyProperlyAct",
+        "goodFaith",
+        "bestInterests",
+        "seriousQuestionCondition",
+        "noticeSatisfied",
+        "appropriateWithoutNotice"
+      ],
+      "formula": {
+        "and": [
+          {
+            "and": [
+              {
+                "var": "companyUnlikelyProperlyAct"
+              },
+              {
+                "var": "goodFaith"
+              },
+              {
+                "var": "bestInterests"
+              },
+              {
+                "var": "seriousQuestionCondition"
+              }
+            ]
+          },
+          {
+            "or": [
+              {
+                "var": "noticeSatisfied"
+              },
+              {
+                "var": "appropriateWithoutNotice"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The Court must grant leave when satisfied of the conditions in (2)(a)–(e). The serious-question condition applies to bringing proceedings. Appropriate leave despite absent notice is an alternative.",
+      "passage_ids": [
+        "237",
+        "237(2)"
+      ]
+    },
+    {
+      "id": "corp_derivative_decision",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "decidedNotBring",
+        "decidedNotDefend",
+        "decidedDiscontinue",
+        "decidedSettleOrCompromise"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "decidedNotBring"
+          },
+          {
+            "var": "decidedNotDefend"
+          },
+          {
+            "var": "decidedDiscontinue"
+          },
+          {
+            "var": "decidedSettleOrCompromise"
+          }
+        ]
+      },
+      "review_note": "Paragraph (3)(b) lists decisions not to bring or defend, or to discontinue, settle or compromise.",
+      "passage_ids": [
+        "237",
+        "237(3)"
+      ]
+    },
+    {
+      "id": "corp_derivative_director_belief",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "believedBest",
+        "noReasonablePersonWouldHold"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "believedBest"
+          },
+          {
+            "not": {
+              "var": "noReasonablePersonWouldHold"
+            }
+          }
+        ]
+      },
+      "review_note": "A director’s belief that the decision was in the company’s best interests is rational unless no reasonable person in their position would hold it.",
+      "passage_ids": [
+        "237",
+        "237(3)"
+      ]
+    },
+    {
+      "id": "corp_derivative_presumption",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "companyAgainstThird",
+        "thirdAgainstCompany",
+        "qualifyingDecision",
+        "allGoodFaithProper",
+        "allNoMaterialInterest",
+        "allReasonablyInformed",
+        "allRationalBelief"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "var": "companyAgainstThird"
+              },
+              {
+                "var": "thirdAgainstCompany"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "qualifyingDecision"
+              },
+              {
+                "var": "allGoodFaithProper"
+              },
+              {
+                "var": "allNoMaterialInterest"
+              },
+              {
+                "var": "allReasonablyInformed"
+              },
+              {
+                "var": "allRationalBelief"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Subsection (3) creates a rebuttable presumption against best interests where proceedings are with a third party, the company made a listed decision and all participating directors meet the four conditions.",
+      "passage_ids": [
+        "237",
+        "237(3)"
+      ]
+    },
+    {
+      "id": "corp_derivative_third_party",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "publicCompany",
+        "relatedParty",
+        "relatedIfPublic"
+      ],
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "publicCompany"
+              },
+              {
+                "not": {
+                  "var": "relatedParty"
+                }
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "not": {
+                  "var": "publicCompany"
+                }
+              },
+              {
+                "not": {
+                  "var": "relatedIfPublic"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Paragraph (4)(a) distinguishes a public company’s related parties from the hypothetical public-company test for other companies. Paragraph (4)(b) includes appeals.",
+      "passage_ids": [
+        "237",
+        "237(4)"
+      ]
+    }
+  ]
+}

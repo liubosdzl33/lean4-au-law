@@ -1,0 +1,109 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "239",
+  "provision_key": "v3:6884a7b7db06373280055fb430585772b2140f334bb381df8ea1bd5c42a746a3",
+  "provision_sha256": "9de986d228fc756f9dac115183bc10c394d4e83f8e1fdba68acb1c97fbbb4c3a",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "239": {
+      "start": 0,
+      "end": 1065,
+      "sha256": "9de986d228fc756f9dac115183bc10c394d4e83f8e1fdba68acb1c97fbbb4c3a"
+    },
+    "239(1)": {
+      "start": 38,
+      "end": 497,
+      "sha256": "9d4d87aa266710e926cf3f885c5d012d9fe8a63409ae6f7f0960be6e67ab65c0"
+    },
+    "239(2)": {
+      "start": 497,
+      "end": 1065,
+      "sha256": "ee3af35c848083f77d2b8702727ce6c354df61d512d3384047445c24a6f589c3"
+    }
+  },
+  "rules": [
+    {
+      "id": "corp_derivative_no_bar",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "memberRatificationOrApproval"
+      ],
+      "formula": {
+        "var": "memberRatificationOrApproval"
+      },
+      "review_note": "Ratification or approval does not prevent applying for leave or bringing or intervening with leave.",
+      "passage_ids": [
+        "239",
+        "239(1)"
+      ]
+    },
+    {
+      "id": "corp_derivative_no_automatic_outcome",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "memberRatificationOrApproval"
+      ],
+      "formula": {
+        "var": "memberRatificationOrApproval"
+      },
+      "review_note": "Ratification or approval does not require judgment for the defendant or refusal of leave.",
+      "passage_ids": [
+        "239",
+        "239(1)"
+      ]
+    },
+    {
+      "id": "corp_derivative_consideration",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "memberRatificationOrApproval",
+        "courtConsidersEffect"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "memberRatificationOrApproval"
+          },
+          {
+            "var": "courtConsidersEffect"
+          }
+        ]
+      },
+      "review_note": "The Court may consider ratification or approval when deciding an order, judgment or leave application.",
+      "passage_ids": [
+        "239",
+        "239(2)"
+      ]
+    },
+    {
+      "id": "corp_derivative_mandatory_factors",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "informedLevelConsidered",
+        "properPurposesConsidered"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "informedLevelConsidered"
+          },
+          {
+            "var": "properPurposesConsidered"
+          }
+        ]
+      },
+      "review_note": "In considering ratification, the Court must have regard to how well informed members were and whether they acted for proper purposes.",
+      "passage_ids": [
+        "239",
+        "239(2)"
+      ]
+    }
+  ]
+}

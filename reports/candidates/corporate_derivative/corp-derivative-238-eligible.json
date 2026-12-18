@@ -1,0 +1,129 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T10:20:43.158627+00:00",
+  "source": {
+    "key": "corporations-act-2001",
+    "title": "Corporations Act 2001",
+    "version_id": "C2026C00545",
+    "url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10"
+  },
+  "provision": "238",
+  "provision_key": "v3:3cd4e3e0cb8ef17a13a5b4b2fcaae5da1c7305b1e2e8118ebd85bdc92616099c",
+  "locator": "Chapter 2F — Members’ rights and remedies / Part 2F.1A — Proceedings on behalf of a company by members and others / section 238 Substitution of another person for the person granted leave",
+  "extractor_version": 5,
+  "provision_sha256": "04cf1a1e74c93483e578f1d2865878c5d84ae8ae3e8dd184d4fc75e9e9fbb67c",
+  "focus": "1",
+  "focus_span": {
+    "start": 64,
+    "end": 399,
+    "sha256": "fb423ad7ddce84d309ba1a77c1c9207607b18733212b97a7b96d01eb96099455"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Who may apply for substitution? Name the rule corp_derivative_238_eligible.",
+  "usage": {
+    "elapsed_ms": 2904.0,
+    "prompt_sha256": "cf0115aef9418c54d6a3e736c628483604d023dd42c68279f0bb6458e8322ae1",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 398,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 258,
+    "load_duration_ns": 129751239
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2904.0,
+        "prompt_sha256": "cf0115aef9418c54d6a3e736c628483604d023dd42c68279f0bb6458e8322ae1",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 398,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 258,
+        "load_duration_ns": 129751239
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "corp_derivative_238_eligible",
+    "meaning": "true means the applicant is eligible to apply for substitution under section 238(1) of the Corporations Act 2001",
+    "inputs": [
+      "member_current",
+      "member_former",
+      "member_entitled",
+      "officer_current",
+      "officer_former"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "member_current",
+          "value": true
+        },
+        {
+          "input": "member_former",
+          "value": true
+        },
+        {
+          "input": "member_entitled",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "officer_current",
+          "value": true
+        },
+        {
+          "input": "officer_former",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3",
+    "limitations": [
+      "does not model the requirement that leave has already been granted under section 237",
+      "does not model the requirement that the applicant must apply to the Court",
+      "does not model the requirement that the substitution must be for a person to whom leave has been granted"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "member_current"
+          },
+          {
+            "var": "member_former"
+          },
+          {
+            "var": "member_entitled"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "officer_current"
+          },
+          {
+            "var": "officer_former"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 64,
+    "end": 398,
+    "sha256": "cc48bdde77fb2eab14b02779e0388a5db3a3aa203a7ed4d251cf9e37cb46dc1b"
+  },
+  "truth_table_rows": 32,
+  "true_rows": 11,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

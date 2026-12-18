@@ -6,6 +6,8 @@ const site = dirname(dirname(fileURLToPath(import.meta.url)));
 const root = dirname(site);
 const content = join(site, 'public/content');
 const curated = {
+  'docs/LOCAL_SEGMENT_POLICY_BENCHMARK.md': ['Explanation', 'Local segment policy benchmark', 'Paired measurements of two local drafting policies.'],
+  'docs/CORPORATE_DERIVATIVE_PROCEEDINGS.md': ['Legal models', 'Corporate derivative proceedings', 'Leave, rebuttable presumption, substitution and court powers.'],
   'docs/CORPORATE_OPPRESSION.md': ['Legal models', 'Shareholder oppression', 'Selected court orders, standing and ASIC lodgement screens.'],
   'docs/CORPORATIONS_CONTINUOUS_DISCLOSURE.md': ['Legal models', 'Corporate continuous disclosure', 'Selected market notification, ASIC lodgement, availability and materiality screens.'],
   'docs/FAMILY_PROPERTY.md': ['Legal models', 'Family property and variation', 'Selected property, companion-animal and variation screens.'],

@@ -1,0 +1,122 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "236",
+  "provision_key": "v3:3fdc67a8d4412101f8f064c44be3c6e486102e41566f91eb441a5042ce919e49",
+  "provision_sha256": "f7f5d2604e4471b92d7754ee7b47139da85ca7b3addce4c3b30e7fd05ecfa277",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "236": {
+      "start": 0,
+      "end": 1205,
+      "sha256": "f7f5d2604e4471b92d7754ee7b47139da85ca7b3addce4c3b30e7fd05ecfa277"
+    },
+    "236(1)": {
+      "start": 68,
+      "end": 640,
+      "sha256": "5449c1e0e2c20b522714695f94139b98c842d5c721a7152b1328fee1809429a4"
+    },
+    "236(2)": {
+      "start": 640,
+      "end": 726,
+      "sha256": "59e2721b5d7c3506b8eafcb203960d95b192730ed0abf9890d3e9897634d78e6"
+    },
+    "236(3)": {
+      "start": 726,
+      "end": 1205,
+      "sha256": "f5e5fe2f8a45a8f4349812d5cc1be02a6fcada4027ba636fb9128ee7718aa66a"
+    }
+  },
+  "rules": [
+    {
+      "id": "corp_derivative_eligible",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "memberFormerOrEntitledCompanyOrRelated",
+        "officerOrFormerOfficerCompany"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "memberFormerOrEntitledCompanyOrRelated"
+          },
+          {
+            "var": "officerOrFormerOfficerCompany"
+          }
+        ]
+      },
+      "review_note": "Paragraph (1)(a) covers members, former members and persons entitled to registration of the company or a related body corporate, and officers or former officers of the company.",
+      "passage_ids": [
+        "236",
+        "236(1)"
+      ]
+    },
+    {
+      "id": "corp_derivative_leave_required",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "eligible",
+        "leaveGranted"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "eligible"
+          },
+          {
+            "var": "leaveGranted"
+          }
+        ]
+      },
+      "review_note": "Paragraphs (1)(a) and (b) require an eligible person acting with leave under section 237 to bring or intervene on behalf of the company.",
+      "passage_ids": [
+        "236",
+        "236(1)"
+      ]
+    },
+    {
+      "id": "corp_derivative_company_name",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "proceedingsOnCompanyBehalf",
+        "inCompanyName"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "proceedingsOnCompanyBehalf"
+          },
+          {
+            "var": "inCompanyName"
+          }
+        ]
+      },
+      "review_note": "Proceedings brought on behalf of the company must be brought in its name.",
+      "passage_ids": [
+        "236",
+        "236(2)"
+      ]
+    },
+    {
+      "id": "corp_derivative_general_law_abolished",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "generalLawCorporateRight"
+      ],
+      "formula": {
+        "var": "generalLawCorporateRight"
+      },
+      "review_note": "Subsection (3) abolishes the general-law right to bring or intervene on behalf of a company. Personal rights remain distinct.",
+      "passage_ids": [
+        "236",
+        "236(3)"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "242",
+  "provision_key": "v3:d4e13460098de241fb7870c7882c9170449ef9205ced8f34ced960bc6e958312",
+  "provision_sha256": "b0384dff0b870fc87f36904800a5744a80ddb8dc035a2fb769a6fae659259885",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "242": {
+      "start": 0,
+      "end": 472,
+      "sha256": "b0384dff0b870fc87f36904800a5744a80ddb8dc035a2fb769a6fae659259885"
+    }
+  },
+  "rules": [
+    {
+      "id": "corp_derivative_costs",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "leaveProceedingsOrApplication",
+        "personWithinSpecifiedClasses",
+        "courtAppropriate"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "leaveProceedingsOrApplication"
+          },
+          {
+            "var": "personWithinSpecifiedClasses"
+          },
+          {
+            "var": "courtAppropriate"
+          }
+        ]
+      },
+      "review_note": "The Court may make appropriate costs orders at any time for the leave applicant or grantee, company or another party in relation to the proceedings or application.",
+      "passage_ids": [
+        "242"
+      ]
+    },
+    {
+      "id": "corp_derivative_indemnity",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "costsOrder",
+        "requiresIndemnification"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "costsOrder"
+          },
+          {
+            "var": "requiresIndemnification"
+          }
+        ]
+      },
+      "review_note": "An order under section 242 may require indemnification for costs.",
+      "passage_ids": [
+        "242"
+      ]
+    }
+  ]
+}

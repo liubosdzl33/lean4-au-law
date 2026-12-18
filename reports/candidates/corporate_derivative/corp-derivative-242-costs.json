@@ -1,0 +1,103 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T10:22:02.578135+00:00",
+  "source": {
+    "key": "corporations-act-2001",
+    "title": "Corporations Act 2001",
+    "version_id": "C2026C00545",
+    "url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10"
+  },
+  "provision": "242",
+  "provision_key": "v3:d4e13460098de241fb7870c7882c9170449ef9205ced8f34ced960bc6e958312",
+  "locator": "Chapter 2F — Members’ rights and remedies / Part 2F.1A — Proceedings on behalf of a company by members and others / section 242 Power of the Court to make costs orders",
+  "extractor_version": 5,
+  "provision_sha256": "b0384dff0b870fc87f36904800a5744a80ddb8dc035a2fb769a6fae659259885",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 472,
+    "sha256": "b0384dff0b870fc87f36904800a5744a80ddb8dc035a2fb769a6fae659259885"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "What costs orders may the Court make? Name the rule corp_derivative_242_costs.",
+  "usage": {
+    "elapsed_ms": 2160.17,
+    "prompt_sha256": "b6dad351140560d1fe906203a83a2f63ecfe61bf2b2e866598a27a9fd0ac4b05",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 425,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 189,
+    "load_duration_ns": 130945952
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2160.17,
+        "prompt_sha256": "b6dad351140560d1fe906203a83a2f63ecfe61bf2b2e866598a27a9fd0ac4b05",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 425,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 189,
+        "load_duration_ns": 130945952
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "corp_derivative_242_costs",
+    "meaning": "true means the Court may make a costs order",
+    "inputs": [
+      "leave_granted",
+      "party_involved",
+      "costs_order_requested"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "leave_granted",
+          "value": true
+        },
+        {
+          "input": "party_involved",
+          "value": true
+        },
+        {
+          "input": "costs_order_requested",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2, L3, L4, L5, L6",
+    "limitations": [
+      "does not model the Court's discretion in determining the appropriateness of the costs order",
+      "does not model the specific types of costs that may be ordered",
+      "does not model the indemnification requirement in detail"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "leave_granted"
+      },
+      {
+        "var": "party_involved"
+      },
+      {
+        "var": "costs_order_requested"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 44,
+    "end": 472,
+    "sha256": "5bee9759ec6975e3799e30031dbb665c2333efb35fae063f534b085674c82162"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

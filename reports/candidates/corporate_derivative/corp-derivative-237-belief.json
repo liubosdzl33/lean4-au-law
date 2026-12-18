@@ -1,0 +1,111 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T10:20:28.087476+00:00",
+  "source": {
+    "key": "corporations-act-2001",
+    "title": "Corporations Act 2001",
+    "version_id": "C2026C00545",
+    "url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10"
+  },
+  "provision": "237",
+  "provision_key": "v3:6968bfbba2e037ba5f4ebc6fb25dd68e94d2afcab1a259522781771973bd7cbb",
+  "locator": "Chapter 2F — Members’ rights and remedies / Part 2F.1A — Proceedings on behalf of a company by members and others / section 237 Applying for and granting leave",
+  "extractor_version": 5,
+  "provision_sha256": "c249fb465a3354b19ed1267d96c0e03ae3a8efef77732ffff478abe2a9ec0530",
+  "focus": "3",
+  "focus_span": {
+    "start": 887,
+    "end": 1872,
+    "sha256": "ae3cb3c2dceecc782cd6d4573f1cbb23c7fafc75dd5f70fa792da8136033f932"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When is a director’s belief rational under subsection (3)? Name the rule corp_derivative_237_belief.",
+  "usage": {
+    "elapsed_ms": 2631.92,
+    "prompt_sha256": "7049ef2aa2c6fca58034d0b4cdae3e68d7ddaf541a48dca891903011c411721a",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 579,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 229,
+    "load_duration_ns": 136107515
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2631.92,
+        "prompt_sha256": "7049ef2aa2c6fca58034d0b4cdae3e68d7ddaf541a48dca891903011c411721a",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 579,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 229,
+        "load_duration_ns": 136107515
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "corp_derivative_237_belief",
+    "meaning": "A director’s belief is rational if it is based on reasonable grounds and aligns with what a reasonable person would hold.",
+    "inputs": [
+      "director_informed_themselves",
+      "director_acted_in_good_faith",
+      "director_no_personal_interest",
+      "decision_in_best_interests"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "director_informed_themselves",
+          "value": true
+        },
+        {
+          "input": "director_acted_in_good_faith",
+          "value": true
+        },
+        {
+          "input": "director_no_personal_interest",
+          "value": true
+        },
+        {
+          "input": "decision_in_best_interests",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L13, L14",
+    "limitations": [
+      "The subjective judgment of what is reasonable is not modeled.",
+      "The external context of the decision is not modeled.",
+      "The definition of 'best interests of the company' is not modeled."
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "director_informed_themselves"
+      },
+      {
+        "var": "director_acted_in_good_faith"
+      },
+      {
+        "var": "director_no_personal_interest"
+      },
+      {
+        "var": "decision_in_best_interests"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 1607,
+    "end": 1871,
+    "sha256": "68c604c3977bf7d52d7e11dae3c371100ad09affbe969a14486471a887cdcc22"
+  },
+  "truth_table_rows": 16,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

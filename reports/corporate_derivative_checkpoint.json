@@ -1,0 +1,89 @@
+{
+  "updated_at_utc": "2026-12-18T10:22:02.595383+00:00",
+  "jobs_sha256": "1003e6e9d0898420dec694abc44d5bb940addd08e9b2eb4dbd75142628a87c6c",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "corp-derivative-236-eligible",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "5d1554ebc8aaa73eb6ec634c3cc167e343129650bbf83cc836165e855b34be0d"
+    },
+    {
+      "name": "corp-derivative-236-name",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "4f865b2c4c887a9d55141b8e69daeb0c0bb3ecb53194e9af28e6279b34919796"
+    },
+    {
+      "name": "corp-derivative-237-apply",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "9ecd04a612c033f08727a688218d05d4927f910a43de30523d585f27228db7f2"
+    },
+    {
+      "name": "corp-derivative-237-notice",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "8dea367148927b07ba9e52eac3691fec63dbbe90763fb87b29a51c519fb1167d"
+    },
+    {
+      "name": "corp-derivative-237-serious",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "feceaa7c822ced14519a22de4ecf568ecc682845049327eddb0fbf8cf0ebe768"
+    },
+    {
+      "name": "corp-derivative-237-decision",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 444, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 411, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: evidence must be supplied line IDs\n",
+      "failure_report": "reports/candidates/corporate_derivative/corp-derivative-237-decision.corporate_derivative_checkpoint.1003e6e9d089.failure.json",
+      "failure_report_sha256": "360ceaf485b742455d89611347fc096fe7e01a26c73d32b70f0a2d2f4c41fdf3"
+    },
+    {
+      "name": "corp-derivative-237-belief",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "7bb7219794b28e56ae7ec62c362d9686f8ba3a2d53317a9f49ad594771b2c0ec"
+    },
+    {
+      "name": "corp-derivative-237-third",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "a200275e6030d4fccea2379f39aa0cf16807605c655b301fc158fef8b3f29ee7"
+    },
+    {
+      "name": "corp-derivative-238-eligible",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "37dfc996ce26626cb7ae8c44a880a35568b019c6d279972e7e9004a2a0b897b3"
+    },
+    {
+      "name": "corp-derivative-238-order",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "bffee56b4fd59c7f5447e1b5ab1de4b24fdd1c1324adfb3fbf1fdd58a851931d"
+    },
+    {
+      "name": "corp-derivative-239-effect",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "5762407046f615bab346c00b653c34dd16706227e4c1bd581052e9b0d154f256"
+    },
+    {
+      "name": "corp-derivative-239-factors",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "87c639e7af443bb3295b3ea8d211337846b99fa2b75bc1522d76f9c79fb7a7ab"
+    },
+    {
+      "name": "corp-derivative-240-disposal",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "5f1400ac04452bfca626a1e2742398451d03049392576ed985aac9dac4402e85"
+    },
+    {
+      "name": "corp-derivative-241-inspection",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "8831b3b3ec2492947d16c3cfddd45c4a2da1e0cff797c67691c54c6c9775b32f"
+    },
+    {
+      "name": "corp-derivative-241-remuneration",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "903f48bdf37ef0d24e4b66c60d7d51684cff2048a76c250b05f91f61baed7f45"
+    },
+    {
+      "name": "corp-derivative-242-costs",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "715a0feaf16a9d74816d4917eb55261628f52409829cdf824e5e064b6ae68aa6"
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "older": {
+    "key": "corporations-act-2001",
+    "version_id": "C2026C00545",
+    "sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+    "url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub"
+  },
+  "newer": {
+    "key": "corporations-act-2001",
+    "version_id": "C2026C00553",
+    "sha256": "9f03c718e610ef2062e50e0c0a82d3b3503d50eeeb656e21874abb5c80ef6942",
+    "url": "https://www.legislation.gov.au/C2004A00818/2026-12-04/2026-12-04/text/original/epub"
+  },
+  "provisions": [
+    {
+      "provision": "236",
+      "older_text_sha256": "f7f5d2604e4471b92d7754ee7b47139da85ca7b3addce4c3b30e7fd05ecfa277",
+      "newer_text_sha256": "f7f5d2604e4471b92d7754ee7b47139da85ca7b3addce4c3b30e7fd05ecfa277",
+      "identical_extracted_text": true
+    },
+    {
+      "provision": "237",
+      "older_text_sha256": "c249fb465a3354b19ed1267d96c0e03ae3a8efef77732ffff478abe2a9ec0530",
+      "newer_text_sha256": "c249fb465a3354b19ed1267d96c0e03ae3a8efef77732ffff478abe2a9ec0530",
+      "identical_extracted_text": true
+    },
+    {
+      "provision": "238",
+      "older_text_sha256": "04cf1a1e74c93483e578f1d2865878c5d84ae8ae3e8dd184d4fc75e9e9fbb67c",
+      "newer_text_sha256": "04cf1a1e74c93483e578f1d2865878c5d84ae8ae3e8dd184d4fc75e9e9fbb67c",
+      "identical_extracted_text": true
+    },
+    {
+      "provision": "239",
+      "older_text_sha256": "9de986d228fc756f9dac115183bc10c394d4e83f8e1fdba68acb1c97fbbb4c3a",
+      "newer_text_sha256": "9de986d228fc756f9dac115183bc10c394d4e83f8e1fdba68acb1c97fbbb4c3a",
+      "identical_extracted_text": true
+    },
+    {
+      "provision": "240",
+      "older_text_sha256": "3f552bf2fdb55e0ff509107b6314bf38c1d4c3ee72a3e6b9139a67484f8098f0",
+      "newer_text_sha256": "3f552bf2fdb55e0ff509107b6314bf38c1d4c3ee72a3e6b9139a67484f8098f0",
+      "identical_extracted_text": true
+    },
+    {
+      "provision": "241",
+      "older_text_sha256": "8f2852568600194e874f44efd8eaf1af736d89f54304570a953ded5cdf4a8fb1",
+      "newer_text_sha256": "8f2852568600194e874f44efd8eaf1af736d89f54304570a953ded5cdf4a8fb1",
+      "identical_extracted_text": true
+    },
+    {
+      "provision": "242",
+      "older_text_sha256": "b0384dff0b870fc87f36904800a5744a80ddb8dc035a2fb769a6fae659259885",
+      "newer_text_sha256": "b0384dff0b870fc87f36904800a5744a80ddb8dc035a2fb769a6fae659259885",
+      "identical_extracted_text": true
+    }
+  ],
+  "limits": "Exact normalized extraction comparison only. Unchanged text does not establish unchanged definitions, commencement or legal effect."
+}

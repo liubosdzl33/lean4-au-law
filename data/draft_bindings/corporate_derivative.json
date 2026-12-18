@@ -1,0 +1,456 @@
+{
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/corporate_derivative/corp-derivative-236-eligible.json",
+      "reviewed_rule": "corp_derivative_leave_required",
+      "variables": [
+        "entitled",
+        "former",
+        "formerOfficer",
+        "leave",
+        "member",
+        "officer"
+      ],
+      "candidate_bindings": {
+        "member_current": {
+          "var": "member"
+        },
+        "member_former": {
+          "var": "former"
+        },
+        "member_entitled": {
+          "var": "entitled"
+        },
+        "officer_current": {
+          "var": "officer"
+        },
+        "officer_former": {
+          "var": "formerOfficer"
+        },
+        "leave_granted": {
+          "var": "leave"
+        }
+      },
+      "reviewed_bindings": {
+        "eligible": {
+          "or": [
+            {
+              "var": "member"
+            },
+            {
+              "var": "former"
+            },
+            {
+              "var": "entitled"
+            },
+            {
+              "var": "officer"
+            },
+            {
+              "var": "formerOfficer"
+            }
+          ]
+        },
+        "leaveGranted": {
+          "var": "leave"
+        }
+      },
+      "assumptions": "Member routes refer to the company or a related body. Officer routes concern the company. The draft includes leave."
+    },
+    {
+      "candidate": "reports/candidates/corporate_derivative/corp-derivative-236-name.json",
+      "reviewed_rule": "corp_derivative_company_name",
+      "variables": [
+        "name"
+      ],
+      "candidate_bindings": {
+        "proceedings_brought_in_company_name": {
+          "var": "name"
+        }
+      },
+      "reviewed_bindings": {
+        "proceedingsOnCompanyBehalf": true,
+        "inCompanyName": {
+          "var": "name"
+        }
+      },
+      "assumptions": "Assume proceedings are brought on behalf of the company."
+    },
+    {
+      "candidate": "reports/candidates/corporate_derivative/corp-derivative-237-apply.json",
+      "reviewed_rule": "corp_derivative_apply",
+      "variables": [
+        "eligible"
+      ],
+      "candidate_bindings": {
+        "person_referenced_236_1_a": {
+          "var": "eligible"
+        }
+      },
+      "reviewed_bindings": {
+        "personWithin236a": {
+          "var": "eligible"
+        }
+      },
+      "assumptions": "Eligibility means a person within paragraph 236(1)(a)."
+    },
+    {
+      "candidate": "reports/candidates/corporate_derivative/corp-derivative-237-notice.json",
+      "reviewed_rule": "corp_derivative_notice",
+      "variables": [
+        "days",
+        "notice",
+        "reasons"
+      ],
+      "candidate_bindings": {
+        "notice_given": {
+          "var": "notice"
+        }
+      },
+      "reviewed_bindings": {
+        "writtenNotice": {
+          "var": "notice"
+        },
+        "intentionAndReasons": {
+          "var": "reasons"
+        },
+        "atLeast14DaysBefore": {
+          "var": "days"
+        }
+      },
+      "assumptions": "The draft notice flag means written notice. Reasons and the 14-day period remain separate findings."
+    },
+    {
+      "candidate": "reports/candidates/corporate_derivative/corp-derivative-237-serious.json",
+      "reviewed_rule": "corp_derivative_serious_question",
+      "variables": [
+        "bringing",
+        "serious"
+      ],
+      "candidate_bindings": {
+        "application_for_leave": true,
+        "proceedings_brought_by_applicant": {
+          "var": "bringing"
+        },
+        "serious_question_to_be_tried": {
+          "var": "serious"
+        }
+      },
+      "reviewed_bindings": {
+        "bringingProceedings": {
+          "var": "bringing"
+        },
+        "seriousQuestion": {
+          "var": "serious"
+        }
+      },
+      "assumptions": "Interpret the draft’s proceedings flag as an application to bring proceedings. The statutory condition is vacuous for intervention."
+    },
+    {
+      "candidate": "reports/candidates/corporate_derivative/corp-derivative-237-belief.json",
+      "reviewed_rule": "corp_derivative_director_belief",
+      "variables": [
+        "believed",
+        "unreasonable"
+      ],
+      "candidate_bindings": {
+        "director_informed_themselves": true,
+        "director_acted_in_good_faith": true,
+        "director_no_personal_interest": true,
+        "decision_in_best_interests": {
+          "var": "believed"
+        }
+      },
+      "reviewed_bindings": {
+        "believedBest": {
+          "var": "believed"
+        },
+        "noReasonablePersonWouldHold": {
+          "var": "unreasonable"
+        }
+      },
+      "assumptions": "Assume good faith, information and no personal interest. Rational belief also excludes a belief no reasonable person would hold."
+    },
+    {
+      "candidate": "reports/candidates/corporate_derivative/corp-derivative-237-third.json",
+      "reviewed_rule": "corp_derivative_third_party",
+      "variables": [
+        "public",
+        "related",
+        "relatedIfPublic"
+      ],
+      "candidate_bindings": {
+        "company_public": {
+          "var": "public"
+        },
+        "person_related_party": {
+          "var": "related"
+        },
+        "company_not_public": {
+          "not": {
+            "var": "public"
+          }
+        },
+        "person_related_party_if_public": {
+          "var": "relatedIfPublic"
+        }
+      },
+      "reviewed_bindings": {
+        "publicCompany": {
+          "var": "public"
+        },
+        "relatedParty": {
+          "var": "related"
+        },
+        "relatedIfPublic": {
+          "var": "relatedIfPublic"
+        }
+      },
+      "assumptions": "Public and non-public are complementary. Related-if-public is the hypothetical test for non-public companies."
+    },
+    {
+      "candidate": "reports/candidates/corporate_derivative_retry/corp-derivative-237-not-bring.json",
+      "reviewed_rule": "corp_derivative_decision",
+      "variables": [
+        "notBring"
+      ],
+      "candidate_bindings": {
+        "company_decided_not_to_bring": {
+          "var": "notBring"
+        }
+      },
+      "reviewed_bindings": {
+        "decidedNotBring": {
+          "var": "notBring"
+        },
+        "decidedNotDefend": false,
+        "decidedDiscontinue": false,
+        "decidedSettleOrCompromise": false
+      },
+      "assumptions": "Restrict comparison to the decision not to bring proceedings."
+    },
+    {
+      "candidate": "reports/candidates/corporate_derivative/corp-derivative-238-eligible.json",
+      "reviewed_rule": "corp_derivative_substitute_eligible",
+      "variables": [
+        "entitled",
+        "former",
+        "formerOfficer",
+        "member",
+        "officer"
+      ],
+      "candidate_bindings": {
+        "member_current": {
+          "var": "member"
+        },
+        "member_former": {
+          "var": "former"
+        },
+        "member_entitled": {
+          "var": "entitled"
+        },
+        "officer_current": {
+          "var": "officer"
+        },
+        "officer_former": {
+          "var": "formerOfficer"
+        }
+      },
+      "reviewed_bindings": {
+        "memberFormerOrEntitledCompanyOrRelated": {
+          "or": [
+            {
+              "var": "member"
+            },
+            {
+              "var": "former"
+            },
+            {
+              "var": "entitled"
+            }
+          ]
+        },
+        "officerOrFormerOfficerCompany": {
+          "or": [
+            {
+              "var": "officer"
+            },
+            {
+              "var": "formerOfficer"
+            }
+          ]
+        }
+      },
+      "assumptions": "Member routes include related bodies. Officer routes refer to the company."
+    },
+    {
+      "candidate": "reports/candidates/corporate_derivative/corp-derivative-238-order.json",
+      "reviewed_rule": "corp_derivative_substitute_order",
+      "variables": [
+        "appropriate",
+        "good"
+      ],
+      "candidate_bindings": {
+        "good_faith": {
+          "var": "good"
+        },
+        "appropriate_circumstances": {
+          "var": "appropriate"
+        }
+      },
+      "reviewed_bindings": {
+        "goodFaith": {
+          "var": "good"
+        },
+        "appropriateInAllCircumstances": {
+          "var": "appropriate"
+        }
+      },
+      "assumptions": "Appropriateness is a finding in all the circumstances; applicant eligibility is separate."
+    },
+    {
+      "candidate": "reports/candidates/corporate_derivative/corp-derivative-239-effect.json",
+      "reviewed_rule": "corp_derivative_no_bar",
+      "variables": [
+        "ratified"
+      ],
+      "candidate_bindings": {
+        "ratification_by_members": {
+          "var": "ratified"
+        },
+        "application_for_leave": true
+      },
+      "reviewed_bindings": {
+        "memberRatificationOrApproval": {
+          "var": "ratified"
+        }
+      },
+      "assumptions": "Assume an application for leave. The result describes the absence of an automatic ratification bar."
+    },
+    {
+      "candidate": "reports/candidates/corporate_derivative/corp-derivative-239-factors.json",
+      "reviewed_rule": "corp_derivative_mandatory_factors",
+      "variables": [
+        "informed",
+        "proper"
+      ],
+      "candidate_bindings": {
+        "members_informed": {
+          "var": "informed"
+        },
+        "proper_purpose": {
+          "var": "proper"
+        }
+      },
+      "reviewed_bindings": {
+        "informedLevelConsidered": {
+          "var": "informed"
+        },
+        "properPurposesConsidered": {
+          "var": "proper"
+        }
+      },
+      "assumptions": "The flags mean the Court has regard to the level of information and proper purposes, respectively."
+    },
+    {
+      "candidate": "reports/candidates/corporate_derivative/corp-derivative-240-disposal.json",
+      "reviewed_rule": "corp_derivative_disposal",
+      "variables": [
+        "leave"
+      ],
+      "candidate_bindings": {
+        "leave_granted": {
+          "var": "leave"
+        }
+      },
+      "reviewed_bindings": {
+        "broughtOrIntervenedWithLeave": true,
+        "courtLeave": {
+          "var": "leave"
+        }
+      },
+      "assumptions": "Assume proceedings were brought or intervened in with leave. The output denotes permission to dispose of them."
+    },
+    {
+      "candidate": "reports/candidates/corporate_derivative/corp-derivative-241-inspection.json",
+      "reviewed_rule": "corp_derivative_inspection",
+      "variables": [
+        "notice"
+      ],
+      "candidate_bindings": {
+        "notice_given": {
+          "var": "notice"
+        }
+      },
+      "reviewed_bindings": {
+        "appointedInvestigator": true,
+        "reasonableNotice": {
+          "var": "notice"
+        },
+        "connectedPurpose": true
+      },
+      "assumptions": "Assume an appointed investigator and connected purpose. Notice means reasonable notice."
+    },
+    {
+      "candidate": "reports/candidates/corporate_derivative/corp-derivative-241-remuneration.json",
+      "reviewed_rule": "corp_derivative_remuneration_order",
+      "variables": [
+        "appointed",
+        "extent",
+        "liable",
+        "vary"
+      ],
+      "candidate_bindings": {
+        "court_appoints_person": {
+          "var": "appointed"
+        },
+        "court_must_make_order": true,
+        "court_may_vary_order": {
+          "var": "vary"
+        },
+        "persons_may_be_made_liable": {
+          "var": "liable"
+        },
+        "order_may_determine_liability": {
+          "var": "extent"
+        }
+      },
+      "reviewed_bindings": {
+        "investigatorAppointed": {
+          "var": "appointed"
+        }
+      },
+      "assumptions": "The Court must order who is liable when it appoints an investigator. Variation and extent are separate powers."
+    },
+    {
+      "candidate": "reports/candidates/corporate_derivative/corp-derivative-242-costs.json",
+      "reviewed_rule": "corp_derivative_costs",
+      "variables": [
+        "leave",
+        "person",
+        "requested"
+      ],
+      "candidate_bindings": {
+        "leave_granted": {
+          "var": "leave"
+        },
+        "party_involved": {
+          "var": "person"
+        },
+        "costs_order_requested": {
+          "var": "requested"
+        }
+      },
+      "reviewed_bindings": {
+        "leaveProceedingsOrApplication": {
+          "var": "leave"
+        },
+        "personWithinSpecifiedClasses": {
+          "var": "person"
+        },
+        "courtAppropriate": true
+      },
+      "assumptions": "Assume the Court considers the order appropriate. A request is not a statutory precondition."
+    }
+  ]
+}

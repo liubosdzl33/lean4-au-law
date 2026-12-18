@@ -1,0 +1,95 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T10:21:02.038042+00:00",
+  "source": {
+    "key": "corporations-act-2001",
+    "title": "Corporations Act 2001",
+    "version_id": "C2026C00545",
+    "url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10"
+  },
+  "provision": "239",
+  "provision_key": "v3:6884a7b7db06373280055fb430585772b2140f334bb381df8ea1bd5c42a746a3",
+  "locator": "Chapter 2F — Members’ rights and remedies / Part 2F.1A — Proceedings on behalf of a company by members and others / section 239 Effect of ratification by members",
+  "extractor_version": 5,
+  "provision_sha256": "9de986d228fc756f9dac115183bc10c394d4e83f8e1fdba68acb1c97fbbb4c3a",
+  "focus": "1",
+  "focus_span": {
+    "start": 38,
+    "end": 497,
+    "sha256": "9d4d87aa266710e926cf3f885c5d012d9fe8a63409ae6f7f0960be6e67ab65c0"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Does ratification automatically defeat an application for leave? Name the rule corp_derivative_239_effect.",
+  "usage": {
+    "elapsed_ms": 2073.23,
+    "prompt_sha256": "7be2baa9ed4f0ae9c270b9ba541d7459401796bfc0f58a1f27c9a604dabbf4a0",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 414,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 163,
+    "load_duration_ns": 131547298
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2073.23,
+        "prompt_sha256": "7be2baa9ed4f0ae9c270b9ba541d7459401796bfc0f58a1f27c9a604dabbf4a0",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 414,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 163,
+        "load_duration_ns": 131547298
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "corp_derivative_239_effect",
+    "meaning": "ratification does not automatically defeat an application for leave",
+    "inputs": [
+      "ratification_by_members",
+      "application_for_leave"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "ratification_by_members",
+          "value": true
+        },
+        {
+          "input": "application_for_leave",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3",
+    "limitations": [
+      "does not address the merits of the application for leave",
+      "does not specify the conditions under which leave may or may not be granted",
+      "does not define the scope of proceedings that may be brought or intervened in"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "ratification_by_members"
+      },
+      {
+        "var": "application_for_leave"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 38,
+    "end": 496,
+    "sha256": "6401d1e3863e4aca5b9c9bbb1b21deb489477122dca03dec144587f631528e62"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

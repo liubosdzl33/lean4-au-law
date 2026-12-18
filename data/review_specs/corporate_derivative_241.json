@@ -1,0 +1,163 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "241",
+  "provision_key": "v3:4d9adac4ccfa8ab4adfae41e28f1dace39b6c618aa3139e1407dc96fa2fee8bb",
+  "provision_sha256": "8f2852568600194e874f44efd8eaf1af736d89f54304570a953ded5cdf4a8fb1",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "241": {
+      "start": 0,
+      "end": 1636,
+      "sha256": "8f2852568600194e874f44efd8eaf1af736d89f54304570a953ded5cdf4a8fb1"
+    },
+    "241(1)": {
+      "start": 32,
+      "end": 787,
+      "sha256": "9a96f4dccf018d1b8489a4dbeaaeb73a734b088c6d51b884b6bc4a9678a3562e"
+    },
+    "241(2)": {
+      "start": 787,
+      "end": 989,
+      "sha256": "46d94218b60cf4c17d3293f10a6eb670dd0cf65fbd2c1ec6c2dfa28b79d72e6f"
+    },
+    "241(3)": {
+      "start": 989,
+      "end": 1565,
+      "sha256": "1c05869f2be49b1482db9c81b9ea555a9ec6b06a01746add95e46a41fe78b26d"
+    },
+    "241(4)": {
+      "start": 1565,
+      "end": 1636,
+      "sha256": "4f6866fdf3b43bf84886de03eaf277e52098c148e0afe1d120bbb8625dcca522"
+    }
+  },
+  "rules": [
+    {
+      "id": "corp_derivative_general_power",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "leaveProceedingsOrApplication",
+        "courtAppropriate"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "leaveProceedingsOrApplication"
+          },
+          {
+            "var": "courtAppropriate"
+          }
+        ]
+      },
+      "review_note": "The Court may make orders or give directions it considers appropriate in relation to proceedings with leave or an application for leave. Examples include interim, conduct, company/officer and investigation orders.",
+      "passage_ids": [
+        "241",
+        "241(1)"
+      ]
+    },
+    {
+      "id": "corp_derivative_inspection",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "appointedInvestigator",
+        "reasonableNotice",
+        "connectedPurpose"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "appointedInvestigator"
+          },
+          {
+            "var": "reasonableNotice"
+          },
+          {
+            "var": "connectedPurpose"
+          }
+        ]
+      },
+      "review_note": "A person appointed under paragraph (1)(d) may inspect company books for a connected purpose on giving reasonable notice.",
+      "passage_ids": [
+        "241",
+        "241(2)"
+      ]
+    },
+    {
+      "id": "corp_derivative_remuneration_order",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "investigatorAppointed"
+      ],
+      "formula": {
+        "var": "investigatorAppointed"
+      },
+      "review_note": "On appointing a person under (1)(d), the Court must order who is liable for remuneration and expenses.",
+      "passage_ids": [
+        "241",
+        "241(3)"
+      ]
+    },
+    {
+      "id": "corp_derivative_liable_person",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "partyToProceedingsOrApplication",
+        "company"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "partyToProceedingsOrApplication"
+          },
+          {
+            "var": "company"
+          }
+        ]
+      },
+      "review_note": "The order may make parties to the proceedings or application, or the company, liable.",
+      "passage_ids": [
+        "241",
+        "241(3)"
+      ]
+    },
+    {
+      "id": "corp_derivative_vary",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "remunerationOrder"
+      ],
+      "formula": {
+        "var": "remunerationOrder"
+      },
+      "review_note": "The Court may vary the remuneration and expenses order at any time.",
+      "passage_ids": [
+        "241",
+        "241(3)"
+      ]
+    },
+    {
+      "id": "corp_derivative_costs_preserved",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "remunerationProvision"
+      ],
+      "formula": {
+        "var": "remunerationProvision"
+      },
+      "review_note": "Subsection (3) does not affect the Court’s powers as to costs.",
+      "passage_ids": [
+        "241",
+        "241(4)"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T10:19:51.737788+00:00",
+  "source": {
+    "key": "corporations-act-2001",
+    "title": "Corporations Act 2001",
+    "version_id": "C2026C00545",
+    "url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10"
+  },
+  "provision": "237",
+  "provision_key": "v3:6968bfbba2e037ba5f4ebc6fb25dd68e94d2afcab1a259522781771973bd7cbb",
+  "locator": "Chapter 2F — Members’ rights and remedies / Part 2F.1A — Proceedings on behalf of a company by members and others / section 237 Applying for and granting leave",
+  "extractor_version": 5,
+  "provision_sha256": "c249fb465a3354b19ed1267d96c0e03ae3a8efef77732ffff478abe2a9ec0530",
+  "focus": "2",
+  "focus_span": {
+    "start": 160,
+    "end": 887,
+    "sha256": "00287160230d52b3f9f177beb6bc7a581d7b0d9a906ad8d551cd6fac668679de"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When does paragraph (2)(d) require a serious question? Name the rule corp_derivative_237_serious.",
+  "usage": {
+    "elapsed_ms": 2705.15,
+    "prompt_sha256": "3b0ffa0b53c23f68cf7ef9f3961fc4334fe11457315e5221cf9fa4a2ce5071ab",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 502,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 223,
+    "load_duration_ns": 133291057
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2705.15,
+        "prompt_sha256": "3b0ffa0b53c23f68cf7ef9f3961fc4334fe11457315e5221cf9fa4a2ce5071ab",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 502,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 223,
+        "load_duration_ns": 133291057
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "corp_derivative_237_serious",
+    "meaning": "true means there is a serious question to be tried as required by subsection (2)(d) of section 237",
+    "inputs": [
+      "application_for_leave",
+      "proceedings_brought_by_applicant",
+      "serious_question_to_be_tried"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "application_for_leave",
+          "value": true
+        },
+        {
+          "input": "proceedings_brought_by_applicant",
+          "value": false
+        },
+        {
+          "input": "serious_question_to_be_tried",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L5",
+    "limitations": [
+      "the requirement for a serious question to be tried is conditional on the applicant applying for leave to bring proceedings",
+      "the determination of whether there is a serious question to be tried is not explicitly defined in the subsection",
+      "the phrase 'serious question to be tried' may involve legal interpretation beyond the text"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "application_for_leave"
+      },
+      {
+        "not": {
+          "var": "proceedings_brought_by_applicant"
+        }
+      },
+      {
+        "var": "serious_question_to_be_tried"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 508,
+    "end": 616,
+    "sha256": "d98cf6f89f8464b978f338da81ed828dd799673ca2896b99a4d5b9dc64e7a1c5"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

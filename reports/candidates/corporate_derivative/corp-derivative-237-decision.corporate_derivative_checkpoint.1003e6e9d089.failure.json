@@ -1,0 +1,48 @@
+{
+  "status": "failed_validation",
+  "model": "qwen3:8b",
+  "source_key": "corporations-act-2001",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "extractor_version": 5,
+  "provision_key": "v3:6968bfbba2e037ba5f4ebc6fb25dd68e94d2afcab1a259522781771973bd7cbb",
+  "focus": "3",
+  "focus_sha256": "ae3cb3c2dceecc782cd6d4573f1cbb23c7fafc75dd5f70fa792da8136033f932",
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 4930.06,
+        "prompt_sha256": "fcf5835cf4224d16c9b13ce84a456a5c7e3a8ede13da4de409db2aa494b90206",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 577,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 416,
+        "load_duration_ns": 133665655
+      },
+      "validation_error": "evidence must be supplied line IDs"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 5323.81,
+        "prompt_sha256": "ab920c8da3c1e581af20e339bd7b89ed25d3b1cac56c8f3bb4f2e0171f9a736e",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 964,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 414,
+        "load_duration_ns": 130408480
+      },
+      "validation_error": "evidence must be supplied line IDs"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 5021.39,
+        "prompt_sha256": "ab920c8da3c1e581af20e339bd7b89ed25d3b1cac56c8f3bb4f2e0171f9a736e",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 964,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 414,
+        "load_duration_ns": 137500071
+      },
+      "validation_error": "evidence must be supplied line IDs"
+    }
+  ]
+}

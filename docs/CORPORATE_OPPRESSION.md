@@ -32,7 +32,8 @@ the deadline.
 The caller supplies factual and evaluative findings, including unfairness,
 appropriateness, eligibility and timing. These screens do not determine whether
 a court should make an order or whether an offence has been established.
-Sections 236–242 on proceedings on behalf of a company remain separate work.
+Sections 236–242 on proceedings on behalf of a company are covered by the
+[derivative proceedings model](CORPORATE_DERIVATIVE_PROCEEDINGS.md).
 
 ## Reproduce
 

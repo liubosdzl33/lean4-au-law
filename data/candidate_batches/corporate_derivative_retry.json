@@ -1,0 +1,11 @@
+{
+  "jobs": [
+    {
+      "name": "corp-derivative-237-not-bring",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:6968bfbba2e037ba5f4ebc6fb25dd68e94d2afcab1a259522781771973bd7cbb",
+      "focus": "3(b)",
+      "task": "Identify the decision not to bring proceedings in paragraph 237(3)(b)(i). Name the rule corp_derivative_not_bring."
+    }
+  ]
+}

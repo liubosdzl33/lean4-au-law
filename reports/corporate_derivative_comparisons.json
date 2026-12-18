@@ -1,0 +1,1436 @@
+{
+  "method": "Exhaustive Boolean comparison under supplied bindings and domain.",
+  "limits": "Agreement does not establish source fidelity. No drafts are approved.",
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/corporate_derivative/corp-derivative-236-eligible.json",
+      "candidate_sha256": "5d1554ebc8aaa73eb6ec634c3cc167e343129650bbf83cc836165e855b34be0d",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "provision_key": "v3:3fdc67a8d4412101f8f064c44be3c6e486102e41566f91eb441a5042ce919e49",
+      "reviewed_rule": "corp_derivative_leave_required",
+      "reviewed_formula_sha256": "2bb41921df599b167e59613c42b55ed9a7ea389b644a0b1a052a03be89acb425",
+      "assumptions": "Member routes refer to the company or a related body. Officer routes concern the company. The draft includes leave.",
+      "assignments": 64,
+      "differences": 24,
+      "counterexamples": [
+        {
+          "assignment": {
+            "entitled": false,
+            "former": false,
+            "formerOfficer": false,
+            "leave": true,
+            "member": false,
+            "officer": true
+          },
+          "candidate_inputs": {
+            "member_current": false,
+            "member_former": false,
+            "member_entitled": false,
+            "officer_current": true,
+            "officer_former": false,
+            "leave_granted": true
+          },
+          "reviewed_inputs": {
+            "eligible": true,
+            "leaveGranted": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "entitled": false,
+            "former": false,
+            "formerOfficer": false,
+            "leave": true,
+            "member": true,
+            "officer": false
+          },
+          "candidate_inputs": {
+            "member_current": true,
+            "member_former": false,
+            "member_entitled": false,
+            "officer_current": false,
+            "officer_former": false,
+            "leave_granted": true
+          },
+          "reviewed_inputs": {
+            "eligible": true,
+            "leaveGranted": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "entitled": false,
+            "former": false,
+            "formerOfficer": false,
+            "leave": true,
+            "member": true,
+            "officer": true
+          },
+          "candidate_inputs": {
+            "member_current": true,
+            "member_former": false,
+            "member_entitled": false,
+            "officer_current": true,
+            "officer_former": false,
+            "leave_granted": true
+          },
+          "reviewed_inputs": {
+            "eligible": true,
+            "leaveGranted": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "entitled": false,
+            "former": false,
+            "formerOfficer": true,
+            "leave": true,
+            "member": false,
+            "officer": false
+          },
+          "candidate_inputs": {
+            "member_current": false,
+            "member_former": false,
+            "member_entitled": false,
+            "officer_current": false,
+            "officer_former": true,
+            "leave_granted": true
+          },
+          "reviewed_inputs": {
+            "eligible": true,
+            "leaveGranted": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "entitled": false,
+            "former": false,
+            "formerOfficer": true,
+            "leave": true,
+            "member": true,
+            "officer": false
+          },
+          "candidate_inputs": {
+            "member_current": true,
+            "member_former": false,
+            "member_entitled": false,
+            "officer_current": false,
+            "officer_former": true,
+            "leave_granted": true
+          },
+          "reviewed_inputs": {
+            "eligible": true,
+            "leaveGranted": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "entitled": false,
+            "former": true,
+            "formerOfficer": false,
+            "leave": true,
+            "member": false,
+            "officer": false
+          },
+          "candidate_inputs": {
+            "member_current": false,
+            "member_former": true,
+            "member_entitled": false,
+            "officer_current": false,
+            "officer_former": false,
+            "leave_granted": true
+          },
+          "reviewed_inputs": {
+            "eligible": true,
+            "leaveGranted": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "entitled": false,
+            "former": true,
+            "formerOfficer": false,
+            "leave": true,
+            "member": false,
+            "officer": true
+          },
+          "candidate_inputs": {
+            "member_current": false,
+            "member_former": true,
+            "member_entitled": false,
+            "officer_current": true,
+            "officer_former": false,
+            "leave_granted": true
+          },
+          "reviewed_inputs": {
+            "eligible": true,
+            "leaveGranted": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "entitled": false,
+            "former": true,
+            "formerOfficer": false,
+            "leave": true,
+            "member": true,
+            "officer": false
+          },
+          "candidate_inputs": {
+            "member_current": true,
+            "member_former": true,
+            "member_entitled": false,
+            "officer_current": false,
+            "officer_former": false,
+            "leave_granted": true
+          },
+          "reviewed_inputs": {
+            "eligible": true,
+            "leaveGranted": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "entitled": false,
+            "former": true,
+            "formerOfficer": false,
+            "leave": true,
+            "member": true,
+            "officer": true
+          },
+          "candidate_inputs": {
+            "member_current": true,
+            "member_former": true,
+            "member_entitled": false,
+            "officer_current": true,
+            "officer_former": false,
+            "leave_granted": true
+          },
+          "reviewed_inputs": {
+            "eligible": true,
+            "leaveGranted": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "entitled": false,
+            "former": true,
+            "formerOfficer": true,
+            "leave": true,
+            "member": false,
+            "officer": false
+          },
+          "candidate_inputs": {
+            "member_current": false,
+            "member_former": true,
+            "member_entitled": false,
+            "officer_current": false,
+            "officer_former": true,
+            "leave_granted": true
+          },
+          "reviewed_inputs": {
+            "eligible": true,
+            "leaveGranted": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "entitled": false,
+            "former": true,
+            "formerOfficer": true,
+            "leave": true,
+            "member": true,
+            "officer": false
+          },
+          "candidate_inputs": {
+            "member_current": true,
+            "member_former": true,
+            "member_entitled": false,
+            "officer_current": false,
+            "officer_former": true,
+            "leave_granted": true
+          },
+          "reviewed_inputs": {
+            "eligible": true,
+            "leaveGranted": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "entitled": true,
+            "former": false,
+            "formerOfficer": false,
+            "leave": true,
+            "member": false,
+            "officer": false
+          },
+          "candidate_inputs": {
+            "member_current": false,
+            "member_former": false,
+            "member_entitled": true,
+            "officer_current": false,
+            "officer_former": false,
+            "leave_granted": true
+          },
+          "reviewed_inputs": {
+            "eligible": true,
+            "leaveGranted": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "entitled": true,
+            "former": false,
+            "formerOfficer": false,
+            "leave": true,
+            "member": false,
+            "officer": true
+          },
+          "candidate_inputs": {
+            "member_current": false,
+            "member_former": false,
+            "member_entitled": true,
+            "officer_current": true,
+            "officer_former": false,
+            "leave_granted": true
+          },
+          "reviewed_inputs": {
+            "eligible": true,
+            "leaveGranted": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "entitled": true,
+            "former": false,
+            "formerOfficer": false,
+            "leave": true,
+            "member": true,
+            "officer": false
+          },
+          "candidate_inputs": {
+            "member_current": true,
+            "member_former": false,
+            "member_entitled": true,
+            "officer_current": false,
+            "officer_former": false,
+            "leave_granted": true
+          },
+          "reviewed_inputs": {
+            "eligible": true,
+            "leaveGranted": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "entitled": true,
+            "former": false,
+            "formerOfficer": false,
+            "leave": true,
+            "member": true,
+            "officer": true
+          },
+          "candidate_inputs": {
+            "member_current": true,
+            "member_former": false,
+            "member_entitled": true,
+            "officer_current": true,
+            "officer_former": false,
+            "leave_granted": true
+          },
+          "reviewed_inputs": {
+            "eligible": true,
+            "leaveGranted": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "entitled": true,
+            "former": false,
+            "formerOfficer": true,
+            "leave": true,
+            "member": false,
+            "officer": false
+          },
+          "candidate_inputs": {
+            "member_current": false,
+            "member_former": false,
+            "member_entitled": true,
+            "officer_current": false,
+            "officer_former": true,
+            "leave_granted": true
+          },
+          "reviewed_inputs": {
+            "eligible": true,
+            "leaveGranted": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "entitled": true,
+            "former": false,
+            "formerOfficer": true,
+            "leave": true,
+            "member": true,
+            "officer": false
+          },
+          "candidate_inputs": {
+            "member_current": true,
+            "member_former": false,
+            "member_entitled": true,
+            "officer_current": false,
+            "officer_former": true,
+            "leave_granted": true
+          },
+          "reviewed_inputs": {
+            "eligible": true,
+            "leaveGranted": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "entitled": true,
+            "former": true,
+            "formerOfficer": false,
+            "leave": false,
+            "member": true,
+            "officer": false
+          },
+          "candidate_inputs": {
+            "member_current": true,
+            "member_former": true,
+            "member_entitled": true,
+            "officer_current": false,
+            "officer_former": false,
+            "leave_granted": false
+          },
+          "reviewed_inputs": {
+            "eligible": true,
+            "leaveGranted": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "entitled": true,
+            "former": true,
+            "formerOfficer": false,
+            "leave": false,
+            "member": true,
+            "officer": true
+          },
+          "candidate_inputs": {
+            "member_current": true,
+            "member_former": true,
+            "member_entitled": true,
+            "officer_current": true,
+            "officer_former": false,
+            "leave_granted": false
+          },
+          "reviewed_inputs": {
+            "eligible": true,
+            "leaveGranted": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "entitled": true,
+            "former": true,
+            "formerOfficer": false,
+            "leave": true,
+            "member": false,
+            "officer": false
+          },
+          "candidate_inputs": {
+            "member_current": false,
+            "member_former": true,
+            "member_entitled": true,
+            "officer_current": false,
+            "officer_former": false,
+            "leave_granted": true
+          },
+          "reviewed_inputs": {
+            "eligible": true,
+            "leaveGranted": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": true
+    },
+    {
+      "candidate": "reports/candidates/corporate_derivative/corp-derivative-236-name.json",
+      "candidate_sha256": "4f865b2c4c887a9d55141b8e69daeb0c0bb3ecb53194e9af28e6279b34919796",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "provision_key": "v3:3fdc67a8d4412101f8f064c44be3c6e486102e41566f91eb441a5042ce919e49",
+      "reviewed_rule": "corp_derivative_company_name",
+      "reviewed_formula_sha256": "e50d7fceb24034db83077aab20e0a6fd4f0cab5f58d31cad514a311fefc8834b",
+      "assumptions": "Assume proceedings are brought on behalf of the company.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/corporate_derivative/corp-derivative-237-apply.json",
+      "candidate_sha256": "9ecd04a612c033f08727a688218d05d4927f910a43de30523d585f27228db7f2",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "provision_key": "v3:6968bfbba2e037ba5f4ebc6fb25dd68e94d2afcab1a259522781771973bd7cbb",
+      "reviewed_rule": "corp_derivative_apply",
+      "reviewed_formula_sha256": "36975591a91cfc96d3ff32f84123c1584c03ee6cd144e9098423567271502cb7",
+      "assumptions": "Eligibility means a person within paragraph 236(1)(a).",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/corporate_derivative/corp-derivative-237-notice.json",
+      "candidate_sha256": "8dea367148927b07ba9e52eac3691fec63dbbe90763fb87b29a51c519fb1167d",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "provision_key": "v3:6968bfbba2e037ba5f4ebc6fb25dd68e94d2afcab1a259522781771973bd7cbb",
+      "reviewed_rule": "corp_derivative_notice",
+      "reviewed_formula_sha256": "92e79967a451acd94cb321c17e2f1912bae924d47704e3bdd614c23d3b27e5e1",
+      "assumptions": "The draft notice flag means written notice. Reasons and the 14-day period remain separate findings.",
+      "assignments": 8,
+      "differences": 3,
+      "counterexamples": [
+        {
+          "assignment": {
+            "days": false,
+            "notice": true,
+            "reasons": false
+          },
+          "candidate_inputs": {
+            "notice_given": true
+          },
+          "reviewed_inputs": {
+            "writtenNotice": true,
+            "intentionAndReasons": false,
+            "atLeast14DaysBefore": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "days": false,
+            "notice": true,
+            "reasons": true
+          },
+          "candidate_inputs": {
+            "notice_given": true
+          },
+          "reviewed_inputs": {
+            "writtenNotice": true,
+            "intentionAndReasons": true,
+            "atLeast14DaysBefore": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "days": true,
+            "notice": true,
+            "reasons": false
+          },
+          "candidate_inputs": {
+            "notice_given": true
+          },
+          "reviewed_inputs": {
+            "writtenNotice": true,
+            "intentionAndReasons": false,
+            "atLeast14DaysBefore": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/corporate_derivative/corp-derivative-237-serious.json",
+      "candidate_sha256": "feceaa7c822ced14519a22de4ecf568ecc682845049327eddb0fbf8cf0ebe768",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "provision_key": "v3:6968bfbba2e037ba5f4ebc6fb25dd68e94d2afcab1a259522781771973bd7cbb",
+      "reviewed_rule": "corp_derivative_serious_question",
+      "reviewed_formula_sha256": "5076c2abde1d817b17b98fb37a2c640f24751f8e9047c9fdebd4604d54f53821",
+      "assumptions": "Interpret the draft’s proceedings flag as an application to bring proceedings. The statutory condition is vacuous for intervention.",
+      "assignments": 4,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "assignment": {
+            "bringing": false,
+            "serious": false
+          },
+          "candidate_inputs": {
+            "application_for_leave": true,
+            "proceedings_brought_by_applicant": false,
+            "serious_question_to_be_tried": false
+          },
+          "reviewed_inputs": {
+            "bringingProceedings": false,
+            "seriousQuestion": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "bringing": true,
+            "serious": true
+          },
+          "candidate_inputs": {
+            "application_for_leave": true,
+            "proceedings_brought_by_applicant": true,
+            "serious_question_to_be_tried": true
+          },
+          "reviewed_inputs": {
+            "bringingProceedings": true,
+            "seriousQuestion": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/corporate_derivative/corp-derivative-237-belief.json",
+      "candidate_sha256": "7bb7219794b28e56ae7ec62c362d9686f8ba3a2d53317a9f49ad594771b2c0ec",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "provision_key": "v3:6968bfbba2e037ba5f4ebc6fb25dd68e94d2afcab1a259522781771973bd7cbb",
+      "reviewed_rule": "corp_derivative_director_belief",
+      "reviewed_formula_sha256": "6c5d269a4c73d077e15b58b513644ddfc0a1f5830dce6ffb22dcf42a6a6e9180",
+      "assumptions": "Assume good faith, information and no personal interest. Rational belief also excludes a belief no reasonable person would hold.",
+      "assignments": 4,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "assignment": {
+            "believed": true,
+            "unreasonable": true
+          },
+          "candidate_inputs": {
+            "director_informed_themselves": true,
+            "director_acted_in_good_faith": true,
+            "director_no_personal_interest": true,
+            "decision_in_best_interests": true
+          },
+          "reviewed_inputs": {
+            "believedBest": true,
+            "noReasonablePersonWouldHold": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/corporate_derivative/corp-derivative-237-third.json",
+      "candidate_sha256": "a200275e6030d4fccea2379f39aa0cf16807605c655b301fc158fef8b3f29ee7",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "provision_key": "v3:6968bfbba2e037ba5f4ebc6fb25dd68e94d2afcab1a259522781771973bd7cbb",
+      "reviewed_rule": "corp_derivative_third_party",
+      "reviewed_formula_sha256": "84e6632df91ab5f967c991142c4b2c4294ea0e692420c1cb7df7bcb6baabf2be",
+      "assumptions": "Public and non-public are complementary. Related-if-public is the hypothetical test for non-public companies.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/corporate_derivative_retry/corp-derivative-237-not-bring.json",
+      "candidate_sha256": "2e15c508fac77c4db3fe7a507d64db4463581d6ada44c0cb73ecb56fc5ea84e1",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "provision_key": "v3:6968bfbba2e037ba5f4ebc6fb25dd68e94d2afcab1a259522781771973bd7cbb",
+      "reviewed_rule": "corp_derivative_decision",
+      "reviewed_formula_sha256": "854174cc9ec5ad861a233e4a5326c4c9c135662b59029ab09c72570208de3f5f",
+      "assumptions": "Restrict comparison to the decision not to bring proceedings.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/corporate_derivative/corp-derivative-238-eligible.json",
+      "candidate_sha256": "37dfc996ce26626cb7ae8c44a880a35568b019c6d279972e7e9004a2a0b897b3",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "provision_key": "v3:3cd4e3e0cb8ef17a13a5b4b2fcaae5da1c7305b1e2e8118ebd85bdc92616099c",
+      "reviewed_rule": "corp_derivative_substitute_eligible",
+      "reviewed_formula_sha256": "8ca205002fadbb2f876057b2d22a31593b7ee9b2729e0b3e29c84c69062216e0",
+      "assumptions": "Member routes include related bodies. Officer routes refer to the company.",
+      "assignments": 32,
+      "differences": 20,
+      "counterexamples": [
+        {
+          "assignment": {
+            "entitled": false,
+            "former": false,
+            "formerOfficer": false,
+            "member": false,
+            "officer": true
+          },
+          "candidate_inputs": {
+            "member_current": false,
+            "member_former": false,
+            "member_entitled": false,
+            "officer_current": true,
+            "officer_former": false
+          },
+          "reviewed_inputs": {
+            "memberFormerOrEntitledCompanyOrRelated": false,
+            "officerOrFormerOfficerCompany": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "entitled": false,
+            "former": false,
+            "formerOfficer": false,
+            "member": true,
+            "officer": false
+          },
+          "candidate_inputs": {
+            "member_current": true,
+            "member_former": false,
+            "member_entitled": false,
+            "officer_current": false,
+            "officer_former": false
+          },
+          "reviewed_inputs": {
+            "memberFormerOrEntitledCompanyOrRelated": true,
+            "officerOrFormerOfficerCompany": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "entitled": false,
+            "former": false,
+            "formerOfficer": false,
+            "member": true,
+            "officer": true
+          },
+          "candidate_inputs": {
+            "member_current": true,
+            "member_former": false,
+            "member_entitled": false,
+            "officer_current": true,
+            "officer_former": false
+          },
+          "reviewed_inputs": {
+            "memberFormerOrEntitledCompanyOrRelated": true,
+            "officerOrFormerOfficerCompany": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "entitled": false,
+            "former": false,
+            "formerOfficer": true,
+            "member": false,
+            "officer": false
+          },
+          "candidate_inputs": {
+            "member_current": false,
+            "member_former": false,
+            "member_entitled": false,
+            "officer_current": false,
+            "officer_former": true
+          },
+          "reviewed_inputs": {
+            "memberFormerOrEntitledCompanyOrRelated": false,
+            "officerOrFormerOfficerCompany": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "entitled": false,
+            "former": false,
+            "formerOfficer": true,
+            "member": true,
+            "officer": false
+          },
+          "candidate_inputs": {
+            "member_current": true,
+            "member_former": false,
+            "member_entitled": false,
+            "officer_current": false,
+            "officer_former": true
+          },
+          "reviewed_inputs": {
+            "memberFormerOrEntitledCompanyOrRelated": true,
+            "officerOrFormerOfficerCompany": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "entitled": false,
+            "former": true,
+            "formerOfficer": false,
+            "member": false,
+            "officer": false
+          },
+          "candidate_inputs": {
+            "member_current": false,
+            "member_former": true,
+            "member_entitled": false,
+            "officer_current": false,
+            "officer_former": false
+          },
+          "reviewed_inputs": {
+            "memberFormerOrEntitledCompanyOrRelated": true,
+            "officerOrFormerOfficerCompany": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "entitled": false,
+            "former": true,
+            "formerOfficer": false,
+            "member": false,
+            "officer": true
+          },
+          "candidate_inputs": {
+            "member_current": false,
+            "member_former": true,
+            "member_entitled": false,
+            "officer_current": true,
+            "officer_former": false
+          },
+          "reviewed_inputs": {
+            "memberFormerOrEntitledCompanyOrRelated": true,
+            "officerOrFormerOfficerCompany": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "entitled": false,
+            "former": true,
+            "formerOfficer": false,
+            "member": true,
+            "officer": false
+          },
+          "candidate_inputs": {
+            "member_current": true,
+            "member_former": true,
+            "member_entitled": false,
+            "officer_current": false,
+            "officer_former": false
+          },
+          "reviewed_inputs": {
+            "memberFormerOrEntitledCompanyOrRelated": true,
+            "officerOrFormerOfficerCompany": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "entitled": false,
+            "former": true,
+            "formerOfficer": false,
+            "member": true,
+            "officer": true
+          },
+          "candidate_inputs": {
+            "member_current": true,
+            "member_former": true,
+            "member_entitled": false,
+            "officer_current": true,
+            "officer_former": false
+          },
+          "reviewed_inputs": {
+            "memberFormerOrEntitledCompanyOrRelated": true,
+            "officerOrFormerOfficerCompany": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "entitled": false,
+            "former": true,
+            "formerOfficer": true,
+            "member": false,
+            "officer": false
+          },
+          "candidate_inputs": {
+            "member_current": false,
+            "member_former": true,
+            "member_entitled": false,
+            "officer_current": false,
+            "officer_former": true
+          },
+          "reviewed_inputs": {
+            "memberFormerOrEntitledCompanyOrRelated": true,
+            "officerOrFormerOfficerCompany": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "entitled": false,
+            "former": true,
+            "formerOfficer": true,
+            "member": true,
+            "officer": false
+          },
+          "candidate_inputs": {
+            "member_current": true,
+            "member_former": true,
+            "member_entitled": false,
+            "officer_current": false,
+            "officer_former": true
+          },
+          "reviewed_inputs": {
+            "memberFormerOrEntitledCompanyOrRelated": true,
+            "officerOrFormerOfficerCompany": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "entitled": true,
+            "former": false,
+            "formerOfficer": false,
+            "member": false,
+            "officer": false
+          },
+          "candidate_inputs": {
+            "member_current": false,
+            "member_former": false,
+            "member_entitled": true,
+            "officer_current": false,
+            "officer_former": false
+          },
+          "reviewed_inputs": {
+            "memberFormerOrEntitledCompanyOrRelated": true,
+            "officerOrFormerOfficerCompany": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "entitled": true,
+            "former": false,
+            "formerOfficer": false,
+            "member": false,
+            "officer": true
+          },
+          "candidate_inputs": {
+            "member_current": false,
+            "member_former": false,
+            "member_entitled": true,
+            "officer_current": true,
+            "officer_former": false
+          },
+          "reviewed_inputs": {
+            "memberFormerOrEntitledCompanyOrRelated": true,
+            "officerOrFormerOfficerCompany": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "entitled": true,
+            "former": false,
+            "formerOfficer": false,
+            "member": true,
+            "officer": false
+          },
+          "candidate_inputs": {
+            "member_current": true,
+            "member_former": false,
+            "member_entitled": true,
+            "officer_current": false,
+            "officer_former": false
+          },
+          "reviewed_inputs": {
+            "memberFormerOrEntitledCompanyOrRelated": true,
+            "officerOrFormerOfficerCompany": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "entitled": true,
+            "former": false,
+            "formerOfficer": false,
+            "member": true,
+            "officer": true
+          },
+          "candidate_inputs": {
+            "member_current": true,
+            "member_former": false,
+            "member_entitled": true,
+            "officer_current": true,
+            "officer_former": false
+          },
+          "reviewed_inputs": {
+            "memberFormerOrEntitledCompanyOrRelated": true,
+            "officerOrFormerOfficerCompany": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "entitled": true,
+            "former": false,
+            "formerOfficer": true,
+            "member": false,
+            "officer": false
+          },
+          "candidate_inputs": {
+            "member_current": false,
+            "member_former": false,
+            "member_entitled": true,
+            "officer_current": false,
+            "officer_former": true
+          },
+          "reviewed_inputs": {
+            "memberFormerOrEntitledCompanyOrRelated": true,
+            "officerOrFormerOfficerCompany": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "entitled": true,
+            "former": false,
+            "formerOfficer": true,
+            "member": true,
+            "officer": false
+          },
+          "candidate_inputs": {
+            "member_current": true,
+            "member_former": false,
+            "member_entitled": true,
+            "officer_current": false,
+            "officer_former": true
+          },
+          "reviewed_inputs": {
+            "memberFormerOrEntitledCompanyOrRelated": true,
+            "officerOrFormerOfficerCompany": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "entitled": true,
+            "former": true,
+            "formerOfficer": false,
+            "member": false,
+            "officer": false
+          },
+          "candidate_inputs": {
+            "member_current": false,
+            "member_former": true,
+            "member_entitled": true,
+            "officer_current": false,
+            "officer_former": false
+          },
+          "reviewed_inputs": {
+            "memberFormerOrEntitledCompanyOrRelated": true,
+            "officerOrFormerOfficerCompany": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "entitled": true,
+            "former": true,
+            "formerOfficer": false,
+            "member": false,
+            "officer": true
+          },
+          "candidate_inputs": {
+            "member_current": false,
+            "member_former": true,
+            "member_entitled": true,
+            "officer_current": true,
+            "officer_former": false
+          },
+          "reviewed_inputs": {
+            "memberFormerOrEntitledCompanyOrRelated": true,
+            "officerOrFormerOfficerCompany": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "entitled": true,
+            "former": true,
+            "formerOfficer": true,
+            "member": false,
+            "officer": false
+          },
+          "candidate_inputs": {
+            "member_current": false,
+            "member_former": true,
+            "member_entitled": true,
+            "officer_current": false,
+            "officer_former": true
+          },
+          "reviewed_inputs": {
+            "memberFormerOrEntitledCompanyOrRelated": true,
+            "officerOrFormerOfficerCompany": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/corporate_derivative/corp-derivative-238-order.json",
+      "candidate_sha256": "bffee56b4fd59c7f5447e1b5ab1de4b24fdd1c1324adfb3fbf1fdd58a851931d",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "provision_key": "v3:3cd4e3e0cb8ef17a13a5b4b2fcaae5da1c7305b1e2e8118ebd85bdc92616099c",
+      "reviewed_rule": "corp_derivative_substitute_order",
+      "reviewed_formula_sha256": "7806de0729b588b2c24efea7d950719c045ed5e0d5ae78e0e8013c5aab47dd89",
+      "assumptions": "Appropriateness is a finding in all the circumstances; applicant eligibility is separate.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/corporate_derivative/corp-derivative-239-effect.json",
+      "candidate_sha256": "5762407046f615bab346c00b653c34dd16706227e4c1bd581052e9b0d154f256",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "provision_key": "v3:6884a7b7db06373280055fb430585772b2140f334bb381df8ea1bd5c42a746a3",
+      "reviewed_rule": "corp_derivative_no_bar",
+      "reviewed_formula_sha256": "95328cc441f835168e5bc2be0b9263f131f02731d06a545d3316af84fbd50c8b",
+      "assumptions": "Assume an application for leave. The result describes the absence of an automatic ratification bar.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/corporate_derivative/corp-derivative-239-factors.json",
+      "candidate_sha256": "87c639e7af443bb3295b3ea8d211337846b99fa2b75bc1522d76f9c79fb7a7ab",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "provision_key": "v3:6884a7b7db06373280055fb430585772b2140f334bb381df8ea1bd5c42a746a3",
+      "reviewed_rule": "corp_derivative_mandatory_factors",
+      "reviewed_formula_sha256": "8e9c7f94c44515ece8daeb748d0186a82975cc59b5c1c895ce4a9221d750c481",
+      "assumptions": "The flags mean the Court has regard to the level of information and proper purposes, respectively.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/corporate_derivative/corp-derivative-240-disposal.json",
+      "candidate_sha256": "5f1400ac04452bfca626a1e2742398451d03049392576ed985aac9dac4402e85",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "provision_key": "v3:6370ecd40ca8f1b97923d4970d480770ff5a0c806b1a18f6f57467dffad936f0",
+      "reviewed_rule": "corp_derivative_disposal",
+      "reviewed_formula_sha256": "39bb3edd9b768539fe3bc4f6d68f3f274c5e1c1073c53827d40858fb91b69f55",
+      "assumptions": "Assume proceedings were brought or intervened in with leave. The output denotes permission to dispose of them.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/corporate_derivative/corp-derivative-241-inspection.json",
+      "candidate_sha256": "8831b3b3ec2492947d16c3cfddd45c4a2da1e0cff797c67691c54c6c9775b32f",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "provision_key": "v3:4d9adac4ccfa8ab4adfae41e28f1dace39b6c618aa3139e1407dc96fa2fee8bb",
+      "reviewed_rule": "corp_derivative_inspection",
+      "reviewed_formula_sha256": "7b9a1c6459da1e2d6d47093a80ad7975cec5b6f17573a198d9b4679564883ab9",
+      "assumptions": "Assume an appointed investigator and connected purpose. Notice means reasonable notice.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/corporate_derivative/corp-derivative-241-remuneration.json",
+      "candidate_sha256": "903f48bdf37ef0d24e4b66c60d7d51684cff2048a76c250b05f91f61baed7f45",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "provision_key": "v3:4d9adac4ccfa8ab4adfae41e28f1dace39b6c618aa3139e1407dc96fa2fee8bb",
+      "reviewed_rule": "corp_derivative_remuneration_order",
+      "reviewed_formula_sha256": "2c0d0ce6341e8f5da0c8eff19853db4f37bb5d147e9200344826cbcae035de61",
+      "assumptions": "The Court must order who is liable when it appoints an investigator. Variation and extent are separate powers.",
+      "assignments": 16,
+      "differences": 7,
+      "counterexamples": [
+        {
+          "assignment": {
+            "appointed": true,
+            "extent": false,
+            "liable": false,
+            "vary": false
+          },
+          "candidate_inputs": {
+            "court_appoints_person": true,
+            "court_must_make_order": true,
+            "court_may_vary_order": false,
+            "persons_may_be_made_liable": false,
+            "order_may_determine_liability": false
+          },
+          "reviewed_inputs": {
+            "investigatorAppointed": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "appointed": true,
+            "extent": false,
+            "liable": false,
+            "vary": true
+          },
+          "candidate_inputs": {
+            "court_appoints_person": true,
+            "court_must_make_order": true,
+            "court_may_vary_order": true,
+            "persons_may_be_made_liable": false,
+            "order_may_determine_liability": false
+          },
+          "reviewed_inputs": {
+            "investigatorAppointed": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "appointed": true,
+            "extent": false,
+            "liable": true,
+            "vary": false
+          },
+          "candidate_inputs": {
+            "court_appoints_person": true,
+            "court_must_make_order": true,
+            "court_may_vary_order": false,
+            "persons_may_be_made_liable": true,
+            "order_may_determine_liability": false
+          },
+          "reviewed_inputs": {
+            "investigatorAppointed": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "appointed": true,
+            "extent": false,
+            "liable": true,
+            "vary": true
+          },
+          "candidate_inputs": {
+            "court_appoints_person": true,
+            "court_must_make_order": true,
+            "court_may_vary_order": true,
+            "persons_may_be_made_liable": true,
+            "order_may_determine_liability": false
+          },
+          "reviewed_inputs": {
+            "investigatorAppointed": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "appointed": true,
+            "extent": true,
+            "liable": false,
+            "vary": false
+          },
+          "candidate_inputs": {
+            "court_appoints_person": true,
+            "court_must_make_order": true,
+            "court_may_vary_order": false,
+            "persons_may_be_made_liable": false,
+            "order_may_determine_liability": true
+          },
+          "reviewed_inputs": {
+            "investigatorAppointed": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "appointed": true,
+            "extent": true,
+            "liable": false,
+            "vary": true
+          },
+          "candidate_inputs": {
+            "court_appoints_person": true,
+            "court_must_make_order": true,
+            "court_may_vary_order": true,
+            "persons_may_be_made_liable": false,
+            "order_may_determine_liability": true
+          },
+          "reviewed_inputs": {
+            "investigatorAppointed": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "appointed": true,
+            "extent": true,
+            "liable": true,
+            "vary": false
+          },
+          "candidate_inputs": {
+            "court_appoints_person": true,
+            "court_must_make_order": true,
+            "court_may_vary_order": false,
+            "persons_may_be_made_liable": true,
+            "order_may_determine_liability": true
+          },
+          "reviewed_inputs": {
+            "investigatorAppointed": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/corporate_derivative/corp-derivative-242-costs.json",
+      "candidate_sha256": "715a0feaf16a9d74816d4917eb55261628f52409829cdf824e5e064b6ae68aa6",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "provision_key": "v3:d4e13460098de241fb7870c7882c9170449ef9205ced8f34ced960bc6e958312",
+      "reviewed_rule": "corp_derivative_costs",
+      "reviewed_formula_sha256": "e6030569b1fa8abb14cc563df225d016498d442776cf1bfe92f364a43ef3aec3",
+      "assumptions": "Assume the Court considers the order appropriate. A request is not a statutory precondition.",
+      "assignments": 8,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "assignment": {
+            "leave": true,
+            "person": true,
+            "requested": false
+          },
+          "candidate_inputs": {
+            "leave_granted": true,
+            "party_involved": true,
+            "costs_order_requested": false
+          },
+          "reviewed_inputs": {
+            "leaveProceedingsOrApplication": true,
+            "personWithinSpecifiedClasses": true,
+            "courtAppropriate": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    }
+  ],
+  "bindings_sha256": "fa59dd82c68e17ac44603a47de0361b2a2938a69e25f0886c5970a21106d942e"
+}

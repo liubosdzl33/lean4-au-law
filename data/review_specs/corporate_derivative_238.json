@@ -1,0 +1,122 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "238",
+  "provision_key": "v3:3cd4e3e0cb8ef17a13a5b4b2fcaae5da1c7305b1e2e8118ebd85bdc92616099c",
+  "provision_sha256": "04cf1a1e74c93483e578f1d2865878c5d84ae8ae3e8dd184d4fc75e9e9fbb67c",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "238": {
+      "start": 0,
+      "end": 905,
+      "sha256": "04cf1a1e74c93483e578f1d2865878c5d84ae8ae3e8dd184d4fc75e9e9fbb67c"
+    },
+    "238(1)": {
+      "start": 64,
+      "end": 399,
+      "sha256": "fb423ad7ddce84d309ba1a77c1c9207607b18733212b97a7b96d01eb96099455"
+    },
+    "238(2)": {
+      "start": 399,
+      "end": 570,
+      "sha256": "23a68726d18947c032513016d9a4a8f9533a794c410f8e950139788a650d2ae1"
+    },
+    "238(3)": {
+      "start": 570,
+      "end": 905,
+      "sha256": "3b30efac3460d2a9bc80e789b453e3126a325235479c0cc185823813e14af2a5"
+    }
+  },
+  "rules": [
+    {
+      "id": "corp_derivative_substitute_eligible",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "memberFormerOrEntitledCompanyOrRelated",
+        "officerOrFormerOfficerCompany"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "memberFormerOrEntitledCompanyOrRelated"
+          },
+          {
+            "var": "officerOrFormerOfficerCompany"
+          }
+        ]
+      },
+      "review_note": "A member, former member or person entitled to registration of the company or a related body corporate, or an officer or former officer of the company, may apply for substitution.",
+      "passage_ids": [
+        "238",
+        "238(1)"
+      ]
+    },
+    {
+      "id": "corp_derivative_substitute_order",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "goodFaith",
+        "appropriateInAllCircumstances"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "goodFaith"
+          },
+          {
+            "var": "appropriateInAllCircumstances"
+          }
+        ]
+      },
+      "review_note": "The Court may make the substitution order if satisfied of good faith and appropriateness in all the circumstances.",
+      "passage_ids": [
+        "238",
+        "238(2)"
+      ]
+    },
+    {
+      "id": "corp_derivative_leave_effect",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "substitutionOrder"
+      ],
+      "formula": {
+        "var": "substitutionOrder"
+      },
+      "review_note": "An order substitutes the person as beneficiary of the grant of leave.",
+      "passage_ids": [
+        "238",
+        "238(3)"
+      ]
+    },
+    {
+      "id": "corp_derivative_proceedings_effect",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "substitutionOrder",
+        "priorPersonBroughtOrIntervened"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "substitutionOrder"
+          },
+          {
+            "var": "priorPersonBroughtOrIntervened"
+          }
+        ]
+      },
+      "review_note": "Where proceedings have already been brought or intervention made, the substituted person is taken to have brought or intervened.",
+      "passage_ids": [
+        "238",
+        "238(3)"
+      ]
+    }
+  ]
+}

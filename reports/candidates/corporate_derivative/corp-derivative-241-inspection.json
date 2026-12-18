@@ -1,0 +1,82 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T10:21:37.577082+00:00",
+  "source": {
+    "key": "corporations-act-2001",
+    "title": "Corporations Act 2001",
+    "version_id": "C2026C00545",
+    "url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10"
+  },
+  "provision": "241",
+  "provision_key": "v3:4d9adac4ccfa8ab4adfae41e28f1dace39b6c618aa3139e1407dc96fa2fee8bb",
+  "locator": "Chapter 2F — Members’ rights and remedies / Part 2F.1A — Proceedings on behalf of a company by members and others / section 241 General powers of the Court",
+  "extractor_version": 5,
+  "provision_sha256": "8f2852568600194e874f44efd8eaf1af736d89f54304570a953ded5cdf4a8fb1",
+  "focus": "2",
+  "focus_span": {
+    "start": 787,
+    "end": 989,
+    "sha256": "46d94218b60cf4c17d3293f10a6eb670dd0cf65fbd2c1ec6c2dfa28b79d72e6f"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When can an appointed person inspect company books? Name the rule corp_derivative_241_inspection.",
+  "usage": {
+    "elapsed_ms": 1373.12,
+    "prompt_sha256": "b78748a8bd02738c9fce01a23e8b46cfa3874b47f0183f130cef0c794c489187",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 351,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 120,
+    "load_duration_ns": 131617926
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1373.12,
+        "prompt_sha256": "b78748a8bd02738c9fce01a23e8b46cfa3874b47f0183f130cef0c794c489187",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 351,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 120,
+        "load_duration_ns": 131617926
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "corp_derivative_241_inspection",
+    "meaning": "true means the appointed person is entitled to inspect company books",
+    "inputs": [
+      "notice_given"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "notice_given",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "inspection must be for a purpose connected with the appointment",
+      "inspection must be on giving reasonable notice to the company"
+    ]
+  },
+  "formula": {
+    "var": "notice_given"
+  },
+  "evidence_span": {
+    "start": 787,
+    "end": 988,
+    "sha256": "9c6eca51b25f1d9f263cd4aa86b00dbf8dbfae97a8abb9cf31a2f90bfb4eebce"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

@@ -21,6 +21,13 @@ jobs:
           test: false
           lint: false
           use-mathlib-cache: false
+      - name: Check corporate derivative proceedings
+        run: |
+          python3 tools/check_review_spec_links.py data/review_specs/corporate_derivative_*.json
+          python3 tools/check_corporate_derivative.py --check --verify-lean
+          python3 tools/compare_draft_bindings.py --bindings data/draft_bindings/corporate_derivative.json --output reports/corporate_derivative_comparisons.json --check
+          python3 tools/audit_draft_usage.py --batch reports/corporate_derivative_checkpoint.json,reports/candidates/corporate_derivative --batch reports/corporate_derivative_retry_checkpoint.json,reports/candidates/corporate_derivative_retry --output reports/corporate_derivative_usage.json --check
+          for candidate in reports/candidates/corporate_derivative/*.lean reports/candidates/corporate_derivative_retry/*.lean; do lake env lean "$candidate"; done
       - name: Check corporate oppression
         run: |
           python3 tools/check_review_spec_links.py data/review_specs/corporate_oppression_*.json

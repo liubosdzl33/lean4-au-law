@@ -1,0 +1,116 @@
+{
+  "jobs": [
+    {
+      "name": "corp-derivative-236-eligible",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:3fdc67a8d4412101f8f064c44be3c6e486102e41566f91eb441a5042ce919e49",
+      "focus": "1",
+      "task": "Who can bring proceedings on behalf of the company under subsection (1)? Name the rule corp_derivative_236_eligible."
+    },
+    {
+      "name": "corp-derivative-236-name",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:3fdc67a8d4412101f8f064c44be3c6e486102e41566f91eb441a5042ce919e49",
+      "focus": "2",
+      "task": "In whose name must proceedings be brought? Name the rule corp_derivative_236_name."
+    },
+    {
+      "name": "corp-derivative-237-apply",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:6968bfbba2e037ba5f4ebc6fb25dd68e94d2afcab1a259522781771973bd7cbb",
+      "focus": "1",
+      "task": "Who may apply for leave? Name the rule corp_derivative_237_apply."
+    },
+    {
+      "name": "corp-derivative-237-notice",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:6968bfbba2e037ba5f4ebc6fb25dd68e94d2afcab1a259522781771973bd7cbb",
+      "focus": "2",
+      "task": "What notice is required under paragraph (2)(e)(i)? Name the rule corp_derivative_237_notice."
+    },
+    {
+      "name": "corp-derivative-237-serious",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:6968bfbba2e037ba5f4ebc6fb25dd68e94d2afcab1a259522781771973bd7cbb",
+      "focus": "2",
+      "task": "When does paragraph (2)(d) require a serious question? Name the rule corp_derivative_237_serious."
+    },
+    {
+      "name": "corp-derivative-237-decision",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:6968bfbba2e037ba5f4ebc6fb25dd68e94d2afcab1a259522781771973bd7cbb",
+      "focus": "3",
+      "task": "Which decisions are listed in paragraph (3)(b)? Name the rule corp_derivative_237_decision."
+    },
+    {
+      "name": "corp-derivative-237-belief",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:6968bfbba2e037ba5f4ebc6fb25dd68e94d2afcab1a259522781771973bd7cbb",
+      "focus": "3",
+      "task": "When is a director’s belief rational under subsection (3)? Name the rule corp_derivative_237_belief."
+    },
+    {
+      "name": "corp-derivative-237-third",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:6968bfbba2e037ba5f4ebc6fb25dd68e94d2afcab1a259522781771973bd7cbb",
+      "focus": "4",
+      "task": "Who is a third party for a public company? Name the rule corp_derivative_237_third."
+    },
+    {
+      "name": "corp-derivative-238-eligible",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:3cd4e3e0cb8ef17a13a5b4b2fcaae5da1c7305b1e2e8118ebd85bdc92616099c",
+      "focus": "1",
+      "task": "Who may apply for substitution? Name the rule corp_derivative_238_eligible."
+    },
+    {
+      "name": "corp-derivative-238-order",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:3cd4e3e0cb8ef17a13a5b4b2fcaae5da1c7305b1e2e8118ebd85bdc92616099c",
+      "focus": "2",
+      "task": "When may the Court make a substitution order? Name the rule corp_derivative_238_order."
+    },
+    {
+      "name": "corp-derivative-239-effect",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:6884a7b7db06373280055fb430585772b2140f334bb381df8ea1bd5c42a746a3",
+      "focus": "1",
+      "task": "Does ratification automatically defeat an application for leave? Name the rule corp_derivative_239_effect."
+    },
+    {
+      "name": "corp-derivative-239-factors",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:6884a7b7db06373280055fb430585772b2140f334bb381df8ea1bd5c42a746a3",
+      "focus": "2",
+      "task": "What must the Court consider when taking ratification into account? Name the rule corp_derivative_239_factors."
+    },
+    {
+      "name": "corp-derivative-240-disposal",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:6370ecd40ca8f1b97923d4970d480770ff5a0c806b1a18f6f57467dffad936f0",
+      "focus": "",
+      "task": "When can proceedings with leave be discontinued, compromised or settled? Name the rule corp_derivative_240_disposal."
+    },
+    {
+      "name": "corp-derivative-241-inspection",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:4d9adac4ccfa8ab4adfae41e28f1dace39b6c618aa3139e1407dc96fa2fee8bb",
+      "focus": "2",
+      "task": "When can an appointed person inspect company books? Name the rule corp_derivative_241_inspection."
+    },
+    {
+      "name": "corp-derivative-241-remuneration",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:4d9adac4ccfa8ab4adfae41e28f1dace39b6c618aa3139e1407dc96fa2fee8bb",
+      "focus": "3",
+      "task": "Who must the Court identify on appointing an investigator? Name the rule corp_derivative_241_remuneration."
+    },
+    {
+      "name": "corp-derivative-242-costs",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:d4e13460098de241fb7870c7882c9170449ef9205ced8f34ced960bc6e958312",
+      "focus": "",
+      "task": "What costs orders may the Court make? Name the rule corp_derivative_242_costs."
+    }
+  ]
+}

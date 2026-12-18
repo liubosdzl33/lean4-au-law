@@ -1,0 +1,83 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T10:23:04.595587+00:00",
+  "source": {
+    "key": "corporations-act-2001",
+    "title": "Corporations Act 2001",
+    "version_id": "C2026C00545",
+    "url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10"
+  },
+  "provision": "237",
+  "provision_key": "v3:6968bfbba2e037ba5f4ebc6fb25dd68e94d2afcab1a259522781771973bd7cbb",
+  "locator": "Chapter 2F — Members’ rights and remedies / Part 2F.1A — Proceedings on behalf of a company by members and others / section 237 Applying for and granting leave",
+  "extractor_version": 5,
+  "provision_sha256": "c249fb465a3354b19ed1267d96c0e03ae3a8efef77732ffff478abe2a9ec0530",
+  "focus": "3(b)",
+  "focus_span": {
+    "start": 1131,
+    "end": 1300,
+    "sha256": "86feaae38aecbcdf2a80659058b2e8c3ff090d66f57b43971aeef2814562c235"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the decision not to bring proceedings in paragraph 237(3)(b)(i). Name the rule corp_derivative_not_bring.",
+  "usage": {
+    "elapsed_ms": 1615.72,
+    "prompt_sha256": "9a978fa3f78a1261689d8ccf30c9c74adb7cfcddaa9f1bcb1452e76f21ae27c4",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 372,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 133,
+    "load_duration_ns": 139236780
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1615.72,
+        "prompt_sha256": "9a978fa3f78a1261689d8ccf30c9c74adb7cfcddaa9f1bcb1452e76f21ae27c4",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 372,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 133,
+        "load_duration_ns": 139236780
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "corp_derivative_not_bring",
+    "meaning": "the decision not to bring proceedings is made by the company",
+    "inputs": [
+      "company_decided_not_to_bring"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "company_decided_not_to_bring",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2",
+    "limitations": [
+      "the decision must be made by the company",
+      "the context of derivative proceedings is not modeled",
+      "the legal effect of the decision is not modeled"
+    ]
+  },
+  "formula": {
+    "var": "company_decided_not_to_bring"
+  },
+  "evidence_span": {
+    "start": 1131,
+    "end": 1196,
+    "sha256": "b619808a9c9f5261cef2d300e1316428175a8dfa00c58aaa60434f250ae2beb7"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

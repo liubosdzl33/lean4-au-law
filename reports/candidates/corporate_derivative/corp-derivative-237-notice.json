@@ -1,0 +1,83 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T10:19:36.464172+00:00",
+  "source": {
+    "key": "corporations-act-2001",
+    "title": "Corporations Act 2001",
+    "version_id": "C2026C00545",
+    "url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10"
+  },
+  "provision": "237",
+  "provision_key": "v3:6968bfbba2e037ba5f4ebc6fb25dd68e94d2afcab1a259522781771973bd7cbb",
+  "locator": "Chapter 2F — Members’ rights and remedies / Part 2F.1A — Proceedings on behalf of a company by members and others / section 237 Applying for and granting leave",
+  "extractor_version": 5,
+  "provision_sha256": "c249fb465a3354b19ed1267d96c0e03ae3a8efef77732ffff478abe2a9ec0530",
+  "focus": "2",
+  "focus_span": {
+    "start": 160,
+    "end": 887,
+    "sha256": "00287160230d52b3f9f177beb6bc7a581d7b0d9a906ad8d551cd6fac668679de"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "What notice is required under paragraph (2)(e)(i)? Name the rule corp_derivative_237_notice.",
+  "usage": {
+    "elapsed_ms": 1907.26,
+    "prompt_sha256": "828d3ea48f9ddbe5036ec6378310be663f6b72e0a4f5c1ab2e799b8059812e01",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 501,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 170,
+    "load_duration_ns": 129637212
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1907.26,
+        "prompt_sha256": "828d3ea48f9ddbe5036ec6378310be663f6b72e0a4f5c1ab2e799b8059812e01",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 501,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 170,
+        "load_duration_ns": 129637212
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "corp_derivative_237_notice",
+    "meaning": "true means the applicant gave written notice to the company of the intention to apply for leave and of the reasons for applying, at least 14 days before making the application",
+    "inputs": [
+      "notice_given"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "notice_given",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L7",
+    "limitations": [
+      "the requirement to give notice does not apply if it is appropriate to grant leave even without notice",
+      "the definition of 'notice' and 'written' is not modeled",
+      "the requirement to give reasons for applying is not modeled as a separate condition"
+    ]
+  },
+  "formula": {
+    "var": "notice_given"
+  },
+  "evidence_span": {
+    "start": 629,
+    "end": 801,
+    "sha256": "015bf55d87b9eeffe4222ea03c958eb4ac3dfbe0e87d822eaf96c71531aa92a2"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

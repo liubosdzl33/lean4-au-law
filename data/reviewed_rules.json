@@ -203777,6 +203777,793 @@
       "excerpt_sha256": "0a1088b0ffa083a7e0a1d4717823847e8291fdc14ab4c5f1f235b34442819d26",
       "reviewed_on": "2026-12-18",
       "locator": "Chapter 2F — Members’ rights and remedies / Part 2F.1 — Oppressive conduct of affairs / section 235 Requirement for person to lodge order / subsection (2)"
+    },
+    {
+      "id": "corp_derivative_eligible",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph (1)(a) covers members, former members and persons entitled to registration of the company or a related body corporate, and officers or former officers of the company.",
+      "boolean_inputs": [
+        "memberFormerOrEntitledCompanyOrRelated",
+        "officerOrFormerOfficerCompany"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "memberFormerOrEntitledCompanyOrRelated"
+          },
+          {
+            "var": "officerOrFormerOfficerCompany"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "236",
+      "provision_key": "v3:3fdc67a8d4412101f8f064c44be3c6e486102e41566f91eb441a5042ce919e49",
+      "extractor_version": 5,
+      "excerpt_sha256": "f7f5d2604e4471b92d7754ee7b47139da85ca7b3addce4c3b30e7fd05ecfa277",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2F — Members’ rights and remedies / Part 2F.1A — Proceedings on behalf of a company by members and others / section 236 Bringing, or intervening in, proceedings on behalf of a company / subsection (1)"
+    },
+    {
+      "id": "corp_derivative_leave_required",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraphs (1)(a) and (b) require an eligible person acting with leave under section 237 to bring or intervene on behalf of the company.",
+      "boolean_inputs": [
+        "eligible",
+        "leaveGranted"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "eligible"
+          },
+          {
+            "var": "leaveGranted"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "236",
+      "provision_key": "v3:3fdc67a8d4412101f8f064c44be3c6e486102e41566f91eb441a5042ce919e49",
+      "extractor_version": 5,
+      "excerpt_sha256": "f7f5d2604e4471b92d7754ee7b47139da85ca7b3addce4c3b30e7fd05ecfa277",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2F — Members’ rights and remedies / Part 2F.1A — Proceedings on behalf of a company by members and others / section 236 Bringing, or intervening in, proceedings on behalf of a company / subsection (1)"
+    },
+    {
+      "id": "corp_derivative_company_name",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Proceedings brought on behalf of the company must be brought in its name.",
+      "boolean_inputs": [
+        "proceedingsOnCompanyBehalf",
+        "inCompanyName"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "proceedingsOnCompanyBehalf"
+          },
+          {
+            "var": "inCompanyName"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "236",
+      "provision_key": "v3:3fdc67a8d4412101f8f064c44be3c6e486102e41566f91eb441a5042ce919e49",
+      "extractor_version": 5,
+      "excerpt_sha256": "f7f5d2604e4471b92d7754ee7b47139da85ca7b3addce4c3b30e7fd05ecfa277",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2F — Members’ rights and remedies / Part 2F.1A — Proceedings on behalf of a company by members and others / section 236 Bringing, or intervening in, proceedings on behalf of a company / subsection (2)"
+    },
+    {
+      "id": "corp_derivative_general_law_abolished",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (3) abolishes the general-law right to bring or intervene on behalf of a company. Personal rights remain distinct.",
+      "boolean_inputs": [
+        "generalLawCorporateRight"
+      ],
+      "formula": {
+        "var": "generalLawCorporateRight"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "236",
+      "provision_key": "v3:3fdc67a8d4412101f8f064c44be3c6e486102e41566f91eb441a5042ce919e49",
+      "extractor_version": 5,
+      "excerpt_sha256": "f7f5d2604e4471b92d7754ee7b47139da85ca7b3addce4c3b30e7fd05ecfa277",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2F — Members’ rights and remedies / Part 2F.1A — Proceedings on behalf of a company by members and others / section 236 Bringing, or intervening in, proceedings on behalf of a company / subsection (3)"
+    },
+    {
+      "id": "corp_derivative_apply",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A person within paragraph 236(1)(a) may apply for leave to bring or intervene in proceedings.",
+      "boolean_inputs": [
+        "personWithin236a"
+      ],
+      "formula": {
+        "var": "personWithin236a"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "237",
+      "provision_key": "v3:6968bfbba2e037ba5f4ebc6fb25dd68e94d2afcab1a259522781771973bd7cbb",
+      "extractor_version": 5,
+      "excerpt_sha256": "c249fb465a3354b19ed1267d96c0e03ae3a8efef77732ffff478abe2a9ec0530",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2F — Members’ rights and remedies / Part 2F.1A — Proceedings on behalf of a company by members and others / section 237 Applying for and granting leave / subsection (1)"
+    },
+    {
+      "id": "corp_derivative_notice",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph (2)(e)(i) requires written notice of intention and reasons at least 14 days before application.",
+      "boolean_inputs": [
+        "writtenNotice",
+        "intentionAndReasons",
+        "atLeast14DaysBefore"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "writtenNotice"
+          },
+          {
+            "var": "intentionAndReasons"
+          },
+          {
+            "var": "atLeast14DaysBefore"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "237",
+      "provision_key": "v3:6968bfbba2e037ba5f4ebc6fb25dd68e94d2afcab1a259522781771973bd7cbb",
+      "extractor_version": 5,
+      "excerpt_sha256": "c249fb465a3354b19ed1267d96c0e03ae3a8efef77732ffff478abe2a9ec0530",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2F — Members’ rights and remedies / Part 2F.1A — Proceedings on behalf of a company by members and others / section 237 Applying for and granting leave / subsection (2)"
+    },
+    {
+      "id": "corp_derivative_serious_question",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph (2)(d) requires a serious question to be tried when leave is sought to bring proceedings.",
+      "boolean_inputs": [
+        "bringingProceedings",
+        "seriousQuestion"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "bringingProceedings"
+            }
+          },
+          {
+            "var": "seriousQuestion"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "237",
+      "provision_key": "v3:6968bfbba2e037ba5f4ebc6fb25dd68e94d2afcab1a259522781771973bd7cbb",
+      "extractor_version": 5,
+      "excerpt_sha256": "c249fb465a3354b19ed1267d96c0e03ae3a8efef77732ffff478abe2a9ec0530",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2F — Members’ rights and remedies / Part 2F.1A — Proceedings on behalf of a company by members and others / section 237 Applying for and granting leave / subsection (2)"
+    },
+    {
+      "id": "corp_derivative_leave",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Court must grant leave when satisfied of the conditions in (2)(a)–(e). The serious-question condition applies to bringing proceedings. Appropriate leave despite absent notice is an alternative.",
+      "boolean_inputs": [
+        "companyUnlikelyProperlyAct",
+        "goodFaith",
+        "bestInterests",
+        "seriousQuestionCondition",
+        "noticeSatisfied",
+        "appropriateWithoutNotice"
+      ],
+      "formula": {
+        "and": [
+          {
+            "and": [
+              {
+                "var": "companyUnlikelyProperlyAct"
+              },
+              {
+                "var": "goodFaith"
+              },
+              {
+                "var": "bestInterests"
+              },
+              {
+                "var": "seriousQuestionCondition"
+              }
+            ]
+          },
+          {
+            "or": [
+              {
+                "var": "noticeSatisfied"
+              },
+              {
+                "var": "appropriateWithoutNotice"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "237",
+      "provision_key": "v3:6968bfbba2e037ba5f4ebc6fb25dd68e94d2afcab1a259522781771973bd7cbb",
+      "extractor_version": 5,
+      "excerpt_sha256": "c249fb465a3354b19ed1267d96c0e03ae3a8efef77732ffff478abe2a9ec0530",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2F — Members’ rights and remedies / Part 2F.1A — Proceedings on behalf of a company by members and others / section 237 Applying for and granting leave / subsection (2)"
+    },
+    {
+      "id": "corp_derivative_decision",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph (3)(b) lists decisions not to bring or defend, or to discontinue, settle or compromise.",
+      "boolean_inputs": [
+        "decidedNotBring",
+        "decidedNotDefend",
+        "decidedDiscontinue",
+        "decidedSettleOrCompromise"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "decidedNotBring"
+          },
+          {
+            "var": "decidedNotDefend"
+          },
+          {
+            "var": "decidedDiscontinue"
+          },
+          {
+            "var": "decidedSettleOrCompromise"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "237",
+      "provision_key": "v3:6968bfbba2e037ba5f4ebc6fb25dd68e94d2afcab1a259522781771973bd7cbb",
+      "extractor_version": 5,
+      "excerpt_sha256": "c249fb465a3354b19ed1267d96c0e03ae3a8efef77732ffff478abe2a9ec0530",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2F — Members’ rights and remedies / Part 2F.1A — Proceedings on behalf of a company by members and others / section 237 Applying for and granting leave / subsection (3)"
+    },
+    {
+      "id": "corp_derivative_director_belief",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A director’s belief that the decision was in the company’s best interests is rational unless no reasonable person in their position would hold it.",
+      "boolean_inputs": [
+        "believedBest",
+        "noReasonablePersonWouldHold"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "believedBest"
+          },
+          {
+            "not": {
+              "var": "noReasonablePersonWouldHold"
+            }
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "237",
+      "provision_key": "v3:6968bfbba2e037ba5f4ebc6fb25dd68e94d2afcab1a259522781771973bd7cbb",
+      "extractor_version": 5,
+      "excerpt_sha256": "c249fb465a3354b19ed1267d96c0e03ae3a8efef77732ffff478abe2a9ec0530",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2F — Members’ rights and remedies / Part 2F.1A — Proceedings on behalf of a company by members and others / section 237 Applying for and granting leave / subsection (3)"
+    },
+    {
+      "id": "corp_derivative_presumption",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (3) creates a rebuttable presumption against best interests where proceedings are with a third party, the company made a listed decision and all participating directors meet the four conditions.",
+      "boolean_inputs": [
+        "companyAgainstThird",
+        "thirdAgainstCompany",
+        "qualifyingDecision",
+        "allGoodFaithProper",
+        "allNoMaterialInterest",
+        "allReasonablyInformed",
+        "allRationalBelief"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "var": "companyAgainstThird"
+              },
+              {
+                "var": "thirdAgainstCompany"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "qualifyingDecision"
+              },
+              {
+                "var": "allGoodFaithProper"
+              },
+              {
+                "var": "allNoMaterialInterest"
+              },
+              {
+                "var": "allReasonablyInformed"
+              },
+              {
+                "var": "allRationalBelief"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "237",
+      "provision_key": "v3:6968bfbba2e037ba5f4ebc6fb25dd68e94d2afcab1a259522781771973bd7cbb",
+      "extractor_version": 5,
+      "excerpt_sha256": "c249fb465a3354b19ed1267d96c0e03ae3a8efef77732ffff478abe2a9ec0530",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2F — Members’ rights and remedies / Part 2F.1A — Proceedings on behalf of a company by members and others / section 237 Applying for and granting leave / subsection (3)"
+    },
+    {
+      "id": "corp_derivative_third_party",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph (4)(a) distinguishes a public company’s related parties from the hypothetical public-company test for other companies. Paragraph (4)(b) includes appeals.",
+      "boolean_inputs": [
+        "publicCompany",
+        "relatedParty",
+        "relatedIfPublic"
+      ],
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "publicCompany"
+              },
+              {
+                "not": {
+                  "var": "relatedParty"
+                }
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "not": {
+                  "var": "publicCompany"
+                }
+              },
+              {
+                "not": {
+                  "var": "relatedIfPublic"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "237",
+      "provision_key": "v3:6968bfbba2e037ba5f4ebc6fb25dd68e94d2afcab1a259522781771973bd7cbb",
+      "extractor_version": 5,
+      "excerpt_sha256": "c249fb465a3354b19ed1267d96c0e03ae3a8efef77732ffff478abe2a9ec0530",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2F — Members’ rights and remedies / Part 2F.1A — Proceedings on behalf of a company by members and others / section 237 Applying for and granting leave / subsection (4)"
+    },
+    {
+      "id": "corp_derivative_substitute_eligible",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A member, former member or person entitled to registration of the company or a related body corporate, or an officer or former officer of the company, may apply for substitution.",
+      "boolean_inputs": [
+        "memberFormerOrEntitledCompanyOrRelated",
+        "officerOrFormerOfficerCompany"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "memberFormerOrEntitledCompanyOrRelated"
+          },
+          {
+            "var": "officerOrFormerOfficerCompany"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "238",
+      "provision_key": "v3:3cd4e3e0cb8ef17a13a5b4b2fcaae5da1c7305b1e2e8118ebd85bdc92616099c",
+      "extractor_version": 5,
+      "excerpt_sha256": "04cf1a1e74c93483e578f1d2865878c5d84ae8ae3e8dd184d4fc75e9e9fbb67c",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2F — Members’ rights and remedies / Part 2F.1A — Proceedings on behalf of a company by members and others / section 238 Substitution of another person for the person granted leave / subsection (1)"
+    },
+    {
+      "id": "corp_derivative_substitute_order",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Court may make the substitution order if satisfied of good faith and appropriateness in all the circumstances.",
+      "boolean_inputs": [
+        "goodFaith",
+        "appropriateInAllCircumstances"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "goodFaith"
+          },
+          {
+            "var": "appropriateInAllCircumstances"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "238",
+      "provision_key": "v3:3cd4e3e0cb8ef17a13a5b4b2fcaae5da1c7305b1e2e8118ebd85bdc92616099c",
+      "extractor_version": 5,
+      "excerpt_sha256": "04cf1a1e74c93483e578f1d2865878c5d84ae8ae3e8dd184d4fc75e9e9fbb67c",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2F — Members’ rights and remedies / Part 2F.1A — Proceedings on behalf of a company by members and others / section 238 Substitution of another person for the person granted leave / subsection (2)"
+    },
+    {
+      "id": "corp_derivative_leave_effect",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An order substitutes the person as beneficiary of the grant of leave.",
+      "boolean_inputs": [
+        "substitutionOrder"
+      ],
+      "formula": {
+        "var": "substitutionOrder"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "238",
+      "provision_key": "v3:3cd4e3e0cb8ef17a13a5b4b2fcaae5da1c7305b1e2e8118ebd85bdc92616099c",
+      "extractor_version": 5,
+      "excerpt_sha256": "04cf1a1e74c93483e578f1d2865878c5d84ae8ae3e8dd184d4fc75e9e9fbb67c",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2F — Members’ rights and remedies / Part 2F.1A — Proceedings on behalf of a company by members and others / section 238 Substitution of another person for the person granted leave / subsection (3)"
+    },
+    {
+      "id": "corp_derivative_proceedings_effect",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Where proceedings have already been brought or intervention made, the substituted person is taken to have brought or intervened.",
+      "boolean_inputs": [
+        "substitutionOrder",
+        "priorPersonBroughtOrIntervened"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "substitutionOrder"
+          },
+          {
+            "var": "priorPersonBroughtOrIntervened"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "238",
+      "provision_key": "v3:3cd4e3e0cb8ef17a13a5b4b2fcaae5da1c7305b1e2e8118ebd85bdc92616099c",
+      "extractor_version": 5,
+      "excerpt_sha256": "04cf1a1e74c93483e578f1d2865878c5d84ae8ae3e8dd184d4fc75e9e9fbb67c",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2F — Members’ rights and remedies / Part 2F.1A — Proceedings on behalf of a company by members and others / section 238 Substitution of another person for the person granted leave / subsection (3)"
+    },
+    {
+      "id": "corp_derivative_no_bar",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Ratification or approval does not prevent applying for leave or bringing or intervening with leave.",
+      "boolean_inputs": [
+        "memberRatificationOrApproval"
+      ],
+      "formula": {
+        "var": "memberRatificationOrApproval"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "239",
+      "provision_key": "v3:6884a7b7db06373280055fb430585772b2140f334bb381df8ea1bd5c42a746a3",
+      "extractor_version": 5,
+      "excerpt_sha256": "9de986d228fc756f9dac115183bc10c394d4e83f8e1fdba68acb1c97fbbb4c3a",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2F — Members’ rights and remedies / Part 2F.1A — Proceedings on behalf of a company by members and others / section 239 Effect of ratification by members / subsection (1)"
+    },
+    {
+      "id": "corp_derivative_no_automatic_outcome",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Ratification or approval does not require judgment for the defendant or refusal of leave.",
+      "boolean_inputs": [
+        "memberRatificationOrApproval"
+      ],
+      "formula": {
+        "var": "memberRatificationOrApproval"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "239",
+      "provision_key": "v3:6884a7b7db06373280055fb430585772b2140f334bb381df8ea1bd5c42a746a3",
+      "extractor_version": 5,
+      "excerpt_sha256": "9de986d228fc756f9dac115183bc10c394d4e83f8e1fdba68acb1c97fbbb4c3a",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2F — Members’ rights and remedies / Part 2F.1A — Proceedings on behalf of a company by members and others / section 239 Effect of ratification by members / subsection (1)"
+    },
+    {
+      "id": "corp_derivative_consideration",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Court may consider ratification or approval when deciding an order, judgment or leave application.",
+      "boolean_inputs": [
+        "memberRatificationOrApproval",
+        "courtConsidersEffect"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "memberRatificationOrApproval"
+          },
+          {
+            "var": "courtConsidersEffect"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "239",
+      "provision_key": "v3:6884a7b7db06373280055fb430585772b2140f334bb381df8ea1bd5c42a746a3",
+      "extractor_version": 5,
+      "excerpt_sha256": "9de986d228fc756f9dac115183bc10c394d4e83f8e1fdba68acb1c97fbbb4c3a",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2F — Members’ rights and remedies / Part 2F.1A — Proceedings on behalf of a company by members and others / section 239 Effect of ratification by members / subsection (2)"
+    },
+    {
+      "id": "corp_derivative_mandatory_factors",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "In considering ratification, the Court must have regard to how well informed members were and whether they acted for proper purposes.",
+      "boolean_inputs": [
+        "informedLevelConsidered",
+        "properPurposesConsidered"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "informedLevelConsidered"
+          },
+          {
+            "var": "properPurposesConsidered"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "239",
+      "provision_key": "v3:6884a7b7db06373280055fb430585772b2140f334bb381df8ea1bd5c42a746a3",
+      "extractor_version": 5,
+      "excerpt_sha256": "9de986d228fc756f9dac115183bc10c394d4e83f8e1fdba68acb1c97fbbb4c3a",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2F — Members’ rights and remedies / Part 2F.1A — Proceedings on behalf of a company by members and others / section 239 Effect of ratification by members / subsection (2)"
+    },
+    {
+      "id": "corp_derivative_disposal",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Proceedings brought or intervened in with leave cannot be discontinued, compromised or settled without Court leave.",
+      "boolean_inputs": [
+        "broughtOrIntervenedWithLeave",
+        "courtLeave"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "broughtOrIntervenedWithLeave"
+          },
+          {
+            "var": "courtLeave"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "240",
+      "provision_key": "v3:6370ecd40ca8f1b97923d4970d480770ff5a0c806b1a18f6f57467dffad936f0",
+      "extractor_version": 5,
+      "excerpt_sha256": "3f552bf2fdb55e0ff509107b6314bf38c1d4c3ee72a3e6b9139a67484f8098f0",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2F — Members’ rights and remedies / Part 2F.1A — Proceedings on behalf of a company by members and others / section 240 Leave to discontinue, compromise or settle proceedings brought, or intervened in, with leave"
+    },
+    {
+      "id": "corp_derivative_general_power",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Court may make orders or give directions it considers appropriate in relation to proceedings with leave or an application for leave. Examples include interim, conduct, company/officer and investigation orders.",
+      "boolean_inputs": [
+        "leaveProceedingsOrApplication",
+        "courtAppropriate"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "leaveProceedingsOrApplication"
+          },
+          {
+            "var": "courtAppropriate"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "241",
+      "provision_key": "v3:4d9adac4ccfa8ab4adfae41e28f1dace39b6c618aa3139e1407dc96fa2fee8bb",
+      "extractor_version": 5,
+      "excerpt_sha256": "8f2852568600194e874f44efd8eaf1af736d89f54304570a953ded5cdf4a8fb1",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2F — Members’ rights and remedies / Part 2F.1A — Proceedings on behalf of a company by members and others / section 241 General powers of the Court / subsection (1)"
+    },
+    {
+      "id": "corp_derivative_inspection",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A person appointed under paragraph (1)(d) may inspect company books for a connected purpose on giving reasonable notice.",
+      "boolean_inputs": [
+        "appointedInvestigator",
+        "reasonableNotice",
+        "connectedPurpose"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "appointedInvestigator"
+          },
+          {
+            "var": "reasonableNotice"
+          },
+          {
+            "var": "connectedPurpose"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "241",
+      "provision_key": "v3:4d9adac4ccfa8ab4adfae41e28f1dace39b6c618aa3139e1407dc96fa2fee8bb",
+      "extractor_version": 5,
+      "excerpt_sha256": "8f2852568600194e874f44efd8eaf1af736d89f54304570a953ded5cdf4a8fb1",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2F — Members’ rights and remedies / Part 2F.1A — Proceedings on behalf of a company by members and others / section 241 General powers of the Court / subsection (2)"
+    },
+    {
+      "id": "corp_derivative_remuneration_order",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "On appointing a person under (1)(d), the Court must order who is liable for remuneration and expenses.",
+      "boolean_inputs": [
+        "investigatorAppointed"
+      ],
+      "formula": {
+        "var": "investigatorAppointed"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "241",
+      "provision_key": "v3:4d9adac4ccfa8ab4adfae41e28f1dace39b6c618aa3139e1407dc96fa2fee8bb",
+      "extractor_version": 5,
+      "excerpt_sha256": "8f2852568600194e874f44efd8eaf1af736d89f54304570a953ded5cdf4a8fb1",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2F — Members’ rights and remedies / Part 2F.1A — Proceedings on behalf of a company by members and others / section 241 General powers of the Court / subsection (3)"
+    },
+    {
+      "id": "corp_derivative_liable_person",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The order may make parties to the proceedings or application, or the company, liable.",
+      "boolean_inputs": [
+        "partyToProceedingsOrApplication",
+        "company"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "partyToProceedingsOrApplication"
+          },
+          {
+            "var": "company"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "241",
+      "provision_key": "v3:4d9adac4ccfa8ab4adfae41e28f1dace39b6c618aa3139e1407dc96fa2fee8bb",
+      "extractor_version": 5,
+      "excerpt_sha256": "8f2852568600194e874f44efd8eaf1af736d89f54304570a953ded5cdf4a8fb1",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2F — Members’ rights and remedies / Part 2F.1A — Proceedings on behalf of a company by members and others / section 241 General powers of the Court / subsection (3)"
+    },
+    {
+      "id": "corp_derivative_vary",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Court may vary the remuneration and expenses order at any time.",
+      "boolean_inputs": [
+        "remunerationOrder"
+      ],
+      "formula": {
+        "var": "remunerationOrder"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "241",
+      "provision_key": "v3:4d9adac4ccfa8ab4adfae41e28f1dace39b6c618aa3139e1407dc96fa2fee8bb",
+      "extractor_version": 5,
+      "excerpt_sha256": "8f2852568600194e874f44efd8eaf1af736d89f54304570a953ded5cdf4a8fb1",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2F — Members’ rights and remedies / Part 2F.1A — Proceedings on behalf of a company by members and others / section 241 General powers of the Court / subsection (3)"
+    },
+    {
+      "id": "corp_derivative_costs_preserved",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (3) does not affect the Court’s powers as to costs.",
+      "boolean_inputs": [
+        "remunerationProvision"
+      ],
+      "formula": {
+        "var": "remunerationProvision"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "241",
+      "provision_key": "v3:4d9adac4ccfa8ab4adfae41e28f1dace39b6c618aa3139e1407dc96fa2fee8bb",
+      "extractor_version": 5,
+      "excerpt_sha256": "8f2852568600194e874f44efd8eaf1af736d89f54304570a953ded5cdf4a8fb1",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2F — Members’ rights and remedies / Part 2F.1A — Proceedings on behalf of a company by members and others / section 241 General powers of the Court / subsection (4)"
+    },
+    {
+      "id": "corp_derivative_costs",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Court may make appropriate costs orders at any time for the leave applicant or grantee, company or another party in relation to the proceedings or application.",
+      "boolean_inputs": [
+        "leaveProceedingsOrApplication",
+        "personWithinSpecifiedClasses",
+        "courtAppropriate"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "leaveProceedingsOrApplication"
+          },
+          {
+            "var": "personWithinSpecifiedClasses"
+          },
+          {
+            "var": "courtAppropriate"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "242",
+      "provision_key": "v3:d4e13460098de241fb7870c7882c9170449ef9205ced8f34ced960bc6e958312",
+      "extractor_version": 5,
+      "excerpt_sha256": "b0384dff0b870fc87f36904800a5744a80ddb8dc035a2fb769a6fae659259885",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2F — Members’ rights and remedies / Part 2F.1A — Proceedings on behalf of a company by members and others / section 242 Power of the Court to make costs orders"
+    },
+    {
+      "id": "corp_derivative_indemnity",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An order under section 242 may require indemnification for costs.",
+      "boolean_inputs": [
+        "costsOrder",
+        "requiresIndemnification"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "costsOrder"
+          },
+          {
+            "var": "requiresIndemnification"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "242",
+      "provision_key": "v3:d4e13460098de241fb7870c7882c9170449ef9205ced8f34ced960bc6e958312",
+      "extractor_version": 5,
+      "excerpt_sha256": "b0384dff0b870fc87f36904800a5744a80ddb8dc035a2fb769a6fae659259885",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2F — Members’ rights and remedies / Part 2F.1A — Proceedings on behalf of a company by members and others / section 242 Power of the Court to make costs orders"
     }
   ]
 }

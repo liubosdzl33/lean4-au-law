@@ -47637,6 +47637,587 @@
       },
       "expect": "overlap",
       "interpretation": "A section 232 ground and a finding that an order is appropriate in relation to the company may coexist."
+    },
+    {
+      "id": "corp-derivative-leave-required",
+      "variables": [
+        "member",
+        "officer",
+        "leave"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "corp_derivative_leave_required",
+          "inputs": {
+            "eligible": {
+              "rule": {
+                "id": "corp_derivative_eligible",
+                "inputs": {
+                  "memberFormerOrEntitledCompanyOrRelated": {
+                    "var": "member"
+                  },
+                  "officerOrFormerOfficerCompany": {
+                    "var": "officer"
+                  }
+                }
+              }
+            },
+            "leaveGranted": {
+              "var": "leave"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "leave"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Eligibility alone cannot satisfy the section 236 leave requirement."
+    },
+    {
+      "id": "corp-derivative-notice-or-exception",
+      "variables": [
+        "unlikely",
+        "good",
+        "best",
+        "bringing",
+        "serious",
+        "written",
+        "reasons",
+        "days",
+        "exception"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "corp_derivative_leave",
+          "inputs": {
+            "companyUnlikelyProperlyAct": {
+              "var": "unlikely"
+            },
+            "goodFaith": {
+              "var": "good"
+            },
+            "bestInterests": {
+              "var": "best"
+            },
+            "seriousQuestionCondition": {
+              "rule": {
+                "id": "corp_derivative_serious_question",
+                "inputs": {
+                  "bringingProceedings": {
+                    "var": "bringing"
+                  },
+                  "seriousQuestion": {
+                    "var": "serious"
+                  }
+                }
+              }
+            },
+            "noticeSatisfied": {
+              "rule": {
+                "id": "corp_derivative_notice",
+                "inputs": {
+                  "writtenNotice": {
+                    "var": "written"
+                  },
+                  "intentionAndReasons": {
+                    "var": "reasons"
+                  },
+                  "atLeast14DaysBefore": {
+                    "var": "days"
+                  }
+                }
+              }
+            },
+            "appropriateWithoutNotice": {
+              "var": "exception"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "not": {
+              "rule": {
+                "id": "corp_derivative_notice",
+                "inputs": {
+                  "writtenNotice": {
+                    "var": "written"
+                  },
+                  "intentionAndReasons": {
+                    "var": "reasons"
+                  },
+                  "atLeast14DaysBefore": {
+                    "var": "days"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "not": {
+              "var": "exception"
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "The notice route or appropriate leave without notice is required."
+    },
+    {
+      "id": "corp-derivative-serious-question",
+      "variables": [
+        "unlikely",
+        "good",
+        "best",
+        "bringing",
+        "serious",
+        "written",
+        "reasons",
+        "days",
+        "exception"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "corp_derivative_leave",
+          "inputs": {
+            "companyUnlikelyProperlyAct": {
+              "var": "unlikely"
+            },
+            "goodFaith": {
+              "var": "good"
+            },
+            "bestInterests": {
+              "var": "best"
+            },
+            "seriousQuestionCondition": {
+              "rule": {
+                "id": "corp_derivative_serious_question",
+                "inputs": {
+                  "bringingProceedings": {
+                    "var": "bringing"
+                  },
+                  "seriousQuestion": {
+                    "var": "serious"
+                  }
+                }
+              }
+            },
+            "noticeSatisfied": {
+              "rule": {
+                "id": "corp_derivative_notice",
+                "inputs": {
+                  "writtenNotice": {
+                    "var": "written"
+                  },
+                  "intentionAndReasons": {
+                    "var": "reasons"
+                  },
+                  "atLeast14DaysBefore": {
+                    "var": "days"
+                  }
+                }
+              }
+            },
+            "appropriateWithoutNotice": {
+              "var": "exception"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "var": "bringing"
+          },
+          {
+            "not": {
+              "var": "serious"
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "A serious question is required for leave to bring proceedings."
+    },
+    {
+      "id": "corp-derivative-intervention",
+      "variables": [
+        "unlikely",
+        "good",
+        "best",
+        "bringing",
+        "serious",
+        "written",
+        "reasons",
+        "days",
+        "exception"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "corp_derivative_leave",
+          "inputs": {
+            "companyUnlikelyProperlyAct": {
+              "var": "unlikely"
+            },
+            "goodFaith": {
+              "var": "good"
+            },
+            "bestInterests": {
+              "var": "best"
+            },
+            "seriousQuestionCondition": {
+              "rule": {
+                "id": "corp_derivative_serious_question",
+                "inputs": {
+                  "bringingProceedings": {
+                    "var": "bringing"
+                  },
+                  "seriousQuestion": {
+                    "var": "serious"
+                  }
+                }
+              }
+            },
+            "noticeSatisfied": {
+              "rule": {
+                "id": "corp_derivative_notice",
+                "inputs": {
+                  "writtenNotice": {
+                    "var": "written"
+                  },
+                  "intentionAndReasons": {
+                    "var": "reasons"
+                  },
+                  "atLeast14DaysBefore": {
+                    "var": "days"
+                  }
+                }
+              }
+            },
+            "appropriateWithoutNotice": {
+              "var": "exception"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "not": {
+              "var": "bringing"
+            }
+          },
+          {
+            "not": {
+              "var": "serious"
+            }
+          }
+        ]
+      },
+      "expect": "overlap",
+      "interpretation": "The serious-question condition applies to bringing proceedings, not intervention."
+    },
+    {
+      "id": "corp-derivative-presumption-directors",
+      "variables": [
+        "a",
+        "c",
+        "decision",
+        "faith",
+        "interest",
+        "informed",
+        "rational"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "corp_derivative_presumption",
+          "inputs": {
+            "companyAgainstThird": {
+              "var": "a"
+            },
+            "thirdAgainstCompany": {
+              "var": "c"
+            },
+            "qualifyingDecision": {
+              "var": "decision"
+            },
+            "allGoodFaithProper": {
+              "var": "faith"
+            },
+            "allNoMaterialInterest": {
+              "var": "interest"
+            },
+            "allReasonablyInformed": {
+              "var": "informed"
+            },
+            "allRationalBelief": {
+              "var": "rational"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "rational"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The presumption requires rational belief of all participating directors."
+    },
+    {
+      "id": "corp-derivative-belief",
+      "variables": [
+        "believed",
+        "unreasonable"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "corp_derivative_director_belief",
+          "inputs": {
+            "believedBest": {
+              "var": "believed"
+            },
+            "noReasonablePersonWouldHold": {
+              "var": "unreasonable"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "unreasonable"
+      },
+      "expect": "disjoint",
+      "interpretation": "A belief no reasonable person would hold cannot satisfy the rational-belief finding."
+    },
+    {
+      "id": "corp-derivative-public-third",
+      "variables": [
+        "public",
+        "related",
+        "relatedIf"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "corp_derivative_third_party",
+          "inputs": {
+            "publicCompany": {
+              "var": "public"
+            },
+            "relatedParty": {
+              "var": "related"
+            },
+            "relatedIfPublic": {
+              "var": "relatedIf"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "var": "public"
+          },
+          {
+            "var": "related"
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "A public company’s related party is excluded from the third-party definition."
+    },
+    {
+      "id": "corp-derivative-private-third",
+      "variables": [
+        "public",
+        "related",
+        "relatedIf"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "corp_derivative_third_party",
+          "inputs": {
+            "publicCompany": {
+              "var": "public"
+            },
+            "relatedParty": {
+              "var": "related"
+            },
+            "relatedIfPublic": {
+              "var": "relatedIf"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "not": {
+              "var": "public"
+            }
+          },
+          {
+            "var": "relatedIf"
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "The hypothetical public-company related-party test applies to other companies."
+    },
+    {
+      "id": "corp-derivative-substitution-good-faith",
+      "variables": [
+        "good",
+        "appropriate"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "corp_derivative_substitute_order",
+          "inputs": {
+            "goodFaith": {
+              "var": "good"
+            },
+            "appropriateInAllCircumstances": {
+              "var": "appropriate"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "good"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "A substitution order requires good faith and appropriateness."
+    },
+    {
+      "id": "corp-derivative-disposal",
+      "variables": [
+        "scope",
+        "leave"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "corp_derivative_disposal",
+          "inputs": {
+            "broughtOrIntervenedWithLeave": {
+              "var": "scope"
+            },
+            "courtLeave": {
+              "var": "leave"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "leave"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Proceedings with leave cannot be discontinued, compromised or settled without Court leave."
+    },
+    {
+      "id": "corp-derivative-inspection",
+      "variables": [
+        "appointed",
+        "notice",
+        "purpose"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "corp_derivative_inspection",
+          "inputs": {
+            "appointedInvestigator": {
+              "var": "appointed"
+            },
+            "reasonableNotice": {
+              "var": "notice"
+            },
+            "connectedPurpose": {
+              "var": "purpose"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "notice"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Inspection by an appointed investigator requires reasonable notice."
+    },
+    {
+      "id": "corp-derivative-ratification-factors",
+      "variables": [
+        "ratified",
+        "considers",
+        "informed",
+        "proper"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "corp_derivative_consideration",
+          "inputs": {
+            "memberRatificationOrApproval": {
+              "var": "ratified"
+            },
+            "courtConsidersEffect": {
+              "var": "considers"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "rule": {
+            "id": "corp_derivative_mandatory_factors",
+            "inputs": {
+              "informedLevelConsidered": {
+                "var": "informed"
+              },
+              "properPurposesConsidered": {
+                "var": "proper"
+              }
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "If the Court considers ratification, it must have regard to both factors. The consideration screen alone does not establish that this duty was met."
+    },
+    {
+      "id": "corp-derivative-ratification-effects",
+      "variables": [
+        "ratified"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "corp_derivative_no_bar",
+          "inputs": {
+            "memberRatificationOrApproval": {
+              "var": "ratified"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "corp_derivative_no_automatic_outcome",
+          "inputs": {
+            "memberRatificationOrApproval": {
+              "var": "ratified"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "Ratification both leaves the leave route open and does not dictate the outcome."
     }
   ]
 }

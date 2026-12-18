@@ -1,0 +1,149 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T10:18:53.392487+00:00",
+  "source": {
+    "key": "corporations-act-2001",
+    "title": "Corporations Act 2001",
+    "version_id": "C2026C00545",
+    "url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10"
+  },
+  "provision": "236",
+  "provision_key": "v3:3fdc67a8d4412101f8f064c44be3c6e486102e41566f91eb441a5042ce919e49",
+  "locator": "Chapter 2F — Members’ rights and remedies / Part 2F.1A — Proceedings on behalf of a company by members and others / section 236 Bringing, or intervening in, proceedings on behalf of a company",
+  "extractor_version": 5,
+  "provision_sha256": "f7f5d2604e4471b92d7754ee7b47139da85ca7b3addce4c3b30e7fd05ecfa277",
+  "focus": "1",
+  "focus_span": {
+    "start": 68,
+    "end": 640,
+    "sha256": "5449c1e0e2c20b522714695f94139b98c842d5c721a7152b1328fee1809429a4"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Who can bring proceedings on behalf of the company under subsection (1)? Name the rule corp_derivative_236_eligible.",
+  "usage": {
+    "elapsed_ms": 3391.34,
+    "prompt_sha256": "6f22d1d4713d78af72546191636443fce0eb18d6a1d6f9467b738869add29f27",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 707,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 267,
+    "load_duration_ns": 132167486
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2904.1,
+        "prompt_sha256": "28c0cbcdce365e8133878f950c707dd888fbccac6cb19c66d9f4b442c674ef3b",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 463,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 255,
+        "load_duration_ns": 130791017
+      },
+      "validation_error": "formula must reference every declared input; unused inputs: ['leave_granted']"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 3391.34,
+        "prompt_sha256": "6f22d1d4713d78af72546191636443fce0eb18d6a1d6f9467b738869add29f27",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 707,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 267,
+        "load_duration_ns": 132167486
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "corp_derivative_236_eligible",
+    "meaning": "true means the person is eligible to bring proceedings on behalf of the company under subsection (1) of section 236",
+    "inputs": [
+      "member_current",
+      "member_former",
+      "member_entitled",
+      "officer_current",
+      "officer_former",
+      "leave_granted"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "member_current",
+          "value": true
+        },
+        {
+          "input": "member_former",
+          "value": true
+        },
+        {
+          "input": "member_entitled",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "officer_current",
+          "value": true
+        },
+        {
+          "input": "officer_former",
+          "value": true
+        },
+        {
+          "input": "leave_granted",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L3, L4, L5",
+    "limitations": [
+      "does not model the definition of 'related body corporate'",
+      "does not model the definition of 'leave granted' under section 237",
+      "does not model the definition of 'compromising or settling' in proceedings"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "member_current"
+          },
+          {
+            "var": "member_former"
+          },
+          {
+            "var": "member_entitled"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "officer_current"
+          },
+          {
+            "var": "officer_former"
+          },
+          {
+            "var": "leave_granted"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 68,
+    "end": 639,
+    "sha256": "128a6fcbab3f1e88ef43c00913ad282ca9ea2cd9f8530cfb3fbeea8554ac4e53"
+  },
+  "truth_table_rows": 64,
+  "true_rows": 15,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

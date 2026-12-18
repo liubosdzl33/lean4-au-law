@@ -7,6 +7,8 @@ const root = dirname(site);
 const content = join(site, 'public/content');
 const leanSources = join(site, 'public/lean-source');
 const curated = {
+  'docs/ACTS_INSTRUMENT_POWERS.md': ['Legal models', 'Acts instrument powers', 'Explore instrument powers, ongoing conditions and limits.'],
+  'reports/acts_instrument_powers_conflicts.md': ['Methods & evidence', 'Acts instrument interactions', 'Inspect power limits and local drafting disagreements.'],
   'docs/ACTS_CONSTRUCTION_DEFAULTS.md': ['Legal models', 'Acts construction defaults', 'Explore reference, material, evidence and time defaults.'],
   'reports/acts_construction_defaults_conflicts.md': ['Methods & evidence', 'Acts construction interactions', 'Inspect scoped interaction checks and local draft counterexamples.'],
   'docs/ELECTORAL_NOMINATIONS.md': ['Legal models', 'Electoral nominations', 'Explore nomination, withdrawal and deposit rules.'],

@@ -108,11 +108,18 @@ try {
   await page.getByRole('searchbox', { name: 'Search laws' }).fill('Acts Interpretation Act 1901');
   await page.locator('.law-table tbody tr').filter({ hasText: 'C2026C00117' })
     .getByRole('link', { name: 'Acts Interpretation Act 1901' }).click();
+  const instrumentLink = await page.getByRole('link', { name: /Acts instrument powers/ }).getAttribute('href');
+  assert.match(instrumentLink, /file=extra-\d+/);
   await page.getByRole('link', { name: /Acts construction defaults/ }).click();
   await page.getByRole('heading', { name: 'Inspect Lean source' }).waitFor();
   await page.getByRole('searchbox', { name: 'Find in this file' }).fill('theorem included_material_cannot_be_alternative_text');
   await page.getByRole('button', { name: 'Next match' }).click();
   await page.locator('.selected-line').getByText(/theorem included_material_cannot_be_alternative_text/).waitFor();
+  await page.goto(base + instrumentLink);
+  await page.getByRole('heading', { name: 'Inspect Lean source' }).waitFor();
+  await page.getByRole('searchbox', { name: 'Find in this file' }).fill('theorem variation_cannot_preserve_excess');
+  await page.getByRole('button', { name: 'Next match' }).click();
+  await page.locator('.selected-line').getByText(/theorem variation_cannot_preserve_excess/).waitFor();
   await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Law index', exact: true }).click();
   await page.getByRole('searchbox', { name: 'Search laws' }).fill('Commonwealth Electoral Act 1918');
   await page.locator('.law-table tbody tr').getByRole('link', { name: 'Commonwealth Electoral Act 1918' }).click();

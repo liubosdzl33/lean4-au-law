@@ -152,5 +152,12 @@
     "source_pins": "data/acts_construction_defaults_source.json",
     "model_path": "LeanAuLaw/Commonwealth/ActsConstructionDefaults.lean",
     "label": "Acts construction defaults"
+  },
+  {
+    "source_key": "acts-interpretation-act-1901",
+    "version_id": "C2026C00117",
+    "source_pins": "data/acts_instrument_powers_source.json",
+    "model_path": "LeanAuLaw/Commonwealth/ActsInstrumentPowers.lean",
+    "label": "Acts instrument powers"
   }
 ]

@@ -684,3 +684,5 @@ import LeanAuLaw.Commonwealth.GstTaxDocuments
 import LeanAuLaw.Commonwealth.ElectoralNominations
 
 import LeanAuLaw.Commonwealth.ActsConstructionDefaults
+
+import LeanAuLaw.Commonwealth.ActsInstrumentPowers

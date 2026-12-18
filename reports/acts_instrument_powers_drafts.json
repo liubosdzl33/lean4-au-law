@@ -1,0 +1,394 @@
+{
+  "config": {
+    "source_key": "acts-interpretation-act-1901",
+    "version_id": "C2026C00117",
+    "source_sha256": "0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d",
+    "model": "qwen3:8b",
+    "jobs": {
+      "33(3AA)": {
+        "binding": {
+          "section": "33",
+          "focus": "3AA",
+          "start": 1370,
+          "end": 5387,
+          "sha256": "5e2052e4a7bdac98c7f0af4856af70b6c204df0f9e22c515a5c4fb52a6e46ba2",
+          "provision_key": "v3:a7a94037f637600f4c6a267034aa2145d7ae255a35ab468286e6c71adf9b6ab5"
+        },
+        "task": "Determine whether the ongoing-condition revocation gate is met.",
+        "inputs": [
+          "required_before",
+          "capable_of_ceasing",
+          "condition_ceased",
+          "revocation_action"
+        ]
+      },
+      "33(4)": {
+        "binding": {
+          "section": "33",
+          "focus": "4",
+          "start": 3951,
+          "end": 5036,
+          "sha256": "335b0798b0e9616c5b0f62c9ba6bf146399830b4899b9c18f365076a0d0b570f",
+          "provision_key": "v3:a7a94037f637600f4c6a267034aa2145d7ae255a35ab468286e6c71adf9b6ab5"
+        },
+        "task": "Determine whether the default acting appointment is still active.",
+        "inputs": [
+          "appointment_power",
+          "approval_satisfied",
+          "permanent_appointed",
+          "within_twelve_months"
+        ]
+      },
+      "46(2)": {
+        "binding": {
+          "section": "46",
+          "focus": "2",
+          "start": 732,
+          "end": 953,
+          "sha256": "68099fa2af0150afbb34e636338fee0977e713934b1cc9c63c50abb449004bc9",
+          "provision_key": "v3:af6c9d20b332ae673ec83da56079e56e67a9a29a3c4049ac0ae2f4614a8e2638"
+        },
+        "task": "Determine whether the selected part is preserved within power under section 46(2).",
+        "inputs": [
+          "instrument_in_scope",
+          "part_within_power"
+        ]
+      }
+    }
+  },
+  "drafts": {
+    "33(3AA)": {
+      "binding": {
+        "section": "33",
+        "focus": "3AA",
+        "start": 1370,
+        "end": 5387,
+        "sha256": "5e2052e4a7bdac98c7f0af4856af70b6c204df0f9e22c515a5c4fb52a6e46ba2",
+        "provision_key": "v3:a7a94037f637600f4c6a267034aa2145d7ae255a35ab468286e6c71adf9b6ab5"
+      },
+      "status": "failed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2217.59,
+            "prompt_sha256": "7695597ca00ec10cb84e52a6de99a6817093b175d330fa5668e62f5179004a65",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 1213,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 180,
+            "load_duration_ns": 131668426,
+            "input_vocabulary": [
+              "required_before",
+              "capable_of_ceasing",
+              "condition_ceased",
+              "revocation_action"
+            ]
+          },
+          "error": "declare exactly the supplied inputs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2794.58,
+            "prompt_sha256": "40de1067d77952c4ac3e74b6cde8abe44b8a478cdb46313c8fdceae7723c78b4",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 1374,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 238,
+            "load_duration_ns": 129062120,
+            "input_vocabulary": [
+              "required_before",
+              "capable_of_ceasing",
+              "condition_ceased",
+              "revocation_action"
+            ]
+          },
+          "error": "inputs must describe specific source conditions, not generic placeholders"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 1939.56,
+            "prompt_sha256": "c50c8bf14916579214b3571f5a438a3cc28af2a67a03d9913f22bbb71970a10c",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 1245,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 155,
+            "load_duration_ns": 129730146,
+            "input_vocabulary": [
+              "required_before",
+              "capable_of_ceasing",
+              "condition_ceased",
+              "revocation_action"
+            ]
+          },
+          "error": "declare exactly the supplied inputs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 1673.91,
+            "prompt_sha256": "1d682f579ab2f3d23a0956312b9de71f274315ac38c93c733ab22eee6fc15080",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 1350,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 133,
+            "load_duration_ns": 136121163,
+            "input_vocabulary": [
+              "required_before",
+              "capable_of_ceasing",
+              "condition_ceased",
+              "revocation_action"
+            ]
+          },
+          "error": "declare exactly the supplied inputs"
+        }
+      ]
+    },
+    "33(4)": {
+      "binding": {
+        "section": "33",
+        "focus": "4",
+        "start": 3951,
+        "end": 5036,
+        "sha256": "335b0798b0e9616c5b0f62c9ba6bf146399830b4899b9c18f365076a0d0b570f",
+        "provision_key": "v3:a7a94037f637600f4c6a267034aa2145d7ae255a35ab468286e6c71adf9b6ab5"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2608.25,
+            "prompt_sha256": "dd0354668abdedfe9d5f5424781310fd0d9669c23a83c8d91d1190492836c5e4",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 535,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 208,
+            "load_duration_ns": 131969671,
+            "input_vocabulary": [
+              "appointment_power",
+              "approval_satisfied",
+              "permanent_appointed",
+              "within_twelve_months"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "default_acting_appointment_active",
+        "meaning": "true means the default acting appointment is still active",
+        "inputs": [
+          "appointment_power",
+          "approval_satisfied",
+          "permanent_appointed",
+          "within_twelve_months"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "permanent_appointed",
+              "value": false
+            },
+            {
+              "input": "within_twelve_months",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "approval_satisfied",
+              "value": true
+            },
+            {
+              "input": "appointment_power",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "Does not model the exact timing of vacancy or creation of the office",
+          "Does not model the specific conditions under which the approval is given",
+          "Does not model the exact nature of the appointment or its duration beyond 12 months"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "not": {
+                  "var": "permanent_appointed"
+                }
+              },
+              {
+                "var": "within_twelve_months"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "approval_satisfied"
+              },
+              {
+                "var": "appointment_power"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 376,
+        "sha256": "22bf9ad92f68a9069f24f43ce94d7ab9e71aa3c23a3ebc749da2964bb8bb3b99",
+        "truth_table_rows": 16,
+        "true_rows": 7,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "comparison": {
+        "cases": 16,
+        "mismatches": [
+          {
+            "inputs": {
+              "appointment_power": false,
+              "approval_satisfied": false,
+              "permanent_appointed": false,
+              "within_twelve_months": true
+            },
+            "candidate": true,
+            "reference": false
+          },
+          {
+            "inputs": {
+              "appointment_power": false,
+              "approval_satisfied": true,
+              "permanent_appointed": false,
+              "within_twelve_months": true
+            },
+            "candidate": true,
+            "reference": false
+          },
+          {
+            "inputs": {
+              "appointment_power": true,
+              "approval_satisfied": false,
+              "permanent_appointed": false,
+              "within_twelve_months": true
+            },
+            "candidate": true,
+            "reference": false
+          },
+          {
+            "inputs": {
+              "appointment_power": true,
+              "approval_satisfied": true,
+              "permanent_appointed": false,
+              "within_twelve_months": false
+            },
+            "candidate": true,
+            "reference": false
+          },
+          {
+            "inputs": {
+              "appointment_power": true,
+              "approval_satisfied": true,
+              "permanent_appointed": true,
+              "within_twelve_months": false
+            },
+            "candidate": true,
+            "reference": false
+          },
+          {
+            "inputs": {
+              "appointment_power": true,
+              "approval_satisfied": true,
+              "permanent_appointed": true,
+              "within_twelve_months": true
+            },
+            "candidate": true,
+            "reference": false
+          }
+        ]
+      }
+    },
+    "46(2)": {
+      "binding": {
+        "section": "46",
+        "focus": "2",
+        "start": 732,
+        "end": 953,
+        "sha256": "68099fa2af0150afbb34e636338fee0977e713934b1cc9c63c50abb449004bc9",
+        "provision_key": "v3:af6c9d20b332ae673ec83da56079e56e67a9a29a3c4049ac0ae2f4614a8e2638"
+      },
+      "status": "failed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1438.85,
+            "prompt_sha256": "5d17da1aa9e0d7badbd1b8ee2ba1bf178553682c0475962f976b6062dac755e0",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 359,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 130,
+            "load_duration_ns": 127395250,
+            "input_vocabulary": [
+              "instrument_in_scope",
+              "part_within_power"
+            ]
+          },
+          "error": "declare exactly the supplied inputs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 1512.95,
+            "prompt_sha256": "74352d501ad4457b81b744a417f11c0096779f93f08de9a8ea6ae670e7040791",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 478,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 108,
+            "load_duration_ns": 128655938,
+            "input_vocabulary": [
+              "instrument_in_scope",
+              "part_within_power"
+            ]
+          },
+          "error": "declare exactly the supplied inputs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 1528.97,
+            "prompt_sha256": "4d0faccfa2285b1ec3ce01450d01544f1a1f58221c0e3e29eeb26ca7755685c0",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 391,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 131,
+            "load_duration_ns": 137919381,
+            "input_vocabulary": [
+              "instrument_in_scope",
+              "part_within_power"
+            ]
+          },
+          "error": "declare exactly the supplied inputs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 1558.65,
+            "prompt_sha256": "bcf0f6530652c44937b30ea781ca01891a644d89211bde50d342e09842de426d",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 479,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 109,
+            "load_duration_ns": 134804058,
+            "input_vocabulary": [
+              "instrument_in_scope",
+              "part_within_power"
+            ]
+          },
+          "error": "declare exactly the supplied inputs"
+        }
+      ]
+    }
+  }
+}

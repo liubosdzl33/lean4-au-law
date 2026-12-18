@@ -25,7 +25,7 @@ export default function Walkthrough({ section }: { section: string | null }) {
   const passes = example.truthTable[mask];
   const gates = [
     ['Civil proceeding and available maker', values[0] && values[1]],
-    ['Qualifying evidence route', values[2] || values[3]],
+      ['Qualifying evidence route', values[2] || values[3]],
     ['Reason for not calling the maker', values[4] || values[5] || values[6]],
   ] as const;
   return <div className="page-width feature-page walkthrough">
@@ -34,18 +34,18 @@ export default function Walkthrough({ section }: { section: string | null }) {
     <h1>From source to a Lean rule</h1>
     <p className="page-lead">Follow one selected provision of the Evidence Act 1995. Change the supplied findings to see how its reviewed Boolean model responds.</p>
     <ol className="walk-steps" aria-label="Tutorial stages">
-      <li><a href="#/learn?section=source"><span>01</span> Read the source</a></li>
-      <li><a href="#/learn?section=experiment"><span>02</span> Test the conditions</a></li>
-      <li><a href="#/learn?section=definition"><span>03</span> Inspect Lean</a></li>
+      <li><a href="#/learn?section=source"><span>01</span> Source</a></li>
+      <li><a href="#/learn?section=experiment"><span>02</span> Test</a></li>
+      <li><a href="#/learn?section=definition"><span>03</span> Lean</a></li>
     </ol>
     <section id="source" className="walk-section">
       <div><div className="eyebrow">01 · SOURCE</div><h2>Start with the provision</h2></div>
       <div>
         <p>Section 64(2) concerns a selected civil hearsay route where the maker is available. Read the pinned compilation and the project’s review notes before interpreting the model.</p>
         <div className="walk-links">
-          <a className="text-link" href={example.source.url}>Official compilation · {example.source.version_id}</a>
-          <a className="text-link" href={docHref('civil_hearsay')}>Civil hearsay guide</a>
-          <a className="text-link" href={repo + '/blob/main/data/review_specs/evidence_64.json'}>Review specification</a>
+          <a className="text-link" href={example.source.url}>Official text</a>
+          <a className="text-link" href={docHref('civil_hearsay')}>Hearsay guide</a>
+          <a className="text-link" href={repo + '/blob/main/data/review_specs/evidence_64.json'}>Review notes</a>
         </div>
       </div>
     </section>
@@ -74,9 +74,9 @@ export default function Walkthrough({ section }: { section: string | null }) {
         <p>The browser uses a truth table generated from the reviewed rule ledger. Lean checks the repository’s definitions and theorems during the build. This demonstration does not determine admissibility under the whole Act.</p>
         <pre className="walk-code"><code>{example.definition.replaceAll(' && ', ' &&\n    ')}</code></pre>
         <div className="walk-links">
-          <a className="text-link" href={sourceHref(example.source.key, example.source.version_id, 'model', example.definitionLine)}>Read definition</a>
-          <a className="text-link" href={repo + '/blob/main/' + leanPath}>GitHub source</a>
-          <a className="text-link" href={docHref('reproduce')}>Checks guide</a>
+          <a className="text-link" href={sourceHref(example.source.key, example.source.version_id, 'model', example.definitionLine)}>Lean code</a>
+          <a className="text-link" href={repo + '/blob/main/' + leanPath}>GitHub</a>
+          <a className="text-link" href={docHref('reproduce')}>Checks</a>
           <a className="text-link" href={docHref('contributing')}>Contribute</a>
         </div>
       </div>

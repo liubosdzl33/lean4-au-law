@@ -53,7 +53,7 @@ export default function SourcePage({ lawKey, file, line }: { lawKey: string; fil
     <div className="source-tabs" aria-label="Source files">
       {(['model', 'structure'] as const).map(item => (item === 'model' ? law.model_path : law.structure_path) &&
         <a key={item} href={sourceHref(law.key, law.version, item)} aria-current={item === kind ? 'page' : undefined}>
-          {item === 'model' ? 'Selected model' : 'Source structure'}
+          {item === 'model' ? 'Model' : 'Structure'}
         </a>)}
       {extras.map((model, index) => <a key={model.model_path}
         href={sourceHref(law.key, law.version, `extra-${index}`)}
@@ -63,7 +63,7 @@ export default function SourcePage({ lawKey, file, line }: { lawKey: string; fil
     {error ? <p role="alert">Could not load the source file. <a href={repo + '/blob/main/' + path}>GitHub</a>.</p> :
       !lines ? <p role="status">Loading source…</p> : <>
       <form className="reader-search" onSubmit={event => { event.preventDefault(); const n = nextMatch(); if (n) window.location.hash = href(n).slice(1); }}>
-        <label>Find in this file<input type="search" value={query} onChange={event => setQuery(event.target.value)} placeholder="Definition or theorem name"/></label>
+        <label>Find in this file<input type="search" value={query} onChange={event => setQuery(event.target.value)} placeholder="Definition or theorem"/></label>
         <button className="filter-reset" aria-label="Next match" disabled={!matches.length}>Next</button>
         <span role="status">{query.trim() ? matches.length + ' matching lines' : lines.length.toLocaleString() + ' lines'}</span>
       </form>

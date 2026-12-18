@@ -71,14 +71,14 @@ try {
   await page.getByRole('heading', { name: 'See a rule in action' }).waitFor();
   await page.getByRole('button', { name: 'Document route' }).click();
   await page.getByText('A qualifying document and undue expense satisfy the selected conditions.').waitFor();
-  await page.getByRole('button', { name: 'No reason supplied' }).click();
+  await page.getByRole('button', { name: 'No reason' }).click();
   await page.getByText('Selected gate does not pass').waitFor();
-  await page.getByText('Inspect the Lean definition').click();
+  await page.getByText('Lean code', { exact: true }).click();
   await page.locator('.example-panel pre').getByText(/evidence_civil_available_expense_exception/).waitFor();
   await page.getByRole('button', { name: 'Witness route' }).click();
   await page.locator('.hero-tutorial-link').click();
   await page.getByRole('heading', { name: 'From source to a Lean rule' }).waitFor();
-  await page.getByRole('link', { name: /Official compilation/ }).waitFor();
+  await page.getByRole('link', { name: 'Official text' }).waitFor();
   await page.getByRole('checkbox', { name: /Civil proceeding/ }).uncheck();
   await page.getByText('Selected gate does not pass').waitFor();
   await page.getByRole('button', { name: 'Reset' }).click();
@@ -87,7 +87,7 @@ try {
   await page.getByText('Selected gate does not pass').waitFor();
   await page.getByRole('checkbox', { name: /Qualifying document/ }).check();
   await page.getByText('Selected gate passes').waitFor();
-  await page.getByRole('link', { name: /03 Inspect Lean/ }).click();
+  await page.getByRole('link', { name: /03 Lean/ }).click();
   assert.match(page.url(), /#\/learn\?section=definition/);
   await page.getByRole('heading', { name: 'Inspect the definition' }).waitFor();
   await page.goto(base);
@@ -166,7 +166,7 @@ try {
   assert.match(page.url(), /[?&]line=\d+/);
   await page.reload();
   await page.locator('.selected-line').getByText(/def overseasApplicant94/).waitFor();
-  await page.getByRole('link', { name: 'Source structure', exact: true }).click();
+  await page.getByRole('link', { name: 'Structure', exact: true }).click();
   await page.getByText(/SourceCommonwealthElectoralAct1918\.lean/).waitFor();
   await page.locator('.source-line').first().waitFor();
   await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Laws', exact: true }).click();
@@ -268,7 +268,7 @@ try {
   for (const [slug, title] of [['tutorials', 'Tutorials'], ['how-to', 'How-to guides'],
     ['reference', 'Reference'], ['explanation', 'Explanation']]) {
     await page.locator('.docs-intro-card').filter({ has: page.getByRole('heading', { name: title, exact: true }) })
-      .getByRole('link', { name: 'Open guide for ' + title }).click();
+      .getByRole('link', { name: 'Guide for ' + title }).click();
     assert.match(page.url(), new RegExp('#/guide/' + slug + '$'));
     await page.getByRole('heading', { name: title, exact: true }).waitFor();
     await page.getByRole('heading', { name: 'Suggested reading' }).waitFor();

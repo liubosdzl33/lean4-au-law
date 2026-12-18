@@ -86,7 +86,7 @@ function ExamplePreview() {
   const examples = [
     { label: 'Witness route', findings: [true, true, true, false, false, true, false], note: 'A qualifying witness and undue delay satisfy the selected conditions.' },
     { label: 'Document route', findings: [true, true, false, true, true, false, false], note: 'A qualifying document and undue expense satisfy the selected conditions.' },
-    { label: 'No reason supplied', findings: [true, true, true, false, false, false, false], note: 'Neither undue expense, undue delay nor impracticability is supplied.' },
+    { label: 'No reason', findings: [true, true, true, false, false, false, false], note: 'Neither undue expense, undue delay nor impracticability is supplied.' },
   ];
   const selected = examples[scenario];
   const mask = selected.findings.reduce((n, value, i) => n | (Number(value) << i), 0);
@@ -96,7 +96,7 @@ function ExamplePreview() {
       <h2 id="example-heading">See a rule in action</h2>
       <p>Evidence Act 1995, section 64(2) supplies a useful example of a civil hearsay route. Try hypothetical findings and inspect the selected rule.</p>
       <div className="walk-links">
-        <a className="text-link" href={example.source.url}>Official compilation <Icon name="external" size={16}/></a>
+        <a className="text-link" href={example.source.url}>Official text <Icon name="external" size={16}/></a>
         <a className="text-link" href="#/learn">Tutorial <Icon name="arrow" size={17}/></a>
       </div>
     </div>
@@ -110,7 +110,7 @@ function ExamplePreview() {
         <p>{selected.note}</p>
       </div>
       <details>
-        <summary>Inspect the Lean definition</summary>
+        <summary>Lean code</summary>
         <pre className="walk-code"><code>{example.definition.replaceAll(' && ', ' &&\n    ')}</code></pre>
       </details>
       <p className="example-limit">The browser uses a generated truth table. The result covers this selected model and does not determine admissibility.</p>
@@ -404,7 +404,7 @@ function DocsIntro({ section }: { section: string | null }) {
         <span className="card-icon"><Icon name={path.icon}/></span>
         <h2>{path.title}</h2><p>{path.description}</p>
         <ul>{path.links.map(([label, id]) => <li key={id}><a href={guideLink(id)}>{label} <Icon name="arrow" size={15}/></a></li>)}</ul>
-        <a className="guide-path-link" href={'#/guide/' + path.slug}>Open guide <Icon name="arrow" size={15}/><span className="sr-only"> for {path.title}</span></a>
+        <a className="guide-path-link" href={'#/guide/' + path.slug}>Guide <Icon name="arrow" size={15}/><span className="sr-only"> for {path.title}</span></a>
       </section>)}</div>
       <p className="docs-intro-note">Use the documentation index to browse all project guides and reports.</p>
       <p className="docs-intro-note"><a className="text-link" href={docHref('portal_reader_guide')}>Reader guide <Icon name="arrow" size={16}/></a></p>
@@ -438,7 +438,7 @@ function DocsIntro({ section }: { section: string | null }) {
 }
 function GuidePage({ slug }: { slug: string }) {
   const path = guidePaths.find(item => item.slug === slug);
-  if (!path) return <div className="page-width feature-page"><h1>Guide path not found</h1><a className="text-link" href="#/docs">Return to documentation</a></div>;
+  if (!path) return <div className="page-width feature-page"><h1>Guide path not found</h1><a className="text-link" href="#/docs">Docs</a></div>;
   return <div className="page-width feature-page guide-page">
     <div className="breadcrumbs"><a href="#/">Portal</a><span>/</span><a href="#/docs">Documentation</a><span>/</span>{path.title}</div>
     <div className="eyebrow"><span className="pixel-dot"/> DIÁTAXIS GUIDE</div>

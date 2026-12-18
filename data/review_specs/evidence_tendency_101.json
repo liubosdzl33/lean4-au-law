@@ -1,0 +1,122 @@
+{
+  "source_key": "evidence-act-1995",
+  "version_id": "C2025C00340",
+  "source_sha256": "d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313",
+  "provision": "101",
+  "provision_key": "v3:0c365f8580ea82e79468e93663fff00e767de11ed433c5e6a96a419dc52562c3",
+  "provision_sha256": "0fc13074ffd4122161a788a45296f05dcba08962f7547602cda970bee19638fe",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "101": {
+      "start": 0,
+      "end": 782,
+      "sha256": "0fc13074ffd4122161a788a45296f05dcba08962f7547602cda970bee19638fe"
+    },
+    "101(1)": {
+      "start": 94,
+      "end": 198,
+      "sha256": "6b8d99e3a24216340259e905b563aef093d4af3b53e9950c5a4008ffad7f1f0a"
+    },
+    "101(2)": {
+      "start": 199,
+      "end": 474,
+      "sha256": "df2839bb1edfa2f098d8e4217864d5303ed1335a95e3914ae6fac4554bdb9801"
+    },
+    "101(3)": {
+      "start": 475,
+      "end": 625,
+      "sha256": "8061133c40a833ff9bbc7582321b14015fef95b4a58958f7c956714f99470586"
+    },
+    "101(4)": {
+      "start": 626,
+      "end": 782,
+      "sha256": "95ed2c482e5c943425a46dfc07d6101a3dbdc340771f844dc12b6b24a1dcc413"
+    }
+  },
+  "rules": [
+    {
+      "id": "evidence_tendency_prosecution_bar",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "criminal",
+        "prosecutionAdduces",
+        "aboutDefendant",
+        "usedAgainstDefendant",
+        "substantiallyOutweighs"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "criminal"
+          },
+          {
+            "var": "prosecutionAdduces"
+          },
+          {
+            "var": "aboutDefendant"
+          },
+          {
+            "var": "usedAgainstDefendant"
+          },
+          {
+            "not": {
+              "var": "substantiallyOutweighs"
+            }
+          }
+        ]
+      },
+      "review_note": "In a criminal proceeding prosecution tendency or coincidence evidence about a defendant cannot be used against that defendant unless probative value substantially outweighs prejudice, subject to subsections (3) and (4).",
+      "passage_ids": [
+        "101(2)"
+      ]
+    },
+    {
+      "id": "evidence_tendency_tendency_prosecution_exception",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "prosecutionAdduces",
+        "explainsOrContradictsDefendantSameKind"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "prosecutionAdduces"
+          },
+          {
+            "var": "explainsOrContradictsDefendantSameKind"
+          }
+        ]
+      },
+      "review_note": "Section 101 does not apply to tendency evidence adduced by the prosecution to explain or contradict tendency evidence adduced by the defendant.",
+      "passage_ids": [
+        "101(3)"
+      ]
+    },
+    {
+      "id": "evidence_tendency_coincidence_prosecution_exception",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "prosecutionAdduces",
+        "explainsOrContradictsDefendantSameKind"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "prosecutionAdduces"
+          },
+          {
+            "var": "explainsOrContradictsDefendantSameKind"
+          }
+        ]
+      },
+      "review_note": "Section 101 does not apply to coincidence evidence adduced by the prosecution to explain or contradict coincidence evidence adduced by the defendant.",
+      "passage_ids": [
+        "101(4)"
+      ]
+    }
+  ]
+}

@@ -6220,6 +6220,345 @@ theorem evidence_judgments_savings_depends_on_resJudicataOrIssueEstoppelLaw :
 theorem evidence_judgments_savings_rejecting_assignment :
     evidence_judgments_savings false false false = false := rfl
 
+/- Reviewed on 2026-12-19. Part 3.6 excludes credibility-only evidence, proceedings so far as they relate to bail or sentencing, and character, reputation, conduct or tendency that is a fact in issue.
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.6 — Tendency and coincidence / section 94 Application.
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: 3f0ad2fcff846dccedbdf6a0bc3ddd48ea89f9e372b1ba84f34b93e1403b2f61. -/
+def evidence_tendency_applies (onlyWitnessCredibility relatesToBailOrSentencing characterOrTendencyFactInIssue : Bool) : Bool :=
+  (!(onlyWitnessCredibility || relatesToBailOrSentencing || characterOrTendencyFactInIssue))
+theorem evidence_tendency_applies_satisfying_assignment :
+    evidence_tendency_applies false false false = true := rfl
+theorem evidence_tendency_applies_depends_on_onlyWitnessCredibility :
+    (evidence_tendency_applies false false false = true) ∧
+      evidence_tendency_applies true false false = false := by constructor <;> rfl
+theorem evidence_tendency_applies_depends_on_relatesToBailOrSentencing :
+    (evidence_tendency_applies false false false = true) ∧
+      evidence_tendency_applies false true false = false := by constructor <;> rfl
+theorem evidence_tendency_applies_depends_on_characterOrTendencyFactInIssue :
+    (evidence_tendency_applies false false false = true) ∧
+      evidence_tendency_applies false false true = false := by constructor <;> rfl
+theorem evidence_tendency_applies_rejecting_assignment :
+    evidence_tendency_applies false false true = false := rfl
+
+/- Reviewed on 2026-12-19. Evidence inadmissible under this Part for a particular matter must not be used to prove that matter even if relevant for another purpose.
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.6 — Tendency and coincidence / section 95 Use of evidence for other purposes / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: 4cbc8b4c1dc25aacfc618f00829eb92645e66c0eb03d4a7135b00439834b9d02. -/
+def evidence_tendency_matter_bar (inadmissibleForMatter usedToProveMatter : Bool) : Bool :=
+  (inadmissibleForMatter && usedToProveMatter)
+theorem evidence_tendency_matter_bar_satisfying_assignment :
+    evidence_tendency_matter_bar true true = true := rfl
+theorem evidence_tendency_matter_bar_depends_on_inadmissibleForMatter :
+    (evidence_tendency_matter_bar false true = false) ∧
+      evidence_tendency_matter_bar true true = true := by constructor <;> rfl
+theorem evidence_tendency_matter_bar_depends_on_usedToProveMatter :
+    (evidence_tendency_matter_bar true false = false) ∧
+      evidence_tendency_matter_bar true true = true := by constructor <;> rfl
+theorem evidence_tendency_matter_bar_rejecting_assignment :
+    evidence_tendency_matter_bar false false = false := rfl
+
+/- Reviewed on 2026-12-19. Evidence unusable against a party for a particular matter must not be used against that party for that matter even if relevant for another purpose.
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.6 — Tendency and coincidence / section 95 Use of evidence for other purposes / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: 4cbc8b4c1dc25aacfc618f00829eb92645e66c0eb03d4a7135b00439834b9d02. -/
+def evidence_tendency_party_bar (unusableAgainstPartyForMatter usedAgainstPartyForMatter : Bool) : Bool :=
+  (unusableAgainstPartyForMatter && usedAgainstPartyForMatter)
+theorem evidence_tendency_party_bar_satisfying_assignment :
+    evidence_tendency_party_bar true true = true := rfl
+theorem evidence_tendency_party_bar_depends_on_unusableAgainstPartyForMatter :
+    (evidence_tendency_party_bar false true = false) ∧
+      evidence_tendency_party_bar true true = true := by constructor <;> rfl
+theorem evidence_tendency_party_bar_depends_on_usedAgainstPartyForMatter :
+    (evidence_tendency_party_bar true false = false) ∧
+      evidence_tendency_party_bar true true = true := by constructor <;> rfl
+theorem evidence_tendency_party_bar_rejecting_assignment :
+    evidence_tendency_party_bar false false = false := rfl
+
+/- Reviewed on 2026-12-19. A reference in this Part to doing an act includes failing to do that act.
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.6 — Tendency and coincidence / section 96 Failure to act.
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: 5f986c15e31538cc3c00216750279b28f2c0ff39e7bbbcb96a77bf53da4f8dc3. -/
+def evidence_tendency_act_reference (doingAct failingToDoAct : Bool) : Bool :=
+  (doingAct || failingToDoAct)
+theorem evidence_tendency_act_reference_satisfying_assignment :
+    evidence_tendency_act_reference false true = true := rfl
+theorem evidence_tendency_act_reference_depends_on_doingAct :
+    (evidence_tendency_act_reference false false = false) ∧
+      evidence_tendency_act_reference true false = true := by constructor <;> rfl
+theorem evidence_tendency_act_reference_depends_on_failingToDoAct :
+    (evidence_tendency_act_reference false false = false) ∧
+      evidence_tendency_act_reference false true = true := by constructor <;> rfl
+theorem evidence_tendency_act_reference_rejecting_assignment :
+    evidence_tendency_act_reference false false = false := rfl
+
+/- Reviewed on 2026-12-19. For evidence within the tendency rule, the notice and significant probative value conditions are required, subject to subsection (2) and other exceptions. The court evaluates value alone or with other evidence of the adducing party.
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.6 — Tendency and coincidence / section 97 The tendency rule / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: ec5e76f168251c9c1f0265dc28e532237fd833236e27b3f0d7392bcf34895858. -/
+def evidence_tendency_tendency_gate (withinRuleAfterDirections reasonableWrittenNoticeToEach noticeException courtThinksSignificant : Bool) : Bool :=
+  ((!withinRuleAfterDirections) || ((reasonableWrittenNoticeToEach || noticeException) && courtThinksSignificant))
+theorem evidence_tendency_tendency_gate_satisfying_assignment :
+    evidence_tendency_tendency_gate false false false false = true := rfl
+theorem evidence_tendency_tendency_gate_depends_on_withinRuleAfterDirections :
+    (evidence_tendency_tendency_gate false false false false = true) ∧
+      evidence_tendency_tendency_gate true false false false = false := by constructor <;> rfl
+theorem evidence_tendency_tendency_gate_depends_on_reasonableWrittenNoticeToEach :
+    (evidence_tendency_tendency_gate true false false true = false) ∧
+      evidence_tendency_tendency_gate true true false true = true := by constructor <;> rfl
+theorem evidence_tendency_tendency_gate_depends_on_noticeException :
+    (evidence_tendency_tendency_gate true false false true = false) ∧
+      evidence_tendency_tendency_gate true false true true = true := by constructor <;> rfl
+theorem evidence_tendency_tendency_gate_depends_on_courtThinksSignificant :
+    (evidence_tendency_tendency_gate true false true false = false) ∧
+      evidence_tendency_tendency_gate true false true true = true := by constructor <;> rfl
+theorem evidence_tendency_tendency_gate_rejecting_assignment :
+    evidence_tendency_tendency_gate true false false false = false := rfl
+
+/- Reviewed on 2026-12-19. Subsection (2) removes the notice requirement for a section 100 direction or evidence explaining or contradicting the other party’s tendency evidence. Significant value remains required under subsection (1).
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.6 — Tendency and coincidence / section 97 The tendency rule / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: ec5e76f168251c9c1f0265dc28e532237fd833236e27b3f0d7392bcf34895858. -/
+def evidence_tendency_tendency_notice_exception (inAccordanceWithSection100Direction explainsOrContradictsOtherPartySameKind : Bool) : Bool :=
+  (inAccordanceWithSection100Direction || explainsOrContradictsOtherPartySameKind)
+theorem evidence_tendency_tendency_notice_exception_satisfying_assignment :
+    evidence_tendency_tendency_notice_exception false true = true := rfl
+theorem evidence_tendency_tendency_notice_exception_depends_on_inAccordanceWithSection100Direction :
+    (evidence_tendency_tendency_notice_exception false false = false) ∧
+      evidence_tendency_tendency_notice_exception true false = true := by constructor <;> rfl
+theorem evidence_tendency_tendency_notice_exception_depends_on_explainsOrContradictsOtherPartySameKind :
+    (evidence_tendency_tendency_notice_exception false false = false) ∧
+      evidence_tendency_tendency_notice_exception false true = true := by constructor <;> rfl
+theorem evidence_tendency_tendency_notice_exception_rejecting_assignment :
+    evidence_tendency_tendency_notice_exception false false = false := rfl
+
+/- Reviewed on 2026-12-19. For evidence within the coincidence rule, the notice and significant probative value conditions are required, subject to subsection (2) and other exceptions. The court evaluates value alone or with other evidence of the adducing party.
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.6 — Tendency and coincidence / section 98 The coincidence rule / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: 75692fb65cb3efaf1394e28092c0d8d7859a4765514835a957ec3ae0d648d148. -/
+def evidence_tendency_coincidence_gate (withinRuleAfterDirections reasonableWrittenNoticeToEach noticeException courtThinksSignificant : Bool) : Bool :=
+  ((!withinRuleAfterDirections) || ((reasonableWrittenNoticeToEach || noticeException) && courtThinksSignificant))
+theorem evidence_tendency_coincidence_gate_satisfying_assignment :
+    evidence_tendency_coincidence_gate false false false false = true := rfl
+theorem evidence_tendency_coincidence_gate_depends_on_withinRuleAfterDirections :
+    (evidence_tendency_coincidence_gate false false false false = true) ∧
+      evidence_tendency_coincidence_gate true false false false = false := by constructor <;> rfl
+theorem evidence_tendency_coincidence_gate_depends_on_reasonableWrittenNoticeToEach :
+    (evidence_tendency_coincidence_gate true false false true = false) ∧
+      evidence_tendency_coincidence_gate true true false true = true := by constructor <;> rfl
+theorem evidence_tendency_coincidence_gate_depends_on_noticeException :
+    (evidence_tendency_coincidence_gate true false false true = false) ∧
+      evidence_tendency_coincidence_gate true false true true = true := by constructor <;> rfl
+theorem evidence_tendency_coincidence_gate_depends_on_courtThinksSignificant :
+    (evidence_tendency_coincidence_gate true false true false = false) ∧
+      evidence_tendency_coincidence_gate true false true true = true := by constructor <;> rfl
+theorem evidence_tendency_coincidence_gate_rejecting_assignment :
+    evidence_tendency_coincidence_gate true false false false = false := rfl
+
+/- Reviewed on 2026-12-19. Subsection (2) removes the notice requirement for a section 100 direction or evidence explaining or contradicting the other party’s coincidence evidence. Significant value remains required under subsection (1).
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.6 — Tendency and coincidence / section 98 The coincidence rule / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: 75692fb65cb3efaf1394e28092c0d8d7859a4765514835a957ec3ae0d648d148. -/
+def evidence_tendency_coincidence_notice_exception (inAccordanceWithSection100Direction explainsOrContradictsOtherPartySameKind : Bool) : Bool :=
+  (inAccordanceWithSection100Direction || explainsOrContradictsOtherPartySameKind)
+theorem evidence_tendency_coincidence_notice_exception_satisfying_assignment :
+    evidence_tendency_coincidence_notice_exception false true = true := rfl
+theorem evidence_tendency_coincidence_notice_exception_depends_on_inAccordanceWithSection100Direction :
+    (evidence_tendency_coincidence_notice_exception false false = false) ∧
+      evidence_tendency_coincidence_notice_exception true false = true := by constructor <;> rfl
+theorem evidence_tendency_coincidence_notice_exception_depends_on_explainsOrContradictsOtherPartySameKind :
+    (evidence_tendency_coincidence_notice_exception false false = false) ∧
+      evidence_tendency_coincidence_notice_exception false true = true := by constructor <;> rfl
+theorem evidence_tendency_coincidence_notice_exception_rejecting_assignment :
+    evidence_tendency_coincidence_notice_exception false false = false := rfl
+
+/- Reviewed on 2026-12-19. A notice under section 97 or 98 must comply with any applicable regulations or rules of court made for section 99. The input is the finding of compliance.
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.6 — Tendency and coincidence / section 99 Requirements for notices.
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: 6f1f19691d4fd83d1559364d292528eb91a2188f70366c9c1c6e441edefd066f. -/
+def evidence_tendency_notice_rules (compliesWithApplicableRegulationsAndCourtRules : Bool) : Bool :=
+  compliesWithApplicableRegulationsAndCourtRules
+theorem evidence_tendency_notice_rules_satisfying_assignment :
+    evidence_tendency_notice_rules true = true := rfl
+theorem evidence_tendency_notice_rules_depends_on_compliesWithApplicableRegulationsAndCourtRules :
+    (evidence_tendency_notice_rules false = false) ∧
+      evidence_tendency_notice_rules true = true := by constructor <;> rfl
+theorem evidence_tendency_notice_rules_rejecting_assignment :
+    evidence_tendency_notice_rules false = false := rfl
+
+/- Reviewed on 2026-12-19. On a party’s application the court may direct that the tendency rule does not apply to particular evidence despite failure to give notice. The direction is discretionary and its conditions must also be considered.
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.6 — Tendency and coincidence / section 100 Court may dispense with notice requirements / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: caa3a8c629e021f8850bdc8aca404f5a87a6f9c4ebbb8f40c64e502a3ba5bd38. -/
+def evidence_tendency_tendency_direction (partyApplies particularEvidence courtDirectsDisapplication : Bool) : Bool :=
+  (partyApplies && particularEvidence && courtDirectsDisapplication)
+theorem evidence_tendency_tendency_direction_satisfying_assignment :
+    evidence_tendency_tendency_direction true true true = true := rfl
+theorem evidence_tendency_tendency_direction_depends_on_partyApplies :
+    (evidence_tendency_tendency_direction false true true = false) ∧
+      evidence_tendency_tendency_direction true true true = true := by constructor <;> rfl
+theorem evidence_tendency_tendency_direction_depends_on_particularEvidence :
+    (evidence_tendency_tendency_direction true false true = false) ∧
+      evidence_tendency_tendency_direction true true true = true := by constructor <;> rfl
+theorem evidence_tendency_tendency_direction_depends_on_courtDirectsDisapplication :
+    (evidence_tendency_tendency_direction true true false = false) ∧
+      evidence_tendency_tendency_direction true true true = true := by constructor <;> rfl
+theorem evidence_tendency_tendency_direction_rejecting_assignment :
+    evidence_tendency_tendency_direction false false false = false := rfl
+
+/- Reviewed on 2026-12-19. On a party’s application the court may direct that the coincidence rule does not apply to particular evidence despite failure to give notice. The direction is discretionary and its conditions must also be considered.
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.6 — Tendency and coincidence / section 100 Court may dispense with notice requirements / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: caa3a8c629e021f8850bdc8aca404f5a87a6f9c4ebbb8f40c64e502a3ba5bd38. -/
+def evidence_tendency_coincidence_direction (partyApplies particularEvidence courtDirectsDisapplication : Bool) : Bool :=
+  (partyApplies && particularEvidence && courtDirectsDisapplication)
+theorem evidence_tendency_coincidence_direction_satisfying_assignment :
+    evidence_tendency_coincidence_direction true true true = true := rfl
+theorem evidence_tendency_coincidence_direction_depends_on_partyApplies :
+    (evidence_tendency_coincidence_direction false true true = false) ∧
+      evidence_tendency_coincidence_direction true true true = true := by constructor <;> rfl
+theorem evidence_tendency_coincidence_direction_depends_on_particularEvidence :
+    (evidence_tendency_coincidence_direction true false true = false) ∧
+      evidence_tendency_coincidence_direction true true true = true := by constructor <;> rfl
+theorem evidence_tendency_coincidence_direction_depends_on_courtDirectsDisapplication :
+    (evidence_tendency_coincidence_direction true true false = false) ∧
+      evidence_tendency_coincidence_direction true true true = true := by constructor <;> rfl
+theorem evidence_tendency_coincidence_direction_rejecting_assignment :
+    evidence_tendency_coincidence_direction false false false = false := rfl
+
+/- Reviewed on 2026-12-19. In a civil proceeding the party’s application may be made without notice to one or more other parties.
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.6 — Tendency and coincidence / section 100 Court may dispense with notice requirements / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: caa3a8c629e021f8850bdc8aca404f5a87a6f9c4ebbb8f40c64e502a3ba5bd38. -/
+def evidence_tendency_civil_application (civilProceeding partyApplies : Bool) : Bool :=
+  (civilProceeding && partyApplies)
+theorem evidence_tendency_civil_application_satisfying_assignment :
+    evidence_tendency_civil_application true true = true := rfl
+theorem evidence_tendency_civil_application_depends_on_civilProceeding :
+    (evidence_tendency_civil_application false true = false) ∧
+      evidence_tendency_civil_application true true = true := by constructor <;> rfl
+theorem evidence_tendency_civil_application_depends_on_partyApplies :
+    (evidence_tendency_civil_application true false = false) ∧
+      evidence_tendency_civil_application true true = true := by constructor <;> rfl
+theorem evidence_tendency_civil_application_rejecting_assignment :
+    evidence_tendency_civil_application false false = false := rfl
+
+/- Reviewed on 2026-12-19. A direction may be given at or before the hearing and is subject to any conditions the court thinks fit.
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.6 — Tendency and coincidence / section 100 Court may dispense with notice requirements / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: caa3a8c629e021f8850bdc8aca404f5a87a6f9c4ebbb8f40c64e502a3ba5bd38. -/
+def evidence_tendency_direction_conditions (courtDirected atOrBeforeHearing conditionsSatisfied : Bool) : Bool :=
+  (courtDirected && atOrBeforeHearing && conditionsSatisfied)
+theorem evidence_tendency_direction_conditions_satisfying_assignment :
+    evidence_tendency_direction_conditions true true true = true := rfl
+theorem evidence_tendency_direction_conditions_depends_on_courtDirected :
+    (evidence_tendency_direction_conditions false true true = false) ∧
+      evidence_tendency_direction_conditions true true true = true := by constructor <;> rfl
+theorem evidence_tendency_direction_conditions_depends_on_atOrBeforeHearing :
+    (evidence_tendency_direction_conditions true false true = false) ∧
+      evidence_tendency_direction_conditions true true true = true := by constructor <;> rfl
+theorem evidence_tendency_direction_conditions_depends_on_conditionsSatisfied :
+    (evidence_tendency_direction_conditions true true false = false) ∧
+      evidence_tendency_direction_conditions true true true = true := by constructor <;> rfl
+theorem evidence_tendency_direction_conditions_rejecting_assignment :
+    evidence_tendency_direction_conditions false false false = false := rfl
+
+/- Reviewed on 2026-12-19. In a criminal proceeding prosecution tendency or coincidence evidence about a defendant cannot be used against that defendant unless probative value substantially outweighs prejudice, subject to subsections (3) and (4).
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.6 — Tendency and coincidence / section 101 Further restrictions on tendency evidence and coincidence evidence adduced by prosecution / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: 0fc13074ffd4122161a788a45296f05dcba08962f7547602cda970bee19638fe. -/
+def evidence_tendency_prosecution_bar (criminal prosecutionAdduces aboutDefendant usedAgainstDefendant substantiallyOutweighs : Bool) : Bool :=
+  (criminal && prosecutionAdduces && aboutDefendant && usedAgainstDefendant && (!substantiallyOutweighs))
+theorem evidence_tendency_prosecution_bar_satisfying_assignment :
+    evidence_tendency_prosecution_bar true true true true false = true := rfl
+theorem evidence_tendency_prosecution_bar_depends_on_criminal :
+    (evidence_tendency_prosecution_bar false true true true false = false) ∧
+      evidence_tendency_prosecution_bar true true true true false = true := by constructor <;> rfl
+theorem evidence_tendency_prosecution_bar_depends_on_prosecutionAdduces :
+    (evidence_tendency_prosecution_bar true false true true false = false) ∧
+      evidence_tendency_prosecution_bar true true true true false = true := by constructor <;> rfl
+theorem evidence_tendency_prosecution_bar_depends_on_aboutDefendant :
+    (evidence_tendency_prosecution_bar true true false true false = false) ∧
+      evidence_tendency_prosecution_bar true true true true false = true := by constructor <;> rfl
+theorem evidence_tendency_prosecution_bar_depends_on_usedAgainstDefendant :
+    (evidence_tendency_prosecution_bar true true true false false = false) ∧
+      evidence_tendency_prosecution_bar true true true true false = true := by constructor <;> rfl
+theorem evidence_tendency_prosecution_bar_depends_on_substantiallyOutweighs :
+    (evidence_tendency_prosecution_bar true true true true false = true) ∧
+      evidence_tendency_prosecution_bar true true true true true = false := by constructor <;> rfl
+theorem evidence_tendency_prosecution_bar_rejecting_assignment :
+    evidence_tendency_prosecution_bar false false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. Section 101 does not apply to tendency evidence adduced by the prosecution to explain or contradict tendency evidence adduced by the defendant.
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.6 — Tendency and coincidence / section 101 Further restrictions on tendency evidence and coincidence evidence adduced by prosecution / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: 0fc13074ffd4122161a788a45296f05dcba08962f7547602cda970bee19638fe. -/
+def evidence_tendency_tendency_prosecution_exception (prosecutionAdduces explainsOrContradictsDefendantSameKind : Bool) : Bool :=
+  (prosecutionAdduces && explainsOrContradictsDefendantSameKind)
+theorem evidence_tendency_tendency_prosecution_exception_satisfying_assignment :
+    evidence_tendency_tendency_prosecution_exception true true = true := rfl
+theorem evidence_tendency_tendency_prosecution_exception_depends_on_prosecutionAdduces :
+    (evidence_tendency_tendency_prosecution_exception false true = false) ∧
+      evidence_tendency_tendency_prosecution_exception true true = true := by constructor <;> rfl
+theorem evidence_tendency_tendency_prosecution_exception_depends_on_explainsOrContradictsDefendantSameKind :
+    (evidence_tendency_tendency_prosecution_exception true false = false) ∧
+      evidence_tendency_tendency_prosecution_exception true true = true := by constructor <;> rfl
+theorem evidence_tendency_tendency_prosecution_exception_rejecting_assignment :
+    evidence_tendency_tendency_prosecution_exception false false = false := rfl
+
+/- Reviewed on 2026-12-19. Section 101 does not apply to coincidence evidence adduced by the prosecution to explain or contradict coincidence evidence adduced by the defendant.
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.6 — Tendency and coincidence / section 101 Further restrictions on tendency evidence and coincidence evidence adduced by prosecution / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: 0fc13074ffd4122161a788a45296f05dcba08962f7547602cda970bee19638fe. -/
+def evidence_tendency_coincidence_prosecution_exception (prosecutionAdduces explainsOrContradictsDefendantSameKind : Bool) : Bool :=
+  (prosecutionAdduces && explainsOrContradictsDefendantSameKind)
+theorem evidence_tendency_coincidence_prosecution_exception_satisfying_assignment :
+    evidence_tendency_coincidence_prosecution_exception true true = true := rfl
+theorem evidence_tendency_coincidence_prosecution_exception_depends_on_prosecutionAdduces :
+    (evidence_tendency_coincidence_prosecution_exception false true = false) ∧
+      evidence_tendency_coincidence_prosecution_exception true true = true := by constructor <;> rfl
+theorem evidence_tendency_coincidence_prosecution_exception_depends_on_explainsOrContradictsDefendantSameKind :
+    (evidence_tendency_coincidence_prosecution_exception true false = false) ∧
+      evidence_tendency_coincidence_prosecution_exception true true = true := by constructor <;> rfl
+theorem evidence_tendency_coincidence_prosecution_exception_rejecting_assignment :
+    evidence_tendency_coincidence_prosecution_exception false false = false := rfl
+
+/- Reviewed on 2026-12-19. Credibility evidence is relevant only to credibility or is relevant to credibility and another purpose for which a provision of Parts 3.2–3.6 prevents admission or use.
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.7 — Credibility / Division 1 — Credibility evidence / section 101A Credibility evidence.
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: 876d0da09014eb39a03748598f61079a730d48c0393f24816eb40ab0da018007. -/
+def evidence_tendency_credibility (relevantToCredibility onlyCredibility otherPurposeBarredByParts32To36 : Bool) : Bool :=
+  (relevantToCredibility && (onlyCredibility || otherPurposeBarredByParts32To36))
+theorem evidence_tendency_credibility_satisfying_assignment :
+    evidence_tendency_credibility true false true = true := rfl
+theorem evidence_tendency_credibility_depends_on_relevantToCredibility :
+    (evidence_tendency_credibility false false true = false) ∧
+      evidence_tendency_credibility true false true = true := by constructor <;> rfl
+theorem evidence_tendency_credibility_depends_on_onlyCredibility :
+    (evidence_tendency_credibility true false false = false) ∧
+      evidence_tendency_credibility true true false = true := by constructor <;> rfl
+theorem evidence_tendency_credibility_depends_on_otherPurposeBarredByParts32To36 :
+    (evidence_tendency_credibility true false false = false) ∧
+      evidence_tendency_credibility true false true = true := by constructor <;> rfl
+theorem evidence_tendency_credibility_rejecting_assignment :
+    evidence_tendency_credibility false false false = false := rfl
+
 def evidence_act_1995_s135_discretionary_refusal_ground_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
     match inputs with
@@ -9519,5 +9858,209 @@ theorem evidence_judgments_savings_input_assignments_are_distinct : (booleanAssi
 theorem evidence_judgments_savings_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
 theorem evidence_judgments_savings_truth_table_true_count : booleanTrueCount evidence_judgments_savings_truth_table = 7 := by decide
 theorem evidence_judgments_savings_truth_table_false_count : booleanFalseCount evidence_judgments_savings_truth_table = 1 := by decide
+
+def evidence_tendency_applies_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [onlyWitnessCredibility, relatesToBailOrSentencing, characterOrTendencyFactInIssue] =>
+        evidence_tendency_applies onlyWitnessCredibility relatesToBailOrSentencing characterOrTendencyFactInIssue
+    | _ => false)
+theorem evidence_tendency_applies_truth_table_row_count : evidence_tendency_applies_truth_table.length = 8 := by simp [evidence_tendency_applies_truth_table, booleanAssignments_length]
+theorem evidence_tendency_applies_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem evidence_tendency_applies_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem evidence_tendency_applies_truth_table_true_count : booleanTrueCount evidence_tendency_applies_truth_table = 1 := by decide
+theorem evidence_tendency_applies_truth_table_false_count : booleanFalseCount evidence_tendency_applies_truth_table = 7 := by decide
+
+def evidence_tendency_matter_bar_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [inadmissibleForMatter, usedToProveMatter] =>
+        evidence_tendency_matter_bar inadmissibleForMatter usedToProveMatter
+    | _ => false)
+theorem evidence_tendency_matter_bar_truth_table_row_count : evidence_tendency_matter_bar_truth_table.length = 4 := by simp [evidence_tendency_matter_bar_truth_table, booleanAssignments_length]
+theorem evidence_tendency_matter_bar_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem evidence_tendency_matter_bar_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem evidence_tendency_matter_bar_truth_table_true_count : booleanTrueCount evidence_tendency_matter_bar_truth_table = 1 := by decide
+theorem evidence_tendency_matter_bar_truth_table_false_count : booleanFalseCount evidence_tendency_matter_bar_truth_table = 3 := by decide
+
+def evidence_tendency_party_bar_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [unusableAgainstPartyForMatter, usedAgainstPartyForMatter] =>
+        evidence_tendency_party_bar unusableAgainstPartyForMatter usedAgainstPartyForMatter
+    | _ => false)
+theorem evidence_tendency_party_bar_truth_table_row_count : evidence_tendency_party_bar_truth_table.length = 4 := by simp [evidence_tendency_party_bar_truth_table, booleanAssignments_length]
+theorem evidence_tendency_party_bar_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem evidence_tendency_party_bar_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem evidence_tendency_party_bar_truth_table_true_count : booleanTrueCount evidence_tendency_party_bar_truth_table = 1 := by decide
+theorem evidence_tendency_party_bar_truth_table_false_count : booleanFalseCount evidence_tendency_party_bar_truth_table = 3 := by decide
+
+def evidence_tendency_act_reference_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [doingAct, failingToDoAct] =>
+        evidence_tendency_act_reference doingAct failingToDoAct
+    | _ => false)
+theorem evidence_tendency_act_reference_truth_table_row_count : evidence_tendency_act_reference_truth_table.length = 4 := by simp [evidence_tendency_act_reference_truth_table, booleanAssignments_length]
+theorem evidence_tendency_act_reference_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem evidence_tendency_act_reference_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem evidence_tendency_act_reference_truth_table_true_count : booleanTrueCount evidence_tendency_act_reference_truth_table = 3 := by decide
+theorem evidence_tendency_act_reference_truth_table_false_count : booleanFalseCount evidence_tendency_act_reference_truth_table = 1 := by decide
+
+def evidence_tendency_tendency_gate_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [withinRuleAfterDirections, reasonableWrittenNoticeToEach, noticeException, courtThinksSignificant] =>
+        evidence_tendency_tendency_gate withinRuleAfterDirections reasonableWrittenNoticeToEach noticeException courtThinksSignificant
+    | _ => false)
+theorem evidence_tendency_tendency_gate_truth_table_row_count : evidence_tendency_tendency_gate_truth_table.length = 16 := by simp [evidence_tendency_tendency_gate_truth_table, booleanAssignments_length]
+theorem evidence_tendency_tendency_gate_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem evidence_tendency_tendency_gate_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem evidence_tendency_tendency_gate_truth_table_true_count : booleanTrueCount evidence_tendency_tendency_gate_truth_table = 11 := by decide
+theorem evidence_tendency_tendency_gate_truth_table_false_count : booleanFalseCount evidence_tendency_tendency_gate_truth_table = 5 := by decide
+
+def evidence_tendency_tendency_notice_exception_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [inAccordanceWithSection100Direction, explainsOrContradictsOtherPartySameKind] =>
+        evidence_tendency_tendency_notice_exception inAccordanceWithSection100Direction explainsOrContradictsOtherPartySameKind
+    | _ => false)
+theorem evidence_tendency_tendency_notice_exception_truth_table_row_count : evidence_tendency_tendency_notice_exception_truth_table.length = 4 := by simp [evidence_tendency_tendency_notice_exception_truth_table, booleanAssignments_length]
+theorem evidence_tendency_tendency_notice_exception_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem evidence_tendency_tendency_notice_exception_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem evidence_tendency_tendency_notice_exception_truth_table_true_count : booleanTrueCount evidence_tendency_tendency_notice_exception_truth_table = 3 := by decide
+theorem evidence_tendency_tendency_notice_exception_truth_table_false_count : booleanFalseCount evidence_tendency_tendency_notice_exception_truth_table = 1 := by decide
+
+def evidence_tendency_coincidence_gate_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [withinRuleAfterDirections, reasonableWrittenNoticeToEach, noticeException, courtThinksSignificant] =>
+        evidence_tendency_coincidence_gate withinRuleAfterDirections reasonableWrittenNoticeToEach noticeException courtThinksSignificant
+    | _ => false)
+theorem evidence_tendency_coincidence_gate_truth_table_row_count : evidence_tendency_coincidence_gate_truth_table.length = 16 := by simp [evidence_tendency_coincidence_gate_truth_table, booleanAssignments_length]
+theorem evidence_tendency_coincidence_gate_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem evidence_tendency_coincidence_gate_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem evidence_tendency_coincidence_gate_truth_table_true_count : booleanTrueCount evidence_tendency_coincidence_gate_truth_table = 11 := by decide
+theorem evidence_tendency_coincidence_gate_truth_table_false_count : booleanFalseCount evidence_tendency_coincidence_gate_truth_table = 5 := by decide
+
+def evidence_tendency_coincidence_notice_exception_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [inAccordanceWithSection100Direction, explainsOrContradictsOtherPartySameKind] =>
+        evidence_tendency_coincidence_notice_exception inAccordanceWithSection100Direction explainsOrContradictsOtherPartySameKind
+    | _ => false)
+theorem evidence_tendency_coincidence_notice_exception_truth_table_row_count : evidence_tendency_coincidence_notice_exception_truth_table.length = 4 := by simp [evidence_tendency_coincidence_notice_exception_truth_table, booleanAssignments_length]
+theorem evidence_tendency_coincidence_notice_exception_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem evidence_tendency_coincidence_notice_exception_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem evidence_tendency_coincidence_notice_exception_truth_table_true_count : booleanTrueCount evidence_tendency_coincidence_notice_exception_truth_table = 3 := by decide
+theorem evidence_tendency_coincidence_notice_exception_truth_table_false_count : booleanFalseCount evidence_tendency_coincidence_notice_exception_truth_table = 1 := by decide
+
+def evidence_tendency_notice_rules_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [compliesWithApplicableRegulationsAndCourtRules] =>
+        evidence_tendency_notice_rules compliesWithApplicableRegulationsAndCourtRules
+    | _ => false)
+theorem evidence_tendency_notice_rules_truth_table_row_count : evidence_tendency_notice_rules_truth_table.length = 2 := by simp [evidence_tendency_notice_rules_truth_table, booleanAssignments_length]
+theorem evidence_tendency_notice_rules_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem evidence_tendency_notice_rules_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem evidence_tendency_notice_rules_truth_table_true_count : booleanTrueCount evidence_tendency_notice_rules_truth_table = 1 := by decide
+theorem evidence_tendency_notice_rules_truth_table_false_count : booleanFalseCount evidence_tendency_notice_rules_truth_table = 1 := by decide
+
+def evidence_tendency_tendency_direction_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [partyApplies, particularEvidence, courtDirectsDisapplication] =>
+        evidence_tendency_tendency_direction partyApplies particularEvidence courtDirectsDisapplication
+    | _ => false)
+theorem evidence_tendency_tendency_direction_truth_table_row_count : evidence_tendency_tendency_direction_truth_table.length = 8 := by simp [evidence_tendency_tendency_direction_truth_table, booleanAssignments_length]
+theorem evidence_tendency_tendency_direction_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem evidence_tendency_tendency_direction_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem evidence_tendency_tendency_direction_truth_table_true_count : booleanTrueCount evidence_tendency_tendency_direction_truth_table = 1 := by decide
+theorem evidence_tendency_tendency_direction_truth_table_false_count : booleanFalseCount evidence_tendency_tendency_direction_truth_table = 7 := by decide
+
+def evidence_tendency_coincidence_direction_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [partyApplies, particularEvidence, courtDirectsDisapplication] =>
+        evidence_tendency_coincidence_direction partyApplies particularEvidence courtDirectsDisapplication
+    | _ => false)
+theorem evidence_tendency_coincidence_direction_truth_table_row_count : evidence_tendency_coincidence_direction_truth_table.length = 8 := by simp [evidence_tendency_coincidence_direction_truth_table, booleanAssignments_length]
+theorem evidence_tendency_coincidence_direction_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem evidence_tendency_coincidence_direction_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem evidence_tendency_coincidence_direction_truth_table_true_count : booleanTrueCount evidence_tendency_coincidence_direction_truth_table = 1 := by decide
+theorem evidence_tendency_coincidence_direction_truth_table_false_count : booleanFalseCount evidence_tendency_coincidence_direction_truth_table = 7 := by decide
+
+def evidence_tendency_civil_application_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [civilProceeding, partyApplies] =>
+        evidence_tendency_civil_application civilProceeding partyApplies
+    | _ => false)
+theorem evidence_tendency_civil_application_truth_table_row_count : evidence_tendency_civil_application_truth_table.length = 4 := by simp [evidence_tendency_civil_application_truth_table, booleanAssignments_length]
+theorem evidence_tendency_civil_application_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem evidence_tendency_civil_application_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem evidence_tendency_civil_application_truth_table_true_count : booleanTrueCount evidence_tendency_civil_application_truth_table = 1 := by decide
+theorem evidence_tendency_civil_application_truth_table_false_count : booleanFalseCount evidence_tendency_civil_application_truth_table = 3 := by decide
+
+def evidence_tendency_direction_conditions_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [courtDirected, atOrBeforeHearing, conditionsSatisfied] =>
+        evidence_tendency_direction_conditions courtDirected atOrBeforeHearing conditionsSatisfied
+    | _ => false)
+theorem evidence_tendency_direction_conditions_truth_table_row_count : evidence_tendency_direction_conditions_truth_table.length = 8 := by simp [evidence_tendency_direction_conditions_truth_table, booleanAssignments_length]
+theorem evidence_tendency_direction_conditions_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem evidence_tendency_direction_conditions_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem evidence_tendency_direction_conditions_truth_table_true_count : booleanTrueCount evidence_tendency_direction_conditions_truth_table = 1 := by decide
+theorem evidence_tendency_direction_conditions_truth_table_false_count : booleanFalseCount evidence_tendency_direction_conditions_truth_table = 7 := by decide
+
+def evidence_tendency_prosecution_bar_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [criminal, prosecutionAdduces, aboutDefendant, usedAgainstDefendant, substantiallyOutweighs] =>
+        evidence_tendency_prosecution_bar criminal prosecutionAdduces aboutDefendant usedAgainstDefendant substantiallyOutweighs
+    | _ => false)
+theorem evidence_tendency_prosecution_bar_truth_table_row_count : evidence_tendency_prosecution_bar_truth_table.length = 32 := by simp [evidence_tendency_prosecution_bar_truth_table, booleanAssignments_length]
+theorem evidence_tendency_prosecution_bar_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem evidence_tendency_prosecution_bar_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem evidence_tendency_prosecution_bar_truth_table_true_count : booleanTrueCount evidence_tendency_prosecution_bar_truth_table = 1 := by decide
+theorem evidence_tendency_prosecution_bar_truth_table_false_count : booleanFalseCount evidence_tendency_prosecution_bar_truth_table = 31 := by decide
+
+def evidence_tendency_tendency_prosecution_exception_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [prosecutionAdduces, explainsOrContradictsDefendantSameKind] =>
+        evidence_tendency_tendency_prosecution_exception prosecutionAdduces explainsOrContradictsDefendantSameKind
+    | _ => false)
+theorem evidence_tendency_tendency_prosecution_exception_truth_table_row_count : evidence_tendency_tendency_prosecution_exception_truth_table.length = 4 := by simp [evidence_tendency_tendency_prosecution_exception_truth_table, booleanAssignments_length]
+theorem evidence_tendency_tendency_prosecution_exception_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem evidence_tendency_tendency_prosecution_exception_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem evidence_tendency_tendency_prosecution_exception_truth_table_true_count : booleanTrueCount evidence_tendency_tendency_prosecution_exception_truth_table = 1 := by decide
+theorem evidence_tendency_tendency_prosecution_exception_truth_table_false_count : booleanFalseCount evidence_tendency_tendency_prosecution_exception_truth_table = 3 := by decide
+
+def evidence_tendency_coincidence_prosecution_exception_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [prosecutionAdduces, explainsOrContradictsDefendantSameKind] =>
+        evidence_tendency_coincidence_prosecution_exception prosecutionAdduces explainsOrContradictsDefendantSameKind
+    | _ => false)
+theorem evidence_tendency_coincidence_prosecution_exception_truth_table_row_count : evidence_tendency_coincidence_prosecution_exception_truth_table.length = 4 := by simp [evidence_tendency_coincidence_prosecution_exception_truth_table, booleanAssignments_length]
+theorem evidence_tendency_coincidence_prosecution_exception_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem evidence_tendency_coincidence_prosecution_exception_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem evidence_tendency_coincidence_prosecution_exception_truth_table_true_count : booleanTrueCount evidence_tendency_coincidence_prosecution_exception_truth_table = 1 := by decide
+theorem evidence_tendency_coincidence_prosecution_exception_truth_table_false_count : booleanFalseCount evidence_tendency_coincidence_prosecution_exception_truth_table = 3 := by decide
+
+def evidence_tendency_credibility_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [relevantToCredibility, onlyCredibility, otherPurposeBarredByParts32To36] =>
+        evidence_tendency_credibility relevantToCredibility onlyCredibility otherPurposeBarredByParts32To36
+    | _ => false)
+theorem evidence_tendency_credibility_truth_table_row_count : evidence_tendency_credibility_truth_table.length = 8 := by simp [evidence_tendency_credibility_truth_table, booleanAssignments_length]
+theorem evidence_tendency_credibility_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem evidence_tendency_credibility_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem evidence_tendency_credibility_truth_table_true_count : booleanTrueCount evidence_tendency_credibility_truth_table = 3 := by decide
+theorem evidence_tendency_credibility_truth_table_false_count : booleanFalseCount evidence_tendency_credibility_truth_table = 5 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

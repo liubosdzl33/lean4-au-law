@@ -1,0 +1,36 @@
+{
+  "specs_sha256": {
+    "evidence_tendency_94.json": "d4914ee5939953d5ab606c4bf768d6d66a3afe6826ad24dbb9bb3a5f85888954",
+    "evidence_tendency_95.json": "3bebb92ce31967d3151b65a84bf271181d6db94a761c8fbc826291dae7fee161",
+    "evidence_tendency_96.json": "6222132513217328d77b646e57d7f18f30ae0d2401d367f72ac2184bafcc52cf",
+    "evidence_tendency_97.json": "a5ad27f0808c2d192fe3942b5836b0d86404fabcf11c76f67a0dbd13d6e93a28",
+    "evidence_tendency_98.json": "69d8fa9ee33d4e202b9a6491cc4fc5d88a63053a6d37328a06a03bd592651b45",
+    "evidence_tendency_99.json": "8d7bc181496df8db08be27475c6a69bdb6a9886def889de5cecb7d93fe4244d0",
+    "evidence_tendency_100.json": "866e42953017ad229d28247d809be1474bad0bdf5ca2f2130ee3787b8e582a5c",
+    "evidence_tendency_101.json": "25c616535a5952d1f0decfcfbbd17c654ac2afb025ecd1fb1d1c81eb9bc1a23c",
+    "evidence_tendency_101A.json": "1eaa2b72e6414a7f943922e08b6ebf7c1bdcada92505c86208c1dcf630a1103d"
+  },
+  "model_sha256": "77ee5e982ce756429b7d743fc30a420cba27e0b7466161d25d0fb94f5a404ea5",
+  "generated_sha256": "d89d7219f194a043eefdcda1d7e2544c4673bb887402a64d3c41d356a2b99610",
+  "cases": {
+    "applies": 8,
+    "matter_bar": 4,
+    "party_bar": 4,
+    "act_reference": 4,
+    "tendency_gate": 16,
+    "tendency_notice_exception": 4,
+    "coincidence_gate": 16,
+    "coincidence_notice_exception": 4,
+    "notice_rules": 2,
+    "tendency_direction": 8,
+    "coincidence_direction": 8,
+    "civil_application": 4,
+    "direction_conditions": 8,
+    "prosecution_bar": 32,
+    "tendency_prosecution_exception": 4,
+    "coincidence_prosecution_exception": 4,
+    "credibility": 8
+  },
+  "assignments": 138,
+  "limits": "Selected source-bound screens with supplied judicial findings. Other exceptions and overall admissibility remain outside the checks."
+}

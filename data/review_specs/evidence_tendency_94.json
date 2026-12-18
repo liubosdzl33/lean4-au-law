@@ -1,0 +1,63 @@
+{
+  "source_key": "evidence-act-1995",
+  "version_id": "C2025C00340",
+  "source_sha256": "d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313",
+  "provision": "94",
+  "provision_key": "v3:e34b8a11423c529053c84b0e9dc5b8be1969de49e86ad3e4f06c9da20552ee04",
+  "provision_sha256": "3f0ad2fcff846dccedbdf6a0bc3ddd48ea89f9e372b1ba84f34b93e1403b2f61",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "94": {
+      "start": 0,
+      "end": 403,
+      "sha256": "3f0ad2fcff846dccedbdf6a0bc3ddd48ea89f9e372b1ba84f34b93e1403b2f61"
+    },
+    "94(1)": {
+      "start": 15,
+      "end": 106,
+      "sha256": "d6fc5e158ad881469ac9aa6121be63ee255a84e2e780e119bad94d276a1f2000"
+    },
+    "94(2)": {
+      "start": 107,
+      "end": 189,
+      "sha256": "29c9def87f9d2f5a326fafbca1aebaabe96e7bb19e21087cddb3d3cf176b49b1"
+    },
+    "94(3)": {
+      "start": 190,
+      "end": 403,
+      "sha256": "7cd99f07c41df3955c1f401c1eff985be8b0959a36d3a23a84a22ca663df903f"
+    }
+  },
+  "rules": [
+    {
+      "id": "evidence_tendency_applies",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "onlyWitnessCredibility",
+        "relatesToBailOrSentencing",
+        "characterOrTendencyFactInIssue"
+      ],
+      "formula": {
+        "not": {
+          "or": [
+            {
+              "var": "onlyWitnessCredibility"
+            },
+            {
+              "var": "relatesToBailOrSentencing"
+            },
+            {
+              "var": "characterOrTendencyFactInIssue"
+            }
+          ]
+        }
+      },
+      "review_note": "Part 3.6 excludes credibility-only evidence, proceedings so far as they relate to bail or sentencing, and character, reputation, conduct or tendency that is a fact in issue.",
+      "passage_ids": [
+        "94"
+      ]
+    }
+  ]
+}

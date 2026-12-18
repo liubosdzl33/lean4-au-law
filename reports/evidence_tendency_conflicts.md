@@ -19,6 +19,17 @@ The [pinned source](../data/evidence_tendency_evidence.json) covers sections
   specified prohibition. The model requires the bar to be supplied for
   the particular matter and party.
 
+## Source-bound link checks
+
+The [ledger checks](evidence_tendency_links_checks.json) cover 17 selected
+screens across sections 94–101A and 138 Boolean assignments. The
+[Lean link proofs](../LeanAuLaw/Commonwealth/EvidenceTendencyLinks.lean)
+show that the earlier tendency and coincidence screens agree with the
+corresponding ledger gates when the supplied findings are mapped as shown.
+The section 95 bar and section 101 prosecution restriction are also linked.
+These results establish agreement between encodings under those mappings.
+They cannot establish that all exceptions or legal interpretations are correct.
+
 ## Local draft comparison
 
 The [comparison](evidence_tendency_comparisons.json) found two differences

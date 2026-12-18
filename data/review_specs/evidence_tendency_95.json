@@ -1,0 +1,75 @@
+{
+  "source_key": "evidence-act-1995",
+  "version_id": "C2025C00340",
+  "source_sha256": "d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313",
+  "provision": "95",
+  "provision_key": "v3:fb0e4c5b74267945653ecdc52986d2fc8c42f7992753f7037500c6697e33b63e",
+  "provision_sha256": "4cbc8b4c1dc25aacfc618f00829eb92645e66c0eb03d4a7135b00439834b9d02",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "95": {
+      "start": 0,
+      "end": 394,
+      "sha256": "4cbc8b4c1dc25aacfc618f00829eb92645e66c0eb03d4a7135b00439834b9d02"
+    },
+    "95(1)": {
+      "start": 38,
+      "end": 200,
+      "sha256": "16d4783c790a84b5a849c4ee81b93c582e7abef62a9734d84912d365d01bb661"
+    },
+    "95(2)": {
+      "start": 201,
+      "end": 394,
+      "sha256": "860d3ab7be728499697c939628d22673f745b8eb4bf3fa6a323f66bce7918e26"
+    }
+  },
+  "rules": [
+    {
+      "id": "evidence_tendency_matter_bar",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "inadmissibleForMatter",
+        "usedToProveMatter"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "inadmissibleForMatter"
+          },
+          {
+            "var": "usedToProveMatter"
+          }
+        ]
+      },
+      "review_note": "Evidence inadmissible under this Part for a particular matter must not be used to prove that matter even if relevant for another purpose.",
+      "passage_ids": [
+        "95(1)"
+      ]
+    },
+    {
+      "id": "evidence_tendency_party_bar",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "unusableAgainstPartyForMatter",
+        "usedAgainstPartyForMatter"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "unusableAgainstPartyForMatter"
+          },
+          {
+            "var": "usedAgainstPartyForMatter"
+          }
+        ]
+      },
+      "review_note": "Evidence unusable against a party for a particular matter must not be used against that party for that matter even if relevant for another purpose.",
+      "passage_ids": [
+        "95(2)"
+      ]
+    }
+  ]
+}

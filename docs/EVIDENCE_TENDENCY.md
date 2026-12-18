@@ -6,6 +6,12 @@ section 101A, using [compilation C2025C00340](https://www.legislation.gov.au/C20
 The [source evidence](../data/evidence_tendency_evidence.json) records the
 section text and fingerprints.
 
+The [review specifications](../data/review_specs) also bind 17 selected
+Boolean screens to the pinned source headings. The
+[link proofs](../LeanAuLaw/Commonwealth/EvidenceTendencyLinks.lean) connect
+the generated screens to parts of the earlier model. These checks rely on
+supplied findings and do not establish that the legal interpretation is complete.
+
 ## Read the rules
 
 - Section 94 excludes credibility-only evidence, proceedings to the extent
@@ -37,6 +43,7 @@ rule kinds and show the additional prosecution-use restriction.
 
 ```sh
 lake build
+python3 -m tools.check_evidence_tendency_links --check --verify-lean
 python3 tools/verify_evidence_tendency.py --check --verify-lean
 python3 tools/draft_evidence_tendency.py --check --verify-lean
 python3 tools/compare_evidence_tendency_drafts.py --check --verify-lean
@@ -45,7 +52,8 @@ lake env lean examples/EvidenceTendency.lean
 
 Add `--verify-source` to the first verifier to compare the publisher text.
 The [check report](../reports/evidence_tendency_checks.json) records the
-finite cases. The [draft record](../reports/evidence_tendency_drafts.json)
+finite cases. The [ledger checks](../reports/evidence_tendency_links_checks.json)
+record 138 independent Boolean assignments and the Lean link build. The [draft record](../reports/evidence_tendency_drafts.json)
 and [comparisons](../reports/evidence_tendency_comparisons.json) preserve
 local model usage and counterexamples. The saved checks do not invoke a model.
 

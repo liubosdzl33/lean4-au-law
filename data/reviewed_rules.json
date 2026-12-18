@@ -213599,6 +213599,516 @@
       "excerpt_sha256": "42e61e42d3166620ba5d09ba7d95d7b97aeb2a84f8bf50438bee83da00276b4a",
       "reviewed_on": "2026-12-19",
       "locator": "Chapter 3 — Admissibility of evidence / Part 3.5 — Evidence of judgments and convictions / section 93 Savings"
+    },
+    {
+      "id": "evidence_tendency_applies",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Part 3.6 excludes credibility-only evidence, proceedings so far as they relate to bail or sentencing, and character, reputation, conduct or tendency that is a fact in issue.",
+      "boolean_inputs": [
+        "onlyWitnessCredibility",
+        "relatesToBailOrSentencing",
+        "characterOrTendencyFactInIssue"
+      ],
+      "formula": {
+        "not": {
+          "or": [
+            {
+              "var": "onlyWitnessCredibility"
+            },
+            {
+              "var": "relatesToBailOrSentencing"
+            },
+            {
+              "var": "characterOrTendencyFactInIssue"
+            }
+          ]
+        }
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "94",
+      "provision_key": "v3:e34b8a11423c529053c84b0e9dc5b8be1969de49e86ad3e4f06c9da20552ee04",
+      "extractor_version": 5,
+      "excerpt_sha256": "3f0ad2fcff846dccedbdf6a0bc3ddd48ea89f9e372b1ba84f34b93e1403b2f61",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.6 — Tendency and coincidence / section 94 Application"
+    },
+    {
+      "id": "evidence_tendency_matter_bar",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Evidence inadmissible under this Part for a particular matter must not be used to prove that matter even if relevant for another purpose.",
+      "boolean_inputs": [
+        "inadmissibleForMatter",
+        "usedToProveMatter"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "inadmissibleForMatter"
+          },
+          {
+            "var": "usedToProveMatter"
+          }
+        ]
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "95",
+      "provision_key": "v3:fb0e4c5b74267945653ecdc52986d2fc8c42f7992753f7037500c6697e33b63e",
+      "extractor_version": 5,
+      "excerpt_sha256": "4cbc8b4c1dc25aacfc618f00829eb92645e66c0eb03d4a7135b00439834b9d02",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.6 — Tendency and coincidence / section 95 Use of evidence for other purposes / subsection (1)"
+    },
+    {
+      "id": "evidence_tendency_party_bar",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Evidence unusable against a party for a particular matter must not be used against that party for that matter even if relevant for another purpose.",
+      "boolean_inputs": [
+        "unusableAgainstPartyForMatter",
+        "usedAgainstPartyForMatter"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "unusableAgainstPartyForMatter"
+          },
+          {
+            "var": "usedAgainstPartyForMatter"
+          }
+        ]
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "95",
+      "provision_key": "v3:fb0e4c5b74267945653ecdc52986d2fc8c42f7992753f7037500c6697e33b63e",
+      "extractor_version": 5,
+      "excerpt_sha256": "4cbc8b4c1dc25aacfc618f00829eb92645e66c0eb03d4a7135b00439834b9d02",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.6 — Tendency and coincidence / section 95 Use of evidence for other purposes / subsection (2)"
+    },
+    {
+      "id": "evidence_tendency_act_reference",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A reference in this Part to doing an act includes failing to do that act.",
+      "boolean_inputs": [
+        "doingAct",
+        "failingToDoAct"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "doingAct"
+          },
+          {
+            "var": "failingToDoAct"
+          }
+        ]
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "96",
+      "provision_key": "v3:a15b7d03123584171abfd19741aadb3f1ff23dc969352db5e40cd9bf4aa3746c",
+      "extractor_version": 5,
+      "excerpt_sha256": "5f986c15e31538cc3c00216750279b28f2c0ff39e7bbbcb96a77bf53da4f8dc3",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.6 — Tendency and coincidence / section 96 Failure to act"
+    },
+    {
+      "id": "evidence_tendency_tendency_gate",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For evidence within the tendency rule, the notice and significant probative value conditions are required, subject to subsection (2) and other exceptions. The court evaluates value alone or with other evidence of the adducing party.",
+      "boolean_inputs": [
+        "withinRuleAfterDirections",
+        "reasonableWrittenNoticeToEach",
+        "noticeException",
+        "courtThinksSignificant"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "withinRuleAfterDirections"
+            }
+          },
+          {
+            "and": [
+              {
+                "or": [
+                  {
+                    "var": "reasonableWrittenNoticeToEach"
+                  },
+                  {
+                    "var": "noticeException"
+                  }
+                ]
+              },
+              {
+                "var": "courtThinksSignificant"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "97",
+      "provision_key": "v3:1c0b7ff5d4bc68e4ebc4047e9dad16fa9d805e54061d8ef6790457ed7b89d16c",
+      "extractor_version": 5,
+      "excerpt_sha256": "ec5e76f168251c9c1f0265dc28e532237fd833236e27b3f0d7392bcf34895858",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.6 — Tendency and coincidence / section 97 The tendency rule / subsection (1)"
+    },
+    {
+      "id": "evidence_tendency_tendency_notice_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (2) removes the notice requirement for a section 100 direction or evidence explaining or contradicting the other party’s tendency evidence. Significant value remains required under subsection (1).",
+      "boolean_inputs": [
+        "inAccordanceWithSection100Direction",
+        "explainsOrContradictsOtherPartySameKind"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "inAccordanceWithSection100Direction"
+          },
+          {
+            "var": "explainsOrContradictsOtherPartySameKind"
+          }
+        ]
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "97",
+      "provision_key": "v3:1c0b7ff5d4bc68e4ebc4047e9dad16fa9d805e54061d8ef6790457ed7b89d16c",
+      "extractor_version": 5,
+      "excerpt_sha256": "ec5e76f168251c9c1f0265dc28e532237fd833236e27b3f0d7392bcf34895858",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.6 — Tendency and coincidence / section 97 The tendency rule / subsection (2)"
+    },
+    {
+      "id": "evidence_tendency_coincidence_gate",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For evidence within the coincidence rule, the notice and significant probative value conditions are required, subject to subsection (2) and other exceptions. The court evaluates value alone or with other evidence of the adducing party.",
+      "boolean_inputs": [
+        "withinRuleAfterDirections",
+        "reasonableWrittenNoticeToEach",
+        "noticeException",
+        "courtThinksSignificant"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "withinRuleAfterDirections"
+            }
+          },
+          {
+            "and": [
+              {
+                "or": [
+                  {
+                    "var": "reasonableWrittenNoticeToEach"
+                  },
+                  {
+                    "var": "noticeException"
+                  }
+                ]
+              },
+              {
+                "var": "courtThinksSignificant"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "98",
+      "provision_key": "v3:a682bb48cd12a84f721393f13beb6d8b0fa145d1a49ce35317b933ff3d567d33",
+      "extractor_version": 5,
+      "excerpt_sha256": "75692fb65cb3efaf1394e28092c0d8d7859a4765514835a957ec3ae0d648d148",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.6 — Tendency and coincidence / section 98 The coincidence rule / subsection (1)"
+    },
+    {
+      "id": "evidence_tendency_coincidence_notice_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (2) removes the notice requirement for a section 100 direction or evidence explaining or contradicting the other party’s coincidence evidence. Significant value remains required under subsection (1).",
+      "boolean_inputs": [
+        "inAccordanceWithSection100Direction",
+        "explainsOrContradictsOtherPartySameKind"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "inAccordanceWithSection100Direction"
+          },
+          {
+            "var": "explainsOrContradictsOtherPartySameKind"
+          }
+        ]
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "98",
+      "provision_key": "v3:a682bb48cd12a84f721393f13beb6d8b0fa145d1a49ce35317b933ff3d567d33",
+      "extractor_version": 5,
+      "excerpt_sha256": "75692fb65cb3efaf1394e28092c0d8d7859a4765514835a957ec3ae0d648d148",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.6 — Tendency and coincidence / section 98 The coincidence rule / subsection (2)"
+    },
+    {
+      "id": "evidence_tendency_notice_rules",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A notice under section 97 or 98 must comply with any applicable regulations or rules of court made for section 99. The input is the finding of compliance.",
+      "boolean_inputs": [
+        "compliesWithApplicableRegulationsAndCourtRules"
+      ],
+      "formula": {
+        "var": "compliesWithApplicableRegulationsAndCourtRules"
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "99",
+      "provision_key": "v3:14cf4b9d0f456d20100fa05595ff171afc0b5a35b4836b38e7e998925c546a12",
+      "extractor_version": 5,
+      "excerpt_sha256": "6f1f19691d4fd83d1559364d292528eb91a2188f70366c9c1c6e441edefd066f",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.6 — Tendency and coincidence / section 99 Requirements for notices"
+    },
+    {
+      "id": "evidence_tendency_tendency_direction",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "On a party’s application the court may direct that the tendency rule does not apply to particular evidence despite failure to give notice. The direction is discretionary and its conditions must also be considered.",
+      "boolean_inputs": [
+        "partyApplies",
+        "particularEvidence",
+        "courtDirectsDisapplication"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "partyApplies"
+          },
+          {
+            "var": "particularEvidence"
+          },
+          {
+            "var": "courtDirectsDisapplication"
+          }
+        ]
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "100",
+      "provision_key": "v3:09fde1bb5ed20a3c6dac3261fe3c787238b3814325df7fb40adc3c1d7ecf0bb4",
+      "extractor_version": 5,
+      "excerpt_sha256": "caa3a8c629e021f8850bdc8aca404f5a87a6f9c4ebbb8f40c64e502a3ba5bd38",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.6 — Tendency and coincidence / section 100 Court may dispense with notice requirements / subsection (1)"
+    },
+    {
+      "id": "evidence_tendency_coincidence_direction",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "On a party’s application the court may direct that the coincidence rule does not apply to particular evidence despite failure to give notice. The direction is discretionary and its conditions must also be considered.",
+      "boolean_inputs": [
+        "partyApplies",
+        "particularEvidence",
+        "courtDirectsDisapplication"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "partyApplies"
+          },
+          {
+            "var": "particularEvidence"
+          },
+          {
+            "var": "courtDirectsDisapplication"
+          }
+        ]
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "100",
+      "provision_key": "v3:09fde1bb5ed20a3c6dac3261fe3c787238b3814325df7fb40adc3c1d7ecf0bb4",
+      "extractor_version": 5,
+      "excerpt_sha256": "caa3a8c629e021f8850bdc8aca404f5a87a6f9c4ebbb8f40c64e502a3ba5bd38",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.6 — Tendency and coincidence / section 100 Court may dispense with notice requirements / subsection (2)"
+    },
+    {
+      "id": "evidence_tendency_civil_application",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "In a civil proceeding the party’s application may be made without notice to one or more other parties.",
+      "boolean_inputs": [
+        "civilProceeding",
+        "partyApplies"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "civilProceeding"
+          },
+          {
+            "var": "partyApplies"
+          }
+        ]
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "100",
+      "provision_key": "v3:09fde1bb5ed20a3c6dac3261fe3c787238b3814325df7fb40adc3c1d7ecf0bb4",
+      "extractor_version": 5,
+      "excerpt_sha256": "caa3a8c629e021f8850bdc8aca404f5a87a6f9c4ebbb8f40c64e502a3ba5bd38",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.6 — Tendency and coincidence / section 100 Court may dispense with notice requirements / subsection (4)"
+    },
+    {
+      "id": "evidence_tendency_direction_conditions",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A direction may be given at or before the hearing and is subject to any conditions the court thinks fit.",
+      "boolean_inputs": [
+        "courtDirected",
+        "atOrBeforeHearing",
+        "conditionsSatisfied"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "courtDirected"
+          },
+          {
+            "var": "atOrBeforeHearing"
+          },
+          {
+            "var": "conditionsSatisfied"
+          }
+        ]
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "100",
+      "provision_key": "v3:09fde1bb5ed20a3c6dac3261fe3c787238b3814325df7fb40adc3c1d7ecf0bb4",
+      "extractor_version": 5,
+      "excerpt_sha256": "caa3a8c629e021f8850bdc8aca404f5a87a6f9c4ebbb8f40c64e502a3ba5bd38",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.6 — Tendency and coincidence / section 100 Court may dispense with notice requirements / subsection (5)"
+    },
+    {
+      "id": "evidence_tendency_prosecution_bar",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "In a criminal proceeding prosecution tendency or coincidence evidence about a defendant cannot be used against that defendant unless probative value substantially outweighs prejudice, subject to subsections (3) and (4).",
+      "boolean_inputs": [
+        "criminal",
+        "prosecutionAdduces",
+        "aboutDefendant",
+        "usedAgainstDefendant",
+        "substantiallyOutweighs"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "criminal"
+          },
+          {
+            "var": "prosecutionAdduces"
+          },
+          {
+            "var": "aboutDefendant"
+          },
+          {
+            "var": "usedAgainstDefendant"
+          },
+          {
+            "not": {
+              "var": "substantiallyOutweighs"
+            }
+          }
+        ]
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "101",
+      "provision_key": "v3:0c365f8580ea82e79468e93663fff00e767de11ed433c5e6a96a419dc52562c3",
+      "extractor_version": 5,
+      "excerpt_sha256": "0fc13074ffd4122161a788a45296f05dcba08962f7547602cda970bee19638fe",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.6 — Tendency and coincidence / section 101 Further restrictions on tendency evidence and coincidence evidence adduced by prosecution / subsection (2)"
+    },
+    {
+      "id": "evidence_tendency_tendency_prosecution_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 101 does not apply to tendency evidence adduced by the prosecution to explain or contradict tendency evidence adduced by the defendant.",
+      "boolean_inputs": [
+        "prosecutionAdduces",
+        "explainsOrContradictsDefendantSameKind"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "prosecutionAdduces"
+          },
+          {
+            "var": "explainsOrContradictsDefendantSameKind"
+          }
+        ]
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "101",
+      "provision_key": "v3:0c365f8580ea82e79468e93663fff00e767de11ed433c5e6a96a419dc52562c3",
+      "extractor_version": 5,
+      "excerpt_sha256": "0fc13074ffd4122161a788a45296f05dcba08962f7547602cda970bee19638fe",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.6 — Tendency and coincidence / section 101 Further restrictions on tendency evidence and coincidence evidence adduced by prosecution / subsection (3)"
+    },
+    {
+      "id": "evidence_tendency_coincidence_prosecution_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 101 does not apply to coincidence evidence adduced by the prosecution to explain or contradict coincidence evidence adduced by the defendant.",
+      "boolean_inputs": [
+        "prosecutionAdduces",
+        "explainsOrContradictsDefendantSameKind"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "prosecutionAdduces"
+          },
+          {
+            "var": "explainsOrContradictsDefendantSameKind"
+          }
+        ]
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "101",
+      "provision_key": "v3:0c365f8580ea82e79468e93663fff00e767de11ed433c5e6a96a419dc52562c3",
+      "extractor_version": 5,
+      "excerpt_sha256": "0fc13074ffd4122161a788a45296f05dcba08962f7547602cda970bee19638fe",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.6 — Tendency and coincidence / section 101 Further restrictions on tendency evidence and coincidence evidence adduced by prosecution / subsection (4)"
+    },
+    {
+      "id": "evidence_tendency_credibility",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Credibility evidence is relevant only to credibility or is relevant to credibility and another purpose for which a provision of Parts 3.2–3.6 prevents admission or use.",
+      "boolean_inputs": [
+        "relevantToCredibility",
+        "onlyCredibility",
+        "otherPurposeBarredByParts32To36"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "relevantToCredibility"
+          },
+          {
+            "or": [
+              {
+                "var": "onlyCredibility"
+              },
+              {
+                "var": "otherPurposeBarredByParts32To36"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "101A",
+      "provision_key": "v3:dba70ac471c00e91941ff3523091a6420870ff043e83aab0be98febfb74d3734",
+      "extractor_version": 5,
+      "excerpt_sha256": "876d0da09014eb39a03748598f61079a730d48c0393f24816eb40ab0da018007",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.7 — Credibility / Division 1 — Credibility evidence / section 101A Credibility evidence"
     }
   ]
 }

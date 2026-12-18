@@ -1,0 +1,50 @@
+{
+  "source_key": "commonwealth-of-australia-constitution-act",
+  "version_id": "C2013Q00005",
+  "source_sha256": "3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b",
+  "provision": "98",
+  "provision_key": "v3:47f81cd44c429aea2a64610fdbc5a00a13c242f28b4f79a0a343039c677c4846",
+  "provision_sha256": "c2cf2f27fa7d16edf179510179a7ffb5265662bf1e056e12fbd048fdf4f600fe",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "98": {
+      "start": 0,
+      "end": 217,
+      "sha256": "c2cf2f27fa7d16edf179510179a7ffb5265662bf1e056e12fbd048fdf4f600fe"
+    }
+  },
+  "rules": [
+    {
+      "id": "constitution_98_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "tradeCommercePower",
+        "navigationOrShipping",
+        "stateOwnedRailway"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "tradeCommercePower"
+          },
+          {
+            "or": [
+              {
+                "var": "navigationOrShipping"
+              },
+              {
+                "var": "stateOwnedRailway"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The trade and commerce legislative power extends to navigation and shipping and railways owned by a State.",
+      "passage_ids": [
+        "98"
+      ]
+    }
+  ]
+}

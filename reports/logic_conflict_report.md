@@ -7,6 +7,16 @@ Northern Territory pilots represented in Lean; this is not a review of all
 Australian legislation.
 
 
+
+## Constitution trade and water
+
+The [sections 91–100 model](../docs/CONSTITUTION_TRADE.md) checks the separate
+bounty exceptions, historical customs periods, State account attribution and
+limits on Commonwealth laws. The configured interactions separate the
+consent, timing and subject-matter conditions. The legal assessments of
+constitutional impairment, preference and reasonable water use are supplied.
+These checks do not establish that a particular law is invalid.
+
 ## Constitution finance and transfers
 
 The [sections 81–90 model](../docs/CONSTITUTION_FINANCE.md) checks historical

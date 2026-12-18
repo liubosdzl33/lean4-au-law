@@ -1,0 +1,90 @@
+{
+  "source_key": "commonwealth-of-australia-constitution-act",
+  "version_id": "C2013Q00005",
+  "source_sha256": "3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b",
+  "provision": "96",
+  "provision_key": "v3:0ee32111208c879ebeab61b3ce934cea0cb26ea03b7fb574c4929eecabc256e7",
+  "provision_sha256": "95ba2f9e2c990d730802b0a63e14c449beead2b69f4dba2d0f964a766158957b",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "96": {
+      "start": 0,
+      "end": 282,
+      "sha256": "95ba2f9e2c990d730802b0a63e14c449beead2b69f4dba2d0f964a766158957b"
+    }
+  },
+  "rules": [
+    {
+      "id": "constitution_96_period",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "withinFirstTenYears",
+        "parliamentOtherwiseProvided"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "withinFirstTenYears"
+          },
+          {
+            "not": {
+              "var": "parliamentOtherwiseProvided"
+            }
+          }
+        ]
+      },
+      "review_note": "The text provides for ten years and thereafter until Parliament otherwise provides.",
+      "passage_ids": [
+        "96"
+      ]
+    },
+    {
+      "id": "constitution_96_grant",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "periodApplies",
+        "parliamentGrants",
+        "financialAssistance",
+        "state",
+        "termsAsParliamentThinksFit"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "periodApplies"
+          },
+          {
+            "var": "parliamentGrants"
+          },
+          {
+            "var": "financialAssistance"
+          },
+          {
+            "var": "state"
+          },
+          {
+            "var": "termsAsParliamentThinksFit"
+          }
+        ]
+      },
+      "review_note": "Parliament may grant financial assistance to a State on terms and conditions it thinks fit.",
+      "passage_ids": [
+        "96"
+      ]
+    },
+    {
+      "id": "constitution_96_years",
+      "kind": "reviewed_natural_constant",
+      "subsection": null,
+      "value": 10,
+      "unit": "years",
+      "review_note": "The initial period is ten years after establishment.",
+      "passage_ids": [
+        "96"
+      ]
+    }
+  ]
+}

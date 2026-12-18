@@ -5674,6 +5674,474 @@ theorem constitution_90_saved_bounty_depends_on_before1898June30 :
 theorem constitution_90_saved_bounty_rejecting_assignment :
     constitution_90_saved_bounty false false false = false := rfl
 
+/- Reviewed on 2026-12-18. The Constitution does not prohibit State aid or bounty on mining gold, silver or other metals.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter IV. — Finance and Trade. / section 91 Exceptions as to bounties..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 33440b6842ac3120c2a7a61f74dc5bff426d087a66b8906fb2efc3922748f94d. -/
+def constitution_91_mining (state aidOrBounty miningMetals : Bool) : Bool :=
+  (state && aidOrBounty && miningMetals)
+theorem constitution_91_mining_satisfying_assignment :
+    constitution_91_mining true true true = true := rfl
+theorem constitution_91_mining_depends_on_state :
+    (constitution_91_mining false true true = false) ∧
+      constitution_91_mining true true true = true := by constructor <;> rfl
+theorem constitution_91_mining_depends_on_aidOrBounty :
+    (constitution_91_mining true false true = false) ∧
+      constitution_91_mining true true true = true := by constructor <;> rfl
+theorem constitution_91_mining_depends_on_miningMetals :
+    (constitution_91_mining true true false = false) ∧
+      constitution_91_mining true true true = true := by constructor <;> rfl
+theorem constitution_91_mining_rejecting_assignment :
+    constitution_91_mining false false false = false := rfl
+
+/- Reviewed on 2026-12-18. State aid or bounty on production or export of goods is excepted with consent of both Houses expressed by resolution.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter IV. — Finance and Trade. / section 91 Exceptions as to bounties..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 33440b6842ac3120c2a7a61f74dc5bff426d087a66b8906fb2efc3922748f94d. -/
+def constitution_91_goods (state aidOrBounty productionOrExport bothHousesConsentByResolution : Bool) : Bool :=
+  (state && aidOrBounty && productionOrExport && bothHousesConsentByResolution)
+theorem constitution_91_goods_satisfying_assignment :
+    constitution_91_goods true true true true = true := rfl
+theorem constitution_91_goods_depends_on_state :
+    (constitution_91_goods false true true true = false) ∧
+      constitution_91_goods true true true true = true := by constructor <;> rfl
+theorem constitution_91_goods_depends_on_aidOrBounty :
+    (constitution_91_goods true false true true = false) ∧
+      constitution_91_goods true true true true = true := by constructor <;> rfl
+theorem constitution_91_goods_depends_on_productionOrExport :
+    (constitution_91_goods true true false true = false) ∧
+      constitution_91_goods true true true true = true := by constructor <;> rfl
+theorem constitution_91_goods_depends_on_bothHousesConsentByResolution :
+    (constitution_91_goods true true true false = false) ∧
+      constitution_91_goods true true true true = true := by constructor <;> rfl
+theorem constitution_91_goods_rejecting_assignment :
+    constitution_91_goods false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The text declares interstate trade, commerce and intercourse free on imposition of uniform duties, by internal carriage or ocean navigation.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter IV. — Finance and Trade. / section 92 Trade within the Commonwealth to be free..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 884aa7d5c426a0b78f31d9372d18fcad607bca198d14775e1ab4bc81456f1dd5. -/
+def constitution_92_freedom (uniformDutiesImposed amongStates tradeCommerceOrIntercourse : Bool) : Bool :=
+  (uniformDutiesImposed && amongStates && tradeCommerceOrIntercourse)
+theorem constitution_92_freedom_satisfying_assignment :
+    constitution_92_freedom true true true = true := rfl
+theorem constitution_92_freedom_depends_on_uniformDutiesImposed :
+    (constitution_92_freedom false true true = false) ∧
+      constitution_92_freedom true true true = true := by constructor <;> rfl
+theorem constitution_92_freedom_depends_on_amongStates :
+    (constitution_92_freedom true false true = false) ∧
+      constitution_92_freedom true true true = true := by constructor <;> rfl
+theorem constitution_92_freedom_depends_on_tradeCommerceOrIntercourse :
+    (constitution_92_freedom true true false = false) ∧
+      constitution_92_freedom true true true = true := by constructor <;> rfl
+theorem constitution_92_freedom_rejecting_assignment :
+    constitution_92_freedom false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The transitional duty applies to pre-uniform imports into a State or qualifying colony passing to another State within two years.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter IV. — Finance and Trade. / section 92 Trade within the Commonwealth to be free..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 884aa7d5c426a0b78f31d9372d18fcad607bca198d14775e1ab4bc81456f1dd5. -/
+def constitution_92_transition (importedBeforeUniform intoStateOrQualifyingColony colonyBecameStateWhileGoodsRemainOrAlreadyState passesToAnotherState withinTwoYears : Bool) : Bool :=
+  (importedBeforeUniform && intoStateOrQualifyingColony && colonyBecameStateWhileGoodsRemainOrAlreadyState && passesToAnotherState && withinTwoYears)
+theorem constitution_92_transition_satisfying_assignment :
+    constitution_92_transition true true true true true = true := rfl
+theorem constitution_92_transition_depends_on_importedBeforeUniform :
+    (constitution_92_transition false true true true true = false) ∧
+      constitution_92_transition true true true true true = true := by constructor <;> rfl
+theorem constitution_92_transition_depends_on_intoStateOrQualifyingColony :
+    (constitution_92_transition true false true true true = false) ∧
+      constitution_92_transition true true true true true = true := by constructor <;> rfl
+theorem constitution_92_transition_depends_on_colonyBecameStateWhileGoodsRemainOrAlreadyState :
+    (constitution_92_transition true true false true true = false) ∧
+      constitution_92_transition true true true true true = true := by constructor <;> rfl
+theorem constitution_92_transition_depends_on_passesToAnotherState :
+    (constitution_92_transition true true true false true = false) ∧
+      constitution_92_transition true true true true true = true := by constructor <;> rfl
+theorem constitution_92_transition_depends_on_withinTwoYears :
+    (constitution_92_transition true true true true false = false) ∧
+      constitution_92_transition true true true true true = true := by constructor <;> rfl
+theorem constitution_92_transition_rejecting_assignment :
+    constitution_92_transition false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The transitional period after imposition is two years.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter IV. — Finance and Trade. / section 92 Trade within the Commonwealth to be free..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 884aa7d5c426a0b78f31d9372d18fcad607bca198d14775e1ab4bc81456f1dd5. -/
+/-- The source amount is expressed in years. -/
+def constitution_92_years : Nat := 2
+theorem constitution_92_years_equals_2 : constitution_92_years = 2 := rfl
+
+/- Reviewed on 2026-12-18. The accounting provisions apply for five years after uniform duties and thereafter until Parliament otherwise provides.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter IV. — Finance and Trade. / section 93 Payment to States for five years after uniform Tariffs..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 473ec298b05265816939d13a5220a60ae079680d1fda8f603c371968fd6cb4e9. -/
+def constitution_93_period (withinFirstFiveYears parliamentOtherwiseProvided : Bool) : Bool :=
+  (withinFirstFiveYears || (!parliamentOtherwiseProvided))
+theorem constitution_93_period_satisfying_assignment :
+    constitution_93_period false false = true := rfl
+theorem constitution_93_period_depends_on_withinFirstFiveYears :
+    (constitution_93_period false true = false) ∧
+      constitution_93_period true true = true := by constructor <;> rfl
+theorem constitution_93_period_depends_on_parliamentOtherwiseProvided :
+    (constitution_93_period false false = true) ∧
+      constitution_93_period false true = false := by constructor <;> rfl
+theorem constitution_93_period_rejecting_assignment :
+    constitution_93_period false true = false := rfl
+
+/- Reviewed on 2026-12-18. Customs chargeable on imports passing to another State for consumption are attributed to the latter State.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter IV. — Finance and Trade. / section 93 Payment to States for five years after uniform Tariffs..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 473ec298b05265816939d13a5220a60ae079680d1fda8f603c371968fd6cb4e9. -/
+def constitution_93_customs (periodApplies importedIntoState passesToOtherStateForConsumption : Bool) : Bool :=
+  (periodApplies && importedIntoState && passesToOtherStateForConsumption)
+theorem constitution_93_customs_satisfying_assignment :
+    constitution_93_customs true true true = true := rfl
+theorem constitution_93_customs_depends_on_periodApplies :
+    (constitution_93_customs false true true = false) ∧
+      constitution_93_customs true true true = true := by constructor <;> rfl
+theorem constitution_93_customs_depends_on_importedIntoState :
+    (constitution_93_customs true false true = false) ∧
+      constitution_93_customs true true true = true := by constructor <;> rfl
+theorem constitution_93_customs_depends_on_passesToOtherStateForConsumption :
+    (constitution_93_customs true true false = false) ∧
+      constitution_93_customs true true true = true := by constructor <;> rfl
+theorem constitution_93_customs_rejecting_assignment :
+    constitution_93_customs false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Excise paid on goods produced or manufactured in a State and passing to another for consumption is attributed to the latter State.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter IV. — Finance and Trade. / section 93 Payment to States for five years after uniform Tariffs..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 473ec298b05265816939d13a5220a60ae079680d1fda8f603c371968fd6cb4e9. -/
+def constitution_93_excise (periodApplies producedOrManufacturedInState excisePaid passesToOtherStateForConsumption : Bool) : Bool :=
+  (periodApplies && producedOrManufacturedInState && excisePaid && passesToOtherStateForConsumption)
+theorem constitution_93_excise_satisfying_assignment :
+    constitution_93_excise true true true true = true := rfl
+theorem constitution_93_excise_depends_on_periodApplies :
+    (constitution_93_excise false true true true = false) ∧
+      constitution_93_excise true true true true = true := by constructor <;> rfl
+theorem constitution_93_excise_depends_on_producedOrManufacturedInState :
+    (constitution_93_excise true false true true = false) ∧
+      constitution_93_excise true true true true = true := by constructor <;> rfl
+theorem constitution_93_excise_depends_on_excisePaid :
+    (constitution_93_excise true true false true = false) ∧
+      constitution_93_excise true true true true = true := by constructor <;> rfl
+theorem constitution_93_excise_depends_on_passesToOtherStateForConsumption :
+    (constitution_93_excise true true true false = false) ∧
+      constitution_93_excise true true true true = true := by constructor <;> rfl
+theorem constitution_93_excise_rejecting_assignment :
+    constitution_93_excise false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Credit revenue, debit expenditure and pay balances as before uniform duties, subject to the attribution rule.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter IV. — Finance and Trade. / section 93 Payment to States for five years after uniform Tariffs..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 473ec298b05265816939d13a5220a60ae079680d1fda8f603c371968fd6cb4e9. -/
+def constitution_93_accounts (periodApplies accountsAsBeforeSubjectToAttribution : Bool) : Bool :=
+  (periodApplies && accountsAsBeforeSubjectToAttribution)
+theorem constitution_93_accounts_satisfying_assignment :
+    constitution_93_accounts true true = true := rfl
+theorem constitution_93_accounts_depends_on_periodApplies :
+    (constitution_93_accounts false true = false) ∧
+      constitution_93_accounts true true = true := by constructor <;> rfl
+theorem constitution_93_accounts_depends_on_accountsAsBeforeSubjectToAttribution :
+    (constitution_93_accounts true false = false) ∧
+      constitution_93_accounts true true = true := by constructor <;> rfl
+theorem constitution_93_accounts_rejecting_assignment :
+    constitution_93_accounts false false = false := rfl
+
+/- Reviewed on 2026-12-18. The initial accounting period is five years.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter IV. — Finance and Trade. / section 93 Payment to States for five years after uniform Tariffs..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 473ec298b05265816939d13a5220a60ae079680d1fda8f603c371968fd6cb4e9. -/
+/-- The source amount is expressed in years. -/
+def constitution_93_years : Nat := 5
+theorem constitution_93_years_equals_5 : constitution_93_years = 5 := rfl
+
+/- Reviewed on 2026-12-18. After five years Parliament may provide for monthly payment of surplus revenue to States on a basis it deems fair.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter IV. — Finance and Trade. / section 94 Distribution of surplus..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 1ad8b38ba35b010cc7e5e49e4cdcc117bc91457ddcabb7ce0fd600fdbb8badd1. -/
+def constitution_94_surplus (afterFiveYears parliamentProvides monthlyPaymentToStates basisParliamentDeemsFair allSurplusRevenue : Bool) : Bool :=
+  (afterFiveYears && parliamentProvides && monthlyPaymentToStates && basisParliamentDeemsFair && allSurplusRevenue)
+theorem constitution_94_surplus_satisfying_assignment :
+    constitution_94_surplus true true true true true = true := rfl
+theorem constitution_94_surplus_depends_on_afterFiveYears :
+    (constitution_94_surplus false true true true true = false) ∧
+      constitution_94_surplus true true true true true = true := by constructor <;> rfl
+theorem constitution_94_surplus_depends_on_parliamentProvides :
+    (constitution_94_surplus true false true true true = false) ∧
+      constitution_94_surplus true true true true true = true := by constructor <;> rfl
+theorem constitution_94_surplus_depends_on_monthlyPaymentToStates :
+    (constitution_94_surplus true true false true true = false) ∧
+      constitution_94_surplus true true true true true = true := by constructor <;> rfl
+theorem constitution_94_surplus_depends_on_basisParliamentDeemsFair :
+    (constitution_94_surplus true true true false true = false) ∧
+      constitution_94_surplus true true true true true = true := by constructor <;> rfl
+theorem constitution_94_surplus_depends_on_allSurplusRevenue :
+    (constitution_94_surplus true true true true false = false) ∧
+      constitution_94_surplus true true true true true = true := by constructor <;> rfl
+theorem constitution_94_surplus_rejecting_assignment :
+    constitution_94_surplus false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The power is expressed to apply after five years from uniform duties.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter IV. — Finance and Trade. / section 94 Distribution of surplus..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 1ad8b38ba35b010cc7e5e49e4cdcc117bc91457ddcabb7ce0fd600fdbb8badd1. -/
+/-- The source amount is expressed in years. -/
+def constitution_94_years : Nat := 5
+theorem constitution_94_years_equals_5 : constitution_94_years = 5 := rfl
+
+/- Reviewed on 2026-12-18. The historical WA power was conditional on Original State status, the five-year period and the goods not originally being imported from outside the Commonwealth.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter IV. — Finance and Trade. / section 95 Customs duties of Western Australia..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 1d6f9946b703639b6931cbd341379295fe79544b8faf5cae26d59e625c50706f. -/
+def constitution_95_power (westernAustralia originalState withinFiveYears goodsPassIntoWA notOriginallyImportedExternally : Bool) : Bool :=
+  (westernAustralia && originalState && withinFiveYears && goodsPassIntoWA && notOriginallyImportedExternally)
+theorem constitution_95_power_satisfying_assignment :
+    constitution_95_power true true true true true = true := rfl
+theorem constitution_95_power_depends_on_westernAustralia :
+    (constitution_95_power false true true true true = false) ∧
+      constitution_95_power true true true true true = true := by constructor <;> rfl
+theorem constitution_95_power_depends_on_originalState :
+    (constitution_95_power true false true true true = false) ∧
+      constitution_95_power true true true true true = true := by constructor <;> rfl
+theorem constitution_95_power_depends_on_withinFiveYears :
+    (constitution_95_power true true false true true = false) ∧
+      constitution_95_power true true true true true = true := by constructor <;> rfl
+theorem constitution_95_power_depends_on_goodsPassIntoWA :
+    (constitution_95_power true true true false true = false) ∧
+      constitution_95_power true true true true true = true := by constructor <;> rfl
+theorem constitution_95_power_depends_on_notOriginallyImportedExternally :
+    (constitution_95_power true true true true false = false) ∧
+      constitution_95_power true true true true true = true := by constructor <;> rfl
+theorem constitution_95_power_rejecting_assignment :
+    constitution_95_power false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Duties imposed under the section are collected by the Commonwealth.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter IV. — Finance and Trade. / section 95 Customs duties of Western Australia..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 1d6f9946b703639b6931cbd341379295fe79544b8faf5cae26d59e625c50706f. -/
+def constitution_95_collection (dutyUnderSection collectedByCommonwealth : Bool) : Bool :=
+  (dutyUnderSection && collectedByCommonwealth)
+theorem constitution_95_collection_satisfying_assignment :
+    constitution_95_collection true true = true := rfl
+theorem constitution_95_collection_depends_on_dutyUnderSection :
+    (constitution_95_collection false true = false) ∧
+      constitution_95_collection true true = true := by constructor <;> rfl
+theorem constitution_95_collection_depends_on_collectedByCommonwealth :
+    (constitution_95_collection true false = false) ∧
+      constitution_95_collection true true = true := by constructor <;> rfl
+theorem constitution_95_collection_rejecting_assignment :
+    constitution_95_collection false false = false := rfl
+
+/- Reviewed on 2026-12-18. During the five years the higher WA duty is collected on external importation into WA of like goods.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter IV. — Finance and Trade. / section 95 Customs duties of Western Australia..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 1d6f9946b703639b6931cbd341379295fe79544b8faf5cae26d59e625c50706f. -/
+def constitution_95_external (withinFiveYears dutyUnderSection higherThanCommonwealthOnLikeGoods importedExternallyIntoWA : Bool) : Bool :=
+  (withinFiveYears && dutyUnderSection && higherThanCommonwealthOnLikeGoods && importedExternallyIntoWA)
+theorem constitution_95_external_satisfying_assignment :
+    constitution_95_external true true true true = true := rfl
+theorem constitution_95_external_depends_on_withinFiveYears :
+    (constitution_95_external false true true true = false) ∧
+      constitution_95_external true true true true = true := by constructor <;> rfl
+theorem constitution_95_external_depends_on_dutyUnderSection :
+    (constitution_95_external true false true true = false) ∧
+      constitution_95_external true true true true = true := by constructor <;> rfl
+theorem constitution_95_external_depends_on_higherThanCommonwealthOnLikeGoods :
+    (constitution_95_external true true false true = false) ∧
+      constitution_95_external true true true true = true := by constructor <;> rfl
+theorem constitution_95_external_depends_on_importedExternallyIntoWA :
+    (constitution_95_external true true true false = false) ∧
+      constitution_95_external true true true true = true := by constructor <;> rfl
+theorem constitution_95_external_rejecting_assignment :
+    constitution_95_external false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The WA duties cease at the expiration of the fifth year.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter IV. — Finance and Trade. / section 95 Customs duties of Western Australia..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 1d6f9946b703639b6931cbd341379295fe79544b8faf5cae26d59e625c50706f. -/
+/-- The source amount is expressed in years. -/
+def constitution_95_years : Nat := 5
+theorem constitution_95_years_equals_5 : constitution_95_years = 5 := rfl
+
+/- Reviewed on 2026-12-18. The annual cap declines from five-fifths to one-fifth of the prior WA duty.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter IV. — Finance and Trade. / section 95 Customs duties of Western Australia..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 1d6f9946b703639b6931cbd341379295fe79544b8faf5cae26d59e625c50706f. -/
+/-- The source amount is expressed in fifths. -/
+def constitution_95_denominator : Nat := 5
+theorem constitution_95_denominator_equals_5 : constitution_95_denominator = 5 := rfl
+
+/- Reviewed on 2026-12-18. The text provides for ten years and thereafter until Parliament otherwise provides.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter IV. — Finance and Trade. / section 96 Financial assistance to States..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 95ba2f9e2c990d730802b0a63e14c449beead2b69f4dba2d0f964a766158957b. -/
+def constitution_96_period (withinFirstTenYears parliamentOtherwiseProvided : Bool) : Bool :=
+  (withinFirstTenYears || (!parliamentOtherwiseProvided))
+theorem constitution_96_period_satisfying_assignment :
+    constitution_96_period false false = true := rfl
+theorem constitution_96_period_depends_on_withinFirstTenYears :
+    (constitution_96_period false true = false) ∧
+      constitution_96_period true true = true := by constructor <;> rfl
+theorem constitution_96_period_depends_on_parliamentOtherwiseProvided :
+    (constitution_96_period false false = true) ∧
+      constitution_96_period false true = false := by constructor <;> rfl
+theorem constitution_96_period_rejecting_assignment :
+    constitution_96_period false true = false := rfl
+
+/- Reviewed on 2026-12-18. Parliament may grant financial assistance to a State on terms and conditions it thinks fit.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter IV. — Finance and Trade. / section 96 Financial assistance to States..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 95ba2f9e2c990d730802b0a63e14c449beead2b69f4dba2d0f964a766158957b. -/
+def constitution_96_grant (periodApplies parliamentGrants financialAssistance state termsAsParliamentThinksFit : Bool) : Bool :=
+  (periodApplies && parliamentGrants && financialAssistance && state && termsAsParliamentThinksFit)
+theorem constitution_96_grant_satisfying_assignment :
+    constitution_96_grant true true true true true = true := rfl
+theorem constitution_96_grant_depends_on_periodApplies :
+    (constitution_96_grant false true true true true = false) ∧
+      constitution_96_grant true true true true true = true := by constructor <;> rfl
+theorem constitution_96_grant_depends_on_parliamentGrants :
+    (constitution_96_grant true false true true true = false) ∧
+      constitution_96_grant true true true true true = true := by constructor <;> rfl
+theorem constitution_96_grant_depends_on_financialAssistance :
+    (constitution_96_grant true true false true true = false) ∧
+      constitution_96_grant true true true true true = true := by constructor <;> rfl
+theorem constitution_96_grant_depends_on_state :
+    (constitution_96_grant true true true false true = false) ∧
+      constitution_96_grant true true true true true = true := by constructor <;> rfl
+theorem constitution_96_grant_depends_on_termsAsParliamentThinksFit :
+    (constitution_96_grant true true true true false = false) ∧
+      constitution_96_grant true true true true true = true := by constructor <;> rfl
+theorem constitution_96_grant_rejecting_assignment :
+    constitution_96_grant false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The initial period is ten years after establishment.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter IV. — Finance and Trade. / section 96 Financial assistance to States..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 95ba2f9e2c990d730802b0a63e14c449beead2b69f4dba2d0f964a766158957b. -/
+/-- The source amount is expressed in years. -/
+def constitution_96_years : Nat := 10
+theorem constitution_96_years_equals_10 : constitution_96_years = 10 := rfl
+
+/- Reviewed on 2026-12-18. Until Parliament otherwise provides, the relevant colonial receipt, expenditure and audit laws apply to Commonwealth finances in the State with the specified substitutions.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter IV. — Finance and Trade. / section 97 Audit..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 9c0cd76a115f0b07e7d5edc864e07becacdaa7753391c235c88fade0cdc283d6. -/
+def constitution_97_audit (notOtherwiseProvided colonialLawInForce colonyBecameState receiptExpenditureOrAudit commonwealthInState : Bool) : Bool :=
+  (notOtherwiseProvided && colonialLawInForce && colonyBecameState && receiptExpenditureOrAudit && commonwealthInState)
+theorem constitution_97_audit_satisfying_assignment :
+    constitution_97_audit true true true true true = true := rfl
+theorem constitution_97_audit_depends_on_notOtherwiseProvided :
+    (constitution_97_audit false true true true true = false) ∧
+      constitution_97_audit true true true true true = true := by constructor <;> rfl
+theorem constitution_97_audit_depends_on_colonialLawInForce :
+    (constitution_97_audit true false true true true = false) ∧
+      constitution_97_audit true true true true true = true := by constructor <;> rfl
+theorem constitution_97_audit_depends_on_colonyBecameState :
+    (constitution_97_audit true true false true true = false) ∧
+      constitution_97_audit true true true true true = true := by constructor <;> rfl
+theorem constitution_97_audit_depends_on_receiptExpenditureOrAudit :
+    (constitution_97_audit true true true false true = false) ∧
+      constitution_97_audit true true true true true = true := by constructor <;> rfl
+theorem constitution_97_audit_depends_on_commonwealthInState :
+    (constitution_97_audit true true true true false = false) ∧
+      constitution_97_audit true true true true true = true := by constructor <;> rfl
+theorem constitution_97_audit_rejecting_assignment :
+    constitution_97_audit false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The trade and commerce legislative power extends to navigation and shipping and railways owned by a State.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter IV. — Finance and Trade. / section 98 Trade and commerce includes navigation and State railways..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: c2cf2f27fa7d16edf179510179a7ffb5265662bf1e056e12fbd048fdf4f600fe. -/
+def constitution_98_scope (tradeCommercePower navigationOrShipping stateOwnedRailway : Bool) : Bool :=
+  (tradeCommercePower && (navigationOrShipping || stateOwnedRailway))
+theorem constitution_98_scope_satisfying_assignment :
+    constitution_98_scope true false true = true := rfl
+theorem constitution_98_scope_depends_on_tradeCommercePower :
+    (constitution_98_scope false false true = false) ∧
+      constitution_98_scope true false true = true := by constructor <;> rfl
+theorem constitution_98_scope_depends_on_navigationOrShipping :
+    (constitution_98_scope true false false = false) ∧
+      constitution_98_scope true true false = true := by constructor <;> rfl
+theorem constitution_98_scope_depends_on_stateOwnedRailway :
+    (constitution_98_scope true false false = false) ∧
+      constitution_98_scope true false true = true := by constructor <;> rfl
+theorem constitution_98_scope_rejecting_assignment :
+    constitution_98_scope false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The Commonwealth must not give preference to one State or part over another by trade, commerce or revenue law or regulation.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter IV. — Finance and Trade. / section 99 Commonwealth not to give preference..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 5e89ff3f8be80a65a1c292214cbabf8ab05e664647c216cfb2ba7b43c9583da6. -/
+def constitution_99_preference (commonwealthLawOrRegulation tradeCommerceOrRevenue preferenceOneStateOrPartOverAnother : Bool) : Bool :=
+  (commonwealthLawOrRegulation && tradeCommerceOrRevenue && preferenceOneStateOrPartOverAnother)
+theorem constitution_99_preference_satisfying_assignment :
+    constitution_99_preference true true true = true := rfl
+theorem constitution_99_preference_depends_on_commonwealthLawOrRegulation :
+    (constitution_99_preference false true true = false) ∧
+      constitution_99_preference true true true = true := by constructor <;> rfl
+theorem constitution_99_preference_depends_on_tradeCommerceOrRevenue :
+    (constitution_99_preference true false true = false) ∧
+      constitution_99_preference true true true = true := by constructor <;> rfl
+theorem constitution_99_preference_depends_on_preferenceOneStateOrPartOverAnother :
+    (constitution_99_preference true true false = false) ∧
+      constitution_99_preference true true true = true := by constructor <;> rfl
+theorem constitution_99_preference_rejecting_assignment :
+    constitution_99_preference false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The Commonwealth may not abridge by trade or commerce law or regulation the right of a State or residents to reasonable river water use for conservation or irrigation.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter IV. — Finance and Trade. / section 100 Nor abridge right to use water..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: b78da1cd6e4659004bacc3ea3eaec76588a9d8d365224c13ef4f9c2f1077447a. -/
+def constitution_100_water (commonwealthLawOrRegulation tradeOrCommerce abridgesRight stateOrResidents reasonableRiverWaterUse conservationOrIrrigation : Bool) : Bool :=
+  (commonwealthLawOrRegulation && tradeOrCommerce && abridgesRight && stateOrResidents && reasonableRiverWaterUse && conservationOrIrrigation)
+theorem constitution_100_water_satisfying_assignment :
+    constitution_100_water true true true true true true = true := rfl
+theorem constitution_100_water_depends_on_commonwealthLawOrRegulation :
+    (constitution_100_water false true true true true true = false) ∧
+      constitution_100_water true true true true true true = true := by constructor <;> rfl
+theorem constitution_100_water_depends_on_tradeOrCommerce :
+    (constitution_100_water true false true true true true = false) ∧
+      constitution_100_water true true true true true true = true := by constructor <;> rfl
+theorem constitution_100_water_depends_on_abridgesRight :
+    (constitution_100_water true true false true true true = false) ∧
+      constitution_100_water true true true true true true = true := by constructor <;> rfl
+theorem constitution_100_water_depends_on_stateOrResidents :
+    (constitution_100_water true true true false true true = false) ∧
+      constitution_100_water true true true true true true = true := by constructor <;> rfl
+theorem constitution_100_water_depends_on_reasonableRiverWaterUse :
+    (constitution_100_water true true true true false true = false) ∧
+      constitution_100_water true true true true true true = true := by constructor <;> rfl
+theorem constitution_100_water_depends_on_conservationOrIrrigation :
+    (constitution_100_water true true true true true false = false) ∧
+      constitution_100_water true true true true true true = true := by constructor <;> rfl
+theorem constitution_100_water_rejecting_assignment :
+    constitution_100_water false false false false false false = false := rfl
+
 def constitution_legislative_power_truth_table : List Bool :=
   (booleanAssignments 1).map (fun inputs =>
     match inputs with
@@ -8961,5 +9429,221 @@ theorem constitution_90_saved_bounty_input_assignments_are_distinct : (booleanAs
 theorem constitution_90_saved_bounty_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
 theorem constitution_90_saved_bounty_truth_table_true_count : booleanTrueCount constitution_90_saved_bounty_truth_table = 1 := by decide
 theorem constitution_90_saved_bounty_truth_table_false_count : booleanFalseCount constitution_90_saved_bounty_truth_table = 7 := by decide
+
+def constitution_91_mining_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [state, aidOrBounty, miningMetals] =>
+        constitution_91_mining state aidOrBounty miningMetals
+    | _ => false)
+theorem constitution_91_mining_truth_table_row_count : constitution_91_mining_truth_table.length = 8 := by simp [constitution_91_mining_truth_table, booleanAssignments_length]
+theorem constitution_91_mining_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem constitution_91_mining_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem constitution_91_mining_truth_table_true_count : booleanTrueCount constitution_91_mining_truth_table = 1 := by decide
+theorem constitution_91_mining_truth_table_false_count : booleanFalseCount constitution_91_mining_truth_table = 7 := by decide
+
+def constitution_91_goods_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [state, aidOrBounty, productionOrExport, bothHousesConsentByResolution] =>
+        constitution_91_goods state aidOrBounty productionOrExport bothHousesConsentByResolution
+    | _ => false)
+theorem constitution_91_goods_truth_table_row_count : constitution_91_goods_truth_table.length = 16 := by simp [constitution_91_goods_truth_table, booleanAssignments_length]
+theorem constitution_91_goods_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem constitution_91_goods_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem constitution_91_goods_truth_table_true_count : booleanTrueCount constitution_91_goods_truth_table = 1 := by decide
+theorem constitution_91_goods_truth_table_false_count : booleanFalseCount constitution_91_goods_truth_table = 15 := by decide
+
+def constitution_92_freedom_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [uniformDutiesImposed, amongStates, tradeCommerceOrIntercourse] =>
+        constitution_92_freedom uniformDutiesImposed amongStates tradeCommerceOrIntercourse
+    | _ => false)
+theorem constitution_92_freedom_truth_table_row_count : constitution_92_freedom_truth_table.length = 8 := by simp [constitution_92_freedom_truth_table, booleanAssignments_length]
+theorem constitution_92_freedom_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem constitution_92_freedom_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem constitution_92_freedom_truth_table_true_count : booleanTrueCount constitution_92_freedom_truth_table = 1 := by decide
+theorem constitution_92_freedom_truth_table_false_count : booleanFalseCount constitution_92_freedom_truth_table = 7 := by decide
+
+def constitution_92_transition_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [importedBeforeUniform, intoStateOrQualifyingColony, colonyBecameStateWhileGoodsRemainOrAlreadyState, passesToAnotherState, withinTwoYears] =>
+        constitution_92_transition importedBeforeUniform intoStateOrQualifyingColony colonyBecameStateWhileGoodsRemainOrAlreadyState passesToAnotherState withinTwoYears
+    | _ => false)
+theorem constitution_92_transition_truth_table_row_count : constitution_92_transition_truth_table.length = 32 := by simp [constitution_92_transition_truth_table, booleanAssignments_length]
+theorem constitution_92_transition_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem constitution_92_transition_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem constitution_92_transition_truth_table_true_count : booleanTrueCount constitution_92_transition_truth_table = 1 := by decide
+theorem constitution_92_transition_truth_table_false_count : booleanFalseCount constitution_92_transition_truth_table = 31 := by decide
+
+def constitution_93_period_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [withinFirstFiveYears, parliamentOtherwiseProvided] =>
+        constitution_93_period withinFirstFiveYears parliamentOtherwiseProvided
+    | _ => false)
+theorem constitution_93_period_truth_table_row_count : constitution_93_period_truth_table.length = 4 := by simp [constitution_93_period_truth_table, booleanAssignments_length]
+theorem constitution_93_period_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem constitution_93_period_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem constitution_93_period_truth_table_true_count : booleanTrueCount constitution_93_period_truth_table = 3 := by decide
+theorem constitution_93_period_truth_table_false_count : booleanFalseCount constitution_93_period_truth_table = 1 := by decide
+
+def constitution_93_customs_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [periodApplies, importedIntoState, passesToOtherStateForConsumption] =>
+        constitution_93_customs periodApplies importedIntoState passesToOtherStateForConsumption
+    | _ => false)
+theorem constitution_93_customs_truth_table_row_count : constitution_93_customs_truth_table.length = 8 := by simp [constitution_93_customs_truth_table, booleanAssignments_length]
+theorem constitution_93_customs_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem constitution_93_customs_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem constitution_93_customs_truth_table_true_count : booleanTrueCount constitution_93_customs_truth_table = 1 := by decide
+theorem constitution_93_customs_truth_table_false_count : booleanFalseCount constitution_93_customs_truth_table = 7 := by decide
+
+def constitution_93_excise_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [periodApplies, producedOrManufacturedInState, excisePaid, passesToOtherStateForConsumption] =>
+        constitution_93_excise periodApplies producedOrManufacturedInState excisePaid passesToOtherStateForConsumption
+    | _ => false)
+theorem constitution_93_excise_truth_table_row_count : constitution_93_excise_truth_table.length = 16 := by simp [constitution_93_excise_truth_table, booleanAssignments_length]
+theorem constitution_93_excise_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem constitution_93_excise_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem constitution_93_excise_truth_table_true_count : booleanTrueCount constitution_93_excise_truth_table = 1 := by decide
+theorem constitution_93_excise_truth_table_false_count : booleanFalseCount constitution_93_excise_truth_table = 15 := by decide
+
+def constitution_93_accounts_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [periodApplies, accountsAsBeforeSubjectToAttribution] =>
+        constitution_93_accounts periodApplies accountsAsBeforeSubjectToAttribution
+    | _ => false)
+theorem constitution_93_accounts_truth_table_row_count : constitution_93_accounts_truth_table.length = 4 := by simp [constitution_93_accounts_truth_table, booleanAssignments_length]
+theorem constitution_93_accounts_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem constitution_93_accounts_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem constitution_93_accounts_truth_table_true_count : booleanTrueCount constitution_93_accounts_truth_table = 1 := by decide
+theorem constitution_93_accounts_truth_table_false_count : booleanFalseCount constitution_93_accounts_truth_table = 3 := by decide
+
+def constitution_94_surplus_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [afterFiveYears, parliamentProvides, monthlyPaymentToStates, basisParliamentDeemsFair, allSurplusRevenue] =>
+        constitution_94_surplus afterFiveYears parliamentProvides monthlyPaymentToStates basisParliamentDeemsFair allSurplusRevenue
+    | _ => false)
+theorem constitution_94_surplus_truth_table_row_count : constitution_94_surplus_truth_table.length = 32 := by simp [constitution_94_surplus_truth_table, booleanAssignments_length]
+theorem constitution_94_surplus_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem constitution_94_surplus_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem constitution_94_surplus_truth_table_true_count : booleanTrueCount constitution_94_surplus_truth_table = 1 := by decide
+theorem constitution_94_surplus_truth_table_false_count : booleanFalseCount constitution_94_surplus_truth_table = 31 := by decide
+
+def constitution_95_power_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [westernAustralia, originalState, withinFiveYears, goodsPassIntoWA, notOriginallyImportedExternally] =>
+        constitution_95_power westernAustralia originalState withinFiveYears goodsPassIntoWA notOriginallyImportedExternally
+    | _ => false)
+theorem constitution_95_power_truth_table_row_count : constitution_95_power_truth_table.length = 32 := by simp [constitution_95_power_truth_table, booleanAssignments_length]
+theorem constitution_95_power_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem constitution_95_power_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem constitution_95_power_truth_table_true_count : booleanTrueCount constitution_95_power_truth_table = 1 := by decide
+theorem constitution_95_power_truth_table_false_count : booleanFalseCount constitution_95_power_truth_table = 31 := by decide
+
+def constitution_95_collection_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [dutyUnderSection, collectedByCommonwealth] =>
+        constitution_95_collection dutyUnderSection collectedByCommonwealth
+    | _ => false)
+theorem constitution_95_collection_truth_table_row_count : constitution_95_collection_truth_table.length = 4 := by simp [constitution_95_collection_truth_table, booleanAssignments_length]
+theorem constitution_95_collection_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem constitution_95_collection_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem constitution_95_collection_truth_table_true_count : booleanTrueCount constitution_95_collection_truth_table = 1 := by decide
+theorem constitution_95_collection_truth_table_false_count : booleanFalseCount constitution_95_collection_truth_table = 3 := by decide
+
+def constitution_95_external_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [withinFiveYears, dutyUnderSection, higherThanCommonwealthOnLikeGoods, importedExternallyIntoWA] =>
+        constitution_95_external withinFiveYears dutyUnderSection higherThanCommonwealthOnLikeGoods importedExternallyIntoWA
+    | _ => false)
+theorem constitution_95_external_truth_table_row_count : constitution_95_external_truth_table.length = 16 := by simp [constitution_95_external_truth_table, booleanAssignments_length]
+theorem constitution_95_external_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem constitution_95_external_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem constitution_95_external_truth_table_true_count : booleanTrueCount constitution_95_external_truth_table = 1 := by decide
+theorem constitution_95_external_truth_table_false_count : booleanFalseCount constitution_95_external_truth_table = 15 := by decide
+
+def constitution_96_period_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [withinFirstTenYears, parliamentOtherwiseProvided] =>
+        constitution_96_period withinFirstTenYears parliamentOtherwiseProvided
+    | _ => false)
+theorem constitution_96_period_truth_table_row_count : constitution_96_period_truth_table.length = 4 := by simp [constitution_96_period_truth_table, booleanAssignments_length]
+theorem constitution_96_period_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem constitution_96_period_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem constitution_96_period_truth_table_true_count : booleanTrueCount constitution_96_period_truth_table = 3 := by decide
+theorem constitution_96_period_truth_table_false_count : booleanFalseCount constitution_96_period_truth_table = 1 := by decide
+
+def constitution_96_grant_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [periodApplies, parliamentGrants, financialAssistance, state, termsAsParliamentThinksFit] =>
+        constitution_96_grant periodApplies parliamentGrants financialAssistance state termsAsParliamentThinksFit
+    | _ => false)
+theorem constitution_96_grant_truth_table_row_count : constitution_96_grant_truth_table.length = 32 := by simp [constitution_96_grant_truth_table, booleanAssignments_length]
+theorem constitution_96_grant_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem constitution_96_grant_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem constitution_96_grant_truth_table_true_count : booleanTrueCount constitution_96_grant_truth_table = 1 := by decide
+theorem constitution_96_grant_truth_table_false_count : booleanFalseCount constitution_96_grant_truth_table = 31 := by decide
+
+def constitution_97_audit_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [notOtherwiseProvided, colonialLawInForce, colonyBecameState, receiptExpenditureOrAudit, commonwealthInState] =>
+        constitution_97_audit notOtherwiseProvided colonialLawInForce colonyBecameState receiptExpenditureOrAudit commonwealthInState
+    | _ => false)
+theorem constitution_97_audit_truth_table_row_count : constitution_97_audit_truth_table.length = 32 := by simp [constitution_97_audit_truth_table, booleanAssignments_length]
+theorem constitution_97_audit_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem constitution_97_audit_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem constitution_97_audit_truth_table_true_count : booleanTrueCount constitution_97_audit_truth_table = 1 := by decide
+theorem constitution_97_audit_truth_table_false_count : booleanFalseCount constitution_97_audit_truth_table = 31 := by decide
+
+def constitution_98_scope_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [tradeCommercePower, navigationOrShipping, stateOwnedRailway] =>
+        constitution_98_scope tradeCommercePower navigationOrShipping stateOwnedRailway
+    | _ => false)
+theorem constitution_98_scope_truth_table_row_count : constitution_98_scope_truth_table.length = 8 := by simp [constitution_98_scope_truth_table, booleanAssignments_length]
+theorem constitution_98_scope_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem constitution_98_scope_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem constitution_98_scope_truth_table_true_count : booleanTrueCount constitution_98_scope_truth_table = 3 := by decide
+theorem constitution_98_scope_truth_table_false_count : booleanFalseCount constitution_98_scope_truth_table = 5 := by decide
+
+def constitution_99_preference_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [commonwealthLawOrRegulation, tradeCommerceOrRevenue, preferenceOneStateOrPartOverAnother] =>
+        constitution_99_preference commonwealthLawOrRegulation tradeCommerceOrRevenue preferenceOneStateOrPartOverAnother
+    | _ => false)
+theorem constitution_99_preference_truth_table_row_count : constitution_99_preference_truth_table.length = 8 := by simp [constitution_99_preference_truth_table, booleanAssignments_length]
+theorem constitution_99_preference_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem constitution_99_preference_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem constitution_99_preference_truth_table_true_count : booleanTrueCount constitution_99_preference_truth_table = 1 := by decide
+theorem constitution_99_preference_truth_table_false_count : booleanFalseCount constitution_99_preference_truth_table = 7 := by decide
+
+def constitution_100_water_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [commonwealthLawOrRegulation, tradeOrCommerce, abridgesRight, stateOrResidents, reasonableRiverWaterUse, conservationOrIrrigation] =>
+        constitution_100_water commonwealthLawOrRegulation tradeOrCommerce abridgesRight stateOrResidents reasonableRiverWaterUse conservationOrIrrigation
+    | _ => false)
+theorem constitution_100_water_truth_table_row_count : constitution_100_water_truth_table.length = 64 := by simp [constitution_100_water_truth_table, booleanAssignments_length]
+theorem constitution_100_water_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem constitution_100_water_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem constitution_100_water_truth_table_true_count : booleanTrueCount constitution_100_water_truth_table = 1 := by decide
+theorem constitution_100_water_truth_table_false_count : booleanFalseCount constitution_100_water_truth_table = 63 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

@@ -190441,6 +190441,686 @@
       "excerpt_sha256": "9a2f05237d3ba837dd63555620b22de79400531da384f37645dbc271fdf7e12d",
       "reviewed_on": "2026-12-18",
       "locator": "Chapter IV. — Finance and Trade. / section 90 Exclusive power over customs, excise, and bounties."
+    },
+    {
+      "id": "constitution_91_mining",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Constitution does not prohibit State aid or bounty on mining gold, silver or other metals.",
+      "boolean_inputs": [
+        "state",
+        "aidOrBounty",
+        "miningMetals"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "state"
+          },
+          {
+            "var": "aidOrBounty"
+          },
+          {
+            "var": "miningMetals"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "91",
+      "provision_key": "v3:0fea80ce049106c361fc613594d6376070b19ad90ace1515a458e49422c8cf91",
+      "extractor_version": 5,
+      "excerpt_sha256": "33440b6842ac3120c2a7a61f74dc5bff426d087a66b8906fb2efc3922748f94d",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter IV. — Finance and Trade. / section 91 Exceptions as to bounties."
+    },
+    {
+      "id": "constitution_91_goods",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "State aid or bounty on production or export of goods is excepted with consent of both Houses expressed by resolution.",
+      "boolean_inputs": [
+        "state",
+        "aidOrBounty",
+        "productionOrExport",
+        "bothHousesConsentByResolution"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "state"
+          },
+          {
+            "var": "aidOrBounty"
+          },
+          {
+            "var": "productionOrExport"
+          },
+          {
+            "var": "bothHousesConsentByResolution"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "91",
+      "provision_key": "v3:0fea80ce049106c361fc613594d6376070b19ad90ace1515a458e49422c8cf91",
+      "extractor_version": 5,
+      "excerpt_sha256": "33440b6842ac3120c2a7a61f74dc5bff426d087a66b8906fb2efc3922748f94d",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter IV. — Finance and Trade. / section 91 Exceptions as to bounties."
+    },
+    {
+      "id": "constitution_92_freedom",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The text declares interstate trade, commerce and intercourse free on imposition of uniform duties, by internal carriage or ocean navigation.",
+      "boolean_inputs": [
+        "uniformDutiesImposed",
+        "amongStates",
+        "tradeCommerceOrIntercourse"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "uniformDutiesImposed"
+          },
+          {
+            "var": "amongStates"
+          },
+          {
+            "var": "tradeCommerceOrIntercourse"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "92",
+      "provision_key": "v3:8dfc9b38e19c82cee413244f71d59f76222cf7a8220af7645e2a7faf3bbb29a7",
+      "extractor_version": 5,
+      "excerpt_sha256": "884aa7d5c426a0b78f31d9372d18fcad607bca198d14775e1ab4bc81456f1dd5",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter IV. — Finance and Trade. / section 92 Trade within the Commonwealth to be free."
+    },
+    {
+      "id": "constitution_92_transition",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The transitional duty applies to pre-uniform imports into a State or qualifying colony passing to another State within two years.",
+      "boolean_inputs": [
+        "importedBeforeUniform",
+        "intoStateOrQualifyingColony",
+        "colonyBecameStateWhileGoodsRemainOrAlreadyState",
+        "passesToAnotherState",
+        "withinTwoYears"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "importedBeforeUniform"
+          },
+          {
+            "var": "intoStateOrQualifyingColony"
+          },
+          {
+            "var": "colonyBecameStateWhileGoodsRemainOrAlreadyState"
+          },
+          {
+            "var": "passesToAnotherState"
+          },
+          {
+            "var": "withinTwoYears"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "92",
+      "provision_key": "v3:8dfc9b38e19c82cee413244f71d59f76222cf7a8220af7645e2a7faf3bbb29a7",
+      "extractor_version": 5,
+      "excerpt_sha256": "884aa7d5c426a0b78f31d9372d18fcad607bca198d14775e1ab4bc81456f1dd5",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter IV. — Finance and Trade. / section 92 Trade within the Commonwealth to be free."
+    },
+    {
+      "id": "constitution_92_years",
+      "kind": "reviewed_natural_constant",
+      "review_note": "The transitional period after imposition is two years.",
+      "unit": "years",
+      "value": 2,
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "92",
+      "provision_key": "v3:8dfc9b38e19c82cee413244f71d59f76222cf7a8220af7645e2a7faf3bbb29a7",
+      "extractor_version": 5,
+      "excerpt_sha256": "884aa7d5c426a0b78f31d9372d18fcad607bca198d14775e1ab4bc81456f1dd5",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter IV. — Finance and Trade. / section 92 Trade within the Commonwealth to be free."
+    },
+    {
+      "id": "constitution_93_period",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The accounting provisions apply for five years after uniform duties and thereafter until Parliament otherwise provides.",
+      "boolean_inputs": [
+        "withinFirstFiveYears",
+        "parliamentOtherwiseProvided"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "withinFirstFiveYears"
+          },
+          {
+            "not": {
+              "var": "parliamentOtherwiseProvided"
+            }
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "93",
+      "provision_key": "v3:9f608fb704f61077903c6e7f523dee3bfe0aeffe33fef3cba25e3da39a71f5e5",
+      "extractor_version": 5,
+      "excerpt_sha256": "473ec298b05265816939d13a5220a60ae079680d1fda8f603c371968fd6cb4e9",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter IV. — Finance and Trade. / section 93 Payment to States for five years after uniform Tariffs."
+    },
+    {
+      "id": "constitution_93_customs",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Customs chargeable on imports passing to another State for consumption are attributed to the latter State.",
+      "boolean_inputs": [
+        "periodApplies",
+        "importedIntoState",
+        "passesToOtherStateForConsumption"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "periodApplies"
+          },
+          {
+            "var": "importedIntoState"
+          },
+          {
+            "var": "passesToOtherStateForConsumption"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "93",
+      "provision_key": "v3:9f608fb704f61077903c6e7f523dee3bfe0aeffe33fef3cba25e3da39a71f5e5",
+      "extractor_version": 5,
+      "excerpt_sha256": "473ec298b05265816939d13a5220a60ae079680d1fda8f603c371968fd6cb4e9",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter IV. — Finance and Trade. / section 93 Payment to States for five years after uniform Tariffs."
+    },
+    {
+      "id": "constitution_93_excise",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Excise paid on goods produced or manufactured in a State and passing to another for consumption is attributed to the latter State.",
+      "boolean_inputs": [
+        "periodApplies",
+        "producedOrManufacturedInState",
+        "excisePaid",
+        "passesToOtherStateForConsumption"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "periodApplies"
+          },
+          {
+            "var": "producedOrManufacturedInState"
+          },
+          {
+            "var": "excisePaid"
+          },
+          {
+            "var": "passesToOtherStateForConsumption"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "93",
+      "provision_key": "v3:9f608fb704f61077903c6e7f523dee3bfe0aeffe33fef3cba25e3da39a71f5e5",
+      "extractor_version": 5,
+      "excerpt_sha256": "473ec298b05265816939d13a5220a60ae079680d1fda8f603c371968fd6cb4e9",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter IV. — Finance and Trade. / section 93 Payment to States for five years after uniform Tariffs."
+    },
+    {
+      "id": "constitution_93_accounts",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Credit revenue, debit expenditure and pay balances as before uniform duties, subject to the attribution rule.",
+      "boolean_inputs": [
+        "periodApplies",
+        "accountsAsBeforeSubjectToAttribution"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "periodApplies"
+          },
+          {
+            "var": "accountsAsBeforeSubjectToAttribution"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "93",
+      "provision_key": "v3:9f608fb704f61077903c6e7f523dee3bfe0aeffe33fef3cba25e3da39a71f5e5",
+      "extractor_version": 5,
+      "excerpt_sha256": "473ec298b05265816939d13a5220a60ae079680d1fda8f603c371968fd6cb4e9",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter IV. — Finance and Trade. / section 93 Payment to States for five years after uniform Tariffs."
+    },
+    {
+      "id": "constitution_93_years",
+      "kind": "reviewed_natural_constant",
+      "review_note": "The initial accounting period is five years.",
+      "unit": "years",
+      "value": 5,
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "93",
+      "provision_key": "v3:9f608fb704f61077903c6e7f523dee3bfe0aeffe33fef3cba25e3da39a71f5e5",
+      "extractor_version": 5,
+      "excerpt_sha256": "473ec298b05265816939d13a5220a60ae079680d1fda8f603c371968fd6cb4e9",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter IV. — Finance and Trade. / section 93 Payment to States for five years after uniform Tariffs."
+    },
+    {
+      "id": "constitution_94_surplus",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "After five years Parliament may provide for monthly payment of surplus revenue to States on a basis it deems fair.",
+      "boolean_inputs": [
+        "afterFiveYears",
+        "parliamentProvides",
+        "monthlyPaymentToStates",
+        "basisParliamentDeemsFair",
+        "allSurplusRevenue"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "afterFiveYears"
+          },
+          {
+            "var": "parliamentProvides"
+          },
+          {
+            "var": "monthlyPaymentToStates"
+          },
+          {
+            "var": "basisParliamentDeemsFair"
+          },
+          {
+            "var": "allSurplusRevenue"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "94",
+      "provision_key": "v3:1747542359591cbaf11d6307656b9d859638d25038692932a5a3c382c6c4af3d",
+      "extractor_version": 5,
+      "excerpt_sha256": "1ad8b38ba35b010cc7e5e49e4cdcc117bc91457ddcabb7ce0fd600fdbb8badd1",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter IV. — Finance and Trade. / section 94 Distribution of surplus."
+    },
+    {
+      "id": "constitution_94_years",
+      "kind": "reviewed_natural_constant",
+      "review_note": "The power is expressed to apply after five years from uniform duties.",
+      "unit": "years",
+      "value": 5,
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "94",
+      "provision_key": "v3:1747542359591cbaf11d6307656b9d859638d25038692932a5a3c382c6c4af3d",
+      "extractor_version": 5,
+      "excerpt_sha256": "1ad8b38ba35b010cc7e5e49e4cdcc117bc91457ddcabb7ce0fd600fdbb8badd1",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter IV. — Finance and Trade. / section 94 Distribution of surplus."
+    },
+    {
+      "id": "constitution_95_power",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The historical WA power was conditional on Original State status, the five-year period and the goods not originally being imported from outside the Commonwealth.",
+      "boolean_inputs": [
+        "westernAustralia",
+        "originalState",
+        "withinFiveYears",
+        "goodsPassIntoWA",
+        "notOriginallyImportedExternally"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "westernAustralia"
+          },
+          {
+            "var": "originalState"
+          },
+          {
+            "var": "withinFiveYears"
+          },
+          {
+            "var": "goodsPassIntoWA"
+          },
+          {
+            "var": "notOriginallyImportedExternally"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "95",
+      "provision_key": "v3:f1b43194918b5f6009cdf43023a491a5c06b9e35003975115b405b1ae6a8baf4",
+      "extractor_version": 5,
+      "excerpt_sha256": "1d6f9946b703639b6931cbd341379295fe79544b8faf5cae26d59e625c50706f",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter IV. — Finance and Trade. / section 95 Customs duties of Western Australia."
+    },
+    {
+      "id": "constitution_95_collection",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Duties imposed under the section are collected by the Commonwealth.",
+      "boolean_inputs": [
+        "dutyUnderSection",
+        "collectedByCommonwealth"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "dutyUnderSection"
+          },
+          {
+            "var": "collectedByCommonwealth"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "95",
+      "provision_key": "v3:f1b43194918b5f6009cdf43023a491a5c06b9e35003975115b405b1ae6a8baf4",
+      "extractor_version": 5,
+      "excerpt_sha256": "1d6f9946b703639b6931cbd341379295fe79544b8faf5cae26d59e625c50706f",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter IV. — Finance and Trade. / section 95 Customs duties of Western Australia."
+    },
+    {
+      "id": "constitution_95_external",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "During the five years the higher WA duty is collected on external importation into WA of like goods.",
+      "boolean_inputs": [
+        "withinFiveYears",
+        "dutyUnderSection",
+        "higherThanCommonwealthOnLikeGoods",
+        "importedExternallyIntoWA"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "withinFiveYears"
+          },
+          {
+            "var": "dutyUnderSection"
+          },
+          {
+            "var": "higherThanCommonwealthOnLikeGoods"
+          },
+          {
+            "var": "importedExternallyIntoWA"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "95",
+      "provision_key": "v3:f1b43194918b5f6009cdf43023a491a5c06b9e35003975115b405b1ae6a8baf4",
+      "extractor_version": 5,
+      "excerpt_sha256": "1d6f9946b703639b6931cbd341379295fe79544b8faf5cae26d59e625c50706f",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter IV. — Finance and Trade. / section 95 Customs duties of Western Australia."
+    },
+    {
+      "id": "constitution_95_years",
+      "kind": "reviewed_natural_constant",
+      "review_note": "The WA duties cease at the expiration of the fifth year.",
+      "unit": "years",
+      "value": 5,
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "95",
+      "provision_key": "v3:f1b43194918b5f6009cdf43023a491a5c06b9e35003975115b405b1ae6a8baf4",
+      "extractor_version": 5,
+      "excerpt_sha256": "1d6f9946b703639b6931cbd341379295fe79544b8faf5cae26d59e625c50706f",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter IV. — Finance and Trade. / section 95 Customs duties of Western Australia."
+    },
+    {
+      "id": "constitution_95_denominator",
+      "kind": "reviewed_natural_constant",
+      "review_note": "The annual cap declines from five-fifths to one-fifth of the prior WA duty.",
+      "unit": "fifths",
+      "value": 5,
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "95",
+      "provision_key": "v3:f1b43194918b5f6009cdf43023a491a5c06b9e35003975115b405b1ae6a8baf4",
+      "extractor_version": 5,
+      "excerpt_sha256": "1d6f9946b703639b6931cbd341379295fe79544b8faf5cae26d59e625c50706f",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter IV. — Finance and Trade. / section 95 Customs duties of Western Australia."
+    },
+    {
+      "id": "constitution_96_period",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The text provides for ten years and thereafter until Parliament otherwise provides.",
+      "boolean_inputs": [
+        "withinFirstTenYears",
+        "parliamentOtherwiseProvided"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "withinFirstTenYears"
+          },
+          {
+            "not": {
+              "var": "parliamentOtherwiseProvided"
+            }
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "96",
+      "provision_key": "v3:0ee32111208c879ebeab61b3ce934cea0cb26ea03b7fb574c4929eecabc256e7",
+      "extractor_version": 5,
+      "excerpt_sha256": "95ba2f9e2c990d730802b0a63e14c449beead2b69f4dba2d0f964a766158957b",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter IV. — Finance and Trade. / section 96 Financial assistance to States."
+    },
+    {
+      "id": "constitution_96_grant",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Parliament may grant financial assistance to a State on terms and conditions it thinks fit.",
+      "boolean_inputs": [
+        "periodApplies",
+        "parliamentGrants",
+        "financialAssistance",
+        "state",
+        "termsAsParliamentThinksFit"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "periodApplies"
+          },
+          {
+            "var": "parliamentGrants"
+          },
+          {
+            "var": "financialAssistance"
+          },
+          {
+            "var": "state"
+          },
+          {
+            "var": "termsAsParliamentThinksFit"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "96",
+      "provision_key": "v3:0ee32111208c879ebeab61b3ce934cea0cb26ea03b7fb574c4929eecabc256e7",
+      "extractor_version": 5,
+      "excerpt_sha256": "95ba2f9e2c990d730802b0a63e14c449beead2b69f4dba2d0f964a766158957b",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter IV. — Finance and Trade. / section 96 Financial assistance to States."
+    },
+    {
+      "id": "constitution_96_years",
+      "kind": "reviewed_natural_constant",
+      "review_note": "The initial period is ten years after establishment.",
+      "unit": "years",
+      "value": 10,
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "96",
+      "provision_key": "v3:0ee32111208c879ebeab61b3ce934cea0cb26ea03b7fb574c4929eecabc256e7",
+      "extractor_version": 5,
+      "excerpt_sha256": "95ba2f9e2c990d730802b0a63e14c449beead2b69f4dba2d0f964a766158957b",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter IV. — Finance and Trade. / section 96 Financial assistance to States."
+    },
+    {
+      "id": "constitution_97_audit",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Until Parliament otherwise provides, the relevant colonial receipt, expenditure and audit laws apply to Commonwealth finances in the State with the specified substitutions.",
+      "boolean_inputs": [
+        "notOtherwiseProvided",
+        "colonialLawInForce",
+        "colonyBecameState",
+        "receiptExpenditureOrAudit",
+        "commonwealthInState"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "notOtherwiseProvided"
+          },
+          {
+            "var": "colonialLawInForce"
+          },
+          {
+            "var": "colonyBecameState"
+          },
+          {
+            "var": "receiptExpenditureOrAudit"
+          },
+          {
+            "var": "commonwealthInState"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "97",
+      "provision_key": "v3:0d7d5ad54ebc286abbd2a7faf35065dff36e585b5a2adce0abc250ec4caf7589",
+      "extractor_version": 5,
+      "excerpt_sha256": "9c0cd76a115f0b07e7d5edc864e07becacdaa7753391c235c88fade0cdc283d6",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter IV. — Finance and Trade. / section 97 Audit."
+    },
+    {
+      "id": "constitution_98_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The trade and commerce legislative power extends to navigation and shipping and railways owned by a State.",
+      "boolean_inputs": [
+        "tradeCommercePower",
+        "navigationOrShipping",
+        "stateOwnedRailway"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "tradeCommercePower"
+          },
+          {
+            "or": [
+              {
+                "var": "navigationOrShipping"
+              },
+              {
+                "var": "stateOwnedRailway"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "98",
+      "provision_key": "v3:47f81cd44c429aea2a64610fdbc5a00a13c242f28b4f79a0a343039c677c4846",
+      "extractor_version": 5,
+      "excerpt_sha256": "c2cf2f27fa7d16edf179510179a7ffb5265662bf1e056e12fbd048fdf4f600fe",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter IV. — Finance and Trade. / section 98 Trade and commerce includes navigation and State railways."
+    },
+    {
+      "id": "constitution_99_preference",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Commonwealth must not give preference to one State or part over another by trade, commerce or revenue law or regulation.",
+      "boolean_inputs": [
+        "commonwealthLawOrRegulation",
+        "tradeCommerceOrRevenue",
+        "preferenceOneStateOrPartOverAnother"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "commonwealthLawOrRegulation"
+          },
+          {
+            "var": "tradeCommerceOrRevenue"
+          },
+          {
+            "var": "preferenceOneStateOrPartOverAnother"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "99",
+      "provision_key": "v3:5171700676fa30d6d9f5f332736e1a0202ca4360bdbbebba425f48e9320703e6",
+      "extractor_version": 5,
+      "excerpt_sha256": "5e89ff3f8be80a65a1c292214cbabf8ab05e664647c216cfb2ba7b43c9583da6",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter IV. — Finance and Trade. / section 99 Commonwealth not to give preference."
+    },
+    {
+      "id": "constitution_100_water",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Commonwealth may not abridge by trade or commerce law or regulation the right of a State or residents to reasonable river water use for conservation or irrigation.",
+      "boolean_inputs": [
+        "commonwealthLawOrRegulation",
+        "tradeOrCommerce",
+        "abridgesRight",
+        "stateOrResidents",
+        "reasonableRiverWaterUse",
+        "conservationOrIrrigation"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "commonwealthLawOrRegulation"
+          },
+          {
+            "var": "tradeOrCommerce"
+          },
+          {
+            "var": "abridgesRight"
+          },
+          {
+            "var": "stateOrResidents"
+          },
+          {
+            "var": "reasonableRiverWaterUse"
+          },
+          {
+            "var": "conservationOrIrrigation"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "100",
+      "provision_key": "v3:67dfd68cdeb133af1be9f7a5c9e26bd1c5761782140dd1c41ad9e28d878af45e",
+      "extractor_version": 5,
+      "excerpt_sha256": "b78da1cd6e4659004bacc3ea3eaec76588a9d8d365224c13ef4f9c2f1077447a",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter IV. — Finance and Trade. / section 100 Nor abridge right to use water."
     }
   ]
 }

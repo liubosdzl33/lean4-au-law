@@ -41874,6 +41874,333 @@
       },
       "expect": "disjoint",
       "interpretation": "The section 90 cessation rule begins on imposition of uniform duties."
+    },
+    {
+      "id": "constitution-trade-goods-without-consent",
+      "variables": [
+        "state",
+        "aid",
+        "goods",
+        "consent"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "constitution_91_goods",
+          "inputs": {
+            "state": {
+              "var": "state"
+            },
+            "aidOrBounty": {
+              "var": "aid"
+            },
+            "productionOrExport": {
+              "var": "goods"
+            },
+            "bothHousesConsentByResolution": {
+              "var": "consent"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "consent"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The separate goods aid exception requires both Houses’ consent by resolution."
+    },
+    {
+      "id": "constitution-trade-freedom-without-uniform",
+      "variables": [
+        "uniform",
+        "interstate",
+        "activity"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "constitution_92_freedom",
+          "inputs": {
+            "uniformDutiesImposed": {
+              "var": "uniform"
+            },
+            "amongStates": {
+              "var": "interstate"
+            },
+            "tradeCommerceOrIntercourse": {
+              "var": "activity"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "uniform"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The section 92 freedom text is triggered by uniform duties."
+    },
+    {
+      "id": "constitution-trade-account-outside-period",
+      "variables": [
+        "period",
+        "imported",
+        "destination"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "constitution_93_customs",
+          "inputs": {
+            "periodApplies": {
+              "var": "period"
+            },
+            "importedIntoState": {
+              "var": "imported"
+            },
+            "passesToOtherStateForConsumption": {
+              "var": "destination"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "period"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The customs attribution route is confined to the section 93 period."
+    },
+    {
+      "id": "constitution-trade-excise-unpaid",
+      "variables": [
+        "period",
+        "produced",
+        "paid",
+        "destination"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "constitution_93_excise",
+          "inputs": {
+            "periodApplies": {
+              "var": "period"
+            },
+            "producedOrManufacturedInState": {
+              "var": "produced"
+            },
+            "excisePaid": {
+              "var": "paid"
+            },
+            "passesToOtherStateForConsumption": {
+              "var": "destination"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "paid"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The excise attribution text refers to duties paid."
+    },
+    {
+      "id": "constitution-trade-surplus-before-five",
+      "variables": [
+        "after",
+        "parliament",
+        "monthly",
+        "fair",
+        "surplus"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "constitution_94_surplus",
+          "inputs": {
+            "afterFiveYears": {
+              "var": "after"
+            },
+            "parliamentProvides": {
+              "var": "parliament"
+            },
+            "monthlyPaymentToStates": {
+              "var": "monthly"
+            },
+            "basisParliamentDeemsFair": {
+              "var": "fair"
+            },
+            "allSurplusRevenue": {
+              "var": "surplus"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "after"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Section 94 expresses the distribution power after five years."
+    },
+    {
+      "id": "constitution-trade-wa-without-original-state",
+      "variables": [
+        "wa",
+        "original",
+        "period",
+        "goods",
+        "external"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "constitution_95_power",
+          "inputs": {
+            "westernAustralia": {
+              "var": "wa"
+            },
+            "originalState": {
+              "var": "original"
+            },
+            "withinFiveYears": {
+              "var": "period"
+            },
+            "goodsPassIntoWA": {
+              "var": "goods"
+            },
+            "notOriginallyImportedExternally": {
+              "var": "external"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "original"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The historical section 95 power requires Original State status."
+    },
+    {
+      "id": "constitution-trade-wa-external-after-period",
+      "variables": [
+        "period",
+        "duty",
+        "higher",
+        "imported"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "constitution_95_external",
+          "inputs": {
+            "withinFiveYears": {
+              "var": "period"
+            },
+            "dutyUnderSection": {
+              "var": "duty"
+            },
+            "higherThanCommonwealthOnLikeGoods": {
+              "var": "higher"
+            },
+            "importedExternallyIntoWA": {
+              "var": "imported"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "period"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The higher external collection rule applies during the five-year period."
+    },
+    {
+      "id": "constitution-trade-audit-after-replacement",
+      "variables": [
+        "fallback",
+        "law",
+        "state",
+        "scope",
+        "commonwealth"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "constitution_97_audit",
+          "inputs": {
+            "notOtherwiseProvided": {
+              "var": "fallback"
+            },
+            "colonialLawInForce": {
+              "var": "law"
+            },
+            "colonyBecameState": {
+              "var": "state"
+            },
+            "receiptExpenditureOrAudit": {
+              "var": "scope"
+            },
+            "commonwealthInState": {
+              "var": "commonwealth"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "fallback"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The section 97 fallback operates until Parliament otherwise provides."
+    },
+    {
+      "id": "constitution-trade-water-revenue-only",
+      "variables": [
+        "law",
+        "trade",
+        "abridge",
+        "holder",
+        "reasonable",
+        "purpose"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "constitution_100_water",
+          "inputs": {
+            "commonwealthLawOrRegulation": {
+              "var": "law"
+            },
+            "tradeOrCommerce": {
+              "var": "trade"
+            },
+            "abridgesRight": {
+              "var": "abridge"
+            },
+            "stateOrResidents": {
+              "var": "holder"
+            },
+            "reasonableRiverWaterUse": {
+              "var": "reasonable"
+            },
+            "conservationOrIrrigation": {
+              "var": "purpose"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "trade"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Section 100 expressly concerns trade or commerce laws or regulations."
     }
   ]
 }

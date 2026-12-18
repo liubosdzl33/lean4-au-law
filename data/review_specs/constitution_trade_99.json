@@ -1,0 +1,46 @@
+{
+  "source_key": "commonwealth-of-australia-constitution-act",
+  "version_id": "C2013Q00005",
+  "source_sha256": "3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b",
+  "provision": "99",
+  "provision_key": "v3:5171700676fa30d6d9f5f332736e1a0202ca4360bdbbebba425f48e9320703e6",
+  "provision_sha256": "5e89ff3f8be80a65a1c292214cbabf8ab05e664647c216cfb2ba7b43c9583da6",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "99": {
+      "start": 0,
+      "end": 214,
+      "sha256": "5e89ff3f8be80a65a1c292214cbabf8ab05e664647c216cfb2ba7b43c9583da6"
+    }
+  },
+  "rules": [
+    {
+      "id": "constitution_99_preference",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "commonwealthLawOrRegulation",
+        "tradeCommerceOrRevenue",
+        "preferenceOneStateOrPartOverAnother"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "commonwealthLawOrRegulation"
+          },
+          {
+            "var": "tradeCommerceOrRevenue"
+          },
+          {
+            "var": "preferenceOneStateOrPartOverAnother"
+          }
+        ]
+      },
+      "review_note": "The Commonwealth must not give preference to one State or part over another by trade, commerce or revenue law or regulation.",
+      "passage_ids": [
+        "99"
+      ]
+    }
+  ]
+}

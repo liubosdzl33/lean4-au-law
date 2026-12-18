@@ -1,0 +1,146 @@
+{
+  "source_key": "commonwealth-of-australia-constitution-act",
+  "version_id": "C2013Q00005",
+  "source_sha256": "3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b",
+  "provision": "93",
+  "provision_key": "v3:9f608fb704f61077903c6e7f523dee3bfe0aeffe33fef3cba25e3da39a71f5e5",
+  "provision_sha256": "473ec298b05265816939d13a5220a60ae079680d1fda8f603c371968fd6cb4e9",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "93": {
+      "start": 0,
+      "end": 756,
+      "sha256": "473ec298b05265816939d13a5220a60ae079680d1fda8f603c371968fd6cb4e9"
+    },
+    "93(i)": {
+      "start": 195,
+      "end": 537,
+      "sha256": "18ba00f13ae102a240a12e7cb8780263af612d54ebf16e7d30c30a8f53c9d5e4"
+    },
+    "93(ii)": {
+      "start": 538,
+      "end": 756,
+      "sha256": "1e5d93ec48ea2d1921e61b0fc82f64c2c3fadbdf8ebb06e24fda5eaf548fda60"
+    }
+  },
+  "rules": [
+    {
+      "id": "constitution_93_period",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "withinFirstFiveYears",
+        "parliamentOtherwiseProvided"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "withinFirstFiveYears"
+          },
+          {
+            "not": {
+              "var": "parliamentOtherwiseProvided"
+            }
+          }
+        ]
+      },
+      "review_note": "The accounting provisions apply for five years after uniform duties and thereafter until Parliament otherwise provides.",
+      "passage_ids": [
+        "93"
+      ]
+    },
+    {
+      "id": "constitution_93_customs",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "periodApplies",
+        "importedIntoState",
+        "passesToOtherStateForConsumption"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "periodApplies"
+          },
+          {
+            "var": "importedIntoState"
+          },
+          {
+            "var": "passesToOtherStateForConsumption"
+          }
+        ]
+      },
+      "review_note": "Customs chargeable on imports passing to another State for consumption are attributed to the latter State.",
+      "passage_ids": [
+        "93(i)"
+      ]
+    },
+    {
+      "id": "constitution_93_excise",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "periodApplies",
+        "producedOrManufacturedInState",
+        "excisePaid",
+        "passesToOtherStateForConsumption"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "periodApplies"
+          },
+          {
+            "var": "producedOrManufacturedInState"
+          },
+          {
+            "var": "excisePaid"
+          },
+          {
+            "var": "passesToOtherStateForConsumption"
+          }
+        ]
+      },
+      "review_note": "Excise paid on goods produced or manufactured in a State and passing to another for consumption is attributed to the latter State.",
+      "passage_ids": [
+        "93(i)"
+      ]
+    },
+    {
+      "id": "constitution_93_accounts",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "periodApplies",
+        "accountsAsBeforeSubjectToAttribution"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "periodApplies"
+          },
+          {
+            "var": "accountsAsBeforeSubjectToAttribution"
+          }
+        ]
+      },
+      "review_note": "Credit revenue, debit expenditure and pay balances as before uniform duties, subject to the attribution rule.",
+      "passage_ids": [
+        "93(ii)"
+      ]
+    },
+    {
+      "id": "constitution_93_years",
+      "kind": "reviewed_natural_constant",
+      "subsection": null,
+      "value": 5,
+      "unit": "years",
+      "review_note": "The initial accounting period is five years.",
+      "passage_ids": [
+        "93"
+      ]
+    }
+  ]
+}

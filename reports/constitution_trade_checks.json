@@ -1,0 +1,60 @@
+{
+  "model_sha256": "78b28ff5b8c8a25c03c479f6a7867c030ec48f22aebbbc7e0d45b36dd49202d3",
+  "spec_sha256": {
+    "91": "6cfedbde783bfa2995aa688195f7765be13cd8acb7b6bb0b64e83e4bf8d32d4d",
+    "92": "b1d49dec74ebadd762db826ade08988bb5a4ccc4286ed58ec14dae087cfa0f40",
+    "93": "3237b32f538d74932741a3e6fd76359b068c925b1493d1143907c74e4546bcb1",
+    "94": "27c446559bac653a0bc908cd3cfba63b6e4c01ef896336344e17206e873c25c2",
+    "95": "dd39c5244599feff3290681cf42f0499ba9025a35616d88d1541590619528cba",
+    "96": "44e382147690297c0ff897948d440f297bd7a204756782cef53f102aed55384a",
+    "97": "295d74da157b696eeeca2ca772e6e1e61194d0ff3bb7a5961200dfbc46ff7931",
+    "98": "e056c9b1f2857e3fb211cfc15101772be69723c147840ab34cb6f63da0fa74b5",
+    "99": "3f9b081a975b1f39aa924e4f7340c3d3e402e746e899545289318605566a803e",
+    "100": "7cd00f66710a5b3866df2b0b2708537dd937bf0b453e1b5c7d35c8a80b21d011"
+  },
+  "draft_sha256": "e8efb8ae4297756866cef5c2f82dff424c214100b088e1276b8a41f4fe1088e8",
+  "checks": {
+    "mining91": 8,
+    "freedom92": 8,
+    "customs93": 8,
+    "scope98": 8,
+    "preference99": 8,
+    "goods91": 16,
+    "excise93": 16,
+    "external95": 16,
+    "period93": 4,
+    "period96": 4,
+    "accounts93": 4,
+    "impairment92": 4,
+    "collection95": 4,
+    "audit97": 32,
+    "assistance96": 32,
+    "surplus94": 32,
+    "waFlags95": 32,
+    "water100": 64,
+    "transition92": 768,
+    "cap95": 189,
+    "substitution97": 8,
+    "customsAccount93": 16,
+    "exciseAccount93": 16
+  },
+  "draft_review": {
+    "91": "The mining exception covers metals without the two-House resolution required for the separate production or export goods route.",
+    "92": "Interstate freedom follows uniform duties. The transitional import duty requires a qualifying origin, passage to another State within two years, and deduction of duty already paid. The legal impairment assessment is supplied.",
+    "93": "The accounting period lasts five years and thereafter until Parliament otherwise provides. Customs chargeable and excise paid have distinct destination-attribution conditions.",
+    "94": "After five years Parliament may provide for monthly payment of all surplus to States on a basis it deems fair.",
+    "95": "The original WA power requires Original State status and qualifying goods. The cap declines by one-fifth per year and duties cease after year five. Higher qualifying WA duties on like external imports are collected by the Commonwealth.",
+    "96": "The text describes financial assistance during the first ten years and thereafter until Parliament otherwise provides, on terms Parliament thinks fit.",
+    "97": "Until Parliament otherwise provides, relevant colonial receipt, expenditure and audit laws apply with Commonwealth substitutions.",
+    "98": "Trade and commerce power extends to navigation and shipping and State-owned railways.",
+    "99": "The prohibition concerns Commonwealth trade, commerce or revenue laws or regulations giving preference to one State or part over another.",
+    "100": "The restriction concerns Commonwealth trade or commerce laws or regulations abridging a State or its residents' reasonable river-water use for conservation or irrigation."
+  },
+  "usage": {
+    "prompt_tokens": 3875,
+    "generated_tokens": 1619,
+    "load_duration_ns": 1350853469,
+    "total_duration_ns": 18257692604
+  },
+  "limits": "Legal classifications and dates are supplied. Finite checks do not establish legal correctness."
+}

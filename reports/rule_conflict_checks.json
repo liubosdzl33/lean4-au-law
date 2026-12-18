@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "874359c061a8ead4d51814d8f72ef9135a5c6a81d099db77ebcc8fa78c42bdf7",
+  "scenarios_sha256": "44669a49fddaa980cb646ae490974a0de881514a7c8307a8ce58be29f2934abb",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -25007,6 +25007,177 @@
           "source_key": "commonwealth-of-australia-constitution-act",
           "provision": "90",
           "sha256": "3ec3ee94aa3757a16209b195669cec51c8bd833406d55748598a2b66947cfea8"
+        }
+      ]
+    },
+    {
+      "id": "constitution-trade-goods-without-consent",
+      "interpretation": "The separate goods aid exception requires both Houses’ consent by resolution.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 1,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "constitution_91_goods",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "91",
+          "sha256": "f4c4c449dc3cfe3bfcdf938cf3c94ae1e18d36d29b104a4d72a0bb33df761f56"
+        }
+      ]
+    },
+    {
+      "id": "constitution-trade-freedom-without-uniform",
+      "interpretation": "The section 92 freedom text is triggered by uniform duties.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "constitution_92_freedom",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "92",
+          "sha256": "bcaf336a47b66dd585ce233b8e6d4da048ab3b991952df310c140475383ab3a6"
+        }
+      ]
+    },
+    {
+      "id": "constitution-trade-account-outside-period",
+      "interpretation": "The customs attribution route is confined to the section 93 period.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "constitution_93_customs",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "93",
+          "sha256": "3342684f94324361b2773a68dc2bbde613fd0d0da9ab06089cb9ded60a7298db"
+        }
+      ]
+    },
+    {
+      "id": "constitution-trade-excise-unpaid",
+      "interpretation": "The excise attribution text refers to duties paid.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 1,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "constitution_93_excise",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "93",
+          "sha256": "f0bff295e7f5e520e46098799f4f49fb56767f8ff7465a2d6c845cd269c0968c"
+        }
+      ]
+    },
+    {
+      "id": "constitution-trade-surplus-before-five",
+      "interpretation": "Section 94 expresses the distribution power after five years.",
+      "expect": "disjoint",
+      "assignments": 32,
+      "enabled": 1,
+      "barred": 16,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "constitution_94_surplus",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "94",
+          "sha256": "e1607689927e7c6557567c20077d647cae3320435dfbba2a04cfd7b324e9ac8c"
+        }
+      ]
+    },
+    {
+      "id": "constitution-trade-wa-without-original-state",
+      "interpretation": "The historical section 95 power requires Original State status.",
+      "expect": "disjoint",
+      "assignments": 32,
+      "enabled": 1,
+      "barred": 16,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "constitution_95_power",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "95",
+          "sha256": "01667b43c9fc7c2aecfa8eb69a1e39e1651398ea5b16304c7902a4840be912fb"
+        }
+      ]
+    },
+    {
+      "id": "constitution-trade-wa-external-after-period",
+      "interpretation": "The higher external collection rule applies during the five-year period.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 1,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "constitution_95_external",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "95",
+          "sha256": "74fa22036efe9405589e8d3182a4fd779fbdfcc962669af5342c91fe1825ac26"
+        }
+      ]
+    },
+    {
+      "id": "constitution-trade-audit-after-replacement",
+      "interpretation": "The section 97 fallback operates until Parliament otherwise provides.",
+      "expect": "disjoint",
+      "assignments": 32,
+      "enabled": 1,
+      "barred": 16,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "constitution_97_audit",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "97",
+          "sha256": "abd281e6b27fa110424ef92da75a50403836d2575db161cade4f0cec47e5158e"
+        }
+      ]
+    },
+    {
+      "id": "constitution-trade-water-revenue-only",
+      "interpretation": "Section 100 expressly concerns trade or commerce laws or regulations.",
+      "expect": "disjoint",
+      "assignments": 64,
+      "enabled": 1,
+      "barred": 32,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "constitution_100_water",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "100",
+          "sha256": "fbd004e6dcd7726e698b666e4c5c8a4a51333271ab99b6382dafa5439ec687f7"
         }
       ]
     }

@@ -1,0 +1,65 @@
+{
+  "source_key": "commonwealth-of-australia-constitution-act",
+  "version_id": "C2013Q00005",
+  "source_sha256": "3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b",
+  "provision": "94",
+  "provision_key": "v3:1747542359591cbaf11d6307656b9d859638d25038692932a5a3c382c6c4af3d",
+  "provision_sha256": "1ad8b38ba35b010cc7e5e49e4cdcc117bc91457ddcabb7ce0fd600fdbb8badd1",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "94": {
+      "start": 0,
+      "end": 244,
+      "sha256": "1ad8b38ba35b010cc7e5e49e4cdcc117bc91457ddcabb7ce0fd600fdbb8badd1"
+    }
+  },
+  "rules": [
+    {
+      "id": "constitution_94_surplus",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "afterFiveYears",
+        "parliamentProvides",
+        "monthlyPaymentToStates",
+        "basisParliamentDeemsFair",
+        "allSurplusRevenue"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "afterFiveYears"
+          },
+          {
+            "var": "parliamentProvides"
+          },
+          {
+            "var": "monthlyPaymentToStates"
+          },
+          {
+            "var": "basisParliamentDeemsFair"
+          },
+          {
+            "var": "allSurplusRevenue"
+          }
+        ]
+      },
+      "review_note": "After five years Parliament may provide for monthly payment of surplus revenue to States on a basis it deems fair.",
+      "passage_ids": [
+        "94"
+      ]
+    },
+    {
+      "id": "constitution_94_years",
+      "kind": "reviewed_natural_constant",
+      "subsection": null,
+      "value": 5,
+      "unit": "years",
+      "review_note": "The power is expressed to apply after five years from uniform duties.",
+      "passage_ids": [
+        "94"
+      ]
+    }
+  ]
+}

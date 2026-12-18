@@ -1,0 +1,130 @@
+{
+  "source_key": "commonwealth-of-australia-constitution-act",
+  "version_id": "C2013Q00005",
+  "source_sha256": "3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b",
+  "provision": "95",
+  "provision_key": "v3:f1b43194918b5f6009cdf43023a491a5c06b9e35003975115b405b1ae6a8baf4",
+  "provision_sha256": "1d6f9946b703639b6931cbd341379295fe79544b8faf5cae26d59e625c50706f",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "95": {
+      "start": 0,
+      "end": 1242,
+      "sha256": "1d6f9946b703639b6931cbd341379295fe79544b8faf5cae26d59e625c50706f"
+    }
+  },
+  "rules": [
+    {
+      "id": "constitution_95_power",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "westernAustralia",
+        "originalState",
+        "withinFiveYears",
+        "goodsPassIntoWA",
+        "notOriginallyImportedExternally"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "westernAustralia"
+          },
+          {
+            "var": "originalState"
+          },
+          {
+            "var": "withinFiveYears"
+          },
+          {
+            "var": "goodsPassIntoWA"
+          },
+          {
+            "var": "notOriginallyImportedExternally"
+          }
+        ]
+      },
+      "review_note": "The historical WA power was conditional on Original State status, the five-year period and the goods not originally being imported from outside the Commonwealth.",
+      "passage_ids": [
+        "95"
+      ]
+    },
+    {
+      "id": "constitution_95_collection",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "dutyUnderSection",
+        "collectedByCommonwealth"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "dutyUnderSection"
+          },
+          {
+            "var": "collectedByCommonwealth"
+          }
+        ]
+      },
+      "review_note": "Duties imposed under the section are collected by the Commonwealth.",
+      "passage_ids": [
+        "95"
+      ]
+    },
+    {
+      "id": "constitution_95_external",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "withinFiveYears",
+        "dutyUnderSection",
+        "higherThanCommonwealthOnLikeGoods",
+        "importedExternallyIntoWA"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "withinFiveYears"
+          },
+          {
+            "var": "dutyUnderSection"
+          },
+          {
+            "var": "higherThanCommonwealthOnLikeGoods"
+          },
+          {
+            "var": "importedExternallyIntoWA"
+          }
+        ]
+      },
+      "review_note": "During the five years the higher WA duty is collected on external importation into WA of like goods.",
+      "passage_ids": [
+        "95"
+      ]
+    },
+    {
+      "id": "constitution_95_years",
+      "kind": "reviewed_natural_constant",
+      "subsection": null,
+      "value": 5,
+      "unit": "years",
+      "review_note": "The WA duties cease at the expiration of the fifth year.",
+      "passage_ids": [
+        "95"
+      ]
+    },
+    {
+      "id": "constitution_95_denominator",
+      "kind": "reviewed_natural_constant",
+      "subsection": null,
+      "value": 5,
+      "unit": "fifths",
+      "review_note": "The annual cap declines from five-fifths to one-fifth of the prior WA duty.",
+      "passage_ids": [
+        "95"
+      ]
+    }
+  ]
+}

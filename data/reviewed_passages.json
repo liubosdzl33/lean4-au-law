@@ -37223,6 +37223,126 @@
               "sha256": "9a2f05237d3ba837dd63555620b22de79400531da384f37645dbc271fdf7e12d"
             }
           }
+        },
+        "91": {
+          "provision_key": "v3:0fea80ce049106c361fc613594d6376070b19ad90ace1515a458e49422c8cf91",
+          "text_sha256": "33440b6842ac3120c2a7a61f74dc5bff426d087a66b8906fb2efc3922748f94d",
+          "passages": {
+            "91": {
+              "start": 0,
+              "end": 330,
+              "sha256": "33440b6842ac3120c2a7a61f74dc5bff426d087a66b8906fb2efc3922748f94d"
+            }
+          }
+        },
+        "92": {
+          "provision_key": "v3:8dfc9b38e19c82cee413244f71d59f76222cf7a8220af7645e2a7faf3bbb29a7",
+          "text_sha256": "884aa7d5c426a0b78f31d9372d18fcad607bca198d14775e1ab4bc81456f1dd5",
+          "passages": {
+            "92": {
+              "start": 0,
+              "end": 690,
+              "sha256": "884aa7d5c426a0b78f31d9372d18fcad607bca198d14775e1ab4bc81456f1dd5"
+            }
+          }
+        },
+        "93": {
+          "provision_key": "v3:9f608fb704f61077903c6e7f523dee3bfe0aeffe33fef3cba25e3da39a71f5e5",
+          "text_sha256": "473ec298b05265816939d13a5220a60ae079680d1fda8f603c371968fd6cb4e9",
+          "passages": {
+            "93": {
+              "start": 0,
+              "end": 756,
+              "sha256": "473ec298b05265816939d13a5220a60ae079680d1fda8f603c371968fd6cb4e9"
+            },
+            "93(i)": {
+              "start": 195,
+              "end": 537,
+              "sha256": "18ba00f13ae102a240a12e7cb8780263af612d54ebf16e7d30c30a8f53c9d5e4"
+            },
+            "93(ii)": {
+              "start": 538,
+              "end": 756,
+              "sha256": "1e5d93ec48ea2d1921e61b0fc82f64c2c3fadbdf8ebb06e24fda5eaf548fda60"
+            }
+          }
+        },
+        "94": {
+          "provision_key": "v3:1747542359591cbaf11d6307656b9d859638d25038692932a5a3c382c6c4af3d",
+          "text_sha256": "1ad8b38ba35b010cc7e5e49e4cdcc117bc91457ddcabb7ce0fd600fdbb8badd1",
+          "passages": {
+            "94": {
+              "start": 0,
+              "end": 244,
+              "sha256": "1ad8b38ba35b010cc7e5e49e4cdcc117bc91457ddcabb7ce0fd600fdbb8badd1"
+            }
+          }
+        },
+        "95": {
+          "provision_key": "v3:f1b43194918b5f6009cdf43023a491a5c06b9e35003975115b405b1ae6a8baf4",
+          "text_sha256": "1d6f9946b703639b6931cbd341379295fe79544b8faf5cae26d59e625c50706f",
+          "passages": {
+            "95": {
+              "start": 0,
+              "end": 1242,
+              "sha256": "1d6f9946b703639b6931cbd341379295fe79544b8faf5cae26d59e625c50706f"
+            }
+          }
+        },
+        "96": {
+          "provision_key": "v3:0ee32111208c879ebeab61b3ce934cea0cb26ea03b7fb574c4929eecabc256e7",
+          "text_sha256": "95ba2f9e2c990d730802b0a63e14c449beead2b69f4dba2d0f964a766158957b",
+          "passages": {
+            "96": {
+              "start": 0,
+              "end": 282,
+              "sha256": "95ba2f9e2c990d730802b0a63e14c449beead2b69f4dba2d0f964a766158957b"
+            }
+          }
+        },
+        "97": {
+          "provision_key": "v3:0d7d5ad54ebc286abbd2a7faf35065dff36e585b5a2adce0abc250ec4caf7589",
+          "text_sha256": "9c0cd76a115f0b07e7d5edc864e07becacdaa7753391c235c88fade0cdc283d6",
+          "passages": {
+            "97": {
+              "start": 0,
+              "end": 593,
+              "sha256": "9c0cd76a115f0b07e7d5edc864e07becacdaa7753391c235c88fade0cdc283d6"
+            }
+          }
+        },
+        "98": {
+          "provision_key": "v3:47f81cd44c429aea2a64610fdbc5a00a13c242f28b4f79a0a343039c677c4846",
+          "text_sha256": "c2cf2f27fa7d16edf179510179a7ffb5265662bf1e056e12fbd048fdf4f600fe",
+          "passages": {
+            "98": {
+              "start": 0,
+              "end": 217,
+              "sha256": "c2cf2f27fa7d16edf179510179a7ffb5265662bf1e056e12fbd048fdf4f600fe"
+            }
+          }
+        },
+        "99": {
+          "provision_key": "v3:5171700676fa30d6d9f5f332736e1a0202ca4360bdbbebba425f48e9320703e6",
+          "text_sha256": "5e89ff3f8be80a65a1c292214cbabf8ab05e664647c216cfb2ba7b43c9583da6",
+          "passages": {
+            "99": {
+              "start": 0,
+              "end": 214,
+              "sha256": "5e89ff3f8be80a65a1c292214cbabf8ab05e664647c216cfb2ba7b43c9583da6"
+            }
+          }
+        },
+        "100": {
+          "provision_key": "v3:67dfd68cdeb133af1be9f7a5c9e26bd1c5761782140dd1c41ad9e28d878af45e",
+          "text_sha256": "b78da1cd6e4659004bacc3ea3eaec76588a9d8d365224c13ef4f9c2f1077447a",
+          "passages": {
+            "100": {
+              "start": 0,
+              "end": 246,
+              "sha256": "b78da1cd6e4659004bacc3ea3eaec76588a9d8d365224c13ef4f9c2f1077447a"
+            }
+          }
         }
       },
       "rule_passages": {
@@ -38212,6 +38332,78 @@
         ],
         "constitution_90_saved_bounty": [
           "90"
+        ],
+        "constitution_91_mining": [
+          "91"
+        ],
+        "constitution_91_goods": [
+          "91"
+        ],
+        "constitution_92_freedom": [
+          "92"
+        ],
+        "constitution_92_transition": [
+          "92"
+        ],
+        "constitution_92_years": [
+          "92"
+        ],
+        "constitution_93_period": [
+          "93"
+        ],
+        "constitution_93_customs": [
+          "93(i)"
+        ],
+        "constitution_93_excise": [
+          "93(i)"
+        ],
+        "constitution_93_accounts": [
+          "93(ii)"
+        ],
+        "constitution_93_years": [
+          "93"
+        ],
+        "constitution_94_surplus": [
+          "94"
+        ],
+        "constitution_94_years": [
+          "94"
+        ],
+        "constitution_95_power": [
+          "95"
+        ],
+        "constitution_95_collection": [
+          "95"
+        ],
+        "constitution_95_external": [
+          "95"
+        ],
+        "constitution_95_years": [
+          "95"
+        ],
+        "constitution_95_denominator": [
+          "95"
+        ],
+        "constitution_96_period": [
+          "96"
+        ],
+        "constitution_96_grant": [
+          "96"
+        ],
+        "constitution_96_years": [
+          "96"
+        ],
+        "constitution_97_audit": [
+          "97"
+        ],
+        "constitution_98_scope": [
+          "98"
+        ],
+        "constitution_99_preference": [
+          "99"
+        ],
+        "constitution_100_water": [
+          "100"
         ]
       }
     },

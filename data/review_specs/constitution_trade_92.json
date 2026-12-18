@@ -1,0 +1,92 @@
+{
+  "source_key": "commonwealth-of-australia-constitution-act",
+  "version_id": "C2013Q00005",
+  "source_sha256": "3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b",
+  "provision": "92",
+  "provision_key": "v3:8dfc9b38e19c82cee413244f71d59f76222cf7a8220af7645e2a7faf3bbb29a7",
+  "provision_sha256": "884aa7d5c426a0b78f31d9372d18fcad607bca198d14775e1ab4bc81456f1dd5",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "92": {
+      "start": 0,
+      "end": 690,
+      "sha256": "884aa7d5c426a0b78f31d9372d18fcad607bca198d14775e1ab4bc81456f1dd5"
+    }
+  },
+  "rules": [
+    {
+      "id": "constitution_92_freedom",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "uniformDutiesImposed",
+        "amongStates",
+        "tradeCommerceOrIntercourse"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "uniformDutiesImposed"
+          },
+          {
+            "var": "amongStates"
+          },
+          {
+            "var": "tradeCommerceOrIntercourse"
+          }
+        ]
+      },
+      "review_note": "The text declares interstate trade, commerce and intercourse free on imposition of uniform duties, by internal carriage or ocean navigation.",
+      "passage_ids": [
+        "92"
+      ]
+    },
+    {
+      "id": "constitution_92_transition",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "importedBeforeUniform",
+        "intoStateOrQualifyingColony",
+        "colonyBecameStateWhileGoodsRemainOrAlreadyState",
+        "passesToAnotherState",
+        "withinTwoYears"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "importedBeforeUniform"
+          },
+          {
+            "var": "intoStateOrQualifyingColony"
+          },
+          {
+            "var": "colonyBecameStateWhileGoodsRemainOrAlreadyState"
+          },
+          {
+            "var": "passesToAnotherState"
+          },
+          {
+            "var": "withinTwoYears"
+          }
+        ]
+      },
+      "review_note": "The transitional duty applies to pre-uniform imports into a State or qualifying colony passing to another State within two years.",
+      "passage_ids": [
+        "92"
+      ]
+    },
+    {
+      "id": "constitution_92_years",
+      "kind": "reviewed_natural_constant",
+      "subsection": null,
+      "value": 2,
+      "unit": "years",
+      "review_note": "The transitional period after imposition is two years.",
+      "passage_ids": [
+        "92"
+      ]
+    }
+  ]
+}

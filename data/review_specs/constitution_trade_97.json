@@ -1,0 +1,54 @@
+{
+  "source_key": "commonwealth-of-australia-constitution-act",
+  "version_id": "C2013Q00005",
+  "source_sha256": "3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b",
+  "provision": "97",
+  "provision_key": "v3:0d7d5ad54ebc286abbd2a7faf35065dff36e585b5a2adce0abc250ec4caf7589",
+  "provision_sha256": "9c0cd76a115f0b07e7d5edc864e07becacdaa7753391c235c88fade0cdc283d6",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "97": {
+      "start": 0,
+      "end": 593,
+      "sha256": "9c0cd76a115f0b07e7d5edc864e07becacdaa7753391c235c88fade0cdc283d6"
+    }
+  },
+  "rules": [
+    {
+      "id": "constitution_97_audit",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "notOtherwiseProvided",
+        "colonialLawInForce",
+        "colonyBecameState",
+        "receiptExpenditureOrAudit",
+        "commonwealthInState"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "notOtherwiseProvided"
+          },
+          {
+            "var": "colonialLawInForce"
+          },
+          {
+            "var": "colonyBecameState"
+          },
+          {
+            "var": "receiptExpenditureOrAudit"
+          },
+          {
+            "var": "commonwealthInState"
+          }
+        ]
+      },
+      "review_note": "Until Parliament otherwise provides, the relevant colonial receipt, expenditure and audit laws apply to Commonwealth finances in the State with the specified substitutions.",
+      "passage_ids": [
+        "97"
+      ]
+    }
+  ]
+}

@@ -35,8 +35,10 @@ def build():
     for row in read(ROOT / "reports/layout_structural_corpus.json")["sources"]:
         structural[(row["source_key"], row["version_id"])] = row["lean_module"]
     state_models = read(ROOT / "data/law_index_models.json")
-    electoral = read(ROOT / "data/electoral_enrolment_source.json")
-    selected_models = {(electoral["source_key"], electoral["version_id"]): electoral}
+    selected_models = {}
+    for path in ("data/electoral_enrolment_source.json", "data/national_health_administration_source.json"):
+        selected = read(ROOT / path)
+        selected_models[(selected["source_key"], selected["version_id"])] = selected
     bridge = read(ROOT / "reports/corporations_version_bridge.json")["newer"]
     entries = {}
 

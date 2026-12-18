@@ -103,6 +103,14 @@ try {
   await page.getByText(/SourceCommonwealthElectoralAct1918\.lean/).waitFor();
   await page.locator('.source-line').first().waitFor();
   await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Law index', exact: true }).click();
+  await page.getByRole('searchbox', { name: 'Search laws' }).fill('National Health Act 1953');
+  await page.locator('.law-table tbody tr').getByRole('link', { name: 'National Health Act 1953', exact: true }).click();
+  assert.match(await page.getByRole('link', { name: 'View Lean source' }).getAttribute('href'), /NationalHealthAdministration\.lean/);
+  await page.getByRole('link', { name: 'Read model in portal' }).click();
+  await page.getByRole('searchbox', { name: 'Find in this file' }).fill('def tribunalReview99ABD');
+  await page.getByRole('button', { name: 'Next match' }).click();
+  await page.locator('.selected-line').getByText(/def tribunalReview99ABD/).waitFor();
+  await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Law index', exact: true }).click();
   await page.getByRole('searchbox', { name: 'Search laws' }).fill('Corporations Act 2001');
   await page.locator('.law-table tbody tr').filter({ hasText: 'C2026C00553' })
     .getByRole('link', { name: 'Corporations Act 2001', exact: true }).click();

@@ -1,0 +1,9 @@
+{
+  "source_sha256": "9912cce972aaa09bc52205d2697da499eb31ced677d1203b2e40344bcd6c1bc4",
+  "pins_sha256": "40ae1d4d3238bf963a1589224a271f1f2a4dfaead5b6c954925dca67f9456ad3",
+  "model_sha256": "18107309da16389de75cfd45f0f49a1489ad43e90dc1e41696788d0f31667c3a",
+  "checks_sha256": "2b7aa3bdba8d5d34a53ca244059aa1db1a8405291969873f034c2a871aa86b26",
+  "cases": 448,
+  "interaction_cases": 8,
+  "limits": "Selected administrative gates using supplied classifications and elapsed days; no determination of entitlement or whole-Act consistency."
+}

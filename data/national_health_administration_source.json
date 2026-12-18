@@ -1,0 +1,60 @@
+{
+  "source_key": "national-health-act-1953",
+  "version_id": "C2026C00540",
+  "source_sha256": "9912cce972aaa09bc52205d2697da499eb31ced677d1203b2e40344bcd6c1bc4",
+  "source_url": "https://www.legislation.gov.au/C1953A00095/2026-12-03/2026-12-03/text/original/epub",
+  "model_path": "LeanAuLaw/Commonwealth/NationalHealthAdministration.lean",
+  "extractor": "commonwealth-provisions-v5",
+  "sections": {
+    "99AAA": {
+      "locator": "Part VII \u2014 Pharmaceutical benefits / Division 3 \u2014 Payment for supply of pharmaceutical benefits / Subdivision C \u2014 Payments for the supply of pharmaceutical benefits / section 99AAA Claim for payment relating to supply of benefits",
+      "provision_key": "v3:3beb5a0ee8547f1b8c3cca8990830222482c1f2aeb375f4c1951bbdc53d6d3a5",
+      "text_sha256": "afa295b2d36b635a2bd93a07339055645469b897eb62db8551827019f56466a2"
+    },
+    "99AAB": {
+      "locator": "Part VII \u2014 Pharmaceutical benefits / Division 3 \u2014 Payment for supply of pharmaceutical benefits / Subdivision C \u2014 Payments for the supply of pharmaceutical benefits / section 99AAB Certain suppliers exempted from requirement to use the Claims Transmission System",
+      "provision_key": "v3:895221f4555894e20ce516ef7933fb8f321f6ad413f2f4acfebfcc8b09bc4dde",
+      "text_sha256": "b73fbda88c4e8ab1ded7ff7c44f76cece8f46bbc4786edb656722dea86597229"
+    },
+    "99AAC": {
+      "locator": "Part VII \u2014 Pharmaceutical benefits / Division 3 \u2014 Payment for supply of pharmaceutical benefits / Subdivision C \u2014 Payments for the supply of pharmaceutical benefits / section 99AAC Declaration by Secretary exempting approved supplier from using Claims Transmission System",
+      "provision_key": "v3:21d411e8551c42192c3d444fc14cb57999479e1a7691076b41cfbcd54ac47c2b",
+      "text_sha256": "739b01c1a5b08ce0c7bf8ee5ca5340ee36abc4970eba4df397640b8054a7a8fe"
+    },
+    "99ABA": {
+      "locator": "Part VII \u2014 Pharmaceutical benefits / Division 3AA \u2014 Recovery of payments for the supply of pharmaceutical benefits / section 99ABA Recovery of amounts for false or misleading information",
+      "provision_key": "v3:e8c8d9f42fcf7234e0a233e72147e3ada107c08c7509cae97ab2b1b989ec537d",
+      "text_sha256": "eb96b02d8e5c0ee37bf542877369d45086c0d1b9fe435c446f5ebee4e70e3b52"
+    },
+    "99ABB": {
+      "locator": "Part VII \u2014 Pharmaceutical benefits / Division 3AA \u2014 Recovery of payments for the supply of pharmaceutical benefits / section 99ABB Notice to produce documents",
+      "provision_key": "v3:f606dc60e22daa17f30d5e8b3c29bdb566f83e2c448cdedfd2ddd035ad3cc50c",
+      "text_sha256": "c8fe6ae2215a933e61c94129eab55c1e7ba9e20bb98fb78069b6d38abaef2114"
+    },
+    "99ABC": {
+      "locator": "Part VII \u2014 Pharmaceutical benefits / Division 3AA \u2014 Recovery of payments for the supply of pharmaceutical benefits / section 99ABC Notice of decision to claim amounts as debts",
+      "provision_key": "v3:2a42f06a85650adc1a6ca28a3f76450917a423a3a28df1239804730d3ecc5b09",
+      "text_sha256": "b59157e4a5b0baa0c0cc5efa023583e3f05e019d57878eec89d7bc04e7194f9c"
+    },
+    "99ABD": {
+      "locator": "Part VII \u2014 Pharmaceutical benefits / Division 3AA \u2014 Recovery of payments for the supply of pharmaceutical benefits / section 99ABD Review of decisions to claim amounts as debts",
+      "provision_key": "v3:f9507353650a18b8879e254f411c776f7baa21850deb298bb59a7689e5a3248d",
+      "text_sha256": "700ca1ac3024a792129353bf59cc69d31e41ad0d641fd336c6ed13eaede3dbec"
+    },
+    "99ABI": {
+      "locator": "Part VII \u2014 Pharmaceutical benefits / Division 3AA \u2014 Recovery of payments for the supply of pharmaceutical benefits / section 99ABI Amounts recoverable once only",
+      "provision_key": "v3:40afabbee36914abca155e9c302f186ce3db33aae0d31c177077f1d72206cedd",
+      "text_sha256": "71bc9ab4cb676fc64f0d0de74c8a09f65009cc8f42aaecd711ead1590189fb46"
+    },
+    "105AD": {
+      "locator": "Part VIIA \u2014 Reviews by Administrative Review Tribunal / section 105AD Application for review by Tribunal of decisions of the Australian Community Pharmacy Authority",
+      "provision_key": "v3:49e8e7af2ea4ba7ed0ed63d1e4c577cd48aaf4a8bdb42138e13f8459cf1f1c96",
+      "text_sha256": "1fe1129765faf1c016e3c678d399fda2a016af0e80f78c3f5bd99aae3c63d93a"
+    },
+    "105AE": {
+      "locator": "Part VIIA \u2014 Reviews by Administrative Review Tribunal / section 105AE Time limits",
+      "provision_key": "v3:eb5ff58b9853c848b59522f7133ba17796e988ab99864aedb50c84c14973a938",
+      "text_sha256": "d6c1711eaa8bf6110c9766ae924784a91376b6652eec281b9109776b04c7fe5f"
+    }
+  }
+}

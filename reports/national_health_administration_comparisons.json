@@ -1,0 +1,60 @@
+{
+  "source_sha256": "9912cce972aaa09bc52205d2697da499eb31ced677d1203b2e40344bcd6c1bc4",
+  "drafts_sha256": "12c9554ea4dfdb97d78c44d6581734038658e41b9edbdb3852243a30162f74a4",
+  "model_sha256": "18107309da16389de75cfd45f0f49a1489ad43e90dc1e41696788d0f31667c3a",
+  "checks_sha256": "6da8e29c66d4aa56bd8daeae66bc9700d8a1a35783a1efadf51197a403120be6",
+  "usage": {
+    "attempts": 4,
+    "prompt_tokens": 1506,
+    "generated_tokens": 739,
+    "attempts_without_usage": 0
+  },
+  "comparisons": [
+    {
+      "section": "99AAB(2)",
+      "assumptions": "The subject is an approved supplier; a declaration is in force for that supplier.",
+      "cases": 4,
+      "disagreements": 0,
+      "witnesses": []
+    },
+    {
+      "section": "99ABC(1)",
+      "assumptions": "The debt is recoverable under the specified provisions. Rights stated means any applicable review rights are included.",
+      "cases": 8,
+      "disagreements": 0,
+      "witnesses": []
+    },
+    {
+      "section": "99ABD(9)",
+      "assumptions": "Both notices concern the same debt and reconsidered decision. The separate time limit in subsection (10) is satisfied.",
+      "cases": 4,
+      "disagreements": 0,
+      "witnesses": []
+    },
+    {
+      "section": "105AD(2)",
+      "assumptions": "Each input includes the cited section 90 and 99K recommendation conditions.",
+      "cases": 4,
+      "disagreements": 2,
+      "witnesses": [
+        {
+          "inputs": {
+            "refuse_premises_approval": false,
+            "conditions_of_approval": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "refuse_premises_approval": true,
+            "conditions_of_approval": false
+          },
+          "draft": false,
+          "model": true
+        }
+      ]
+    }
+  ],
+  "limits": "Disagreements concern candidate encodings under supplied findings."
+}

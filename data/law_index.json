@@ -371,9 +371,9 @@
     "date": "2026-12-03",
     "official_url": "https://www.legislation.gov.au/C1953A00095/2026-12-03/2026-12-03/text/original/epub",
     "register_url": "https://www.legislation.gov.au/C1953A00095/2026-12-03/2026-12-03/text/original/epub",
-    "model_path": "LeanAuLaw/Commonwealth/Generated/Structure/SourceNationalHealthAct1953.lean",
+    "model_path": "LeanAuLaw/Commonwealth/NationalHealthAdministration.lean",
     "structure_path": "LeanAuLaw/Commonwealth/Generated/Structure/SourceNationalHealthAct1953.lean",
-    "status": "Source structure only",
+    "status": "Selected Lean model",
     "manifest": "data/campaign_manifests/national-health-act-1953-C2026C00540.json"
   },
   {

@@ -26,6 +26,10 @@ jobs:
           python3 tools/build_corporations_version_bridge.py --check
           python3 tools/verify_corporations_current_changes.py --check --verify-lean
           python3 tools/compare_corporations_current_drafts.py --check --verify-lean
+      - name: Check National Health Act administration
+        run: |
+          python3 tools/verify_national_health_administration.py --check --verify-lean
+          python3 tools/compare_national_health_administration_drafts.py --check --verify-lean
       - name: Check Electoral Act roll routes
         run: |
           python3 tools/verify_electoral_roll_routes.py --check --verify-lean

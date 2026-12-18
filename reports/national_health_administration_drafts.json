@@ -1,0 +1,632 @@
+{
+  "config": {
+    "source_key": "national-health-act-1953",
+    "version_id": "C2026C00540",
+    "source_sha256": "9912cce972aaa09bc52205d2697da499eb31ced677d1203b2e40344bcd6c1bc4",
+    "model": "qwen3:8b",
+    "jobs": {
+      "99AAB(2)": [
+        "W",
+        "h",
+        "i",
+        "c",
+        "h",
+        " ",
+        "a",
+        "p",
+        "p",
+        "r",
+        "o",
+        "v",
+        "e",
+        "d",
+        " ",
+        "s",
+        "u",
+        "p",
+        "p",
+        "l",
+        "i",
+        "e",
+        "r",
+        "s",
+        " ",
+        "a",
+        "r",
+        "e",
+        " ",
+        "s",
+        "p",
+        "e",
+        "c",
+        "i",
+        "f",
+        "i",
+        "e",
+        "d",
+        " ",
+        "f",
+        "o",
+        "r",
+        " ",
+        "t",
+        "h",
+        "e",
+        " ",
+        "e",
+        "l",
+        "e",
+        "c",
+        "t",
+        "r",
+        "o",
+        "n",
+        "i",
+        "c",
+        " ",
+        "r",
+        "e",
+        "q",
+        "u",
+        "i",
+        "r",
+        "e",
+        "m",
+        "e",
+        "n",
+        "t",
+        " ",
+        "e",
+        "x",
+        "c",
+        "e",
+        "p",
+        "t",
+        "i",
+        "o",
+        "n",
+        "?"
+      ],
+      "99ABC(1)": [
+        "F",
+        "o",
+        "r",
+        " ",
+        "a",
+        " ",
+        "r",
+        "e",
+        "c",
+        "o",
+        "v",
+        "e",
+        "r",
+        "a",
+        "b",
+        "l",
+        "e",
+        " ",
+        "s",
+        "p",
+        "e",
+        "c",
+        "i",
+        "f",
+        "i",
+        "e",
+        "d",
+        " ",
+        "d",
+        "e",
+        "b",
+        "t",
+        ",",
+        " ",
+        "w",
+        "h",
+        "a",
+        "t",
+        " ",
+        "m",
+        "u",
+        "s",
+        "t",
+        " ",
+        "t",
+        "h",
+        "e",
+        " ",
+        "w",
+        "r",
+        "i",
+        "t",
+        "t",
+        "e",
+        "n",
+        " ",
+        "n",
+        "o",
+        "t",
+        "i",
+        "c",
+        "e",
+        " ",
+        "i",
+        "n",
+        "c",
+        "l",
+        "u",
+        "d",
+        "e",
+        "?"
+      ],
+      "99ABD(9)": [
+        "W",
+        "h",
+        "a",
+        "t",
+        " ",
+        "n",
+        "o",
+        "t",
+        "i",
+        "c",
+        "e",
+        " ",
+        "c",
+        "o",
+        "n",
+        "d",
+        "i",
+        "t",
+        "i",
+        "o",
+        "n",
+        "s",
+        " ",
+        "p",
+        "e",
+        "r",
+        "m",
+        "i",
+        "t",
+        " ",
+        "a",
+        "n",
+        " ",
+        "a",
+        "p",
+        "p",
+        "l",
+        "i",
+        "c",
+        "a",
+        "t",
+        "i",
+        "o",
+        "n",
+        " ",
+        "f",
+        "o",
+        "r",
+        " ",
+        "T",
+        "r",
+        "i",
+        "b",
+        "u",
+        "n",
+        "a",
+        "l",
+        " ",
+        "r",
+        "e",
+        "v",
+        "i",
+        "e",
+        "w",
+        "?"
+      ],
+      "105AD(2)": [
+        "W",
+        "h",
+        "i",
+        "c",
+        "h",
+        " ",
+        "A",
+        "u",
+        "t",
+        "h",
+        "o",
+        "r",
+        "i",
+        "t",
+        "y",
+        " ",
+        "r",
+        "e",
+        "c",
+        "o",
+        "m",
+        "m",
+        "e",
+        "n",
+        "d",
+        "a",
+        "t",
+        "i",
+        "o",
+        "n",
+        "s",
+        " ",
+        "a",
+        "r",
+        "e",
+        " ",
+        "r",
+        "e",
+        "v",
+        "i",
+        "e",
+        "w",
+        "a",
+        "b",
+        "l",
+        "e",
+        " ",
+        "u",
+        "n",
+        "d",
+        "e",
+        "r",
+        " ",
+        "t",
+        "h",
+        "i",
+        "s",
+        " ",
+        "s",
+        "u",
+        "b",
+        "s",
+        "e",
+        "c",
+        "t",
+        "i",
+        "o",
+        "n",
+        "?"
+      ]
+    }
+  },
+  "drafts": {
+    "99AAB(2)": {
+      "binding": {
+        "section": "99AAB",
+        "focus": "2",
+        "start": 264,
+        "end": 480,
+        "text_sha256": "5575eb789b2f69509b1b14c1f48c47d07983a542640defff007d3c1eb1fd7c4d"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2042.77,
+            "prompt_sha256": "32e482834bf07d20702a833138788d292533bfc0dcb62ef16444df23eb0bb219",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 353,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 175,
+            "load_duration_ns": 136572616,
+            "input_vocabulary": [
+              "approved_medical_practitioner",
+              "declaration_in_force"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "electronic_requirement_exception",
+        "meaning": "true means the supplier is specified for the electronic requirement exception",
+        "inputs": [
+          "approved_medical_practitioner",
+          "declaration_in_force"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "approved_medical_practitioner",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "declaration_in_force",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "does not model the process of being 'approved' or the content of the declaration under section 99AAC",
+          "does not model the conditions under which a declaration is 'in force'"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "var": "approved_medical_practitioner"
+          },
+          {
+            "var": "declaration_in_force"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 216,
+        "sha256": "5575eb789b2f69509b1b14c1f48c47d07983a542640defff007d3c1eb1fd7c4d",
+        "truth_table_rows": 4,
+        "true_rows": 3,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_electronic_requirement_exception (arg_approved_medical_practitioner arg_declaration_in_force : Bool) : Bool :=\n  (arg_approved_medical_practitioner || arg_declaration_in_force)\ntheorem candidate_electronic_requirement_exception_has_true_case : candidate_electronic_requirement_exception false true = true := by decide\ntheorem candidate_electronic_requirement_exception_has_false_case : candidate_electronic_requirement_exception false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "99ABC(1)": {
+      "binding": {
+        "section": "99ABC",
+        "focus": "1",
+        "start": 51,
+        "end": 445,
+        "text_sha256": "e81094ae07902ef9bdd85317787c4f33e9b495526cb99a18aa2ff38726dc3459"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2084.96,
+            "prompt_sha256": "05d40e23f7285efbc30b5e74a68b5f4a5b846255bc28b016af7c67447a3de877",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 404,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 189,
+            "load_duration_ns": 132894139,
+            "input_vocabulary": [
+              "decision_stated",
+              "reasons_given",
+              "review_rights_stated"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "notice_includes",
+        "meaning": "true means the written notice includes the decision, reasons, and review rights as specified",
+        "inputs": [
+          "decision_stated",
+          "reasons_given",
+          "review_rights_stated"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "decision_stated",
+              "value": true
+            },
+            {
+              "input": "reasons_given",
+              "value": true
+            },
+            {
+              "input": "review_rights_stated",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "Does not model the content or form of the notice beyond the inclusion of the three elements",
+          "Does not model the legal consequences of the notice",
+          "Does not model the specific requirements for the reasons given or the review rights stated"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "decision_stated"
+          },
+          {
+            "var": "reasons_given"
+          },
+          {
+            "var": "review_rights_stated"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 303,
+        "sha256": "8216e8feb7916c2c75a0f835ec56b543a32dee7282d69ed718dba775ea972a96",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_notice_includes (arg_decision_stated arg_reasons_given arg_review_rights_stated : Bool) : Bool :=\n  (arg_decision_stated && arg_reasons_given && arg_review_rights_stated)\ntheorem candidate_notice_includes_has_true_case : candidate_notice_includes true true true = true := by decide\ntheorem candidate_notice_includes_has_false_case : candidate_notice_includes false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "99ABD(9)": {
+      "binding": {
+        "section": "99ABD",
+        "focus": "9",
+        "start": 1490,
+        "end": 1790,
+        "text_sha256": "91b6f1a6dc72788ff19cb9a6fbb1b8e48e1c86275f209d9350be82b0ecf184a8"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2121.34,
+            "prompt_sha256": "2b8d0abf8c1bd3a359ed9c6d84ca9ae15a6ca43ec448ff95a9a931aaf5a7c596",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 364,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 190,
+            "load_duration_ns": 131202854,
+            "input_vocabulary": [
+              "reconsideration_notified",
+              "garnishee_given"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "notice_conditions_for_tribunal_review",
+        "meaning": "true means the applicant has been given notice of the reconsidered decision and one or more garnishee notices have been given",
+        "inputs": [
+          "reconsideration_notified",
+          "garnishee_given"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "reconsideration_notified",
+              "value": true
+            },
+            {
+              "input": "garnishee_given",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L2, L3",
+        "limitations": [
+          "does not model the specific content of the reconsidered decision",
+          "does not model the relationship between the reconsidered decision and the debt",
+          "does not model the requirement that the application be under subsection (8)"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "reconsideration_notified"
+          },
+          {
+            "var": "garnishee_given"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 61,
+        "end": 299,
+        "sha256": "9891b3f3ae4b23c500ca59dfcea1300001e2f65d62a9a9d4b9331eae6759a44b",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_notice_conditions_for_tribunal_review (arg_reconsideration_notified arg_garnishee_given : Bool) : Bool :=\n  (arg_reconsideration_notified && arg_garnishee_given)\ntheorem candidate_notice_conditions_for_tribunal_review_has_true_case : candidate_notice_conditions_for_tribunal_review true true = true := by decide\ntheorem candidate_notice_conditions_for_tribunal_review_has_false_case : candidate_notice_conditions_for_tribunal_review false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "105AD(2)": {
+      "binding": {
+        "section": "105AD",
+        "focus": "2",
+        "start": 290,
+        "end": 709,
+        "text_sha256": "3d537d8745db4045a72f97cc04cbcbc93c0c248f47a433b539eaa3187f15fe15"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2103.3,
+            "prompt_sha256": "16e5fc65a8dd30049cda8dbfcc26366e3f9c0b7fcd9699a9f4d4932ca8c271bb",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 385,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 185,
+            "load_duration_ns": 131702770,
+            "input_vocabulary": [
+              "refuse_premises_approval",
+              "conditions_of_approval"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "reviewable_recommendations",
+        "meaning": "true means the Authority's recommendation is subject to review by the Tribunal under this subsection",
+        "inputs": [
+          "refuse_premises_approval",
+          "conditions_of_approval"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "refuse_premises_approval",
+              "value": true
+            },
+            {
+              "input": "conditions_of_approval",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L2, L3",
+        "limitations": [
+          "the specific subsections referenced (99K(1)(b)(i) and 99K(1)(b)(ii)) are not modeled",
+          "the context of 'particular premises' and 'conditions (if any)' are not explicitly modeled"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "refuse_premises_approval"
+          },
+          {
+            "var": "conditions_of_approval"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 109,
+        "end": 418,
+        "sha256": "055e9939896f8972be4741e3508781de9763b65a44794b832c60fb8cdd5a7166",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_reviewable_recommendations (arg_refuse_premises_approval arg_conditions_of_approval : Bool) : Bool :=\n  (arg_refuse_premises_approval && arg_conditions_of_approval)\ntheorem candidate_reviewable_recommendations_has_true_case : candidate_reviewable_recommendations true true = true := by decide\ntheorem candidate_reviewable_recommendations_has_false_case : candidate_reviewable_recommendations false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

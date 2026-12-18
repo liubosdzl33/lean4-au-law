@@ -1,0 +1,103 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T12:16:12.999055+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "139",
+  "provision_key": "v3:126437d22a326f85571fb35559b4ac586c1c5a7a6752c846b5ef6f554da19a3e",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 3 — Terms of modern awards / Subdivision B — Terms that may be included in modern awards / section 139 Terms that may be included in modern awards—general",
+  "extractor_version": 5,
+  "provision_sha256": "315eb93bf96ff084386d8519dab02835b9b9cba81956280e54b07243be1ec36c",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 1862,
+    "sha256": "315eb93bf96ff084386d8519dab02835b9b9cba81956280e54b07243be1ec36c"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose this gate for review. Subsection 139(2) requires any included allowance to be separately and clearly identified. Name the rule fair_award_term_allowance_identified.",
+  "usage": {
+    "elapsed_ms": 2244.33,
+    "prompt_sha256": "9a05fb9a807f331a0c8c2e3afb7f3aa065b3f6a108ac7c724ef8f9134233f85d",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 829,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 184,
+    "load_duration_ns": 142112566,
+    "input_vocabulary": [
+      "allowance_included",
+      "separately_clearly_identified"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2244.33,
+        "prompt_sha256": "9a05fb9a807f331a0c8c2e3afb7f3aa065b3f6a108ac7c724ef8f9134233f85d",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 829,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 184,
+        "load_duration_ns": 142112566,
+        "input_vocabulary": [
+          "allowance_included",
+          "separately_clearly_identified"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "fair_award_term_allowance_identified",
+    "meaning": "true means the allowance is separately and clearly identified in the modern award",
+    "inputs": [
+      "allowance_included",
+      "separately_clearly_identified"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "allowance_included",
+          "value": true
+        },
+        {
+          "input": "separately_clearly_identified",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L24",
+    "limitations": [
+      "the subsection does not specify what constitutes 'separately and clearly identified'",
+      "the subsection does not define what an 'allowance' is in this context",
+      "the subsection does not specify the consequences of not meeting the requirement"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "allowance_included"
+      },
+      {
+        "var": "separately_clearly_identified"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 1762,
+    "end": 1862,
+    "sha256": "d1f67ebf576a2657dc276f77ffe94d2c1ef86f42524882d05c1fa4fbff4bab9c"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

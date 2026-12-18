@@ -1,0 +1,103 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T12:18:46.270653+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "143A",
+  "provision_key": "v3:b8d2aba6afc85dff524cd741ba05d014a02e7804bdafc7e01a96d971104a95cd",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 3 — Terms of modern awards / Subdivision C — Terms that must be included in modern awards / section 143A Coverage terms of modern enterprise awards",
+  "extractor_version": 5,
+  "provision_sha256": "404fcfae75f77b1983c545a1871515b9cce615bb1b4794a900f933e969f508af",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 2524,
+    "sha256": "404fcfae75f77b1983c545a1871515b9cce615bb1b4794a900f933e969f508af"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose this gate for review. A modern enterprise award relates to one enterprise or part, or to enterprises with similar activities under the same franchise and the specified common franchisor relationship. Name the rule fair_award_term_enterprise_scope.",
+  "usage": {
+    "elapsed_ms": 2204.7,
+    "prompt_sha256": "61ac08db46aa1b33103c599c3c7d51f9c718113b558543deb2fc94cbeb0689ac",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 1052,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 179,
+    "load_duration_ns": 132748444,
+    "input_vocabulary": [
+      "single_enterprise",
+      "or_franchise_group"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2204.7,
+        "prompt_sha256": "61ac08db46aa1b33103c599c3c7d51f9c718113b558543deb2fc94cbeb0689ac",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 1052,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 179,
+        "load_duration_ns": 132748444,
+        "input_vocabulary": [
+          "single_enterprise",
+          "or_franchise_group"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "fair_award_term_enterprise_scope",
+    "meaning": "true means the modern enterprise award relates to a single enterprise or part, or to enterprises with similar activities under the same franchise and the specified common franchisor relationship",
+    "inputs": [
+      "single_enterprise",
+      "or_franchise_group"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "single_enterprise",
+          "value": true
+        },
+        {
+          "input": "or_franchise_group",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L8, L9, L10",
+    "limitations": [
+      "the franchisor relationship must be specified",
+      "the franchisees must carry on similar business activities",
+      "the award must be expressed to relate to the enterprises as per subsection (2)"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "single_enterprise"
+      },
+      {
+        "var": "or_franchise_group"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 445,
+    "end": 691,
+    "sha256": "165cea4dcdf496b8dab787ece4ba2458f1851bc80152bd8572ecc300187dfb8a"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

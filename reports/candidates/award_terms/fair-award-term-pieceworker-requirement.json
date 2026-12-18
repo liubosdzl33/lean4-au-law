@@ -1,0 +1,103 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T12:20:23.820259+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "148",
+  "provision_key": "v3:a7089b3415ce7996a7fcb44928809b25898540848efb6a8163a1aa084739bd51",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 3 — Terms of modern awards / Subdivision C — Terms that must be included in modern awards / section 148 Base and full rates of pay for pieceworkers",
+  "extractor_version": 5,
+  "provision_sha256": "84214da09a43473e11f2e81d3ca16d3243a4c39e68dd82897e007340ecde7469",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 463,
+    "sha256": "84214da09a43473e11f2e81d3ca16d3243a4c39e68dd82897e007340ecde7469"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose this gate for review. If the award defines or describes covered employees as pieceworkers, it must specify or provide for base and full rates for NES purposes. Name the rule fair_award_term_pieceworker_requirement.",
+  "usage": {
+    "elapsed_ms": 2183.32,
+    "prompt_sha256": "692c0d9151fbd539add1d2e6af6f13ee9e5f04e64f53dc3c156106c4d18fd989",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 461,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 188,
+    "load_duration_ns": 136185957,
+    "input_vocabulary": [
+      "defines_pieceworkers",
+      "rates_specified_or_determined"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2183.32,
+        "prompt_sha256": "692c0d9151fbd539add1d2e6af6f13ee9e5f04e64f53dc3c156106c4d18fd989",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 461,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 188,
+        "load_duration_ns": 136185957,
+        "input_vocabulary": [
+          "defines_pieceworkers",
+          "rates_specified_or_determined"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "fair_award_term_pieceworker_requirement",
+    "meaning": "if the award defines or describes covered employees as pieceworkers, it must specify or provide for base and full rates for NES purposes",
+    "inputs": [
+      "defines_pieceworkers",
+      "rates_specified_or_determined"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "defines_pieceworkers",
+          "value": true
+        },
+        {
+          "input": "rates_specified_or_determined",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2",
+    "limitations": [
+      "does not model the significance of base and full rates in NES entitlements",
+      "does not model the requirement for the terms to be included in the award",
+      "does not model the connection to the National Employment Standards"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "defines_pieceworkers"
+      },
+      {
+        "var": "rates_specified_or_determined"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 48,
+    "end": 316,
+    "sha256": "b85bfd6b7d5eafab16c5d8eac5ec615bd784d56f7532be05ac2356d59bc1a479"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

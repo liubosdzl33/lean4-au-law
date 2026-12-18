@@ -1,0 +1,73 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "154",
+  "provision_key": "v3:1c9b881eb95e8f324757dfc562cc23e4292b0c4ec7dfcead123f24ba4c6f23d6",
+  "provision_sha256": "4c302d6d21bcc2c6d87dda2750558300dfcbef99366458fd134639af3d932264",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "154": {
+      "start": 0,
+      "end": 1242,
+      "sha256": "4c302d6d21bcc2c6d87dda2750558300dfcbef99366458fd134639af3d932264"
+    }
+  },
+  "rules": [
+    {
+      "id": "fair_award_term_state_difference",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "boundaryReference",
+        "operatesSomeNotAllStates"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "boundaryReference"
+          },
+          {
+            "var": "operatesSomeNotAllStates"
+          }
+        ]
+      },
+      "review_note": "Subsection 154(1) identifies terms determined by State or Territory boundaries or expressed to operate in some but not all jurisdictions.",
+      "passage_ids": [
+        "154"
+      ]
+    },
+    {
+      "id": "fair_award_term_state_permission",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "modernisationIncluded",
+        "validTransfer",
+        "withinFiveYears"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "var": "modernisationIncluded"
+              },
+              {
+                "var": "validTransfer"
+              }
+            ]
+          },
+          {
+            "var": "withinFiveYears"
+          }
+        ]
+      },
+      "review_note": "Subsections (2)–(3) permit qualifying terms for up to five years from first award operation, including a transfer without extended class coverage.",
+      "passage_ids": [
+        "154"
+      ]
+    }
+  ]
+}

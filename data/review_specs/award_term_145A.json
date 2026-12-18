@@ -1,0 +1,54 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "145A",
+  "provision_key": "v3:2480e9c42de3b60a8a08786d317739def8a78004b6f5813a2ef2b891dd1bee2d",
+  "provision_sha256": "ff55732f47f522223548cb452270ae3484b50f47b733ae094a31683cb0273e59",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "145A": {
+      "start": 0,
+      "end": 709,
+      "sha256": "ff55732f47f522223548cb452270ae3484b50f47b733ae094a31683cb0273e59"
+    }
+  },
+  "rules": [
+    {
+      "id": "fair_award_term_consultation_term",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "consultRosterOrHours",
+        "representation",
+        "information",
+        "inviteViews",
+        "considerViews"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "consultRosterOrHours"
+          },
+          {
+            "var": "representation"
+          },
+          {
+            "var": "information"
+          },
+          {
+            "var": "inviteViews"
+          },
+          {
+            "var": "considerViews"
+          }
+        ]
+      },
+      "review_note": "Section 145A requires a consultation term for regular rosters or ordinary hours, representation, information, invitations for views including family or caring impacts, and consideration of views.",
+      "passage_ids": [
+        "145A"
+      ]
+    }
+  ]
+}

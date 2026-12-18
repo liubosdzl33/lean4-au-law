@@ -1,0 +1,91 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T12:18:41.563917+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "143",
+  "provision_key": "v3:8bb970b6ceed714da508b94cdc976730cf7424744fe079c0b8a408c04b5bc58c",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 3 — Terms of modern awards / Subdivision C — Terms that must be included in modern awards / section 143 Coverage terms of modern awards other than modern enterprise awards and State reference public sector modern awards",
+  "extractor_version": 5,
+  "provision_sha256": "e7c2768414685716d9efbaa58cca99ef276f98551f196c5ec8486391ae821b2b",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 2812,
+    "sha256": "e7c2768414685716d9efbaa58cca99ef276f98551f196c5ec8486391ae821b2b"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose this gate for review. Subsection 143(10) requires other awards to exclude employees covered by a State reference public sector modern or transitional award and employers in relation to them. Name the rule fair_award_term_state_exclusion.",
+  "usage": {
+    "elapsed_ms": 2180.74,
+    "prompt_sha256": "e2d4fb2e4cb91a5586ac27ce7a9d9bdc8cd6860518d25e2f0811b402aafb720a",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 1058,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 182,
+    "load_duration_ns": 129219790,
+    "input_vocabulary": [
+      "covered_by_state_reference_or_transitional_award"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2180.74,
+        "prompt_sha256": "e2d4fb2e4cb91a5586ac27ce7a9d9bdc8cd6860518d25e2f0811b402aafb720a",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 1058,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 182,
+        "load_duration_ns": 129219790,
+        "input_vocabulary": [
+          "covered_by_state_reference_or_transitional_award"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "fair_award_term_state_exclusion",
+    "meaning": "true means the modern award excludes employees covered by a State reference public sector modern award or transitional award and employers in relation to them",
+    "inputs": [
+      "covered_by_state_reference_or_transitional_award"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "covered_by_state_reference_or_transitional_award",
+          "value": false
+        }
+      ]
+    ],
+    "evidence": "L28",
+    "limitations": [
+      "excludes employees not covered by State reference public sector modern awards or transitional awards",
+      "does not model the specific conditions under which an employee is covered by a State reference public sector modern award or transitional award",
+      "does not model the relationship between the modern award and the Transitional Act"
+    ]
+  },
+  "formula": {
+    "not": {
+      "var": "covered_by_state_reference_or_transitional_award"
+    }
+  },
+  "evidence_span": {
+    "start": 2403,
+    "end": 2731,
+    "sha256": "dc85027b58c432235ab75e6a553edc035a565fb418626cfc1762bdc7b0ad764b"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

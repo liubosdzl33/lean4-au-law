@@ -1,0 +1,60 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "138",
+  "provision_key": "v3:aea99a33ee231a77e3d826b164a7ccf3f658b530ba61869adf8904ec9a4cc3d7",
+  "provision_sha256": "eecf5adc6ca5f7367966c8c6d722435968463950db6c38545fc04d0530a5671c",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "138": {
+      "start": 0,
+      "end": 290,
+      "sha256": "eecf5adc6ca5f7367966c8c6d722435968463950db6c38545fc04d0530a5671c"
+    }
+  },
+  "rules": [
+    {
+      "id": "fair_award_term_necessary",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "permittedOrRequired",
+        "awardsObjectiveNecessary",
+        "wagesObjectiveApplies",
+        "wagesObjectiveNecessary"
+      ],
+      "formula": {
+        "and": [
+          {
+            "and": [
+              {
+                "var": "permittedOrRequired"
+              },
+              {
+                "var": "awardsObjectiveNecessary"
+              }
+            ]
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "wagesObjectiveApplies"
+                }
+              },
+              {
+                "var": "wagesObjectiveNecessary"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "A permitted or required term may or must be included only to the extent necessary for the modern awards objective and, where applicable, the minimum wages objective.",
+      "passage_ids": [
+        "138"
+      ]
+    }
+  ]
+}

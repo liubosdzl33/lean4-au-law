@@ -1,0 +1,123 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T12:15:17.438249+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "138",
+  "provision_key": "v3:aea99a33ee231a77e3d826b164a7ccf3f658b530ba61869adf8904ec9a4cc3d7",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 3 — Terms of modern awards / Subdivision A — Preliminary / section 138 Achieving the modern awards objective",
+  "extractor_version": 5,
+  "provision_sha256": "eecf5adc6ca5f7367966c8c6d722435968463950db6c38545fc04d0530a5671c",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 290,
+    "sha256": "eecf5adc6ca5f7367966c8c6d722435968463950db6c38545fc04d0530a5671c"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose this gate for review. A permitted or required term may or must be included only to the extent necessary for the modern awards objective and, where applicable, the minimum wages objective. Name the rule fair_award_term_necessary.",
+  "usage": {
+    "elapsed_ms": 2579.39,
+    "prompt_sha256": "4167de36a026ea1d01f6316841734a25dd66075452b56a9a26c6073362cdc731",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 432,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 236,
+    "load_duration_ns": 137528046,
+    "input_vocabulary": [
+      "permitted_or_required",
+      "awards_objective_necessary",
+      "wages_objective_applies",
+      "wages_objective_necessary"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2579.39,
+        "prompt_sha256": "4167de36a026ea1d01f6316841734a25dd66075452b56a9a26c6073362cdc731",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 432,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 236,
+        "load_duration_ns": 137528046,
+        "input_vocabulary": [
+          "permitted_or_required",
+          "awards_objective_necessary",
+          "wages_objective_applies",
+          "wages_objective_necessary"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "fair_award_term_necessary",
+    "meaning": "true means the term is included only to the extent necessary for the modern awards objective and, where applicable, the minimum wages objective",
+    "inputs": [
+      "permitted_or_required",
+      "awards_objective_necessary",
+      "wages_objective_applies",
+      "wages_objective_necessary"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "permitted_or_required",
+          "value": true
+        },
+        {
+          "input": "awards_objective_necessary",
+          "value": true
+        },
+        {
+          "input": "wages_objective_applies",
+          "value": true
+        },
+        {
+          "input": "wages_objective_necessary",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2",
+    "limitations": [
+      "Does not model the legal obligation to include terms where required",
+      "Does not model the distinction between permitted and required terms",
+      "Does not model the interplay between the modern awards objective and the minimum wages objective beyond the stated condition"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "permitted_or_required"
+      },
+      {
+        "var": "awards_objective_necessary"
+      },
+      {
+        "var": "wages_objective_applies"
+      },
+      {
+        "var": "wages_objective_necessary"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 0,
+    "end": 290,
+    "sha256": "eecf5adc6ca5f7367966c8c6d722435968463950db6c38545fc04d0530a5671c"
+  },
+  "truth_table_rows": 16,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

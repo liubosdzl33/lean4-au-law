@@ -1,0 +1,242 @@
+{
+  "updated_at_utc": "2026-12-18T12:21:38.839033+00:00",
+  "jobs_sha256": "0da0b327c7d69aaf432b7f432d528fc981f107e147016cd95546a6099eb6b6d6",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "fair-award-term-inclusion",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "95515f896df7aad71790b22bdaaf7e5bea9fd2c708ae59ac3e199934a9915be5"
+    },
+    {
+      "name": "fair-award-term-ineffective",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "2da3a6666b71bfcdf506d452746d89c0267c879d7426b6e7645d91ad8c568fea"
+    },
+    {
+      "name": "fair-award-term-necessary",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "fe1d95b181b55c47218b3a6c045bf6005b11ecfedccd95ad8448bb13fa48459e"
+    },
+    {
+      "name": "fair-award-term-general-matter",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "4d82400d2ce94739715cac9bdae81e3813562ad66db1f33892f2d54ec1338b39"
+    },
+    {
+      "name": "fair-award-term-annualised",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "cd68207577f5d384d63775d39a4e2e5b4d9c2a1b375f7a039eff9baed49d8dce"
+    },
+    {
+      "name": "fair-award-term-allowance-identified",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "8d4b69a38930bae805433968d619f35be8f65561fead400fd466a574205a9a46"
+    },
+    {
+      "name": "fair-award-term-outworker-subject",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "2bb7ec149680dc09a529089877850889f2c537af0686c2a9c804f0b72eb490a3"
+    },
+    {
+      "name": "fair-award-term-outworker-term",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "e30ac222a036b461533311d3e2363bf211dd969dc0e57a26535b122398dae9ef"
+    },
+    {
+      "name": "fair-award-term-redundancy-scheme",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "acd395e0a342d06437c836d441179733f84f73e8fb83039d85abc8afbb9d9726"
+    },
+    {
+      "name": "fair-award-term-redundancy-transfer",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "662a2aa94692d5fb96b5a040b14e9bff2541e237435154dbc634b07a00035dc1"
+    },
+    {
+      "name": "fair-award-term-redundancy-variation",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "5ccdd9cc954be9009a0e06ce63ef30f0a07a0ac9a40169993a28896a6a24259b"
+    },
+    {
+      "name": "fair-award-term-redundancy-omit",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "c7b6ead45ea30e747f305e4a47fa2bfaa5a1144ad693ba869cd61560ace22bca"
+    },
+    {
+      "name": "fair-award-term-fixed-term",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "951c39435d3c798725b3821e7c89d9449de5690ead7330016740373c19478d93"
+    },
+    {
+      "name": "fair-award-term-fixed-term-circumstance",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "4e4fd2dda253de07e6b8e8b688a54a0693ea275b391e397e585dcc8208a0dbbd"
+    },
+    {
+      "name": "fair-award-term-incidental",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "012e552bcd9592e4e2f97728fdba7018e6cf2cd0f774c153abe5ca216adb192a"
+    },
+    {
+      "name": "fair-award-term-machinery",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "a0dcead4aeb01d1ae9c4ff6ee4e82580733a6079816f9bd4afc1156981a9ed6a"
+    },
+    {
+      "name": "fair-award-term-general-scope",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "26be350f659837cc12596d08285c8b00121f1a6856b239f58ddf4c311933e00c"
+    },
+    {
+      "name": "fair-award-term-general-coverage",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "4f1dac1bf0d5f4151e628835af9845230a39d55dc829040db777cdb711ec902f"
+    },
+    {
+      "name": "fair-award-term-organisation-name",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "c63006cbf5e6306e847a87dae76286fa7d1b79149eee8c0fb8b7dc1e5ffbbfa1"
+    },
+    {
+      "name": "fair-award-term-outworker-scope",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "60c2b3eaec479b0c1447501b148490cb147612e4dc061e1feada9b4c10dfa8cf"
+    },
+    {
+      "name": "fair-award-term-traditional-exclusion",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "c25afdf5309bdb0cfe53d68c06784e1a44135d45b4ea5bee51dfe1d7e374a937"
+    },
+    {
+      "name": "fair-award-term-enterprise-exclusion",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "0a3025151793b82eb21b32ef6d20fbf2985e495260f470e7a30f00024e4efd95"
+    },
+    {
+      "name": "fair-award-term-state-exclusion",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "b83d85c923df1819b6e807b4c54077b246ce67f6a40b8e2564c7314541d9b2fd"
+    },
+    {
+      "name": "fair-award-term-enterprise-scope",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "e231c874abef24ffd52166c8d8fd810c0f0da8123b127db183109ca7f450a106"
+    },
+    {
+      "name": "fair-award-term-enterprise-named",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "7d1bc4b70bbe8108c76191aaf1b332fc888c798b8c625bea21d1fedfd9c207d0"
+    },
+    {
+      "name": "fair-award-term-enterprise-no-outworker",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "36f58ff57f720889075edc8baa85c26c7a4ba5e7ec70541b65df8b1a5371b2a4"
+    },
+    {
+      "name": "fair-award-term-state-coverage",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "9f49f9e9b52eb0c3a1d770d7d410a9d4e1a5fbf6cbba32dd0f3ef6bdc2ea9315"
+    },
+    {
+      "name": "fair-award-term-state-no-outworker",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "bb48a24cc5fd5c0b0e937ecdca0e26f02c723114635f17689c6da388251daa70"
+    },
+    {
+      "name": "fair-award-term-flexibility-term",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "3f423baef16173ae7ec037972f978e5560a2722daaccf5a1f842ca09c598b7c7"
+    },
+    {
+      "name": "fair-award-term-flexibility-effect",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "f9813911bf96d2817aaf1d51b3cea695c78833e383ce87febe71f7d3507aa503"
+    },
+    {
+      "name": "fair-award-term-defective-trigger",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "8cfcb0c73d0d2acf6a2ff3a3b2311aefd069f8ec90136f6907a86b2b83c6de53"
+    },
+    {
+      "name": "fair-award-term-defective-breach",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "6c5b6225771c62f5abfbcf781a911caebd214df0f1fc315ccf17b3f094e62e2e"
+    },
+    {
+      "name": "fair-award-term-defective-effect",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "ea7667e7ca7469184072344bd28a077b69fbfb31106aad90db26d215dc7f3196"
+    },
+    {
+      "name": "fair-award-term-termination-route",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "f954780b01be777437ea0d54a802840546cfa728045c1c97cb0316f675e4659d"
+    },
+    {
+      "name": "fair-award-term-consultation-term",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "d1020086b32ea9e430e31ee84ba381541c4edb001f33e8b31b28255398cc0ef5"
+    },
+    {
+      "name": "fair-award-term-dispute-term",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "842bae0f1e89565131bf400ceab6a3c3f3389e0a52be74382029fa1bc5a0c90a"
+    },
+    {
+      "name": "fair-award-term-ordinary-hours",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "75d05b88f4b46094e3fa3c996fdc27067b0dbf48179bfd666c8307744fb57afa"
+    },
+    {
+      "name": "fair-award-term-pieceworker-requirement",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "f784d34972673db6453e0237a57790295dec010479381759e9f82a0f8ca26535"
+    },
+    {
+      "name": "fair-award-term-allowance-variation",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "6c5e62b145dfbb81b11b5649960563b159f494dbeb246fa229b2e40aad4e5aba"
+    },
+    {
+      "name": "fair-award-term-objectionable",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "5de19c9e918878713fd34dccdb807f1d13cf5967190740bfcffb31b4b2301140"
+    },
+    {
+      "name": "fair-award-term-payment-deduction",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "ba590792a035061a81923ae9f691e37c53e2bab56f44aca26ca8d1c91b82d3c7"
+    },
+    {
+      "name": "fair-award-term-entry",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "4f6850b460699632331f6c3eba8b67fbbb6ead982cd29e6b80c2cbe9b34a020c"
+    },
+    {
+      "name": "fair-award-term-religious-exception",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "02d86dbed17f30d73b48bcdd3b35e9584f68d77341f0524b2a5318a382ea32e6"
+    },
+    {
+      "name": "fair-award-term-discrimination",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "a9789b56d685172b16c733549339fa426d5bde270e012db0e9b0d726eb9cc60a"
+    },
+    {
+      "name": "fair-award-term-state-difference",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "6c09a6c16238ae1b68ded393bd947979514d681b271b4cb90c67da43c1e755a4"
+    },
+    {
+      "name": "fair-award-term-state-permission",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "34b4e3e37229b3d3ba6d41e091b3b8efb42a49156e3ff3f1b64b1ce9f910db43"
+    },
+    {
+      "name": "fair-award-term-long-service",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "981d686aa4eb06b5cd7c5643239be465a1f3cc5dc6d50d035b558073442390aa"
+    }
+  ]
+}

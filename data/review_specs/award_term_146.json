@@ -1,0 +1,42 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "146",
+  "provision_key": "v3:08e54f82cd64322260fc750daeba45176eaa926147343c50c9135c7b276b8c32",
+  "provision_sha256": "badcd7eb0a5278acc558ce9d1c16225687325b2f5185bac852a650e72b208615",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "146": {
+      "start": 0,
+      "end": 260,
+      "sha256": "badcd7eb0a5278acc558ce9d1c16225687325b2f5185bac852a650e72b208615"
+    }
+  },
+  "rules": [
+    {
+      "id": "fair_award_term_dispute_term",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "awardMatters",
+        "nesMatters"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "awardMatters"
+          },
+          {
+            "var": "nesMatters"
+          }
+        ]
+      },
+      "review_note": "Section 146 requires a dispute procedure covering award matters and the NES.",
+      "passage_ids": [
+        "146"
+      ]
+    }
+  ]
+}

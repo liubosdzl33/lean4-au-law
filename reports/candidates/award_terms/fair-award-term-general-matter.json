@@ -1,0 +1,162 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T12:15:36.834368+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "139",
+  "provision_key": "v3:126437d22a326f85571fb35559b4ac586c1c5a7a6752c846b5ef6f554da19a3e",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 3 — Terms of modern awards / Subdivision B — Terms that may be included in modern awards / section 139 Terms that may be included in modern awards—general",
+  "extractor_version": 5,
+  "provision_sha256": "315eb93bf96ff084386d8519dab02835b9b9cba81956280e54b07243be1ec36c",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 1862,
+    "sha256": "315eb93bf96ff084386d8519dab02835b9b9cba81956280e54b07243be1ec36c"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose this gate for review. Subsection (1) lists general matters for award terms. These categories are supplied findings and remain subject to sections 136 and 138. Name the rule fair_award_term_general_matter.",
+  "usage": {
+    "elapsed_ms": 3818.42,
+    "prompt_sha256": "88b5689bdc659e01a16a552b273a7c1dc419dc82d981520e6550c5dd71b2dd79",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 850,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 289,
+    "load_duration_ns": 130029002,
+    "input_vocabulary": [
+      "wages",
+      "employment_type",
+      "work_timing",
+      "overtime",
+      "penalty",
+      "allowances",
+      "leave",
+      "superannuation"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 3818.42,
+        "prompt_sha256": "88b5689bdc659e01a16a552b273a7c1dc419dc82d981520e6550c5dd71b2dd79",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 850,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 289,
+        "load_duration_ns": 130029002,
+        "input_vocabulary": [
+          "wages",
+          "employment_type",
+          "work_timing",
+          "overtime",
+          "penalty",
+          "allowances",
+          "leave",
+          "superannuation"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "fair_award_term_general_matter",
+    "meaning": "true means the term is one of the general matters listed in subsection (1) of section 139",
+    "inputs": [
+      "wages",
+      "employment_type",
+      "work_timing",
+      "overtime",
+      "penalty",
+      "allowances",
+      "leave",
+      "superannuation"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "wages",
+          "value": true
+        },
+        {
+          "input": "employment_type",
+          "value": true
+        },
+        {
+          "input": "work_timing",
+          "value": true
+        },
+        {
+          "input": "overtime",
+          "value": true
+        },
+        {
+          "input": "penalty",
+          "value": true
+        },
+        {
+          "input": "allowances",
+          "value": true
+        },
+        {
+          "input": "leave",
+          "value": true
+        },
+        {
+          "input": "superannuation",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2, L3, L4",
+    "limitations": [
+      "The rule does not model the specific subcategories of each general matter, such as 'skill-based classifications' or 'incentive-based payments'.",
+      "The rule does not model the requirement for allowances to be separately identified in the award as per subsection (2)."
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "wages"
+      },
+      {
+        "var": "employment_type"
+      },
+      {
+        "var": "work_timing"
+      },
+      {
+        "var": "overtime"
+      },
+      {
+        "var": "penalty"
+      },
+      {
+        "var": "allowances"
+      },
+      {
+        "var": "leave"
+      },
+      {
+        "var": "superannuation"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 56,
+    "end": 336,
+    "sha256": "b9cc585d74338230d17e4a654f67a7cbe2bceaf8f9ff6a95d82189c9d0297ce2"
+  },
+  "truth_table_rows": 256,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

@@ -1,0 +1,103 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T12:18:22.339832+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "143",
+  "provision_key": "v3:8bb970b6ceed714da508b94cdc976730cf7424744fe079c0b8a408c04b5bc58c",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 3 — Terms of modern awards / Subdivision C — Terms that must be included in modern awards / section 143 Coverage terms of modern awards other than modern enterprise awards and State reference public sector modern awards",
+  "extractor_version": 5,
+  "provision_sha256": "e7c2768414685716d9efbaa58cca99ef276f98551f196c5ec8486391ae821b2b",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 2812,
+    "sha256": "e7c2768414685716d9efbaa58cca99ef276f98551f196c5ec8486391ae821b2b"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose this gate for review. Subsection 143(7) excludes classes traditionally outside award coverage by role nature or seniority, or whose work is not of a traditionally regulated nature. Name the rule fair_award_term_traditional_exclusion.",
+  "usage": {
+    "elapsed_ms": 2452.67,
+    "prompt_sha256": "39eb01a6e49eac1ac29997d1bce15b6b159027121db61a985e54ea46546a6d67",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 1065,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 193,
+    "load_duration_ns": 134315359,
+    "input_vocabulary": [
+      "role_traditionally_not_covered",
+      "work_not_traditionally_regulated"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2452.67,
+        "prompt_sha256": "39eb01a6e49eac1ac29997d1bce15b6b159027121db61a985e54ea46546a6d67",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 1065,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 193,
+        "load_duration_ns": 134315359,
+        "input_vocabulary": [
+          "role_traditionally_not_covered",
+          "work_not_traditionally_regulated"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "fair_award_term_traditional_exclusion",
+    "meaning": "true means the class of employees is excluded from coverage due to traditional exclusion based on role or work nature",
+    "inputs": [
+      "role_traditionally_not_covered",
+      "work_not_traditionally_regulated"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "role_traditionally_not_covered",
+          "value": true
+        },
+        {
+          "input": "work_not_traditionally_regulated",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L20, L21, L22",
+    "limitations": [
+      "excludes only classes of employees",
+      "applies only to modern awards other than modern enterprise awards and State reference public sector modern awards",
+      "does not apply to modern enterprise awards or State reference public sector modern awards"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "role_traditionally_not_covered"
+      },
+      {
+        "var": "work_not_traditionally_regulated"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 1546,
+    "end": 1901,
+    "sha256": "252bbf01470b4fedb8fcbe7bc0ea36548061a2502119cf9dc46009be2914bded"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

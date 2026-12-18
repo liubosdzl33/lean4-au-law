@@ -1,0 +1,113 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T12:15:51.885468+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "139",
+  "provision_key": "v3:126437d22a326f85571fb35559b4ac586c1c5a7a6752c846b5ef6f554da19a3e",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 3 — Terms of modern awards / Subdivision B — Terms that may be included in modern awards / section 139 Terms that may be included in modern awards—general",
+  "extractor_version": 5,
+  "provision_sha256": "315eb93bf96ff084386d8519dab02835b9b9cba81956280e54b07243be1ec36c",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 1862,
+    "sha256": "315eb93bf96ff084386d8519dab02835b9b9cba81956280e54b07243be1ec36c"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose this gate for review. Paragraph 139(1)(f) requires regard to work patterns, an alternative to separate payments and safeguards against individual disadvantage. Name the rule fair_award_term_annualised.",
+  "usage": {
+    "elapsed_ms": 2541.88,
+    "prompt_sha256": "88cffb197b55581a90fe5fd314f222226c0b65c3f82a335853b92e11cc6b1ad9",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 837,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 215,
+    "load_duration_ns": 132253116,
+    "input_vocabulary": [
+      "work_patterns",
+      "alternative_payment",
+      "individual_safeguards"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2541.88,
+        "prompt_sha256": "88cffb197b55581a90fe5fd314f222226c0b65c3f82a335853b92e11cc6b1ad9",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 837,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 215,
+        "load_duration_ns": 132253116,
+        "input_vocabulary": [
+          "work_patterns",
+          "alternative_payment",
+          "individual_safeguards"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "fair_award_term_annualised",
+    "meaning": "true means the annualised wage arrangement meets all three conditions specified in subsection 139(1)(f) of the Fair Work Act 2009.",
+    "inputs": [
+      "work_patterns",
+      "alternative_payment",
+      "individual_safeguards"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "work_patterns",
+          "value": true
+        },
+        {
+          "input": "alternative_payment",
+          "value": true
+        },
+        {
+          "input": "individual_safeguards",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L14, L15, L16",
+    "limitations": [
+      "Does not model the specific content of work patterns, alternative payment or individual safeguards.",
+      "Does not model the legal enforceability or interpretation of the terms.",
+      "Does not model the relationship between the annualised wage arrangement and other terms in the modern award."
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "work_patterns"
+      },
+      {
+        "var": "alternative_payment"
+      },
+      {
+        "var": "individual_safeguards"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 1027,
+    "end": 1306,
+    "sha256": "b202b003bc522c0380e9261445ac893a68816e65fa97433f754db2da231e098d"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

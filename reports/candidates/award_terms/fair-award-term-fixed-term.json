@@ -1,0 +1,89 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T12:17:02.830598+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "141A",
+  "provision_key": "v3:16217ab21d07124af5c9f3538e60e61fcc0734121cf81d9f18deaf43aaf64cee",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 3 — Terms of modern awards / Subdivision B — Terms that may be included in modern awards / section 141A Terms permitting fixed term contracts",
+  "extractor_version": 5,
+  "provision_sha256": "f70324d012e6479e6c1aeacb74c33fc2c23710628377575467d841b9a2606931",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 591,
+    "sha256": "f70324d012e6479e6c1aeacb74c33fc2c23710628377575467d841b9a2606931"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose this gate for review. An award may permit a contract terminating at the end of an identifiable period even if earlier termination is possible. Subsection (2) also permits terms concerning the circumstances in section 333E(2)–(4). Name the rule fair_award_term_fixed_term.",
+  "usage": {
+    "elapsed_ms": 1766.09,
+    "prompt_sha256": "447bfe3adbb980fd31df5dc548490d97aa0f49a6d2e900d4307ea99d1f05f0c6",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 506,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 151,
+    "load_duration_ns": 136738345,
+    "input_vocabulary": [
+      "identifiable_period_termination"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1766.09,
+        "prompt_sha256": "447bfe3adbb980fd31df5dc548490d97aa0f49a6d2e900d4307ea99d1f05f0c6",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 506,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 151,
+        "load_duration_ns": 136738345,
+        "input_vocabulary": [
+          "identifiable_period_termination"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "fair_award_term_fixed_term",
+    "meaning": "true means the contract terminates at the end of an identifiable period as permitted by the award",
+    "inputs": [
+      "identifiable_period_termination"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "identifiable_period_termination",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2",
+    "limitations": [
+      "the possibility of earlier termination is not modeled",
+      "terms under section 333E(2)–(4) are not modeled",
+      "the interaction with other award terms is not modeled"
+    ]
+  },
+  "formula": {
+    "var": "identifiable_period_termination"
+  },
+  "evidence_span": {
+    "start": 0,
+    "end": 397,
+    "sha256": "1d030d414e988149b7f7011464929b3a30a417d0c42dd8ed2faebd15c4dcacf3"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

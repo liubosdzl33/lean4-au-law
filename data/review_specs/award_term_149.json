@@ -1,0 +1,44 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "149",
+  "provision_key": "v3:9261127f98a5666530a901fef82e4da0722743641735bb3c1b23a76cd58b4525",
+  "provision_sha256": "6fa655090e13d8edf72337440b67a8618fe3e931e1cba32015913c3a3b1b94e0",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "149": {
+      "start": 0,
+      "end": 303,
+      "sha256": "6fa655090e13d8edf72337440b67a8618fe3e931e1cba32015913c3a3b1b94e0"
+    }
+  },
+  "rules": [
+    {
+      "id": "fair_award_term_allowance_variation",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "relevantAllowance",
+        "automaticVariationTerm"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "relevantAllowance"
+            }
+          },
+          {
+            "var": "automaticVariationTerm"
+          }
+        ]
+      },
+      "review_note": "An allowance the FWC considers should vary with award wage rates requires an automatic variation term. The relevantAllowance finding includes that consideration.",
+      "passage_ids": [
+        "149"
+      ]
+    }
+  ]
+}

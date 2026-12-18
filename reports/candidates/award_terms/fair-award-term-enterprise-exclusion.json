@@ -1,0 +1,89 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T12:18:36.835682+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "143",
+  "provision_key": "v3:8bb970b6ceed714da508b94cdc976730cf7424744fe079c0b8a408c04b5bc58c",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 3 — Terms of modern awards / Subdivision C — Terms that must be included in modern awards / section 143 Coverage terms of modern awards other than modern enterprise awards and State reference public sector modern awards",
+  "extractor_version": 5,
+  "provision_sha256": "e7c2768414685716d9efbaa58cca99ef276f98551f196c5ec8486391ae821b2b",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 2812,
+    "sha256": "e7c2768414685716d9efbaa58cca99ef276f98551f196c5ec8486391ae821b2b"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose this gate for review. Subsection 143(8) requires other awards to exclude employees covered by a modern enterprise award or specified enterprise instrument and employers in relation to them. Name the rule fair_award_term_enterprise_exclusion.",
+  "usage": {
+    "elapsed_ms": 2147.33,
+    "prompt_sha256": "3e5e2d20bd2ee026bb19de4698d9b5a8208e0e05ac76786aa5f723397e450660",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 1057,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 179,
+    "load_duration_ns": 130211876,
+    "input_vocabulary": [
+      "covered_by_enterprise_or_transitional_instrument"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2147.33,
+        "prompt_sha256": "3e5e2d20bd2ee026bb19de4698d9b5a8208e0e05ac76786aa5f723397e450660",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 1057,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 179,
+        "load_duration_ns": 130211876,
+        "input_vocabulary": [
+          "covered_by_enterprise_or_transitional_instrument"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "fair_award_term_enterprise_exclusion",
+    "meaning": "true means the modern award must exclude employees covered by a modern enterprise award or enterprise instrument and employers in relation to them",
+    "inputs": [
+      "covered_by_enterprise_or_transitional_instrument"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "covered_by_enterprise_or_transitional_instrument",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L25",
+    "limitations": [
+      "The rule does not model the specific conditions under which an employee is considered covered by a modern enterprise award or enterprise instrument.",
+      "It does not model the distinction between enterprise instruments and transitional awards.",
+      "It does not model the relationship between the modern award and the Transitional Act."
+    ]
+  },
+  "formula": {
+    "var": "covered_by_enterprise_or_transitional_instrument"
+  },
+  "evidence_span": {
+    "start": 2034,
+    "end": 2297,
+    "sha256": "791cb9f7d4895251fea125cb50a2da3f0700795b9c4f2578d3f191dba45b7608"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

@@ -111,6 +111,11 @@ try {
   await page.getByRole('heading', { name: 'Capital gains events', exact: true }).waitFor();
   await page.getByRole('heading', { name: 'Local drafts' }).waitFor();
   assert.match(page.url(), /#\/docs\/capital_gains_events/);
+  await page.getByRole('button', { name: 'Search documentation' }).click();
+  await page.getByRole('textbox', { name: 'Search project documentation' }).fill('Modern-award terms');
+  await page.getByRole('dialog').getByRole('link', { name: /Modern-award terms/ }).first().click();
+  await page.getByRole('heading', { name: 'Modern-award terms', exact: true }).waitFor();
+  await page.getByRole('heading', { name: 'Understand the boundaries' }).waitFor();
   await page.getByRole('button', { name: 'Use dark theme' }).click();
   assert.equal(await page.locator('html').getAttribute('data-theme'), 'dark');
   await page.getByRole('button', { name: 'Use light theme' }).click();

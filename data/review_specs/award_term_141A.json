@@ -1,0 +1,49 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "141A",
+  "provision_key": "v3:16217ab21d07124af5c9f3538e60e61fcc0734121cf81d9f18deaf43aaf64cee",
+  "provision_sha256": "f70324d012e6479e6c1aeacb74c33fc2c23710628377575467d841b9a2606931",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "141A": {
+      "start": 0,
+      "end": 591,
+      "sha256": "f70324d012e6479e6c1aeacb74c33fc2c23710628377575467d841b9a2606931"
+    }
+  },
+  "rules": [
+    {
+      "id": "fair_award_term_fixed_term",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "identifiablePeriodTermination"
+      ],
+      "formula": {
+        "var": "identifiablePeriodTermination"
+      },
+      "review_note": "An award may permit a contract terminating at the end of an identifiable period even if earlier termination is possible. Subsection (2) also permits terms concerning the circumstances in section 333E(2)–(4).",
+      "passage_ids": [
+        "141A"
+      ]
+    },
+    {
+      "id": "fair_award_term_fixed_term_circumstance",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "section333ECircumstance"
+      ],
+      "formula": {
+        "var": "section333ECircumstance"
+      },
+      "review_note": "Subsection 141A(2) permits terms allowing the circumstances mentioned in section 333E(2)–(4).",
+      "passage_ids": [
+        "141A"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T12:16:58.560248+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "141",
+  "provision_key": "v3:a9847169ce3c28366087ec4b43c2a650b1dc8b31bdf1a712082a48612ec9f5c8",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 3 — Terms of modern awards / Subdivision B — Terms that may be included in modern awards / section 141 Industry ‑ specific redundancy schemes",
+  "extractor_version": 5,
+  "provision_sha256": "1bee1285bca3766ccc0dde193016854cdd09ad213fe984d3397203625a41083e",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 1851,
+    "sha256": "1bee1285bca3766ccc0dde193016854cdd09ad213fe984d3397203625a41083e"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose this gate for review. Subsection (5) permits omitting an industry-specific scheme by variation under Division 5. Name the rule fair_award_term_redundancy_omit.",
+  "usage": {
+    "elapsed_ms": 1907.34,
+    "prompt_sha256": "da2b64ac6186355b81b768707041633b0748387cc329ab1d99096a58fb8ca6f4",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 840,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 154,
+    "load_duration_ns": 135220692,
+    "input_vocabulary": [
+      "under_division5"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1907.34,
+        "prompt_sha256": "da2b64ac6186355b81b768707041633b0748387cc329ab1d99096a58fb8ca6f4",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 840,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 154,
+        "load_duration_ns": 135220692,
+        "input_vocabulary": [
+          "under_division5"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "fair_award_term_redundancy_omit",
+    "meaning": "true means the FWC may vary a modern award under Division 5 by omitting an industry-specific redundancy scheme from the award",
+    "inputs": [
+      "under_division5"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "under_division5",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L20",
+    "limitations": [
+      "the FWC must not extend the coverage of the scheme to classes of employees that it did not previously cover",
+      "the FWC must retain the industry-specific character of the scheme"
+    ]
+  },
+  "formula": {
+    "var": "under_division5"
+  },
+  "evidence_span": {
+    "start": 1730,
+    "end": 1851,
+    "sha256": "4062d79cb8576ef310212eb70c81c46d3af59ead14b895b2c37fbeaca43357f6"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

@@ -600,3 +600,5 @@ import LeanAuLaw.Commonwealth.TaxStatutoryReceipts
 import LeanAuLaw.Commonwealth.TaxPolicyBenefits
 
 import LeanAuLaw.Commonwealth.FairWorkInstrumentInteraction
+
+import LeanAuLaw.Commonwealth.ModernAwardTerms

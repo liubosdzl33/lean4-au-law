@@ -1,0 +1,90 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T12:20:15.688088+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "147",
+  "provision_key": "v3:05702398fdd6e38ea583a8367850d5e41af67474546dfefa633b6582c13b18cc",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 3 — Terms of modern awards / Subdivision C — Terms that must be included in modern awards / section 147 Ordinary hours of work",
+  "extractor_version": 5,
+  "provision_sha256": "cb0461c32b94a38ac1d7205947f23f9e9a269211f364a39d94577cfe5dd5f083",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 390,
+    "sha256": "cb0461c32b94a38ac1d7205947f23f9e9a269211f364a39d94577cfe5dd5f083"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose this gate for review. Section 147 requires ordinary-hours terms for each covered classification and permitted employment type. Name the rule fair_award_term_ordinary_hours.",
+  "usage": {
+    "elapsed_ms": 1808.43,
+    "prompt_sha256": "581b8efda9c6ace0e1c14cd1f4cbff2148b0c735b23156e8cd2f0a408ddd09f9",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 431,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 163,
+    "load_duration_ns": 137124582,
+    "input_vocabulary": [
+      "specifies_or_determines",
+      "each_class_and_type"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1808.43,
+        "prompt_sha256": "581b8efda9c6ace0e1c14cd1f4cbff2148b0c735b23156e8cd2f0a408ddd09f9",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 431,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 163,
+        "load_duration_ns": 137124582,
+        "input_vocabulary": [
+          "specifies_or_determines",
+          "each_class_and_type"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "fair_award_term_ordinary_hours",
+    "meaning": "true means the modern award includes terms specifying, or providing for the determination of, the ordinary hours of work for each classification of employee covered by the award and each type of employment permitted by the award.",
+    "inputs": [
+      "specifies_or_determines"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "specifies_or_determines",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2",
+    "limitations": [
+      "the absence of a classification or employment type from the award",
+      "the inclusion of terms that do not meet the statutory definition of 'ordinary hours of work'"
+    ]
+  },
+  "formula": {
+    "var": "specifies_or_determines"
+  },
+  "evidence_span": {
+    "start": 27,
+    "end": 247,
+    "sha256": "11366544cb0c0f52f1553f1365416ee4f16a2f06abec3ab95073c04fda1eb18c"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

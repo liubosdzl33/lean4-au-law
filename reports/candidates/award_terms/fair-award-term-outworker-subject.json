@@ -1,0 +1,113 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T12:16:20.183186+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "140",
+  "provision_key": "v3:ef0f20e56feeb2a9f326ade600f831550e32ef334ee564a6bdce046a56c9ad83",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 3 — Terms of modern awards / Subdivision B — Terms that may be included in modern awards / section 140 Outworker terms",
+  "extractor_version": 5,
+  "provision_sha256": "436782c47306aeadb8af37e7a8fb181f541d311166797d83c3a62906f2ba950f",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 1021,
+    "sha256": "436782c47306aeadb8af37e7a8fb181f541d311166797d83c3a62906f2ba950f"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose this gate for review. Subsection 140(1) permits employer conditions for outworkers and conditions for an outworker entity arranging work of a kind often performed by outworkers. Name the rule fair_award_term_outworker_subject.",
+  "usage": {
+    "elapsed_ms": 2129.94,
+    "prompt_sha256": "2694b2f508dfa4d35515d460f8ecb7c4bcae4548ea8a8436ee8223713e9bef0c",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 628,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 183,
+    "load_duration_ns": 139331124,
+    "input_vocabulary": [
+      "employer_conditions",
+      "entity_arranges_work",
+      "often_outworker_work"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2129.94,
+        "prompt_sha256": "2694b2f508dfa4d35515d460f8ecb7c4bcae4548ea8a8436ee8223713e9bef0c",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 628,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 183,
+        "load_duration_ns": 139331124,
+        "input_vocabulary": [
+          "employer_conditions",
+          "entity_arranges_work",
+          "often_outworker_work"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "fair_award_term_outworker_subject",
+    "meaning": "true means the term is subject to the outworker terms in section 140",
+    "inputs": [
+      "employer_conditions",
+      "entity_arranges_work",
+      "often_outworker_work"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "employer_conditions",
+          "value": true
+        },
+        {
+          "input": "entity_arranges_work",
+          "value": true
+        },
+        {
+          "input": "often_outworker_work",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3",
+    "limitations": [
+      "does not model the distinction between outworkers and employees",
+      "does not model the definition of outworker entity",
+      "does not model the inclusion of incidental terms or machinery terms"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "employer_conditions"
+      },
+      {
+        "var": "entity_arranges_work"
+      },
+      {
+        "var": "often_outworker_work"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 0,
+    "end": 185,
+    "sha256": "7b20c76d66d979592354d5c16ee68ca81f57561fe20b621b6f177ce4d301dd0b"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

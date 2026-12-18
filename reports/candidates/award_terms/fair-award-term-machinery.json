@@ -1,0 +1,89 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T12:17:45.319513+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "142",
+  "provision_key": "v3:aed20dc07ac52ebe7dd1e8bdf6c7ed9030ea5eb8370ffbcf6e038a2158865c97",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 3 — Terms of modern awards / Subdivision B — Terms that may be included in modern awards / section 142 Incidental and machinery terms",
+  "extractor_version": 5,
+  "provision_sha256": "a2c56e992f87886202ee434c697777b59d8bfbde71f6d11292527014dc22d7be",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 405,
+    "sha256": "a2c56e992f87886202ee434c697777b59d8bfbde71f6d11292527014dc22d7be"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose this gate for review. Subsection 142(2) permits machinery terms, including formal matters. Name the rule fair_award_term_machinery.",
+  "usage": {
+    "elapsed_ms": 1845.09,
+    "prompt_sha256": "cb51c9075711e530f71ea9b8bd7e312eba76625b8b63c62d400fe426c009acb2",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 457,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 169,
+    "load_duration_ns": 138168907,
+    "input_vocabulary": [
+      "machinery_matter"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1845.09,
+        "prompt_sha256": "cb51c9075711e530f71ea9b8bd7e312eba76625b8b63c62d400fe426c009acb2",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 457,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 169,
+        "load_duration_ns": 138168907,
+        "input_vocabulary": [
+          "machinery_matter"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "fair_award_term_machinery",
+    "meaning": "true means the term is included in the modern award as a machinery term under subsection 142(2) of the Fair Work Act 2009",
+    "inputs": [
+      "machinery_matter"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "machinery_matter",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L7",
+    "limitations": [
+      "the term must be included in the modern award",
+      "the term must be a machinery term as defined in subsection 142(2)",
+      "the term must not be an incidental term under subsection 142(1)"
+    ]
+  },
+  "formula": {
+    "var": "machinery_matter"
+  },
+  "evidence_span": {
+    "start": 287,
+    "end": 405,
+    "sha256": "2f9060998fc15c1ad2da4ed550475af05654e2561ac3c74b772c06c3c83184c9"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

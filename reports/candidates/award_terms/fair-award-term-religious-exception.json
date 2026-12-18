@@ -1,0 +1,113 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T12:20:54.726442+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "153",
+  "provision_key": "v3:8686220c56181e2112cb4c0164c185bdb7b7d6dee050a7b27ed0375936f03072",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 3 — Terms of modern awards / Subdivision D — Terms that must not be included in modern awards / section 153 Terms that are discriminatory",
+  "extractor_version": 5,
+  "provision_sha256": "91b34ebb744bdfb6f3e3bfcd0d9561891ae5a10ef3211d9c3ac94fd8cf231b09",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 1474,
+    "sha256": "91b34ebb744bdfb6f3e3bfcd0d9561891ae5a10ef3211d9c3ac94fd8cf231b09"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose this gate for review. Subsection 153(2)(b) applies to staff of a qualifying religious institution, in good faith to avoid injury to adherents’ religious susceptibilities. Name the rule fair_award_term_religious_exception.",
+  "usage": {
+    "elapsed_ms": 2306.45,
+    "prompt_sha256": "ed3207bac0d1ee7ddfacf0357229b7c755e564dbac2a47ba1e51060a5e110fd6",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 720,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 206,
+    "load_duration_ns": 133653679,
+    "input_vocabulary": [
+      "religious_institution_staff",
+      "good_faith",
+      "avoid_religious_injury"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2306.45,
+        "prompt_sha256": "ed3207bac0d1ee7ddfacf0357229b7c755e564dbac2a47ba1e51060a5e110fd6",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 720,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 206,
+        "load_duration_ns": 133653679,
+        "input_vocabulary": [
+          "religious_institution_staff",
+          "good_faith",
+          "avoid_religious_injury"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "fair_award_term_religious_exception",
+    "meaning": "true means the term is allowed because it is in good faith and avoids injury to religious susceptibilities",
+    "inputs": [
+      "religious_institution_staff",
+      "good_faith",
+      "avoid_religious_injury"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "religious_institution_staff",
+          "value": true
+        },
+        {
+          "input": "good_faith",
+          "value": true
+        },
+        {
+          "input": "avoid_religious_injury",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L9, L10, L11",
+    "limitations": [
+      "does not model the definition of 'inherent requirements' or 'religious susceptibilities'",
+      "does not model the definition of 'qualifying religious institution'",
+      "does not model the definition of 'adherents of that religion or creed'"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "religious_institution_staff"
+      },
+      {
+        "var": "good_faith"
+      },
+      {
+        "var": "avoid_religious_injury"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 999,
+    "end": 1275,
+    "sha256": "ace6df2e74f45dc40d8280ac9fece578adafbad0719647390f5287ce3065986c"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

@@ -1,0 +1,106 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "143A",
+  "provision_key": "v3:b8d2aba6afc85dff524cd741ba05d014a02e7804bdafc7e01a96d971104a95cd",
+  "provision_sha256": "404fcfae75f77b1983c545a1871515b9cce615bb1b4794a900f933e969f508af",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "143A": {
+      "start": 0,
+      "end": 2524,
+      "sha256": "404fcfae75f77b1983c545a1871515b9cce615bb1b4794a900f933e969f508af"
+    }
+  },
+  "rules": [
+    {
+      "id": "fair_award_term_enterprise_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "singleEnterprise",
+        "orFranchiseGroup"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "singleEnterprise"
+          },
+          {
+            "var": "orFranchiseGroup"
+          }
+        ]
+      },
+      "review_note": "A modern enterprise award relates to one enterprise or part, or to enterprises with similar activities under the same franchise and the specified common franchisor relationship.",
+      "passage_ids": [
+        "143A"
+      ]
+    },
+    {
+      "id": "fair_award_term_enterprise_named",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "singleEnterprise",
+        "namedEnterprise",
+        "franchiseNamed"
+      ],
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "singleEnterprise"
+              },
+              {
+                "var": "namedEnterprise"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "not": {
+                  "var": "singleEnterprise"
+                }
+              },
+              {
+                "or": [
+                  {
+                    "var": "namedEnterprise"
+                  },
+                  {
+                    "var": "franchiseNamed"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Subsection 143A(6) requires a single enterprise by name, or for the multi-enterprise route the enterprise names or franchise name.",
+      "passage_ids": [
+        "143A"
+      ]
+    },
+    {
+      "id": "fair_award_term_enterprise_no_outworker",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "outworkerEntityCoverage"
+      ],
+      "formula": {
+        "not": {
+          "var": "outworkerEntityCoverage"
+        }
+      },
+      "review_note": "Subsection 143A(5) prohibits coverage of outworker entities by a modern enterprise award.",
+      "passage_ids": [
+        "143A"
+      ]
+    }
+  ]
+}

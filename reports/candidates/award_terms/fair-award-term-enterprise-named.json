@@ -1,0 +1,131 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T12:18:52.225846+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "143A",
+  "provision_key": "v3:b8d2aba6afc85dff524cd741ba05d014a02e7804bdafc7e01a96d971104a95cd",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 3 — Terms of modern awards / Subdivision C — Terms that must be included in modern awards / section 143A Coverage terms of modern enterprise awards",
+  "extractor_version": 5,
+  "provision_sha256": "404fcfae75f77b1983c545a1871515b9cce615bb1b4794a900f933e969f508af",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 2524,
+    "sha256": "404fcfae75f77b1983c545a1871515b9cce615bb1b4794a900f933e969f508af"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose this gate for review. Subsection 143A(6) requires a single enterprise by name, or for the multi-enterprise route the enterprise names or franchise name. Name the rule fair_award_term_enterprise_named.",
+  "usage": {
+    "elapsed_ms": 2523.99,
+    "prompt_sha256": "358f1d95f2af889a1a916b0d9e8cda8befa19d7ecf8a9f68635cb86bb0b64da7",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 1056,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 216,
+    "load_duration_ns": 134687384,
+    "input_vocabulary": [
+      "single_enterprise",
+      "named_enterprise",
+      "franchise_named"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2523.99,
+        "prompt_sha256": "358f1d95f2af889a1a916b0d9e8cda8befa19d7ecf8a9f68635cb86bb0b64da7",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 1056,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 216,
+        "load_duration_ns": 134687384,
+        "input_vocabulary": [
+          "single_enterprise",
+          "named_enterprise",
+          "franchise_named"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "fair_award_term_enterprise_named",
+    "meaning": "true means the enterprise is specified by name",
+    "inputs": [
+      "single_enterprise",
+      "named_enterprise",
+      "franchise_named"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "single_enterprise",
+          "value": true
+        },
+        {
+          "input": "named_enterprise",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "franchise_named",
+          "value": true
+        },
+        {
+          "input": "named_enterprise",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L25, L26",
+    "limitations": [
+      "Does not model the requirement for similar business activities under the same franchise",
+      "Does not model the requirement for related bodies corporate of the same franchisor",
+      "Does not model the requirement for the franchisor's name or identity",
+      "Does not model the requirement for the enterprise to be specified in the award"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "single_enterprise"
+          },
+          {
+            "var": "named_enterprise"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "franchise_named"
+          },
+          {
+            "var": "named_enterprise"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 1543,
+    "end": 1696,
+    "sha256": "7342fb81eee1d4436769506e7e8fbecddbb382a5a2937eafa7c3e5f8d1ca7438"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 3,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

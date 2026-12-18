@@ -1,0 +1,42 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "147",
+  "provision_key": "v3:05702398fdd6e38ea583a8367850d5e41af67474546dfefa633b6582c13b18cc",
+  "provision_sha256": "cb0461c32b94a38ac1d7205947f23f9e9a269211f364a39d94577cfe5dd5f083",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "147": {
+      "start": 0,
+      "end": 390,
+      "sha256": "cb0461c32b94a38ac1d7205947f23f9e9a269211f364a39d94577cfe5dd5f083"
+    }
+  },
+  "rules": [
+    {
+      "id": "fair_award_term_ordinary_hours",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "specifiesOrDetermines",
+        "eachClassAndType"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "specifiesOrDetermines"
+          },
+          {
+            "var": "eachClassAndType"
+          }
+        ]
+      },
+      "review_note": "Section 147 requires ordinary-hours terms for each covered classification and permitted employment type.",
+      "passage_ids": [
+        "147"
+      ]
+    }
+  ]
+}

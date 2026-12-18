@@ -1,0 +1,57 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "142",
+  "provision_key": "v3:aed20dc07ac52ebe7dd1e8bdf6c7ed9030ea5eb8370ffbcf6e038a2158865c97",
+  "provision_sha256": "a2c56e992f87886202ee434c697777b59d8bfbde71f6d11292527014dc22d7be",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "142": {
+      "start": 0,
+      "end": 405,
+      "sha256": "a2c56e992f87886202ee434c697777b59d8bfbde71f6d11292527014dc22d7be"
+    }
+  },
+  "rules": [
+    {
+      "id": "fair_award_term_incidental",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "permittedOrRequired",
+        "essentialPracticalOperation"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "permittedOrRequired"
+          },
+          {
+            "var": "essentialPracticalOperation"
+          }
+        ]
+      },
+      "review_note": "An incidental term must relate to a permitted or required term and be essential to making a particular term operate practically.",
+      "passage_ids": [
+        "142"
+      ]
+    },
+    {
+      "id": "fair_award_term_machinery",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "machineryMatter"
+      ],
+      "formula": {
+        "var": "machineryMatter"
+      },
+      "review_note": "Subsection 142(2) permits machinery terms, including formal matters.",
+      "passage_ids": [
+        "142"
+      ]
+    }
+  ]
+}

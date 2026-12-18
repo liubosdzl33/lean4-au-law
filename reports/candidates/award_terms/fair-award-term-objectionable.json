@@ -1,0 +1,88 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T12:20:36.199782+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "150",
+  "provision_key": "v3:76b642a81aaf353102e9f3fd4980665a9a051e3a64788e484b396f74ca93e27f",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 3 — Terms of modern awards / Subdivision D — Terms that must not be included in modern awards / section 150 Objectionable terms",
+  "extractor_version": 5,
+  "provision_sha256": "001cce739d629b559a1e68332d3bbb8f315c6f528d678941f2480b0988fc3238",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 78,
+    "sha256": "001cce739d629b559a1e68332d3bbb8f315c6f528d678941f2480b0988fc3238"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose this gate for review. Section 150 prohibits an objectionable term. Its defined character is supplied. Name the rule fair_award_term_objectionable.",
+  "usage": {
+    "elapsed_ms": 1460.71,
+    "prompt_sha256": "f5cc0e88271a3387d77549392c80250076be30217035935e72fc9caca339d3c3",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 369,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 125,
+    "load_duration_ns": 138013795,
+    "input_vocabulary": [
+      "objectionable_term"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1460.71,
+        "prompt_sha256": "f5cc0e88271a3387d77549392c80250076be30217035935e72fc9caca339d3c3",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 369,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 125,
+        "load_duration_ns": 138013795,
+        "input_vocabulary": [
+          "objectionable_term"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "fair_award_term_objectionable",
+    "meaning": "true means the term is prohibited by section 150",
+    "inputs": [
+      "objectionable_term"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "objectionable_term",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2",
+    "limitations": [
+      "definition of objectionable term not provided",
+      "context of what constitutes an objectionable term is not modeled"
+    ]
+  },
+  "formula": {
+    "var": "objectionable_term"
+  },
+  "evidence_span": {
+    "start": 0,
+    "end": 78,
+    "sha256": "001cce739d629b559a1e68332d3bbb8f315c6f528d678941f2480b0988fc3238"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

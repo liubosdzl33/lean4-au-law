@@ -51170,6 +51170,204 @@
       },
       "expect": "disjoint",
       "interpretation": "The general deferral rule is subject to the supported bargaining replacement rule."
+    },
+    {
+      "id": "award-terms-subdivision-exclusion",
+      "variables": [
+        "permitted",
+        "subdivision",
+        "nes"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "fair_award_term_inclusion",
+          "inputs": {
+            "permittedOrRequired": {
+              "var": "permitted"
+            },
+            "subdivisionDContravention": {
+              "var": "subdivision"
+            },
+            "section55Contravention": {
+              "var": "nes"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "subdivision"
+      },
+      "expect": "disjoint",
+      "interpretation": "A subdivision D contravention defeats the selected inclusion gate."
+    },
+    {
+      "id": "award-terms-inherent-exception",
+      "variables": [
+        "ground",
+        "inherent",
+        "religious",
+        "wage"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "fair_award_term_discrimination",
+          "inputs": {
+            "protectedGroundDiscrimination": {
+              "var": "ground"
+            },
+            "inherentRequirements": {
+              "var": "inherent"
+            },
+            "religiousException": {
+              "var": "religious"
+            },
+            "wageCategoryOnly": {
+              "var": "wage"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "inherent"
+      },
+      "expect": "disjoint",
+      "interpretation": "The inherent requirements exception defeats the selected discrimination prohibition."
+    },
+    {
+      "id": "award-terms-religious-exception",
+      "variables": [
+        "ground",
+        "inherent",
+        "religious",
+        "wage"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "fair_award_term_discrimination",
+          "inputs": {
+            "protectedGroundDiscrimination": {
+              "var": "ground"
+            },
+            "inherentRequirements": {
+              "var": "inherent"
+            },
+            "religiousException": {
+              "var": "religious"
+            },
+            "wageCategoryOnly": {
+              "var": "wage"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "religious"
+      },
+      "expect": "disjoint",
+      "interpretation": "A supplied qualifying religious exception defeats the selected discrimination prohibition."
+    },
+    {
+      "id": "award-terms-long-notice",
+      "variables": [
+        "written",
+        "short",
+        "agreement"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "fair_award_term_termination_route",
+          "inputs": {
+            "writtenNoticeEitherParty": {
+              "var": "written"
+            },
+            "noticeAtMost28Days": {
+              "var": "short"
+            },
+            "mutualWrittenAgreement": {
+              "var": "agreement"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "not": {
+              "var": "short"
+            }
+          },
+          {
+            "not": {
+              "var": "agreement"
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "Notice beyond 28 days cannot use the added written-notice route without mutual written agreement. Other termination means remain outside this gate."
+    },
+    {
+      "id": "award-terms-defective-effect-and-breach",
+      "variables": [
+        "applies",
+        "duty"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "fair_award_term_defective_effect",
+          "inputs": {
+            "section145Applies": {
+              "var": "applies"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "fair_award_term_defective_breach",
+          "inputs": {
+            "section145Applies": {
+              "var": "applies"
+            },
+            "employerRequiredToEnsure": {
+              "var": "duty"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "A defective arrangement can take effect while the employer contravenes the flexibility term where the employer had the duty to ensure compliance."
+    },
+    {
+      "id": "award-terms-state-time-limit",
+      "variables": [
+        "modernised",
+        "transfer",
+        "within"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "fair_award_term_state_permission",
+          "inputs": {
+            "modernisationIncluded": {
+              "var": "modernised"
+            },
+            "validTransfer": {
+              "var": "transfer"
+            },
+            "withinFiveYears": {
+              "var": "within"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "within"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The selected State-based difference permission expires at the supplied five-year boundary."
     }
   ]
 }

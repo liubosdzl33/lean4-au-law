@@ -1,0 +1,123 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "141",
+  "provision_key": "v3:a9847169ce3c28366087ec4b43c2a650b1dc8b31bdf1a712082a48612ec9f5c8",
+  "provision_sha256": "1bee1285bca3766ccc0dde193016854cdd09ad213fe984d3397203625a41083e",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "141": {
+      "start": 0,
+      "end": 1851,
+      "sha256": "1bee1285bca3766ccc0dde193016854cdd09ad213fe984d3397203625a41083e"
+    }
+  },
+  "rules": [
+    {
+      "id": "fair_award_term_redundancy_scheme",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "modernisationIncluded",
+        "subsection2Transfer"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "modernisationIncluded"
+          },
+          {
+            "var": "subsection2Transfer"
+          }
+        ]
+      },
+      "review_note": "An industry-specific redundancy scheme may be included if it was included in award modernisation or in accordance with subsection (2).",
+      "passage_ids": [
+        "141"
+      ]
+    },
+    {
+      "id": "fair_award_term_redundancy_transfer",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "existingScheme",
+        "otherAwardReplacesCoverage",
+        "noExtendedClasses"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "existingScheme"
+          },
+          {
+            "var": "otherAwardReplacesCoverage"
+          },
+          {
+            "var": "noExtendedClasses"
+          }
+        ]
+      },
+      "review_note": "Subsection 141(2) permits transfer to another award covering some or all existing classes without extending coverage.",
+      "passage_ids": [
+        "141"
+      ]
+    },
+    {
+      "id": "fair_award_term_redundancy_variation",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "paymentVariation",
+        "subdivisionBVariation",
+        "noExtendedClasses",
+        "retainsIndustryCharacter"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "var": "paymentVariation"
+              },
+              {
+                "var": "subdivisionBVariation"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "noExtendedClasses"
+              },
+              {
+                "var": "retainsIndustryCharacter"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Subsections (3)–(4) restrict variation to payment amounts or the specified limited variation powers, preserving coverage and industry character.",
+      "passage_ids": [
+        "141"
+      ]
+    },
+    {
+      "id": "fair_award_term_redundancy_omit",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "underDivision5"
+      ],
+      "formula": {
+        "var": "underDivision5"
+      },
+      "review_note": "Subsection (5) permits omitting an industry-specific scheme by variation under Division 5.",
+      "passage_ids": [
+        "141"
+      ]
+    }
+  ]
+}

@@ -21,6 +21,13 @@ jobs:
           test: false
           lint: false
           use-mathlib-cache: false
+      - name: Check modern-award terms
+        run: |
+          python3 tools/check_review_spec_links.py data/review_specs/award_term_*.json
+          python3 tools/check_award_terms.py --check --verify-lean
+          python3 tools/compare_draft_bindings.py --bindings data/draft_bindings/award_terms.json --output reports/award_terms_comparisons.json --check
+          python3 tools/audit_draft_usage.py --batch reports/award_terms_checkpoint.json,reports/candidates/award_terms --output reports/award_terms_usage.json --check
+          for candidate in reports/candidates/award_terms/*.lean; do lake env lean "$candidate"; done
       - name: Check Fair Work instrument interactions
         run: |
           python3 tools/check_review_spec_links.py data/review_specs/fair_instrument_*.json

@@ -210137,6 +210137,1332 @@
       "excerpt_sha256": "3e6a7718b963f9459ce2dad397a6ed0c9062828e13bd6773baa76bc755efa060",
       "reviewed_on": "2026-12-18",
       "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 1 — Core provisions for this Chapter / Division 3 — Interaction between the National Employment Standards, modern awards and enterprise agreements / Subdivision C — Interaction between one or more enterprise agreements / section 58 Only one enterprise agreement can apply to an employee / subsection (5)"
+    },
+    {
+      "id": "fair_award_term_inclusion",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An award may include only terms permitted or required by Subdivision B or C, section 55 or Part 2-2. Subsection (2) bars contraventions of Subdivision D and section 55.",
+      "boolean_inputs": [
+        "permittedOrRequired",
+        "subdivisionDContravention",
+        "section55Contravention"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "permittedOrRequired"
+          },
+          {
+            "not": {
+              "or": [
+                {
+                  "var": "subdivisionDContravention"
+                },
+                {
+                  "var": "section55Contravention"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "136",
+      "provision_key": "v3:a102eec215a6ba62c9eee628af4d3a0a1e0e18e7022b0492afb5e4f7286e9e19",
+      "extractor_version": 5,
+      "excerpt_sha256": "ac2a6163939d6f4fb1c9a8677deb0c6fe65cdf45554df4590f39ccf4b619cce3",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 3 — Terms of modern awards / Subdivision A — Preliminary / section 136 What can be included in modern awards"
+    },
+    {
+      "id": "fair_award_term_ineffective",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An award term has no effect to the extent that it contravenes section 136.",
+      "boolean_inputs": [
+        "contravenes136"
+      ],
+      "formula": {
+        "var": "contravenes136"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "137",
+      "provision_key": "v3:995e511329d27034ef0813e9227f2d587a6ae5c9cc81cf5b7e031a8426e82a09",
+      "extractor_version": 5,
+      "excerpt_sha256": "82c89b857af6102465670683824b8ee19abe4c4e8939c25d1ef71ff64c5e7b4b",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 3 — Terms of modern awards / Subdivision A — Preliminary / section 137 Terms that contravene section 136 have no effect"
+    },
+    {
+      "id": "fair_award_term_necessary",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A permitted or required term may or must be included only to the extent necessary for the modern awards objective and, where applicable, the minimum wages objective.",
+      "boolean_inputs": [
+        "permittedOrRequired",
+        "awardsObjectiveNecessary",
+        "wagesObjectiveApplies",
+        "wagesObjectiveNecessary"
+      ],
+      "formula": {
+        "and": [
+          {
+            "and": [
+              {
+                "var": "permittedOrRequired"
+              },
+              {
+                "var": "awardsObjectiveNecessary"
+              }
+            ]
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "wagesObjectiveApplies"
+                }
+              },
+              {
+                "var": "wagesObjectiveNecessary"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "138",
+      "provision_key": "v3:aea99a33ee231a77e3d826b164a7ccf3f658b530ba61869adf8904ec9a4cc3d7",
+      "extractor_version": 5,
+      "excerpt_sha256": "eecf5adc6ca5f7367966c8c6d722435968463950db6c38545fc04d0530a5671c",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 3 — Terms of modern awards / Subdivision A — Preliminary / section 138 Achieving the modern awards objective"
+    },
+    {
+      "id": "fair_award_term_general_matter",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (1) lists general matters for award terms. These categories are supplied findings and remain subject to sections 136 and 138.",
+      "boolean_inputs": [
+        "wages",
+        "employmentType",
+        "workTiming",
+        "overtime",
+        "penalty",
+        "allowances",
+        "leave",
+        "superannuation",
+        "consultation"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "wages"
+          },
+          {
+            "var": "employmentType"
+          },
+          {
+            "var": "workTiming"
+          },
+          {
+            "var": "overtime"
+          },
+          {
+            "var": "penalty"
+          },
+          {
+            "var": "allowances"
+          },
+          {
+            "var": "leave"
+          },
+          {
+            "var": "superannuation"
+          },
+          {
+            "var": "consultation"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "139",
+      "provision_key": "v3:126437d22a326f85571fb35559b4ac586c1c5a7a6752c846b5ef6f554da19a3e",
+      "extractor_version": 5,
+      "excerpt_sha256": "315eb93bf96ff084386d8519dab02835b9b9cba81956280e54b07243be1ec36c",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 3 — Terms of modern awards / Subdivision B — Terms that may be included in modern awards / section 139 Terms that may be included in modern awards—general"
+    },
+    {
+      "id": "fair_award_term_annualised",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph 139(1)(f) requires regard to work patterns, an alternative to separate payments and safeguards against individual disadvantage.",
+      "boolean_inputs": [
+        "workPatterns",
+        "alternativePayment",
+        "individualSafeguards"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "workPatterns"
+          },
+          {
+            "var": "alternativePayment"
+          },
+          {
+            "var": "individualSafeguards"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "139",
+      "provision_key": "v3:126437d22a326f85571fb35559b4ac586c1c5a7a6752c846b5ef6f554da19a3e",
+      "extractor_version": 5,
+      "excerpt_sha256": "315eb93bf96ff084386d8519dab02835b9b9cba81956280e54b07243be1ec36c",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 3 — Terms of modern awards / Subdivision B — Terms that may be included in modern awards / section 139 Terms that may be included in modern awards—general"
+    },
+    {
+      "id": "fair_award_term_allowance_identified",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 139(2) requires any included allowance to be separately and clearly identified.",
+      "boolean_inputs": [
+        "allowanceIncluded",
+        "separatelyClearlyIdentified"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "allowanceIncluded"
+            }
+          },
+          {
+            "var": "separatelyClearlyIdentified"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "139",
+      "provision_key": "v3:126437d22a326f85571fb35559b4ac586c1c5a7a6752c846b5ef6f554da19a3e",
+      "extractor_version": 5,
+      "excerpt_sha256": "315eb93bf96ff084386d8519dab02835b9b9cba81956280e54b07243be1ec36c",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 3 — Terms of modern awards / Subdivision B — Terms that may be included in modern awards / section 139 Terms that may be included in modern awards—general"
+    },
+    {
+      "id": "fair_award_term_outworker_subject",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 140(1) permits employer conditions for outworkers and conditions for an outworker entity arranging work of a kind often performed by outworkers.",
+      "boolean_inputs": [
+        "employerConditions",
+        "entityArrangesWork",
+        "oftenOutworkerWork"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "employerConditions"
+          },
+          {
+            "and": [
+              {
+                "var": "entityArrangesWork"
+              },
+              {
+                "var": "oftenOutworkerWork"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "140",
+      "provision_key": "v3:ef0f20e56feeb2a9f326ade600f831550e32ef334ee564a6bdce046a56c9ad83",
+      "extractor_version": 5,
+      "excerpt_sha256": "436782c47306aeadb8af37e7a8fb181f541d311166797d83c3a62906f2ba950f",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 3 — Terms of modern awards / Subdivision B — Terms that may be included in modern awards / section 140 Outworker terms"
+    },
+    {
+      "id": "fair_award_term_outworker_term",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 140(3) includes direct terms and the associated incidental or machinery terms under section 142.",
+      "boolean_inputs": [
+        "directOutworker",
+        "incidentalToOutworker",
+        "machineryForOutworker"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "directOutworker"
+          },
+          {
+            "var": "incidentalToOutworker"
+          },
+          {
+            "var": "machineryForOutworker"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "140",
+      "provision_key": "v3:ef0f20e56feeb2a9f326ade600f831550e32ef334ee564a6bdce046a56c9ad83",
+      "extractor_version": 5,
+      "excerpt_sha256": "436782c47306aeadb8af37e7a8fb181f541d311166797d83c3a62906f2ba950f",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 3 — Terms of modern awards / Subdivision B — Terms that may be included in modern awards / section 140 Outworker terms"
+    },
+    {
+      "id": "fair_award_term_redundancy_scheme",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An industry-specific redundancy scheme may be included if it was included in award modernisation or in accordance with subsection (2).",
+      "boolean_inputs": [
+        "modernisationIncluded",
+        "subsection2Transfer"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "modernisationIncluded"
+          },
+          {
+            "var": "subsection2Transfer"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "141",
+      "provision_key": "v3:a9847169ce3c28366087ec4b43c2a650b1dc8b31bdf1a712082a48612ec9f5c8",
+      "extractor_version": 5,
+      "excerpt_sha256": "1bee1285bca3766ccc0dde193016854cdd09ad213fe984d3397203625a41083e",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 3 — Terms of modern awards / Subdivision B — Terms that may be included in modern awards / section 141 Industry ‑ specific redundancy schemes"
+    },
+    {
+      "id": "fair_award_term_redundancy_transfer",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 141(2) permits transfer to another award covering some or all existing classes without extending coverage.",
+      "boolean_inputs": [
+        "existingScheme",
+        "otherAwardReplacesCoverage",
+        "noExtendedClasses"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "existingScheme"
+          },
+          {
+            "var": "otherAwardReplacesCoverage"
+          },
+          {
+            "var": "noExtendedClasses"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "141",
+      "provision_key": "v3:a9847169ce3c28366087ec4b43c2a650b1dc8b31bdf1a712082a48612ec9f5c8",
+      "extractor_version": 5,
+      "excerpt_sha256": "1bee1285bca3766ccc0dde193016854cdd09ad213fe984d3397203625a41083e",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 3 — Terms of modern awards / Subdivision B — Terms that may be included in modern awards / section 141 Industry ‑ specific redundancy schemes"
+    },
+    {
+      "id": "fair_award_term_redundancy_variation",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsections (3)–(4) restrict variation to payment amounts or the specified limited variation powers, preserving coverage and industry character.",
+      "boolean_inputs": [
+        "paymentVariation",
+        "subdivisionBVariation",
+        "noExtendedClasses",
+        "retainsIndustryCharacter"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "var": "paymentVariation"
+              },
+              {
+                "var": "subdivisionBVariation"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "noExtendedClasses"
+              },
+              {
+                "var": "retainsIndustryCharacter"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "141",
+      "provision_key": "v3:a9847169ce3c28366087ec4b43c2a650b1dc8b31bdf1a712082a48612ec9f5c8",
+      "extractor_version": 5,
+      "excerpt_sha256": "1bee1285bca3766ccc0dde193016854cdd09ad213fe984d3397203625a41083e",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 3 — Terms of modern awards / Subdivision B — Terms that may be included in modern awards / section 141 Industry ‑ specific redundancy schemes"
+    },
+    {
+      "id": "fair_award_term_redundancy_omit",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (5) permits omitting an industry-specific scheme by variation under Division 5.",
+      "boolean_inputs": [
+        "underDivision5"
+      ],
+      "formula": {
+        "var": "underDivision5"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "141",
+      "provision_key": "v3:a9847169ce3c28366087ec4b43c2a650b1dc8b31bdf1a712082a48612ec9f5c8",
+      "extractor_version": 5,
+      "excerpt_sha256": "1bee1285bca3766ccc0dde193016854cdd09ad213fe984d3397203625a41083e",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 3 — Terms of modern awards / Subdivision B — Terms that may be included in modern awards / section 141 Industry ‑ specific redundancy schemes"
+    },
+    {
+      "id": "fair_award_term_fixed_term",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An award may permit a contract terminating at the end of an identifiable period even if earlier termination is possible. Subsection (2) also permits terms concerning the circumstances in section 333E(2)–(4).",
+      "boolean_inputs": [
+        "identifiablePeriodTermination"
+      ],
+      "formula": {
+        "var": "identifiablePeriodTermination"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "141A",
+      "provision_key": "v3:16217ab21d07124af5c9f3538e60e61fcc0734121cf81d9f18deaf43aaf64cee",
+      "extractor_version": 5,
+      "excerpt_sha256": "f70324d012e6479e6c1aeacb74c33fc2c23710628377575467d841b9a2606931",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 3 — Terms of modern awards / Subdivision B — Terms that may be included in modern awards / section 141A Terms permitting fixed term contracts"
+    },
+    {
+      "id": "fair_award_term_fixed_term_circumstance",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 141A(2) permits terms allowing the circumstances mentioned in section 333E(2)–(4).",
+      "boolean_inputs": [
+        "section333ECircumstance"
+      ],
+      "formula": {
+        "var": "section333ECircumstance"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "141A",
+      "provision_key": "v3:16217ab21d07124af5c9f3538e60e61fcc0734121cf81d9f18deaf43aaf64cee",
+      "extractor_version": 5,
+      "excerpt_sha256": "f70324d012e6479e6c1aeacb74c33fc2c23710628377575467d841b9a2606931",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 3 — Terms of modern awards / Subdivision B — Terms that may be included in modern awards / section 141A Terms permitting fixed term contracts"
+    },
+    {
+      "id": "fair_award_term_incidental",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An incidental term must relate to a permitted or required term and be essential to making a particular term operate practically.",
+      "boolean_inputs": [
+        "permittedOrRequired",
+        "essentialPracticalOperation"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "permittedOrRequired"
+          },
+          {
+            "var": "essentialPracticalOperation"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "142",
+      "provision_key": "v3:aed20dc07ac52ebe7dd1e8bdf6c7ed9030ea5eb8370ffbcf6e038a2158865c97",
+      "extractor_version": 5,
+      "excerpt_sha256": "a2c56e992f87886202ee434c697777b59d8bfbde71f6d11292527014dc22d7be",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 3 — Terms of modern awards / Subdivision B — Terms that may be included in modern awards / section 142 Incidental and machinery terms"
+    },
+    {
+      "id": "fair_award_term_machinery",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 142(2) permits machinery terms, including formal matters.",
+      "boolean_inputs": [
+        "machineryMatter"
+      ],
+      "formula": {
+        "var": "machineryMatter"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "142",
+      "provision_key": "v3:aed20dc07ac52ebe7dd1e8bdf6c7ed9030ea5eb8370ffbcf6e038a2158865c97",
+      "extractor_version": 5,
+      "excerpt_sha256": "a2c56e992f87886202ee434c697777b59d8bfbde71f6d11292527014dc22d7be",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 3 — Terms of modern awards / Subdivision B — Terms that may be included in modern awards / section 142 Incidental and machinery terms"
+    },
+    {
+      "id": "fair_award_term_general_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 143 does not apply to modern enterprise awards or State reference public sector modern awards.",
+      "boolean_inputs": [
+        "modernEnterprise",
+        "stateReferencePublicSector"
+      ],
+      "formula": {
+        "and": [
+          {
+            "not": {
+              "var": "modernEnterprise"
+            }
+          },
+          {
+            "not": {
+              "var": "stateReferencePublicSector"
+            }
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "143",
+      "provision_key": "v3:8bb970b6ceed714da508b94cdc976730cf7424744fe079c0b8a408c04b5bc58c",
+      "extractor_version": 5,
+      "excerpt_sha256": "e7c2768414685716d9efbaa58cca99ef276f98551f196c5ec8486391ae821b2b",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 3 — Terms of modern awards / Subdivision C — Terms that must be included in modern awards / section 143 Coverage terms of modern awards other than modern enterprise awards and State reference public sector modern awards"
+    },
+    {
+      "id": "fair_award_term_general_coverage",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 143(2) requires specified employers and specified employees of covered employers. Subsection (5) prescribes classes for employees.",
+      "boolean_inputs": [
+        "specifiedEmployers",
+        "specifiedEmployeeClasses"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "specifiedEmployers"
+          },
+          {
+            "var": "specifiedEmployeeClasses"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "143",
+      "provision_key": "v3:8bb970b6ceed714da508b94cdc976730cf7424744fe079c0b8a408c04b5bc58c",
+      "extractor_version": 5,
+      "excerpt_sha256": "e7c2768414685716d9efbaa58cca99ef276f98551f196c5ec8486391ae821b2b",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 3 — Terms of modern awards / Subdivision C — Terms that must be included in modern awards / section 143 Coverage terms of modern awards other than modern enterprise awards and State reference public sector modern awards"
+    },
+    {
+      "id": "fair_award_term_organisation_name",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsections 143(3) and (5) permit specified organisations, which must be specified by name.",
+      "boolean_inputs": [
+        "organisationSpecifiedByName"
+      ],
+      "formula": {
+        "var": "organisationSpecifiedByName"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "143",
+      "provision_key": "v3:8bb970b6ceed714da508b94cdc976730cf7424744fe079c0b8a408c04b5bc58c",
+      "extractor_version": 5,
+      "excerpt_sha256": "e7c2768414685716d9efbaa58cca99ef276f98551f196c5ec8486391ae821b2b",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 3 — Terms of modern awards / Subdivision C — Terms that must be included in modern awards / section 143 Coverage terms of modern awards other than modern enterprise awards and State reference public sector modern awards"
+    },
+    {
+      "id": "fair_award_term_outworker_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 143(4) permits specified outworker entities to be covered only in relation to outworker terms.",
+      "boolean_inputs": [
+        "outworkerEntityCoverage",
+        "onlyOutworkerTerms"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "outworkerEntityCoverage"
+          },
+          {
+            "var": "onlyOutworkerTerms"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "143",
+      "provision_key": "v3:8bb970b6ceed714da508b94cdc976730cf7424744fe079c0b8a408c04b5bc58c",
+      "extractor_version": 5,
+      "excerpt_sha256": "e7c2768414685716d9efbaa58cca99ef276f98551f196c5ec8486391ae821b2b",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 3 — Terms of modern awards / Subdivision C — Terms that must be included in modern awards / section 143 Coverage terms of modern awards other than modern enterprise awards and State reference public sector modern awards"
+    },
+    {
+      "id": "fair_award_term_traditional_exclusion",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 143(7) excludes classes traditionally outside award coverage by role nature or seniority, or whose work is not of a traditionally regulated nature.",
+      "boolean_inputs": [
+        "roleTraditionallyNotCovered",
+        "workNotTraditionallyRegulated"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "roleTraditionallyNotCovered"
+          },
+          {
+            "var": "workNotTraditionallyRegulated"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "143",
+      "provision_key": "v3:8bb970b6ceed714da508b94cdc976730cf7424744fe079c0b8a408c04b5bc58c",
+      "extractor_version": 5,
+      "excerpt_sha256": "e7c2768414685716d9efbaa58cca99ef276f98551f196c5ec8486391ae821b2b",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 3 — Terms of modern awards / Subdivision C — Terms that must be included in modern awards / section 143 Coverage terms of modern awards other than modern enterprise awards and State reference public sector modern awards"
+    },
+    {
+      "id": "fair_award_term_enterprise_exclusion",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 143(8) requires other awards to exclude employees covered by a modern enterprise award or specified enterprise instrument and employers in relation to them.",
+      "boolean_inputs": [
+        "coveredByEnterpriseOrTransitionalInstrument"
+      ],
+      "formula": {
+        "var": "coveredByEnterpriseOrTransitionalInstrument"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "143",
+      "provision_key": "v3:8bb970b6ceed714da508b94cdc976730cf7424744fe079c0b8a408c04b5bc58c",
+      "extractor_version": 5,
+      "excerpt_sha256": "e7c2768414685716d9efbaa58cca99ef276f98551f196c5ec8486391ae821b2b",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 3 — Terms of modern awards / Subdivision C — Terms that must be included in modern awards / section 143 Coverage terms of modern awards other than modern enterprise awards and State reference public sector modern awards"
+    },
+    {
+      "id": "fair_award_term_state_exclusion",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 143(10) requires other awards to exclude employees covered by a State reference public sector modern or transitional award and employers in relation to them.",
+      "boolean_inputs": [
+        "coveredByStateReferenceOrTransitionalAward"
+      ],
+      "formula": {
+        "var": "coveredByStateReferenceOrTransitionalAward"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "143",
+      "provision_key": "v3:8bb970b6ceed714da508b94cdc976730cf7424744fe079c0b8a408c04b5bc58c",
+      "extractor_version": 5,
+      "excerpt_sha256": "e7c2768414685716d9efbaa58cca99ef276f98551f196c5ec8486391ae821b2b",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 3 — Terms of modern awards / Subdivision C — Terms that must be included in modern awards / section 143 Coverage terms of modern awards other than modern enterprise awards and State reference public sector modern awards"
+    },
+    {
+      "id": "fair_award_term_enterprise_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A modern enterprise award relates to one enterprise or part, or to enterprises with similar activities under the same franchise and the specified common franchisor relationship.",
+      "boolean_inputs": [
+        "singleEnterprise",
+        "orFranchiseGroup"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "singleEnterprise"
+          },
+          {
+            "var": "orFranchiseGroup"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "143A",
+      "provision_key": "v3:b8d2aba6afc85dff524cd741ba05d014a02e7804bdafc7e01a96d971104a95cd",
+      "extractor_version": 5,
+      "excerpt_sha256": "404fcfae75f77b1983c545a1871515b9cce615bb1b4794a900f933e969f508af",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 3 — Terms of modern awards / Subdivision C — Terms that must be included in modern awards / section 143A Coverage terms of modern enterprise awards"
+    },
+    {
+      "id": "fair_award_term_enterprise_named",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 143A(6) requires a single enterprise by name, or for the multi-enterprise route the enterprise names or franchise name.",
+      "boolean_inputs": [
+        "singleEnterprise",
+        "namedEnterprise",
+        "franchiseNamed"
+      ],
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "singleEnterprise"
+              },
+              {
+                "var": "namedEnterprise"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "not": {
+                  "var": "singleEnterprise"
+                }
+              },
+              {
+                "or": [
+                  {
+                    "var": "namedEnterprise"
+                  },
+                  {
+                    "var": "franchiseNamed"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "143A",
+      "provision_key": "v3:b8d2aba6afc85dff524cd741ba05d014a02e7804bdafc7e01a96d971104a95cd",
+      "extractor_version": 5,
+      "excerpt_sha256": "404fcfae75f77b1983c545a1871515b9cce615bb1b4794a900f933e969f508af",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 3 — Terms of modern awards / Subdivision C — Terms that must be included in modern awards / section 143A Coverage terms of modern enterprise awards"
+    },
+    {
+      "id": "fair_award_term_enterprise_no_outworker",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 143A(5) prohibits coverage of outworker entities by a modern enterprise award.",
+      "boolean_inputs": [
+        "outworkerEntityCoverage"
+      ],
+      "formula": {
+        "not": {
+          "var": "outworkerEntityCoverage"
+        }
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "143A",
+      "provision_key": "v3:b8d2aba6afc85dff524cd741ba05d014a02e7804bdafc7e01a96d971104a95cd",
+      "extractor_version": 5,
+      "excerpt_sha256": "404fcfae75f77b1983c545a1871515b9cce615bb1b4794a900f933e969f508af",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 3 — Terms of modern awards / Subdivision C — Terms that must be included in modern awards / section 143A Coverage terms of modern enterprise awards"
+    },
+    {
+      "id": "fair_award_term_state_coverage",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 143B(2) limits coverage to specified State reference public sector employers and employees of those employers.",
+      "boolean_inputs": [
+        "specifiedStateEmployers",
+        "specifiedStateEmployeesOfEmployers"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "specifiedStateEmployers"
+          },
+          {
+            "var": "specifiedStateEmployeesOfEmployers"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "143B",
+      "provision_key": "v3:c256f4b630dc1f2a2360ed8690fad62ba0d4d9597b90821e47cb1f1d003f11fc",
+      "extractor_version": 5,
+      "excerpt_sha256": "e80964d8c5e7ae4bc3ea3f422f0f249ce79f5799af48b174c0e2b5f745ead8a2",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 3 — Terms of modern awards / Subdivision C — Terms that must be included in modern awards / section 143B Coverage terms of State reference public sector modern awards"
+    },
+    {
+      "id": "fair_award_term_state_no_outworker",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 143B(4) prohibits coverage of outworker entities.",
+      "boolean_inputs": [
+        "outworkerEntityCoverage"
+      ],
+      "formula": {
+        "not": {
+          "var": "outworkerEntityCoverage"
+        }
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "143B",
+      "provision_key": "v3:c256f4b630dc1f2a2360ed8690fad62ba0d4d9597b90821e47cb1f1d003f11fc",
+      "extractor_version": 5,
+      "excerpt_sha256": "e80964d8c5e7ae4bc3ea3f422f0f249ce79f5799af48b174c0e2b5f745ead8a2",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 3 — Terms of modern awards / Subdivision C — Terms that must be included in modern awards / section 143B Coverage terms of State reference public sector modern awards"
+    },
+    {
+      "id": "fair_award_term_flexibility_term",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsections 144(4)–(5) specify required flexibility-term safeguards, including written signatures, a parent or guardian for under-18 employees, a copy and no other approval requirement.",
+      "boolean_inputs": [
+        "identifiesTerms",
+        "genuineAgreementRequired",
+        "betterOffRequired",
+        "terminationSetOut",
+        "writingSignatureRequired",
+        "copyRequired",
+        "noOtherApprovalExceptParent"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "identifiesTerms"
+          },
+          {
+            "var": "genuineAgreementRequired"
+          },
+          {
+            "var": "betterOffRequired"
+          },
+          {
+            "var": "terminationSetOut"
+          },
+          {
+            "var": "writingSignatureRequired"
+          },
+          {
+            "var": "copyRequired"
+          },
+          {
+            "var": "noOtherApprovalExceptParent"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "144",
+      "provision_key": "v3:e8723d72416abdd4f85458fb6c29b0471394bbc7bc16ed7878a14a5021164dcf",
+      "extractor_version": 5,
+      "excerpt_sha256": "fd6d7029adc364ba5137d33758c666a8e73659bb8c9ac0c68cc8015ecbba8d0c",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 3 — Terms of modern awards / Subdivision C — Terms that must be included in modern awards / section 144 Flexibility terms"
+    },
+    {
+      "id": "fair_award_term_flexibility_effect",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsections 144(1)–(3) describe an arrangement under the term meeting genuine needs, affecting that employee and employer and taken as an award term.",
+      "boolean_inputs": [
+        "agreedUnderFlexibilityTerm",
+        "genuineNeeds"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "agreedUnderFlexibilityTerm"
+          },
+          {
+            "var": "genuineNeeds"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "144",
+      "provision_key": "v3:e8723d72416abdd4f85458fb6c29b0471394bbc7bc16ed7878a14a5021164dcf",
+      "extractor_version": 5,
+      "excerpt_sha256": "fd6d7029adc364ba5137d33758c666a8e73659bb8c9ac0c68cc8015ecbba8d0c",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 3 — Terms of modern awards / Subdivision C — Terms that must be included in modern awards / section 144 Flexibility terms"
+    },
+    {
+      "id": "fair_award_term_defective_trigger",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 145(1) applies to an agreed arrangement purporting to be an individual flexibility arrangement that fails a section 144 requirement.",
+      "boolean_inputs": [
+        "purportsUnderTerm",
+        "fails144Requirement"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "purportsUnderTerm"
+          },
+          {
+            "var": "fails144Requirement"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "145",
+      "provision_key": "v3:c1a0698b82973be1f8ac248c19c28b5c240f2fe8226c3ed046c1cafadefed64a",
+      "extractor_version": 5,
+      "excerpt_sha256": "4947bfe9e5264656b42e040e9ac642d7f6593329187cd546f32bfc92086deede",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 3 — Terms of modern awards / Subdivision C — Terms that must be included in modern awards / section 145 Effect of individual flexibility arrangement that does not meet requirements of flexibility term"
+    },
+    {
+      "id": "fair_award_term_defective_breach",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Under subsection 145(3), where the employer is required to ensure the requirement, the employer contravenes the flexibility term.",
+      "boolean_inputs": [
+        "section145Applies",
+        "employerRequiredToEnsure"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "section145Applies"
+          },
+          {
+            "var": "employerRequiredToEnsure"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "145",
+      "provision_key": "v3:c1a0698b82973be1f8ac248c19c28b5c240f2fe8226c3ed046c1cafadefed64a",
+      "extractor_version": 5,
+      "excerpt_sha256": "4947bfe9e5264656b42e040e9ac642d7f6593329187cd546f32bfc92086deede",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 3 — Terms of modern awards / Subdivision C — Terms that must be included in modern awards / section 145 Effect of individual flexibility arrangement that does not meet requirements of flexibility term"
+    },
+    {
+      "id": "fair_award_term_defective_effect",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 145(2) gives the arrangement effect as if it were an individual flexibility arrangement.",
+      "boolean_inputs": [
+        "section145Applies"
+      ],
+      "formula": {
+        "var": "section145Applies"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "145",
+      "provision_key": "v3:c1a0698b82973be1f8ac248c19c28b5c240f2fe8226c3ed046c1cafadefed64a",
+      "extractor_version": 5,
+      "excerpt_sha256": "4947bfe9e5264656b42e040e9ac642d7f6593329187cd546f32bfc92086deede",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 3 — Terms of modern awards / Subdivision C — Terms that must be included in modern awards / section 145 Effect of individual flexibility arrangement that does not meet requirements of flexibility term"
+    },
+    {
+      "id": "fair_award_term_termination_route",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 145(4) adds termination by either party on written notice of no more than 28 days or by mutual written agreement at any time.",
+      "boolean_inputs": [
+        "writtenNoticeEitherParty",
+        "noticeAtMost28Days",
+        "mutualWrittenAgreement"
+      ],
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "writtenNoticeEitherParty"
+              },
+              {
+                "var": "noticeAtMost28Days"
+              }
+            ]
+          },
+          {
+            "var": "mutualWrittenAgreement"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "145",
+      "provision_key": "v3:c1a0698b82973be1f8ac248c19c28b5c240f2fe8226c3ed046c1cafadefed64a",
+      "extractor_version": 5,
+      "excerpt_sha256": "4947bfe9e5264656b42e040e9ac642d7f6593329187cd546f32bfc92086deede",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 3 — Terms of modern awards / Subdivision C — Terms that must be included in modern awards / section 145 Effect of individual flexibility arrangement that does not meet requirements of flexibility term"
+    },
+    {
+      "id": "fair_award_term_consultation_term",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 145A requires a consultation term for regular rosters or ordinary hours, representation, information, invitations for views including family or caring impacts, and consideration of views.",
+      "boolean_inputs": [
+        "consultRosterOrHours",
+        "representation",
+        "information",
+        "inviteViews",
+        "considerViews"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "consultRosterOrHours"
+          },
+          {
+            "var": "representation"
+          },
+          {
+            "var": "information"
+          },
+          {
+            "var": "inviteViews"
+          },
+          {
+            "var": "considerViews"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "145A",
+      "provision_key": "v3:2480e9c42de3b60a8a08786d317739def8a78004b6f5813a2ef2b891dd1bee2d",
+      "extractor_version": 5,
+      "excerpt_sha256": "ff55732f47f522223548cb452270ae3484b50f47b733ae094a31683cb0273e59",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 3 — Terms of modern awards / Subdivision C — Terms that must be included in modern awards / section 145A Consultation about changes to rosters or hours of work"
+    },
+    {
+      "id": "fair_award_term_dispute_term",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 146 requires a dispute procedure covering award matters and the NES.",
+      "boolean_inputs": [
+        "awardMatters",
+        "nesMatters"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "awardMatters"
+          },
+          {
+            "var": "nesMatters"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "146",
+      "provision_key": "v3:08e54f82cd64322260fc750daeba45176eaa926147343c50c9135c7b276b8c32",
+      "extractor_version": 5,
+      "excerpt_sha256": "badcd7eb0a5278acc558ce9d1c16225687325b2f5185bac852a650e72b208615",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 3 — Terms of modern awards / Subdivision C — Terms that must be included in modern awards / section 146 Terms about settling disputes"
+    },
+    {
+      "id": "fair_award_term_ordinary_hours",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 147 requires ordinary-hours terms for each covered classification and permitted employment type.",
+      "boolean_inputs": [
+        "specifiesOrDetermines",
+        "eachClassAndType"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "specifiesOrDetermines"
+          },
+          {
+            "var": "eachClassAndType"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "147",
+      "provision_key": "v3:05702398fdd6e38ea583a8367850d5e41af67474546dfefa633b6582c13b18cc",
+      "extractor_version": 5,
+      "excerpt_sha256": "cb0461c32b94a38ac1d7205947f23f9e9a269211f364a39d94577cfe5dd5f083",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 3 — Terms of modern awards / Subdivision C — Terms that must be included in modern awards / section 147 Ordinary hours of work"
+    },
+    {
+      "id": "fair_award_term_pieceworker_requirement",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "If the award defines or describes covered employees as pieceworkers, it must specify or provide for base and full rates for NES purposes.",
+      "boolean_inputs": [
+        "definesPieceworkers",
+        "ratesSpecifiedOrDetermined"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "definesPieceworkers"
+            }
+          },
+          {
+            "var": "ratesSpecifiedOrDetermined"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "148",
+      "provision_key": "v3:a7089b3415ce7996a7fcb44928809b25898540848efb6a8163a1aa084739bd51",
+      "extractor_version": 5,
+      "excerpt_sha256": "84214da09a43473e11f2e81d3ca16d3243a4c39e68dd82897e007340ecde7469",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 3 — Terms of modern awards / Subdivision C — Terms that must be included in modern awards / section 148 Base and full rates of pay for pieceworkers"
+    },
+    {
+      "id": "fair_award_term_allowance_variation",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An allowance the FWC considers should vary with award wage rates requires an automatic variation term. The relevantAllowance finding includes that consideration.",
+      "boolean_inputs": [
+        "relevantAllowance",
+        "automaticVariationTerm"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "relevantAllowance"
+            }
+          },
+          {
+            "var": "automaticVariationTerm"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "149",
+      "provision_key": "v3:9261127f98a5666530a901fef82e4da0722743641735bb3c1b23a76cd58b4525",
+      "extractor_version": 5,
+      "excerpt_sha256": "6fa655090e13d8edf72337440b67a8618fe3e931e1cba32015913c3a3b1b94e0",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 3 — Terms of modern awards / Subdivision C — Terms that must be included in modern awards / section 149 Automatic variation of allowances"
+    },
+    {
+      "id": "fair_award_term_objectionable",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 150 prohibits an objectionable term. Its defined character is supplied.",
+      "boolean_inputs": [
+        "objectionableTerm"
+      ],
+      "formula": {
+        "var": "objectionableTerm"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "150",
+      "provision_key": "v3:76b642a81aaf353102e9f3fd4980665a9a051e3a64788e484b396f74ca93e27f",
+      "extractor_version": 5,
+      "excerpt_sha256": "001cce739d629b559a1e68332d3bbb8f315c6f528d678941f2480b0988fc3238",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 3 — Terms of modern awards / Subdivision D — Terms that must not be included in modern awards / section 150 Objectionable terms"
+    },
+    {
+      "id": "fair_award_term_payment_deduction",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 151 prohibits terms having no effect under subsection 326(1), (3) or (4).",
+      "boolean_inputs": [
+        "noEffect326_1",
+        "noEffect326_3",
+        "noEffect326_4"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "noEffect326_1"
+          },
+          {
+            "var": "noEffect326_3"
+          },
+          {
+            "var": "noEffect326_4"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "151",
+      "provision_key": "v3:afdaba5e3bb4493da357f813ca3c766f5d64841802eaec77cf7247af23c4f180",
+      "extractor_version": 5,
+      "excerpt_sha256": "b1b3be03e001547e203912bac1e16796145d9cf24b20366d3d196bc5e227f88e",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 3 — Terms of modern awards / Subdivision D — Terms that must not be included in modern awards / section 151 Terms about payments and deductions for benefit of employer etc."
+    },
+    {
+      "id": "fair_award_term_entry",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 152 prohibits award terms requiring or authorising an organisation official to enter premises for the specified discussions, interviews or inspections.",
+      "boolean_inputs": [
+        "requiresOrAuthorisesEntry",
+        "discussionsOrInterviews",
+        "inspectWorkProcessObject"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "requiresOrAuthorisesEntry"
+          },
+          {
+            "or": [
+              {
+                "var": "discussionsOrInterviews"
+              },
+              {
+                "var": "inspectWorkProcessObject"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "152",
+      "provision_key": "v3:d1306a75acbc81c2decfc4fc6f1cf9c419a97ff3dd0e736ac36aff467ac4225b",
+      "extractor_version": 5,
+      "excerpt_sha256": "d15f80777b61407fcd4a3a26d70e84a52c6f9cbfbef8613078e899b009a61bb2",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 3 — Terms of modern awards / Subdivision D — Terms that must not be included in modern awards / section 152 Terms about right of entry"
+    },
+    {
+      "id": "fair_award_term_religious_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 153(2)(b) applies to staff of a qualifying religious institution, in good faith to avoid injury to adherents’ religious susceptibilities.",
+      "boolean_inputs": [
+        "religiousInstitutionStaff",
+        "goodFaith",
+        "avoidReligiousInjury"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "religiousInstitutionStaff"
+          },
+          {
+            "var": "goodFaith"
+          },
+          {
+            "var": "avoidReligiousInjury"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "153",
+      "provision_key": "v3:8686220c56181e2112cb4c0164c185bdb7b7d6dee050a7b27ed0375936f03072",
+      "extractor_version": 5,
+      "excerpt_sha256": "91b34ebb744bdfb6f3e3bfcd0d9561891ae5a10ef3211d9c3ac94fd8cf231b09",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 3 — Terms of modern awards / Subdivision D — Terms that must not be included in modern awards / section 153 Terms that are discriminatory"
+    },
+    {
+      "id": "fair_award_term_discrimination",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 153 prohibits discrimination on the listed grounds, subject to inherent requirements, the religious exception and the limited minimum-wage rule in subsection (3).",
+      "boolean_inputs": [
+        "protectedGroundDiscrimination",
+        "inherentRequirements",
+        "religiousException",
+        "wageCategoryOnly"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "protectedGroundDiscrimination"
+          },
+          {
+            "not": {
+              "or": [
+                {
+                  "var": "inherentRequirements"
+                },
+                {
+                  "var": "religiousException"
+                },
+                {
+                  "var": "wageCategoryOnly"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "153",
+      "provision_key": "v3:8686220c56181e2112cb4c0164c185bdb7b7d6dee050a7b27ed0375936f03072",
+      "extractor_version": 5,
+      "excerpt_sha256": "91b34ebb744bdfb6f3e3bfcd0d9561891ae5a10ef3211d9c3ac94fd8cf231b09",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 3 — Terms of modern awards / Subdivision D — Terms that must not be included in modern awards / section 153 Terms that are discriminatory"
+    },
+    {
+      "id": "fair_award_term_state_difference",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 154(1) identifies terms determined by State or Territory boundaries or expressed to operate in some but not all jurisdictions.",
+      "boolean_inputs": [
+        "boundaryReference",
+        "operatesSomeNotAllStates"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "boundaryReference"
+          },
+          {
+            "var": "operatesSomeNotAllStates"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "154",
+      "provision_key": "v3:1c9b881eb95e8f324757dfc562cc23e4292b0c4ec7dfcead123f24ba4c6f23d6",
+      "extractor_version": 5,
+      "excerpt_sha256": "4c302d6d21bcc2c6d87dda2750558300dfcbef99366458fd134639af3d932264",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 3 — Terms of modern awards / Subdivision D — Terms that must not be included in modern awards / section 154 Terms that contain State ‑ based differences"
+    },
+    {
+      "id": "fair_award_term_state_permission",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsections (2)–(3) permit qualifying terms for up to five years from first award operation, including a transfer without extended class coverage.",
+      "boolean_inputs": [
+        "modernisationIncluded",
+        "validTransfer",
+        "withinFiveYears"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "var": "modernisationIncluded"
+              },
+              {
+                "var": "validTransfer"
+              }
+            ]
+          },
+          {
+            "var": "withinFiveYears"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "154",
+      "provision_key": "v3:1c9b881eb95e8f324757dfc562cc23e4292b0c4ec7dfcead123f24ba4c6f23d6",
+      "extractor_version": 5,
+      "excerpt_sha256": "4c302d6d21bcc2c6d87dda2750558300dfcbef99366458fd134639af3d932264",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 3 — Terms of modern awards / Subdivision D — Terms that must not be included in modern awards / section 154 Terms that contain State ‑ based differences"
+    },
+    {
+      "id": "fair_award_term_long_service",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 155 prohibits modern award terms dealing with long service leave.",
+      "boolean_inputs": [
+        "dealsWithLongServiceLeave"
+      ],
+      "formula": {
+        "var": "dealsWithLongServiceLeave"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "155",
+      "provision_key": "v3:6976ccb9fdffd413ba03cc75ca2cfe0f2817991760d5308351959166a2f378d7",
+      "extractor_version": 5,
+      "excerpt_sha256": "214f5d3298705dbe82135bab59d5301574e6d72ca9f2aacf187c0a1fff8d777d",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 3 — Terms of modern awards / Subdivision D — Terms that must not be included in modern awards / section 155 Terms dealing with long service leave"
     }
   ]
 }

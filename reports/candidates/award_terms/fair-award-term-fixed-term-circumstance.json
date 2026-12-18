@@ -1,0 +1,89 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T12:17:20.765930+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "141A",
+  "provision_key": "v3:16217ab21d07124af5c9f3538e60e61fcc0734121cf81d9f18deaf43aaf64cee",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 3 — Terms of modern awards / Subdivision B — Terms that may be included in modern awards / section 141A Terms permitting fixed term contracts",
+  "extractor_version": 5,
+  "provision_sha256": "f70324d012e6479e6c1aeacb74c33fc2c23710628377575467d841b9a2606931",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 591,
+    "sha256": "f70324d012e6479e6c1aeacb74c33fc2c23710628377575467d841b9a2606931"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose this gate for review. Subsection 141A(2) permits terms allowing the circumstances mentioned in section 333E(2)–(4). Name the rule fair_award_term_fixed_term_circumstance.",
+  "usage": {
+    "elapsed_ms": 2098.09,
+    "prompt_sha256": "51ac1b1d82ca70990f437c38a12fd8bc0a3b9f1d02f15ed38cedd305ff3ff7a7",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 499,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 190,
+    "load_duration_ns": 137913343,
+    "input_vocabulary": [
+      "section333_e_circumstance"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2098.09,
+        "prompt_sha256": "51ac1b1d82ca70990f437c38a12fd8bc0a3b9f1d02f15ed38cedd305ff3ff7a7",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 499,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 190,
+        "load_duration_ns": 137913343,
+        "input_vocabulary": [
+          "section333_e_circumstance"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "fair_award_term_fixed_term_circumstance",
+    "meaning": "true means the modern award term permits a fixed term contract as described in subsection 333E(2)–(4) under section 141A(2) of the Fair Work Act 2009",
+    "inputs": [
+      "section333_e_circumstance"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "section333_e_circumstance",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L3",
+    "limitations": [
+      "the specific terms of the modern award are not modeled",
+      "the conditions under which the fixed term contract may be terminated are not modeled",
+      "the definition of 'identifiable period' is not modeled"
+    ]
+  },
+  "formula": {
+    "var": "section333_e_circumstance"
+  },
+  "evidence_span": {
+    "start": 398,
+    "end": 591,
+    "sha256": "a345f802c4f68a7c19ef9ba7695b6d604efe4197c2e2a4fdc3bdf0e5fa546b90"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

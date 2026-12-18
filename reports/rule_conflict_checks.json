@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "ae1407eefa1f5863a1b7b7d76191656d7380ae65cf0d62c1a381df538a3dfd8a",
+  "scenarios_sha256": "488deb308244da5a4ae27a8c20c0e9f993e56e8f62eaab57621d7da797ca87bf",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -31016,6 +31016,131 @@
           "source_key": "fair-work-act-2009",
           "provision": "58",
           "sha256": "282fc3d7a4931155d3e38f3e9daa2206a41a90c99ed5f54e3b25ec3addbd4bdc"
+        }
+      ]
+    },
+    {
+      "id": "award-terms-subdivision-exclusion",
+      "interpretation": "A subdivision D contravention defeats the selected inclusion gate.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "fair_award_term_inclusion",
+          "source_key": "fair-work-act-2009",
+          "provision": "136",
+          "sha256": "a8e294afdd69b916b7fbb72589461231377833496b8093afb4f4197c10b8e1bc"
+        }
+      ]
+    },
+    {
+      "id": "award-terms-inherent-exception",
+      "interpretation": "The inherent requirements exception defeats the selected discrimination prohibition.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 1,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "fair_award_term_discrimination",
+          "source_key": "fair-work-act-2009",
+          "provision": "153",
+          "sha256": "006ae10379380a9c160b162575205882fda01e78bdd27f9d3ede782f3cb93d1e"
+        }
+      ]
+    },
+    {
+      "id": "award-terms-religious-exception",
+      "interpretation": "A supplied qualifying religious exception defeats the selected discrimination prohibition.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 1,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "fair_award_term_discrimination",
+          "source_key": "fair-work-act-2009",
+          "provision": "153",
+          "sha256": "006ae10379380a9c160b162575205882fda01e78bdd27f9d3ede782f3cb93d1e"
+        }
+      ]
+    },
+    {
+      "id": "award-terms-long-notice",
+      "interpretation": "Notice beyond 28 days cannot use the added written-notice route without mutual written agreement. Other termination means remain outside this gate.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 5,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "fair_award_term_termination_route",
+          "source_key": "fair-work-act-2009",
+          "provision": "145",
+          "sha256": "b998f19d0342f12facd85e122b56bf7bdbb6caa9ed7465b5f709e8c0108f36dc"
+        }
+      ]
+    },
+    {
+      "id": "award-terms-defective-effect-and-breach",
+      "interpretation": "A defective arrangement can take effect while the employer contravenes the flexibility term where the employer had the duty to ensure compliance.",
+      "expect": "overlap",
+      "assignments": 4,
+      "enabled": 2,
+      "barred": 1,
+      "overlap": 1,
+      "witnesses": [
+        {
+          "applies": true,
+          "duty": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "fair_award_term_defective_breach",
+          "source_key": "fair-work-act-2009",
+          "provision": "145",
+          "sha256": "fec46c88041887126302fad122b134f30aed7420db1d1eae5c81b60dd391c469"
+        },
+        {
+          "id": "fair_award_term_defective_effect",
+          "source_key": "fair-work-act-2009",
+          "provision": "145",
+          "sha256": "22383b376c5d9b34030e6b1d9a3bcf30f5563246ba15e0f7862ccab440e29901"
+        }
+      ]
+    },
+    {
+      "id": "award-terms-state-time-limit",
+      "interpretation": "The selected State-based difference permission expires at the supplied five-year boundary.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 3,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "fair_award_term_state_permission",
+          "source_key": "fair-work-act-2009",
+          "provision": "154",
+          "sha256": "665d64cf1fc61dec930236e7ed8b61afba41009cb0d4107c67d9c22c7754cff1"
         }
       ]
     }

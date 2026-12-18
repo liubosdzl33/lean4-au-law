@@ -1,0 +1,103 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T12:20:29.447156+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "149",
+  "provision_key": "v3:9261127f98a5666530a901fef82e4da0722743641735bb3c1b23a76cd58b4525",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 3 — Terms of modern awards / Subdivision C — Terms that must be included in modern awards / section 149 Automatic variation of allowances",
+  "extractor_version": 5,
+  "provision_sha256": "6fa655090e13d8edf72337440b67a8618fe3e931e1cba32015913c3a3b1b94e0",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 303,
+    "sha256": "6fa655090e13d8edf72337440b67a8618fe3e931e1cba32015913c3a3b1b94e0"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose this gate for review. An allowance the FWC considers should vary with award wage rates requires an automatic variation term. The relevantAllowance finding includes that consideration. Name the rule fair_award_term_allowance_variation.",
+  "usage": {
+    "elapsed_ms": 1669.34,
+    "prompt_sha256": "bc1304f4994e274cfea70119ee2b280514a9459c5dcd77fbd173a7358a691fdf",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 421,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 148,
+    "load_duration_ns": 136754776,
+    "input_vocabulary": [
+      "relevant_allowance",
+      "automatic_variation_term"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1669.34,
+        "prompt_sha256": "bc1304f4994e274cfea70119ee2b280514a9459c5dcd77fbd173a7358a691fdf",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 421,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 148,
+        "load_duration_ns": 136754776,
+        "input_vocabulary": [
+          "relevant_allowance",
+          "automatic_variation_term"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "fair_award_term_allowance_variation",
+    "meaning": "true means the allowance must automatically vary with wage rates in the award",
+    "inputs": [
+      "relevant_allowance",
+      "automatic_variation_term"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "relevant_allowance",
+          "value": true
+        },
+        {
+          "input": "automatic_variation_term",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2",
+    "limitations": [
+      "Does not model the FWC's consideration process",
+      "Does not model the specific kind of allowance",
+      "Does not model the mechanism of variation"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "relevant_allowance"
+      },
+      {
+        "var": "automatic_variation_term"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 0,
+    "end": 303,
+    "sha256": "6fa655090e13d8edf72337440b67a8618fe3e931e1cba32015913c3a3b1b94e0"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

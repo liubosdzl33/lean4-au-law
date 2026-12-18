@@ -1,0 +1,34 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "155",
+  "provision_key": "v3:6976ccb9fdffd413ba03cc75ca2cfe0f2817991760d5308351959166a2f378d7",
+  "provision_sha256": "214f5d3298705dbe82135bab59d5301574e6d72ca9f2aacf187c0a1fff8d777d",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "155": {
+      "start": 0,
+      "end": 112,
+      "sha256": "214f5d3298705dbe82135bab59d5301574e6d72ca9f2aacf187c0a1fff8d777d"
+    }
+  },
+  "rules": [
+    {
+      "id": "fair_award_term_long_service",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "dealsWithLongServiceLeave"
+      ],
+      "formula": {
+        "var": "dealsWithLongServiceLeave"
+      },
+      "review_note": "Section 155 prohibits modern award terms dealing with long service leave.",
+      "passage_ids": [
+        "155"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1306 @@
+{
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/award_terms/fair-award-term-inclusion.json",
+      "reviewed_rule": "fair_award_term_inclusion",
+      "variables": [
+        "permitted_or_required",
+        "section55_contravention",
+        "subdivision_d_contravention"
+      ],
+      "candidate_bindings": {
+        "permitted_or_required": {
+          "var": "permitted_or_required"
+        },
+        "subdivision_d_contravention": {
+          "var": "subdivision_d_contravention"
+        },
+        "section55_contravention": {
+          "var": "section55_contravention"
+        }
+      },
+      "reviewed_bindings": {
+        "permittedOrRequired": {
+          "var": "permitted_or_required"
+        },
+        "subdivisionDContravention": {
+          "var": "subdivision_d_contravention"
+        },
+        "section55Contravention": {
+          "var": "section55_contravention"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The prompt describes the reviewed gate. Legal meaning still requires review."
+    },
+    {
+      "candidate": "reports/candidates/award_terms/fair-award-term-ineffective.json",
+      "reviewed_rule": "fair_award_term_ineffective",
+      "variables": [
+        "contravenes136"
+      ],
+      "candidate_bindings": {
+        "contravenes136": {
+          "var": "contravenes136"
+        }
+      },
+      "reviewed_bindings": {
+        "contravenes136": {
+          "var": "contravenes136"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The prompt describes the reviewed gate. Legal meaning still requires review."
+    },
+    {
+      "candidate": "reports/candidates/award_terms/fair-award-term-necessary.json",
+      "reviewed_rule": "fair_award_term_necessary",
+      "variables": [
+        "awards_objective_necessary",
+        "permitted_or_required",
+        "wages_objective_applies",
+        "wages_objective_necessary"
+      ],
+      "candidate_bindings": {
+        "permitted_or_required": {
+          "var": "permitted_or_required"
+        },
+        "awards_objective_necessary": {
+          "var": "awards_objective_necessary"
+        },
+        "wages_objective_applies": {
+          "var": "wages_objective_applies"
+        },
+        "wages_objective_necessary": {
+          "var": "wages_objective_necessary"
+        }
+      },
+      "reviewed_bindings": {
+        "permittedOrRequired": {
+          "var": "permitted_or_required"
+        },
+        "awardsObjectiveNecessary": {
+          "var": "awards_objective_necessary"
+        },
+        "wagesObjectiveApplies": {
+          "var": "wages_objective_applies"
+        },
+        "wagesObjectiveNecessary": {
+          "var": "wages_objective_necessary"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The prompt describes the reviewed gate. Legal meaning still requires review."
+    },
+    {
+      "candidate": "reports/candidates/award_terms/fair-award-term-general-matter.json",
+      "reviewed_rule": "fair_award_term_general_matter",
+      "variables": [
+        "allowances",
+        "consultation",
+        "employment_type",
+        "leave",
+        "overtime",
+        "penalty",
+        "superannuation",
+        "wages",
+        "work_timing"
+      ],
+      "candidate_bindings": {
+        "wages": {
+          "var": "wages"
+        },
+        "employment_type": {
+          "var": "employment_type"
+        },
+        "work_timing": {
+          "var": "work_timing"
+        },
+        "overtime": {
+          "var": "overtime"
+        },
+        "penalty": {
+          "var": "penalty"
+        },
+        "allowances": {
+          "var": "allowances"
+        },
+        "leave": {
+          "var": "leave"
+        },
+        "superannuation": {
+          "var": "superannuation"
+        }
+      },
+      "reviewed_bindings": {
+        "wages": {
+          "var": "wages"
+        },
+        "employmentType": {
+          "var": "employment_type"
+        },
+        "workTiming": {
+          "var": "work_timing"
+        },
+        "overtime": {
+          "var": "overtime"
+        },
+        "penalty": {
+          "var": "penalty"
+        },
+        "allowances": {
+          "var": "allowances"
+        },
+        "leave": {
+          "var": "leave"
+        },
+        "superannuation": {
+          "var": "superannuation"
+        },
+        "consultation": {
+          "var": "consultation"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The prompt describes the reviewed gate. Legal meaning still requires review."
+    },
+    {
+      "candidate": "reports/candidates/award_terms/fair-award-term-annualised.json",
+      "reviewed_rule": "fair_award_term_annualised",
+      "variables": [
+        "alternative_payment",
+        "individual_safeguards",
+        "work_patterns"
+      ],
+      "candidate_bindings": {
+        "work_patterns": {
+          "var": "work_patterns"
+        },
+        "alternative_payment": {
+          "var": "alternative_payment"
+        },
+        "individual_safeguards": {
+          "var": "individual_safeguards"
+        }
+      },
+      "reviewed_bindings": {
+        "workPatterns": {
+          "var": "work_patterns"
+        },
+        "alternativePayment": {
+          "var": "alternative_payment"
+        },
+        "individualSafeguards": {
+          "var": "individual_safeguards"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The prompt describes the reviewed gate. Legal meaning still requires review."
+    },
+    {
+      "candidate": "reports/candidates/award_terms/fair-award-term-allowance-identified.json",
+      "reviewed_rule": "fair_award_term_allowance_identified",
+      "variables": [
+        "allowance_included",
+        "separately_clearly_identified"
+      ],
+      "candidate_bindings": {
+        "allowance_included": {
+          "var": "allowance_included"
+        },
+        "separately_clearly_identified": {
+          "var": "separately_clearly_identified"
+        }
+      },
+      "reviewed_bindings": {
+        "allowanceIncluded": {
+          "var": "allowance_included"
+        },
+        "separatelyClearlyIdentified": {
+          "var": "separately_clearly_identified"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The prompt describes the reviewed gate. Legal meaning still requires review."
+    },
+    {
+      "candidate": "reports/candidates/award_terms/fair-award-term-outworker-subject.json",
+      "reviewed_rule": "fair_award_term_outworker_subject",
+      "variables": [
+        "employer_conditions",
+        "entity_arranges_work",
+        "often_outworker_work"
+      ],
+      "candidate_bindings": {
+        "employer_conditions": {
+          "var": "employer_conditions"
+        },
+        "entity_arranges_work": {
+          "var": "entity_arranges_work"
+        },
+        "often_outworker_work": {
+          "var": "often_outworker_work"
+        }
+      },
+      "reviewed_bindings": {
+        "employerConditions": {
+          "var": "employer_conditions"
+        },
+        "entityArrangesWork": {
+          "var": "entity_arranges_work"
+        },
+        "oftenOutworkerWork": {
+          "var": "often_outworker_work"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The prompt describes the reviewed gate. Legal meaning still requires review."
+    },
+    {
+      "candidate": "reports/candidates/award_terms/fair-award-term-outworker-term.json",
+      "reviewed_rule": "fair_award_term_outworker_term",
+      "variables": [
+        "direct_outworker",
+        "incidental_to_outworker",
+        "machinery_for_outworker"
+      ],
+      "candidate_bindings": {
+        "direct_outworker": {
+          "var": "direct_outworker"
+        },
+        "incidental_to_outworker": {
+          "var": "incidental_to_outworker"
+        },
+        "machinery_for_outworker": {
+          "var": "machinery_for_outworker"
+        }
+      },
+      "reviewed_bindings": {
+        "directOutworker": {
+          "var": "direct_outworker"
+        },
+        "incidentalToOutworker": {
+          "var": "incidental_to_outworker"
+        },
+        "machineryForOutworker": {
+          "var": "machinery_for_outworker"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The prompt describes the reviewed gate. Legal meaning still requires review."
+    },
+    {
+      "candidate": "reports/candidates/award_terms/fair-award-term-redundancy-scheme.json",
+      "reviewed_rule": "fair_award_term_redundancy_scheme",
+      "variables": [
+        "modernisation_included",
+        "subsection2_transfer"
+      ],
+      "candidate_bindings": {
+        "modernisation_included": {
+          "var": "modernisation_included"
+        },
+        "subsection2_transfer": {
+          "var": "subsection2_transfer"
+        }
+      },
+      "reviewed_bindings": {
+        "modernisationIncluded": {
+          "var": "modernisation_included"
+        },
+        "subsection2Transfer": {
+          "var": "subsection2_transfer"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The prompt describes the reviewed gate. Legal meaning still requires review."
+    },
+    {
+      "candidate": "reports/candidates/award_terms/fair-award-term-redundancy-transfer.json",
+      "reviewed_rule": "fair_award_term_redundancy_transfer",
+      "variables": [
+        "existing_scheme",
+        "no_extended_classes",
+        "other_award_replaces_coverage"
+      ],
+      "candidate_bindings": {
+        "existing_scheme": {
+          "var": "existing_scheme"
+        },
+        "other_award_replaces_coverage": {
+          "var": "other_award_replaces_coverage"
+        },
+        "no_extended_classes": {
+          "var": "no_extended_classes"
+        }
+      },
+      "reviewed_bindings": {
+        "existingScheme": {
+          "var": "existing_scheme"
+        },
+        "otherAwardReplacesCoverage": {
+          "var": "other_award_replaces_coverage"
+        },
+        "noExtendedClasses": {
+          "var": "no_extended_classes"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The prompt describes the reviewed gate. Legal meaning still requires review."
+    },
+    {
+      "candidate": "reports/candidates/award_terms/fair-award-term-redundancy-variation.json",
+      "reviewed_rule": "fair_award_term_redundancy_variation",
+      "variables": [
+        "no_extended_classes",
+        "payment_variation",
+        "retains_industry_character",
+        "subdivision_b_variation"
+      ],
+      "candidate_bindings": {
+        "payment_variation": {
+          "var": "payment_variation"
+        },
+        "subdivision_b_variation": {
+          "var": "subdivision_b_variation"
+        },
+        "no_extended_classes": {
+          "var": "no_extended_classes"
+        },
+        "retains_industry_character": {
+          "var": "retains_industry_character"
+        }
+      },
+      "reviewed_bindings": {
+        "paymentVariation": {
+          "var": "payment_variation"
+        },
+        "subdivisionBVariation": {
+          "var": "subdivision_b_variation"
+        },
+        "noExtendedClasses": {
+          "var": "no_extended_classes"
+        },
+        "retainsIndustryCharacter": {
+          "var": "retains_industry_character"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The prompt describes the reviewed gate. Legal meaning still requires review."
+    },
+    {
+      "candidate": "reports/candidates/award_terms/fair-award-term-redundancy-omit.json",
+      "reviewed_rule": "fair_award_term_redundancy_omit",
+      "variables": [
+        "under_division5"
+      ],
+      "candidate_bindings": {
+        "under_division5": {
+          "var": "under_division5"
+        }
+      },
+      "reviewed_bindings": {
+        "underDivision5": {
+          "var": "under_division5"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The prompt describes the reviewed gate. Legal meaning still requires review."
+    },
+    {
+      "candidate": "reports/candidates/award_terms/fair-award-term-fixed-term.json",
+      "reviewed_rule": "fair_award_term_fixed_term",
+      "variables": [
+        "identifiable_period_termination"
+      ],
+      "candidate_bindings": {
+        "identifiable_period_termination": {
+          "var": "identifiable_period_termination"
+        }
+      },
+      "reviewed_bindings": {
+        "identifiablePeriodTermination": {
+          "var": "identifiable_period_termination"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The prompt describes the reviewed gate. Legal meaning still requires review."
+    },
+    {
+      "candidate": "reports/candidates/award_terms/fair-award-term-fixed-term-circumstance.json",
+      "reviewed_rule": "fair_award_term_fixed_term_circumstance",
+      "variables": [
+        "section333_e_circumstance"
+      ],
+      "candidate_bindings": {
+        "section333_e_circumstance": {
+          "var": "section333_e_circumstance"
+        }
+      },
+      "reviewed_bindings": {
+        "section333ECircumstance": {
+          "var": "section333_e_circumstance"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The prompt describes the reviewed gate. Legal meaning still requires review."
+    },
+    {
+      "candidate": "reports/candidates/award_terms/fair-award-term-incidental.json",
+      "reviewed_rule": "fair_award_term_incidental",
+      "variables": [
+        "essential_practical_operation",
+        "permitted_or_required"
+      ],
+      "candidate_bindings": {
+        "permitted_or_required": {
+          "var": "permitted_or_required"
+        },
+        "essential_practical_operation": {
+          "var": "essential_practical_operation"
+        }
+      },
+      "reviewed_bindings": {
+        "permittedOrRequired": {
+          "var": "permitted_or_required"
+        },
+        "essentialPracticalOperation": {
+          "var": "essential_practical_operation"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The prompt describes the reviewed gate. Legal meaning still requires review."
+    },
+    {
+      "candidate": "reports/candidates/award_terms/fair-award-term-machinery.json",
+      "reviewed_rule": "fair_award_term_machinery",
+      "variables": [
+        "machinery_matter"
+      ],
+      "candidate_bindings": {
+        "machinery_matter": {
+          "var": "machinery_matter"
+        }
+      },
+      "reviewed_bindings": {
+        "machineryMatter": {
+          "var": "machinery_matter"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The prompt describes the reviewed gate. Legal meaning still requires review."
+    },
+    {
+      "candidate": "reports/candidates/award_terms/fair-award-term-general-scope.json",
+      "reviewed_rule": "fair_award_term_general_scope",
+      "variables": [
+        "modern_enterprise",
+        "state_reference_public_sector"
+      ],
+      "candidate_bindings": {
+        "modern_enterprise": {
+          "var": "modern_enterprise"
+        },
+        "state_reference_public_sector": {
+          "var": "state_reference_public_sector"
+        }
+      },
+      "reviewed_bindings": {
+        "modernEnterprise": {
+          "var": "modern_enterprise"
+        },
+        "stateReferencePublicSector": {
+          "var": "state_reference_public_sector"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The prompt describes the reviewed gate. Legal meaning still requires review."
+    },
+    {
+      "candidate": "reports/candidates/award_terms/fair-award-term-general-coverage.json",
+      "reviewed_rule": "fair_award_term_general_coverage",
+      "variables": [
+        "specified_employee_classes",
+        "specified_employers"
+      ],
+      "candidate_bindings": {
+        "specified_employers": {
+          "var": "specified_employers"
+        },
+        "specified_employee_classes": {
+          "var": "specified_employee_classes"
+        }
+      },
+      "reviewed_bindings": {
+        "specifiedEmployers": {
+          "var": "specified_employers"
+        },
+        "specifiedEmployeeClasses": {
+          "var": "specified_employee_classes"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The prompt describes the reviewed gate. Legal meaning still requires review."
+    },
+    {
+      "candidate": "reports/candidates/award_terms/fair-award-term-organisation-name.json",
+      "reviewed_rule": "fair_award_term_organisation_name",
+      "variables": [
+        "organisation_specified_by_name"
+      ],
+      "candidate_bindings": {
+        "organisation_specified_by_name": {
+          "var": "organisation_specified_by_name"
+        }
+      },
+      "reviewed_bindings": {
+        "organisationSpecifiedByName": {
+          "var": "organisation_specified_by_name"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The prompt describes the reviewed gate. Legal meaning still requires review."
+    },
+    {
+      "candidate": "reports/candidates/award_terms/fair-award-term-outworker-scope.json",
+      "reviewed_rule": "fair_award_term_outworker_scope",
+      "variables": [
+        "only_outworker_terms",
+        "outworker_entity_coverage"
+      ],
+      "candidate_bindings": {
+        "outworker_entity_coverage": {
+          "var": "outworker_entity_coverage"
+        },
+        "only_outworker_terms": {
+          "var": "only_outworker_terms"
+        }
+      },
+      "reviewed_bindings": {
+        "outworkerEntityCoverage": {
+          "var": "outworker_entity_coverage"
+        },
+        "onlyOutworkerTerms": {
+          "var": "only_outworker_terms"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The prompt describes the reviewed gate. Legal meaning still requires review."
+    },
+    {
+      "candidate": "reports/candidates/award_terms/fair-award-term-traditional-exclusion.json",
+      "reviewed_rule": "fair_award_term_traditional_exclusion",
+      "variables": [
+        "role_traditionally_not_covered",
+        "work_not_traditionally_regulated"
+      ],
+      "candidate_bindings": {
+        "role_traditionally_not_covered": {
+          "var": "role_traditionally_not_covered"
+        },
+        "work_not_traditionally_regulated": {
+          "var": "work_not_traditionally_regulated"
+        }
+      },
+      "reviewed_bindings": {
+        "roleTraditionallyNotCovered": {
+          "var": "role_traditionally_not_covered"
+        },
+        "workNotTraditionallyRegulated": {
+          "var": "work_not_traditionally_regulated"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The prompt describes the reviewed gate. Legal meaning still requires review."
+    },
+    {
+      "candidate": "reports/candidates/award_terms/fair-award-term-enterprise-exclusion.json",
+      "reviewed_rule": "fair_award_term_enterprise_exclusion",
+      "variables": [
+        "covered_by_enterprise_or_transitional_instrument"
+      ],
+      "candidate_bindings": {
+        "covered_by_enterprise_or_transitional_instrument": {
+          "var": "covered_by_enterprise_or_transitional_instrument"
+        }
+      },
+      "reviewed_bindings": {
+        "coveredByEnterpriseOrTransitionalInstrument": {
+          "var": "covered_by_enterprise_or_transitional_instrument"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The prompt describes the reviewed gate. Legal meaning still requires review."
+    },
+    {
+      "candidate": "reports/candidates/award_terms/fair-award-term-state-exclusion.json",
+      "reviewed_rule": "fair_award_term_state_exclusion",
+      "variables": [
+        "covered_by_state_reference_or_transitional_award"
+      ],
+      "candidate_bindings": {
+        "covered_by_state_reference_or_transitional_award": {
+          "var": "covered_by_state_reference_or_transitional_award"
+        }
+      },
+      "reviewed_bindings": {
+        "coveredByStateReferenceOrTransitionalAward": {
+          "var": "covered_by_state_reference_or_transitional_award"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The prompt describes the reviewed gate. Legal meaning still requires review."
+    },
+    {
+      "candidate": "reports/candidates/award_terms/fair-award-term-enterprise-scope.json",
+      "reviewed_rule": "fair_award_term_enterprise_scope",
+      "variables": [
+        "or_franchise_group",
+        "single_enterprise"
+      ],
+      "candidate_bindings": {
+        "single_enterprise": {
+          "var": "single_enterprise"
+        },
+        "or_franchise_group": {
+          "var": "or_franchise_group"
+        }
+      },
+      "reviewed_bindings": {
+        "singleEnterprise": {
+          "var": "single_enterprise"
+        },
+        "orFranchiseGroup": {
+          "var": "or_franchise_group"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The prompt describes the reviewed gate. Legal meaning still requires review."
+    },
+    {
+      "candidate": "reports/candidates/award_terms/fair-award-term-enterprise-named.json",
+      "reviewed_rule": "fair_award_term_enterprise_named",
+      "variables": [
+        "franchise_named",
+        "named_enterprise",
+        "single_enterprise"
+      ],
+      "candidate_bindings": {
+        "single_enterprise": {
+          "var": "single_enterprise"
+        },
+        "named_enterprise": {
+          "var": "named_enterprise"
+        },
+        "franchise_named": {
+          "var": "franchise_named"
+        }
+      },
+      "reviewed_bindings": {
+        "singleEnterprise": {
+          "var": "single_enterprise"
+        },
+        "namedEnterprise": {
+          "var": "named_enterprise"
+        },
+        "franchiseNamed": {
+          "var": "franchise_named"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The prompt describes the reviewed gate. Legal meaning still requires review."
+    },
+    {
+      "candidate": "reports/candidates/award_terms/fair-award-term-enterprise-no-outworker.json",
+      "reviewed_rule": "fair_award_term_enterprise_no_outworker",
+      "variables": [
+        "outworker_entity_coverage"
+      ],
+      "candidate_bindings": {
+        "outworker_entity_coverage": {
+          "var": "outworker_entity_coverage"
+        }
+      },
+      "reviewed_bindings": {
+        "outworkerEntityCoverage": {
+          "var": "outworker_entity_coverage"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The prompt describes the reviewed gate. Legal meaning still requires review."
+    },
+    {
+      "candidate": "reports/candidates/award_terms/fair-award-term-state-coverage.json",
+      "reviewed_rule": "fair_award_term_state_coverage",
+      "variables": [
+        "specified_state_employees_of_employers",
+        "specified_state_employers"
+      ],
+      "candidate_bindings": {
+        "specified_state_employers": {
+          "var": "specified_state_employers"
+        },
+        "specified_state_employees_of_employers": {
+          "var": "specified_state_employees_of_employers"
+        }
+      },
+      "reviewed_bindings": {
+        "specifiedStateEmployers": {
+          "var": "specified_state_employers"
+        },
+        "specifiedStateEmployeesOfEmployers": {
+          "var": "specified_state_employees_of_employers"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The prompt describes the reviewed gate. Legal meaning still requires review."
+    },
+    {
+      "candidate": "reports/candidates/award_terms/fair-award-term-state-no-outworker.json",
+      "reviewed_rule": "fair_award_term_state_no_outworker",
+      "variables": [
+        "outworker_entity_coverage"
+      ],
+      "candidate_bindings": {
+        "outworker_entity_coverage": {
+          "var": "outworker_entity_coverage"
+        }
+      },
+      "reviewed_bindings": {
+        "outworkerEntityCoverage": {
+          "var": "outworker_entity_coverage"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The prompt describes the reviewed gate. Legal meaning still requires review."
+    },
+    {
+      "candidate": "reports/candidates/award_terms/fair-award-term-flexibility-term.json",
+      "reviewed_rule": "fair_award_term_flexibility_term",
+      "variables": [
+        "better_off_required",
+        "copy_required",
+        "genuine_agreement_required",
+        "identifies_terms",
+        "no_other_approval_except_parent",
+        "termination_set_out",
+        "writing_signature_required"
+      ],
+      "candidate_bindings": {
+        "identifies_terms": {
+          "var": "identifies_terms"
+        },
+        "genuine_agreement_required": {
+          "var": "genuine_agreement_required"
+        },
+        "better_off_required": {
+          "var": "better_off_required"
+        },
+        "termination_set_out": {
+          "var": "termination_set_out"
+        },
+        "writing_signature_required": {
+          "var": "writing_signature_required"
+        },
+        "copy_required": {
+          "var": "copy_required"
+        },
+        "no_other_approval_except_parent": {
+          "var": "no_other_approval_except_parent"
+        }
+      },
+      "reviewed_bindings": {
+        "identifiesTerms": {
+          "var": "identifies_terms"
+        },
+        "genuineAgreementRequired": {
+          "var": "genuine_agreement_required"
+        },
+        "betterOffRequired": {
+          "var": "better_off_required"
+        },
+        "terminationSetOut": {
+          "var": "termination_set_out"
+        },
+        "writingSignatureRequired": {
+          "var": "writing_signature_required"
+        },
+        "copyRequired": {
+          "var": "copy_required"
+        },
+        "noOtherApprovalExceptParent": {
+          "var": "no_other_approval_except_parent"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The prompt describes the reviewed gate. Legal meaning still requires review."
+    },
+    {
+      "candidate": "reports/candidates/award_terms/fair-award-term-flexibility-effect.json",
+      "reviewed_rule": "fair_award_term_flexibility_effect",
+      "variables": [
+        "agreed_under_flexibility_term",
+        "genuine_needs"
+      ],
+      "candidate_bindings": {
+        "agreed_under_flexibility_term": {
+          "var": "agreed_under_flexibility_term"
+        },
+        "genuine_needs": {
+          "var": "genuine_needs"
+        }
+      },
+      "reviewed_bindings": {
+        "agreedUnderFlexibilityTerm": {
+          "var": "agreed_under_flexibility_term"
+        },
+        "genuineNeeds": {
+          "var": "genuine_needs"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The prompt describes the reviewed gate. Legal meaning still requires review."
+    },
+    {
+      "candidate": "reports/candidates/award_terms/fair-award-term-defective-trigger.json",
+      "reviewed_rule": "fair_award_term_defective_trigger",
+      "variables": [
+        "fails144_requirement",
+        "purports_under_term"
+      ],
+      "candidate_bindings": {
+        "purports_under_term": {
+          "var": "purports_under_term"
+        },
+        "fails144_requirement": {
+          "var": "fails144_requirement"
+        }
+      },
+      "reviewed_bindings": {
+        "purportsUnderTerm": {
+          "var": "purports_under_term"
+        },
+        "fails144Requirement": {
+          "var": "fails144_requirement"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The prompt describes the reviewed gate. Legal meaning still requires review."
+    },
+    {
+      "candidate": "reports/candidates/award_terms/fair-award-term-defective-breach.json",
+      "reviewed_rule": "fair_award_term_defective_breach",
+      "variables": [
+        "employer_required_to_ensure",
+        "section145_applies"
+      ],
+      "candidate_bindings": {
+        "section145_applies": {
+          "var": "section145_applies"
+        },
+        "employer_required_to_ensure": {
+          "var": "employer_required_to_ensure"
+        }
+      },
+      "reviewed_bindings": {
+        "section145Applies": {
+          "var": "section145_applies"
+        },
+        "employerRequiredToEnsure": {
+          "var": "employer_required_to_ensure"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The prompt describes the reviewed gate. Legal meaning still requires review."
+    },
+    {
+      "candidate": "reports/candidates/award_terms/fair-award-term-defective-effect.json",
+      "reviewed_rule": "fair_award_term_defective_effect",
+      "variables": [
+        "section145_applies"
+      ],
+      "candidate_bindings": {
+        "section145_applies": {
+          "var": "section145_applies"
+        }
+      },
+      "reviewed_bindings": {
+        "section145Applies": {
+          "var": "section145_applies"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The prompt describes the reviewed gate. Legal meaning still requires review."
+    },
+    {
+      "candidate": "reports/candidates/award_terms/fair-award-term-termination-route.json",
+      "reviewed_rule": "fair_award_term_termination_route",
+      "variables": [
+        "mutual_written_agreement",
+        "notice_at_most28_days",
+        "written_notice_either_party"
+      ],
+      "candidate_bindings": {
+        "written_notice_either_party": {
+          "var": "written_notice_either_party"
+        },
+        "notice_at_most28_days": {
+          "var": "notice_at_most28_days"
+        },
+        "mutual_written_agreement": {
+          "var": "mutual_written_agreement"
+        }
+      },
+      "reviewed_bindings": {
+        "writtenNoticeEitherParty": {
+          "var": "written_notice_either_party"
+        },
+        "noticeAtMost28Days": {
+          "var": "notice_at_most28_days"
+        },
+        "mutualWrittenAgreement": {
+          "var": "mutual_written_agreement"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The prompt describes the reviewed gate. Legal meaning still requires review."
+    },
+    {
+      "candidate": "reports/candidates/award_terms/fair-award-term-consultation-term.json",
+      "reviewed_rule": "fair_award_term_consultation_term",
+      "variables": [
+        "consider_views",
+        "consult_roster_or_hours",
+        "information",
+        "invite_views",
+        "representation"
+      ],
+      "candidate_bindings": {
+        "consult_roster_or_hours": {
+          "var": "consult_roster_or_hours"
+        },
+        "representation": {
+          "var": "representation"
+        },
+        "information": {
+          "var": "information"
+        },
+        "invite_views": {
+          "var": "invite_views"
+        },
+        "consider_views": {
+          "var": "consider_views"
+        }
+      },
+      "reviewed_bindings": {
+        "consultRosterOrHours": {
+          "var": "consult_roster_or_hours"
+        },
+        "representation": {
+          "var": "representation"
+        },
+        "information": {
+          "var": "information"
+        },
+        "inviteViews": {
+          "var": "invite_views"
+        },
+        "considerViews": {
+          "var": "consider_views"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The prompt describes the reviewed gate. Legal meaning still requires review."
+    },
+    {
+      "candidate": "reports/candidates/award_terms/fair-award-term-dispute-term.json",
+      "reviewed_rule": "fair_award_term_dispute_term",
+      "variables": [
+        "award_matters",
+        "nes_matters"
+      ],
+      "candidate_bindings": {
+        "award_matters": {
+          "var": "award_matters"
+        },
+        "nes_matters": {
+          "var": "nes_matters"
+        }
+      },
+      "reviewed_bindings": {
+        "awardMatters": {
+          "var": "award_matters"
+        },
+        "nesMatters": {
+          "var": "nes_matters"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The prompt describes the reviewed gate. Legal meaning still requires review."
+    },
+    {
+      "candidate": "reports/candidates/award_terms/fair-award-term-ordinary-hours.json",
+      "reviewed_rule": "fair_award_term_ordinary_hours",
+      "variables": [
+        "each_class_and_type",
+        "specifies_or_determines"
+      ],
+      "candidate_bindings": {
+        "specifies_or_determines": {
+          "var": "specifies_or_determines"
+        }
+      },
+      "reviewed_bindings": {
+        "specifiesOrDetermines": {
+          "var": "specifies_or_determines"
+        },
+        "eachClassAndType": {
+          "var": "each_class_and_type"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The prompt describes the reviewed gate. Legal meaning still requires review."
+    },
+    {
+      "candidate": "reports/candidates/award_terms/fair-award-term-pieceworker-requirement.json",
+      "reviewed_rule": "fair_award_term_pieceworker_requirement",
+      "variables": [
+        "defines_pieceworkers",
+        "rates_specified_or_determined"
+      ],
+      "candidate_bindings": {
+        "defines_pieceworkers": {
+          "var": "defines_pieceworkers"
+        },
+        "rates_specified_or_determined": {
+          "var": "rates_specified_or_determined"
+        }
+      },
+      "reviewed_bindings": {
+        "definesPieceworkers": {
+          "var": "defines_pieceworkers"
+        },
+        "ratesSpecifiedOrDetermined": {
+          "var": "rates_specified_or_determined"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The prompt describes the reviewed gate. Legal meaning still requires review."
+    },
+    {
+      "candidate": "reports/candidates/award_terms/fair-award-term-allowance-variation.json",
+      "reviewed_rule": "fair_award_term_allowance_variation",
+      "variables": [
+        "automatic_variation_term",
+        "relevant_allowance"
+      ],
+      "candidate_bindings": {
+        "relevant_allowance": {
+          "var": "relevant_allowance"
+        },
+        "automatic_variation_term": {
+          "var": "automatic_variation_term"
+        }
+      },
+      "reviewed_bindings": {
+        "relevantAllowance": {
+          "var": "relevant_allowance"
+        },
+        "automaticVariationTerm": {
+          "var": "automatic_variation_term"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The prompt describes the reviewed gate. Legal meaning still requires review."
+    },
+    {
+      "candidate": "reports/candidates/award_terms/fair-award-term-objectionable.json",
+      "reviewed_rule": "fair_award_term_objectionable",
+      "variables": [
+        "objectionable_term"
+      ],
+      "candidate_bindings": {
+        "objectionable_term": {
+          "var": "objectionable_term"
+        }
+      },
+      "reviewed_bindings": {
+        "objectionableTerm": {
+          "var": "objectionable_term"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The prompt describes the reviewed gate. Legal meaning still requires review."
+    },
+    {
+      "candidate": "reports/candidates/award_terms/fair-award-term-payment-deduction.json",
+      "reviewed_rule": "fair_award_term_payment_deduction",
+      "variables": [
+        "no_effect326_1",
+        "no_effect326_3",
+        "no_effect326_4"
+      ],
+      "candidate_bindings": {
+        "no_effect326_1": {
+          "var": "no_effect326_1"
+        },
+        "no_effect326_3": {
+          "var": "no_effect326_3"
+        },
+        "no_effect326_4": {
+          "var": "no_effect326_4"
+        }
+      },
+      "reviewed_bindings": {
+        "noEffect326_1": {
+          "var": "no_effect326_1"
+        },
+        "noEffect326_3": {
+          "var": "no_effect326_3"
+        },
+        "noEffect326_4": {
+          "var": "no_effect326_4"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The prompt describes the reviewed gate. Legal meaning still requires review."
+    },
+    {
+      "candidate": "reports/candidates/award_terms/fair-award-term-entry.json",
+      "reviewed_rule": "fair_award_term_entry",
+      "variables": [
+        "discussions_or_interviews",
+        "inspect_work_process_object",
+        "requires_or_authorises_entry"
+      ],
+      "candidate_bindings": {
+        "requires_or_authorises_entry": {
+          "var": "requires_or_authorises_entry"
+        },
+        "discussions_or_interviews": {
+          "var": "discussions_or_interviews"
+        },
+        "inspect_work_process_object": {
+          "var": "inspect_work_process_object"
+        }
+      },
+      "reviewed_bindings": {
+        "requiresOrAuthorisesEntry": {
+          "var": "requires_or_authorises_entry"
+        },
+        "discussionsOrInterviews": {
+          "var": "discussions_or_interviews"
+        },
+        "inspectWorkProcessObject": {
+          "var": "inspect_work_process_object"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The prompt describes the reviewed gate. Legal meaning still requires review."
+    },
+    {
+      "candidate": "reports/candidates/award_terms/fair-award-term-religious-exception.json",
+      "reviewed_rule": "fair_award_term_religious_exception",
+      "variables": [
+        "avoid_religious_injury",
+        "good_faith",
+        "religious_institution_staff"
+      ],
+      "candidate_bindings": {
+        "religious_institution_staff": {
+          "var": "religious_institution_staff"
+        },
+        "good_faith": {
+          "var": "good_faith"
+        },
+        "avoid_religious_injury": {
+          "var": "avoid_religious_injury"
+        }
+      },
+      "reviewed_bindings": {
+        "religiousInstitutionStaff": {
+          "var": "religious_institution_staff"
+        },
+        "goodFaith": {
+          "var": "good_faith"
+        },
+        "avoidReligiousInjury": {
+          "var": "avoid_religious_injury"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The prompt describes the reviewed gate. Legal meaning still requires review."
+    },
+    {
+      "candidate": "reports/candidates/award_terms/fair-award-term-discrimination.json",
+      "reviewed_rule": "fair_award_term_discrimination",
+      "variables": [
+        "inherent_requirements",
+        "protected_ground_discrimination",
+        "religious_exception",
+        "wage_category_only"
+      ],
+      "candidate_bindings": {
+        "protected_ground_discrimination": {
+          "var": "protected_ground_discrimination"
+        },
+        "inherent_requirements": {
+          "var": "inherent_requirements"
+        },
+        "religious_exception": {
+          "var": "religious_exception"
+        },
+        "wage_category_only": {
+          "var": "wage_category_only"
+        }
+      },
+      "reviewed_bindings": {
+        "protectedGroundDiscrimination": {
+          "var": "protected_ground_discrimination"
+        },
+        "inherentRequirements": {
+          "var": "inherent_requirements"
+        },
+        "religiousException": {
+          "var": "religious_exception"
+        },
+        "wageCategoryOnly": {
+          "var": "wage_category_only"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The prompt describes the reviewed gate. Legal meaning still requires review."
+    },
+    {
+      "candidate": "reports/candidates/award_terms/fair-award-term-state-difference.json",
+      "reviewed_rule": "fair_award_term_state_difference",
+      "variables": [
+        "boundary_reference",
+        "operates_some_not_all_states"
+      ],
+      "candidate_bindings": {
+        "boundary_reference": {
+          "var": "boundary_reference"
+        },
+        "operates_some_not_all_states": {
+          "var": "operates_some_not_all_states"
+        }
+      },
+      "reviewed_bindings": {
+        "boundaryReference": {
+          "var": "boundary_reference"
+        },
+        "operatesSomeNotAllStates": {
+          "var": "operates_some_not_all_states"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The prompt describes the reviewed gate. Legal meaning still requires review."
+    },
+    {
+      "candidate": "reports/candidates/award_terms/fair-award-term-state-permission.json",
+      "reviewed_rule": "fair_award_term_state_permission",
+      "variables": [
+        "modernisation_included",
+        "valid_transfer",
+        "within_five_years"
+      ],
+      "candidate_bindings": {
+        "modernisation_included": {
+          "var": "modernisation_included"
+        },
+        "valid_transfer": {
+          "var": "valid_transfer"
+        },
+        "within_five_years": {
+          "var": "within_five_years"
+        }
+      },
+      "reviewed_bindings": {
+        "modernisationIncluded": {
+          "var": "modernisation_included"
+        },
+        "validTransfer": {
+          "var": "valid_transfer"
+        },
+        "withinFiveYears": {
+          "var": "within_five_years"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The prompt describes the reviewed gate. Legal meaning still requires review."
+    },
+    {
+      "candidate": "reports/candidates/award_terms/fair-award-term-long-service.json",
+      "reviewed_rule": "fair_award_term_long_service",
+      "variables": [
+        "deals_with_long_service_leave"
+      ],
+      "candidate_bindings": {
+        "deals_with_long_service_leave": {
+          "var": "deals_with_long_service_leave"
+        }
+      },
+      "reviewed_bindings": {
+        "dealsWithLongServiceLeave": {
+          "var": "deals_with_long_service_leave"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The prompt describes the reviewed gate. Legal meaning still requires review."
+    }
+  ]
+}

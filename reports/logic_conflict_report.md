@@ -11,9 +11,17 @@ Australian legislation.
 
 
 The [configured interaction audit](rule_conflict_checks.json) passes all
-1,259 checks. Of these, 210 have expected overlapping routes or effects.
+1,265 checks. Of these, 211 have expected overlapping routes or effects.
 Overlap may indicate a statutory override or distinct effects. It does not
 establish a contradiction. This audit does not cover every Australian law.
+
+## Modern-award terms
+
+Six scenarios cover inclusion exclusions, discrimination exceptions,
+termination notice, defective arrangements and the State-based difference
+time limit. A defective arrangement can take effect while the employer
+breaches a duty to ensure compliance. The [award-term guide](../docs/MODERN_AWARD_TERMS.md)
+describes the supplied findings and limits.
 
 ## Fair Work instrument interactions
 

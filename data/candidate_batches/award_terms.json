@@ -1,0 +1,586 @@
+{
+  "jobs": [
+    {
+      "name": "fair-award-term-inclusion",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:a102eec215a6ba62c9eee628af4d3a0a1e0e18e7022b0492afb5e4f7286e9e19",
+      "focus": "",
+      "task": "Propose this gate for review. An award may include only terms permitted or required by Subdivision B or C, section 55 or Part 2-2. Subsection (2) bars contraventions of Subdivision D and section 55. Name the rule fair_award_term_inclusion.",
+      "input_vocabulary": [
+        "permitted_or_required",
+        "subdivision_d_contravention",
+        "section55_contravention"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "fair-award-term-ineffective",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:995e511329d27034ef0813e9227f2d587a6ae5c9cc81cf5b7e031a8426e82a09",
+      "focus": "",
+      "task": "Propose this gate for review. An award term has no effect to the extent that it contravenes section 136. Name the rule fair_award_term_ineffective.",
+      "input_vocabulary": [
+        "contravenes136"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "fair-award-term-necessary",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:aea99a33ee231a77e3d826b164a7ccf3f658b530ba61869adf8904ec9a4cc3d7",
+      "focus": "",
+      "task": "Propose this gate for review. A permitted or required term may or must be included only to the extent necessary for the modern awards objective and, where applicable, the minimum wages objective. Name the rule fair_award_term_necessary.",
+      "input_vocabulary": [
+        "permitted_or_required",
+        "awards_objective_necessary",
+        "wages_objective_applies",
+        "wages_objective_necessary"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "fair-award-term-general-matter",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:126437d22a326f85571fb35559b4ac586c1c5a7a6752c846b5ef6f554da19a3e",
+      "focus": "",
+      "task": "Propose this gate for review. Subsection (1) lists general matters for award terms. These categories are supplied findings and remain subject to sections 136 and 138. Name the rule fair_award_term_general_matter.",
+      "input_vocabulary": [
+        "wages",
+        "employment_type",
+        "work_timing",
+        "overtime",
+        "penalty",
+        "allowances",
+        "leave",
+        "superannuation"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "fair-award-term-annualised",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:126437d22a326f85571fb35559b4ac586c1c5a7a6752c846b5ef6f554da19a3e",
+      "focus": "",
+      "task": "Propose this gate for review. Paragraph 139(1)(f) requires regard to work patterns, an alternative to separate payments and safeguards against individual disadvantage. Name the rule fair_award_term_annualised.",
+      "input_vocabulary": [
+        "work_patterns",
+        "alternative_payment",
+        "individual_safeguards"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "fair-award-term-allowance-identified",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:126437d22a326f85571fb35559b4ac586c1c5a7a6752c846b5ef6f554da19a3e",
+      "focus": "",
+      "task": "Propose this gate for review. Subsection 139(2) requires any included allowance to be separately and clearly identified. Name the rule fair_award_term_allowance_identified.",
+      "input_vocabulary": [
+        "allowance_included",
+        "separately_clearly_identified"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "fair-award-term-outworker-subject",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:ef0f20e56feeb2a9f326ade600f831550e32ef334ee564a6bdce046a56c9ad83",
+      "focus": "",
+      "task": "Propose this gate for review. Subsection 140(1) permits employer conditions for outworkers and conditions for an outworker entity arranging work of a kind often performed by outworkers. Name the rule fair_award_term_outworker_subject.",
+      "input_vocabulary": [
+        "employer_conditions",
+        "entity_arranges_work",
+        "often_outworker_work"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "fair-award-term-outworker-term",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:ef0f20e56feeb2a9f326ade600f831550e32ef334ee564a6bdce046a56c9ad83",
+      "focus": "",
+      "task": "Propose this gate for review. Subsection 140(3) includes direct terms and the associated incidental or machinery terms under section 142. Name the rule fair_award_term_outworker_term.",
+      "input_vocabulary": [
+        "direct_outworker",
+        "incidental_to_outworker",
+        "machinery_for_outworker"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "fair-award-term-redundancy-scheme",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:a9847169ce3c28366087ec4b43c2a650b1dc8b31bdf1a712082a48612ec9f5c8",
+      "focus": "",
+      "task": "Propose this gate for review. An industry-specific redundancy scheme may be included if it was included in award modernisation or in accordance with subsection (2). Name the rule fair_award_term_redundancy_scheme.",
+      "input_vocabulary": [
+        "modernisation_included",
+        "subsection2_transfer"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "fair-award-term-redundancy-transfer",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:a9847169ce3c28366087ec4b43c2a650b1dc8b31bdf1a712082a48612ec9f5c8",
+      "focus": "",
+      "task": "Propose this gate for review. Subsection 141(2) permits transfer to another award covering some or all existing classes without extending coverage. Name the rule fair_award_term_redundancy_transfer.",
+      "input_vocabulary": [
+        "existing_scheme",
+        "other_award_replaces_coverage",
+        "no_extended_classes"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "fair-award-term-redundancy-variation",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:a9847169ce3c28366087ec4b43c2a650b1dc8b31bdf1a712082a48612ec9f5c8",
+      "focus": "",
+      "task": "Propose this gate for review. Subsections (3)\u2013(4) restrict variation to payment amounts or the specified limited variation powers, preserving coverage and industry character. Name the rule fair_award_term_redundancy_variation.",
+      "input_vocabulary": [
+        "payment_variation",
+        "subdivision_b_variation",
+        "no_extended_classes",
+        "retains_industry_character"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "fair-award-term-redundancy-omit",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:a9847169ce3c28366087ec4b43c2a650b1dc8b31bdf1a712082a48612ec9f5c8",
+      "focus": "",
+      "task": "Propose this gate for review. Subsection (5) permits omitting an industry-specific scheme by variation under Division 5. Name the rule fair_award_term_redundancy_omit.",
+      "input_vocabulary": [
+        "under_division5"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "fair-award-term-fixed-term",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:16217ab21d07124af5c9f3538e60e61fcc0734121cf81d9f18deaf43aaf64cee",
+      "focus": "",
+      "task": "Propose this gate for review. An award may permit a contract terminating at the end of an identifiable period even if earlier termination is possible. Subsection (2) also permits terms concerning the circumstances in section 333E(2)\u2013(4). Name the rule fair_award_term_fixed_term.",
+      "input_vocabulary": [
+        "identifiable_period_termination"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "fair-award-term-fixed-term-circumstance",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:16217ab21d07124af5c9f3538e60e61fcc0734121cf81d9f18deaf43aaf64cee",
+      "focus": "",
+      "task": "Propose this gate for review. Subsection 141A(2) permits terms allowing the circumstances mentioned in section 333E(2)\u2013(4). Name the rule fair_award_term_fixed_term_circumstance.",
+      "input_vocabulary": [
+        "section333_e_circumstance"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "fair-award-term-incidental",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:aed20dc07ac52ebe7dd1e8bdf6c7ed9030ea5eb8370ffbcf6e038a2158865c97",
+      "focus": "",
+      "task": "Propose this gate for review. An incidental term must relate to a permitted or required term and be essential to making a particular term operate practically. Name the rule fair_award_term_incidental.",
+      "input_vocabulary": [
+        "permitted_or_required",
+        "essential_practical_operation"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "fair-award-term-machinery",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:aed20dc07ac52ebe7dd1e8bdf6c7ed9030ea5eb8370ffbcf6e038a2158865c97",
+      "focus": "",
+      "task": "Propose this gate for review. Subsection 142(2) permits machinery terms, including formal matters. Name the rule fair_award_term_machinery.",
+      "input_vocabulary": [
+        "machinery_matter"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "fair-award-term-general-scope",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:8bb970b6ceed714da508b94cdc976730cf7424744fe079c0b8a408c04b5bc58c",
+      "focus": "",
+      "task": "Propose this gate for review. Section 143 does not apply to modern enterprise awards or State reference public sector modern awards. Name the rule fair_award_term_general_scope.",
+      "input_vocabulary": [
+        "modern_enterprise",
+        "state_reference_public_sector"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "fair-award-term-general-coverage",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:8bb970b6ceed714da508b94cdc976730cf7424744fe079c0b8a408c04b5bc58c",
+      "focus": "",
+      "task": "Propose this gate for review. Subsection 143(2) requires specified employers and specified employees of covered employers. Subsection (5) prescribes classes for employees. Name the rule fair_award_term_general_coverage.",
+      "input_vocabulary": [
+        "specified_employers",
+        "specified_employee_classes"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "fair-award-term-organisation-name",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:8bb970b6ceed714da508b94cdc976730cf7424744fe079c0b8a408c04b5bc58c",
+      "focus": "",
+      "task": "Propose this gate for review. Subsections 143(3) and (5) permit specified organisations, which must be specified by name. Name the rule fair_award_term_organisation_name.",
+      "input_vocabulary": [
+        "organisation_specified_by_name"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "fair-award-term-outworker-scope",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:8bb970b6ceed714da508b94cdc976730cf7424744fe079c0b8a408c04b5bc58c",
+      "focus": "",
+      "task": "Propose this gate for review. Subsection 143(4) permits specified outworker entities to be covered only in relation to outworker terms. Name the rule fair_award_term_outworker_scope.",
+      "input_vocabulary": [
+        "outworker_entity_coverage",
+        "only_outworker_terms"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "fair-award-term-traditional-exclusion",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:8bb970b6ceed714da508b94cdc976730cf7424744fe079c0b8a408c04b5bc58c",
+      "focus": "",
+      "task": "Propose this gate for review. Subsection 143(7) excludes classes traditionally outside award coverage by role nature or seniority, or whose work is not of a traditionally regulated nature. Name the rule fair_award_term_traditional_exclusion.",
+      "input_vocabulary": [
+        "role_traditionally_not_covered",
+        "work_not_traditionally_regulated"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "fair-award-term-enterprise-exclusion",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:8bb970b6ceed714da508b94cdc976730cf7424744fe079c0b8a408c04b5bc58c",
+      "focus": "",
+      "task": "Propose this gate for review. Subsection 143(8) requires other awards to exclude employees covered by a modern enterprise award or specified enterprise instrument and employers in relation to them. Name the rule fair_award_term_enterprise_exclusion.",
+      "input_vocabulary": [
+        "covered_by_enterprise_or_transitional_instrument"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "fair-award-term-state-exclusion",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:8bb970b6ceed714da508b94cdc976730cf7424744fe079c0b8a408c04b5bc58c",
+      "focus": "",
+      "task": "Propose this gate for review. Subsection 143(10) requires other awards to exclude employees covered by a State reference public sector modern or transitional award and employers in relation to them. Name the rule fair_award_term_state_exclusion.",
+      "input_vocabulary": [
+        "covered_by_state_reference_or_transitional_award"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "fair-award-term-enterprise-scope",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:b8d2aba6afc85dff524cd741ba05d014a02e7804bdafc7e01a96d971104a95cd",
+      "focus": "",
+      "task": "Propose this gate for review. A modern enterprise award relates to one enterprise or part, or to enterprises with similar activities under the same franchise and the specified common franchisor relationship. Name the rule fair_award_term_enterprise_scope.",
+      "input_vocabulary": [
+        "single_enterprise",
+        "or_franchise_group"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "fair-award-term-enterprise-named",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:b8d2aba6afc85dff524cd741ba05d014a02e7804bdafc7e01a96d971104a95cd",
+      "focus": "",
+      "task": "Propose this gate for review. Subsection 143A(6) requires a single enterprise by name, or for the multi-enterprise route the enterprise names or franchise name. Name the rule fair_award_term_enterprise_named.",
+      "input_vocabulary": [
+        "single_enterprise",
+        "named_enterprise",
+        "franchise_named"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "fair-award-term-enterprise-no-outworker",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:b8d2aba6afc85dff524cd741ba05d014a02e7804bdafc7e01a96d971104a95cd",
+      "focus": "",
+      "task": "Propose this gate for review. Subsection 143A(5) prohibits coverage of outworker entities by a modern enterprise award. Name the rule fair_award_term_enterprise_no_outworker.",
+      "input_vocabulary": [
+        "outworker_entity_coverage"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "fair-award-term-state-coverage",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:c256f4b630dc1f2a2360ed8690fad62ba0d4d9597b90821e47cb1f1d003f11fc",
+      "focus": "",
+      "task": "Propose this gate for review. Subsection 143B(2) limits coverage to specified State reference public sector employers and employees of those employers. Name the rule fair_award_term_state_coverage.",
+      "input_vocabulary": [
+        "specified_state_employers",
+        "specified_state_employees_of_employers"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "fair-award-term-state-no-outworker",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:c256f4b630dc1f2a2360ed8690fad62ba0d4d9597b90821e47cb1f1d003f11fc",
+      "focus": "",
+      "task": "Propose this gate for review. Subsection 143B(4) prohibits coverage of outworker entities. Name the rule fair_award_term_state_no_outworker.",
+      "input_vocabulary": [
+        "outworker_entity_coverage"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "fair-award-term-flexibility-term",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:e8723d72416abdd4f85458fb6c29b0471394bbc7bc16ed7878a14a5021164dcf",
+      "focus": "",
+      "task": "Propose this gate for review. Subsections 144(4)\u2013(5) specify required flexibility-term safeguards, including written signatures, a parent or guardian for under-18 employees, a copy and no other approval requirement. Name the rule fair_award_term_flexibility_term.",
+      "input_vocabulary": [
+        "identifies_terms",
+        "genuine_agreement_required",
+        "better_off_required",
+        "termination_set_out",
+        "writing_signature_required",
+        "copy_required",
+        "no_other_approval_except_parent"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "fair-award-term-flexibility-effect",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:e8723d72416abdd4f85458fb6c29b0471394bbc7bc16ed7878a14a5021164dcf",
+      "focus": "",
+      "task": "Propose this gate for review. Subsections 144(1)\u2013(3) describe an arrangement under the term meeting genuine needs, affecting that employee and employer and taken as an award term. Name the rule fair_award_term_flexibility_effect.",
+      "input_vocabulary": [
+        "agreed_under_flexibility_term",
+        "genuine_needs"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "fair-award-term-defective-trigger",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:c1a0698b82973be1f8ac248c19c28b5c240f2fe8226c3ed046c1cafadefed64a",
+      "focus": "",
+      "task": "Propose this gate for review. Section 145(1) applies to an agreed arrangement purporting to be an individual flexibility arrangement that fails a section 144 requirement. Name the rule fair_award_term_defective_trigger.",
+      "input_vocabulary": [
+        "purports_under_term",
+        "fails144_requirement"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "fair-award-term-defective-breach",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:c1a0698b82973be1f8ac248c19c28b5c240f2fe8226c3ed046c1cafadefed64a",
+      "focus": "",
+      "task": "Propose this gate for review. Under subsection 145(3), where the employer is required to ensure the requirement, the employer contravenes the flexibility term. Name the rule fair_award_term_defective_breach.",
+      "input_vocabulary": [
+        "section145_applies",
+        "employer_required_to_ensure"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "fair-award-term-defective-effect",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:c1a0698b82973be1f8ac248c19c28b5c240f2fe8226c3ed046c1cafadefed64a",
+      "focus": "",
+      "task": "Propose this gate for review. Subsection 145(2) gives the arrangement effect as if it were an individual flexibility arrangement. Name the rule fair_award_term_defective_effect.",
+      "input_vocabulary": [
+        "section145_applies"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "fair-award-term-termination-route",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:c1a0698b82973be1f8ac248c19c28b5c240f2fe8226c3ed046c1cafadefed64a",
+      "focus": "",
+      "task": "Propose this gate for review. Subsection 145(4) adds termination by either party on written notice of no more than 28 days or by mutual written agreement at any time. Name the rule fair_award_term_termination_route.",
+      "input_vocabulary": [
+        "written_notice_either_party",
+        "notice_at_most28_days",
+        "mutual_written_agreement"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "fair-award-term-consultation-term",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:2480e9c42de3b60a8a08786d317739def8a78004b6f5813a2ef2b891dd1bee2d",
+      "focus": "",
+      "task": "Propose this gate for review. Section 145A requires a consultation term for regular rosters or ordinary hours, representation, information, invitations for views including family or caring impacts, and consideration of views. Name the rule fair_award_term_consultation_term.",
+      "input_vocabulary": [
+        "consult_roster_or_hours",
+        "representation",
+        "information",
+        "invite_views",
+        "consider_views"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "fair-award-term-dispute-term",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:08e54f82cd64322260fc750daeba45176eaa926147343c50c9135c7b276b8c32",
+      "focus": "",
+      "task": "Propose this gate for review. Section 146 requires a dispute procedure covering award matters and the NES. Name the rule fair_award_term_dispute_term.",
+      "input_vocabulary": [
+        "award_matters",
+        "nes_matters"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "fair-award-term-ordinary-hours",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:05702398fdd6e38ea583a8367850d5e41af67474546dfefa633b6582c13b18cc",
+      "focus": "",
+      "task": "Propose this gate for review. Section 147 requires ordinary-hours terms for each covered classification and permitted employment type. Name the rule fair_award_term_ordinary_hours.",
+      "input_vocabulary": [
+        "specifies_or_determines",
+        "each_class_and_type"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "fair-award-term-pieceworker-requirement",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:a7089b3415ce7996a7fcb44928809b25898540848efb6a8163a1aa084739bd51",
+      "focus": "",
+      "task": "Propose this gate for review. If the award defines or describes covered employees as pieceworkers, it must specify or provide for base and full rates for NES purposes. Name the rule fair_award_term_pieceworker_requirement.",
+      "input_vocabulary": [
+        "defines_pieceworkers",
+        "rates_specified_or_determined"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "fair-award-term-allowance-variation",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:9261127f98a5666530a901fef82e4da0722743641735bb3c1b23a76cd58b4525",
+      "focus": "",
+      "task": "Propose this gate for review. An allowance the FWC considers should vary with award wage rates requires an automatic variation term. The relevantAllowance finding includes that consideration. Name the rule fair_award_term_allowance_variation.",
+      "input_vocabulary": [
+        "relevant_allowance",
+        "automatic_variation_term"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "fair-award-term-objectionable",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:76b642a81aaf353102e9f3fd4980665a9a051e3a64788e484b396f74ca93e27f",
+      "focus": "",
+      "task": "Propose this gate for review. Section 150 prohibits an objectionable term. Its defined character is supplied. Name the rule fair_award_term_objectionable.",
+      "input_vocabulary": [
+        "objectionable_term"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "fair-award-term-payment-deduction",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:afdaba5e3bb4493da357f813ca3c766f5d64841802eaec77cf7247af23c4f180",
+      "focus": "",
+      "task": "Propose this gate for review. Section 151 prohibits terms having no effect under subsection 326(1), (3) or (4). Name the rule fair_award_term_payment_deduction.",
+      "input_vocabulary": [
+        "no_effect326_1",
+        "no_effect326_3",
+        "no_effect326_4"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "fair-award-term-entry",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:d1306a75acbc81c2decfc4fc6f1cf9c419a97ff3dd0e736ac36aff467ac4225b",
+      "focus": "",
+      "task": "Propose this gate for review. Section 152 prohibits award terms requiring or authorising an organisation official to enter premises for the specified discussions, interviews or inspections. Name the rule fair_award_term_entry.",
+      "input_vocabulary": [
+        "requires_or_authorises_entry",
+        "discussions_or_interviews",
+        "inspect_work_process_object"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "fair-award-term-religious-exception",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:8686220c56181e2112cb4c0164c185bdb7b7d6dee050a7b27ed0375936f03072",
+      "focus": "",
+      "task": "Propose this gate for review. Subsection 153(2)(b) applies to staff of a qualifying religious institution, in good faith to avoid injury to adherents\u2019 religious susceptibilities. Name the rule fair_award_term_religious_exception.",
+      "input_vocabulary": [
+        "religious_institution_staff",
+        "good_faith",
+        "avoid_religious_injury"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "fair-award-term-discrimination",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:8686220c56181e2112cb4c0164c185bdb7b7d6dee050a7b27ed0375936f03072",
+      "focus": "",
+      "task": "Propose this gate for review. Section 153 prohibits discrimination on the listed grounds, subject to inherent requirements, the religious exception and the limited minimum-wage rule in subsection (3). Name the rule fair_award_term_discrimination.",
+      "input_vocabulary": [
+        "protected_ground_discrimination",
+        "inherent_requirements",
+        "religious_exception",
+        "wage_category_only"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "fair-award-term-state-difference",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:1c9b881eb95e8f324757dfc562cc23e4292b0c4ec7dfcead123f24ba4c6f23d6",
+      "focus": "",
+      "task": "Propose this gate for review. Subsection 154(1) identifies terms determined by State or Territory boundaries or expressed to operate in some but not all jurisdictions. Name the rule fair_award_term_state_difference.",
+      "input_vocabulary": [
+        "boundary_reference",
+        "operates_some_not_all_states"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "fair-award-term-state-permission",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:1c9b881eb95e8f324757dfc562cc23e4292b0c4ec7dfcead123f24ba4c6f23d6",
+      "focus": "",
+      "task": "Propose this gate for review. Subsections (2)\u2013(3) permit qualifying terms for up to five years from first award operation, including a transfer without extended class coverage. Name the rule fair_award_term_state_permission.",
+      "input_vocabulary": [
+        "modernisation_included",
+        "valid_transfer",
+        "within_five_years"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "fair-award-term-long-service",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:6976ccb9fdffd413ba03cc75ca2cfe0f2817991760d5308351959166a2f378d7",
+      "focus": "",
+      "task": "Propose this gate for review. Section 155 prohibits modern award terms dealing with long service leave. Name the rule fair_award_term_long_service.",
+      "input_vocabulary": [
+        "deals_with_long_service_leave"
+      ],
+      "constrain_evidence": true
+    }
+  ]
+}

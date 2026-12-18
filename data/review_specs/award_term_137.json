@@ -1,0 +1,34 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "137",
+  "provision_key": "v3:995e511329d27034ef0813e9227f2d587a6ae5c9cc81cf5b7e031a8426e82a09",
+  "provision_sha256": "82c89b857af6102465670683824b8ee19abe4c4e8939c25d1ef71ff64c5e7b4b",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "137": {
+      "start": 0,
+      "end": 138,
+      "sha256": "82c89b857af6102465670683824b8ee19abe4c4e8939c25d1ef71ff64c5e7b4b"
+    }
+  },
+  "rules": [
+    {
+      "id": "fair_award_term_ineffective",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "contravenes136"
+      ],
+      "formula": {
+        "var": "contravenes136"
+      },
+      "review_note": "An award term has no effect to the extent that it contravenes section 136.",
+      "passage_ids": [
+        "137"
+      ]
+    }
+  ]
+}

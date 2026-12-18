@@ -1,0 +1,44 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "148",
+  "provision_key": "v3:a7089b3415ce7996a7fcb44928809b25898540848efb6a8163a1aa084739bd51",
+  "provision_sha256": "84214da09a43473e11f2e81d3ca16d3243a4c39e68dd82897e007340ecde7469",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "148": {
+      "start": 0,
+      "end": 463,
+      "sha256": "84214da09a43473e11f2e81d3ca16d3243a4c39e68dd82897e007340ecde7469"
+    }
+  },
+  "rules": [
+    {
+      "id": "fair_award_term_pieceworker_requirement",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "definesPieceworkers",
+        "ratesSpecifiedOrDetermined"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "definesPieceworkers"
+            }
+          },
+          {
+            "var": "ratesSpecifiedOrDetermined"
+          }
+        ]
+      },
+      "review_note": "If the award defines or describes covered employees as pieceworkers, it must specify or provide for base and full rates for NES purposes.",
+      "passage_ids": [
+        "148"
+      ]
+    }
+  ]
+}

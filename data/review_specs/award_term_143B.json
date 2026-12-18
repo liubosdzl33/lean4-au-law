@@ -1,0 +1,59 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "143B",
+  "provision_key": "v3:c256f4b630dc1f2a2360ed8690fad62ba0d4d9597b90821e47cb1f1d003f11fc",
+  "provision_sha256": "e80964d8c5e7ae4bc3ea3f422f0f249ce79f5799af48b174c0e2b5f745ead8a2",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "143B": {
+      "start": 0,
+      "end": 1399,
+      "sha256": "e80964d8c5e7ae4bc3ea3f422f0f249ce79f5799af48b174c0e2b5f745ead8a2"
+    }
+  },
+  "rules": [
+    {
+      "id": "fair_award_term_state_coverage",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "specifiedStateEmployers",
+        "specifiedStateEmployeesOfEmployers"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "specifiedStateEmployers"
+          },
+          {
+            "var": "specifiedStateEmployeesOfEmployers"
+          }
+        ]
+      },
+      "review_note": "Subsection 143B(2) limits coverage to specified State reference public sector employers and employees of those employers.",
+      "passage_ids": [
+        "143B"
+      ]
+    },
+    {
+      "id": "fair_award_term_state_no_outworker",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "outworkerEntityCoverage"
+      ],
+      "formula": {
+        "not": {
+          "var": "outworkerEntityCoverage"
+        }
+      },
+      "review_note": "Subsection 143B(4) prohibits coverage of outworker entities.",
+      "passage_ids": [
+        "143B"
+      ]
+    }
+  ]
+}

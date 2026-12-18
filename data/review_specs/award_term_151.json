@@ -1,0 +1,46 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "151",
+  "provision_key": "v3:afdaba5e3bb4493da357f813ca3c766f5d64841802eaec77cf7247af23c4f180",
+  "provision_sha256": "b1b3be03e001547e203912bac1e16796145d9cf24b20366d3d196bc5e227f88e",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "151": {
+      "start": 0,
+      "end": 434,
+      "sha256": "b1b3be03e001547e203912bac1e16796145d9cf24b20366d3d196bc5e227f88e"
+    }
+  },
+  "rules": [
+    {
+      "id": "fair_award_term_payment_deduction",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "noEffect326_1",
+        "noEffect326_3",
+        "noEffect326_4"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "noEffect326_1"
+          },
+          {
+            "var": "noEffect326_3"
+          },
+          {
+            "var": "noEffect326_4"
+          }
+        ]
+      },
+      "review_note": "Section 151 prohibits terms having no effect under subsection 326(1), (3) or (4).",
+      "passage_ids": [
+        "151"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,133 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T12:20:01.822380+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "145A",
+  "provision_key": "v3:2480e9c42de3b60a8a08786d317739def8a78004b6f5813a2ef2b891dd1bee2d",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 3 — Terms of modern awards / Subdivision C — Terms that must be included in modern awards / section 145A Consultation about changes to rosters or hours of work",
+  "extractor_version": 5,
+  "provision_sha256": "ff55732f47f522223548cb452270ae3484b50f47b733ae094a31683cb0273e59",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 709,
+    "sha256": "ff55732f47f522223548cb452270ae3484b50f47b733ae094a31683cb0273e59"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose this gate for review. Section 145A requires a consultation term for regular rosters or ordinary hours, representation, information, invitations for views including family or caring impacts, and consideration of views. Name the rule fair_award_term_consultation_term.",
+  "usage": {
+    "elapsed_ms": 2720.51,
+    "prompt_sha256": "0ae7e65252efc55c2ebc28b8f8b10a99dabb583582afb287e4922ae7c4b7e7e1",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 566,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 233,
+    "load_duration_ns": 135781551,
+    "input_vocabulary": [
+      "consult_roster_or_hours",
+      "representation",
+      "information",
+      "invite_views",
+      "consider_views"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2720.51,
+        "prompt_sha256": "0ae7e65252efc55c2ebc28b8f8b10a99dabb583582afb287e4922ae7c4b7e7e1",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 566,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 233,
+        "load_duration_ns": 135781551,
+        "input_vocabulary": [
+          "consult_roster_or_hours",
+          "representation",
+          "information",
+          "invite_views",
+          "consider_views"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "fair_award_term_consultation_term",
+    "meaning": "true means the employer must consult employees about a change to their regular roster or ordinary hours of work",
+    "inputs": [
+      "consult_roster_or_hours",
+      "representation",
+      "information",
+      "invite_views",
+      "consider_views"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "consult_roster_or_hours",
+          "value": true
+        },
+        {
+          "input": "representation",
+          "value": true
+        },
+        {
+          "input": "information",
+          "value": true
+        },
+        {
+          "input": "invite_views",
+          "value": true
+        },
+        {
+          "input": "consider_views",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3",
+    "limitations": [
+      "The requirement to consult is not limited to a single factor but is part of a broader consultation process",
+      "The term must include all listed conditions, not just one",
+      "The consultation process must include representation, information, invitation of views, and consideration of views"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "consult_roster_or_hours"
+      },
+      {
+        "var": "representation"
+      },
+      {
+        "var": "information"
+      },
+      {
+        "var": "invite_views"
+      },
+      {
+        "var": "consider_views"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 0,
+    "end": 259,
+    "sha256": "1d5eb8b83bdaf66705d0bb5e377132cc0fd8da856d5716e9fd4e75654061ae57"
+  },
+  "truth_table_rows": 32,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

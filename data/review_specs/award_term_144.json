@@ -1,0 +1,85 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "144",
+  "provision_key": "v3:e8723d72416abdd4f85458fb6c29b0471394bbc7bc16ed7878a14a5021164dcf",
+  "provision_sha256": "fd6d7029adc364ba5137d33758c666a8e73659bb8c9ac0c68cc8015ecbba8d0c",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "144": {
+      "start": 0,
+      "end": 2157,
+      "sha256": "fd6d7029adc364ba5137d33758c666a8e73659bb8c9ac0c68cc8015ecbba8d0c"
+    }
+  },
+  "rules": [
+    {
+      "id": "fair_award_term_flexibility_term",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "identifiesTerms",
+        "genuineAgreementRequired",
+        "betterOffRequired",
+        "terminationSetOut",
+        "writingSignatureRequired",
+        "copyRequired",
+        "noOtherApprovalExceptParent"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "identifiesTerms"
+          },
+          {
+            "var": "genuineAgreementRequired"
+          },
+          {
+            "var": "betterOffRequired"
+          },
+          {
+            "var": "terminationSetOut"
+          },
+          {
+            "var": "writingSignatureRequired"
+          },
+          {
+            "var": "copyRequired"
+          },
+          {
+            "var": "noOtherApprovalExceptParent"
+          }
+        ]
+      },
+      "review_note": "Subsections 144(4)–(5) specify required flexibility-term safeguards, including written signatures, a parent or guardian for under-18 employees, a copy and no other approval requirement.",
+      "passage_ids": [
+        "144"
+      ]
+    },
+    {
+      "id": "fair_award_term_flexibility_effect",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "agreedUnderFlexibilityTerm",
+        "genuineNeeds"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "agreedUnderFlexibilityTerm"
+          },
+          {
+            "var": "genuineNeeds"
+          }
+        ]
+      },
+      "review_note": "Subsections 144(1)–(3) describe an arrangement under the term meeting genuine needs, affecting that employee and employer and taken as an award term.",
+      "passage_ids": [
+        "144"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "153",
+  "provision_key": "v3:8686220c56181e2112cb4c0164c185bdb7b7d6dee050a7b27ed0375936f03072",
+  "provision_sha256": "91b34ebb744bdfb6f3e3bfcd0d9561891ae5a10ef3211d9c3ac94fd8cf231b09",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "153": {
+      "start": 0,
+      "end": 1474,
+      "sha256": "91b34ebb744bdfb6f3e3bfcd0d9561891ae5a10ef3211d9c3ac94fd8cf231b09"
+    }
+  },
+  "rules": [
+    {
+      "id": "fair_award_term_religious_exception",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "religiousInstitutionStaff",
+        "goodFaith",
+        "avoidReligiousInjury"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "religiousInstitutionStaff"
+          },
+          {
+            "var": "goodFaith"
+          },
+          {
+            "var": "avoidReligiousInjury"
+          }
+        ]
+      },
+      "review_note": "Subsection 153(2)(b) applies to staff of a qualifying religious institution, in good faith to avoid injury to adherents’ religious susceptibilities.",
+      "passage_ids": [
+        "153"
+      ]
+    },
+    {
+      "id": "fair_award_term_discrimination",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "protectedGroundDiscrimination",
+        "inherentRequirements",
+        "religiousException",
+        "wageCategoryOnly"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "protectedGroundDiscrimination"
+          },
+          {
+            "not": {
+              "or": [
+                {
+                  "var": "inherentRequirements"
+                },
+                {
+                  "var": "religiousException"
+                },
+                {
+                  "var": "wageCategoryOnly"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "review_note": "Section 153 prohibits discrimination on the listed grounds, subject to inherent requirements, the religious exception and the limited minimum-wage rule in subsection (3).",
+      "passage_ids": [
+        "153"
+      ]
+    }
+  ]
+}

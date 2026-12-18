@@ -15872,6 +15872,909 @@ theorem fair_instrument_single_replaces_supported_depends_on_singleOperates :
 theorem fair_instrument_single_replaces_supported_rejecting_assignment :
     fair_instrument_single_replaces_supported false false false = false := rfl
 
+/- Reviewed on 2026-12-18. An award may include only terms permitted or required by Subdivision B or C, section 55 or Part 2-2. Subsection (2) bars contraventions of Subdivision D and section 55.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 3 — Terms of modern awards / Subdivision A — Preliminary / section 136 What can be included in modern awards.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: ac2a6163939d6f4fb1c9a8677deb0c6fe65cdf45554df4590f39ccf4b619cce3. -/
+def fair_award_term_inclusion (permittedOrRequired subdivisionDContravention section55Contravention : Bool) : Bool :=
+  (permittedOrRequired && (!(subdivisionDContravention || section55Contravention)))
+theorem fair_award_term_inclusion_satisfying_assignment :
+    fair_award_term_inclusion true false false = true := rfl
+theorem fair_award_term_inclusion_depends_on_permittedOrRequired :
+    (fair_award_term_inclusion false false false = false) ∧
+      fair_award_term_inclusion true false false = true := by constructor <;> rfl
+theorem fair_award_term_inclusion_depends_on_subdivisionDContravention :
+    (fair_award_term_inclusion true false false = true) ∧
+      fair_award_term_inclusion true true false = false := by constructor <;> rfl
+theorem fair_award_term_inclusion_depends_on_section55Contravention :
+    (fair_award_term_inclusion true false false = true) ∧
+      fair_award_term_inclusion true false true = false := by constructor <;> rfl
+theorem fair_award_term_inclusion_rejecting_assignment :
+    fair_award_term_inclusion false false false = false := rfl
+
+/- Reviewed on 2026-12-18. An award term has no effect to the extent that it contravenes section 136.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 3 — Terms of modern awards / Subdivision A — Preliminary / section 137 Terms that contravene section 136 have no effect.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 82c89b857af6102465670683824b8ee19abe4c4e8939c25d1ef71ff64c5e7b4b. -/
+def fair_award_term_ineffective (contravenes136 : Bool) : Bool :=
+  contravenes136
+theorem fair_award_term_ineffective_satisfying_assignment :
+    fair_award_term_ineffective true = true := rfl
+theorem fair_award_term_ineffective_depends_on_contravenes136 :
+    (fair_award_term_ineffective false = false) ∧
+      fair_award_term_ineffective true = true := by constructor <;> rfl
+theorem fair_award_term_ineffective_rejecting_assignment :
+    fair_award_term_ineffective false = false := rfl
+
+/- Reviewed on 2026-12-18. A permitted or required term may or must be included only to the extent necessary for the modern awards objective and, where applicable, the minimum wages objective.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 3 — Terms of modern awards / Subdivision A — Preliminary / section 138 Achieving the modern awards objective.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: eecf5adc6ca5f7367966c8c6d722435968463950db6c38545fc04d0530a5671c. -/
+def fair_award_term_necessary (permittedOrRequired awardsObjectiveNecessary wagesObjectiveApplies wagesObjectiveNecessary : Bool) : Bool :=
+  ((permittedOrRequired && awardsObjectiveNecessary) && ((!wagesObjectiveApplies) || wagesObjectiveNecessary))
+theorem fair_award_term_necessary_satisfying_assignment :
+    fair_award_term_necessary true true false false = true := rfl
+theorem fair_award_term_necessary_depends_on_permittedOrRequired :
+    (fair_award_term_necessary false true false false = false) ∧
+      fair_award_term_necessary true true false false = true := by constructor <;> rfl
+theorem fair_award_term_necessary_depends_on_awardsObjectiveNecessary :
+    (fair_award_term_necessary true false false false = false) ∧
+      fair_award_term_necessary true true false false = true := by constructor <;> rfl
+theorem fair_award_term_necessary_depends_on_wagesObjectiveApplies :
+    (fair_award_term_necessary true true false false = true) ∧
+      fair_award_term_necessary true true true false = false := by constructor <;> rfl
+theorem fair_award_term_necessary_depends_on_wagesObjectiveNecessary :
+    (fair_award_term_necessary true true true false = false) ∧
+      fair_award_term_necessary true true true true = true := by constructor <;> rfl
+theorem fair_award_term_necessary_rejecting_assignment :
+    fair_award_term_necessary false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection (1) lists general matters for award terms. These categories are supplied findings and remain subject to sections 136 and 138.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 3 — Terms of modern awards / Subdivision B — Terms that may be included in modern awards / section 139 Terms that may be included in modern awards—general.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 315eb93bf96ff084386d8519dab02835b9b9cba81956280e54b07243be1ec36c. -/
+def fair_award_term_general_matter (wages employmentType workTiming overtime penalty allowances leave superannuation consultation : Bool) : Bool :=
+  (wages || employmentType || workTiming || overtime || penalty || allowances || leave || superannuation || consultation)
+theorem fair_award_term_general_matter_satisfying_assignment :
+    fair_award_term_general_matter false false false false false false false false true = true := rfl
+theorem fair_award_term_general_matter_depends_on_wages :
+    (fair_award_term_general_matter false false false false false false false false false = false) ∧
+      fair_award_term_general_matter true false false false false false false false false = true := by constructor <;> rfl
+theorem fair_award_term_general_matter_depends_on_employmentType :
+    (fair_award_term_general_matter false false false false false false false false false = false) ∧
+      fair_award_term_general_matter false true false false false false false false false = true := by constructor <;> rfl
+theorem fair_award_term_general_matter_depends_on_workTiming :
+    (fair_award_term_general_matter false false false false false false false false false = false) ∧
+      fair_award_term_general_matter false false true false false false false false false = true := by constructor <;> rfl
+theorem fair_award_term_general_matter_depends_on_overtime :
+    (fair_award_term_general_matter false false false false false false false false false = false) ∧
+      fair_award_term_general_matter false false false true false false false false false = true := by constructor <;> rfl
+theorem fair_award_term_general_matter_depends_on_penalty :
+    (fair_award_term_general_matter false false false false false false false false false = false) ∧
+      fair_award_term_general_matter false false false false true false false false false = true := by constructor <;> rfl
+theorem fair_award_term_general_matter_depends_on_allowances :
+    (fair_award_term_general_matter false false false false false false false false false = false) ∧
+      fair_award_term_general_matter false false false false false true false false false = true := by constructor <;> rfl
+theorem fair_award_term_general_matter_depends_on_leave :
+    (fair_award_term_general_matter false false false false false false false false false = false) ∧
+      fair_award_term_general_matter false false false false false false true false false = true := by constructor <;> rfl
+theorem fair_award_term_general_matter_depends_on_superannuation :
+    (fair_award_term_general_matter false false false false false false false false false = false) ∧
+      fair_award_term_general_matter false false false false false false false true false = true := by constructor <;> rfl
+theorem fair_award_term_general_matter_depends_on_consultation :
+    (fair_award_term_general_matter false false false false false false false false false = false) ∧
+      fair_award_term_general_matter false false false false false false false false true = true := by constructor <;> rfl
+theorem fair_award_term_general_matter_rejecting_assignment :
+    fair_award_term_general_matter false false false false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Paragraph 139(1)(f) requires regard to work patterns, an alternative to separate payments and safeguards against individual disadvantage.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 3 — Terms of modern awards / Subdivision B — Terms that may be included in modern awards / section 139 Terms that may be included in modern awards—general.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 315eb93bf96ff084386d8519dab02835b9b9cba81956280e54b07243be1ec36c. -/
+def fair_award_term_annualised (workPatterns alternativePayment individualSafeguards : Bool) : Bool :=
+  (workPatterns && alternativePayment && individualSafeguards)
+theorem fair_award_term_annualised_satisfying_assignment :
+    fair_award_term_annualised true true true = true := rfl
+theorem fair_award_term_annualised_depends_on_workPatterns :
+    (fair_award_term_annualised false true true = false) ∧
+      fair_award_term_annualised true true true = true := by constructor <;> rfl
+theorem fair_award_term_annualised_depends_on_alternativePayment :
+    (fair_award_term_annualised true false true = false) ∧
+      fair_award_term_annualised true true true = true := by constructor <;> rfl
+theorem fair_award_term_annualised_depends_on_individualSafeguards :
+    (fair_award_term_annualised true true false = false) ∧
+      fair_award_term_annualised true true true = true := by constructor <;> rfl
+theorem fair_award_term_annualised_rejecting_assignment :
+    fair_award_term_annualised false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection 139(2) requires any included allowance to be separately and clearly identified.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 3 — Terms of modern awards / Subdivision B — Terms that may be included in modern awards / section 139 Terms that may be included in modern awards—general.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 315eb93bf96ff084386d8519dab02835b9b9cba81956280e54b07243be1ec36c. -/
+def fair_award_term_allowance_identified (allowanceIncluded separatelyClearlyIdentified : Bool) : Bool :=
+  ((!allowanceIncluded) || separatelyClearlyIdentified)
+theorem fair_award_term_allowance_identified_satisfying_assignment :
+    fair_award_term_allowance_identified false false = true := rfl
+theorem fair_award_term_allowance_identified_depends_on_allowanceIncluded :
+    (fair_award_term_allowance_identified false false = true) ∧
+      fair_award_term_allowance_identified true false = false := by constructor <;> rfl
+theorem fair_award_term_allowance_identified_depends_on_separatelyClearlyIdentified :
+    (fair_award_term_allowance_identified true false = false) ∧
+      fair_award_term_allowance_identified true true = true := by constructor <;> rfl
+theorem fair_award_term_allowance_identified_rejecting_assignment :
+    fair_award_term_allowance_identified true false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection 140(1) permits employer conditions for outworkers and conditions for an outworker entity arranging work of a kind often performed by outworkers.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 3 — Terms of modern awards / Subdivision B — Terms that may be included in modern awards / section 140 Outworker terms.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 436782c47306aeadb8af37e7a8fb181f541d311166797d83c3a62906f2ba950f. -/
+def fair_award_term_outworker_subject (employerConditions entityArrangesWork oftenOutworkerWork : Bool) : Bool :=
+  (employerConditions || (entityArrangesWork && oftenOutworkerWork))
+theorem fair_award_term_outworker_subject_satisfying_assignment :
+    fair_award_term_outworker_subject false true true = true := rfl
+theorem fair_award_term_outworker_subject_depends_on_employerConditions :
+    (fair_award_term_outworker_subject false false false = false) ∧
+      fair_award_term_outworker_subject true false false = true := by constructor <;> rfl
+theorem fair_award_term_outworker_subject_depends_on_entityArrangesWork :
+    (fair_award_term_outworker_subject false false true = false) ∧
+      fair_award_term_outworker_subject false true true = true := by constructor <;> rfl
+theorem fair_award_term_outworker_subject_depends_on_oftenOutworkerWork :
+    (fair_award_term_outworker_subject false true false = false) ∧
+      fair_award_term_outworker_subject false true true = true := by constructor <;> rfl
+theorem fair_award_term_outworker_subject_rejecting_assignment :
+    fair_award_term_outworker_subject false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection 140(3) includes direct terms and the associated incidental or machinery terms under section 142.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 3 — Terms of modern awards / Subdivision B — Terms that may be included in modern awards / section 140 Outworker terms.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 436782c47306aeadb8af37e7a8fb181f541d311166797d83c3a62906f2ba950f. -/
+def fair_award_term_outworker_term (directOutworker incidentalToOutworker machineryForOutworker : Bool) : Bool :=
+  (directOutworker || incidentalToOutworker || machineryForOutworker)
+theorem fair_award_term_outworker_term_satisfying_assignment :
+    fair_award_term_outworker_term false false true = true := rfl
+theorem fair_award_term_outworker_term_depends_on_directOutworker :
+    (fair_award_term_outworker_term false false false = false) ∧
+      fair_award_term_outworker_term true false false = true := by constructor <;> rfl
+theorem fair_award_term_outworker_term_depends_on_incidentalToOutworker :
+    (fair_award_term_outworker_term false false false = false) ∧
+      fair_award_term_outworker_term false true false = true := by constructor <;> rfl
+theorem fair_award_term_outworker_term_depends_on_machineryForOutworker :
+    (fair_award_term_outworker_term false false false = false) ∧
+      fair_award_term_outworker_term false false true = true := by constructor <;> rfl
+theorem fair_award_term_outworker_term_rejecting_assignment :
+    fair_award_term_outworker_term false false false = false := rfl
+
+/- Reviewed on 2026-12-18. An industry-specific redundancy scheme may be included if it was included in award modernisation or in accordance with subsection (2).
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 3 — Terms of modern awards / Subdivision B — Terms that may be included in modern awards / section 141 Industry ‑ specific redundancy schemes.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 1bee1285bca3766ccc0dde193016854cdd09ad213fe984d3397203625a41083e. -/
+def fair_award_term_redundancy_scheme (modernisationIncluded subsection2Transfer : Bool) : Bool :=
+  (modernisationIncluded || subsection2Transfer)
+theorem fair_award_term_redundancy_scheme_satisfying_assignment :
+    fair_award_term_redundancy_scheme false true = true := rfl
+theorem fair_award_term_redundancy_scheme_depends_on_modernisationIncluded :
+    (fair_award_term_redundancy_scheme false false = false) ∧
+      fair_award_term_redundancy_scheme true false = true := by constructor <;> rfl
+theorem fair_award_term_redundancy_scheme_depends_on_subsection2Transfer :
+    (fair_award_term_redundancy_scheme false false = false) ∧
+      fair_award_term_redundancy_scheme false true = true := by constructor <;> rfl
+theorem fair_award_term_redundancy_scheme_rejecting_assignment :
+    fair_award_term_redundancy_scheme false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection 141(2) permits transfer to another award covering some or all existing classes without extending coverage.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 3 — Terms of modern awards / Subdivision B — Terms that may be included in modern awards / section 141 Industry ‑ specific redundancy schemes.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 1bee1285bca3766ccc0dde193016854cdd09ad213fe984d3397203625a41083e. -/
+def fair_award_term_redundancy_transfer (existingScheme otherAwardReplacesCoverage noExtendedClasses : Bool) : Bool :=
+  (existingScheme && otherAwardReplacesCoverage && noExtendedClasses)
+theorem fair_award_term_redundancy_transfer_satisfying_assignment :
+    fair_award_term_redundancy_transfer true true true = true := rfl
+theorem fair_award_term_redundancy_transfer_depends_on_existingScheme :
+    (fair_award_term_redundancy_transfer false true true = false) ∧
+      fair_award_term_redundancy_transfer true true true = true := by constructor <;> rfl
+theorem fair_award_term_redundancy_transfer_depends_on_otherAwardReplacesCoverage :
+    (fair_award_term_redundancy_transfer true false true = false) ∧
+      fair_award_term_redundancy_transfer true true true = true := by constructor <;> rfl
+theorem fair_award_term_redundancy_transfer_depends_on_noExtendedClasses :
+    (fair_award_term_redundancy_transfer true true false = false) ∧
+      fair_award_term_redundancy_transfer true true true = true := by constructor <;> rfl
+theorem fair_award_term_redundancy_transfer_rejecting_assignment :
+    fair_award_term_redundancy_transfer false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsections (3)–(4) restrict variation to payment amounts or the specified limited variation powers, preserving coverage and industry character.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 3 — Terms of modern awards / Subdivision B — Terms that may be included in modern awards / section 141 Industry ‑ specific redundancy schemes.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 1bee1285bca3766ccc0dde193016854cdd09ad213fe984d3397203625a41083e. -/
+def fair_award_term_redundancy_variation (paymentVariation subdivisionBVariation noExtendedClasses retainsIndustryCharacter : Bool) : Bool :=
+  ((paymentVariation || subdivisionBVariation) && (noExtendedClasses && retainsIndustryCharacter))
+theorem fair_award_term_redundancy_variation_satisfying_assignment :
+    fair_award_term_redundancy_variation false true true true = true := rfl
+theorem fair_award_term_redundancy_variation_depends_on_paymentVariation :
+    (fair_award_term_redundancy_variation false false true true = false) ∧
+      fair_award_term_redundancy_variation true false true true = true := by constructor <;> rfl
+theorem fair_award_term_redundancy_variation_depends_on_subdivisionBVariation :
+    (fair_award_term_redundancy_variation false false true true = false) ∧
+      fair_award_term_redundancy_variation false true true true = true := by constructor <;> rfl
+theorem fair_award_term_redundancy_variation_depends_on_noExtendedClasses :
+    (fair_award_term_redundancy_variation false true false true = false) ∧
+      fair_award_term_redundancy_variation false true true true = true := by constructor <;> rfl
+theorem fair_award_term_redundancy_variation_depends_on_retainsIndustryCharacter :
+    (fair_award_term_redundancy_variation false true true false = false) ∧
+      fair_award_term_redundancy_variation false true true true = true := by constructor <;> rfl
+theorem fair_award_term_redundancy_variation_rejecting_assignment :
+    fair_award_term_redundancy_variation false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection (5) permits omitting an industry-specific scheme by variation under Division 5.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 3 — Terms of modern awards / Subdivision B — Terms that may be included in modern awards / section 141 Industry ‑ specific redundancy schemes.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 1bee1285bca3766ccc0dde193016854cdd09ad213fe984d3397203625a41083e. -/
+def fair_award_term_redundancy_omit (underDivision5 : Bool) : Bool :=
+  underDivision5
+theorem fair_award_term_redundancy_omit_satisfying_assignment :
+    fair_award_term_redundancy_omit true = true := rfl
+theorem fair_award_term_redundancy_omit_depends_on_underDivision5 :
+    (fair_award_term_redundancy_omit false = false) ∧
+      fair_award_term_redundancy_omit true = true := by constructor <;> rfl
+theorem fair_award_term_redundancy_omit_rejecting_assignment :
+    fair_award_term_redundancy_omit false = false := rfl
+
+/- Reviewed on 2026-12-18. An award may permit a contract terminating at the end of an identifiable period even if earlier termination is possible. Subsection (2) also permits terms concerning the circumstances in section 333E(2)–(4).
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 3 — Terms of modern awards / Subdivision B — Terms that may be included in modern awards / section 141A Terms permitting fixed term contracts.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: f70324d012e6479e6c1aeacb74c33fc2c23710628377575467d841b9a2606931. -/
+def fair_award_term_fixed_term (identifiablePeriodTermination : Bool) : Bool :=
+  identifiablePeriodTermination
+theorem fair_award_term_fixed_term_satisfying_assignment :
+    fair_award_term_fixed_term true = true := rfl
+theorem fair_award_term_fixed_term_depends_on_identifiablePeriodTermination :
+    (fair_award_term_fixed_term false = false) ∧
+      fair_award_term_fixed_term true = true := by constructor <;> rfl
+theorem fair_award_term_fixed_term_rejecting_assignment :
+    fair_award_term_fixed_term false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection 141A(2) permits terms allowing the circumstances mentioned in section 333E(2)–(4).
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 3 — Terms of modern awards / Subdivision B — Terms that may be included in modern awards / section 141A Terms permitting fixed term contracts.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: f70324d012e6479e6c1aeacb74c33fc2c23710628377575467d841b9a2606931. -/
+def fair_award_term_fixed_term_circumstance (section333ECircumstance : Bool) : Bool :=
+  section333ECircumstance
+theorem fair_award_term_fixed_term_circumstance_satisfying_assignment :
+    fair_award_term_fixed_term_circumstance true = true := rfl
+theorem fair_award_term_fixed_term_circumstance_depends_on_section333ECircumstance :
+    (fair_award_term_fixed_term_circumstance false = false) ∧
+      fair_award_term_fixed_term_circumstance true = true := by constructor <;> rfl
+theorem fair_award_term_fixed_term_circumstance_rejecting_assignment :
+    fair_award_term_fixed_term_circumstance false = false := rfl
+
+/- Reviewed on 2026-12-18. An incidental term must relate to a permitted or required term and be essential to making a particular term operate practically.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 3 — Terms of modern awards / Subdivision B — Terms that may be included in modern awards / section 142 Incidental and machinery terms.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: a2c56e992f87886202ee434c697777b59d8bfbde71f6d11292527014dc22d7be. -/
+def fair_award_term_incidental (permittedOrRequired essentialPracticalOperation : Bool) : Bool :=
+  (permittedOrRequired && essentialPracticalOperation)
+theorem fair_award_term_incidental_satisfying_assignment :
+    fair_award_term_incidental true true = true := rfl
+theorem fair_award_term_incidental_depends_on_permittedOrRequired :
+    (fair_award_term_incidental false true = false) ∧
+      fair_award_term_incidental true true = true := by constructor <;> rfl
+theorem fair_award_term_incidental_depends_on_essentialPracticalOperation :
+    (fair_award_term_incidental true false = false) ∧
+      fair_award_term_incidental true true = true := by constructor <;> rfl
+theorem fair_award_term_incidental_rejecting_assignment :
+    fair_award_term_incidental false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection 142(2) permits machinery terms, including formal matters.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 3 — Terms of modern awards / Subdivision B — Terms that may be included in modern awards / section 142 Incidental and machinery terms.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: a2c56e992f87886202ee434c697777b59d8bfbde71f6d11292527014dc22d7be. -/
+def fair_award_term_machinery (machineryMatter : Bool) : Bool :=
+  machineryMatter
+theorem fair_award_term_machinery_satisfying_assignment :
+    fair_award_term_machinery true = true := rfl
+theorem fair_award_term_machinery_depends_on_machineryMatter :
+    (fair_award_term_machinery false = false) ∧
+      fair_award_term_machinery true = true := by constructor <;> rfl
+theorem fair_award_term_machinery_rejecting_assignment :
+    fair_award_term_machinery false = false := rfl
+
+/- Reviewed on 2026-12-18. Section 143 does not apply to modern enterprise awards or State reference public sector modern awards.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 3 — Terms of modern awards / Subdivision C — Terms that must be included in modern awards / section 143 Coverage terms of modern awards other than modern enterprise awards and State reference public sector modern awards.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: e7c2768414685716d9efbaa58cca99ef276f98551f196c5ec8486391ae821b2b. -/
+def fair_award_term_general_scope (modernEnterprise stateReferencePublicSector : Bool) : Bool :=
+  ((!modernEnterprise) && (!stateReferencePublicSector))
+theorem fair_award_term_general_scope_satisfying_assignment :
+    fair_award_term_general_scope false false = true := rfl
+theorem fair_award_term_general_scope_depends_on_modernEnterprise :
+    (fair_award_term_general_scope false false = true) ∧
+      fair_award_term_general_scope true false = false := by constructor <;> rfl
+theorem fair_award_term_general_scope_depends_on_stateReferencePublicSector :
+    (fair_award_term_general_scope false false = true) ∧
+      fair_award_term_general_scope false true = false := by constructor <;> rfl
+theorem fair_award_term_general_scope_rejecting_assignment :
+    fair_award_term_general_scope false true = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection 143(2) requires specified employers and specified employees of covered employers. Subsection (5) prescribes classes for employees.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 3 — Terms of modern awards / Subdivision C — Terms that must be included in modern awards / section 143 Coverage terms of modern awards other than modern enterprise awards and State reference public sector modern awards.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: e7c2768414685716d9efbaa58cca99ef276f98551f196c5ec8486391ae821b2b. -/
+def fair_award_term_general_coverage (specifiedEmployers specifiedEmployeeClasses : Bool) : Bool :=
+  (specifiedEmployers && specifiedEmployeeClasses)
+theorem fair_award_term_general_coverage_satisfying_assignment :
+    fair_award_term_general_coverage true true = true := rfl
+theorem fair_award_term_general_coverage_depends_on_specifiedEmployers :
+    (fair_award_term_general_coverage false true = false) ∧
+      fair_award_term_general_coverage true true = true := by constructor <;> rfl
+theorem fair_award_term_general_coverage_depends_on_specifiedEmployeeClasses :
+    (fair_award_term_general_coverage true false = false) ∧
+      fair_award_term_general_coverage true true = true := by constructor <;> rfl
+theorem fair_award_term_general_coverage_rejecting_assignment :
+    fair_award_term_general_coverage false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsections 143(3) and (5) permit specified organisations, which must be specified by name.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 3 — Terms of modern awards / Subdivision C — Terms that must be included in modern awards / section 143 Coverage terms of modern awards other than modern enterprise awards and State reference public sector modern awards.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: e7c2768414685716d9efbaa58cca99ef276f98551f196c5ec8486391ae821b2b. -/
+def fair_award_term_organisation_name (organisationSpecifiedByName : Bool) : Bool :=
+  organisationSpecifiedByName
+theorem fair_award_term_organisation_name_satisfying_assignment :
+    fair_award_term_organisation_name true = true := rfl
+theorem fair_award_term_organisation_name_depends_on_organisationSpecifiedByName :
+    (fair_award_term_organisation_name false = false) ∧
+      fair_award_term_organisation_name true = true := by constructor <;> rfl
+theorem fair_award_term_organisation_name_rejecting_assignment :
+    fair_award_term_organisation_name false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection 143(4) permits specified outworker entities to be covered only in relation to outworker terms.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 3 — Terms of modern awards / Subdivision C — Terms that must be included in modern awards / section 143 Coverage terms of modern awards other than modern enterprise awards and State reference public sector modern awards.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: e7c2768414685716d9efbaa58cca99ef276f98551f196c5ec8486391ae821b2b. -/
+def fair_award_term_outworker_scope (outworkerEntityCoverage onlyOutworkerTerms : Bool) : Bool :=
+  (outworkerEntityCoverage && onlyOutworkerTerms)
+theorem fair_award_term_outworker_scope_satisfying_assignment :
+    fair_award_term_outworker_scope true true = true := rfl
+theorem fair_award_term_outworker_scope_depends_on_outworkerEntityCoverage :
+    (fair_award_term_outworker_scope false true = false) ∧
+      fair_award_term_outworker_scope true true = true := by constructor <;> rfl
+theorem fair_award_term_outworker_scope_depends_on_onlyOutworkerTerms :
+    (fair_award_term_outworker_scope true false = false) ∧
+      fair_award_term_outworker_scope true true = true := by constructor <;> rfl
+theorem fair_award_term_outworker_scope_rejecting_assignment :
+    fair_award_term_outworker_scope false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection 143(7) excludes classes traditionally outside award coverage by role nature or seniority, or whose work is not of a traditionally regulated nature.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 3 — Terms of modern awards / Subdivision C — Terms that must be included in modern awards / section 143 Coverage terms of modern awards other than modern enterprise awards and State reference public sector modern awards.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: e7c2768414685716d9efbaa58cca99ef276f98551f196c5ec8486391ae821b2b. -/
+def fair_award_term_traditional_exclusion (roleTraditionallyNotCovered workNotTraditionallyRegulated : Bool) : Bool :=
+  (roleTraditionallyNotCovered || workNotTraditionallyRegulated)
+theorem fair_award_term_traditional_exclusion_satisfying_assignment :
+    fair_award_term_traditional_exclusion false true = true := rfl
+theorem fair_award_term_traditional_exclusion_depends_on_roleTraditionallyNotCovered :
+    (fair_award_term_traditional_exclusion false false = false) ∧
+      fair_award_term_traditional_exclusion true false = true := by constructor <;> rfl
+theorem fair_award_term_traditional_exclusion_depends_on_workNotTraditionallyRegulated :
+    (fair_award_term_traditional_exclusion false false = false) ∧
+      fair_award_term_traditional_exclusion false true = true := by constructor <;> rfl
+theorem fair_award_term_traditional_exclusion_rejecting_assignment :
+    fair_award_term_traditional_exclusion false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection 143(8) requires other awards to exclude employees covered by a modern enterprise award or specified enterprise instrument and employers in relation to them.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 3 — Terms of modern awards / Subdivision C — Terms that must be included in modern awards / section 143 Coverage terms of modern awards other than modern enterprise awards and State reference public sector modern awards.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: e7c2768414685716d9efbaa58cca99ef276f98551f196c5ec8486391ae821b2b. -/
+def fair_award_term_enterprise_exclusion (coveredByEnterpriseOrTransitionalInstrument : Bool) : Bool :=
+  coveredByEnterpriseOrTransitionalInstrument
+theorem fair_award_term_enterprise_exclusion_satisfying_assignment :
+    fair_award_term_enterprise_exclusion true = true := rfl
+theorem fair_award_term_enterprise_exclusion_depends_on_coveredByEnterpriseOrTransitionalInstrument :
+    (fair_award_term_enterprise_exclusion false = false) ∧
+      fair_award_term_enterprise_exclusion true = true := by constructor <;> rfl
+theorem fair_award_term_enterprise_exclusion_rejecting_assignment :
+    fair_award_term_enterprise_exclusion false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection 143(10) requires other awards to exclude employees covered by a State reference public sector modern or transitional award and employers in relation to them.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 3 — Terms of modern awards / Subdivision C — Terms that must be included in modern awards / section 143 Coverage terms of modern awards other than modern enterprise awards and State reference public sector modern awards.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: e7c2768414685716d9efbaa58cca99ef276f98551f196c5ec8486391ae821b2b. -/
+def fair_award_term_state_exclusion (coveredByStateReferenceOrTransitionalAward : Bool) : Bool :=
+  coveredByStateReferenceOrTransitionalAward
+theorem fair_award_term_state_exclusion_satisfying_assignment :
+    fair_award_term_state_exclusion true = true := rfl
+theorem fair_award_term_state_exclusion_depends_on_coveredByStateReferenceOrTransitionalAward :
+    (fair_award_term_state_exclusion false = false) ∧
+      fair_award_term_state_exclusion true = true := by constructor <;> rfl
+theorem fair_award_term_state_exclusion_rejecting_assignment :
+    fair_award_term_state_exclusion false = false := rfl
+
+/- Reviewed on 2026-12-18. A modern enterprise award relates to one enterprise or part, or to enterprises with similar activities under the same franchise and the specified common franchisor relationship.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 3 — Terms of modern awards / Subdivision C — Terms that must be included in modern awards / section 143A Coverage terms of modern enterprise awards.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 404fcfae75f77b1983c545a1871515b9cce615bb1b4794a900f933e969f508af. -/
+def fair_award_term_enterprise_scope (singleEnterprise orFranchiseGroup : Bool) : Bool :=
+  (singleEnterprise || orFranchiseGroup)
+theorem fair_award_term_enterprise_scope_satisfying_assignment :
+    fair_award_term_enterprise_scope false true = true := rfl
+theorem fair_award_term_enterprise_scope_depends_on_singleEnterprise :
+    (fair_award_term_enterprise_scope false false = false) ∧
+      fair_award_term_enterprise_scope true false = true := by constructor <;> rfl
+theorem fair_award_term_enterprise_scope_depends_on_orFranchiseGroup :
+    (fair_award_term_enterprise_scope false false = false) ∧
+      fair_award_term_enterprise_scope false true = true := by constructor <;> rfl
+theorem fair_award_term_enterprise_scope_rejecting_assignment :
+    fair_award_term_enterprise_scope false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection 143A(6) requires a single enterprise by name, or for the multi-enterprise route the enterprise names or franchise name.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 3 — Terms of modern awards / Subdivision C — Terms that must be included in modern awards / section 143A Coverage terms of modern enterprise awards.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 404fcfae75f77b1983c545a1871515b9cce615bb1b4794a900f933e969f508af. -/
+def fair_award_term_enterprise_named (singleEnterprise namedEnterprise franchiseNamed : Bool) : Bool :=
+  ((singleEnterprise && namedEnterprise) || ((!singleEnterprise) && (namedEnterprise || franchiseNamed)))
+theorem fair_award_term_enterprise_named_satisfying_assignment :
+    fair_award_term_enterprise_named false false true = true := rfl
+theorem fair_award_term_enterprise_named_depends_on_singleEnterprise :
+    (fair_award_term_enterprise_named false false true = true) ∧
+      fair_award_term_enterprise_named true false true = false := by constructor <;> rfl
+theorem fair_award_term_enterprise_named_depends_on_namedEnterprise :
+    (fair_award_term_enterprise_named false false false = false) ∧
+      fair_award_term_enterprise_named false true false = true := by constructor <;> rfl
+theorem fair_award_term_enterprise_named_depends_on_franchiseNamed :
+    (fair_award_term_enterprise_named false false false = false) ∧
+      fair_award_term_enterprise_named false false true = true := by constructor <;> rfl
+theorem fair_award_term_enterprise_named_rejecting_assignment :
+    fair_award_term_enterprise_named false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection 143A(5) prohibits coverage of outworker entities by a modern enterprise award.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 3 — Terms of modern awards / Subdivision C — Terms that must be included in modern awards / section 143A Coverage terms of modern enterprise awards.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 404fcfae75f77b1983c545a1871515b9cce615bb1b4794a900f933e969f508af. -/
+def fair_award_term_enterprise_no_outworker (outworkerEntityCoverage : Bool) : Bool :=
+  (!outworkerEntityCoverage)
+theorem fair_award_term_enterprise_no_outworker_satisfying_assignment :
+    fair_award_term_enterprise_no_outworker false = true := rfl
+theorem fair_award_term_enterprise_no_outworker_depends_on_outworkerEntityCoverage :
+    (fair_award_term_enterprise_no_outworker false = true) ∧
+      fair_award_term_enterprise_no_outworker true = false := by constructor <;> rfl
+theorem fair_award_term_enterprise_no_outworker_rejecting_assignment :
+    fair_award_term_enterprise_no_outworker true = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection 143B(2) limits coverage to specified State reference public sector employers and employees of those employers.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 3 — Terms of modern awards / Subdivision C — Terms that must be included in modern awards / section 143B Coverage terms of State reference public sector modern awards.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: e80964d8c5e7ae4bc3ea3f422f0f249ce79f5799af48b174c0e2b5f745ead8a2. -/
+def fair_award_term_state_coverage (specifiedStateEmployers specifiedStateEmployeesOfEmployers : Bool) : Bool :=
+  (specifiedStateEmployers && specifiedStateEmployeesOfEmployers)
+theorem fair_award_term_state_coverage_satisfying_assignment :
+    fair_award_term_state_coverage true true = true := rfl
+theorem fair_award_term_state_coverage_depends_on_specifiedStateEmployers :
+    (fair_award_term_state_coverage false true = false) ∧
+      fair_award_term_state_coverage true true = true := by constructor <;> rfl
+theorem fair_award_term_state_coverage_depends_on_specifiedStateEmployeesOfEmployers :
+    (fair_award_term_state_coverage true false = false) ∧
+      fair_award_term_state_coverage true true = true := by constructor <;> rfl
+theorem fair_award_term_state_coverage_rejecting_assignment :
+    fair_award_term_state_coverage false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection 143B(4) prohibits coverage of outworker entities.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 3 — Terms of modern awards / Subdivision C — Terms that must be included in modern awards / section 143B Coverage terms of State reference public sector modern awards.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: e80964d8c5e7ae4bc3ea3f422f0f249ce79f5799af48b174c0e2b5f745ead8a2. -/
+def fair_award_term_state_no_outworker (outworkerEntityCoverage : Bool) : Bool :=
+  (!outworkerEntityCoverage)
+theorem fair_award_term_state_no_outworker_satisfying_assignment :
+    fair_award_term_state_no_outworker false = true := rfl
+theorem fair_award_term_state_no_outworker_depends_on_outworkerEntityCoverage :
+    (fair_award_term_state_no_outworker false = true) ∧
+      fair_award_term_state_no_outworker true = false := by constructor <;> rfl
+theorem fair_award_term_state_no_outworker_rejecting_assignment :
+    fair_award_term_state_no_outworker true = false := rfl
+
+/- Reviewed on 2026-12-18. Subsections 144(4)–(5) specify required flexibility-term safeguards, including written signatures, a parent or guardian for under-18 employees, a copy and no other approval requirement.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 3 — Terms of modern awards / Subdivision C — Terms that must be included in modern awards / section 144 Flexibility terms.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: fd6d7029adc364ba5137d33758c666a8e73659bb8c9ac0c68cc8015ecbba8d0c. -/
+def fair_award_term_flexibility_term (identifiesTerms genuineAgreementRequired betterOffRequired terminationSetOut writingSignatureRequired copyRequired noOtherApprovalExceptParent : Bool) : Bool :=
+  (identifiesTerms && genuineAgreementRequired && betterOffRequired && terminationSetOut && writingSignatureRequired && copyRequired && noOtherApprovalExceptParent)
+theorem fair_award_term_flexibility_term_satisfying_assignment :
+    fair_award_term_flexibility_term true true true true true true true = true := rfl
+theorem fair_award_term_flexibility_term_depends_on_identifiesTerms :
+    (fair_award_term_flexibility_term false true true true true true true = false) ∧
+      fair_award_term_flexibility_term true true true true true true true = true := by constructor <;> rfl
+theorem fair_award_term_flexibility_term_depends_on_genuineAgreementRequired :
+    (fair_award_term_flexibility_term true false true true true true true = false) ∧
+      fair_award_term_flexibility_term true true true true true true true = true := by constructor <;> rfl
+theorem fair_award_term_flexibility_term_depends_on_betterOffRequired :
+    (fair_award_term_flexibility_term true true false true true true true = false) ∧
+      fair_award_term_flexibility_term true true true true true true true = true := by constructor <;> rfl
+theorem fair_award_term_flexibility_term_depends_on_terminationSetOut :
+    (fair_award_term_flexibility_term true true true false true true true = false) ∧
+      fair_award_term_flexibility_term true true true true true true true = true := by constructor <;> rfl
+theorem fair_award_term_flexibility_term_depends_on_writingSignatureRequired :
+    (fair_award_term_flexibility_term true true true true false true true = false) ∧
+      fair_award_term_flexibility_term true true true true true true true = true := by constructor <;> rfl
+theorem fair_award_term_flexibility_term_depends_on_copyRequired :
+    (fair_award_term_flexibility_term true true true true true false true = false) ∧
+      fair_award_term_flexibility_term true true true true true true true = true := by constructor <;> rfl
+theorem fair_award_term_flexibility_term_depends_on_noOtherApprovalExceptParent :
+    (fair_award_term_flexibility_term true true true true true true false = false) ∧
+      fair_award_term_flexibility_term true true true true true true true = true := by constructor <;> rfl
+theorem fair_award_term_flexibility_term_rejecting_assignment :
+    fair_award_term_flexibility_term false false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsections 144(1)–(3) describe an arrangement under the term meeting genuine needs, affecting that employee and employer and taken as an award term.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 3 — Terms of modern awards / Subdivision C — Terms that must be included in modern awards / section 144 Flexibility terms.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: fd6d7029adc364ba5137d33758c666a8e73659bb8c9ac0c68cc8015ecbba8d0c. -/
+def fair_award_term_flexibility_effect (agreedUnderFlexibilityTerm genuineNeeds : Bool) : Bool :=
+  (agreedUnderFlexibilityTerm && genuineNeeds)
+theorem fair_award_term_flexibility_effect_satisfying_assignment :
+    fair_award_term_flexibility_effect true true = true := rfl
+theorem fair_award_term_flexibility_effect_depends_on_agreedUnderFlexibilityTerm :
+    (fair_award_term_flexibility_effect false true = false) ∧
+      fair_award_term_flexibility_effect true true = true := by constructor <;> rfl
+theorem fair_award_term_flexibility_effect_depends_on_genuineNeeds :
+    (fair_award_term_flexibility_effect true false = false) ∧
+      fair_award_term_flexibility_effect true true = true := by constructor <;> rfl
+theorem fair_award_term_flexibility_effect_rejecting_assignment :
+    fair_award_term_flexibility_effect false false = false := rfl
+
+/- Reviewed on 2026-12-18. Section 145(1) applies to an agreed arrangement purporting to be an individual flexibility arrangement that fails a section 144 requirement.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 3 — Terms of modern awards / Subdivision C — Terms that must be included in modern awards / section 145 Effect of individual flexibility arrangement that does not meet requirements of flexibility term.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 4947bfe9e5264656b42e040e9ac642d7f6593329187cd546f32bfc92086deede. -/
+def fair_award_term_defective_trigger (purportsUnderTerm fails144Requirement : Bool) : Bool :=
+  (purportsUnderTerm && fails144Requirement)
+theorem fair_award_term_defective_trigger_satisfying_assignment :
+    fair_award_term_defective_trigger true true = true := rfl
+theorem fair_award_term_defective_trigger_depends_on_purportsUnderTerm :
+    (fair_award_term_defective_trigger false true = false) ∧
+      fair_award_term_defective_trigger true true = true := by constructor <;> rfl
+theorem fair_award_term_defective_trigger_depends_on_fails144Requirement :
+    (fair_award_term_defective_trigger true false = false) ∧
+      fair_award_term_defective_trigger true true = true := by constructor <;> rfl
+theorem fair_award_term_defective_trigger_rejecting_assignment :
+    fair_award_term_defective_trigger false false = false := rfl
+
+/- Reviewed on 2026-12-18. Under subsection 145(3), where the employer is required to ensure the requirement, the employer contravenes the flexibility term.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 3 — Terms of modern awards / Subdivision C — Terms that must be included in modern awards / section 145 Effect of individual flexibility arrangement that does not meet requirements of flexibility term.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 4947bfe9e5264656b42e040e9ac642d7f6593329187cd546f32bfc92086deede. -/
+def fair_award_term_defective_breach (section145Applies employerRequiredToEnsure : Bool) : Bool :=
+  (section145Applies && employerRequiredToEnsure)
+theorem fair_award_term_defective_breach_satisfying_assignment :
+    fair_award_term_defective_breach true true = true := rfl
+theorem fair_award_term_defective_breach_depends_on_section145Applies :
+    (fair_award_term_defective_breach false true = false) ∧
+      fair_award_term_defective_breach true true = true := by constructor <;> rfl
+theorem fair_award_term_defective_breach_depends_on_employerRequiredToEnsure :
+    (fair_award_term_defective_breach true false = false) ∧
+      fair_award_term_defective_breach true true = true := by constructor <;> rfl
+theorem fair_award_term_defective_breach_rejecting_assignment :
+    fair_award_term_defective_breach false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection 145(2) gives the arrangement effect as if it were an individual flexibility arrangement.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 3 — Terms of modern awards / Subdivision C — Terms that must be included in modern awards / section 145 Effect of individual flexibility arrangement that does not meet requirements of flexibility term.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 4947bfe9e5264656b42e040e9ac642d7f6593329187cd546f32bfc92086deede. -/
+def fair_award_term_defective_effect (section145Applies : Bool) : Bool :=
+  section145Applies
+theorem fair_award_term_defective_effect_satisfying_assignment :
+    fair_award_term_defective_effect true = true := rfl
+theorem fair_award_term_defective_effect_depends_on_section145Applies :
+    (fair_award_term_defective_effect false = false) ∧
+      fair_award_term_defective_effect true = true := by constructor <;> rfl
+theorem fair_award_term_defective_effect_rejecting_assignment :
+    fair_award_term_defective_effect false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection 145(4) adds termination by either party on written notice of no more than 28 days or by mutual written agreement at any time.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 3 — Terms of modern awards / Subdivision C — Terms that must be included in modern awards / section 145 Effect of individual flexibility arrangement that does not meet requirements of flexibility term.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 4947bfe9e5264656b42e040e9ac642d7f6593329187cd546f32bfc92086deede. -/
+def fair_award_term_termination_route (writtenNoticeEitherParty noticeAtMost28Days mutualWrittenAgreement : Bool) : Bool :=
+  ((writtenNoticeEitherParty && noticeAtMost28Days) || mutualWrittenAgreement)
+theorem fair_award_term_termination_route_satisfying_assignment :
+    fair_award_term_termination_route false false true = true := rfl
+theorem fair_award_term_termination_route_depends_on_writtenNoticeEitherParty :
+    (fair_award_term_termination_route false true false = false) ∧
+      fair_award_term_termination_route true true false = true := by constructor <;> rfl
+theorem fair_award_term_termination_route_depends_on_noticeAtMost28Days :
+    (fair_award_term_termination_route true false false = false) ∧
+      fair_award_term_termination_route true true false = true := by constructor <;> rfl
+theorem fair_award_term_termination_route_depends_on_mutualWrittenAgreement :
+    (fair_award_term_termination_route false false false = false) ∧
+      fair_award_term_termination_route false false true = true := by constructor <;> rfl
+theorem fair_award_term_termination_route_rejecting_assignment :
+    fair_award_term_termination_route false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Section 145A requires a consultation term for regular rosters or ordinary hours, representation, information, invitations for views including family or caring impacts, and consideration of views.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 3 — Terms of modern awards / Subdivision C — Terms that must be included in modern awards / section 145A Consultation about changes to rosters or hours of work.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: ff55732f47f522223548cb452270ae3484b50f47b733ae094a31683cb0273e59. -/
+def fair_award_term_consultation_term (consultRosterOrHours representation information inviteViews considerViews : Bool) : Bool :=
+  (consultRosterOrHours && representation && information && inviteViews && considerViews)
+theorem fair_award_term_consultation_term_satisfying_assignment :
+    fair_award_term_consultation_term true true true true true = true := rfl
+theorem fair_award_term_consultation_term_depends_on_consultRosterOrHours :
+    (fair_award_term_consultation_term false true true true true = false) ∧
+      fair_award_term_consultation_term true true true true true = true := by constructor <;> rfl
+theorem fair_award_term_consultation_term_depends_on_representation :
+    (fair_award_term_consultation_term true false true true true = false) ∧
+      fair_award_term_consultation_term true true true true true = true := by constructor <;> rfl
+theorem fair_award_term_consultation_term_depends_on_information :
+    (fair_award_term_consultation_term true true false true true = false) ∧
+      fair_award_term_consultation_term true true true true true = true := by constructor <;> rfl
+theorem fair_award_term_consultation_term_depends_on_inviteViews :
+    (fair_award_term_consultation_term true true true false true = false) ∧
+      fair_award_term_consultation_term true true true true true = true := by constructor <;> rfl
+theorem fair_award_term_consultation_term_depends_on_considerViews :
+    (fair_award_term_consultation_term true true true true false = false) ∧
+      fair_award_term_consultation_term true true true true true = true := by constructor <;> rfl
+theorem fair_award_term_consultation_term_rejecting_assignment :
+    fair_award_term_consultation_term false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Section 146 requires a dispute procedure covering award matters and the NES.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 3 — Terms of modern awards / Subdivision C — Terms that must be included in modern awards / section 146 Terms about settling disputes.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: badcd7eb0a5278acc558ce9d1c16225687325b2f5185bac852a650e72b208615. -/
+def fair_award_term_dispute_term (awardMatters nesMatters : Bool) : Bool :=
+  (awardMatters && nesMatters)
+theorem fair_award_term_dispute_term_satisfying_assignment :
+    fair_award_term_dispute_term true true = true := rfl
+theorem fair_award_term_dispute_term_depends_on_awardMatters :
+    (fair_award_term_dispute_term false true = false) ∧
+      fair_award_term_dispute_term true true = true := by constructor <;> rfl
+theorem fair_award_term_dispute_term_depends_on_nesMatters :
+    (fair_award_term_dispute_term true false = false) ∧
+      fair_award_term_dispute_term true true = true := by constructor <;> rfl
+theorem fair_award_term_dispute_term_rejecting_assignment :
+    fair_award_term_dispute_term false false = false := rfl
+
+/- Reviewed on 2026-12-18. Section 147 requires ordinary-hours terms for each covered classification and permitted employment type.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 3 — Terms of modern awards / Subdivision C — Terms that must be included in modern awards / section 147 Ordinary hours of work.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: cb0461c32b94a38ac1d7205947f23f9e9a269211f364a39d94577cfe5dd5f083. -/
+def fair_award_term_ordinary_hours (specifiesOrDetermines eachClassAndType : Bool) : Bool :=
+  (specifiesOrDetermines && eachClassAndType)
+theorem fair_award_term_ordinary_hours_satisfying_assignment :
+    fair_award_term_ordinary_hours true true = true := rfl
+theorem fair_award_term_ordinary_hours_depends_on_specifiesOrDetermines :
+    (fair_award_term_ordinary_hours false true = false) ∧
+      fair_award_term_ordinary_hours true true = true := by constructor <;> rfl
+theorem fair_award_term_ordinary_hours_depends_on_eachClassAndType :
+    (fair_award_term_ordinary_hours true false = false) ∧
+      fair_award_term_ordinary_hours true true = true := by constructor <;> rfl
+theorem fair_award_term_ordinary_hours_rejecting_assignment :
+    fair_award_term_ordinary_hours false false = false := rfl
+
+/- Reviewed on 2026-12-18. If the award defines or describes covered employees as pieceworkers, it must specify or provide for base and full rates for NES purposes.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 3 — Terms of modern awards / Subdivision C — Terms that must be included in modern awards / section 148 Base and full rates of pay for pieceworkers.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 84214da09a43473e11f2e81d3ca16d3243a4c39e68dd82897e007340ecde7469. -/
+def fair_award_term_pieceworker_requirement (definesPieceworkers ratesSpecifiedOrDetermined : Bool) : Bool :=
+  ((!definesPieceworkers) || ratesSpecifiedOrDetermined)
+theorem fair_award_term_pieceworker_requirement_satisfying_assignment :
+    fair_award_term_pieceworker_requirement false false = true := rfl
+theorem fair_award_term_pieceworker_requirement_depends_on_definesPieceworkers :
+    (fair_award_term_pieceworker_requirement false false = true) ∧
+      fair_award_term_pieceworker_requirement true false = false := by constructor <;> rfl
+theorem fair_award_term_pieceworker_requirement_depends_on_ratesSpecifiedOrDetermined :
+    (fair_award_term_pieceworker_requirement true false = false) ∧
+      fair_award_term_pieceworker_requirement true true = true := by constructor <;> rfl
+theorem fair_award_term_pieceworker_requirement_rejecting_assignment :
+    fair_award_term_pieceworker_requirement true false = false := rfl
+
+/- Reviewed on 2026-12-18. An allowance the FWC considers should vary with award wage rates requires an automatic variation term. The relevantAllowance finding includes that consideration.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 3 — Terms of modern awards / Subdivision C — Terms that must be included in modern awards / section 149 Automatic variation of allowances.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 6fa655090e13d8edf72337440b67a8618fe3e931e1cba32015913c3a3b1b94e0. -/
+def fair_award_term_allowance_variation (relevantAllowance automaticVariationTerm : Bool) : Bool :=
+  ((!relevantAllowance) || automaticVariationTerm)
+theorem fair_award_term_allowance_variation_satisfying_assignment :
+    fair_award_term_allowance_variation false false = true := rfl
+theorem fair_award_term_allowance_variation_depends_on_relevantAllowance :
+    (fair_award_term_allowance_variation false false = true) ∧
+      fair_award_term_allowance_variation true false = false := by constructor <;> rfl
+theorem fair_award_term_allowance_variation_depends_on_automaticVariationTerm :
+    (fair_award_term_allowance_variation true false = false) ∧
+      fair_award_term_allowance_variation true true = true := by constructor <;> rfl
+theorem fair_award_term_allowance_variation_rejecting_assignment :
+    fair_award_term_allowance_variation true false = false := rfl
+
+/- Reviewed on 2026-12-18. Section 150 prohibits an objectionable term. Its defined character is supplied.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 3 — Terms of modern awards / Subdivision D — Terms that must not be included in modern awards / section 150 Objectionable terms.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 001cce739d629b559a1e68332d3bbb8f315c6f528d678941f2480b0988fc3238. -/
+def fair_award_term_objectionable (objectionableTerm : Bool) : Bool :=
+  objectionableTerm
+theorem fair_award_term_objectionable_satisfying_assignment :
+    fair_award_term_objectionable true = true := rfl
+theorem fair_award_term_objectionable_depends_on_objectionableTerm :
+    (fair_award_term_objectionable false = false) ∧
+      fair_award_term_objectionable true = true := by constructor <;> rfl
+theorem fair_award_term_objectionable_rejecting_assignment :
+    fair_award_term_objectionable false = false := rfl
+
+/- Reviewed on 2026-12-18. Section 151 prohibits terms having no effect under subsection 326(1), (3) or (4).
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 3 — Terms of modern awards / Subdivision D — Terms that must not be included in modern awards / section 151 Terms about payments and deductions for benefit of employer etc..
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: b1b3be03e001547e203912bac1e16796145d9cf24b20366d3d196bc5e227f88e. -/
+def fair_award_term_payment_deduction (noEffect326_1 noEffect326_3 noEffect326_4 : Bool) : Bool :=
+  (noEffect326_1 || noEffect326_3 || noEffect326_4)
+theorem fair_award_term_payment_deduction_satisfying_assignment :
+    fair_award_term_payment_deduction false false true = true := rfl
+theorem fair_award_term_payment_deduction_depends_on_noEffect326_1 :
+    (fair_award_term_payment_deduction false false false = false) ∧
+      fair_award_term_payment_deduction true false false = true := by constructor <;> rfl
+theorem fair_award_term_payment_deduction_depends_on_noEffect326_3 :
+    (fair_award_term_payment_deduction false false false = false) ∧
+      fair_award_term_payment_deduction false true false = true := by constructor <;> rfl
+theorem fair_award_term_payment_deduction_depends_on_noEffect326_4 :
+    (fair_award_term_payment_deduction false false false = false) ∧
+      fair_award_term_payment_deduction false false true = true := by constructor <;> rfl
+theorem fair_award_term_payment_deduction_rejecting_assignment :
+    fair_award_term_payment_deduction false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Section 152 prohibits award terms requiring or authorising an organisation official to enter premises for the specified discussions, interviews or inspections.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 3 — Terms of modern awards / Subdivision D — Terms that must not be included in modern awards / section 152 Terms about right of entry.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: d15f80777b61407fcd4a3a26d70e84a52c6f9cbfbef8613078e899b009a61bb2. -/
+def fair_award_term_entry (requiresOrAuthorisesEntry discussionsOrInterviews inspectWorkProcessObject : Bool) : Bool :=
+  (requiresOrAuthorisesEntry && (discussionsOrInterviews || inspectWorkProcessObject))
+theorem fair_award_term_entry_satisfying_assignment :
+    fair_award_term_entry true false true = true := rfl
+theorem fair_award_term_entry_depends_on_requiresOrAuthorisesEntry :
+    (fair_award_term_entry false false true = false) ∧
+      fair_award_term_entry true false true = true := by constructor <;> rfl
+theorem fair_award_term_entry_depends_on_discussionsOrInterviews :
+    (fair_award_term_entry true false false = false) ∧
+      fair_award_term_entry true true false = true := by constructor <;> rfl
+theorem fair_award_term_entry_depends_on_inspectWorkProcessObject :
+    (fair_award_term_entry true false false = false) ∧
+      fair_award_term_entry true false true = true := by constructor <;> rfl
+theorem fair_award_term_entry_rejecting_assignment :
+    fair_award_term_entry false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection 153(2)(b) applies to staff of a qualifying religious institution, in good faith to avoid injury to adherents’ religious susceptibilities.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 3 — Terms of modern awards / Subdivision D — Terms that must not be included in modern awards / section 153 Terms that are discriminatory.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 91b34ebb744bdfb6f3e3bfcd0d9561891ae5a10ef3211d9c3ac94fd8cf231b09. -/
+def fair_award_term_religious_exception (religiousInstitutionStaff goodFaith avoidReligiousInjury : Bool) : Bool :=
+  (religiousInstitutionStaff && goodFaith && avoidReligiousInjury)
+theorem fair_award_term_religious_exception_satisfying_assignment :
+    fair_award_term_religious_exception true true true = true := rfl
+theorem fair_award_term_religious_exception_depends_on_religiousInstitutionStaff :
+    (fair_award_term_religious_exception false true true = false) ∧
+      fair_award_term_religious_exception true true true = true := by constructor <;> rfl
+theorem fair_award_term_religious_exception_depends_on_goodFaith :
+    (fair_award_term_religious_exception true false true = false) ∧
+      fair_award_term_religious_exception true true true = true := by constructor <;> rfl
+theorem fair_award_term_religious_exception_depends_on_avoidReligiousInjury :
+    (fair_award_term_religious_exception true true false = false) ∧
+      fair_award_term_religious_exception true true true = true := by constructor <;> rfl
+theorem fair_award_term_religious_exception_rejecting_assignment :
+    fair_award_term_religious_exception false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Section 153 prohibits discrimination on the listed grounds, subject to inherent requirements, the religious exception and the limited minimum-wage rule in subsection (3).
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 3 — Terms of modern awards / Subdivision D — Terms that must not be included in modern awards / section 153 Terms that are discriminatory.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 91b34ebb744bdfb6f3e3bfcd0d9561891ae5a10ef3211d9c3ac94fd8cf231b09. -/
+def fair_award_term_discrimination (protectedGroundDiscrimination inherentRequirements religiousException wageCategoryOnly : Bool) : Bool :=
+  (protectedGroundDiscrimination && (!(inherentRequirements || religiousException || wageCategoryOnly)))
+theorem fair_award_term_discrimination_satisfying_assignment :
+    fair_award_term_discrimination true false false false = true := rfl
+theorem fair_award_term_discrimination_depends_on_protectedGroundDiscrimination :
+    (fair_award_term_discrimination false false false false = false) ∧
+      fair_award_term_discrimination true false false false = true := by constructor <;> rfl
+theorem fair_award_term_discrimination_depends_on_inherentRequirements :
+    (fair_award_term_discrimination true false false false = true) ∧
+      fair_award_term_discrimination true true false false = false := by constructor <;> rfl
+theorem fair_award_term_discrimination_depends_on_religiousException :
+    (fair_award_term_discrimination true false false false = true) ∧
+      fair_award_term_discrimination true false true false = false := by constructor <;> rfl
+theorem fair_award_term_discrimination_depends_on_wageCategoryOnly :
+    (fair_award_term_discrimination true false false false = true) ∧
+      fair_award_term_discrimination true false false true = false := by constructor <;> rfl
+theorem fair_award_term_discrimination_rejecting_assignment :
+    fair_award_term_discrimination false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection 154(1) identifies terms determined by State or Territory boundaries or expressed to operate in some but not all jurisdictions.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 3 — Terms of modern awards / Subdivision D — Terms that must not be included in modern awards / section 154 Terms that contain State ‑ based differences.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 4c302d6d21bcc2c6d87dda2750558300dfcbef99366458fd134639af3d932264. -/
+def fair_award_term_state_difference (boundaryReference operatesSomeNotAllStates : Bool) : Bool :=
+  (boundaryReference || operatesSomeNotAllStates)
+theorem fair_award_term_state_difference_satisfying_assignment :
+    fair_award_term_state_difference false true = true := rfl
+theorem fair_award_term_state_difference_depends_on_boundaryReference :
+    (fair_award_term_state_difference false false = false) ∧
+      fair_award_term_state_difference true false = true := by constructor <;> rfl
+theorem fair_award_term_state_difference_depends_on_operatesSomeNotAllStates :
+    (fair_award_term_state_difference false false = false) ∧
+      fair_award_term_state_difference false true = true := by constructor <;> rfl
+theorem fair_award_term_state_difference_rejecting_assignment :
+    fair_award_term_state_difference false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsections (2)–(3) permit qualifying terms for up to five years from first award operation, including a transfer without extended class coverage.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 3 — Terms of modern awards / Subdivision D — Terms that must not be included in modern awards / section 154 Terms that contain State ‑ based differences.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 4c302d6d21bcc2c6d87dda2750558300dfcbef99366458fd134639af3d932264. -/
+def fair_award_term_state_permission (modernisationIncluded validTransfer withinFiveYears : Bool) : Bool :=
+  ((modernisationIncluded || validTransfer) && withinFiveYears)
+theorem fair_award_term_state_permission_satisfying_assignment :
+    fair_award_term_state_permission false true true = true := rfl
+theorem fair_award_term_state_permission_depends_on_modernisationIncluded :
+    (fair_award_term_state_permission false false true = false) ∧
+      fair_award_term_state_permission true false true = true := by constructor <;> rfl
+theorem fair_award_term_state_permission_depends_on_validTransfer :
+    (fair_award_term_state_permission false false true = false) ∧
+      fair_award_term_state_permission false true true = true := by constructor <;> rfl
+theorem fair_award_term_state_permission_depends_on_withinFiveYears :
+    (fair_award_term_state_permission false true false = false) ∧
+      fair_award_term_state_permission false true true = true := by constructor <;> rfl
+theorem fair_award_term_state_permission_rejecting_assignment :
+    fair_award_term_state_permission false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Section 155 prohibits modern award terms dealing with long service leave.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 3 — Terms of modern awards / Subdivision D — Terms that must not be included in modern awards / section 155 Terms dealing with long service leave.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 214f5d3298705dbe82135bab59d5301574e6d72ca9f2aacf187c0a1fff8d777d. -/
+def fair_award_term_long_service (dealsWithLongServiceLeave : Bool) : Bool :=
+  dealsWithLongServiceLeave
+theorem fair_award_term_long_service_satisfying_assignment :
+    fair_award_term_long_service true = true := rfl
+theorem fair_award_term_long_service_depends_on_dealsWithLongServiceLeave :
+    (fair_award_term_long_service false = false) ∧
+      fair_award_term_long_service true = true := by constructor <;> rfl
+theorem fair_award_term_long_service_rejecting_assignment :
+    fair_award_term_long_service false = false := rfl
+
 def fair_work_act_section_340_protection_truth_table : List Bool :=
   (booleanAssignments 6).map (fun inputs =>
     match inputs with
@@ -25003,5 +25906,569 @@ theorem fair_instrument_single_replaces_supported_input_assignments_are_distinct
 theorem fair_instrument_single_replaces_supported_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
 theorem fair_instrument_single_replaces_supported_truth_table_true_count : booleanTrueCount fair_instrument_single_replaces_supported_truth_table = 1 := by decide
 theorem fair_instrument_single_replaces_supported_truth_table_false_count : booleanFalseCount fair_instrument_single_replaces_supported_truth_table = 7 := by decide
+
+def fair_award_term_inclusion_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [permittedOrRequired, subdivisionDContravention, section55Contravention] =>
+        fair_award_term_inclusion permittedOrRequired subdivisionDContravention section55Contravention
+    | _ => false)
+theorem fair_award_term_inclusion_truth_table_row_count : fair_award_term_inclusion_truth_table.length = 8 := by simp [fair_award_term_inclusion_truth_table, booleanAssignments_length]
+theorem fair_award_term_inclusion_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fair_award_term_inclusion_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fair_award_term_inclusion_truth_table_true_count : booleanTrueCount fair_award_term_inclusion_truth_table = 1 := by decide
+theorem fair_award_term_inclusion_truth_table_false_count : booleanFalseCount fair_award_term_inclusion_truth_table = 7 := by decide
+
+def fair_award_term_ineffective_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [contravenes136] =>
+        fair_award_term_ineffective contravenes136
+    | _ => false)
+theorem fair_award_term_ineffective_truth_table_row_count : fair_award_term_ineffective_truth_table.length = 2 := by simp [fair_award_term_ineffective_truth_table, booleanAssignments_length]
+theorem fair_award_term_ineffective_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fair_award_term_ineffective_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fair_award_term_ineffective_truth_table_true_count : booleanTrueCount fair_award_term_ineffective_truth_table = 1 := by decide
+theorem fair_award_term_ineffective_truth_table_false_count : booleanFalseCount fair_award_term_ineffective_truth_table = 1 := by decide
+
+def fair_award_term_necessary_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [permittedOrRequired, awardsObjectiveNecessary, wagesObjectiveApplies, wagesObjectiveNecessary] =>
+        fair_award_term_necessary permittedOrRequired awardsObjectiveNecessary wagesObjectiveApplies wagesObjectiveNecessary
+    | _ => false)
+theorem fair_award_term_necessary_truth_table_row_count : fair_award_term_necessary_truth_table.length = 16 := by simp [fair_award_term_necessary_truth_table, booleanAssignments_length]
+theorem fair_award_term_necessary_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem fair_award_term_necessary_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem fair_award_term_necessary_truth_table_true_count : booleanTrueCount fair_award_term_necessary_truth_table = 3 := by decide
+theorem fair_award_term_necessary_truth_table_false_count : booleanFalseCount fair_award_term_necessary_truth_table = 13 := by decide
+
+def fair_award_term_general_matter_truth_table : List Bool :=
+  (booleanAssignments 9).map (fun inputs =>
+    match inputs with
+    | [wages, employmentType, workTiming, overtime, penalty, allowances, leave, superannuation, consultation] =>
+        fair_award_term_general_matter wages employmentType workTiming overtime penalty allowances leave superannuation consultation
+    | _ => false)
+theorem fair_award_term_general_matter_truth_table_row_count : fair_award_term_general_matter_truth_table.length = 512 := by simp [fair_award_term_general_matter_truth_table, booleanAssignments_length]
+theorem fair_award_term_general_matter_input_assignments_are_distinct : (booleanAssignments 9).Nodup := booleanAssignments_nodup 9
+theorem fair_award_term_general_matter_input_rows_have_expected_width : (booleanAssignments 9).all (fun row => row.length == 9) = true := booleanAssignments_width_all 9
+theorem fair_award_term_general_matter_truth_table_true_count : booleanTrueCount fair_award_term_general_matter_truth_table = 511 := by decide
+theorem fair_award_term_general_matter_truth_table_false_count : booleanFalseCount fair_award_term_general_matter_truth_table = 1 := by decide
+
+def fair_award_term_annualised_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [workPatterns, alternativePayment, individualSafeguards] =>
+        fair_award_term_annualised workPatterns alternativePayment individualSafeguards
+    | _ => false)
+theorem fair_award_term_annualised_truth_table_row_count : fair_award_term_annualised_truth_table.length = 8 := by simp [fair_award_term_annualised_truth_table, booleanAssignments_length]
+theorem fair_award_term_annualised_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fair_award_term_annualised_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fair_award_term_annualised_truth_table_true_count : booleanTrueCount fair_award_term_annualised_truth_table = 1 := by decide
+theorem fair_award_term_annualised_truth_table_false_count : booleanFalseCount fair_award_term_annualised_truth_table = 7 := by decide
+
+def fair_award_term_allowance_identified_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [allowanceIncluded, separatelyClearlyIdentified] =>
+        fair_award_term_allowance_identified allowanceIncluded separatelyClearlyIdentified
+    | _ => false)
+theorem fair_award_term_allowance_identified_truth_table_row_count : fair_award_term_allowance_identified_truth_table.length = 4 := by simp [fair_award_term_allowance_identified_truth_table, booleanAssignments_length]
+theorem fair_award_term_allowance_identified_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fair_award_term_allowance_identified_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fair_award_term_allowance_identified_truth_table_true_count : booleanTrueCount fair_award_term_allowance_identified_truth_table = 3 := by decide
+theorem fair_award_term_allowance_identified_truth_table_false_count : booleanFalseCount fair_award_term_allowance_identified_truth_table = 1 := by decide
+
+def fair_award_term_outworker_subject_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [employerConditions, entityArrangesWork, oftenOutworkerWork] =>
+        fair_award_term_outworker_subject employerConditions entityArrangesWork oftenOutworkerWork
+    | _ => false)
+theorem fair_award_term_outworker_subject_truth_table_row_count : fair_award_term_outworker_subject_truth_table.length = 8 := by simp [fair_award_term_outworker_subject_truth_table, booleanAssignments_length]
+theorem fair_award_term_outworker_subject_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fair_award_term_outworker_subject_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fair_award_term_outworker_subject_truth_table_true_count : booleanTrueCount fair_award_term_outworker_subject_truth_table = 5 := by decide
+theorem fair_award_term_outworker_subject_truth_table_false_count : booleanFalseCount fair_award_term_outworker_subject_truth_table = 3 := by decide
+
+def fair_award_term_outworker_term_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [directOutworker, incidentalToOutworker, machineryForOutworker] =>
+        fair_award_term_outworker_term directOutworker incidentalToOutworker machineryForOutworker
+    | _ => false)
+theorem fair_award_term_outworker_term_truth_table_row_count : fair_award_term_outworker_term_truth_table.length = 8 := by simp [fair_award_term_outworker_term_truth_table, booleanAssignments_length]
+theorem fair_award_term_outworker_term_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fair_award_term_outworker_term_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fair_award_term_outworker_term_truth_table_true_count : booleanTrueCount fair_award_term_outworker_term_truth_table = 7 := by decide
+theorem fair_award_term_outworker_term_truth_table_false_count : booleanFalseCount fair_award_term_outworker_term_truth_table = 1 := by decide
+
+def fair_award_term_redundancy_scheme_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [modernisationIncluded, subsection2Transfer] =>
+        fair_award_term_redundancy_scheme modernisationIncluded subsection2Transfer
+    | _ => false)
+theorem fair_award_term_redundancy_scheme_truth_table_row_count : fair_award_term_redundancy_scheme_truth_table.length = 4 := by simp [fair_award_term_redundancy_scheme_truth_table, booleanAssignments_length]
+theorem fair_award_term_redundancy_scheme_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fair_award_term_redundancy_scheme_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fair_award_term_redundancy_scheme_truth_table_true_count : booleanTrueCount fair_award_term_redundancy_scheme_truth_table = 3 := by decide
+theorem fair_award_term_redundancy_scheme_truth_table_false_count : booleanFalseCount fair_award_term_redundancy_scheme_truth_table = 1 := by decide
+
+def fair_award_term_redundancy_transfer_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [existingScheme, otherAwardReplacesCoverage, noExtendedClasses] =>
+        fair_award_term_redundancy_transfer existingScheme otherAwardReplacesCoverage noExtendedClasses
+    | _ => false)
+theorem fair_award_term_redundancy_transfer_truth_table_row_count : fair_award_term_redundancy_transfer_truth_table.length = 8 := by simp [fair_award_term_redundancy_transfer_truth_table, booleanAssignments_length]
+theorem fair_award_term_redundancy_transfer_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fair_award_term_redundancy_transfer_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fair_award_term_redundancy_transfer_truth_table_true_count : booleanTrueCount fair_award_term_redundancy_transfer_truth_table = 1 := by decide
+theorem fair_award_term_redundancy_transfer_truth_table_false_count : booleanFalseCount fair_award_term_redundancy_transfer_truth_table = 7 := by decide
+
+def fair_award_term_redundancy_variation_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [paymentVariation, subdivisionBVariation, noExtendedClasses, retainsIndustryCharacter] =>
+        fair_award_term_redundancy_variation paymentVariation subdivisionBVariation noExtendedClasses retainsIndustryCharacter
+    | _ => false)
+theorem fair_award_term_redundancy_variation_truth_table_row_count : fair_award_term_redundancy_variation_truth_table.length = 16 := by simp [fair_award_term_redundancy_variation_truth_table, booleanAssignments_length]
+theorem fair_award_term_redundancy_variation_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem fair_award_term_redundancy_variation_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem fair_award_term_redundancy_variation_truth_table_true_count : booleanTrueCount fair_award_term_redundancy_variation_truth_table = 3 := by decide
+theorem fair_award_term_redundancy_variation_truth_table_false_count : booleanFalseCount fair_award_term_redundancy_variation_truth_table = 13 := by decide
+
+def fair_award_term_redundancy_omit_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [underDivision5] =>
+        fair_award_term_redundancy_omit underDivision5
+    | _ => false)
+theorem fair_award_term_redundancy_omit_truth_table_row_count : fair_award_term_redundancy_omit_truth_table.length = 2 := by simp [fair_award_term_redundancy_omit_truth_table, booleanAssignments_length]
+theorem fair_award_term_redundancy_omit_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fair_award_term_redundancy_omit_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fair_award_term_redundancy_omit_truth_table_true_count : booleanTrueCount fair_award_term_redundancy_omit_truth_table = 1 := by decide
+theorem fair_award_term_redundancy_omit_truth_table_false_count : booleanFalseCount fair_award_term_redundancy_omit_truth_table = 1 := by decide
+
+def fair_award_term_fixed_term_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [identifiablePeriodTermination] =>
+        fair_award_term_fixed_term identifiablePeriodTermination
+    | _ => false)
+theorem fair_award_term_fixed_term_truth_table_row_count : fair_award_term_fixed_term_truth_table.length = 2 := by simp [fair_award_term_fixed_term_truth_table, booleanAssignments_length]
+theorem fair_award_term_fixed_term_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fair_award_term_fixed_term_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fair_award_term_fixed_term_truth_table_true_count : booleanTrueCount fair_award_term_fixed_term_truth_table = 1 := by decide
+theorem fair_award_term_fixed_term_truth_table_false_count : booleanFalseCount fair_award_term_fixed_term_truth_table = 1 := by decide
+
+def fair_award_term_fixed_term_circumstance_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [section333ECircumstance] =>
+        fair_award_term_fixed_term_circumstance section333ECircumstance
+    | _ => false)
+theorem fair_award_term_fixed_term_circumstance_truth_table_row_count : fair_award_term_fixed_term_circumstance_truth_table.length = 2 := by simp [fair_award_term_fixed_term_circumstance_truth_table, booleanAssignments_length]
+theorem fair_award_term_fixed_term_circumstance_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fair_award_term_fixed_term_circumstance_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fair_award_term_fixed_term_circumstance_truth_table_true_count : booleanTrueCount fair_award_term_fixed_term_circumstance_truth_table = 1 := by decide
+theorem fair_award_term_fixed_term_circumstance_truth_table_false_count : booleanFalseCount fair_award_term_fixed_term_circumstance_truth_table = 1 := by decide
+
+def fair_award_term_incidental_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [permittedOrRequired, essentialPracticalOperation] =>
+        fair_award_term_incidental permittedOrRequired essentialPracticalOperation
+    | _ => false)
+theorem fair_award_term_incidental_truth_table_row_count : fair_award_term_incidental_truth_table.length = 4 := by simp [fair_award_term_incidental_truth_table, booleanAssignments_length]
+theorem fair_award_term_incidental_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fair_award_term_incidental_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fair_award_term_incidental_truth_table_true_count : booleanTrueCount fair_award_term_incidental_truth_table = 1 := by decide
+theorem fair_award_term_incidental_truth_table_false_count : booleanFalseCount fair_award_term_incidental_truth_table = 3 := by decide
+
+def fair_award_term_machinery_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [machineryMatter] =>
+        fair_award_term_machinery machineryMatter
+    | _ => false)
+theorem fair_award_term_machinery_truth_table_row_count : fair_award_term_machinery_truth_table.length = 2 := by simp [fair_award_term_machinery_truth_table, booleanAssignments_length]
+theorem fair_award_term_machinery_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fair_award_term_machinery_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fair_award_term_machinery_truth_table_true_count : booleanTrueCount fair_award_term_machinery_truth_table = 1 := by decide
+theorem fair_award_term_machinery_truth_table_false_count : booleanFalseCount fair_award_term_machinery_truth_table = 1 := by decide
+
+def fair_award_term_general_scope_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [modernEnterprise, stateReferencePublicSector] =>
+        fair_award_term_general_scope modernEnterprise stateReferencePublicSector
+    | _ => false)
+theorem fair_award_term_general_scope_truth_table_row_count : fair_award_term_general_scope_truth_table.length = 4 := by simp [fair_award_term_general_scope_truth_table, booleanAssignments_length]
+theorem fair_award_term_general_scope_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fair_award_term_general_scope_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fair_award_term_general_scope_truth_table_true_count : booleanTrueCount fair_award_term_general_scope_truth_table = 1 := by decide
+theorem fair_award_term_general_scope_truth_table_false_count : booleanFalseCount fair_award_term_general_scope_truth_table = 3 := by decide
+
+def fair_award_term_general_coverage_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [specifiedEmployers, specifiedEmployeeClasses] =>
+        fair_award_term_general_coverage specifiedEmployers specifiedEmployeeClasses
+    | _ => false)
+theorem fair_award_term_general_coverage_truth_table_row_count : fair_award_term_general_coverage_truth_table.length = 4 := by simp [fair_award_term_general_coverage_truth_table, booleanAssignments_length]
+theorem fair_award_term_general_coverage_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fair_award_term_general_coverage_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fair_award_term_general_coverage_truth_table_true_count : booleanTrueCount fair_award_term_general_coverage_truth_table = 1 := by decide
+theorem fair_award_term_general_coverage_truth_table_false_count : booleanFalseCount fair_award_term_general_coverage_truth_table = 3 := by decide
+
+def fair_award_term_organisation_name_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [organisationSpecifiedByName] =>
+        fair_award_term_organisation_name organisationSpecifiedByName
+    | _ => false)
+theorem fair_award_term_organisation_name_truth_table_row_count : fair_award_term_organisation_name_truth_table.length = 2 := by simp [fair_award_term_organisation_name_truth_table, booleanAssignments_length]
+theorem fair_award_term_organisation_name_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fair_award_term_organisation_name_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fair_award_term_organisation_name_truth_table_true_count : booleanTrueCount fair_award_term_organisation_name_truth_table = 1 := by decide
+theorem fair_award_term_organisation_name_truth_table_false_count : booleanFalseCount fair_award_term_organisation_name_truth_table = 1 := by decide
+
+def fair_award_term_outworker_scope_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [outworkerEntityCoverage, onlyOutworkerTerms] =>
+        fair_award_term_outworker_scope outworkerEntityCoverage onlyOutworkerTerms
+    | _ => false)
+theorem fair_award_term_outworker_scope_truth_table_row_count : fair_award_term_outworker_scope_truth_table.length = 4 := by simp [fair_award_term_outworker_scope_truth_table, booleanAssignments_length]
+theorem fair_award_term_outworker_scope_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fair_award_term_outworker_scope_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fair_award_term_outworker_scope_truth_table_true_count : booleanTrueCount fair_award_term_outworker_scope_truth_table = 1 := by decide
+theorem fair_award_term_outworker_scope_truth_table_false_count : booleanFalseCount fair_award_term_outworker_scope_truth_table = 3 := by decide
+
+def fair_award_term_traditional_exclusion_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [roleTraditionallyNotCovered, workNotTraditionallyRegulated] =>
+        fair_award_term_traditional_exclusion roleTraditionallyNotCovered workNotTraditionallyRegulated
+    | _ => false)
+theorem fair_award_term_traditional_exclusion_truth_table_row_count : fair_award_term_traditional_exclusion_truth_table.length = 4 := by simp [fair_award_term_traditional_exclusion_truth_table, booleanAssignments_length]
+theorem fair_award_term_traditional_exclusion_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fair_award_term_traditional_exclusion_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fair_award_term_traditional_exclusion_truth_table_true_count : booleanTrueCount fair_award_term_traditional_exclusion_truth_table = 3 := by decide
+theorem fair_award_term_traditional_exclusion_truth_table_false_count : booleanFalseCount fair_award_term_traditional_exclusion_truth_table = 1 := by decide
+
+def fair_award_term_enterprise_exclusion_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [coveredByEnterpriseOrTransitionalInstrument] =>
+        fair_award_term_enterprise_exclusion coveredByEnterpriseOrTransitionalInstrument
+    | _ => false)
+theorem fair_award_term_enterprise_exclusion_truth_table_row_count : fair_award_term_enterprise_exclusion_truth_table.length = 2 := by simp [fair_award_term_enterprise_exclusion_truth_table, booleanAssignments_length]
+theorem fair_award_term_enterprise_exclusion_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fair_award_term_enterprise_exclusion_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fair_award_term_enterprise_exclusion_truth_table_true_count : booleanTrueCount fair_award_term_enterprise_exclusion_truth_table = 1 := by decide
+theorem fair_award_term_enterprise_exclusion_truth_table_false_count : booleanFalseCount fair_award_term_enterprise_exclusion_truth_table = 1 := by decide
+
+def fair_award_term_state_exclusion_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [coveredByStateReferenceOrTransitionalAward] =>
+        fair_award_term_state_exclusion coveredByStateReferenceOrTransitionalAward
+    | _ => false)
+theorem fair_award_term_state_exclusion_truth_table_row_count : fair_award_term_state_exclusion_truth_table.length = 2 := by simp [fair_award_term_state_exclusion_truth_table, booleanAssignments_length]
+theorem fair_award_term_state_exclusion_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fair_award_term_state_exclusion_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fair_award_term_state_exclusion_truth_table_true_count : booleanTrueCount fair_award_term_state_exclusion_truth_table = 1 := by decide
+theorem fair_award_term_state_exclusion_truth_table_false_count : booleanFalseCount fair_award_term_state_exclusion_truth_table = 1 := by decide
+
+def fair_award_term_enterprise_scope_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [singleEnterprise, orFranchiseGroup] =>
+        fair_award_term_enterprise_scope singleEnterprise orFranchiseGroup
+    | _ => false)
+theorem fair_award_term_enterprise_scope_truth_table_row_count : fair_award_term_enterprise_scope_truth_table.length = 4 := by simp [fair_award_term_enterprise_scope_truth_table, booleanAssignments_length]
+theorem fair_award_term_enterprise_scope_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fair_award_term_enterprise_scope_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fair_award_term_enterprise_scope_truth_table_true_count : booleanTrueCount fair_award_term_enterprise_scope_truth_table = 3 := by decide
+theorem fair_award_term_enterprise_scope_truth_table_false_count : booleanFalseCount fair_award_term_enterprise_scope_truth_table = 1 := by decide
+
+def fair_award_term_enterprise_named_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [singleEnterprise, namedEnterprise, franchiseNamed] =>
+        fair_award_term_enterprise_named singleEnterprise namedEnterprise franchiseNamed
+    | _ => false)
+theorem fair_award_term_enterprise_named_truth_table_row_count : fair_award_term_enterprise_named_truth_table.length = 8 := by simp [fair_award_term_enterprise_named_truth_table, booleanAssignments_length]
+theorem fair_award_term_enterprise_named_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fair_award_term_enterprise_named_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fair_award_term_enterprise_named_truth_table_true_count : booleanTrueCount fair_award_term_enterprise_named_truth_table = 5 := by decide
+theorem fair_award_term_enterprise_named_truth_table_false_count : booleanFalseCount fair_award_term_enterprise_named_truth_table = 3 := by decide
+
+def fair_award_term_enterprise_no_outworker_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [outworkerEntityCoverage] =>
+        fair_award_term_enterprise_no_outworker outworkerEntityCoverage
+    | _ => false)
+theorem fair_award_term_enterprise_no_outworker_truth_table_row_count : fair_award_term_enterprise_no_outworker_truth_table.length = 2 := by simp [fair_award_term_enterprise_no_outworker_truth_table, booleanAssignments_length]
+theorem fair_award_term_enterprise_no_outworker_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fair_award_term_enterprise_no_outworker_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fair_award_term_enterprise_no_outworker_truth_table_true_count : booleanTrueCount fair_award_term_enterprise_no_outworker_truth_table = 1 := by decide
+theorem fair_award_term_enterprise_no_outworker_truth_table_false_count : booleanFalseCount fair_award_term_enterprise_no_outworker_truth_table = 1 := by decide
+
+def fair_award_term_state_coverage_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [specifiedStateEmployers, specifiedStateEmployeesOfEmployers] =>
+        fair_award_term_state_coverage specifiedStateEmployers specifiedStateEmployeesOfEmployers
+    | _ => false)
+theorem fair_award_term_state_coverage_truth_table_row_count : fair_award_term_state_coverage_truth_table.length = 4 := by simp [fair_award_term_state_coverage_truth_table, booleanAssignments_length]
+theorem fair_award_term_state_coverage_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fair_award_term_state_coverage_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fair_award_term_state_coverage_truth_table_true_count : booleanTrueCount fair_award_term_state_coverage_truth_table = 1 := by decide
+theorem fair_award_term_state_coverage_truth_table_false_count : booleanFalseCount fair_award_term_state_coverage_truth_table = 3 := by decide
+
+def fair_award_term_state_no_outworker_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [outworkerEntityCoverage] =>
+        fair_award_term_state_no_outworker outworkerEntityCoverage
+    | _ => false)
+theorem fair_award_term_state_no_outworker_truth_table_row_count : fair_award_term_state_no_outworker_truth_table.length = 2 := by simp [fair_award_term_state_no_outworker_truth_table, booleanAssignments_length]
+theorem fair_award_term_state_no_outworker_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fair_award_term_state_no_outworker_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fair_award_term_state_no_outworker_truth_table_true_count : booleanTrueCount fair_award_term_state_no_outworker_truth_table = 1 := by decide
+theorem fair_award_term_state_no_outworker_truth_table_false_count : booleanFalseCount fair_award_term_state_no_outworker_truth_table = 1 := by decide
+
+def fair_award_term_flexibility_term_truth_table : List Bool :=
+  (booleanAssignments 7).map (fun inputs =>
+    match inputs with
+    | [identifiesTerms, genuineAgreementRequired, betterOffRequired, terminationSetOut, writingSignatureRequired, copyRequired, noOtherApprovalExceptParent] =>
+        fair_award_term_flexibility_term identifiesTerms genuineAgreementRequired betterOffRequired terminationSetOut writingSignatureRequired copyRequired noOtherApprovalExceptParent
+    | _ => false)
+theorem fair_award_term_flexibility_term_truth_table_row_count : fair_award_term_flexibility_term_truth_table.length = 128 := by simp [fair_award_term_flexibility_term_truth_table, booleanAssignments_length]
+theorem fair_award_term_flexibility_term_input_assignments_are_distinct : (booleanAssignments 7).Nodup := booleanAssignments_nodup 7
+theorem fair_award_term_flexibility_term_input_rows_have_expected_width : (booleanAssignments 7).all (fun row => row.length == 7) = true := booleanAssignments_width_all 7
+theorem fair_award_term_flexibility_term_truth_table_true_count : booleanTrueCount fair_award_term_flexibility_term_truth_table = 1 := by decide
+theorem fair_award_term_flexibility_term_truth_table_false_count : booleanFalseCount fair_award_term_flexibility_term_truth_table = 127 := by decide
+
+def fair_award_term_flexibility_effect_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [agreedUnderFlexibilityTerm, genuineNeeds] =>
+        fair_award_term_flexibility_effect agreedUnderFlexibilityTerm genuineNeeds
+    | _ => false)
+theorem fair_award_term_flexibility_effect_truth_table_row_count : fair_award_term_flexibility_effect_truth_table.length = 4 := by simp [fair_award_term_flexibility_effect_truth_table, booleanAssignments_length]
+theorem fair_award_term_flexibility_effect_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fair_award_term_flexibility_effect_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fair_award_term_flexibility_effect_truth_table_true_count : booleanTrueCount fair_award_term_flexibility_effect_truth_table = 1 := by decide
+theorem fair_award_term_flexibility_effect_truth_table_false_count : booleanFalseCount fair_award_term_flexibility_effect_truth_table = 3 := by decide
+
+def fair_award_term_defective_trigger_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [purportsUnderTerm, fails144Requirement] =>
+        fair_award_term_defective_trigger purportsUnderTerm fails144Requirement
+    | _ => false)
+theorem fair_award_term_defective_trigger_truth_table_row_count : fair_award_term_defective_trigger_truth_table.length = 4 := by simp [fair_award_term_defective_trigger_truth_table, booleanAssignments_length]
+theorem fair_award_term_defective_trigger_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fair_award_term_defective_trigger_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fair_award_term_defective_trigger_truth_table_true_count : booleanTrueCount fair_award_term_defective_trigger_truth_table = 1 := by decide
+theorem fair_award_term_defective_trigger_truth_table_false_count : booleanFalseCount fair_award_term_defective_trigger_truth_table = 3 := by decide
+
+def fair_award_term_defective_breach_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [section145Applies, employerRequiredToEnsure] =>
+        fair_award_term_defective_breach section145Applies employerRequiredToEnsure
+    | _ => false)
+theorem fair_award_term_defective_breach_truth_table_row_count : fair_award_term_defective_breach_truth_table.length = 4 := by simp [fair_award_term_defective_breach_truth_table, booleanAssignments_length]
+theorem fair_award_term_defective_breach_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fair_award_term_defective_breach_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fair_award_term_defective_breach_truth_table_true_count : booleanTrueCount fair_award_term_defective_breach_truth_table = 1 := by decide
+theorem fair_award_term_defective_breach_truth_table_false_count : booleanFalseCount fair_award_term_defective_breach_truth_table = 3 := by decide
+
+def fair_award_term_defective_effect_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [section145Applies] =>
+        fair_award_term_defective_effect section145Applies
+    | _ => false)
+theorem fair_award_term_defective_effect_truth_table_row_count : fair_award_term_defective_effect_truth_table.length = 2 := by simp [fair_award_term_defective_effect_truth_table, booleanAssignments_length]
+theorem fair_award_term_defective_effect_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fair_award_term_defective_effect_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fair_award_term_defective_effect_truth_table_true_count : booleanTrueCount fair_award_term_defective_effect_truth_table = 1 := by decide
+theorem fair_award_term_defective_effect_truth_table_false_count : booleanFalseCount fair_award_term_defective_effect_truth_table = 1 := by decide
+
+def fair_award_term_termination_route_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [writtenNoticeEitherParty, noticeAtMost28Days, mutualWrittenAgreement] =>
+        fair_award_term_termination_route writtenNoticeEitherParty noticeAtMost28Days mutualWrittenAgreement
+    | _ => false)
+theorem fair_award_term_termination_route_truth_table_row_count : fair_award_term_termination_route_truth_table.length = 8 := by simp [fair_award_term_termination_route_truth_table, booleanAssignments_length]
+theorem fair_award_term_termination_route_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fair_award_term_termination_route_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fair_award_term_termination_route_truth_table_true_count : booleanTrueCount fair_award_term_termination_route_truth_table = 5 := by decide
+theorem fair_award_term_termination_route_truth_table_false_count : booleanFalseCount fair_award_term_termination_route_truth_table = 3 := by decide
+
+def fair_award_term_consultation_term_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [consultRosterOrHours, representation, information, inviteViews, considerViews] =>
+        fair_award_term_consultation_term consultRosterOrHours representation information inviteViews considerViews
+    | _ => false)
+theorem fair_award_term_consultation_term_truth_table_row_count : fair_award_term_consultation_term_truth_table.length = 32 := by simp [fair_award_term_consultation_term_truth_table, booleanAssignments_length]
+theorem fair_award_term_consultation_term_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem fair_award_term_consultation_term_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem fair_award_term_consultation_term_truth_table_true_count : booleanTrueCount fair_award_term_consultation_term_truth_table = 1 := by decide
+theorem fair_award_term_consultation_term_truth_table_false_count : booleanFalseCount fair_award_term_consultation_term_truth_table = 31 := by decide
+
+def fair_award_term_dispute_term_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [awardMatters, nesMatters] =>
+        fair_award_term_dispute_term awardMatters nesMatters
+    | _ => false)
+theorem fair_award_term_dispute_term_truth_table_row_count : fair_award_term_dispute_term_truth_table.length = 4 := by simp [fair_award_term_dispute_term_truth_table, booleanAssignments_length]
+theorem fair_award_term_dispute_term_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fair_award_term_dispute_term_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fair_award_term_dispute_term_truth_table_true_count : booleanTrueCount fair_award_term_dispute_term_truth_table = 1 := by decide
+theorem fair_award_term_dispute_term_truth_table_false_count : booleanFalseCount fair_award_term_dispute_term_truth_table = 3 := by decide
+
+def fair_award_term_ordinary_hours_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [specifiesOrDetermines, eachClassAndType] =>
+        fair_award_term_ordinary_hours specifiesOrDetermines eachClassAndType
+    | _ => false)
+theorem fair_award_term_ordinary_hours_truth_table_row_count : fair_award_term_ordinary_hours_truth_table.length = 4 := by simp [fair_award_term_ordinary_hours_truth_table, booleanAssignments_length]
+theorem fair_award_term_ordinary_hours_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fair_award_term_ordinary_hours_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fair_award_term_ordinary_hours_truth_table_true_count : booleanTrueCount fair_award_term_ordinary_hours_truth_table = 1 := by decide
+theorem fair_award_term_ordinary_hours_truth_table_false_count : booleanFalseCount fair_award_term_ordinary_hours_truth_table = 3 := by decide
+
+def fair_award_term_pieceworker_requirement_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [definesPieceworkers, ratesSpecifiedOrDetermined] =>
+        fair_award_term_pieceworker_requirement definesPieceworkers ratesSpecifiedOrDetermined
+    | _ => false)
+theorem fair_award_term_pieceworker_requirement_truth_table_row_count : fair_award_term_pieceworker_requirement_truth_table.length = 4 := by simp [fair_award_term_pieceworker_requirement_truth_table, booleanAssignments_length]
+theorem fair_award_term_pieceworker_requirement_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fair_award_term_pieceworker_requirement_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fair_award_term_pieceworker_requirement_truth_table_true_count : booleanTrueCount fair_award_term_pieceworker_requirement_truth_table = 3 := by decide
+theorem fair_award_term_pieceworker_requirement_truth_table_false_count : booleanFalseCount fair_award_term_pieceworker_requirement_truth_table = 1 := by decide
+
+def fair_award_term_allowance_variation_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [relevantAllowance, automaticVariationTerm] =>
+        fair_award_term_allowance_variation relevantAllowance automaticVariationTerm
+    | _ => false)
+theorem fair_award_term_allowance_variation_truth_table_row_count : fair_award_term_allowance_variation_truth_table.length = 4 := by simp [fair_award_term_allowance_variation_truth_table, booleanAssignments_length]
+theorem fair_award_term_allowance_variation_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fair_award_term_allowance_variation_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fair_award_term_allowance_variation_truth_table_true_count : booleanTrueCount fair_award_term_allowance_variation_truth_table = 3 := by decide
+theorem fair_award_term_allowance_variation_truth_table_false_count : booleanFalseCount fair_award_term_allowance_variation_truth_table = 1 := by decide
+
+def fair_award_term_objectionable_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [objectionableTerm] =>
+        fair_award_term_objectionable objectionableTerm
+    | _ => false)
+theorem fair_award_term_objectionable_truth_table_row_count : fair_award_term_objectionable_truth_table.length = 2 := by simp [fair_award_term_objectionable_truth_table, booleanAssignments_length]
+theorem fair_award_term_objectionable_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fair_award_term_objectionable_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fair_award_term_objectionable_truth_table_true_count : booleanTrueCount fair_award_term_objectionable_truth_table = 1 := by decide
+theorem fair_award_term_objectionable_truth_table_false_count : booleanFalseCount fair_award_term_objectionable_truth_table = 1 := by decide
+
+def fair_award_term_payment_deduction_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [noEffect326_1, noEffect326_3, noEffect326_4] =>
+        fair_award_term_payment_deduction noEffect326_1 noEffect326_3 noEffect326_4
+    | _ => false)
+theorem fair_award_term_payment_deduction_truth_table_row_count : fair_award_term_payment_deduction_truth_table.length = 8 := by simp [fair_award_term_payment_deduction_truth_table, booleanAssignments_length]
+theorem fair_award_term_payment_deduction_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fair_award_term_payment_deduction_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fair_award_term_payment_deduction_truth_table_true_count : booleanTrueCount fair_award_term_payment_deduction_truth_table = 7 := by decide
+theorem fair_award_term_payment_deduction_truth_table_false_count : booleanFalseCount fair_award_term_payment_deduction_truth_table = 1 := by decide
+
+def fair_award_term_entry_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [requiresOrAuthorisesEntry, discussionsOrInterviews, inspectWorkProcessObject] =>
+        fair_award_term_entry requiresOrAuthorisesEntry discussionsOrInterviews inspectWorkProcessObject
+    | _ => false)
+theorem fair_award_term_entry_truth_table_row_count : fair_award_term_entry_truth_table.length = 8 := by simp [fair_award_term_entry_truth_table, booleanAssignments_length]
+theorem fair_award_term_entry_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fair_award_term_entry_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fair_award_term_entry_truth_table_true_count : booleanTrueCount fair_award_term_entry_truth_table = 3 := by decide
+theorem fair_award_term_entry_truth_table_false_count : booleanFalseCount fair_award_term_entry_truth_table = 5 := by decide
+
+def fair_award_term_religious_exception_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [religiousInstitutionStaff, goodFaith, avoidReligiousInjury] =>
+        fair_award_term_religious_exception religiousInstitutionStaff goodFaith avoidReligiousInjury
+    | _ => false)
+theorem fair_award_term_religious_exception_truth_table_row_count : fair_award_term_religious_exception_truth_table.length = 8 := by simp [fair_award_term_religious_exception_truth_table, booleanAssignments_length]
+theorem fair_award_term_religious_exception_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fair_award_term_religious_exception_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fair_award_term_religious_exception_truth_table_true_count : booleanTrueCount fair_award_term_religious_exception_truth_table = 1 := by decide
+theorem fair_award_term_religious_exception_truth_table_false_count : booleanFalseCount fair_award_term_religious_exception_truth_table = 7 := by decide
+
+def fair_award_term_discrimination_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [protectedGroundDiscrimination, inherentRequirements, religiousException, wageCategoryOnly] =>
+        fair_award_term_discrimination protectedGroundDiscrimination inherentRequirements religiousException wageCategoryOnly
+    | _ => false)
+theorem fair_award_term_discrimination_truth_table_row_count : fair_award_term_discrimination_truth_table.length = 16 := by simp [fair_award_term_discrimination_truth_table, booleanAssignments_length]
+theorem fair_award_term_discrimination_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem fair_award_term_discrimination_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem fair_award_term_discrimination_truth_table_true_count : booleanTrueCount fair_award_term_discrimination_truth_table = 1 := by decide
+theorem fair_award_term_discrimination_truth_table_false_count : booleanFalseCount fair_award_term_discrimination_truth_table = 15 := by decide
+
+def fair_award_term_state_difference_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [boundaryReference, operatesSomeNotAllStates] =>
+        fair_award_term_state_difference boundaryReference operatesSomeNotAllStates
+    | _ => false)
+theorem fair_award_term_state_difference_truth_table_row_count : fair_award_term_state_difference_truth_table.length = 4 := by simp [fair_award_term_state_difference_truth_table, booleanAssignments_length]
+theorem fair_award_term_state_difference_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fair_award_term_state_difference_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fair_award_term_state_difference_truth_table_true_count : booleanTrueCount fair_award_term_state_difference_truth_table = 3 := by decide
+theorem fair_award_term_state_difference_truth_table_false_count : booleanFalseCount fair_award_term_state_difference_truth_table = 1 := by decide
+
+def fair_award_term_state_permission_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [modernisationIncluded, validTransfer, withinFiveYears] =>
+        fair_award_term_state_permission modernisationIncluded validTransfer withinFiveYears
+    | _ => false)
+theorem fair_award_term_state_permission_truth_table_row_count : fair_award_term_state_permission_truth_table.length = 8 := by simp [fair_award_term_state_permission_truth_table, booleanAssignments_length]
+theorem fair_award_term_state_permission_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fair_award_term_state_permission_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fair_award_term_state_permission_truth_table_true_count : booleanTrueCount fair_award_term_state_permission_truth_table = 3 := by decide
+theorem fair_award_term_state_permission_truth_table_false_count : booleanFalseCount fair_award_term_state_permission_truth_table = 5 := by decide
+
+def fair_award_term_long_service_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [dealsWithLongServiceLeave] =>
+        fair_award_term_long_service dealsWithLongServiceLeave
+    | _ => false)
+theorem fair_award_term_long_service_truth_table_row_count : fair_award_term_long_service_truth_table.length = 2 := by simp [fair_award_term_long_service_truth_table, booleanAssignments_length]
+theorem fair_award_term_long_service_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fair_award_term_long_service_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fair_award_term_long_service_truth_table_true_count : booleanTrueCount fair_award_term_long_service_truth_table = 1 := by decide
+theorem fair_award_term_long_service_truth_table_false_count : booleanFalseCount fair_award_term_long_service_truth_table = 1 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

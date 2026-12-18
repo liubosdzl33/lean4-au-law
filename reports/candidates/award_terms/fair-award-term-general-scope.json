@@ -1,0 +1,107 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T12:17:52.235795+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "143",
+  "provision_key": "v3:8bb970b6ceed714da508b94cdc976730cf7424744fe079c0b8a408c04b5bc58c",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 3 — Terms of modern awards / Subdivision C — Terms that must be included in modern awards / section 143 Coverage terms of modern awards other than modern enterprise awards and State reference public sector modern awards",
+  "extractor_version": 5,
+  "provision_sha256": "e7c2768414685716d9efbaa58cca99ef276f98551f196c5ec8486391ae821b2b",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 2812,
+    "sha256": "e7c2768414685716d9efbaa58cca99ef276f98551f196c5ec8486391ae821b2b"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose this gate for review. Section 143 does not apply to modern enterprise awards or State reference public sector modern awards. Name the rule fair_award_term_general_scope.",
+  "usage": {
+    "elapsed_ms": 2189.34,
+    "prompt_sha256": "fe2b96d26211298c30c9bf154139bde9baefc5018589bf7bcf640bbabab17d87",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 1042,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 181,
+    "load_duration_ns": 142214139,
+    "input_vocabulary": [
+      "modern_enterprise",
+      "state_reference_public_sector"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2189.34,
+        "prompt_sha256": "fe2b96d26211298c30c9bf154139bde9baefc5018589bf7bcf640bbabab17d87",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 1042,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 181,
+        "load_duration_ns": 142214139,
+        "input_vocabulary": [
+          "modern_enterprise",
+          "state_reference_public_sector"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "fair_award_term_general_scope",
+    "meaning": "true means the coverage terms must be included for modern awards that are not modern enterprise awards or State reference public sector modern awards",
+    "inputs": [
+      "modern_enterprise",
+      "state_reference_public_sector"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "modern_enterprise",
+          "value": false
+        },
+        {
+          "input": "state_reference_public_sector",
+          "value": false
+        }
+      ]
+    ],
+    "evidence": "L26, L27, L28",
+    "limitations": [
+      "the specific conditions for exclusion are not modeled",
+      "the exact nature of 'modern enterprise awards' and 'State reference public sector modern awards' is not modeled",
+      "the implications of 'coverage terms' are not modeled"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "not": {
+          "var": "modern_enterprise"
+        }
+      },
+      {
+        "not": {
+          "var": "state_reference_public_sector"
+        }
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 2298,
+    "end": 2731,
+    "sha256": "bc38cb724b89dacc783de0b426fec53bcf6c4d5d4192c45964cd290a47642c4f"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

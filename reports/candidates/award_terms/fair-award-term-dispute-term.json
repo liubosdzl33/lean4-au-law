@@ -1,0 +1,103 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T12:20:09.260778+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "146",
+  "provision_key": "v3:08e54f82cd64322260fc750daeba45176eaa926147343c50c9135c7b276b8c32",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 3 — Terms of modern awards / Subdivision C — Terms that must be included in modern awards / section 146 Terms about settling disputes",
+  "extractor_version": 5,
+  "provision_sha256": "badcd7eb0a5278acc558ce9d1c16225687325b2f5185bac852a650e72b208615",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 260,
+    "sha256": "badcd7eb0a5278acc558ce9d1c16225687325b2f5185bac852a650e72b208615"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose this gate for review. Section 146 requires a dispute procedure covering award matters and the NES. Name the rule fair_award_term_dispute_term.",
+  "usage": {
+    "elapsed_ms": 1881.66,
+    "prompt_sha256": "f3e2fbb8687d18b2c7711d4cc83f30de3db55a1c7f56fc67b8b3e5a8fe34e136",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 418,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 167,
+    "load_duration_ns": 130721824,
+    "input_vocabulary": [
+      "award_matters",
+      "nes_matters"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1881.66,
+        "prompt_sha256": "f3e2fbb8687d18b2c7711d4cc83f30de3db55a1c7f56fc67b8b3e5a8fe34e136",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 418,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 167,
+        "load_duration_ns": 130721824,
+        "input_vocabulary": [
+          "award_matters",
+          "nes_matters"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "fair_award_term_dispute_term",
+    "meaning": "true means the procedure for settling disputes is required for both award matters and the NES",
+    "inputs": [
+      "award_matters",
+      "nes_matters"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "award_matters",
+          "value": true
+        },
+        {
+          "input": "nes_matters",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3",
+    "limitations": [
+      "does not model the specifics of the dispute procedure",
+      "does not model the requirement to limit paragraph 139(1)(j)",
+      "does not model the inclusion of the term in the modern award"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "award_matters"
+      },
+      {
+        "var": "nes_matters"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 0,
+    "end": 206,
+    "sha256": "45b959c38eedce5a476235034b5bdeb91e5b0028f93b2aeeff8650a25c3051c6"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

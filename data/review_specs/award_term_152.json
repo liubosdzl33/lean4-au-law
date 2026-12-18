@@ -1,0 +1,50 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "152",
+  "provision_key": "v3:d1306a75acbc81c2decfc4fc6f1cf9c419a97ff3dd0e736ac36aff467ac4225b",
+  "provision_sha256": "d15f80777b61407fcd4a3a26d70e84a52c6f9cbfbef8613078e899b009a61bb2",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "152": {
+      "start": 0,
+      "end": 248,
+      "sha256": "d15f80777b61407fcd4a3a26d70e84a52c6f9cbfbef8613078e899b009a61bb2"
+    }
+  },
+  "rules": [
+    {
+      "id": "fair_award_term_entry",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "requiresOrAuthorisesEntry",
+        "discussionsOrInterviews",
+        "inspectWorkProcessObject"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "requiresOrAuthorisesEntry"
+          },
+          {
+            "or": [
+              {
+                "var": "discussionsOrInterviews"
+              },
+              {
+                "var": "inspectWorkProcessObject"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Section 152 prohibits award terms requiring or authorising an organisation official to enter premises for the specified discussions, interviews or inspections.",
+      "passage_ids": [
+        "152"
+      ]
+    }
+  ]
+}

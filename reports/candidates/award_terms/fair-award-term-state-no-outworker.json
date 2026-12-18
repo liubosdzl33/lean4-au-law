@@ -1,0 +1,91 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T12:19:10.316671+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "143B",
+  "provision_key": "v3:c256f4b630dc1f2a2360ed8690fad62ba0d4d9597b90821e47cb1f1d003f11fc",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 3 — Terms of modern awards / Subdivision C — Terms that must be included in modern awards / section 143B Coverage terms of State reference public sector modern awards",
+  "extractor_version": 5,
+  "provision_sha256": "e80964d8c5e7ae4bc3ea3f422f0f249ce79f5799af48b174c0e2b5f745ead8a2",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 1399,
+    "sha256": "e80964d8c5e7ae4bc3ea3f422f0f249ce79f5799af48b174c0e2b5f745ead8a2"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose this gate for review. Subsection 143B(4) prohibits coverage of outworker entities. Name the rule fair_award_term_state_no_outworker.",
+  "usage": {
+    "elapsed_ms": 1785.82,
+    "prompt_sha256": "c8a9c10b974048fe1e32e0e06299a290730b057a405bee46b7e68fee763aea76",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 703,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 148,
+    "load_duration_ns": 131060769,
+    "input_vocabulary": [
+      "outworker_entity_coverage"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1785.82,
+        "prompt_sha256": "c8a9c10b974048fe1e32e0e06299a290730b057a405bee46b7e68fee763aea76",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 703,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 148,
+        "load_duration_ns": 131060769,
+        "input_vocabulary": [
+          "outworker_entity_coverage"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "fair_award_term_state_no_outworker",
+    "meaning": "true means the modern award explicitly excludes outworker entities from coverage",
+    "inputs": [
+      "outworker_entity_coverage"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "outworker_entity_coverage",
+          "value": false
+        }
+      ]
+    ],
+    "evidence": "L13",
+    "limitations": [
+      "the subsection does not specify how outworker entities are defined",
+      "the subsection does not specify the conditions under which an outworker entity may be included",
+      "the subsection does not specify the consequences of including outworker entities"
+    ]
+  },
+  "formula": {
+    "not": {
+      "var": "outworker_entity_coverage"
+    }
+  },
+  "evidence_span": {
+    "start": 977,
+    "end": 1076,
+    "sha256": "86720fb5929a5c186f23ae328939a3d7ba42a6016841b9068b52682f5f8e5348"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

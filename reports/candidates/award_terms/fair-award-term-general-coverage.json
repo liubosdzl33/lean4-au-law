@@ -1,0 +1,103 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T12:17:56.976780+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "143",
+  "provision_key": "v3:8bb970b6ceed714da508b94cdc976730cf7424744fe079c0b8a408c04b5bc58c",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 3 — Terms of modern awards / Subdivision C — Terms that must be included in modern awards / section 143 Coverage terms of modern awards other than modern enterprise awards and State reference public sector modern awards",
+  "extractor_version": 5,
+  "provision_sha256": "e7c2768414685716d9efbaa58cca99ef276f98551f196c5ec8486391ae821b2b",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 2812,
+    "sha256": "e7c2768414685716d9efbaa58cca99ef276f98551f196c5ec8486391ae821b2b"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose this gate for review. Subsection 143(2) requires specified employers and specified employees of covered employers. Subsection (5) prescribes classes for employees. Name the rule fair_award_term_general_coverage.",
+  "usage": {
+    "elapsed_ms": 2068.27,
+    "prompt_sha256": "eda404472f09929bfd622b3df3faa82d509a93e7421e2fcb7785939bd5fb7ae7",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 1052,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 156,
+    "load_duration_ns": 137780601,
+    "input_vocabulary": [
+      "specified_employers",
+      "specified_employee_classes"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2068.27,
+        "prompt_sha256": "eda404472f09929bfd622b3df3faa82d509a93e7421e2fcb7785939bd5fb7ae7",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 1052,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 156,
+        "load_duration_ns": 137780601,
+        "input_vocabulary": [
+          "specified_employers",
+          "specified_employee_classes"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "fair_award_term_general_coverage",
+    "meaning": "true means the modern award must cover specified employers and specified employees of covered employers",
+    "inputs": [
+      "specified_employers",
+      "specified_employee_classes"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "specified_employers",
+          "value": true
+        },
+        {
+          "input": "specified_employee_classes",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2, L3, L4",
+    "limitations": [
+      "classes of employees who have traditionally not been covered by awards",
+      "employees covered by modern enterprise awards",
+      "employees covered by State reference public sector modern awards"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "specified_employers"
+      },
+      {
+        "var": "specified_employee_classes"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 120,
+    "end": 371,
+    "sha256": "2faeec6386066937e911110494377618e5f630d1cf2d9d9f99baeddded1b7cb1"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

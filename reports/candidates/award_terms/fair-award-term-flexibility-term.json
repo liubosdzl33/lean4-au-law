@@ -1,0 +1,152 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T12:19:17.110476+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "144",
+  "provision_key": "v3:e8723d72416abdd4f85458fb6c29b0471394bbc7bc16ed7878a14a5021164dcf",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 3 — Terms of modern awards / Subdivision C — Terms that must be included in modern awards / section 144 Flexibility terms",
+  "extractor_version": 5,
+  "provision_sha256": "fd6d7029adc364ba5137d33758c666a8e73659bb8c9ac0c68cc8015ecbba8d0c",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 2157,
+    "sha256": "fd6d7029adc364ba5137d33758c666a8e73659bb8c9ac0c68cc8015ecbba8d0c"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose this gate for review. Subsections 144(4)–(5) specify required flexibility-term safeguards, including written signatures, a parent or guardian for under-18 employees, a copy and no other approval requirement. Name the rule fair_award_term_flexibility_term.",
+  "usage": {
+    "elapsed_ms": 4078.34,
+    "prompt_sha256": "ac7364729dc41dbaf8df748dc15e9bfc43218711e41f563021089fc61ac45483",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 896,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 289,
+    "load_duration_ns": 134574852,
+    "input_vocabulary": [
+      "identifies_terms",
+      "genuine_agreement_required",
+      "better_off_required",
+      "termination_set_out",
+      "writing_signature_required",
+      "copy_required",
+      "no_other_approval_except_parent"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 4078.34,
+        "prompt_sha256": "ac7364729dc41dbaf8df748dc15e9bfc43218711e41f563021089fc61ac45483",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 896,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 289,
+        "load_duration_ns": 134574852,
+        "input_vocabulary": [
+          "identifies_terms",
+          "genuine_agreement_required",
+          "better_off_required",
+          "termination_set_out",
+          "writing_signature_required",
+          "copy_required",
+          "no_other_approval_except_parent"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "fair_award_term_flexibility_term",
+    "meaning": "true means the flexibility term meets all the conditions specified in subsection 144(4)–(5) of the Fair Work Act 2009",
+    "inputs": [
+      "identifies_terms",
+      "genuine_agreement_required",
+      "better_off_required",
+      "termination_set_out",
+      "writing_signature_required",
+      "copy_required",
+      "no_other_approval_except_parent"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "identifies_terms",
+          "value": true
+        },
+        {
+          "input": "genuine_agreement_required",
+          "value": true
+        },
+        {
+          "input": "better_off_required",
+          "value": true
+        },
+        {
+          "input": "termination_set_out",
+          "value": true
+        },
+        {
+          "input": "writing_signature_required",
+          "value": true
+        },
+        {
+          "input": "copy_required",
+          "value": true
+        },
+        {
+          "input": "no_other_approval_except_parent",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L10, L11, L12",
+    "limitations": [
+      "the requirement for a parent or guardian is only applicable if the employee is under 18",
+      "the requirement for approval by another person is excluded except in cases where the employee is under 18"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "identifies_terms"
+      },
+      {
+        "var": "genuine_agreement_required"
+      },
+      {
+        "var": "better_off_required"
+      },
+      {
+        "var": "termination_set_out"
+      },
+      {
+        "var": "writing_signature_required"
+      },
+      {
+        "var": "copy_required"
+      },
+      {
+        "var": "no_other_approval_except_parent"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 965,
+    "end": 1228,
+    "sha256": "e02a712b8e8bb268ed4b13bf18306e47d644614e921922caf2e356005f5f1007"
+  },
+  "truth_table_rows": 128,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

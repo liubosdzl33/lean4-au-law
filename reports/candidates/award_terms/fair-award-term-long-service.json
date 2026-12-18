@@ -1,0 +1,91 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T12:21:38.825443+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "155",
+  "provision_key": "v3:6976ccb9fdffd413ba03cc75ca2cfe0f2817991760d5308351959166a2f378d7",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 3 — Terms of modern awards / Subdivision D — Terms that must not be included in modern awards / section 155 Terms dealing with long service leave",
+  "extractor_version": 5,
+  "provision_sha256": "214f5d3298705dbe82135bab59d5301574e6d72ca9f2aacf187c0a1fff8d777d",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 112,
+    "sha256": "214f5d3298705dbe82135bab59d5301574e6d72ca9f2aacf187c0a1fff8d777d"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose this gate for review. Section 155 prohibits modern award terms dealing with long service leave. Name the rule fair_award_term_long_service.",
+  "usage": {
+    "elapsed_ms": 1956.9,
+    "prompt_sha256": "e9802807bad8a0ecdd5d08186094a3a8a9f13cfdd7b203389414b28254818075",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 374,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 151,
+    "load_duration_ns": 131551907,
+    "input_vocabulary": [
+      "deals_with_long_service_leave"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1956.9,
+        "prompt_sha256": "e9802807bad8a0ecdd5d08186094a3a8a9f13cfdd7b203389414b28254818075",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 374,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 151,
+        "load_duration_ns": 131551907,
+        "input_vocabulary": [
+          "deals_with_long_service_leave"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "fair_award_term_long_service",
+    "meaning": "true means the modern award term does not deal with long service leave",
+    "inputs": [
+      "deals_with_long_service_leave"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "deals_with_long_service_leave",
+          "value": false
+        }
+      ]
+    ],
+    "evidence": "L2",
+    "limitations": [
+      "the provision does not address the content of the term, only its inclusion",
+      "the definition of 'long service leave' is not specified in the subsection",
+      "the subsection does not address whether the term is reasonable or not"
+    ]
+  },
+  "formula": {
+    "not": {
+      "var": "deals_with_long_service_leave"
+    }
+  },
+  "evidence_span": {
+    "start": 42,
+    "end": 112,
+    "sha256": "0296a9ac146a53a2df2343ea16d9a5a56b54b636316b5aadef19cbebdb4c355f"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

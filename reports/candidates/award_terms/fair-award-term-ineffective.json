@@ -1,0 +1,89 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T12:15:10.994351+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "137",
+  "provision_key": "v3:995e511329d27034ef0813e9227f2d587a6ae5c9cc81cf5b7e031a8426e82a09",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 3 — Terms of modern awards / Subdivision A — Preliminary / section 137 Terms that contravene section 136 have no effect",
+  "extractor_version": 5,
+  "provision_sha256": "82c89b857af6102465670683824b8ee19abe4c4e8939c25d1ef71ff64c5e7b4b",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 138,
+    "sha256": "82c89b857af6102465670683824b8ee19abe4c4e8939c25d1ef71ff64c5e7b4b"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose this gate for review. An award term has no effect to the extent that it contravenes section 136. Name the rule fair_award_term_ineffective.",
+  "usage": {
+    "elapsed_ms": 1895.32,
+    "prompt_sha256": "748f1062014cf5ffc5e17804472143ed8da5b5670da5c79277e99c3f9390e5d0",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 398,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 155,
+    "load_duration_ns": 133140329,
+    "input_vocabulary": [
+      "contravenes136"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1895.32,
+        "prompt_sha256": "748f1062014cf5ffc5e17804472143ed8da5b5670da5c79277e99c3f9390e5d0",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 398,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 155,
+        "load_duration_ns": 133140329,
+        "input_vocabulary": [
+          "contravenes136"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "fair_award_term_ineffective",
+    "meaning": "true means the term is ineffective due to contravention of section 136",
+    "inputs": [
+      "contravenes136"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "contravenes136",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2",
+    "limitations": [
+      "Does not model the specific content of section 136",
+      "Does not model the definition of 'term' or 'contravenes'",
+      "Does not model the legal consequences beyond ineffectiveness"
+    ]
+  },
+  "formula": {
+    "var": "contravenes136"
+  },
+  "evidence_span": {
+    "start": 0,
+    "end": 138,
+    "sha256": "82c89b857af6102465670683824b8ee19abe4c4e8939c25d1ef71ff64c5e7b4b"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

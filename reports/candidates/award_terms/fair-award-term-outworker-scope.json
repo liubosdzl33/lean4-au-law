@@ -1,0 +1,103 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T12:18:17.212239+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "143",
+  "provision_key": "v3:8bb970b6ceed714da508b94cdc976730cf7424744fe079c0b8a408c04b5bc58c",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 3 — Terms of modern awards / Subdivision C — Terms that must be included in modern awards / section 143 Coverage terms of modern awards other than modern enterprise awards and State reference public sector modern awards",
+  "extractor_version": 5,
+  "provision_sha256": "e7c2768414685716d9efbaa58cca99ef276f98551f196c5ec8486391ae821b2b",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 2812,
+    "sha256": "e7c2768414685716d9efbaa58cca99ef276f98551f196c5ec8486391ae821b2b"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose this gate for review. Subsection 143(4) permits specified outworker entities to be covered only in relation to outworker terms. Name the rule fair_award_term_outworker_scope.",
+  "usage": {
+    "elapsed_ms": 2013.03,
+    "prompt_sha256": "0095806755f87095c5fa48e44898843b0cbe1c3bf9a23bfce9d0fb204c3889dc",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 1049,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 167,
+    "load_duration_ns": 135424965,
+    "input_vocabulary": [
+      "outworker_entity_coverage",
+      "only_outworker_terms"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2013.03,
+        "prompt_sha256": "0095806755f87095c5fa48e44898843b0cbe1c3bf9a23bfce9d0fb204c3889dc",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 1049,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 167,
+        "load_duration_ns": 135424965,
+        "input_vocabulary": [
+          "outworker_entity_coverage",
+          "only_outworker_terms"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "fair_award_term_outworker_scope",
+    "meaning": "true means the outworker entity is covered only in relation to outworker terms included in the award",
+    "inputs": [
+      "outworker_entity_coverage",
+      "only_outworker_terms"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "outworker_entity_coverage",
+          "value": true
+        },
+        {
+          "input": "only_outworker_terms",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L11",
+    "limitations": [
+      "Does not model the specifics of what constitutes an outworker term",
+      "Does not model the definition of an outworker entity",
+      "Does not model the conditions under which an outworker term is included"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "outworker_entity_coverage"
+      },
+      {
+        "var": "only_outworker_terms"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 715,
+    "end": 853,
+    "sha256": "9452bd319e9fb93f0458f9cbff7631f86a3580038c36e6675180b16c0e390a3c"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

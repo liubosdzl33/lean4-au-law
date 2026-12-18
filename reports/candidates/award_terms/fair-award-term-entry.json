@@ -1,0 +1,130 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T12:20:48.333155+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "152",
+  "provision_key": "v3:d1306a75acbc81c2decfc4fc6f1cf9c419a97ff3dd0e736ac36aff467ac4225b",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 3 — Terms of modern awards / Subdivision D — Terms that must not be included in modern awards / section 152 Terms about right of entry",
+  "extractor_version": 5,
+  "provision_sha256": "d15f80777b61407fcd4a3a26d70e84a52c6f9cbfbef8613078e899b009a61bb2",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 248,
+    "sha256": "d15f80777b61407fcd4a3a26d70e84a52c6f9cbfbef8613078e899b009a61bb2"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose this gate for review. Section 152 prohibits award terms requiring or authorising an organisation official to enter premises for the specified discussions, interviews or inspections. Name the rule fair_award_term_entry.",
+  "usage": {
+    "elapsed_ms": 2167.01,
+    "prompt_sha256": "67c7270230417c48a2cc0f698741adb622b3c36b1b98a8736fda0f95d02aaa19",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 436,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 203,
+    "load_duration_ns": 127652937,
+    "input_vocabulary": [
+      "requires_or_authorises_entry",
+      "discussions_or_interviews",
+      "inspect_work_process_object"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2167.01,
+        "prompt_sha256": "67c7270230417c48a2cc0f698741adb622b3c36b1b98a8736fda0f95d02aaa19",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 436,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 203,
+        "load_duration_ns": 127652937,
+        "input_vocabulary": [
+          "requires_or_authorises_entry",
+          "discussions_or_interviews",
+          "inspect_work_process_object"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "fair_award_term_entry",
+    "meaning": "true means the term is prohibited under section 152",
+    "inputs": [
+      "requires_or_authorises_entry",
+      "discussions_or_interviews",
+      "inspect_work_process_object"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "requires_or_authorises_entry",
+          "value": true
+        },
+        {
+          "input": "discussions_or_interviews",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "requires_or_authorises_entry",
+          "value": true
+        },
+        {
+          "input": "inspect_work_process_object",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2, L3, L4",
+    "limitations": [
+      "does not model the specific organisation or employee involved",
+      "does not model the nature of the premises",
+      "does not model the context of the discussions or inspections"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "requires_or_authorises_entry"
+          },
+          {
+            "var": "discussions_or_interviews"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "requires_or_authorises_entry"
+          },
+          {
+            "var": "inspect_work_process_object"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 31,
+    "end": 248,
+    "sha256": "6bf17258d48ffb1337c6142f15b7d604a7fdcda4164b313eb785bd3423b274fa"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 3,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

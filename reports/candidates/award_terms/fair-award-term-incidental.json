@@ -1,0 +1,103 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T12:17:40.958034+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "142",
+  "provision_key": "v3:aed20dc07ac52ebe7dd1e8bdf6c7ed9030ea5eb8370ffbcf6e038a2158865c97",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 3 — Terms of modern awards / Subdivision B — Terms that may be included in modern awards / section 142 Incidental and machinery terms",
+  "extractor_version": 5,
+  "provision_sha256": "a2c56e992f87886202ee434c697777b59d8bfbde71f6d11292527014dc22d7be",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 405,
+    "sha256": "a2c56e992f87886202ee434c697777b59d8bfbde71f6d11292527014dc22d7be"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose this gate for review. An incidental term must relate to a permitted or required term and be essential to making a particular term operate practically. Name the rule fair_award_term_incidental.",
+  "usage": {
+    "elapsed_ms": 2078.89,
+    "prompt_sha256": "04c34fc74c282a76d0448c67bf1d51134768f3270d36c110f16bdd9e1bf316f6",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 467,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 182,
+    "load_duration_ns": 148395103,
+    "input_vocabulary": [
+      "permitted_or_required",
+      "essential_practical_operation"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2078.89,
+        "prompt_sha256": "04c34fc74c282a76d0448c67bf1d51134768f3270d36c110f16bdd9e1bf316f6",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 467,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 182,
+        "load_duration_ns": 148395103,
+        "input_vocabulary": [
+          "permitted_or_required",
+          "essential_practical_operation"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "fair_award_term_incidental",
+    "meaning": "true means the term is incidental to a permitted or required term and is essential to making a particular term operate practically",
+    "inputs": [
+      "permitted_or_required",
+      "essential_practical_operation"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "permitted_or_required",
+          "value": true
+        },
+        {
+          "input": "essential_practical_operation",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L4, L5",
+    "limitations": [
+      "Does not model the distinction between incidental and machinery terms",
+      "Does not model the specific context of modern awards",
+      "Does not model the requirement that the incidental term must relate to a permitted or required term"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "permitted_or_required"
+      },
+      {
+        "var": "essential_practical_operation"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 99,
+    "end": 270,
+    "sha256": "d97fd8b2eefd0e3698ff167c9a067dfc98f1a7fcc5e02d310d29eef688442b4f"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

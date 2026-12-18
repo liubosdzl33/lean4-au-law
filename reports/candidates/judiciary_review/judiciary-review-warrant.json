@@ -1,0 +1,90 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T11:09:21.705082+00:00",
+  "source": {
+    "key": "judiciary-act-1903",
+    "title": "Judiciary Act 1903",
+    "version_id": "C2024C00864",
+    "url": "https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub",
+    "sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163"
+  },
+  "provision": "76",
+  "provision_key": "v3:b1a1a3c8a222e4235312e54a488f4b597912ccc6c121551d6e593c6062253f93",
+  "locator": "Part X — Criminal jurisdiction / Division 3 — Appeals / section 76 Appeal from arrest of judgment",
+  "extractor_version": 5,
+  "provision_sha256": "03fdba04ddf5445a7b9f9058196540dbdd1786a2dc5be41ac91dcb2e708c1c4b",
+  "focus": "2",
+  "focus_span": {
+    "start": 671,
+    "end": 1102,
+    "sha256": "0d97e6d5e82e3a09c5e72d99da3af0dfeb090a5776ef71ac585dd00fa72fea73"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose this gate for review. An issuing officer may issue a warrant in the circumstances specified following reversal. Name the rule judiciary_review_warrant.",
+  "usage": {
+    "elapsed_ms": 1623.68,
+    "prompt_sha256": "989a9af5f5ba14b8b5402ed3263076147c6d9ba346b6317c6bbaf825cb3ae66d",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 403,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 144,
+    "load_duration_ns": 142857059,
+    "input_vocabulary": [
+      "order_reversed",
+      "issuing_officer"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1623.68,
+        "prompt_sha256": "989a9af5f5ba14b8b5402ed3263076147c6d9ba346b6317c6bbaf825cb3ae66d",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 403,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 144,
+        "load_duration_ns": 142857059,
+        "input_vocabulary": [
+          "order_reversed",
+          "issuing_officer"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "judiciary_review_warrant",
+    "meaning": "true means the issuing officer may issue a warrant for the arrest of the offender",
+    "inputs": [
+      "order_reversed"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "order_reversed",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the warrant must be issued by an issuing officer within the meaning of Part IAA of the Crimes Act 1914",
+      "the warrant is for the arrest of the offender following reversal of the order arresting judgment"
+    ]
+  },
+  "formula": {
+    "var": "order_reversed"
+  },
+  "evidence_span": {
+    "start": 671,
+    "end": 1101,
+    "sha256": "1ecd4e11fef8645914e3440525e62442327bfa7d55ab8550882bba8bdcfb1f17"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

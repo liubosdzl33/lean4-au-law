@@ -1,0 +1,104 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T11:05:26.559101+00:00",
+  "source": {
+    "key": "judiciary-act-1903",
+    "title": "Judiciary Act 1903",
+    "version_id": "C2024C00864",
+    "url": "https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub",
+    "sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163"
+  },
+  "provision": "69",
+  "provision_key": "v3:4c87cb90f0824fbb1cfa7813fa9bf4be3b8f03d71924994f5c0ba5e99e5474e5",
+  "locator": "Part X — Criminal jurisdiction / Division 2 — Indictable offences / section 69 Indictments",
+  "extractor_version": 5,
+  "provision_sha256": "edef5126e2a09624b3f95dece8dbd2058d0df10e44bd09b859d17cd136fb8ba1",
+  "focus": "2",
+  "focus_span": {
+    "start": 243,
+    "end": 402,
+    "sha256": "a967e2127aba832820e5a69871d429ce8d6e9141355bb7c2b64b9e6fc1b2df27"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose this gate for review. An appointment under subsection (1) must be by commission in the Sovereign’s name. Its territorial extent may vary. Name the rule judiciary_review_commission.",
+  "usage": {
+    "elapsed_ms": 2045.57,
+    "prompt_sha256": "f24b77c7067e0c4c080756e6c36978766a9f83756f6a7af03798604c244fe32d",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 361,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 149,
+    "load_duration_ns": 131951346,
+    "input_vocabulary": [
+      "appointed_by_governor_general",
+      "commission_in_sovereign_name"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2045.57,
+        "prompt_sha256": "f24b77c7067e0c4c080756e6c36978766a9f83756f6a7af03798604c244fe32d",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 361,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 149,
+        "load_duration_ns": 131951346,
+        "input_vocabulary": [
+          "appointed_by_governor_general",
+          "commission_in_sovereign_name"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "judiciary_review_commission",
+    "meaning": "true means the appointment is made by commission in the Sovereign’s name",
+    "inputs": [
+      "appointed_by_governor_general",
+      "commission_in_sovereign_name"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "appointed_by_governor_general",
+          "value": false
+        },
+        {
+          "input": "commission_in_sovereign_name",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "territorial extent of the commission is not modeled",
+      "specificity of the Sovereign’s name is not modeled"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "not": {
+          "var": "appointed_by_governor_general"
+        }
+      },
+      {
+        "var": "commission_in_sovereign_name"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 243,
+    "end": 401,
+    "sha256": "64562b8f53b1a472cfe8f8f3ec9f590af2662ce03dd834ca9431e9b2adc7cafc"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

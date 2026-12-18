@@ -1864,6 +1864,732 @@ theorem judicial_federal_multi_state_override_depends_on_section68COr68DOtherwis
 theorem judicial_federal_multi_state_override_rejecting_assignment :
     judicial_federal_multi_state_override false false = false := rfl
 
+/- Reviewed on 2026-12-18. The indictment is in the Attorney-General’s name or the name of a person appointed by the Governor-General, subject to subsection (2A).
+   Source: Judiciary Act 1903, C2024C00864, Part X — Criminal jurisdiction / Division 2 — Indictable offences / section 69 Indictments / subsection (1).
+   Source URL: https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub
+   Source SHA-256: 3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163
+   Extracted provision SHA-256: edef5126e2a09624b3f95dece8dbd2058d0df10e44bd09b859d17cd136fb8ba1. -/
+def judicial_review_indictment_name (commonwealthIndictable attorneyGeneralName appointedProsecutorName : Bool) : Bool :=
+  (commonwealthIndictable && (attorneyGeneralName || appointedProsecutorName))
+theorem judicial_review_indictment_name_satisfying_assignment :
+    judicial_review_indictment_name true false true = true := rfl
+theorem judicial_review_indictment_name_depends_on_commonwealthIndictable :
+    (judicial_review_indictment_name false false true = false) ∧
+      judicial_review_indictment_name true false true = true := by constructor <;> rfl
+theorem judicial_review_indictment_name_depends_on_attorneyGeneralName :
+    (judicial_review_indictment_name true false false = false) ∧
+      judicial_review_indictment_name true true false = true := by constructor <;> rfl
+theorem judicial_review_indictment_name_depends_on_appointedProsecutorName :
+    (judicial_review_indictment_name true false false = false) ∧
+      judicial_review_indictment_name true false true = true := by constructor <;> rfl
+theorem judicial_review_indictment_name_rejecting_assignment :
+    judicial_review_indictment_name false false false = false := rfl
+
+/- Reviewed on 2026-12-18. An appointment under subsection (1) must be by commission in the Sovereign’s name. Its territorial extent may vary.
+   Source: Judiciary Act 1903, C2024C00864, Part X — Criminal jurisdiction / Division 2 — Indictable offences / section 69 Indictments / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub
+   Source SHA-256: 3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163
+   Extracted provision SHA-256: edef5126e2a09624b3f95dece8dbd2058d0df10e44bd09b859d17cd136fb8ba1. -/
+def judicial_review_commission (appointedByGovernorGeneral commissionInSovereignName : Bool) : Bool :=
+  (appointedByGovernorGeneral && commissionInSovereignName)
+theorem judicial_review_commission_satisfying_assignment :
+    judicial_review_commission true true = true := rfl
+theorem judicial_review_commission_depends_on_appointedByGovernorGeneral :
+    (judicial_review_commission false true = false) ∧
+      judicial_review_commission true true = true := by constructor <;> rfl
+theorem judicial_review_commission_depends_on_commissionInSovereignName :
+    (judicial_review_commission true false = false) ∧
+      judicial_review_commission true true = true := by constructor <;> rfl
+theorem judicial_review_commission_rejecting_assignment :
+    judicial_review_commission false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection (1) does not affect the specified powers of the DPP or Special Prosecutor.
+   Source: Judiciary Act 1903, C2024C00864, Part X — Criminal jurisdiction / Division 2 — Indictable offences / section 69 Indictments / subsection (2A).
+   Source URL: https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub
+   Source SHA-256: 3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163
+   Extracted provision SHA-256: edef5126e2a09624b3f95dece8dbd2058d0df10e44bd09b859d17cd136fb8ba1. -/
+def judicial_review_independent_prosecutor (dppPower specialProsecutorPower : Bool) : Bool :=
+  (dppPower || specialProsecutorPower)
+theorem judicial_review_independent_prosecutor_satisfying_assignment :
+    judicial_review_independent_prosecutor false true = true := rfl
+theorem judicial_review_independent_prosecutor_depends_on_dppPower :
+    (judicial_review_independent_prosecutor false false = false) ∧
+      judicial_review_independent_prosecutor true false = true := by constructor <;> rfl
+theorem judicial_review_independent_prosecutor_depends_on_specialProsecutorPower :
+    (judicial_review_independent_prosecutor false false = false) ∧
+      judicial_review_independent_prosecutor false true = true := by constructor <;> rfl
+theorem judicial_review_independent_prosecutor_rejecting_assignment :
+    judicial_review_independent_prosecutor false false = false := rfl
+
+/- Reviewed on 2026-12-18. The committed person may apply within fourteen days after committal and before the jury is sworn to the specified Justice or Judge.
+   Source: Judiciary Act 1903, C2024C00864, Part X — Criminal jurisdiction / Division 2 — Indictable offences / section 69 Indictments / subsection (3).
+   Source URL: https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub
+   Source SHA-256: 3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163
+   Extracted provision SHA-256: edef5126e2a09624b3f95dece8dbd2058d0df10e44bd09b859d17cd136fb8ba1. -/
+def judicial_review_counsel_application (committedForTrial commonwealthOffence withinFourteenDays jurySworn : Bool) : Bool :=
+  ((committedForTrial && commonwealthOffence && withinFourteenDays) && (!jurySworn))
+theorem judicial_review_counsel_application_satisfying_assignment :
+    judicial_review_counsel_application true true true false = true := rfl
+theorem judicial_review_counsel_application_depends_on_committedForTrial :
+    (judicial_review_counsel_application false true true false = false) ∧
+      judicial_review_counsel_application true true true false = true := by constructor <;> rfl
+theorem judicial_review_counsel_application_depends_on_commonwealthOffence :
+    (judicial_review_counsel_application true false true false = false) ∧
+      judicial_review_counsel_application true true true false = true := by constructor <;> rfl
+theorem judicial_review_counsel_application_depends_on_withinFourteenDays :
+    (judicial_review_counsel_application true true false false = false) ∧
+      judicial_review_counsel_application true true true false = true := by constructor <;> rfl
+theorem judicial_review_counsel_application_depends_on_jurySworn :
+    (judicial_review_counsel_application true true true false = true) ∧
+      judicial_review_counsel_application true true true true = false := by constructor <;> rfl
+theorem judicial_review_counsel_application_rejecting_assignment :
+    judicial_review_counsel_application false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. On the specified findings the Justice or Judge must certify to the Attorney-General.
+   Source: Judiciary Act 1903, C2024C00864, Part X — Criminal jurisdiction / Division 2 — Indictable offences / section 69 Indictments / subsection (3).
+   Source URL: https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub
+   Source SHA-256: 3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163
+   Extracted provision SHA-256: edef5126e2a09624b3f95dece8dbd2058d0df10e44bd09b859d17cd136fb8ba1. -/
+def judicial_review_certify_counsel (qualifyingApplication inadequateMeans desirableInInterestsJustice : Bool) : Bool :=
+  (qualifyingApplication && inadequateMeans && desirableInInterestsJustice)
+theorem judicial_review_certify_counsel_satisfying_assignment :
+    judicial_review_certify_counsel true true true = true := rfl
+theorem judicial_review_certify_counsel_depends_on_qualifyingApplication :
+    (judicial_review_certify_counsel false true true = false) ∧
+      judicial_review_certify_counsel true true true = true := by constructor <;> rfl
+theorem judicial_review_certify_counsel_depends_on_inadequateMeans :
+    (judicial_review_certify_counsel true false true = false) ∧
+      judicial_review_certify_counsel true true true = true := by constructor <;> rfl
+theorem judicial_review_certify_counsel_depends_on_desirableInInterestsJustice :
+    (judicial_review_certify_counsel true true false = false) ∧
+      judicial_review_certify_counsel true true true = true := by constructor <;> rfl
+theorem judicial_review_certify_counsel_rejecting_assignment :
+    judicial_review_certify_counsel false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Following certification the Attorney-General may arrange defence or refer to appropriate legal aid authorities if thought fit.
+   Source: Judiciary Act 1903, C2024C00864, Part X — Criminal jurisdiction / Division 2 — Indictable offences / section 69 Indictments / subsection (3).
+   Source URL: https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub
+   Source SHA-256: 3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163
+   Extracted provision SHA-256: edef5126e2a09624b3f95dece8dbd2058d0df10e44bd09b859d17cd136fb8ba1. -/
+def judicial_review_defence_arrangements (certified attorneyGeneralThinksFit : Bool) : Bool :=
+  (certified && attorneyGeneralThinksFit)
+theorem judicial_review_defence_arrangements_satisfying_assignment :
+    judicial_review_defence_arrangements true true = true := rfl
+theorem judicial_review_defence_arrangements_depends_on_certified :
+    (judicial_review_defence_arrangements false true = false) ∧
+      judicial_review_defence_arrangements true true = true := by constructor <;> rfl
+theorem judicial_review_defence_arrangements_depends_on_attorneyGeneralThinksFit :
+    (judicial_review_defence_arrangements true false = false) ∧
+      judicial_review_defence_arrangements true true = true := by constructor <;> rfl
+theorem judicial_review_defence_arrangements_rejecting_assignment :
+    judicial_review_defence_arrangements false false = false := rfl
+
+/- Reviewed on 2026-12-18. The committed person must be supplied with a copy of subsection (3) upon committal.
+   Source: Judiciary Act 1903, C2024C00864, Part X — Criminal jurisdiction / Division 2 — Indictable offences / section 69 Indictments / subsection (3).
+   Source URL: https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub
+   Source SHA-256: 3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163
+   Extracted provision SHA-256: edef5126e2a09624b3f95dece8dbd2058d0df10e44bd09b859d17cd136fb8ba1. -/
+def judicial_review_copy_on_committal (committal : Bool) : Bool :=
+  committal
+theorem judicial_review_copy_on_committal_satisfying_assignment :
+    judicial_review_copy_on_committal true = true := rfl
+theorem judicial_review_copy_on_committal_depends_on_committal :
+    (judicial_review_copy_on_committal false = false) ∧
+      judicial_review_copy_on_committal true = true := by constructor <;> rfl
+theorem judicial_review_copy_on_committal_rejecting_assignment :
+    judicial_review_copy_on_committal false = false := rfl
+
+/- Reviewed on 2026-12-18. A trial on indictment for a Commonwealth offence outside any State and outside section 70 may be held in any State or Territory, subject to section 68C.
+   Source: Judiciary Act 1903, C2024C00864, Part X — Criminal jurisdiction / Division 2 — Indictable offences / section 70A Indictable offence not committed in a State / subsection (1).
+   Source URL: https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub
+   Source SHA-256: 3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163
+   Extracted provision SHA-256: dc3b4834f1e16e3c410c1bd7118668bd75e05f5a4bd2f53131fcfa0cf5db27b1. -/
+def judicial_review_outside_state_venue (commonwealthIndictable committedInState section70Applies : Bool) : Bool :=
+  (commonwealthIndictable && (!committedInState) && (!section70Applies))
+theorem judicial_review_outside_state_venue_satisfying_assignment :
+    judicial_review_outside_state_venue true false false = true := rfl
+theorem judicial_review_outside_state_venue_depends_on_commonwealthIndictable :
+    (judicial_review_outside_state_venue false false false = false) ∧
+      judicial_review_outside_state_venue true false false = true := by constructor <;> rfl
+theorem judicial_review_outside_state_venue_depends_on_committedInState :
+    (judicial_review_outside_state_venue true false false = true) ∧
+      judicial_review_outside_state_venue true true false = false := by constructor <;> rfl
+theorem judicial_review_outside_state_venue_depends_on_section70Applies :
+    (judicial_review_outside_state_venue true false false = true) ∧
+      judicial_review_outside_state_venue true false true = false := by constructor <;> rfl
+theorem judicial_review_outside_state_venue_rejecting_assignment :
+    judicial_review_outside_state_venue false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Section 70A has effect subject to section 68C.
+   Source: Judiciary Act 1903, C2024C00864, Part X — Criminal jurisdiction / Division 2 — Indictable offences / section 70A Indictable offence not committed in a State / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub
+   Source SHA-256: 3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163
+   Extracted provision SHA-256: dc3b4834f1e16e3c410c1bd7118668bd75e05f5a4bd2f53131fcfa0cf5db27b1. -/
+def judicial_review_outside_state_override (venueWithin70A section68COtherwise : Bool) : Bool :=
+  (venueWithin70A && (!section68COtherwise))
+theorem judicial_review_outside_state_override_satisfying_assignment :
+    judicial_review_outside_state_override true false = true := rfl
+theorem judicial_review_outside_state_override_depends_on_venueWithin70A :
+    (judicial_review_outside_state_override false false = false) ∧
+      judicial_review_outside_state_override true false = true := by constructor <;> rfl
+theorem judicial_review_outside_state_override_depends_on_section68COtherwise :
+    (judicial_review_outside_state_override true false = true) ∧
+      judicial_review_outside_state_override true true = false := by constructor <;> rfl
+theorem judicial_review_outside_state_override_rejecting_assignment :
+    judicial_review_outside_state_override false false = false := rfl
+
+/- Reviewed on 2026-12-18. The Attorney-General or appointed person may decline further prosecution of the specified charge.
+   Source: Judiciary Act 1903, C2024C00864, Part X — Criminal jurisdiction / Division 2 — Indictable offences / section 71 Discharge of persons committed for trial / subsection (1).
+   Source URL: https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub
+   Source SHA-256: 3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163
+   Extracted provision SHA-256: ca2b5a193a8a0f5c4043b233b70c0188f89ef5ed33dca2c8393998611cfc94a2. -/
+def judicial_review_decline_prosecution (underCommitment commonwealthIndictable authorizedPerson : Bool) : Bool :=
+  (underCommitment && commonwealthIndictable && authorizedPerson)
+theorem judicial_review_decline_prosecution_satisfying_assignment :
+    judicial_review_decline_prosecution true true true = true := rfl
+theorem judicial_review_decline_prosecution_depends_on_underCommitment :
+    (judicial_review_decline_prosecution false true true = false) ∧
+      judicial_review_decline_prosecution true true true = true := by constructor <;> rfl
+theorem judicial_review_decline_prosecution_depends_on_commonwealthIndictable :
+    (judicial_review_decline_prosecution true false true = false) ∧
+      judicial_review_decline_prosecution true true true = true := by constructor <;> rfl
+theorem judicial_review_decline_prosecution_depends_on_authorizedPerson :
+    (judicial_review_decline_prosecution true true false = false) ∧
+      judicial_review_decline_prosecution true true true = true := by constructor <;> rfl
+theorem judicial_review_decline_prosecution_rejecting_assignment :
+    judicial_review_decline_prosecution false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The authorized person may direct discharge by signed warrant when the person is in custody.
+   Source: Judiciary Act 1903, C2024C00864, Part X — Criminal jurisdiction / Division 2 — Indictable offences / section 71 Discharge of persons committed for trial / subsection (1).
+   Source URL: https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub
+   Source SHA-256: 3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163
+   Extracted provision SHA-256: ca2b5a193a8a0f5c4043b233b70c0188f89ef5ed33dca2c8393998611cfc94a2. -/
+def judicial_review_discharge (declinePower inCustody warrantSigned : Bool) : Bool :=
+  (declinePower && inCustody && warrantSigned)
+theorem judicial_review_discharge_satisfying_assignment :
+    judicial_review_discharge true true true = true := rfl
+theorem judicial_review_discharge_depends_on_declinePower :
+    (judicial_review_discharge false true true = false) ∧
+      judicial_review_discharge true true true = true := by constructor <;> rfl
+theorem judicial_review_discharge_depends_on_inCustody :
+    (judicial_review_discharge true false true = false) ∧
+      judicial_review_discharge true true true = true := by constructor <;> rfl
+theorem judicial_review_discharge_depends_on_warrantSigned :
+    (judicial_review_discharge true true false = false) ∧
+      judicial_review_discharge true true true = true := by constructor <;> rfl
+theorem judicial_review_discharge_rejecting_assignment :
+    judicial_review_discharge false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection (1) preserves the specified powers of the DPP and Special Prosecutor.
+   Source: Judiciary Act 1903, C2024C00864, Part X — Criminal jurisdiction / Division 2 — Indictable offences / section 71 Discharge of persons committed for trial / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub
+   Source SHA-256: 3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163
+   Extracted provision SHA-256: ca2b5a193a8a0f5c4043b233b70c0188f89ef5ed33dca2c8393998611cfc94a2. -/
+def judicial_review_preserved_powers (dppPower specialProsecutorPower : Bool) : Bool :=
+  (dppPower || specialProsecutorPower)
+theorem judicial_review_preserved_powers_satisfying_assignment :
+    judicial_review_preserved_powers false true = true := rfl
+theorem judicial_review_preserved_powers_depends_on_dppPower :
+    (judicial_review_preserved_powers false false = false) ∧
+      judicial_review_preserved_powers true false = true := by constructor <;> rfl
+theorem judicial_review_preserved_powers_depends_on_specialProsecutorPower :
+    (judicial_review_preserved_powers false false = false) ∧
+      judicial_review_preserved_powers false true = true := by constructor <;> rfl
+theorem judicial_review_preserved_powers_rejecting_assignment :
+    judicial_review_preserved_powers false false = false := rfl
+
+/- Reviewed on 2026-12-18. Section 72 excludes the Federal Court and Supreme Courts of Territories other than the ACT and NT.
+   Source: Judiciary Act 1903, C2024C00864, Part X — Criminal jurisdiction / Division 3 — Appeals / section 72 Reservation of points of law / subsection (1).
+   Source URL: https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub
+   Source SHA-256: 3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163
+   Extracted provision SHA-256: e81b46da1c92b06cacd417ccd30a9b559628539d574a5c8b3fb0c27ef9fe70df. -/
+def judicial_review_reservation_scope (indicted commonwealthIndictable federalCourt excludedTerritorySupreme : Bool) : Bool :=
+  ((indicted && commonwealthIndictable) && (!(federalCourt || excludedTerritorySupreme)))
+theorem judicial_review_reservation_scope_satisfying_assignment :
+    judicial_review_reservation_scope true true false false = true := rfl
+theorem judicial_review_reservation_scope_depends_on_indicted :
+    (judicial_review_reservation_scope false true false false = false) ∧
+      judicial_review_reservation_scope true true false false = true := by constructor <;> rfl
+theorem judicial_review_reservation_scope_depends_on_commonwealthIndictable :
+    (judicial_review_reservation_scope true false false false = false) ∧
+      judicial_review_reservation_scope true true false false = true := by constructor <;> rfl
+theorem judicial_review_reservation_scope_depends_on_federalCourt :
+    (judicial_review_reservation_scope true true false false = true) ∧
+      judicial_review_reservation_scope true true true false = false := by constructor <;> rfl
+theorem judicial_review_reservation_scope_depends_on_excludedTerritorySupreme :
+    (judicial_review_reservation_scope true true false false = true) ∧
+      judicial_review_reservation_scope true true false true = false := by constructor <;> rfl
+theorem judicial_review_reservation_scope_rejecting_assignment :
+    judicial_review_reservation_scope false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The trial court must reserve a question of law arising on the count on a qualifying application before the jury verdict.
+   Source: Judiciary Act 1903, C2024C00864, Part X — Criminal jurisdiction / Division 3 — Appeals / section 72 Reservation of points of law / subsection (1A).
+   Source URL: https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub
+   Source SHA-256: 3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163
+   Extracted provision SHA-256: e81b46da1c92b06cacd417ccd30a9b559628539d574a5c8b3fb0c27ef9fe70df. -/
+def judicial_review_mandatory_reservation (sectionApplies questionArisesOnCount applicationOnBehalf beforeVerdict : Bool) : Bool :=
+  (sectionApplies && questionArisesOnCount && applicationOnBehalf && beforeVerdict)
+theorem judicial_review_mandatory_reservation_satisfying_assignment :
+    judicial_review_mandatory_reservation true true true true = true := rfl
+theorem judicial_review_mandatory_reservation_depends_on_sectionApplies :
+    (judicial_review_mandatory_reservation false true true true = false) ∧
+      judicial_review_mandatory_reservation true true true true = true := by constructor <;> rfl
+theorem judicial_review_mandatory_reservation_depends_on_questionArisesOnCount :
+    (judicial_review_mandatory_reservation true false true true = false) ∧
+      judicial_review_mandatory_reservation true true true true = true := by constructor <;> rfl
+theorem judicial_review_mandatory_reservation_depends_on_applicationOnBehalf :
+    (judicial_review_mandatory_reservation true true false true = false) ∧
+      judicial_review_mandatory_reservation true true true true = true := by constructor <;> rfl
+theorem judicial_review_mandatory_reservation_depends_on_beforeVerdict :
+    (judicial_review_mandatory_reservation true true true false = false) ∧
+      judicial_review_mandatory_reservation true true true true = true := by constructor <;> rfl
+theorem judicial_review_mandatory_reservation_rejecting_assignment :
+    judicial_review_mandatory_reservation false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Without such an application the trial court may reserve a question in its discretion before or after judgment.
+   Source: Judiciary Act 1903, C2024C00864, Part X — Criminal jurisdiction / Division 3 — Appeals / section 72 Reservation of points of law / subsection (1A).
+   Source URL: https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub
+   Source SHA-256: 3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163
+   Extracted provision SHA-256: e81b46da1c92b06cacd417ccd30a9b559628539d574a5c8b3fb0c27ef9fe70df. -/
+def judicial_review_discretionary_reservation (sectionApplies questionArisesOnCount qualifyingApplication : Bool) : Bool :=
+  ((sectionApplies && questionArisesOnCount) && (!qualifyingApplication))
+theorem judicial_review_discretionary_reservation_satisfying_assignment :
+    judicial_review_discretionary_reservation true true false = true := rfl
+theorem judicial_review_discretionary_reservation_depends_on_sectionApplies :
+    (judicial_review_discretionary_reservation false true false = false) ∧
+      judicial_review_discretionary_reservation true true false = true := by constructor <;> rfl
+theorem judicial_review_discretionary_reservation_depends_on_questionArisesOnCount :
+    (judicial_review_discretionary_reservation true false false = false) ∧
+      judicial_review_discretionary_reservation true true false = true := by constructor <;> rfl
+theorem judicial_review_discretionary_reservation_depends_on_qualifyingApplication :
+    (judicial_review_discretionary_reservation true true false = true) ∧
+      judicial_review_discretionary_reservation true true true = false := by constructor <;> rfl
+theorem judicial_review_discretionary_reservation_rejecting_assignment :
+    judicial_review_discretionary_reservation false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The court may pronounce judgment and respite execution, or postpone judgment until the question is decided.
+   Source: Judiciary Act 1903, C2024C00864, Part X — Criminal jurisdiction / Division 3 — Appeals / section 72 Reservation of points of law / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub
+   Source SHA-256: 3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163
+   Extracted provision SHA-256: e81b46da1c92b06cacd417ccd30a9b559628539d574a5c8b3fb0c27ef9fe70df. -/
+def judicial_review_judgment_options (convicted questionReservedBeforeJudgment : Bool) : Bool :=
+  (convicted && questionReservedBeforeJudgment)
+theorem judicial_review_judgment_options_satisfying_assignment :
+    judicial_review_judgment_options true true = true := rfl
+theorem judicial_review_judgment_options_depends_on_convicted :
+    (judicial_review_judgment_options false true = false) ∧
+      judicial_review_judgment_options true true = true := by constructor <;> rfl
+theorem judicial_review_judgment_options_depends_on_questionReservedBeforeJudgment :
+    (judicial_review_judgment_options true false = false) ∧
+      judicial_review_judgment_options true true = true := by constructor <;> rfl
+theorem judicial_review_judgment_options_rejecting_assignment :
+    judicial_review_judgment_options false false = false := rfl
+
+/- Reviewed on 2026-12-18. In the specified circumstances the court may commit to prison or admit to bail on recognizance with conditions.
+   Source: Judiciary Act 1903, C2024C00864, Part X — Criminal jurisdiction / Division 3 — Appeals / section 72 Reservation of points of law / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub
+   Source SHA-256: 3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163
+   Extracted provision SHA-256: e81b46da1c92b06cacd417ccd30a9b559628539d574a5c8b3fb0c27ef9fe70df. -/
+def judicial_review_custody_bail (convicted questionReservedBeforeJudgment : Bool) : Bool :=
+  (convicted && questionReservedBeforeJudgment)
+theorem judicial_review_custody_bail_satisfying_assignment :
+    judicial_review_custody_bail true true = true := rfl
+theorem judicial_review_custody_bail_depends_on_convicted :
+    (judicial_review_custody_bail false true = false) ∧
+      judicial_review_custody_bail true true = true := by constructor <;> rfl
+theorem judicial_review_custody_bail_depends_on_questionReservedBeforeJudgment :
+    (judicial_review_custody_bail true false = false) ∧
+      judicial_review_custody_bail true true = true := by constructor <;> rfl
+theorem judicial_review_custody_bail_rejecting_assignment :
+    judicial_review_custody_bail false false = false := rfl
+
+/- Reviewed on 2026-12-18. The presiding judge must state and sign the question and special circumstances in a case.
+   Source: Judiciary Act 1903, C2024C00864, Part X — Criminal jurisdiction / Division 3 — Appeals / section 72 Reservation of points of law / subsection (3).
+   Source URL: https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub
+   Source SHA-256: 3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163
+   Extracted provision SHA-256: e81b46da1c92b06cacd417ccd30a9b559628539d574a5c8b3fb0c27ef9fe70df. -/
+def judicial_review_state_case (questionReserved presidingJudge : Bool) : Bool :=
+  (questionReserved && presidingJudge)
+theorem judicial_review_state_case_satisfying_assignment :
+    judicial_review_state_case true true = true := rfl
+theorem judicial_review_state_case_depends_on_questionReserved :
+    (judicial_review_state_case false true = false) ∧
+      judicial_review_state_case true true = true := by constructor <;> rfl
+theorem judicial_review_state_case_depends_on_presidingJudge :
+    (judicial_review_state_case true false = false) ∧
+      judicial_review_state_case true true = true := by constructor <;> rfl
+theorem judicial_review_state_case_rejecting_assignment :
+    judicial_review_state_case false false = false := rfl
+
+/- Reviewed on 2026-12-18. A case reserved for the High Court must be transmitted to its Registry.
+   Source: Judiciary Act 1903, C2024C00864, Part X — Criminal jurisdiction / Division 3 — Appeals / section 72 Reservation of points of law / subsection (3).
+   Source URL: https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub
+   Source SHA-256: 3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163
+   Extracted provision SHA-256: e81b46da1c92b06cacd417ccd30a9b559628539d574a5c8b3fb0c27ef9fe70df. -/
+def judicial_review_transmit_high (questionReserved reservedForHighCourt : Bool) : Bool :=
+  (questionReserved && reservedForHighCourt)
+theorem judicial_review_transmit_high_satisfying_assignment :
+    judicial_review_transmit_high true true = true := rfl
+theorem judicial_review_transmit_high_depends_on_questionReserved :
+    (judicial_review_transmit_high false true = false) ∧
+      judicial_review_transmit_high true true = true := by constructor <;> rfl
+theorem judicial_review_transmit_high_depends_on_reservedForHighCourt :
+    (judicial_review_transmit_high true false = false) ∧
+      judicial_review_transmit_high true true = true := by constructor <;> rfl
+theorem judicial_review_transmit_high_rejecting_assignment :
+    judicial_review_transmit_high false false = false := rfl
+
+/- Reviewed on 2026-12-18. A reserved question is to be heard and determined.
+   Source: Judiciary Act 1903, C2024C00864, Part X — Criminal jurisdiction / Division 3 — Appeals / section 73 Hearing.
+   Source URL: https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub
+   Source SHA-256: 3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163
+   Extracted provision SHA-256: 36793b5751ecfd89ec3945841302b095b1d9cb01e70a9f4f3d3846f2fa719f65. -/
+def judicial_review_hearing (questionReserved : Bool) : Bool :=
+  questionReserved
+theorem judicial_review_hearing_satisfying_assignment :
+    judicial_review_hearing true = true := rfl
+theorem judicial_review_hearing_depends_on_questionReserved :
+    (judicial_review_hearing false = false) ∧
+      judicial_review_hearing true = true := by constructor <;> rfl
+theorem judicial_review_hearing_rejecting_assignment :
+    judicial_review_hearing false = false := rfl
+
+/- Reviewed on 2026-12-18. The convicted person may have the reserved question argued if they desire, alongside Crown argument.
+   Source: Judiciary Act 1903, C2024C00864, Part X — Criminal jurisdiction / Division 3 — Appeals / section 73 Hearing.
+   Source URL: https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub
+   Source SHA-256: 3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163
+   Extracted provision SHA-256: 36793b5751ecfd89ec3945841302b095b1d9cb01e70a9f4f3d3846f2fa719f65. -/
+def judicial_review_convicted_argument (questionReserved convictedDesiresArgument : Bool) : Bool :=
+  (questionReserved && convictedDesiresArgument)
+theorem judicial_review_convicted_argument_satisfying_assignment :
+    judicial_review_convicted_argument true true = true := rfl
+theorem judicial_review_convicted_argument_depends_on_questionReserved :
+    (judicial_review_convicted_argument false true = false) ∧
+      judicial_review_convicted_argument true true = true := by constructor <;> rfl
+theorem judicial_review_convicted_argument_depends_on_convictedDesiresArgument :
+    (judicial_review_convicted_argument true false = false) ∧
+      judicial_review_convicted_argument true true = true := by constructor <;> rfl
+theorem judicial_review_convicted_argument_rejecting_assignment :
+    judicial_review_convicted_argument false false = false := rfl
+
+/- Reviewed on 2026-12-18. The court may affirm, set aside and substitute a verdict, arrest or amend judgment, order a new trial, or make another just order.
+   Source: Judiciary Act 1903, C2024C00864, Part X — Criminal jurisdiction / Division 3 — Appeals / section 73 Hearing.
+   Source URL: https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub
+   Source SHA-256: 3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163
+   Extracted provision SHA-256: 36793b5751ecfd89ec3945841302b095b1d9cb01e70a9f4f3d3846f2fa719f65. -/
+def judicial_review_remedies (questionReserved determined : Bool) : Bool :=
+  (questionReserved && determined)
+theorem judicial_review_remedies_satisfying_assignment :
+    judicial_review_remedies true true = true := rfl
+theorem judicial_review_remedies_depends_on_questionReserved :
+    (judicial_review_remedies false true = false) ∧
+      judicial_review_remedies true true = true := by constructor <;> rfl
+theorem judicial_review_remedies_depends_on_determined :
+    (judicial_review_remedies true false = false) ∧
+      judicial_review_remedies true true = true := by constructor <;> rfl
+theorem judicial_review_remedies_rejecting_assignment :
+    judicial_review_remedies false false = false := rfl
+
+/- Reviewed on 2026-12-18. The court may send the case back to be amended or restated.
+   Source: Judiciary Act 1903, C2024C00864, Part X — Criminal jurisdiction / Division 3 — Appeals / section 73 Hearing.
+   Source URL: https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub
+   Source SHA-256: 3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163
+   Extracted provision SHA-256: 36793b5751ecfd89ec3945841302b095b1d9cb01e70a9f4f3d3846f2fa719f65. -/
+def judicial_review_restate (questionReserved caseNeedsRestatement : Bool) : Bool :=
+  (questionReserved && caseNeedsRestatement)
+theorem judicial_review_restate_satisfying_assignment :
+    judicial_review_restate true true = true := rfl
+theorem judicial_review_restate_depends_on_questionReserved :
+    (judicial_review_restate false true = false) ∧
+      judicial_review_restate true true = true := by constructor <;> rfl
+theorem judicial_review_restate_depends_on_caseNeedsRestatement :
+    (judicial_review_restate true false = false) ∧
+      judicial_review_restate true true = true := by constructor <;> rfl
+theorem judicial_review_restate_rejecting_assignment :
+    judicial_review_restate false false = false := rfl
+
+/- Reviewed on 2026-12-18. The proper officer certifies the judgment to the trial court officer, who enters it on the original record.
+   Source: Judiciary Act 1903, C2024C00864, Part X — Criminal jurisdiction / Division 3 — Appeals / section 74 Effect of order of Full Court / subsection (1).
+   Source URL: https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub
+   Source SHA-256: 3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163
+   Extracted provision SHA-256: fff263ed1650fa3db5f6ee380a9a806cc1c2cde7085724c47c846e670ebae598. -/
+def judicial_review_certify_record (questionDetermined properOfficer : Bool) : Bool :=
+  (questionDetermined && properOfficer)
+theorem judicial_review_certify_record_satisfying_assignment :
+    judicial_review_certify_record true true = true := rfl
+theorem judicial_review_certify_record_depends_on_questionDetermined :
+    (judicial_review_certify_record false true = false) ∧
+      judicial_review_certify_record true true = true := by constructor <;> rfl
+theorem judicial_review_certify_record_depends_on_properOfficer :
+    (judicial_review_certify_record true false = false) ∧
+      judicial_review_certify_record true true = true := by constructor <;> rfl
+theorem judicial_review_certify_record_rejecting_assignment :
+    judicial_review_certify_record false false = false := rfl
+
+/- Reviewed on 2026-12-18. A further certificate must be transmitted forthwith to the custodian when the convicted person is in custody.
+   Source: Judiciary Act 1903, C2024C00864, Part X — Criminal jurisdiction / Division 3 — Appeals / section 74 Effect of order of Full Court / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub
+   Source SHA-256: 3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163
+   Extracted provision SHA-256: fff263ed1650fa3db5f6ee380a9a806cc1c2cde7085724c47c846e670ebae598. -/
+def judicial_review_custody_certificate (questionDetermined convictedInCustody : Bool) : Bool :=
+  (questionDetermined && convictedInCustody)
+theorem judicial_review_custody_certificate_satisfying_assignment :
+    judicial_review_custody_certificate true true = true := rfl
+theorem judicial_review_custody_certificate_depends_on_questionDetermined :
+    (judicial_review_custody_certificate false true = false) ∧
+      judicial_review_custody_certificate true true = true := by constructor <;> rfl
+theorem judicial_review_custody_certificate_depends_on_convictedInCustody :
+    (judicial_review_custody_certificate true false = false) ∧
+      judicial_review_custody_certificate true true = true := by constructor <;> rfl
+theorem judicial_review_custody_certificate_rejecting_assignment :
+    judicial_review_custody_certificate false false = false := rfl
+
+/- Reviewed on 2026-12-18. The certificate is sufficient warrant for execution as affirmed or amended.
+   Source: Judiciary Act 1903, C2024C00864, Part X — Criminal jurisdiction / Division 3 — Appeals / section 74 Effect of order of Full Court / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub
+   Source SHA-256: 3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163
+   Extracted provision SHA-256: fff263ed1650fa3db5f6ee380a9a806cc1c2cde7085724c47c846e670ebae598. -/
+def judicial_review_execute_certificate (certificateIssued affirmed amended : Bool) : Bool :=
+  (certificateIssued && (affirmed || amended))
+theorem judicial_review_execute_certificate_satisfying_assignment :
+    judicial_review_execute_certificate true false true = true := rfl
+theorem judicial_review_execute_certificate_depends_on_certificateIssued :
+    (judicial_review_execute_certificate false false true = false) ∧
+      judicial_review_execute_certificate true false true = true := by constructor <;> rfl
+theorem judicial_review_execute_certificate_depends_on_affirmed :
+    (judicial_review_execute_certificate true false false = false) ∧
+      judicial_review_execute_certificate true true false = true := by constructor <;> rfl
+theorem judicial_review_execute_certificate_depends_on_amended :
+    (judicial_review_execute_certificate true false false = false) ∧
+      judicial_review_execute_certificate true false true = true := by constructor <;> rfl
+theorem judicial_review_execute_certificate_rejecting_assignment :
+    judicial_review_execute_certificate false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The certificate warrants discharge from imprisonment under the judgment if set aside or arrested.
+   Source: Judiciary Act 1903, C2024C00864, Part X — Criminal jurisdiction / Division 3 — Appeals / section 74 Effect of order of Full Court / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub
+   Source SHA-256: 3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163
+   Extracted provision SHA-256: fff263ed1650fa3db5f6ee380a9a806cc1c2cde7085724c47c846e670ebae598. -/
+def judicial_review_discharge_certificate (certificateIssued setAside arrested : Bool) : Bool :=
+  (certificateIssued && (setAside || arrested))
+theorem judicial_review_discharge_certificate_satisfying_assignment :
+    judicial_review_discharge_certificate true false true = true := rfl
+theorem judicial_review_discharge_certificate_depends_on_certificateIssued :
+    (judicial_review_discharge_certificate false false true = false) ∧
+      judicial_review_discharge_certificate true false true = true := by constructor <;> rfl
+theorem judicial_review_discharge_certificate_depends_on_setAside :
+    (judicial_review_discharge_certificate true false false = false) ∧
+      judicial_review_discharge_certificate true true false = true := by constructor <;> rfl
+theorem judicial_review_discharge_certificate_depends_on_arrested :
+    (judicial_review_discharge_certificate true false false = false) ∧
+      judicial_review_discharge_certificate true false true = true := by constructor <;> rfl
+theorem judicial_review_discharge_certificate_rejecting_assignment :
+    judicial_review_discharge_certificate false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The recognizance is vacated at the next criminal sitting in the specified circumstances.
+   Source: Judiciary Act 1903, C2024C00864, Part X — Criminal jurisdiction / Division 3 — Appeals / section 74 Effect of order of Full Court / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub
+   Source SHA-256: 3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163
+   Extracted provision SHA-256: fff263ed1650fa3db5f6ee380a9a806cc1c2cde7085724c47c846e670ebae598. -/
+def judicial_review_vacate_recognizance (setAsideOrArrested atLargeOnBail nextCriminalSitting : Bool) : Bool :=
+  (setAsideOrArrested && atLargeOnBail && nextCriminalSitting)
+theorem judicial_review_vacate_recognizance_satisfying_assignment :
+    judicial_review_vacate_recognizance true true true = true := rfl
+theorem judicial_review_vacate_recognizance_depends_on_setAsideOrArrested :
+    (judicial_review_vacate_recognizance false true true = false) ∧
+      judicial_review_vacate_recognizance true true true = true := by constructor <;> rfl
+theorem judicial_review_vacate_recognizance_depends_on_atLargeOnBail :
+    (judicial_review_vacate_recognizance true false true = false) ∧
+      judicial_review_vacate_recognizance true true true = true := by constructor <;> rfl
+theorem judicial_review_vacate_recognizance_depends_on_nextCriminalSitting :
+    (judicial_review_vacate_recognizance true true false = false) ∧
+      judicial_review_vacate_recognizance true true true = true := by constructor <;> rfl
+theorem judicial_review_vacate_recognizance_rejecting_assignment :
+    judicial_review_vacate_recognizance false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Where directed, judgment is pronounced at the next criminal sitting at which the person appears to receive it.
+   Source: Judiciary Act 1903, C2024C00864, Part X — Criminal jurisdiction / Division 3 — Appeals / section 74 Effect of order of Full Court / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub
+   Source SHA-256: 3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163
+   Extracted provision SHA-256: fff263ed1650fa3db5f6ee380a9a806cc1c2cde7085724c47c846e670ebae598. -/
+def judicial_review_pronounce_judgment (directedToPronounce personAppears nextCriminalSitting : Bool) : Bool :=
+  (directedToPronounce && personAppears && nextCriminalSitting)
+theorem judicial_review_pronounce_judgment_satisfying_assignment :
+    judicial_review_pronounce_judgment true true true = true := rfl
+theorem judicial_review_pronounce_judgment_depends_on_directedToPronounce :
+    (judicial_review_pronounce_judgment false true true = false) ∧
+      judicial_review_pronounce_judgment true true true = true := by constructor <;> rfl
+theorem judicial_review_pronounce_judgment_depends_on_personAppears :
+    (judicial_review_pronounce_judgment true false true = false) ∧
+      judicial_review_pronounce_judgment true true true = true := by constructor <;> rfl
+theorem judicial_review_pronounce_judgment_depends_on_nextCriminalSitting :
+    (judicial_review_pronounce_judgment true true false = false) ∧
+      judicial_review_pronounce_judgment true true true = true := by constructor <;> rfl
+theorem judicial_review_pronounce_judgment_rejecting_assignment :
+    judicial_review_pronounce_judgment false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The specified improper admission grounds cannot alone set aside a conviction under section 75.
+   Source: Judiciary Act 1903, C2024C00864, Part X — Criminal jurisdiction / Division 3 — Appeals / section 75 Certain errors not to avoid conviction.
+   Source URL: https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub
+   Source SHA-256: 3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163
+   Extracted provision SHA-256: d2379c312e88f03fd5c929113a82b837eb57057bda531a54910cd7c76eca37e0. -/
+def judicial_review_improper_evidence_bar (improperAdmission formalEvidence immaterialEvidence defenceEvidence : Bool) : Bool :=
+  (improperAdmission && (formalEvidence || immaterialEvidence || defenceEvidence))
+theorem judicial_review_improper_evidence_bar_satisfying_assignment :
+    judicial_review_improper_evidence_bar true false false true = true := rfl
+theorem judicial_review_improper_evidence_bar_depends_on_improperAdmission :
+    (judicial_review_improper_evidence_bar false false false true = false) ∧
+      judicial_review_improper_evidence_bar true false false true = true := by constructor <;> rfl
+theorem judicial_review_improper_evidence_bar_depends_on_formalEvidence :
+    (judicial_review_improper_evidence_bar true false false false = false) ∧
+      judicial_review_improper_evidence_bar true true false false = true := by constructor <;> rfl
+theorem judicial_review_improper_evidence_bar_depends_on_immaterialEvidence :
+    (judicial_review_improper_evidence_bar true false false false = false) ∧
+      judicial_review_improper_evidence_bar true false true false = true := by constructor <;> rfl
+theorem judicial_review_improper_evidence_bar_depends_on_defenceEvidence :
+    (judicial_review_improper_evidence_bar true false false false = false) ∧
+      judicial_review_improper_evidence_bar true false false true = true := by constructor <;> rfl
+theorem judicial_review_improper_evidence_bar_rejecting_assignment :
+    judicial_review_improper_evidence_bar false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The section applies to the specified convictions, excluding the Federal Court and Supreme Courts of Territories other than the ACT and NT.
+   Source: Judiciary Act 1903, C2024C00864, Part X — Criminal jurisdiction / Division 3 — Appeals / section 76 Appeal from arrest of judgment / subsection (1).
+   Source URL: https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub
+   Source SHA-256: 3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163
+   Extracted provision SHA-256: 03fdba04ddf5445a7b9f9058196540dbdd1786a2dc5be41ac91dcb2e708c1c4b. -/
+def judicial_review_arrest_scope (convictedOnIndictment commonwealthOffence federalCourt excludedTerritorySupreme : Bool) : Bool :=
+  ((convictedOnIndictment && commonwealthOffence) && (!(federalCourt || excludedTerritorySupreme)))
+theorem judicial_review_arrest_scope_satisfying_assignment :
+    judicial_review_arrest_scope true true false false = true := rfl
+theorem judicial_review_arrest_scope_depends_on_convictedOnIndictment :
+    (judicial_review_arrest_scope false true false false = false) ∧
+      judicial_review_arrest_scope true true false false = true := by constructor <;> rfl
+theorem judicial_review_arrest_scope_depends_on_commonwealthOffence :
+    (judicial_review_arrest_scope true false false false = false) ∧
+      judicial_review_arrest_scope true true false false = true := by constructor <;> rfl
+theorem judicial_review_arrest_scope_depends_on_federalCourt :
+    (judicial_review_arrest_scope true true false false = true) ∧
+      judicial_review_arrest_scope true true true false = false := by constructor <;> rfl
+theorem judicial_review_arrest_scope_depends_on_excludedTerritorySupreme :
+    (judicial_review_arrest_scope true true false false = true) ∧
+      judicial_review_arrest_scope true true false true = false := by constructor <;> rfl
+theorem judicial_review_arrest_scope_rejecting_assignment :
+    judicial_review_arrest_scope false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. On a prosecution application after arrest of judgment the trial court must state a case for a qualifying Full Court.
+   Source: Judiciary Act 1903, C2024C00864, Part X — Criminal jurisdiction / Division 3 — Appeals / section 76 Appeal from arrest of judgment / subsection (1A).
+   Source URL: https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub
+   Source SHA-256: 3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163
+   Extracted provision SHA-256: 03fdba04ddf5445a7b9f9058196540dbdd1786a2dc5be41ac91dcb2e708c1c4b. -/
+def judicial_review_state_arrest_case (sectionApplies judgmentArrested prosecutionApplication : Bool) : Bool :=
+  (sectionApplies && judgmentArrested && prosecutionApplication)
+theorem judicial_review_state_arrest_case_satisfying_assignment :
+    judicial_review_state_arrest_case true true true = true := rfl
+theorem judicial_review_state_arrest_case_depends_on_sectionApplies :
+    (judicial_review_state_arrest_case false true true = false) ∧
+      judicial_review_state_arrest_case true true true = true := by constructor <;> rfl
+theorem judicial_review_state_arrest_case_depends_on_judgmentArrested :
+    (judicial_review_state_arrest_case true false true = false) ∧
+      judicial_review_state_arrest_case true true true = true := by constructor <;> rfl
+theorem judicial_review_state_arrest_case_depends_on_prosecutionApplication :
+    (judicial_review_state_arrest_case true true false = false) ∧
+      judicial_review_state_arrest_case true true true = true := by constructor <;> rfl
+theorem judicial_review_state_arrest_case_rejecting_assignment :
+    judicial_review_state_arrest_case false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The Full Court may affirm or reverse the order arresting judgment.
+   Source: Judiciary Act 1903, C2024C00864, Part X — Criminal jurisdiction / Division 3 — Appeals / section 76 Appeal from arrest of judgment / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub
+   Source SHA-256: 3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163
+   Extracted provision SHA-256: 03fdba04ddf5445a7b9f9058196540dbdd1786a2dc5be41ac91dcb2e708c1c4b. -/
+def judicial_review_affirm_reverse (caseHeard : Bool) : Bool :=
+  caseHeard
+theorem judicial_review_affirm_reverse_satisfying_assignment :
+    judicial_review_affirm_reverse true = true := rfl
+theorem judicial_review_affirm_reverse_depends_on_caseHeard :
+    (judicial_review_affirm_reverse false = false) ∧
+      judicial_review_affirm_reverse true = true := by constructor <;> rfl
+theorem judicial_review_affirm_reverse_rejecting_assignment :
+    judicial_review_affirm_reverse false = false := rfl
+
+/- Reviewed on 2026-12-18. On reversal the Full Court must direct judgment to be pronounced and order the offender to appear.
+   Source: Judiciary Act 1903, C2024C00864, Part X — Criminal jurisdiction / Division 3 — Appeals / section 76 Appeal from arrest of judgment / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub
+   Source SHA-256: 3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163
+   Extracted provision SHA-256: 03fdba04ddf5445a7b9f9058196540dbdd1786a2dc5be41ac91dcb2e708c1c4b. -/
+def judicial_review_pronounce_after_reversal (orderReversed : Bool) : Bool :=
+  orderReversed
+theorem judicial_review_pronounce_after_reversal_satisfying_assignment :
+    judicial_review_pronounce_after_reversal true = true := rfl
+theorem judicial_review_pronounce_after_reversal_depends_on_orderReversed :
+    (judicial_review_pronounce_after_reversal false = false) ∧
+      judicial_review_pronounce_after_reversal true = true := by constructor <;> rfl
+theorem judicial_review_pronounce_after_reversal_rejecting_assignment :
+    judicial_review_pronounce_after_reversal false = false := rfl
+
+/- Reviewed on 2026-12-18. An issuing officer may issue a warrant in the circumstances specified following reversal.
+   Source: Judiciary Act 1903, C2024C00864, Part X — Criminal jurisdiction / Division 3 — Appeals / section 76 Appeal from arrest of judgment / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub
+   Source SHA-256: 3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163
+   Extracted provision SHA-256: 03fdba04ddf5445a7b9f9058196540dbdd1786a2dc5be41ac91dcb2e708c1c4b. -/
+def judicial_review_warrant (orderReversed issuingOfficer : Bool) : Bool :=
+  (orderReversed && issuingOfficer)
+theorem judicial_review_warrant_satisfying_assignment :
+    judicial_review_warrant true true = true := rfl
+theorem judicial_review_warrant_depends_on_orderReversed :
+    (judicial_review_warrant false true = false) ∧
+      judicial_review_warrant true true = true := by constructor <;> rfl
+theorem judicial_review_warrant_depends_on_issuingOfficer :
+    (judicial_review_warrant true false = false) ∧
+      judicial_review_warrant true true = true := by constructor <;> rfl
+theorem judicial_review_warrant_rejecting_assignment :
+    judicial_review_warrant false false = false := rfl
+
+/- Reviewed on 2026-12-18. An offender so arrested may be admitted to bail by order of the court.
+   Source: Judiciary Act 1903, C2024C00864, Part X — Criminal jurisdiction / Division 3 — Appeals / section 76 Appeal from arrest of judgment / subsection (3).
+   Source URL: https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub
+   Source SHA-256: 3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163
+   Extracted provision SHA-256: 03fdba04ddf5445a7b9f9058196540dbdd1786a2dc5be41ac91dcb2e708c1c4b. -/
+def judicial_review_bail_after_arrest (arrestedUnderWarrant courtOrder : Bool) : Bool :=
+  (arrestedUnderWarrant && courtOrder)
+theorem judicial_review_bail_after_arrest_satisfying_assignment :
+    judicial_review_bail_after_arrest true true = true := rfl
+theorem judicial_review_bail_after_arrest_depends_on_arrestedUnderWarrant :
+    (judicial_review_bail_after_arrest false true = false) ∧
+      judicial_review_bail_after_arrest true true = true := by constructor <;> rfl
+theorem judicial_review_bail_after_arrest_depends_on_courtOrder :
+    (judicial_review_bail_after_arrest true false = false) ∧
+      judicial_review_bail_after_arrest true true = true := by constructor <;> rfl
+theorem judicial_review_bail_after_arrest_rejecting_assignment :
+    judicial_review_bail_after_arrest false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subject to the preceding routes and error apparent on the face of proceedings, an appeal to the High Court requires special leave.
+   Source: Judiciary Act 1903, C2024C00864, Part X — Criminal jurisdiction / Division 3 — Appeals / section 77 No other appeal.
+   Source URL: https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub
+   Source SHA-256: 3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163
+   Extracted provision SHA-256: 047b89fee272d00984a4859cae4e02dc4e037f45bc21c2660a100ccb47765f40. -/
+def judicial_review_special_leave_bar (commonwealthIndictable trialJudgmentOrSentence aforesaid errorOnFace specialLeave : Bool) : Bool :=
+  ((commonwealthIndictable && trialJudgmentOrSentence) && (!(aforesaid || errorOnFace || specialLeave)))
+theorem judicial_review_special_leave_bar_satisfying_assignment :
+    judicial_review_special_leave_bar true true false false false = true := rfl
+theorem judicial_review_special_leave_bar_depends_on_commonwealthIndictable :
+    (judicial_review_special_leave_bar false true false false false = false) ∧
+      judicial_review_special_leave_bar true true false false false = true := by constructor <;> rfl
+theorem judicial_review_special_leave_bar_depends_on_trialJudgmentOrSentence :
+    (judicial_review_special_leave_bar true false false false false = false) ∧
+      judicial_review_special_leave_bar true true false false false = true := by constructor <;> rfl
+theorem judicial_review_special_leave_bar_depends_on_aforesaid :
+    (judicial_review_special_leave_bar true true false false false = true) ∧
+      judicial_review_special_leave_bar true true true false false = false := by constructor <;> rfl
+theorem judicial_review_special_leave_bar_depends_on_errorOnFace :
+    (judicial_review_special_leave_bar true true false false false = true) ∧
+      judicial_review_special_leave_bar true true false true false = false := by constructor <;> rfl
+theorem judicial_review_special_leave_bar_depends_on_specialLeave :
+    (judicial_review_special_leave_bar true true false false false = true) ∧
+      judicial_review_special_leave_bar true true false false true = false := by constructor <;> rfl
+theorem judicial_review_special_leave_bar_rejecting_assignment :
+    judicial_review_special_leave_bar false false false false false = false := rfl
+
 def judiciary_39b_officer_writ_truth_table : List Bool :=
   (booleanAssignments 2).map (fun inputs =>
     match inputs with
@@ -2991,5 +3717,449 @@ theorem judicial_federal_multi_state_override_input_assignments_are_distinct : (
 theorem judicial_federal_multi_state_override_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
 theorem judicial_federal_multi_state_override_truth_table_true_count : booleanTrueCount judicial_federal_multi_state_override_truth_table = 1 := by decide
 theorem judicial_federal_multi_state_override_truth_table_false_count : booleanFalseCount judicial_federal_multi_state_override_truth_table = 3 := by decide
+
+def judicial_review_indictment_name_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [commonwealthIndictable, attorneyGeneralName, appointedProsecutorName] =>
+        judicial_review_indictment_name commonwealthIndictable attorneyGeneralName appointedProsecutorName
+    | _ => false)
+theorem judicial_review_indictment_name_truth_table_row_count : judicial_review_indictment_name_truth_table.length = 8 := by simp [judicial_review_indictment_name_truth_table, booleanAssignments_length]
+theorem judicial_review_indictment_name_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem judicial_review_indictment_name_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem judicial_review_indictment_name_truth_table_true_count : booleanTrueCount judicial_review_indictment_name_truth_table = 3 := by decide
+theorem judicial_review_indictment_name_truth_table_false_count : booleanFalseCount judicial_review_indictment_name_truth_table = 5 := by decide
+
+def judicial_review_commission_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [appointedByGovernorGeneral, commissionInSovereignName] =>
+        judicial_review_commission appointedByGovernorGeneral commissionInSovereignName
+    | _ => false)
+theorem judicial_review_commission_truth_table_row_count : judicial_review_commission_truth_table.length = 4 := by simp [judicial_review_commission_truth_table, booleanAssignments_length]
+theorem judicial_review_commission_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem judicial_review_commission_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem judicial_review_commission_truth_table_true_count : booleanTrueCount judicial_review_commission_truth_table = 1 := by decide
+theorem judicial_review_commission_truth_table_false_count : booleanFalseCount judicial_review_commission_truth_table = 3 := by decide
+
+def judicial_review_independent_prosecutor_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [dppPower, specialProsecutorPower] =>
+        judicial_review_independent_prosecutor dppPower specialProsecutorPower
+    | _ => false)
+theorem judicial_review_independent_prosecutor_truth_table_row_count : judicial_review_independent_prosecutor_truth_table.length = 4 := by simp [judicial_review_independent_prosecutor_truth_table, booleanAssignments_length]
+theorem judicial_review_independent_prosecutor_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem judicial_review_independent_prosecutor_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem judicial_review_independent_prosecutor_truth_table_true_count : booleanTrueCount judicial_review_independent_prosecutor_truth_table = 3 := by decide
+theorem judicial_review_independent_prosecutor_truth_table_false_count : booleanFalseCount judicial_review_independent_prosecutor_truth_table = 1 := by decide
+
+def judicial_review_counsel_application_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [committedForTrial, commonwealthOffence, withinFourteenDays, jurySworn] =>
+        judicial_review_counsel_application committedForTrial commonwealthOffence withinFourteenDays jurySworn
+    | _ => false)
+theorem judicial_review_counsel_application_truth_table_row_count : judicial_review_counsel_application_truth_table.length = 16 := by simp [judicial_review_counsel_application_truth_table, booleanAssignments_length]
+theorem judicial_review_counsel_application_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem judicial_review_counsel_application_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem judicial_review_counsel_application_truth_table_true_count : booleanTrueCount judicial_review_counsel_application_truth_table = 1 := by decide
+theorem judicial_review_counsel_application_truth_table_false_count : booleanFalseCount judicial_review_counsel_application_truth_table = 15 := by decide
+
+def judicial_review_certify_counsel_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [qualifyingApplication, inadequateMeans, desirableInInterestsJustice] =>
+        judicial_review_certify_counsel qualifyingApplication inadequateMeans desirableInInterestsJustice
+    | _ => false)
+theorem judicial_review_certify_counsel_truth_table_row_count : judicial_review_certify_counsel_truth_table.length = 8 := by simp [judicial_review_certify_counsel_truth_table, booleanAssignments_length]
+theorem judicial_review_certify_counsel_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem judicial_review_certify_counsel_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem judicial_review_certify_counsel_truth_table_true_count : booleanTrueCount judicial_review_certify_counsel_truth_table = 1 := by decide
+theorem judicial_review_certify_counsel_truth_table_false_count : booleanFalseCount judicial_review_certify_counsel_truth_table = 7 := by decide
+
+def judicial_review_defence_arrangements_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [certified, attorneyGeneralThinksFit] =>
+        judicial_review_defence_arrangements certified attorneyGeneralThinksFit
+    | _ => false)
+theorem judicial_review_defence_arrangements_truth_table_row_count : judicial_review_defence_arrangements_truth_table.length = 4 := by simp [judicial_review_defence_arrangements_truth_table, booleanAssignments_length]
+theorem judicial_review_defence_arrangements_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem judicial_review_defence_arrangements_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem judicial_review_defence_arrangements_truth_table_true_count : booleanTrueCount judicial_review_defence_arrangements_truth_table = 1 := by decide
+theorem judicial_review_defence_arrangements_truth_table_false_count : booleanFalseCount judicial_review_defence_arrangements_truth_table = 3 := by decide
+
+def judicial_review_copy_on_committal_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [committal] =>
+        judicial_review_copy_on_committal committal
+    | _ => false)
+theorem judicial_review_copy_on_committal_truth_table_row_count : judicial_review_copy_on_committal_truth_table.length = 2 := by simp [judicial_review_copy_on_committal_truth_table, booleanAssignments_length]
+theorem judicial_review_copy_on_committal_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem judicial_review_copy_on_committal_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem judicial_review_copy_on_committal_truth_table_true_count : booleanTrueCount judicial_review_copy_on_committal_truth_table = 1 := by decide
+theorem judicial_review_copy_on_committal_truth_table_false_count : booleanFalseCount judicial_review_copy_on_committal_truth_table = 1 := by decide
+
+def judicial_review_outside_state_venue_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [commonwealthIndictable, committedInState, section70Applies] =>
+        judicial_review_outside_state_venue commonwealthIndictable committedInState section70Applies
+    | _ => false)
+theorem judicial_review_outside_state_venue_truth_table_row_count : judicial_review_outside_state_venue_truth_table.length = 8 := by simp [judicial_review_outside_state_venue_truth_table, booleanAssignments_length]
+theorem judicial_review_outside_state_venue_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem judicial_review_outside_state_venue_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem judicial_review_outside_state_venue_truth_table_true_count : booleanTrueCount judicial_review_outside_state_venue_truth_table = 1 := by decide
+theorem judicial_review_outside_state_venue_truth_table_false_count : booleanFalseCount judicial_review_outside_state_venue_truth_table = 7 := by decide
+
+def judicial_review_outside_state_override_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [venueWithin70A, section68COtherwise] =>
+        judicial_review_outside_state_override venueWithin70A section68COtherwise
+    | _ => false)
+theorem judicial_review_outside_state_override_truth_table_row_count : judicial_review_outside_state_override_truth_table.length = 4 := by simp [judicial_review_outside_state_override_truth_table, booleanAssignments_length]
+theorem judicial_review_outside_state_override_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem judicial_review_outside_state_override_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem judicial_review_outside_state_override_truth_table_true_count : booleanTrueCount judicial_review_outside_state_override_truth_table = 1 := by decide
+theorem judicial_review_outside_state_override_truth_table_false_count : booleanFalseCount judicial_review_outside_state_override_truth_table = 3 := by decide
+
+def judicial_review_decline_prosecution_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [underCommitment, commonwealthIndictable, authorizedPerson] =>
+        judicial_review_decline_prosecution underCommitment commonwealthIndictable authorizedPerson
+    | _ => false)
+theorem judicial_review_decline_prosecution_truth_table_row_count : judicial_review_decline_prosecution_truth_table.length = 8 := by simp [judicial_review_decline_prosecution_truth_table, booleanAssignments_length]
+theorem judicial_review_decline_prosecution_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem judicial_review_decline_prosecution_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem judicial_review_decline_prosecution_truth_table_true_count : booleanTrueCount judicial_review_decline_prosecution_truth_table = 1 := by decide
+theorem judicial_review_decline_prosecution_truth_table_false_count : booleanFalseCount judicial_review_decline_prosecution_truth_table = 7 := by decide
+
+def judicial_review_discharge_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [declinePower, inCustody, warrantSigned] =>
+        judicial_review_discharge declinePower inCustody warrantSigned
+    | _ => false)
+theorem judicial_review_discharge_truth_table_row_count : judicial_review_discharge_truth_table.length = 8 := by simp [judicial_review_discharge_truth_table, booleanAssignments_length]
+theorem judicial_review_discharge_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem judicial_review_discharge_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem judicial_review_discharge_truth_table_true_count : booleanTrueCount judicial_review_discharge_truth_table = 1 := by decide
+theorem judicial_review_discharge_truth_table_false_count : booleanFalseCount judicial_review_discharge_truth_table = 7 := by decide
+
+def judicial_review_preserved_powers_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [dppPower, specialProsecutorPower] =>
+        judicial_review_preserved_powers dppPower specialProsecutorPower
+    | _ => false)
+theorem judicial_review_preserved_powers_truth_table_row_count : judicial_review_preserved_powers_truth_table.length = 4 := by simp [judicial_review_preserved_powers_truth_table, booleanAssignments_length]
+theorem judicial_review_preserved_powers_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem judicial_review_preserved_powers_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem judicial_review_preserved_powers_truth_table_true_count : booleanTrueCount judicial_review_preserved_powers_truth_table = 3 := by decide
+theorem judicial_review_preserved_powers_truth_table_false_count : booleanFalseCount judicial_review_preserved_powers_truth_table = 1 := by decide
+
+def judicial_review_reservation_scope_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [indicted, commonwealthIndictable, federalCourt, excludedTerritorySupreme] =>
+        judicial_review_reservation_scope indicted commonwealthIndictable federalCourt excludedTerritorySupreme
+    | _ => false)
+theorem judicial_review_reservation_scope_truth_table_row_count : judicial_review_reservation_scope_truth_table.length = 16 := by simp [judicial_review_reservation_scope_truth_table, booleanAssignments_length]
+theorem judicial_review_reservation_scope_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem judicial_review_reservation_scope_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem judicial_review_reservation_scope_truth_table_true_count : booleanTrueCount judicial_review_reservation_scope_truth_table = 1 := by decide
+theorem judicial_review_reservation_scope_truth_table_false_count : booleanFalseCount judicial_review_reservation_scope_truth_table = 15 := by decide
+
+def judicial_review_mandatory_reservation_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [sectionApplies, questionArisesOnCount, applicationOnBehalf, beforeVerdict] =>
+        judicial_review_mandatory_reservation sectionApplies questionArisesOnCount applicationOnBehalf beforeVerdict
+    | _ => false)
+theorem judicial_review_mandatory_reservation_truth_table_row_count : judicial_review_mandatory_reservation_truth_table.length = 16 := by simp [judicial_review_mandatory_reservation_truth_table, booleanAssignments_length]
+theorem judicial_review_mandatory_reservation_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem judicial_review_mandatory_reservation_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem judicial_review_mandatory_reservation_truth_table_true_count : booleanTrueCount judicial_review_mandatory_reservation_truth_table = 1 := by decide
+theorem judicial_review_mandatory_reservation_truth_table_false_count : booleanFalseCount judicial_review_mandatory_reservation_truth_table = 15 := by decide
+
+def judicial_review_discretionary_reservation_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [sectionApplies, questionArisesOnCount, qualifyingApplication] =>
+        judicial_review_discretionary_reservation sectionApplies questionArisesOnCount qualifyingApplication
+    | _ => false)
+theorem judicial_review_discretionary_reservation_truth_table_row_count : judicial_review_discretionary_reservation_truth_table.length = 8 := by simp [judicial_review_discretionary_reservation_truth_table, booleanAssignments_length]
+theorem judicial_review_discretionary_reservation_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem judicial_review_discretionary_reservation_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem judicial_review_discretionary_reservation_truth_table_true_count : booleanTrueCount judicial_review_discretionary_reservation_truth_table = 1 := by decide
+theorem judicial_review_discretionary_reservation_truth_table_false_count : booleanFalseCount judicial_review_discretionary_reservation_truth_table = 7 := by decide
+
+def judicial_review_judgment_options_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [convicted, questionReservedBeforeJudgment] =>
+        judicial_review_judgment_options convicted questionReservedBeforeJudgment
+    | _ => false)
+theorem judicial_review_judgment_options_truth_table_row_count : judicial_review_judgment_options_truth_table.length = 4 := by simp [judicial_review_judgment_options_truth_table, booleanAssignments_length]
+theorem judicial_review_judgment_options_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem judicial_review_judgment_options_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem judicial_review_judgment_options_truth_table_true_count : booleanTrueCount judicial_review_judgment_options_truth_table = 1 := by decide
+theorem judicial_review_judgment_options_truth_table_false_count : booleanFalseCount judicial_review_judgment_options_truth_table = 3 := by decide
+
+def judicial_review_custody_bail_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [convicted, questionReservedBeforeJudgment] =>
+        judicial_review_custody_bail convicted questionReservedBeforeJudgment
+    | _ => false)
+theorem judicial_review_custody_bail_truth_table_row_count : judicial_review_custody_bail_truth_table.length = 4 := by simp [judicial_review_custody_bail_truth_table, booleanAssignments_length]
+theorem judicial_review_custody_bail_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem judicial_review_custody_bail_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem judicial_review_custody_bail_truth_table_true_count : booleanTrueCount judicial_review_custody_bail_truth_table = 1 := by decide
+theorem judicial_review_custody_bail_truth_table_false_count : booleanFalseCount judicial_review_custody_bail_truth_table = 3 := by decide
+
+def judicial_review_state_case_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [questionReserved, presidingJudge] =>
+        judicial_review_state_case questionReserved presidingJudge
+    | _ => false)
+theorem judicial_review_state_case_truth_table_row_count : judicial_review_state_case_truth_table.length = 4 := by simp [judicial_review_state_case_truth_table, booleanAssignments_length]
+theorem judicial_review_state_case_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem judicial_review_state_case_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem judicial_review_state_case_truth_table_true_count : booleanTrueCount judicial_review_state_case_truth_table = 1 := by decide
+theorem judicial_review_state_case_truth_table_false_count : booleanFalseCount judicial_review_state_case_truth_table = 3 := by decide
+
+def judicial_review_transmit_high_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [questionReserved, reservedForHighCourt] =>
+        judicial_review_transmit_high questionReserved reservedForHighCourt
+    | _ => false)
+theorem judicial_review_transmit_high_truth_table_row_count : judicial_review_transmit_high_truth_table.length = 4 := by simp [judicial_review_transmit_high_truth_table, booleanAssignments_length]
+theorem judicial_review_transmit_high_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem judicial_review_transmit_high_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem judicial_review_transmit_high_truth_table_true_count : booleanTrueCount judicial_review_transmit_high_truth_table = 1 := by decide
+theorem judicial_review_transmit_high_truth_table_false_count : booleanFalseCount judicial_review_transmit_high_truth_table = 3 := by decide
+
+def judicial_review_hearing_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [questionReserved] =>
+        judicial_review_hearing questionReserved
+    | _ => false)
+theorem judicial_review_hearing_truth_table_row_count : judicial_review_hearing_truth_table.length = 2 := by simp [judicial_review_hearing_truth_table, booleanAssignments_length]
+theorem judicial_review_hearing_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem judicial_review_hearing_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem judicial_review_hearing_truth_table_true_count : booleanTrueCount judicial_review_hearing_truth_table = 1 := by decide
+theorem judicial_review_hearing_truth_table_false_count : booleanFalseCount judicial_review_hearing_truth_table = 1 := by decide
+
+def judicial_review_convicted_argument_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [questionReserved, convictedDesiresArgument] =>
+        judicial_review_convicted_argument questionReserved convictedDesiresArgument
+    | _ => false)
+theorem judicial_review_convicted_argument_truth_table_row_count : judicial_review_convicted_argument_truth_table.length = 4 := by simp [judicial_review_convicted_argument_truth_table, booleanAssignments_length]
+theorem judicial_review_convicted_argument_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem judicial_review_convicted_argument_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem judicial_review_convicted_argument_truth_table_true_count : booleanTrueCount judicial_review_convicted_argument_truth_table = 1 := by decide
+theorem judicial_review_convicted_argument_truth_table_false_count : booleanFalseCount judicial_review_convicted_argument_truth_table = 3 := by decide
+
+def judicial_review_remedies_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [questionReserved, determined] =>
+        judicial_review_remedies questionReserved determined
+    | _ => false)
+theorem judicial_review_remedies_truth_table_row_count : judicial_review_remedies_truth_table.length = 4 := by simp [judicial_review_remedies_truth_table, booleanAssignments_length]
+theorem judicial_review_remedies_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem judicial_review_remedies_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem judicial_review_remedies_truth_table_true_count : booleanTrueCount judicial_review_remedies_truth_table = 1 := by decide
+theorem judicial_review_remedies_truth_table_false_count : booleanFalseCount judicial_review_remedies_truth_table = 3 := by decide
+
+def judicial_review_restate_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [questionReserved, caseNeedsRestatement] =>
+        judicial_review_restate questionReserved caseNeedsRestatement
+    | _ => false)
+theorem judicial_review_restate_truth_table_row_count : judicial_review_restate_truth_table.length = 4 := by simp [judicial_review_restate_truth_table, booleanAssignments_length]
+theorem judicial_review_restate_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem judicial_review_restate_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem judicial_review_restate_truth_table_true_count : booleanTrueCount judicial_review_restate_truth_table = 1 := by decide
+theorem judicial_review_restate_truth_table_false_count : booleanFalseCount judicial_review_restate_truth_table = 3 := by decide
+
+def judicial_review_certify_record_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [questionDetermined, properOfficer] =>
+        judicial_review_certify_record questionDetermined properOfficer
+    | _ => false)
+theorem judicial_review_certify_record_truth_table_row_count : judicial_review_certify_record_truth_table.length = 4 := by simp [judicial_review_certify_record_truth_table, booleanAssignments_length]
+theorem judicial_review_certify_record_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem judicial_review_certify_record_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem judicial_review_certify_record_truth_table_true_count : booleanTrueCount judicial_review_certify_record_truth_table = 1 := by decide
+theorem judicial_review_certify_record_truth_table_false_count : booleanFalseCount judicial_review_certify_record_truth_table = 3 := by decide
+
+def judicial_review_custody_certificate_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [questionDetermined, convictedInCustody] =>
+        judicial_review_custody_certificate questionDetermined convictedInCustody
+    | _ => false)
+theorem judicial_review_custody_certificate_truth_table_row_count : judicial_review_custody_certificate_truth_table.length = 4 := by simp [judicial_review_custody_certificate_truth_table, booleanAssignments_length]
+theorem judicial_review_custody_certificate_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem judicial_review_custody_certificate_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem judicial_review_custody_certificate_truth_table_true_count : booleanTrueCount judicial_review_custody_certificate_truth_table = 1 := by decide
+theorem judicial_review_custody_certificate_truth_table_false_count : booleanFalseCount judicial_review_custody_certificate_truth_table = 3 := by decide
+
+def judicial_review_execute_certificate_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [certificateIssued, affirmed, amended] =>
+        judicial_review_execute_certificate certificateIssued affirmed amended
+    | _ => false)
+theorem judicial_review_execute_certificate_truth_table_row_count : judicial_review_execute_certificate_truth_table.length = 8 := by simp [judicial_review_execute_certificate_truth_table, booleanAssignments_length]
+theorem judicial_review_execute_certificate_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem judicial_review_execute_certificate_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem judicial_review_execute_certificate_truth_table_true_count : booleanTrueCount judicial_review_execute_certificate_truth_table = 3 := by decide
+theorem judicial_review_execute_certificate_truth_table_false_count : booleanFalseCount judicial_review_execute_certificate_truth_table = 5 := by decide
+
+def judicial_review_discharge_certificate_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [certificateIssued, setAside, arrested] =>
+        judicial_review_discharge_certificate certificateIssued setAside arrested
+    | _ => false)
+theorem judicial_review_discharge_certificate_truth_table_row_count : judicial_review_discharge_certificate_truth_table.length = 8 := by simp [judicial_review_discharge_certificate_truth_table, booleanAssignments_length]
+theorem judicial_review_discharge_certificate_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem judicial_review_discharge_certificate_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem judicial_review_discharge_certificate_truth_table_true_count : booleanTrueCount judicial_review_discharge_certificate_truth_table = 3 := by decide
+theorem judicial_review_discharge_certificate_truth_table_false_count : booleanFalseCount judicial_review_discharge_certificate_truth_table = 5 := by decide
+
+def judicial_review_vacate_recognizance_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [setAsideOrArrested, atLargeOnBail, nextCriminalSitting] =>
+        judicial_review_vacate_recognizance setAsideOrArrested atLargeOnBail nextCriminalSitting
+    | _ => false)
+theorem judicial_review_vacate_recognizance_truth_table_row_count : judicial_review_vacate_recognizance_truth_table.length = 8 := by simp [judicial_review_vacate_recognizance_truth_table, booleanAssignments_length]
+theorem judicial_review_vacate_recognizance_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem judicial_review_vacate_recognizance_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem judicial_review_vacate_recognizance_truth_table_true_count : booleanTrueCount judicial_review_vacate_recognizance_truth_table = 1 := by decide
+theorem judicial_review_vacate_recognizance_truth_table_false_count : booleanFalseCount judicial_review_vacate_recognizance_truth_table = 7 := by decide
+
+def judicial_review_pronounce_judgment_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [directedToPronounce, personAppears, nextCriminalSitting] =>
+        judicial_review_pronounce_judgment directedToPronounce personAppears nextCriminalSitting
+    | _ => false)
+theorem judicial_review_pronounce_judgment_truth_table_row_count : judicial_review_pronounce_judgment_truth_table.length = 8 := by simp [judicial_review_pronounce_judgment_truth_table, booleanAssignments_length]
+theorem judicial_review_pronounce_judgment_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem judicial_review_pronounce_judgment_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem judicial_review_pronounce_judgment_truth_table_true_count : booleanTrueCount judicial_review_pronounce_judgment_truth_table = 1 := by decide
+theorem judicial_review_pronounce_judgment_truth_table_false_count : booleanFalseCount judicial_review_pronounce_judgment_truth_table = 7 := by decide
+
+def judicial_review_improper_evidence_bar_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [improperAdmission, formalEvidence, immaterialEvidence, defenceEvidence] =>
+        judicial_review_improper_evidence_bar improperAdmission formalEvidence immaterialEvidence defenceEvidence
+    | _ => false)
+theorem judicial_review_improper_evidence_bar_truth_table_row_count : judicial_review_improper_evidence_bar_truth_table.length = 16 := by simp [judicial_review_improper_evidence_bar_truth_table, booleanAssignments_length]
+theorem judicial_review_improper_evidence_bar_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem judicial_review_improper_evidence_bar_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem judicial_review_improper_evidence_bar_truth_table_true_count : booleanTrueCount judicial_review_improper_evidence_bar_truth_table = 7 := by decide
+theorem judicial_review_improper_evidence_bar_truth_table_false_count : booleanFalseCount judicial_review_improper_evidence_bar_truth_table = 9 := by decide
+
+def judicial_review_arrest_scope_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [convictedOnIndictment, commonwealthOffence, federalCourt, excludedTerritorySupreme] =>
+        judicial_review_arrest_scope convictedOnIndictment commonwealthOffence federalCourt excludedTerritorySupreme
+    | _ => false)
+theorem judicial_review_arrest_scope_truth_table_row_count : judicial_review_arrest_scope_truth_table.length = 16 := by simp [judicial_review_arrest_scope_truth_table, booleanAssignments_length]
+theorem judicial_review_arrest_scope_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem judicial_review_arrest_scope_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem judicial_review_arrest_scope_truth_table_true_count : booleanTrueCount judicial_review_arrest_scope_truth_table = 1 := by decide
+theorem judicial_review_arrest_scope_truth_table_false_count : booleanFalseCount judicial_review_arrest_scope_truth_table = 15 := by decide
+
+def judicial_review_state_arrest_case_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [sectionApplies, judgmentArrested, prosecutionApplication] =>
+        judicial_review_state_arrest_case sectionApplies judgmentArrested prosecutionApplication
+    | _ => false)
+theorem judicial_review_state_arrest_case_truth_table_row_count : judicial_review_state_arrest_case_truth_table.length = 8 := by simp [judicial_review_state_arrest_case_truth_table, booleanAssignments_length]
+theorem judicial_review_state_arrest_case_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem judicial_review_state_arrest_case_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem judicial_review_state_arrest_case_truth_table_true_count : booleanTrueCount judicial_review_state_arrest_case_truth_table = 1 := by decide
+theorem judicial_review_state_arrest_case_truth_table_false_count : booleanFalseCount judicial_review_state_arrest_case_truth_table = 7 := by decide
+
+def judicial_review_affirm_reverse_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [caseHeard] =>
+        judicial_review_affirm_reverse caseHeard
+    | _ => false)
+theorem judicial_review_affirm_reverse_truth_table_row_count : judicial_review_affirm_reverse_truth_table.length = 2 := by simp [judicial_review_affirm_reverse_truth_table, booleanAssignments_length]
+theorem judicial_review_affirm_reverse_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem judicial_review_affirm_reverse_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem judicial_review_affirm_reverse_truth_table_true_count : booleanTrueCount judicial_review_affirm_reverse_truth_table = 1 := by decide
+theorem judicial_review_affirm_reverse_truth_table_false_count : booleanFalseCount judicial_review_affirm_reverse_truth_table = 1 := by decide
+
+def judicial_review_pronounce_after_reversal_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [orderReversed] =>
+        judicial_review_pronounce_after_reversal orderReversed
+    | _ => false)
+theorem judicial_review_pronounce_after_reversal_truth_table_row_count : judicial_review_pronounce_after_reversal_truth_table.length = 2 := by simp [judicial_review_pronounce_after_reversal_truth_table, booleanAssignments_length]
+theorem judicial_review_pronounce_after_reversal_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem judicial_review_pronounce_after_reversal_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem judicial_review_pronounce_after_reversal_truth_table_true_count : booleanTrueCount judicial_review_pronounce_after_reversal_truth_table = 1 := by decide
+theorem judicial_review_pronounce_after_reversal_truth_table_false_count : booleanFalseCount judicial_review_pronounce_after_reversal_truth_table = 1 := by decide
+
+def judicial_review_warrant_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [orderReversed, issuingOfficer] =>
+        judicial_review_warrant orderReversed issuingOfficer
+    | _ => false)
+theorem judicial_review_warrant_truth_table_row_count : judicial_review_warrant_truth_table.length = 4 := by simp [judicial_review_warrant_truth_table, booleanAssignments_length]
+theorem judicial_review_warrant_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem judicial_review_warrant_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem judicial_review_warrant_truth_table_true_count : booleanTrueCount judicial_review_warrant_truth_table = 1 := by decide
+theorem judicial_review_warrant_truth_table_false_count : booleanFalseCount judicial_review_warrant_truth_table = 3 := by decide
+
+def judicial_review_bail_after_arrest_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [arrestedUnderWarrant, courtOrder] =>
+        judicial_review_bail_after_arrest arrestedUnderWarrant courtOrder
+    | _ => false)
+theorem judicial_review_bail_after_arrest_truth_table_row_count : judicial_review_bail_after_arrest_truth_table.length = 4 := by simp [judicial_review_bail_after_arrest_truth_table, booleanAssignments_length]
+theorem judicial_review_bail_after_arrest_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem judicial_review_bail_after_arrest_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem judicial_review_bail_after_arrest_truth_table_true_count : booleanTrueCount judicial_review_bail_after_arrest_truth_table = 1 := by decide
+theorem judicial_review_bail_after_arrest_truth_table_false_count : booleanFalseCount judicial_review_bail_after_arrest_truth_table = 3 := by decide
+
+def judicial_review_special_leave_bar_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [commonwealthIndictable, trialJudgmentOrSentence, aforesaid, errorOnFace, specialLeave] =>
+        judicial_review_special_leave_bar commonwealthIndictable trialJudgmentOrSentence aforesaid errorOnFace specialLeave
+    | _ => false)
+theorem judicial_review_special_leave_bar_truth_table_row_count : judicial_review_special_leave_bar_truth_table.length = 32 := by simp [judicial_review_special_leave_bar_truth_table, booleanAssignments_length]
+theorem judicial_review_special_leave_bar_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem judicial_review_special_leave_bar_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem judicial_review_special_leave_bar_truth_table_true_count : booleanTrueCount judicial_review_special_leave_bar_truth_table = 1 := by decide
+theorem judicial_review_special_leave_bar_truth_table_false_count : booleanFalseCount judicial_review_special_leave_bar_truth_table = 31 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

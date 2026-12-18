@@ -1,0 +1,103 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T11:07:23.761695+00:00",
+  "source": {
+    "key": "judiciary-act-1903",
+    "title": "Judiciary Act 1903",
+    "version_id": "C2024C00864",
+    "url": "https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub",
+    "sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163"
+  },
+  "provision": "72",
+  "provision_key": "v3:982b0ef3eb4ab2c5056760544d79de04725896c8c8916f9d49aee600a990824c",
+  "locator": "Part X — Criminal jurisdiction / Division 3 — Appeals / section 72 Reservation of points of law",
+  "extractor_version": 5,
+  "provision_sha256": "e81b46da1c92b06cacd417ccd30a9b559628539d574a5c8b3fb0c27ef9fe70df",
+  "focus": "3",
+  "focus_span": {
+    "start": 1499,
+    "end": 1774,
+    "sha256": "5d1c9da57aaec41d13cdf17cd138ecd103d686ecd908877e897b2fee639adb5e"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose this gate for review. The presiding judge must state and sign the question and special circumstances in a case. Name the rule judiciary_review_state_case.",
+  "usage": {
+    "elapsed_ms": 1819.0,
+    "prompt_sha256": "4dacb1088fd2d49ec9ccc15606fa3d9f4bead72bb0ba2e8c7e25ce5336827cbc",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 371,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 167,
+    "load_duration_ns": 139789003,
+    "input_vocabulary": [
+      "question_reserved",
+      "presiding_judge"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1819.0,
+        "prompt_sha256": "4dacb1088fd2d49ec9ccc15606fa3d9f4bead72bb0ba2e8c7e25ce5336827cbc",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 371,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 167,
+        "load_duration_ns": 139789003,
+        "input_vocabulary": [
+          "question_reserved",
+          "presiding_judge"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "judiciary_review_state_case",
+    "meaning": "true means the presiding judge has stated and signed the question and special circumstances in a case",
+    "inputs": [
+      "question_reserved",
+      "presiding_judge"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "question_reserved",
+          "value": true
+        },
+        {
+          "input": "presiding_judge",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the requirement does not apply if the case is not reserved for review",
+      "the requirement does not apply if the presiding judge is not involved in the case",
+      "the requirement does not apply if the question is not a point of law"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "question_reserved"
+      },
+      {
+        "var": "presiding_judge"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 1499,
+    "end": 1774,
+    "sha256": "5d1c9da57aaec41d13cdf17cd138ecd103d686ecd908877e897b2fee639adb5e"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

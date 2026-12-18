@@ -1,0 +1,109 @@
+{
+  "source_key": "judiciary-act-1903",
+  "version_id": "C2024C00864",
+  "source_sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163",
+  "provision": "71",
+  "provision_key": "v3:5b80bc4862ea605bb0dc53964cdfcc9a02162383d555592207450c5884c36464",
+  "provision_sha256": "ca2b5a193a8a0f5c4043b233b70c0188f89ef5ed33dca2c8393998611cfc94a2",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "71": {
+      "start": 0,
+      "end": 780,
+      "sha256": "ca2b5a193a8a0f5c4043b233b70c0188f89ef5ed33dca2c8393998611cfc94a2"
+    },
+    "71(1)": {
+      "start": 44,
+      "end": 473,
+      "sha256": "445c3d6f1c59f7a81a073a77973c104f85f8b0759329ee8d5b859238de943f54"
+    },
+    "71(2)": {
+      "start": 473,
+      "end": 780,
+      "sha256": "ac99ad5c042a96912f101193761f2f7d88a49301665449233455d1a5b1f0e13e"
+    }
+  },
+  "rules": [
+    {
+      "id": "judicial_review_decline_prosecution",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "underCommitment",
+        "commonwealthIndictable",
+        "authorizedPerson"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "underCommitment"
+          },
+          {
+            "var": "commonwealthIndictable"
+          },
+          {
+            "var": "authorizedPerson"
+          }
+        ]
+      },
+      "review_note": "The Attorney-General or appointed person may decline further prosecution of the specified charge.",
+      "passage_ids": [
+        "71",
+        "71(1)"
+      ]
+    },
+    {
+      "id": "judicial_review_discharge",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "declinePower",
+        "inCustody",
+        "warrantSigned"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "declinePower"
+          },
+          {
+            "var": "inCustody"
+          },
+          {
+            "var": "warrantSigned"
+          }
+        ]
+      },
+      "review_note": "The authorized person may direct discharge by signed warrant when the person is in custody.",
+      "passage_ids": [
+        "71",
+        "71(1)"
+      ]
+    },
+    {
+      "id": "judicial_review_preserved_powers",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "dppPower",
+        "specialProsecutorPower"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "dppPower"
+          },
+          {
+            "var": "specialProsecutorPower"
+          }
+        ]
+      },
+      "review_note": "Subsection (1) preserves the specified powers of the DPP and Special Prosecutor.",
+      "passage_ids": [
+        "71",
+        "71(2)"
+      ]
+    }
+  ]
+}

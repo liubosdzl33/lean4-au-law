@@ -1,0 +1,90 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T11:09:25.652573+00:00",
+  "source": {
+    "key": "judiciary-act-1903",
+    "title": "Judiciary Act 1903",
+    "version_id": "C2024C00864",
+    "url": "https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub",
+    "sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163"
+  },
+  "provision": "76",
+  "provision_key": "v3:b1a1a3c8a222e4235312e54a488f4b597912ccc6c121551d6e593c6062253f93",
+  "locator": "Part X — Criminal jurisdiction / Division 3 — Appeals / section 76 Appeal from arrest of judgment",
+  "extractor_version": 5,
+  "provision_sha256": "03fdba04ddf5445a7b9f9058196540dbdd1786a2dc5be41ac91dcb2e708c1c4b",
+  "focus": "3",
+  "focus_span": {
+    "start": 1102,
+    "end": 1302,
+    "sha256": "4b61ad5ed775ee57107f6be0c935799a7920b71957bde46b5cdcd0aa81154cfa"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose this gate for review. An offender so arrested may be admitted to bail by order of the court. Name the rule judiciary_review_bail_after_arrest.",
+  "usage": {
+    "elapsed_ms": 1374.33,
+    "prompt_sha256": "502aeba1b2a5426bc6e22af1f18cef674792efb890f9e0a952de4741471e270c",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 356,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 120,
+    "load_duration_ns": 136768397,
+    "input_vocabulary": [
+      "arrested_under_warrant",
+      "court_order"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1374.33,
+        "prompt_sha256": "502aeba1b2a5426bc6e22af1f18cef674792efb890f9e0a952de4741471e270c",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 356,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 120,
+        "load_duration_ns": 136768397,
+        "input_vocabulary": [
+          "arrested_under_warrant",
+          "court_order"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "judiciary_review_bail_after_arrest",
+    "meaning": "true means the court may admit the offender to bail after arrest",
+    "inputs": [
+      "arrested_under_warrant"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "arrested_under_warrant",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "court_order not modeled",
+      "timeframe of bail application not modeled"
+    ]
+  },
+  "formula": {
+    "var": "arrested_under_warrant"
+  },
+  "evidence_span": {
+    "start": 1102,
+    "end": 1302,
+    "sha256": "4b61ad5ed775ee57107f6be0c935799a7920b71957bde46b5cdcd0aa81154cfa"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

@@ -1,0 +1,91 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T11:08:07.553914+00:00",
+  "source": {
+    "key": "judiciary-act-1903",
+    "title": "Judiciary Act 1903",
+    "version_id": "C2024C00864",
+    "url": "https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub",
+    "sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163"
+  },
+  "provision": "73",
+  "provision_key": "v3:684658c14a53fa53ccbd9c852707b648938a09a8fa9cd7f291d67c848f857bda",
+  "locator": "Part X — Criminal jurisdiction / Division 3 — Appeals / section 73 Hearing",
+  "extractor_version": 5,
+  "provision_sha256": "36793b5751ecfd89ec3945841302b095b1d9cb01e70a9f4f3d3846f2fa719f65",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 573,
+    "sha256": "36793b5751ecfd89ec3945841302b095b1d9cb01e70a9f4f3d3846f2fa719f65"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose this gate for review. The court may send the case back to be amended or restated. Name the rule judiciary_review_restate.",
+  "usage": {
+    "elapsed_ms": 1687.4,
+    "prompt_sha256": "5d43156aa3d86a0ea346e4dc973724b08241ec10f68fb0398dbc1bf06bc67e32",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 468,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 142,
+    "load_duration_ns": 136187740,
+    "input_vocabulary": [
+      "question_reserved",
+      "case_needs_restatement"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1687.4,
+        "prompt_sha256": "5d43156aa3d86a0ea346e4dc973724b08241ec10f68fb0398dbc1bf06bc67e32",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 468,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 142,
+        "load_duration_ns": 136187740,
+        "input_vocabulary": [
+          "question_reserved",
+          "case_needs_restatement"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "judiciary_review_restate",
+    "meaning": "true means the court sends the case back to be amended or restated",
+    "inputs": [
+      "case_needs_restatement"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "case_needs_restatement",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L9",
+    "limitations": [
+      "the condition of whether the court deems restatement necessary is not modeled",
+      "the involvement of the Crown and the convicted person is not modeled",
+      "the requirement for argument is not modeled"
+    ]
+  },
+  "formula": {
+    "var": "case_needs_restatement"
+  },
+  "evidence_span": {
+    "start": 511,
+    "end": 573,
+    "sha256": "4e3f9d5349338216d62bac91984700c66871749ee5ae9053cf35f160ac1352ad"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

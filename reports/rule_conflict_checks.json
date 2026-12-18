@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "e49e3d089911c82a562607fbc77704c627bab0a53371a1190cb94dafca60b5f5",
+  "scenarios_sha256": "9de5392e978441d4e33beeaf39d5a1db87c86e87075a704cb4370f92ae2d9b1d",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -30117,6 +30117,313 @@
           "source_key": "judiciary-act-1903",
           "provision": "68A",
           "sha256": "4a9a9e60477e61b7c75750f6eaf4a998d7c5441e08dbb6cf3bc02bc9a25c30d9"
+        }
+      ]
+    },
+    {
+      "id": "judiciary-review-reservation-modes",
+      "interpretation": "A qualifying application triggers mandatory reservation; the discretionary route covers its absence.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 1,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "judicial_review_discretionary_reservation",
+          "source_key": "judiciary-act-1903",
+          "provision": "72",
+          "sha256": "18be70ac6c56da17df27c33ccebce4d7b73a68066d493c6d232db1bcd18f51a0"
+        },
+        {
+          "id": "judicial_review_mandatory_reservation",
+          "source_key": "judiciary-act-1903",
+          "provision": "72",
+          "sha256": "1e0f6e2e62686555349c58f38071f7081e6f6407f1b735856b22a61b366e7896"
+        }
+      ]
+    },
+    {
+      "id": "judiciary-review-counsel-time",
+      "interpretation": "The selected application route closes when the jury is sworn.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 1,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "judicial_review_counsel_application",
+          "source_key": "judiciary-act-1903",
+          "provision": "69",
+          "sha256": "4c6253dc13da276e278e0b039a06c58327f04da4b460239aa7e4ea754487efa7"
+        }
+      ]
+    },
+    {
+      "id": "judiciary-review-certification",
+      "interpretation": "Certification requires the finding of inadequate means.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "judicial_review_certify_counsel",
+          "source_key": "judiciary-act-1903",
+          "provision": "69",
+          "sha256": "f54d25de31ccbda674c26bdc040eb4fb9c345e66a798a2ebafd742f6be1de7a2"
+        }
+      ]
+    },
+    {
+      "id": "judiciary-review-counsel-discretion",
+      "interpretation": "Certification can coexist with the Attorney-General’s separate discretion to arrange defence.",
+      "expect": "overlap",
+      "assignments": 32,
+      "enabled": 4,
+      "barred": 8,
+      "overlap": 1,
+      "witnesses": [
+        {
+          "scope": true,
+          "means": true,
+          "interest": true,
+          "certified": true,
+          "fit": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "judicial_review_certify_counsel",
+          "source_key": "judiciary-act-1903",
+          "provision": "69",
+          "sha256": "f54d25de31ccbda674c26bdc040eb4fb9c345e66a798a2ebafd742f6be1de7a2"
+        },
+        {
+          "id": "judicial_review_defence_arrangements",
+          "source_key": "judiciary-act-1903",
+          "provision": "69",
+          "sha256": "fa4afdd2ba3bb754a7a328e137c07422caa22e6f5886915610a60287fbf7aa15"
+        }
+      ]
+    },
+    {
+      "id": "judiciary-review-outside-state",
+      "interpretation": "Section 70A excludes offences to which section 70 applies.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 2,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "judicial_review_outside_state_venue",
+          "source_key": "judiciary-act-1903",
+          "provision": "70A",
+          "sha256": "35d75c07f020c280f610398538fc526fe0929e12e907104b8946c16dfc4a58f0"
+        }
+      ]
+    },
+    {
+      "id": "judiciary-review-federal-venue-priority",
+      "interpretation": "Section 70A operates subject to section 68C.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 1,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "judicial_review_outside_state_override",
+          "source_key": "judiciary-act-1903",
+          "provision": "70A",
+          "sha256": "10fe9fd76b2d5ff8b54e60c1c70ac461eaee7bc891ecc8cd1b653ec9c274dd26"
+        },
+        {
+          "id": "judicial_review_outside_state_venue",
+          "source_key": "judiciary-act-1903",
+          "provision": "70A",
+          "sha256": "35d75c07f020c280f610398538fc526fe0929e12e907104b8946c16dfc4a58f0"
+        }
+      ]
+    },
+    {
+      "id": "judiciary-review-discharge-custody",
+      "interpretation": "The discharge power concerns a person in custody.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "judicial_review_discharge",
+          "source_key": "judiciary-act-1903",
+          "provision": "71",
+          "sha256": "e53c03a2b4f144619c9a2add672ebc799d59156dd4afe4c90422dc6aad46b468"
+        }
+      ]
+    },
+    {
+      "id": "judiciary-review-prosecutor-powers",
+      "interpretation": "Preservation of a DPP power can coincide with preservation of another prosecutor’s power.",
+      "expect": "overlap",
+      "assignments": 4,
+      "enabled": 3,
+      "barred": 2,
+      "overlap": 2,
+      "witnesses": [
+        {
+          "dpp": true,
+          "special": false
+        },
+        {
+          "dpp": true,
+          "special": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "judicial_review_preserved_powers",
+          "source_key": "judiciary-act-1903",
+          "provision": "71",
+          "sha256": "2b899f25489944e124e33ff5dd26881f912f3ad71f8d3cc66eb6a758a8dec547"
+        }
+      ]
+    },
+    {
+      "id": "judiciary-review-improper-evidence",
+      "interpretation": "The section 75 bar concerns the specified improper-admission ground.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 7,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "judicial_review_improper_evidence_bar",
+          "source_key": "judiciary-act-1903",
+          "provision": "75",
+          "sha256": "2fc098d94e4ce6e812df72674d6ace6f6a3848b30c2547a12f0a5d7b23cae45b"
+        }
+      ]
+    },
+    {
+      "id": "judiciary-review-certificate-effects",
+      "interpretation": "For a single judgment result, affirmation or amendment is distinct from setting aside or arrest.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 3,
+      "barred": 1,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "judicial_review_discharge_certificate",
+          "source_key": "judiciary-act-1903",
+          "provision": "74",
+          "sha256": "c64f458a2b4595fd9255a85f47c58983d5856146f59792abe759eb9f50c59dce"
+        },
+        {
+          "id": "judicial_review_execute_certificate",
+          "source_key": "judiciary-act-1903",
+          "provision": "74",
+          "sha256": "4a1541ecad3cac2890b414ef756af7e46338e57fdc4ab7dccb3220b791d27f29"
+        }
+      ]
+    },
+    {
+      "id": "judiciary-review-arrest-application",
+      "interpretation": "The mandatory case-statement route requires a prosecution application.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "judicial_review_state_arrest_case",
+          "source_key": "judiciary-act-1903",
+          "provision": "76",
+          "sha256": "cf81dab57464db17dfce304fe3b3e511545ccad588ae89c32375886fb2df9685"
+        }
+      ]
+    },
+    {
+      "id": "judiciary-review-leave-exception",
+      "interpretation": "Special leave removes the selected section 77 bar.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 1,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "judicial_review_special_leave_bar",
+          "source_key": "judiciary-act-1903",
+          "provision": "77",
+          "sha256": "7dd78efd0f734796e22cb217aedeb016ce5abb7a62f48ab3a1c84f0597eaf851"
+        }
+      ]
+    },
+    {
+      "id": "judiciary-review-face-error",
+      "interpretation": "An error apparent on the face of proceedings is excepted from this bar.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 1,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "judicial_review_special_leave_bar",
+          "source_key": "judiciary-act-1903",
+          "provision": "77",
+          "sha256": "7dd78efd0f734796e22cb217aedeb016ce5abb7a62f48ab3a1c84f0597eaf851"
+        }
+      ]
+    },
+    {
+      "id": "judiciary-review-prior-appeal",
+      "interpretation": "The preceding appeal routes are excepted from this bar.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 1,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "judicial_review_special_leave_bar",
+          "source_key": "judiciary-act-1903",
+          "provision": "77",
+          "sha256": "7dd78efd0f734796e22cb217aedeb016ce5abb7a62f48ab3a1c84f0597eaf851"
         }
       ]
     }

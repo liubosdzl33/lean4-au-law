@@ -1,0 +1,112 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T11:08:43.387915+00:00",
+  "source": {
+    "key": "judiciary-act-1903",
+    "title": "Judiciary Act 1903",
+    "version_id": "C2024C00864",
+    "url": "https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub",
+    "sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163"
+  },
+  "provision": "74",
+  "provision_key": "v3:4ff818403197840b21df3850e2ead24bc952fd6d922eea55d810fd0d1d393804",
+  "locator": "Part X — Criminal jurisdiction / Division 3 — Appeals / section 74 Effect of order of Full Court",
+  "extractor_version": 5,
+  "provision_sha256": "fff263ed1650fa3db5f6ee380a9a806cc1c2cde7085724c47c846e670ebae598",
+  "focus": "2",
+  "focus_span": {
+    "start": 315,
+    "end": 1538,
+    "sha256": "df58a24949a23baf759f256e72e9b217d0113bac030b8af9473ee928854ba773"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose this gate for review. The recognizance is vacated at the next criminal sitting in the specified circumstances. Name the rule judiciary_review_vacate_recognizance.",
+  "usage": {
+    "elapsed_ms": 2326.44,
+    "prompt_sha256": "bb47222077b4e11ed511a6a78284f65747a9b3fc529e1e695534ebdb5bb98ad8",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 562,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 217,
+    "load_duration_ns": 131833314,
+    "input_vocabulary": [
+      "set_aside_or_arrested",
+      "at_large_on_bail",
+      "next_criminal_sitting"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2326.44,
+        "prompt_sha256": "bb47222077b4e11ed511a6a78284f65747a9b3fc529e1e695534ebdb5bb98ad8",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 562,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 217,
+        "load_duration_ns": 131833314,
+        "input_vocabulary": [
+          "set_aside_or_arrested",
+          "at_large_on_bail",
+          "next_criminal_sitting"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "judiciary_review_vacate_recognizance",
+    "meaning": "true means the recognizance is vacated at the next criminal sitting in the specified circumstances",
+    "inputs": [
+      "set_aside_or_arrested",
+      "at_large_on_bail",
+      "next_criminal_sitting"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "set_aside_or_arrested",
+          "value": true
+        },
+        {
+          "input": "at_large_on_bail",
+          "value": true
+        },
+        {
+          "input": "next_criminal_sitting",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "The text does not specify the exact conditions under which the recognizance is vacated beyond being at large on bail and the next criminal sitting.",
+      "The legal effect of 'set aside or arrested' is not fully modeled in terms of its interaction with the vacating of recognizance."
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "set_aside_or_arrested"
+      },
+      {
+        "var": "at_large_on_bail"
+      },
+      {
+        "var": "next_criminal_sitting"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 315,
+    "end": 1538,
+    "sha256": "df58a24949a23baf759f256e72e9b217d0113bac030b8af9473ee928854ba773"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

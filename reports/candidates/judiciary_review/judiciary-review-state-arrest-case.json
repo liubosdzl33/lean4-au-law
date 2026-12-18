@@ -1,0 +1,113 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T11:09:05.097799+00:00",
+  "source": {
+    "key": "judiciary-act-1903",
+    "title": "Judiciary Act 1903",
+    "version_id": "C2024C00864",
+    "url": "https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub",
+    "sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163"
+  },
+  "provision": "76",
+  "provision_key": "v3:b1a1a3c8a222e4235312e54a488f4b597912ccc6c121551d6e593c6062253f93",
+  "locator": "Part X — Criminal jurisdiction / Division 3 — Appeals / section 76 Appeal from arrest of judgment",
+  "extractor_version": 5,
+  "provision_sha256": "03fdba04ddf5445a7b9f9058196540dbdd1786a2dc5be41ac91dcb2e708c1c4b",
+  "focus": "1A",
+  "focus_span": {
+    "start": 326,
+    "end": 671,
+    "sha256": "adf887403bf014b9e1735b1393d9ed6c78d8d2dab6a9bd25d2cb84cace5433cf"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose this gate for review. On a prosecution application after arrest of judgment the trial court must state a case for a qualifying Full Court. Name the rule judiciary_review_state_arrest_case.",
+  "usage": {
+    "elapsed_ms": 2088.68,
+    "prompt_sha256": "62f709f3c3c1d753ba7aeb9f19e5fb97bf3391ea43e7419210286eedf73dbc9b",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 408,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 197,
+    "load_duration_ns": 130370731,
+    "input_vocabulary": [
+      "section_applies",
+      "judgment_arrested",
+      "prosecution_application"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2088.68,
+        "prompt_sha256": "62f709f3c3c1d753ba7aeb9f19e5fb97bf3391ea43e7419210286eedf73dbc9b",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 408,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 197,
+        "load_duration_ns": 130370731,
+        "input_vocabulary": [
+          "section_applies",
+          "judgment_arrested",
+          "prosecution_application"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "judiciary_review_state_arrest_case",
+    "meaning": "true means the trial court must state a case for a qualifying Full Court after a prosecution application following an arrest of judgment",
+    "inputs": [
+      "section_applies",
+      "judgment_arrested",
+      "prosecution_application"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "section_applies",
+          "value": true
+        },
+        {
+          "input": "judgment_arrested",
+          "value": true
+        },
+        {
+          "input": "prosecution_application",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3",
+    "limitations": [
+      "does not model the definition of 'qualifying Full Court'",
+      "does not model the procedural requirements for stating a case",
+      "does not model the jurisdictional distinctions between High Court and Supreme Court"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "section_applies"
+      },
+      {
+        "var": "judgment_arrested"
+      },
+      {
+        "var": "prosecution_application"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 326,
+    "end": 670,
+    "sha256": "50bb8308b60b14a4e51a6ae82eb7f481aa61cc297bc50efdda870f0a355c0914"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

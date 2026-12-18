@@ -1,0 +1,103 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T11:07:35.819662+00:00",
+  "source": {
+    "key": "judiciary-act-1903",
+    "title": "Judiciary Act 1903",
+    "version_id": "C2024C00864",
+    "url": "https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub",
+    "sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163"
+  },
+  "provision": "73",
+  "provision_key": "v3:684658c14a53fa53ccbd9c852707b648938a09a8fa9cd7f291d67c848f857bda",
+  "locator": "Part X — Criminal jurisdiction / Division 3 — Appeals / section 73 Hearing",
+  "extractor_version": 5,
+  "provision_sha256": "36793b5751ecfd89ec3945841302b095b1d9cb01e70a9f4f3d3846f2fa719f65",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 573,
+    "sha256": "36793b5751ecfd89ec3945841302b095b1d9cb01e70a9f4f3d3846f2fa719f65"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose this gate for review. The convicted person may have the reserved question argued if they desire, alongside Crown argument. Name the rule judiciary_review_convicted_argument.",
+  "usage": {
+    "elapsed_ms": 2400.01,
+    "prompt_sha256": "18a7e5ec75e18eb7e56822ae208686eacc99e87ee9ecfb827a3642d6900bf63a",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 471,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 172,
+    "load_duration_ns": 137289586,
+    "input_vocabulary": [
+      "question_reserved",
+      "convicted_desires_argument"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2400.01,
+        "prompt_sha256": "18a7e5ec75e18eb7e56822ae208686eacc99e87ee9ecfb827a3642d6900bf63a",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 471,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 172,
+        "load_duration_ns": 137289586,
+        "input_vocabulary": [
+          "question_reserved",
+          "convicted_desires_argument"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "judiciary_review_convicted_argument",
+    "meaning": "true means the convicted person may have the reserved question argued if they desire, alongside Crown argument",
+    "inputs": [
+      "question_reserved",
+      "convicted_desires_argument"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "question_reserved",
+          "value": true
+        },
+        {
+          "input": "convicted_desires_argument",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2",
+    "limitations": [
+      "the court's discretion in determining the outcome of the reserved question",
+      "the absence of explicit criteria for when the court must act on the reserved question",
+      "the potential for judicial interpretation affecting the outcome"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "question_reserved"
+      },
+      {
+        "var": "convicted_desires_argument"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 11,
+    "end": 215,
+    "sha256": "fb250d9446b8f7db0368551eb3cd1c962c94001e5d9f45a98972dfd9d2da9433"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

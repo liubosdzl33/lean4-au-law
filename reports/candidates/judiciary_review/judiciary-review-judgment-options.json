@@ -1,0 +1,103 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T11:07:15.410819+00:00",
+  "source": {
+    "key": "judiciary-act-1903",
+    "title": "Judiciary Act 1903",
+    "version_id": "C2024C00864",
+    "url": "https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub",
+    "sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163"
+  },
+  "provision": "72",
+  "provision_key": "v3:982b0ef3eb4ab2c5056760544d79de04725896c8c8916f9d49aee600a990824c",
+  "locator": "Part X — Criminal jurisdiction / Division 3 — Appeals / section 72 Reservation of points of law",
+  "extractor_version": 5,
+  "provision_sha256": "e81b46da1c92b06cacd417ccd30a9b559628539d574a5c8b3fb0c27ef9fe70df",
+  "focus": "2",
+  "focus_span": {
+    "start": 873,
+    "end": 1499,
+    "sha256": "a794151d4b0c71367b43e16bf57d2f979eccde9216d9d570684b55aff51bd858"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose this gate for review. The court may pronounce judgment and respite execution, or postpone judgment until the question is decided. Name the rule judiciary_review_judgment_options.",
+  "usage": {
+    "elapsed_ms": 1782.15,
+    "prompt_sha256": "05cfd522102f8bba462e4f19e4f012146c70dc3df666b92329f590a8d8a1127b",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 443,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 160,
+    "load_duration_ns": 132398113,
+    "input_vocabulary": [
+      "convicted",
+      "question_reserved_before_judgment"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1782.15,
+        "prompt_sha256": "05cfd522102f8bba462e4f19e4f012146c70dc3df666b92329f590a8d8a1127b",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 443,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 160,
+        "load_duration_ns": 132398113,
+        "input_vocabulary": [
+          "convicted",
+          "question_reserved_before_judgment"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "judiciary_review_judgment_options",
+    "meaning": "true means the court may pronounce judgment and respite execution, or postpone judgment until the question is decided",
+    "inputs": [
+      "convicted",
+      "question_reserved_before_judgment"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "convicted",
+          "value": true
+        },
+        {
+          "input": "question_reserved_before_judgment",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the court's discretion in setting bail or conditions",
+      "does not model the respite execution mechanism",
+      "does not model the specific legal question reserved"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "convicted"
+      },
+      {
+        "var": "question_reserved_before_judgment"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 873,
+    "end": 1498,
+    "sha256": "35b41a052f418037302f6971e2f639cd6288ee97d2145dbe27b970a1cd3a9268"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

@@ -1,0 +1,89 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T11:09:08.766923+00:00",
+  "source": {
+    "key": "judiciary-act-1903",
+    "title": "Judiciary Act 1903",
+    "version_id": "C2024C00864",
+    "url": "https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub",
+    "sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163"
+  },
+  "provision": "76",
+  "provision_key": "v3:b1a1a3c8a222e4235312e54a488f4b597912ccc6c121551d6e593c6062253f93",
+  "locator": "Part X — Criminal jurisdiction / Division 3 — Appeals / section 76 Appeal from arrest of judgment",
+  "extractor_version": 5,
+  "provision_sha256": "03fdba04ddf5445a7b9f9058196540dbdd1786a2dc5be41ac91dcb2e708c1c4b",
+  "focus": "2",
+  "focus_span": {
+    "start": 671,
+    "end": 1102,
+    "sha256": "0d97e6d5e82e3a09c5e72d99da3af0dfeb090a5776ef71ac585dd00fa72fea73"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose this gate for review. The Full Court may affirm or reverse the order arresting judgment. Name the rule judiciary_review_affirm_reverse.",
+  "usage": {
+    "elapsed_ms": 1601.61,
+    "prompt_sha256": "1a9bb53cd4c1020da97865477326b9cdb06f0e5f17992e95443b1825d0070a62",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 398,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 148,
+    "load_duration_ns": 131462348,
+    "input_vocabulary": [
+      "case_heard"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1601.61,
+        "prompt_sha256": "1a9bb53cd4c1020da97865477326b9cdb06f0e5f17992e95443b1825d0070a62",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 398,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 148,
+        "load_duration_ns": 131462348,
+        "input_vocabulary": [
+          "case_heard"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "judiciary_review_affirm_reverse",
+    "meaning": "true means the Full Court may affirm or reverse the order arresting judgment",
+    "inputs": [
+      "case_heard"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "case_heard",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the text does not specify conditions under which the Full Court must affirm or reverse",
+      "the text does not specify the criteria for determining whether the order should be affirmed or reversed",
+      "the text does not specify the role of external legal judgments in the decision-making process"
+    ]
+  },
+  "formula": {
+    "var": "case_heard"
+  },
+  "evidence_span": {
+    "start": 671,
+    "end": 1101,
+    "sha256": "1ecd4e11fef8645914e3440525e62442327bfa7d55ab8550882bba8bdcfb1f17"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

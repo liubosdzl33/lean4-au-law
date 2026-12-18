@@ -1,0 +1,886 @@
+{
+  "batches": [
+    {
+      "checkpoint": "reports/judiciary_review_checkpoint.json",
+      "sha256": "2200bfe03a7375b676ea55d98d94209eda9fc99bf4c325f2862eecdfde440b2e",
+      "model": "qwen3:8b",
+      "rows": [
+        {
+          "name": "judiciary-review-indictment-name",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2334.32,
+                "prompt_sha256": "3c7e7195adef4eda4b3eba975345efc22fbbf0a2e1151915ddf75e2b53450aaf",
+                "prompt_variant": "boolean-line-enum-v1",
+                "prompt_tokens": 382,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 221,
+                "load_duration_ns": 128674858,
+                "input_vocabulary": [
+                  "commonwealth_indictable",
+                  "attorney_general_name",
+                  "appointed_prosecutor_name"
+                ]
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "judiciary-review-commission",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2045.57,
+                "prompt_sha256": "f24b77c7067e0c4c080756e6c36978766a9f83756f6a7af03798604c244fe32d",
+                "prompt_variant": "boolean-line-enum-v1",
+                "prompt_tokens": 361,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 149,
+                "load_duration_ns": 131951346,
+                "input_vocabulary": [
+                  "appointed_by_governor_general",
+                  "commission_in_sovereign_name"
+                ]
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "judiciary-review-independent-prosecutor",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1905.03,
+                "prompt_sha256": "d285f14160612c72f7085bffa320506d244eed24c0f094b33dc3a856d84e5159",
+                "prompt_variant": "boolean-line-enum-v1",
+                "prompt_tokens": 407,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 175,
+                "load_duration_ns": 130531885,
+                "input_vocabulary": [
+                  "dpp_power",
+                  "special_prosecutor_power"
+                ]
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "judiciary-review-counsel-application",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2248.95,
+                "prompt_sha256": "258383da08a0bc23ae50b6ae7e045996c4844c9ce107516b1b035c018af56fe9",
+                "prompt_variant": "boolean-line-enum-v1",
+                "prompt_tokens": 512,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 184,
+                "load_duration_ns": 129792904,
+                "input_vocabulary": [
+                  "committed_for_trial",
+                  "commonwealth_offence",
+                  "within_fourteen_days",
+                  "jury_sworn"
+                ]
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "judiciary-review-certify-counsel",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 3017.83,
+                "prompt_sha256": "1a91fb83e336f26dee8ad0d260cb37ee6ef84ab521106ae41ed2b4cf0b0c8d18",
+                "prompt_variant": "boolean-line-enum-v1",
+                "prompt_tokens": 499,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 244,
+                "load_duration_ns": 132910790,
+                "input_vocabulary": [
+                  "qualifying_application",
+                  "inadequate_means",
+                  "desirable_in_interests_justice"
+                ]
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "judiciary-review-defence-arrangements",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2190.48,
+                "prompt_sha256": "131c078dcfd1c451933adc303cad7531c273173f1eafcc5593af4dbaf8684419",
+                "prompt_variant": "boolean-line-enum-v1",
+                "prompt_tokens": 499,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 161,
+                "load_duration_ns": 133010372,
+                "input_vocabulary": [
+                  "certified",
+                  "attorney_general_thinks_fit"
+                ]
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "judiciary-review-copy-on-committal",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2206.17,
+                "prompt_sha256": "37d861855c5210f2e4916034d9455c6a3dc1e7bf23af4f237c82d89de463f545",
+                "prompt_variant": "boolean-line-enum-v1",
+                "prompt_tokens": 493,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 176,
+                "load_duration_ns": 130296621,
+                "input_vocabulary": [
+                  "committal"
+                ]
+              },
+              "validation_error": "unknown or repeated input, or non-Boolean literal"
+            },
+            {
+              "usage": {
+                "elapsed_ms": 2122.8,
+                "prompt_sha256": "683b301b61381817bfbc70dad1b8c59d94ac43fc9f89fea1d96c0b64aba6b2bd",
+                "prompt_variant": "boolean-line-enum-v1",
+                "prompt_tokens": 691,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 170,
+                "load_duration_ns": 128887340,
+                "input_vocabulary": [
+                  "committal"
+                ]
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "judiciary-review-outside-state-venue",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2661.68,
+                "prompt_sha256": "215c0a8c3e76addfc4d3e04a88c1255c6b2046818b7467a3f7ef29933ae7c362",
+                "prompt_variant": "boolean-line-enum-v1",
+                "prompt_tokens": 392,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 201,
+                "load_duration_ns": 128387503,
+                "input_vocabulary": [
+                  "commonwealth_indictable",
+                  "committed_in_state",
+                  "section70_applies"
+                ]
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "judiciary-review-outside-state-override",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2068.07,
+                "prompt_sha256": "a41353e2e4ce4d4534c04fc6a38160ce52c766c222ad1b01d57f2baa743f5e99",
+                "prompt_variant": "boolean-line-enum-v1",
+                "prompt_tokens": 342,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 169,
+                "load_duration_ns": 129872025,
+                "input_vocabulary": [
+                  "venue_within70_a",
+                  "section68_c_otherwise"
+                ]
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "judiciary-review-decline-prosecution",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1884.01,
+                "prompt_sha256": "671f98963f089c4aba6de9c098873c18061000e2138b7e53eab3f0eebd68253b",
+                "prompt_variant": "boolean-line-enum-v1",
+                "prompt_tokens": 412,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 178,
+                "load_duration_ns": 134561035,
+                "input_vocabulary": [
+                  "under_commitment",
+                  "commonwealth_indictable",
+                  "authorized_person"
+                ]
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "judiciary-review-discharge",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1646.92,
+                "prompt_sha256": "8ba257cf92f099f3c9eed49b6577394d701a34035142db9ecbf425e069f0d980",
+                "prompt_variant": "boolean-line-enum-v1",
+                "prompt_tokens": 407,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 136,
+                "load_duration_ns": 131085703,
+                "input_vocabulary": [
+                  "decline_power",
+                  "in_custody",
+                  "warrant_signed"
+                ]
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "judiciary-review-preserved-powers",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1997.62,
+                "prompt_sha256": "bec60e538ff7d0c37964af0e9cd8cb3516e6939ad0500e9d44ea9bfcd1f25848",
+                "prompt_variant": "boolean-line-enum-v1",
+                "prompt_tokens": 411,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 185,
+                "load_duration_ns": 138250170,
+                "input_vocabulary": [
+                  "dpp_power",
+                  "special_prosecutor_power"
+                ]
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "judiciary-review-reservation-scope",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2506.44,
+                "prompt_sha256": "2a70f816aa5207646e32f1068d4a8a7d0f8dbb68f869e845e6bad036c2287ca2",
+                "prompt_variant": "boolean-line-enum-v1",
+                "prompt_tokens": 398,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 215,
+                "load_duration_ns": 131982377,
+                "input_vocabulary": [
+                  "indicted",
+                  "commonwealth_indictable",
+                  "federal_court",
+                  "excluded_territory_supreme"
+                ]
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "judiciary-review-mandatory-reservation",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2364.03,
+                "prompt_sha256": "0d690048bb62f6e74d2d1e41f779754bfb074213e87f05fb564cf2ce1ec1e3d7",
+                "prompt_variant": "boolean-line-enum-v1",
+                "prompt_tokens": 475,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 220,
+                "load_duration_ns": 130372462,
+                "input_vocabulary": [
+                  "section_applies",
+                  "question_arises_on_count",
+                  "application_on_behalf",
+                  "before_verdict"
+                ]
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "judiciary-review-discretionary-reservation",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2906.82,
+                "prompt_sha256": "bb170e073b2546627d234887dbbfeb96bd75c6214715550a1a6ec1e190001101",
+                "prompt_variant": "boolean-line-enum-v1",
+                "prompt_tokens": 467,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 249,
+                "load_duration_ns": 131367807,
+                "input_vocabulary": [
+                  "section_applies",
+                  "question_arises_on_count",
+                  "qualifying_application"
+                ]
+              },
+              "validation_error": "input does not affect the predicate: qualifying_application"
+            },
+            {
+              "usage": {
+                "elapsed_ms": 2565.28,
+                "prompt_sha256": "50f590ed9907417a5617306052c54c1f34ade7578ad3f2ba7add84ad0e4b000d",
+                "prompt_variant": "boolean-line-enum-v1",
+                "prompt_tokens": 702,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 179,
+                "load_duration_ns": 130136979,
+                "input_vocabulary": [
+                  "section_applies",
+                  "question_arises_on_count",
+                  "qualifying_application"
+                ]
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "judiciary-review-judgment-options",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1782.15,
+                "prompt_sha256": "05cfd522102f8bba462e4f19e4f012146c70dc3df666b92329f590a8d8a1127b",
+                "prompt_variant": "boolean-line-enum-v1",
+                "prompt_tokens": 443,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 160,
+                "load_duration_ns": 132398113,
+                "input_vocabulary": [
+                  "convicted",
+                  "question_reserved_before_judgment"
+                ]
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "judiciary-review-state-case",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1819.0,
+                "prompt_sha256": "4dacb1088fd2d49ec9ccc15606fa3d9f4bead72bb0ba2e8c7e25ce5336827cbc",
+                "prompt_variant": "boolean-line-enum-v1",
+                "prompt_tokens": 371,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 167,
+                "load_duration_ns": 139789003,
+                "input_vocabulary": [
+                  "question_reserved",
+                  "presiding_judge"
+                ]
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "judiciary-review-transmit-high",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1432.88,
+                "prompt_sha256": "b8485881f2e37bceda74200371c3e893ecc28bc41ffc8c77b0d93e6e9da049b5",
+                "prompt_variant": "boolean-line-enum-v1",
+                "prompt_tokens": 370,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 129,
+                "load_duration_ns": 136062717,
+                "input_vocabulary": [
+                  "question_reserved",
+                  "reserved_for_high_court"
+                ]
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "judiciary-review-convicted-argument",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2400.01,
+                "prompt_sha256": "18a7e5ec75e18eb7e56822ae208686eacc99e87ee9ecfb827a3642d6900bf63a",
+                "prompt_variant": "boolean-line-enum-v1",
+                "prompt_tokens": 471,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 172,
+                "load_duration_ns": 137289586,
+                "input_vocabulary": [
+                  "question_reserved",
+                  "convicted_desires_argument"
+                ]
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "judiciary-review-remedies",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1999.05,
+                "prompt_sha256": "2686e4ae9680f4484c347ebac64f20dfbb57a5f553b69a5c0d2c06b6c8d658cb",
+                "prompt_variant": "boolean-line-enum-v1",
+                "prompt_tokens": 479,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 166,
+                "load_duration_ns": 133044952,
+                "input_vocabulary": [
+                  "question_reserved",
+                  "determined"
+                ]
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "judiciary-review-restate",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1687.4,
+                "prompt_sha256": "5d43156aa3d86a0ea346e4dc973724b08241ec10f68fb0398dbc1bf06bc67e32",
+                "prompt_variant": "boolean-line-enum-v1",
+                "prompt_tokens": 468,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 142,
+                "load_duration_ns": 136187740,
+                "input_vocabulary": [
+                  "question_reserved",
+                  "case_needs_restatement"
+                ]
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "judiciary-review-certify-record",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2493.93,
+                "prompt_sha256": "edb2a11440dc9ca749afdc4a051ea380cd12e20331cac9f3be03ae2561813eba",
+                "prompt_variant": "boolean-line-enum-v1",
+                "prompt_tokens": 377,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 175,
+                "load_duration_ns": 126557205,
+                "input_vocabulary": [
+                  "question_determined",
+                  "proper_officer"
+                ]
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "judiciary-review-custody-certificate",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2021.49,
+                "prompt_sha256": "11a3bfbb860ff33a0090662a8281b3fc69beb449274acab0ff832098d09f14a4",
+                "prompt_variant": "boolean-line-enum-v1",
+                "prompt_tokens": 550,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 165,
+                "load_duration_ns": 131498799,
+                "input_vocabulary": [
+                  "question_determined",
+                  "convicted_in_custody"
+                ]
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "judiciary-review-execute-certificate",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2349.8,
+                "prompt_sha256": "ff1c0adf7a8fb27b830476d523f9dcf5a8e44620c973c21e97a6b57c24992406",
+                "prompt_variant": "boolean-line-enum-v1",
+                "prompt_tokens": 540,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 197,
+                "load_duration_ns": 131480838,
+                "input_vocabulary": [
+                  "certificate_issued",
+                  "affirmed",
+                  "amended"
+                ]
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "judiciary-review-discharge-certificate",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2431.69,
+                "prompt_sha256": "227f78d11b666afe9651c23f64d95bd74b6421843cf073567f4f6dbd797e6999",
+                "prompt_variant": "boolean-line-enum-v1",
+                "prompt_tokens": 546,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 201,
+                "load_duration_ns": 133267816,
+                "input_vocabulary": [
+                  "certificate_issued",
+                  "set_aside",
+                  "arrested"
+                ]
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "judiciary-review-vacate-recognizance",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2326.44,
+                "prompt_sha256": "bb47222077b4e11ed511a6a78284f65747a9b3fc529e1e695534ebdb5bb98ad8",
+                "prompt_variant": "boolean-line-enum-v1",
+                "prompt_tokens": 562,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 217,
+                "load_duration_ns": 131833314,
+                "input_vocabulary": [
+                  "set_aside_or_arrested",
+                  "at_large_on_bail",
+                  "next_criminal_sitting"
+                ]
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "judiciary-review-pronounce-judgment",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2273.82,
+                "prompt_sha256": "e6b44981d7fcf56164d028d2211ec3ca519128b72dfec3abfb2a412404d1cd87",
+                "prompt_variant": "boolean-line-enum-v1",
+                "prompt_tokens": 561,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 197,
+                "load_duration_ns": 128698087,
+                "input_vocabulary": [
+                  "directed_to_pronounce",
+                  "person_appears",
+                  "next_criminal_sitting"
+                ]
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "judiciary-review-improper-evidence-bar",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2623.57,
+                "prompt_sha256": "eed38ac9a2823966c8d77b87cdbe65a94cafa914eaf5cff8c794b6ad41a3ce8f",
+                "prompt_variant": "boolean-line-enum-v1",
+                "prompt_tokens": 389,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 254,
+                "load_duration_ns": 130565445,
+                "input_vocabulary": [
+                  "improper_admission",
+                  "formal_evidence",
+                  "immaterial_evidence",
+                  "defence_evidence"
+                ]
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "judiciary-review-arrest-scope",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2261.7,
+                "prompt_sha256": "d2e27ec71c04e5f02c43b8e01b39231a09a587032d51d2a5debbe481272e3aa5",
+                "prompt_variant": "boolean-line-enum-v1",
+                "prompt_tokens": 406,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 200,
+                "load_duration_ns": 130557605,
+                "input_vocabulary": [
+                  "convicted_on_indictment",
+                  "commonwealth_offence",
+                  "federal_court",
+                  "excluded_territory_supreme"
+                ]
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "judiciary-review-state-arrest-case",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2088.68,
+                "prompt_sha256": "62f709f3c3c1d753ba7aeb9f19e5fb97bf3391ea43e7419210286eedf73dbc9b",
+                "prompt_variant": "boolean-line-enum-v1",
+                "prompt_tokens": 408,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 197,
+                "load_duration_ns": 130370731,
+                "input_vocabulary": [
+                  "section_applies",
+                  "judgment_arrested",
+                  "prosecution_application"
+                ]
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "judiciary-review-affirm-reverse",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1601.61,
+                "prompt_sha256": "1a9bb53cd4c1020da97865477326b9cdb06f0e5f17992e95443b1825d0070a62",
+                "prompt_variant": "boolean-line-enum-v1",
+                "prompt_tokens": 398,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 148,
+                "load_duration_ns": 131462348,
+                "input_vocabulary": [
+                  "case_heard"
+                ]
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "judiciary-review-pronounce-after-reversal",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1577.23,
+                "prompt_sha256": "7ab0b4a80487818791eb2b480802cefbbbd2f7ca04f473751a09f27148862c69",
+                "prompt_variant": "boolean-line-enum-v1",
+                "prompt_tokens": 408,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 137,
+                "load_duration_ns": 141273075,
+                "input_vocabulary": [
+                  "order_reversed"
+                ]
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "judiciary-review-warrant",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1623.68,
+                "prompt_sha256": "989a9af5f5ba14b8b5402ed3263076147c6d9ba346b6317c6bbaf825cb3ae66d",
+                "prompt_variant": "boolean-line-enum-v1",
+                "prompt_tokens": 403,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 144,
+                "load_duration_ns": 142857059,
+                "input_vocabulary": [
+                  "order_reversed",
+                  "issuing_officer"
+                ]
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "judiciary-review-bail-after-arrest",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1374.33,
+                "prompt_sha256": "502aeba1b2a5426bc6e22af1f18cef674792efb890f9e0a952de4741471e270c",
+                "prompt_variant": "boolean-line-enum-v1",
+                "prompt_tokens": 356,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 120,
+                "load_duration_ns": 136768397,
+                "input_vocabulary": [
+                  "arrested_under_warrant",
+                  "court_order"
+                ]
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "judiciary-review-special-leave-bar",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2164.67,
+                "prompt_sha256": "13d4ea64d1aeecb1b954c8186539a69aebe84ba48060ba3696b18ee2c1df7209",
+                "prompt_variant": "boolean-line-enum-v1",
+                "prompt_tokens": 411,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 206,
+                "load_duration_ns": 132153789,
+                "input_vocabulary": [
+                  "commonwealth_indictable",
+                  "trial_judgment_or_sentence",
+                  "aforesaid",
+                  "error_on_face",
+                  "special_leave"
+                ]
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        }
+      ]
+    }
+  ],
+  "attempt_count": 37,
+  "usage": {
+    "prompt_tokens": {
+      "sum": 16767,
+      "missing": 0
+    },
+    "generated_tokens": {
+      "sum": 6706,
+      "missing": 0
+    },
+    "elapsed_ms": {
+      "sum": 79005.15,
+      "missing": 0
+    }
+  },
+  "unmeasured_failed_jobs": 0,
+  "limits": "Counts cover recorded attempts in these checkpoints. Reused drafts add no new usage. Network failures may lack telemetry."
+}

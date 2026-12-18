@@ -1,0 +1,117 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T11:06:13.718132+00:00",
+  "source": {
+    "key": "judiciary-act-1903",
+    "title": "Judiciary Act 1903",
+    "version_id": "C2024C00864",
+    "url": "https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub",
+    "sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163"
+  },
+  "provision": "70A",
+  "provision_key": "v3:766917aba8837da48d6be54be5d6d12cedb54946a12edc31c0c2902ddac72348",
+  "locator": "Part X — Criminal jurisdiction / Division 2 — Indictable offences / section 70A Indictable offence not committed in a State",
+  "extractor_version": 5,
+  "provision_sha256": "dc3b4834f1e16e3c410c1bd7118668bd75e05f5a4bd2f53131fcfa0cf5db27b1",
+  "focus": "1",
+  "focus_span": {
+    "start": 48,
+    "end": 247,
+    "sha256": "f775f5e0abf1a6eadc9792b4245b6dd8c496f8483d32cc28e3c676daa7406965"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose this gate for review. A trial on indictment for a Commonwealth offence outside any State and outside section 70 may be held in any State or Territory, subject to section 68C. Name the rule judiciary_review_outside_state_venue.",
+  "usage": {
+    "elapsed_ms": 2661.68,
+    "prompt_sha256": "215c0a8c3e76addfc4d3e04a88c1255c6b2046818b7467a3f7ef29933ae7c362",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 392,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 201,
+    "load_duration_ns": 128387503,
+    "input_vocabulary": [
+      "commonwealth_indictable",
+      "committed_in_state",
+      "section70_applies"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2661.68,
+        "prompt_sha256": "215c0a8c3e76addfc4d3e04a88c1255c6b2046818b7467a3f7ef29933ae7c362",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 392,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 201,
+        "load_duration_ns": 128387503,
+        "input_vocabulary": [
+          "commonwealth_indictable",
+          "committed_in_state",
+          "section70_applies"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "judiciary_review_outside_state_venue",
+    "meaning": "A trial on indictment for a Commonwealth offence outside any State and outside section 70 may be held in any State or Territory.",
+    "inputs": [
+      "commonwealth_indictable",
+      "committed_in_state",
+      "section70_applies"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "commonwealth_indictable",
+          "value": true
+        },
+        {
+          "input": "committed_in_state",
+          "value": false
+        },
+        {
+          "input": "section70_applies",
+          "value": false
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "Does not model the specific requirements of section 68C",
+      "Does not model the definition of 'offence against a law of the Commonwealth'",
+      "Does not model the definition of 'not committed within any State'"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "commonwealth_indictable"
+      },
+      {
+        "not": {
+          "var": "committed_in_state"
+        }
+      },
+      {
+        "not": {
+          "var": "section70_applies"
+        }
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 48,
+    "end": 246,
+    "sha256": "84b9ff453f285d94a034002ac49907d318b3057956a96051eaae4a9bebe99670"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

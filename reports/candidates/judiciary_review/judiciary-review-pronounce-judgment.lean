@@ -1,0 +1,7 @@
+-- Unreviewed candidate. This proves properties of the encoded formula only.
+namespace LeanAuLawCandidate
+def candidate_judiciary_review_pronounce_judgment (arg_directed_to_pronounce arg_person_appears arg_next_criminal_sitting : Bool) : Bool :=
+  (arg_directed_to_pronounce && arg_person_appears && arg_next_criminal_sitting)
+theorem candidate_judiciary_review_pronounce_judgment_has_true_case : candidate_judiciary_review_pronounce_judgment true true true = true := by decide
+theorem candidate_judiciary_review_pronounce_judgment_has_false_case : candidate_judiciary_review_pronounce_judgment false false false = false := by decide
+end LeanAuLawCandidate

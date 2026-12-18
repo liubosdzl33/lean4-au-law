@@ -1,0 +1,130 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T11:08:31.003109+00:00",
+  "source": {
+    "key": "judiciary-act-1903",
+    "title": "Judiciary Act 1903",
+    "version_id": "C2024C00864",
+    "url": "https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub",
+    "sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163"
+  },
+  "provision": "74",
+  "provision_key": "v3:4ff818403197840b21df3850e2ead24bc952fd6d922eea55d810fd0d1d393804",
+  "locator": "Part X — Criminal jurisdiction / Division 3 — Appeals / section 74 Effect of order of Full Court",
+  "extractor_version": 5,
+  "provision_sha256": "fff263ed1650fa3db5f6ee380a9a806cc1c2cde7085724c47c846e670ebae598",
+  "focus": "2",
+  "focus_span": {
+    "start": 315,
+    "end": 1538,
+    "sha256": "df58a24949a23baf759f256e72e9b217d0113bac030b8af9473ee928854ba773"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose this gate for review. The certificate is sufficient warrant for execution as affirmed or amended. Name the rule judiciary_review_execute_certificate.",
+  "usage": {
+    "elapsed_ms": 2349.8,
+    "prompt_sha256": "ff1c0adf7a8fb27b830476d523f9dcf5a8e44620c973c21e97a6b57c24992406",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 540,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 197,
+    "load_duration_ns": 131480838,
+    "input_vocabulary": [
+      "certificate_issued",
+      "affirmed",
+      "amended"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2349.8,
+        "prompt_sha256": "ff1c0adf7a8fb27b830476d523f9dcf5a8e44620c973c21e97a6b57c24992406",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 540,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 197,
+        "load_duration_ns": 131480838,
+        "input_vocabulary": [
+          "certificate_issued",
+          "affirmed",
+          "amended"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "judiciary_review_execute_certificate",
+    "meaning": "true means the certificate is sufficient warrant for execution as affirmed or amended",
+    "inputs": [
+      "certificate_issued",
+      "affirmed",
+      "amended"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "certificate_issued",
+          "value": true
+        },
+        {
+          "input": "affirmed",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "certificate_issued",
+          "value": true
+        },
+        {
+          "input": "amended",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the text does not specify the conditions under which the certificate is issued",
+      "the text does not specify the conditions under which the judgment is affirmed or amended",
+      "the text does not specify the conditions under which the certificate is sufficient warrant for execution"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "certificate_issued"
+          },
+          {
+            "var": "affirmed"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "certificate_issued"
+          },
+          {
+            "var": "amended"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 315,
+    "end": 1538,
+    "sha256": "df58a24949a23baf759f256e72e9b217d0113bac030b8af9473ee928854ba773"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 3,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

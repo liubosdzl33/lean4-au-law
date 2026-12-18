@@ -207046,6 +207046,1096 @@
       "excerpt_sha256": "cc8308d32ffeca96bc2fa458a5f690ccf68f82b3fb8f5cf6f47eb57bc929a825",
       "reviewed_on": "2026-12-18",
       "locator": "Part X — Criminal jurisdiction / Division 2 — Indictable offences / section 70 Offences committed in several States / subsection (2)"
+    },
+    {
+      "id": "judicial_review_indictment_name",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The indictment is in the Attorney-General’s name or the name of a person appointed by the Governor-General, subject to subsection (2A).",
+      "boolean_inputs": [
+        "commonwealthIndictable",
+        "attorneyGeneralName",
+        "appointedProsecutorName"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "commonwealthIndictable"
+          },
+          {
+            "or": [
+              {
+                "var": "attorneyGeneralName"
+              },
+              {
+                "var": "appointedProsecutorName"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "judiciary-act-1903",
+      "provision": "69",
+      "provision_key": "v3:4c87cb90f0824fbb1cfa7813fa9bf4be3b8f03d71924994f5c0ba5e99e5474e5",
+      "extractor_version": 5,
+      "excerpt_sha256": "edef5126e2a09624b3f95dece8dbd2058d0df10e44bd09b859d17cd136fb8ba1",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part X — Criminal jurisdiction / Division 2 — Indictable offences / section 69 Indictments / subsection (1)"
+    },
+    {
+      "id": "judicial_review_commission",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An appointment under subsection (1) must be by commission in the Sovereign’s name. Its territorial extent may vary.",
+      "boolean_inputs": [
+        "appointedByGovernorGeneral",
+        "commissionInSovereignName"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "appointedByGovernorGeneral"
+          },
+          {
+            "var": "commissionInSovereignName"
+          }
+        ]
+      },
+      "source_key": "judiciary-act-1903",
+      "provision": "69",
+      "provision_key": "v3:4c87cb90f0824fbb1cfa7813fa9bf4be3b8f03d71924994f5c0ba5e99e5474e5",
+      "extractor_version": 5,
+      "excerpt_sha256": "edef5126e2a09624b3f95dece8dbd2058d0df10e44bd09b859d17cd136fb8ba1",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part X — Criminal jurisdiction / Division 2 — Indictable offences / section 69 Indictments / subsection (2)"
+    },
+    {
+      "id": "judicial_review_independent_prosecutor",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (1) does not affect the specified powers of the DPP or Special Prosecutor.",
+      "boolean_inputs": [
+        "dppPower",
+        "specialProsecutorPower"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "dppPower"
+          },
+          {
+            "var": "specialProsecutorPower"
+          }
+        ]
+      },
+      "source_key": "judiciary-act-1903",
+      "provision": "69",
+      "provision_key": "v3:4c87cb90f0824fbb1cfa7813fa9bf4be3b8f03d71924994f5c0ba5e99e5474e5",
+      "extractor_version": 5,
+      "excerpt_sha256": "edef5126e2a09624b3f95dece8dbd2058d0df10e44bd09b859d17cd136fb8ba1",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part X — Criminal jurisdiction / Division 2 — Indictable offences / section 69 Indictments / subsection (2A)"
+    },
+    {
+      "id": "judicial_review_counsel_application",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The committed person may apply within fourteen days after committal and before the jury is sworn to the specified Justice or Judge.",
+      "boolean_inputs": [
+        "committedForTrial",
+        "commonwealthOffence",
+        "withinFourteenDays",
+        "jurySworn"
+      ],
+      "formula": {
+        "and": [
+          {
+            "and": [
+              {
+                "var": "committedForTrial"
+              },
+              {
+                "var": "commonwealthOffence"
+              },
+              {
+                "var": "withinFourteenDays"
+              }
+            ]
+          },
+          {
+            "not": {
+              "var": "jurySworn"
+            }
+          }
+        ]
+      },
+      "source_key": "judiciary-act-1903",
+      "provision": "69",
+      "provision_key": "v3:4c87cb90f0824fbb1cfa7813fa9bf4be3b8f03d71924994f5c0ba5e99e5474e5",
+      "extractor_version": 5,
+      "excerpt_sha256": "edef5126e2a09624b3f95dece8dbd2058d0df10e44bd09b859d17cd136fb8ba1",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part X — Criminal jurisdiction / Division 2 — Indictable offences / section 69 Indictments / subsection (3)"
+    },
+    {
+      "id": "judicial_review_certify_counsel",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "On the specified findings the Justice or Judge must certify to the Attorney-General.",
+      "boolean_inputs": [
+        "qualifyingApplication",
+        "inadequateMeans",
+        "desirableInInterestsJustice"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "qualifyingApplication"
+          },
+          {
+            "var": "inadequateMeans"
+          },
+          {
+            "var": "desirableInInterestsJustice"
+          }
+        ]
+      },
+      "source_key": "judiciary-act-1903",
+      "provision": "69",
+      "provision_key": "v3:4c87cb90f0824fbb1cfa7813fa9bf4be3b8f03d71924994f5c0ba5e99e5474e5",
+      "extractor_version": 5,
+      "excerpt_sha256": "edef5126e2a09624b3f95dece8dbd2058d0df10e44bd09b859d17cd136fb8ba1",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part X — Criminal jurisdiction / Division 2 — Indictable offences / section 69 Indictments / subsection (3)"
+    },
+    {
+      "id": "judicial_review_defence_arrangements",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Following certification the Attorney-General may arrange defence or refer to appropriate legal aid authorities if thought fit.",
+      "boolean_inputs": [
+        "certified",
+        "attorneyGeneralThinksFit"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "certified"
+          },
+          {
+            "var": "attorneyGeneralThinksFit"
+          }
+        ]
+      },
+      "source_key": "judiciary-act-1903",
+      "provision": "69",
+      "provision_key": "v3:4c87cb90f0824fbb1cfa7813fa9bf4be3b8f03d71924994f5c0ba5e99e5474e5",
+      "extractor_version": 5,
+      "excerpt_sha256": "edef5126e2a09624b3f95dece8dbd2058d0df10e44bd09b859d17cd136fb8ba1",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part X — Criminal jurisdiction / Division 2 — Indictable offences / section 69 Indictments / subsection (3)"
+    },
+    {
+      "id": "judicial_review_copy_on_committal",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The committed person must be supplied with a copy of subsection (3) upon committal.",
+      "boolean_inputs": [
+        "committal"
+      ],
+      "formula": {
+        "var": "committal"
+      },
+      "source_key": "judiciary-act-1903",
+      "provision": "69",
+      "provision_key": "v3:4c87cb90f0824fbb1cfa7813fa9bf4be3b8f03d71924994f5c0ba5e99e5474e5",
+      "extractor_version": 5,
+      "excerpt_sha256": "edef5126e2a09624b3f95dece8dbd2058d0df10e44bd09b859d17cd136fb8ba1",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part X — Criminal jurisdiction / Division 2 — Indictable offences / section 69 Indictments / subsection (3)"
+    },
+    {
+      "id": "judicial_review_outside_state_venue",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A trial on indictment for a Commonwealth offence outside any State and outside section 70 may be held in any State or Territory, subject to section 68C.",
+      "boolean_inputs": [
+        "commonwealthIndictable",
+        "committedInState",
+        "section70Applies"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "commonwealthIndictable"
+          },
+          {
+            "not": {
+              "var": "committedInState"
+            }
+          },
+          {
+            "not": {
+              "var": "section70Applies"
+            }
+          }
+        ]
+      },
+      "source_key": "judiciary-act-1903",
+      "provision": "70A",
+      "provision_key": "v3:766917aba8837da48d6be54be5d6d12cedb54946a12edc31c0c2902ddac72348",
+      "extractor_version": 5,
+      "excerpt_sha256": "dc3b4834f1e16e3c410c1bd7118668bd75e05f5a4bd2f53131fcfa0cf5db27b1",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part X — Criminal jurisdiction / Division 2 — Indictable offences / section 70A Indictable offence not committed in a State / subsection (1)"
+    },
+    {
+      "id": "judicial_review_outside_state_override",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 70A has effect subject to section 68C.",
+      "boolean_inputs": [
+        "venueWithin70A",
+        "section68COtherwise"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "venueWithin70A"
+          },
+          {
+            "not": {
+              "var": "section68COtherwise"
+            }
+          }
+        ]
+      },
+      "source_key": "judiciary-act-1903",
+      "provision": "70A",
+      "provision_key": "v3:766917aba8837da48d6be54be5d6d12cedb54946a12edc31c0c2902ddac72348",
+      "extractor_version": 5,
+      "excerpt_sha256": "dc3b4834f1e16e3c410c1bd7118668bd75e05f5a4bd2f53131fcfa0cf5db27b1",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part X — Criminal jurisdiction / Division 2 — Indictable offences / section 70A Indictable offence not committed in a State / subsection (2)"
+    },
+    {
+      "id": "judicial_review_decline_prosecution",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Attorney-General or appointed person may decline further prosecution of the specified charge.",
+      "boolean_inputs": [
+        "underCommitment",
+        "commonwealthIndictable",
+        "authorizedPerson"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "underCommitment"
+          },
+          {
+            "var": "commonwealthIndictable"
+          },
+          {
+            "var": "authorizedPerson"
+          }
+        ]
+      },
+      "source_key": "judiciary-act-1903",
+      "provision": "71",
+      "provision_key": "v3:5b80bc4862ea605bb0dc53964cdfcc9a02162383d555592207450c5884c36464",
+      "extractor_version": 5,
+      "excerpt_sha256": "ca2b5a193a8a0f5c4043b233b70c0188f89ef5ed33dca2c8393998611cfc94a2",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part X — Criminal jurisdiction / Division 2 — Indictable offences / section 71 Discharge of persons committed for trial / subsection (1)"
+    },
+    {
+      "id": "judicial_review_discharge",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The authorized person may direct discharge by signed warrant when the person is in custody.",
+      "boolean_inputs": [
+        "declinePower",
+        "inCustody",
+        "warrantSigned"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "declinePower"
+          },
+          {
+            "var": "inCustody"
+          },
+          {
+            "var": "warrantSigned"
+          }
+        ]
+      },
+      "source_key": "judiciary-act-1903",
+      "provision": "71",
+      "provision_key": "v3:5b80bc4862ea605bb0dc53964cdfcc9a02162383d555592207450c5884c36464",
+      "extractor_version": 5,
+      "excerpt_sha256": "ca2b5a193a8a0f5c4043b233b70c0188f89ef5ed33dca2c8393998611cfc94a2",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part X — Criminal jurisdiction / Division 2 — Indictable offences / section 71 Discharge of persons committed for trial / subsection (1)"
+    },
+    {
+      "id": "judicial_review_preserved_powers",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (1) preserves the specified powers of the DPP and Special Prosecutor.",
+      "boolean_inputs": [
+        "dppPower",
+        "specialProsecutorPower"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "dppPower"
+          },
+          {
+            "var": "specialProsecutorPower"
+          }
+        ]
+      },
+      "source_key": "judiciary-act-1903",
+      "provision": "71",
+      "provision_key": "v3:5b80bc4862ea605bb0dc53964cdfcc9a02162383d555592207450c5884c36464",
+      "extractor_version": 5,
+      "excerpt_sha256": "ca2b5a193a8a0f5c4043b233b70c0188f89ef5ed33dca2c8393998611cfc94a2",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part X — Criminal jurisdiction / Division 2 — Indictable offences / section 71 Discharge of persons committed for trial / subsection (2)"
+    },
+    {
+      "id": "judicial_review_reservation_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 72 excludes the Federal Court and Supreme Courts of Territories other than the ACT and NT.",
+      "boolean_inputs": [
+        "indicted",
+        "commonwealthIndictable",
+        "federalCourt",
+        "excludedTerritorySupreme"
+      ],
+      "formula": {
+        "and": [
+          {
+            "and": [
+              {
+                "var": "indicted"
+              },
+              {
+                "var": "commonwealthIndictable"
+              }
+            ]
+          },
+          {
+            "not": {
+              "or": [
+                {
+                  "var": "federalCourt"
+                },
+                {
+                  "var": "excludedTerritorySupreme"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "source_key": "judiciary-act-1903",
+      "provision": "72",
+      "provision_key": "v3:982b0ef3eb4ab2c5056760544d79de04725896c8c8916f9d49aee600a990824c",
+      "extractor_version": 5,
+      "excerpt_sha256": "e81b46da1c92b06cacd417ccd30a9b559628539d574a5c8b3fb0c27ef9fe70df",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part X — Criminal jurisdiction / Division 3 — Appeals / section 72 Reservation of points of law / subsection (1)"
+    },
+    {
+      "id": "judicial_review_mandatory_reservation",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The trial court must reserve a question of law arising on the count on a qualifying application before the jury verdict.",
+      "boolean_inputs": [
+        "sectionApplies",
+        "questionArisesOnCount",
+        "applicationOnBehalf",
+        "beforeVerdict"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "sectionApplies"
+          },
+          {
+            "var": "questionArisesOnCount"
+          },
+          {
+            "var": "applicationOnBehalf"
+          },
+          {
+            "var": "beforeVerdict"
+          }
+        ]
+      },
+      "source_key": "judiciary-act-1903",
+      "provision": "72",
+      "provision_key": "v3:982b0ef3eb4ab2c5056760544d79de04725896c8c8916f9d49aee600a990824c",
+      "extractor_version": 5,
+      "excerpt_sha256": "e81b46da1c92b06cacd417ccd30a9b559628539d574a5c8b3fb0c27ef9fe70df",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part X — Criminal jurisdiction / Division 3 — Appeals / section 72 Reservation of points of law / subsection (1A)"
+    },
+    {
+      "id": "judicial_review_discretionary_reservation",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Without such an application the trial court may reserve a question in its discretion before or after judgment.",
+      "boolean_inputs": [
+        "sectionApplies",
+        "questionArisesOnCount",
+        "qualifyingApplication"
+      ],
+      "formula": {
+        "and": [
+          {
+            "and": [
+              {
+                "var": "sectionApplies"
+              },
+              {
+                "var": "questionArisesOnCount"
+              }
+            ]
+          },
+          {
+            "not": {
+              "var": "qualifyingApplication"
+            }
+          }
+        ]
+      },
+      "source_key": "judiciary-act-1903",
+      "provision": "72",
+      "provision_key": "v3:982b0ef3eb4ab2c5056760544d79de04725896c8c8916f9d49aee600a990824c",
+      "extractor_version": 5,
+      "excerpt_sha256": "e81b46da1c92b06cacd417ccd30a9b559628539d574a5c8b3fb0c27ef9fe70df",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part X — Criminal jurisdiction / Division 3 — Appeals / section 72 Reservation of points of law / subsection (1A)"
+    },
+    {
+      "id": "judicial_review_judgment_options",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The court may pronounce judgment and respite execution, or postpone judgment until the question is decided.",
+      "boolean_inputs": [
+        "convicted",
+        "questionReservedBeforeJudgment"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "convicted"
+          },
+          {
+            "var": "questionReservedBeforeJudgment"
+          }
+        ]
+      },
+      "source_key": "judiciary-act-1903",
+      "provision": "72",
+      "provision_key": "v3:982b0ef3eb4ab2c5056760544d79de04725896c8c8916f9d49aee600a990824c",
+      "extractor_version": 5,
+      "excerpt_sha256": "e81b46da1c92b06cacd417ccd30a9b559628539d574a5c8b3fb0c27ef9fe70df",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part X — Criminal jurisdiction / Division 3 — Appeals / section 72 Reservation of points of law / subsection (2)"
+    },
+    {
+      "id": "judicial_review_custody_bail",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "In the specified circumstances the court may commit to prison or admit to bail on recognizance with conditions.",
+      "boolean_inputs": [
+        "convicted",
+        "questionReservedBeforeJudgment"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "convicted"
+          },
+          {
+            "var": "questionReservedBeforeJudgment"
+          }
+        ]
+      },
+      "source_key": "judiciary-act-1903",
+      "provision": "72",
+      "provision_key": "v3:982b0ef3eb4ab2c5056760544d79de04725896c8c8916f9d49aee600a990824c",
+      "extractor_version": 5,
+      "excerpt_sha256": "e81b46da1c92b06cacd417ccd30a9b559628539d574a5c8b3fb0c27ef9fe70df",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part X — Criminal jurisdiction / Division 3 — Appeals / section 72 Reservation of points of law / subsection (2)"
+    },
+    {
+      "id": "judicial_review_state_case",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The presiding judge must state and sign the question and special circumstances in a case.",
+      "boolean_inputs": [
+        "questionReserved",
+        "presidingJudge"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "questionReserved"
+          },
+          {
+            "var": "presidingJudge"
+          }
+        ]
+      },
+      "source_key": "judiciary-act-1903",
+      "provision": "72",
+      "provision_key": "v3:982b0ef3eb4ab2c5056760544d79de04725896c8c8916f9d49aee600a990824c",
+      "extractor_version": 5,
+      "excerpt_sha256": "e81b46da1c92b06cacd417ccd30a9b559628539d574a5c8b3fb0c27ef9fe70df",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part X — Criminal jurisdiction / Division 3 — Appeals / section 72 Reservation of points of law / subsection (3)"
+    },
+    {
+      "id": "judicial_review_transmit_high",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A case reserved for the High Court must be transmitted to its Registry.",
+      "boolean_inputs": [
+        "questionReserved",
+        "reservedForHighCourt"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "questionReserved"
+          },
+          {
+            "var": "reservedForHighCourt"
+          }
+        ]
+      },
+      "source_key": "judiciary-act-1903",
+      "provision": "72",
+      "provision_key": "v3:982b0ef3eb4ab2c5056760544d79de04725896c8c8916f9d49aee600a990824c",
+      "extractor_version": 5,
+      "excerpt_sha256": "e81b46da1c92b06cacd417ccd30a9b559628539d574a5c8b3fb0c27ef9fe70df",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part X — Criminal jurisdiction / Division 3 — Appeals / section 72 Reservation of points of law / subsection (3)"
+    },
+    {
+      "id": "judicial_review_hearing",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A reserved question is to be heard and determined.",
+      "boolean_inputs": [
+        "questionReserved"
+      ],
+      "formula": {
+        "var": "questionReserved"
+      },
+      "source_key": "judiciary-act-1903",
+      "provision": "73",
+      "provision_key": "v3:684658c14a53fa53ccbd9c852707b648938a09a8fa9cd7f291d67c848f857bda",
+      "extractor_version": 5,
+      "excerpt_sha256": "36793b5751ecfd89ec3945841302b095b1d9cb01e70a9f4f3d3846f2fa719f65",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part X — Criminal jurisdiction / Division 3 — Appeals / section 73 Hearing"
+    },
+    {
+      "id": "judicial_review_convicted_argument",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The convicted person may have the reserved question argued if they desire, alongside Crown argument.",
+      "boolean_inputs": [
+        "questionReserved",
+        "convictedDesiresArgument"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "questionReserved"
+          },
+          {
+            "var": "convictedDesiresArgument"
+          }
+        ]
+      },
+      "source_key": "judiciary-act-1903",
+      "provision": "73",
+      "provision_key": "v3:684658c14a53fa53ccbd9c852707b648938a09a8fa9cd7f291d67c848f857bda",
+      "extractor_version": 5,
+      "excerpt_sha256": "36793b5751ecfd89ec3945841302b095b1d9cb01e70a9f4f3d3846f2fa719f65",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part X — Criminal jurisdiction / Division 3 — Appeals / section 73 Hearing"
+    },
+    {
+      "id": "judicial_review_remedies",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The court may affirm, set aside and substitute a verdict, arrest or amend judgment, order a new trial, or make another just order.",
+      "boolean_inputs": [
+        "questionReserved",
+        "determined"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "questionReserved"
+          },
+          {
+            "var": "determined"
+          }
+        ]
+      },
+      "source_key": "judiciary-act-1903",
+      "provision": "73",
+      "provision_key": "v3:684658c14a53fa53ccbd9c852707b648938a09a8fa9cd7f291d67c848f857bda",
+      "extractor_version": 5,
+      "excerpt_sha256": "36793b5751ecfd89ec3945841302b095b1d9cb01e70a9f4f3d3846f2fa719f65",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part X — Criminal jurisdiction / Division 3 — Appeals / section 73 Hearing"
+    },
+    {
+      "id": "judicial_review_restate",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The court may send the case back to be amended or restated.",
+      "boolean_inputs": [
+        "questionReserved",
+        "caseNeedsRestatement"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "questionReserved"
+          },
+          {
+            "var": "caseNeedsRestatement"
+          }
+        ]
+      },
+      "source_key": "judiciary-act-1903",
+      "provision": "73",
+      "provision_key": "v3:684658c14a53fa53ccbd9c852707b648938a09a8fa9cd7f291d67c848f857bda",
+      "extractor_version": 5,
+      "excerpt_sha256": "36793b5751ecfd89ec3945841302b095b1d9cb01e70a9f4f3d3846f2fa719f65",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part X — Criminal jurisdiction / Division 3 — Appeals / section 73 Hearing"
+    },
+    {
+      "id": "judicial_review_certify_record",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The proper officer certifies the judgment to the trial court officer, who enters it on the original record.",
+      "boolean_inputs": [
+        "questionDetermined",
+        "properOfficer"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "questionDetermined"
+          },
+          {
+            "var": "properOfficer"
+          }
+        ]
+      },
+      "source_key": "judiciary-act-1903",
+      "provision": "74",
+      "provision_key": "v3:4ff818403197840b21df3850e2ead24bc952fd6d922eea55d810fd0d1d393804",
+      "extractor_version": 5,
+      "excerpt_sha256": "fff263ed1650fa3db5f6ee380a9a806cc1c2cde7085724c47c846e670ebae598",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part X — Criminal jurisdiction / Division 3 — Appeals / section 74 Effect of order of Full Court / subsection (1)"
+    },
+    {
+      "id": "judicial_review_custody_certificate",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A further certificate must be transmitted forthwith to the custodian when the convicted person is in custody.",
+      "boolean_inputs": [
+        "questionDetermined",
+        "convictedInCustody"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "questionDetermined"
+          },
+          {
+            "var": "convictedInCustody"
+          }
+        ]
+      },
+      "source_key": "judiciary-act-1903",
+      "provision": "74",
+      "provision_key": "v3:4ff818403197840b21df3850e2ead24bc952fd6d922eea55d810fd0d1d393804",
+      "extractor_version": 5,
+      "excerpt_sha256": "fff263ed1650fa3db5f6ee380a9a806cc1c2cde7085724c47c846e670ebae598",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part X — Criminal jurisdiction / Division 3 — Appeals / section 74 Effect of order of Full Court / subsection (2)"
+    },
+    {
+      "id": "judicial_review_execute_certificate",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The certificate is sufficient warrant for execution as affirmed or amended.",
+      "boolean_inputs": [
+        "certificateIssued",
+        "affirmed",
+        "amended"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "certificateIssued"
+          },
+          {
+            "or": [
+              {
+                "var": "affirmed"
+              },
+              {
+                "var": "amended"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "judiciary-act-1903",
+      "provision": "74",
+      "provision_key": "v3:4ff818403197840b21df3850e2ead24bc952fd6d922eea55d810fd0d1d393804",
+      "extractor_version": 5,
+      "excerpt_sha256": "fff263ed1650fa3db5f6ee380a9a806cc1c2cde7085724c47c846e670ebae598",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part X — Criminal jurisdiction / Division 3 — Appeals / section 74 Effect of order of Full Court / subsection (2)"
+    },
+    {
+      "id": "judicial_review_discharge_certificate",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The certificate warrants discharge from imprisonment under the judgment if set aside or arrested.",
+      "boolean_inputs": [
+        "certificateIssued",
+        "setAside",
+        "arrested"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "certificateIssued"
+          },
+          {
+            "or": [
+              {
+                "var": "setAside"
+              },
+              {
+                "var": "arrested"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "judiciary-act-1903",
+      "provision": "74",
+      "provision_key": "v3:4ff818403197840b21df3850e2ead24bc952fd6d922eea55d810fd0d1d393804",
+      "extractor_version": 5,
+      "excerpt_sha256": "fff263ed1650fa3db5f6ee380a9a806cc1c2cde7085724c47c846e670ebae598",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part X — Criminal jurisdiction / Division 3 — Appeals / section 74 Effect of order of Full Court / subsection (2)"
+    },
+    {
+      "id": "judicial_review_vacate_recognizance",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The recognizance is vacated at the next criminal sitting in the specified circumstances.",
+      "boolean_inputs": [
+        "setAsideOrArrested",
+        "atLargeOnBail",
+        "nextCriminalSitting"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "setAsideOrArrested"
+          },
+          {
+            "var": "atLargeOnBail"
+          },
+          {
+            "var": "nextCriminalSitting"
+          }
+        ]
+      },
+      "source_key": "judiciary-act-1903",
+      "provision": "74",
+      "provision_key": "v3:4ff818403197840b21df3850e2ead24bc952fd6d922eea55d810fd0d1d393804",
+      "extractor_version": 5,
+      "excerpt_sha256": "fff263ed1650fa3db5f6ee380a9a806cc1c2cde7085724c47c846e670ebae598",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part X — Criminal jurisdiction / Division 3 — Appeals / section 74 Effect of order of Full Court / subsection (2)"
+    },
+    {
+      "id": "judicial_review_pronounce_judgment",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Where directed, judgment is pronounced at the next criminal sitting at which the person appears to receive it.",
+      "boolean_inputs": [
+        "directedToPronounce",
+        "personAppears",
+        "nextCriminalSitting"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "directedToPronounce"
+          },
+          {
+            "var": "personAppears"
+          },
+          {
+            "var": "nextCriminalSitting"
+          }
+        ]
+      },
+      "source_key": "judiciary-act-1903",
+      "provision": "74",
+      "provision_key": "v3:4ff818403197840b21df3850e2ead24bc952fd6d922eea55d810fd0d1d393804",
+      "extractor_version": 5,
+      "excerpt_sha256": "fff263ed1650fa3db5f6ee380a9a806cc1c2cde7085724c47c846e670ebae598",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part X — Criminal jurisdiction / Division 3 — Appeals / section 74 Effect of order of Full Court / subsection (2)"
+    },
+    {
+      "id": "judicial_review_improper_evidence_bar",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The specified improper admission grounds cannot alone set aside a conviction under section 75.",
+      "boolean_inputs": [
+        "improperAdmission",
+        "formalEvidence",
+        "immaterialEvidence",
+        "defenceEvidence"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "improperAdmission"
+          },
+          {
+            "or": [
+              {
+                "var": "formalEvidence"
+              },
+              {
+                "var": "immaterialEvidence"
+              },
+              {
+                "var": "defenceEvidence"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "judiciary-act-1903",
+      "provision": "75",
+      "provision_key": "v3:5f471ca353bc5d8df59604ce0a1adbb872ef38aa550b989544e84427cce10b86",
+      "extractor_version": 5,
+      "excerpt_sha256": "d2379c312e88f03fd5c929113a82b837eb57057bda531a54910cd7c76eca37e0",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part X — Criminal jurisdiction / Division 3 — Appeals / section 75 Certain errors not to avoid conviction"
+    },
+    {
+      "id": "judicial_review_arrest_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The section applies to the specified convictions, excluding the Federal Court and Supreme Courts of Territories other than the ACT and NT.",
+      "boolean_inputs": [
+        "convictedOnIndictment",
+        "commonwealthOffence",
+        "federalCourt",
+        "excludedTerritorySupreme"
+      ],
+      "formula": {
+        "and": [
+          {
+            "and": [
+              {
+                "var": "convictedOnIndictment"
+              },
+              {
+                "var": "commonwealthOffence"
+              }
+            ]
+          },
+          {
+            "not": {
+              "or": [
+                {
+                  "var": "federalCourt"
+                },
+                {
+                  "var": "excludedTerritorySupreme"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "source_key": "judiciary-act-1903",
+      "provision": "76",
+      "provision_key": "v3:b1a1a3c8a222e4235312e54a488f4b597912ccc6c121551d6e593c6062253f93",
+      "extractor_version": 5,
+      "excerpt_sha256": "03fdba04ddf5445a7b9f9058196540dbdd1786a2dc5be41ac91dcb2e708c1c4b",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part X — Criminal jurisdiction / Division 3 — Appeals / section 76 Appeal from arrest of judgment / subsection (1)"
+    },
+    {
+      "id": "judicial_review_state_arrest_case",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "On a prosecution application after arrest of judgment the trial court must state a case for a qualifying Full Court.",
+      "boolean_inputs": [
+        "sectionApplies",
+        "judgmentArrested",
+        "prosecutionApplication"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "sectionApplies"
+          },
+          {
+            "var": "judgmentArrested"
+          },
+          {
+            "var": "prosecutionApplication"
+          }
+        ]
+      },
+      "source_key": "judiciary-act-1903",
+      "provision": "76",
+      "provision_key": "v3:b1a1a3c8a222e4235312e54a488f4b597912ccc6c121551d6e593c6062253f93",
+      "extractor_version": 5,
+      "excerpt_sha256": "03fdba04ddf5445a7b9f9058196540dbdd1786a2dc5be41ac91dcb2e708c1c4b",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part X — Criminal jurisdiction / Division 3 — Appeals / section 76 Appeal from arrest of judgment / subsection (1A)"
+    },
+    {
+      "id": "judicial_review_affirm_reverse",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Full Court may affirm or reverse the order arresting judgment.",
+      "boolean_inputs": [
+        "caseHeard"
+      ],
+      "formula": {
+        "var": "caseHeard"
+      },
+      "source_key": "judiciary-act-1903",
+      "provision": "76",
+      "provision_key": "v3:b1a1a3c8a222e4235312e54a488f4b597912ccc6c121551d6e593c6062253f93",
+      "extractor_version": 5,
+      "excerpt_sha256": "03fdba04ddf5445a7b9f9058196540dbdd1786a2dc5be41ac91dcb2e708c1c4b",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part X — Criminal jurisdiction / Division 3 — Appeals / section 76 Appeal from arrest of judgment / subsection (2)"
+    },
+    {
+      "id": "judicial_review_pronounce_after_reversal",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "On reversal the Full Court must direct judgment to be pronounced and order the offender to appear.",
+      "boolean_inputs": [
+        "orderReversed"
+      ],
+      "formula": {
+        "var": "orderReversed"
+      },
+      "source_key": "judiciary-act-1903",
+      "provision": "76",
+      "provision_key": "v3:b1a1a3c8a222e4235312e54a488f4b597912ccc6c121551d6e593c6062253f93",
+      "extractor_version": 5,
+      "excerpt_sha256": "03fdba04ddf5445a7b9f9058196540dbdd1786a2dc5be41ac91dcb2e708c1c4b",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part X — Criminal jurisdiction / Division 3 — Appeals / section 76 Appeal from arrest of judgment / subsection (2)"
+    },
+    {
+      "id": "judicial_review_warrant",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An issuing officer may issue a warrant in the circumstances specified following reversal.",
+      "boolean_inputs": [
+        "orderReversed",
+        "issuingOfficer"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "orderReversed"
+          },
+          {
+            "var": "issuingOfficer"
+          }
+        ]
+      },
+      "source_key": "judiciary-act-1903",
+      "provision": "76",
+      "provision_key": "v3:b1a1a3c8a222e4235312e54a488f4b597912ccc6c121551d6e593c6062253f93",
+      "extractor_version": 5,
+      "excerpt_sha256": "03fdba04ddf5445a7b9f9058196540dbdd1786a2dc5be41ac91dcb2e708c1c4b",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part X — Criminal jurisdiction / Division 3 — Appeals / section 76 Appeal from arrest of judgment / subsection (2)"
+    },
+    {
+      "id": "judicial_review_bail_after_arrest",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An offender so arrested may be admitted to bail by order of the court.",
+      "boolean_inputs": [
+        "arrestedUnderWarrant",
+        "courtOrder"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "arrestedUnderWarrant"
+          },
+          {
+            "var": "courtOrder"
+          }
+        ]
+      },
+      "source_key": "judiciary-act-1903",
+      "provision": "76",
+      "provision_key": "v3:b1a1a3c8a222e4235312e54a488f4b597912ccc6c121551d6e593c6062253f93",
+      "extractor_version": 5,
+      "excerpt_sha256": "03fdba04ddf5445a7b9f9058196540dbdd1786a2dc5be41ac91dcb2e708c1c4b",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part X — Criminal jurisdiction / Division 3 — Appeals / section 76 Appeal from arrest of judgment / subsection (3)"
+    },
+    {
+      "id": "judicial_review_special_leave_bar",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subject to the preceding routes and error apparent on the face of proceedings, an appeal to the High Court requires special leave.",
+      "boolean_inputs": [
+        "commonwealthIndictable",
+        "trialJudgmentOrSentence",
+        "aforesaid",
+        "errorOnFace",
+        "specialLeave"
+      ],
+      "formula": {
+        "and": [
+          {
+            "and": [
+              {
+                "var": "commonwealthIndictable"
+              },
+              {
+                "var": "trialJudgmentOrSentence"
+              }
+            ]
+          },
+          {
+            "not": {
+              "or": [
+                {
+                  "var": "aforesaid"
+                },
+                {
+                  "var": "errorOnFace"
+                },
+                {
+                  "var": "specialLeave"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "source_key": "judiciary-act-1903",
+      "provision": "77",
+      "provision_key": "v3:744149e365f5528edd7b36b2637697267086031b40898f4057316f0bb61ea770",
+      "extractor_version": 5,
+      "excerpt_sha256": "047b89fee272d00984a4859cae4e02dc4e037f45bc21c2660a100ccb47765f40",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part X — Criminal jurisdiction / Division 3 — Appeals / section 77 No other appeal"
     }
   ]
 }

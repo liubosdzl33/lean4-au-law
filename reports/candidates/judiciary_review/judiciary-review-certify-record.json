@@ -1,0 +1,103 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T11:08:15.644032+00:00",
+  "source": {
+    "key": "judiciary-act-1903",
+    "title": "Judiciary Act 1903",
+    "version_id": "C2024C00864",
+    "url": "https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub",
+    "sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163"
+  },
+  "provision": "74",
+  "provision_key": "v3:4ff818403197840b21df3850e2ead24bc952fd6d922eea55d810fd0d1d393804",
+  "locator": "Part X — Criminal jurisdiction / Division 3 — Appeals / section 74 Effect of order of Full Court",
+  "extractor_version": 5,
+  "provision_sha256": "fff263ed1650fa3db5f6ee380a9a806cc1c2cde7085724c47c846e670ebae598",
+  "focus": "1",
+  "focus_span": {
+    "start": 33,
+    "end": 315,
+    "sha256": "ff52808a88d645baa6f429f039ff6ecd843894adede14be18784b46b09fb387a"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose this gate for review. The proper officer certifies the judgment to the trial court officer, who enters it on the original record. Name the rule judiciary_review_certify_record.",
+  "usage": {
+    "elapsed_ms": 2493.93,
+    "prompt_sha256": "edb2a11440dc9ca749afdc4a051ea380cd12e20331cac9f3be03ae2561813eba",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 377,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 175,
+    "load_duration_ns": 126557205,
+    "input_vocabulary": [
+      "question_determined",
+      "proper_officer"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2493.93,
+        "prompt_sha256": "edb2a11440dc9ca749afdc4a051ea380cd12e20331cac9f3be03ae2561813eba",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 377,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 175,
+        "load_duration_ns": 126557205,
+        "input_vocabulary": [
+          "question_determined",
+          "proper_officer"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "judiciary_review_certify_record",
+    "meaning": "true means the proper officer certifies the judgment to the trial court officer, who enters it on the original record",
+    "inputs": [
+      "question_determined",
+      "proper_officer"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "question_determined",
+          "value": true
+        },
+        {
+          "input": "proper_officer",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the certification must be under the proper officer's hand and the seal of the Court",
+      "the trial court officer must be the proper officer of the Court in which the trial was had",
+      "the judgment must be of the Court that determined the question reserved"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "question_determined"
+      },
+      {
+        "var": "proper_officer"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 33,
+    "end": 314,
+    "sha256": "6c635603793faaa2b718a900728e5b32c0c203287af1f66fd271b6b0f2171635"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

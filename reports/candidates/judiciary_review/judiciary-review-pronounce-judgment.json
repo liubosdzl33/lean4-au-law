@@ -1,0 +1,113 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T11:08:52.830087+00:00",
+  "source": {
+    "key": "judiciary-act-1903",
+    "title": "Judiciary Act 1903",
+    "version_id": "C2024C00864",
+    "url": "https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub",
+    "sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163"
+  },
+  "provision": "74",
+  "provision_key": "v3:4ff818403197840b21df3850e2ead24bc952fd6d922eea55d810fd0d1d393804",
+  "locator": "Part X — Criminal jurisdiction / Division 3 — Appeals / section 74 Effect of order of Full Court",
+  "extractor_version": 5,
+  "provision_sha256": "fff263ed1650fa3db5f6ee380a9a806cc1c2cde7085724c47c846e670ebae598",
+  "focus": "2",
+  "focus_span": {
+    "start": 315,
+    "end": 1538,
+    "sha256": "df58a24949a23baf759f256e72e9b217d0113bac030b8af9473ee928854ba773"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose this gate for review. Where directed, judgment is pronounced at the next criminal sitting at which the person appears to receive it. Name the rule judiciary_review_pronounce_judgment.",
+  "usage": {
+    "elapsed_ms": 2273.82,
+    "prompt_sha256": "e6b44981d7fcf56164d028d2211ec3ca519128b72dfec3abfb2a412404d1cd87",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 561,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 197,
+    "load_duration_ns": 128698087,
+    "input_vocabulary": [
+      "directed_to_pronounce",
+      "person_appears",
+      "next_criminal_sitting"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2273.82,
+        "prompt_sha256": "e6b44981d7fcf56164d028d2211ec3ca519128b72dfec3abfb2a412404d1cd87",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 561,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 197,
+        "load_duration_ns": 128698087,
+        "input_vocabulary": [
+          "directed_to_pronounce",
+          "person_appears",
+          "next_criminal_sitting"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "judiciary_review_pronounce_judgment",
+    "meaning": "true means judgment is pronounced at the next criminal sitting at which the person appears to receive it",
+    "inputs": [
+      "directed_to_pronounce",
+      "person_appears",
+      "next_criminal_sitting"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "directed_to_pronounce",
+          "value": true
+        },
+        {
+          "input": "person_appears",
+          "value": true
+        },
+        {
+          "input": "next_criminal_sitting",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the requirement that the person must be in custody is not modeled",
+      "the condition of the judgment being affirmed or amended is not modeled",
+      "the condition of the judgment being set aside or arrested is not modeled"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "directed_to_pronounce"
+      },
+      {
+        "var": "person_appears"
+      },
+      {
+        "var": "next_criminal_sitting"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 315,
+    "end": 1538,
+    "sha256": "df58a24949a23baf759f256e72e9b217d0113bac030b8af9473ee928854ba773"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

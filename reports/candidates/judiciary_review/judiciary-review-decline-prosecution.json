@@ -1,0 +1,113 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T11:06:30.089695+00:00",
+  "source": {
+    "key": "judiciary-act-1903",
+    "title": "Judiciary Act 1903",
+    "version_id": "C2024C00864",
+    "url": "https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub",
+    "sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163"
+  },
+  "provision": "71",
+  "provision_key": "v3:5b80bc4862ea605bb0dc53964cdfcc9a02162383d555592207450c5884c36464",
+  "locator": "Part X — Criminal jurisdiction / Division 2 — Indictable offences / section 71 Discharge of persons committed for trial",
+  "extractor_version": 5,
+  "provision_sha256": "ca2b5a193a8a0f5c4043b233b70c0188f89ef5ed33dca2c8393998611cfc94a2",
+  "focus": "1",
+  "focus_span": {
+    "start": 44,
+    "end": 473,
+    "sha256": "445c3d6f1c59f7a81a073a77973c104f85f8b0759329ee8d5b859238de943f54"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose this gate for review. The Attorney-General or appointed person may decline further prosecution of the specified charge. Name the rule judiciary_review_decline_prosecution.",
+  "usage": {
+    "elapsed_ms": 1884.01,
+    "prompt_sha256": "671f98963f089c4aba6de9c098873c18061000e2138b7e53eab3f0eebd68253b",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 412,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 178,
+    "load_duration_ns": 134561035,
+    "input_vocabulary": [
+      "under_commitment",
+      "commonwealth_indictable",
+      "authorized_person"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1884.01,
+        "prompt_sha256": "671f98963f089c4aba6de9c098873c18061000e2138b7e53eab3f0eebd68253b",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 412,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 178,
+        "load_duration_ns": 134561035,
+        "input_vocabulary": [
+          "under_commitment",
+          "commonwealth_indictable",
+          "authorized_person"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "judiciary_review_decline_prosecution",
+    "meaning": "true means the Attorney-General or appointed person has the authority to decline further prosecution",
+    "inputs": [
+      "under_commitment",
+      "commonwealth_indictable",
+      "authorized_person"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "under_commitment",
+          "value": true
+        },
+        {
+          "input": "commonwealth_indictable",
+          "value": true
+        },
+        {
+          "input": "authorized_person",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the specific charge or nature of the indictable offence",
+      "does not model the process of appointment of the authorized person",
+      "does not model the warrant requirement for discharge"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "under_commitment"
+      },
+      {
+        "var": "commonwealth_indictable"
+      },
+      {
+        "var": "authorized_person"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 44,
+    "end": 472,
+    "sha256": "a39ec36385914091a48e6d0fb52899c0e6271499d25fd30c2766c5fb32ed51cd"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

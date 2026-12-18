@@ -1,0 +1,182 @@
+{
+  "updated_at_utc": "2026-12-18T11:09:30.060034+00:00",
+  "jobs_sha256": "6e6826f97ceb7ab5cf890d64a8ebd1e7dc1ac1acdfbaee621408fdfbedf3093a",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "judiciary-review-indictment-name",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "44b3d91335b007fd1c470c915d0e2e3b33573e7d73d05b80abe74e41c8825401"
+    },
+    {
+      "name": "judiciary-review-commission",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "be1eb8f56ba79ccda76b3ca3bf6294822baf2ca5de229a6a191169941c2b6dae"
+    },
+    {
+      "name": "judiciary-review-independent-prosecutor",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "27b56f7d5a1358aefa6cbce8fb92f4843d9dbc9e44787d13f26d4f1303c86b6f"
+    },
+    {
+      "name": "judiciary-review-counsel-application",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "613bf7bc5e9b72b927fe8f07d6195758e66c291112aef6fbca76f688d57efb7c"
+    },
+    {
+      "name": "judiciary-review-certify-counsel",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "60bf60a183c62c887dd4c78fbf2f981626577a8f9535b8aea782bd9aae5691de"
+    },
+    {
+      "name": "judiciary-review-defence-arrangements",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "e58768e42e5a301b8bdea720d0d0a84ae4b3891f97384e80e1297d0545bba3db"
+    },
+    {
+      "name": "judiciary-review-copy-on-committal",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "658ccee3d84d665ed98dabe7339f2d47e68afa3b0e33b37530e24d00e78d505c"
+    },
+    {
+      "name": "judiciary-review-outside-state-venue",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "6e2f0004222e507eaaba019d5ddf7875cc6d9c252abd0cd6bddf794bb1ddb2e3"
+    },
+    {
+      "name": "judiciary-review-outside-state-override",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "8197c663e0310d96b469e01b048b7d8cf1ec2673706ec9a7fa4ea6f38624a131"
+    },
+    {
+      "name": "judiciary-review-decline-prosecution",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "f98927eed9fb1ed613ac28fe55e3e2138f1377fc2a9150fc527e470dec4f9507"
+    },
+    {
+      "name": "judiciary-review-discharge",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "77dfde0532b767ae336738c2527dd49e65af2d63ef21b33d85d29a12f8648922"
+    },
+    {
+      "name": "judiciary-review-preserved-powers",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "e444c662f99218bbe5169397edf54ae68c5f5430e9cf53e2f4b657a424d15a96"
+    },
+    {
+      "name": "judiciary-review-reservation-scope",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "0366edfb920c6a6472eb00a696adf3664538cf5f6ca8e0f605931cfca526819f"
+    },
+    {
+      "name": "judiciary-review-mandatory-reservation",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "12fe66cf0b1f59f2fd0f676bae001af643da1a6f0cd05f95f32fd27d61798286"
+    },
+    {
+      "name": "judiciary-review-discretionary-reservation",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "6b95396abc412146842c51d6096e4270206ca4a818f441f476c34c8a31f237ea"
+    },
+    {
+      "name": "judiciary-review-judgment-options",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "b4046e31ef657a2d86fb65cef990e7baee7d0ab9c463d6653a0b82b4487971b8"
+    },
+    {
+      "name": "judiciary-review-state-case",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "262dbe33a1bf3191adf27950a46c33220cc5cd95ceabebb206a42fe46b4a48c4"
+    },
+    {
+      "name": "judiciary-review-transmit-high",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "809fb4f8358263aedeb5e40819276074cb0dbcb7f3b0c2df70c0aa8d9c70ecc7"
+    },
+    {
+      "name": "judiciary-review-convicted-argument",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "fbfaf28103148801989c9918f51cf0787355b7b35112fac1bd8a398c54e5ecb4"
+    },
+    {
+      "name": "judiciary-review-remedies",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "f80d6244ee5f0065dd4cce407ad9264282ca4cd22c9f02d3b1628491a12342e0"
+    },
+    {
+      "name": "judiciary-review-restate",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "e9d08ee1295b95a540b53af1d7c6ba5341fa3ea7ace63beee272f50023c0cc5f"
+    },
+    {
+      "name": "judiciary-review-certify-record",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "ad8b2c2df300b6acb5971a15f640d006e076e1890e42a696719c71ac8d0e5827"
+    },
+    {
+      "name": "judiciary-review-custody-certificate",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "606c2b2fa6242ce1268d6cc6de1f7d975d28a8566eb4565e52898017b37b8e3f"
+    },
+    {
+      "name": "judiciary-review-execute-certificate",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "270a30b95c000b9fda4ade6e89086a3e26c48842723704aa84f5fafa8864acd7"
+    },
+    {
+      "name": "judiciary-review-discharge-certificate",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "274a112c8bf54c56e6215802593fb489655add7ba6b3473decb6353076f69e39"
+    },
+    {
+      "name": "judiciary-review-vacate-recognizance",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "18682d7e2552106a0da648179e2637e0c8dc65f10f2c9fc9ff22f120bb16c861"
+    },
+    {
+      "name": "judiciary-review-pronounce-judgment",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "9d62c0ef29b7b7f458e46222787d425ce0afe0fc7d38a86cdaaffcaa780bef7b"
+    },
+    {
+      "name": "judiciary-review-improper-evidence-bar",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "4e898e505499964001a8a5c61959c8881062b2e674ddc6c36268d97da8d4f294"
+    },
+    {
+      "name": "judiciary-review-arrest-scope",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "4616376780f233ecbc8cb13b464f382e955ab5fe2b5a1d8d56b36cf876f6242f"
+    },
+    {
+      "name": "judiciary-review-state-arrest-case",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "8bccfa0903d73cd57032ca4e1c7100100cc01008e054f10763ff43e1a60c984d"
+    },
+    {
+      "name": "judiciary-review-affirm-reverse",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "f1db9e312cde4947290ca98f0797acba2991175a442739d72b26db5c0c48238f"
+    },
+    {
+      "name": "judiciary-review-pronounce-after-reversal",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "95b86757399202b816358796868d6448c3ef1556ba1e152142f174f070adef91"
+    },
+    {
+      "name": "judiciary-review-warrant",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "ff338d30ac683a6aedf8151329cdbf9ddbb5ab09a3a28a6611e686d6f6c34707"
+    },
+    {
+      "name": "judiciary-review-bail-after-arrest",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "acc7221d285feda5a97b2965fd2c612ca95023a5b66c6aee784382b988c60db5"
+    },
+    {
+      "name": "judiciary-review-special-leave-bar",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "3ae22b819ad47eef7e7879bd5bd4bc0e4caf58fe535d1beed7b01826c2f650cc"
+    }
+  ]
+}

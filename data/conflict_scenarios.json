@@ -49704,6 +49704,497 @@
       },
       "expect": "disjoint",
       "interpretation": "The duty to consider a suggested court arises when making the committal order."
+    },
+    {
+      "id": "judiciary-review-reservation-modes",
+      "variables": [
+        "scope",
+        "question",
+        "application"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "judicial_review_mandatory_reservation",
+          "inputs": {
+            "sectionApplies": {
+              "var": "scope"
+            },
+            "questionArisesOnCount": {
+              "var": "question"
+            },
+            "applicationOnBehalf": {
+              "var": "application"
+            },
+            "beforeVerdict": true
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "judicial_review_discretionary_reservation",
+          "inputs": {
+            "sectionApplies": {
+              "var": "scope"
+            },
+            "questionArisesOnCount": {
+              "var": "question"
+            },
+            "qualifyingApplication": {
+              "var": "application"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "A qualifying application triggers mandatory reservation; the discretionary route covers its absence."
+    },
+    {
+      "id": "judiciary-review-counsel-time",
+      "variables": [
+        "jury",
+        "days",
+        "committed",
+        "offence"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "judicial_review_counsel_application",
+          "inputs": {
+            "committedForTrial": {
+              "var": "committed"
+            },
+            "commonwealthOffence": {
+              "var": "offence"
+            },
+            "withinFourteenDays": {
+              "var": "days"
+            },
+            "jurySworn": {
+              "var": "jury"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "jury"
+      },
+      "expect": "disjoint",
+      "interpretation": "The selected application route closes when the jury is sworn."
+    },
+    {
+      "id": "judiciary-review-certification",
+      "variables": [
+        "scope",
+        "means",
+        "interest"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "judicial_review_certify_counsel",
+          "inputs": {
+            "qualifyingApplication": {
+              "var": "scope"
+            },
+            "inadequateMeans": {
+              "var": "means"
+            },
+            "desirableInInterestsJustice": {
+              "var": "interest"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "means"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Certification requires the finding of inadequate means."
+    },
+    {
+      "id": "judiciary-review-counsel-discretion",
+      "variables": [
+        "scope",
+        "means",
+        "interest",
+        "certified",
+        "fit"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "judicial_review_certify_counsel",
+          "inputs": {
+            "qualifyingApplication": {
+              "var": "scope"
+            },
+            "inadequateMeans": {
+              "var": "means"
+            },
+            "desirableInInterestsJustice": {
+              "var": "interest"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "judicial_review_defence_arrangements",
+          "inputs": {
+            "certified": {
+              "var": "certified"
+            },
+            "attorneyGeneralThinksFit": {
+              "var": "fit"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "Certification can coexist with the Attorney-General’s separate discretion to arrange defence."
+    },
+    {
+      "id": "judiciary-review-outside-state",
+      "variables": [
+        "other",
+        "within",
+        "section70",
+        "override"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "judicial_review_outside_state_venue",
+          "inputs": {
+            "commonwealthIndictable": {
+              "var": "other"
+            },
+            "committedInState": {
+              "var": "within"
+            },
+            "section70Applies": {
+              "var": "section70"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "section70"
+      },
+      "expect": "disjoint",
+      "interpretation": "Section 70A excludes offences to which section 70 applies."
+    },
+    {
+      "id": "judiciary-review-federal-venue-priority",
+      "variables": [
+        "other",
+        "within",
+        "section70",
+        "override"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "judicial_review_outside_state_override",
+          "inputs": {
+            "venueWithin70A": {
+              "rule": {
+                "id": "judicial_review_outside_state_venue",
+                "inputs": {
+                  "commonwealthIndictable": {
+                    "var": "other"
+                  },
+                  "committedInState": {
+                    "var": "within"
+                  },
+                  "section70Applies": {
+                    "var": "section70"
+                  }
+                }
+              }
+            },
+            "section68COtherwise": {
+              "var": "override"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "override"
+      },
+      "expect": "disjoint",
+      "interpretation": "Section 70A operates subject to section 68C."
+    },
+    {
+      "id": "judiciary-review-discharge-custody",
+      "variables": [
+        "scope",
+        "custody",
+        "warrant"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "judicial_review_discharge",
+          "inputs": {
+            "declinePower": {
+              "var": "scope"
+            },
+            "inCustody": {
+              "var": "custody"
+            },
+            "warrantSigned": {
+              "var": "warrant"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "custody"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The discharge power concerns a person in custody."
+    },
+    {
+      "id": "judiciary-review-prosecutor-powers",
+      "variables": [
+        "dpp",
+        "special"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "judicial_review_preserved_powers",
+          "inputs": {
+            "dppPower": {
+              "var": "dpp"
+            },
+            "specialProsecutorPower": {
+              "var": "special"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "dpp"
+      },
+      "expect": "overlap",
+      "interpretation": "Preservation of a DPP power can coincide with preservation of another prosecutor’s power."
+    },
+    {
+      "id": "judiciary-review-improper-evidence",
+      "variables": [
+        "formal",
+        "immaterial",
+        "defence",
+        "improper"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "judicial_review_improper_evidence_bar",
+          "inputs": {
+            "improperAdmission": {
+              "var": "improper"
+            },
+            "formalEvidence": {
+              "var": "formal"
+            },
+            "immaterialEvidence": {
+              "var": "immaterial"
+            },
+            "defenceEvidence": {
+              "var": "defence"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "improper"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The section 75 bar concerns the specified improper-admission ground."
+    },
+    {
+      "id": "judiciary-review-certificate-effects",
+      "variables": [
+        "issued",
+        "affirmed",
+        "amended"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "judicial_review_execute_certificate",
+          "inputs": {
+            "certificateIssued": {
+              "var": "issued"
+            },
+            "affirmed": {
+              "var": "affirmed"
+            },
+            "amended": {
+              "var": "amended"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "judicial_review_discharge_certificate",
+          "inputs": {
+            "certificateIssued": {
+              "var": "issued"
+            },
+            "setAside": {
+              "not": {
+                "or": [
+                  {
+                    "var": "affirmed"
+                  },
+                  {
+                    "var": "amended"
+                  }
+                ]
+              }
+            },
+            "arrested": false
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "For a single judgment result, affirmation or amendment is distinct from setting aside or arrest."
+    },
+    {
+      "id": "judiciary-review-arrest-application",
+      "variables": [
+        "scope",
+        "arrest",
+        "prosecution"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "judicial_review_state_arrest_case",
+          "inputs": {
+            "sectionApplies": {
+              "var": "scope"
+            },
+            "judgmentArrested": {
+              "var": "arrest"
+            },
+            "prosecutionApplication": {
+              "var": "prosecution"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "prosecution"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The mandatory case-statement route requires a prosecution application."
+    },
+    {
+      "id": "judiciary-review-leave-exception",
+      "variables": [
+        "scope",
+        "prior",
+        "error",
+        "leave"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "judicial_review_special_leave_bar",
+          "inputs": {
+            "commonwealthIndictable": {
+              "var": "scope"
+            },
+            "trialJudgmentOrSentence": true,
+            "aforesaid": {
+              "var": "prior"
+            },
+            "errorOnFace": {
+              "var": "error"
+            },
+            "specialLeave": {
+              "var": "leave"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "leave"
+      },
+      "expect": "disjoint",
+      "interpretation": "Special leave removes the selected section 77 bar."
+    },
+    {
+      "id": "judiciary-review-face-error",
+      "variables": [
+        "scope",
+        "prior",
+        "error",
+        "leave"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "judicial_review_special_leave_bar",
+          "inputs": {
+            "commonwealthIndictable": {
+              "var": "scope"
+            },
+            "trialJudgmentOrSentence": true,
+            "aforesaid": {
+              "var": "prior"
+            },
+            "errorOnFace": {
+              "var": "error"
+            },
+            "specialLeave": {
+              "var": "leave"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "error"
+      },
+      "expect": "disjoint",
+      "interpretation": "An error apparent on the face of proceedings is excepted from this bar."
+    },
+    {
+      "id": "judiciary-review-prior-appeal",
+      "variables": [
+        "scope",
+        "prior",
+        "error",
+        "leave"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "judicial_review_special_leave_bar",
+          "inputs": {
+            "commonwealthIndictable": {
+              "var": "scope"
+            },
+            "trialJudgmentOrSentence": true,
+            "aforesaid": {
+              "var": "prior"
+            },
+            "errorOnFace": {
+              "var": "error"
+            },
+            "specialLeave": {
+              "var": "leave"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "prior"
+      },
+      "expect": "disjoint",
+      "interpretation": "The preceding appeal routes are excepted from this bar."
     }
   ]
 }

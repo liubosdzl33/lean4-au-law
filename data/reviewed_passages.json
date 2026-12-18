@@ -42807,6 +42807,195 @@
               "sha256": "e21209c513a8d5d1bddbe5b2103ef4b45973e1ee2ea7fb2414ac2419d54e1097"
             }
           }
+        },
+        "69": {
+          "provision_key": "v3:4c87cb90f0824fbb1cfa7813fa9bf4be3b8f03d71924994f5c0ba5e99e5474e5",
+          "text_sha256": "edef5126e2a09624b3f95dece8dbd2058d0df10e44bd09b859d17cd136fb8ba1",
+          "passages": {
+            "69": {
+              "start": 0,
+              "end": 1668,
+              "sha256": "edef5126e2a09624b3f95dece8dbd2058d0df10e44bd09b859d17cd136fb8ba1"
+            },
+            "69(1)": {
+              "start": 15,
+              "end": 243,
+              "sha256": "140a602e48d1a640cea8fb30bd9e25bb437734c2b891733d2732392e5f3d53d6"
+            },
+            "69(2)": {
+              "start": 243,
+              "end": 402,
+              "sha256": "a967e2127aba832820e5a69871d429ce8d6e9141355bb7c2b64b9e6fc1b2df27"
+            },
+            "69(2A)": {
+              "start": 402,
+              "end": 746,
+              "sha256": "9f1ca78473718577544c4b0f262ab44baa8c66706b70b07046f99a7137d84ddb"
+            },
+            "69(3)": {
+              "start": 746,
+              "end": 1668,
+              "sha256": "213fb5e44db13b2597d666cb70cda084bb7f4463adf14b16f10e55261152fcf8"
+            }
+          }
+        },
+        "70A": {
+          "provision_key": "v3:766917aba8837da48d6be54be5d6d12cedb54946a12edc31c0c2902ddac72348",
+          "text_sha256": "dc3b4834f1e16e3c410c1bd7118668bd75e05f5a4bd2f53131fcfa0cf5db27b1",
+          "passages": {
+            "70A": {
+              "start": 0,
+              "end": 298,
+              "sha256": "dc3b4834f1e16e3c410c1bd7118668bd75e05f5a4bd2f53131fcfa0cf5db27b1"
+            },
+            "70A(1)": {
+              "start": 48,
+              "end": 247,
+              "sha256": "f775f5e0abf1a6eadc9792b4245b6dd8c496f8483d32cc28e3c676daa7406965"
+            },
+            "70A(2)": {
+              "start": 247,
+              "end": 298,
+              "sha256": "be4720a210a4013eb608c814c529637f3357ccc627315c3de23da6b6febe33a4"
+            }
+          }
+        },
+        "71": {
+          "provision_key": "v3:5b80bc4862ea605bb0dc53964cdfcc9a02162383d555592207450c5884c36464",
+          "text_sha256": "ca2b5a193a8a0f5c4043b233b70c0188f89ef5ed33dca2c8393998611cfc94a2",
+          "passages": {
+            "71": {
+              "start": 0,
+              "end": 780,
+              "sha256": "ca2b5a193a8a0f5c4043b233b70c0188f89ef5ed33dca2c8393998611cfc94a2"
+            },
+            "71(1)": {
+              "start": 44,
+              "end": 473,
+              "sha256": "445c3d6f1c59f7a81a073a77973c104f85f8b0759329ee8d5b859238de943f54"
+            },
+            "71(2)": {
+              "start": 473,
+              "end": 780,
+              "sha256": "ac99ad5c042a96912f101193761f2f7d88a49301665449233455d1a5b1f0e13e"
+            }
+          }
+        },
+        "72": {
+          "provision_key": "v3:982b0ef3eb4ab2c5056760544d79de04725896c8c8916f9d49aee600a990824c",
+          "text_sha256": "e81b46da1c92b06cacd417ccd30a9b559628539d574a5c8b3fb0c27ef9fe70df",
+          "passages": {
+            "72": {
+              "start": 0,
+              "end": 1774,
+              "sha256": "e81b46da1c92b06cacd417ccd30a9b559628539d574a5c8b3fb0c27ef9fe70df"
+            },
+            "72(1)": {
+              "start": 32,
+              "end": 319,
+              "sha256": "42094e0e11e375ada4b656e2b504fc8aebca9cf6d215c088f38fec2b1726943f"
+            },
+            "72(1A)": {
+              "start": 319,
+              "end": 873,
+              "sha256": "674e305af5b7a7d93992413eba63639030b349dd259acf02f96bdc7da39b6bdb"
+            },
+            "72(2)": {
+              "start": 873,
+              "end": 1499,
+              "sha256": "a794151d4b0c71367b43e16bf57d2f979eccde9216d9d570684b55aff51bd858"
+            },
+            "72(3)": {
+              "start": 1499,
+              "end": 1774,
+              "sha256": "5d1c9da57aaec41d13cdf17cd138ecd103d686ecd908877e897b2fee639adb5e"
+            }
+          }
+        },
+        "73": {
+          "provision_key": "v3:684658c14a53fa53ccbd9c852707b648938a09a8fa9cd7f291d67c848f857bda",
+          "text_sha256": "36793b5751ecfd89ec3945841302b095b1d9cb01e70a9f4f3d3846f2fa719f65",
+          "passages": {
+            "73": {
+              "start": 0,
+              "end": 573,
+              "sha256": "36793b5751ecfd89ec3945841302b095b1d9cb01e70a9f4f3d3846f2fa719f65"
+            }
+          }
+        },
+        "74": {
+          "provision_key": "v3:4ff818403197840b21df3850e2ead24bc952fd6d922eea55d810fd0d1d393804",
+          "text_sha256": "fff263ed1650fa3db5f6ee380a9a806cc1c2cde7085724c47c846e670ebae598",
+          "passages": {
+            "74": {
+              "start": 0,
+              "end": 1538,
+              "sha256": "fff263ed1650fa3db5f6ee380a9a806cc1c2cde7085724c47c846e670ebae598"
+            },
+            "74(1)": {
+              "start": 33,
+              "end": 315,
+              "sha256": "ff52808a88d645baa6f429f039ff6ecd843894adede14be18784b46b09fb387a"
+            },
+            "74(2)": {
+              "start": 315,
+              "end": 1538,
+              "sha256": "df58a24949a23baf759f256e72e9b217d0113bac030b8af9473ee928854ba773"
+            }
+          }
+        },
+        "75": {
+          "provision_key": "v3:5f471ca353bc5d8df59604ce0a1adbb872ef38aa550b989544e84427cce10b86",
+          "text_sha256": "d2379c312e88f03fd5c929113a82b837eb57057bda531a54910cd7c76eca37e0",
+          "passages": {
+            "75": {
+              "start": 0,
+              "end": 306,
+              "sha256": "d2379c312e88f03fd5c929113a82b837eb57057bda531a54910cd7c76eca37e0"
+            }
+          }
+        },
+        "76": {
+          "provision_key": "v3:b1a1a3c8a222e4235312e54a488f4b597912ccc6c121551d6e593c6062253f93",
+          "text_sha256": "03fdba04ddf5445a7b9f9058196540dbdd1786a2dc5be41ac91dcb2e708c1c4b",
+          "passages": {
+            "76": {
+              "start": 0,
+              "end": 1302,
+              "sha256": "03fdba04ddf5445a7b9f9058196540dbdd1786a2dc5be41ac91dcb2e708c1c4b"
+            },
+            "76(1)": {
+              "start": 34,
+              "end": 326,
+              "sha256": "5bfa20b05b193c6ac6a9a6a823e29044e4034bce600629a21945831c49ab119b"
+            },
+            "76(1A)": {
+              "start": 326,
+              "end": 671,
+              "sha256": "adf887403bf014b9e1735b1393d9ed6c78d8d2dab6a9bd25d2cb84cace5433cf"
+            },
+            "76(2)": {
+              "start": 671,
+              "end": 1102,
+              "sha256": "0d97e6d5e82e3a09c5e72d99da3af0dfeb090a5776ef71ac585dd00fa72fea73"
+            },
+            "76(3)": {
+              "start": 1102,
+              "end": 1302,
+              "sha256": "4b61ad5ed775ee57107f6be0c935799a7920b71957bde46b5cdcd0aa81154cfa"
+            }
+          }
+        },
+        "77": {
+          "provision_key": "v3:744149e365f5528edd7b36b2637697267086031b40898f4057316f0bb61ea770",
+          "text_sha256": "047b89fee272d00984a4859cae4e02dc4e037f45bc21c2660a100ccb47765f40",
+          "passages": {
+            "77": {
+              "start": 0,
+              "end": 342,
+              "sha256": "047b89fee272d00984a4859cae4e02dc4e037f45bc21c2660a100ccb47765f40"
+            }
+          }
         }
       },
       "rule_passages": {
@@ -43168,6 +43357,148 @@
         "judicial_federal_multi_state_override": [
           "70",
           "70(2)"
+        ],
+        "judicial_review_indictment_name": [
+          "69",
+          "69(1)"
+        ],
+        "judicial_review_commission": [
+          "69",
+          "69(2)"
+        ],
+        "judicial_review_independent_prosecutor": [
+          "69",
+          "69(2A)"
+        ],
+        "judicial_review_counsel_application": [
+          "69",
+          "69(3)"
+        ],
+        "judicial_review_certify_counsel": [
+          "69",
+          "69(3)"
+        ],
+        "judicial_review_defence_arrangements": [
+          "69",
+          "69(3)"
+        ],
+        "judicial_review_copy_on_committal": [
+          "69",
+          "69(3)"
+        ],
+        "judicial_review_outside_state_venue": [
+          "70A",
+          "70A(1)"
+        ],
+        "judicial_review_outside_state_override": [
+          "70A",
+          "70A(2)"
+        ],
+        "judicial_review_decline_prosecution": [
+          "71",
+          "71(1)"
+        ],
+        "judicial_review_discharge": [
+          "71",
+          "71(1)"
+        ],
+        "judicial_review_preserved_powers": [
+          "71",
+          "71(2)"
+        ],
+        "judicial_review_reservation_scope": [
+          "72",
+          "72(1)"
+        ],
+        "judicial_review_mandatory_reservation": [
+          "72",
+          "72(1A)"
+        ],
+        "judicial_review_discretionary_reservation": [
+          "72",
+          "72(1A)"
+        ],
+        "judicial_review_judgment_options": [
+          "72",
+          "72(2)"
+        ],
+        "judicial_review_custody_bail": [
+          "72",
+          "72(2)"
+        ],
+        "judicial_review_state_case": [
+          "72",
+          "72(3)"
+        ],
+        "judicial_review_transmit_high": [
+          "72",
+          "72(3)"
+        ],
+        "judicial_review_hearing": [
+          "73"
+        ],
+        "judicial_review_convicted_argument": [
+          "73"
+        ],
+        "judicial_review_remedies": [
+          "73"
+        ],
+        "judicial_review_restate": [
+          "73"
+        ],
+        "judicial_review_certify_record": [
+          "74",
+          "74(1)"
+        ],
+        "judicial_review_custody_certificate": [
+          "74",
+          "74(2)"
+        ],
+        "judicial_review_execute_certificate": [
+          "74",
+          "74(2)"
+        ],
+        "judicial_review_discharge_certificate": [
+          "74",
+          "74(2)"
+        ],
+        "judicial_review_vacate_recognizance": [
+          "74",
+          "74(2)"
+        ],
+        "judicial_review_pronounce_judgment": [
+          "74",
+          "74(2)"
+        ],
+        "judicial_review_improper_evidence_bar": [
+          "75"
+        ],
+        "judicial_review_arrest_scope": [
+          "76",
+          "76(1)"
+        ],
+        "judicial_review_state_arrest_case": [
+          "76",
+          "76(1A)"
+        ],
+        "judicial_review_affirm_reverse": [
+          "76",
+          "76(2)"
+        ],
+        "judicial_review_pronounce_after_reversal": [
+          "76",
+          "76(2)"
+        ],
+        "judicial_review_warrant": [
+          "76",
+          "76(2)"
+        ],
+        "judicial_review_bail_after_arrest": [
+          "76",
+          "76(3)"
+        ],
+        "judicial_review_special_leave_bar": [
+          "77"
         ]
       }
     },

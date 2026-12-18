@@ -222,3 +222,9 @@ The [Federal Court procedure model](JUDICIARY_FEDERAL_PROCEDURE.md) adds
 34 source-linked rules for sections 68A–68D and 70. Its 368 finite cases
 and eleven configured interactions cover committal, venue, law selection
 and statutory priority.
+
+## Judiciary Act reservation and appeal
+
+The [review model](JUDICIARY_REVIEW.md) adds 37 rules for sections 69, 70A
+and 71–77. Its 386 finite cases and fourteen configured interactions cover
+selected reservation, judgment, evidence and appeal screens.

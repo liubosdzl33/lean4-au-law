@@ -1,0 +1,149 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T11:05:38.850382+00:00",
+  "source": {
+    "key": "judiciary-act-1903",
+    "title": "Judiciary Act 1903",
+    "version_id": "C2024C00864",
+    "url": "https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub",
+    "sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163"
+  },
+  "provision": "69",
+  "provision_key": "v3:4c87cb90f0824fbb1cfa7813fa9bf4be3b8f03d71924994f5c0ba5e99e5474e5",
+  "locator": "Part X — Criminal jurisdiction / Division 2 — Indictable offences / section 69 Indictments",
+  "extractor_version": 5,
+  "provision_sha256": "edef5126e2a09624b3f95dece8dbd2058d0df10e44bd09b859d17cd136fb8ba1",
+  "focus": "3",
+  "focus_span": {
+    "start": 746,
+    "end": 1668,
+    "sha256": "213fb5e44db13b2597d666cb70cda084bb7f4463adf14b16f10e55261152fcf8"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose this gate for review. The committed person may apply within fourteen days after committal and before the jury is sworn to the specified Justice or Judge. Name the rule judiciary_review_counsel_application.",
+  "usage": {
+    "elapsed_ms": 2248.95,
+    "prompt_sha256": "258383da08a0bc23ae50b6ae7e045996c4844c9ce107516b1b035c018af56fe9",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 512,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 184,
+    "load_duration_ns": 129792904,
+    "input_vocabulary": [
+      "committed_for_trial",
+      "commonwealth_offence",
+      "within_fourteen_days",
+      "jury_sworn"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2248.95,
+        "prompt_sha256": "258383da08a0bc23ae50b6ae7e045996c4844c9ce107516b1b035c018af56fe9",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 512,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 184,
+        "load_duration_ns": 129792904,
+        "input_vocabulary": [
+          "committed_for_trial",
+          "commonwealth_offence",
+          "within_fourteen_days",
+          "jury_sworn"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "judiciary_review_counsel_application",
+    "meaning": "true means the person is eligible to apply for the appointment of counsel under the conditions stated",
+    "inputs": [
+      "committed_for_trial",
+      "within_fourteen_days",
+      "jury_sworn"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "committed_for_trial",
+          "value": true
+        },
+        {
+          "input": "within_fourteen_days",
+          "value": true
+        },
+        {
+          "input": "jury_sworn",
+          "value": false
+        }
+      ],
+      [
+        {
+          "input": "committed_for_trial",
+          "value": true
+        },
+        {
+          "input": "within_fourteen_days",
+          "value": true
+        },
+        {
+          "input": "jury_sworn",
+          "value": false
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "commonwealth_offence is not modeled as a condition for this rule",
+      "the application must be made to a Justice or Judge, which is not modeled"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "committed_for_trial"
+          },
+          {
+            "var": "within_fourteen_days"
+          },
+          {
+            "not": {
+              "var": "jury_sworn"
+            }
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "committed_for_trial"
+          },
+          {
+            "var": "within_fourteen_days"
+          },
+          {
+            "not": {
+              "var": "jury_sworn"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 746,
+    "end": 1668,
+    "sha256": "213fb5e44db13b2597d666cb70cda084bb7f4463adf14b16f10e55261152fcf8"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

@@ -1,0 +1,153 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T11:08:55.804982+00:00",
+  "source": {
+    "key": "judiciary-act-1903",
+    "title": "Judiciary Act 1903",
+    "version_id": "C2024C00864",
+    "url": "https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub",
+    "sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163"
+  },
+  "provision": "75",
+  "provision_key": "v3:5f471ca353bc5d8df59604ce0a1adbb872ef38aa550b989544e84427cce10b86",
+  "locator": "Part X — Criminal jurisdiction / Division 3 — Appeals / section 75 Certain errors not to avoid conviction",
+  "extractor_version": 5,
+  "provision_sha256": "d2379c312e88f03fd5c929113a82b837eb57057bda531a54910cd7c76eca37e0",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 306,
+    "sha256": "d2379c312e88f03fd5c929113a82b837eb57057bda531a54910cd7c76eca37e0"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose this gate for review. The specified improper admission grounds cannot alone set aside a conviction under section 75. Name the rule judiciary_review_improper_evidence_bar.",
+  "usage": {
+    "elapsed_ms": 2623.57,
+    "prompt_sha256": "eed38ac9a2823966c8d77b87cdbe65a94cafa914eaf5cff8c794b6ad41a3ce8f",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 389,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 254,
+    "load_duration_ns": 130565445,
+    "input_vocabulary": [
+      "improper_admission",
+      "formal_evidence",
+      "immaterial_evidence",
+      "defence_evidence"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2623.57,
+        "prompt_sha256": "eed38ac9a2823966c8d77b87cdbe65a94cafa914eaf5cff8c794b6ad41a3ce8f",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 389,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 254,
+        "load_duration_ns": 130565445,
+        "input_vocabulary": [
+          "improper_admission",
+          "formal_evidence",
+          "immaterial_evidence",
+          "defence_evidence"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "judiciary_review_improper_evidence_bar",
+    "meaning": "true means the improper admission grounds cannot alone set aside a conviction",
+    "inputs": [
+      "improper_admission",
+      "formal_evidence",
+      "immaterial_evidence",
+      "defence_evidence"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "improper_admission",
+          "value": true
+        },
+        {
+          "input": "formal_evidence",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "improper_admission",
+          "value": true
+        },
+        {
+          "input": "immaterial_evidence",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "improper_admission",
+          "value": true
+        },
+        {
+          "input": "defence_evidence",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2",
+    "limitations": [
+      "does not model the full legal context of the court's discretion",
+      "does not model the requirement that the evidence must be 'merely of a formal character or not material'",
+      "does not model the distinction between evidence adduced for the defence and other evidence"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "improper_admission"
+          },
+          {
+            "var": "formal_evidence"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "improper_admission"
+          },
+          {
+            "var": "immaterial_evidence"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "improper_admission"
+          },
+          {
+            "var": "defence_evidence"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 42,
+    "end": 306,
+    "sha256": "45f7cf38a3a342d1b70054a8fb806d5414b23992803272b4d8d8ccba5c933846"
+  },
+  "truth_table_rows": 16,
+  "true_rows": 7,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

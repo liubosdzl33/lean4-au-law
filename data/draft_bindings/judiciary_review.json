@@ -1,0 +1,999 @@
+{
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/judiciary_review/judiciary-review-indictment-name.json",
+      "reviewed_rule": "judicial_review_indictment_name",
+      "variables": [
+        "appointed_prosecutor_name",
+        "attorney_general_name",
+        "commonwealth_indictable"
+      ],
+      "candidate_bindings": {
+        "commonwealth_indictable": {
+          "var": "commonwealth_indictable"
+        },
+        "attorney_general_name": {
+          "var": "attorney_general_name"
+        },
+        "appointed_prosecutor_name": {
+          "var": "appointed_prosecutor_name"
+        }
+      },
+      "reviewed_bindings": {
+        "commonwealthIndictable": {
+          "var": "commonwealth_indictable"
+        },
+        "attorneyGeneralName": {
+          "var": "attorney_general_name"
+        },
+        "appointedProsecutorName": {
+          "var": "appointed_prosecutor_name"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The draft is interpreted as answering the requested gate; its legal meaning still requires review."
+    },
+    {
+      "candidate": "reports/candidates/judiciary_review/judiciary-review-commission.json",
+      "reviewed_rule": "judicial_review_commission",
+      "variables": [
+        "appointed_by_governor_general",
+        "commission_in_sovereign_name"
+      ],
+      "candidate_bindings": {
+        "appointed_by_governor_general": {
+          "var": "appointed_by_governor_general"
+        },
+        "commission_in_sovereign_name": {
+          "var": "commission_in_sovereign_name"
+        }
+      },
+      "reviewed_bindings": {
+        "appointedByGovernorGeneral": {
+          "var": "appointed_by_governor_general"
+        },
+        "commissionInSovereignName": {
+          "var": "commission_in_sovereign_name"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The draft is interpreted as answering the requested gate; its legal meaning still requires review."
+    },
+    {
+      "candidate": "reports/candidates/judiciary_review/judiciary-review-independent-prosecutor.json",
+      "reviewed_rule": "judicial_review_independent_prosecutor",
+      "variables": [
+        "dpp_power",
+        "special_prosecutor_power"
+      ],
+      "candidate_bindings": {
+        "dpp_power": {
+          "var": "dpp_power"
+        },
+        "special_prosecutor_power": {
+          "var": "special_prosecutor_power"
+        }
+      },
+      "reviewed_bindings": {
+        "dppPower": {
+          "var": "dpp_power"
+        },
+        "specialProsecutorPower": {
+          "var": "special_prosecutor_power"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The draft is interpreted as answering the requested gate; its legal meaning still requires review."
+    },
+    {
+      "candidate": "reports/candidates/judiciary_review/judiciary-review-counsel-application.json",
+      "reviewed_rule": "judicial_review_counsel_application",
+      "variables": [
+        "committed_for_trial",
+        "commonwealth_offence",
+        "jury_sworn",
+        "within_fourteen_days"
+      ],
+      "candidate_bindings": {
+        "committed_for_trial": {
+          "var": "committed_for_trial"
+        },
+        "within_fourteen_days": {
+          "var": "within_fourteen_days"
+        },
+        "jury_sworn": {
+          "var": "jury_sworn"
+        }
+      },
+      "reviewed_bindings": {
+        "committedForTrial": {
+          "var": "committed_for_trial"
+        },
+        "commonwealthOffence": {
+          "var": "commonwealth_offence"
+        },
+        "withinFourteenDays": {
+          "var": "within_fourteen_days"
+        },
+        "jurySworn": {
+          "var": "jury_sworn"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The draft is interpreted as answering the requested gate; its legal meaning still requires review."
+    },
+    {
+      "candidate": "reports/candidates/judiciary_review/judiciary-review-certify-counsel.json",
+      "reviewed_rule": "judicial_review_certify_counsel",
+      "variables": [
+        "desirable_in_interests_justice",
+        "inadequate_means",
+        "qualifying_application"
+      ],
+      "candidate_bindings": {
+        "qualifying_application": {
+          "var": "qualifying_application"
+        },
+        "inadequate_means": {
+          "var": "inadequate_means"
+        },
+        "desirable_in_interests_justice": {
+          "var": "desirable_in_interests_justice"
+        }
+      },
+      "reviewed_bindings": {
+        "qualifyingApplication": {
+          "var": "qualifying_application"
+        },
+        "inadequateMeans": {
+          "var": "inadequate_means"
+        },
+        "desirableInInterestsJustice": {
+          "var": "desirable_in_interests_justice"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The draft is interpreted as answering the requested gate; its legal meaning still requires review."
+    },
+    {
+      "candidate": "reports/candidates/judiciary_review/judiciary-review-defence-arrangements.json",
+      "reviewed_rule": "judicial_review_defence_arrangements",
+      "variables": [
+        "attorney_general_thinks_fit",
+        "certified"
+      ],
+      "candidate_bindings": {
+        "certified": {
+          "var": "certified"
+        },
+        "attorney_general_thinks_fit": {
+          "var": "attorney_general_thinks_fit"
+        }
+      },
+      "reviewed_bindings": {
+        "certified": {
+          "var": "certified"
+        },
+        "attorneyGeneralThinksFit": {
+          "var": "attorney_general_thinks_fit"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The draft is interpreted as answering the requested gate; its legal meaning still requires review."
+    },
+    {
+      "candidate": "reports/candidates/judiciary_review/judiciary-review-copy-on-committal.json",
+      "reviewed_rule": "judicial_review_copy_on_committal",
+      "variables": [
+        "committal"
+      ],
+      "candidate_bindings": {
+        "committal": {
+          "var": "committal"
+        }
+      },
+      "reviewed_bindings": {
+        "committal": {
+          "var": "committal"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The draft is interpreted as answering the requested gate; its legal meaning still requires review."
+    },
+    {
+      "candidate": "reports/candidates/judiciary_review/judiciary-review-outside-state-venue.json",
+      "reviewed_rule": "judicial_review_outside_state_venue",
+      "variables": [
+        "committed_in_state",
+        "commonwealth_indictable",
+        "section70_applies"
+      ],
+      "candidate_bindings": {
+        "commonwealth_indictable": {
+          "var": "commonwealth_indictable"
+        },
+        "committed_in_state": {
+          "var": "committed_in_state"
+        },
+        "section70_applies": {
+          "var": "section70_applies"
+        }
+      },
+      "reviewed_bindings": {
+        "commonwealthIndictable": {
+          "var": "commonwealth_indictable"
+        },
+        "committedInState": {
+          "var": "committed_in_state"
+        },
+        "section70Applies": {
+          "var": "section70_applies"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The draft is interpreted as answering the requested gate; its legal meaning still requires review."
+    },
+    {
+      "candidate": "reports/candidates/judiciary_review/judiciary-review-outside-state-override.json",
+      "reviewed_rule": "judicial_review_outside_state_override",
+      "variables": [
+        "section68_c_otherwise",
+        "venue_within70_a"
+      ],
+      "candidate_bindings": {
+        "venue_within70_a": {
+          "var": "venue_within70_a"
+        },
+        "section68_c_otherwise": {
+          "var": "section68_c_otherwise"
+        }
+      },
+      "reviewed_bindings": {
+        "venueWithin70A": {
+          "var": "venue_within70_a"
+        },
+        "section68COtherwise": {
+          "var": "section68_c_otherwise"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The draft is interpreted as answering the requested gate; its legal meaning still requires review."
+    },
+    {
+      "candidate": "reports/candidates/judiciary_review/judiciary-review-decline-prosecution.json",
+      "reviewed_rule": "judicial_review_decline_prosecution",
+      "variables": [
+        "authorized_person",
+        "commonwealth_indictable",
+        "under_commitment"
+      ],
+      "candidate_bindings": {
+        "under_commitment": {
+          "var": "under_commitment"
+        },
+        "commonwealth_indictable": {
+          "var": "commonwealth_indictable"
+        },
+        "authorized_person": {
+          "var": "authorized_person"
+        }
+      },
+      "reviewed_bindings": {
+        "underCommitment": {
+          "var": "under_commitment"
+        },
+        "commonwealthIndictable": {
+          "var": "commonwealth_indictable"
+        },
+        "authorizedPerson": {
+          "var": "authorized_person"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The draft is interpreted as answering the requested gate; its legal meaning still requires review."
+    },
+    {
+      "candidate": "reports/candidates/judiciary_review/judiciary-review-discharge.json",
+      "reviewed_rule": "judicial_review_discharge",
+      "variables": [
+        "decline_power",
+        "in_custody",
+        "warrant_signed"
+      ],
+      "candidate_bindings": {
+        "in_custody": {
+          "var": "in_custody"
+        },
+        "warrant_signed": {
+          "var": "warrant_signed"
+        }
+      },
+      "reviewed_bindings": {
+        "declinePower": {
+          "var": "decline_power"
+        },
+        "inCustody": {
+          "var": "in_custody"
+        },
+        "warrantSigned": {
+          "var": "warrant_signed"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The draft is interpreted as answering the requested gate; its legal meaning still requires review."
+    },
+    {
+      "candidate": "reports/candidates/judiciary_review/judiciary-review-preserved-powers.json",
+      "reviewed_rule": "judicial_review_preserved_powers",
+      "variables": [
+        "dpp_power",
+        "special_prosecutor_power"
+      ],
+      "candidate_bindings": {
+        "dpp_power": {
+          "var": "dpp_power"
+        },
+        "special_prosecutor_power": {
+          "var": "special_prosecutor_power"
+        }
+      },
+      "reviewed_bindings": {
+        "dppPower": {
+          "var": "dpp_power"
+        },
+        "specialProsecutorPower": {
+          "var": "special_prosecutor_power"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The draft is interpreted as answering the requested gate; its legal meaning still requires review."
+    },
+    {
+      "candidate": "reports/candidates/judiciary_review/judiciary-review-reservation-scope.json",
+      "reviewed_rule": "judicial_review_reservation_scope",
+      "variables": [
+        "commonwealth_indictable",
+        "excluded_territory_supreme",
+        "federal_court",
+        "indicted"
+      ],
+      "candidate_bindings": {
+        "indicted": {
+          "var": "indicted"
+        },
+        "commonwealth_indictable": {
+          "var": "commonwealth_indictable"
+        },
+        "federal_court": {
+          "var": "federal_court"
+        },
+        "excluded_territory_supreme": {
+          "var": "excluded_territory_supreme"
+        }
+      },
+      "reviewed_bindings": {
+        "indicted": {
+          "var": "indicted"
+        },
+        "commonwealthIndictable": {
+          "var": "commonwealth_indictable"
+        },
+        "federalCourt": {
+          "var": "federal_court"
+        },
+        "excludedTerritorySupreme": {
+          "var": "excluded_territory_supreme"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The draft is interpreted as answering the requested gate; its legal meaning still requires review."
+    },
+    {
+      "candidate": "reports/candidates/judiciary_review/judiciary-review-mandatory-reservation.json",
+      "reviewed_rule": "judicial_review_mandatory_reservation",
+      "variables": [
+        "application_on_behalf",
+        "before_verdict",
+        "question_arises_on_count",
+        "section_applies"
+      ],
+      "candidate_bindings": {
+        "section_applies": {
+          "var": "section_applies"
+        },
+        "question_arises_on_count": {
+          "var": "question_arises_on_count"
+        },
+        "application_on_behalf": {
+          "var": "application_on_behalf"
+        },
+        "before_verdict": {
+          "var": "before_verdict"
+        }
+      },
+      "reviewed_bindings": {
+        "sectionApplies": {
+          "var": "section_applies"
+        },
+        "questionArisesOnCount": {
+          "var": "question_arises_on_count"
+        },
+        "applicationOnBehalf": {
+          "var": "application_on_behalf"
+        },
+        "beforeVerdict": {
+          "var": "before_verdict"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The draft is interpreted as answering the requested gate; its legal meaning still requires review."
+    },
+    {
+      "candidate": "reports/candidates/judiciary_review/judiciary-review-discretionary-reservation.json",
+      "reviewed_rule": "judicial_review_discretionary_reservation",
+      "variables": [
+        "qualifying_application",
+        "question_arises_on_count",
+        "section_applies"
+      ],
+      "candidate_bindings": {
+        "section_applies": {
+          "var": "section_applies"
+        },
+        "question_arises_on_count": {
+          "var": "question_arises_on_count"
+        }
+      },
+      "reviewed_bindings": {
+        "sectionApplies": {
+          "var": "section_applies"
+        },
+        "questionArisesOnCount": {
+          "var": "question_arises_on_count"
+        },
+        "qualifyingApplication": {
+          "var": "qualifying_application"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The draft is interpreted as answering the requested gate; its legal meaning still requires review."
+    },
+    {
+      "candidate": "reports/candidates/judiciary_review/judiciary-review-judgment-options.json",
+      "reviewed_rule": "judicial_review_judgment_options",
+      "variables": [
+        "convicted",
+        "question_reserved_before_judgment"
+      ],
+      "candidate_bindings": {
+        "convicted": {
+          "var": "convicted"
+        },
+        "question_reserved_before_judgment": {
+          "var": "question_reserved_before_judgment"
+        }
+      },
+      "reviewed_bindings": {
+        "convicted": {
+          "var": "convicted"
+        },
+        "questionReservedBeforeJudgment": {
+          "var": "question_reserved_before_judgment"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The draft is interpreted as answering the requested gate; its legal meaning still requires review."
+    },
+    {
+      "candidate": "reports/candidates/judiciary_review/judiciary-review-state-case.json",
+      "reviewed_rule": "judicial_review_state_case",
+      "variables": [
+        "presiding_judge",
+        "question_reserved"
+      ],
+      "candidate_bindings": {
+        "question_reserved": {
+          "var": "question_reserved"
+        },
+        "presiding_judge": {
+          "var": "presiding_judge"
+        }
+      },
+      "reviewed_bindings": {
+        "questionReserved": {
+          "var": "question_reserved"
+        },
+        "presidingJudge": {
+          "var": "presiding_judge"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The draft is interpreted as answering the requested gate; its legal meaning still requires review."
+    },
+    {
+      "candidate": "reports/candidates/judiciary_review/judiciary-review-transmit-high.json",
+      "reviewed_rule": "judicial_review_transmit_high",
+      "variables": [
+        "question_reserved",
+        "reserved_for_high_court"
+      ],
+      "candidate_bindings": {
+        "reserved_for_high_court": {
+          "var": "reserved_for_high_court"
+        }
+      },
+      "reviewed_bindings": {
+        "questionReserved": {
+          "var": "question_reserved"
+        },
+        "reservedForHighCourt": {
+          "var": "reserved_for_high_court"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The draft is interpreted as answering the requested gate; its legal meaning still requires review."
+    },
+    {
+      "candidate": "reports/candidates/judiciary_review/judiciary-review-convicted-argument.json",
+      "reviewed_rule": "judicial_review_convicted_argument",
+      "variables": [
+        "convicted_desires_argument",
+        "question_reserved"
+      ],
+      "candidate_bindings": {
+        "question_reserved": {
+          "var": "question_reserved"
+        },
+        "convicted_desires_argument": {
+          "var": "convicted_desires_argument"
+        }
+      },
+      "reviewed_bindings": {
+        "questionReserved": {
+          "var": "question_reserved"
+        },
+        "convictedDesiresArgument": {
+          "var": "convicted_desires_argument"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The draft is interpreted as answering the requested gate; its legal meaning still requires review."
+    },
+    {
+      "candidate": "reports/candidates/judiciary_review/judiciary-review-remedies.json",
+      "reviewed_rule": "judicial_review_remedies",
+      "variables": [
+        "determined",
+        "question_reserved"
+      ],
+      "candidate_bindings": {
+        "question_reserved": {
+          "var": "question_reserved"
+        },
+        "determined": {
+          "var": "determined"
+        }
+      },
+      "reviewed_bindings": {
+        "questionReserved": {
+          "var": "question_reserved"
+        },
+        "determined": {
+          "var": "determined"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The draft is interpreted as answering the requested gate; its legal meaning still requires review."
+    },
+    {
+      "candidate": "reports/candidates/judiciary_review/judiciary-review-restate.json",
+      "reviewed_rule": "judicial_review_restate",
+      "variables": [
+        "case_needs_restatement",
+        "question_reserved"
+      ],
+      "candidate_bindings": {
+        "case_needs_restatement": {
+          "var": "case_needs_restatement"
+        }
+      },
+      "reviewed_bindings": {
+        "questionReserved": {
+          "var": "question_reserved"
+        },
+        "caseNeedsRestatement": {
+          "var": "case_needs_restatement"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The draft is interpreted as answering the requested gate; its legal meaning still requires review."
+    },
+    {
+      "candidate": "reports/candidates/judiciary_review/judiciary-review-certify-record.json",
+      "reviewed_rule": "judicial_review_certify_record",
+      "variables": [
+        "proper_officer",
+        "question_determined"
+      ],
+      "candidate_bindings": {
+        "question_determined": {
+          "var": "question_determined"
+        },
+        "proper_officer": {
+          "var": "proper_officer"
+        }
+      },
+      "reviewed_bindings": {
+        "questionDetermined": {
+          "var": "question_determined"
+        },
+        "properOfficer": {
+          "var": "proper_officer"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The draft is interpreted as answering the requested gate; its legal meaning still requires review."
+    },
+    {
+      "candidate": "reports/candidates/judiciary_review/judiciary-review-custody-certificate.json",
+      "reviewed_rule": "judicial_review_custody_certificate",
+      "variables": [
+        "convicted_in_custody",
+        "question_determined"
+      ],
+      "candidate_bindings": {
+        "convicted_in_custody": {
+          "var": "convicted_in_custody"
+        }
+      },
+      "reviewed_bindings": {
+        "questionDetermined": {
+          "var": "question_determined"
+        },
+        "convictedInCustody": {
+          "var": "convicted_in_custody"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The draft is interpreted as answering the requested gate; its legal meaning still requires review."
+    },
+    {
+      "candidate": "reports/candidates/judiciary_review/judiciary-review-execute-certificate.json",
+      "reviewed_rule": "judicial_review_execute_certificate",
+      "variables": [
+        "affirmed",
+        "amended",
+        "certificate_issued"
+      ],
+      "candidate_bindings": {
+        "certificate_issued": {
+          "var": "certificate_issued"
+        },
+        "affirmed": {
+          "var": "affirmed"
+        },
+        "amended": {
+          "var": "amended"
+        }
+      },
+      "reviewed_bindings": {
+        "certificateIssued": {
+          "var": "certificate_issued"
+        },
+        "affirmed": {
+          "var": "affirmed"
+        },
+        "amended": {
+          "var": "amended"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The draft is interpreted as answering the requested gate; its legal meaning still requires review."
+    },
+    {
+      "candidate": "reports/candidates/judiciary_review/judiciary-review-discharge-certificate.json",
+      "reviewed_rule": "judicial_review_discharge_certificate",
+      "variables": [
+        "arrested",
+        "certificate_issued",
+        "set_aside"
+      ],
+      "candidate_bindings": {
+        "certificate_issued": {
+          "var": "certificate_issued"
+        },
+        "set_aside": {
+          "var": "set_aside"
+        },
+        "arrested": {
+          "var": "arrested"
+        }
+      },
+      "reviewed_bindings": {
+        "certificateIssued": {
+          "var": "certificate_issued"
+        },
+        "setAside": {
+          "var": "set_aside"
+        },
+        "arrested": {
+          "var": "arrested"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The draft is interpreted as answering the requested gate; its legal meaning still requires review."
+    },
+    {
+      "candidate": "reports/candidates/judiciary_review/judiciary-review-vacate-recognizance.json",
+      "reviewed_rule": "judicial_review_vacate_recognizance",
+      "variables": [
+        "at_large_on_bail",
+        "next_criminal_sitting",
+        "set_aside_or_arrested"
+      ],
+      "candidate_bindings": {
+        "set_aside_or_arrested": {
+          "var": "set_aside_or_arrested"
+        },
+        "at_large_on_bail": {
+          "var": "at_large_on_bail"
+        },
+        "next_criminal_sitting": {
+          "var": "next_criminal_sitting"
+        }
+      },
+      "reviewed_bindings": {
+        "setAsideOrArrested": {
+          "var": "set_aside_or_arrested"
+        },
+        "atLargeOnBail": {
+          "var": "at_large_on_bail"
+        },
+        "nextCriminalSitting": {
+          "var": "next_criminal_sitting"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The draft is interpreted as answering the requested gate; its legal meaning still requires review."
+    },
+    {
+      "candidate": "reports/candidates/judiciary_review/judiciary-review-pronounce-judgment.json",
+      "reviewed_rule": "judicial_review_pronounce_judgment",
+      "variables": [
+        "directed_to_pronounce",
+        "next_criminal_sitting",
+        "person_appears"
+      ],
+      "candidate_bindings": {
+        "directed_to_pronounce": {
+          "var": "directed_to_pronounce"
+        },
+        "person_appears": {
+          "var": "person_appears"
+        },
+        "next_criminal_sitting": {
+          "var": "next_criminal_sitting"
+        }
+      },
+      "reviewed_bindings": {
+        "directedToPronounce": {
+          "var": "directed_to_pronounce"
+        },
+        "personAppears": {
+          "var": "person_appears"
+        },
+        "nextCriminalSitting": {
+          "var": "next_criminal_sitting"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The draft is interpreted as answering the requested gate; its legal meaning still requires review."
+    },
+    {
+      "candidate": "reports/candidates/judiciary_review/judiciary-review-improper-evidence-bar.json",
+      "reviewed_rule": "judicial_review_improper_evidence_bar",
+      "variables": [
+        "defence_evidence",
+        "formal_evidence",
+        "immaterial_evidence",
+        "improper_admission"
+      ],
+      "candidate_bindings": {
+        "improper_admission": {
+          "var": "improper_admission"
+        },
+        "formal_evidence": {
+          "var": "formal_evidence"
+        },
+        "immaterial_evidence": {
+          "var": "immaterial_evidence"
+        },
+        "defence_evidence": {
+          "var": "defence_evidence"
+        }
+      },
+      "reviewed_bindings": {
+        "improperAdmission": {
+          "var": "improper_admission"
+        },
+        "formalEvidence": {
+          "var": "formal_evidence"
+        },
+        "immaterialEvidence": {
+          "var": "immaterial_evidence"
+        },
+        "defenceEvidence": {
+          "var": "defence_evidence"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The draft is interpreted as answering the requested gate; its legal meaning still requires review."
+    },
+    {
+      "candidate": "reports/candidates/judiciary_review/judiciary-review-arrest-scope.json",
+      "reviewed_rule": "judicial_review_arrest_scope",
+      "variables": [
+        "commonwealth_offence",
+        "convicted_on_indictment",
+        "excluded_territory_supreme",
+        "federal_court"
+      ],
+      "candidate_bindings": {
+        "convicted_on_indictment": {
+          "var": "convicted_on_indictment"
+        },
+        "commonwealth_offence": {
+          "var": "commonwealth_offence"
+        },
+        "federal_court": {
+          "var": "federal_court"
+        },
+        "excluded_territory_supreme": {
+          "var": "excluded_territory_supreme"
+        }
+      },
+      "reviewed_bindings": {
+        "convictedOnIndictment": {
+          "var": "convicted_on_indictment"
+        },
+        "commonwealthOffence": {
+          "var": "commonwealth_offence"
+        },
+        "federalCourt": {
+          "var": "federal_court"
+        },
+        "excludedTerritorySupreme": {
+          "var": "excluded_territory_supreme"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The draft is interpreted as answering the requested gate; its legal meaning still requires review."
+    },
+    {
+      "candidate": "reports/candidates/judiciary_review/judiciary-review-state-arrest-case.json",
+      "reviewed_rule": "judicial_review_state_arrest_case",
+      "variables": [
+        "judgment_arrested",
+        "prosecution_application",
+        "section_applies"
+      ],
+      "candidate_bindings": {
+        "section_applies": {
+          "var": "section_applies"
+        },
+        "judgment_arrested": {
+          "var": "judgment_arrested"
+        },
+        "prosecution_application": {
+          "var": "prosecution_application"
+        }
+      },
+      "reviewed_bindings": {
+        "sectionApplies": {
+          "var": "section_applies"
+        },
+        "judgmentArrested": {
+          "var": "judgment_arrested"
+        },
+        "prosecutionApplication": {
+          "var": "prosecution_application"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The draft is interpreted as answering the requested gate; its legal meaning still requires review."
+    },
+    {
+      "candidate": "reports/candidates/judiciary_review/judiciary-review-affirm-reverse.json",
+      "reviewed_rule": "judicial_review_affirm_reverse",
+      "variables": [
+        "case_heard"
+      ],
+      "candidate_bindings": {
+        "case_heard": {
+          "var": "case_heard"
+        }
+      },
+      "reviewed_bindings": {
+        "caseHeard": {
+          "var": "case_heard"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The draft is interpreted as answering the requested gate; its legal meaning still requires review."
+    },
+    {
+      "candidate": "reports/candidates/judiciary_review/judiciary-review-pronounce-after-reversal.json",
+      "reviewed_rule": "judicial_review_pronounce_after_reversal",
+      "variables": [
+        "order_reversed"
+      ],
+      "candidate_bindings": {
+        "order_reversed": {
+          "var": "order_reversed"
+        }
+      },
+      "reviewed_bindings": {
+        "orderReversed": {
+          "var": "order_reversed"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The draft is interpreted as answering the requested gate; its legal meaning still requires review."
+    },
+    {
+      "candidate": "reports/candidates/judiciary_review/judiciary-review-warrant.json",
+      "reviewed_rule": "judicial_review_warrant",
+      "variables": [
+        "issuing_officer",
+        "order_reversed"
+      ],
+      "candidate_bindings": {
+        "order_reversed": {
+          "var": "order_reversed"
+        }
+      },
+      "reviewed_bindings": {
+        "orderReversed": {
+          "var": "order_reversed"
+        },
+        "issuingOfficer": {
+          "var": "issuing_officer"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The draft is interpreted as answering the requested gate; its legal meaning still requires review."
+    },
+    {
+      "candidate": "reports/candidates/judiciary_review/judiciary-review-bail-after-arrest.json",
+      "reviewed_rule": "judicial_review_bail_after_arrest",
+      "variables": [
+        "arrested_under_warrant",
+        "court_order"
+      ],
+      "candidate_bindings": {
+        "arrested_under_warrant": {
+          "var": "arrested_under_warrant"
+        }
+      },
+      "reviewed_bindings": {
+        "arrestedUnderWarrant": {
+          "var": "arrested_under_warrant"
+        },
+        "courtOrder": {
+          "var": "court_order"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The draft is interpreted as answering the requested gate; its legal meaning still requires review."
+    },
+    {
+      "candidate": "reports/candidates/judiciary_review/judiciary-review-special-leave-bar.json",
+      "reviewed_rule": "judicial_review_special_leave_bar",
+      "variables": [
+        "aforesaid",
+        "commonwealth_indictable",
+        "error_on_face",
+        "special_leave",
+        "trial_judgment_or_sentence"
+      ],
+      "candidate_bindings": {
+        "commonwealth_indictable": {
+          "var": "commonwealth_indictable"
+        },
+        "trial_judgment_or_sentence": {
+          "var": "trial_judgment_or_sentence"
+        },
+        "error_on_face": {
+          "var": "error_on_face"
+        },
+        "special_leave": {
+          "var": "special_leave"
+        }
+      },
+      "reviewed_bindings": {
+        "commonwealthIndictable": {
+          "var": "commonwealth_indictable"
+        },
+        "trialJudgmentOrSentence": {
+          "var": "trial_judgment_or_sentence"
+        },
+        "aforesaid": {
+          "var": "aforesaid"
+        },
+        "errorOnFace": {
+          "var": "error_on_face"
+        },
+        "specialLeave": {
+          "var": "special_leave"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The draft is interpreted as answering the requested gate; its legal meaning still requires review."
+    }
+  ]
+}

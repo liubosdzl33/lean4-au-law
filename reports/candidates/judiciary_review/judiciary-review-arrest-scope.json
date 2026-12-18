@@ -1,0 +1,136 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T11:09:00.030053+00:00",
+  "source": {
+    "key": "judiciary-act-1903",
+    "title": "Judiciary Act 1903",
+    "version_id": "C2024C00864",
+    "url": "https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub",
+    "sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163"
+  },
+  "provision": "76",
+  "provision_key": "v3:b1a1a3c8a222e4235312e54a488f4b597912ccc6c121551d6e593c6062253f93",
+  "locator": "Part X — Criminal jurisdiction / Division 3 — Appeals / section 76 Appeal from arrest of judgment",
+  "extractor_version": 5,
+  "provision_sha256": "03fdba04ddf5445a7b9f9058196540dbdd1786a2dc5be41ac91dcb2e708c1c4b",
+  "focus": "1",
+  "focus_span": {
+    "start": 34,
+    "end": 326,
+    "sha256": "5bfa20b05b193c6ac6a9a6a823e29044e4034bce600629a21945831c49ab119b"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose this gate for review. The section applies to the specified convictions, excluding the Federal Court and Supreme Courts of Territories other than the ACT and NT. Name the rule judiciary_review_arrest_scope.",
+  "usage": {
+    "elapsed_ms": 2261.7,
+    "prompt_sha256": "d2e27ec71c04e5f02c43b8e01b39231a09a587032d51d2a5debbe481272e3aa5",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 406,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 200,
+    "load_duration_ns": 130557605,
+    "input_vocabulary": [
+      "convicted_on_indictment",
+      "commonwealth_offence",
+      "federal_court",
+      "excluded_territory_supreme"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2261.7,
+        "prompt_sha256": "d2e27ec71c04e5f02c43b8e01b39231a09a587032d51d2a5debbe481272e3aa5",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 406,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 200,
+        "load_duration_ns": 130557605,
+        "input_vocabulary": [
+          "convicted_on_indictment",
+          "commonwealth_offence",
+          "federal_court",
+          "excluded_territory_supreme"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "judiciary_review_arrest_scope",
+    "meaning": "true means the Court is not the Federal Court of Australia and is not the Supreme Court of a Territory other than the Australian Capital Territory or the Northern Territory, and the person is convicted on indictment for a Commonwealth offence",
+    "inputs": [
+      "convicted_on_indictment",
+      "commonwealth_offence",
+      "federal_court",
+      "excluded_territory_supreme"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "federal_court",
+          "value": false
+        },
+        {
+          "input": "excluded_territory_supreme",
+          "value": false
+        }
+      ],
+      [
+        {
+          "input": "convicted_on_indictment",
+          "value": true
+        },
+        {
+          "input": "commonwealth_offence",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3",
+    "limitations": [
+      "the jurisdiction of the Court is not modeled",
+      "the nature of the offence is not modeled beyond Commonwealth status"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "not": {
+              "var": "federal_court"
+            }
+          },
+          {
+            "not": {
+              "var": "excluded_territory_supreme"
+            }
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "convicted_on_indictment"
+          },
+          {
+            "var": "commonwealth_offence"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 34,
+    "end": 231,
+    "sha256": "b3d3387529b06907cffab99702ce99b0da7a4e8d8b687ca63cfcffe8c3b2a4e9"
+  },
+  "truth_table_rows": 16,
+  "true_rows": 7,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

@@ -1,0 +1,144 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T11:05:51.569556+00:00",
+  "source": {
+    "key": "judiciary-act-1903",
+    "title": "Judiciary Act 1903",
+    "version_id": "C2024C00864",
+    "url": "https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub",
+    "sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163"
+  },
+  "provision": "69",
+  "provision_key": "v3:4c87cb90f0824fbb1cfa7813fa9bf4be3b8f03d71924994f5c0ba5e99e5474e5",
+  "locator": "Part X — Criminal jurisdiction / Division 2 — Indictable offences / section 69 Indictments",
+  "extractor_version": 5,
+  "provision_sha256": "edef5126e2a09624b3f95dece8dbd2058d0df10e44bd09b859d17cd136fb8ba1",
+  "focus": "3",
+  "focus_span": {
+    "start": 746,
+    "end": 1668,
+    "sha256": "213fb5e44db13b2597d666cb70cda084bb7f4463adf14b16f10e55261152fcf8"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose this gate for review. On the specified findings the Justice or Judge must certify to the Attorney-General. Name the rule judiciary_review_certify_counsel.",
+  "usage": {
+    "elapsed_ms": 3017.83,
+    "prompt_sha256": "1a91fb83e336f26dee8ad0d260cb37ee6ef84ab521106ae41ed2b4cf0b0c8d18",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 499,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 244,
+    "load_duration_ns": 132910790,
+    "input_vocabulary": [
+      "qualifying_application",
+      "inadequate_means",
+      "desirable_in_interests_justice"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 3017.83,
+        "prompt_sha256": "1a91fb83e336f26dee8ad0d260cb37ee6ef84ab521106ae41ed2b4cf0b0c8d18",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 499,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 244,
+        "load_duration_ns": 132910790,
+        "input_vocabulary": [
+          "qualifying_application",
+          "inadequate_means",
+          "desirable_in_interests_justice"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "judiciary_review_certify_counsel",
+    "meaning": "true means the Justice or Judge certifies to the Attorney-General that the person is without adequate means and that it is desirable in the interests of justice to appoint counsel.",
+    "inputs": [
+      "qualifying_application",
+      "inadequate_means",
+      "desirable_in_interests_justice"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "qualifying_application",
+          "value": true
+        },
+        {
+          "input": "inadequate_means",
+          "value": true
+        },
+        {
+          "input": "desirable_in_interests_justice",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "qualifying_application",
+          "value": true
+        },
+        {
+          "input": "inadequate_means",
+          "value": true
+        },
+        {
+          "input": "desirable_in_interests_justice",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "The subsection does not specify the criteria for a qualifying application.",
+      "It does not define what constitutes 'adequate means' or 'desirable in the interests of justice' beyond the discretion of the Justice or Judge.",
+      "The process for certifying to the Attorney-General is not detailed beyond the obligation to certify."
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "qualifying_application"
+          },
+          {
+            "var": "inadequate_means"
+          },
+          {
+            "var": "desirable_in_interests_justice"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "qualifying_application"
+          },
+          {
+            "var": "inadequate_means"
+          },
+          {
+            "var": "desirable_in_interests_justice"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 746,
+    "end": 1668,
+    "sha256": "213fb5e44db13b2597d666cb70cda084bb7f4463adf14b16f10e55261152fcf8"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

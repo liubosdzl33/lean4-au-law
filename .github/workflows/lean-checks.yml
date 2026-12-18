@@ -21,6 +21,13 @@ jobs:
           test: false
           lint: false
           use-mathlib-cache: false
+      - name: Check Judiciary Act reservation and appeals
+        run: |
+          python3 tools/check_review_spec_links.py data/review_specs/judiciary_review_*.json
+          python3 tools/check_judiciary_review.py --check --verify-lean
+          python3 tools/compare_draft_bindings.py --bindings data/draft_bindings/judiciary_review.json --output reports/judiciary_review_comparisons.json --check
+          python3 tools/audit_draft_usage.py --batch reports/judiciary_review_checkpoint.json,reports/candidates/judiciary_review --output reports/judiciary_review_usage.json --check
+          for candidate in reports/candidates/judiciary_review/*.lean; do lake env lean "$candidate"; done
       - name: Check Judiciary Act Federal Court procedure
         run: |
           python3 tools/check_review_spec_links.py data/review_specs/judiciary_federal_*.json

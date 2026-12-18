@@ -1,0 +1,105 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T11:06:06.124356+00:00",
+  "source": {
+    "key": "judiciary-act-1903",
+    "title": "Judiciary Act 1903",
+    "version_id": "C2024C00864",
+    "url": "https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub",
+    "sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163"
+  },
+  "provision": "69",
+  "provision_key": "v3:4c87cb90f0824fbb1cfa7813fa9bf4be3b8f03d71924994f5c0ba5e99e5474e5",
+  "locator": "Part X — Criminal jurisdiction / Division 2 — Indictable offences / section 69 Indictments",
+  "extractor_version": 5,
+  "provision_sha256": "edef5126e2a09624b3f95dece8dbd2058d0df10e44bd09b859d17cd136fb8ba1",
+  "focus": "3",
+  "focus_span": {
+    "start": 746,
+    "end": 1668,
+    "sha256": "213fb5e44db13b2597d666cb70cda084bb7f4463adf14b16f10e55261152fcf8"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose this gate for review. The committed person must be supplied with a copy of subsection (3) upon committal. Name the rule judiciary_review_copy_on_committal.",
+  "usage": {
+    "elapsed_ms": 2122.8,
+    "prompt_sha256": "683b301b61381817bfbc70dad1b8c59d94ac43fc9f89fea1d96c0b64aba6b2bd",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 691,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 170,
+    "load_duration_ns": 128887340,
+    "input_vocabulary": [
+      "committal"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2206.17,
+        "prompt_sha256": "37d861855c5210f2e4916034d9455c6a3dc1e7bf23af4f237c82d89de463f545",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 493,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 176,
+        "load_duration_ns": 130296621,
+        "input_vocabulary": [
+          "committal"
+        ]
+      },
+      "validation_error": "unknown or repeated input, or non-Boolean literal"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 2122.8,
+        "prompt_sha256": "683b301b61381817bfbc70dad1b8c59d94ac43fc9f89fea1d96c0b64aba6b2bd",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 691,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 170,
+        "load_duration_ns": 128887340,
+        "input_vocabulary": [
+          "committal"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "judiciary_review_copy_on_committal",
+    "meaning": "true means the person committed is supplied with a copy of subsection (3) upon committal",
+    "inputs": [
+      "committal"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "committal",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the requirement to supply a copy of subsection (3) is not explicitly conditional on the person being indigent or the appointment of counsel",
+      "the text does not specify whether the copy must be provided in a particular format or language",
+      "the text does not specify whether the copy must be provided in person or by mail",
+      "the text does not specify whether the copy must be provided before or after the person is informed of the charges"
+    ]
+  },
+  "formula": {
+    "var": "committal"
+  },
+  "evidence_span": {
+    "start": 746,
+    "end": 1668,
+    "sha256": "213fb5e44db13b2597d666cb70cda084bb7f4463adf14b16f10e55261152fcf8"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

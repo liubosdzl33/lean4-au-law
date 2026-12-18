@@ -1,0 +1,103 @@
+{
+  "source_key": "judiciary-act-1903",
+  "version_id": "C2024C00864",
+  "source_sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163",
+  "provision": "73",
+  "provision_key": "v3:684658c14a53fa53ccbd9c852707b648938a09a8fa9cd7f291d67c848f857bda",
+  "provision_sha256": "36793b5751ecfd89ec3945841302b095b1d9cb01e70a9f4f3d3846f2fa719f65",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "73": {
+      "start": 0,
+      "end": 573,
+      "sha256": "36793b5751ecfd89ec3945841302b095b1d9cb01e70a9f4f3d3846f2fa719f65"
+    }
+  },
+  "rules": [
+    {
+      "id": "judicial_review_hearing",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "questionReserved"
+      ],
+      "formula": {
+        "var": "questionReserved"
+      },
+      "review_note": "A reserved question is to be heard and determined.",
+      "passage_ids": [
+        "73"
+      ]
+    },
+    {
+      "id": "judicial_review_convicted_argument",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "questionReserved",
+        "convictedDesiresArgument"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "questionReserved"
+          },
+          {
+            "var": "convictedDesiresArgument"
+          }
+        ]
+      },
+      "review_note": "The convicted person may have the reserved question argued if they desire, alongside Crown argument.",
+      "passage_ids": [
+        "73"
+      ]
+    },
+    {
+      "id": "judicial_review_remedies",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "questionReserved",
+        "determined"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "questionReserved"
+          },
+          {
+            "var": "determined"
+          }
+        ]
+      },
+      "review_note": "The court may affirm, set aside and substitute a verdict, arrest or amend judgment, order a new trial, or make another just order.",
+      "passage_ids": [
+        "73"
+      ]
+    },
+    {
+      "id": "judicial_review_restate",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "questionReserved",
+        "caseNeedsRestatement"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "questionReserved"
+          },
+          {
+            "var": "caseNeedsRestatement"
+          }
+        ]
+      },
+      "review_note": "The court may send the case back to be amended or restated.",
+      "passage_ids": [
+        "73"
+      ]
+    }
+  ]
+}

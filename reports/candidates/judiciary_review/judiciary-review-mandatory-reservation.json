@@ -1,0 +1,123 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T11:07:01.814861+00:00",
+  "source": {
+    "key": "judiciary-act-1903",
+    "title": "Judiciary Act 1903",
+    "version_id": "C2024C00864",
+    "url": "https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub",
+    "sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163"
+  },
+  "provision": "72",
+  "provision_key": "v3:982b0ef3eb4ab2c5056760544d79de04725896c8c8916f9d49aee600a990824c",
+  "locator": "Part X — Criminal jurisdiction / Division 3 — Appeals / section 72 Reservation of points of law",
+  "extractor_version": 5,
+  "provision_sha256": "e81b46da1c92b06cacd417ccd30a9b559628539d574a5c8b3fb0c27ef9fe70df",
+  "focus": "1A",
+  "focus_span": {
+    "start": 319,
+    "end": 873,
+    "sha256": "674e305af5b7a7d93992413eba63639030b349dd259acf02f96bdc7da39b6bdb"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose this gate for review. The trial court must reserve a question of law arising on the count on a qualifying application before the jury verdict. Name the rule judiciary_review_mandatory_reservation.",
+  "usage": {
+    "elapsed_ms": 2364.03,
+    "prompt_sha256": "0d690048bb62f6e74d2d1e41f779754bfb074213e87f05fb564cf2ce1ec1e3d7",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 475,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 220,
+    "load_duration_ns": 130372462,
+    "input_vocabulary": [
+      "section_applies",
+      "question_arises_on_count",
+      "application_on_behalf",
+      "before_verdict"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2364.03,
+        "prompt_sha256": "0d690048bb62f6e74d2d1e41f779754bfb074213e87f05fb564cf2ce1ec1e3d7",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 475,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 220,
+        "load_duration_ns": 130372462,
+        "input_vocabulary": [
+          "section_applies",
+          "question_arises_on_count",
+          "application_on_behalf",
+          "before_verdict"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "judiciary_review_mandatory_reservation",
+    "meaning": "true means the trial court must reserve a question of law arising on the count on a qualifying application before the jury verdict",
+    "inputs": [
+      "section_applies",
+      "question_arises_on_count",
+      "application_on_behalf",
+      "before_verdict"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "section_applies",
+          "value": true
+        },
+        {
+          "input": "question_arises_on_count",
+          "value": true
+        },
+        {
+          "input": "application_on_behalf",
+          "value": true
+        },
+        {
+          "input": "before_verdict",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3",
+    "limitations": [
+      "does not model the discretion of the court in part (b)",
+      "does not model the distinction between Full Courts of the High Court and Supreme Court",
+      "does not model the possibility of reservation after judgment without application"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "section_applies"
+      },
+      {
+        "var": "question_arises_on_count"
+      },
+      {
+        "var": "application_on_behalf"
+      },
+      {
+        "var": "before_verdict"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 319,
+    "end": 638,
+    "sha256": "4164b24f4b8557e141689c71e9eabb0664b8d3c9188e3e0c82d64b46ea3f83f3"
+  },
+  "truth_table_rows": 16,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

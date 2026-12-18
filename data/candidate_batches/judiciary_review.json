@@ -1,0 +1,445 @@
+{
+  "jobs": [
+    {
+      "name": "judiciary-review-indictment-name",
+      "source_key": "judiciary-act-1903",
+      "provision_key": "v3:4c87cb90f0824fbb1cfa7813fa9bf4be3b8f03d71924994f5c0ba5e99e5474e5",
+      "focus": "1",
+      "task": "Propose this gate for review. The indictment is in the Attorney-General’s name or the name of a person appointed by the Governor-General, subject to subsection (2A). Name the rule judiciary_review_indictment_name.",
+      "input_vocabulary": [
+        "commonwealth_indictable",
+        "attorney_general_name",
+        "appointed_prosecutor_name"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "judiciary-review-commission",
+      "source_key": "judiciary-act-1903",
+      "provision_key": "v3:4c87cb90f0824fbb1cfa7813fa9bf4be3b8f03d71924994f5c0ba5e99e5474e5",
+      "focus": "2",
+      "task": "Propose this gate for review. An appointment under subsection (1) must be by commission in the Sovereign’s name. Its territorial extent may vary. Name the rule judiciary_review_commission.",
+      "input_vocabulary": [
+        "appointed_by_governor_general",
+        "commission_in_sovereign_name"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "judiciary-review-independent-prosecutor",
+      "source_key": "judiciary-act-1903",
+      "provision_key": "v3:4c87cb90f0824fbb1cfa7813fa9bf4be3b8f03d71924994f5c0ba5e99e5474e5",
+      "focus": "2A",
+      "task": "Propose this gate for review. Subsection (1) does not affect the specified powers of the DPP or Special Prosecutor. Name the rule judiciary_review_independent_prosecutor.",
+      "input_vocabulary": [
+        "dpp_power",
+        "special_prosecutor_power"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "judiciary-review-counsel-application",
+      "source_key": "judiciary-act-1903",
+      "provision_key": "v3:4c87cb90f0824fbb1cfa7813fa9bf4be3b8f03d71924994f5c0ba5e99e5474e5",
+      "focus": "3",
+      "task": "Propose this gate for review. The committed person may apply within fourteen days after committal and before the jury is sworn to the specified Justice or Judge. Name the rule judiciary_review_counsel_application.",
+      "input_vocabulary": [
+        "committed_for_trial",
+        "commonwealth_offence",
+        "within_fourteen_days",
+        "jury_sworn"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "judiciary-review-certify-counsel",
+      "source_key": "judiciary-act-1903",
+      "provision_key": "v3:4c87cb90f0824fbb1cfa7813fa9bf4be3b8f03d71924994f5c0ba5e99e5474e5",
+      "focus": "3",
+      "task": "Propose this gate for review. On the specified findings the Justice or Judge must certify to the Attorney-General. Name the rule judiciary_review_certify_counsel.",
+      "input_vocabulary": [
+        "qualifying_application",
+        "inadequate_means",
+        "desirable_in_interests_justice"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "judiciary-review-defence-arrangements",
+      "source_key": "judiciary-act-1903",
+      "provision_key": "v3:4c87cb90f0824fbb1cfa7813fa9bf4be3b8f03d71924994f5c0ba5e99e5474e5",
+      "focus": "3",
+      "task": "Propose this gate for review. Following certification the Attorney-General may arrange defence or refer to appropriate legal aid authorities if thought fit. Name the rule judiciary_review_defence_arrangements.",
+      "input_vocabulary": [
+        "certified",
+        "attorney_general_thinks_fit"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "judiciary-review-copy-on-committal",
+      "source_key": "judiciary-act-1903",
+      "provision_key": "v3:4c87cb90f0824fbb1cfa7813fa9bf4be3b8f03d71924994f5c0ba5e99e5474e5",
+      "focus": "3",
+      "task": "Propose this gate for review. The committed person must be supplied with a copy of subsection (3) upon committal. Name the rule judiciary_review_copy_on_committal.",
+      "input_vocabulary": [
+        "committal"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "judiciary-review-outside-state-venue",
+      "source_key": "judiciary-act-1903",
+      "provision_key": "v3:766917aba8837da48d6be54be5d6d12cedb54946a12edc31c0c2902ddac72348",
+      "focus": "1",
+      "task": "Propose this gate for review. A trial on indictment for a Commonwealth offence outside any State and outside section 70 may be held in any State or Territory, subject to section 68C. Name the rule judiciary_review_outside_state_venue.",
+      "input_vocabulary": [
+        "commonwealth_indictable",
+        "committed_in_state",
+        "section70_applies"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "judiciary-review-outside-state-override",
+      "source_key": "judiciary-act-1903",
+      "provision_key": "v3:766917aba8837da48d6be54be5d6d12cedb54946a12edc31c0c2902ddac72348",
+      "focus": "2",
+      "task": "Propose this gate for review. Section 70A has effect subject to section 68C. Name the rule judiciary_review_outside_state_override.",
+      "input_vocabulary": [
+        "venue_within70_a",
+        "section68_c_otherwise"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "judiciary-review-decline-prosecution",
+      "source_key": "judiciary-act-1903",
+      "provision_key": "v3:5b80bc4862ea605bb0dc53964cdfcc9a02162383d555592207450c5884c36464",
+      "focus": "1",
+      "task": "Propose this gate for review. The Attorney-General or appointed person may decline further prosecution of the specified charge. Name the rule judiciary_review_decline_prosecution.",
+      "input_vocabulary": [
+        "under_commitment",
+        "commonwealth_indictable",
+        "authorized_person"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "judiciary-review-discharge",
+      "source_key": "judiciary-act-1903",
+      "provision_key": "v3:5b80bc4862ea605bb0dc53964cdfcc9a02162383d555592207450c5884c36464",
+      "focus": "1",
+      "task": "Propose this gate for review. The authorized person may direct discharge by signed warrant when the person is in custody. Name the rule judiciary_review_discharge.",
+      "input_vocabulary": [
+        "decline_power",
+        "in_custody",
+        "warrant_signed"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "judiciary-review-preserved-powers",
+      "source_key": "judiciary-act-1903",
+      "provision_key": "v3:5b80bc4862ea605bb0dc53964cdfcc9a02162383d555592207450c5884c36464",
+      "focus": "2",
+      "task": "Propose this gate for review. Subsection (1) preserves the specified powers of the DPP and Special Prosecutor. Name the rule judiciary_review_preserved_powers.",
+      "input_vocabulary": [
+        "dpp_power",
+        "special_prosecutor_power"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "judiciary-review-reservation-scope",
+      "source_key": "judiciary-act-1903",
+      "provision_key": "v3:982b0ef3eb4ab2c5056760544d79de04725896c8c8916f9d49aee600a990824c",
+      "focus": "1",
+      "task": "Propose this gate for review. Section 72 excludes the Federal Court and Supreme Courts of Territories other than the ACT and NT. Name the rule judiciary_review_reservation_scope.",
+      "input_vocabulary": [
+        "indicted",
+        "commonwealth_indictable",
+        "federal_court",
+        "excluded_territory_supreme"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "judiciary-review-mandatory-reservation",
+      "source_key": "judiciary-act-1903",
+      "provision_key": "v3:982b0ef3eb4ab2c5056760544d79de04725896c8c8916f9d49aee600a990824c",
+      "focus": "1A",
+      "task": "Propose this gate for review. The trial court must reserve a question of law arising on the count on a qualifying application before the jury verdict. Name the rule judiciary_review_mandatory_reservation.",
+      "input_vocabulary": [
+        "section_applies",
+        "question_arises_on_count",
+        "application_on_behalf",
+        "before_verdict"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "judiciary-review-discretionary-reservation",
+      "source_key": "judiciary-act-1903",
+      "provision_key": "v3:982b0ef3eb4ab2c5056760544d79de04725896c8c8916f9d49aee600a990824c",
+      "focus": "1A",
+      "task": "Propose this gate for review. Without such an application the trial court may reserve a question in its discretion before or after judgment. Name the rule judiciary_review_discretionary_reservation.",
+      "input_vocabulary": [
+        "section_applies",
+        "question_arises_on_count",
+        "qualifying_application"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "judiciary-review-judgment-options",
+      "source_key": "judiciary-act-1903",
+      "provision_key": "v3:982b0ef3eb4ab2c5056760544d79de04725896c8c8916f9d49aee600a990824c",
+      "focus": "2",
+      "task": "Propose this gate for review. The court may pronounce judgment and respite execution, or postpone judgment until the question is decided. Name the rule judiciary_review_judgment_options.",
+      "input_vocabulary": [
+        "convicted",
+        "question_reserved_before_judgment"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "judiciary-review-state-case",
+      "source_key": "judiciary-act-1903",
+      "provision_key": "v3:982b0ef3eb4ab2c5056760544d79de04725896c8c8916f9d49aee600a990824c",
+      "focus": "3",
+      "task": "Propose this gate for review. The presiding judge must state and sign the question and special circumstances in a case. Name the rule judiciary_review_state_case.",
+      "input_vocabulary": [
+        "question_reserved",
+        "presiding_judge"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "judiciary-review-transmit-high",
+      "source_key": "judiciary-act-1903",
+      "provision_key": "v3:982b0ef3eb4ab2c5056760544d79de04725896c8c8916f9d49aee600a990824c",
+      "focus": "3",
+      "task": "Propose this gate for review. A case reserved for the High Court must be transmitted to its Registry. Name the rule judiciary_review_transmit_high.",
+      "input_vocabulary": [
+        "question_reserved",
+        "reserved_for_high_court"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "judiciary-review-convicted-argument",
+      "source_key": "judiciary-act-1903",
+      "provision_key": "v3:684658c14a53fa53ccbd9c852707b648938a09a8fa9cd7f291d67c848f857bda",
+      "focus": "",
+      "task": "Propose this gate for review. The convicted person may have the reserved question argued if they desire, alongside Crown argument. Name the rule judiciary_review_convicted_argument.",
+      "input_vocabulary": [
+        "question_reserved",
+        "convicted_desires_argument"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "judiciary-review-remedies",
+      "source_key": "judiciary-act-1903",
+      "provision_key": "v3:684658c14a53fa53ccbd9c852707b648938a09a8fa9cd7f291d67c848f857bda",
+      "focus": "",
+      "task": "Propose this gate for review. The court may affirm, set aside and substitute a verdict, arrest or amend judgment, order a new trial, or make another just order. Name the rule judiciary_review_remedies.",
+      "input_vocabulary": [
+        "question_reserved",
+        "determined"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "judiciary-review-restate",
+      "source_key": "judiciary-act-1903",
+      "provision_key": "v3:684658c14a53fa53ccbd9c852707b648938a09a8fa9cd7f291d67c848f857bda",
+      "focus": "",
+      "task": "Propose this gate for review. The court may send the case back to be amended or restated. Name the rule judiciary_review_restate.",
+      "input_vocabulary": [
+        "question_reserved",
+        "case_needs_restatement"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "judiciary-review-certify-record",
+      "source_key": "judiciary-act-1903",
+      "provision_key": "v3:4ff818403197840b21df3850e2ead24bc952fd6d922eea55d810fd0d1d393804",
+      "focus": "1",
+      "task": "Propose this gate for review. The proper officer certifies the judgment to the trial court officer, who enters it on the original record. Name the rule judiciary_review_certify_record.",
+      "input_vocabulary": [
+        "question_determined",
+        "proper_officer"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "judiciary-review-custody-certificate",
+      "source_key": "judiciary-act-1903",
+      "provision_key": "v3:4ff818403197840b21df3850e2ead24bc952fd6d922eea55d810fd0d1d393804",
+      "focus": "2",
+      "task": "Propose this gate for review. A further certificate must be transmitted forthwith to the custodian when the convicted person is in custody. Name the rule judiciary_review_custody_certificate.",
+      "input_vocabulary": [
+        "question_determined",
+        "convicted_in_custody"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "judiciary-review-execute-certificate",
+      "source_key": "judiciary-act-1903",
+      "provision_key": "v3:4ff818403197840b21df3850e2ead24bc952fd6d922eea55d810fd0d1d393804",
+      "focus": "2",
+      "task": "Propose this gate for review. The certificate is sufficient warrant for execution as affirmed or amended. Name the rule judiciary_review_execute_certificate.",
+      "input_vocabulary": [
+        "certificate_issued",
+        "affirmed",
+        "amended"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "judiciary-review-discharge-certificate",
+      "source_key": "judiciary-act-1903",
+      "provision_key": "v3:4ff818403197840b21df3850e2ead24bc952fd6d922eea55d810fd0d1d393804",
+      "focus": "2",
+      "task": "Propose this gate for review. The certificate warrants discharge from imprisonment under the judgment if set aside or arrested. Name the rule judiciary_review_discharge_certificate.",
+      "input_vocabulary": [
+        "certificate_issued",
+        "set_aside",
+        "arrested"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "judiciary-review-vacate-recognizance",
+      "source_key": "judiciary-act-1903",
+      "provision_key": "v3:4ff818403197840b21df3850e2ead24bc952fd6d922eea55d810fd0d1d393804",
+      "focus": "2",
+      "task": "Propose this gate for review. The recognizance is vacated at the next criminal sitting in the specified circumstances. Name the rule judiciary_review_vacate_recognizance.",
+      "input_vocabulary": [
+        "set_aside_or_arrested",
+        "at_large_on_bail",
+        "next_criminal_sitting"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "judiciary-review-pronounce-judgment",
+      "source_key": "judiciary-act-1903",
+      "provision_key": "v3:4ff818403197840b21df3850e2ead24bc952fd6d922eea55d810fd0d1d393804",
+      "focus": "2",
+      "task": "Propose this gate for review. Where directed, judgment is pronounced at the next criminal sitting at which the person appears to receive it. Name the rule judiciary_review_pronounce_judgment.",
+      "input_vocabulary": [
+        "directed_to_pronounce",
+        "person_appears",
+        "next_criminal_sitting"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "judiciary-review-improper-evidence-bar",
+      "source_key": "judiciary-act-1903",
+      "provision_key": "v3:5f471ca353bc5d8df59604ce0a1adbb872ef38aa550b989544e84427cce10b86",
+      "focus": "",
+      "task": "Propose this gate for review. The specified improper admission grounds cannot alone set aside a conviction under section 75. Name the rule judiciary_review_improper_evidence_bar.",
+      "input_vocabulary": [
+        "improper_admission",
+        "formal_evidence",
+        "immaterial_evidence",
+        "defence_evidence"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "judiciary-review-arrest-scope",
+      "source_key": "judiciary-act-1903",
+      "provision_key": "v3:b1a1a3c8a222e4235312e54a488f4b597912ccc6c121551d6e593c6062253f93",
+      "focus": "1",
+      "task": "Propose this gate for review. The section applies to the specified convictions, excluding the Federal Court and Supreme Courts of Territories other than the ACT and NT. Name the rule judiciary_review_arrest_scope.",
+      "input_vocabulary": [
+        "convicted_on_indictment",
+        "commonwealth_offence",
+        "federal_court",
+        "excluded_territory_supreme"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "judiciary-review-state-arrest-case",
+      "source_key": "judiciary-act-1903",
+      "provision_key": "v3:b1a1a3c8a222e4235312e54a488f4b597912ccc6c121551d6e593c6062253f93",
+      "focus": "1A",
+      "task": "Propose this gate for review. On a prosecution application after arrest of judgment the trial court must state a case for a qualifying Full Court. Name the rule judiciary_review_state_arrest_case.",
+      "input_vocabulary": [
+        "section_applies",
+        "judgment_arrested",
+        "prosecution_application"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "judiciary-review-affirm-reverse",
+      "source_key": "judiciary-act-1903",
+      "provision_key": "v3:b1a1a3c8a222e4235312e54a488f4b597912ccc6c121551d6e593c6062253f93",
+      "focus": "2",
+      "task": "Propose this gate for review. The Full Court may affirm or reverse the order arresting judgment. Name the rule judiciary_review_affirm_reverse.",
+      "input_vocabulary": [
+        "case_heard"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "judiciary-review-pronounce-after-reversal",
+      "source_key": "judiciary-act-1903",
+      "provision_key": "v3:b1a1a3c8a222e4235312e54a488f4b597912ccc6c121551d6e593c6062253f93",
+      "focus": "2",
+      "task": "Propose this gate for review. On reversal the Full Court must direct judgment to be pronounced and order the offender to appear. Name the rule judiciary_review_pronounce_after_reversal.",
+      "input_vocabulary": [
+        "order_reversed"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "judiciary-review-warrant",
+      "source_key": "judiciary-act-1903",
+      "provision_key": "v3:b1a1a3c8a222e4235312e54a488f4b597912ccc6c121551d6e593c6062253f93",
+      "focus": "2",
+      "task": "Propose this gate for review. An issuing officer may issue a warrant in the circumstances specified following reversal. Name the rule judiciary_review_warrant.",
+      "input_vocabulary": [
+        "order_reversed",
+        "issuing_officer"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "judiciary-review-bail-after-arrest",
+      "source_key": "judiciary-act-1903",
+      "provision_key": "v3:b1a1a3c8a222e4235312e54a488f4b597912ccc6c121551d6e593c6062253f93",
+      "focus": "3",
+      "task": "Propose this gate for review. An offender so arrested may be admitted to bail by order of the court. Name the rule judiciary_review_bail_after_arrest.",
+      "input_vocabulary": [
+        "arrested_under_warrant",
+        "court_order"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "judiciary-review-special-leave-bar",
+      "source_key": "judiciary-act-1903",
+      "provision_key": "v3:744149e365f5528edd7b36b2637697267086031b40898f4057316f0bb61ea770",
+      "focus": "",
+      "task": "Propose this gate for review. Subject to the preceding routes and error apparent on the face of proceedings, an appeal to the High Court requires special leave. Name the rule judiciary_review_special_leave_bar.",
+      "input_vocabulary": [
+        "commonwealth_indictable",
+        "trial_judgment_or_sentence",
+        "aforesaid",
+        "error_on_face",
+        "special_leave"
+      ],
+      "constrain_evidence": true
+    }
+  ]
+}

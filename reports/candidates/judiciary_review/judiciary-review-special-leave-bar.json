@@ -1,0 +1,129 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T11:09:30.046201+00:00",
+  "source": {
+    "key": "judiciary-act-1903",
+    "title": "Judiciary Act 1903",
+    "version_id": "C2024C00864",
+    "url": "https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub",
+    "sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163"
+  },
+  "provision": "77",
+  "provision_key": "v3:744149e365f5528edd7b36b2637697267086031b40898f4057316f0bb61ea770",
+  "locator": "Part X — Criminal jurisdiction / Division 3 — Appeals / section 77 No other appeal",
+  "extractor_version": 5,
+  "provision_sha256": "047b89fee272d00984a4859cae4e02dc4e037f45bc21c2660a100ccb47765f40",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 342,
+    "sha256": "047b89fee272d00984a4859cae4e02dc4e037f45bc21c2660a100ccb47765f40"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose this gate for review. Subject to the preceding routes and error apparent on the face of proceedings, an appeal to the High Court requires special leave. Name the rule judiciary_review_special_leave_bar.",
+  "usage": {
+    "elapsed_ms": 2164.67,
+    "prompt_sha256": "13d4ea64d1aeecb1b954c8186539a69aebe84ba48060ba3696b18ee2c1df7209",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 411,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 206,
+    "load_duration_ns": 132153789,
+    "input_vocabulary": [
+      "commonwealth_indictable",
+      "trial_judgment_or_sentence",
+      "aforesaid",
+      "error_on_face",
+      "special_leave"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2164.67,
+        "prompt_sha256": "13d4ea64d1aeecb1b954c8186539a69aebe84ba48060ba3696b18ee2c1df7209",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 411,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 206,
+        "load_duration_ns": 132153789,
+        "input_vocabulary": [
+          "commonwealth_indictable",
+          "trial_judgment_or_sentence",
+          "aforesaid",
+          "error_on_face",
+          "special_leave"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "judiciary_review_special_leave_bar",
+    "meaning": "true means an appeal to the High Court requires special leave",
+    "inputs": [
+      "commonwealth_indictable",
+      "trial_judgment_or_sentence",
+      "error_on_face",
+      "special_leave"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "commonwealth_indictable",
+          "value": true
+        },
+        {
+          "input": "trial_judgment_or_sentence",
+          "value": true
+        },
+        {
+          "input": "error_on_face",
+          "value": false
+        },
+        {
+          "input": "special_leave",
+          "value": false
+        }
+      ]
+    ],
+    "evidence": "L2",
+    "limitations": [
+      "the rule does not model the effect of aforesaid exceptions",
+      "the rule does not model the conditions under which special leave may be granted",
+      "the rule does not model the definition of 'indictable offence'"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "commonwealth_indictable"
+      },
+      {
+        "var": "trial_judgment_or_sentence"
+      },
+      {
+        "not": {
+          "var": "error_on_face"
+        }
+      },
+      {
+        "not": {
+          "var": "special_leave"
+        }
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 19,
+    "end": 342,
+    "sha256": "e7aaf677e6dd768abc5ae89c6fa2a06496bad35e76ccc5606e701722ea3ed0f4"
+  },
+  "truth_table_rows": 16,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

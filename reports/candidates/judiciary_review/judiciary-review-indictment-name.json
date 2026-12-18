@@ -1,0 +1,130 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T11:05:14.897145+00:00",
+  "source": {
+    "key": "judiciary-act-1903",
+    "title": "Judiciary Act 1903",
+    "version_id": "C2024C00864",
+    "url": "https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub",
+    "sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163"
+  },
+  "provision": "69",
+  "provision_key": "v3:4c87cb90f0824fbb1cfa7813fa9bf4be3b8f03d71924994f5c0ba5e99e5474e5",
+  "locator": "Part X — Criminal jurisdiction / Division 2 — Indictable offences / section 69 Indictments",
+  "extractor_version": 5,
+  "provision_sha256": "edef5126e2a09624b3f95dece8dbd2058d0df10e44bd09b859d17cd136fb8ba1",
+  "focus": "1",
+  "focus_span": {
+    "start": 15,
+    "end": 243,
+    "sha256": "140a602e48d1a640cea8fb30bd9e25bb437734c2b891733d2732392e5f3d53d6"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose this gate for review. The indictment is in the Attorney-General’s name or the name of a person appointed by the Governor-General, subject to subsection (2A). Name the rule judiciary_review_indictment_name.",
+  "usage": {
+    "elapsed_ms": 2334.32,
+    "prompt_sha256": "3c7e7195adef4eda4b3eba975345efc22fbbf0a2e1151915ddf75e2b53450aaf",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 382,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 221,
+    "load_duration_ns": 128674858,
+    "input_vocabulary": [
+      "commonwealth_indictable",
+      "attorney_general_name",
+      "appointed_prosecutor_name"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2334.32,
+        "prompt_sha256": "3c7e7195adef4eda4b3eba975345efc22fbbf0a2e1151915ddf75e2b53450aaf",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 382,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 221,
+        "load_duration_ns": 128674858,
+        "input_vocabulary": [
+          "commonwealth_indictable",
+          "attorney_general_name",
+          "appointed_prosecutor_name"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "judiciary_review_indictment_name",
+    "meaning": "true means the indictment is in the Attorney-General’s name or the name of a person appointed by the Governor-General",
+    "inputs": [
+      "commonwealth_indictable",
+      "attorney_general_name",
+      "appointed_prosecutor_name"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "commonwealth_indictable",
+          "value": true
+        },
+        {
+          "input": "attorney_general_name",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "commonwealth_indictable",
+          "value": true
+        },
+        {
+          "input": "appointed_prosecutor_name",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "Does not model the requirement for subsection (2A) of section 69",
+      "Does not model the specific legal consequences of the indictment being in the correct name",
+      "Does not model the appointment process by the Governor-General"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "commonwealth_indictable"
+          },
+          {
+            "var": "attorney_general_name"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "commonwealth_indictable"
+          },
+          {
+            "var": "appointed_prosecutor_name"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 15,
+    "end": 242,
+    "sha256": "92ca738920c056b9a9783ca9f7ca95dd059314690cf34482faee9728f1eba956"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 3,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

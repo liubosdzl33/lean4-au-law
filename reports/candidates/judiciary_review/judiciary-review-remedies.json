@@ -1,0 +1,104 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T11:07:41.612939+00:00",
+  "source": {
+    "key": "judiciary-act-1903",
+    "title": "Judiciary Act 1903",
+    "version_id": "C2024C00864",
+    "url": "https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub",
+    "sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163"
+  },
+  "provision": "73",
+  "provision_key": "v3:684658c14a53fa53ccbd9c852707b648938a09a8fa9cd7f291d67c848f857bda",
+  "locator": "Part X — Criminal jurisdiction / Division 3 — Appeals / section 73 Hearing",
+  "extractor_version": 5,
+  "provision_sha256": "36793b5751ecfd89ec3945841302b095b1d9cb01e70a9f4f3d3846f2fa719f65",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 573,
+    "sha256": "36793b5751ecfd89ec3945841302b095b1d9cb01e70a9f4f3d3846f2fa719f65"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose this gate for review. The court may affirm, set aside and substitute a verdict, arrest or amend judgment, order a new trial, or make another just order. Name the rule judiciary_review_remedies.",
+  "usage": {
+    "elapsed_ms": 1999.05,
+    "prompt_sha256": "2686e4ae9680f4484c347ebac64f20dfbb57a5f553b69a5c0d2c06b6c8d658cb",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 479,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 166,
+    "load_duration_ns": 133044952,
+    "input_vocabulary": [
+      "question_reserved",
+      "determined"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1999.05,
+        "prompt_sha256": "2686e4ae9680f4484c347ebac64f20dfbb57a5f553b69a5c0d2c06b6c8d658cb",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 479,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 166,
+        "load_duration_ns": 133044952,
+        "input_vocabulary": [
+          "question_reserved",
+          "determined"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "judiciary_review_remedies",
+    "meaning": "true means the court may take any of the listed remedial actions under section 73",
+    "inputs": [
+      "question_reserved",
+      "determined"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "question_reserved",
+          "value": true
+        },
+        {
+          "input": "determined",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2, L3, L4",
+    "limitations": [
+      "the court's discretion is not modeled",
+      "the conditions for each remedy are not fully captured",
+      "the requirement for argument is not modeled",
+      "the phrase 'such other order as justice requires' is not modeled"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "question_reserved"
+      },
+      {
+        "var": "determined"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 11,
+    "end": 382,
+    "sha256": "4fd7313f60c3d77b592e1718156c544f4086e92b8eaee6d114386c6544e3a582"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

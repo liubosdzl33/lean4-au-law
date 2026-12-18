@@ -1,0 +1,87 @@
+{
+  "source_key": "judiciary-act-1903",
+  "version_id": "C2024C00864",
+  "source_sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163",
+  "provision": "70A",
+  "provision_key": "v3:766917aba8837da48d6be54be5d6d12cedb54946a12edc31c0c2902ddac72348",
+  "provision_sha256": "dc3b4834f1e16e3c410c1bd7118668bd75e05f5a4bd2f53131fcfa0cf5db27b1",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "70A": {
+      "start": 0,
+      "end": 298,
+      "sha256": "dc3b4834f1e16e3c410c1bd7118668bd75e05f5a4bd2f53131fcfa0cf5db27b1"
+    },
+    "70A(1)": {
+      "start": 48,
+      "end": 247,
+      "sha256": "f775f5e0abf1a6eadc9792b4245b6dd8c496f8483d32cc28e3c676daa7406965"
+    },
+    "70A(2)": {
+      "start": 247,
+      "end": 298,
+      "sha256": "be4720a210a4013eb608c814c529637f3357ccc627315c3de23da6b6febe33a4"
+    }
+  },
+  "rules": [
+    {
+      "id": "judicial_review_outside_state_venue",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "commonwealthIndictable",
+        "committedInState",
+        "section70Applies"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "commonwealthIndictable"
+          },
+          {
+            "not": {
+              "var": "committedInState"
+            }
+          },
+          {
+            "not": {
+              "var": "section70Applies"
+            }
+          }
+        ]
+      },
+      "review_note": "A trial on indictment for a Commonwealth offence outside any State and outside section 70 may be held in any State or Territory, subject to section 68C.",
+      "passage_ids": [
+        "70A",
+        "70A(1)"
+      ]
+    },
+    {
+      "id": "judicial_review_outside_state_override",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "venueWithin70A",
+        "section68COtherwise"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "venueWithin70A"
+          },
+          {
+            "not": {
+              "var": "section68COtherwise"
+            }
+          }
+        ]
+      },
+      "review_note": "Section 70A has effect subject to section 68C.",
+      "passage_ids": [
+        "70A",
+        "70A(2)"
+      ]
+    }
+  ]
+}

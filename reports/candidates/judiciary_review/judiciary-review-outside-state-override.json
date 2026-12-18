@@ -1,0 +1,106 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T11:06:20.887716+00:00",
+  "source": {
+    "key": "judiciary-act-1903",
+    "title": "Judiciary Act 1903",
+    "version_id": "C2024C00864",
+    "url": "https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub",
+    "sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163"
+  },
+  "provision": "70A",
+  "provision_key": "v3:766917aba8837da48d6be54be5d6d12cedb54946a12edc31c0c2902ddac72348",
+  "locator": "Part X — Criminal jurisdiction / Division 2 — Indictable offences / section 70A Indictable offence not committed in a State",
+  "extractor_version": 5,
+  "provision_sha256": "dc3b4834f1e16e3c410c1bd7118668bd75e05f5a4bd2f53131fcfa0cf5db27b1",
+  "focus": "2",
+  "focus_span": {
+    "start": 247,
+    "end": 298,
+    "sha256": "be4720a210a4013eb608c814c529637f3357ccc627315c3de23da6b6febe33a4"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose this gate for review. Section 70A has effect subject to section 68C. Name the rule judiciary_review_outside_state_override.",
+  "usage": {
+    "elapsed_ms": 2068.07,
+    "prompt_sha256": "a41353e2e4ce4d4534c04fc6a38160ce52c766c222ad1b01d57f2baa743f5e99",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 342,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 169,
+    "load_duration_ns": 129872025,
+    "input_vocabulary": [
+      "venue_within70_a",
+      "section68_c_otherwise"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2068.07,
+        "prompt_sha256": "a41353e2e4ce4d4534c04fc6a38160ce52c766c222ad1b01d57f2baa743f5e99",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 342,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 169,
+        "load_duration_ns": 129872025,
+        "input_vocabulary": [
+          "venue_within70_a",
+          "section68_c_otherwise"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "judiciary_review_outside_state_override",
+    "meaning": "true means the judiciary may review the matter outside the State when section 68C does not otherwise apply",
+    "inputs": [
+      "venue_within70_a",
+      "section68_c_otherwise"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "venue_within70_a",
+          "value": false
+        },
+        {
+          "input": "section68_c_otherwise",
+          "value": false
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "Does not model the specific conditions under which section 68C applies",
+      "Does not model the full legal context of section 70A and its interaction with other sections"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "not": {
+          "var": "venue_within70_a"
+        }
+      },
+      {
+        "not": {
+          "var": "section68_c_otherwise"
+        }
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 247,
+    "end": 298,
+    "sha256": "be4720a210a4013eb608c814c529637f3357ccc627315c3de23da6b6febe33a4"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

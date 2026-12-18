@@ -1,0 +1,103 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T11:05:30.658188+00:00",
+  "source": {
+    "key": "judiciary-act-1903",
+    "title": "Judiciary Act 1903",
+    "version_id": "C2024C00864",
+    "url": "https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub",
+    "sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163"
+  },
+  "provision": "69",
+  "provision_key": "v3:4c87cb90f0824fbb1cfa7813fa9bf4be3b8f03d71924994f5c0ba5e99e5474e5",
+  "locator": "Part X — Criminal jurisdiction / Division 2 — Indictable offences / section 69 Indictments",
+  "extractor_version": 5,
+  "provision_sha256": "edef5126e2a09624b3f95dece8dbd2058d0df10e44bd09b859d17cd136fb8ba1",
+  "focus": "2A",
+  "focus_span": {
+    "start": 402,
+    "end": 746,
+    "sha256": "9f1ca78473718577544c4b0f262ab44baa8c66706b70b07046f99a7137d84ddb"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose this gate for review. Subsection (1) does not affect the specified powers of the DPP or Special Prosecutor. Name the rule judiciary_review_independent_prosecutor.",
+  "usage": {
+    "elapsed_ms": 1905.03,
+    "prompt_sha256": "d285f14160612c72f7085bffa320506d244eed24c0f094b33dc3a856d84e5159",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 407,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 175,
+    "load_duration_ns": 130531885,
+    "input_vocabulary": [
+      "dpp_power",
+      "special_prosecutor_power"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1905.03,
+        "prompt_sha256": "d285f14160612c72f7085bffa320506d244eed24c0f094b33dc3a856d84e5159",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 407,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 175,
+        "load_duration_ns": 130531885,
+        "input_vocabulary": [
+          "dpp_power",
+          "special_prosecutor_power"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "judiciary_review_independent_prosecutor",
+    "meaning": "true means the DPP or Special Prosecutor may independently prosecute indictable offences without judicial review of their prosecutorial discretion",
+    "inputs": [
+      "dpp_power",
+      "special_prosecutor_power"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "dpp_power",
+          "value": true
+        },
+        {
+          "input": "special_prosecutor_power",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3",
+    "limitations": [
+      "does not model the scope of indictable offences",
+      "does not model the conditions under which judicial review may be sought",
+      "does not model the relationship between the DPP and the Special Prosecutor"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "dpp_power"
+      },
+      {
+        "var": "special_prosecutor_power"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 402,
+    "end": 687,
+    "sha256": "b7ed939ea62981ccc351b7476316f0799994f66f0a1df6dec079baa5f7cd77b6"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

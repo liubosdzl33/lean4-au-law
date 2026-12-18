@@ -1,0 +1,1007 @@
+{
+  "method": "Exhaustive Boolean comparison under supplied bindings and domain.",
+  "limits": "Agreement does not establish source fidelity. No drafts are approved.",
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/judiciary_review/judiciary-review-indictment-name.json",
+      "candidate_sha256": "44b3d91335b007fd1c470c915d0e2e3b33573e7d73d05b80abe74e41c8825401",
+      "source_key": "judiciary-act-1903",
+      "version_id": "C2024C00864",
+      "source_sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163",
+      "provision_key": "v3:4c87cb90f0824fbb1cfa7813fa9bf4be3b8f03d71924994f5c0ba5e99e5474e5",
+      "reviewed_rule": "judicial_review_indictment_name",
+      "reviewed_formula_sha256": "03af40beb6f5506f1a8612a00ff01a07d411af08e6f12f5cf91a4f6d54374eac",
+      "assumptions": "Input names denote the same supplied findings in both encodings. The draft is interpreted as answering the requested gate; its legal meaning still requires review.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/judiciary_review/judiciary-review-commission.json",
+      "candidate_sha256": "be1eb8f56ba79ccda76b3ca3bf6294822baf2ca5de229a6a191169941c2b6dae",
+      "source_key": "judiciary-act-1903",
+      "version_id": "C2024C00864",
+      "source_sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163",
+      "provision_key": "v3:4c87cb90f0824fbb1cfa7813fa9bf4be3b8f03d71924994f5c0ba5e99e5474e5",
+      "reviewed_rule": "judicial_review_commission",
+      "reviewed_formula_sha256": "a16e46e02fa1a9a8b3c62c7546bd8a2d53f72a4f4264ddbfdd701fedfdda7ea8",
+      "assumptions": "Input names denote the same supplied findings in both encodings. The draft is interpreted as answering the requested gate; its legal meaning still requires review.",
+      "assignments": 4,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "assignment": {
+            "appointed_by_governor_general": false,
+            "commission_in_sovereign_name": true
+          },
+          "candidate_inputs": {
+            "appointed_by_governor_general": false,
+            "commission_in_sovereign_name": true
+          },
+          "reviewed_inputs": {
+            "appointedByGovernorGeneral": false,
+            "commissionInSovereignName": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "appointed_by_governor_general": true,
+            "commission_in_sovereign_name": true
+          },
+          "candidate_inputs": {
+            "appointed_by_governor_general": true,
+            "commission_in_sovereign_name": true
+          },
+          "reviewed_inputs": {
+            "appointedByGovernorGeneral": true,
+            "commissionInSovereignName": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/judiciary_review/judiciary-review-independent-prosecutor.json",
+      "candidate_sha256": "27b56f7d5a1358aefa6cbce8fb92f4843d9dbc9e44787d13f26d4f1303c86b6f",
+      "source_key": "judiciary-act-1903",
+      "version_id": "C2024C00864",
+      "source_sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163",
+      "provision_key": "v3:4c87cb90f0824fbb1cfa7813fa9bf4be3b8f03d71924994f5c0ba5e99e5474e5",
+      "reviewed_rule": "judicial_review_independent_prosecutor",
+      "reviewed_formula_sha256": "4b0caa1e8e1358dedaf9fd26f51281bd41cc478aedc982dd42ee4e72b0beca95",
+      "assumptions": "Input names denote the same supplied findings in both encodings. The draft is interpreted as answering the requested gate; its legal meaning still requires review.",
+      "assignments": 4,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "assignment": {
+            "dpp_power": false,
+            "special_prosecutor_power": true
+          },
+          "candidate_inputs": {
+            "dpp_power": false,
+            "special_prosecutor_power": true
+          },
+          "reviewed_inputs": {
+            "dppPower": false,
+            "specialProsecutorPower": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "dpp_power": true,
+            "special_prosecutor_power": false
+          },
+          "candidate_inputs": {
+            "dpp_power": true,
+            "special_prosecutor_power": false
+          },
+          "reviewed_inputs": {
+            "dppPower": true,
+            "specialProsecutorPower": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/judiciary_review/judiciary-review-counsel-application.json",
+      "candidate_sha256": "613bf7bc5e9b72b927fe8f07d6195758e66c291112aef6fbca76f688d57efb7c",
+      "source_key": "judiciary-act-1903",
+      "version_id": "C2024C00864",
+      "source_sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163",
+      "provision_key": "v3:4c87cb90f0824fbb1cfa7813fa9bf4be3b8f03d71924994f5c0ba5e99e5474e5",
+      "reviewed_rule": "judicial_review_counsel_application",
+      "reviewed_formula_sha256": "97ec7edc1b9ab47238376c2615b5d3c15dc48472244d57cb625878b5763ae2ef",
+      "assumptions": "Input names denote the same supplied findings in both encodings. The draft is interpreted as answering the requested gate; its legal meaning still requires review.",
+      "assignments": 16,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "assignment": {
+            "committed_for_trial": true,
+            "commonwealth_offence": false,
+            "jury_sworn": false,
+            "within_fourteen_days": true
+          },
+          "candidate_inputs": {
+            "committed_for_trial": true,
+            "within_fourteen_days": true,
+            "jury_sworn": false
+          },
+          "reviewed_inputs": {
+            "committedForTrial": true,
+            "commonwealthOffence": false,
+            "withinFourteenDays": true,
+            "jurySworn": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/judiciary_review/judiciary-review-certify-counsel.json",
+      "candidate_sha256": "60bf60a183c62c887dd4c78fbf2f981626577a8f9535b8aea782bd9aae5691de",
+      "source_key": "judiciary-act-1903",
+      "version_id": "C2024C00864",
+      "source_sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163",
+      "provision_key": "v3:4c87cb90f0824fbb1cfa7813fa9bf4be3b8f03d71924994f5c0ba5e99e5474e5",
+      "reviewed_rule": "judicial_review_certify_counsel",
+      "reviewed_formula_sha256": "384b5080a34f82360f03a1324d93b5034746a3ea4d357b4edf8e3e0be3238271",
+      "assumptions": "Input names denote the same supplied findings in both encodings. The draft is interpreted as answering the requested gate; its legal meaning still requires review.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/judiciary_review/judiciary-review-defence-arrangements.json",
+      "candidate_sha256": "e58768e42e5a301b8bdea720d0d0a84ae4b3891f97384e80e1297d0545bba3db",
+      "source_key": "judiciary-act-1903",
+      "version_id": "C2024C00864",
+      "source_sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163",
+      "provision_key": "v3:4c87cb90f0824fbb1cfa7813fa9bf4be3b8f03d71924994f5c0ba5e99e5474e5",
+      "reviewed_rule": "judicial_review_defence_arrangements",
+      "reviewed_formula_sha256": "b62dcb39cd9769ab60e25681f50ac3cdcf457c4853e087cbe1b26d8d47b72590",
+      "assumptions": "Input names denote the same supplied findings in both encodings. The draft is interpreted as answering the requested gate; its legal meaning still requires review.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/judiciary_review/judiciary-review-copy-on-committal.json",
+      "candidate_sha256": "658ccee3d84d665ed98dabe7339f2d47e68afa3b0e33b37530e24d00e78d505c",
+      "source_key": "judiciary-act-1903",
+      "version_id": "C2024C00864",
+      "source_sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163",
+      "provision_key": "v3:4c87cb90f0824fbb1cfa7813fa9bf4be3b8f03d71924994f5c0ba5e99e5474e5",
+      "reviewed_rule": "judicial_review_copy_on_committal",
+      "reviewed_formula_sha256": "364e2ef3335e97c3dfcfa9e4b22e0acf8467e8251268ddd51d121a343098aad2",
+      "assumptions": "Input names denote the same supplied findings in both encodings. The draft is interpreted as answering the requested gate; its legal meaning still requires review.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/judiciary_review/judiciary-review-outside-state-venue.json",
+      "candidate_sha256": "6e2f0004222e507eaaba019d5ddf7875cc6d9c252abd0cd6bddf794bb1ddb2e3",
+      "source_key": "judiciary-act-1903",
+      "version_id": "C2024C00864",
+      "source_sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163",
+      "provision_key": "v3:766917aba8837da48d6be54be5d6d12cedb54946a12edc31c0c2902ddac72348",
+      "reviewed_rule": "judicial_review_outside_state_venue",
+      "reviewed_formula_sha256": "ea2a7b98a0b2a9816acc63fa7bd6075be9b5307e35819c8abb6f13f572ff3906",
+      "assumptions": "Input names denote the same supplied findings in both encodings. The draft is interpreted as answering the requested gate; its legal meaning still requires review.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/judiciary_review/judiciary-review-outside-state-override.json",
+      "candidate_sha256": "8197c663e0310d96b469e01b048b7d8cf1ec2673706ec9a7fa4ea6f38624a131",
+      "source_key": "judiciary-act-1903",
+      "version_id": "C2024C00864",
+      "source_sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163",
+      "provision_key": "v3:766917aba8837da48d6be54be5d6d12cedb54946a12edc31c0c2902ddac72348",
+      "reviewed_rule": "judicial_review_outside_state_override",
+      "reviewed_formula_sha256": "314ce8229c710b25ec0a7f15362a0d49c10aac6c8e7b1a1bc851ad549a119da7",
+      "assumptions": "Input names denote the same supplied findings in both encodings. The draft is interpreted as answering the requested gate; its legal meaning still requires review.",
+      "assignments": 4,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "assignment": {
+            "section68_c_otherwise": false,
+            "venue_within70_a": false
+          },
+          "candidate_inputs": {
+            "venue_within70_a": false,
+            "section68_c_otherwise": false
+          },
+          "reviewed_inputs": {
+            "venueWithin70A": false,
+            "section68COtherwise": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "section68_c_otherwise": false,
+            "venue_within70_a": true
+          },
+          "candidate_inputs": {
+            "venue_within70_a": true,
+            "section68_c_otherwise": false
+          },
+          "reviewed_inputs": {
+            "venueWithin70A": true,
+            "section68COtherwise": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/judiciary_review/judiciary-review-decline-prosecution.json",
+      "candidate_sha256": "f98927eed9fb1ed613ac28fe55e3e2138f1377fc2a9150fc527e470dec4f9507",
+      "source_key": "judiciary-act-1903",
+      "version_id": "C2024C00864",
+      "source_sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163",
+      "provision_key": "v3:5b80bc4862ea605bb0dc53964cdfcc9a02162383d555592207450c5884c36464",
+      "reviewed_rule": "judicial_review_decline_prosecution",
+      "reviewed_formula_sha256": "422721e58eb84efab466eb3e35c89961fe25409ffc33f70c7d7c639d5e1267e0",
+      "assumptions": "Input names denote the same supplied findings in both encodings. The draft is interpreted as answering the requested gate; its legal meaning still requires review.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/judiciary_review/judiciary-review-discharge.json",
+      "candidate_sha256": "77dfde0532b767ae336738c2527dd49e65af2d63ef21b33d85d29a12f8648922",
+      "source_key": "judiciary-act-1903",
+      "version_id": "C2024C00864",
+      "source_sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163",
+      "provision_key": "v3:5b80bc4862ea605bb0dc53964cdfcc9a02162383d555592207450c5884c36464",
+      "reviewed_rule": "judicial_review_discharge",
+      "reviewed_formula_sha256": "df33476073976d94295abdb98481a75d89a53878dca204b46ade1cb0d30fc59a",
+      "assumptions": "Input names denote the same supplied findings in both encodings. The draft is interpreted as answering the requested gate; its legal meaning still requires review.",
+      "assignments": 8,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "assignment": {
+            "decline_power": false,
+            "in_custody": true,
+            "warrant_signed": true
+          },
+          "candidate_inputs": {
+            "in_custody": true,
+            "warrant_signed": true
+          },
+          "reviewed_inputs": {
+            "declinePower": false,
+            "inCustody": true,
+            "warrantSigned": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/judiciary_review/judiciary-review-preserved-powers.json",
+      "candidate_sha256": "e444c662f99218bbe5169397edf54ae68c5f5430e9cf53e2f4b657a424d15a96",
+      "source_key": "judiciary-act-1903",
+      "version_id": "C2024C00864",
+      "source_sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163",
+      "provision_key": "v3:5b80bc4862ea605bb0dc53964cdfcc9a02162383d555592207450c5884c36464",
+      "reviewed_rule": "judicial_review_preserved_powers",
+      "reviewed_formula_sha256": "4b0caa1e8e1358dedaf9fd26f51281bd41cc478aedc982dd42ee4e72b0beca95",
+      "assumptions": "Input names denote the same supplied findings in both encodings. The draft is interpreted as answering the requested gate; its legal meaning still requires review.",
+      "assignments": 4,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "assignment": {
+            "dpp_power": false,
+            "special_prosecutor_power": true
+          },
+          "candidate_inputs": {
+            "dpp_power": false,
+            "special_prosecutor_power": true
+          },
+          "reviewed_inputs": {
+            "dppPower": false,
+            "specialProsecutorPower": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "dpp_power": true,
+            "special_prosecutor_power": false
+          },
+          "candidate_inputs": {
+            "dpp_power": true,
+            "special_prosecutor_power": false
+          },
+          "reviewed_inputs": {
+            "dppPower": true,
+            "specialProsecutorPower": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/judiciary_review/judiciary-review-reservation-scope.json",
+      "candidate_sha256": "0366edfb920c6a6472eb00a696adf3664538cf5f6ca8e0f605931cfca526819f",
+      "source_key": "judiciary-act-1903",
+      "version_id": "C2024C00864",
+      "source_sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163",
+      "provision_key": "v3:982b0ef3eb4ab2c5056760544d79de04725896c8c8916f9d49aee600a990824c",
+      "reviewed_rule": "judicial_review_reservation_scope",
+      "reviewed_formula_sha256": "3395e067c581eb573cef38232d00dc5edccae45132ec11a0204c12b8ae282e52",
+      "assumptions": "Input names denote the same supplied findings in both encodings. The draft is interpreted as answering the requested gate; its legal meaning still requires review.",
+      "assignments": 16,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "assignment": {
+            "commonwealth_indictable": true,
+            "excluded_territory_supreme": false,
+            "federal_court": false,
+            "indicted": true
+          },
+          "candidate_inputs": {
+            "indicted": true,
+            "commonwealth_indictable": true,
+            "federal_court": false,
+            "excluded_territory_supreme": false
+          },
+          "reviewed_inputs": {
+            "indicted": true,
+            "commonwealthIndictable": true,
+            "federalCourt": false,
+            "excludedTerritorySupreme": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "commonwealth_indictable": true,
+            "excluded_territory_supreme": true,
+            "federal_court": true,
+            "indicted": true
+          },
+          "candidate_inputs": {
+            "indicted": true,
+            "commonwealth_indictable": true,
+            "federal_court": true,
+            "excluded_territory_supreme": true
+          },
+          "reviewed_inputs": {
+            "indicted": true,
+            "commonwealthIndictable": true,
+            "federalCourt": true,
+            "excludedTerritorySupreme": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/judiciary_review/judiciary-review-mandatory-reservation.json",
+      "candidate_sha256": "12fe66cf0b1f59f2fd0f676bae001af643da1a6f0cd05f95f32fd27d61798286",
+      "source_key": "judiciary-act-1903",
+      "version_id": "C2024C00864",
+      "source_sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163",
+      "provision_key": "v3:982b0ef3eb4ab2c5056760544d79de04725896c8c8916f9d49aee600a990824c",
+      "reviewed_rule": "judicial_review_mandatory_reservation",
+      "reviewed_formula_sha256": "a49beb1460d885fafc3fd2e24242ae928a4b5f44a9fedbfc71bf650cb2f713cf",
+      "assumptions": "Input names denote the same supplied findings in both encodings. The draft is interpreted as answering the requested gate; its legal meaning still requires review.",
+      "assignments": 16,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/judiciary_review/judiciary-review-discretionary-reservation.json",
+      "candidate_sha256": "6b95396abc412146842c51d6096e4270206ca4a818f441f476c34c8a31f237ea",
+      "source_key": "judiciary-act-1903",
+      "version_id": "C2024C00864",
+      "source_sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163",
+      "provision_key": "v3:982b0ef3eb4ab2c5056760544d79de04725896c8c8916f9d49aee600a990824c",
+      "reviewed_rule": "judicial_review_discretionary_reservation",
+      "reviewed_formula_sha256": "3e33a900dbc95abb43363d71a6d86eb21f8b3b1d7cba783c2e9f4448f3685bb7",
+      "assumptions": "Input names denote the same supplied findings in both encodings. The draft is interpreted as answering the requested gate; its legal meaning still requires review.",
+      "assignments": 8,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "assignment": {
+            "qualifying_application": true,
+            "question_arises_on_count": true,
+            "section_applies": true
+          },
+          "candidate_inputs": {
+            "section_applies": true,
+            "question_arises_on_count": true
+          },
+          "reviewed_inputs": {
+            "sectionApplies": true,
+            "questionArisesOnCount": true,
+            "qualifyingApplication": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/judiciary_review/judiciary-review-judgment-options.json",
+      "candidate_sha256": "b4046e31ef657a2d86fb65cef990e7baee7d0ab9c463d6653a0b82b4487971b8",
+      "source_key": "judiciary-act-1903",
+      "version_id": "C2024C00864",
+      "source_sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163",
+      "provision_key": "v3:982b0ef3eb4ab2c5056760544d79de04725896c8c8916f9d49aee600a990824c",
+      "reviewed_rule": "judicial_review_judgment_options",
+      "reviewed_formula_sha256": "1a22064c768e7f1ac9d31af7d8cf46d72e953ca2d956c5c72cdf0680db3e3fd7",
+      "assumptions": "Input names denote the same supplied findings in both encodings. The draft is interpreted as answering the requested gate; its legal meaning still requires review.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/judiciary_review/judiciary-review-state-case.json",
+      "candidate_sha256": "262dbe33a1bf3191adf27950a46c33220cc5cd95ceabebb206a42fe46b4a48c4",
+      "source_key": "judiciary-act-1903",
+      "version_id": "C2024C00864",
+      "source_sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163",
+      "provision_key": "v3:982b0ef3eb4ab2c5056760544d79de04725896c8c8916f9d49aee600a990824c",
+      "reviewed_rule": "judicial_review_state_case",
+      "reviewed_formula_sha256": "cd39b91e5fe1350575a26cb061088d21526ad8725ea43d813431702e96cf369f",
+      "assumptions": "Input names denote the same supplied findings in both encodings. The draft is interpreted as answering the requested gate; its legal meaning still requires review.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/judiciary_review/judiciary-review-transmit-high.json",
+      "candidate_sha256": "809fb4f8358263aedeb5e40819276074cb0dbcb7f3b0c2df70c0aa8d9c70ecc7",
+      "source_key": "judiciary-act-1903",
+      "version_id": "C2024C00864",
+      "source_sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163",
+      "provision_key": "v3:982b0ef3eb4ab2c5056760544d79de04725896c8c8916f9d49aee600a990824c",
+      "reviewed_rule": "judicial_review_transmit_high",
+      "reviewed_formula_sha256": "95df5ddba3f2ad0a5941626fc0d024b64ecec540a0dcf5a53c774b6e0bb606a7",
+      "assumptions": "Input names denote the same supplied findings in both encodings. The draft is interpreted as answering the requested gate; its legal meaning still requires review.",
+      "assignments": 4,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "assignment": {
+            "question_reserved": false,
+            "reserved_for_high_court": true
+          },
+          "candidate_inputs": {
+            "reserved_for_high_court": true
+          },
+          "reviewed_inputs": {
+            "questionReserved": false,
+            "reservedForHighCourt": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/judiciary_review/judiciary-review-convicted-argument.json",
+      "candidate_sha256": "fbfaf28103148801989c9918f51cf0787355b7b35112fac1bd8a398c54e5ecb4",
+      "source_key": "judiciary-act-1903",
+      "version_id": "C2024C00864",
+      "source_sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163",
+      "provision_key": "v3:684658c14a53fa53ccbd9c852707b648938a09a8fa9cd7f291d67c848f857bda",
+      "reviewed_rule": "judicial_review_convicted_argument",
+      "reviewed_formula_sha256": "a9a7b95e51887fd65bd41f69272b3f71108616f77c70c1882663e70234e82500",
+      "assumptions": "Input names denote the same supplied findings in both encodings. The draft is interpreted as answering the requested gate; its legal meaning still requires review.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/judiciary_review/judiciary-review-remedies.json",
+      "candidate_sha256": "f80d6244ee5f0065dd4cce407ad9264282ca4cd22c9f02d3b1628491a12342e0",
+      "source_key": "judiciary-act-1903",
+      "version_id": "C2024C00864",
+      "source_sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163",
+      "provision_key": "v3:684658c14a53fa53ccbd9c852707b648938a09a8fa9cd7f291d67c848f857bda",
+      "reviewed_rule": "judicial_review_remedies",
+      "reviewed_formula_sha256": "b6d80c77589d3c4ff161c2eaa736fc25e0b132dc55c988e22339f0d67eadb689",
+      "assumptions": "Input names denote the same supplied findings in both encodings. The draft is interpreted as answering the requested gate; its legal meaning still requires review.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/judiciary_review/judiciary-review-restate.json",
+      "candidate_sha256": "e9d08ee1295b95a540b53af1d7c6ba5341fa3ea7ace63beee272f50023c0cc5f",
+      "source_key": "judiciary-act-1903",
+      "version_id": "C2024C00864",
+      "source_sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163",
+      "provision_key": "v3:684658c14a53fa53ccbd9c852707b648938a09a8fa9cd7f291d67c848f857bda",
+      "reviewed_rule": "judicial_review_restate",
+      "reviewed_formula_sha256": "83620aba1687f5039de4f11dca719994521ae1852607f80770a63c29bd3a5ca7",
+      "assumptions": "Input names denote the same supplied findings in both encodings. The draft is interpreted as answering the requested gate; its legal meaning still requires review.",
+      "assignments": 4,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "assignment": {
+            "case_needs_restatement": true,
+            "question_reserved": false
+          },
+          "candidate_inputs": {
+            "case_needs_restatement": true
+          },
+          "reviewed_inputs": {
+            "questionReserved": false,
+            "caseNeedsRestatement": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/judiciary_review/judiciary-review-certify-record.json",
+      "candidate_sha256": "ad8b2c2df300b6acb5971a15f640d006e076e1890e42a696719c71ac8d0e5827",
+      "source_key": "judiciary-act-1903",
+      "version_id": "C2024C00864",
+      "source_sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163",
+      "provision_key": "v3:4ff818403197840b21df3850e2ead24bc952fd6d922eea55d810fd0d1d393804",
+      "reviewed_rule": "judicial_review_certify_record",
+      "reviewed_formula_sha256": "92b0c24699dab5b8b193ab3499b004f65e7c326cfee25f66dd0db86bbe9a9685",
+      "assumptions": "Input names denote the same supplied findings in both encodings. The draft is interpreted as answering the requested gate; its legal meaning still requires review.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/judiciary_review/judiciary-review-custody-certificate.json",
+      "candidate_sha256": "606c2b2fa6242ce1268d6cc6de1f7d975d28a8566eb4565e52898017b37b8e3f",
+      "source_key": "judiciary-act-1903",
+      "version_id": "C2024C00864",
+      "source_sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163",
+      "provision_key": "v3:4ff818403197840b21df3850e2ead24bc952fd6d922eea55d810fd0d1d393804",
+      "reviewed_rule": "judicial_review_custody_certificate",
+      "reviewed_formula_sha256": "11ed84cbacda5b0e6449ff6b361e7ba053067c87d66a036671f459192bc12c56",
+      "assumptions": "Input names denote the same supplied findings in both encodings. The draft is interpreted as answering the requested gate; its legal meaning still requires review.",
+      "assignments": 4,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "assignment": {
+            "convicted_in_custody": true,
+            "question_determined": false
+          },
+          "candidate_inputs": {
+            "convicted_in_custody": true
+          },
+          "reviewed_inputs": {
+            "questionDetermined": false,
+            "convictedInCustody": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/judiciary_review/judiciary-review-execute-certificate.json",
+      "candidate_sha256": "270a30b95c000b9fda4ade6e89086a3e26c48842723704aa84f5fafa8864acd7",
+      "source_key": "judiciary-act-1903",
+      "version_id": "C2024C00864",
+      "source_sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163",
+      "provision_key": "v3:4ff818403197840b21df3850e2ead24bc952fd6d922eea55d810fd0d1d393804",
+      "reviewed_rule": "judicial_review_execute_certificate",
+      "reviewed_formula_sha256": "0fbdae763cf349142334169e8e8bee4f823e1d8c46c070a19f939d26100dcc68",
+      "assumptions": "Input names denote the same supplied findings in both encodings. The draft is interpreted as answering the requested gate; its legal meaning still requires review.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/judiciary_review/judiciary-review-discharge-certificate.json",
+      "candidate_sha256": "274a112c8bf54c56e6215802593fb489655add7ba6b3473decb6353076f69e39",
+      "source_key": "judiciary-act-1903",
+      "version_id": "C2024C00864",
+      "source_sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163",
+      "provision_key": "v3:4ff818403197840b21df3850e2ead24bc952fd6d922eea55d810fd0d1d393804",
+      "reviewed_rule": "judicial_review_discharge_certificate",
+      "reviewed_formula_sha256": "0ef6eb57d7b2cf9fede5731dbbc5e46f55b6b0075427f196eb44bfd1c691cd49",
+      "assumptions": "Input names denote the same supplied findings in both encodings. The draft is interpreted as answering the requested gate; its legal meaning still requires review.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/judiciary_review/judiciary-review-vacate-recognizance.json",
+      "candidate_sha256": "18682d7e2552106a0da648179e2637e0c8dc65f10f2c9fc9ff22f120bb16c861",
+      "source_key": "judiciary-act-1903",
+      "version_id": "C2024C00864",
+      "source_sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163",
+      "provision_key": "v3:4ff818403197840b21df3850e2ead24bc952fd6d922eea55d810fd0d1d393804",
+      "reviewed_rule": "judicial_review_vacate_recognizance",
+      "reviewed_formula_sha256": "5baae1f96aa7a1155202df5270d5a06a0d69e4fb0d12dc4a80040b8986c83192",
+      "assumptions": "Input names denote the same supplied findings in both encodings. The draft is interpreted as answering the requested gate; its legal meaning still requires review.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/judiciary_review/judiciary-review-pronounce-judgment.json",
+      "candidate_sha256": "9d62c0ef29b7b7f458e46222787d425ce0afe0fc7d38a86cdaaffcaa780bef7b",
+      "source_key": "judiciary-act-1903",
+      "version_id": "C2024C00864",
+      "source_sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163",
+      "provision_key": "v3:4ff818403197840b21df3850e2ead24bc952fd6d922eea55d810fd0d1d393804",
+      "reviewed_rule": "judicial_review_pronounce_judgment",
+      "reviewed_formula_sha256": "99607de19bf40e657c2e8bb5011e9be0686ee50c4f7bd6b1336db5c03739aa30",
+      "assumptions": "Input names denote the same supplied findings in both encodings. The draft is interpreted as answering the requested gate; its legal meaning still requires review.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/judiciary_review/judiciary-review-improper-evidence-bar.json",
+      "candidate_sha256": "4e898e505499964001a8a5c61959c8881062b2e674ddc6c36268d97da8d4f294",
+      "source_key": "judiciary-act-1903",
+      "version_id": "C2024C00864",
+      "source_sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163",
+      "provision_key": "v3:5f471ca353bc5d8df59604ce0a1adbb872ef38aa550b989544e84427cce10b86",
+      "reviewed_rule": "judicial_review_improper_evidence_bar",
+      "reviewed_formula_sha256": "76c568f93c54afc344e142e9e78e15b010cd31ff1c5c920a28b1400592872dde",
+      "assumptions": "Input names denote the same supplied findings in both encodings. The draft is interpreted as answering the requested gate; its legal meaning still requires review.",
+      "assignments": 16,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/judiciary_review/judiciary-review-arrest-scope.json",
+      "candidate_sha256": "4616376780f233ecbc8cb13b464f382e955ab5fe2b5a1d8d56b36cf876f6242f",
+      "source_key": "judiciary-act-1903",
+      "version_id": "C2024C00864",
+      "source_sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163",
+      "provision_key": "v3:b1a1a3c8a222e4235312e54a488f4b597912ccc6c121551d6e593c6062253f93",
+      "reviewed_rule": "judicial_review_arrest_scope",
+      "reviewed_formula_sha256": "1db35fb5b93296f930a22a030110d8d6342e72e9c6895a93c0602671e7551f71",
+      "assumptions": "Input names denote the same supplied findings in both encodings. The draft is interpreted as answering the requested gate; its legal meaning still requires review.",
+      "assignments": 16,
+      "differences": 6,
+      "counterexamples": [
+        {
+          "assignment": {
+            "commonwealth_offence": false,
+            "convicted_on_indictment": false,
+            "excluded_territory_supreme": false,
+            "federal_court": false
+          },
+          "candidate_inputs": {
+            "convicted_on_indictment": false,
+            "commonwealth_offence": false,
+            "federal_court": false,
+            "excluded_territory_supreme": false
+          },
+          "reviewed_inputs": {
+            "convictedOnIndictment": false,
+            "commonwealthOffence": false,
+            "federalCourt": false,
+            "excludedTerritorySupreme": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "commonwealth_offence": false,
+            "convicted_on_indictment": true,
+            "excluded_territory_supreme": false,
+            "federal_court": false
+          },
+          "candidate_inputs": {
+            "convicted_on_indictment": true,
+            "commonwealth_offence": false,
+            "federal_court": false,
+            "excluded_territory_supreme": false
+          },
+          "reviewed_inputs": {
+            "convictedOnIndictment": true,
+            "commonwealthOffence": false,
+            "federalCourt": false,
+            "excludedTerritorySupreme": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "commonwealth_offence": true,
+            "convicted_on_indictment": false,
+            "excluded_territory_supreme": false,
+            "federal_court": false
+          },
+          "candidate_inputs": {
+            "convicted_on_indictment": false,
+            "commonwealth_offence": true,
+            "federal_court": false,
+            "excluded_territory_supreme": false
+          },
+          "reviewed_inputs": {
+            "convictedOnIndictment": false,
+            "commonwealthOffence": true,
+            "federalCourt": false,
+            "excludedTerritorySupreme": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "commonwealth_offence": true,
+            "convicted_on_indictment": true,
+            "excluded_territory_supreme": false,
+            "federal_court": true
+          },
+          "candidate_inputs": {
+            "convicted_on_indictment": true,
+            "commonwealth_offence": true,
+            "federal_court": true,
+            "excluded_territory_supreme": false
+          },
+          "reviewed_inputs": {
+            "convictedOnIndictment": true,
+            "commonwealthOffence": true,
+            "federalCourt": true,
+            "excludedTerritorySupreme": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "commonwealth_offence": true,
+            "convicted_on_indictment": true,
+            "excluded_territory_supreme": true,
+            "federal_court": false
+          },
+          "candidate_inputs": {
+            "convicted_on_indictment": true,
+            "commonwealth_offence": true,
+            "federal_court": false,
+            "excluded_territory_supreme": true
+          },
+          "reviewed_inputs": {
+            "convictedOnIndictment": true,
+            "commonwealthOffence": true,
+            "federalCourt": false,
+            "excludedTerritorySupreme": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "commonwealth_offence": true,
+            "convicted_on_indictment": true,
+            "excluded_territory_supreme": true,
+            "federal_court": true
+          },
+          "candidate_inputs": {
+            "convicted_on_indictment": true,
+            "commonwealth_offence": true,
+            "federal_court": true,
+            "excluded_territory_supreme": true
+          },
+          "reviewed_inputs": {
+            "convictedOnIndictment": true,
+            "commonwealthOffence": true,
+            "federalCourt": true,
+            "excludedTerritorySupreme": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/judiciary_review/judiciary-review-state-arrest-case.json",
+      "candidate_sha256": "8bccfa0903d73cd57032ca4e1c7100100cc01008e054f10763ff43e1a60c984d",
+      "source_key": "judiciary-act-1903",
+      "version_id": "C2024C00864",
+      "source_sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163",
+      "provision_key": "v3:b1a1a3c8a222e4235312e54a488f4b597912ccc6c121551d6e593c6062253f93",
+      "reviewed_rule": "judicial_review_state_arrest_case",
+      "reviewed_formula_sha256": "57d525fd1632a650792e391ef28cfeafe3a1d145a2cbb864e08139db8bf08232",
+      "assumptions": "Input names denote the same supplied findings in both encodings. The draft is interpreted as answering the requested gate; its legal meaning still requires review.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/judiciary_review/judiciary-review-affirm-reverse.json",
+      "candidate_sha256": "f1db9e312cde4947290ca98f0797acba2991175a442739d72b26db5c0c48238f",
+      "source_key": "judiciary-act-1903",
+      "version_id": "C2024C00864",
+      "source_sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163",
+      "provision_key": "v3:b1a1a3c8a222e4235312e54a488f4b597912ccc6c121551d6e593c6062253f93",
+      "reviewed_rule": "judicial_review_affirm_reverse",
+      "reviewed_formula_sha256": "0036654c845391870d7f1665a5eff6f7a3428d115ba3ae97e404b2701afc0e65",
+      "assumptions": "Input names denote the same supplied findings in both encodings. The draft is interpreted as answering the requested gate; its legal meaning still requires review.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/judiciary_review/judiciary-review-pronounce-after-reversal.json",
+      "candidate_sha256": "95b86757399202b816358796868d6448c3ef1556ba1e152142f174f070adef91",
+      "source_key": "judiciary-act-1903",
+      "version_id": "C2024C00864",
+      "source_sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163",
+      "provision_key": "v3:b1a1a3c8a222e4235312e54a488f4b597912ccc6c121551d6e593c6062253f93",
+      "reviewed_rule": "judicial_review_pronounce_after_reversal",
+      "reviewed_formula_sha256": "a8b99af47f88f3d5d7349c33b461ce8afd651250d6c8d7586b109c27354a042c",
+      "assumptions": "Input names denote the same supplied findings in both encodings. The draft is interpreted as answering the requested gate; its legal meaning still requires review.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/judiciary_review/judiciary-review-warrant.json",
+      "candidate_sha256": "ff338d30ac683a6aedf8151329cdbf9ddbb5ab09a3a28a6611e686d6f6c34707",
+      "source_key": "judiciary-act-1903",
+      "version_id": "C2024C00864",
+      "source_sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163",
+      "provision_key": "v3:b1a1a3c8a222e4235312e54a488f4b597912ccc6c121551d6e593c6062253f93",
+      "reviewed_rule": "judicial_review_warrant",
+      "reviewed_formula_sha256": "7e6eb4388ccaed1548e0d5cdfdcf96768988d9848c4c4e5b530abec79b77df08",
+      "assumptions": "Input names denote the same supplied findings in both encodings. The draft is interpreted as answering the requested gate; its legal meaning still requires review.",
+      "assignments": 4,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "assignment": {
+            "issuing_officer": false,
+            "order_reversed": true
+          },
+          "candidate_inputs": {
+            "order_reversed": true
+          },
+          "reviewed_inputs": {
+            "orderReversed": true,
+            "issuingOfficer": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/judiciary_review/judiciary-review-bail-after-arrest.json",
+      "candidate_sha256": "acc7221d285feda5a97b2965fd2c612ca95023a5b66c6aee784382b988c60db5",
+      "source_key": "judiciary-act-1903",
+      "version_id": "C2024C00864",
+      "source_sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163",
+      "provision_key": "v3:b1a1a3c8a222e4235312e54a488f4b597912ccc6c121551d6e593c6062253f93",
+      "reviewed_rule": "judicial_review_bail_after_arrest",
+      "reviewed_formula_sha256": "68d9fb49a9f8206b89802e08264026e3fecd5687a82794df77429927845ff73c",
+      "assumptions": "Input names denote the same supplied findings in both encodings. The draft is interpreted as answering the requested gate; its legal meaning still requires review.",
+      "assignments": 4,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "assignment": {
+            "arrested_under_warrant": true,
+            "court_order": false
+          },
+          "candidate_inputs": {
+            "arrested_under_warrant": true
+          },
+          "reviewed_inputs": {
+            "arrestedUnderWarrant": true,
+            "courtOrder": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/judiciary_review/judiciary-review-special-leave-bar.json",
+      "candidate_sha256": "3ae22b819ad47eef7e7879bd5bd4bc0e4caf58fe535d1beed7b01826c2f650cc",
+      "source_key": "judiciary-act-1903",
+      "version_id": "C2024C00864",
+      "source_sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163",
+      "provision_key": "v3:744149e365f5528edd7b36b2637697267086031b40898f4057316f0bb61ea770",
+      "reviewed_rule": "judicial_review_special_leave_bar",
+      "reviewed_formula_sha256": "ac0987561879d514c855a4af6e0c3a4c4ddef14802df0d2f796660a644ae0ea7",
+      "assumptions": "Input names denote the same supplied findings in both encodings. The draft is interpreted as answering the requested gate; its legal meaning still requires review.",
+      "assignments": 32,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "assignment": {
+            "aforesaid": true,
+            "commonwealth_indictable": true,
+            "error_on_face": false,
+            "special_leave": false,
+            "trial_judgment_or_sentence": true
+          },
+          "candidate_inputs": {
+            "commonwealth_indictable": true,
+            "trial_judgment_or_sentence": true,
+            "error_on_face": false,
+            "special_leave": false
+          },
+          "reviewed_inputs": {
+            "commonwealthIndictable": true,
+            "trialJudgmentOrSentence": true,
+            "aforesaid": true,
+            "errorOnFace": false,
+            "specialLeave": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    }
+  ],
+  "bindings_sha256": "e11c923709ae65c3852e408c9a61d30a6d09c82a1061c31d310b3afb3950d5f5"
+}

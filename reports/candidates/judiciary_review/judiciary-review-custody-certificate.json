@@ -1,0 +1,91 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T11:08:23.068263+00:00",
+  "source": {
+    "key": "judiciary-act-1903",
+    "title": "Judiciary Act 1903",
+    "version_id": "C2024C00864",
+    "url": "https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub",
+    "sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163"
+  },
+  "provision": "74",
+  "provision_key": "v3:4ff818403197840b21df3850e2ead24bc952fd6d922eea55d810fd0d1d393804",
+  "locator": "Part X — Criminal jurisdiction / Division 3 — Appeals / section 74 Effect of order of Full Court",
+  "extractor_version": 5,
+  "provision_sha256": "fff263ed1650fa3db5f6ee380a9a806cc1c2cde7085724c47c846e670ebae598",
+  "focus": "2",
+  "focus_span": {
+    "start": 315,
+    "end": 1538,
+    "sha256": "df58a24949a23baf759f256e72e9b217d0113bac030b8af9473ee928854ba773"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose this gate for review. A further certificate must be transmitted forthwith to the custodian when the convicted person is in custody. Name the rule judiciary_review_custody_certificate.",
+  "usage": {
+    "elapsed_ms": 2021.49,
+    "prompt_sha256": "11a3bfbb860ff33a0090662a8281b3fc69beb449274acab0ff832098d09f14a4",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 550,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 165,
+    "load_duration_ns": 131498799,
+    "input_vocabulary": [
+      "question_determined",
+      "convicted_in_custody"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2021.49,
+        "prompt_sha256": "11a3bfbb860ff33a0090662a8281b3fc69beb449274acab0ff832098d09f14a4",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 550,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 165,
+        "load_duration_ns": 131498799,
+        "input_vocabulary": [
+          "question_determined",
+          "convicted_in_custody"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "judiciary_review_custody_certificate",
+    "meaning": "true means the further certificate must be transmitted forthwith to the custodian when the convicted person is in custody",
+    "inputs": [
+      "convicted_in_custody"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "convicted_in_custody",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the requirement to transmit the certificate is conditional on the convicted person being in custody",
+      "the certificate must be of the same tenor and under the hand and seal of the Court",
+      "the certificate must be sufficient warrant for execution of the judgment or discharge from imprisonment"
+    ]
+  },
+  "formula": {
+    "var": "convicted_in_custody"
+  },
+  "evidence_span": {
+    "start": 315,
+    "end": 1538,
+    "sha256": "df58a24949a23baf759f256e72e9b217d0113bac030b8af9473ee928854ba773"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

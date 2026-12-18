@@ -1,0 +1,54 @@
+{
+  "source_key": "judiciary-act-1903",
+  "version_id": "C2024C00864",
+  "source_sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163",
+  "provision": "75",
+  "provision_key": "v3:5f471ca353bc5d8df59604ce0a1adbb872ef38aa550b989544e84427cce10b86",
+  "provision_sha256": "d2379c312e88f03fd5c929113a82b837eb57057bda531a54910cd7c76eca37e0",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "75": {
+      "start": 0,
+      "end": 306,
+      "sha256": "d2379c312e88f03fd5c929113a82b837eb57057bda531a54910cd7c76eca37e0"
+    }
+  },
+  "rules": [
+    {
+      "id": "judicial_review_improper_evidence_bar",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "improperAdmission",
+        "formalEvidence",
+        "immaterialEvidence",
+        "defenceEvidence"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "improperAdmission"
+          },
+          {
+            "or": [
+              {
+                "var": "formalEvidence"
+              },
+              {
+                "var": "immaterialEvidence"
+              },
+              {
+                "var": "defenceEvidence"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The specified improper admission grounds cannot alone set aside a conviction under section 75.",
+      "passage_ids": [
+        "75"
+      ]
+    }
+  ]
+}

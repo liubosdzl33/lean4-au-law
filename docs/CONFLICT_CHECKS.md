@@ -35,3 +35,6 @@ records the assumptions and distinguishes draft disagreements from conflicts
 in legislation.
 The [roll-route interaction report](../reports/electoral_roll_routes_conflicts.md)
 checks identity, deferral and prisoner enrolment routes.
+
+The [Corporations version bridge](CORPORATIONS_VERSION_BRIDGE.md) records
+selected changed-provision checks and local draft disagreements for section 205G.

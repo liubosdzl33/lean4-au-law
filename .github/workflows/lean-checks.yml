@@ -21,6 +21,11 @@ jobs:
           test: false
           lint: false
           use-mathlib-cache: false
+      - name: Check Corporations Act version bridge
+        run: |
+          python3 tools/build_corporations_version_bridge.py --check
+          python3 tools/verify_corporations_current_changes.py --check --verify-lean
+          python3 tools/compare_corporations_current_drafts.py --check --verify-lean
       - name: Check Electoral Act roll routes
         run: |
           python3 tools/verify_electoral_roll_routes.py --check --verify-lean

@@ -620,3 +620,5 @@ import LeanAuLaw.Queensland.ActsInterpretationReferences
 import LeanAuLaw.Commonwealth.ElectoralEnrolment
 
 import LeanAuLaw.Commonwealth.ElectoralRollRoutes
+
+import LeanAuLaw.Commonwealth.Generated.CorporationsCurrent

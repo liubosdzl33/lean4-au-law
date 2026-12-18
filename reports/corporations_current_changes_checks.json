@@ -1,0 +1,41 @@
+{
+  "version": "C2026C00553",
+  "source_sha256": "9f03c718e610ef2062e50e0c0a82d3b3503d50eeeb656e21874abb5c80ef6942",
+  "bridge_sha256": "7fd270a3519cb613a254651a13eadfaff32c346579161ebfecc7a3da8900b530",
+  "model_sha256": "7033c48e243a48cc7b9cd2b9281e6c11d261f860fd940108fcdd70423a3c72f5",
+  "checks_sha256": "ee209cb0bf5a25608ff97ea555d3642e6a55d8e85191a8347567f3045c4677ac",
+  "cases": 77,
+  "source_facts": {
+    "dictionary_section_sha256": "9f2d86e062b2856be31e01e214a6b131ba1a4aaaef1bd6722a5702cd9ffb7519",
+    "evidential_burden_definition_sha256": "4828448808414a3fcc58ae1ef3fcc3ab5fe8869469b0c26eae8a9854026bec95",
+    "section191_change": "Insertion of 'of' in paragraph (2)(c).",
+    "section588GA_change": "Local definition removed; identical wording appears in section 9.",
+    "section205G_change": "Deemed economic interests added to subsection (1)(a) and subsection (2)."
+  },
+  "adapted_rule_ids": {
+    "191": [
+      "corp_interest_category_exception",
+      "corp_interest_notice_content",
+      "corp_interest_notice_duty",
+      "corp_interest_notice_minutes",
+      "corp_interest_notice_validity",
+      "corp_interest_prior_notice",
+      "corp_interest_proprietary_exception",
+      "corp_interest_standing_exception",
+      "corp_interest_strict_circumstance"
+    ],
+    "588GA": [
+      "corp_insolvent_better_course",
+      "corp_insolvent_better_factors",
+      "corp_insolvent_compliance_failure",
+      "corp_insolvent_connection",
+      "corp_insolvent_end_event",
+      "corp_insolvent_evidential_burden",
+      "corp_insolvent_order_available",
+      "corp_insolvent_order_effect",
+      "corp_insolvent_period",
+      "corp_insolvent_retrospective_failure"
+    ]
+  },
+  "limits": "Section-level adaptations use the same supplied findings. Definition relocation and context require legal review. Section 205G is a new selected model."
+}

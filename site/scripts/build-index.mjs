@@ -6,6 +6,7 @@ const site = dirname(dirname(fileURLToPath(import.meta.url)));
 const root = dirname(site);
 const content = join(site, 'public/content');
 const curated = {
+  'docs/CORPORATIONS_VERSION_BRIDGE.md': ['Legal models', 'Corporations Act version bridge', 'Trace selected rules to the newer compilation and inspect changed provisions.'],
   'docs/ELECTORAL_ROLL_ROUTES.md': ['Legal models', 'Electoral roll routes', 'Family, itinerant and prisoner enrolment and identity checks.'],
   'reports/electoral_roll_routes_conflicts.md': ['Methods & evidence', 'Electoral roll interactions', 'Scoped route checks and identity draft disagreements.'],
   'docs/ELECTORAL_ENROLMENT.md': ['Legal models', 'Electoral enrolment and voting', 'Selected enrolment, voting and penalty-notice gates.'],

@@ -1,0 +1,77 @@
+{
+  "source_sha256": "9f03c718e610ef2062e50e0c0a82d3b3503d50eeeb656e21874abb5c80ef6942",
+  "drafts_sha256": "4b1ff0ae54a33810fdd41436b26808f6dddc2ccd91b1840d095a0898eecbe0a2",
+  "model_sha256": "7033c48e243a48cc7b9cd2b9281e6c11d261f860fd940108fcdd70423a3c72f5",
+  "checks_sha256": "544003799c00a1230216088d5b589e91ffd614cc9007076bad9051026bb0783d",
+  "usage": {
+    "attempts": 5,
+    "prompt_tokens": 1991,
+    "generated_tokens": 952,
+    "attempts_without_usage": 0
+  },
+  "comparisons": [
+    {
+      "section": "205G(1)",
+      "assumptions": "Only paragraph (1)(a) is compared. The interest concerns securities of the company or a related body.",
+      "cases": 16,
+      "disagreements": 4,
+      "witnesses": [
+        {
+          "inputs": {
+            "listed_public_director": false,
+            "company_or_related_body": true,
+            "relevant_interest": true,
+            "deemed_economic_interest": true
+          },
+          "draft": true,
+          "model": false
+        },
+        {
+          "inputs": {
+            "listed_public_director": true,
+            "company_or_related_body": false,
+            "relevant_interest": true,
+            "deemed_economic_interest": true
+          },
+          "draft": true,
+          "model": false
+        },
+        {
+          "inputs": {
+            "listed_public_director": true,
+            "company_or_related_body": true,
+            "relevant_interest": false,
+            "deemed_economic_interest": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "listed_public_director": true,
+            "company_or_related_body": true,
+            "relevant_interest": true,
+            "deemed_economic_interest": false
+          },
+          "draft": false,
+          "model": true
+        }
+      ]
+    },
+    {
+      "section": "205G(2)",
+      "assumptions": "A notice under paragraph (1)(a) is supplied. Both details are assessed for the relevant or deemed economic interest.",
+      "cases": 4,
+      "disagreements": 0,
+      "witnesses": []
+    },
+    {
+      "section": "205G(3)",
+      "assumptions": "The appointment and listing concern the same company. Same-meeting retirement and reappointment excludes only the appointment route.",
+      "cases": 8,
+      "disagreements": 0,
+      "witnesses": []
+    }
+  ],
+  "limits": "Disagreements concern candidate encodings under supplied findings."
+}

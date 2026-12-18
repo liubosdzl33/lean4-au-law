@@ -1,0 +1,535 @@
+{
+  "config": {
+    "source_key": "corporations-act-2001",
+    "version_id": "C2026C00553",
+    "source_sha256": "9f03c718e610ef2062e50e0c0a82d3b3503d50eeeb656e21874abb5c80ef6942",
+    "model": "qwen3:8b",
+    "jobs": {
+      "205G(1)": [
+        "W",
+        "h",
+        "e",
+        "n",
+        " ",
+        "m",
+        "u",
+        "s",
+        "t",
+        " ",
+        "t",
+        "h",
+        "e",
+        " ",
+        "d",
+        "i",
+        "r",
+        "e",
+        "c",
+        "t",
+        "o",
+        "r",
+        " ",
+        "n",
+        "o",
+        "t",
+        "i",
+        "f",
+        "y",
+        " ",
+        "t",
+        "h",
+        "e",
+        " ",
+        "s",
+        "e",
+        "c",
+        "u",
+        "r",
+        "i",
+        "t",
+        "i",
+        "e",
+        "s",
+        " ",
+        "i",
+        "n",
+        "t",
+        "e",
+        "r",
+        "e",
+        "s",
+        "t",
+        "s",
+        " ",
+        "u",
+        "n",
+        "d",
+        "e",
+        "r",
+        " ",
+        "p",
+        "a",
+        "r",
+        "a",
+        "g",
+        "r",
+        "a",
+        "p",
+        "h",
+        " ",
+        "(",
+        "1",
+        ")",
+        "(",
+        "a",
+        ")",
+        "?"
+      ],
+      "205G(2)": [
+        "W",
+        "h",
+        "e",
+        "n",
+        " ",
+        "d",
+        "o",
+        "e",
+        "s",
+        " ",
+        "a",
+        " ",
+        "n",
+        "o",
+        "t",
+        "i",
+        "c",
+        "e",
+        " ",
+        "c",
+        "o",
+        "n",
+        "t",
+        "a",
+        "i",
+        "n",
+        " ",
+        "t",
+        "h",
+        "e",
+        " ",
+        "r",
+        "e",
+        "q",
+        "u",
+        "i",
+        "r",
+        "e",
+        "d",
+        " ",
+        "s",
+        "e",
+        "c",
+        "u",
+        "r",
+        "i",
+        "t",
+        "i",
+        "e",
+        "s",
+        " ",
+        "d",
+        "e",
+        "t",
+        "a",
+        "i",
+        "l",
+        "s",
+        "?"
+      ],
+      "205G(3)": [
+        "W",
+        "h",
+        "e",
+        "n",
+        " ",
+        "d",
+        "o",
+        "e",
+        "s",
+        " ",
+        "a",
+        "n",
+        " ",
+        "i",
+        "n",
+        "i",
+        "t",
+        "i",
+        "a",
+        "l",
+        " ",
+        "n",
+        "o",
+        "t",
+        "i",
+        "f",
+        "i",
+        "c",
+        "a",
+        "t",
+        "i",
+        "o",
+        "n",
+        " ",
+        "o",
+        "c",
+        "c",
+        "a",
+        "s",
+        "i",
+        "o",
+        "n",
+        " ",
+        "a",
+        "r",
+        "i",
+        "s",
+        "e",
+        "?"
+      ]
+    }
+  },
+  "drafts": {
+    "205G(1)": {
+      "binding": {
+        "section": "205G",
+        "focus": "1",
+        "start": 98,
+        "end": 672,
+        "text_sha256": "b59c1086be3e5d43b85e81c9737df49d5bda95ba847d9b4cb09d99936847d7f8"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2995.5,
+            "prompt_sha256": "7344b929f2931595433e4ef7109875e9d20ddd1f4a32675a61b44262f4985b6f",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 444,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 279,
+            "load_duration_ns": 134175798,
+            "input_vocabulary": [
+              "listed_public_director",
+              "company_or_related_body",
+              "relevant_interest",
+              "deemed_economic_interest"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "must_notify_securities_interests",
+        "meaning": "true means the director must notify the relevant market operator of the securities interests",
+        "inputs": [
+          "listed_public_director",
+          "company_or_related_body",
+          "relevant_interest",
+          "deemed_economic_interest"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "listed_public_director",
+              "value": true
+            },
+            {
+              "input": "relevant_interest",
+              "value": true
+            },
+            {
+              "input": "deemed_economic_interest",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "company_or_related_body",
+              "value": true
+            },
+            {
+              "input": "relevant_interest",
+              "value": true
+            },
+            {
+              "input": "deemed_economic_interest",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2",
+        "limitations": [
+          "does not model the specific conditions under subsection (2), (3), and (4) of section 205G",
+          "does not model the requirement to notify in accordance with those subsections",
+          "does not model the definition of 'relevant market operator'"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "listed_public_director"
+              },
+              {
+                "var": "relevant_interest"
+              },
+              {
+                "var": "deemed_economic_interest"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "company_or_related_body"
+              },
+              {
+                "var": "relevant_interest"
+              },
+              {
+                "var": "deemed_economic_interest"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 285,
+        "sha256": "caab50f19e652cb9c0ba318f6a4fae9dbbe503e93b9a9d1773c70d14749120b1",
+        "truth_table_rows": 16,
+        "true_rows": 3,
+        "line_ids": [
+          "L1",
+          "L2"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_must_notify_securities_interests (arg_listed_public_director arg_company_or_related_body arg_relevant_interest arg_deemed_economic_interest : Bool) : Bool :=\n  ((arg_listed_public_director && arg_relevant_interest && arg_deemed_economic_interest) || (arg_company_or_related_body && arg_relevant_interest && arg_deemed_economic_interest))\ntheorem candidate_must_notify_securities_interests_has_true_case : candidate_must_notify_securities_interests false true true true = true := by decide\ntheorem candidate_must_notify_securities_interests_has_false_case : candidate_must_notify_securities_interests false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "205G(2)": {
+      "binding": {
+        "section": "205G",
+        "focus": "2",
+        "start": 672,
+        "end": 952,
+        "text_sha256": "9a4ea36d621f676a0779dca48e9265b6b6902d63996170a8fc2bc7edff820c80"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1984.48,
+            "prompt_sha256": "a7e98cf9903e03703b50bbced92138b4c81709f662ebf1882d10a58adef3dd6f",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 357,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 179,
+            "load_duration_ns": 127368474,
+            "input_vocabulary": [
+              "number_given",
+              "circumstances_given"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "securities_details_in_notice",
+        "meaning": "true means the notice contains the required securities details as specified in the subsection",
+        "inputs": [
+          "number_given",
+          "circumstances_given"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "number_given",
+              "value": true
+            },
+            {
+              "input": "circumstances_given",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "does not model the requirement for the details to be accurate or complete",
+          "does not model the requirement for the notice to be given in a specific format or manner",
+          "does not model the requirement for the notice to be given to a specific recipient"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "number_given"
+          },
+          {
+            "var": "circumstances_given"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 244,
+        "sha256": "21c1a5bb10726175a5af947d4481ef1999385bf2291f3e2602a79b5bdc28270c",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_securities_details_in_notice (arg_number_given arg_circumstances_given : Bool) : Bool :=\n  (arg_number_given && arg_circumstances_given)\ntheorem candidate_securities_details_in_notice_has_true_case : candidate_securities_details_in_notice true true = true := by decide\ntheorem candidate_securities_details_in_notice_has_false_case : candidate_securities_details_in_notice false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "205G(3)": {
+      "binding": {
+        "section": "205G",
+        "focus": "3",
+        "start": 952,
+        "end": 1259,
+        "text_sha256": "d5900c51d58705d7bafba0c71b8e54a21505db0a10b2d87dd238c340abee1e2b"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2447.28,
+            "prompt_sha256": "aa7692cb830a8d172795803d9ee9173a5827a279d2f899f1792a7bcf82c43326",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 372,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 167,
+            "load_duration_ns": 126488820,
+            "input_vocabulary": [
+              "appointed",
+              "same_meeting_reappointment",
+              "listed"
+            ]
+          },
+          "error": "declare all supplied input names"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 1750.98,
+            "prompt_sha256": "891d54efc9222829c77ca9bccd510da9b5ca91d792ec8b9904efef3531b1c89d",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 387,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 159,
+            "load_duration_ns": 136583644,
+            "input_vocabulary": [
+              "appointed",
+              "same_meeting_reappointment",
+              "listed"
+            ]
+          },
+          "error": "declare all supplied input names"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 1887.11,
+            "prompt_sha256": "7cd2516fd2e14f3c16983469df4c8047f08fed88ed84a4cae974d86b499fbd58",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 431,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 168,
+            "load_duration_ns": 126800667,
+            "input_vocabulary": [
+              "appointed",
+              "same_meeting_reappointment",
+              "listed"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "initial_notification_occasion",
+        "meaning": "true means the occasion triggers the requirement for a director to notify the relevant market operator",
+        "inputs": [
+          "appointed",
+          "same_meeting_reappointment",
+          "listed"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "appointed",
+              "value": true
+            },
+            {
+              "input": "same_meeting_reappointment",
+              "value": false
+            }
+          ],
+          [
+            {
+              "input": "listed",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "Does not model the exception for reappointment at the same meeting (L4)",
+          "Does not model the updating notices (L5)"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "appointed"
+              },
+              {
+                "not": {
+                  "var": "same_meeting_reappointment"
+                }
+              }
+            ]
+          },
+          {
+            "var": "listed"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 189,
+        "sha256": "8a8282ccdb0eb7197b24084fcf43dc498ea8e83590e171a4b768a64138468372",
+        "truth_table_rows": 8,
+        "true_rows": 5,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_initial_notification_occasion (arg_appointed arg_same_meeting_reappointment arg_listed : Bool) : Bool :=\n  ((arg_appointed && (!arg_same_meeting_reappointment)) || arg_listed)\ntheorem candidate_initial_notification_occasion_has_true_case : candidate_initial_notification_occasion false false true = true := by decide\ntheorem candidate_initial_notification_occasion_has_false_case : candidate_initial_notification_occasion false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

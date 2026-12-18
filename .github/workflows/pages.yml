@@ -16,6 +16,7 @@ on:
       - 'data/nsw_interpretation_source.json'
       - 'data/electoral_enrolment_source.json'
       - 'data/electoral_roll_routes_source.json'
+      - 'reports/corporations_version_bridge.json'
       - 'data/reviewed_rules.json'
       - 'data/reviewed_passages.json'
       - 'data/review_specs/evidence_64.json'

@@ -475,6 +475,7 @@ jobs:
       - name: Check Victorian rooming operator draft comparisons
         run: |
           python3 -m tools.compare_vic_rooming_operator_drafts --check --verify-lean
+          if ! command -v pdftotext; then sudo apt-get update && sudo apt-get install -y poppler-utils; fi
           python3 -m tools.verify_victoria_tenancies --download
           python3 -m tools.draft_victoria --source rooming-operator --check
       - name: Check Victorian rooming services draft comparisons

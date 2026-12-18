@@ -1,0 +1,87 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "103",
+  "provision_key": "v3:7bbe46ead7b759653864c5445fede9f41c3942ec60670ec53b83e06274dcdb2e",
+  "provision_sha256": "c53ece90444d5a00cb9f98d4865dd049ccb40088d58f7469c8d5eb1233989877",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "103": {
+      "start": 0,
+      "end": 329,
+      "sha256": "c53ece90444d5a00cb9f98d4865dd049ccb40088d58f7469c8d5eb1233989877"
+    },
+    "103(1)": {
+      "start": 33,
+      "end": 155,
+      "sha256": "f65aab9ffa583c6d408f4b1ddb7724bf6e81ec79806f4184ea9f27d0174b9ffc"
+    },
+    "103(2)": {
+      "start": 156,
+      "end": 240,
+      "sha256": "5e545cc2c13d39442f5c9be67fb22f195b7ed1ae7a8b4fa75d79fa9737d37b6e"
+    },
+    "103(3)": {
+      "start": 241,
+      "end": 329,
+      "sha256": "f8c8d370b8e75741ff4cae8bed8f863dc5c088d3241ee6c5f0340563d033f4d6"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_103_necessary",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "necessaryForEfficientPerformance"
+      ],
+      "formula": {
+        "var": "necessaryForEfficientPerformance"
+      },
+      "review_note": "ASIC must hold meetings necessary for efficient performance and exercise of its functions and powers.",
+      "passage_ids": [
+        "103(1)"
+      ]
+    },
+    {
+      "id": "asic_103_times",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "chairDeterminedTimePlace"
+      ],
+      "formula": {
+        "var": "chairDeterminedTimePlace"
+      },
+      "review_note": "Meetings are held at the times and places determined by the Chairperson.",
+      "passage_ids": [
+        "103(2)"
+      ]
+    },
+    {
+      "id": "asic_103_convene",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "writtenRequest",
+        "atLeastTwoMembers"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "writtenRequest"
+          },
+          {
+            "var": "atLeastTwoMembers"
+          }
+        ]
+      },
+      "review_note": "The Chairperson must convene a meeting on a written request by at least two members.",
+      "passage_ids": [
+        "103(3)"
+      ]
+    }
+  ]
+}

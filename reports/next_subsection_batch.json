@@ -1,7 +1,7 @@
 {
   "manifest_sha256": "d400bf564f6a678c55521271645209f4c0e64131862786089e8d6155711b713a",
-  "ledger_sha256": "9eadd8b261b062b1afde7d2a9c284c0abd97f68e71e870c984fdfce03c9bd822",
-  "evidence_sha256": "4fe921f7409b747588678c51a97fd699c9fc97ab2c5dd8ee9aff126e48c70600",
+  "ledger_sha256": "1a028ccda2ce3d6f285de0dcc4221a66526e8ecc85335e33ef19ab9e1508d83b",
+  "evidence_sha256": "dd5a118438a16dd5112f040acff3077f88cf30d5426b1804d8e1d255585e9dfa",
   "offset": 0,
   "limit": 50,
   "include_linked": false,
@@ -265,9 +265,9 @@
       "version_id": "C2026C00504",
       "units": 1852,
       "statuses": {
-        "no_linked_span": 1273,
+        "no_linked_span": 1256,
         "partly_linked_text": 0,
-        "entire_text_linked": 579
+        "entire_text_linked": 596
       },
       "different_extractor_rule_ids": []
     }

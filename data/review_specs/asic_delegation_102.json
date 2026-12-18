@@ -1,0 +1,331 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "102",
+  "provision_key": "v3:8bc9f9806c25c14d33d9e99267ebbbb5d1a7caea4a4e418a0201684606c04cd4",
+  "provision_sha256": "692481e9eec2a5c214f0c8224c69bb13104909c98020f0276b66c66cfc1a9c2e",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "102": {
+      "start": 0,
+      "end": 2995,
+      "sha256": "692481e9eec2a5c214f0c8224c69bb13104909c98020f0276b66c66cfc1a9c2e"
+    },
+    "102(1)": {
+      "start": 15,
+      "end": 123,
+      "sha256": "bcb8dffc08292e0f10584ded6604d9e112cebf9b397507f6c7bb80c14809b6df"
+    },
+    "102(2)": {
+      "start": 124,
+      "end": 699,
+      "sha256": "f5fb4974af6fb0446b14ac615f87316f5b5192c6e2e971f7faa2eae27fc78e07"
+    },
+    "102(2A)": {
+      "start": 700,
+      "end": 935,
+      "sha256": "413fb76b1fafe26983154954810dadb4359d6062ad80e70db38c555da4006c60"
+    },
+    "102(2B)": {
+      "start": 936,
+      "end": 1236,
+      "sha256": "e94bcf11670cfe9c24733c89cdcbe8ac12f6e12f1bf177ffada3376eec3f412e"
+    },
+    "102(2C)": {
+      "start": 1237,
+      "end": 1644,
+      "sha256": "9fbbf2438b6e01de8a68821c850d11ee6e8914d09249ad24553b6e7428d783cd"
+    },
+    "102(2D)": {
+      "start": 1645,
+      "end": 1879,
+      "sha256": "187715cb8568044182fe07f1ffba81042a398e8aeaf870ebf7cc6d7c3e79305a"
+    },
+    "102(3)": {
+      "start": 1880,
+      "end": 1935,
+      "sha256": "141878cb005be96ff071b877cec8fdd367b33af539ac2cbe377f4cf208165d46"
+    },
+    "102(4)": {
+      "start": 1936,
+      "end": 2589,
+      "sha256": "4b85a42826a1f9cf6f97706bd1ecf50a28f4ca282d18045ac89eb1c23b76fd7a"
+    },
+    "102(5)": {
+      "start": 2590,
+      "end": 2731,
+      "sha256": "803d2ea077966486f41fbc68d8f06fc72abcc3c107cc931e6aef7078eef6b60f"
+    },
+    "102(6)": {
+      "start": 2732,
+      "end": 2995,
+      "sha256": "cbf7970dd3dd03a994a150cc46ceb5744f2f6ef983b142d458e852b4233b03fb"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_102_form",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "asicFunctionOrPower",
+        "writing",
+        "commonSeal"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "asicFunctionOrPower"
+          },
+          {
+            "var": "writing"
+          },
+          {
+            "var": "commonSeal"
+          }
+        ]
+      },
+      "review_note": "ASIC may delegate its functions or powers by writing under its common seal.",
+      "passage_ids": [
+        "102(1)"
+      ]
+    },
+    {
+      "id": "asic_102_minister",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "listedRecipient",
+        "ministerApproval"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "listedRecipient"
+          },
+          {
+            "var": "ministerApproval"
+          }
+        ]
+      },
+      "review_note": "Ministerial approval is required for recipients outside the six listed categories.",
+      "passage_ids": [
+        "102(2)"
+      ]
+    },
+    {
+      "id": "asic_102_apra",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2A",
+      "boolean_inputs": [
+        "apraStaff",
+        "ceoWrittenAgreement"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "apraStaff"
+            }
+          },
+          {
+            "var": "ceoWrittenAgreement"
+          }
+        ]
+      },
+      "review_note": "Delegation to APRA staff requires written agreement of APRA’s CEO.",
+      "passage_ids": [
+        "102(2A)"
+      ]
+    },
+    {
+      "id": "asic_102_accc",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2B",
+      "boolean_inputs": [
+        "acccStaffOrEngaged",
+        "chairWrittenAgreement"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "acccStaffOrEngaged"
+            }
+          },
+          {
+            "var": "chairWrittenAgreement"
+          }
+        ]
+      },
+      "review_note": "Delegation to the specified ACCC staff or engaged persons requires written agreement of the ACCC Chairperson.",
+      "passage_ids": [
+        "102(2B)"
+      ]
+    },
+    {
+      "id": "asic_102_restricted",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2C",
+      "boolean_inputs": [
+        "restrictedFunction",
+        "memberOrSenior"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "restrictedFunction"
+            }
+          },
+          {
+            "var": "memberOrSenior"
+          }
+        ]
+      },
+      "review_note": "The listed functions may be delegated only to an ASIC member or senior staff member.",
+      "passage_ids": [
+        "102(2C)"
+      ]
+    },
+    {
+      "id": "asic_102_prohibited",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2D",
+      "boolean_inputs": [
+        "ministerDelegatedSpecifiedFunction"
+      ],
+      "formula": {
+        "not": {
+          "var": "ministerDelegatedSpecifiedFunction"
+        }
+      },
+      "review_note": "Functions in the specified Parts delegated to ASIC by the Minister cannot be delegated onward.",
+      "passage_ids": [
+        "102(2D)"
+      ]
+    },
+    {
+      "id": "asic_102_person",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "individual",
+        "body"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "individual"
+          },
+          {
+            "var": "body"
+          }
+        ]
+      },
+      "review_note": "For subsections 1 and 2, person includes a body.",
+      "passage_ids": [
+        "102(3)"
+      ]
+    },
+    {
+      "id": "asic_102_proximity",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "exercisingDelegationPower"
+      ],
+      "formula": {
+        "var": "exercisingDelegationPower"
+      },
+      "review_note": "ASIC must seek to locate decision-makers as close as practicable to the affected business community.",
+      "passage_ids": [
+        "102(4)"
+      ]
+    },
+    {
+      "id": "asic_102_local",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "corporationsPurpose",
+        "excludedProvisions"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "corporationsPurpose"
+          },
+          {
+            "not": {
+              "var": "excludedProvisions"
+            }
+          }
+        ]
+      },
+      "review_note": "ASIC must seek prompt convenient access for business communities in this jurisdiction for the relevant purposes.",
+      "passage_ids": [
+        "102(4)"
+      ]
+    },
+    {
+      "id": "asic_102_national",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "division2Part2"
+      ],
+      "formula": {
+        "var": "division2Part2"
+      },
+      "review_note": "ASIC must seek prompt convenient access for business communities throughout Australia for Division 2 of Part 2.",
+      "passage_ids": [
+        "102(4)"
+      ]
+    },
+    {
+      "id": "asic_102_directions",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "delegated"
+      ],
+      "formula": {
+        "var": "delegated"
+      },
+      "review_note": "A delegate is subject to ASIC’s directions in performing or exercising a delegated function or power.",
+      "passage_ids": [
+        "102(5)"
+      ]
+    },
+    {
+      "id": "asic_102_deeming",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "6",
+      "boolean_inputs": [
+        "conferredByLaw",
+        "delegated",
+        "performedByDelegate"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "conferredByLaw"
+          },
+          {
+            "var": "delegated"
+          },
+          {
+            "var": "performedByDelegate"
+          }
+        ]
+      },
+      "review_note": "Performance or exercise by the delegate is taken to be by ASIC for the relevant law and this Act.",
+      "passage_ids": [
+        "102(6)"
+      ]
+    }
+  ]
+}

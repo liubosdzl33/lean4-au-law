@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "442c2fa40dce7974f247d4a4360fdc5f0a1348eff0b95dd2a7972b0f1c183bda",
+  "scenarios_sha256": "64cb4df4700e979a2933cc9de2d0070335790599eb5f32431ebcb8892be31a35",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -21864,6 +21864,193 @@
           "source_key": "australian-securities-and-investments-commission-act-2001",
           "provision": "98",
           "sha256": "8880827eadf611bf635f269c6cbdbb894a7b7d2ddd80693cb8ad8cc8e370bf08"
+        }
+      ]
+    },
+    {
+      "id": "asic-transition-completion",
+      "interpretation": "The transition requires an incomplete matter at amendment.",
+      "expect": "disjoint",
+      "assignments": 32,
+      "enabled": 1,
+      "barred": 16,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_100_scope",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "100",
+          "sha256": "8cf1674ee9d7a2ec2aeb60501467b8eab8a5f7f2aea858b3711faf614fdd211b"
+        }
+      ]
+    },
+    {
+      "id": "asic-delegation-seal",
+      "interpretation": "Delegation must be in writing under the common seal.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_102_form",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "102",
+          "sha256": "3e913e07ea228a27ff1b35d99bdfc539bca375b1f6bbe78694a9f9cd58b8c7b6"
+        }
+      ]
+    },
+    {
+      "id": "asic-delegation-apra",
+      "interpretation": "APRA staff require written CEO agreement.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 3,
+      "barred": 1,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_102_apra",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "102",
+          "sha256": "30cedcb69c60b467082f58994db56f66ea789c3e7e7c57b86ae5bded9514050f"
+        }
+      ]
+    },
+    {
+      "id": "asic-delegation-accc",
+      "interpretation": "Specified ACCC staff and engaged persons require written chair agreement.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 3,
+      "barred": 1,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_102_accc",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "102",
+          "sha256": "db15e3fbc3bfe7fa3dfbcd64b83cc811909707af97101ec77d93f5ff09a4751e"
+        }
+      ]
+    },
+    {
+      "id": "asic-delegation-restricted",
+      "interpretation": "Restricted functions require an ASIC member or senior staff member.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 3,
+      "barred": 1,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_102_restricted",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "102",
+          "sha256": "c31ac5e61ea0722544586e57801d7f9291c792c8d82e93304718851e10772efa"
+        }
+      ]
+    },
+    {
+      "id": "asic-delegation-prohibition",
+      "interpretation": "Specified minister-delegated functions cannot be delegated onward.",
+      "expect": "disjoint",
+      "assignments": 2,
+      "enabled": 1,
+      "barred": 1,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_102_prohibited",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "102",
+          "sha256": "d0417fbeb7cad12d91376d8f5ca4a1fe9ee8b940a9e04f8a38bdc99742e323c4"
+        }
+      ]
+    },
+    {
+      "id": "asic-delegation-minister-overlap",
+      "interpretation": "Ministerial approval does not override the separate prohibition in subsection 2D.",
+      "expect": "overlap",
+      "assignments": 8,
+      "enabled": 6,
+      "barred": 4,
+      "overlap": 3,
+      "witnesses": [
+        {
+          "listed": false,
+          "approval": true,
+          "ministerDelegated": true
+        },
+        {
+          "listed": true,
+          "approval": false,
+          "ministerDelegated": true
+        },
+        {
+          "listed": true,
+          "approval": true,
+          "ministerDelegated": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_102_minister",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "102",
+          "sha256": "916e3a1b0ddb41b69f7a87d4a9d57d40b10c86af45cd5dcc65807bd08045f35e"
+        }
+      ]
+    },
+    {
+      "id": "asic-delegation-attribution",
+      "interpretation": "Attribution under subsection 6 requires delegation.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_102_deeming",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "102",
+          "sha256": "6961fb65d58828113fd6ddcb0797b1654488f8dc52594976d2f95f8e43393c68"
+        }
+      ]
+    },
+    {
+      "id": "asic-meeting-request",
+      "interpretation": "A written request requires at least two members to compel convening.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_103_convene",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "103",
+          "sha256": "d58b5b0b82ae0e2ee6e11cb5863f2a008d6ef851b4778ff83504d0acd8587f4f"
         }
       ]
     }

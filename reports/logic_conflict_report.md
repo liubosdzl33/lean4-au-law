@@ -5227,3 +5227,12 @@ The [governance model](../docs/ASIC_GOVERNANCE.md) adds sections 94–98.
 The [interaction checks](rule_conflict_checks.json) screen business directions,
 office purposes, commissioner distinctness, Division membership, chair
 selection and quorum. These checks cover configured interactions only.
+
+## ASIC delegation and meetings
+
+The [delegation model](../docs/ASIC_DELEGATION.md) adds sections 99–103.
+The [interaction checks](rule_conflict_checks.json) screen transition timing,
+sealing, written agreements, restricted functions, ministerial prohibitions,
+attribution and meeting requests. The overlap between ministerial approval and
+the separate prohibition is intentional. These checks cover configured
+interactions only.

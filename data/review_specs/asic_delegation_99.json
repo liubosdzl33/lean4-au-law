@@ -1,0 +1,34 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "99",
+  "provision_key": "v3:1d18ce3e268a3b61afee24f5af050759b3451cc6ef2a2605cda1ef81b156cb24",
+  "provision_sha256": "c458b07e62f3b097001c80d0043d46a332337f7374498765b68da1e819d17ef4",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "99": {
+      "start": 0,
+      "end": 201,
+      "sha256": "c458b07e62f3b097001c80d0043d46a332337f7374498765b68da1e819d17ef4"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_99_change",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "directionInForce"
+      ],
+      "formula": {
+        "var": "directionInForce"
+      },
+      "review_note": "ASIC may revoke or amend a section 97 direction in force at any time, including membership or any other respect.",
+      "passage_ids": [
+        "99"
+      ]
+    }
+  ]
+}

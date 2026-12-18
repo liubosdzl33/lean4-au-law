@@ -1,0 +1,87 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "100",
+  "provision_key": "v3:e2aa215570f9406127fac48e02441506a0f63302a72928d04d0ed857ce9db836",
+  "provision_sha256": "a877890f150c29ff1742cbc7b7cd55411b37b021a0946e73c66bfa79c190e8da",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "100": {
+      "start": 0,
+      "end": 600,
+      "sha256": "a877890f150c29ff1742cbc7b7cd55411b37b021a0946e73c66bfa79c190e8da"
+    },
+    "100(1)": {
+      "start": 38,
+      "end": 412,
+      "sha256": "fd1b90fa2f5d5633fcccc7fe2eb34b9653466c5832a67448dfabb407e6a80168"
+    },
+    "100(2)": {
+      "start": 413,
+      "end": 600,
+      "sha256": "977f26bdeaaa5e44c77c5e82e7c99a7c01ff5ed44b4ee0d3b3a4b4705e85b0cf"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_100_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "membershipAmended",
+        "particularMatter",
+        "begun",
+        "notCompleted",
+        "underOldDirection"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "membershipAmended"
+          },
+          {
+            "var": "particularMatter"
+          },
+          {
+            "var": "begun"
+          },
+          {
+            "var": "notCompleted"
+          },
+          {
+            "var": "underOldDirection"
+          }
+        ]
+      },
+      "review_note": "The transition applies at amendment where the prior Division has begun but not completed the matter under the prior direction.",
+      "passage_ids": [
+        "100(1)"
+      ]
+    },
+    {
+      "id": "asic_100_continue",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "transitionScope",
+        "underNewDirection"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "transitionScope"
+          },
+          {
+            "var": "underNewDirection"
+          }
+        ]
+      },
+      "review_note": "The reconstituted Division may act on the matter in accordance with the amended direction.",
+      "passage_ids": [
+        "100(2)"
+      ]
+    }
+  ]
+}

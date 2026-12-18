@@ -179761,6 +179761,474 @@
       "excerpt_sha256": "3faffa978c48c34c812aceb796c7c10d8224bc863ff2ec92eb912fbb561ca341",
       "reviewed_on": "2026-12-18",
       "locator": "Part 4 — ASIC’s business / Division 2 — Divisions of ASIC / section 98 Effect of direction establishing Division / subsection (4)"
+    },
+    {
+      "id": "asic_100_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The transition applies at amendment where the prior Division has begun but not completed the matter under the prior direction.",
+      "boolean_inputs": [
+        "membershipAmended",
+        "particularMatter",
+        "begun",
+        "notCompleted",
+        "underOldDirection"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "membershipAmended"
+          },
+          {
+            "var": "particularMatter"
+          },
+          {
+            "var": "begun"
+          },
+          {
+            "var": "notCompleted"
+          },
+          {
+            "var": "underOldDirection"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "100",
+      "provision_key": "v3:e2aa215570f9406127fac48e02441506a0f63302a72928d04d0ed857ce9db836",
+      "extractor_version": 5,
+      "excerpt_sha256": "a877890f150c29ff1742cbc7b7cd55411b37b021a0946e73c66bfa79c190e8da",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 4 — ASIC’s business / Division 2 — Divisions of ASIC / section 100 Effect of reconstituting Division / subsection (1)"
+    },
+    {
+      "id": "asic_100_continue",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The reconstituted Division may act on the matter in accordance with the amended direction.",
+      "boolean_inputs": [
+        "transitionScope",
+        "underNewDirection"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "transitionScope"
+          },
+          {
+            "var": "underNewDirection"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "100",
+      "provision_key": "v3:e2aa215570f9406127fac48e02441506a0f63302a72928d04d0ed857ce9db836",
+      "extractor_version": 5,
+      "excerpt_sha256": "a877890f150c29ff1742cbc7b7cd55411b37b021a0946e73c66bfa79c190e8da",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 4 — ASIC’s business / Division 2 — Divisions of ASIC / section 100 Effect of reconstituting Division / subsection (2)"
+    },
+    {
+      "id": "asic_101_concurrent",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Another Division acting at the same time does not preclude otherwise authorised performance or exercise.",
+      "boolean_inputs": [
+        "otherwiseAuthorised",
+        "otherDivisionActing"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "otherwiseAuthorised"
+          },
+          {
+            "var": "otherDivisionActing"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "101",
+      "provision_key": "v3:6bb95440daaa0bba92eb62758761604049853ab97827e8f82d33af1537bef718",
+      "extractor_version": 5,
+      "excerpt_sha256": "ddcf31747850b5c89695a385baeaad03014b5967a4a0dd63bb2cd4e599ff28f9",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 4 — ASIC’s business / Division 2 — Divisions of ASIC / section 101 Multiple Divisions"
+    },
+    {
+      "id": "asic_102_form",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "ASIC may delegate its functions or powers by writing under its common seal.",
+      "boolean_inputs": [
+        "asicFunctionOrPower",
+        "writing",
+        "commonSeal"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "asicFunctionOrPower"
+          },
+          {
+            "var": "writing"
+          },
+          {
+            "var": "commonSeal"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "102",
+      "provision_key": "v3:8bc9f9806c25c14d33d9e99267ebbbb5d1a7caea4a4e418a0201684606c04cd4",
+      "extractor_version": 5,
+      "excerpt_sha256": "692481e9eec2a5c214f0c8224c69bb13104909c98020f0276b66c66cfc1a9c2e",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 4 — ASIC’s business / Division 3 — Delegation by ASIC / section 102 Delegation / subsection (1)"
+    },
+    {
+      "id": "asic_102_minister",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Ministerial approval is required for recipients outside the six listed categories.",
+      "boolean_inputs": [
+        "listedRecipient",
+        "ministerApproval"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "listedRecipient"
+          },
+          {
+            "var": "ministerApproval"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "102",
+      "provision_key": "v3:8bc9f9806c25c14d33d9e99267ebbbb5d1a7caea4a4e418a0201684606c04cd4",
+      "extractor_version": 5,
+      "excerpt_sha256": "692481e9eec2a5c214f0c8224c69bb13104909c98020f0276b66c66cfc1a9c2e",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 4 — ASIC’s business / Division 3 — Delegation by ASIC / section 102 Delegation / subsection (2)"
+    },
+    {
+      "id": "asic_102_apra",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Delegation to APRA staff requires written agreement of APRA’s CEO.",
+      "boolean_inputs": [
+        "apraStaff",
+        "ceoWrittenAgreement"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "apraStaff"
+            }
+          },
+          {
+            "var": "ceoWrittenAgreement"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "102",
+      "provision_key": "v3:8bc9f9806c25c14d33d9e99267ebbbb5d1a7caea4a4e418a0201684606c04cd4",
+      "extractor_version": 5,
+      "excerpt_sha256": "692481e9eec2a5c214f0c8224c69bb13104909c98020f0276b66c66cfc1a9c2e",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 4 — ASIC’s business / Division 3 — Delegation by ASIC / section 102 Delegation / subsection (2A)"
+    },
+    {
+      "id": "asic_102_accc",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Delegation to the specified ACCC staff or engaged persons requires written agreement of the ACCC Chairperson.",
+      "boolean_inputs": [
+        "acccStaffOrEngaged",
+        "chairWrittenAgreement"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "acccStaffOrEngaged"
+            }
+          },
+          {
+            "var": "chairWrittenAgreement"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "102",
+      "provision_key": "v3:8bc9f9806c25c14d33d9e99267ebbbb5d1a7caea4a4e418a0201684606c04cd4",
+      "extractor_version": 5,
+      "excerpt_sha256": "692481e9eec2a5c214f0c8224c69bb13104909c98020f0276b66c66cfc1a9c2e",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 4 — ASIC’s business / Division 3 — Delegation by ASIC / section 102 Delegation / subsection (2B)"
+    },
+    {
+      "id": "asic_102_restricted",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The listed functions may be delegated only to an ASIC member or senior staff member.",
+      "boolean_inputs": [
+        "restrictedFunction",
+        "memberOrSenior"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "restrictedFunction"
+            }
+          },
+          {
+            "var": "memberOrSenior"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "102",
+      "provision_key": "v3:8bc9f9806c25c14d33d9e99267ebbbb5d1a7caea4a4e418a0201684606c04cd4",
+      "extractor_version": 5,
+      "excerpt_sha256": "692481e9eec2a5c214f0c8224c69bb13104909c98020f0276b66c66cfc1a9c2e",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 4 — ASIC’s business / Division 3 — Delegation by ASIC / section 102 Delegation / subsection (2C)"
+    },
+    {
+      "id": "asic_102_prohibited",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Functions in the specified Parts delegated to ASIC by the Minister cannot be delegated onward.",
+      "boolean_inputs": [
+        "ministerDelegatedSpecifiedFunction"
+      ],
+      "formula": {
+        "not": {
+          "var": "ministerDelegatedSpecifiedFunction"
+        }
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "102",
+      "provision_key": "v3:8bc9f9806c25c14d33d9e99267ebbbb5d1a7caea4a4e418a0201684606c04cd4",
+      "extractor_version": 5,
+      "excerpt_sha256": "692481e9eec2a5c214f0c8224c69bb13104909c98020f0276b66c66cfc1a9c2e",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 4 — ASIC’s business / Division 3 — Delegation by ASIC / section 102 Delegation / subsection (2D)"
+    },
+    {
+      "id": "asic_102_person",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For subsections 1 and 2, person includes a body.",
+      "boolean_inputs": [
+        "individual",
+        "body"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "individual"
+          },
+          {
+            "var": "body"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "102",
+      "provision_key": "v3:8bc9f9806c25c14d33d9e99267ebbbb5d1a7caea4a4e418a0201684606c04cd4",
+      "extractor_version": 5,
+      "excerpt_sha256": "692481e9eec2a5c214f0c8224c69bb13104909c98020f0276b66c66cfc1a9c2e",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 4 — ASIC’s business / Division 3 — Delegation by ASIC / section 102 Delegation / subsection (3)"
+    },
+    {
+      "id": "asic_102_proximity",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "ASIC must seek to locate decision-makers as close as practicable to the affected business community.",
+      "boolean_inputs": [
+        "exercisingDelegationPower"
+      ],
+      "formula": {
+        "var": "exercisingDelegationPower"
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "102",
+      "provision_key": "v3:8bc9f9806c25c14d33d9e99267ebbbb5d1a7caea4a4e418a0201684606c04cd4",
+      "extractor_version": 5,
+      "excerpt_sha256": "692481e9eec2a5c214f0c8224c69bb13104909c98020f0276b66c66cfc1a9c2e",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 4 — ASIC’s business / Division 3 — Delegation by ASIC / section 102 Delegation / subsection (4)"
+    },
+    {
+      "id": "asic_102_local",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "ASIC must seek prompt convenient access for business communities in this jurisdiction for the relevant purposes.",
+      "boolean_inputs": [
+        "corporationsPurpose",
+        "excludedProvisions"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "corporationsPurpose"
+          },
+          {
+            "not": {
+              "var": "excludedProvisions"
+            }
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "102",
+      "provision_key": "v3:8bc9f9806c25c14d33d9e99267ebbbb5d1a7caea4a4e418a0201684606c04cd4",
+      "extractor_version": 5,
+      "excerpt_sha256": "692481e9eec2a5c214f0c8224c69bb13104909c98020f0276b66c66cfc1a9c2e",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 4 — ASIC’s business / Division 3 — Delegation by ASIC / section 102 Delegation / subsection (4)"
+    },
+    {
+      "id": "asic_102_national",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "ASIC must seek prompt convenient access for business communities throughout Australia for Division 2 of Part 2.",
+      "boolean_inputs": [
+        "division2Part2"
+      ],
+      "formula": {
+        "var": "division2Part2"
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "102",
+      "provision_key": "v3:8bc9f9806c25c14d33d9e99267ebbbb5d1a7caea4a4e418a0201684606c04cd4",
+      "extractor_version": 5,
+      "excerpt_sha256": "692481e9eec2a5c214f0c8224c69bb13104909c98020f0276b66c66cfc1a9c2e",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 4 — ASIC’s business / Division 3 — Delegation by ASIC / section 102 Delegation / subsection (4)"
+    },
+    {
+      "id": "asic_102_directions",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A delegate is subject to ASIC’s directions in performing or exercising a delegated function or power.",
+      "boolean_inputs": [
+        "delegated"
+      ],
+      "formula": {
+        "var": "delegated"
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "102",
+      "provision_key": "v3:8bc9f9806c25c14d33d9e99267ebbbb5d1a7caea4a4e418a0201684606c04cd4",
+      "extractor_version": 5,
+      "excerpt_sha256": "692481e9eec2a5c214f0c8224c69bb13104909c98020f0276b66c66cfc1a9c2e",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 4 — ASIC’s business / Division 3 — Delegation by ASIC / section 102 Delegation / subsection (5)"
+    },
+    {
+      "id": "asic_102_deeming",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Performance or exercise by the delegate is taken to be by ASIC for the relevant law and this Act.",
+      "boolean_inputs": [
+        "conferredByLaw",
+        "delegated",
+        "performedByDelegate"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "conferredByLaw"
+          },
+          {
+            "var": "delegated"
+          },
+          {
+            "var": "performedByDelegate"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "102",
+      "provision_key": "v3:8bc9f9806c25c14d33d9e99267ebbbb5d1a7caea4a4e418a0201684606c04cd4",
+      "extractor_version": 5,
+      "excerpt_sha256": "692481e9eec2a5c214f0c8224c69bb13104909c98020f0276b66c66cfc1a9c2e",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 4 — ASIC’s business / Division 3 — Delegation by ASIC / section 102 Delegation / subsection (6)"
+    },
+    {
+      "id": "asic_103_necessary",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "ASIC must hold meetings necessary for efficient performance and exercise of its functions and powers.",
+      "boolean_inputs": [
+        "necessaryForEfficientPerformance"
+      ],
+      "formula": {
+        "var": "necessaryForEfficientPerformance"
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "103",
+      "provision_key": "v3:7bbe46ead7b759653864c5445fede9f41c3942ec60670ec53b83e06274dcdb2e",
+      "extractor_version": 5,
+      "excerpt_sha256": "c53ece90444d5a00cb9f98d4865dd049ccb40088d58f7469c8d5eb1233989877",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 4 — ASIC’s business / Division 4 — Meetings of ASIC / section 103 Times and places of meetings / subsection (1)"
+    },
+    {
+      "id": "asic_103_times",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Meetings are held at the times and places determined by the Chairperson.",
+      "boolean_inputs": [
+        "chairDeterminedTimePlace"
+      ],
+      "formula": {
+        "var": "chairDeterminedTimePlace"
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "103",
+      "provision_key": "v3:7bbe46ead7b759653864c5445fede9f41c3942ec60670ec53b83e06274dcdb2e",
+      "extractor_version": 5,
+      "excerpt_sha256": "c53ece90444d5a00cb9f98d4865dd049ccb40088d58f7469c8d5eb1233989877",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 4 — ASIC’s business / Division 4 — Meetings of ASIC / section 103 Times and places of meetings / subsection (2)"
+    },
+    {
+      "id": "asic_103_convene",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Chairperson must convene a meeting on a written request by at least two members.",
+      "boolean_inputs": [
+        "writtenRequest",
+        "atLeastTwoMembers"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "writtenRequest"
+          },
+          {
+            "var": "atLeastTwoMembers"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "103",
+      "provision_key": "v3:7bbe46ead7b759653864c5445fede9f41c3942ec60670ec53b83e06274dcdb2e",
+      "extractor_version": 5,
+      "excerpt_sha256": "c53ece90444d5a00cb9f98d4865dd049ccb40088d58f7469c8d5eb1233989877",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 4 — ASIC’s business / Division 4 — Meetings of ASIC / section 103 Times and places of meetings / subsection (3)"
+    },
+    {
+      "id": "asic_99_change",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "ASIC may revoke or amend a section 97 direction in force at any time, including membership or any other respect.",
+      "boolean_inputs": [
+        "directionInForce"
+      ],
+      "formula": {
+        "var": "directionInForce"
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "99",
+      "provision_key": "v3:1d18ce3e268a3b61afee24f5af050759b3451cc6ef2a2605cda1ef81b156cb24",
+      "extractor_version": 5,
+      "excerpt_sha256": "c458b07e62f3b097001c80d0043d46a332337f7374498765b68da1e819d17ef4",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 4 — ASIC’s business / Division 2 — Divisions of ASIC / section 99 ASIC may reconstitute Division"
     }
   ]
 }

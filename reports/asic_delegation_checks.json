@@ -1,0 +1,66 @@
+{
+  "model_sha256": "7b340314ac3df6425ee8caceac310cd8b9d54ee83c7c12ae330daa7c78d0aebb",
+  "spec_sha256": {
+    "99": "fc96db46a8d7b9bb64f37c3580347325da463ecf0b6d5f3b5dfd38e9b9a003a1",
+    "100": "876d7108aed3fd6545019c2aa09e28db973b8d92f80568ec19e52c323efe2b5c",
+    "101": "e6a648b23ab91043d113a6b3bea58d646de879cb9e65af59aea7ec4e5ce54a08",
+    "102": "67ad0d3ac025dab169b8ccade8843aee070236e3504a2e109f2a1a017d0f1390",
+    "103": "742b23666e4e27f23b8319fef015323c8204e0f8c77a21d7b651a99eb03cd364"
+  },
+  "draft_sha256": "2939365c535a38122ac71cf09bb8ad059091282f4f0df2c491a26e56aba9371c",
+  "checks": [
+    {
+      "scenario": "transition100",
+      "assignments": 64
+    },
+    {
+      "scenario": "concurrent101",
+      "assignments": 4
+    },
+    {
+      "scenario": "permitted102",
+      "assignments": 1440
+    },
+    {
+      "scenario": "form102",
+      "assignments": 8
+    },
+    {
+      "scenario": "deeming102",
+      "assignments": 8
+    },
+    {
+      "scenario": "convene103",
+      "assignments": 5
+    }
+  ],
+  "draft_review": [
+    {
+      "provision": "99",
+      "note": "An in-force section 97 direction may be revoked or amended in any respect."
+    },
+    {
+      "provision": "100",
+      "note": "The transition concerns a particular matter begun but not completed under the old direction at amendment."
+    },
+    {
+      "provision": "101",
+      "note": "Concurrent activity does not remove the requirement for each Division's authority."
+    },
+    {
+      "provision": "102",
+      "note": "The draft omits the restricted and non-delegable functions, the scope of ACCC recipients and the access duties."
+    },
+    {
+      "provision": "103",
+      "note": "The draft omits the mandatory convening rule on a written request by at least two members."
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 2554,
+    "generated_tokens": 781,
+    "load_duration_ns": 687713790,
+    "total_duration_ns": 9282825892
+  },
+  "limits": "Recipient roles, function classes and legal findings are supplied. Finite checks do not establish legal correctness."
+}

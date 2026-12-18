@@ -1,0 +1,42 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "101",
+  "provision_key": "v3:6bb95440daaa0bba92eb62758761604049853ab97827e8f82d33af1537bef718",
+  "provision_sha256": "ddcf31747850b5c89695a385baeaad03014b5967a4a0dd63bb2cd4e599ff28f9",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "101": {
+      "start": 0,
+      "end": 201,
+      "sha256": "ddcf31747850b5c89695a385baeaad03014b5967a4a0dd63bb2cd4e599ff28f9"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_101_concurrent",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "otherwiseAuthorised",
+        "otherDivisionActing"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "otherwiseAuthorised"
+          },
+          {
+            "var": "otherDivisionActing"
+          }
+        ]
+      },
+      "review_note": "Another Division acting at the same time does not preclude otherwise authorised performance or exercise.",
+      "passage_ids": [
+        "101"
+      ]
+    }
+  ]
+}

@@ -42980,6 +42980,136 @@
               "sha256": "bb758b5504053c79532b4d7c03d6ce95cbf3bfdcf5df9cd2da7410d70a97ab73"
             }
           }
+        },
+        "100": {
+          "provision_key": "v3:e2aa215570f9406127fac48e02441506a0f63302a72928d04d0ed857ce9db836",
+          "text_sha256": "a877890f150c29ff1742cbc7b7cd55411b37b021a0946e73c66bfa79c190e8da",
+          "passages": {
+            "100": {
+              "start": 0,
+              "end": 600,
+              "sha256": "a877890f150c29ff1742cbc7b7cd55411b37b021a0946e73c66bfa79c190e8da"
+            },
+            "100(1)": {
+              "start": 38,
+              "end": 412,
+              "sha256": "fd1b90fa2f5d5633fcccc7fe2eb34b9653466c5832a67448dfabb407e6a80168"
+            },
+            "100(2)": {
+              "start": 413,
+              "end": 600,
+              "sha256": "977f26bdeaaa5e44c77c5e82e7c99a7c01ff5ed44b4ee0d3b3a4b4705e85b0cf"
+            }
+          }
+        },
+        "101": {
+          "provision_key": "v3:6bb95440daaa0bba92eb62758761604049853ab97827e8f82d33af1537bef718",
+          "text_sha256": "ddcf31747850b5c89695a385baeaad03014b5967a4a0dd63bb2cd4e599ff28f9",
+          "passages": {
+            "101": {
+              "start": 0,
+              "end": 201,
+              "sha256": "ddcf31747850b5c89695a385baeaad03014b5967a4a0dd63bb2cd4e599ff28f9"
+            }
+          }
+        },
+        "102": {
+          "provision_key": "v3:8bc9f9806c25c14d33d9e99267ebbbb5d1a7caea4a4e418a0201684606c04cd4",
+          "text_sha256": "692481e9eec2a5c214f0c8224c69bb13104909c98020f0276b66c66cfc1a9c2e",
+          "passages": {
+            "102": {
+              "start": 0,
+              "end": 2995,
+              "sha256": "692481e9eec2a5c214f0c8224c69bb13104909c98020f0276b66c66cfc1a9c2e"
+            },
+            "102(1)": {
+              "start": 15,
+              "end": 123,
+              "sha256": "bcb8dffc08292e0f10584ded6604d9e112cebf9b397507f6c7bb80c14809b6df"
+            },
+            "102(2)": {
+              "start": 124,
+              "end": 699,
+              "sha256": "f5fb4974af6fb0446b14ac615f87316f5b5192c6e2e971f7faa2eae27fc78e07"
+            },
+            "102(2A)": {
+              "start": 700,
+              "end": 935,
+              "sha256": "413fb76b1fafe26983154954810dadb4359d6062ad80e70db38c555da4006c60"
+            },
+            "102(2B)": {
+              "start": 936,
+              "end": 1236,
+              "sha256": "e94bcf11670cfe9c24733c89cdcbe8ac12f6e12f1bf177ffada3376eec3f412e"
+            },
+            "102(2C)": {
+              "start": 1237,
+              "end": 1644,
+              "sha256": "9fbbf2438b6e01de8a68821c850d11ee6e8914d09249ad24553b6e7428d783cd"
+            },
+            "102(2D)": {
+              "start": 1645,
+              "end": 1879,
+              "sha256": "187715cb8568044182fe07f1ffba81042a398e8aeaf870ebf7cc6d7c3e79305a"
+            },
+            "102(3)": {
+              "start": 1880,
+              "end": 1935,
+              "sha256": "141878cb005be96ff071b877cec8fdd367b33af539ac2cbe377f4cf208165d46"
+            },
+            "102(4)": {
+              "start": 1936,
+              "end": 2589,
+              "sha256": "4b85a42826a1f9cf6f97706bd1ecf50a28f4ca282d18045ac89eb1c23b76fd7a"
+            },
+            "102(5)": {
+              "start": 2590,
+              "end": 2731,
+              "sha256": "803d2ea077966486f41fbc68d8f06fc72abcc3c107cc931e6aef7078eef6b60f"
+            },
+            "102(6)": {
+              "start": 2732,
+              "end": 2995,
+              "sha256": "cbf7970dd3dd03a994a150cc46ceb5744f2f6ef983b142d458e852b4233b03fb"
+            }
+          }
+        },
+        "103": {
+          "provision_key": "v3:7bbe46ead7b759653864c5445fede9f41c3942ec60670ec53b83e06274dcdb2e",
+          "text_sha256": "c53ece90444d5a00cb9f98d4865dd049ccb40088d58f7469c8d5eb1233989877",
+          "passages": {
+            "103": {
+              "start": 0,
+              "end": 329,
+              "sha256": "c53ece90444d5a00cb9f98d4865dd049ccb40088d58f7469c8d5eb1233989877"
+            },
+            "103(1)": {
+              "start": 33,
+              "end": 155,
+              "sha256": "f65aab9ffa583c6d408f4b1ddb7724bf6e81ec79806f4184ea9f27d0174b9ffc"
+            },
+            "103(2)": {
+              "start": 156,
+              "end": 240,
+              "sha256": "5e545cc2c13d39442f5c9be67fb22f195b7ed1ae7a8b4fa75d79fa9737d37b6e"
+            },
+            "103(3)": {
+              "start": 241,
+              "end": 329,
+              "sha256": "f8c8d370b8e75741ff4cae8bed8f863dc5c088d3241ee6c5f0340563d033f4d6"
+            }
+          }
+        },
+        "99": {
+          "provision_key": "v3:1d18ce3e268a3b61afee24f5af050759b3451cc6ef2a2605cda1ef81b156cb24",
+          "text_sha256": "c458b07e62f3b097001c80d0043d46a332337f7374498765b68da1e819d17ef4",
+          "passages": {
+            "99": {
+              "start": 0,
+              "end": 201,
+              "sha256": "c458b07e62f3b097001c80d0043d46a332337f7374498765b68da1e819d17ef4"
+            }
+          }
         }
       },
       "rule_passages": {
@@ -45150,6 +45280,63 @@
         ],
         "asic_98_quorum": [
           "98(4)"
+        ],
+        "asic_100_scope": [
+          "100(1)"
+        ],
+        "asic_100_continue": [
+          "100(2)"
+        ],
+        "asic_101_concurrent": [
+          "101"
+        ],
+        "asic_102_form": [
+          "102(1)"
+        ],
+        "asic_102_minister": [
+          "102(2)"
+        ],
+        "asic_102_apra": [
+          "102(2A)"
+        ],
+        "asic_102_accc": [
+          "102(2B)"
+        ],
+        "asic_102_restricted": [
+          "102(2C)"
+        ],
+        "asic_102_prohibited": [
+          "102(2D)"
+        ],
+        "asic_102_person": [
+          "102(3)"
+        ],
+        "asic_102_proximity": [
+          "102(4)"
+        ],
+        "asic_102_local": [
+          "102(4)"
+        ],
+        "asic_102_national": [
+          "102(4)"
+        ],
+        "asic_102_directions": [
+          "102(5)"
+        ],
+        "asic_102_deeming": [
+          "102(6)"
+        ],
+        "asic_103_necessary": [
+          "103(1)"
+        ],
+        "asic_103_times": [
+          "103(2)"
+        ],
+        "asic_103_convene": [
+          "103(3)"
+        ],
+        "asic_99_change": [
+          "99"
         ]
       }
     }

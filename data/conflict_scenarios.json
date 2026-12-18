@@ -36609,6 +36609,283 @@
       },
       "expect": "disjoint",
       "interpretation": "Two members are required for the Division quorum."
+    },
+    {
+      "id": "asic-transition-completion",
+      "variables": [
+        "amended",
+        "matter",
+        "begun",
+        "incomplete",
+        "old"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_100_scope",
+          "inputs": {
+            "membershipAmended": {
+              "var": "amended"
+            },
+            "particularMatter": {
+              "var": "matter"
+            },
+            "begun": {
+              "var": "begun"
+            },
+            "notCompleted": {
+              "var": "incomplete"
+            },
+            "underOldDirection": {
+              "var": "old"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "incomplete"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The transition requires an incomplete matter at amendment."
+    },
+    {
+      "id": "asic-delegation-seal",
+      "variables": [
+        "function",
+        "writing",
+        "seal"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_102_form",
+          "inputs": {
+            "asicFunctionOrPower": {
+              "var": "function"
+            },
+            "writing": {
+              "var": "writing"
+            },
+            "commonSeal": {
+              "var": "seal"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "seal"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Delegation must be in writing under the common seal."
+    },
+    {
+      "id": "asic-delegation-apra",
+      "variables": [
+        "staff",
+        "agreement"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_102_apra",
+          "inputs": {
+            "apraStaff": {
+              "var": "staff"
+            },
+            "ceoWrittenAgreement": {
+              "var": "agreement"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "var": "staff"
+          },
+          {
+            "not": {
+              "var": "agreement"
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "APRA staff require written CEO agreement."
+    },
+    {
+      "id": "asic-delegation-accc",
+      "variables": [
+        "staff",
+        "agreement"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_102_accc",
+          "inputs": {
+            "acccStaffOrEngaged": {
+              "var": "staff"
+            },
+            "chairWrittenAgreement": {
+              "var": "agreement"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "var": "staff"
+          },
+          {
+            "not": {
+              "var": "agreement"
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "Specified ACCC staff and engaged persons require written chair agreement."
+    },
+    {
+      "id": "asic-delegation-restricted",
+      "variables": [
+        "restricted",
+        "memberOrSenior"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_102_restricted",
+          "inputs": {
+            "restrictedFunction": {
+              "var": "restricted"
+            },
+            "memberOrSenior": {
+              "var": "memberOrSenior"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "var": "restricted"
+          },
+          {
+            "not": {
+              "var": "memberOrSenior"
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "Restricted functions require an ASIC member or senior staff member."
+    },
+    {
+      "id": "asic-delegation-prohibition",
+      "variables": [
+        "ministerDelegated"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_102_prohibited",
+          "inputs": {
+            "ministerDelegatedSpecifiedFunction": {
+              "var": "ministerDelegated"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "ministerDelegated"
+      },
+      "expect": "disjoint",
+      "interpretation": "Specified minister-delegated functions cannot be delegated onward."
+    },
+    {
+      "id": "asic-delegation-minister-overlap",
+      "variables": [
+        "listed",
+        "approval",
+        "ministerDelegated"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_102_minister",
+          "inputs": {
+            "listedRecipient": {
+              "var": "listed"
+            },
+            "ministerApproval": {
+              "var": "approval"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "ministerDelegated"
+      },
+      "expect": "overlap",
+      "interpretation": "Ministerial approval does not override the separate prohibition in subsection 2D."
+    },
+    {
+      "id": "asic-delegation-attribution",
+      "variables": [
+        "law",
+        "delegated",
+        "performed"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_102_deeming",
+          "inputs": {
+            "conferredByLaw": {
+              "var": "law"
+            },
+            "delegated": {
+              "var": "delegated"
+            },
+            "performedByDelegate": {
+              "var": "performed"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "delegated"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Attribution under subsection 6 requires delegation."
+    },
+    {
+      "id": "asic-meeting-request",
+      "variables": [
+        "written",
+        "two"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_103_convene",
+          "inputs": {
+            "writtenRequest": {
+              "var": "written"
+            },
+            "atLeastTwoMembers": {
+              "var": "two"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "two"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "A written request requires at least two members to compel convening."
     }
   ]
 }

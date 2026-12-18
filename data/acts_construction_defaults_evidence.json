@@ -1,0 +1,51 @@
+{
+  "source_key": "acts-interpretation-act-1901",
+  "version_id": "C2026C00117",
+  "source_sha256": "0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d",
+  "source_url": "https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub",
+  "extractor_version": 5,
+  "sections": {
+    "10": {
+      "provision_key": "v3:54ada7ae76f540228f1876820f30191ab055fc850df512132fbea694c0c65cd5",
+      "locator": "Part 4 — Amendment, repeal and expiry of Acts / section 10 References to amended or re ‑ enacted Acts",
+      "text": "10 References to amended or re ‑ enacted Acts\nWhere an Act contains a reference to a short title that is or was provided by law for the citation of another Act as originally enacted, or of another Act as amended, then:\n(a) the reference shall be construed as a reference to that other Act as originally enacted and as amended from time to time; and\n(b) where that other Act has been repealed and re ‑ enacted, with or without modifications, the reference shall be construed as including a reference to the re ‑ enacted Act as originally enacted and as amended from time to time; and\n(c) if a provision of the other Act is repealed and re ‑ enacted (including where the other Act is repealed and re ‑ enacted), with or without modifications, a reference to the repealed provision extends to any corresponding re ‑ enacted provision (whether or not the re ‑ enacted provision has the same number as the repealed provision).",
+      "text_sha256": "2469a7c5394f51b313eb3dc9f9844ab741318e951d44c950bb9416c1cdb333c0"
+    },
+    "12": {
+      "provision_key": "v3:98c48e6287c1d32dbedb3b23439cbcfa45057777f7189e72399bad6e7ef023af",
+      "locator": "Part 5 — General interpretation rules / section 12 Every section a substantive enactment",
+      "text": "12 Every section a substantive enactment\nEvery section of an Act shall have effect as a substantive enactment without introductory words.",
+      "text_sha256": "6a9d52a12f56bc36d22e8aa9fb89e6a43f29d323561db8933a08e755eb8912ab"
+    },
+    "13": {
+      "provision_key": "v3:33dc9a5ab529c36f0899e95dd1a7a7401904583176aa93d0db08a8623be2021c",
+      "locator": "Part 5 — General interpretation rules / section 13 Material that is part of an Act",
+      "text": "13 Material that is part of an Act\n(1) All material from and including the first section of an Act to the end of:\n(a) if there are no Schedules to the Act—the last section of the Act; or\n(b) if there are one or more Schedules to the Act—the last Schedule to the Act;\nis part of the Act.\n(2) The following are also part of an Act:\n(a) the long title of the Act;\n(b) any Preamble to the Act;\n(c) the enacting words for the Act;\n(d) any heading to a Chapter, Part, Division or Subdivision appearing before the first section of the Act.\n(3) However, text is not part of an Act, or a compilation of an Act within the meaning of the Legislation Act 2003 , if the text:\n(a) only indicates the effect of an element of the Act; and\n(b) is accessible in an electronic version of the Act or compilation; and\n(c) does not appear in the printed text of the Act (or any amendment of the Act) as enacted by the Parliament, or any other printed version of the Act or compilation.\nNote: This text is known as alternative text or “alt text”. Alternative text may be accessible in an electronic version of an Act or compilation that is published on an approved website under the Legislation Act 2003 . This text may, for example, aurally indicate the effect of a graphic image in an Act to assist users of the website who have visual disabilities.",
+      "text_sha256": "8a91c3927366451d9aac5d7e882eed8512be3196046ae6ee3ae2c81d362cf497"
+    },
+    "16": {
+      "provision_key": "v3:350319d51d7d2c55673bba33cc8f48fb71f88480452d081c80e97c6c82777273",
+      "locator": "Part 5 — General interpretation rules / section 16 References to the Sovereign",
+      "text": "16 References to the Sovereign\nIn any Act references to the Sovereign reigning at the time of the passing of such Act, or to the Crown, shall be construed as references to the Sovereign for the time being.",
+      "text_sha256": "dc52265d075cc14bf297585f67b54d1f05d73b6bec267e77111a73a0131617d4"
+    },
+    "34": {
+      "provision_key": "v3:5c6f5a22d929db4888b28ca04b4c2ad1b6e9dbd8dcd57f3f227ab365324a0c3b",
+      "locator": "Part 7 — Powers, functions and duties / section 34 Power to hear and determine a matter includes power to receive evidence and examine witnesses etc.",
+      "text": "34 Power to hear and determine a matter includes power to receive evidence and examine witnesses etc.\nAny court, Judge, justice of the peace, officer, commissioner, arbitrator, or other person authorised by law, or by consent of parties, to hear and determine any matter, shall have authority to receive evidence and examine witnesses and to administer an oath or affirmation to all witnesses legally called before them respectively.",
+      "text_sha256": "8ce27e18d25adbbe59daf31294a3834e118c86b18af794a36ffffc2e1160f7aa"
+    },
+    "35": {
+      "provision_key": "v3:5d772621269ec53f216b624ac399c9e798c8a3cfd719dbaa9dbf9bf821981426",
+      "locator": "Part 8 — Distance, time and age / section 35 Measurement of distance",
+      "text": "35 Measurement of distance\nIn the measurement of any distance for the purposes of any Act, that distance shall be measured in a straight line on a horizontal plane.",
+      "text_sha256": "2938e0a515d0c7e0f8dc24fc8248981cb9353dbb6b4401d382da9be4fd8b8adc"
+    },
+    "37": {
+      "provision_key": "v3:c2c43b55e8fddaf36d25e13bcbd8c8598ef37768bc2a6697e4715aa4abe2db74",
+      "locator": "Part 8 — Distance, time and age / section 37 Expressions of time",
+      "text": "37 Expressions of time\nWhere in an Act any reference to time occurs, such time shall, unless it is otherwise specifically stated, be deemed in each State or part of the Commonwealth to mean the legal time in that State or part of the Commonwealth.",
+      "text_sha256": "ab18ef5eefbb88fd8602e52e34de63aaff248499e7f129a480453e03f34c9bf8"
+    }
+  }
+}

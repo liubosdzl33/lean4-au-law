@@ -1,0 +1,8 @@
+{
+  "source_key": "acts-interpretation-act-1901",
+  "version_id": "C2026C00117",
+  "source_sha256": "0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d",
+  "source_url": "https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub",
+  "model_path": "LeanAuLaw/Commonwealth/ActsConstructionDefaults.lean",
+  "evidence_sha256": "6e23ecad9954fc22662e05e017c86ccc008069841f6d7456f6fe52898602aa4c"
+}

@@ -105,6 +105,15 @@ try {
   await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Law index', exact: true }).click();
   await page.getByRole('searchbox', { name: 'Search laws' }).fill('Constitution');
   await page.getByRole('button', { name: 'Clear filters' }).click();
+  await page.getByRole('searchbox', { name: 'Search laws' }).fill('Acts Interpretation Act 1901');
+  await page.locator('.law-table tbody tr').filter({ hasText: 'C2026C00117' })
+    .getByRole('link', { name: 'Acts Interpretation Act 1901' }).click();
+  await page.getByRole('link', { name: /Acts construction defaults/ }).click();
+  await page.getByRole('heading', { name: 'Inspect Lean source' }).waitFor();
+  await page.getByRole('searchbox', { name: 'Find in this file' }).fill('theorem included_material_cannot_be_alternative_text');
+  await page.getByRole('button', { name: 'Next match' }).click();
+  await page.locator('.selected-line').getByText(/theorem included_material_cannot_be_alternative_text/).waitFor();
+  await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Law index', exact: true }).click();
   await page.getByRole('searchbox', { name: 'Search laws' }).fill('Commonwealth Electoral Act 1918');
   await page.locator('.law-table tbody tr').getByRole('link', { name: 'Commonwealth Electoral Act 1918' }).click();
   assert.match(await page.getByRole('link', { name: 'View Lean source' }).getAttribute('href'), /ElectoralEnrolment\.lean/);

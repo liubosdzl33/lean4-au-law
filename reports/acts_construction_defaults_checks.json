@@ -1,0 +1,26 @@
+{
+  "source_key": "acts-interpretation-act-1901",
+  "version_id": "C2026C00117",
+  "source_sha256": "0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d",
+  "evidence_sha256": "6e23ecad9954fc22662e05e017c86ccc008069841f6d7456f6fe52898602aa4c",
+  "model_sha256": "8785a9daaff8c524ec8e40602fd3d96bce6927a7f2e647287a0db7894b11f609",
+  "finite_cases": {
+    "readAsAmended10": 2,
+    "measurement35": 2,
+    "includesReenactment10": 4,
+    "evidencePower34": 4,
+    "localLegalTime37": 4,
+    "interaction_reenactment_implies_amended": 4,
+    "extendsToCorresponding10": 8,
+    "alternativeText13": 8,
+    "oathPower34": 8,
+    "included13": 48,
+    "currentSovereign16": 3,
+    "sectionEffect12.substantive": 1,
+    "sectionEffect12.requiresIntroductoryWords": 1,
+    "interaction_local_and_specific_time": 4,
+    "interaction_inclusion_excludes_alternative_text": 48
+  },
+  "total_cases": 149,
+  "limits": "Cases check the selected encodings. Source interpretation, contrary intention and other grounds remain open."
+}

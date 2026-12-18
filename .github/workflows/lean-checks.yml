@@ -57,6 +57,10 @@ jobs:
           python3 tools/draft_gst_tax_documents.py --check --verify-lean
           python3 tools/compare_gst_tax_documents_drafts.py --check --verify-lean
           lake env lean examples/GstTaxDocuments.lean
+      - name: Check Acts construction defaults
+        run: |
+          python3 tools/check_acts_construction_defaults.py --check --verify-lean
+          python3 tools/draft_acts_construction_defaults.py --check --verify-lean
       - name: Check electoral nominations
         run: |
           python3 tools/verify_electoral_nominations.py --check --verify-lean

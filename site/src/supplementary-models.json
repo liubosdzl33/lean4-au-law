@@ -145,5 +145,12 @@
     "source_pins": "data/electoral_nominations_source.json",
     "model_path": "LeanAuLaw/Commonwealth/ElectoralNominations.lean",
     "label": "Electoral nominations"
+  },
+  {
+    "source_key": "acts-interpretation-act-1901",
+    "version_id": "C2026C00117",
+    "source_pins": "data/acts_construction_defaults_source.json",
+    "model_path": "LeanAuLaw/Commonwealth/ActsConstructionDefaults.lean",
+    "label": "Acts construction defaults"
   }
 ]

@@ -1,0 +1,350 @@
+{
+  "config": {
+    "source_key": "acts-interpretation-act-1901",
+    "version_id": "C2026C00117",
+    "source_sha256": "0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d",
+    "model": "qwen3:8b",
+    "jobs": {
+      "13(3)": {
+        "binding": {
+          "section": "13",
+          "focus": "3",
+          "start": 533,
+          "end": 1328,
+          "sha256": "9f62d5b141bfb6802e8fb7610ccac6690eb842b79e868855d18b492d6822737a",
+          "provision_key": "v3:33dc9a5ab529c36f0899e95dd1a7a7401904583176aa93d0db08a8623be2021c"
+        },
+        "task": "Determine whether the section 13(3) alternative-text exclusion applies.",
+        "inputs": [
+          "only_indicates_effect",
+          "electronically_accessible",
+          "absent_from_printed"
+        ]
+      },
+      "16": {
+        "binding": {
+          "section": "16",
+          "focus": "",
+          "start": 0,
+          "end": 205,
+          "sha256": "dc52265d075cc14bf297585f67b54d1f05d73b6bec267e77111a73a0131617d4",
+          "provision_key": "v3:350319d51d7d2c55673bba33cc8f48fb71f88480452d081c80e97c6c82777273"
+        },
+        "task": "Determine whether the reference is construed as the Sovereign for the time being.",
+        "inputs": [
+          "sovereign_at_passing",
+          "reference_to_crown"
+        ]
+      },
+      "37": {
+        "binding": {
+          "section": "37",
+          "focus": "",
+          "start": 0,
+          "end": 247,
+          "sha256": "ab18ef5eefbb88fd8602e52e34de63aaff248499e7f129a480453e03f34c9bf8",
+          "provision_key": "v3:c2c43b55e8fddaf36d25e13bcbd8c8598ef37768bc2a6697e4715aa4abe2db74"
+        },
+        "task": "Determine whether the local legal-time default applies.",
+        "inputs": [
+          "time_reference_in_act",
+          "otherwise_specifically_stated"
+        ]
+      }
+    }
+  },
+  "drafts": {
+    "13(3)": {
+      "binding": {
+        "section": "13",
+        "focus": "3",
+        "start": 533,
+        "end": 1328,
+        "sha256": "9f62d5b141bfb6802e8fb7610ccac6690eb842b79e868855d18b492d6822737a",
+        "provision_key": "v3:33dc9a5ab529c36f0899e95dd1a7a7401904583176aa93d0db08a8623be2021c"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 4008.33,
+            "prompt_sha256": "c0d8b5141ed01381aed2c145ad5c6d2b270be5f2afe5dec39a0ecc0e1d1ea458",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 495,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 257,
+            "load_duration_ns": 133063843,
+            "input_vocabulary": [
+              "only_indicates_effect",
+              "electronically_accessible",
+              "absent_from_printed"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "applies_alternative_text_exclusion",
+        "meaning": "true means the section 13(3) alternative-text exclusion applies",
+        "inputs": [
+          "only_indicates_effect",
+          "electronically_accessible",
+          "absent_from_printed"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "only_indicates_effect",
+              "value": true
+            },
+            {
+              "input": "electronically_accessible",
+              "value": true
+            },
+            {
+              "input": "absent_from_printed",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "does not model the legal context of 'element of the Act' in 'only indicates the effect of an element of the Act'",
+          "does not model the definition of 'electronic version of the Act or compilation' in 'is accessible in an electronic version of the Act or compilation'",
+          "does not model the definition of 'printed text of the Act (or any amendment of the Act) as enacted by the Parliament, or any other printed version of the Act or compilation' in 'does not appear in the printed text of the Act'"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "only_indicates_effect"
+          },
+          {
+            "var": "electronically_accessible"
+          },
+          {
+            "var": "absent_from_printed"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 263,
+        "sha256": "80f4b2fbf807a0e147fbed0a8d87f5b15fa70c1ce2eacd2441353631851420b5",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "comparison": {
+        "cases": 8,
+        "mismatches": []
+      }
+    },
+    "16": {
+      "binding": {
+        "section": "16",
+        "focus": "",
+        "start": 0,
+        "end": 205,
+        "sha256": "dc52265d075cc14bf297585f67b54d1f05d73b6bec267e77111a73a0131617d4",
+        "provision_key": "v3:350319d51d7d2c55673bba33cc8f48fb71f88480452d081c80e97c6c82777273"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2624.73,
+            "prompt_sha256": "3aab12bcfa7a92d5c598410ffbbfd49bdb7b15477d763a64328f282bff21366d",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 346,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 188,
+            "load_duration_ns": 126782889,
+            "input_vocabulary": [
+              "sovereign_at_passing",
+              "reference_to_crown"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "reference_is_sovereign",
+        "meaning": "true means the reference is construed as the Sovereign for the time being",
+        "inputs": [
+          "sovereign_at_passing",
+          "reference_to_crown"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "sovereign_at_passing",
+              "value": true
+            },
+            {
+              "input": "reference_to_crown",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L2",
+        "limitations": [
+          "Does not model the legal context of the Act or the specific interpretation rules beyond the stated condition",
+          "Does not model the temporal aspect of 'for the time being' beyond the binary condition",
+          "Does not model the distinction between 'Sovereign reigning at the time of the passing' and 'Sovereign for the time being'"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "sovereign_at_passing"
+          },
+          {
+            "var": "reference_to_crown"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 31,
+        "end": 205,
+        "sha256": "ed341d9a93003eedbec21d689da92e9731776b2f4eda4ddeef90ba79f06d3a59",
+        "truth_table_rows": 4,
+        "true_rows": 1
+      },
+      "comparison": {
+        "cases": 4,
+        "mismatches": [
+          {
+            "inputs": {
+              "sovereign_at_passing": false,
+              "reference_to_crown": true
+            },
+            "candidate": false,
+            "reference": true
+          },
+          {
+            "inputs": {
+              "sovereign_at_passing": true,
+              "reference_to_crown": false
+            },
+            "candidate": false,
+            "reference": true
+          }
+        ]
+      }
+    },
+    "37": {
+      "binding": {
+        "section": "37",
+        "focus": "",
+        "start": 0,
+        "end": 247,
+        "sha256": "ab18ef5eefbb88fd8602e52e34de63aaff248499e7f129a480453e03f34c9bf8",
+        "provision_key": "v3:c2c43b55e8fddaf36d25e13bcbd8c8598ef37768bc2a6697e4715aa4abe2db74"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1904.91,
+            "prompt_sha256": "71616d14d9e45fe86e29661a6fa2d95112fb11176dad16c0ff605400f20a01f6",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 348,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 170,
+            "load_duration_ns": 131155660,
+            "input_vocabulary": [
+              "time_reference_in_act",
+              "otherwise_specifically_stated"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "local_legal_time_default_applies",
+        "meaning": "true means the legal time in the State or part of the Commonwealth is the default time reference unless otherwise specifically stated.",
+        "inputs": [
+          "time_reference_in_act",
+          "otherwise_specifically_stated"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "time_reference_in_act",
+              "value": true
+            },
+            {
+              "input": "otherwise_specifically_stated",
+              "value": false
+            }
+          ],
+          [
+            {
+              "input": "time_reference_in_act",
+              "value": false
+            },
+            {
+              "input": "otherwise_specifically_stated",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L2",
+        "limitations": [
+          "The subsection does not model the specific legal time definitions for each State or part of the Commonwealth.",
+          "It does not model the mechanism by which legal time is determined in each jurisdiction."
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "time_reference_in_act"
+              },
+              {
+                "not": {
+                  "var": "otherwise_specifically_stated"
+                }
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "not": {
+                  "var": "time_reference_in_act"
+                }
+              },
+              {
+                "var": "otherwise_specifically_stated"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 23,
+        "end": 247,
+        "sha256": "150b6334017187de9cbea255605c7c4266ef0a26f5deecfcd0d665f92520eebb",
+        "truth_table_rows": 4,
+        "true_rows": 2
+      },
+      "comparison": {
+        "cases": 4,
+        "mismatches": [
+          {
+            "inputs": {
+              "time_reference_in_act": false,
+              "otherwise_specifically_stated": true
+            },
+            "candidate": true,
+            "reference": false
+          }
+        ]
+      }
+    }
+  }
+}

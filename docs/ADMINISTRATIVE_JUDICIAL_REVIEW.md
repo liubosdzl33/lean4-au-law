@@ -48,6 +48,9 @@ lake env lean examples/JudicialReviewOmbudsmanInteraction.lean
 ```
 
 With the pinned EPUB cached, add `--verify-source` to the first verifier.
+The draft checks use committed provision extracts checked against the section
+fingerprints. Use `tools/bound_provisions.py --help` to verify those extracts
+against the cached publisher file.
 The [check record](../reports/administrative_judicial_review_checks.json)
 covers 287 finite cases and six interaction assertions. The
 [conflict report](../reports/administrative_judicial_review_conflicts.md)

@@ -9,11 +9,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from tools.model_workload_lock import acquire_model_workload_lock
-from tools.plan_review_worklist import load_provisions
+from tools.bound_provisions import load_bound_provisions
 from tools.plan_source_segments import check_lean
 from tools.propose_boolean_rule import focused_span, lean_candidate, request_candidate, validate_candidate
 from tools.run_campaign_queue import atomic_write
-from tools.verify_administrative_judicial_review import PINS, source_pins
+from tools.verify_administrative_judicial_review import PINS
 from tools.verify_administrative_judicial_review import source
 
 OUTPUT = ROOT / "reports/administrative_judicial_review_drafts.json"
@@ -35,9 +35,7 @@ def digest(text):
 
 def bindings():
     s = source()
-    if source_pins() != json.loads(PINS.read_text()):
-        raise ValueError("source pins differ")
-    provisions = {p["label"]: p for p in load_provisions(s)}
+    provisions = load_bound_provisions(s, PINS, ROOT / "data/administrative_judicial_review_draft_provisions.json")
     result = {}
     for key, (section, focus, task, vocabulary) in JOBS.items():
         provision = provisions[section]

@@ -46,6 +46,9 @@ lake env lean examples/FOIPrivacyPublicationInteraction.lean
 ```
 
 With the pinned EPUB cached, add `--verify-source` to the first verifier.
+The draft checks use committed provision extracts checked against the section
+fingerprints. Use `tools/bound_provisions.py --help` to verify those extracts
+against the cached publisher file.
 The [check record](../reports/foi_publication_checks.json) covers 193 finite
 cases and nine interaction assertions. The [conflict report](../reports/foi_publication_conflicts.md)
 explains the interaction with the Privacy Act and the local draft results.

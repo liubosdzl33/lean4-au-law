@@ -1,0 +1,26 @@
+{
+  "source_key": "freedom-of-information-act-1982",
+  "version_id": "C2026C00433",
+  "source_sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e",
+  "source_url": "https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub",
+  "provisions": {
+    "10": {
+      "label": "10",
+      "locator": "Part II — Information publication scheme / Division 5 — Miscellaneous / section 10 Unpublished operational information",
+      "provision_key": "v3:3cd549b2724d6f222586213c9d21feb6e49c6b2a01fe7489566479d1c2f8477b",
+      "text": "10 Unpublished operational information\nScope\n(1) This section applies if:\n(a) part (or all) of an agency’s operational information (the unpublished information ), in relation to a function or power of the agency, is not published by the agency in accordance with this Part; and\n(b) a person engages in conduct relevant to the performance of the function or the exercise of the power; and\n(c) at the time of engaging in that conduct:\n(i) the person was not aware of the unpublished information; and\n(ii) the agency had been in existence for more than 12 months.\nNote: An agency’s operational information is required to be published by the agency (see sections 8 and 8A).\nNo prejudice from lack of awareness of unpublished information\n(2) The person must not be subjected to any prejudice only because of the application to that conduct of any rule, guideline or practice in the unpublished information, if the person could lawfully have avoided that prejudice had he or she been aware of the unpublished information."
+    },
+    "11C": {
+      "label": "11C",
+      "locator": "Part III — Access to documents / section 11C Publication of information in accessed documents",
+      "provision_key": "v3:bbabb7d2ed72c27f3e57eb9de356f0e34291957918bbc3056d99b1975798691c",
+      "text": "11C Publication of information in accessed documents\nScope\n(1) This section applies to information if an agency or Minister gives a person access to a document under section 11A containing the information, except in the case of any of the following:\n(a) personal information about any person, if it would be unreasonable to publish the information;\n(b) information about the business, commercial, financial or professional affairs of any person, if it would be unreasonable to publish the information;\n(c) other information of a kind determined by the Information Commissioner under subsection (2), if it would be unreasonable to publish the information;\n(d) any information, if it is not reasonably practicable to publish the information under this section because of the extent of any modifications to a document (or documents) necessary to delete information mentioned in paragraphs (a) to (c).\n(2) The Information Commissioner may, by legislative instrument, make a determination for the purposes of paragraph (1)(c).\nPublication\n(3) The agency, or the Minister, must publish the information to members of the public generally on a website by:\n(a) making the information available for downloading from the website; or\n(b) publishing on the website a link to another website, from which the information can be downloaded; or\n(c) publishing on the website other details of how the information may be obtained.\n(4) The agency may impose a charge on a person for accessing the information only if:\n(a) the person does not directly access the information by downloading it from the website (or another website); and\n(b) the charge is to reimburse the agency for a specific reproduction cost, or other specific incidental costs, incurred in giving the person access to that particular information.\n(5) If there is a charge for accessing the information, the agency or Minister must publish details of the charge in the same way as the information is published under this section.\nTime limit for publication\n(6) The agency or Minister must comply with this section within 10 working days after the day the person is given access to the document.\n(7) In this section:\nworking day means a day that is not:\n(a) a Saturday; or\n(b) a Sunday; or\n(c) a public holiday in the place where the function of publishing the information under this section is to be performed."
+    },
+    "8C": {
+      "label": "8C",
+      "locator": "Part II — Information publication scheme / Division 2 — Information to be published / section 8C Information to be published—restrictions",
+      "provision_key": "v3:91a53f5e26c4558d3521bee9069974505c63292c6660e75fa10ee8dddfc018dc",
+      "text": "8C Information to be published—restrictions\nExempt documents\n(1) An agency is not required under this Part to publish exempt matter.\nPublication prohibited or restricted by other legislation\n(2) If an enactment, or a Norfolk Island law, restricts or prohibits the publication of particular information, an agency is not required under this Part to publish the information otherwise than as permitted or required by the enactment or law.\nOperation of restrictions\n(3) This section applies despite section 8."
+    }
+  }
+}

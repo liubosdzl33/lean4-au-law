@@ -70,6 +70,8 @@ jobs:
           python3 tools/draft_environmental_referral_reform.py --check
           python3 tools/compare_environmental_referral_reform_drafts.py --check --verify-lean
           lake env lean examples/EnvironmentalReferralReformInteraction.lean
+          python3 tools/verify_environmental_assessment.py --check --verify-lean
+          lake env lean examples/EnvironmentalAssessmentInteraction.lean
       - name: Check environmental referrals
         run: |
           python3 tools/verify_environmental_referrals.py --check --verify-lean

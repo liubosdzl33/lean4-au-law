@@ -1,0 +1,13 @@
+{
+  "model_sha256": "fcb23cde77372fc1f59b69f1095add749430acf5e1617b0ffdf0353fad22d592",
+  "pins_sha256": "aacf3e66a2a9cf2b7a9b51710e5899bb90737f4e89f54e1f1aa37eee56e096e3",
+  "scenarios": {
+    "applicationValid": 8,
+    "groundsSatisfied": 8,
+    "exemptible": 23,
+    "mayGrant": 184,
+    "noticeCompliant": 256
+  },
+  "assignments": 479,
+  "limits": "Finite screens assume valid standard labels and supplied Director findings. Eligibility does not compel a grant."
+}

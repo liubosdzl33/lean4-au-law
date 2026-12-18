@@ -1,0 +1,370 @@
+{
+  "config": {
+    "source_key": "vic-residential-tenancies-rooming-house-standards-regulations-2023",
+    "version_id": "002",
+    "source_sha256": "fc6fe0ea2c8bb1dcfcafcc84e93d0cd1ac968eca4fe4350042fe2b8809926f8f",
+    "model": "qwen3:8b",
+    "jobs": {
+      "31": "Which rooming house standards may the Director exempt and what forms can an exemption take?",
+      "32": "Who may apply for an exemption and what form must the application take?",
+      "33": "On what grounds may the Director grant an exemption, and what safety restriction applies?",
+      "34": "What notice must the Director give after considering an application and what must a grant notice include?"
+    }
+  },
+  "drafts": {
+    "31": {
+      "binding": {
+        "section": "31",
+        "text_sha256": "0a6c61999599c00b53447a1220541908e5ba6f06b210c08334facb178329fa7b"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2914.98,
+            "prompt_sha256": "0914f6a078e60b64e439abf183095d371f31c4dd18e8fde0c4208d5ec3b147db",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 474,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 220,
+            "load_duration_ns": 132727624
+          }
+        }
+      ],
+      "candidate": {
+        "name": "exemption_granted",
+        "meaning": "true means the Director has granted an exemption as per the conditions in the regulation",
+        "inputs": [
+          "exemption_requested",
+          "standard_exempted",
+          "exemption_type",
+          "exemption_limitation",
+          "exemption_conditions"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "exemption_requested",
+              "value": true
+            },
+            {
+              "input": "standard_exempted",
+              "value": true
+            },
+            {
+              "input": "exemption_type",
+              "value": true
+            },
+            {
+              "input": "exemption_limitation",
+              "value": true
+            },
+            {
+              "input": "exemption_conditions",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "exemption_granted depends on the Director's discretion",
+          "exemption_type and exemption_limitation are not explicitly defined in the text",
+          "exemption_conditions are not fully specified in the source"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "exemption_requested"
+          },
+          {
+            "var": "standard_exempted"
+          },
+          {
+            "var": "exemption_type"
+          },
+          {
+            "var": "exemption_limitation"
+          },
+          {
+            "var": "exemption_conditions"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 141,
+        "sha256": "d1ac80d07747ce281d9bc63e582c33db3d5765beb6a1442d7b0006d3a2e7ce20",
+        "truth_table_rows": 32,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_exemption_granted (arg_exemption_requested arg_standard_exempted arg_exemption_type arg_exemption_limitation arg_exemption_conditions : Bool) : Bool :=\n  (arg_exemption_requested && arg_standard_exempted && arg_exemption_type && arg_exemption_limitation && arg_exemption_conditions)\ntheorem candidate_exemption_granted_has_true_case : candidate_exemption_granted true true true true true = true := by decide\ntheorem candidate_exemption_granted_has_false_case : candidate_exemption_granted false false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "32": {
+      "binding": {
+        "section": "32",
+        "text_sha256": "9544d8a2816b65a1c102ab579e0a0857b813baa0df60b04fa9d9fbe089a61ad5"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2070.24,
+            "prompt_sha256": "3ef1c5b05acac061e627621f3eb942f278e545198bb1858e3d02a8800f51b29b",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 361,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 153,
+            "load_duration_ns": 136213616
+          }
+        }
+      ],
+      "candidate": {
+        "name": "exemption_application_eligibility",
+        "meaning": "true means the applicant is a rooming house operator and the application is in writing in the approved form",
+        "inputs": [
+          "application_by_rooming_house_operator",
+          "application_in_approved_form"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "application_by_rooming_house_operator",
+              "value": true
+            },
+            {
+              "input": "application_in_approved_form",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "exemption_criteria_not_modelled",
+          "exemption_granting_criteria_not_modelled"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "application_by_rooming_house_operator"
+          },
+          {
+            "var": "application_in_approved_form"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 140,
+        "sha256": "06378d15e5591f94cdbf5b484589bdf07a4946497b8f31c4fb0bded259c0937c",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_exemption_application_eligibility (arg_application_by_rooming_house_operator arg_application_in_approved_form : Bool) : Bool :=\n  (arg_application_by_rooming_house_operator && arg_application_in_approved_form)\ntheorem candidate_exemption_application_eligibility_has_true_case : candidate_exemption_application_eligibility true true = true := by decide\ntheorem candidate_exemption_application_eligibility_has_false_case : candidate_exemption_application_eligibility false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "33": {
+      "binding": {
+        "section": "33",
+        "text_sha256": "3a48841f8c673b5d6e49a324f24a2e1fd28e5909e79a2fd755e820930bbc3257"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3112.05,
+            "prompt_sha256": "d330c5efbf1f5afb53e52b8390a404441a981f671575ac9360d793c8619403a5",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 606,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 238,
+            "load_duration_ns": 132415195
+          }
+        }
+      ],
+      "candidate": {
+        "name": "exemption_granted",
+        "meaning": "true means the Director grants an exemption under regulation 31",
+        "inputs": [
+          "nature_age_structure",
+          "competing_law_obligation",
+          "alternative_means",
+          "immediate_safety_threat"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "nature_age_structure",
+              "value": true
+            },
+            {
+              "input": "competing_law_obligation",
+              "value": true
+            },
+            {
+              "input": "alternative_means",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "immediate_safety_threat",
+              "value": false
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "exemption_granted does not account for the Director's discretion beyond the stated conditions",
+          "exemption_granted does not model the legal process of being 'satisfied' or 'considers' as described in the text",
+          "exemption_granted does not model the interaction between regulation 31 and regulation 33"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "nature_age_structure"
+              },
+              {
+                "var": "competing_law_obligation"
+              },
+              {
+                "var": "alternative_means"
+              }
+            ]
+          },
+          {
+            "not": {
+              "var": "immediate_safety_threat"
+            }
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 165,
+        "sha256": "a5b9f8a3abc648170ef0004b949dcbfdc3fe8e469ccc90acd7eb54b32e9e2cbb",
+        "truth_table_rows": 16,
+        "true_rows": 9,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_exemption_granted (arg_nature_age_structure arg_competing_law_obligation arg_alternative_means arg_immediate_safety_threat : Bool) : Bool :=\n  ((arg_nature_age_structure && arg_competing_law_obligation && arg_alternative_means) || (!arg_immediate_safety_threat))\ntheorem candidate_exemption_granted_has_true_case : candidate_exemption_granted false false false false = true := by decide\ntheorem candidate_exemption_granted_has_false_case : candidate_exemption_granted false false false true = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "34": {
+      "binding": {
+        "section": "34",
+        "text_sha256": "eae2ddf1f7408302e69164f8808168617cc4ef4b72ca756b1290ef53c4e1a502"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2805.84,
+            "prompt_sha256": "3b23ab4678fdc0b24a31ec867aa83dc1cfef3f0ec04f9c9c869097d9858fe829",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 574,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 187,
+            "load_duration_ns": 128457371
+          }
+        }
+      ],
+      "candidate": {
+        "name": "notice_must_include_details",
+        "meaning": "true means the notice must include the details specified in subsection (2) of reg 34",
+        "inputs": [
+          "exemption_granted",
+          "details_of_standards",
+          "exemption_type",
+          "exemption_conditions"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "exemption_granted",
+              "value": true
+            },
+            {
+              "input": "details_of_standards",
+              "value": true
+            },
+            {
+              "input": "exemption_type",
+              "value": true
+            },
+            {
+              "input": "exemption_conditions",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L8, L9, L10",
+        "limitations": [
+          "the notice must be given after considering an application",
+          "the details are required only if an exemption is granted"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "exemption_granted"
+          },
+          {
+            "var": "details_of_standards"
+          },
+          {
+            "var": "exemption_type"
+          },
+          {
+            "var": "exemption_conditions"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 371,
+        "end": 525,
+        "sha256": "7b5226c935814da7f759053a283032773a8c22b2e58f010c6c7d1a03e3012bf1",
+        "truth_table_rows": 16,
+        "true_rows": 1,
+        "line_ids": [
+          "L8",
+          "L9",
+          "L10"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_notice_must_include_details (arg_exemption_granted arg_details_of_standards arg_exemption_type arg_exemption_conditions : Bool) : Bool :=\n  (arg_exemption_granted && arg_details_of_standards && arg_exemption_type && arg_exemption_conditions)\ntheorem candidate_notice_must_include_details_has_true_case : candidate_notice_must_include_details true true true true = true := by decide\ntheorem candidate_notice_must_include_details_has_false_case : candidate_notice_must_include_details false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

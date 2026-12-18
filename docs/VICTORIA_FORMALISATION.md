@@ -922,3 +922,35 @@ python3 tools/check_victoria_rooming_envelope.py --check --verify-lean
 python3 -m tools.draft_vic_room_envelope --check
 python3 -m tools.compare_vic_room_envelope_drafts --check --verify-lean
 ```
+
+## Rooming-house exemptions
+
+[RoomingHouseExemptions](../LeanAuLaw/Victoria/RoomingHouseExemptions.lean)
+screens regulations 31–34 of authorised version 002 of the
+[Rooming House Standards Regulations](https://www.legislation.vic.gov.au/in-force/statutory-rules/residential-tenancies-rooming-house-standards-regulations-2023/002).
+The [source pins](../data/vic_room_exemptions_boundaries.json) bind the
+selected text to the publisher's PDF.
+
+The Director cannot exempt the standards listed in regulation 31.
+The screen checks the operator's written application, the alternative
+grounds and the immediate safety restriction. A qualifying application
+still leaves the grant to the Director's discretion. Notice checks distinguish
+a refusal from a grant and require the extent of a limited exemption.
+The caller supplies findings about the standards, grounds and safety.
+
+The [finite checks](../reports/vic_room_exemptions_checks.json) cover 479
+assignments. Four [local Qwen3 8B drafts](../reports/vic_room_exemptions_drafts.json)
+used 2,015 prompt tokens and 798 generated tokens.
+[Comparisons](../reports/vic_room_exemptions_comparisons.json) found two
+disagreements in 16 grounds assignments. Regulation 31 remains unbound
+because the draft omits the excluded standard labels and discretion.
+These are draft discrepancies. The screen does not determine whether
+an exemption should be granted.
+
+```sh
+lake build LeanAuLaw.Victoria.RoomingHouseExemptions
+python3 -m tools.verify_victoria_rooming_exemptions --download
+python3 tools/check_victoria_room_exemptions.py --check --verify-lean
+python3 -m tools.draft_vic_room_exemptions --check
+python3 -m tools.compare_vic_room_exemptions_drafts --check --verify-lean
+```

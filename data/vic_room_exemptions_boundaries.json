@@ -1,0 +1,13 @@
+{
+  "source_key": "vic-residential-tenancies-rooming-house-standards-regulations-2023",
+  "version_id": "002",
+  "source_sha256": "fc6fe0ea2c8bb1dcfcafcc84e93d0cd1ac968eca4fe4350042fe2b8809926f8f",
+  "extractor": "pdftotext-layout-whitespace-v1",
+  "model_path": "LeanAuLaw/Victoria/RoomingHouseExemptions.lean",
+  "section_sha256": {
+    "31": "6f3693459a59a8c58cc3f5085e2dc2890035fb03e27ead21d5860eaa6da8e280",
+    "32": "16ca1bc2e28a7e32084b845c3a1a2980b37ade3d88fd69294f37f4ec34fd2279",
+    "33": "3b16e8ae7d0908557cd2ff686c3391b6b627d4886149a4547856a87e59186d40",
+    "34": "0033737be8aeea2d94a959e38e3939433e32d626ba7f9325276fcdea5d4db3b1"
+  }
+}

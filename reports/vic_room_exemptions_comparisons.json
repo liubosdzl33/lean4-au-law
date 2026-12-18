@@ -1,0 +1,58 @@
+{
+  "draft_sha256": "d62a36e9031247ec43315b475a10bb7c8c85e9f9b5a4953b46168107ccaa64d9",
+  "model_sha256": "fcb23cde77372fc1f59b69f1095add749430acf5e1617b0ffdf0353fad22d592",
+  "pins_sha256": "aacf3e66a2a9cf2b7a9b51710e5899bb90737f4e89f54e1f1aa37eee56e096e3",
+  "limits": "Finite comparisons under supplied assumptions do not establish legal fidelity.",
+  "comparisons": [
+    {
+      "section": "31",
+      "status": "unbound",
+      "reason": "The draft does not identify excluded regulation numbers or represent the Director's discretion."
+    },
+    {
+      "section": "32",
+      "status": "compared",
+      "assignments": 4,
+      "differences": 0,
+      "examples": [],
+      "assumptions": "Assume the application is in writing. The draft has no separate writing input."
+    },
+    {
+      "section": "33",
+      "status": "compared",
+      "assignments": 16,
+      "differences": 2,
+      "examples": [
+        {
+          "findings": {
+            "nature": false,
+            "competing": false,
+            "alternative": false,
+            "threat": false
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "nature": true,
+            "competing": true,
+            "alternative": true,
+            "threat": true
+          },
+          "draft": true,
+          "reference": false
+        }
+      ],
+      "assumptions": "Assume each ground is a finding the Director is satisfied of. Compare necessary grounds and absence of an immediate safety threat, without compelling a grant."
+    },
+    {
+      "section": "34",
+      "status": "compared",
+      "assignments": 8,
+      "differences": 0,
+      "examples": [],
+      "assumptions": "Assume a written grant notice for a limited exemption with its extent stated. The draft does not represent refusal notices or the extent of a limited exemption."
+    }
+  ]
+}

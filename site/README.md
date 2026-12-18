@@ -56,7 +56,10 @@ the published URL.
 
 The supplied Law Firm template by htmlbeans informs the portal's wrapper,
 header and navigation, gallery introduction, and section and service-card
-structure. Selected rules from `markup-package/css/all.css` are retained in
+structure. Its `Documentation/index.html` also provides the pattern for a
+persistent section index and distinct content blocks. The portal adapts that
+index into a responsive “On this page” navigator with shareable section links.
+Selected rules from `markup-package/css/all.css` are retained in
 `src/vendor/law-firm-layout.css` with their source hash and scoped to the
 overview. Project styles adapt those rules for readable research content.
 The application also uses the Bootstrap 3.3.5 stylesheet and matching
@@ -76,6 +79,9 @@ with tutorials, how-to guides, reference and explanation. Tutorials teach
 through an example, how-to guides help complete a task, reference supports
 lookup, and explanation supplies context. Update the curated guide links in
 `src/main.tsx` and document descriptions in `scripts/build-index.mjs`.
+Each guide with section headings includes an outline. On smaller screens it
+opens as a disclosure above the text. Section links work on GitHub Pages and
+can be copied directly.
 The [tutorial](../docs/PORTAL_TUTORIAL.md), [how-to](../docs/PORTAL_HOW_TO.md),
 [reference](../docs/PORTAL_REFERENCE.md) and [explanation](../docs/PORTAL_EXPLANATION.md)
 describe the portal and its evidence boundaries.

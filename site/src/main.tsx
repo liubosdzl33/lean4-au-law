@@ -267,7 +267,15 @@ function DocsIntro() {
     <div className="breadcrumbs"><a href="#/">Portal</a><span>/</span> Documentation</div>
     <div className="eyebrow"><span className="pixel-dot"/> READER GUIDE</div>
     <h1>Documentation</h1>
-    <p className="doc-lead">Find a route into the project based on what you need. The guide follows the Diátaxis approach to documentation.</p>
+    <p className="doc-lead">Explore the project by task. The guides follow <a className="text-link" href="https://diataxis.fr/">Diátaxis</a>, which separates learning, practical instructions, reference and explanation.</p>
+    <div className="docs-start-panel">
+      <div><span className="overline">NEW TO THE PROJECT?</span>
+        <h2>Follow a provision into Lean</h2>
+        <p>See an official source, try a small rule and inspect its Lean definition. The example covers one selected provision.</p>
+      </div>
+      <a className="button primary" href="#/learn">Start the tutorial <Icon name="arrow" size={18}/></a>
+    </div>
+    <div className="docs-path-heading"><h2>Choose a guide</h2><p>Each path serves a different reading need.</p></div>
     <div className="docs-intro-grid">{paths.map(path => <section className="docs-intro-card" key={path.title}>
       <span className="card-icon"><Icon name={path.icon}/></span>
       <h2>{path.title}</h2><p>{path.description}</p>

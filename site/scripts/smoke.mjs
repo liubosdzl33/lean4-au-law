@@ -88,8 +88,14 @@ try {
   for (const name of ['Tutorials', 'How-to guides', 'Reference', 'Explanation']) {
     await page.getByRole('heading', { name, exact: true }).waitFor();
   }
+  await page.getByRole('link', { name: 'Start the tutorial' }).waitFor();
   await page.locator('.doc-article').getByRole('link', { name: 'Build and publish the portal' }).click();
   await page.getByRole('heading', { name: 'Build and publish the portal' }).waitFor();
+  const outline = page.getByRole('navigation', { name: 'On this page' });
+  await outline.getByRole('link', { name: 'Publish with GitHub Pages' }).click();
+  assert.match(page.url(), /section=publish-with-github-pages/);
+  await page.reload();
+  await page.getByRole('heading', { name: 'Publish with GitHub Pages' }).waitFor();
   await page.goto(base + '#/docs');
   await page.getByRole('link', { name: 'Explore the visual guides' }).click();
   await page.getByRole('heading', { name: 'Project posters', exact: true }).waitFor();
@@ -123,6 +129,11 @@ try {
   await page.getByRole('textbox', { name: 'Filter documents' }).fill('business records');
   await page.getByRole('complementary').getByRole('link', { name: 'Business records', exact: true }).click();
   await page.getByRole('heading', { name: 'Business records', exact: true }).waitFor();
+  const mobileOutline = page.locator('.outline-mobile');
+  await mobileOutline.locator('summary').click();
+  const mobileSection = mobileOutline.getByRole('link').first();
+  await mobileSection.click();
+  assert.equal(await mobileOutline.evaluate(el => el.open), false);
   if (process.env.PORTAL_SCREENSHOT) {
     await page.goto(base);
     await page.screenshot({ path: process.env.PORTAL_SCREENSHOT + '/mobile.png', fullPage: true });

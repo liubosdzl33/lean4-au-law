@@ -543,3 +543,47 @@ button, input, select { font-family: var(--sans); }
   .header-top-inner { font-size: .64rem; }
   .header-status-dot { display: none; }
 }
+
+/* The supplied Documentation template uses a persistent section index and
+   distinct content blocks. Adapt these for long, source-linked guides. */
+.docs-start-panel {
+  display: flex; align-items: center; justify-content: space-between; gap: 20px;
+  margin: 24px 0 30px; padding: 20px 22px;
+  border: 1px solid var(--line); border-left: 4px solid var(--accent-bright);
+  border-radius: 5px; background: var(--surface-2);
+}
+.docs-start-panel h2 { font-size: 1.65rem; margin: 5px 0; }
+.docs-start-panel p, .docs-path-heading p { color: var(--muted); }
+.docs-start-panel .button { flex-shrink: 0; }
+.docs-path-heading h2 { font-size: 1.8rem; margin-bottom: 3px; }
+.docs-path-heading + .docs-intro-grid { margin-top: 14px; }
+.document-reading-layout { min-width: 0; }
+.document-outline { min-width: 0; }
+.outline-desktop { display: none; }
+.outline-mobile {
+  border: 1px solid var(--line); border-radius: 5px; background: var(--surface);
+  margin: 18px 0; padding: 10px 14px;
+}
+.outline-mobile summary { cursor: pointer; font-weight: 700; color: var(--ink); }
+.outline-mobile summary span { color: var(--accent); }
+.document-outline ol { list-style: none; padding: 0; margin: 8px 0 0; }
+.document-outline li { margin: 0; }
+.document-outline a {
+  display: block; border-left: 2px solid transparent; padding: 5px 8px;
+  color: var(--muted); font-size: .84rem; line-height: 1.35;
+}
+.document-outline a:hover, .document-outline a[aria-current="location"] { color: var(--accent); }
+.document-outline a[aria-current="location"] { border-left-color: var(--accent-bright); font-weight: 700; }
+.document-outline .outline-level-3 a { padding-left: 19px; }
+.document-outline .outline-level-4 a { padding-left: 30px; }
+.markdown h2, .markdown h3, .markdown h4 { scroll-margin-top: 125px; }
+@media (min-width: 1200px) {
+  .document-reading-layout { display: grid; grid-template-columns: minmax(0, 1fr) 175px; gap: 26px; align-items: start; }
+  .document-outline { grid-column: 2; grid-row: 1; position: sticky; top: 120px; max-height: calc(100vh - 140px); overflow: auto; }
+  .document-reading-layout > .markdown { grid-column: 1; grid-row: 1; }
+  .outline-desktop { display: block; border-top: 2px solid var(--accent-bright); padding-top: 10px; }
+  .outline-mobile { display: none; }
+}
+@media (max-width: 720px) {
+  .docs-start-panel { flex-direction: column; align-items: start; gap: 13px; padding: 15px; }
+}

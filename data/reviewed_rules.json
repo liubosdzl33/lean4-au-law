@@ -193843,6 +193843,1072 @@
       "excerpt_sha256": "2d9a44044c2ae1a0ac412958ed4c4f33f3521ccce2da695b4eade19628da1960",
       "reviewed_on": "2026-12-18",
       "locator": "Part III — Access to documents / section 16 Transfer of requests"
+    },
+    {
+      "id": "foi_form_inspection",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph 20(1)(a) permits a reasonable opportunity to inspect.",
+      "boolean_inputs": [
+        "reasonableOpportunity"
+      ],
+      "formula": {
+        "var": "reasonableOpportunity"
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "20",
+      "provision_key": "v3:fe7785d4cf7486f3253aa485649675bc4d92ad41aa4eae2dc1b665d886370402",
+      "extractor_version": 5,
+      "excerpt_sha256": "6f22933197b20b72ea6f3a00cb91440025e49318bdb47bc24854c93bebbdffac",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part III — Access to documents / section 20 Forms of access"
+    },
+    {
+      "id": "foi_form_copy",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph 20(1)(b) permits provision of a copy by the agency or Minister.",
+      "boolean_inputs": [
+        "copyProvidedByAgencyOrMinister"
+      ],
+      "formula": {
+        "var": "copyProvidedByAgencyOrMinister"
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "20",
+      "provision_key": "v3:fe7785d4cf7486f3253aa485649675bc4d92ad41aa4eae2dc1b665d886370402",
+      "extractor_version": 5,
+      "excerpt_sha256": "6f22933197b20b72ea6f3a00cb91440025e49318bdb47bc24854c93bebbdffac",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part III — Access to documents / section 20 Forms of access"
+    },
+    {
+      "id": "foi_form_av",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph 20(1)(c) permits arrangements to hear or view sounds or images from an article or thing capable of reproducing them.",
+      "boolean_inputs": [
+        "reproducibleSoundsOrImages",
+        "arrangementsForAccess"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "reproducibleSoundsOrImages"
+          },
+          {
+            "var": "arrangementsForAccess"
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "20",
+      "provision_key": "v3:fe7785d4cf7486f3253aa485649675bc4d92ad41aa4eae2dc1b665d886370402",
+      "extractor_version": 5,
+      "excerpt_sha256": "6f22933197b20b72ea6f3a00cb91440025e49318bdb47bc24854c93bebbdffac",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part III — Access to documents / section 20 Forms of access"
+    },
+    {
+      "id": "foi_form_transcript",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph 20(1)(d) permits a written transcript for words recorded for sound reproduction, in shorthand or in codified form.",
+      "boolean_inputs": [
+        "wordsInSpecifiedForm",
+        "transcriptProvided"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "wordsInSpecifiedForm"
+          },
+          {
+            "var": "transcriptProvided"
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "20",
+      "provision_key": "v3:fe7785d4cf7486f3253aa485649675bc4d92ad41aa4eae2dc1b665d886370402",
+      "extractor_version": 5,
+      "excerpt_sha256": "6f22933197b20b72ea6f3a00cb91440025e49318bdb47bc24854c93bebbdffac",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part III — Access to documents / section 20 Forms of access"
+    },
+    {
+      "id": "foi_form_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 20(3) lists unreasonable interference, preservation or physical unsuitability, and qualified copyright infringement. Classifications are external.",
+      "boolean_inputs": [
+        "unreasonableInterference",
+        "preservationOrPhysicalUnsuitable",
+        "copyrightInfringement",
+        "excludedGovernmentCopyright",
+        "relatesToAgencyOrDepartmentAffairs"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "unreasonableInterference"
+          },
+          {
+            "var": "preservationOrPhysicalUnsuitable"
+          },
+          {
+            "and": [
+              {
+                "var": "copyrightInfringement"
+              },
+              {
+                "not": {
+                  "var": "excludedGovernmentCopyright"
+                }
+              },
+              {
+                "not": {
+                  "var": "relatesToAgencyOrDepartmentAffairs"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "20",
+      "provision_key": "v3:fe7785d4cf7486f3253aa485649675bc4d92ad41aa4eae2dc1b665d886370402",
+      "extractor_version": 5,
+      "excerpt_sha256": "6f22933197b20b72ea6f3a00cb91440025e49318bdb47bc24854c93bebbdffac",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part III — Access to documents / section 20 Forms of access"
+    },
+    {
+      "id": "foi_requested_form_required",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 20(2) requires the requested form subject to subsection (3) and section 22. The effect of section 22 is supplied.",
+      "boolean_inputs": [
+        "particularFormRequested",
+        "formException",
+        "section22DisplacesForm"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "particularFormRequested"
+          },
+          {
+            "not": {
+              "var": "formException"
+            }
+          },
+          {
+            "not": {
+              "var": "section22DisplacesForm"
+            }
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "20",
+      "provision_key": "v3:fe7785d4cf7486f3253aa485649675bc4d92ad41aa4eae2dc1b665d886370402",
+      "extractor_version": 5,
+      "excerpt_sha256": "6f22933197b20b72ea6f3a00cb91440025e49318bdb47bc24854c93bebbdffac",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part III — Access to documents / section 20 Forms of access"
+    },
+    {
+      "id": "foi_alternative_form_power",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 20(3) permits refusing the requested form and giving another when a listed ground applies.",
+      "boolean_inputs": [
+        "particularFormRequested",
+        "formException"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "particularFormRequested"
+          },
+          {
+            "var": "formException"
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "20",
+      "provision_key": "v3:fe7785d4cf7486f3253aa485649675bc4d92ad41aa4eae2dc1b665d886370402",
+      "extractor_version": 5,
+      "excerpt_sha256": "6f22933197b20b72ea6f3a00cb91440025e49318bdb47bc24854c93bebbdffac",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part III — Access to documents / section 20 Forms of access"
+    },
+    {
+      "id": "foi_charge_cap_applies",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 20(4) caps the substituted charge, subject to 17(1). Whether 17(1) displaces the cap is supplied as a legal assessment.",
+      "boolean_inputs": [
+        "particularFormRequested",
+        "refusedForFormGround",
+        "alternativeGiven",
+        "section17DisplacesCap"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "particularFormRequested"
+          },
+          {
+            "var": "refusedForFormGround"
+          },
+          {
+            "var": "alternativeGiven"
+          },
+          {
+            "not": {
+              "var": "section17DisplacesCap"
+            }
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "20",
+      "provision_key": "v3:fe7785d4cf7486f3253aa485649675bc4d92ad41aa4eae2dc1b665d886370402",
+      "extractor_version": 5,
+      "excerpt_sha256": "6f22933197b20b72ea6f3a00cb91440025e49318bdb47bc24854c93bebbdffac",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part III — Access to documents / section 20 Forms of access"
+    },
+    {
+      "id": "foi_defer_publication",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph 21(1)(a) permits deferral until the legally required publication period expires.",
+      "boolean_inputs": [
+        "requestReceived",
+        "publicationRequiredByLaw"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "requestReceived"
+          },
+          {
+            "var": "publicationRequiredByLaw"
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "21",
+      "provision_key": "v3:7168bac5f8f30a4a739b116b0fa001ccf1bc7e14bd789377453a259405476ac8",
+      "extractor_version": 5,
+      "excerpt_sha256": "7426de68da225458315ce5ae14097ac03c8b86b9f0d7a83a4c6ec039647e8f3a",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part III — Access to documents / section 21 Deferment of access"
+    },
+    {
+      "id": "foi_defer_presentation",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph 21(1)(b) permits deferral for a reasonable period after preparation for presentation to Parliament or specified availability.",
+      "boolean_inputs": [
+        "requestReceived",
+        "preparedForSpecifiedPresentationOrAvailability"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "requestReceived"
+          },
+          {
+            "var": "preparedForSpecifiedPresentationOrAvailability"
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "21",
+      "provision_key": "v3:7168bac5f8f30a4a739b116b0fa001ccf1bc7e14bd789377453a259405476ac8",
+      "extractor_version": 5,
+      "excerpt_sha256": "7426de68da225458315ce5ae14097ac03c8b86b9f0d7a83a4c6ec039647e8f3a",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part III — Access to documents / section 21 Deferment of access"
+    },
+    {
+      "id": "foi_defer_public_interest",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph 21(1)(c) permits deferral until an event or period after which release is no longer contrary to the public interest.",
+      "boolean_inputs": [
+        "requestReceived",
+        "prematureReleaseContraryToPublicInterest"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "requestReceived"
+          },
+          {
+            "var": "prematureReleaseContraryToPublicInterest"
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "21",
+      "provision_key": "v3:7168bac5f8f30a4a739b116b0fa001ccf1bc7e14bd789377453a259405476ac8",
+      "extractor_version": 5,
+      "excerpt_sha256": "7426de68da225458315ce5ae14097ac03c8b86b9f0d7a83a4c6ec039647e8f3a",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part III — Access to documents / section 21 Deferment of access"
+    },
+    {
+      "id": "foi_defer_parliament",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph 21(1)(d) requires the Minister to consider the document of such general public interest that Parliament should be informed first.",
+      "boolean_inputs": [
+        "requestReceived",
+        "ministerConsidersParliamentFirstAppropriate"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "requestReceived"
+          },
+          {
+            "var": "ministerConsidersParliamentFirstAppropriate"
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "21",
+      "provision_key": "v3:7168bac5f8f30a4a739b116b0fa001ccf1bc7e14bd789377453a259405476ac8",
+      "extractor_version": 5,
+      "excerpt_sha256": "7426de68da225458315ce5ae14097ac03c8b86b9f0d7a83a4c6ec039647e8f3a",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part III — Access to documents / section 21 Deferment of access"
+    },
+    {
+      "id": "foi_parliament_sitting_days",
+      "kind": "reviewed_natural_constant",
+      "review_note": "Paragraph 21(1)(d) specifies five sitting days of either House.",
+      "unit": "sitting_days",
+      "value": 5,
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "21",
+      "provision_key": "v3:7168bac5f8f30a4a739b116b0fa001ccf1bc7e14bd789377453a259405476ac8",
+      "extractor_version": 5,
+      "excerpt_sha256": "7426de68da225458315ce5ae14097ac03c8b86b9f0d7a83a4c6ec039647e8f3a",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part III — Access to documents / section 21 Deferment of access"
+    },
+    {
+      "id": "foi_defer_notice",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 21(2) requires indicating the period of deferment as far as practicable when informing the applicant of reasons.",
+      "boolean_inputs": [
+        "lawfullyDeferred",
+        "informingApplicantOfReasons"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "lawfullyDeferred"
+          },
+          {
+            "var": "informingApplicantOfReasons"
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "21",
+      "provision_key": "v3:7168bac5f8f30a4a739b116b0fa001ccf1bc7e14bd789377453a259405476ac8",
+      "extractor_version": 5,
+      "excerpt_sha256": "7426de68da225458315ce5ae14097ac03c8b86b9f0d7a83a4c6ec039647e8f3a",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part III — Access to documents / section 21 Deferment of access"
+    },
+    {
+      "id": "foi_edited_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 22(1) requires a refusal of exempt access or irrelevant disclosure decision, possible compliant editing, reasonable practicability and no apparent decline. Practicability considers modification and resources.",
+      "boolean_inputs": [
+        "decisionRefuseExempt",
+        "decisionDisclosureIrrelevant",
+        "possibleCopyRequiredUnder11A",
+        "excludesIrrelevant",
+        "reasonablyPracticable",
+        "applicantApparentDecline"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "var": "decisionRefuseExempt"
+              },
+              {
+                "var": "decisionDisclosureIrrelevant"
+              }
+            ]
+          },
+          {
+            "var": "possibleCopyRequiredUnder11A"
+          },
+          {
+            "var": "excludesIrrelevant"
+          },
+          {
+            "var": "reasonablyPracticable"
+          },
+          {
+            "not": {
+              "var": "applicantApparentDecline"
+            }
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "22",
+      "provision_key": "v3:a31b5f9e4fc4dc3bf3ee9d70f390adaddf2e055298f22b68cd5a581568b85a9b",
+      "extractor_version": 5,
+      "excerpt_sha256": "7a3b08472d48ff02b984e428e6d42aef18ba9ef67c89f96be9fa5daf91feb4ae",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part III — Access to documents / section 22 Access to edited copies with exempt or irrelevant matter deleted"
+    },
+    {
+      "id": "foi_edited_copy_duty",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 22(2) requires preparation and access to the edited copy when section 22 applies.",
+      "boolean_inputs": [
+        "section22Applies"
+      ],
+      "formula": {
+        "var": "section22Applies"
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "22",
+      "provision_key": "v3:a31b5f9e4fc4dc3bf3ee9d70f390adaddf2e055298f22b68cd5a581568b85a9b",
+      "extractor_version": 5,
+      "excerpt_sha256": "7a3b08472d48ff02b984e428e6d42aef18ba9ef67c89f96be9fa5daf91feb4ae",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part III — Access to documents / section 22 Access to edited copies with exempt or irrelevant matter deleted"
+    },
+    {
+      "id": "foi_edited_notice_required",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 22(3) requires written notice of preparation and deletion grounds, including the specified provision for exempt matter.",
+      "boolean_inputs": [
+        "section22Applies"
+      ],
+      "formula": {
+        "var": "section22Applies"
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "22",
+      "provision_key": "v3:a31b5f9e4fc4dc3bf3ee9d70f390adaddf2e055298f22b68cd5a581568b85a9b",
+      "extractor_version": 5,
+      "excerpt_sha256": "7a3b08472d48ff02b984e428e6d42aef18ba9ef67c89f96be9fa5daf91feb4ae",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part III — Access to documents / section 22 Access to edited copies with exempt or irrelevant matter deleted"
+    },
+    {
+      "id": "foi_edited_notice_complete",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 22(3) requires written notice of preparation, grounds and the specified provision for any exempt matter deleted.",
+      "boolean_inputs": [
+        "written",
+        "noticeOfPreparation",
+        "groundsForDeletions",
+        "exemptMatterDeleted",
+        "specifiedExemptionProvision"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "written"
+          },
+          {
+            "var": "noticeOfPreparation"
+          },
+          {
+            "var": "groundsForDeletions"
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "exemptMatterDeleted"
+                }
+              },
+              {
+                "var": "specifiedExemptionProvision"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "22",
+      "provision_key": "v3:a31b5f9e4fc4dc3bf3ee9d70f390adaddf2e055298f22b68cd5a581568b85a9b",
+      "extractor_version": 5,
+      "excerpt_sha256": "7a3b08472d48ff02b984e428e6d42aef18ba9ef67c89f96be9fa5daf91feb4ae",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part III — Access to documents / section 22 Access to edited copies with exempt or irrelevant matter deleted"
+    },
+    {
+      "id": "foi_whole_refusal_reasons_required",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 22(4) excludes section 26 for the whole-document refusal unless the applicant requests its written notice.",
+      "boolean_inputs": [
+        "wholeRefusalUnderSection22",
+        "applicantRequestsNotice"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "wholeRefusalUnderSection22"
+          },
+          {
+            "var": "applicantRequestsNotice"
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "22",
+      "provision_key": "v3:a31b5f9e4fc4dc3bf3ee9d70f390adaddf2e055298f22b68cd5a581568b85a9b",
+      "extractor_version": 5,
+      "excerpt_sha256": "7a3b08472d48ff02b984e428e6d42aef18ba9ef67c89f96be9fa5daf91feb4ae",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part III — Access to documents / section 22 Access to edited copies with exempt or irrelevant matter deleted"
+    },
+    {
+      "id": "foi_agency_decision_authorised",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 23(1) permits the responsible Minister or principal officer, or an agency officer subject to regulations and approved authority arrangements. Subsection (2) is separate.",
+      "boolean_inputs": [
+        "responsibleMinister",
+        "principalOfficer",
+        "agencyOfficer",
+        "regulationsPermit",
+        "withinAuthority",
+        "approvedArrangements"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "responsibleMinister"
+          },
+          {
+            "var": "principalOfficer"
+          },
+          {
+            "and": [
+              {
+                "var": "agencyOfficer"
+              },
+              {
+                "var": "regulationsPermit"
+              },
+              {
+                "var": "withinAuthority"
+              },
+              {
+                "var": "approvedArrangements"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "23",
+      "provision_key": "v3:d285f527d036022b68fb12e8422490691a0a7b38c877d0a0290b38cf122af524",
+      "extractor_version": 5,
+      "excerpt_sha256": "1e563c223318bc6de34d54b2e6ccceeed36605db34e0e66ff8a3f5316ab4a617",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part III — Access to documents / section 23 Decisions to be made by authorised persons"
+    },
+    {
+      "id": "foi_body_decision_authorised",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 23(2) permits the principal officer of a court or Schedule 1 body or an officer acting within approved authority, subject to regulations.",
+      "boolean_inputs": [
+        "courtOrSpecifiedBody",
+        "principalOfficer",
+        "bodyOfficer",
+        "regulationsPermit",
+        "withinAuthority",
+        "approvedArrangements"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "courtOrSpecifiedBody"
+          },
+          {
+            "or": [
+              {
+                "var": "principalOfficer"
+              },
+              {
+                "and": [
+                  {
+                    "var": "bodyOfficer"
+                  },
+                  {
+                    "var": "regulationsPermit"
+                  },
+                  {
+                    "var": "withinAuthority"
+                  },
+                  {
+                    "var": "approvedArrangements"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "23",
+      "provision_key": "v3:d285f527d036022b68fb12e8422490691a0a7b38c877d0a0290b38cf122af524",
+      "extractor_version": 5,
+      "excerpt_sha256": "1e563c223318bc6de34d54b2e6ccceeed36605db34e0e66ff8a3f5316ab4a617",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part III — Access to documents / section 23 Decisions to be made by authorised persons"
+    },
+    {
+      "id": "foi_consultation_required",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 24(1) requires a request consultation process when satisfied a practical refusal reason exists, subject to the once-only rule in 24AB(9).",
+      "boolean_inputs": [
+        "practicalReasonSatisfied",
+        "alreadyConsulted"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "practicalReasonSatisfied"
+          },
+          {
+            "not": {
+              "var": "alreadyConsulted"
+            }
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "24",
+      "provision_key": "v3:51519a11f4316a8b526c54c4a53c7e83a665bae9fc4b77414be13acca302d368",
+      "extractor_version": 5,
+      "excerpt_sha256": "3a6fd2de7e334db65ffe47af1515f9a6e525be12ea1ce8ede029f6c0037fdf83",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part III — Access to documents / section 24 Power to refuse request—diversion of resources etc."
+    },
+    {
+      "id": "foi_practical_refusal_power",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 24(1)(b) permits refusal after consultation if still satisfied the practical reason exists.",
+      "boolean_inputs": [
+        "practicalReasonSatisfied",
+        "consultationCompleted",
+        "reasonStillSatisfied"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "practicalReasonSatisfied"
+          },
+          {
+            "var": "consultationCompleted"
+          },
+          {
+            "var": "reasonStillSatisfied"
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "24",
+      "provision_key": "v3:51519a11f4316a8b526c54c4a53c7e83a665bae9fc4b77414be13acca302d368",
+      "extractor_version": 5,
+      "excerpt_sha256": "3a6fd2de7e334db65ffe47af1515f9a6e525be12ea1ce8ede029f6c0037fdf83",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part III — Access to documents / section 24 Power to refuse request—diversion of resources etc."
+    },
+    {
+      "id": "foi_combine_requests",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 24(2) permits treating multiple requests as one when satisfied they concern the same documents or substantially the same subject matter. Inputs reflect that assessment.",
+      "boolean_inputs": [
+        "multipleRequests",
+        "sameDocuments",
+        "substantiallySameSubject"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "multipleRequests"
+          },
+          {
+            "or": [
+              {
+                "var": "sameDocuments"
+              },
+              {
+                "var": "substantiallySameSubject"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "24",
+      "provision_key": "v3:51519a11f4316a8b526c54c4a53c7e83a665bae9fc4b77414be13acca302d368",
+      "extractor_version": 5,
+      "excerpt_sha256": "3a6fd2de7e334db65ffe47af1515f9a6e525be12ea1ce8ede029f6c0037fdf83",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part III — Access to documents / section 24 Power to refuse request—diversion of resources etc."
+    },
+    {
+      "id": "foi_practical_reason",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 24AA(1) includes substantial and unreasonable resource diversion or ministerial interference, or failure of the identification requirement in 15(2)(b). Diversion and interference include the substantial threshold.",
+      "boolean_inputs": [
+        "agency",
+        "unreasonableResourceDiversion",
+        "minister",
+        "unreasonableFunctionInterference",
+        "identificationSatisfied"
+      ],
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "agency"
+              },
+              {
+                "var": "unreasonableResourceDiversion"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "minister"
+              },
+              {
+                "var": "unreasonableFunctionInterference"
+              }
+            ]
+          },
+          {
+            "not": {
+              "var": "identificationSatisfied"
+            }
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "24AA",
+      "provision_key": "v3:23bc7926f56e950432bb406a76ac51c69d08a9b264eceb6fb1b1cf26cb754d74",
+      "extractor_version": 5,
+      "excerpt_sha256": "9108046f27792625c48aba0163078565ac264fb2477b6ff9205e6f71178d2a26",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part III — Access to documents / section 24AA When does a practical refusal reason exist?"
+    },
+    {
+      "id": "foi_prohibited_refusal_factor",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 24AA(3) prohibits applicant reasons, beliefs about reasons and the prescribed maximum charge as considerations.",
+      "boolean_inputs": [
+        "applicantReasons",
+        "believedReasons",
+        "maximumCharge"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "applicantReasons"
+          },
+          {
+            "var": "believedReasons"
+          },
+          {
+            "var": "maximumCharge"
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "24AA",
+      "provision_key": "v3:23bc7926f56e950432bb406a76ac51c69d08a9b264eceb6fb1b1cf26cb754d74",
+      "extractor_version": 5,
+      "excerpt_sha256": "9108046f27792625c48aba0163078565ac264fb2477b6ff9205e6f71178d2a26",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part III — Access to documents / section 24AA When does a practical refusal reason exist?"
+    },
+    {
+      "id": "foi_required_resource_factor",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 24AA(2), subject to (3), requires regard to resources for identification, decisions including examination and consultation, copying and notification.",
+      "boolean_inputs": [
+        "listedResourceActivity",
+        "prohibitedFactor"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "listedResourceActivity"
+          },
+          {
+            "not": {
+              "var": "prohibitedFactor"
+            }
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "24AA",
+      "provision_key": "v3:23bc7926f56e950432bb406a76ac51c69d08a9b264eceb6fb1b1cf26cb754d74",
+      "extractor_version": 5,
+      "excerpt_sha256": "9108046f27792625c48aba0163078565ac264fb2477b6ff9205e6f71178d2a26",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part III — Access to documents / section 24AA When does a practical refusal reason exist?"
+    },
+    {
+      "id": "foi_consultation_period_days",
+      "kind": "reviewed_natural_constant",
+      "review_note": "Paragraph 24AB(2)(e) specifies 14 days after the day notice is given, subject to extension under subsection (5).",
+      "unit": "days",
+      "value": 14,
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "24AB",
+      "provision_key": "v3:5dc24bd9f977a2116e27d5a5ec383f1744d3e9cf156dfe2f85624fb0d3dc33af",
+      "extractor_version": 5,
+      "excerpt_sha256": "475519eeb7e08927cfdd25066d5c71d542c857839ba0a717f23c48b6e79c394a",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part III — Access to documents / section 24AB What is a request consultation process ?"
+    },
+    {
+      "id": "foi_consult_notice_complete",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 24AB(2) requires written notice of intention, reason, contact name and details and the 14-day consultation period.",
+      "boolean_inputs": [
+        "written",
+        "intentionToRefuse",
+        "reasonStated",
+        "contactNamed",
+        "contactDetails",
+        "fourteenDayPeriodStated"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "written"
+          },
+          {
+            "var": "intentionToRefuse"
+          },
+          {
+            "var": "reasonStated"
+          },
+          {
+            "var": "contactNamed"
+          },
+          {
+            "var": "contactDetails"
+          },
+          {
+            "var": "fourteenDayPeriodStated"
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "24AB",
+      "provision_key": "v3:5dc24bd9f977a2116e27d5a5ec383f1744d3e9cf156dfe2f85624fb0d3dc33af",
+      "extractor_version": 5,
+      "excerpt_sha256": "475519eeb7e08927cfdd25066d5c71d542c857839ba0a717f23c48b6e79c394a",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part III — Access to documents / section 24AB What is a request consultation process ?"
+    },
+    {
+      "id": "foi_consult_assist_required",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 24AB(3) requires reasonable assistance to revise the request if the applicant contacts the contact person during the period in accordance with the notice.",
+      "boolean_inputs": [
+        "contactDuringPeriod",
+        "inAccordanceWithNotice"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "contactDuringPeriod"
+          },
+          {
+            "var": "inAccordanceWithNotice"
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "24AB",
+      "provision_key": "v3:5dc24bd9f977a2116e27d5a5ec383f1744d3e9cf156dfe2f85624fb0d3dc33af",
+      "extractor_version": 5,
+      "excerpt_sha256": "475519eeb7e08927cfdd25066d5c71d542c857839ba0a717f23c48b6e79c394a",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part III — Access to documents / section 24AB What is a request consultation process ?"
+    },
+    {
+      "id": "foi_consult_assistance_steps",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 24AB(4) includes reasonable opportunity to consult and provision of information that would assist revision. Other reasonable steps may be needed.",
+      "boolean_inputs": [
+        "reasonableOpportunity",
+        "informationThatWouldAssistProvided"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "reasonableOpportunity"
+          },
+          {
+            "var": "informationThatWouldAssistProvided"
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "24AB",
+      "provision_key": "v3:5dc24bd9f977a2116e27d5a5ec383f1744d3e9cf156dfe2f85624fb0d3dc33af",
+      "extractor_version": 5,
+      "excerpt_sha256": "475519eeb7e08927cfdd25066d5c71d542c857839ba0a717f23c48b6e79c394a",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part III — Access to documents / section 24AB What is a request consultation process ?"
+    },
+    {
+      "id": "foi_consult_extend",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 24AB(5) permits the contact person to extend by written notice with the applicant’s agreement.",
+      "boolean_inputs": [
+        "contactPerson",
+        "applicantAgrees",
+        "writtenNotice"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "contactPerson"
+          },
+          {
+            "var": "applicantAgrees"
+          },
+          {
+            "var": "writtenNotice"
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "24AB",
+      "provision_key": "v3:5dc24bd9f977a2116e27d5a5ec383f1744d3e9cf156dfe2f85624fb0d3dc33af",
+      "extractor_version": 5,
+      "excerpt_sha256": "475519eeb7e08927cfdd25066d5c71d542c857839ba0a717f23c48b6e79c394a",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part III — Access to documents / section 24AB What is a request consultation process ?"
+    },
+    {
+      "id": "foi_consult_response",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 24AB(6) specifies written withdrawal, revision or indication of no revision before the end of the period.",
+      "boolean_inputs": [
+        "writtenToAgencyOrMinister",
+        "beforePeriodEnd",
+        "withdraw",
+        "revise",
+        "noRevision"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "writtenToAgencyOrMinister"
+          },
+          {
+            "var": "beforePeriodEnd"
+          },
+          {
+            "or": [
+              {
+                "var": "withdraw"
+              },
+              {
+                "var": "revise"
+              },
+              {
+                "var": "noRevision"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "24AB",
+      "provision_key": "v3:5dc24bd9f977a2116e27d5a5ec383f1744d3e9cf156dfe2f85624fb0d3dc33af",
+      "extractor_version": 5,
+      "excerpt_sha256": "475519eeb7e08927cfdd25066d5c71d542c857839ba0a717f23c48b6e79c394a",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part III — Access to documents / section 24AB What is a request consultation process ?"
+    },
+    {
+      "id": "foi_deemed_withdrawal",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 24AB(7) deems withdrawal at period end if the applicant did not consult as notified or did not take an action under subsection (6) in time.",
+      "boolean_inputs": [
+        "periodEnded",
+        "consultedAsNotified",
+        "timelyResponse"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "periodEnded"
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "consultedAsNotified"
+                }
+              },
+              {
+                "not": {
+                  "var": "timelyResponse"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "24AB",
+      "provision_key": "v3:5dc24bd9f977a2116e27d5a5ec383f1744d3e9cf156dfe2f85624fb0d3dc33af",
+      "extractor_version": 5,
+      "excerpt_sha256": "475519eeb7e08927cfdd25066d5c71d542c857839ba0a717f23c48b6e79c394a",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part III — Access to documents / section 24AB What is a request consultation process ?"
+    },
+    {
+      "id": "foi_consult_period_excluded",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 24AB(8) disregards the period from notice to the day of a subsection (6)(b) or (c) action in calculating the paragraph 15(5)(b) period. Date arithmetic remains external.",
+      "boolean_inputs": [
+        "noticeGivenUnderTwo",
+        "revisedOrNoRevisionUnderSix"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "noticeGivenUnderTwo"
+          },
+          {
+            "var": "revisedOrNoRevisionUnderSix"
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "24AB",
+      "provision_key": "v3:5dc24bd9f977a2116e27d5a5ec383f1744d3e9cf156dfe2f85624fb0d3dc33af",
+      "extractor_version": 5,
+      "excerpt_sha256": "475519eeb7e08927cfdd25066d5c71d542c857839ba0a717f23c48b6e79c394a",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part III — Access to documents / section 24AB What is a request consultation process ?"
     }
   ]
 }

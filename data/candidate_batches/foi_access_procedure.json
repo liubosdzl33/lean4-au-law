@@ -1,0 +1,116 @@
+{
+  "jobs": [
+    {
+      "name": "foi-forms",
+      "source_key": "freedom-of-information-act-1982",
+      "provision_key": "v3:fe7785d4cf7486f3253aa485649675bc4d92ad41aa4eae2dc1b665d886370402",
+      "focus": "1",
+      "task": "When may access be given in the requested form described in subsection 20(1)? Focus on one form."
+    },
+    {
+      "name": "foi-requested-form",
+      "source_key": "freedom-of-information-act-1982",
+      "provision_key": "v3:fe7785d4cf7486f3253aa485649675bc4d92ad41aa4eae2dc1b665d886370402",
+      "focus": "2",
+      "task": "When must access be given in the requested form under subsection 20(2), subject to subsection 20(3) and section 22?"
+    },
+    {
+      "name": "foi-alternative-form",
+      "source_key": "freedom-of-information-act-1982",
+      "provision_key": "v3:fe7785d4cf7486f3253aa485649675bc4d92ad41aa4eae2dc1b665d886370402",
+      "focus": "3",
+      "task": "When may requested form be refused and another form given under subsection 20(3)?"
+    },
+    {
+      "name": "foi-charge-cap",
+      "source_key": "freedom-of-information-act-1982",
+      "provision_key": "v3:fe7785d4cf7486f3253aa485649675bc4d92ad41aa4eae2dc1b665d886370402",
+      "focus": "4",
+      "task": "When does the charge cap in subsection 20(4) apply?"
+    },
+    {
+      "name": "foi-defer",
+      "source_key": "freedom-of-information-act-1982",
+      "provision_key": "v3:7168bac5f8f30a4a739b116b0fa001ccf1bc7e14bd789377453a259405476ac8",
+      "focus": "1",
+      "task": "When may access be deferred for legally required publication under paragraph 21(1)(a)?"
+    },
+    {
+      "name": "foi-defer-notice",
+      "source_key": "freedom-of-information-act-1982",
+      "provision_key": "v3:7168bac5f8f30a4a739b116b0fa001ccf1bc7e14bd789377453a259405476ac8",
+      "focus": "2",
+      "task": "When must the period of deferment be indicated under subsection 21(2)?"
+    },
+    {
+      "name": "foi-edited-scope",
+      "source_key": "freedom-of-information-act-1982",
+      "provision_key": "v3:a31b5f9e4fc4dc3bf3ee9d70f390adaddf2e055298f22b68cd5a581568b85a9b",
+      "focus": "1",
+      "task": "When does section 22 apply under subsection 22(1), including practicability and applicant acceptance?"
+    },
+    {
+      "name": "foi-edited-duty",
+      "source_key": "freedom-of-information-act-1982",
+      "provision_key": "v3:a31b5f9e4fc4dc3bf3ee9d70f390adaddf2e055298f22b68cd5a581568b85a9b",
+      "focus": "2",
+      "task": "When must an edited copy be prepared and given under subsection 22(2)?"
+    },
+    {
+      "name": "foi-edited-notice",
+      "source_key": "freedom-of-information-act-1982",
+      "provision_key": "v3:a31b5f9e4fc4dc3bf3ee9d70f390adaddf2e055298f22b68cd5a581568b85a9b",
+      "focus": "3",
+      "task": "When must written notice of deletion grounds be given under subsection 22(3)?"
+    },
+    {
+      "name": "foi-agency-authority",
+      "source_key": "freedom-of-information-act-1982",
+      "provision_key": "v3:d285f527d036022b68fb12e8422490691a0a7b38c877d0a0290b38cf122af524",
+      "focus": "1",
+      "task": "When may an officer make an agency decision under subsection 23(1)?"
+    },
+    {
+      "name": "foi-refusal-process",
+      "source_key": "freedom-of-information-act-1982",
+      "provision_key": "v3:51519a11f4316a8b526c54c4a53c7e83a665bae9fc4b77414be13acca302d368",
+      "focus": "1",
+      "task": "When may access be refused under subsection 24(1) after consultation?"
+    },
+    {
+      "name": "foi-practical-reason",
+      "source_key": "freedom-of-information-act-1982",
+      "provision_key": "v3:23bc7926f56e950432bb406a76ac51c69d08a9b264eceb6fb1b1cf26cb754d74",
+      "focus": "1",
+      "task": "When does a practical refusal reason exist under subsection 24AA(1)?"
+    },
+    {
+      "name": "foi-consult-assist",
+      "source_key": "freedom-of-information-act-1982",
+      "provision_key": "v3:5dc24bd9f977a2116e27d5a5ec383f1744d3e9cf156dfe2f85624fb0d3dc33af",
+      "focus": "3",
+      "task": "When must reasonable assistance to revise a request be provided under subsection 24AB(3)?"
+    },
+    {
+      "name": "foi-consult-extension",
+      "source_key": "freedom-of-information-act-1982",
+      "provision_key": "v3:5dc24bd9f977a2116e27d5a5ec383f1744d3e9cf156dfe2f85624fb0d3dc33af",
+      "focus": "5",
+      "task": "When may the contact person extend the consultation period under subsection 24AB(5)?"
+    },
+    {
+      "name": "foi-deemed-withdrawal",
+      "source_key": "freedom-of-information-act-1982",
+      "provision_key": "v3:5dc24bd9f977a2116e27d5a5ec383f1744d3e9cf156dfe2f85624fb0d3dc33af",
+      "focus": "7",
+      "task": "When is a request taken to be withdrawn under subsection 24AB(7)?"
+    },
+    {
+      "name": "foi-exclude-period",
+      "source_key": "freedom-of-information-act-1982",
+      "provision_key": "v3:5dc24bd9f977a2116e27d5a5ec383f1744d3e9cf156dfe2f85624fb0d3dc33af",
+      "focus": "8",
+      "task": "When does subsection 24AB(8) disregard a consultation period? Identify the ending actions."
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T06:46:17.502515+00:00",
+  "source": {
+    "key": "freedom-of-information-act-1982",
+    "title": "Freedom of Information Act 1982",
+    "version_id": "C2026C00433",
+    "url": "https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub",
+    "sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e"
+  },
+  "provision": "24AB",
+  "provision_key": "v3:5dc24bd9f977a2116e27d5a5ec383f1744d3e9cf156dfe2f85624fb0d3dc33af",
+  "locator": "Part III — Access to documents / section 24AB What is a request consultation process ?",
+  "extractor_version": 5,
+  "provision_sha256": "475519eeb7e08927cfdd25066d5c71d542c857839ba0a717f23c48b6e79c394a",
+  "focus": "5",
+  "focus_span": {
+    "start": 1355,
+    "end": 1522,
+    "sha256": "ee024c89c1fdee49a855fbf3d88232470b855fb187a22afb11343bd4bc7bdbfd"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When may the contact person extend the consultation period under subsection 24AB(5)?",
+  "usage": {
+    "elapsed_ms": 1191.77,
+    "prompt_sha256": "e5f627e76397dffdfe8f988be2efb26747b865676661dcee7ec3c9290d84579a",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 319,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 78,
+    "load_duration_ns": 129477540
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1191.77,
+        "prompt_sha256": "e5f627e76397dffdfe8f988be2efb26747b865676661dcee7ec3c9290d84579a",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 319,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 78,
+        "load_duration_ns": 129477540
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "can_extend_consultation",
+    "meaning": "true means the contact person may extend the consultation period with the applicant's agreement",
+    "inputs": [
+      "notice_given"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "notice_given",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "applicant_agreement_required",
+      "written_notice_required"
+    ]
+  },
+  "formula": {
+    "var": "notice_given"
+  },
+  "evidence_span": {
+    "start": 1355,
+    "end": 1481,
+    "sha256": "e739491ce7b4aa8f2c3fb3a0b9ca324922c01e3364fc97f036d5983f1dfabe49"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

@@ -1,0 +1,103 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T06:45:55.830803+00:00",
+  "source": {
+    "key": "freedom-of-information-act-1982",
+    "title": "Freedom of Information Act 1982",
+    "version_id": "C2026C00433",
+    "url": "https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub",
+    "sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e"
+  },
+  "provision": "24",
+  "provision_key": "v3:51519a11f4316a8b526c54c4a53c7e83a665bae9fc4b77414be13acca302d368",
+  "locator": "Part III — Access to documents / section 24 Power to refuse request—diversion of resources etc.",
+  "extractor_version": 5,
+  "provision_sha256": "3a6fd2de7e334db65ffe47af1515f9a6e525be12ea1ce8ede029f6c0037fdf83",
+  "focus": "1",
+  "focus_span": {
+    "start": 55,
+    "end": 554,
+    "sha256": "8be2b400c56338ed806871c306b0064bf2de3dcd70053e5fa34a287b83e274d8"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When may access be refused under subsection 24(1) after consultation?",
+  "usage": {
+    "elapsed_ms": 2219.23,
+    "prompt_sha256": "7447c2189a1bd9aac894c8590ee16a80c9f3fd47ef49db71c1b60ac81ea3dc6c",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 396,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 196,
+    "load_duration_ns": 135418998
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2219.23,
+        "prompt_sha256": "7447c2189a1bd9aac894c8590ee16a80c9f3fd47ef49db71c1b60ac81ea3dc6c",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 396,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 196,
+        "load_duration_ns": 135418998
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "may_refuse_access",
+    "meaning": "true means the agency or Minister may refuse to give access to the document in accordance with the request",
+    "inputs": [
+      "practical_refusal_reason_exists",
+      "request_consultation_process_undertaken",
+      "practical_refusal_reason_still_exists"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "practical_refusal_reason_exists",
+          "value": true
+        },
+        {
+          "input": "request_consultation_process_undertaken",
+          "value": true
+        },
+        {
+          "input": "practical_refusal_reason_still_exists",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L3",
+    "limitations": [
+      "the consultation process is not modeled",
+      "the satisfaction of the agency or Minister is not modeled",
+      "the existence of a practical refusal reason is not modeled"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "practical_refusal_reason_exists"
+      },
+      {
+        "var": "request_consultation_process_undertaken"
+      },
+      {
+        "var": "practical_refusal_reason_still_exists"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 326,
+    "end": 553,
+    "sha256": "6cdbc6665b1b6cfcb1865251fb9603cc433cf4b759e0efb7a1c7ef11b7c597d5"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

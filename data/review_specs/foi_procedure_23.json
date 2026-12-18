@@ -1,0 +1,109 @@
+{
+  "source_key": "freedom-of-information-act-1982",
+  "version_id": "C2026C00433",
+  "source_sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e",
+  "provision": "23",
+  "provision_key": "v3:d285f527d036022b68fb12e8422490691a0a7b38c877d0a0290b38cf122af524",
+  "provision_sha256": "1e563c223318bc6de34d54b2e6ccceeed36605db34e0e66ff8a3f5316ab4a617",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "23": {
+      "start": 0,
+      "end": 991,
+      "sha256": "1e563c223318bc6de34d54b2e6ccceeed36605db34e0e66ff8a3f5316ab4a617"
+    }
+  },
+  "rules": [
+    {
+      "id": "foi_agency_decision_authorised",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "responsibleMinister",
+        "principalOfficer",
+        "agencyOfficer",
+        "regulationsPermit",
+        "withinAuthority",
+        "approvedArrangements"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "responsibleMinister"
+          },
+          {
+            "var": "principalOfficer"
+          },
+          {
+            "and": [
+              {
+                "var": "agencyOfficer"
+              },
+              {
+                "var": "regulationsPermit"
+              },
+              {
+                "var": "withinAuthority"
+              },
+              {
+                "var": "approvedArrangements"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Subsection 23(1) permits the responsible Minister or principal officer, or an agency officer subject to regulations and approved authority arrangements. Subsection (2) is separate.",
+      "passage_ids": [
+        "23"
+      ]
+    },
+    {
+      "id": "foi_body_decision_authorised",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "courtOrSpecifiedBody",
+        "principalOfficer",
+        "bodyOfficer",
+        "regulationsPermit",
+        "withinAuthority",
+        "approvedArrangements"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "courtOrSpecifiedBody"
+          },
+          {
+            "or": [
+              {
+                "var": "principalOfficer"
+              },
+              {
+                "and": [
+                  {
+                    "var": "bodyOfficer"
+                  },
+                  {
+                    "var": "regulationsPermit"
+                  },
+                  {
+                    "var": "withinAuthority"
+                  },
+                  {
+                    "var": "approvedArrangements"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Subsection 23(2) permits the principal officer of a court or Schedule 1 body or an officer acting within approved authority, subject to regulations.",
+      "passage_ids": [
+        "23"
+      ]
+    }
+  ]
+}

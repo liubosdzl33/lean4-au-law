@@ -1,0 +1,87 @@
+{
+  "updated_at_utc": "2026-12-18T06:50:14.384778+00:00",
+  "jobs_sha256": "bbc41813931696770e733d4716fab48ce08a52c8847c55d8ac309bcb948d6631",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "foi-forms",
+      "status": "reused_checked_draft",
+      "candidate_sha256": "deecfd8d0777f147191147ea88290e786eb4fc57845668f2f525abaa980d699c"
+    },
+    {
+      "name": "foi-requested-form",
+      "status": "reused_checked_draft",
+      "candidate_sha256": "c2becd5ce5cb5362e2e1dcaa9053bcdae6d3d048022afb693391bbf9fd088b41"
+    },
+    {
+      "name": "foi-alternative-form",
+      "status": "reused_checked_draft",
+      "candidate_sha256": "9dddbaf612a604761c4dc84696f10495db8c75b9b8b3fc44041aac0c584378b9"
+    },
+    {
+      "name": "foi-charge-cap",
+      "status": "reused_checked_draft",
+      "candidate_sha256": "026a1ee0f6a880ece00ed8802b93bd211a8552ed702c3b69b518ab1afcf94fa5"
+    },
+    {
+      "name": "foi-defer",
+      "status": "reused_checked_draft",
+      "candidate_sha256": "9e3bf82a3ad2d07653c21eee473087e4df10ac03b83f5e61f93f86b757dae421"
+    },
+    {
+      "name": "foi-defer-notice",
+      "status": "reused_checked_draft",
+      "candidate_sha256": "151be1841f79a21d1bcb5a8607c291719959ff2d38252c26b6eeddb8765b1102"
+    },
+    {
+      "name": "foi-edited-scope",
+      "status": "reused_checked_draft",
+      "candidate_sha256": "b71559eb19b0d206dcd67180a54f366aba9b49d92e523a656dd77ea7cb86c94f"
+    },
+    {
+      "name": "foi-edited-duty",
+      "status": "reused_checked_draft",
+      "candidate_sha256": "9277297688745caafdfa70d322bb110966e6048f37122d5df0486a7c73029317"
+    },
+    {
+      "name": "foi-edited-notice",
+      "status": "reused_checked_draft",
+      "candidate_sha256": "3d98856219c02d00c58776fca04f266040be4925537da45c7ca8f8225f7c967a"
+    },
+    {
+      "name": "foi-agency-authority",
+      "status": "reused_checked_draft",
+      "candidate_sha256": "537ddd0ae3c0e494f5b4129fb3974a72729d3c0b2b25c033a9559308a05e8ada"
+    },
+    {
+      "name": "foi-refusal-process",
+      "status": "reused_checked_draft",
+      "candidate_sha256": "c4a2987333c10edc32d648575872e786d751e66364d557443008423e46ba37be"
+    },
+    {
+      "name": "foi-practical-reason",
+      "status": "reused_checked_draft",
+      "candidate_sha256": "0987b57d187fc3c6882f4204e8d1354f4a378fd88d124946c80f35367dc59b13"
+    },
+    {
+      "name": "foi-consult-assist",
+      "status": "reused_checked_draft",
+      "candidate_sha256": "a923684840b3bb168e728594183efd52ffc4451479fc09ef4a2a43855ecb6a32"
+    },
+    {
+      "name": "foi-consult-extension",
+      "status": "reused_checked_draft",
+      "candidate_sha256": "a8bdc229fa3fbe89e3520de8d5f7e47989d79d0cff52d31a2a89d8fa4b15b9f2"
+    },
+    {
+      "name": "foi-deemed-withdrawal",
+      "status": "reused_checked_draft",
+      "candidate_sha256": "72ab9828872ab9033a9efba4193032d0dc3c749e7445f774d4160e0b0f16dc2e"
+    },
+    {
+      "name": "foi-exclude-period",
+      "status": "reused_checked_draft",
+      "candidate_sha256": "81e65b39e21d21b1809aacdf78f6c584368fe6db03ee313f45f33eb685bd7eb0"
+    }
+  ]
+}

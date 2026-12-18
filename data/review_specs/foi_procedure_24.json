@@ -1,0 +1,102 @@
+{
+  "source_key": "freedom-of-information-act-1982",
+  "version_id": "C2026C00433",
+  "source_sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e",
+  "provision": "24",
+  "provision_key": "v3:51519a11f4316a8b526c54c4a53c7e83a665bae9fc4b77414be13acca302d368",
+  "provision_sha256": "3a6fd2de7e334db65ffe47af1515f9a6e525be12ea1ce8ede029f6c0037fdf83",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "24": {
+      "start": 0,
+      "end": 863,
+      "sha256": "3a6fd2de7e334db65ffe47af1515f9a6e525be12ea1ce8ede029f6c0037fdf83"
+    }
+  },
+  "rules": [
+    {
+      "id": "foi_consultation_required",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "practicalReasonSatisfied",
+        "alreadyConsulted"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "practicalReasonSatisfied"
+          },
+          {
+            "not": {
+              "var": "alreadyConsulted"
+            }
+          }
+        ]
+      },
+      "review_note": "Subsection 24(1) requires a request consultation process when satisfied a practical refusal reason exists, subject to the once-only rule in 24AB(9).",
+      "passage_ids": [
+        "24"
+      ]
+    },
+    {
+      "id": "foi_practical_refusal_power",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "practicalReasonSatisfied",
+        "consultationCompleted",
+        "reasonStillSatisfied"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "practicalReasonSatisfied"
+          },
+          {
+            "var": "consultationCompleted"
+          },
+          {
+            "var": "reasonStillSatisfied"
+          }
+        ]
+      },
+      "review_note": "Subsection 24(1)(b) permits refusal after consultation if still satisfied the practical reason exists.",
+      "passage_ids": [
+        "24"
+      ]
+    },
+    {
+      "id": "foi_combine_requests",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "multipleRequests",
+        "sameDocuments",
+        "substantiallySameSubject"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "multipleRequests"
+          },
+          {
+            "or": [
+              {
+                "var": "sameDocuments"
+              },
+              {
+                "var": "substantiallySameSubject"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Subsection 24(2) permits treating multiple requests as one when satisfied they concern the same documents or substantially the same subject matter. Inputs reflect that assessment.",
+      "passage_ids": [
+        "24"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,429 @@
+{
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/foi_access_procedure/foi-requested-form.json",
+      "reviewed_rule": "foi_requested_form_required",
+      "variables": [
+        "requested",
+        "exception",
+        "displaces"
+      ],
+      "candidate_bindings": {
+        "request_form_specified": {
+          "var": "requested"
+        },
+        "subject_to_20_3": {
+          "not": {
+            "var": "exception"
+          }
+        },
+        "subject_to_22": {
+          "not": {
+            "var": "displaces"
+          }
+        }
+      },
+      "reviewed_bindings": {
+        "particularFormRequested": {
+          "var": "requested"
+        },
+        "formException": {
+          "var": "exception"
+        },
+        "section22DisplacesForm": {
+          "var": "displaces"
+        }
+      },
+      "assumptions": "Subject to each provision means its exception does not displace the form duty."
+    },
+    {
+      "candidate": "reports/candidates/foi_access_procedure/foi-alternative-form.json",
+      "reviewed_rule": "foi_form_exception",
+      "variables": [
+        "interference",
+        "preservation",
+        "copyright",
+        "excluded",
+        "related"
+      ],
+      "candidate_bindings": {
+        "interfere_unreasonably": {
+          "var": "interference"
+        },
+        "detrimental_preservation": {
+          "var": "preservation"
+        },
+        "copyright_infringement": {
+          "var": "copyright"
+        }
+      },
+      "reviewed_bindings": {
+        "unreasonableInterference": {
+          "var": "interference"
+        },
+        "preservationOrPhysicalUnsuitable": {
+          "var": "preservation"
+        },
+        "copyrightInfringement": {
+          "var": "copyright"
+        },
+        "excludedGovernmentCopyright": {
+          "var": "excluded"
+        },
+        "relatesToAgencyOrDepartmentAffairs": {
+          "var": "related"
+        }
+      },
+      "assumptions": "The draft copyright input denotes infringement alone. The source qualifies this ground by ownership and subject matter."
+    },
+    {
+      "candidate": "reports/candidates/foi_access_procedure/foi-charge-cap.json",
+      "reviewed_rule": "foi_charge_cap_applies",
+      "variables": [
+        "refused",
+        "alternative",
+        "reason",
+        "section17"
+      ],
+      "candidate_bindings": {
+        "access_refused_in_requested_form": {
+          "var": "refused"
+        },
+        "access_granted_in_alternative_form": {
+          "var": "alternative"
+        },
+        "reason_for_refusal_specified_in_subsection_3": {
+          "var": "reason"
+        }
+      },
+      "reviewed_bindings": {
+        "particularFormRequested": true,
+        "refusedForFormGround": {
+          "and": [
+            {
+              "var": "refused"
+            },
+            {
+              "var": "reason"
+            }
+          ]
+        },
+        "alternativeGiven": {
+          "var": "alternative"
+        },
+        "section17DisplacesCap": {
+          "var": "section17"
+        }
+      },
+      "assumptions": "A particular form was requested. A qualifying refusal requires both refusal and a subsection 20(3) reason. Whether subsection 17(1) displaces the cap is supplied separately."
+    },
+    {
+      "candidate": "reports/candidates/foi_access_procedure/foi-edited-scope.json",
+      "reviewed_rule": "foi_edited_scope",
+      "variables": [
+        "refusal",
+        "irrelevant",
+        "possible",
+        "practicable",
+        "declined"
+      ],
+      "candidate_bindings": {
+        "refusal": {
+          "var": "refusal"
+        },
+        "irrelevant": {
+          "var": "irrelevant"
+        },
+        "possible": {
+          "var": "possible"
+        },
+        "practicable": {
+          "var": "practicable"
+        },
+        "declined": {
+          "var": "declined"
+        }
+      },
+      "reviewed_bindings": {
+        "decisionRefuseExempt": {
+          "var": "refusal"
+        },
+        "decisionDisclosureIrrelevant": {
+          "var": "irrelevant"
+        },
+        "possibleCopyRequiredUnder11A": {
+          "var": "possible"
+        },
+        "excludesIrrelevant": {
+          "var": "possible"
+        },
+        "reasonablyPracticable": {
+          "var": "practicable"
+        },
+        "applicantApparentDecline": {
+          "var": "declined"
+        }
+      },
+      "assumptions": "Possible means a copy satisfying both paragraph 22(1)(b) conditions can be prepared. Declined means an apparent prospective decline."
+    },
+    {
+      "candidate": "reports/candidates/foi_access_procedure/foi-agency-authority.json",
+      "reviewed_rule": "foi_agency_decision_authorised",
+      "variables": [
+        "authority",
+        "arrangements",
+        "regulations"
+      ],
+      "candidate_bindings": {
+        "authority": {
+          "var": "authority"
+        },
+        "arrangements": {
+          "var": "arrangements"
+        },
+        "regulations": {
+          "var": "regulations"
+        }
+      },
+      "reviewed_bindings": {
+        "responsibleMinister": false,
+        "principalOfficer": false,
+        "agencyOfficer": true,
+        "regulationsPermit": {
+          "var": "regulations"
+        },
+        "withinAuthority": {
+          "var": "authority"
+        },
+        "approvedArrangements": {
+          "var": "arrangements"
+        }
+      },
+      "assumptions": "Only the agency officer route in subsection 23(1) is considered."
+    },
+    {
+      "candidate": "reports/candidates/foi_access_procedure/foi-defer.json",
+      "reviewed_rule": "foi_defer_publication",
+      "variables": [
+        "publication"
+      ],
+      "candidate_bindings": {
+        "publication_required_by_law": {
+          "var": "publication"
+        }
+      },
+      "reviewed_bindings": {
+        "requestReceived": true,
+        "publicationRequiredByLaw": {
+          "var": "publication"
+        }
+      },
+      "assumptions": "A request has been received and the publication ground is considered."
+    },
+    {
+      "candidate": "reports/candidates/foi_access_procedure/foi-refusal-process.json",
+      "reviewed_rule": "foi_practical_refusal_power",
+      "variables": [
+        "initial",
+        "consulted",
+        "still"
+      ],
+      "candidate_bindings": {
+        "practical_refusal_reason_exists": {
+          "var": "initial"
+        },
+        "request_consultation_process_undertaken": {
+          "var": "consulted"
+        },
+        "practical_refusal_reason_still_exists": {
+          "var": "still"
+        }
+      },
+      "reviewed_bindings": {
+        "practicalReasonSatisfied": {
+          "var": "initial"
+        },
+        "consultationCompleted": {
+          "var": "consulted"
+        },
+        "reasonStillSatisfied": {
+          "var": "still"
+        }
+      },
+      "assumptions": "Consultation undertaken means the statutory process has been completed."
+    },
+    {
+      "candidate": "reports/candidates/foi_access_procedure/foi-consult-assist.json",
+      "reviewed_rule": "foi_consult_assist_required",
+      "variables": [
+        "active",
+        "contacted",
+        "accordance"
+      ],
+      "candidate_bindings": {
+        "notice_given": true,
+        "consultation_period_active": {
+          "var": "active"
+        },
+        "contact_person_contacted": {
+          "and": [
+            {
+              "var": "contacted"
+            },
+            {
+              "var": "accordance"
+            }
+          ]
+        }
+      },
+      "reviewed_bindings": {
+        "contactDuringPeriod": {
+          "and": [
+            {
+              "var": "active"
+            },
+            {
+              "var": "contacted"
+            }
+          ]
+        },
+        "inAccordanceWithNotice": {
+          "var": "accordance"
+        }
+      },
+      "assumptions": "Assume notice was given and contact in accordance with it. This isolates the timing and contact trigger."
+    },
+    {
+      "candidate": "reports/candidates/foi_access_procedure/foi-consult-extension.json",
+      "reviewed_rule": "foi_consult_extend",
+      "variables": [
+        "written",
+        "agrees",
+        "contact"
+      ],
+      "candidate_bindings": {
+        "notice_given": {
+          "var": "written"
+        }
+      },
+      "reviewed_bindings": {
+        "contactPerson": {
+          "var": "contact"
+        },
+        "applicantAgrees": {
+          "var": "agrees"
+        },
+        "writtenNotice": {
+          "var": "written"
+        }
+      },
+      "assumptions": "The draft notice is written and the actor must be the contact person. The draft does not independently test agreement or actor."
+    },
+    {
+      "candidate": "reports/candidates/foi_access_procedure/foi-deemed-withdrawal.json",
+      "reviewed_rule": "foi_deemed_withdrawal",
+      "variables": [
+        "consulted",
+        "timely"
+      ],
+      "candidate_bindings": {
+        "notice_given": true,
+        "consultation_performed": {
+          "var": "consulted"
+        },
+        "action_taken_before_end": {
+          "var": "timely"
+        }
+      },
+      "reviewed_bindings": {
+        "periodEnded": true,
+        "consultedAsNotified": {
+          "var": "consulted"
+        },
+        "timelyResponse": {
+          "var": "timely"
+        }
+      },
+      "assumptions": "Assume valid notice and an ended period. Consultation and timely action have their statutory meanings."
+    },
+    {
+      "candidate": "reports/candidates/foi_access_procedure/foi-exclude-period.json",
+      "reviewed_rule": "foi_consult_period_excluded",
+      "variables": [
+        "notice",
+        "action"
+      ],
+      "candidate_bindings": {
+        "notice_given": {
+          "var": "notice"
+        },
+        "applicant_does_action_in_6b_or_6c": {
+          "var": "action"
+        }
+      },
+      "reviewed_bindings": {
+        "noticeGivenUnderTwo": {
+          "var": "notice"
+        },
+        "revisedOrNoRevisionUnderSix": {
+          "var": "action"
+        }
+      },
+      "assumptions": "Notice and action are restricted to the specified subsections."
+    },
+    {
+      "candidate": "reports/candidates/foi_access_procedure/foi-practical-reason.json",
+      "reviewed_rule": "foi_practical_reason",
+      "variables": [
+        "agency",
+        "diversion",
+        "minister",
+        "interference",
+        "identified"
+      ],
+      "candidate_bindings": {
+        "work_diverts_resources": {
+          "and": [
+            {
+              "var": "agency"
+            },
+            {
+              "var": "diversion"
+            }
+          ]
+        },
+        "work_interferes_functions": {
+          "and": [
+            {
+              "var": "minister"
+            },
+            {
+              "var": "interference"
+            }
+          ]
+        },
+        "request_satisfies_identification": {
+          "var": "identified"
+        }
+      },
+      "reviewed_bindings": {
+        "agency": {
+          "var": "agency"
+        },
+        "unreasonableResourceDiversion": {
+          "var": "diversion"
+        },
+        "minister": {
+          "var": "minister"
+        },
+        "unreasonableFunctionInterference": {
+          "var": "interference"
+        },
+        "identificationSatisfied": {
+          "var": "identified"
+        }
+      },
+      "assumptions": "Diversion and interference include the substantial and unreasonable thresholds and are restricted to the respective actor."
+    }
+  ]
+}

@@ -1,0 +1,760 @@
+{
+  "batches": [
+    {
+      "checkpoint": "reports/foi_access_procedure_failed_checkpoint.json",
+      "sha256": "447f308520f213b86f385f38bdbb99c780c17e98a5479547b3742d9414e3877d",
+      "model": "qwen3:8b",
+      "rows": [
+        {
+          "name": "foi-forms",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1660.41,
+                "prompt_sha256": "16e12861d863b9dc6738d12aea52157e2c3401a9732c94563e52c518673f31c9",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 458,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 146,
+                "load_duration_ns": 130302706
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false,
+          "artifact_sha256": "deecfd8d0777f147191147ea88290e786eb4fc57845668f2f525abaa980d699c"
+        },
+        {
+          "name": "foi-requested-form",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1608.27,
+                "prompt_sha256": "5fac7e84f96ff65a7b9251647c492bf69a812ccf141bc3859f93f0621aea0eff",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 329,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 147,
+                "load_duration_ns": 134109838
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false,
+          "artifact_sha256": "c2becd5ce5cb5362e2e1dcaa9053bcdae6d3d048022afb693391bbf9fd088b41"
+        },
+        {
+          "name": "foi-alternative-form",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2302.18,
+                "prompt_sha256": "5f7ebc43b7f7aab964074ace53bb558f322c4e2a46d2d51b4281e7529eaabd18",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 444,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 203,
+                "load_duration_ns": 133382316
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false,
+          "artifact_sha256": "9dddbaf612a604761c4dc84696f10495db8c75b9b8b3fc44041aac0c584378b9"
+        },
+        {
+          "name": "foi-charge-cap",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 3540.71,
+                "prompt_sha256": "1f116d5b30df46332852403be9d379579c86bddc7c38971385ce03d1697516d4",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 372,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 258,
+                "load_duration_ns": 129320210
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false,
+          "artifact_sha256": "026a1ee0f6a880ece00ed8802b93bd211a8552ed702c3b69b518ab1afcf94fa5"
+        },
+        {
+          "name": "foi-defer",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1678.08,
+                "prompt_sha256": "d5c083186b4fa45c78370cf779ede5307f5f234de51fde3d7c517d9014df69ae",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 521,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 133,
+                "load_duration_ns": 129495352
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false,
+          "artifact_sha256": "9e3bf82a3ad2d07653c21eee473087e4df10ac03b83f5e61f93f86b757dae421"
+        },
+        {
+          "name": "foi-defer-notice",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1274.57,
+                "prompt_sha256": "4ce17c80ad2189ea169df8635bce53b4f0adb3aabfd7866ff8d8e9a124aa4fd0",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 336,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 112,
+                "load_duration_ns": 130839334
+              },
+              "validation_error": "unknown or repeated input, or non-Boolean literal"
+            },
+            {
+              "usage": {
+                "elapsed_ms": 1651.51,
+                "prompt_sha256": "d919557822c002eeb371f86efbc62aae6e63f28a7f5ec022bc825247aa3e1f41",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 472,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 152,
+                "load_duration_ns": 129566543
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false,
+          "artifact_sha256": "151be1841f79a21d1bcb5a8607c291719959ff2d38252c26b6eeddb8765b1102"
+        },
+        {
+          "name": "foi-edited-scope",
+          "status": "failed",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 3085.29,
+                "prompt_sha256": "e4f468d9a6ab63bc8e634bf8d4e82d2b5ee7487867345b11c76f67130aaa4134",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 556,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 227,
+                "load_duration_ns": 126068356
+              },
+              "validation_error": "evidence must be supplied line IDs"
+            },
+            {
+              "usage": {
+                "elapsed_ms": 3077.56,
+                "prompt_sha256": "c61b6b3d66f489963965fdc9ab2d06021f4d0d99081b01aa13ef044f81f7e6f3",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 801,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 225,
+                "load_duration_ns": 128089099
+              },
+              "validation_error": "evidence must be supplied line IDs"
+            },
+            {
+              "usage": {
+                "elapsed_ms": 3095.4,
+                "prompt_sha256": "c61b6b3d66f489963965fdc9ab2d06021f4d0d99081b01aa13ef044f81f7e6f3",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 801,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 225,
+                "load_duration_ns": 137009425
+              },
+              "validation_error": "evidence must be supplied line IDs"
+            }
+          ],
+          "unmeasured": false,
+          "artifact_sha256": "97227f72aee2c108831bd1adaf75270e8cdaa60694c651da8dcde5f949488a44"
+        },
+        {
+          "name": "foi-edited-duty",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1722.89,
+                "prompt_sha256": "5abf79dc667adb3c5c14e97570d18610b4b87a24212c273b7f75fc91cf5f2083",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 338,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 158,
+                "load_duration_ns": 130371696
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false,
+          "artifact_sha256": "9277297688745caafdfa70d322bb110966e6048f37122d5df0486a7c73029317"
+        },
+        {
+          "name": "foi-edited-notice",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1318.79,
+                "prompt_sha256": "54696ca13c6ef2d879c7b32a337d8301ee9d0c5718cd8b72e9bc13b926dc174a",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 362,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 111,
+                "load_duration_ns": 131419083
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false,
+          "artifact_sha256": "3d98856219c02d00c58776fca04f266040be4925537da45c7ca8f8225f7c967a"
+        },
+        {
+          "name": "foi-agency-authority",
+          "status": "failed",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 3150.64,
+                "prompt_sha256": "005da2c781d312315540d0274ba371d76ca75b478f7f05f4b8305b55e34d48b7",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 366,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 256,
+                "load_duration_ns": 129607093
+              },
+              "validation_error": "inputs must be distinct short lowercase identifiers"
+            },
+            {
+              "usage": {
+                "elapsed_ms": 3543.63,
+                "prompt_sha256": "4ac627fcbd7fecf7a036b20aa6398f76aa3d40d0d8d0aa6961364fb3f5b54e85",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 612,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 225,
+                "load_duration_ns": 128662878
+              },
+              "validation_error": "inputs must be distinct short lowercase identifiers"
+            },
+            {
+              "usage": {
+                "elapsed_ms": 2901.81,
+                "prompt_sha256": "4ac627fcbd7fecf7a036b20aa6398f76aa3d40d0d8d0aa6961364fb3f5b54e85",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 612,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 225,
+                "load_duration_ns": 128957083
+              },
+              "validation_error": "inputs must be distinct short lowercase identifiers"
+            }
+          ],
+          "unmeasured": false,
+          "artifact_sha256": "a3c4e23d1e0ffe137048f746b5536007e645cf13accc6d7894bb249d78d61212"
+        },
+        {
+          "name": "foi-refusal-process",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2219.23,
+                "prompt_sha256": "7447c2189a1bd9aac894c8590ee16a80c9f3fd47ef49db71c1b60ac81ea3dc6c",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 396,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 196,
+                "load_duration_ns": 135418998
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false,
+          "artifact_sha256": "c4a2987333c10edc32d648575872e786d751e66364d557443008423e46ba37be"
+        },
+        {
+          "name": "foi-practical-reason",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1944.49,
+                "prompt_sha256": "4587aa815e056498b7e0318216da98e4e77b8c7442e3222756cd0d3463ba45c6",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 423,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 179,
+                "load_duration_ns": 130130262
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false,
+          "artifact_sha256": "0987b57d187fc3c6882f4204e8d1354f4a378fd88d124946c80f35367dc59b13"
+        },
+        {
+          "name": "foi-consult-assist",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2891.86,
+                "prompt_sha256": "f6c5db401cb4c74aa6acaec3dc63ed15af593d290903290393804e8349b0ae48",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 332,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 182,
+                "load_duration_ns": 133879773
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false,
+          "artifact_sha256": "a923684840b3bb168e728594183efd52ffc4451479fc09ef4a2a43855ecb6a32"
+        },
+        {
+          "name": "foi-consult-extension",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1191.77,
+                "prompt_sha256": "e5f627e76397dffdfe8f988be2efb26747b865676661dcee7ec3c9290d84579a",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 319,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 78,
+                "load_duration_ns": 129477540
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false,
+          "artifact_sha256": "a8bdc229fa3fbe89e3520de8d5f7e47989d79d0cff52d31a2a89d8fa4b15b9f2"
+        },
+        {
+          "name": "foi-deemed-withdrawal",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1800.55,
+                "prompt_sha256": "bb0420cd3350c485d6a4b4b3812e08be8ee48fb10be7d656422c757a9f6c4cda",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 379,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 138,
+                "load_duration_ns": 136146339
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false,
+          "artifact_sha256": "72ab9828872ab9033a9efba4193032d0dc3c749e7445f774d4160e0b0f16dc2e"
+        },
+        {
+          "name": "foi-exclude-period",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1931.02,
+                "prompt_sha256": "b1b7c721f7f0f98e377fa9806d2f8b01185be3b72b75dd2c8cd58831d8171b25",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 415,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 176,
+                "load_duration_ns": 132179694
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false,
+          "artifact_sha256": "81e65b39e21d21b1809aacdf78f6c584368fe6db03ee313f45f33eb685bd7eb0"
+        }
+      ]
+    },
+    {
+      "checkpoint": "reports/foi_access_procedure_checkpoint.json",
+      "sha256": "e6b4eb672a446de17c176c4148a5953f9f9c08cfb24e0af917004e6071332442",
+      "model": "qwen3:8b",
+      "rows": [
+        {
+          "name": "foi-forms",
+          "status": "reused_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1660.41,
+                "prompt_sha256": "16e12861d863b9dc6738d12aea52157e2c3401a9732c94563e52c518673f31c9",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 458,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 146,
+                "load_duration_ns": 130302706
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false,
+          "artifact_sha256": "deecfd8d0777f147191147ea88290e786eb4fc57845668f2f525abaa980d699c"
+        },
+        {
+          "name": "foi-requested-form",
+          "status": "reused_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1608.27,
+                "prompt_sha256": "5fac7e84f96ff65a7b9251647c492bf69a812ccf141bc3859f93f0621aea0eff",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 329,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 147,
+                "load_duration_ns": 134109838
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false,
+          "artifact_sha256": "c2becd5ce5cb5362e2e1dcaa9053bcdae6d3d048022afb693391bbf9fd088b41"
+        },
+        {
+          "name": "foi-alternative-form",
+          "status": "reused_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2302.18,
+                "prompt_sha256": "5f7ebc43b7f7aab964074ace53bb558f322c4e2a46d2d51b4281e7529eaabd18",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 444,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 203,
+                "load_duration_ns": 133382316
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false,
+          "artifact_sha256": "9dddbaf612a604761c4dc84696f10495db8c75b9b8b3fc44041aac0c584378b9"
+        },
+        {
+          "name": "foi-charge-cap",
+          "status": "reused_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 3540.71,
+                "prompt_sha256": "1f116d5b30df46332852403be9d379579c86bddc7c38971385ce03d1697516d4",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 372,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 258,
+                "load_duration_ns": 129320210
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false,
+          "artifact_sha256": "026a1ee0f6a880ece00ed8802b93bd211a8552ed702c3b69b518ab1afcf94fa5"
+        },
+        {
+          "name": "foi-defer",
+          "status": "reused_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1678.08,
+                "prompt_sha256": "d5c083186b4fa45c78370cf779ede5307f5f234de51fde3d7c517d9014df69ae",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 521,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 133,
+                "load_duration_ns": 129495352
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false,
+          "artifact_sha256": "9e3bf82a3ad2d07653c21eee473087e4df10ac03b83f5e61f93f86b757dae421"
+        },
+        {
+          "name": "foi-defer-notice",
+          "status": "reused_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1274.57,
+                "prompt_sha256": "4ce17c80ad2189ea169df8635bce53b4f0adb3aabfd7866ff8d8e9a124aa4fd0",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 336,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 112,
+                "load_duration_ns": 130839334
+              },
+              "validation_error": "unknown or repeated input, or non-Boolean literal"
+            },
+            {
+              "usage": {
+                "elapsed_ms": 1651.51,
+                "prompt_sha256": "d919557822c002eeb371f86efbc62aae6e63f28a7f5ec022bc825247aa3e1f41",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 472,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 152,
+                "load_duration_ns": 129566543
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false,
+          "artifact_sha256": "151be1841f79a21d1bcb5a8607c291719959ff2d38252c26b6eeddb8765b1102"
+        },
+        {
+          "name": "foi-edited-scope",
+          "status": "reused_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2244.27,
+                "prompt_sha256": "bbe950b0b78bfb5ec3e74962c03870ba2ca6470defa6fc3139724d2ef652e79e",
+                "prompt_variant": "boolean-line-enum-v1",
+                "prompt_tokens": 573,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 189,
+                "load_duration_ns": 128599353,
+                "input_vocabulary": [
+                  "refusal",
+                  "irrelevant",
+                  "possible",
+                  "practicable",
+                  "declined"
+                ]
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false,
+          "artifact_sha256": "b71559eb19b0d206dcd67180a54f366aba9b49d92e523a656dd77ea7cb86c94f"
+        },
+        {
+          "name": "foi-edited-duty",
+          "status": "reused_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1722.89,
+                "prompt_sha256": "5abf79dc667adb3c5c14e97570d18610b4b87a24212c273b7f75fc91cf5f2083",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 338,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 158,
+                "load_duration_ns": 130371696
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false,
+          "artifact_sha256": "9277297688745caafdfa70d322bb110966e6048f37122d5df0486a7c73029317"
+        },
+        {
+          "name": "foi-edited-notice",
+          "status": "reused_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1318.79,
+                "prompt_sha256": "54696ca13c6ef2d879c7b32a337d8301ee9d0c5718cd8b72e9bc13b926dc174a",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 362,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 111,
+                "load_duration_ns": 131419083
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false,
+          "artifact_sha256": "3d98856219c02d00c58776fca04f266040be4925537da45c7ca8f8225f7c967a"
+        },
+        {
+          "name": "foi-agency-authority",
+          "status": "reused_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1853.47,
+                "prompt_sha256": "c98fb0e14f68c06159ff029ebeb9f6e31b1551821d1a5e9fc0eb2eec0b31d997",
+                "prompt_variant": "boolean-line-enum-v1",
+                "prompt_tokens": 380,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 171,
+                "load_duration_ns": 134393799,
+                "input_vocabulary": [
+                  "officer",
+                  "regulations",
+                  "authority",
+                  "arrangements"
+                ]
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false,
+          "artifact_sha256": "537ddd0ae3c0e494f5b4129fb3974a72729d3c0b2b25c033a9559308a05e8ada"
+        },
+        {
+          "name": "foi-refusal-process",
+          "status": "reused_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2219.23,
+                "prompt_sha256": "7447c2189a1bd9aac894c8590ee16a80c9f3fd47ef49db71c1b60ac81ea3dc6c",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 396,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 196,
+                "load_duration_ns": 135418998
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false,
+          "artifact_sha256": "c4a2987333c10edc32d648575872e786d751e66364d557443008423e46ba37be"
+        },
+        {
+          "name": "foi-practical-reason",
+          "status": "reused_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1944.49,
+                "prompt_sha256": "4587aa815e056498b7e0318216da98e4e77b8c7442e3222756cd0d3463ba45c6",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 423,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 179,
+                "load_duration_ns": 130130262
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false,
+          "artifact_sha256": "0987b57d187fc3c6882f4204e8d1354f4a378fd88d124946c80f35367dc59b13"
+        },
+        {
+          "name": "foi-consult-assist",
+          "status": "reused_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2891.86,
+                "prompt_sha256": "f6c5db401cb4c74aa6acaec3dc63ed15af593d290903290393804e8349b0ae48",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 332,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 182,
+                "load_duration_ns": 133879773
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false,
+          "artifact_sha256": "a923684840b3bb168e728594183efd52ffc4451479fc09ef4a2a43855ecb6a32"
+        },
+        {
+          "name": "foi-consult-extension",
+          "status": "reused_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1191.77,
+                "prompt_sha256": "e5f627e76397dffdfe8f988be2efb26747b865676661dcee7ec3c9290d84579a",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 319,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 78,
+                "load_duration_ns": 129477540
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false,
+          "artifact_sha256": "a8bdc229fa3fbe89e3520de8d5f7e47989d79d0cff52d31a2a89d8fa4b15b9f2"
+        },
+        {
+          "name": "foi-deemed-withdrawal",
+          "status": "reused_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1800.55,
+                "prompt_sha256": "bb0420cd3350c485d6a4b4b3812e08be8ee48fb10be7d656422c757a9f6c4cda",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 379,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 138,
+                "load_duration_ns": 136146339
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false,
+          "artifact_sha256": "72ab9828872ab9033a9efba4193032d0dc3c749e7445f774d4160e0b0f16dc2e"
+        },
+        {
+          "name": "foi-exclude-period",
+          "status": "reused_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1931.02,
+                "prompt_sha256": "b1b7c721f7f0f98e377fa9806d2f8b01185be3b72b75dd2c8cd58831d8171b25",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 415,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 176,
+                "load_duration_ns": 132179694
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false,
+          "artifact_sha256": "81e65b39e21d21b1809aacdf78f6c584368fe6db03ee313f45f33eb685bd7eb0"
+        }
+      ]
+    }
+  ],
+  "attempt_count": 23,
+  "usage": {
+    "prompt_tokens": {
+      "sum": 10597,
+      "missing": 0
+    },
+    "generated_tokens": {
+      "sum": 4112,
+      "missing": 0
+    },
+    "elapsed_ms": {
+      "sum": 51688.4,
+      "missing": 0
+    }
+  },
+  "unmeasured_failed_jobs": 0,
+  "limits": "Counts cover unique recorded artifacts in these checkpoints. Reused drafts retain their original usage without double counting. Network failures may lack telemetry."
+}

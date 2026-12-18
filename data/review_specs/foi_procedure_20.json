@@ -1,0 +1,225 @@
+{
+  "source_key": "freedom-of-information-act-1982",
+  "version_id": "C2026C00433",
+  "source_sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e",
+  "provision": "20",
+  "provision_key": "v3:fe7785d4cf7486f3253aa485649675bc4d92ad41aa4eae2dc1b665d886370402",
+  "provision_sha256": "6f22933197b20b72ea6f3a00cb91440025e49318bdb47bc24854c93bebbdffac",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "20": {
+      "start": 0,
+      "end": 2082,
+      "sha256": "6f22933197b20b72ea6f3a00cb91440025e49318bdb47bc24854c93bebbdffac"
+    }
+  },
+  "rules": [
+    {
+      "id": "foi_form_inspection",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "reasonableOpportunity"
+      ],
+      "formula": {
+        "var": "reasonableOpportunity"
+      },
+      "review_note": "Paragraph 20(1)(a) permits a reasonable opportunity to inspect.",
+      "passage_ids": [
+        "20"
+      ]
+    },
+    {
+      "id": "foi_form_copy",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "copyProvidedByAgencyOrMinister"
+      ],
+      "formula": {
+        "var": "copyProvidedByAgencyOrMinister"
+      },
+      "review_note": "Paragraph 20(1)(b) permits provision of a copy by the agency or Minister.",
+      "passage_ids": [
+        "20"
+      ]
+    },
+    {
+      "id": "foi_form_av",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "reproducibleSoundsOrImages",
+        "arrangementsForAccess"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "reproducibleSoundsOrImages"
+          },
+          {
+            "var": "arrangementsForAccess"
+          }
+        ]
+      },
+      "review_note": "Paragraph 20(1)(c) permits arrangements to hear or view sounds or images from an article or thing capable of reproducing them.",
+      "passage_ids": [
+        "20"
+      ]
+    },
+    {
+      "id": "foi_form_transcript",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "wordsInSpecifiedForm",
+        "transcriptProvided"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "wordsInSpecifiedForm"
+          },
+          {
+            "var": "transcriptProvided"
+          }
+        ]
+      },
+      "review_note": "Paragraph 20(1)(d) permits a written transcript for words recorded for sound reproduction, in shorthand or in codified form.",
+      "passage_ids": [
+        "20"
+      ]
+    },
+    {
+      "id": "foi_form_exception",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "unreasonableInterference",
+        "preservationOrPhysicalUnsuitable",
+        "copyrightInfringement",
+        "excludedGovernmentCopyright",
+        "relatesToAgencyOrDepartmentAffairs"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "unreasonableInterference"
+          },
+          {
+            "var": "preservationOrPhysicalUnsuitable"
+          },
+          {
+            "and": [
+              {
+                "var": "copyrightInfringement"
+              },
+              {
+                "not": {
+                  "var": "excludedGovernmentCopyright"
+                }
+              },
+              {
+                "not": {
+                  "var": "relatesToAgencyOrDepartmentAffairs"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Subsection 20(3) lists unreasonable interference, preservation or physical unsuitability, and qualified copyright infringement. Classifications are external.",
+      "passage_ids": [
+        "20"
+      ]
+    },
+    {
+      "id": "foi_requested_form_required",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "particularFormRequested",
+        "formException",
+        "section22DisplacesForm"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "particularFormRequested"
+          },
+          {
+            "not": {
+              "var": "formException"
+            }
+          },
+          {
+            "not": {
+              "var": "section22DisplacesForm"
+            }
+          }
+        ]
+      },
+      "review_note": "Subsection 20(2) requires the requested form subject to subsection (3) and section 22. The effect of section 22 is supplied.",
+      "passage_ids": [
+        "20"
+      ]
+    },
+    {
+      "id": "foi_alternative_form_power",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "particularFormRequested",
+        "formException"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "particularFormRequested"
+          },
+          {
+            "var": "formException"
+          }
+        ]
+      },
+      "review_note": "Subsection 20(3) permits refusing the requested form and giving another when a listed ground applies.",
+      "passage_ids": [
+        "20"
+      ]
+    },
+    {
+      "id": "foi_charge_cap_applies",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "particularFormRequested",
+        "refusedForFormGround",
+        "alternativeGiven",
+        "section17DisplacesCap"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "particularFormRequested"
+          },
+          {
+            "var": "refusedForFormGround"
+          },
+          {
+            "var": "alternativeGiven"
+          },
+          {
+            "not": {
+              "var": "section17DisplacesCap"
+            }
+          }
+        ]
+      },
+      "review_note": "Subsection 20(4) caps the substituted charge, subject to 17(1). Whether 17(1) displaces the cap is supplied as a legal assessment.",
+      "passage_ids": [
+        "20"
+      ]
+    }
+  ]
+}

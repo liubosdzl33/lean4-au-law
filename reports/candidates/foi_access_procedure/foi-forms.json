@@ -1,0 +1,83 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T06:44:45.985342+00:00",
+  "source": {
+    "key": "freedom-of-information-act-1982",
+    "title": "Freedom of Information Act 1982",
+    "version_id": "C2026C00433",
+    "url": "https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub",
+    "sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e"
+  },
+  "provision": "20",
+  "provision_key": "v3:fe7785d4cf7486f3253aa485649675bc4d92ad41aa4eae2dc1b665d886370402",
+  "locator": "Part III — Access to documents / section 20 Forms of access",
+  "extractor_version": 5,
+  "provision_sha256": "6f22933197b20b72ea6f3a00cb91440025e49318bdb47bc24854c93bebbdffac",
+  "focus": "1",
+  "focus_span": {
+    "start": 19,
+    "end": 779,
+    "sha256": "eb81d8413b4ecad8c4fdf122280b906801c8e4a76be2ceca92fb0747f44b2346"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When may access be given in the requested form described in subsection 20(1)? Focus on one form.",
+  "usage": {
+    "elapsed_ms": 1660.41,
+    "prompt_sha256": "16e12861d863b9dc6738d12aea52157e2c3401a9732c94563e52c518673f31c9",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 458,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 146,
+    "load_duration_ns": 130302706
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1660.41,
+        "prompt_sha256": "16e12861d863b9dc6738d12aea52157e2c3401a9732c94563e52c518673f31c9",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 458,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 146,
+        "load_duration_ns": 130302706
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "access_given_in_form",
+    "meaning": "true means access is provided in the form described in subsection 20(1) as a copy of the document",
+    "inputs": [
+      "form_is_copy"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "form_is_copy",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2",
+    "limitations": [
+      "does not model the conditions under which a copy may or may not be provided",
+      "does not model the requirement for the form to be reasonable",
+      "does not model the exceptions to providing a copy"
+    ]
+  },
+  "formula": {
+    "var": "form_is_copy"
+  },
+  "evidence_span": {
+    "start": 108,
+    "end": 161,
+    "sha256": "4c5940a02433d119e946f8958e49e95628c0c556f05a892f375ec601c8753cf4"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

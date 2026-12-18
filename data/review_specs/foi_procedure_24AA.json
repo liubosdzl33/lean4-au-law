@@ -1,0 +1,116 @@
+{
+  "source_key": "freedom-of-information-act-1982",
+  "version_id": "C2026C00433",
+  "source_sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e",
+  "provision": "24AA",
+  "provision_key": "v3:23bc7926f56e950432bb406a76ac51c69d08a9b264eceb6fb1b1cf26cb754d74",
+  "provision_sha256": "9108046f27792625c48aba0163078565ac264fb2477b6ff9205e6f71178d2a26",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "24AA": {
+      "start": 0,
+      "end": 1819,
+      "sha256": "9108046f27792625c48aba0163078565ac264fb2477b6ff9205e6f71178d2a26"
+    }
+  },
+  "rules": [
+    {
+      "id": "foi_practical_reason",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "agency",
+        "unreasonableResourceDiversion",
+        "minister",
+        "unreasonableFunctionInterference",
+        "identificationSatisfied"
+      ],
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "agency"
+              },
+              {
+                "var": "unreasonableResourceDiversion"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "minister"
+              },
+              {
+                "var": "unreasonableFunctionInterference"
+              }
+            ]
+          },
+          {
+            "not": {
+              "var": "identificationSatisfied"
+            }
+          }
+        ]
+      },
+      "review_note": "Subsection 24AA(1) includes substantial and unreasonable resource diversion or ministerial interference, or failure of the identification requirement in 15(2)(b). Diversion and interference include the substantial threshold.",
+      "passage_ids": [
+        "24AA"
+      ]
+    },
+    {
+      "id": "foi_prohibited_refusal_factor",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "applicantReasons",
+        "believedReasons",
+        "maximumCharge"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "applicantReasons"
+          },
+          {
+            "var": "believedReasons"
+          },
+          {
+            "var": "maximumCharge"
+          }
+        ]
+      },
+      "review_note": "Subsection 24AA(3) prohibits applicant reasons, beliefs about reasons and the prescribed maximum charge as considerations.",
+      "passage_ids": [
+        "24AA"
+      ]
+    },
+    {
+      "id": "foi_required_resource_factor",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "listedResourceActivity",
+        "prohibitedFactor"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "listedResourceActivity"
+          },
+          {
+            "not": {
+              "var": "prohibitedFactor"
+            }
+          }
+        ]
+      },
+      "review_note": "Subsection 24AA(2), subject to (3), requires regard to resources for identification, decisions including examination and consultation, copying and notification.",
+      "passage_ids": [
+        "24AA"
+      ]
+    }
+  ]
+}

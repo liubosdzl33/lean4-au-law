@@ -1,0 +1,48 @@
+{
+  "status": "failed_validation",
+  "model": "qwen3:8b",
+  "source_key": "freedom-of-information-act-1982",
+  "source_sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e",
+  "extractor_version": 5,
+  "provision_key": "v3:a31b5f9e4fc4dc3bf3ee9d70f390adaddf2e055298f22b68cd5a581568b85a9b",
+  "focus": "1",
+  "focus_sha256": "8d5de437a157433ce595bfa0131a794b7b75cb260882b56154048c0498baaffc",
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 3085.29,
+        "prompt_sha256": "e4f468d9a6ab63bc8e634bf8d4e82d2b5ee7487867345b11c76f67130aaa4134",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 556,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 227,
+        "load_duration_ns": 126068356
+      },
+      "validation_error": "evidence must be supplied line IDs"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 3077.56,
+        "prompt_sha256": "c61b6b3d66f489963965fdc9ab2d06021f4d0d99081b01aa13ef044f81f7e6f3",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 801,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 225,
+        "load_duration_ns": 128089099
+      },
+      "validation_error": "evidence must be supplied line IDs"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 3095.4,
+        "prompt_sha256": "c61b6b3d66f489963965fdc9ab2d06021f4d0d99081b01aa13ef044f81f7e6f3",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 801,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 225,
+        "load_duration_ns": 137009425
+      },
+      "validation_error": "evidence must be supplied line IDs"
+    }
+  ]
+}

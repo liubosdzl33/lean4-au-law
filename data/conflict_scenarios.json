@@ -43267,6 +43267,210 @@
       },
       "expect": "overlap",
       "interpretation": "The mandatory subsection 16(3) route does not state the agreement condition of subsection 16(1). The routes have distinct legal effects."
+    },
+    {
+      "id": "foi-requested-form-versus-substitution",
+      "variables": [
+        "requested",
+        "exception",
+        "displaces"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "foi_requested_form_required",
+          "inputs": {
+            "particularFormRequested": {
+              "var": "requested"
+            },
+            "formException": {
+              "var": "exception"
+            },
+            "section22DisplacesForm": {
+              "var": "displaces"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "foi_alternative_form_power",
+          "inputs": {
+            "particularFormRequested": {
+              "var": "requested"
+            },
+            "formException": {
+              "var": "exception"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The requested-form duty is switched off by the subsection 20(3) exception."
+    },
+    {
+      "id": "foi-consultation-not-repeated",
+      "variables": [
+        "reason",
+        "consulted"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "foi_consultation_required",
+          "inputs": {
+            "practicalReasonSatisfied": {
+              "var": "reason"
+            },
+            "alreadyConsulted": {
+              "var": "consulted"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "consulted"
+      },
+      "expect": "disjoint",
+      "interpretation": "Subsection 24AB(9) limits the obligation to one consultation process for a particular request."
+    },
+    {
+      "id": "foi-practical-refusal-without-consultation",
+      "variables": [
+        "initial",
+        "consulted",
+        "stillSatisfied"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "foi_practical_refusal_power",
+          "inputs": {
+            "practicalReasonSatisfied": {
+              "var": "initial"
+            },
+            "consultationCompleted": {
+              "var": "consulted"
+            },
+            "reasonStillSatisfied": {
+              "var": "stillSatisfied"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "consulted"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The modeled subsection 24(1)(b) power requires the consultation process."
+    },
+    {
+      "id": "foi-consult-extension-without-agreement",
+      "variables": [
+        "contact",
+        "agrees",
+        "written"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "foi_consult_extend",
+          "inputs": {
+            "contactPerson": {
+              "var": "contact"
+            },
+            "applicantAgrees": {
+              "var": "agrees"
+            },
+            "writtenNotice": {
+              "var": "written"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "agrees"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Subsection 24AB(5) requires the applicant’s agreement."
+    },
+    {
+      "id": "foi-resource-factor-prohibited",
+      "variables": [
+        "listed",
+        "prohibited"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "foi_required_resource_factor",
+          "inputs": {
+            "listedResourceActivity": {
+              "var": "listed"
+            },
+            "prohibitedFactor": {
+              "var": "prohibited"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "prohibited"
+      },
+      "expect": "disjoint",
+      "interpretation": "The resource factors in subsection 24AA(2) are subject to the exclusions in subsection (3)."
+    },
+    {
+      "id": "foi-practical-reason-with-prohibited-factor",
+      "variables": [
+        "agency",
+        "diversion",
+        "minister",
+        "interference",
+        "identified",
+        "applicant",
+        "believed",
+        "charge"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "foi_practical_reason",
+          "inputs": {
+            "agency": {
+              "var": "agency"
+            },
+            "unreasonableResourceDiversion": {
+              "var": "diversion"
+            },
+            "minister": {
+              "var": "minister"
+            },
+            "unreasonableFunctionInterference": {
+              "var": "interference"
+            },
+            "identificationSatisfied": {
+              "var": "identified"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "foi_prohibited_refusal_factor",
+          "inputs": {
+            "applicantReasons": {
+              "var": "applicant"
+            },
+            "believedReasons": {
+              "var": "believed"
+            },
+            "maximumCharge": {
+              "var": "charge"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "A practical reason can exist while a prohibited consideration is present. The latter must still be disregarded."
     }
   ]
 }

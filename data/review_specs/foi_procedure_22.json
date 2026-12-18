@@ -1,0 +1,158 @@
+{
+  "source_key": "freedom-of-information-act-1982",
+  "version_id": "C2026C00433",
+  "source_sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e",
+  "provision": "22",
+  "provision_key": "v3:a31b5f9e4fc4dc3bf3ee9d70f390adaddf2e055298f22b68cd5a581568b85a9b",
+  "provision_sha256": "7a3b08472d48ff02b984e428e6d42aef18ba9ef67c89f96be9fa5daf91feb4ae",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "22": {
+      "start": 0,
+      "end": 1787,
+      "sha256": "7a3b08472d48ff02b984e428e6d42aef18ba9ef67c89f96be9fa5daf91feb4ae"
+    }
+  },
+  "rules": [
+    {
+      "id": "foi_edited_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "decisionRefuseExempt",
+        "decisionDisclosureIrrelevant",
+        "possibleCopyRequiredUnder11A",
+        "excludesIrrelevant",
+        "reasonablyPracticable",
+        "applicantApparentDecline"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "var": "decisionRefuseExempt"
+              },
+              {
+                "var": "decisionDisclosureIrrelevant"
+              }
+            ]
+          },
+          {
+            "var": "possibleCopyRequiredUnder11A"
+          },
+          {
+            "var": "excludesIrrelevant"
+          },
+          {
+            "var": "reasonablyPracticable"
+          },
+          {
+            "not": {
+              "var": "applicantApparentDecline"
+            }
+          }
+        ]
+      },
+      "review_note": "Subsection 22(1) requires a refusal of exempt access or irrelevant disclosure decision, possible compliant editing, reasonable practicability and no apparent decline. Practicability considers modification and resources.",
+      "passage_ids": [
+        "22"
+      ]
+    },
+    {
+      "id": "foi_edited_copy_duty",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "section22Applies"
+      ],
+      "formula": {
+        "var": "section22Applies"
+      },
+      "review_note": "Subsection 22(2) requires preparation and access to the edited copy when section 22 applies.",
+      "passage_ids": [
+        "22"
+      ]
+    },
+    {
+      "id": "foi_edited_notice_required",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "section22Applies"
+      ],
+      "formula": {
+        "var": "section22Applies"
+      },
+      "review_note": "Subsection 22(3) requires written notice of preparation and deletion grounds, including the specified provision for exempt matter.",
+      "passage_ids": [
+        "22"
+      ]
+    },
+    {
+      "id": "foi_edited_notice_complete",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "written",
+        "noticeOfPreparation",
+        "groundsForDeletions",
+        "exemptMatterDeleted",
+        "specifiedExemptionProvision"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "written"
+          },
+          {
+            "var": "noticeOfPreparation"
+          },
+          {
+            "var": "groundsForDeletions"
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "exemptMatterDeleted"
+                }
+              },
+              {
+                "var": "specifiedExemptionProvision"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Subsection 22(3) requires written notice of preparation, grounds and the specified provision for any exempt matter deleted.",
+      "passage_ids": [
+        "22"
+      ]
+    },
+    {
+      "id": "foi_whole_refusal_reasons_required",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "wholeRefusalUnderSection22",
+        "applicantRequestsNotice"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "wholeRefusalUnderSection22"
+          },
+          {
+            "var": "applicantRequestsNotice"
+          }
+        ]
+      },
+      "review_note": "Subsection 22(4) excludes section 26 for the whole-document refusal unless the applicant requests its written notice.",
+      "passage_ids": [
+        "22"
+      ]
+    }
+  ]
+}

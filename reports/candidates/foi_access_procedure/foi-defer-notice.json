@@ -1,0 +1,115 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T06:45:14.289610+00:00",
+  "source": {
+    "key": "freedom-of-information-act-1982",
+    "title": "Freedom of Information Act 1982",
+    "version_id": "C2026C00433",
+    "url": "https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub",
+    "sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e"
+  },
+  "provision": "21",
+  "provision_key": "v3:7168bac5f8f30a4a739b116b0fa001ccf1bc7e14bd789377453a259405476ac8",
+  "locator": "Part III — Access to documents / section 21 Deferment of access",
+  "extractor_version": 5,
+  "provision_sha256": "7426de68da225458315ce5ae14097ac03c8b86b9f0d7a83a4c6ec039647e8f3a",
+  "focus": "2",
+  "focus_span": {
+    "start": 1182,
+    "end": 1448,
+    "sha256": "db0c50a9179c5c5e9edb1bcb735864c175cbda858b7a3a348a8add156dcb14ca"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When must the period of deferment be indicated under subsection 21(2)?",
+  "usage": {
+    "elapsed_ms": 1651.51,
+    "prompt_sha256": "d919557822c002eeb371f86efbc62aae6e63f28a7f5ec022bc825247aa3e1f41",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 472,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 152,
+    "load_duration_ns": 129566543
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1274.57,
+        "prompt_sha256": "4ce17c80ad2189ea169df8635bce53b4f0adb3aabfd7866ff8d8e9a124aa4fd0",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 336,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 112,
+        "load_duration_ns": 130839334
+      },
+      "validation_error": "unknown or repeated input, or non-Boolean literal"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 1651.51,
+        "prompt_sha256": "d919557822c002eeb371f86efbc62aae6e63f28a7f5ec022bc825247aa3e1f41",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 472,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 152,
+        "load_duration_ns": 129566543
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "must_indicate_deferment_period",
+    "meaning": "true means the agency or Minister must specify the deferment period in the notice to the applicant",
+    "inputs": [
+      "deferment_applied",
+      "notice_given",
+      "deferment_reasons_given"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "deferment_applied",
+          "value": true
+        },
+        {
+          "input": "notice_given",
+          "value": true
+        },
+        {
+          "input": "deferment_reasons_given",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the requirement is conditional on deferment being applied",
+      "the requirement does not apply if deferment is not practicable",
+      "the requirement is conditional on notice being given to the applicant"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "deferment_applied"
+      },
+      {
+        "var": "notice_given"
+      },
+      {
+        "var": "deferment_reasons_given"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 1182,
+    "end": 1448,
+    "sha256": "db0c50a9179c5c5e9edb1bcb735864c175cbda858b7a3a348a8add156dcb14ca"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

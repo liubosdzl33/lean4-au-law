@@ -11,9 +11,16 @@ Australian legislation.
 
 
 The [configured interaction audit](rule_conflict_checks.json) passes all
-1,066 checks. Of these, 165 have expected overlapping routes or effects.
+1,072 checks. Of these, 166 have expected overlapping routes or effects.
 Overlap may indicate a statutory override or distinct effects. It does not
 establish a contradiction. This audit does not cover every Australian law.
+
+## FOI access procedure
+
+The [procedure model](../docs/FOI_ACCESS_PROCEDURE.md) adds six checks for
+requested forms, consultation, extensions and prohibited resource factors.
+A practical reason can coexist with a prohibited consideration, which must
+be disregarded. The overlap is expected.
 
 ## FOI access and appointment protection
 

@@ -1,0 +1,82 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T06:45:35.233378+00:00",
+  "source": {
+    "key": "freedom-of-information-act-1982",
+    "title": "Freedom of Information Act 1982",
+    "version_id": "C2026C00433",
+    "url": "https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub",
+    "sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e"
+  },
+  "provision": "22",
+  "provision_key": "v3:a31b5f9e4fc4dc3bf3ee9d70f390adaddf2e055298f22b68cd5a581568b85a9b",
+  "locator": "Part III — Access to documents / section 22 Access to edited copies with exempt or irrelevant matter deleted",
+  "extractor_version": 5,
+  "provision_sha256": "7a3b08472d48ff02b984e428e6d42aef18ba9ef67c89f96be9fa5daf91feb4ae",
+  "focus": "2",
+  "focus_span": {
+    "start": 1093,
+    "end": 1262,
+    "sha256": "b7f8e88fc464871570049f36fdaa956a750508a184b599d0a69c2aad4d275270"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When must an edited copy be prepared and given under subsection 22(2)?",
+  "usage": {
+    "elapsed_ms": 1722.89,
+    "prompt_sha256": "5abf79dc667adb3c5c14e97570d18610b4b87a24212c273b7f75fc91cf5f2083",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 338,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 158,
+    "load_duration_ns": 130371696
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1722.89,
+        "prompt_sha256": "5abf79dc667adb3c5c14e97570d18610b4b87a24212c273b7f75fc91cf5f2083",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 338,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 158,
+        "load_duration_ns": 130371696
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "must_prepare_and_give_edited_copy",
+    "meaning": "true means the agency or Minister must both prepare and give the edited copy as required by subsection 22(2).",
+    "inputs": [
+      "notice_given"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "notice_given",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3",
+    "limitations": [
+      "the obligation to prepare and give the edited copy is not explicitly conditional on notice being given, but notice is required under subsection 22(2) as per L4",
+      "the exact timing of when the edited copy must be prepared and given is not specified in the subsection, only that it must be done as mentioned in paragraph (1)(b)"
+    ]
+  },
+  "formula": {
+    "var": "notice_given"
+  },
+  "evidence_span": {
+    "start": 1093,
+    "end": 1241,
+    "sha256": "a7f3b9f3fe8f4161dafde4106d6088fa8b4cf27697f7561a01c7b17a9ba55465"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

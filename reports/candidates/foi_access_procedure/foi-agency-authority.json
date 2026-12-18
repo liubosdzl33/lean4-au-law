@@ -1,0 +1,115 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T06:49:04.718916+00:00",
+  "source": {
+    "key": "freedom-of-information-act-1982",
+    "title": "Freedom of Information Act 1982",
+    "version_id": "C2026C00433",
+    "url": "https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub",
+    "sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e"
+  },
+  "provision": "23",
+  "provision_key": "v3:d285f527d036022b68fb12e8422490691a0a7b38c877d0a0290b38cf122af524",
+  "locator": "Part III — Access to documents / section 23 Decisions to be made by authorised persons",
+  "extractor_version": 5,
+  "provision_sha256": "1e563c223318bc6de34d54b2e6ccceeed36605db34e0e66ff8a3f5316ab4a617",
+  "focus": "1",
+  "focus_span": {
+    "start": 46,
+    "end": 467,
+    "sha256": "d2865cd265824ed8b9f53269398fc84b8f3abf423db59d354a7c28582838a72d"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When may an officer make an agency decision under subsection 23(1)?",
+  "usage": {
+    "elapsed_ms": 1853.47,
+    "prompt_sha256": "c98fb0e14f68c06159ff029ebeb9f6e31b1551821d1a5e9fc0eb2eec0b31d997",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 380,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 171,
+    "load_duration_ns": 134393799,
+    "input_vocabulary": [
+      "officer",
+      "regulations",
+      "authority",
+      "arrangements"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1853.47,
+        "prompt_sha256": "c98fb0e14f68c06159ff029ebeb9f6e31b1551821d1a5e9fc0eb2eec0b31d997",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 380,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 171,
+        "load_duration_ns": 134393799,
+        "input_vocabulary": [
+          "officer",
+          "regulations",
+          "authority",
+          "arrangements"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "can_officer_make_decision",
+    "meaning": "true means the officer is authorized to make the decision under subsection 23(1) of the Freedom of Information Act 1982",
+    "inputs": [
+      "authority",
+      "arrangements",
+      "regulations"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "authority",
+          "value": true
+        },
+        {
+          "input": "arrangements",
+          "value": true
+        },
+        {
+          "input": "regulations",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the specific content of regulations",
+      "does not model the scope of authority",
+      "does not model the responsible Minister or principal officer"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "authority"
+      },
+      {
+        "var": "arrangements"
+      },
+      {
+        "var": "regulations"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 46,
+    "end": 466,
+    "sha256": "58618483bbd8828cb290d20b650115dc52f686e590098dc59789830c1317b515"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

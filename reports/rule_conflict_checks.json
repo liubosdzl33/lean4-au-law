@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "ff9490480ea4271bd4d614edb285aea2dacee42cd720d4decc2759e4adb66a61",
+  "scenarios_sha256": "f5e3a397fd800515f7e4ba9bc43f0d479c9bccf8a9cc6f14a0bc06407e22e579",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -25866,6 +25866,183 @@
           "source_key": "freedom-of-information-act-1982",
           "provision": "16",
           "sha256": "6a40e0664179c3c9edd8db7427d509f60c6b4f6081aa3d147b9c6188e4fe5f25"
+        }
+      ]
+    },
+    {
+      "id": "foi-requested-form-versus-substitution",
+      "interpretation": "The requested-form duty is switched off by the subsection 20(3) exception.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "foi_alternative_form_power",
+          "source_key": "freedom-of-information-act-1982",
+          "provision": "20",
+          "sha256": "bb676155db1a6d3c815e23bfd3be1721a9a06c3f47e851ef88f89ca45c1242ca"
+        },
+        {
+          "id": "foi_requested_form_required",
+          "source_key": "freedom-of-information-act-1982",
+          "provision": "20",
+          "sha256": "0623603ffc38cd11dd94f9411653a05f958ac03bf1ebffd3eda65dfdd11355d5"
+        }
+      ]
+    },
+    {
+      "id": "foi-consultation-not-repeated",
+      "interpretation": "Subsection 24AB(9) limits the obligation to one consultation process for a particular request.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "foi_consultation_required",
+          "source_key": "freedom-of-information-act-1982",
+          "provision": "24",
+          "sha256": "645e5e3f97f532222186c995bfc67084b78818074f28f06f1f05df84340a4126"
+        }
+      ]
+    },
+    {
+      "id": "foi-practical-refusal-without-consultation",
+      "interpretation": "The modeled subsection 24(1)(b) power requires the consultation process.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "foi_practical_refusal_power",
+          "source_key": "freedom-of-information-act-1982",
+          "provision": "24",
+          "sha256": "b851fd31731c023bafc00c90963b8c06585c8b16619db4cb30de0d53444204b8"
+        }
+      ]
+    },
+    {
+      "id": "foi-consult-extension-without-agreement",
+      "interpretation": "Subsection 24AB(5) requires the applicant’s agreement.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "foi_consult_extend",
+          "source_key": "freedom-of-information-act-1982",
+          "provision": "24AB",
+          "sha256": "4432708eb9b2570a7e8ac318ed9ecc728fab8ca362df0844f8e8246a8025a47a"
+        }
+      ]
+    },
+    {
+      "id": "foi-resource-factor-prohibited",
+      "interpretation": "The resource factors in subsection 24AA(2) are subject to the exclusions in subsection (3).",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "foi_required_resource_factor",
+          "source_key": "freedom-of-information-act-1982",
+          "provision": "24AA",
+          "sha256": "00d241b538570479d1dc4ceed291c71eb82c71e330ef730b08b35df7d2f3f8de"
+        }
+      ]
+    },
+    {
+      "id": "foi-practical-reason-with-prohibited-factor",
+      "interpretation": "A practical reason can exist while a prohibited consideration is present. The latter must still be disregarded.",
+      "expect": "overlap",
+      "assignments": 256,
+      "enabled": 184,
+      "barred": 224,
+      "overlap": 161,
+      "witnesses": [
+        {
+          "agency": false,
+          "diversion": false,
+          "minister": false,
+          "interference": false,
+          "identified": false,
+          "applicant": false,
+          "believed": false,
+          "charge": true
+        },
+        {
+          "agency": false,
+          "diversion": false,
+          "minister": false,
+          "interference": false,
+          "identified": false,
+          "applicant": false,
+          "believed": true,
+          "charge": false
+        },
+        {
+          "agency": false,
+          "diversion": false,
+          "minister": false,
+          "interference": false,
+          "identified": false,
+          "applicant": false,
+          "believed": true,
+          "charge": true
+        },
+        {
+          "agency": false,
+          "diversion": false,
+          "minister": false,
+          "interference": false,
+          "identified": false,
+          "applicant": true,
+          "believed": false,
+          "charge": false
+        },
+        {
+          "agency": false,
+          "diversion": false,
+          "minister": false,
+          "interference": false,
+          "identified": false,
+          "applicant": true,
+          "believed": false,
+          "charge": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "foi_practical_reason",
+          "source_key": "freedom-of-information-act-1982",
+          "provision": "24AA",
+          "sha256": "c482a080cbb4df8a64a44ea3b653d27664524a96132acdace94ddb2c71f35f99"
+        },
+        {
+          "id": "foi_prohibited_refusal_factor",
+          "source_key": "freedom-of-information-act-1982",
+          "provision": "24AA",
+          "sha256": "7a3d9f29a1c9724439a45f9e68b791e239f17429df0e1f4a44922933d400428f"
         }
       ]
     }

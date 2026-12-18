@@ -1,0 +1,83 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T06:45:08.598749+00:00",
+  "source": {
+    "key": "freedom-of-information-act-1982",
+    "title": "Freedom of Information Act 1982",
+    "version_id": "C2026C00433",
+    "url": "https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub",
+    "sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e"
+  },
+  "provision": "21",
+  "provision_key": "v3:7168bac5f8f30a4a739b116b0fa001ccf1bc7e14bd789377453a259405476ac8",
+  "locator": "Part III — Access to documents / section 21 Deferment of access",
+  "extractor_version": 5,
+  "provision_sha256": "7426de68da225458315ce5ae14097ac03c8b86b9f0d7a83a4c6ec039647e8f3a",
+  "focus": "1",
+  "focus_span": {
+    "start": 23,
+    "end": 1182,
+    "sha256": "ca70b8ca293256d9032128856280a5e899213105afdd0534279320bbeec9bee2"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When may access be deferred for legally required publication under paragraph 21(1)(a)?",
+  "usage": {
+    "elapsed_ms": 1678.08,
+    "prompt_sha256": "d5c083186b4fa45c78370cf779ede5307f5f234de51fde3d7c517d9014df69ae",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 521,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 133,
+    "load_duration_ns": 129495352
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1678.08,
+        "prompt_sha256": "d5c083186b4fa45c78370cf779ede5307f5f234de51fde3d7c517d9014df69ae",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 521,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 133,
+        "load_duration_ns": 129495352
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "defer_access_for_legally_required_publication",
+    "meaning": "true means the publication of the document is required by law",
+    "inputs": [
+      "publication_required_by_law"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "publication_required_by_law",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2",
+    "limitations": [
+      "the period of deferral is not modeled",
+      "the legal requirement must be explicitly stated",
+      "the deferral ends upon expiration of the required publication period"
+    ]
+  },
+  "formula": {
+    "var": "publication_required_by_law"
+  },
+  "evidence_span": {
+    "start": 143,
+    "end": 303,
+    "sha256": "4d7c637da5123841600289fa48145d7981cd10c9dc3499256bc5571ab5bfc3df"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

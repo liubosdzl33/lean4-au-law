@@ -1,0 +1,118 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T06:47:02.112537+00:00",
+  "source": {
+    "key": "freedom-of-information-act-1982",
+    "title": "Freedom of Information Act 1982",
+    "version_id": "C2026C00433",
+    "url": "https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub",
+    "sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e"
+  },
+  "provision": "24AB",
+  "provision_key": "v3:5dc24bd9f977a2116e27d5a5ec383f1744d3e9cf156dfe2f85624fb0d3dc33af",
+  "locator": "Part III — Access to documents / section 24AB What is a request consultation process ?",
+  "extractor_version": 5,
+  "provision_sha256": "475519eeb7e08927cfdd25066d5c71d542c857839ba0a717f23c48b6e79c394a",
+  "focus": "8",
+  "focus_span": {
+    "start": 2202,
+    "end": 2720,
+    "sha256": "41871e9ba7f667d7333fefdc9cbab0c9d2f742bc863b0f4214ddff5aa63db7cc"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When does subsection 24AB(8) disregard a consultation period? Identify the ending actions.",
+  "usage": {
+    "elapsed_ms": 1931.02,
+    "prompt_sha256": "b1b7c721f7f0f98e377fa9806d2f8b01185be3b72b75dd2c8cd58831d8171b25",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 415,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 176,
+    "load_duration_ns": 132179694
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1931.02,
+        "prompt_sha256": "b1b7c721f7f0f98e377fa9806d2f8b01185be3b72b75dd2c8cd58831d8171b25",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 415,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 176,
+        "load_duration_ns": 132179694
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "disregard_consultation_period",
+    "meaning": "true means the consultation period is disregarded in calculating the 30-day period under paragraph 15(5)(b)",
+    "inputs": [
+      "notice_given",
+      "applicant_does_action_in_6b_or_6c"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "notice_given",
+          "value": true
+        },
+        {
+          "input": "applicant_does_action_in_6b_or_6c",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "notice_given",
+          "value": true
+        },
+        {
+          "input": "applicant_does_action_in_6b_or_6c",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the specific actions in paragraph 6(b) or (c) are not modeled",
+      "the requirement to take all reasonable steps is not modeled"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "notice_given"
+          },
+          {
+            "var": "applicant_does_action_in_6b_or_6c"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "notice_given"
+          },
+          {
+            "var": "applicant_does_action_in_6b_or_6c"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 2202,
+    "end": 2471,
+    "sha256": "025ed1dc81850a35cd46d6f36125974dff9fe8c53223b1bea424212d071afbac"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

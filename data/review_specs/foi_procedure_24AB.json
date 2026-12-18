@@ -1,0 +1,239 @@
+{
+  "source_key": "freedom-of-information-act-1982",
+  "version_id": "C2026C00433",
+  "source_sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e",
+  "provision": "24AB",
+  "provision_key": "v3:5dc24bd9f977a2116e27d5a5ec383f1744d3e9cf156dfe2f85624fb0d3dc33af",
+  "provision_sha256": "475519eeb7e08927cfdd25066d5c71d542c857839ba0a717f23c48b6e79c394a",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "24AB": {
+      "start": 0,
+      "end": 2865,
+      "sha256": "475519eeb7e08927cfdd25066d5c71d542c857839ba0a717f23c48b6e79c394a"
+    }
+  },
+  "rules": [
+    {
+      "id": "foi_consultation_period_days",
+      "kind": "reviewed_natural_constant",
+      "subsection": null,
+      "value": 14,
+      "unit": "days",
+      "review_note": "Paragraph 24AB(2)(e) specifies 14 days after the day notice is given, subject to extension under subsection (5).",
+      "passage_ids": [
+        "24AB"
+      ]
+    },
+    {
+      "id": "foi_consult_notice_complete",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "written",
+        "intentionToRefuse",
+        "reasonStated",
+        "contactNamed",
+        "contactDetails",
+        "fourteenDayPeriodStated"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "written"
+          },
+          {
+            "var": "intentionToRefuse"
+          },
+          {
+            "var": "reasonStated"
+          },
+          {
+            "var": "contactNamed"
+          },
+          {
+            "var": "contactDetails"
+          },
+          {
+            "var": "fourteenDayPeriodStated"
+          }
+        ]
+      },
+      "review_note": "Subsection 24AB(2) requires written notice of intention, reason, contact name and details and the 14-day consultation period.",
+      "passage_ids": [
+        "24AB"
+      ]
+    },
+    {
+      "id": "foi_consult_assist_required",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "contactDuringPeriod",
+        "inAccordanceWithNotice"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "contactDuringPeriod"
+          },
+          {
+            "var": "inAccordanceWithNotice"
+          }
+        ]
+      },
+      "review_note": "Subsection 24AB(3) requires reasonable assistance to revise the request if the applicant contacts the contact person during the period in accordance with the notice.",
+      "passage_ids": [
+        "24AB"
+      ]
+    },
+    {
+      "id": "foi_consult_assistance_steps",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "reasonableOpportunity",
+        "informationThatWouldAssistProvided"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "reasonableOpportunity"
+          },
+          {
+            "var": "informationThatWouldAssistProvided"
+          }
+        ]
+      },
+      "review_note": "Subsection 24AB(4) includes reasonable opportunity to consult and provision of information that would assist revision. Other reasonable steps may be needed.",
+      "passage_ids": [
+        "24AB"
+      ]
+    },
+    {
+      "id": "foi_consult_extend",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "contactPerson",
+        "applicantAgrees",
+        "writtenNotice"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "contactPerson"
+          },
+          {
+            "var": "applicantAgrees"
+          },
+          {
+            "var": "writtenNotice"
+          }
+        ]
+      },
+      "review_note": "Subsection 24AB(5) permits the contact person to extend by written notice with the applicant’s agreement.",
+      "passage_ids": [
+        "24AB"
+      ]
+    },
+    {
+      "id": "foi_consult_response",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "writtenToAgencyOrMinister",
+        "beforePeriodEnd",
+        "withdraw",
+        "revise",
+        "noRevision"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "writtenToAgencyOrMinister"
+          },
+          {
+            "var": "beforePeriodEnd"
+          },
+          {
+            "or": [
+              {
+                "var": "withdraw"
+              },
+              {
+                "var": "revise"
+              },
+              {
+                "var": "noRevision"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Subsection 24AB(6) specifies written withdrawal, revision or indication of no revision before the end of the period.",
+      "passage_ids": [
+        "24AB"
+      ]
+    },
+    {
+      "id": "foi_deemed_withdrawal",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "periodEnded",
+        "consultedAsNotified",
+        "timelyResponse"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "periodEnded"
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "consultedAsNotified"
+                }
+              },
+              {
+                "not": {
+                  "var": "timelyResponse"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Subsection 24AB(7) deems withdrawal at period end if the applicant did not consult as notified or did not take an action under subsection (6) in time.",
+      "passage_ids": [
+        "24AB"
+      ]
+    },
+    {
+      "id": "foi_consult_period_excluded",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "noticeGivenUnderTwo",
+        "revisedOrNoRevisionUnderSix"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "noticeGivenUnderTwo"
+          },
+          {
+            "var": "revisedOrNoRevisionUnderSix"
+          }
+        ]
+      },
+      "review_note": "Subsection 24AB(8) disregards the period from notice to the day of a subsection (6)(b) or (c) action in calculating the paragraph 15(5)(b) period. Date arithmetic remains external.",
+      "passage_ids": [
+        "24AB"
+      ]
+    }
+  ]
+}

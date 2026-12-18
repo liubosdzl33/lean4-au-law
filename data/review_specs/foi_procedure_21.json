@@ -1,0 +1,145 @@
+{
+  "source_key": "freedom-of-information-act-1982",
+  "version_id": "C2026C00433",
+  "source_sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e",
+  "provision": "21",
+  "provision_key": "v3:7168bac5f8f30a4a739b116b0fa001ccf1bc7e14bd789377453a259405476ac8",
+  "provision_sha256": "7426de68da225458315ce5ae14097ac03c8b86b9f0d7a83a4c6ec039647e8f3a",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "21": {
+      "start": 0,
+      "end": 1448,
+      "sha256": "7426de68da225458315ce5ae14097ac03c8b86b9f0d7a83a4c6ec039647e8f3a"
+    }
+  },
+  "rules": [
+    {
+      "id": "foi_defer_publication",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "requestReceived",
+        "publicationRequiredByLaw"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "requestReceived"
+          },
+          {
+            "var": "publicationRequiredByLaw"
+          }
+        ]
+      },
+      "review_note": "Paragraph 21(1)(a) permits deferral until the legally required publication period expires.",
+      "passage_ids": [
+        "21"
+      ]
+    },
+    {
+      "id": "foi_defer_presentation",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "requestReceived",
+        "preparedForSpecifiedPresentationOrAvailability"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "requestReceived"
+          },
+          {
+            "var": "preparedForSpecifiedPresentationOrAvailability"
+          }
+        ]
+      },
+      "review_note": "Paragraph 21(1)(b) permits deferral for a reasonable period after preparation for presentation to Parliament or specified availability.",
+      "passage_ids": [
+        "21"
+      ]
+    },
+    {
+      "id": "foi_defer_public_interest",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "requestReceived",
+        "prematureReleaseContraryToPublicInterest"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "requestReceived"
+          },
+          {
+            "var": "prematureReleaseContraryToPublicInterest"
+          }
+        ]
+      },
+      "review_note": "Paragraph 21(1)(c) permits deferral until an event or period after which release is no longer contrary to the public interest.",
+      "passage_ids": [
+        "21"
+      ]
+    },
+    {
+      "id": "foi_defer_parliament",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "requestReceived",
+        "ministerConsidersParliamentFirstAppropriate"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "requestReceived"
+          },
+          {
+            "var": "ministerConsidersParliamentFirstAppropriate"
+          }
+        ]
+      },
+      "review_note": "Paragraph 21(1)(d) requires the Minister to consider the document of such general public interest that Parliament should be informed first.",
+      "passage_ids": [
+        "21"
+      ]
+    },
+    {
+      "id": "foi_parliament_sitting_days",
+      "kind": "reviewed_natural_constant",
+      "subsection": null,
+      "value": 5,
+      "unit": "sitting_days",
+      "review_note": "Paragraph 21(1)(d) specifies five sitting days of either House.",
+      "passage_ids": [
+        "21"
+      ]
+    },
+    {
+      "id": "foi_defer_notice",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "lawfullyDeferred",
+        "informingApplicantOfReasons"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "lawfullyDeferred"
+          },
+          {
+            "var": "informingApplicantOfReasons"
+          }
+        ]
+      },
+      "review_note": "Subsection 21(2) requires indicating the period of deferment as far as practicable when informing the applicant of reasons.",
+      "passage_ids": [
+        "21"
+      ]
+    }
+  ]
+}

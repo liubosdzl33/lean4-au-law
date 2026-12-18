@@ -1,0 +1,16 @@
+{
+  "nt-interpretation-act-1978": ["REPI005", "LeanAuLaw/NorthernTerritory/InterpretationAct1978.lean"],
+  "qld-acts-interpretation-act-1954": ["2024-02-01", "LeanAuLaw/Queensland/ActsInterpretationAct1954.lean"],
+  "qld-residential-tenancies-rooming-accommodation-act-2008": ["2026-08-17", "LeanAuLaw/Queensland/ResidentialTenanciesAndRoomingAccommodationAct2008.lean"],
+  "sa-criminal-law-consolidation-act-1935": ["3.12.2026", "LeanAuLaw/SouthAustralia/CriminalLawConsolidation.lean"],
+  "sa-legislation-interpretation-act-2021": ["20.11.2025", "LeanAuLaw/SouthAustralia/LegislationInterpretation.lean"],
+  "sa-freedom-of-information-act-1991": ["21.10.2021", "LeanAuLaw/SouthAustralia/FreedomOfInformation.lean"],
+  "sa-foi-exempt-agency-regulations-2023": ["9.7.2026", "LeanAuLaw/SouthAustralia/FreedomOfInformationScope.lean"],
+  "sa-foi-general-regulations-2017": ["3.10.2024", "LeanAuLaw/SouthAustralia/FreedomOfInformationPublication.lean"],
+  "sa-foi-fees-and-charges-regulations-2018": ["1.7.2020", "LeanAuLaw/SouthAustralia/FreedomOfInformationFees.lean"],
+  "tas-acts-interpretation-act-1931": ["authorised-2022-10-24", "LeanAuLaw/Tasmania/ActsInterpretation1931.lean"],
+  "vic-interpretation-of-legislation-act-1984": ["134", "LeanAuLaw/Victoria/InterpretationOfLegislationAct1984.lean"],
+  "vic-residential-tenancies-act-1997": ["115", "LeanAuLaw/Victoria/ResidentialTenanciesAct1997.lean"],
+  "wa-interpretation-act-1984": ["07-k0-00", "LeanAuLaw/WesternAustralia/InterpretationAct1984.lean"],
+  "wa-criminal-code-1913": ["19-aq0-01", "LeanAuLaw/WesternAustralia/CriminalCode1913.lean"]
+}

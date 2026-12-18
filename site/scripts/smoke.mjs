@@ -36,6 +36,24 @@ try {
     mkdirSync(process.env.PORTAL_SCREENSHOT, { recursive: true });
     await page.screenshot({ path: process.env.PORTAL_SCREENSHOT + '/home.png', fullPage: true });
   }
+  await page.getByRole('link', { name: 'Explore the law index', exact: true }).click();
+  await page.getByRole('heading', { name: 'Law index', exact: true }).waitFor();
+  await page.getByRole('searchbox', { name: 'Search laws' }).fill('Constitution');
+  assert.ok(await page.locator('.law-table tbody tr').count() > 0);
+  assert.ok(await page.locator('.law-table tbody a[href*="legislation.gov.au"]').count() > 0);
+  await page.getByRole('button', { name: 'Clear filters' }).click();
+  await page.getByLabel('Jurisdiction').selectOption('New South Wales');
+  assert.equal(await page.locator('.law-table tbody tr').count(), 1);
+  await page.getByRole('button', { name: 'Clear filters' }).click();
+  await page.getByRole('searchbox', { name: 'Search laws' }).fill('no-such-law-xyz');
+  await page.getByText('No versions match these filters.', { exact: false }).waitFor();
+  await page.goto(base + '#/docs');
+  await page.getByRole('heading', { name: 'Documentation', exact: true }).waitFor();
+  for (const name of ['Tutorials', 'How-to guides', 'Reference', 'Explanation']) {
+    await page.getByRole('heading', { name, exact: true }).waitFor();
+  }
+  await page.getByRole('link', { name: 'Explore the visual guides' }).click();
+  await page.getByRole('heading', { name: 'Project posters', exact: true }).waitFor();
   await page.getByRole('button', { name: 'Search documentation' }).click();
   await page.getByRole('textbox', { name: 'Search project documentation' }).fill('Capital gains events');
   await page.getByRole('dialog').getByRole('link', { name: /Capital gains events/ }).click();

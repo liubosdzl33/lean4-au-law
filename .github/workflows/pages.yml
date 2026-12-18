@@ -10,7 +10,14 @@ on:
       - 'reports/local_matrix_summary.json'
       - 'reports/luna_local_comparison.json'
       - 'reports/*.md'
-      - 'data/manifest_reviewed_rules.json'
+      - 'data/law_index*.json'
+      - 'data/manifest*.json'
+      - 'data/campaign_manifests/**'
+      - 'data/nsw_interpretation_source.json'
+      - 'data/reviewed_rules.json'
+      - 'data/reviewed_passages.json'
+      - 'tools/build_law_index.py'
+      - 'LeanAuLaw/**'
       - 'README.md'
       - 'CONTRIBUTING.md'
       - '.github/workflows/pages.yml'
@@ -36,6 +43,8 @@ jobs:
           cache: npm
           cache-dependency-path: site/package-lock.json
       - uses: actions/configure-pages@v5
+      - name: Check law index and README
+        run: python3 tools/build_law_index.py --check
       - name: Install portal dependencies
         working-directory: site
         run: npm ci

@@ -1,7 +1,9 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { asset, comparison, docById, docHref, docs, gap, matrix, repo, searchDocs, sourceTitles, type Doc } from './content';
+import './vendor/bootstrap-grid.css';
 import './style.css';
+const LawsPage = lazy(() => import('./LawsPage'));
 const MarkdownDoc = lazy(() => import('./MarkdownDoc'));
 
 type IconName = 'search' | 'sun' | 'moon' | 'menu' | 'close' | 'book' | 'code' | 'chart' | 'layers' | 'external' | 'arrow' | 'branch' | 'check' | 'terminal';
@@ -25,12 +27,15 @@ function Icon({ name, size = 20 }: { name: IconName; size?: number }) {
   return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="square" strokeLinejoin="miter" aria-hidden="true">{icons[name]}</svg>;
 }
 function Mark() {
-  return <svg className="brand-mark" viewBox="0 0 32 32" aria-hidden="true" shapeRendering="crispEdges">
-    <rect width="32" height="32" fill="currentColor"/><path d="M7 6h5v15h12v5H7z" fill="#ff7940"/><path d="M16 6h5v5h-5zm6 7h4v4h-4z" fill="#f4e9d4"/>
+  return <svg className="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+    <rect x="1" y="1" width="38" height="38" rx="4" fill="currentColor"/>
+    <g fill="none" stroke="#e5ca91" strokeWidth="1.6" strokeLinejoin="round">
+      <path d="M6 15 20 7l14 8H6Zm3 3h22M8 30h24m-26 3h28M12 20v8m8-8v8m8-8v8"/>
+    </g>
   </svg>;
 }
 const nav = [
-  ['Overview', '#/'], ['Documentation', '#/docs'], ['Benchmarks', '#/benchmarks'], ['Coverage', '#/coverage'],
+  ['Overview', '#/'], ['Law index', '#/laws'], ['Documentation', '#/docs'], ['Benchmarks', '#/benchmarks'], ['Coverage', '#/coverage'],
 ] as const;
 function getRoute() {
   const hash = window.location.hash.slice(1) || '/';
@@ -68,37 +73,42 @@ function Footer() {
 function Home() {
   const s = gap.summary;
   const cards: { icon: IconName; label: string; text: string; href: string }[] = [
-    { icon: 'book', label: 'Read the documentation', text: 'Start with the project guide, methods and source-linked legal models.', href: '#/docs' },
-    { icon: 'chart', label: 'Explore benchmarks', text: 'Compare local model runs and the ten-source Luna CLI sample.', href: '#/benchmarks' },
-    { icon: 'layers', label: 'Inspect coverage', text: 'See which pinned headings have reviewed rules and where gaps remain.', href: '#/coverage' },
+    { icon: 'layers', label: 'Explore the law index', text: 'Find official compilations alongside the available Lean files and see where models are still missing.', href: '#/laws' },
+    { icon: 'book', label: 'Read the documentation', text: 'Follow the methods, worked examples and contribution guide, with links to the source files.', href: '#/docs' },
+    { icon: 'chart', label: 'Inspect coverage', text: 'Review the pinned-source audit and understand which headings have source-linked rules.', href: '#/coverage' },
   ];
   return <>
-    <section className="hero page-width">
-      <div className="hero-copy">
-        <div className="eyebrow"><span className="pixel-dot"/> OPEN RESEARCH <span className="eyebrow-divider">/</span> AUSTRALIA</div>
-        <h1>Australian law,<br/>in <span>Lean 4.</span></h1>
-        <p className="hero-description">A source-linked research project translating selected Australian legislation into inspectable definitions and machine-checked proofs.</p>
-        <div className="hero-actions">
-          <a className="button primary" href="#/docs">Explore documentation <Icon name="arrow" size={19}/></a>
-          <a className="button secondary" href={repo}><Icon name="branch" size={18}/> View repository</a>
+    <section className="atlas-hero">
+      <div className="container atlas-container">
+        <div className="row atlas-row">
+          <div className="col-sm-6 atlas-copy">
+            <div className="eyebrow"><span className="pixel-dot"/> AUSTRALIAN LEGAL RESEARCH</div>
+            <h1>Australian law,<br/>in <span>Lean 4.</span></h1>
+            <p className="hero-description">Explore how selected Australian legal provisions become explicit, source-linked definitions and machine-checked proofs.</p>
+            <div className="hero-actions">
+              <a className="button primary" href="#/laws">Explore the law index <Icon name="arrow" size={19}/></a>
+              <a className="button secondary" href="#/docs"><Icon name="book" size={18}/> Read the guide</a>
+            </div>
+          </div>
+          <div className="col-sm-6 atlas-figure-wrap">
+            <figure className="art-frame">
+              <img src={asset('law-atlas.svg')} alt="Original architectural engraving of a courthouse on a drafting grid"/>
+              <figcaption><span>Research atlas</span><span>Architectural study · 01</span></figcaption>
+            </figure>
+          </div>
         </div>
       </div>
-      <div className="art-frame">
-        <div className="art-top"><span><i/> SOURCE → PROOF</span><span>FIG. 01</span></div>
-        <img src={asset('court.svg')} alt="Original pixel illustration of a courthouse with source and proof symbols"/>
-        <div className="art-bottom"><span>AU LAW / LEAN 4</span><span>RESEARCH ATLAS</span></div>
-      </div>
     </section>
-    <section className="metrics-wrap">
+    <section className="metrics-wrap" aria-label="Project snapshot">
       <div className="metrics page-width">
-        <div className="metric-intro"><span className="overline">PROJECT SNAPSHOT</span><strong>Pinned corpus</strong></div>
-        <div className="metric"><strong>{gap.source_count}</strong><span>Commonwealth sources</span></div>
+        <div className="metric-intro"><span className="overline">PROJECT SNAPSHOT</span><strong>Commonwealth audit</strong></div>
+        <div className="metric"><strong>{gap.source_count}</strong><span>Pinned sources</span></div>
         <div className="metric"><strong>{s.reviewed_rules.toLocaleString('en-AU')}</strong><span>Source-linked rules</span></div>
         <div className="metric"><strong>{s.headings_with_matching_rules.toLocaleString('en-AU')}</strong><span>Headings with a rule</span></div>
       </div>
     </section>
     <section className="explore page-width">
-      <div className="section-heading"><div><div className="eyebrow"><span className="pixel-dot"/> PROJECT INDEX</div><h2>Explore the work</h2></div><span className="section-note">01 / 03</span></div>
+      <div className="section-heading"><div><div className="eyebrow"><span className="pixel-dot"/> EXPLORE THE PROJECT</div><h2>Start your research</h2></div></div>
       <div className="explore-grid">{cards.map((c, i) => <a className="explore-card" key={c.href} href={c.href}>
         <div className="card-top"><span className="card-icon"><Icon name={c.icon} size={23}/></span><span className="card-index">0{i + 1}</span></div>
         <h3>{c.label}</h3><p>{c.text}</p><span className="card-arrow"><Icon name="arrow" size={19}/></span>
@@ -106,13 +116,28 @@ function Home() {
     </section>
     <section className="method-section">
       <div className="page-width method">
-        <div><div className="eyebrow"><span className="pixel-dot"/> THE METHOD</div><h2>Follow a rule<br/>to its source.</h2>
-          <p>Each reviewed rule connects a pinned compilation to an explicit model. Lean checks the encoded claims. Source review remains essential.</p>
+        <div><div className="eyebrow"><span className="pixel-dot"/> THE METHOD</div><h2>From legislation<br/>to a checked model</h2>
+          <p>Lean checks claims about an encoded model. Reviewing the official text, its context and the model’s assumptions remains essential.</p>
           <a className="text-link" href={docHref('conflict_checks')}>Read about conflict checks <Icon name="arrow" size={17}/></a>
         </div>
-        <ol className="steps">{[['Pin the source','Record the official compilation and its hash.'],['Review the conditions','Inspect provisions, exceptions and draft assumptions.'],['Check in Lean','Build definitions, proofs and interaction checks.']].map(([title, text], i) =>
+        <ol className="steps">{[['Pin the source','Record the official compilation and its hash.'],['Review the conditions','Inspect provisions, exceptions and assumptions.'],['Check in Lean','Build definitions, proofs and interaction checks.']].map(([title, text], i) =>
           <li key={title}><span>0{i + 1}</span><div><strong>{title}</strong><p>{text}</p></div></li>)}</ol>
       </div>
+    </section>
+    <section className="poster-section page-width">
+      <div className="section-heading"><div><div className="eyebrow"><span className="pixel-dot"/> VISUAL GUIDES</div><h2>Project posters</h2></div>
+        <a className="text-link" href={docHref('posters-readme')}>Poster guide <Icon name="arrow" size={17}/></a>
+      </div>
+      <div className="poster-grid">
+        {[
+          ['verification-pipeline.svg', 'From source to checked model', 'Follow the stages from an official compilation to a checked Lean proof.'],
+          ['reading-a-model.svg', 'How to read a model', 'Use the civil hearsay example to trace a provision, definition and theorem.'],
+        ].map(([file, title, description]) => <a className="poster-card" key={file} href={asset('content/docs/posters/' + file)} target="_blank" rel="noreferrer">
+          <img src={asset('content/docs/posters/' + file)} alt={title + ' poster'}/>
+          <div><h3>{title} <Icon name="external" size={15}/></h3><p>{description}</p></div>
+        </a>)}
+      </div>
+      <p className="poster-credit">Explore the <a href={docHref('related_work')}>reference projects</a> and <a href={docHref('contributing')}>contribution guide</a> to learn how to take part.</p>
     </section>
     <div className="page-width notice"><Icon name="layers" size={22}/><p><strong>Coverage is incomplete.</strong> A heading with a rule can still contain unmodeled conditions. These figures do not measure the share of Australian law verified.</p></div>
   </>;
@@ -153,9 +178,33 @@ function SearchDialog({ open, close }: { open: boolean; close: () => void }) {
     <div className="dialog-foot"><kbd>ESC</kbd> to close</div>
   </dialog>;
 }
+function DocsIntro() {
+  const paths: { title: string; description: string; icon: IconName; links: [string, string][] }[] = [
+    { title: 'Tutorials', description: 'Learn by following a worked example.', icon: 'book',
+      links: [['Read a civil hearsay model', 'civil_hearsay'], ['Explore the visual guides', 'posters-readme']] },
+    { title: 'How-to guides', description: 'Complete a practical task in the repository.', icon: 'terminal',
+      links: [['Reproduce the checks', 'reproduce'], ['Contribute a rule', 'contributing']] },
+    { title: 'Reference', description: 'Look up sources, reports and project details.', icon: 'layers',
+      links: [['Sources and attribution', 'sources'], ['Coverage methodology', 'formalization_gap']] },
+    { title: 'Explanation', description: 'Understand the choices behind the project.', icon: 'chart',
+      links: [['Conflict checks', 'conflict_checks'], ['Related projects', 'related_work']] },
+  ];
+  return <>
+    <div className="breadcrumbs"><a href="#/">Portal</a><span>/</span> Documentation</div>
+    <div className="eyebrow"><span className="pixel-dot"/> READER GUIDE</div>
+    <h1>Documentation</h1>
+    <p className="doc-lead">Find a route into the project based on what you need. The guide follows the Diátaxis approach to documentation.</p>
+    <div className="docs-intro-grid">{paths.map(path => <section className="docs-intro-card" key={path.title}>
+      <span className="card-icon"><Icon name={path.icon}/></span>
+      <h2>{path.title}</h2><p>{path.description}</p>
+      <ul>{path.links.map(([label, id]) => <li key={id}><a href={docHref(id)}>{label} <Icon name="arrow" size={15}/></a></li>)}</ul>
+    </section>)}</div>
+    <p className="docs-intro-note">Use the documentation index to browse all project guides and reports.</p>
+  </>;
+}
 const groupNames = ['Start here', 'Methods & evidence', 'Legal models', 'Project operations', 'Archive'];
 function DocsPage({ id, section }: { id?: string; section: string | null }) {
-  const doc = docById.get(id || 'readme');
+  const doc = id ? docById.get(id) : undefined;
   const [filter, setFilter] = useState('');
   const [mobileNav, setMobileNav] = useState(false);
   const index = useSearchIndex(!!filter.trim());
@@ -187,7 +236,7 @@ function DocsPage({ id, section }: { id?: string; section: string | null }) {
       </div>
     </aside>
     <article className="doc-article">
-      {doc ? <>
+      {!id ? <DocsIntro/> : doc ? <>
         <div className="breadcrumbs"><a href="#/">Portal</a><span>/</span><a href="#/docs">Documentation</a><span>/</span>{doc.group}</div>
         <div className="eyebrow"><span className="pixel-dot"/> {doc.group}</div>
         <h1>{doc.title}</h1>
@@ -268,11 +317,12 @@ function App() {
     try { localStorage.setItem('au-law-theme', theme); } catch { /* storage may be unavailable */ }
   }, [theme]);
   useEffect(() => {
-    const label = route.path.startsWith('/docs') ? 'Documentation' : route.path === '/benchmarks' ? 'Benchmarks' : route.path === '/coverage' ? 'Coverage' : 'Research portal';
+    const label = route.path.startsWith('/docs') ? 'Documentation' : route.path === '/laws' ? 'Law index' : route.path === '/benchmarks' ? 'Benchmarks' : route.path === '/coverage' ? 'Coverage' : 'Research portal';
     document.title = label + ' · Lean4 AU Law';
   }, [route.path]);
   let page: ReactNode;
   if (route.path === '/') page = <Home/>;
+  else if (route.path === '/laws') page = <Suspense fallback={<div className="page-width feature-page">Loading law index…</div>}><LawsPage/></Suspense>;
   else if (route.path === '/benchmarks') page = <Benchmarks/>;
   else if (route.path === '/coverage') page = <Coverage/>;
   else if (route.path === '/docs' || route.path.startsWith('/docs/')) page = <DocsPage id={route.path.split('/')[2] ? decodeURIComponent(route.path.split('/')[2]) : undefined} section={route.section}/>;

@@ -2,7 +2,8 @@
 
 The portal is a static React and TypeScript application built with Vite.
 It indexes the repository's Markdown guides and reports at build time and
-reads the checked-in benchmark and coverage JSON. Hash navigation works on
+reads the checked-in law, benchmark and coverage JSON. All navigation, search
+and filtering run in the browser. No application server or API key is needed. Hash navigation works on
 GitHub Pages project URLs without server-side routing.
 
 ## Local development
@@ -46,6 +47,22 @@ the published URL.
 
 ## Design reference
 
-The supplied 8-bit reference informed the general pixel aesthetic, not the
-source code or artwork. Its commercial license restricts redistribution.
-This portal uses original CSS, components and courthouse illustration.
+The supplied law-firm template uses Bootstrap 3. The portal uses Bootstrap
+3.4.1's responsive grid and an original research-oriented design, including
+the courthouse engraving. Only the grid CSS is included in `src/vendor`, with its MIT licence. The template's
+commercial theme code and artwork are not included. Bootstrap is distributed
+under the MIT licence.
+
+## Updating the law index
+
+From the repository root, run
+
+```sh
+python3 tools/build_law_index.py
+python3 tools/build_law_index.py --check
+```
+
+The generator updates `data/law_index.json` and the managed README table
+from pinned manifests and reviewed model mappings. Update
+`data/law_index_models.json` when adding a state model. The portal shows
+versions without an indexed model and flags the provisional NSW entry.

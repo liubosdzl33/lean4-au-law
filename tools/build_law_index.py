@@ -1,0 +1,139 @@
+#!/usr/bin/env python3
+"""Build the public law index and the managed README table from pinned manifests."""
+import argparse
+import glob
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+OUTPUT = ROOT / "data/law_index.json"
+README = ROOT / "README.md"
+BEGIN = "<!-- LAW INDEX START -->"
+END = "<!-- LAW INDEX END -->"
+STATE_NAMES = {
+    "northern_territory": "Northern Territory", "queensland": "Queensland",
+    "south_australia": "South Australia", "tasmania": "Tasmania",
+    "victoria": "Victoria", "western_australia": "Western Australia",
+}
+
+
+def read(path):
+    return json.loads(path.read_text())
+
+
+def build():
+    reviewed = read(ROOT / "data/manifest_reviewed_rules.json")["sources"]
+    reviewed_versions = {s["key"]: s["version_id"] for s in reviewed}
+    rules = {r["source_key"] for r in read(ROOT / "data/reviewed_rules.json")["rules"]}
+    evidence = {s["source_key"]: s["version_id"]
+                for s in read(ROOT / "data/reviewed_passages.json")["sources"]}
+    state_models = read(ROOT / "data/law_index_models.json")
+    entries = {}
+
+    def add(source, jurisdiction, manifest, priority=False):
+        key, version = source["key"], source["version_id"]
+        identity = (key, version)
+        if identity in entries and not priority:
+            return
+        url = source.get("item_url") or source["url"]
+        original = source["url"]
+        if not original.startswith("https://"):
+            raise ValueError(f"Invalid official URL for {identity}")
+        model, status = None, "No Lean model indexed"
+        if jurisdiction == "Commonwealth" and key in rules and reviewed_versions.get(key) == version:
+            name = "Source" + "".join(p[:1].upper() + p[1:] for p in key.split("-"))
+            model = f"LeanAuLaw/Commonwealth/Generated/Reviewed/{name}.lean"
+            if evidence.get(key) != version:
+                # Older reviewed files carry their pinned source in the file itself.
+                source_comment = (ROOT / model).read_text()
+                if version not in source_comment or source.get("sha256", "") not in source_comment:
+                    raise ValueError(f"Evidence version differs for {key}")
+            status = "Source-linked rules"
+        elif key in state_models and state_models[key][0] == version:
+            model = state_models[key][1]
+            status = "Selected Lean model"
+        if model and not (ROOT / model).is_file():
+            raise ValueError(f"Missing Lean file {model}")
+        entries[identity] = dict(key=key, title=source["title"], jurisdiction=jurisdiction,
+                                 version=version, date=source.get("version_date"),
+                                 official_url=original, register_url=url, model_path=model,
+                                 status=status, manifest=manifest)
+
+    # Prefer the source-byte-pinned reviewed rendition when several formats share a version.
+    for s in reviewed:
+        add(s, "Commonwealth", "data/manifest_reviewed_rules.json", True)
+    for suffix, jurisdiction in STATE_NAMES.items():
+        path = f"data/manifest_{suffix}.json"
+        for s in read(ROOT / path)["sources"]:
+            add(s, jurisdiction, path, True)
+    for path in sorted((ROOT / "data").glob("manifest*.json")):
+        if path.name in {f"manifest_{s}.json" for s in STATE_NAMES} or path.name == "manifest_reviewed_rules.json":
+            continue
+        for s in read(path).get("sources", []):
+            add(s, "Commonwealth", str(path.relative_to(ROOT)))
+    for path in sorted((ROOT / "data/campaign_manifests").glob("*.json")):
+        for s in read(path)["sources"]:
+            add(s, "Commonwealth", str(path.relative_to(ROOT)))
+    nsw = read(ROOT / "data/nsw_interpretation_source.json")
+    model = "LeanAuLaw/NewSouthWales/InterpretationAct1987.lean"
+    if not (ROOT / model).is_file():
+        raise ValueError(f"Missing {model}")
+    entries[("nsw-interpretation-act-1987", "2025-09-15")] = dict(
+        key="nsw-interpretation-act-1987", title=nsw["title"], jurisdiction="New South Wales",
+        version="2025-09-15", date=None, official_url=nsw["dated_official_pdf"],
+        register_url=nsw["dated_official_pdf"], model_path=model,
+        status="Provisional, source bytes unverified", manifest="data/nsw_interpretation_source.json")
+    return sorted(entries.values(), key=lambda x: (x["jurisdiction"] != "Commonwealth",
+                  x["jurisdiction"], x["title"].casefold(), x["version"]))
+
+
+def markdown(entries):
+    lines = [BEGIN, "", "## Indexed laws", "",
+             "Each row links the official version recorded in the repository to the available",
+             "Lean representation. Models cover selected provisions. Versions without an",
+             "indexed model remain in the table so gaps are visible. The NSW model is provisional.",
+             "Some publisher links resolve to the current edition. Check the recorded",
+             "version and source hash in the linked manifest before relying on them.",
+             "The separate federal inventory contains metadata only and is not included here.",
+             "Use the [interactive law index](https://liubosdzl33.github.io/lean4-au-law/#/laws)",
+             "to search and filter these entries.", ""]
+    for jurisdiction in dict.fromkeys(e["jurisdiction"] for e in entries):
+        lines.extend([f"### {jurisdiction}", "", "| Law | Official version | Lean version |",
+                      "| --- | --- | --- |"])
+        for e in entries:
+            if e["jurisdiction"] != jurisdiction:
+                continue
+            title = e["title"].replace("|", "\\|")
+            official = f"[{e['version']}]({e['official_url']})"
+            model = (f"[{e['status']}]({e['model_path']})" if e["model_path"] else "Not yet indexed")
+            lines.append(f"| {title} | {official} | {model} |")
+        lines.append("")
+    return "\n".join(lines + [END])
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--check", action="store_true")
+    args = p.parse_args()
+    entries = build()
+    payload = json.dumps(entries, indent=2, ensure_ascii=False) + "\n"
+    original = README.read_text()
+    if BEGIN in original:
+        start, end = original.index(BEGIN), original.index(END) + len(END)
+        updated = original[:start] + markdown(entries) + original[end:]
+    else:
+        marker = "## Why build it?"
+        if marker not in original:
+            raise ValueError("README insertion point missing")
+        updated = original.replace(marker, markdown(entries) + "\n\n" + marker, 1)
+    if args.check:
+        if not OUTPUT.exists() or OUTPUT.read_text() != payload or original != updated:
+            raise SystemExit("Law index is stale. Run python3 tools/build_law_index.py")
+    else:
+        OUTPUT.write_text(payload)
+        README.write_text(updated)
+    print(f"PASS: {len(entries)} indexed versions")
+
+
+if __name__ == "__main__":
+    main()

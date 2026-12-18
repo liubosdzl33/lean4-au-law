@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "c5b05cbd7994c9ebb88100d9d8e2cb506059c841801de362858bebd6f0b368dc",
+  "scenarios_sha256": "0761f48fbdaed5a273daed0864d9765c363821ed9e9dfbfc607252d82b6abb0f",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -19672,6 +19672,164 @@
           "source_key": "australian-securities-and-investments-commission-act-2001",
           "provision": "30B",
           "sha256": "b364e840e4f85af340774de4efeea0be7314505ffb3f2db692bd17771125b7fc"
+        }
+      ]
+    },
+    {
+      "id": "asic-33-audit-possession",
+      "interpretation": "The audit document route requires possession.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_33_audit",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "33",
+          "sha256": "e84444bc5b09b79915f4cdf1c1c3fc44b128b5f8f87e3d4a7070a8002f4c54f9"
+        }
+      ]
+    },
+    {
+      "id": "asic-34-authorisation",
+      "interpretation": "An exercise must be within the authorisation.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_34_exercise",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "34",
+          "sha256": "9ce97f2523bef63938da748fdec6ba043d2272b150e860802b77ebbdb4d08a9e"
+        }
+      ]
+    },
+    {
+      "id": "asic-37-warrant-use",
+      "interpretation": "The warrant route excludes subsection 37(4).",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_37_use",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "37",
+          "sha256": "106d414eadb36c1e73944716d34572bd59cb4463687ecf4661354356dd22e33d"
+        }
+      ]
+    },
+    {
+      "id": "asic-37-warrant-retain",
+      "interpretation": "The warrant route excludes subsection 37(5).",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_37_retain",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "37",
+          "sha256": "7e8e4cbf37c6397caf8fe60d8e770deefcdab06390323082fd54aac1a55207ed"
+        }
+      ]
+    },
+    {
+      "id": "asic-37-inspect-duty",
+      "interpretation": "An entitled inspection can also fall within the broader permission to allow inspection.",
+      "expect": "overlap",
+      "assignments": 16,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 1,
+      "witnesses": [
+        {
+          "scope": true,
+          "warrant": false,
+          "possession": true,
+          "entitled": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_37_inspection_duty",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "37",
+          "sha256": "2e03b17b3f079e23d14c5c48f2bf74df191387dceb49ef448432cffe6bd26082"
+        },
+        {
+          "id": "asic_37_inspection_may",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "37",
+          "sha256": "6844b9cf00981ddbe207dcf5a747a229f742f7ac129b257a96d03c5b341fe0fd"
+        }
+      ]
+    },
+    {
+      "id": "asic-37-retention-decision",
+      "interpretation": "The decision route is one possible retention purpose, subject to the overseas audit exception.",
+      "expect": "overlap",
+      "assignments": 16,
+      "enabled": 15,
+      "barred": 8,
+      "overlap": 8,
+      "witnesses": [
+        {
+          "power": false,
+          "specified": false,
+          "decision": true,
+          "begin": false
+        },
+        {
+          "power": false,
+          "specified": false,
+          "decision": true,
+          "begin": true
+        },
+        {
+          "power": false,
+          "specified": true,
+          "decision": true,
+          "begin": false
+        },
+        {
+          "power": false,
+          "specified": true,
+          "decision": true,
+          "begin": true
+        },
+        {
+          "power": true,
+          "specified": false,
+          "decision": true,
+          "begin": false
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_37_retain_purpose",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "37",
+          "sha256": "639fbdd380a67e2bded66b587139ebd746659426989d0716bcee8b2a5a69d567"
         }
       ]
     }

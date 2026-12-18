@@ -1,0 +1,119 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "33",
+  "provision_key": "v3:4d04d781d33262bab65dae7df388902927cce231a8decdb1dc3ca3606c9e5a3b",
+  "provision_sha256": "bbe4bf875858f1772ad4f7c561d6027b5f87b67fe60b954afb1e33506880560c",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "33": {
+      "start": 0,
+      "end": 1350,
+      "sha256": "bbe4bf875858f1772ad4f7c561d6027b5f87b67fe60b954afb1e33506880560c"
+    },
+    "33(1)": {
+      "start": 54,
+      "end": 588,
+      "sha256": "c7be6a25130e650092eb682762525468a128a73cbd9c93600fba6a1c149e6dd6"
+    },
+    "33(2)": {
+      "start": 589,
+      "end": 989,
+      "sha256": "7f289d0c0eeb3ea64d855522dd3c3bedccc5c553867da115920634a88e56f0ee"
+    },
+    "33(3)": {
+      "start": 990,
+      "end": 1350,
+      "sha256": "25bdcb5e475a358f4f21b9729ec3ae71226cf95c80265a3bfceec71dea3e1dca"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_33_general",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "possession",
+        "affairsBody",
+        "affairsScheme",
+        "section31Matter",
+        "section32AMatter"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "possession"
+          },
+          {
+            "or": [
+              {
+                "var": "affairsBody"
+              },
+              {
+                "var": "affairsScheme"
+              },
+              {
+                "var": "section31Matter"
+              },
+              {
+                "var": "section32AMatter"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Specified books in the person’s possession may relate to corporate or scheme affairs, or the matters in 31(1)(g)–(m) or 32A(c)–(d).",
+      "passage_ids": [
+        "33(1)"
+      ]
+    },
+    {
+      "id": "asic_33_audit",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "possession",
+        "auditorComplianceRequirements"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "possession"
+          },
+          {
+            "var": "auditorComplianceRequirements"
+          }
+        ]
+      },
+      "review_note": "Books in possession may concern whether an auditor complied with Corporations Act, ACNC or overseas audit requirements.",
+      "passage_ids": [
+        "33(2)"
+      ]
+    },
+    {
+      "id": "asic_33_liquidator",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "possessionOrControl",
+        "liquidatorComplianceRequirements"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "possessionOrControl"
+          },
+          {
+            "var": "liquidatorComplianceRequirements"
+          }
+        ]
+      },
+      "review_note": "Books in possession or control may concern whether a registered liquidator complied with liquidator requirements.",
+      "passage_ids": [
+        "33(3)"
+      ]
+    }
+  ]
+}

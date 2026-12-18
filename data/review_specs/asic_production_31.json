@@ -1,0 +1,153 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "31",
+  "provision_key": "v3:f89fca34aa4fdf765aed56119e4ffb4621f1500d11e270b1b1881f33382a4647",
+  "provision_sha256": "25b141505e63f0d87d6ac7681a3d00ca8f561cb18095d29fcae556d6d8637641",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "31": {
+      "start": 0,
+      "end": 2062,
+      "sha256": "25b141505e63f0d87d6ac7681a3d00ca8f561cb18095d29fcae556d6d8637641"
+    },
+    "31(1)": {
+      "start": 52,
+      "end": 1795,
+      "sha256": "c13bcf488164477c3977985c94708c82e4364797973ac312c365ae3cd440b5bf"
+    },
+    "31(2)": {
+      "start": 1796,
+      "end": 2062,
+      "sha256": "e43e82fabf5ad5987d54ca7aaaa12a30c46b94a6ee1d4acfbb84337f59d9e515"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_31_recipient",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "operator",
+        "boardMember",
+        "financialBusinessOrRepresentative",
+        "controlledNominee",
+        "eligiblePerson",
+        "partyToDealingOpinion"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "operator"
+          },
+          {
+            "var": "boardMember"
+          },
+          {
+            "var": "financialBusinessOrRepresentative"
+          },
+          {
+            "var": "controlledNominee"
+          },
+          {
+            "var": "eligiblePerson"
+          },
+          {
+            "var": "partyToDealingOpinion"
+          }
+        ]
+      },
+      "review_note": "The recipients are the listed market, facility or repository operators or board members, financial services business persons or representatives, controlled nominees, eligible persons and other persons ASIC considers party to a dealing.",
+      "passage_ids": [
+        "31(1)"
+      ]
+    },
+    {
+      "id": "asic_31_books",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "marketAffairs",
+        "dealing",
+        "adviceOrAnalysis",
+        "businessPerson",
+        "auditOrReport"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "marketAffairs"
+          },
+          {
+            "var": "dealing"
+          },
+          {
+            "var": "adviceOrAnalysis"
+          },
+          {
+            "var": "businessPerson"
+          },
+          {
+            "var": "auditOrReport"
+          }
+        ]
+      },
+      "review_note": "Specified books must concern one of the listed market, dealing, advice, business, character, financial position, audit or auditor-report matters.",
+      "passage_ids": [
+        "31(1)"
+      ]
+    },
+    {
+      "id": "asic_31_notice",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "eligibleRecipient",
+        "written",
+        "specifiedMemberOrStaff",
+        "specifiedPlaceTime",
+        "relevantBooks"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "eligibleRecipient"
+          },
+          {
+            "var": "written"
+          },
+          {
+            "var": "specifiedMemberOrStaff"
+          },
+          {
+            "var": "specifiedPlaceTime"
+          },
+          {
+            "var": "relevantBooks"
+          }
+        ]
+      },
+      "review_note": "A written notice specifies the recipient officer, place, time and books.",
+      "passage_ids": [
+        "31(1)"
+      ]
+    },
+    {
+      "id": "asic_31_trustee",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "dealingOrBusinessAsTrustee"
+      ],
+      "formula": {
+        "var": "dealingOrBusinessAsTrustee"
+      },
+      "review_note": "References to dealings or businesses include dealings or businesses as trustee.",
+      "passage_ids": [
+        "31(2)"
+      ]
+    }
+  ]
+}

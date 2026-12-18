@@ -32780,6 +32780,201 @@
       },
       "expect": "disjoint",
       "interpretation": "The contravention route requires an allegation or suspicion."
+    },
+    {
+      "id": "asic-33-audit-possession",
+      "variables": [
+        "possession",
+        "compliance"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_33_audit",
+          "inputs": {
+            "possession": {
+              "var": "possession"
+            },
+            "auditorComplianceRequirements": {
+              "var": "compliance"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "possession"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The audit document route requires possession."
+    },
+    {
+      "id": "asic-34-authorisation",
+      "variables": [
+        "force",
+        "within",
+        "listed"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_34_exercise",
+          "inputs": {
+            "inForce": {
+              "var": "force"
+            },
+            "withinAuthorisation": {
+              "var": "within"
+            },
+            "listedSection": {
+              "var": "listed"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "within"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "An exercise must be within the authorisation."
+    },
+    {
+      "id": "asic-37-warrant-use",
+      "variables": [
+        "scope",
+        "warrant",
+        "purpose"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_37_use",
+          "inputs": {
+            "sectionApplies": {
+              "var": "scope"
+            },
+            "warrant": {
+              "var": "warrant"
+            },
+            "proceedingPurpose": {
+              "var": "purpose"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "warrant"
+      },
+      "expect": "disjoint",
+      "interpretation": "The warrant route excludes subsection 37(4)."
+    },
+    {
+      "id": "asic-37-warrant-retain",
+      "variables": [
+        "scope",
+        "warrant",
+        "necessary"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_37_retain",
+          "inputs": {
+            "sectionApplies": {
+              "var": "scope"
+            },
+            "warrant": {
+              "var": "warrant"
+            },
+            "necessary": {
+              "var": "necessary"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "warrant"
+      },
+      "expect": "disjoint",
+      "interpretation": "The warrant route excludes subsection 37(5)."
+    },
+    {
+      "id": "asic-37-inspect-duty",
+      "variables": [
+        "scope",
+        "warrant",
+        "possession",
+        "entitled"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_37_inspection_duty",
+          "inputs": {
+            "sectionApplies": {
+              "var": "scope"
+            },
+            "warrant": {
+              "var": "warrant"
+            },
+            "inPossession": {
+              "var": "possession"
+            },
+            "entitledOtherAtReasonableTime": {
+              "var": "entitled"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "asic_37_inspection_may",
+          "inputs": {
+            "sectionApplies": {
+              "var": "scope"
+            },
+            "warrant": {
+              "var": "warrant"
+            },
+            "inPossession": {
+              "var": "possession"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "An entitled inspection can also fall within the broader permission to allow inspection."
+    },
+    {
+      "id": "asic-37-retention-decision",
+      "variables": [
+        "power",
+        "specified",
+        "decision",
+        "begin"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_37_retain_purpose",
+          "inputs": {
+            "powerOtherThan5Or7": {
+              "var": "power"
+            },
+            "specifiedPurpose": {
+              "var": "specified"
+            },
+            "decisionToBegin": {
+              "var": "decision"
+            },
+            "proceedingToBeginAndCarryOn": {
+              "var": "begin"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "decision"
+      },
+      "expect": "overlap",
+      "interpretation": "The decision route is one possible retention purpose, subject to the overseas audit exception."
     }
   ]
 }

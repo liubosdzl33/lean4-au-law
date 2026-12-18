@@ -1,0 +1,413 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "37",
+  "provision_key": "v3:0429fc7dd8a2f3a7bc5c788e0de4bb3ecff6a60f555045422b24c7ed83c6684b",
+  "provision_sha256": "48d7cec8b1d3c24dab5a8cb9baa19725e0e6f759af851c47451db84c3297256a",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "37": {
+      "start": 0,
+      "end": 2942,
+      "sha256": "48d7cec8b1d3c24dab5a8cb9baa19725e0e6f759af851c47451db84c3297256a"
+    },
+    "37(1)": {
+      "start": 41,
+      "end": 490,
+      "sha256": "2ce9c28b10d87be5d56eb640e8a0c88520265727a3f28c2c2edffb8d879457a9"
+    },
+    "37(1A)": {
+      "start": 491,
+      "end": 586,
+      "sha256": "4a8f38399d0098c0498a7c13e2487cec9c52c83d6b7aeb999ca9a97f2c87e7dd"
+    },
+    "37(2)": {
+      "start": 587,
+      "end": 671,
+      "sha256": "e987e9dba7c1e3ee8c52a984dcfe21f3ae4dd32d73b402f282dba77028daccba"
+    },
+    "37(3)": {
+      "start": 672,
+      "end": 764,
+      "sha256": "dbcab7248ba0c6f6055e5b4b56112b2369248d7e82146a9e19c9b9846caa6b61"
+    },
+    "37(4)": {
+      "start": 765,
+      "end": 861,
+      "sha256": "098066f9a1b82b5a0fc270d4ac09fb2f4055b249b75fa0eeeb868af7d6e4a06e"
+    },
+    "37(5)": {
+      "start": 862,
+      "end": 1525,
+      "sha256": "c4641d85051121004e04e66f57c89dcab5d210714196f4f7bbf59b1892de5df1"
+    },
+    "37(6)": {
+      "start": 1526,
+      "end": 1656,
+      "sha256": "ff8364d336a05c57fc36de8b0098d55fefab8b3a3e5743418955f4995fdbceeb"
+    },
+    "37(7)": {
+      "start": 1657,
+      "end": 1988,
+      "sha256": "3aa78779b4fc74a2f9275feb1a8dc6fb3de21e7ff6511e0dce0916097d29c6c8"
+    },
+    "37(8)": {
+      "start": 1989,
+      "end": 2109,
+      "sha256": "bb3362b02f1f5b337f0a45e91e2d7f99a37d6e6ebcffdd564d0df40e8da13fe0"
+    },
+    "37(9)": {
+      "start": 2110,
+      "end": 2657,
+      "sha256": "2904897990ae0c2defe5737e89a9fa6efab6bf4c13a7c2133c07d4da90825ecf"
+    },
+    "37(10)": {
+      "start": 2658,
+      "end": 2942,
+      "sha256": "e5c599193772ef2de8922e490ccc3fa83c271017aea1eaa28c007b41d9a116fa"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_37_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "producedUnderDivision",
+        "warrantPossessedOrSecured",
+        "deliveredUnder8"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "producedUnderDivision"
+          },
+          {
+            "var": "warrantPossessedOrSecured"
+          },
+          {
+            "var": "deliveredUnder8"
+          }
+        ]
+      },
+      "review_note": "The section applies to Division production, taking or securing under the specified warrant, and delivery under subsection (8).",
+      "passage_ids": [
+        "37(1)"
+      ]
+    },
+    {
+      "id": "asic_37_warrant",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1A",
+      "boolean_inputs": [
+        "warrantPossessedOrSecured"
+      ],
+      "formula": {
+        "var": "warrantPossessedOrSecured"
+      },
+      "review_note": "For the warrant route subsections (4)–(8) do not apply.",
+      "passage_ids": [
+        "37(1A)"
+      ]
+    },
+    {
+      "id": "asic_37_possess",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "producedUnderDivision"
+      ],
+      "formula": {
+        "var": "producedUnderDivision"
+      },
+      "review_note": "A recipient of books produced under the Division may take possession.",
+      "passage_ids": [
+        "37(2)"
+      ]
+    },
+    {
+      "id": "asic_37_inspect",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "sectionApplies"
+      ],
+      "formula": {
+        "var": "sectionApplies"
+      },
+      "review_note": "The person may inspect, copy or extract books where the section applies.",
+      "passage_ids": [
+        "37(3)"
+      ]
+    },
+    {
+      "id": "asic_37_use",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "sectionApplies",
+        "warrant",
+        "proceedingPurpose"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "sectionApplies"
+          },
+          {
+            "not": {
+              "var": "warrant"
+            }
+          },
+          {
+            "var": "proceedingPurpose"
+          }
+        ]
+      },
+      "review_note": "Except on the warrant route, books may be used or their use permitted for a proceeding.",
+      "passage_ids": [
+        "37(4)"
+      ]
+    },
+    {
+      "id": "asic_37_retain",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "sectionApplies",
+        "warrant",
+        "necessary"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "sectionApplies"
+          },
+          {
+            "not": {
+              "var": "warrant"
+            }
+          },
+          {
+            "var": "necessary"
+          }
+        ]
+      },
+      "review_note": "Retention is permitted only for so long as necessary for the specified purposes, subject to the paragraph (c) overseas audit exception.",
+      "passage_ids": [
+        "37(5)"
+      ]
+    },
+    {
+      "id": "asic_37_retain_purpose",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "powerOtherThan5Or7",
+        "specifiedPurpose",
+        "decisionToBegin",
+        "proceedingToBeginAndCarryOn"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "powerOtherThan5Or7"
+          },
+          {
+            "var": "specifiedPurpose"
+          },
+          {
+            "var": "decisionToBegin"
+          },
+          {
+            "var": "proceedingToBeginAndCarryOn"
+          }
+        ]
+      },
+      "review_note": "Retention purposes include other section powers, 28(a),(b),(d), 30A/30B(2)(a),(b),(d), and relevant proceedings. The decision route excludes overseas audit production.",
+      "passage_ids": [
+        "37(5)"
+      ]
+    },
+    {
+      "id": "asic_37_lien",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "6",
+      "boolean_inputs": [
+        "sectionApplies",
+        "warrant"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "sectionApplies"
+          },
+          {
+            "not": {
+              "var": "warrant"
+            }
+          }
+        ]
+      },
+      "review_note": "No lien may be claimed against the person, without otherwise prejudicing the lien.",
+      "passage_ids": [
+        "37(6)"
+      ]
+    },
+    {
+      "id": "asic_37_inspection_duty",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "7",
+      "boolean_inputs": [
+        "sectionApplies",
+        "warrant",
+        "inPossession",
+        "entitledOtherAtReasonableTime"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "sectionApplies"
+          },
+          {
+            "not": {
+              "var": "warrant"
+            }
+          },
+          {
+            "var": "inPossession"
+          },
+          {
+            "var": "entitledOtherAtReasonableTime"
+          }
+        ]
+      },
+      "review_note": "While in possession, the person must permit inspection by an otherwise entitled person at reasonable times.",
+      "passage_ids": [
+        "37(7)"
+      ]
+    },
+    {
+      "id": "asic_37_inspection_may",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "7",
+      "boolean_inputs": [
+        "sectionApplies",
+        "warrant",
+        "inPossession"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "sectionApplies"
+          },
+          {
+            "not": {
+              "var": "warrant"
+            }
+          },
+          {
+            "var": "inPossession"
+          }
+        ]
+      },
+      "review_note": "While in possession, the person may permit other inspection.",
+      "passage_ids": [
+        "37(7)"
+      ]
+    },
+    {
+      "id": "asic_37_deliver",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "8",
+      "boolean_inputs": [
+        "sectionApplies",
+        "warrant",
+        "recipientAsicOrAuthorised"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "sectionApplies"
+          },
+          {
+            "not": {
+              "var": "warrant"
+            }
+          },
+          {
+            "var": "recipientAsicOrAuthorised"
+          }
+        ]
+      },
+      "review_note": "Books may be delivered to ASIC or its authorised recipient.",
+      "passage_ids": [
+        "37(8)"
+      ]
+    },
+    {
+      "id": "asic_37_explain",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "9",
+      "boolean_inputs": [
+        "actorEligible",
+        "targetEligible"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "actorEligible"
+          },
+          {
+            "var": "targetEligible"
+          }
+        ]
+      },
+      "review_note": "For production or warrant, the person may require an eligible producer or compiler to explain compilation or related matters. A subsection (8) recipient may require this only on the production route.",
+      "passage_ids": [
+        "37(9)"
+      ]
+    },
+    {
+      "id": "asic_37_proceeding",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "10",
+      "boolean_inputs": [
+        "proceedingCommonwealth",
+        "stateTerritory",
+        "relevantJurisdiction",
+        "division2Part2"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "proceedingCommonwealth"
+          },
+          {
+            "and": [
+              {
+                "var": "stateTerritory"
+              },
+              {
+                "or": [
+                  {
+                    "var": "relevantJurisdiction"
+                  },
+                  {
+                    "var": "division2Part2"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Proceeding includes Commonwealth proceedings, and State or Territory proceedings within the jurisdiction, with the Division 2 Part 2 extension.",
+      "passage_ids": [
+        "37(10)"
+      ]
+    }
+  ]
+}

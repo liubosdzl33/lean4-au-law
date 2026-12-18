@@ -170998,6 +170998,802 @@
       "excerpt_sha256": "cb284a8486c1c473903daefdfd6f94403056bb2c1d0dbfa5676949f3b6b0b963",
       "reviewed_on": "2026-12-18",
       "locator": "Part 3 — Investigations and information ‑ gathering / Division 3 — Inspection of books and audit information ‑ gathering powers / section 30B Notice to registered liquidators concerning information and books / subsection (7)"
+    },
+    {
+      "id": "asic_31_recipient",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The recipients are the listed market, facility or repository operators or board members, financial services business persons or representatives, controlled nominees, eligible persons and other persons ASIC considers party to a dealing.",
+      "boolean_inputs": [
+        "operator",
+        "boardMember",
+        "financialBusinessOrRepresentative",
+        "controlledNominee",
+        "eligiblePerson",
+        "partyToDealingOpinion"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "operator"
+          },
+          {
+            "var": "boardMember"
+          },
+          {
+            "var": "financialBusinessOrRepresentative"
+          },
+          {
+            "var": "controlledNominee"
+          },
+          {
+            "var": "eligiblePerson"
+          },
+          {
+            "var": "partyToDealingOpinion"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "31",
+      "provision_key": "v3:f89fca34aa4fdf765aed56119e4ffb4621f1500d11e270b1b1881f33382a4647",
+      "extractor_version": 5,
+      "excerpt_sha256": "25b141505e63f0d87d6ac7681a3d00ca8f561cb18095d29fcae556d6d8637641",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 3 — Inspection of books and audit information ‑ gathering powers / section 31 Notice to produce books about financial products / subsection (1)"
+    },
+    {
+      "id": "asic_31_books",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Specified books must concern one of the listed market, dealing, advice, business, character, financial position, audit or auditor-report matters.",
+      "boolean_inputs": [
+        "marketAffairs",
+        "dealing",
+        "adviceOrAnalysis",
+        "businessPerson",
+        "auditOrReport"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "marketAffairs"
+          },
+          {
+            "var": "dealing"
+          },
+          {
+            "var": "adviceOrAnalysis"
+          },
+          {
+            "var": "businessPerson"
+          },
+          {
+            "var": "auditOrReport"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "31",
+      "provision_key": "v3:f89fca34aa4fdf765aed56119e4ffb4621f1500d11e270b1b1881f33382a4647",
+      "extractor_version": 5,
+      "excerpt_sha256": "25b141505e63f0d87d6ac7681a3d00ca8f561cb18095d29fcae556d6d8637641",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 3 — Inspection of books and audit information ‑ gathering powers / section 31 Notice to produce books about financial products / subsection (1)"
+    },
+    {
+      "id": "asic_31_notice",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A written notice specifies the recipient officer, place, time and books.",
+      "boolean_inputs": [
+        "eligibleRecipient",
+        "written",
+        "specifiedMemberOrStaff",
+        "specifiedPlaceTime",
+        "relevantBooks"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "eligibleRecipient"
+          },
+          {
+            "var": "written"
+          },
+          {
+            "var": "specifiedMemberOrStaff"
+          },
+          {
+            "var": "specifiedPlaceTime"
+          },
+          {
+            "var": "relevantBooks"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "31",
+      "provision_key": "v3:f89fca34aa4fdf765aed56119e4ffb4621f1500d11e270b1b1881f33382a4647",
+      "extractor_version": 5,
+      "excerpt_sha256": "25b141505e63f0d87d6ac7681a3d00ca8f561cb18095d29fcae556d6d8637641",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 3 — Inspection of books and audit information ‑ gathering powers / section 31 Notice to produce books about financial products / subsection (1)"
+    },
+    {
+      "id": "asic_31_trustee",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "References to dealings or businesses include dealings or businesses as trustee.",
+      "boolean_inputs": [
+        "dealingOrBusinessAsTrustee"
+      ],
+      "formula": {
+        "var": "dealingOrBusinessAsTrustee"
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "31",
+      "provision_key": "v3:f89fca34aa4fdf765aed56119e4ffb4621f1500d11e270b1b1881f33382a4647",
+      "extractor_version": 5,
+      "excerpt_sha256": "25b141505e63f0d87d6ac7681a3d00ca8f561cb18095d29fcae556d6d8637641",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 3 — Inspection of books and audit information ‑ gathering powers / section 31 Notice to produce books about financial products / subsection (2)"
+    },
+    {
+      "id": "asic_32a_notice",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For Division 2 of Part 2 ASIC may require specified books relating to the financial service or supply from a current or former supplier or eligible person.",
+      "boolean_inputs": [
+        "division2Part2",
+        "supplierOrEligible",
+        "written",
+        "specifiedMemberOrStaff",
+        "specifiedPlaceTime",
+        "supplyOrServiceBooks"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "division2Part2"
+          },
+          {
+            "var": "supplierOrEligible"
+          },
+          {
+            "var": "written"
+          },
+          {
+            "var": "specifiedMemberOrStaff"
+          },
+          {
+            "var": "specifiedPlaceTime"
+          },
+          {
+            "var": "supplyOrServiceBooks"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "32A",
+      "provision_key": "v3:fe3f29533f493b8366820c52c1b67df162412bb7b50c7911ba264cd6ab46603c",
+      "extractor_version": 5,
+      "excerpt_sha256": "f08e3dab66934b52d0a0bfed3a9df39e96d469efc659e21576db6245e6c2ed46",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 3 — Inspection of books and audit information ‑ gathering powers / section 32A Notice to produce books about financial services"
+    },
+    {
+      "id": "asic_33_general",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Specified books in the person’s possession may relate to corporate or scheme affairs, or the matters in 31(1)(g)–(m) or 32A(c)–(d).",
+      "boolean_inputs": [
+        "possession",
+        "affairsBody",
+        "affairsScheme",
+        "section31Matter",
+        "section32AMatter"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "possession"
+          },
+          {
+            "or": [
+              {
+                "var": "affairsBody"
+              },
+              {
+                "var": "affairsScheme"
+              },
+              {
+                "var": "section31Matter"
+              },
+              {
+                "var": "section32AMatter"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "33",
+      "provision_key": "v3:4d04d781d33262bab65dae7df388902927cce231a8decdb1dc3ca3606c9e5a3b",
+      "extractor_version": 5,
+      "excerpt_sha256": "bbe4bf875858f1772ad4f7c561d6027b5f87b67fe60b954afb1e33506880560c",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 3 — Inspection of books and audit information ‑ gathering powers / section 33 Notice to produce documents in person’s possession / subsection (1)"
+    },
+    {
+      "id": "asic_33_audit",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Books in possession may concern whether an auditor complied with Corporations Act, ACNC or overseas audit requirements.",
+      "boolean_inputs": [
+        "possession",
+        "auditorComplianceRequirements"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "possession"
+          },
+          {
+            "var": "auditorComplianceRequirements"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "33",
+      "provision_key": "v3:4d04d781d33262bab65dae7df388902927cce231a8decdb1dc3ca3606c9e5a3b",
+      "extractor_version": 5,
+      "excerpt_sha256": "bbe4bf875858f1772ad4f7c561d6027b5f87b67fe60b954afb1e33506880560c",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 3 — Inspection of books and audit information ‑ gathering powers / section 33 Notice to produce documents in person’s possession / subsection (2)"
+    },
+    {
+      "id": "asic_33_liquidator",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Books in possession or control may concern whether a registered liquidator complied with liquidator requirements.",
+      "boolean_inputs": [
+        "possessionOrControl",
+        "liquidatorComplianceRequirements"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "possessionOrControl"
+          },
+          {
+            "var": "liquidatorComplianceRequirements"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "33",
+      "provision_key": "v3:4d04d781d33262bab65dae7df388902927cce231a8decdb1dc3ca3606c9e5a3b",
+      "extractor_version": 5,
+      "excerpt_sha256": "bbe4bf875858f1772ad4f7c561d6027b5f87b67fe60b954afb1e33506880560c",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 3 — Inspection of books and audit information ‑ gathering powers / section 33 Notice to produce documents in person’s possession / subsection (3)"
+    },
+    {
+      "id": "asic_34_authorise",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "ASIC may authorise in writing a member or staff member to make a requirement of a kind within the Division.",
+      "boolean_inputs": [
+        "writing",
+        "memberOrStaff",
+        "kindWithinDivisionPower"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "writing"
+          },
+          {
+            "var": "memberOrStaff"
+          },
+          {
+            "var": "kindWithinDivisionPower"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "34",
+      "provision_key": "v3:da135101f16ed82c1b248e7fdacc08f4e85a6a2b6cf74c5a631786972bdb1a74",
+      "extractor_version": 5,
+      "excerpt_sha256": "3f8e2e21ea8f2b516f52b491b749ad22bcb85b9db3bca133fa9fc169daa1d73c",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 3 — Inspection of books and audit information ‑ gathering powers / section 34 ASIC may authorise persons to require production of books, giving of information etc. / subsection (1)"
+    },
+    {
+      "id": "asic_34_limits",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An authorisation may be general or limited by persons, books or information.",
+      "boolean_inputs": [
+        "general",
+        "personLimit",
+        "booksLimit",
+        "informationLimit"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "general"
+          },
+          {
+            "var": "personLimit"
+          },
+          {
+            "var": "booksLimit"
+          },
+          {
+            "var": "informationLimit"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "34",
+      "provision_key": "v3:da135101f16ed82c1b248e7fdacc08f4e85a6a2b6cf74c5a631786972bdb1a74",
+      "extractor_version": 5,
+      "excerpt_sha256": "3f8e2e21ea8f2b516f52b491b749ad22bcb85b9db3bca133fa9fc169daa1d73c",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 3 — Inspection of books and audit information ‑ gathering powers / section 34 ASIC may authorise persons to require production of books, giving of information etc. / subsection (2)"
+    },
+    {
+      "id": "asic_34_exercise",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An in-force authorisation permits requirements within its terms under sections 30, 30A, 30B, 31, 32A and 33.",
+      "boolean_inputs": [
+        "inForce",
+        "withinAuthorisation",
+        "listedSection"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "inForce"
+          },
+          {
+            "var": "withinAuthorisation"
+          },
+          {
+            "var": "listedSection"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "34",
+      "provision_key": "v3:da135101f16ed82c1b248e7fdacc08f4e85a6a2b6cf74c5a631786972bdb1a74",
+      "extractor_version": 5,
+      "excerpt_sha256": "3f8e2e21ea8f2b516f52b491b749ad22bcb85b9db3bca133fa9fc169daa1d73c",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 3 — Inspection of books and audit information ‑ gathering powers / section 34 ASIC may authorise persons to require production of books, giving of information etc. / subsection (3)"
+    },
+    {
+      "id": "asic_34_specify",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The authorised person can specify books or information to the subject orally or in writing, in or outside the requirement.",
+      "boolean_inputs": [
+        "authorisedPerson",
+        "specificationToPerson"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "authorisedPerson"
+          },
+          {
+            "var": "specificationToPerson"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "34",
+      "provision_key": "v3:da135101f16ed82c1b248e7fdacc08f4e85a6a2b6cf74c5a631786972bdb1a74",
+      "extractor_version": 5,
+      "excerpt_sha256": "3f8e2e21ea8f2b516f52b491b749ad22bcb85b9db3bca133fa9fc169daa1d73c",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 3 — Inspection of books and audit information ‑ gathering powers / section 34 ASIC may authorise persons to require production of books, giving of information etc. / subsection (3)"
+    },
+    {
+      "id": "asic_34_recipient",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The authorised person replaces ASIC and the specified recipient for giving or producing under the listed provisions.",
+      "boolean_inputs": [
+        "authorisedPerson",
+        "exerciseInAccordance"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "authorisedPerson"
+          },
+          {
+            "var": "exerciseInAccordance"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "34",
+      "provision_key": "v3:da135101f16ed82c1b248e7fdacc08f4e85a6a2b6cf74c5a631786972bdb1a74",
+      "extractor_version": 5,
+      "excerpt_sha256": "3f8e2e21ea8f2b516f52b491b749ad22bcb85b9db3bca133fa9fc169daa1d73c",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 3 — Inspection of books and audit information ‑ gathering powers / section 34 ASIC may authorise persons to require production of books, giving of information etc. / subsection (3)"
+    },
+    {
+      "id": "asic_37_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The section applies to Division production, taking or securing under the specified warrant, and delivery under subsection (8).",
+      "boolean_inputs": [
+        "producedUnderDivision",
+        "warrantPossessedOrSecured",
+        "deliveredUnder8"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "producedUnderDivision"
+          },
+          {
+            "var": "warrantPossessedOrSecured"
+          },
+          {
+            "var": "deliveredUnder8"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "37",
+      "provision_key": "v3:0429fc7dd8a2f3a7bc5c788e0de4bb3ecff6a60f555045422b24c7ed83c6684b",
+      "extractor_version": 5,
+      "excerpt_sha256": "48d7cec8b1d3c24dab5a8cb9baa19725e0e6f759af851c47451db84c3297256a",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 3 — Inspection of books and audit information ‑ gathering powers / section 37 Powers where books produced or seized / subsection (1)"
+    },
+    {
+      "id": "asic_37_warrant",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For the warrant route subsections (4)–(8) do not apply.",
+      "boolean_inputs": [
+        "warrantPossessedOrSecured"
+      ],
+      "formula": {
+        "var": "warrantPossessedOrSecured"
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "37",
+      "provision_key": "v3:0429fc7dd8a2f3a7bc5c788e0de4bb3ecff6a60f555045422b24c7ed83c6684b",
+      "extractor_version": 5,
+      "excerpt_sha256": "48d7cec8b1d3c24dab5a8cb9baa19725e0e6f759af851c47451db84c3297256a",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 3 — Inspection of books and audit information ‑ gathering powers / section 37 Powers where books produced or seized / subsection (1A)"
+    },
+    {
+      "id": "asic_37_possess",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A recipient of books produced under the Division may take possession.",
+      "boolean_inputs": [
+        "producedUnderDivision"
+      ],
+      "formula": {
+        "var": "producedUnderDivision"
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "37",
+      "provision_key": "v3:0429fc7dd8a2f3a7bc5c788e0de4bb3ecff6a60f555045422b24c7ed83c6684b",
+      "extractor_version": 5,
+      "excerpt_sha256": "48d7cec8b1d3c24dab5a8cb9baa19725e0e6f759af851c47451db84c3297256a",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 3 — Inspection of books and audit information ‑ gathering powers / section 37 Powers where books produced or seized / subsection (2)"
+    },
+    {
+      "id": "asic_37_inspect",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The person may inspect, copy or extract books where the section applies.",
+      "boolean_inputs": [
+        "sectionApplies"
+      ],
+      "formula": {
+        "var": "sectionApplies"
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "37",
+      "provision_key": "v3:0429fc7dd8a2f3a7bc5c788e0de4bb3ecff6a60f555045422b24c7ed83c6684b",
+      "extractor_version": 5,
+      "excerpt_sha256": "48d7cec8b1d3c24dab5a8cb9baa19725e0e6f759af851c47451db84c3297256a",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 3 — Inspection of books and audit information ‑ gathering powers / section 37 Powers where books produced or seized / subsection (3)"
+    },
+    {
+      "id": "asic_37_use",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Except on the warrant route, books may be used or their use permitted for a proceeding.",
+      "boolean_inputs": [
+        "sectionApplies",
+        "warrant",
+        "proceedingPurpose"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "sectionApplies"
+          },
+          {
+            "not": {
+              "var": "warrant"
+            }
+          },
+          {
+            "var": "proceedingPurpose"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "37",
+      "provision_key": "v3:0429fc7dd8a2f3a7bc5c788e0de4bb3ecff6a60f555045422b24c7ed83c6684b",
+      "extractor_version": 5,
+      "excerpt_sha256": "48d7cec8b1d3c24dab5a8cb9baa19725e0e6f759af851c47451db84c3297256a",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 3 — Inspection of books and audit information ‑ gathering powers / section 37 Powers where books produced or seized / subsection (4)"
+    },
+    {
+      "id": "asic_37_retain",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Retention is permitted only for so long as necessary for the specified purposes, subject to the paragraph (c) overseas audit exception.",
+      "boolean_inputs": [
+        "sectionApplies",
+        "warrant",
+        "necessary"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "sectionApplies"
+          },
+          {
+            "not": {
+              "var": "warrant"
+            }
+          },
+          {
+            "var": "necessary"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "37",
+      "provision_key": "v3:0429fc7dd8a2f3a7bc5c788e0de4bb3ecff6a60f555045422b24c7ed83c6684b",
+      "extractor_version": 5,
+      "excerpt_sha256": "48d7cec8b1d3c24dab5a8cb9baa19725e0e6f759af851c47451db84c3297256a",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 3 — Inspection of books and audit information ‑ gathering powers / section 37 Powers where books produced or seized / subsection (5)"
+    },
+    {
+      "id": "asic_37_retain_purpose",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Retention purposes include other section powers, 28(a),(b),(d), 30A/30B(2)(a),(b),(d), and relevant proceedings. The decision route excludes overseas audit production.",
+      "boolean_inputs": [
+        "powerOtherThan5Or7",
+        "specifiedPurpose",
+        "decisionToBegin",
+        "proceedingToBeginAndCarryOn"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "powerOtherThan5Or7"
+          },
+          {
+            "var": "specifiedPurpose"
+          },
+          {
+            "var": "decisionToBegin"
+          },
+          {
+            "var": "proceedingToBeginAndCarryOn"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "37",
+      "provision_key": "v3:0429fc7dd8a2f3a7bc5c788e0de4bb3ecff6a60f555045422b24c7ed83c6684b",
+      "extractor_version": 5,
+      "excerpt_sha256": "48d7cec8b1d3c24dab5a8cb9baa19725e0e6f759af851c47451db84c3297256a",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 3 — Inspection of books and audit information ‑ gathering powers / section 37 Powers where books produced or seized / subsection (5)"
+    },
+    {
+      "id": "asic_37_lien",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "No lien may be claimed against the person, without otherwise prejudicing the lien.",
+      "boolean_inputs": [
+        "sectionApplies",
+        "warrant"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "sectionApplies"
+          },
+          {
+            "not": {
+              "var": "warrant"
+            }
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "37",
+      "provision_key": "v3:0429fc7dd8a2f3a7bc5c788e0de4bb3ecff6a60f555045422b24c7ed83c6684b",
+      "extractor_version": 5,
+      "excerpt_sha256": "48d7cec8b1d3c24dab5a8cb9baa19725e0e6f759af851c47451db84c3297256a",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 3 — Inspection of books and audit information ‑ gathering powers / section 37 Powers where books produced or seized / subsection (6)"
+    },
+    {
+      "id": "asic_37_inspection_duty",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "While in possession, the person must permit inspection by an otherwise entitled person at reasonable times.",
+      "boolean_inputs": [
+        "sectionApplies",
+        "warrant",
+        "inPossession",
+        "entitledOtherAtReasonableTime"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "sectionApplies"
+          },
+          {
+            "not": {
+              "var": "warrant"
+            }
+          },
+          {
+            "var": "inPossession"
+          },
+          {
+            "var": "entitledOtherAtReasonableTime"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "37",
+      "provision_key": "v3:0429fc7dd8a2f3a7bc5c788e0de4bb3ecff6a60f555045422b24c7ed83c6684b",
+      "extractor_version": 5,
+      "excerpt_sha256": "48d7cec8b1d3c24dab5a8cb9baa19725e0e6f759af851c47451db84c3297256a",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 3 — Inspection of books and audit information ‑ gathering powers / section 37 Powers where books produced or seized / subsection (7)"
+    },
+    {
+      "id": "asic_37_inspection_may",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "While in possession, the person may permit other inspection.",
+      "boolean_inputs": [
+        "sectionApplies",
+        "warrant",
+        "inPossession"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "sectionApplies"
+          },
+          {
+            "not": {
+              "var": "warrant"
+            }
+          },
+          {
+            "var": "inPossession"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "37",
+      "provision_key": "v3:0429fc7dd8a2f3a7bc5c788e0de4bb3ecff6a60f555045422b24c7ed83c6684b",
+      "extractor_version": 5,
+      "excerpt_sha256": "48d7cec8b1d3c24dab5a8cb9baa19725e0e6f759af851c47451db84c3297256a",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 3 — Inspection of books and audit information ‑ gathering powers / section 37 Powers where books produced or seized / subsection (7)"
+    },
+    {
+      "id": "asic_37_deliver",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Books may be delivered to ASIC or its authorised recipient.",
+      "boolean_inputs": [
+        "sectionApplies",
+        "warrant",
+        "recipientAsicOrAuthorised"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "sectionApplies"
+          },
+          {
+            "not": {
+              "var": "warrant"
+            }
+          },
+          {
+            "var": "recipientAsicOrAuthorised"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "37",
+      "provision_key": "v3:0429fc7dd8a2f3a7bc5c788e0de4bb3ecff6a60f555045422b24c7ed83c6684b",
+      "extractor_version": 5,
+      "excerpt_sha256": "48d7cec8b1d3c24dab5a8cb9baa19725e0e6f759af851c47451db84c3297256a",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 3 — Inspection of books and audit information ‑ gathering powers / section 37 Powers where books produced or seized / subsection (8)"
+    },
+    {
+      "id": "asic_37_explain",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For production or warrant, the person may require an eligible producer or compiler to explain compilation or related matters. A subsection (8) recipient may require this only on the production route.",
+      "boolean_inputs": [
+        "actorEligible",
+        "targetEligible"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "actorEligible"
+          },
+          {
+            "var": "targetEligible"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "37",
+      "provision_key": "v3:0429fc7dd8a2f3a7bc5c788e0de4bb3ecff6a60f555045422b24c7ed83c6684b",
+      "extractor_version": 5,
+      "excerpt_sha256": "48d7cec8b1d3c24dab5a8cb9baa19725e0e6f759af851c47451db84c3297256a",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 3 — Inspection of books and audit information ‑ gathering powers / section 37 Powers where books produced or seized / subsection (9)"
+    },
+    {
+      "id": "asic_37_proceeding",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Proceeding includes Commonwealth proceedings, and State or Territory proceedings within the jurisdiction, with the Division 2 Part 2 extension.",
+      "boolean_inputs": [
+        "proceedingCommonwealth",
+        "stateTerritory",
+        "relevantJurisdiction",
+        "division2Part2"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "proceedingCommonwealth"
+          },
+          {
+            "and": [
+              {
+                "var": "stateTerritory"
+              },
+              {
+                "or": [
+                  {
+                    "var": "relevantJurisdiction"
+                  },
+                  {
+                    "var": "division2Part2"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "37",
+      "provision_key": "v3:0429fc7dd8a2f3a7bc5c788e0de4bb3ecff6a60f555045422b24c7ed83c6684b",
+      "extractor_version": 5,
+      "excerpt_sha256": "48d7cec8b1d3c24dab5a8cb9baa19725e0e6f759af851c47451db84c3297256a",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 3 — Inspection of books and audit information ‑ gathering powers / section 37 Powers where books produced or seized / subsection (10)"
     }
   ]
 }

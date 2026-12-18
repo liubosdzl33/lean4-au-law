@@ -8185,6 +8185,558 @@ theorem asic_30b_control_depends_on_relatedManagementFunctions :
 theorem asic_30b_control_rejecting_assignment :
     asic_30b_control false false false = false := rfl
 
+/- Reviewed on 2026-12-18. The recipients are the listed market, facility or repository operators or board members, financial services business persons or representatives, controlled nominees, eligible persons and other persons ASIC considers party to a dealing.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 3 — Inspection of books and audit information ‑ gathering powers / section 31 Notice to produce books about financial products / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 25b141505e63f0d87d6ac7681a3d00ca8f561cb18095d29fcae556d6d8637641. -/
+def asic_31_recipient (operator boardMember financialBusinessOrRepresentative controlledNominee eligiblePerson partyToDealingOpinion : Bool) : Bool :=
+  (operator || boardMember || financialBusinessOrRepresentative || controlledNominee || eligiblePerson || partyToDealingOpinion)
+theorem asic_31_recipient_satisfying_assignment :
+    asic_31_recipient false false false false false true = true := rfl
+theorem asic_31_recipient_depends_on_operator :
+    (asic_31_recipient false false false false false false = false) ∧
+      asic_31_recipient true false false false false false = true := by constructor <;> rfl
+theorem asic_31_recipient_depends_on_boardMember :
+    (asic_31_recipient false false false false false false = false) ∧
+      asic_31_recipient false true false false false false = true := by constructor <;> rfl
+theorem asic_31_recipient_depends_on_financialBusinessOrRepresentative :
+    (asic_31_recipient false false false false false false = false) ∧
+      asic_31_recipient false false true false false false = true := by constructor <;> rfl
+theorem asic_31_recipient_depends_on_controlledNominee :
+    (asic_31_recipient false false false false false false = false) ∧
+      asic_31_recipient false false false true false false = true := by constructor <;> rfl
+theorem asic_31_recipient_depends_on_eligiblePerson :
+    (asic_31_recipient false false false false false false = false) ∧
+      asic_31_recipient false false false false true false = true := by constructor <;> rfl
+theorem asic_31_recipient_depends_on_partyToDealingOpinion :
+    (asic_31_recipient false false false false false false = false) ∧
+      asic_31_recipient false false false false false true = true := by constructor <;> rfl
+theorem asic_31_recipient_rejecting_assignment :
+    asic_31_recipient false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Specified books must concern one of the listed market, dealing, advice, business, character, financial position, audit or auditor-report matters.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 3 — Inspection of books and audit information ‑ gathering powers / section 31 Notice to produce books about financial products / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 25b141505e63f0d87d6ac7681a3d00ca8f561cb18095d29fcae556d6d8637641. -/
+def asic_31_books (marketAffairs dealing adviceOrAnalysis businessPerson auditOrReport : Bool) : Bool :=
+  (marketAffairs || dealing || adviceOrAnalysis || businessPerson || auditOrReport)
+theorem asic_31_books_satisfying_assignment :
+    asic_31_books false false false false true = true := rfl
+theorem asic_31_books_depends_on_marketAffairs :
+    (asic_31_books false false false false false = false) ∧
+      asic_31_books true false false false false = true := by constructor <;> rfl
+theorem asic_31_books_depends_on_dealing :
+    (asic_31_books false false false false false = false) ∧
+      asic_31_books false true false false false = true := by constructor <;> rfl
+theorem asic_31_books_depends_on_adviceOrAnalysis :
+    (asic_31_books false false false false false = false) ∧
+      asic_31_books false false true false false = true := by constructor <;> rfl
+theorem asic_31_books_depends_on_businessPerson :
+    (asic_31_books false false false false false = false) ∧
+      asic_31_books false false false true false = true := by constructor <;> rfl
+theorem asic_31_books_depends_on_auditOrReport :
+    (asic_31_books false false false false false = false) ∧
+      asic_31_books false false false false true = true := by constructor <;> rfl
+theorem asic_31_books_rejecting_assignment :
+    asic_31_books false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. A written notice specifies the recipient officer, place, time and books.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 3 — Inspection of books and audit information ‑ gathering powers / section 31 Notice to produce books about financial products / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 25b141505e63f0d87d6ac7681a3d00ca8f561cb18095d29fcae556d6d8637641. -/
+def asic_31_notice (eligibleRecipient written specifiedMemberOrStaff specifiedPlaceTime relevantBooks : Bool) : Bool :=
+  (eligibleRecipient && written && specifiedMemberOrStaff && specifiedPlaceTime && relevantBooks)
+theorem asic_31_notice_satisfying_assignment :
+    asic_31_notice true true true true true = true := rfl
+theorem asic_31_notice_depends_on_eligibleRecipient :
+    (asic_31_notice false true true true true = false) ∧
+      asic_31_notice true true true true true = true := by constructor <;> rfl
+theorem asic_31_notice_depends_on_written :
+    (asic_31_notice true false true true true = false) ∧
+      asic_31_notice true true true true true = true := by constructor <;> rfl
+theorem asic_31_notice_depends_on_specifiedMemberOrStaff :
+    (asic_31_notice true true false true true = false) ∧
+      asic_31_notice true true true true true = true := by constructor <;> rfl
+theorem asic_31_notice_depends_on_specifiedPlaceTime :
+    (asic_31_notice true true true false true = false) ∧
+      asic_31_notice true true true true true = true := by constructor <;> rfl
+theorem asic_31_notice_depends_on_relevantBooks :
+    (asic_31_notice true true true true false = false) ∧
+      asic_31_notice true true true true true = true := by constructor <;> rfl
+theorem asic_31_notice_rejecting_assignment :
+    asic_31_notice false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. References to dealings or businesses include dealings or businesses as trustee.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 3 — Inspection of books and audit information ‑ gathering powers / section 31 Notice to produce books about financial products / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 25b141505e63f0d87d6ac7681a3d00ca8f561cb18095d29fcae556d6d8637641. -/
+def asic_31_trustee (dealingOrBusinessAsTrustee : Bool) : Bool :=
+  dealingOrBusinessAsTrustee
+theorem asic_31_trustee_satisfying_assignment :
+    asic_31_trustee true = true := rfl
+theorem asic_31_trustee_depends_on_dealingOrBusinessAsTrustee :
+    (asic_31_trustee false = false) ∧
+      asic_31_trustee true = true := by constructor <;> rfl
+theorem asic_31_trustee_rejecting_assignment :
+    asic_31_trustee false = false := rfl
+
+/- Reviewed on 2026-12-18. For Division 2 of Part 2 ASIC may require specified books relating to the financial service or supply from a current or former supplier or eligible person.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 3 — Inspection of books and audit information ‑ gathering powers / section 32A Notice to produce books about financial services.
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: f08e3dab66934b52d0a0bfed3a9df39e96d469efc659e21576db6245e6c2ed46. -/
+def asic_32a_notice (division2Part2 supplierOrEligible written specifiedMemberOrStaff specifiedPlaceTime supplyOrServiceBooks : Bool) : Bool :=
+  (division2Part2 && supplierOrEligible && written && specifiedMemberOrStaff && specifiedPlaceTime && supplyOrServiceBooks)
+theorem asic_32a_notice_satisfying_assignment :
+    asic_32a_notice true true true true true true = true := rfl
+theorem asic_32a_notice_depends_on_division2Part2 :
+    (asic_32a_notice false true true true true true = false) ∧
+      asic_32a_notice true true true true true true = true := by constructor <;> rfl
+theorem asic_32a_notice_depends_on_supplierOrEligible :
+    (asic_32a_notice true false true true true true = false) ∧
+      asic_32a_notice true true true true true true = true := by constructor <;> rfl
+theorem asic_32a_notice_depends_on_written :
+    (asic_32a_notice true true false true true true = false) ∧
+      asic_32a_notice true true true true true true = true := by constructor <;> rfl
+theorem asic_32a_notice_depends_on_specifiedMemberOrStaff :
+    (asic_32a_notice true true true false true true = false) ∧
+      asic_32a_notice true true true true true true = true := by constructor <;> rfl
+theorem asic_32a_notice_depends_on_specifiedPlaceTime :
+    (asic_32a_notice true true true true false true = false) ∧
+      asic_32a_notice true true true true true true = true := by constructor <;> rfl
+theorem asic_32a_notice_depends_on_supplyOrServiceBooks :
+    (asic_32a_notice true true true true true false = false) ∧
+      asic_32a_notice true true true true true true = true := by constructor <;> rfl
+theorem asic_32a_notice_rejecting_assignment :
+    asic_32a_notice false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Specified books in the person’s possession may relate to corporate or scheme affairs, or the matters in 31(1)(g)–(m) or 32A(c)–(d).
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 3 — Inspection of books and audit information ‑ gathering powers / section 33 Notice to produce documents in person’s possession / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: bbe4bf875858f1772ad4f7c561d6027b5f87b67fe60b954afb1e33506880560c. -/
+def asic_33_general (possession affairsBody affairsScheme section31Matter section32AMatter : Bool) : Bool :=
+  (possession && (affairsBody || affairsScheme || section31Matter || section32AMatter))
+theorem asic_33_general_satisfying_assignment :
+    asic_33_general true false false false true = true := rfl
+theorem asic_33_general_depends_on_possession :
+    (asic_33_general false false false false true = false) ∧
+      asic_33_general true false false false true = true := by constructor <;> rfl
+theorem asic_33_general_depends_on_affairsBody :
+    (asic_33_general true false false false false = false) ∧
+      asic_33_general true true false false false = true := by constructor <;> rfl
+theorem asic_33_general_depends_on_affairsScheme :
+    (asic_33_general true false false false false = false) ∧
+      asic_33_general true false true false false = true := by constructor <;> rfl
+theorem asic_33_general_depends_on_section31Matter :
+    (asic_33_general true false false false false = false) ∧
+      asic_33_general true false false true false = true := by constructor <;> rfl
+theorem asic_33_general_depends_on_section32AMatter :
+    (asic_33_general true false false false false = false) ∧
+      asic_33_general true false false false true = true := by constructor <;> rfl
+theorem asic_33_general_rejecting_assignment :
+    asic_33_general false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Books in possession may concern whether an auditor complied with Corporations Act, ACNC or overseas audit requirements.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 3 — Inspection of books and audit information ‑ gathering powers / section 33 Notice to produce documents in person’s possession / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: bbe4bf875858f1772ad4f7c561d6027b5f87b67fe60b954afb1e33506880560c. -/
+def asic_33_audit (possession auditorComplianceRequirements : Bool) : Bool :=
+  (possession && auditorComplianceRequirements)
+theorem asic_33_audit_satisfying_assignment :
+    asic_33_audit true true = true := rfl
+theorem asic_33_audit_depends_on_possession :
+    (asic_33_audit false true = false) ∧
+      asic_33_audit true true = true := by constructor <;> rfl
+theorem asic_33_audit_depends_on_auditorComplianceRequirements :
+    (asic_33_audit true false = false) ∧
+      asic_33_audit true true = true := by constructor <;> rfl
+theorem asic_33_audit_rejecting_assignment :
+    asic_33_audit false false = false := rfl
+
+/- Reviewed on 2026-12-18. Books in possession or control may concern whether a registered liquidator complied with liquidator requirements.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 3 — Inspection of books and audit information ‑ gathering powers / section 33 Notice to produce documents in person’s possession / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: bbe4bf875858f1772ad4f7c561d6027b5f87b67fe60b954afb1e33506880560c. -/
+def asic_33_liquidator (possessionOrControl liquidatorComplianceRequirements : Bool) : Bool :=
+  (possessionOrControl && liquidatorComplianceRequirements)
+theorem asic_33_liquidator_satisfying_assignment :
+    asic_33_liquidator true true = true := rfl
+theorem asic_33_liquidator_depends_on_possessionOrControl :
+    (asic_33_liquidator false true = false) ∧
+      asic_33_liquidator true true = true := by constructor <;> rfl
+theorem asic_33_liquidator_depends_on_liquidatorComplianceRequirements :
+    (asic_33_liquidator true false = false) ∧
+      asic_33_liquidator true true = true := by constructor <;> rfl
+theorem asic_33_liquidator_rejecting_assignment :
+    asic_33_liquidator false false = false := rfl
+
+/- Reviewed on 2026-12-18. ASIC may authorise in writing a member or staff member to make a requirement of a kind within the Division.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 3 — Inspection of books and audit information ‑ gathering powers / section 34 ASIC may authorise persons to require production of books, giving of information etc. / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 3f8e2e21ea8f2b516f52b491b749ad22bcb85b9db3bca133fa9fc169daa1d73c. -/
+def asic_34_authorise (writing memberOrStaff kindWithinDivisionPower : Bool) : Bool :=
+  (writing && memberOrStaff && kindWithinDivisionPower)
+theorem asic_34_authorise_satisfying_assignment :
+    asic_34_authorise true true true = true := rfl
+theorem asic_34_authorise_depends_on_writing :
+    (asic_34_authorise false true true = false) ∧
+      asic_34_authorise true true true = true := by constructor <;> rfl
+theorem asic_34_authorise_depends_on_memberOrStaff :
+    (asic_34_authorise true false true = false) ∧
+      asic_34_authorise true true true = true := by constructor <;> rfl
+theorem asic_34_authorise_depends_on_kindWithinDivisionPower :
+    (asic_34_authorise true true false = false) ∧
+      asic_34_authorise true true true = true := by constructor <;> rfl
+theorem asic_34_authorise_rejecting_assignment :
+    asic_34_authorise false false false = false := rfl
+
+/- Reviewed on 2026-12-18. An authorisation may be general or limited by persons, books or information.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 3 — Inspection of books and audit information ‑ gathering powers / section 34 ASIC may authorise persons to require production of books, giving of information etc. / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 3f8e2e21ea8f2b516f52b491b749ad22bcb85b9db3bca133fa9fc169daa1d73c. -/
+def asic_34_limits (general personLimit booksLimit informationLimit : Bool) : Bool :=
+  (general || personLimit || booksLimit || informationLimit)
+theorem asic_34_limits_satisfying_assignment :
+    asic_34_limits false false false true = true := rfl
+theorem asic_34_limits_depends_on_general :
+    (asic_34_limits false false false false = false) ∧
+      asic_34_limits true false false false = true := by constructor <;> rfl
+theorem asic_34_limits_depends_on_personLimit :
+    (asic_34_limits false false false false = false) ∧
+      asic_34_limits false true false false = true := by constructor <;> rfl
+theorem asic_34_limits_depends_on_booksLimit :
+    (asic_34_limits false false false false = false) ∧
+      asic_34_limits false false true false = true := by constructor <;> rfl
+theorem asic_34_limits_depends_on_informationLimit :
+    (asic_34_limits false false false false = false) ∧
+      asic_34_limits false false false true = true := by constructor <;> rfl
+theorem asic_34_limits_rejecting_assignment :
+    asic_34_limits false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. An in-force authorisation permits requirements within its terms under sections 30, 30A, 30B, 31, 32A and 33.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 3 — Inspection of books and audit information ‑ gathering powers / section 34 ASIC may authorise persons to require production of books, giving of information etc. / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 3f8e2e21ea8f2b516f52b491b749ad22bcb85b9db3bca133fa9fc169daa1d73c. -/
+def asic_34_exercise (inForce withinAuthorisation listedSection : Bool) : Bool :=
+  (inForce && withinAuthorisation && listedSection)
+theorem asic_34_exercise_satisfying_assignment :
+    asic_34_exercise true true true = true := rfl
+theorem asic_34_exercise_depends_on_inForce :
+    (asic_34_exercise false true true = false) ∧
+      asic_34_exercise true true true = true := by constructor <;> rfl
+theorem asic_34_exercise_depends_on_withinAuthorisation :
+    (asic_34_exercise true false true = false) ∧
+      asic_34_exercise true true true = true := by constructor <;> rfl
+theorem asic_34_exercise_depends_on_listedSection :
+    (asic_34_exercise true true false = false) ∧
+      asic_34_exercise true true true = true := by constructor <;> rfl
+theorem asic_34_exercise_rejecting_assignment :
+    asic_34_exercise false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The authorised person can specify books or information to the subject orally or in writing, in or outside the requirement.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 3 — Inspection of books and audit information ‑ gathering powers / section 34 ASIC may authorise persons to require production of books, giving of information etc. / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 3f8e2e21ea8f2b516f52b491b749ad22bcb85b9db3bca133fa9fc169daa1d73c. -/
+def asic_34_specify (authorisedPerson specificationToPerson : Bool) : Bool :=
+  (authorisedPerson && specificationToPerson)
+theorem asic_34_specify_satisfying_assignment :
+    asic_34_specify true true = true := rfl
+theorem asic_34_specify_depends_on_authorisedPerson :
+    (asic_34_specify false true = false) ∧
+      asic_34_specify true true = true := by constructor <;> rfl
+theorem asic_34_specify_depends_on_specificationToPerson :
+    (asic_34_specify true false = false) ∧
+      asic_34_specify true true = true := by constructor <;> rfl
+theorem asic_34_specify_rejecting_assignment :
+    asic_34_specify false false = false := rfl
+
+/- Reviewed on 2026-12-18. The authorised person replaces ASIC and the specified recipient for giving or producing under the listed provisions.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 3 — Inspection of books and audit information ‑ gathering powers / section 34 ASIC may authorise persons to require production of books, giving of information etc. / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 3f8e2e21ea8f2b516f52b491b749ad22bcb85b9db3bca133fa9fc169daa1d73c. -/
+def asic_34_recipient (authorisedPerson exerciseInAccordance : Bool) : Bool :=
+  (authorisedPerson && exerciseInAccordance)
+theorem asic_34_recipient_satisfying_assignment :
+    asic_34_recipient true true = true := rfl
+theorem asic_34_recipient_depends_on_authorisedPerson :
+    (asic_34_recipient false true = false) ∧
+      asic_34_recipient true true = true := by constructor <;> rfl
+theorem asic_34_recipient_depends_on_exerciseInAccordance :
+    (asic_34_recipient true false = false) ∧
+      asic_34_recipient true true = true := by constructor <;> rfl
+theorem asic_34_recipient_rejecting_assignment :
+    asic_34_recipient false false = false := rfl
+
+/- Reviewed on 2026-12-18. The section applies to Division production, taking or securing under the specified warrant, and delivery under subsection (8).
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 3 — Inspection of books and audit information ‑ gathering powers / section 37 Powers where books produced or seized / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 48d7cec8b1d3c24dab5a8cb9baa19725e0e6f759af851c47451db84c3297256a. -/
+def asic_37_scope (producedUnderDivision warrantPossessedOrSecured deliveredUnder8 : Bool) : Bool :=
+  (producedUnderDivision || warrantPossessedOrSecured || deliveredUnder8)
+theorem asic_37_scope_satisfying_assignment :
+    asic_37_scope false false true = true := rfl
+theorem asic_37_scope_depends_on_producedUnderDivision :
+    (asic_37_scope false false false = false) ∧
+      asic_37_scope true false false = true := by constructor <;> rfl
+theorem asic_37_scope_depends_on_warrantPossessedOrSecured :
+    (asic_37_scope false false false = false) ∧
+      asic_37_scope false true false = true := by constructor <;> rfl
+theorem asic_37_scope_depends_on_deliveredUnder8 :
+    (asic_37_scope false false false = false) ∧
+      asic_37_scope false false true = true := by constructor <;> rfl
+theorem asic_37_scope_rejecting_assignment :
+    asic_37_scope false false false = false := rfl
+
+/- Reviewed on 2026-12-18. For the warrant route subsections (4)–(8) do not apply.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 3 — Inspection of books and audit information ‑ gathering powers / section 37 Powers where books produced or seized / subsection (1A).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 48d7cec8b1d3c24dab5a8cb9baa19725e0e6f759af851c47451db84c3297256a. -/
+def asic_37_warrant (warrantPossessedOrSecured : Bool) : Bool :=
+  warrantPossessedOrSecured
+theorem asic_37_warrant_satisfying_assignment :
+    asic_37_warrant true = true := rfl
+theorem asic_37_warrant_depends_on_warrantPossessedOrSecured :
+    (asic_37_warrant false = false) ∧
+      asic_37_warrant true = true := by constructor <;> rfl
+theorem asic_37_warrant_rejecting_assignment :
+    asic_37_warrant false = false := rfl
+
+/- Reviewed on 2026-12-18. A recipient of books produced under the Division may take possession.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 3 — Inspection of books and audit information ‑ gathering powers / section 37 Powers where books produced or seized / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 48d7cec8b1d3c24dab5a8cb9baa19725e0e6f759af851c47451db84c3297256a. -/
+def asic_37_possess (producedUnderDivision : Bool) : Bool :=
+  producedUnderDivision
+theorem asic_37_possess_satisfying_assignment :
+    asic_37_possess true = true := rfl
+theorem asic_37_possess_depends_on_producedUnderDivision :
+    (asic_37_possess false = false) ∧
+      asic_37_possess true = true := by constructor <;> rfl
+theorem asic_37_possess_rejecting_assignment :
+    asic_37_possess false = false := rfl
+
+/- Reviewed on 2026-12-18. The person may inspect, copy or extract books where the section applies.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 3 — Inspection of books and audit information ‑ gathering powers / section 37 Powers where books produced or seized / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 48d7cec8b1d3c24dab5a8cb9baa19725e0e6f759af851c47451db84c3297256a. -/
+def asic_37_inspect (sectionApplies : Bool) : Bool :=
+  sectionApplies
+theorem asic_37_inspect_satisfying_assignment :
+    asic_37_inspect true = true := rfl
+theorem asic_37_inspect_depends_on_sectionApplies :
+    (asic_37_inspect false = false) ∧
+      asic_37_inspect true = true := by constructor <;> rfl
+theorem asic_37_inspect_rejecting_assignment :
+    asic_37_inspect false = false := rfl
+
+/- Reviewed on 2026-12-18. Except on the warrant route, books may be used or their use permitted for a proceeding.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 3 — Inspection of books and audit information ‑ gathering powers / section 37 Powers where books produced or seized / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 48d7cec8b1d3c24dab5a8cb9baa19725e0e6f759af851c47451db84c3297256a. -/
+def asic_37_use (sectionApplies warrant proceedingPurpose : Bool) : Bool :=
+  (sectionApplies && (!warrant) && proceedingPurpose)
+theorem asic_37_use_satisfying_assignment :
+    asic_37_use true false true = true := rfl
+theorem asic_37_use_depends_on_sectionApplies :
+    (asic_37_use false false true = false) ∧
+      asic_37_use true false true = true := by constructor <;> rfl
+theorem asic_37_use_depends_on_warrant :
+    (asic_37_use true false true = true) ∧
+      asic_37_use true true true = false := by constructor <;> rfl
+theorem asic_37_use_depends_on_proceedingPurpose :
+    (asic_37_use true false false = false) ∧
+      asic_37_use true false true = true := by constructor <;> rfl
+theorem asic_37_use_rejecting_assignment :
+    asic_37_use false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Retention is permitted only for so long as necessary for the specified purposes, subject to the paragraph (c) overseas audit exception.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 3 — Inspection of books and audit information ‑ gathering powers / section 37 Powers where books produced or seized / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 48d7cec8b1d3c24dab5a8cb9baa19725e0e6f759af851c47451db84c3297256a. -/
+def asic_37_retain (sectionApplies warrant necessary : Bool) : Bool :=
+  (sectionApplies && (!warrant) && necessary)
+theorem asic_37_retain_satisfying_assignment :
+    asic_37_retain true false true = true := rfl
+theorem asic_37_retain_depends_on_sectionApplies :
+    (asic_37_retain false false true = false) ∧
+      asic_37_retain true false true = true := by constructor <;> rfl
+theorem asic_37_retain_depends_on_warrant :
+    (asic_37_retain true false true = true) ∧
+      asic_37_retain true true true = false := by constructor <;> rfl
+theorem asic_37_retain_depends_on_necessary :
+    (asic_37_retain true false false = false) ∧
+      asic_37_retain true false true = true := by constructor <;> rfl
+theorem asic_37_retain_rejecting_assignment :
+    asic_37_retain false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Retention purposes include other section powers, 28(a),(b),(d), 30A/30B(2)(a),(b),(d), and relevant proceedings. The decision route excludes overseas audit production.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 3 — Inspection of books and audit information ‑ gathering powers / section 37 Powers where books produced or seized / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 48d7cec8b1d3c24dab5a8cb9baa19725e0e6f759af851c47451db84c3297256a. -/
+def asic_37_retain_purpose (powerOtherThan5Or7 specifiedPurpose decisionToBegin proceedingToBeginAndCarryOn : Bool) : Bool :=
+  (powerOtherThan5Or7 || specifiedPurpose || decisionToBegin || proceedingToBeginAndCarryOn)
+theorem asic_37_retain_purpose_satisfying_assignment :
+    asic_37_retain_purpose false false false true = true := rfl
+theorem asic_37_retain_purpose_depends_on_powerOtherThan5Or7 :
+    (asic_37_retain_purpose false false false false = false) ∧
+      asic_37_retain_purpose true false false false = true := by constructor <;> rfl
+theorem asic_37_retain_purpose_depends_on_specifiedPurpose :
+    (asic_37_retain_purpose false false false false = false) ∧
+      asic_37_retain_purpose false true false false = true := by constructor <;> rfl
+theorem asic_37_retain_purpose_depends_on_decisionToBegin :
+    (asic_37_retain_purpose false false false false = false) ∧
+      asic_37_retain_purpose false false true false = true := by constructor <;> rfl
+theorem asic_37_retain_purpose_depends_on_proceedingToBeginAndCarryOn :
+    (asic_37_retain_purpose false false false false = false) ∧
+      asic_37_retain_purpose false false false true = true := by constructor <;> rfl
+theorem asic_37_retain_purpose_rejecting_assignment :
+    asic_37_retain_purpose false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. No lien may be claimed against the person, without otherwise prejudicing the lien.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 3 — Inspection of books and audit information ‑ gathering powers / section 37 Powers where books produced or seized / subsection (6).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 48d7cec8b1d3c24dab5a8cb9baa19725e0e6f759af851c47451db84c3297256a. -/
+def asic_37_lien (sectionApplies warrant : Bool) : Bool :=
+  (sectionApplies && (!warrant))
+theorem asic_37_lien_satisfying_assignment :
+    asic_37_lien true false = true := rfl
+theorem asic_37_lien_depends_on_sectionApplies :
+    (asic_37_lien false false = false) ∧
+      asic_37_lien true false = true := by constructor <;> rfl
+theorem asic_37_lien_depends_on_warrant :
+    (asic_37_lien true false = true) ∧
+      asic_37_lien true true = false := by constructor <;> rfl
+theorem asic_37_lien_rejecting_assignment :
+    asic_37_lien false false = false := rfl
+
+/- Reviewed on 2026-12-18. While in possession, the person must permit inspection by an otherwise entitled person at reasonable times.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 3 — Inspection of books and audit information ‑ gathering powers / section 37 Powers where books produced or seized / subsection (7).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 48d7cec8b1d3c24dab5a8cb9baa19725e0e6f759af851c47451db84c3297256a. -/
+def asic_37_inspection_duty (sectionApplies warrant inPossession entitledOtherAtReasonableTime : Bool) : Bool :=
+  (sectionApplies && (!warrant) && inPossession && entitledOtherAtReasonableTime)
+theorem asic_37_inspection_duty_satisfying_assignment :
+    asic_37_inspection_duty true false true true = true := rfl
+theorem asic_37_inspection_duty_depends_on_sectionApplies :
+    (asic_37_inspection_duty false false true true = false) ∧
+      asic_37_inspection_duty true false true true = true := by constructor <;> rfl
+theorem asic_37_inspection_duty_depends_on_warrant :
+    (asic_37_inspection_duty true false true true = true) ∧
+      asic_37_inspection_duty true true true true = false := by constructor <;> rfl
+theorem asic_37_inspection_duty_depends_on_inPossession :
+    (asic_37_inspection_duty true false false true = false) ∧
+      asic_37_inspection_duty true false true true = true := by constructor <;> rfl
+theorem asic_37_inspection_duty_depends_on_entitledOtherAtReasonableTime :
+    (asic_37_inspection_duty true false true false = false) ∧
+      asic_37_inspection_duty true false true true = true := by constructor <;> rfl
+theorem asic_37_inspection_duty_rejecting_assignment :
+    asic_37_inspection_duty false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. While in possession, the person may permit other inspection.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 3 — Inspection of books and audit information ‑ gathering powers / section 37 Powers where books produced or seized / subsection (7).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 48d7cec8b1d3c24dab5a8cb9baa19725e0e6f759af851c47451db84c3297256a. -/
+def asic_37_inspection_may (sectionApplies warrant inPossession : Bool) : Bool :=
+  (sectionApplies && (!warrant) && inPossession)
+theorem asic_37_inspection_may_satisfying_assignment :
+    asic_37_inspection_may true false true = true := rfl
+theorem asic_37_inspection_may_depends_on_sectionApplies :
+    (asic_37_inspection_may false false true = false) ∧
+      asic_37_inspection_may true false true = true := by constructor <;> rfl
+theorem asic_37_inspection_may_depends_on_warrant :
+    (asic_37_inspection_may true false true = true) ∧
+      asic_37_inspection_may true true true = false := by constructor <;> rfl
+theorem asic_37_inspection_may_depends_on_inPossession :
+    (asic_37_inspection_may true false false = false) ∧
+      asic_37_inspection_may true false true = true := by constructor <;> rfl
+theorem asic_37_inspection_may_rejecting_assignment :
+    asic_37_inspection_may false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Books may be delivered to ASIC or its authorised recipient.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 3 — Inspection of books and audit information ‑ gathering powers / section 37 Powers where books produced or seized / subsection (8).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 48d7cec8b1d3c24dab5a8cb9baa19725e0e6f759af851c47451db84c3297256a. -/
+def asic_37_deliver (sectionApplies warrant recipientAsicOrAuthorised : Bool) : Bool :=
+  (sectionApplies && (!warrant) && recipientAsicOrAuthorised)
+theorem asic_37_deliver_satisfying_assignment :
+    asic_37_deliver true false true = true := rfl
+theorem asic_37_deliver_depends_on_sectionApplies :
+    (asic_37_deliver false false true = false) ∧
+      asic_37_deliver true false true = true := by constructor <;> rfl
+theorem asic_37_deliver_depends_on_warrant :
+    (asic_37_deliver true false true = true) ∧
+      asic_37_deliver true true true = false := by constructor <;> rfl
+theorem asic_37_deliver_depends_on_recipientAsicOrAuthorised :
+    (asic_37_deliver true false false = false) ∧
+      asic_37_deliver true false true = true := by constructor <;> rfl
+theorem asic_37_deliver_rejecting_assignment :
+    asic_37_deliver false false false = false := rfl
+
+/- Reviewed on 2026-12-18. For production or warrant, the person may require an eligible producer or compiler to explain compilation or related matters. A subsection (8) recipient may require this only on the production route.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 3 — Inspection of books and audit information ‑ gathering powers / section 37 Powers where books produced or seized / subsection (9).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 48d7cec8b1d3c24dab5a8cb9baa19725e0e6f759af851c47451db84c3297256a. -/
+def asic_37_explain (actorEligible targetEligible : Bool) : Bool :=
+  (actorEligible && targetEligible)
+theorem asic_37_explain_satisfying_assignment :
+    asic_37_explain true true = true := rfl
+theorem asic_37_explain_depends_on_actorEligible :
+    (asic_37_explain false true = false) ∧
+      asic_37_explain true true = true := by constructor <;> rfl
+theorem asic_37_explain_depends_on_targetEligible :
+    (asic_37_explain true false = false) ∧
+      asic_37_explain true true = true := by constructor <;> rfl
+theorem asic_37_explain_rejecting_assignment :
+    asic_37_explain false false = false := rfl
+
+/- Reviewed on 2026-12-18. Proceeding includes Commonwealth proceedings, and State or Territory proceedings within the jurisdiction, with the Division 2 Part 2 extension.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 3 — Inspection of books and audit information ‑ gathering powers / section 37 Powers where books produced or seized / subsection (10).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 48d7cec8b1d3c24dab5a8cb9baa19725e0e6f759af851c47451db84c3297256a. -/
+def asic_37_proceeding (proceedingCommonwealth stateTerritory relevantJurisdiction division2Part2 : Bool) : Bool :=
+  (proceedingCommonwealth || (stateTerritory && (relevantJurisdiction || division2Part2)))
+theorem asic_37_proceeding_satisfying_assignment :
+    asic_37_proceeding false true false true = true := rfl
+theorem asic_37_proceeding_depends_on_proceedingCommonwealth :
+    (asic_37_proceeding false false false false = false) ∧
+      asic_37_proceeding true false false false = true := by constructor <;> rfl
+theorem asic_37_proceeding_depends_on_stateTerritory :
+    (asic_37_proceeding false false false true = false) ∧
+      asic_37_proceeding false true false true = true := by constructor <;> rfl
+theorem asic_37_proceeding_depends_on_relevantJurisdiction :
+    (asic_37_proceeding false true false false = false) ∧
+      asic_37_proceeding false true true false = true := by constructor <;> rfl
+theorem asic_37_proceeding_depends_on_division2Part2 :
+    (asic_37_proceeding false true false false = false) ∧
+      asic_37_proceeding false true false true = true := by constructor <;> rfl
+theorem asic_37_proceeding_rejecting_assignment :
+    asic_37_proceeding false false false false = false := rfl
+
 def asic_12da_base_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
     match inputs with
@@ -12816,5 +13368,317 @@ theorem asic_30b_control_input_assignments_are_distinct : (booleanAssignments 3)
 theorem asic_30b_control_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
 theorem asic_30b_control_truth_table_true_count : booleanTrueCount asic_30b_control_truth_table = 7 := by decide
 theorem asic_30b_control_truth_table_false_count : booleanFalseCount asic_30b_control_truth_table = 1 := by decide
+
+def asic_31_recipient_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [operator, boardMember, financialBusinessOrRepresentative, controlledNominee, eligiblePerson, partyToDealingOpinion] =>
+        asic_31_recipient operator boardMember financialBusinessOrRepresentative controlledNominee eligiblePerson partyToDealingOpinion
+    | _ => false)
+theorem asic_31_recipient_truth_table_row_count : asic_31_recipient_truth_table.length = 64 := by simp [asic_31_recipient_truth_table, booleanAssignments_length]
+theorem asic_31_recipient_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem asic_31_recipient_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem asic_31_recipient_truth_table_true_count : booleanTrueCount asic_31_recipient_truth_table = 63 := by decide
+theorem asic_31_recipient_truth_table_false_count : booleanFalseCount asic_31_recipient_truth_table = 1 := by decide
+
+def asic_31_books_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [marketAffairs, dealing, adviceOrAnalysis, businessPerson, auditOrReport] =>
+        asic_31_books marketAffairs dealing adviceOrAnalysis businessPerson auditOrReport
+    | _ => false)
+theorem asic_31_books_truth_table_row_count : asic_31_books_truth_table.length = 32 := by simp [asic_31_books_truth_table, booleanAssignments_length]
+theorem asic_31_books_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem asic_31_books_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem asic_31_books_truth_table_true_count : booleanTrueCount asic_31_books_truth_table = 31 := by decide
+theorem asic_31_books_truth_table_false_count : booleanFalseCount asic_31_books_truth_table = 1 := by decide
+
+def asic_31_notice_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [eligibleRecipient, written, specifiedMemberOrStaff, specifiedPlaceTime, relevantBooks] =>
+        asic_31_notice eligibleRecipient written specifiedMemberOrStaff specifiedPlaceTime relevantBooks
+    | _ => false)
+theorem asic_31_notice_truth_table_row_count : asic_31_notice_truth_table.length = 32 := by simp [asic_31_notice_truth_table, booleanAssignments_length]
+theorem asic_31_notice_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem asic_31_notice_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem asic_31_notice_truth_table_true_count : booleanTrueCount asic_31_notice_truth_table = 1 := by decide
+theorem asic_31_notice_truth_table_false_count : booleanFalseCount asic_31_notice_truth_table = 31 := by decide
+
+def asic_31_trustee_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [dealingOrBusinessAsTrustee] =>
+        asic_31_trustee dealingOrBusinessAsTrustee
+    | _ => false)
+theorem asic_31_trustee_truth_table_row_count : asic_31_trustee_truth_table.length = 2 := by simp [asic_31_trustee_truth_table, booleanAssignments_length]
+theorem asic_31_trustee_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem asic_31_trustee_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem asic_31_trustee_truth_table_true_count : booleanTrueCount asic_31_trustee_truth_table = 1 := by decide
+theorem asic_31_trustee_truth_table_false_count : booleanFalseCount asic_31_trustee_truth_table = 1 := by decide
+
+def asic_32a_notice_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [division2Part2, supplierOrEligible, written, specifiedMemberOrStaff, specifiedPlaceTime, supplyOrServiceBooks] =>
+        asic_32a_notice division2Part2 supplierOrEligible written specifiedMemberOrStaff specifiedPlaceTime supplyOrServiceBooks
+    | _ => false)
+theorem asic_32a_notice_truth_table_row_count : asic_32a_notice_truth_table.length = 64 := by simp [asic_32a_notice_truth_table, booleanAssignments_length]
+theorem asic_32a_notice_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem asic_32a_notice_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem asic_32a_notice_truth_table_true_count : booleanTrueCount asic_32a_notice_truth_table = 1 := by decide
+theorem asic_32a_notice_truth_table_false_count : booleanFalseCount asic_32a_notice_truth_table = 63 := by decide
+
+def asic_33_general_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [possession, affairsBody, affairsScheme, section31Matter, section32AMatter] =>
+        asic_33_general possession affairsBody affairsScheme section31Matter section32AMatter
+    | _ => false)
+theorem asic_33_general_truth_table_row_count : asic_33_general_truth_table.length = 32 := by simp [asic_33_general_truth_table, booleanAssignments_length]
+theorem asic_33_general_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem asic_33_general_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem asic_33_general_truth_table_true_count : booleanTrueCount asic_33_general_truth_table = 15 := by decide
+theorem asic_33_general_truth_table_false_count : booleanFalseCount asic_33_general_truth_table = 17 := by decide
+
+def asic_33_audit_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [possession, auditorComplianceRequirements] =>
+        asic_33_audit possession auditorComplianceRequirements
+    | _ => false)
+theorem asic_33_audit_truth_table_row_count : asic_33_audit_truth_table.length = 4 := by simp [asic_33_audit_truth_table, booleanAssignments_length]
+theorem asic_33_audit_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_33_audit_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_33_audit_truth_table_true_count : booleanTrueCount asic_33_audit_truth_table = 1 := by decide
+theorem asic_33_audit_truth_table_false_count : booleanFalseCount asic_33_audit_truth_table = 3 := by decide
+
+def asic_33_liquidator_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [possessionOrControl, liquidatorComplianceRequirements] =>
+        asic_33_liquidator possessionOrControl liquidatorComplianceRequirements
+    | _ => false)
+theorem asic_33_liquidator_truth_table_row_count : asic_33_liquidator_truth_table.length = 4 := by simp [asic_33_liquidator_truth_table, booleanAssignments_length]
+theorem asic_33_liquidator_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_33_liquidator_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_33_liquidator_truth_table_true_count : booleanTrueCount asic_33_liquidator_truth_table = 1 := by decide
+theorem asic_33_liquidator_truth_table_false_count : booleanFalseCount asic_33_liquidator_truth_table = 3 := by decide
+
+def asic_34_authorise_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [writing, memberOrStaff, kindWithinDivisionPower] =>
+        asic_34_authorise writing memberOrStaff kindWithinDivisionPower
+    | _ => false)
+theorem asic_34_authorise_truth_table_row_count : asic_34_authorise_truth_table.length = 8 := by simp [asic_34_authorise_truth_table, booleanAssignments_length]
+theorem asic_34_authorise_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_34_authorise_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_34_authorise_truth_table_true_count : booleanTrueCount asic_34_authorise_truth_table = 1 := by decide
+theorem asic_34_authorise_truth_table_false_count : booleanFalseCount asic_34_authorise_truth_table = 7 := by decide
+
+def asic_34_limits_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [general, personLimit, booksLimit, informationLimit] =>
+        asic_34_limits general personLimit booksLimit informationLimit
+    | _ => false)
+theorem asic_34_limits_truth_table_row_count : asic_34_limits_truth_table.length = 16 := by simp [asic_34_limits_truth_table, booleanAssignments_length]
+theorem asic_34_limits_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem asic_34_limits_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem asic_34_limits_truth_table_true_count : booleanTrueCount asic_34_limits_truth_table = 15 := by decide
+theorem asic_34_limits_truth_table_false_count : booleanFalseCount asic_34_limits_truth_table = 1 := by decide
+
+def asic_34_exercise_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [inForce, withinAuthorisation, listedSection] =>
+        asic_34_exercise inForce withinAuthorisation listedSection
+    | _ => false)
+theorem asic_34_exercise_truth_table_row_count : asic_34_exercise_truth_table.length = 8 := by simp [asic_34_exercise_truth_table, booleanAssignments_length]
+theorem asic_34_exercise_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_34_exercise_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_34_exercise_truth_table_true_count : booleanTrueCount asic_34_exercise_truth_table = 1 := by decide
+theorem asic_34_exercise_truth_table_false_count : booleanFalseCount asic_34_exercise_truth_table = 7 := by decide
+
+def asic_34_specify_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [authorisedPerson, specificationToPerson] =>
+        asic_34_specify authorisedPerson specificationToPerson
+    | _ => false)
+theorem asic_34_specify_truth_table_row_count : asic_34_specify_truth_table.length = 4 := by simp [asic_34_specify_truth_table, booleanAssignments_length]
+theorem asic_34_specify_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_34_specify_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_34_specify_truth_table_true_count : booleanTrueCount asic_34_specify_truth_table = 1 := by decide
+theorem asic_34_specify_truth_table_false_count : booleanFalseCount asic_34_specify_truth_table = 3 := by decide
+
+def asic_34_recipient_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [authorisedPerson, exerciseInAccordance] =>
+        asic_34_recipient authorisedPerson exerciseInAccordance
+    | _ => false)
+theorem asic_34_recipient_truth_table_row_count : asic_34_recipient_truth_table.length = 4 := by simp [asic_34_recipient_truth_table, booleanAssignments_length]
+theorem asic_34_recipient_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_34_recipient_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_34_recipient_truth_table_true_count : booleanTrueCount asic_34_recipient_truth_table = 1 := by decide
+theorem asic_34_recipient_truth_table_false_count : booleanFalseCount asic_34_recipient_truth_table = 3 := by decide
+
+def asic_37_scope_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [producedUnderDivision, warrantPossessedOrSecured, deliveredUnder8] =>
+        asic_37_scope producedUnderDivision warrantPossessedOrSecured deliveredUnder8
+    | _ => false)
+theorem asic_37_scope_truth_table_row_count : asic_37_scope_truth_table.length = 8 := by simp [asic_37_scope_truth_table, booleanAssignments_length]
+theorem asic_37_scope_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_37_scope_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_37_scope_truth_table_true_count : booleanTrueCount asic_37_scope_truth_table = 7 := by decide
+theorem asic_37_scope_truth_table_false_count : booleanFalseCount asic_37_scope_truth_table = 1 := by decide
+
+def asic_37_warrant_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [warrantPossessedOrSecured] =>
+        asic_37_warrant warrantPossessedOrSecured
+    | _ => false)
+theorem asic_37_warrant_truth_table_row_count : asic_37_warrant_truth_table.length = 2 := by simp [asic_37_warrant_truth_table, booleanAssignments_length]
+theorem asic_37_warrant_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem asic_37_warrant_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem asic_37_warrant_truth_table_true_count : booleanTrueCount asic_37_warrant_truth_table = 1 := by decide
+theorem asic_37_warrant_truth_table_false_count : booleanFalseCount asic_37_warrant_truth_table = 1 := by decide
+
+def asic_37_possess_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [producedUnderDivision] =>
+        asic_37_possess producedUnderDivision
+    | _ => false)
+theorem asic_37_possess_truth_table_row_count : asic_37_possess_truth_table.length = 2 := by simp [asic_37_possess_truth_table, booleanAssignments_length]
+theorem asic_37_possess_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem asic_37_possess_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem asic_37_possess_truth_table_true_count : booleanTrueCount asic_37_possess_truth_table = 1 := by decide
+theorem asic_37_possess_truth_table_false_count : booleanFalseCount asic_37_possess_truth_table = 1 := by decide
+
+def asic_37_inspect_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [sectionApplies] =>
+        asic_37_inspect sectionApplies
+    | _ => false)
+theorem asic_37_inspect_truth_table_row_count : asic_37_inspect_truth_table.length = 2 := by simp [asic_37_inspect_truth_table, booleanAssignments_length]
+theorem asic_37_inspect_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem asic_37_inspect_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem asic_37_inspect_truth_table_true_count : booleanTrueCount asic_37_inspect_truth_table = 1 := by decide
+theorem asic_37_inspect_truth_table_false_count : booleanFalseCount asic_37_inspect_truth_table = 1 := by decide
+
+def asic_37_use_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [sectionApplies, warrant, proceedingPurpose] =>
+        asic_37_use sectionApplies warrant proceedingPurpose
+    | _ => false)
+theorem asic_37_use_truth_table_row_count : asic_37_use_truth_table.length = 8 := by simp [asic_37_use_truth_table, booleanAssignments_length]
+theorem asic_37_use_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_37_use_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_37_use_truth_table_true_count : booleanTrueCount asic_37_use_truth_table = 1 := by decide
+theorem asic_37_use_truth_table_false_count : booleanFalseCount asic_37_use_truth_table = 7 := by decide
+
+def asic_37_retain_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [sectionApplies, warrant, necessary] =>
+        asic_37_retain sectionApplies warrant necessary
+    | _ => false)
+theorem asic_37_retain_truth_table_row_count : asic_37_retain_truth_table.length = 8 := by simp [asic_37_retain_truth_table, booleanAssignments_length]
+theorem asic_37_retain_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_37_retain_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_37_retain_truth_table_true_count : booleanTrueCount asic_37_retain_truth_table = 1 := by decide
+theorem asic_37_retain_truth_table_false_count : booleanFalseCount asic_37_retain_truth_table = 7 := by decide
+
+def asic_37_retain_purpose_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [powerOtherThan5Or7, specifiedPurpose, decisionToBegin, proceedingToBeginAndCarryOn] =>
+        asic_37_retain_purpose powerOtherThan5Or7 specifiedPurpose decisionToBegin proceedingToBeginAndCarryOn
+    | _ => false)
+theorem asic_37_retain_purpose_truth_table_row_count : asic_37_retain_purpose_truth_table.length = 16 := by simp [asic_37_retain_purpose_truth_table, booleanAssignments_length]
+theorem asic_37_retain_purpose_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem asic_37_retain_purpose_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem asic_37_retain_purpose_truth_table_true_count : booleanTrueCount asic_37_retain_purpose_truth_table = 15 := by decide
+theorem asic_37_retain_purpose_truth_table_false_count : booleanFalseCount asic_37_retain_purpose_truth_table = 1 := by decide
+
+def asic_37_lien_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [sectionApplies, warrant] =>
+        asic_37_lien sectionApplies warrant
+    | _ => false)
+theorem asic_37_lien_truth_table_row_count : asic_37_lien_truth_table.length = 4 := by simp [asic_37_lien_truth_table, booleanAssignments_length]
+theorem asic_37_lien_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_37_lien_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_37_lien_truth_table_true_count : booleanTrueCount asic_37_lien_truth_table = 1 := by decide
+theorem asic_37_lien_truth_table_false_count : booleanFalseCount asic_37_lien_truth_table = 3 := by decide
+
+def asic_37_inspection_duty_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [sectionApplies, warrant, inPossession, entitledOtherAtReasonableTime] =>
+        asic_37_inspection_duty sectionApplies warrant inPossession entitledOtherAtReasonableTime
+    | _ => false)
+theorem asic_37_inspection_duty_truth_table_row_count : asic_37_inspection_duty_truth_table.length = 16 := by simp [asic_37_inspection_duty_truth_table, booleanAssignments_length]
+theorem asic_37_inspection_duty_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem asic_37_inspection_duty_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem asic_37_inspection_duty_truth_table_true_count : booleanTrueCount asic_37_inspection_duty_truth_table = 1 := by decide
+theorem asic_37_inspection_duty_truth_table_false_count : booleanFalseCount asic_37_inspection_duty_truth_table = 15 := by decide
+
+def asic_37_inspection_may_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [sectionApplies, warrant, inPossession] =>
+        asic_37_inspection_may sectionApplies warrant inPossession
+    | _ => false)
+theorem asic_37_inspection_may_truth_table_row_count : asic_37_inspection_may_truth_table.length = 8 := by simp [asic_37_inspection_may_truth_table, booleanAssignments_length]
+theorem asic_37_inspection_may_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_37_inspection_may_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_37_inspection_may_truth_table_true_count : booleanTrueCount asic_37_inspection_may_truth_table = 1 := by decide
+theorem asic_37_inspection_may_truth_table_false_count : booleanFalseCount asic_37_inspection_may_truth_table = 7 := by decide
+
+def asic_37_deliver_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [sectionApplies, warrant, recipientAsicOrAuthorised] =>
+        asic_37_deliver sectionApplies warrant recipientAsicOrAuthorised
+    | _ => false)
+theorem asic_37_deliver_truth_table_row_count : asic_37_deliver_truth_table.length = 8 := by simp [asic_37_deliver_truth_table, booleanAssignments_length]
+theorem asic_37_deliver_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_37_deliver_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_37_deliver_truth_table_true_count : booleanTrueCount asic_37_deliver_truth_table = 1 := by decide
+theorem asic_37_deliver_truth_table_false_count : booleanFalseCount asic_37_deliver_truth_table = 7 := by decide
+
+def asic_37_explain_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [actorEligible, targetEligible] =>
+        asic_37_explain actorEligible targetEligible
+    | _ => false)
+theorem asic_37_explain_truth_table_row_count : asic_37_explain_truth_table.length = 4 := by simp [asic_37_explain_truth_table, booleanAssignments_length]
+theorem asic_37_explain_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_37_explain_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_37_explain_truth_table_true_count : booleanTrueCount asic_37_explain_truth_table = 1 := by decide
+theorem asic_37_explain_truth_table_false_count : booleanFalseCount asic_37_explain_truth_table = 3 := by decide
+
+def asic_37_proceeding_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [proceedingCommonwealth, stateTerritory, relevantJurisdiction, division2Part2] =>
+        asic_37_proceeding proceedingCommonwealth stateTerritory relevantJurisdiction division2Part2
+    | _ => false)
+theorem asic_37_proceeding_truth_table_row_count : asic_37_proceeding_truth_table.length = 16 := by simp [asic_37_proceeding_truth_table, booleanAssignments_length]
+theorem asic_37_proceeding_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem asic_37_proceeding_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem asic_37_proceeding_truth_table_true_count : booleanTrueCount asic_37_proceeding_truth_table = 11 := by decide
+theorem asic_37_proceeding_truth_table_false_count : booleanFalseCount asic_37_proceeding_truth_table = 5 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

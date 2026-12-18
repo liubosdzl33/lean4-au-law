@@ -1,0 +1,165 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "34",
+  "provision_key": "v3:da135101f16ed82c1b248e7fdacc08f4e85a6a2b6cf74c5a631786972bdb1a74",
+  "provision_sha256": "3f8e2e21ea8f2b516f52b491b749ad22bcb85b9db3bca133fa9fc169daa1d73c",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "34": {
+      "start": 0,
+      "end": 1422,
+      "sha256": "3f8e2e21ea8f2b516f52b491b749ad22bcb85b9db3bca133fa9fc169daa1d73c"
+    },
+    "34(1)": {
+      "start": 89,
+      "end": 323,
+      "sha256": "80f78e4207bca0fe25b9aa21eef02027af20278eb8ff1045895e82615e214932"
+    },
+    "34(2)": {
+      "start": 324,
+      "end": 611,
+      "sha256": "d1a6fce2d0e20c3d93e3b8638e8dcd7b2a3fbfa15037a2af07ba4536693fbe48"
+    },
+    "34(3)": {
+      "start": 612,
+      "end": 1422,
+      "sha256": "377fb6c3dd4f27fe85a69fe64a061631fce7e3fd4f6f1eca98620ea4734364bd"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_34_authorise",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "writing",
+        "memberOrStaff",
+        "kindWithinDivisionPower"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "writing"
+          },
+          {
+            "var": "memberOrStaff"
+          },
+          {
+            "var": "kindWithinDivisionPower"
+          }
+        ]
+      },
+      "review_note": "ASIC may authorise in writing a member or staff member to make a requirement of a kind within the Division.",
+      "passage_ids": [
+        "34(1)"
+      ]
+    },
+    {
+      "id": "asic_34_limits",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "general",
+        "personLimit",
+        "booksLimit",
+        "informationLimit"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "general"
+          },
+          {
+            "var": "personLimit"
+          },
+          {
+            "var": "booksLimit"
+          },
+          {
+            "var": "informationLimit"
+          }
+        ]
+      },
+      "review_note": "An authorisation may be general or limited by persons, books or information.",
+      "passage_ids": [
+        "34(2)"
+      ]
+    },
+    {
+      "id": "asic_34_exercise",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "inForce",
+        "withinAuthorisation",
+        "listedSection"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "inForce"
+          },
+          {
+            "var": "withinAuthorisation"
+          },
+          {
+            "var": "listedSection"
+          }
+        ]
+      },
+      "review_note": "An in-force authorisation permits requirements within its terms under sections 30, 30A, 30B, 31, 32A and 33.",
+      "passage_ids": [
+        "34(3)"
+      ]
+    },
+    {
+      "id": "asic_34_specify",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "authorisedPerson",
+        "specificationToPerson"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "authorisedPerson"
+          },
+          {
+            "var": "specificationToPerson"
+          }
+        ]
+      },
+      "review_note": "The authorised person can specify books or information to the subject orally or in writing, in or outside the requirement.",
+      "passage_ids": [
+        "34(3)"
+      ]
+    },
+    {
+      "id": "asic_34_recipient",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "authorisedPerson",
+        "exerciseInAccordance"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "authorisedPerson"
+          },
+          {
+            "var": "exerciseInAccordance"
+          }
+        ]
+      },
+      "review_note": "The authorised person replaces ASIC and the specified recipient for giving or producing under the listed provisions.",
+      "passage_ids": [
+        "34(3)"
+      ]
+    }
+  ]
+}

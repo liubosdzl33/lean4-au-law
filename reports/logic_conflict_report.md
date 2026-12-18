@@ -5111,3 +5111,11 @@ required purposes for auditor and liquidator notices, and the allegation
 condition for the liquidator contravention route. Sections 30A and 30B
 have their own purpose gates. Their confidentiality provisions can
 coincide with the extension powers on supplied findings.
+## ASIC production and use
+
+The [production model](../docs/ASIC_PRODUCTION.md) adds sections 31, 32A, 33,
+34 and 37. The [interaction checks](rule_conflict_checks.json) require
+possession for the audit-document route, constrain exercise to the
+authorisation and exclude warrant books from the proceeding-use and
+retention powers in section 37. Inspection duties may coexist with the
+broader permission to allow inspection.

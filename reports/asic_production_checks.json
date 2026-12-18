@@ -1,0 +1,122 @@
+{
+  "model_sha256": "629143801608dedc54a324ccc6355db5bafd13c382213d6eee398f2bae9d9d03",
+  "spec_sha256": {
+    "31": "79970614648ec93cb5db068e2307db021cdf897339df6c037d85b4e77822b12a",
+    "32A": "d949c1bcf73c6fd7ea244bfb9e6ac9f612cc4f56efa930b233dd3f7ce7613fb4",
+    "33": "fc75664932f61955032024b5997cb99ba97e1dcf7cf83e9a6eb9edcfbab555e4",
+    "34": "0c965575849ff07d48bde6c904ef24df7b6ae4ad63afed550da6d8f8c4d745a3",
+    "37": "1ef360da7dbcad98fd183ff5e15604a5667982d8652252d10999c070f774b675"
+  },
+  "draft_sha256": "4aaea3256d9e74c6b11894459116505353f124943acf7a81c3ea85d25e50cce1",
+  "checks": [
+    {
+      "scenario": "origin",
+      "assignments": 8
+    },
+    {
+      "scenario": "subsections",
+      "assignments": 8
+    },
+    {
+      "scenario": "take",
+      "assignments": 8
+    },
+    {
+      "scenario": "inspect",
+      "assignments": 8
+    },
+    {
+      "scenario": "inspect-no-purpose",
+      "assignments": 8
+    },
+    {
+      "scenario": "use",
+      "assignments": 8
+    },
+    {
+      "scenario": "deliver",
+      "assignments": 8
+    },
+    {
+      "scenario": "lien",
+      "assignments": 8
+    },
+    {
+      "scenario": "explain",
+      "assignments": 32
+    },
+    {
+      "scenario": "retention",
+      "assignments": 96
+    },
+    {
+      "scenario": "nominee",
+      "assignments": 16
+    },
+    {
+      "scenario": "exercise",
+      "assignments": 16
+    },
+    {
+      "scenario": "unlisted",
+      "assignments": 16
+    },
+    {
+      "scenario": "document-possession",
+      "assignments": 16
+    },
+    {
+      "scenario": "audit-possession",
+      "assignments": 16
+    },
+    {
+      "scenario": "recipient",
+      "assignments": 6
+    },
+    {
+      "scenario": "topic",
+      "assignments": 5
+    },
+    {
+      "scenario": "proceeding",
+      "assignments": 16
+    },
+    {
+      "scenario": "audit-other-law",
+      "assignments": 512
+    },
+    {
+      "scenario": "liquidator-other-law",
+      "assignments": 512
+    }
+  ],
+  "draft_review": [
+    {
+      "provision": "31",
+      "note": "The draft omits the specific recipients, book categories and trustee inclusion."
+    },
+    {
+      "provision": "32A",
+      "note": "The draft omits eligible persons, the Division 2 purpose and specified delivery."
+    },
+    {
+      "provision": "33",
+      "note": "The draft omits separate audit and liquidator routes and the possession/control distinction."
+    },
+    {
+      "provision": "34",
+      "note": "The draft needs written authority, the listed sections and oral or written specification and recipient substitution."
+    },
+    {
+      "provision": "37",
+      "note": "The draft omits delivery, retention purposes, inspection rights and the distinct explanation routes."
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 3565,
+    "generated_tokens": 806,
+    "load_duration_ns": 666137583,
+    "total_duration_ns": 9243878283
+  },
+  "limits": "Statutory classifications, purposes, authorisations and possession are supplied."
+}

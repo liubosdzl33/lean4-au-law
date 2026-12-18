@@ -1,0 +1,58 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "32A",
+  "provision_key": "v3:fe3f29533f493b8366820c52c1b67df162412bb7b50c7911ba264cd6ab46603c",
+  "provision_sha256": "f08e3dab66934b52d0a0bfed3a9df39e96d469efc659e21576db6245e6c2ed46",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "32A": {
+      "start": 0,
+      "end": 545,
+      "sha256": "f08e3dab66934b52d0a0bfed3a9df39e96d469efc659e21576db6245e6c2ed46"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_32a_notice",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "division2Part2",
+        "supplierOrEligible",
+        "written",
+        "specifiedMemberOrStaff",
+        "specifiedPlaceTime",
+        "supplyOrServiceBooks"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "division2Part2"
+          },
+          {
+            "var": "supplierOrEligible"
+          },
+          {
+            "var": "written"
+          },
+          {
+            "var": "specifiedMemberOrStaff"
+          },
+          {
+            "var": "specifiedPlaceTime"
+          },
+          {
+            "var": "supplyOrServiceBooks"
+          }
+        ]
+      },
+      "review_note": "For Division 2 of Part 2 ASIC may require specified books relating to the financial service or supply from a current or former supplier or eligible person.",
+      "passage_ids": [
+        "32A"
+      ]
+    }
+  ]
+}

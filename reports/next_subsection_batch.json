@@ -1,7 +1,7 @@
 {
-  "manifest_sha256": "d400bf564f6a678c55521271645209f4c0e64131862786089e8d6155711b713a",
-  "ledger_sha256": "7b8dcc64f8e9e741da08325af949f7caa518d25a5ae72e6310311a6472819a35",
-  "evidence_sha256": "4e2c98f0fc3943e9a092a91687094363ee52ac3220bae3cf2a658fd1bae4967a",
+  "manifest_sha256": "777b5b37e0452c7998e50f8348c14b278a02973c7e3bf06bed2a2c0b52500ad8",
+  "ledger_sha256": "edab26d61264363ead8bafa084a3c975f7086901230369eabb1f4c73ab9d2031",
+  "evidence_sha256": "340c45600b36335141704bef3680b7e3733f0fe397b1c9904ca89e93723bacf3",
   "offset": 0,
   "limit": 50,
   "include_linked": false,
@@ -12,9 +12,9 @@
       "version_id": "C2026C00117",
       "units": 205,
       "statuses": {
-        "no_linked_span": 147,
+        "no_linked_span": 139,
         "partly_linked_text": 1,
-        "entire_text_linked": 57
+        "entire_text_linked": 65
       },
       "different_extractor_rule_ids": []
     },
@@ -268,6 +268,17 @@
         "no_linked_span": 1177,
         "partly_linked_text": 0,
         "entire_text_linked": 675
+      },
+      "different_extractor_rule_ids": []
+    },
+    {
+      "source_key": "freedom-of-information-act-1982",
+      "version_id": "C2026C00433",
+      "units": 695,
+      "statuses": {
+        "no_linked_span": 675,
+        "partly_linked_text": 0,
+        "entire_text_linked": 20
       },
       "different_extractor_rule_ids": []
     }
@@ -754,6 +765,26 @@
       "unlocalized_rule_ids": []
     },
     {
+      "id": "27a0928e0547b843a319d9026aec625a5d7eba737c3aa9521323f8634f9c6e6e",
+      "source_key": "freedom-of-information-act-1982",
+      "version_id": "C2026C00433",
+      "source_sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e",
+      "source_url": "https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub",
+      "provision": "1",
+      "provision_key": "v3:fa52015bafee00f54dead93ad9b72d1ec05719b232ab6b66a0468d1e5e4173ce",
+      "provision_sha256": "24899068b19ab87941f9bb853a3ca020f92b183b44d514f16014660db39977b1",
+      "extractor_version": 5,
+      "locator": "Part I — Preliminary / section 1 Short title",
+      "unit": "1",
+      "start": 14,
+      "end": 76,
+      "text_sha256": "4d6537905ad3584f4ae634274cdb10fa55c8a6ef2fcce71c487ca8113dd0f899",
+      "status": "no_linked_span",
+      "span_rule_ids": [],
+      "linked_ranges": [],
+      "unlocalized_rule_ids": []
+    },
+    {
       "id": "8bda79586057d2524eb9f9dc3253086aa4d55906f930e539d1ccd813c803147b",
       "source_key": "acts-interpretation-act-1901",
       "version_id": "C2026C00117",
@@ -1234,40 +1265,20 @@
       "unlocalized_rule_ids": []
     },
     {
-      "id": "b21a1aade641757228ba61a4651047d3a10c19044d139b8a405ce1a158b0db87",
-      "source_key": "acts-interpretation-act-1901",
-      "version_id": "C2026C00117",
-      "source_sha256": "0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d",
-      "source_url": "https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub",
+      "id": "a7d2bae560ab4a7a0f398b55f3cfb384d4edad98a76484055e0d8bda7b4c1b1d",
+      "source_key": "freedom-of-information-act-1982",
+      "version_id": "C2026C00433",
+      "source_sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e",
+      "source_url": "https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub",
       "provision": "2",
-      "provision_key": "v3:91eabf1148abedcb4b7bed26b9c47c7ef84f65d539affa1002fc7bc27ab69e1c",
-      "provision_sha256": "14f305cba2c31cd879e8c33c3a8cd795f81710f4aa0292020d98f01cbd98d64d",
+      "provision_key": "v3:c1d74e57aec8a8676cc8e2238f2525df1d29d6f22f5449735cff9c7b8d691543",
+      "provision_sha256": "dc1c8347ddc5d8045f7d4ebf43721f371ff0d298bf9dad26196c751a1652e559",
       "extractor_version": 5,
-      "locator": "Part 1 — Preliminary / section 2 Application of Act",
-      "unit": "2(1)",
-      "start": 21,
-      "end": 261,
-      "text_sha256": "2ea7d07407ab2db3c6b531b6bf52c85b4c3f95565ea23b9ae4f33ab60fcccb8c",
-      "status": "no_linked_span",
-      "span_rule_ids": [],
-      "linked_ranges": [],
-      "unlocalized_rule_ids": []
-    },
-    {
-      "id": "be64d60b70ff01a57df3cc4df55c00072c7771b0f994fdd20c568d57d497bfb9",
-      "source_key": "competition-consumer-act-2010",
-      "version_id": "C2026C00486",
-      "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
-      "source_url": "https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub",
-      "provision": "2A",
-      "provision_key": "v3:6f9e894cb489b2fe10a6c5573578a2008ed064f2ab229664d18270c8e0458358",
-      "provision_sha256": "510aeebb655fc63b2abb17bc305ec67f0f04edde017606a3506fbd0081b78d0e",
-      "extractor_version": 5,
-      "locator": "Chapter 1 — Preliminary / Part I — Preliminary / section 2A Application of Act to Commonwealth and Commonwealth authorities",
-      "unit": "2A(1)",
-      "start": 67,
-      "end": 312,
-      "text_sha256": "bfa02e6890829ff8d97c411e2df91bf344510fbac7a312d8e1dcbe9715a9fb4e",
+      "locator": "Part I — Preliminary / section 2 Commencement",
+      "unit": "2",
+      "start": 15,
+      "end": 125,
+      "text_sha256": "470b1e0579ff2c3dad62b92948ced82392647127e68ca7d394e110f8109c30ca",
       "status": "no_linked_span",
       "span_rule_ids": [],
       "linked_ranges": [],

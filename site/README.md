@@ -45,13 +45,24 @@ manually. In repository Settings → Pages, select GitHub Actions as the
 publishing source if Pages has not been enabled. The deployment job reports
 the published URL.
 
-## Design reference
+## Template and design
 
-The supplied law-firm template uses Bootstrap 3. The portal uses Bootstrap
-3.4.1's responsive grid and an original research-oriented design, including
-the courthouse engraving. Only the grid CSS is included in `src/vendor`, with its MIT licence. The template's
-commercial theme code and artwork are not included. Bootstrap is distributed
-under the MIT licence.
+The supplied Law Firm template by htmlbeans informs the portal's wrapper,
+header and navigation, gallery introduction, and section and service-card
+structure. The application uses the Bootstrap 3.3.5 stylesheet and matching
+glyphicons from the supplied archive, retained in `src/vendor` and
+`src/fonts`. Bootstrap is distributed under the MIT licence in
+`src/vendor/LICENSE.bootstrap`.
+
+The research content, responsive styles and courthouse illustration are
+adapted for this project. The template's marketing pages, external fonts,
+jQuery and placeholder imagery are not needed. React handles navigation and
+search locally.
+
+The documentation landing page follows [Diátaxis](https://diataxis.fr/)
+with tutorials, how-to guides, reference and explanation. Update the curated
+guide links in `src/main.tsx` and document descriptions in
+`scripts/build-index.mjs`. The build indexes the repository's Markdown.
 
 ## Updating the law index
 

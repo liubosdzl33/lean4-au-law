@@ -1,7 +1,7 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { asset, comparison, docById, docHref, docs, gap, matrix, repo, searchDocs, sourceTitles, type Doc } from './content';
-import './vendor/bootstrap-grid.css';
+import './vendor/law-firm-bootstrap.css';
 import './style.css';
 const LawsPage = lazy(() => import('./LawsPage'));
 const MarkdownDoc = lazy(() => import('./MarkdownDoc'));
@@ -45,10 +45,10 @@ function getRoute() {
 function Header({ path, onSearch, theme, onTheme }: { path: string; onSearch: () => void; theme: string; onTheme: () => void }) {
   const [menu, setMenu] = useState(false);
   useEffect(() => setMenu(false), [path]);
-  return <header className="site-header">
+  return <header id="header" className="site-header">
     <div className="header-inner">
       <a href="#/" className="brand"><Mark/><span>Lean4 <b>AU Law</b><small>RESEARCH PORTAL</small></span></a>
-      <nav aria-label="Main navigation" className={menu ? 'main-nav open' : 'main-nav'}>
+      <nav id="nav" aria-label="Main navigation" className={menu ? 'main-nav nav-holder open' : 'main-nav nav-holder'}>
         {nav.map(([label, href]) => {
           const target = href.slice(1);
           const active = target === '/' ? path === '/' : path.startsWith(target);
@@ -78,7 +78,8 @@ function Home() {
     { icon: 'chart', label: 'Inspect coverage', text: 'Review the pinned-source audit and understand which headings have source-linked rules.', href: '#/coverage' },
   ];
   return <>
-    <section className="atlas-hero">
+    <section className="main-gallery beans-gallery atlas-hero" aria-label="Project introduction">
+      <div className="beans-mask"><div className="beans-slide">
       <div className="container atlas-container">
         <div className="row atlas-row">
           <div className="col-sm-6 atlas-copy">
@@ -98,6 +99,7 @@ function Home() {
           </div>
         </div>
       </div>
+      </div></div>
     </section>
     <section className="metrics-wrap" aria-label="Project snapshot">
       <div className="metrics page-width">
@@ -107,12 +109,21 @@ function Home() {
         <div className="metric"><strong>{s.headings_with_matching_rules.toLocaleString('en-AU')}</strong><span>Headings with a rule</span></div>
       </div>
     </section>
-    <section className="explore page-width">
-      <div className="section-heading"><div><div className="eyebrow"><span className="pixel-dot"/> EXPLORE THE PROJECT</div><h2>Start your research</h2></div></div>
-      <div className="explore-grid">{cards.map((c, i) => <a className="explore-card" key={c.href} href={c.href}>
+    <section className="container-block explore page-width">
+      <div className="main-heading section-heading"><div><div className="eyebrow"><span className="pixel-dot"/> EXPLORE THE PROJECT</div><h2>Start your research</h2></div></div>
+      <div className="services-holder explore-grid">{cards.map((c, i) => <a className="services-col explore-card" key={c.href} href={c.href}>
         <div className="card-top"><span className="card-icon"><Icon name={c.icon} size={23}/></span><span className="card-index">0{i + 1}</span></div>
         <h3>{c.label}</h3><p>{c.text}</p><span className="card-arrow"><Icon name="arrow" size={19}/></span>
       </a>)}</div>
+    </section>
+    <section className="purpose-section page-width" aria-labelledby="purpose-heading">
+      <div><div className="eyebrow"><span className="pixel-dot"/> PROJECT PURPOSE</div>
+        <h2 id="purpose-heading">Why formalise legislation?</h2>
+      </div>
+      <div><p>Legislation often combines conditions, exceptions and cross-references. This project makes selected interpretations explicit so researchers can inspect assumptions, test examples and study how rules interact.</p>
+        <p>Use the law index to compare official text with Lean models, or explore the guides to reproduce checks and contribute a reviewed rule. The models are experimental and do not provide legal advice.</p>
+        <a className="text-link" href={docHref('reproduce')}>Reproduce the checks <Icon name="arrow" size={17}/></a>
+      </div>
     </section>
     <section className="method-section">
       <div className="page-width method">
@@ -329,8 +340,8 @@ function App() {
   else page = <div className="page-width feature-page"><h1>Page not found</h1><a href="#/">Return to overview</a></div>;
   return <><a className="skip-link" href="#main-content" onClick={e => { e.preventDefault(); document.getElementById('main-content')?.focus(); }}>Skip to content</a>
     <Header path={route.path} onSearch={() => setSearchOpen(true)} theme={theme} onTheme={() => setTheme(theme === 'dark' ? 'light' : 'dark')}/>
-    <main id="main-content" tabIndex={-1}>{page}</main><Footer/>
+    <main id="main-content" className="main-content" tabIndex={-1}>{page}</main><Footer/>
     <SearchDialog open={searchOpen} close={() => setSearchOpen(false)}/>
   </>;
 }
-createRoot(document.getElementById('root')!).render(<App/>);
+createRoot(document.getElementById('root')!).render(<div id="wrapper"><App/></div>);

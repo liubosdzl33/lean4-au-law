@@ -31,6 +31,8 @@ try {
   page.on('response', r => { if (r.status() >= 400) errors.push(r.status() + ' ' + r.url()); });
   await page.goto(base);
   await page.getByRole('heading', { name: 'Australian law, in Lean 4.' }).waitFor();
+  await page.getByRole('heading', { name: 'Why formalise legislation?' }).waitFor();
+  await page.getByRole('link', { name: 'Reproduce the checks' }).waitFor();
   await page.locator('.art-frame img').evaluate(img => img.decode());
   if (process.env.PORTAL_SCREENSHOT) {
     mkdirSync(process.env.PORTAL_SCREENSHOT, { recursive: true });
@@ -83,6 +85,9 @@ try {
     await page.goto(base);
     await page.screenshot({ path: process.env.PORTAL_SCREENSHOT + '/mobile.png', fullPage: true });
   }
+  await page.goto(base);
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
+    'mobile landing page should not overflow horizontally');
   assert.deepEqual(errors, []);
   console.log('Portal smoke checks passed at a GitHub Pages project subpath.');
 } finally {

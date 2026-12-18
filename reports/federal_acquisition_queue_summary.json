@@ -16,7 +16,7 @@
     "reports/inventory_reconciliation_notifiableinstrument.json": "7f75b9c17ea0676a150db2725acddd79929c67d87b76ec83d84bc52188a533bd",
     "data/inventory_snapshots/commonwealth_frl_notifiableinstrument_in_force_500_overlap50_adjustedstride_2026-12-14.json": "d81a04bdabb9f7c503e3197760a1c5d708db1fb99da3a674e30a6392f9db5a28",
     "data/inventory_snapshots/commonwealth_frl_current_in_force_versions_2026-12-17.json": "ba8fd1dc598488154b2e4feb5fbf17487b592284aaa4a1295d849c3e1ec2516c",
-    "data/manifest_reviewed_rules.json": "d400bf564f6a678c55521271645209f4c0e64131862786089e8d6155711b713a",
+    "data/manifest_reviewed_rules.json": "777b5b37e0452c7998e50f8348c14b278a02973c7e3bf06bed2a2c0b52500ad8",
     "data/campaign_manifests/australian-securities-and-investments-commission-act-2001-C2026C00504.json": "7a4dd6e220350347b60231da653ed0bbdf0a8b5fe74f4784c5eccb3c963ed5ff",
     "data/campaign_manifests/banking-act-1959-C2026C00104.json": "2b1ec1ac88baabd2329a7eefb9867538400fdf3e6d85995a70e51e1c8be3938f",
     "data/campaign_manifests/commonwealth-and-biosecurity.json": "a472d01e493ee49e01d7b6a826aea0d737b1a6aeefea9b33578492ca0988bdbf",
@@ -30,12 +30,13 @@
     "data/campaign_manifests/defence-act-1903-C2026C00436.json": "4dde5d00283eec99057e50d234c524794200ef387e0e41ba7f3d512e8bbed395",
     "data/campaign_manifests/evidence-act-1995-C2025C00340.json": "e068a9e2ec821258ab97be3f0c2fbc3466f31aa28cc56b57f229d1ba72f474b4",
     "data/campaign_manifests/family-law-act-1975-C2025C00341.json": "63473497524e63f6f91377d670b7c109376fbeec63b462122f86c79728a7d079",
+    "data/campaign_manifests/freedom-of-information-act-1982-C2026C00433.json": "1445de2044f645fe78100d8f2dbf551733a977465d6a7ca697115b59eb18ac9e",
     "data/campaign_manifests/judiciary-act-1903-C2024C00864.json": "a3e3eac86c00f082925c4a3accf8e90b4fd2469c84b1308ada9f59af0bdb22cd",
     "data/campaign_manifests/national-health-act-1953-C2026C00540.json": "c8a70d9990f65a606d1b5006cfaef72bf8087098fe8859cf3089eca345e935df",
     "data/campaign_manifests/privacy-act-1988-C2026C00555.json": "1657b7db6ff2efedefc03656d675e6f76f52e52cf49cf0b18f46fd02cabdb293",
     "data/campaign_manifests/social-security-act-1991-C2026C00519.json": "f27af53503a9d9b379d94da5c5619c7e6c69f3cbbd4478d7841dfa844938eae7",
     "data/campaign_manifests/taxation-administration-act-1953-C2026C00516.json": "74700d2f1b5e0aba9ffcde1234847965571990a3991fb864ec16efcc92abfd51",
-    "data/reviewed_rules.json": "5d530520a07a6e76bfc5ff60000eaf294ced290d0b9604bffbfcec0e3c1deccb"
+    "data/reviewed_rules.json": "edab26d61264363ead8bafa084a3c975f7086901230369eabb1f4c73ab9d2031"
   },
   "version_validation": {
     "records": 51724,
@@ -51,18 +52,18 @@
   "rows": 51751,
   "stage_counts": {
     "current_version_missing": 27,
-    "has_reviewed_rules": 17,
+    "has_reviewed_rules": 18,
     "pinned_needs_review": 5,
     "registered_version_missing": 269,
-    "source_pin_missing": 51379,
+    "source_pin_missing": 51378,
     "title_metadata_missing": 54
   },
   "collection_stage_counts": {
     "Act": {
-      "has_reviewed_rules": 14,
+      "has_reviewed_rules": 15,
       "pinned_needs_review": 5,
       "registered_version_missing": 141,
-      "source_pin_missing": 4639
+      "source_pin_missing": 4638
     },
     "AdministrativeArrangementsOrder": {
       "source_pin_missing": 1
@@ -96,10 +97,10 @@
     }
   },
   "principal_act_stage_counts": {
-    "has_reviewed_rules": 14,
+    "has_reviewed_rules": 15,
     "pinned_needs_review": 5,
     "registered_version_missing": 17,
-    "source_pin_missing": 1228
+    "source_pin_missing": 1227
   },
   "first_queue_rows": [
     {
@@ -244,7 +245,7 @@
           "sha256": "0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d"
         }
       ],
-      "reviewed_rule_count": 86
+      "reviewed_rule_count": 92
     },
     {
       "title_id": "C1903A00006",
@@ -460,7 +461,31 @@
           "sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a"
         }
       ],
-      "reviewed_rule_count": 69
+      "reviewed_rule_count": 850
+    },
+    {
+      "title_id": "C2004A02562",
+      "titles": [
+        "Freedom of Information Act 1982"
+      ],
+      "collection": "Act",
+      "principal": true,
+      "stage": "has_reviewed_rules",
+      "next_action": "Audit remaining provisions and review gaps for this version.",
+      "current_versions": [
+        {
+          "register_id": "C2026C00433",
+          "start": "2026-09-29T00:00:00"
+        }
+      ],
+      "matching_pins": [
+        {
+          "key": "freedom-of-information-act-1982",
+          "version_id": "C2026C00433",
+          "sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e"
+        }
+      ],
+      "reviewed_rule_count": 8
     },
     {
       "title_id": "C2004A04121",
@@ -557,24 +582,6 @@
         }
       ],
       "reviewed_rule_count": 516
-    },
-    {
-      "title_id": "C1901A00006",
-      "titles": [
-        "Customs Act 1901"
-      ],
-      "collection": "Act",
-      "principal": true,
-      "stage": "source_pin_missing",
-      "next_action": "Retrieve the official text, check reuse terms and pin its hash.",
-      "current_versions": [
-        {
-          "register_id": "C2026C00484",
-          "start": "2026-10-27T00:00:00"
-        }
-      ],
-      "matching_pins": [],
-      "reviewed_rule_count": 0
     }
   ],
   "limits": [

@@ -239,6 +239,17 @@ try {
   await page.goto(base + '#/docs');
   await page.goto(base + '#/laws');
   await page.getByRole('searchbox', { name: 'Search laws' }).fill('Income Tax Assessment Act 1997');
+  await page.locator('.law-table tbody tr').filter({ hasText: 'C2026C00558' })
+    .getByRole('link', { name: 'Income Tax Assessment Act 1997', exact: true }).click();
+  assert.match(await page.getByRole('link', { name: 'View Lean source' }).getAttribute('href'), /AffordableHousingDiscount\.lean/);
+  await page.getByRole('link', { name: 'Read model in portal' }).click();
+  await page.getByRole('searchbox', { name: 'Find in this file' }).fill('def eligibleReformed');
+  await page.getByRole('button', { name: 'Next match' }).click();
+  await page.locator('.selected-line').getByText(/def eligibleReformed/).waitFor();
+  await page.reload();
+  await page.locator('.selected-line').getByText(/def eligibleReformed/).waitFor();
+  await page.goto(base + '#/laws');
+  await page.getByRole('searchbox', { name: 'Search laws' }).fill('Income Tax Assessment Act 1997');
   await page.locator('.law-table tbody').getByRole('link', { name: 'Income Tax Assessment Act 1997', exact: true }).first().click();
   await page.getByRole('link', { name: 'Capital gains discount →' }).click();
   await page.getByRole('searchbox', { name: 'Find in this file' }).fill('def discountEligible');

@@ -41,7 +41,7 @@ def build():
                  "data/administrative_judicial_review_source.json",
                  "data/legislation_registration_source.json",
                  "data/pgpa_reporting_act_source.json", "data/pgpa_reporting_rule_source.json",
-                 "data/gst_supplies_and_credits_source.json"):
+                 "data/gst_supplies_and_credits_source.json", "data/affordable_housing_source.json"):
         selected = read(ROOT / path)
         selected_models[(selected["source_key"], selected["version_id"])] = selected
     bridge = read(ROOT / "reports/corporations_version_bridge.json")["newer"]

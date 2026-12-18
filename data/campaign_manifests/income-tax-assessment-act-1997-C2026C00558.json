@@ -1,0 +1,26 @@
+{
+  "jurisdiction": "Commonwealth of Australia",
+  "publisher": "Federal Register of Legislation; Office of Parliamentary Counsel",
+  "checked_at": "2026-12-19",
+  "reuse": {
+    "license": "CC BY 4.0, except the Commonwealth Coat of Arms and material otherwise identified as third-party content",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "terms_url": "https://www.legislation.gov.au/terms-of-use",
+    "attribution_template": "Sourced from the Federal Register of Legislation at 2026-12-19. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au."
+  },
+  "sources": [
+    {
+      "key": "income-tax-assessment-act-1997",
+      "title": "Income Tax Assessment Act 1997",
+      "series_id": "C2004A05138",
+      "version_id": "C2026C00558",
+      "version_date": "2026-12-01",
+      "status": "inForce",
+      "status_as_at": "2026-12-19",
+      "format": "epub",
+      "url": "https://www.legislation.gov.au/C2004A05138/2026-12-01/2026-12-01/text/original/epub",
+      "sha256": "99a56941d707d29c0cc4bbb724e1a97c24bd9a6baee0953f3a317ed5463eaac2"
+    }
+  ],
+  "purpose": "Pin the official compilation for structural extraction and gradual source-bound formalisation."
+}

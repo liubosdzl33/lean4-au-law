@@ -5587,3 +5587,7 @@ selected Part IV routes and their limits.
 
 The [discount interaction report](capital_gains_discount_conflicts.md) covers
 selected event exclusions, equity thresholds and percentage routes.
+
+## Affordable housing discount
+
+The [housing interaction report](affordable_housing_conflicts.md) covers selected current and prospective discount routes, calculations and elections.

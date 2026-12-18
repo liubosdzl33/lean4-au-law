@@ -64,6 +64,12 @@ jobs:
           python3 tools/draft_gst_adjustments.py --check
           python3 tools/compare_gst_adjustments_drafts.py --check --verify-lean
           lake env lean examples/GstAdjustmentsInteraction.lean
+      - name: Check affordable housing discount
+        run: |
+          python3 tools/verify_affordable_housing.py --check --verify-lean
+          python3 tools/draft_affordable_housing.py --check
+          python3 tools/compare_affordable_housing_drafts.py --check --verify-lean
+          lake env lean examples/AffordableHousingInteraction.lean
       - name: Check capital gains discount
         run: |
           python3 tools/verify_capital_gains_discount.py --check --verify-lean

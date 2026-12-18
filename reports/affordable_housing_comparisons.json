@@ -1,0 +1,278 @@
+{
+  "source_sha256": "99a56941d707d29c0cc4bbb724e1a97c24bd9a6baee0953f3a317ed5463eaac2",
+  "drafts_sha256": "077c8b6fc86f2b494a4064df56315e1a3f49dc7b601c097b304c1ccf0c83b217",
+  "model_sha256": "18eb483f8c7803e0e067c11dcfd492001a288e4b76c48d02db35b7a571c63506",
+  "checks_sha256": "85d3a917f2e0936ceb565072e38e0606df5b2dd72c44e87903a21e997bb5e197",
+  "usage": {
+    "attempts": 4,
+    "prompt_tokens": 2363,
+    "generated_tokens": 941,
+    "attempts_without_usage": 0
+  },
+  "comparisons": [
+    {
+      "section": "115-125(2)",
+      "status": "compared",
+      "cases": 256,
+      "disagreements": 16,
+      "witnesses": [
+        {
+          "inputs": {
+            "individual": true,
+            "discount_gain": true,
+            "dwelling_ownership": false,
+            "section215_applies": true,
+            "trust_dwelling_gain": true,
+            "first_trust_covered": true,
+            "all_interposed_covered": true,
+            "days_threshold_met": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "individual": true,
+            "discount_gain": true,
+            "dwelling_ownership": true,
+            "section215_applies": false,
+            "trust_dwelling_gain": false,
+            "first_trust_covered": false,
+            "all_interposed_covered": false,
+            "days_threshold_met": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "individual": true,
+            "discount_gain": true,
+            "dwelling_ownership": true,
+            "section215_applies": false,
+            "trust_dwelling_gain": false,
+            "first_trust_covered": false,
+            "all_interposed_covered": true,
+            "days_threshold_met": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "individual": true,
+            "discount_gain": true,
+            "dwelling_ownership": true,
+            "section215_applies": false,
+            "trust_dwelling_gain": false,
+            "first_trust_covered": true,
+            "all_interposed_covered": false,
+            "days_threshold_met": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "individual": true,
+            "discount_gain": true,
+            "dwelling_ownership": true,
+            "section215_applies": false,
+            "trust_dwelling_gain": false,
+            "first_trust_covered": true,
+            "all_interposed_covered": true,
+            "days_threshold_met": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "individual": true,
+            "discount_gain": true,
+            "dwelling_ownership": true,
+            "section215_applies": false,
+            "trust_dwelling_gain": true,
+            "first_trust_covered": false,
+            "all_interposed_covered": false,
+            "days_threshold_met": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "individual": true,
+            "discount_gain": true,
+            "dwelling_ownership": true,
+            "section215_applies": false,
+            "trust_dwelling_gain": true,
+            "first_trust_covered": false,
+            "all_interposed_covered": true,
+            "days_threshold_met": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "individual": true,
+            "discount_gain": true,
+            "dwelling_ownership": true,
+            "section215_applies": false,
+            "trust_dwelling_gain": true,
+            "first_trust_covered": true,
+            "all_interposed_covered": false,
+            "days_threshold_met": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "individual": true,
+            "discount_gain": true,
+            "dwelling_ownership": true,
+            "section215_applies": false,
+            "trust_dwelling_gain": true,
+            "first_trust_covered": true,
+            "all_interposed_covered": true,
+            "days_threshold_met": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "individual": true,
+            "discount_gain": true,
+            "dwelling_ownership": true,
+            "section215_applies": true,
+            "trust_dwelling_gain": false,
+            "first_trust_covered": false,
+            "all_interposed_covered": false,
+            "days_threshold_met": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "individual": true,
+            "discount_gain": true,
+            "dwelling_ownership": true,
+            "section215_applies": true,
+            "trust_dwelling_gain": false,
+            "first_trust_covered": false,
+            "all_interposed_covered": true,
+            "days_threshold_met": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "individual": true,
+            "discount_gain": true,
+            "dwelling_ownership": true,
+            "section215_applies": true,
+            "trust_dwelling_gain": false,
+            "first_trust_covered": true,
+            "all_interposed_covered": false,
+            "days_threshold_met": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "individual": true,
+            "discount_gain": true,
+            "dwelling_ownership": true,
+            "section215_applies": true,
+            "trust_dwelling_gain": false,
+            "first_trust_covered": true,
+            "all_interposed_covered": true,
+            "days_threshold_met": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "individual": true,
+            "discount_gain": true,
+            "dwelling_ownership": true,
+            "section215_applies": true,
+            "trust_dwelling_gain": true,
+            "first_trust_covered": false,
+            "all_interposed_covered": false,
+            "days_threshold_met": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "individual": true,
+            "discount_gain": true,
+            "dwelling_ownership": true,
+            "section215_applies": true,
+            "trust_dwelling_gain": true,
+            "first_trust_covered": false,
+            "all_interposed_covered": true,
+            "days_threshold_met": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "individual": true,
+            "discount_gain": true,
+            "dwelling_ownership": true,
+            "section215_applies": true,
+            "trust_dwelling_gain": true,
+            "first_trust_covered": true,
+            "all_interposed_covered": false,
+            "days_threshold_met": true
+          },
+          "draft": false,
+          "model": true
+        }
+      ]
+    },
+    {
+      "section": "115-125(3)",
+      "status": "compared",
+      "cases": 4,
+      "disagreements": 2,
+      "witnesses": [
+        {
+          "inputs": {
+            "eligible_trust": false,
+            "partnership": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "eligible_trust": true,
+            "partnership": false
+          },
+          "draft": false,
+          "model": true
+        }
+      ]
+    },
+    {
+      "section": "115-125(6)",
+      "status": "compared",
+      "cases": 2,
+      "disagreements": 0,
+      "witnesses": []
+    }
+  ],
+  "limits": "Draft comparisons use supplied findings and the current section 115-125."
+}

@@ -1,0 +1,404 @@
+{
+  "config": {
+    "source_key": "income-tax-assessment-act-1997",
+    "version_id": "C2026C00558",
+    "source_sha256": "99a56941d707d29c0cc4bbb724e1a97c24bd9a6baee0953f3a317ed5463eaac2",
+    "model": "qwen3:8b",
+    "jobs": {
+      "115-125(2)": {
+        "section": "115-125",
+        "focus": "2",
+        "task": "Determine whether subsection 2 applies to the supplied findings.",
+        "inputs": [
+          "individual",
+          "discount_gain",
+          "dwelling_ownership",
+          "section215_applies",
+          "trust_dwelling_gain",
+          "first_trust_covered",
+          "all_interposed_covered",
+          "days_threshold_met"
+        ]
+      },
+      "115-125(3)": {
+        "section": "115-125",
+        "focus": "3",
+        "task": "Determine whether the entity is covered by subsection 3.",
+        "inputs": [
+          "eligible_trust",
+          "partnership"
+        ]
+      },
+      "115-125(6)": {
+        "section": "115-125",
+        "focus": "6",
+        "task": "Determine whether the election is available for the supplied percentage.",
+        "inputs": [
+          "percentage_sixty"
+        ]
+      }
+    }
+  },
+  "drafts": {
+    "115-125(2)": {
+      "binding": {
+        "section": "115-125",
+        "focus": "2",
+        "start": 282,
+        "end": 1442,
+        "text_sha256": "ba21aad7d05b3a677d36605a895c65ff7537cb1ea90375979d069e1f0c2b372f"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 4955.33,
+            "prompt_sha256": "e8dd2f0435952e86d5b41daef72af56642c314fea0eb5ee09d96870760f0dc86",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 697,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 322,
+            "load_duration_ns": 137095911,
+            "input_vocabulary": [
+              "individual",
+              "discount_gain",
+              "dwelling_ownership",
+              "section215_applies",
+              "trust_dwelling_gain",
+              "first_trust_covered",
+              "all_interposed_covered",
+              "days_threshold_met"
+            ]
+          },
+          "error": "formula must reference every declared input; unused inputs: ['days_threshold_met']",
+          "candidate": {
+            "name": "subsection_2_applies",
+            "meaning": "true means the conditions in subsection 2 are satisfied",
+            "inputs": [
+              "individual",
+              "discount_gain",
+              "dwelling_ownership",
+              "section215_applies",
+              "trust_dwelling_gain",
+              "first_trust_covered",
+              "all_interposed_covered",
+              "days_threshold_met"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "individual",
+                  "value": true
+                },
+                {
+                  "input": "discount_gain",
+                  "value": true
+                },
+                {
+                  "input": "dwelling_ownership",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "individual",
+                  "value": true
+                },
+                {
+                  "input": "discount_gain",
+                  "value": true
+                },
+                {
+                  "input": "section215_applies",
+                  "value": true
+                },
+                {
+                  "input": "trust_dwelling_gain",
+                  "value": true
+                },
+                {
+                  "input": "first_trust_covered",
+                  "value": true
+                },
+                {
+                  "input": "all_interposed_covered",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3",
+            "limitations": [
+              "the interpretation of 'used to provide affordable housing' is not modeled",
+              "the definition of 'ownership interest in a dwelling' is not modeled",
+              "the application of section 115-215 is not fully modeled",
+              "the 'ownership period' is not modeled"
+            ]
+          }
+        },
+        {
+          "usage": {
+            "elapsed_ms": 4496.69,
+            "prompt_sha256": "f8c838f9284c376c347375675fb6b9f047397ffa81432680ea411a82f50724bc",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 763,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 316,
+            "load_duration_ns": 125865254,
+            "input_vocabulary": [
+              "individual",
+              "discount_gain",
+              "dwelling_ownership",
+              "section215_applies",
+              "trust_dwelling_gain",
+              "first_trust_covered",
+              "all_interposed_covered",
+              "days_threshold_met"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "subsection_2_applies",
+        "meaning": "true means subsection 2 applies to the supplied findings",
+        "inputs": [
+          "individual",
+          "discount_gain",
+          "dwelling_ownership",
+          "section215_applies",
+          "trust_dwelling_gain",
+          "first_trust_covered",
+          "all_interposed_covered",
+          "days_threshold_met"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "individual",
+              "value": true
+            },
+            {
+              "input": "discount_gain",
+              "value": true
+            },
+            {
+              "input": "dwelling_ownership",
+              "value": true
+            },
+            {
+              "input": "section215_applies",
+              "value": true
+            },
+            {
+              "input": "trust_dwelling_gain",
+              "value": true
+            },
+            {
+              "input": "first_trust_covered",
+              "value": true
+            },
+            {
+              "input": "all_interposed_covered",
+              "value": true
+            },
+            {
+              "input": "days_threshold_met",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "the days_threshold_met is not directly tied to the 1095 days requirement but is used as a proxy for meeting the days threshold",
+          "the trust_dwelling_gain is not explicitly defined in the source text but is referenced in the condition",
+          "the structure of the conditions is complex and may require further modeling for full accuracy"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "individual"
+          },
+          {
+            "var": "discount_gain"
+          },
+          {
+            "var": "dwelling_ownership"
+          },
+          {
+            "var": "section215_applies"
+          },
+          {
+            "var": "trust_dwelling_gain"
+          },
+          {
+            "var": "first_trust_covered"
+          },
+          {
+            "var": "all_interposed_covered"
+          },
+          {
+            "var": "days_threshold_met"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 100,
+        "sha256": "12eb04cb3fbcd23cd22fc575d9d967b472eafffd2cb6e459547568dedf3755f7",
+        "truth_table_rows": 256,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_subsection_2_applies (arg_individual arg_discount_gain arg_dwelling_ownership arg_section215_applies arg_trust_dwelling_gain arg_first_trust_covered arg_all_interposed_covered arg_days_threshold_met : Bool) : Bool :=\n  (arg_individual && arg_discount_gain && arg_dwelling_ownership && arg_section215_applies && arg_trust_dwelling_gain && arg_first_trust_covered && arg_all_interposed_covered && arg_days_threshold_met)\ntheorem candidate_subsection_2_applies_has_true_case : candidate_subsection_2_applies true true true true true true true true = true := by decide\ntheorem candidate_subsection_2_applies_has_false_case : candidate_subsection_2_applies false false false false false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "115-125(3)": {
+      "binding": {
+        "section": "115-125",
+        "focus": "3",
+        "start": 1442,
+        "end": 1741,
+        "text_sha256": "e8f9a2ec2714b65eb13c085d4b8c4d6bfe826ec0d1e2b8f51062d274f620f477"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1966.34,
+            "prompt_sha256": "caf23256946eb759368f6c7d71345ca09510dcf9b38d418b522c6f3146224d21",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 407,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 170,
+            "load_duration_ns": 127426434,
+            "input_vocabulary": [
+              "eligible_trust",
+              "partnership"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "covered_by_subsection_3",
+        "meaning": "true means the entity is a trust (other than a superannuation fund or a public unit trust) or a partnership",
+        "inputs": [
+          "eligible_trust",
+          "partnership"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "eligible_trust",
+              "value": true
+            },
+            {
+              "input": "partnership",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "does not model the exclusion of superannuation funds or public unit trusts from the definition of trust",
+          "does not model the inclusion of managed investment trusts as trusts"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "eligible_trust"
+          },
+          {
+            "var": "partnership"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 208,
+        "sha256": "340a38f405c0ad91e84f721bff1f0301e1a699661d960b626e75343fab9bdec5",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_covered_by_subsection_3 (arg_eligible_trust arg_partnership : Bool) : Bool :=\n  (arg_eligible_trust && arg_partnership)\ntheorem candidate_covered_by_subsection_3_has_true_case : candidate_covered_by_subsection_3 true true = true := by decide\ntheorem candidate_covered_by_subsection_3_has_false_case : candidate_covered_by_subsection_3 false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "115-125(6)": {
+      "binding": {
+        "section": "115-125",
+        "focus": "6",
+        "start": 2817,
+        "end": 3479,
+        "text_sha256": "758b82fe2dcf6f9532e0ecae126b1581cc3a88b4ad66b7ec6b6b1638d7bae274"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1534.71,
+            "prompt_sha256": "239697f962d6b8f774dea4966345d535b3f71105c4d65a098dc509caad4dc009",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 496,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 133,
+            "load_duration_ns": 131294931,
+            "input_vocabulary": [
+              "percentage_sixty"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "election_available",
+        "meaning": "true means the election is available for the supplied percentage",
+        "inputs": [
+          "percentage_sixty"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "percentage_sixty",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "the text does not specify how the percentage is calculated",
+          "the text does not specify the conditions under which the election may be made",
+          "the text does not specify the consequences of making the election"
+        ]
+      },
+      "formula": {
+        "var": "percentage_sixty"
+      },
+      "evidence": {
+        "start": 0,
+        "end": 227,
+        "sha256": "db9e868a1b6c41192912df9044b63c739b41fffc7ad47742472273c71e4266bf",
+        "truth_table_rows": 2,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_election_available (arg_percentage_sixty : Bool) : Bool :=\n  arg_percentage_sixty\ntheorem candidate_election_available_has_true_case : candidate_election_available true = true := by decide\ntheorem candidate_election_available_has_false_case : candidate_election_available false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

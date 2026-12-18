@@ -338,6 +338,19 @@
     "manifest": "data/manifest_reviewed_rules.json"
   },
   {
+    "key": "income-tax-assessment-act-1997",
+    "title": "Income Tax Assessment Act 1997",
+    "jurisdiction": "Commonwealth",
+    "version": "C2026C00558",
+    "date": "2026-12-01",
+    "official_url": "https://www.legislation.gov.au/C2004A05138/2026-12-01/2026-12-01/text/original/epub",
+    "register_url": "https://www.legislation.gov.au/C2004A05138/2026-12-01/2026-12-01/text/original/epub",
+    "model_path": "LeanAuLaw/Commonwealth/AffordableHousingDiscount.lean",
+    "structure_path": null,
+    "status": "Selected Lean model",
+    "manifest": "data/manifest_affordable_housing.json"
+  },
+  {
     "key": "judiciary-act-1903",
     "title": "Judiciary Act 1903",
     "jurisdiction": "Commonwealth",

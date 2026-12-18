@@ -21,6 +21,11 @@ jobs:
           test: false
           lint: false
           use-mathlib-cache: false
+      - name: Check corporate document sending
+        run: |
+          python3 tools/verify_corporate_document_sending.py --check --verify-lean
+          python3 tools/compare_corporate_document_sending_drafts.py --check --verify-lean
+          lake env lean examples/CorporateDocumentSending.lean
       - name: Check Corporations Act version bridge
         run: |
           python3 tools/build_corporations_version_bridge.py --check

@@ -1,0 +1,53 @@
+{
+  "snapshot_sha256": "95752b8145ff03862f4786b16b4d819442534212cea3389bfa28bfa2ba00927d",
+  "model_sha256": "78ad32cc54921018327f4ebed68f27f7c0e0804a4a07aba90382e69ebb74f8f9",
+  "checks_sha256": "d29807dd4826732665e9cbbc558b8741f26325c1770aae469f343a4d8b6fd2f2",
+  "comparisons": [
+    {
+      "section": "110H",
+      "segment_id": "b7470366021f4b4ac44ba4ae67355db681e4fa89262f91a2586975495eef4446",
+      "cases": 4,
+      "disagreements": 0,
+      "witnesses": [],
+      "usage": {
+        "attempts": 2,
+        "prompt_tokens": 1274,
+        "generated_tokens": 314,
+        "elapsed_ms": 3767.21,
+        "attempts_without_usage": 0
+      }
+    },
+    {
+      "section": "110K",
+      "segment_id": "cc33bff30116be535b1a71c3316a2ea6b8aa54fd6b834ea29e5418fdc712089b",
+      "cases": 4,
+      "disagreements": 2,
+      "witnesses": [
+        {
+          "inputs": {
+            "notice_sent": false,
+            "notice_available_website": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "notice_sent": true,
+            "notice_available_website": false
+          },
+          "draft": false,
+          "model": true
+        }
+      ],
+      "usage": {
+        "attempts": 1,
+        "prompt_tokens": 1024,
+        "generated_tokens": 231,
+        "elapsed_ms": 2890.94,
+        "attempts_without_usage": 0
+      }
+    }
+  ],
+  "limits": "110H compares applicability, mapping sender_required_to_send to required or permitted outside the Division. 110K assumes a covered non-foreign actor and complete contents, and maps notice_sent to sending in the financial year. These favourable mappings do not verify the drafts' meanings."
+}

@@ -8,6 +8,8 @@ const content = join(site, 'public/content');
 const leanSources = join(site, 'public/lean-source');
 const curated = {
   'docs/ENVIRONMENTAL_REFERRAL_REFORM.md': ['Legal models', 'Environmental referral reform', 'Trace the August compilation and later reform amendments.'],
+  'reports/corporate_document_sending_conflicts.md': ['Methods & evidence', 'Corporate document sending interactions', 'Inspect elections, sending routes and notice duties.'],
+  'docs/CORPORATE_DOCUMENT_SENDING.md': ['Legal models', 'Corporate document sending', 'Explore selected Corporations Act document rules.'],
   'reports/segment_retry_findings.md': ['Methods & evidence', 'Local retry findings', 'Compare measured local drafting retries and their limits.'],
   'docs/SEGMENT_RETRY_PILOT.md': ['Developer guides', 'Local retry pilot', 'Reproduce source-bound retry experiments.'],
   'reports/environmental_assessment_change_conflicts.md': ['Methods & evidence', 'Assessment change interactions', 'Inspect change tables, cutoffs and notification duties.'],

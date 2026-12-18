@@ -5624,3 +5624,9 @@ information requests and notices.
 
 The [change interaction report](environmental_assessment_change_conflicts.md)
 checks the prospective section 92 table, report cutoffs and notice duties.
+
+## Corporate document sending
+
+The [document sending report](corporate_document_sending_conflicts.md)
+checks selected interactions between sending methods, elections and notice
+duties. It also records counterexamples to a local notice draft.

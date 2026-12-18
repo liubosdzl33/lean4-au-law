@@ -20,6 +20,39 @@ def votingGate93 (onRelevantRoll age18OnPollingDay noRepeatVote
   onRelevantRoll && age18OnPollingDay && noRepeatVote && !cognitiveDisqualification &&
     !unpardonedTreasonOrTreachery && !servingThreeYearsOrLonger
 
+/-- Section 94(1). The intention concerns resuming residence in Australia
+within six years after ceasing to reside there. -/
+def overseasApplicant94 (enrolledForSubdivision ceasedOrIntendsToCease
+    intendsReturnWithinSixYears : Bool) : Bool :=
+  enrolledForSubdivision && ceasedOrIntendsToCease && intendsReturnWithinSixYears
+
+/-- Sections 94(1A) and (1B). Residence status at application and the relevant
+deadline findings are supplied. The two status inputs should be coherent. -/
+def overseasTiming94 (whileResident withinThreeMonthsBefore
+    afterCeasing withinThreeYearsAfter : Bool) : Bool :=
+  (whileResident && withinThreeMonthsBefore) || (afterCeasing && withinThreeYearsAfter)
+
+/-- Section 94(1) requires an approved, signed application to the Commissioner. -/
+def overseasForm94 (approvedForm signed madeToCommissioner : Bool) : Bool :=
+  approvedForm && signed && madeToCommissioner
+
+/-- Section 94(4) requires refusal when the applicant's name is not on a roll
+for a Subdivision of the Division. -/
+def overseasRefusal94 (nameOnRollForDivision : Bool) : Bool := !nameOnRollForDivision
+
+/-- Section 94(8), read with (10). The applicant is an eligible overseas elector
+for the Subdivision. The time window is before expiry of the six-year period. -/
+def firstExtension94 (eligibleOverseasElector abandonedSixYearReturnIntention
+    intendsReturnAfterSixYears appliedWithinLastThreeMonths writtenSigned : Bool) : Bool :=
+  eligibleOverseasElector && abandonedSixYearReturnIntention && intendsReturnAfterSixYears &&
+    appliedWithinLastThreeMonths && writtenSigned
+
+/-- Sections 94(9) and (10). The current further one-year period must arise
+under subsection (8) or (9). -/
+def subsequentExtension94 (inFurtherYearUnderEightOrNine intendsReturn
+    appliedWithinLastThreeMonths writtenSigned : Bool) : Bool :=
+  inFurtherYearUnderEightOrNine && intendsReturn && appliedWithinLastThreeMonths && writtenSigned
+
 /-- Section 245(1), for an elector at the election. -/
 def votingDuty245 (elector : Bool) : Bool := elector
 

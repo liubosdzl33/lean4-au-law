@@ -1,13 +1,14 @@
 {
   "source_sha256": "df9b4584944f3f8a5ed6e98af77fe9252256b84209c15a5495aa3eb0568c8cfb",
-  "pins_sha256": "ae7553215fba5b89c7c5d2d94db33369cec655c4c5d2637c81e01fad67ec8751",
-  "model_sha256": "9716d3c2627381d15f02ad11a49f71398de6039fb13cf392751476c9787fca5f",
-  "checks_sha256": "acc54c13506f38c336690d7319dcfdbd3b158f6c39817f0a2ea075980ae0db4c",
-  "cases": 436,
-  "interaction_cases": 66,
+  "pins_sha256": "dce83c965ebbbe820b8cb35d6dfa0e87cbd05aa41119fc269abf1a6fd92f1b24",
+  "model_sha256": "a8d84e3103ecd7e9ad67068906450dca2bd288641921dd9a9d658b17f8188c6b",
+  "checks_sha256": "82fe775ecb77a62a4d3f89805008e5fb50db4410970d7757e17aa3895449e11c",
+  "cases": 518,
+  "interaction_cases": 68,
   "interaction_findings": [
     "Supplied ineligibility or a valid reason excludes the initial notice gate.",
     "A three-year-or-longer sentence excludes the selected voting gate.",
+    "Overseas application conditions can hold while the timing condition fails.",
     "A payment bar can coexist with the offence screen; the gates address different questions."
   ],
   "limits": "Finite supplied findings for selected gates. No whole-Act or legal-outcome verification."

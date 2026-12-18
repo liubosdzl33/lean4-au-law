@@ -1,6 +1,6 @@
 # Commonwealth Electoral Act enrolment and voting
 
-This guide covers selected gates from sections 93 and 245 of the
+This guide covers selected gates from sections 93, 94 and 245 of the
 [Commonwealth Electoral Act 1918](https://www.legislation.gov.au/C1918A00027/2026-07-01/2026-07-01/text),
 in compilation C2026C00260 dated 1 July 2026. The
 [source pins](../data/electoral_enrolment_source.json) record the official EPUB
@@ -15,6 +15,12 @@ provides the historical British-subject classification and remaining Part VIII
 conditions. Section 93(2)–(5), (8) and (8AA) supplies the selected voting gate.
 The relevant roll, polling-day age and repeat-vote restrictions are supplied.
 The three-year imprisonment condition affects the voting gate.
+
+Section 94(1), (1A), (1B) and (4) supplies the overseas application,
+timing, form and refusal conditions. Subsections (8)–(10) supply selected
+extension routes. The model uses supplied findings about residence, intent,
+the relevant deadlines and signed writing. An application alone does not
+establish an active annotation or entitlement to vote.
 
 Section 245(1) records the elector's duty. Subsections (2)–(4) supply the
 initial notice window and exceptions. Subsections (6)–(8) and (10) cover

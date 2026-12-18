@@ -18,7 +18,7 @@ REPORT = ROOT / "reports/electoral_enrolment_checks.json"
 MODEL = ROOT / "LeanAuLaw/Commonwealth/ElectoralEnrolment.lean"
 KEY = "commonwealth-electoral-act-1918"
 VERSION = "C2026C00260"
-LABELS = ("93", "245")
+LABELS = ("93", "94", "245")
 
 
 def digest(data):
@@ -47,6 +47,12 @@ def cases():
     definitions = [
         ("adultEnrolment93", 8, lambda v: v[0] and any(v[1:3]) and not any(v[3:7]) and v[7]),
         ("votingGate93", 6, lambda v: all(v[:3]) and not any(v[3:])),
+        ("overseasApplicant94", 3, lambda v: all(v)),
+        ("overseasTiming94", 4, lambda v: all(v[:2]) or all(v[2:])),
+        ("overseasForm94", 3, lambda v: all(v)),
+        ("overseasRefusal94", 1, lambda v: not v[0]),
+        ("firstExtension94", 5, lambda v: all(v)),
+        ("subsequentExtension94", 4, lambda v: all(v)),
         ("votingDuty245", 1, lambda v: v[0]),
         ("noticeWithinWindow245", 6, lambda v: all(v[:2]) and not any(v[2:])),
         ("secondNotice245", 2, lambda v: all(v)),
@@ -73,6 +79,9 @@ def interaction_cases():
         assertions.append(f"example : noticeWithinWindow245 {ineligible} = false := by decide")
         assertions.append(f"example : noticeWithinWindow245 {args} true = false := by decide")
     assertions.append("example : votingGate93 true true true false false true = false := by decide")
+    assertions.append("example : overseasRefusal94 false = true := by decide")
+    assertions.append("example : overseasApplicant94 true true true = true ∧ "
+                      "overseasTiming94 false false false false = false := by decide")
     assertions.append("example : proceedingsBarred245 true false false false false = true ∧ "
                       "offenceNotExcluded245 true true false = true := by decide")
     return assertions
@@ -111,6 +120,7 @@ def main():
                   interaction_findings=[
                       "Supplied ineligibility or a valid reason excludes the initial notice gate.",
                       "A three-year-or-longer sentence excludes the selected voting gate.",
+                      "Overseas application conditions can hold while the timing condition fails.",
                       "A payment bar can coexist with the offence screen; the gates address different questions."],
                   limits="Finite supplied findings for selected gates. No whole-Act or legal-outcome verification.")
     if args.check:

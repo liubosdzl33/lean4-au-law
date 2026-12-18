@@ -11,6 +11,11 @@
       "provision_key": "v3:94e49b4830c735de1f246dbd2930ad4d9eaff4e333b2d44f8a39207649db90d5",
       "text_sha256": "2fe0579c0bbd0b0f6c06dbdb58ff8dc5970529afb5047088c37de4940a57d84e"
     },
+    "94": {
+      "locator": "Part VII \u2014 Qualifications and disqualifications for enrolment and for voting / section 94 Enrolled voters leaving Australia",
+      "provision_key": "v3:b982fb3231f9730782a2bf9327a1791ca7f5d67f089816c15e82986c2c472646",
+      "text_sha256": "aa359f5bf270514d38694edcf5fe7434c451f75d197b2891d484ca1f5585474c"
+    },
     "245": {
       "locator": "Part XVI \u2014 The polling / section 245 Compulsory voting",
       "provision_key": "v3:157412bf6040dc142ce01d4351c2799362effbfff5fd157e889aeaf478313b4d",

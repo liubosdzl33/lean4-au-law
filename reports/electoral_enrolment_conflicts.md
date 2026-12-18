@@ -3,8 +3,8 @@
 The [source-bound model](../LeanAuLaw/Commonwealth/ElectoralEnrolment.lean)
 uses the [pinned compilation](../data/electoral_enrolment_source.json) of the
 Commonwealth Electoral Act 1918. The
-[check record](electoral_enrolment_checks.json) contains 436 gate cases and
-66 interaction cases. The [draft comparison](electoral_enrolment_comparisons.json)
+[check record](electoral_enrolment_checks.json) contains 518 gate cases and
+68 interaction cases. The [draft comparison](electoral_enrolment_comparisons.json)
 records 52 additional cases.
 
 ## Findings
@@ -14,6 +14,8 @@ records 52 additional cases.
   by subsection (4).
 - A sentence of three years or longer excludes the selected section 93 voting
   gate. The section 93 enrolment gate is a separate question.
+- Section 94 application conditions can hold while the application timing
+  condition fails. An application alone does not establish an active annotation.
 - A timely payment can bar proceedings while the offence-element screen
   remains true. These results concern different stages.
 - The local section 245(4) draft disagrees in 14 of 16 assignments because it

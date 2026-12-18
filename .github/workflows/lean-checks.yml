@@ -57,6 +57,12 @@ jobs:
           python3 tools/draft_gst_tax_documents.py --check --verify-lean
           python3 tools/compare_gst_tax_documents_drafts.py --check --verify-lean
           lake env lean examples/GstTaxDocuments.lean
+      - name: Check electoral nominations
+        run: |
+          python3 tools/verify_electoral_nominations.py --check --verify-lean
+          python3 tools/draft_electoral_nominations.py --check --verify-lean
+          python3 tools/compare_electoral_nominations_drafts.py --check --verify-lean
+          lake env lean examples/ElectoralNominations.lean
       - name: Check corporate document sending
         run: |
           python3 tools/verify_corporate_document_sending.py --check --verify-lean

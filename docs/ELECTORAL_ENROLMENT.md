@@ -1,5 +1,8 @@
 # Commonwealth Electoral Act enrolment and voting
 
+The [nomination model](ELECTORAL_NOMINATIONS.md) covers selected candidate
+eligibility, timing, withdrawal and deposit rules.
+
 This guide covers selected gates from sections 93, 94 and 245 of the
 [Commonwealth Electoral Act 1918](https://www.legislation.gov.au/C1918A00027/2026-07-01/2026-07-01/text),
 in compilation C2026C00260 dated 1 July 2026. The

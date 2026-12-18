@@ -1,0 +1,320 @@
+{
+  "config": {
+    "source_key": "commonwealth-electoral-act-1918",
+    "version_id": "C2026C00260",
+    "source_sha256": "df9b4584944f3f8a5ed6e98af77fe9252256b84209c15a5495aa3eb0568c8cfb",
+    "model": "qwen3:8b",
+    "jobs": {
+      "163(1)": {
+        "task": "Determine qualification under section 163(1).",
+        "inputs": [
+          "age_at_least_18",
+          "citizen",
+          "elector",
+          "qualified_to_become"
+        ]
+      },
+      "170(1B)": {
+        "task": "Determine whether the document condition in section 170(1B) is met.",
+        "inputs": [
+          "claims_renunciation",
+          "documents_with_nomination",
+          "candidate_satisfied"
+        ]
+      }
+    }
+  },
+  "drafts": {
+    "163(1)": {
+      "binding": {
+        "section": "163",
+        "focus": "1",
+        "start": 34,
+        "end": 349,
+        "sha256": "2192353734580451c1476c37abc26006778146351df2fa3a59436f5094684e05"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2616.92,
+            "prompt_sha256": "8d299c983a4729adb5fcb41451b0a5225fa53cdfd3683174c2eff60bbf26002d",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 399,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 243,
+            "load_duration_ns": 136779032,
+            "input_vocabulary": [
+              "age_at_least_18",
+              "citizen",
+              "elector",
+              "qualified_to_become"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "qualified_to_become",
+        "meaning": "true means the person is eligible to be an elector under the law",
+        "inputs": [
+          "age_at_least_18",
+          "citizen",
+          "elector",
+          "qualified_to_become"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "age_at_least_18",
+              "value": true
+            },
+            {
+              "input": "citizen",
+              "value": true
+            },
+            {
+              "input": "elector",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "age_at_least_18",
+              "value": true
+            },
+            {
+              "input": "citizen",
+              "value": true
+            },
+            {
+              "input": "qualified_to_become",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "does not model the specific legal definitions of 'elector' or 'qualified to become an elector'",
+          "does not model the exact conditions under which a person is 'entitled to vote' at a House of Representatives election"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "age_at_least_18"
+              },
+              {
+                "var": "citizen"
+              },
+              {
+                "var": "elector"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "age_at_least_18"
+              },
+              {
+                "var": "citizen"
+              },
+              {
+                "var": "qualified_to_become"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 88,
+        "sha256": "c83b77a6b85c51f9b6db2a6fbdce796fe08a12ea6b973bb5a0c59b7ceaf6d8ba",
+        "truth_table_rows": 16,
+        "true_rows": 3,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_qualified_to_become (arg_age_at_least_18 arg_citizen arg_elector arg_qualified_to_become : Bool) : Bool :=\n  ((arg_age_at_least_18 && arg_citizen && arg_elector) || (arg_age_at_least_18 && arg_citizen && arg_qualified_to_become))\ntheorem candidate_qualified_to_become_has_true_case : candidate_qualified_to_become true true false true = true := by decide\ntheorem candidate_qualified_to_become_has_false_case : candidate_qualified_to_become false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "170(1B)": {
+      "binding": {
+        "section": "170",
+        "focus": "1B",
+        "start": 1770,
+        "end": 2338,
+        "sha256": "7831be6ef3f083b4a824660a7db57560f4912e2b8030dc9997f5e79f4aa5c1c3"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2294.83,
+            "prompt_sha256": "0056de22a436be3cff0fa43627661a8572cc8d797d145ea5948f596cdf041815",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 437,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 170,
+            "load_duration_ns": 128413266,
+            "input_vocabulary": [
+              "claims_renunciation",
+              "documents_with_nomination",
+              "candidate_satisfied"
+            ]
+          },
+          "error": "declare exactly the supplied inputs",
+          "candidate": {
+            "name": "document_condition_met",
+            "meaning": "true means the person provides one or more documents that support their contention of renouncing citizenship or losing status as a subject or citizen",
+            "inputs": [
+              "documents_with_nomination",
+              "candidate_satisfied"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "documents_with_nomination",
+                  "value": true
+                },
+                {
+                  "input": "candidate_satisfied",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1",
+            "limitations": [
+              "claims_renunciation is not modeled as an input",
+              "the requirement to provide documents is not explicitly modeled as a separate condition",
+              "the legal context of subsection 170A(4) is not modeled"
+            ]
+          }
+        },
+        {
+          "usage": {
+            "elapsed_ms": 1714.09,
+            "prompt_sha256": "10ba7b1cf3dad77fca75836fe63343418c2833a1641cc99410d3cb8e083c433b",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 598,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 163,
+            "load_duration_ns": 137464088,
+            "input_vocabulary": [
+              "claims_renunciation",
+              "documents_with_nomination",
+              "candidate_satisfied"
+            ]
+          },
+          "error": "declare exactly the supplied inputs",
+          "candidate": {
+            "name": "document_condition_met",
+            "meaning": "true means the person provides one or more documents that support their contention of renouncing citizenship or losing status as a subject or citizen",
+            "inputs": [
+              "documents_with_nomination",
+              "candidate_satisfied"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "documents_with_nomination",
+                  "value": true
+                },
+                {
+                  "input": "candidate_satisfied",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1",
+            "limitations": [
+              "claims_renunciation is not modeled as an input",
+              "the requirement to provide documents is not explicitly modeled as a separate condition",
+              "the legal context of subsection 170A(4) is not modeled"
+            ]
+          }
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2330.0,
+            "prompt_sha256": "38d43bdbbbab711a5eaa7da7950b961cede6ccc4eb7ad5eef4d0a6ffcbcae1e8",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 474,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 200,
+            "load_duration_ns": 129893629,
+            "input_vocabulary": [
+              "claims_renunciation",
+              "documents_with_nomination",
+              "candidate_satisfied"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "document_condition_met",
+        "meaning": "true means the document condition in section 170(1B) is satisfied",
+        "inputs": [
+          "claims_renunciation",
+          "documents_with_nomination",
+          "candidate_satisfied"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "claims_renunciation",
+              "value": true
+            },
+            {
+              "input": "documents_with_nomination",
+              "value": true
+            },
+            {
+              "input": "candidate_satisfied",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "the requirement that the documents 'support the person’s contention' is not modeled",
+          "the 'subject to subsection 170A(4)' exception is not modeled",
+          "the 'note' in L2 about sections 181A to 181C is not modeled"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "claims_renunciation"
+          },
+          {
+            "var": "documents_with_nomination"
+          },
+          {
+            "var": "candidate_satisfied"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 417,
+        "sha256": "6d562488dce6682c86efdcd8b612a177364dd6f2da9e25b6680390674f7a3fab",
+        "truth_table_rows": 8,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_document_condition_met (arg_claims_renunciation arg_documents_with_nomination arg_candidate_satisfied : Bool) : Bool :=\n  (arg_claims_renunciation && arg_documents_with_nomination && arg_candidate_satisfied)\ntheorem candidate_document_condition_met_has_true_case : candidate_document_condition_met true true true = true := by decide\ntheorem candidate_document_condition_met_has_false_case : candidate_document_condition_met false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

@@ -138,5 +138,12 @@
     "source_pins": "data/gst_tax_documents_source.json",
     "model_path": "LeanAuLaw/Commonwealth/GstTaxDocuments.lean",
     "label": "GST tax documents"
+  },
+  {
+    "source_key": "commonwealth-electoral-act-1918",
+    "version_id": "C2026C00260",
+    "source_pins": "data/electoral_nominations_source.json",
+    "model_path": "LeanAuLaw/Commonwealth/ElectoralNominations.lean",
+    "label": "Electoral nominations"
   }
 ]

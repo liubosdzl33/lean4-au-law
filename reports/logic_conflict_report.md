@@ -5662,3 +5662,8 @@ exceptions alongside the remaining witness and non-witness restrictions.
 
 The [document interaction review](gst_tax_documents_conflicts.md) checks
 thresholds, attribution exceptions and adjustment-note deadlines.
+
+## Electoral nominations
+
+The [nomination review](electoral_nominations_conflicts.md) checks eligibility,
+strict deadlines, rejection and deposit-return interactions.

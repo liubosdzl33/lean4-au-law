@@ -7,6 +7,8 @@ const root = dirname(site);
 const content = join(site, 'public/content');
 const leanSources = join(site, 'public/lean-source');
 const curated = {
+  'docs/ELECTORAL_NOMINATIONS.md': ['Legal models', 'Electoral nominations', 'Explore nomination, withdrawal and deposit rules.'],
+  'reports/electoral_nominations_conflicts.md': ['Methods & evidence', 'Electoral nomination interactions', 'Review deadlines, eligibility and rejection rules.'],
   'docs/GST_TAX_DOCUMENTS.md': ['Legal models', 'GST tax documents', 'Explore invoice, adjustment-note and low-value rules.'],
   'reports/gst_tax_documents_conflicts.md': ['Methods & evidence', 'GST document interactions', 'Review attribution and documentary exceptions.'],
   'docs/EVIDENCE_CREDIBILITY.md': ['Legal models', 'Credibility evidence', 'Explore witness and non-witness credibility rules.'],

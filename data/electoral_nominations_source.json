@@ -1,0 +1,9 @@
+{
+  "source_key": "commonwealth-electoral-act-1918",
+  "version_id": "C2026C00260",
+  "source_sha256": "df9b4584944f3f8a5ed6e98af77fe9252256b84209c15a5495aa3eb0568c8cfb",
+  "source_url": "https://www.legislation.gov.au/C1918A00027/2026-07-01/2026-07-01/text/original/epub",
+  "model_path": "LeanAuLaw/Commonwealth/ElectoralNominations.lean",
+  "evidence_sha256": "634f4625f8f736e6d5760f391d6fb467b4d6d0ca462bafd50748f5a720ed7945",
+  "limits": "Other nomination requirements and legal findings are supplied."
+}

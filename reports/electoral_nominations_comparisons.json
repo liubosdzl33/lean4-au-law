@@ -1,0 +1,73 @@
+{
+  "drafts_sha256": "d8508ee794fa65914f7b9c07eb5629bb377cf1ad14109e51bfc16c5f5e6d9758",
+  "model_sha256": "9ac716205df98bb8dd2972fe928676cec6e57934e4562695ed1de6cf0641f797",
+  "checks_sha256": "924f7d0d7d66a2e98ec56f3b96ece3005a4bb8335eea8c6700eb668b82758a6c",
+  "comparisons": [
+    {
+      "section": "163(1)",
+      "status": "compared",
+      "cases": 16,
+      "disagreements": 0,
+      "witnesses": [],
+      "usage": {
+        "attempts": 1,
+        "prompt_tokens": 399,
+        "generated_tokens": 243,
+        "elapsed_ms": 2616.92,
+        "attempts_without_usage": 0
+      }
+    },
+    {
+      "section": "170(1B)",
+      "status": "compared",
+      "cases": 8,
+      "disagreements": 4,
+      "witnesses": [
+        {
+          "inputs": {
+            "claims_renunciation": false,
+            "documents_with_nomination": false,
+            "candidate_satisfied": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "claims_renunciation": false,
+            "documents_with_nomination": false,
+            "candidate_satisfied": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "claims_renunciation": false,
+            "documents_with_nomination": true,
+            "candidate_satisfied": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "claims_renunciation": false,
+            "documents_with_nomination": true,
+            "candidate_satisfied": true
+          },
+          "draft": false,
+          "model": true
+        }
+      ],
+      "usage": {
+        "attempts": 3,
+        "prompt_tokens": 1509,
+        "generated_tokens": 533,
+        "elapsed_ms": 6338.92,
+        "attempts_without_usage": 0
+      }
+    }
+  ],
+  "limits": "Section 163(1) uses supplied age and elector findings. Section 170(1B) assumes other content requirements are met. Drafts remain unreviewed."
+}

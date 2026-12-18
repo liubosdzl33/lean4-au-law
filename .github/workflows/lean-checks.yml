@@ -21,6 +21,13 @@ jobs:
           test: false
           lint: false
           use-mathlib-cache: false
+      - name: Check Judiciary Act application of law
+        run: |
+          python3 tools/check_review_spec_links.py data/review_specs/judiciary_application_*.json
+          python3 tools/check_judiciary_application.py --check --verify-lean
+          python3 tools/compare_draft_bindings.py --bindings data/draft_bindings/judiciary_application.json --output reports/judiciary_application_comparisons.json --check
+          python3 tools/audit_draft_usage.py --batch reports/judiciary_application_checkpoint.json,reports/candidates/judiciary_application --batch reports/judiciary_application_retry_checkpoint.json,reports/candidates/judiciary_application_retry --output reports/judiciary_application_usage.json --check
+          for candidate in reports/candidates/judiciary_application/*.lean reports/candidates/judiciary_application_retry/*.lean; do lake env lean "$candidate"; done
       - name: Check Judiciary Act removal and remittal
         run: |
           python3 tools/check_review_spec_links.py data/review_specs/judiciary_removal_*.json

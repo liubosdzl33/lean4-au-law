@@ -1,0 +1,113 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T10:43:10.113199+00:00",
+  "source": {
+    "key": "judiciary-act-1903",
+    "title": "Judiciary Act 1903",
+    "version_id": "C2024C00864",
+    "url": "https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub",
+    "sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163"
+  },
+  "provision": "68",
+  "provision_key": "v3:16239f807fc13bffea8aa443298c8ad60a653e5ed3d3a7c9ac423cf3d59a68d4",
+  "locator": "Part X — Criminal jurisdiction / Division 1 — Application of laws / section 68 Jurisdiction of State and Territory courts in criminal cases",
+  "extractor_version": 5,
+  "provision_sha256": "36aadf57c502b4a2c0db44ba64f1ca245ab8fce97104918530d8fb74182dc9a6",
+  "focus": "8",
+  "focus_span": {
+    "start": 5051,
+    "end": 5438,
+    "sha256": "5b02929b27f889751cb9709cb6419a21b428da73a33473db1b04687df92f253c"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When does a later Act displace subsection (8)? Name the rule judiciary_application_68_exception.",
+  "usage": {
+    "elapsed_ms": 2714.78,
+    "prompt_sha256": "c0b95c66e64fc5997bbd8c9b20e57d1267d233a1e1459590cec91e3264987d35",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 367,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 247,
+    "load_duration_ns": 139113748
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2714.78,
+        "prompt_sha256": "c0b95c66e64fc5997bbd8c9b20e57d1267d233a1e1459590cec91e3264987d35",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 367,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 247,
+        "load_duration_ns": 139113748
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "judiciary_application_68_exception",
+    "meaning": "true means a later Act displaces subsection (8)",
+    "inputs": [
+      "act_passed_after_subsection_commencement",
+      "specific_provision_in_later_act",
+      "offence_prosecution_summary_or_indictment",
+      "offence_prosecution_indictment_only"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "act_passed_after_subsection_commencement",
+          "value": true
+        },
+        {
+          "input": "specific_provision_in_later_act",
+          "value": true
+        },
+        {
+          "input": "offence_prosecution_summary_or_indictment",
+          "value": true
+        },
+        {
+          "input": "offence_prosecution_indictment_only",
+          "value": false
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the exact legal interpretation of 'displace'",
+      "does not model the full context of 'provisions of the kind referred to in subsection (7)'",
+      "does not model the full legal effect of 'except as otherwise specifically provided'"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "act_passed_after_subsection_commencement"
+      },
+      {
+        "var": "specific_provision_in_later_act"
+      },
+      {
+        "var": "offence_prosecution_summary_or_indictment"
+      },
+      {
+        "not": {
+          "var": "offence_prosecution_indictment_only"
+        }
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 5051,
+    "end": 5437,
+    "sha256": "db687a4463754daf5c1d024aba0701f46049fc34f25594e20388b4c11ab14281"
+  },
+  "truth_table_rows": 16,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

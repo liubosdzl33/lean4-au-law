@@ -1,0 +1,444 @@
+{
+  "batches": [
+    {
+      "checkpoint": "reports/judiciary_application_checkpoint.json",
+      "sha256": "f8df223aaf7e0aa82bd1c88fe7385f54617a6401cd60c6e29f9c236558f2a1c0",
+      "model": "qwen3:8b",
+      "rows": [
+        {
+          "name": "judiciary-application-68-procedure",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2345.81,
+                "prompt_sha256": "4c5450f13564d632dbdbe58903dfce98480a120dfa645958b73f1f7d24f0c94e",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 456,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 200,
+                "load_duration_ns": 131624371
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "judiciary-application-68-jurisdiction",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2520.45,
+                "prompt_sha256": "0cd7ee0f1558f1f8b0f81e7f0ecfa206676ec8e33b4ce0640757484e5b56f455",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 438,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 233,
+                "load_duration_ns": 129168842
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "judiciary-application-68-amend",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2060.33,
+                "prompt_sha256": "3ccef9ff30d0ffe092eb89f9ac488bf3e47fa3931806e98d3a1999d6897de15c",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 373,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 190,
+                "load_duration_ns": 138293291
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "judiciary-application-68-locality",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2254.37,
+                "prompt_sha256": "df2ecb92b179464e1c4a75dd2fbb1079f24e7a4d64e119b1159f3ff5de7358cb",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 438,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 207,
+                "load_duration_ns": 141127713
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "judiciary-application-68-decline",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2192.13,
+                "prompt_sha256": "8afd32f05f7b8d2de06c284562324bb8146832dd518abb2db2d7ddd8a5a0ec25",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 377,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 191,
+                "load_duration_ns": 129189341
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "judiciary-application-68-territory",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1941.99,
+                "prompt_sha256": "1f8087452297f4140298bb2364f30220ebd0995a788d3baa4ecf7f5622cac27b",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 311,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 158,
+                "load_duration_ns": 127987002
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "judiciary-application-68-indictment",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2283.35,
+                "prompt_sha256": "ccf32f15fa7af8f5ee2a635f471c9d49a2af89185bad5dd6382fdbe15acdac70",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 421,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 213,
+                "load_duration_ns": 129919381
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "judiciary-application-68-waters",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 3166.61,
+                "prompt_sha256": "c2604c0f36ba43e42241d460095279d9ce8c926dbd34fb104ae18a8d01a61745",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 436,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 302,
+                "load_duration_ns": 138353206
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "judiciary-application-68-committal",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 3801.51,
+                "prompt_sha256": "f72cdf4be620b44dfabf7ddda1d627dc2701d383462199486dab71c665972f7f",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 430,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 288,
+                "load_duration_ns": 141895630
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "judiciary-application-68-exception",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2714.78,
+                "prompt_sha256": "c0b95c66e64fc5997bbd8c9b20e57d1267d233a1e1459590cec91e3264987d35",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 367,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 247,
+                "load_duration_ns": 139113748
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "judiciary-application-68-reference",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2719.09,
+                "prompt_sha256": "7519f260587bc7fe8b169aa1228ba6f8c0d2bb0a07d8627da796dc559ca2669b",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 365,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 258,
+                "load_duration_ns": 138716291
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "judiciary-application-68-sentence",
+          "status": "failed",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1704.3,
+                "prompt_sha256": "a3663a862921de75291150e02f399f4b79e6dee24033de201178561f8ab92f1e",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 363,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 151,
+                "load_duration_ns": 130138340
+              },
+              "validation_error": "inputs must be distinct short lowercase identifiers"
+            },
+            {
+              "usage": {
+                "elapsed_ms": 2101.13,
+                "prompt_sha256": "9a322f172e022e063e3e4152eb1879a62e0af8634a5d7c508b20397f5f653b4b",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 533,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 169,
+                "load_duration_ns": 131066033
+              },
+              "validation_error": "inputs must be distinct short lowercase identifiers"
+            },
+            {
+              "usage": {
+                "elapsed_ms": 2202.15,
+                "prompt_sha256": "9a322f172e022e063e3e4152eb1879a62e0af8634a5d7c508b20397f5f653b4b",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 533,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 169,
+                "load_duration_ns": 132419183
+              },
+              "validation_error": "inputs must be distinct short lowercase identifiers"
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "judiciary-application-68-preserved",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2111.74,
+                "prompt_sha256": "817fd628d0a0b30b1ed477960bbf6abfe1255ab6ac27921db9ccd2fb4e52df3b",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 336,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 195,
+                "load_duration_ns": 136399024
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "judiciary-application-79-state",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1033.04,
+                "prompt_sha256": "fb93f7b5dad651bf643f640f984e8da9188082d13eab8345be1fd9149681eb67",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 357,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 76,
+                "load_duration_ns": 137757154
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "judiciary-application-79-location",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 3471.38,
+                "prompt_sha256": "f97db443fc774a07c52363bb92c68bd2cb501be546bbdd6c9fb9075f4b6c42be",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 436,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 265,
+                "load_duration_ns": 131703242
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "judiciary-application-79-tax",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2070.57,
+                "prompt_sha256": "ef8e527f8705d8f12ec379e75b237e79be3abf9c168a351b8299dbb782a1f644",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 356,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 189,
+                "load_duration_ns": 131039372
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "judiciary-application-80-common",
+          "status": "failed",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 4466.29,
+                "prompt_sha256": "6bda4316ba0c2ccdd1506ec7fbe0d63724645d0d2a6e148e39a9d55607a0a84c",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 404,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 339,
+                "load_duration_ns": 134799578
+              },
+              "validation_error": "inputs must be distinct short lowercase identifiers"
+            },
+            {
+              "usage": {
+                "elapsed_ms": 3312.39,
+                "prompt_sha256": "fa33d6e78b31254662e0f305c87844c153eb3629d5c5c5c682b1c5f64ceda73f",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 723,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 287,
+                "load_duration_ns": 139870855
+              },
+              "validation_error": "inputs must be distinct short lowercase identifiers"
+            },
+            {
+              "usage": {
+                "elapsed_ms": 3672.29,
+                "prompt_sha256": "72dbcb8dbd8ecab9d69d6335b9a478b979642c3f4a8500a1533d160cf35703f9",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 712,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 287,
+                "load_duration_ns": 134757227
+              },
+              "validation_error": "inputs must be distinct short lowercase identifiers"
+            }
+          ],
+          "unmeasured": false
+        }
+      ]
+    },
+    {
+      "checkpoint": "reports/judiciary_application_retry_checkpoint.json",
+      "sha256": "36c1a19fa3fad4fbcbfa44a9f4d1951f6540fa924774f325fe59e794250b45af",
+      "model": "qwen3:8b",
+      "rows": [
+        {
+          "name": "judiciary-application-68-sentence",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2030.28,
+                "prompt_sha256": "a7e9a295e778c6b50eba40973fe169c7e134761a41bd49b64434d89b53b536ac",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 387,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 186,
+                "load_duration_ns": 140795594
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "judiciary-application-80-common",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2724.16,
+                "prompt_sha256": "457f268b4d7523912f7eadc49d5e9c4525aae1d36c7c88b1c09a31ed5f684300",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 438,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 257,
+                "load_duration_ns": 137080436
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        }
+      ]
+    }
+  ],
+  "attempt_count": 23,
+  "usage": {
+    "prompt_tokens": {
+      "sum": 9990,
+      "missing": 0
+    },
+    "generated_tokens": {
+      "sum": 5057,
+      "missing": 0
+    },
+    "elapsed_ms": {
+      "sum": 58900.14,
+      "missing": 0
+    }
+  },
+  "unmeasured_failed_jobs": 0,
+  "limits": "Counts cover recorded attempts in these checkpoints. Reused drafts add no new usage. Network failures may lack telemetry."
+}

@@ -751,6 +751,435 @@ theorem judicial_removal_without_hearing_depends_on_remittalUnderSection :
 theorem judicial_removal_without_hearing_rejecting_assignment :
     judicial_removal_without_hearing false = false := rfl
 
+/- Reviewed on 2026-12-18. Subject to section 68, applicable State or Territory arrest, custody, bail and criminal procedure laws apply to Commonwealth charges within the conferred jurisdiction.
+   Source: Judiciary Act 1903, C2024C00864, Part X — Criminal jurisdiction / Division 1 — Application of laws / section 68 Jurisdiction of State and Territory courts in criminal cases / subsection (1).
+   Source URL: https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub
+   Source SHA-256: 3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163
+   Extracted provision SHA-256: 36aadf57c502b4a2c0db44ba64f1ca245ab8fce97104918530d8fb74182dc9a6. -/
+def judicial_application_procedure (stateTerritoryProcedure commonwealthCharge jurisdictionConferred applicable : Bool) : Bool :=
+  (stateTerritoryProcedure && commonwealthCharge && jurisdictionConferred && applicable)
+theorem judicial_application_procedure_satisfying_assignment :
+    judicial_application_procedure true true true true = true := rfl
+theorem judicial_application_procedure_depends_on_stateTerritoryProcedure :
+    (judicial_application_procedure false true true true = false) ∧
+      judicial_application_procedure true true true true = true := by constructor <;> rfl
+theorem judicial_application_procedure_depends_on_commonwealthCharge :
+    (judicial_application_procedure true false true true = false) ∧
+      judicial_application_procedure true true true true = true := by constructor <;> rfl
+theorem judicial_application_procedure_depends_on_jurisdictionConferred :
+    (judicial_application_procedure true true false true = false) ∧
+      judicial_application_procedure true true true true = true := by constructor <;> rfl
+theorem judicial_application_procedure_depends_on_applicable :
+    (judicial_application_procedure true true true false = false) ∧
+      judicial_application_procedure true true true true = true := by constructor <;> rfl
+theorem judicial_application_procedure_rejecting_assignment :
+    judicial_application_procedure false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. State and Territory courts exercising corresponding criminal jurisdiction have like jurisdiction for Commonwealth charges, subject to this section and Constitution section 80. The final flag denotes compliance with that section.
+   Source: Judiciary Act 1903, C2024C00864, Part X — Criminal jurisdiction / Division 1 — Application of laws / section 68 Jurisdiction of State and Territory courts in criminal cases / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub
+   Source SHA-256: 3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163
+   Extracted provision SHA-256: 36aadf57c502b4a2c0db44ba64f1ca245ab8fce97104918530d8fb74182dc9a6. -/
+def judicial_application_like_jurisdiction (courtExercisesCorrespondingJurisdiction commonwealthCharge subjectToConstitution80 : Bool) : Bool :=
+  (courtExercisesCorrespondingJurisdiction && commonwealthCharge && subjectToConstitution80)
+theorem judicial_application_like_jurisdiction_satisfying_assignment :
+    judicial_application_like_jurisdiction true true true = true := rfl
+theorem judicial_application_like_jurisdiction_depends_on_courtExercisesCorrespondingJurisdiction :
+    (judicial_application_like_jurisdiction false true true = false) ∧
+      judicial_application_like_jurisdiction true true true = true := by constructor <;> rfl
+theorem judicial_application_like_jurisdiction_depends_on_commonwealthCharge :
+    (judicial_application_like_jurisdiction true false true = false) ∧
+      judicial_application_like_jurisdiction true true true = true := by constructor <;> rfl
+theorem judicial_application_like_jurisdiction_depends_on_subjectToConstitution80 :
+    (judicial_application_like_jurisdiction true true false = false) ∧
+      judicial_application_like_jurisdiction true true true = true := by constructor <;> rfl
+theorem judicial_application_like_jurisdiction_rejecting_assignment :
+    judicial_application_like_jurisdiction false false false = false := rfl
+
+/- Reviewed on 2026-12-18. On application the court may order amendment to remove a form or substance defect on terms it thinks fit.
+   Source: Judiciary Act 1903, C2024C00864, Part X — Criminal jurisdiction / Division 1 — Application of laws / section 68 Jurisdiction of State and Territory courts in criminal cases / subsection (4).
+   Source URL: https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub
+   Source SHA-256: 3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163
+   Extracted provision SHA-256: 36aadf57c502b4a2c0db44ba64f1ca245ab8fce97104918530d8fb74182dc9a6. -/
+def judicial_application_amend_information (courtExercisingSectionJurisdiction application defectInInformation : Bool) : Bool :=
+  (courtExercisingSectionJurisdiction && application && defectInInformation)
+theorem judicial_application_amend_information_satisfying_assignment :
+    judicial_application_amend_information true true true = true := rfl
+theorem judicial_application_amend_information_depends_on_courtExercisingSectionJurisdiction :
+    (judicial_application_amend_information false true true = false) ∧
+      judicial_application_amend_information true true true = true := by constructor <;> rfl
+theorem judicial_application_amend_information_depends_on_application :
+    (judicial_application_amend_information true false true = false) ∧
+      judicial_application_amend_information true true true = true := by constructor <;> rfl
+theorem judicial_application_amend_information_depends_on_defectInInformation :
+    (judicial_application_amend_information true true false = false) ∧
+      judicial_application_amend_information true true true = true := by constructor <;> rfl
+theorem judicial_application_amend_information_rejecting_assignment :
+    judicial_application_amend_information false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subject to (5A), the specified summary jurisdiction is conferred notwithstanding locality limits. The final flag denotes a locality limit that would otherwise apply.
+   Source: Judiciary Act 1903, C2024C00864, Part X — Criminal jurisdiction / Division 1 — Application of laws / section 68 Jurisdiction of State and Territory courts in criminal cases / subsection (5).
+   Source URL: https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub
+   Source SHA-256: 3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163
+   Extracted provision SHA-256: 36aadf57c502b4a2c0db44ba64f1ca245ab8fce97104918530d8fb74182dc9a6. -/
+def judicial_application_summary_locality (summaryJurisdiction section2Or7 localLimit : Bool) : Bool :=
+  (summaryJurisdiction && section2Or7 && localLimit)
+theorem judicial_application_summary_locality_satisfying_assignment :
+    judicial_application_summary_locality true true true = true := rfl
+theorem judicial_application_summary_locality_depends_on_summaryJurisdiction :
+    (judicial_application_summary_locality false true true = false) ∧
+      judicial_application_summary_locality true true true = true := by constructor <;> rfl
+theorem judicial_application_summary_locality_depends_on_section2Or7 :
+    (judicial_application_summary_locality true false true = false) ∧
+      judicial_application_summary_locality true true true = true := by constructor <;> rfl
+theorem judicial_application_summary_locality_depends_on_localLimit :
+    (judicial_application_summary_locality true true false = false) ∧
+      judicial_application_summary_locality true true true = true := by constructor <;> rfl
+theorem judicial_application_summary_locality_rejecting_assignment :
+    judicial_application_summary_locality false false false = false := rfl
+
+/- Reviewed on 2026-12-18. A State court may decline summary jurisdiction under (2) for an offence committed in another State if appropriate in all circumstances including public interest. Under (5B), State includes Territory.
+   Source: Judiciary Act 1903, C2024C00864, Part X — Criminal jurisdiction / Division 1 — Application of laws / section 68 Jurisdiction of State and Territory courts in criminal cases / subsection (5A).
+   Source URL: https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub
+   Source SHA-256: 3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163
+   Extracted provision SHA-256: 36aadf57c502b4a2c0db44ba64f1ca245ab8fce97104918530d8fb74182dc9a6. -/
+def judicial_application_decline_summary (stateCourt summaryUnder2 offenceOtherState courtAppropriate : Bool) : Bool :=
+  (stateCourt && summaryUnder2 && offenceOtherState && courtAppropriate)
+theorem judicial_application_decline_summary_satisfying_assignment :
+    judicial_application_decline_summary true true true true = true := rfl
+theorem judicial_application_decline_summary_depends_on_stateCourt :
+    (judicial_application_decline_summary false true true true = false) ∧
+      judicial_application_decline_summary true true true true = true := by constructor <;> rfl
+theorem judicial_application_decline_summary_depends_on_summaryUnder2 :
+    (judicial_application_decline_summary true false true true = false) ∧
+      judicial_application_decline_summary true true true true = true := by constructor <;> rfl
+theorem judicial_application_decline_summary_depends_on_offenceOtherState :
+    (judicial_application_decline_summary true true false true = false) ∧
+      judicial_application_decline_summary true true true true = true := by constructor <;> rfl
+theorem judicial_application_decline_summary_depends_on_courtAppropriate :
+    (judicial_application_decline_summary true true true false = false) ∧
+      judicial_application_decline_summary true true true true = true := by constructor <;> rfl
+theorem judicial_application_decline_summary_rejecting_assignment :
+    judicial_application_decline_summary false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. For subsection (5A), State includes Territory.
+   Source: Judiciary Act 1903, C2024C00864, Part X — Criminal jurisdiction / Division 1 — Application of laws / section 68 Jurisdiction of State and Territory courts in criminal cases / subsection (5B).
+   Source URL: https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub
+   Source SHA-256: 3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163
+   Extracted provision SHA-256: 36aadf57c502b4a2c0db44ba64f1ca245ab8fce97104918530d8fb74182dc9a6. -/
+def judicial_application_state_includes_territory (stateOrTerritory : Bool) : Bool :=
+  stateOrTerritory
+theorem judicial_application_state_includes_territory_satisfying_assignment :
+    judicial_application_state_includes_territory true = true := rfl
+theorem judicial_application_state_includes_territory_depends_on_stateOrTerritory :
+    (judicial_application_state_includes_territory false = false) ∧
+      judicial_application_state_includes_territory true = true := by constructor <;> rfl
+theorem judicial_application_state_includes_territory_rejecting_assignment :
+    judicial_application_state_includes_territory false = false := rfl
+
+/- Reviewed on 2026-12-18. The specified examination, commitment, trial and conviction jurisdiction for Commonwealth offences outside a State or Territory applies notwithstanding locality limits.
+   Source: Judiciary Act 1903, C2024C00864, Part X — Criminal jurisdiction / Division 1 — Application of laws / section 68 Jurisdiction of State and Territory courts in criminal cases / subsection (5C).
+   Source URL: https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub
+   Source SHA-256: 3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163
+   Extracted provision SHA-256: 36aadf57c502b4a2c0db44ba64f1ca245ab8fce97104918530d8fb74182dc9a6. -/
+def judicial_application_indictment_locality (indictmentJurisdiction offenceOutsideStateTerritory localityLimit : Bool) : Bool :=
+  (indictmentJurisdiction && offenceOutsideStateTerritory && localityLimit)
+theorem judicial_application_indictment_locality_satisfying_assignment :
+    judicial_application_indictment_locality true true true = true := rfl
+theorem judicial_application_indictment_locality_depends_on_indictmentJurisdiction :
+    (judicial_application_indictment_locality false true true = false) ∧
+      judicial_application_indictment_locality true true true = true := by constructor <;> rfl
+theorem judicial_application_indictment_locality_depends_on_offenceOutsideStateTerritory :
+    (judicial_application_indictment_locality true false true = false) ∧
+      judicial_application_indictment_locality true true true = true := by constructor <;> rfl
+theorem judicial_application_indictment_locality_depends_on_localityLimit :
+    (judicial_application_indictment_locality true true false = false) ∧
+      judicial_application_indictment_locality true true true = true := by constructor <;> rfl
+theorem judicial_application_indictment_locality_rejecting_assignment :
+    judicial_application_indictment_locality false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection (6) permits the stated arrest and custody route for a person who committed or is suspected of a Commonwealth offence in waters under Commonwealth sovereignty. Applicable State or Territory law is supplied.
+   Source: Judiciary Act 1903, C2024C00864, Part X — Criminal jurisdiction / Division 1 — Application of laws / section 68 Jurisdiction of State and Territory courts in criminal cases / subsection (6).
+   Source URL: https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub
+   Source SHA-256: 3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163
+   Extracted provision SHA-256: 36aadf57c502b4a2c0db44ba64f1ca245ab8fce97104918530d8fb74182dc9a6. -/
+def judicial_application_maritime_arrest (commonwealthOffenceCommittedOrSuspected foundInCommonwealthWaters applicableStateLaw : Bool) : Bool :=
+  (commonwealthOffenceCommittedOrSuspected && foundInCommonwealthWaters && applicableStateLaw)
+theorem judicial_application_maritime_arrest_satisfying_assignment :
+    judicial_application_maritime_arrest true true true = true := rfl
+theorem judicial_application_maritime_arrest_depends_on_commonwealthOffenceCommittedOrSuspected :
+    (judicial_application_maritime_arrest false true true = false) ∧
+      judicial_application_maritime_arrest true true true = true := by constructor <;> rfl
+theorem judicial_application_maritime_arrest_depends_on_foundInCommonwealthWaters :
+    (judicial_application_maritime_arrest true false true = false) ∧
+      judicial_application_maritime_arrest true true true = true := by constructor <;> rfl
+theorem judicial_application_maritime_arrest_depends_on_applicableStateLaw :
+    (judicial_application_maritime_arrest true true false = false) ∧
+      judicial_application_maritime_arrest true true true = true := by constructor <;> rfl
+theorem judicial_application_maritime_arrest_rejecting_assignment :
+    judicial_application_maritime_arrest false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The incorporated procedure includes qualifying committal for sentence or other dealing after a guilty plea to a charge prosecutable on indictment.
+   Source: Judiciary Act 1903, C2024C00864, Part X — Criminal jurisdiction / Division 1 — Application of laws / section 68 Jurisdiction of State and Territory courts in criminal cases / subsection (7).
+   Source URL: https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub
+   Source SHA-256: 3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163
+   Extracted provision SHA-256: 36aadf57c502b4a2c0db44ba64f1ca245ab8fce97104918530d8fb74182dc9a6. -/
+def judicial_application_guilty_committal (summaryProceeding guiltyPlea indictableCharge qualifyingStateProcedure : Bool) : Bool :=
+  (summaryProceeding && guiltyPlea && indictableCharge && qualifyingStateProcedure)
+theorem judicial_application_guilty_committal_satisfying_assignment :
+    judicial_application_guilty_committal true true true true = true := rfl
+theorem judicial_application_guilty_committal_depends_on_summaryProceeding :
+    (judicial_application_guilty_committal false true true true = false) ∧
+      judicial_application_guilty_committal true true true true = true := by constructor <;> rfl
+theorem judicial_application_guilty_committal_depends_on_guiltyPlea :
+    (judicial_application_guilty_committal true false true true = false) ∧
+      judicial_application_guilty_committal true true true true = true := by constructor <;> rfl
+theorem judicial_application_guilty_committal_depends_on_indictableCharge :
+    (judicial_application_guilty_committal true true false true = false) ∧
+      judicial_application_guilty_committal true true true true = true := by constructor <;> rfl
+theorem judicial_application_guilty_committal_depends_on_qualifyingStateProcedure :
+    (judicial_application_guilty_committal true true true false = false) ∧
+      judicial_application_guilty_committal true true true true = true := by constructor <;> rfl
+theorem judicial_application_guilty_committal_rejecting_assignment :
+    judicial_application_guilty_committal false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The procedure may apply despite the ordinary prosecution mode unless a later Act specifically provides otherwise.
+   Source: Judiciary Act 1903, C2024C00864, Part X — Criminal jurisdiction / Division 1 — Application of laws / section 68 Jurisdiction of State and Territory courts in criminal cases / subsection (8).
+   Source URL: https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub
+   Source SHA-256: 3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163
+   Extracted provision SHA-256: 36aadf57c502b4a2c0db44ba64f1ca245ab8fce97104918530d8fb74182dc9a6. -/
+def judicial_application_later_exception (qualifyingProcedure laterActSpecificallyOtherwise : Bool) : Bool :=
+  (qualifyingProcedure && (!laterActSpecificallyOtherwise))
+theorem judicial_application_later_exception_satisfying_assignment :
+    judicial_application_later_exception true false = true := rfl
+theorem judicial_application_later_exception_depends_on_qualifyingProcedure :
+    (judicial_application_later_exception false false = false) ∧
+      judicial_application_later_exception true false = true := by constructor <;> rfl
+theorem judicial_application_later_exception_depends_on_laterActSpecificallyOtherwise :
+    (judicial_application_later_exception true false = true) ∧
+      judicial_application_later_exception true true = false := by constructor <;> rfl
+theorem judicial_application_later_exception_rejecting_assignment :
+    judicial_application_later_exception false false = false := rfl
+
+/- Reviewed on 2026-12-18. A reference to indictable offences in the qualifying State or Territory provision includes Commonwealth offences prosecutable on indictment.
+   Source: Judiciary Act 1903, C2024C00864, Part X — Criminal jurisdiction / Division 1 — Application of laws / section 68 Jurisdiction of State and Territory courts in criminal cases / subsection (9).
+   Source URL: https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub
+   Source SHA-256: 3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163
+   Extracted provision SHA-256: 36aadf57c502b4a2c0db44ba64f1ca245ab8fce97104918530d8fb74182dc9a6. -/
+def judicial_application_indictable_reference (qualifyingStateProvision referenceToIndictable commonwealthIndictable : Bool) : Bool :=
+  (qualifyingStateProvision && referenceToIndictable && commonwealthIndictable)
+theorem judicial_application_indictable_reference_satisfying_assignment :
+    judicial_application_indictable_reference true true true = true := rfl
+theorem judicial_application_indictable_reference_depends_on_qualifyingStateProvision :
+    (judicial_application_indictable_reference false true true = false) ∧
+      judicial_application_indictable_reference true true true = true := by constructor <;> rfl
+theorem judicial_application_indictable_reference_depends_on_referenceToIndictable :
+    (judicial_application_indictable_reference true false true = false) ∧
+      judicial_application_indictable_reference true true true = true := by constructor <;> rfl
+theorem judicial_application_indictable_reference_depends_on_commonwealthIndictable :
+    (judicial_application_indictable_reference true true false = false) ∧
+      judicial_application_indictable_reference true true true = true := by constructor <;> rfl
+theorem judicial_application_indictable_reference_rejecting_assignment :
+    judicial_application_indictable_reference false false false = false := rfl
+
+/- Reviewed on 2026-12-18. For determining the available sentence, a person sentenced under the qualifying procedure by an indictment court is deemed prosecuted and convicted on indictment there.
+   Source: Judiciary Act 1903, C2024C00864, Part X — Criminal jurisdiction / Division 1 — Application of laws / section 68 Jurisdiction of State and Territory courts in criminal cases / subsection (10).
+   Source URL: https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub
+   Source SHA-256: 3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163
+   Extracted provision SHA-256: 36aadf57c502b4a2c0db44ba64f1ca245ab8fce97104918530d8fb74182dc9a6. -/
+def judicial_application_sentence_deeming (qualifyingProcedure sentencingByIndictmentCourt : Bool) : Bool :=
+  (qualifyingProcedure && sentencingByIndictmentCourt)
+theorem judicial_application_sentence_deeming_satisfying_assignment :
+    judicial_application_sentence_deeming true true = true := rfl
+theorem judicial_application_sentence_deeming_depends_on_qualifyingProcedure :
+    (judicial_application_sentence_deeming false true = false) ∧
+      judicial_application_sentence_deeming true true = true := by constructor <;> rfl
+theorem judicial_application_sentence_deeming_depends_on_sentencingByIndictmentCourt :
+    (judicial_application_sentence_deeming true false = false) ∧
+      judicial_application_sentence_deeming true true = true := by constructor <;> rfl
+theorem judicial_application_sentence_deeming_rejecting_assignment :
+    judicial_application_sentence_deeming false false = false := rfl
+
+/- Reviewed on 2026-12-18. Section 68 does not exclude or limit other arrest powers or jurisdiction conferred by another law.
+   Source: Judiciary Act 1903, C2024C00864, Part X — Criminal jurisdiction / Division 1 — Application of laws / section 68 Jurisdiction of State and Territory courts in criminal cases / subsection (11).
+   Source URL: https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub
+   Source SHA-256: 3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163
+   Extracted provision SHA-256: 36aadf57c502b4a2c0db44ba64f1ca245ab8fce97104918530d8fb74182dc9a6. -/
+def judicial_application_other_powers_preserved (powerOrJurisdictionUnderOtherLaw : Bool) : Bool :=
+  powerOrJurisdictionUnderOtherLaw
+theorem judicial_application_other_powers_preserved_satisfying_assignment :
+    judicial_application_other_powers_preserved true = true := rfl
+theorem judicial_application_other_powers_preserved_depends_on_powerOrJurisdictionUnderOtherLaw :
+    (judicial_application_other_powers_preserved false = false) ∧
+      judicial_application_other_powers_preserved true = true := by constructor <;> rfl
+theorem judicial_application_other_powers_preserved_rejecting_assignment :
+    judicial_application_other_powers_preserved false = false := rfl
+
+/- Reviewed on 2026-12-18. Applicable State or Territory laws bind courts exercising federal jurisdiction there unless the Constitution or Commonwealth law otherwise provides. This includes procedure, evidence and witness competence.
+   Source: Judiciary Act 1903, C2024C00864, Part XI — Supplementary provisions / Division 2 — Application of laws / section 79 State or Territory laws to govern where applicable / subsection (1).
+   Source URL: https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub
+   Source SHA-256: 3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163
+   Extracted provision SHA-256: 725cfc34858e50d9b8040086ec55a0c57401adbc50d3bdaaec4deac1b432c08a. -/
+def judicial_application_state_law (federalJurisdiction inStateOrTerritory lawApplicable constitutionOtherwise commonwealthOtherwise : Bool) : Bool :=
+  ((federalJurisdiction && inStateOrTerritory && lawApplicable) && (!(constitutionOtherwise || commonwealthOtherwise)))
+theorem judicial_application_state_law_satisfying_assignment :
+    judicial_application_state_law true true true false false = true := rfl
+theorem judicial_application_state_law_depends_on_federalJurisdiction :
+    (judicial_application_state_law false true true false false = false) ∧
+      judicial_application_state_law true true true false false = true := by constructor <;> rfl
+theorem judicial_application_state_law_depends_on_inStateOrTerritory :
+    (judicial_application_state_law true false true false false = false) ∧
+      judicial_application_state_law true true true false false = true := by constructor <;> rfl
+theorem judicial_application_state_law_depends_on_lawApplicable :
+    (judicial_application_state_law true true false false false = false) ∧
+      judicial_application_state_law true true true false false = true := by constructor <;> rfl
+theorem judicial_application_state_law_depends_on_constitutionOtherwise :
+    (judicial_application_state_law true true true false false = true) ∧
+      judicial_application_state_law true true true true false = false := by constructor <;> rfl
+theorem judicial_application_state_law_depends_on_commonwealthOtherwise :
+    (judicial_application_state_law true true true false false = true) ∧
+      judicial_application_state_law true true true false true = false := by constructor <;> rfl
+theorem judicial_application_state_law_rejecting_assignment :
+    judicial_application_state_law false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Paragraph (1A)(a) uses the State or Territory specified by subsection 68C(5) where that paragraph applies.
+   Source: Judiciary Act 1903, C2024C00864, Part XI — Supplementary provisions / Division 2 — Application of laws / section 79 State or Territory laws to govern where applicable / subsection (1A).
+   Source URL: https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub
+   Source SHA-256: 3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163
+   Extracted provision SHA-256: 725cfc34858e50d9b8040086ec55a0c57401adbc50d3bdaaec4deac1b432c08a. -/
+def judicial_application_special_location (section68CLocationApplies : Bool) : Bool :=
+  section68CLocationApplies
+theorem judicial_application_special_location_satisfying_assignment :
+    judicial_application_special_location true = true := rfl
+theorem judicial_application_special_location_depends_on_section68CLocationApplies :
+    (judicial_application_special_location false = false) ∧
+      judicial_application_special_location true = true := by constructor <;> rfl
+theorem judicial_application_special_location_rejecting_assignment :
+    judicial_application_special_location false = false := rfl
+
+/- Reviewed on 2026-12-18. Otherwise a transferred or remitted proceeding uses the receiving State or Territory.
+   Source: Judiciary Act 1903, C2024C00864, Part XI — Supplementary provisions / Division 2 — Application of laws / section 79 State or Territory laws to govern where applicable / subsection (1A).
+   Source URL: https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub
+   Source SHA-256: 3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163
+   Extracted provision SHA-256: 725cfc34858e50d9b8040086ec55a0c57401adbc50d3bdaaec4deac1b432c08a. -/
+def judicial_application_transferred_location (section68CLocationApplies transferredOrRemitted : Bool) : Bool :=
+  ((!section68CLocationApplies) && transferredOrRemitted)
+theorem judicial_application_transferred_location_satisfying_assignment :
+    judicial_application_transferred_location false true = true := rfl
+theorem judicial_application_transferred_location_depends_on_section68CLocationApplies :
+    (judicial_application_transferred_location false true = true) ∧
+      judicial_application_transferred_location true true = false := by constructor <;> rfl
+theorem judicial_application_transferred_location_depends_on_transferredOrRemitted :
+    (judicial_application_transferred_location false false = false) ∧
+      judicial_application_transferred_location false true = true := by constructor <;> rfl
+theorem judicial_application_transferred_location_rejecting_assignment :
+    judicial_application_transferred_location false false = false := rfl
+
+/- Reviewed on 2026-12-18. Otherwise the proceeding uses the State or Territory in which it commenced.
+   Source: Judiciary Act 1903, C2024C00864, Part XI — Supplementary provisions / Division 2 — Application of laws / section 79 State or Territory laws to govern where applicable / subsection (1A).
+   Source URL: https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub
+   Source SHA-256: 3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163
+   Extracted provision SHA-256: 725cfc34858e50d9b8040086ec55a0c57401adbc50d3bdaaec4deac1b432c08a. -/
+def judicial_application_commenced_location (section68CLocationApplies transferredOrRemitted : Bool) : Bool :=
+  ((!section68CLocationApplies) && (!transferredOrRemitted))
+theorem judicial_application_commenced_location_satisfying_assignment :
+    judicial_application_commenced_location false false = true := rfl
+theorem judicial_application_commenced_location_depends_on_section68CLocationApplies :
+    (judicial_application_commenced_location false false = true) ∧
+      judicial_application_commenced_location true false = false := by constructor <;> rfl
+theorem judicial_application_commenced_location_depends_on_transferredOrRemitted :
+    (judicial_application_commenced_location false false = true) ∧
+      judicial_application_commenced_location false true = false := by constructor <;> rfl
+theorem judicial_application_commenced_location_rejecting_assignment :
+    judicial_application_commenced_location false true = false := rfl
+
+/- Reviewed on 2026-12-18. Subsections (2)–(3) preserve applicable State or Territory law for suits to recover amounts paid in connection with an invalidly purported tax, including limitation, notice and passing-on rules.
+   Source: Judiciary Act 1903, C2024C00864, Part XI — Supplementary provisions / Division 2 — Application of laws / section 79 State or Territory laws to govern where applicable / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub
+   Source SHA-256: 3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163
+   Extracted provision SHA-256: 725cfc34858e50d9b8040086ec55a0c57401adbc50d3bdaaec4deac1b432c08a. -/
+def judicial_application_invalid_tax_law (invalidStateTaxRecoverySuit lawOtherwiseApplicable : Bool) : Bool :=
+  (invalidStateTaxRecoverySuit && lawOtherwiseApplicable)
+theorem judicial_application_invalid_tax_law_satisfying_assignment :
+    judicial_application_invalid_tax_law true true = true := rfl
+theorem judicial_application_invalid_tax_law_depends_on_invalidStateTaxRecoverySuit :
+    (judicial_application_invalid_tax_law false true = false) ∧
+      judicial_application_invalid_tax_law true true = true := by constructor <;> rfl
+theorem judicial_application_invalid_tax_law_depends_on_lawOtherwiseApplicable :
+    (judicial_application_invalid_tax_law true false = false) ∧
+      judicial_application_invalid_tax_law true true = true := by constructor <;> rfl
+theorem judicial_application_invalid_tax_law_rejecting_assignment :
+    judicial_application_invalid_tax_law false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection (4) gives examples of amounts paid in connection with a tax. The list is not exhaustive.
+   Source: Judiciary Act 1903, C2024C00864, Part XI — Supplementary provisions / Division 2 — Application of laws / section 79 State or Territory laws to govern where applicable / subsection (4).
+   Source URL: https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub
+   Source SHA-256: 3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163
+   Extracted provision SHA-256: 725cfc34858e50d9b8040086ec55a0c57401adbc50d3bdaaec4deac1b432c08a. -/
+def judicial_application_tax_examples (taxPayment latePaymentPenalty insufficientPaymentPenalty customerPaymentReferableToTax : Bool) : Bool :=
+  (taxPayment || latePaymentPenalty || insufficientPaymentPenalty || customerPaymentReferableToTax)
+theorem judicial_application_tax_examples_satisfying_assignment :
+    judicial_application_tax_examples false false false true = true := rfl
+theorem judicial_application_tax_examples_depends_on_taxPayment :
+    (judicial_application_tax_examples false false false false = false) ∧
+      judicial_application_tax_examples true false false false = true := by constructor <;> rfl
+theorem judicial_application_tax_examples_depends_on_latePaymentPenalty :
+    (judicial_application_tax_examples false false false false = false) ∧
+      judicial_application_tax_examples false true false false = true := by constructor <;> rfl
+theorem judicial_application_tax_examples_depends_on_insufficientPaymentPenalty :
+    (judicial_application_tax_examples false false false false = false) ∧
+      judicial_application_tax_examples false false true false = true := by constructor <;> rfl
+theorem judicial_application_tax_examples_depends_on_customerPaymentReferableToTax :
+    (judicial_application_tax_examples false false false false = false) ∧
+      judicial_application_tax_examples false false false true = true := by constructor <;> rfl
+theorem judicial_application_tax_examples_rejecting_assignment :
+    judicial_application_tax_examples false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Australian common law, as constitutionally and locally modified, governs federal jurisdiction where Commonwealth laws do not apply or are insufficient for the stated purposes, so far as applicable and consistent.
+   Source: Judiciary Act 1903, C2024C00864, Part XI — Supplementary provisions / Division 2 — Application of laws / section 80 Common law to govern.
+   Source URL: https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub
+   Source SHA-256: 3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163
+   Extracted provision SHA-256: bca3964c42269c0df6f79ce49eeba35537b7797baacca2bd1271fc7d722d1401. -/
+def judicial_application_common_law (commonwealthLawInapplicable commonwealthLawInsufficient applicable consistentConstitution consistentCommonwealthLaw : Bool) : Bool :=
+  ((commonwealthLawInapplicable || commonwealthLawInsufficient) && (applicable && consistentConstitution && consistentCommonwealthLaw))
+theorem judicial_application_common_law_satisfying_assignment :
+    judicial_application_common_law false true true true true = true := rfl
+theorem judicial_application_common_law_depends_on_commonwealthLawInapplicable :
+    (judicial_application_common_law false false true true true = false) ∧
+      judicial_application_common_law true false true true true = true := by constructor <;> rfl
+theorem judicial_application_common_law_depends_on_commonwealthLawInsufficient :
+    (judicial_application_common_law false false true true true = false) ∧
+      judicial_application_common_law false true true true true = true := by constructor <;> rfl
+theorem judicial_application_common_law_depends_on_applicable :
+    (judicial_application_common_law false true false true true = false) ∧
+      judicial_application_common_law false true true true true = true := by constructor <;> rfl
+theorem judicial_application_common_law_depends_on_consistentConstitution :
+    (judicial_application_common_law false true true false true = false) ∧
+      judicial_application_common_law false true true true true = true := by constructor <;> rfl
+theorem judicial_application_common_law_depends_on_consistentCommonwealthLaw :
+    (judicial_application_common_law false true true true false = false) ∧
+      judicial_application_common_law false true true true true = true := by constructor <;> rfl
+theorem judicial_application_common_law_rejecting_assignment :
+    judicial_application_common_law false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Section 80 refers to Australian common law as modified by the Constitution and statute law in force in the State or Territory where the court is held.
+   Source: Judiciary Act 1903, C2024C00864, Part XI — Supplementary provisions / Division 2 — Application of laws / section 80 Common law to govern.
+   Source URL: https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub
+   Source SHA-256: 3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163
+   Extracted provision SHA-256: bca3964c42269c0df6f79ce49eeba35537b7797baacca2bd1271fc7d722d1401. -/
+def judicial_application_local_modification (commonLawApplies localStatuteModifies : Bool) : Bool :=
+  (commonLawApplies && localStatuteModifies)
+theorem judicial_application_local_modification_satisfying_assignment :
+    judicial_application_local_modification true true = true := rfl
+theorem judicial_application_local_modification_depends_on_commonLawApplies :
+    (judicial_application_local_modification false true = false) ∧
+      judicial_application_local_modification true true = true := by constructor <;> rfl
+theorem judicial_application_local_modification_depends_on_localStatuteModifies :
+    (judicial_application_local_modification true false = false) ∧
+      judicial_application_local_modification true true = true := by constructor <;> rfl
+theorem judicial_application_local_modification_rejecting_assignment :
+    judicial_application_local_modification false false = false := rfl
+
 def judiciary_39b_officer_writ_truth_table : List Bool :=
   (booleanAssignments 2).map (fun inputs =>
     match inputs with
@@ -1218,5 +1647,257 @@ theorem judicial_removal_without_hearing_input_assignments_are_distinct : (boole
 theorem judicial_removal_without_hearing_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
 theorem judicial_removal_without_hearing_truth_table_true_count : booleanTrueCount judicial_removal_without_hearing_truth_table = 1 := by decide
 theorem judicial_removal_without_hearing_truth_table_false_count : booleanFalseCount judicial_removal_without_hearing_truth_table = 1 := by decide
+
+def judicial_application_procedure_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [stateTerritoryProcedure, commonwealthCharge, jurisdictionConferred, applicable] =>
+        judicial_application_procedure stateTerritoryProcedure commonwealthCharge jurisdictionConferred applicable
+    | _ => false)
+theorem judicial_application_procedure_truth_table_row_count : judicial_application_procedure_truth_table.length = 16 := by simp [judicial_application_procedure_truth_table, booleanAssignments_length]
+theorem judicial_application_procedure_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem judicial_application_procedure_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem judicial_application_procedure_truth_table_true_count : booleanTrueCount judicial_application_procedure_truth_table = 1 := by decide
+theorem judicial_application_procedure_truth_table_false_count : booleanFalseCount judicial_application_procedure_truth_table = 15 := by decide
+
+def judicial_application_like_jurisdiction_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [courtExercisesCorrespondingJurisdiction, commonwealthCharge, subjectToConstitution80] =>
+        judicial_application_like_jurisdiction courtExercisesCorrespondingJurisdiction commonwealthCharge subjectToConstitution80
+    | _ => false)
+theorem judicial_application_like_jurisdiction_truth_table_row_count : judicial_application_like_jurisdiction_truth_table.length = 8 := by simp [judicial_application_like_jurisdiction_truth_table, booleanAssignments_length]
+theorem judicial_application_like_jurisdiction_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem judicial_application_like_jurisdiction_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem judicial_application_like_jurisdiction_truth_table_true_count : booleanTrueCount judicial_application_like_jurisdiction_truth_table = 1 := by decide
+theorem judicial_application_like_jurisdiction_truth_table_false_count : booleanFalseCount judicial_application_like_jurisdiction_truth_table = 7 := by decide
+
+def judicial_application_amend_information_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [courtExercisingSectionJurisdiction, application, defectInInformation] =>
+        judicial_application_amend_information courtExercisingSectionJurisdiction application defectInInformation
+    | _ => false)
+theorem judicial_application_amend_information_truth_table_row_count : judicial_application_amend_information_truth_table.length = 8 := by simp [judicial_application_amend_information_truth_table, booleanAssignments_length]
+theorem judicial_application_amend_information_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem judicial_application_amend_information_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem judicial_application_amend_information_truth_table_true_count : booleanTrueCount judicial_application_amend_information_truth_table = 1 := by decide
+theorem judicial_application_amend_information_truth_table_false_count : booleanFalseCount judicial_application_amend_information_truth_table = 7 := by decide
+
+def judicial_application_summary_locality_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [summaryJurisdiction, section2Or7, localLimit] =>
+        judicial_application_summary_locality summaryJurisdiction section2Or7 localLimit
+    | _ => false)
+theorem judicial_application_summary_locality_truth_table_row_count : judicial_application_summary_locality_truth_table.length = 8 := by simp [judicial_application_summary_locality_truth_table, booleanAssignments_length]
+theorem judicial_application_summary_locality_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem judicial_application_summary_locality_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem judicial_application_summary_locality_truth_table_true_count : booleanTrueCount judicial_application_summary_locality_truth_table = 1 := by decide
+theorem judicial_application_summary_locality_truth_table_false_count : booleanFalseCount judicial_application_summary_locality_truth_table = 7 := by decide
+
+def judicial_application_decline_summary_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [stateCourt, summaryUnder2, offenceOtherState, courtAppropriate] =>
+        judicial_application_decline_summary stateCourt summaryUnder2 offenceOtherState courtAppropriate
+    | _ => false)
+theorem judicial_application_decline_summary_truth_table_row_count : judicial_application_decline_summary_truth_table.length = 16 := by simp [judicial_application_decline_summary_truth_table, booleanAssignments_length]
+theorem judicial_application_decline_summary_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem judicial_application_decline_summary_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem judicial_application_decline_summary_truth_table_true_count : booleanTrueCount judicial_application_decline_summary_truth_table = 1 := by decide
+theorem judicial_application_decline_summary_truth_table_false_count : booleanFalseCount judicial_application_decline_summary_truth_table = 15 := by decide
+
+def judicial_application_state_includes_territory_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [stateOrTerritory] =>
+        judicial_application_state_includes_territory stateOrTerritory
+    | _ => false)
+theorem judicial_application_state_includes_territory_truth_table_row_count : judicial_application_state_includes_territory_truth_table.length = 2 := by simp [judicial_application_state_includes_territory_truth_table, booleanAssignments_length]
+theorem judicial_application_state_includes_territory_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem judicial_application_state_includes_territory_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem judicial_application_state_includes_territory_truth_table_true_count : booleanTrueCount judicial_application_state_includes_territory_truth_table = 1 := by decide
+theorem judicial_application_state_includes_territory_truth_table_false_count : booleanFalseCount judicial_application_state_includes_territory_truth_table = 1 := by decide
+
+def judicial_application_indictment_locality_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [indictmentJurisdiction, offenceOutsideStateTerritory, localityLimit] =>
+        judicial_application_indictment_locality indictmentJurisdiction offenceOutsideStateTerritory localityLimit
+    | _ => false)
+theorem judicial_application_indictment_locality_truth_table_row_count : judicial_application_indictment_locality_truth_table.length = 8 := by simp [judicial_application_indictment_locality_truth_table, booleanAssignments_length]
+theorem judicial_application_indictment_locality_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem judicial_application_indictment_locality_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem judicial_application_indictment_locality_truth_table_true_count : booleanTrueCount judicial_application_indictment_locality_truth_table = 1 := by decide
+theorem judicial_application_indictment_locality_truth_table_false_count : booleanFalseCount judicial_application_indictment_locality_truth_table = 7 := by decide
+
+def judicial_application_maritime_arrest_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [commonwealthOffenceCommittedOrSuspected, foundInCommonwealthWaters, applicableStateLaw] =>
+        judicial_application_maritime_arrest commonwealthOffenceCommittedOrSuspected foundInCommonwealthWaters applicableStateLaw
+    | _ => false)
+theorem judicial_application_maritime_arrest_truth_table_row_count : judicial_application_maritime_arrest_truth_table.length = 8 := by simp [judicial_application_maritime_arrest_truth_table, booleanAssignments_length]
+theorem judicial_application_maritime_arrest_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem judicial_application_maritime_arrest_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem judicial_application_maritime_arrest_truth_table_true_count : booleanTrueCount judicial_application_maritime_arrest_truth_table = 1 := by decide
+theorem judicial_application_maritime_arrest_truth_table_false_count : booleanFalseCount judicial_application_maritime_arrest_truth_table = 7 := by decide
+
+def judicial_application_guilty_committal_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [summaryProceeding, guiltyPlea, indictableCharge, qualifyingStateProcedure] =>
+        judicial_application_guilty_committal summaryProceeding guiltyPlea indictableCharge qualifyingStateProcedure
+    | _ => false)
+theorem judicial_application_guilty_committal_truth_table_row_count : judicial_application_guilty_committal_truth_table.length = 16 := by simp [judicial_application_guilty_committal_truth_table, booleanAssignments_length]
+theorem judicial_application_guilty_committal_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem judicial_application_guilty_committal_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem judicial_application_guilty_committal_truth_table_true_count : booleanTrueCount judicial_application_guilty_committal_truth_table = 1 := by decide
+theorem judicial_application_guilty_committal_truth_table_false_count : booleanFalseCount judicial_application_guilty_committal_truth_table = 15 := by decide
+
+def judicial_application_later_exception_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [qualifyingProcedure, laterActSpecificallyOtherwise] =>
+        judicial_application_later_exception qualifyingProcedure laterActSpecificallyOtherwise
+    | _ => false)
+theorem judicial_application_later_exception_truth_table_row_count : judicial_application_later_exception_truth_table.length = 4 := by simp [judicial_application_later_exception_truth_table, booleanAssignments_length]
+theorem judicial_application_later_exception_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem judicial_application_later_exception_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem judicial_application_later_exception_truth_table_true_count : booleanTrueCount judicial_application_later_exception_truth_table = 1 := by decide
+theorem judicial_application_later_exception_truth_table_false_count : booleanFalseCount judicial_application_later_exception_truth_table = 3 := by decide
+
+def judicial_application_indictable_reference_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [qualifyingStateProvision, referenceToIndictable, commonwealthIndictable] =>
+        judicial_application_indictable_reference qualifyingStateProvision referenceToIndictable commonwealthIndictable
+    | _ => false)
+theorem judicial_application_indictable_reference_truth_table_row_count : judicial_application_indictable_reference_truth_table.length = 8 := by simp [judicial_application_indictable_reference_truth_table, booleanAssignments_length]
+theorem judicial_application_indictable_reference_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem judicial_application_indictable_reference_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem judicial_application_indictable_reference_truth_table_true_count : booleanTrueCount judicial_application_indictable_reference_truth_table = 1 := by decide
+theorem judicial_application_indictable_reference_truth_table_false_count : booleanFalseCount judicial_application_indictable_reference_truth_table = 7 := by decide
+
+def judicial_application_sentence_deeming_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [qualifyingProcedure, sentencingByIndictmentCourt] =>
+        judicial_application_sentence_deeming qualifyingProcedure sentencingByIndictmentCourt
+    | _ => false)
+theorem judicial_application_sentence_deeming_truth_table_row_count : judicial_application_sentence_deeming_truth_table.length = 4 := by simp [judicial_application_sentence_deeming_truth_table, booleanAssignments_length]
+theorem judicial_application_sentence_deeming_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem judicial_application_sentence_deeming_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem judicial_application_sentence_deeming_truth_table_true_count : booleanTrueCount judicial_application_sentence_deeming_truth_table = 1 := by decide
+theorem judicial_application_sentence_deeming_truth_table_false_count : booleanFalseCount judicial_application_sentence_deeming_truth_table = 3 := by decide
+
+def judicial_application_other_powers_preserved_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [powerOrJurisdictionUnderOtherLaw] =>
+        judicial_application_other_powers_preserved powerOrJurisdictionUnderOtherLaw
+    | _ => false)
+theorem judicial_application_other_powers_preserved_truth_table_row_count : judicial_application_other_powers_preserved_truth_table.length = 2 := by simp [judicial_application_other_powers_preserved_truth_table, booleanAssignments_length]
+theorem judicial_application_other_powers_preserved_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem judicial_application_other_powers_preserved_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem judicial_application_other_powers_preserved_truth_table_true_count : booleanTrueCount judicial_application_other_powers_preserved_truth_table = 1 := by decide
+theorem judicial_application_other_powers_preserved_truth_table_false_count : booleanFalseCount judicial_application_other_powers_preserved_truth_table = 1 := by decide
+
+def judicial_application_state_law_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [federalJurisdiction, inStateOrTerritory, lawApplicable, constitutionOtherwise, commonwealthOtherwise] =>
+        judicial_application_state_law federalJurisdiction inStateOrTerritory lawApplicable constitutionOtherwise commonwealthOtherwise
+    | _ => false)
+theorem judicial_application_state_law_truth_table_row_count : judicial_application_state_law_truth_table.length = 32 := by simp [judicial_application_state_law_truth_table, booleanAssignments_length]
+theorem judicial_application_state_law_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem judicial_application_state_law_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem judicial_application_state_law_truth_table_true_count : booleanTrueCount judicial_application_state_law_truth_table = 1 := by decide
+theorem judicial_application_state_law_truth_table_false_count : booleanFalseCount judicial_application_state_law_truth_table = 31 := by decide
+
+def judicial_application_special_location_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [section68CLocationApplies] =>
+        judicial_application_special_location section68CLocationApplies
+    | _ => false)
+theorem judicial_application_special_location_truth_table_row_count : judicial_application_special_location_truth_table.length = 2 := by simp [judicial_application_special_location_truth_table, booleanAssignments_length]
+theorem judicial_application_special_location_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem judicial_application_special_location_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem judicial_application_special_location_truth_table_true_count : booleanTrueCount judicial_application_special_location_truth_table = 1 := by decide
+theorem judicial_application_special_location_truth_table_false_count : booleanFalseCount judicial_application_special_location_truth_table = 1 := by decide
+
+def judicial_application_transferred_location_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [section68CLocationApplies, transferredOrRemitted] =>
+        judicial_application_transferred_location section68CLocationApplies transferredOrRemitted
+    | _ => false)
+theorem judicial_application_transferred_location_truth_table_row_count : judicial_application_transferred_location_truth_table.length = 4 := by simp [judicial_application_transferred_location_truth_table, booleanAssignments_length]
+theorem judicial_application_transferred_location_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem judicial_application_transferred_location_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem judicial_application_transferred_location_truth_table_true_count : booleanTrueCount judicial_application_transferred_location_truth_table = 1 := by decide
+theorem judicial_application_transferred_location_truth_table_false_count : booleanFalseCount judicial_application_transferred_location_truth_table = 3 := by decide
+
+def judicial_application_commenced_location_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [section68CLocationApplies, transferredOrRemitted] =>
+        judicial_application_commenced_location section68CLocationApplies transferredOrRemitted
+    | _ => false)
+theorem judicial_application_commenced_location_truth_table_row_count : judicial_application_commenced_location_truth_table.length = 4 := by simp [judicial_application_commenced_location_truth_table, booleanAssignments_length]
+theorem judicial_application_commenced_location_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem judicial_application_commenced_location_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem judicial_application_commenced_location_truth_table_true_count : booleanTrueCount judicial_application_commenced_location_truth_table = 1 := by decide
+theorem judicial_application_commenced_location_truth_table_false_count : booleanFalseCount judicial_application_commenced_location_truth_table = 3 := by decide
+
+def judicial_application_invalid_tax_law_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [invalidStateTaxRecoverySuit, lawOtherwiseApplicable] =>
+        judicial_application_invalid_tax_law invalidStateTaxRecoverySuit lawOtherwiseApplicable
+    | _ => false)
+theorem judicial_application_invalid_tax_law_truth_table_row_count : judicial_application_invalid_tax_law_truth_table.length = 4 := by simp [judicial_application_invalid_tax_law_truth_table, booleanAssignments_length]
+theorem judicial_application_invalid_tax_law_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem judicial_application_invalid_tax_law_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem judicial_application_invalid_tax_law_truth_table_true_count : booleanTrueCount judicial_application_invalid_tax_law_truth_table = 1 := by decide
+theorem judicial_application_invalid_tax_law_truth_table_false_count : booleanFalseCount judicial_application_invalid_tax_law_truth_table = 3 := by decide
+
+def judicial_application_tax_examples_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [taxPayment, latePaymentPenalty, insufficientPaymentPenalty, customerPaymentReferableToTax] =>
+        judicial_application_tax_examples taxPayment latePaymentPenalty insufficientPaymentPenalty customerPaymentReferableToTax
+    | _ => false)
+theorem judicial_application_tax_examples_truth_table_row_count : judicial_application_tax_examples_truth_table.length = 16 := by simp [judicial_application_tax_examples_truth_table, booleanAssignments_length]
+theorem judicial_application_tax_examples_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem judicial_application_tax_examples_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem judicial_application_tax_examples_truth_table_true_count : booleanTrueCount judicial_application_tax_examples_truth_table = 15 := by decide
+theorem judicial_application_tax_examples_truth_table_false_count : booleanFalseCount judicial_application_tax_examples_truth_table = 1 := by decide
+
+def judicial_application_common_law_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [commonwealthLawInapplicable, commonwealthLawInsufficient, applicable, consistentConstitution, consistentCommonwealthLaw] =>
+        judicial_application_common_law commonwealthLawInapplicable commonwealthLawInsufficient applicable consistentConstitution consistentCommonwealthLaw
+    | _ => false)
+theorem judicial_application_common_law_truth_table_row_count : judicial_application_common_law_truth_table.length = 32 := by simp [judicial_application_common_law_truth_table, booleanAssignments_length]
+theorem judicial_application_common_law_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem judicial_application_common_law_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem judicial_application_common_law_truth_table_true_count : booleanTrueCount judicial_application_common_law_truth_table = 3 := by decide
+theorem judicial_application_common_law_truth_table_false_count : booleanFalseCount judicial_application_common_law_truth_table = 29 := by decide
+
+def judicial_application_local_modification_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [commonLawApplies, localStatuteModifies] =>
+        judicial_application_local_modification commonLawApplies localStatuteModifies
+    | _ => false)
+theorem judicial_application_local_modification_truth_table_row_count : judicial_application_local_modification_truth_table.length = 4 := by simp [judicial_application_local_modification_truth_table, booleanAssignments_length]
+theorem judicial_application_local_modification_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem judicial_application_local_modification_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem judicial_application_local_modification_truth_table_true_count : booleanTrueCount judicial_application_local_modification_truth_table = 1 := by decide
+theorem judicial_application_local_modification_truth_table_false_count : booleanFalseCount judicial_application_local_modification_truth_table = 3 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

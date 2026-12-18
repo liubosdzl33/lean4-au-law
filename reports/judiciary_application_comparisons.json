@@ -1,0 +1,404 @@
+{
+  "method": "Exhaustive Boolean comparison under supplied bindings and domain.",
+  "limits": "Agreement does not establish source fidelity. No drafts are approved.",
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/judiciary_application/judiciary-application-68-procedure.json",
+      "candidate_sha256": "6b931815b5b956087b89072103d3bb280a71bd804c022ee6289f218bda5b2eed",
+      "source_key": "judiciary-act-1903",
+      "version_id": "C2024C00864",
+      "source_sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163",
+      "provision_key": "v3:16239f807fc13bffea8aa443298c8ad60a653e5ed3d3a7c9ac423cf3d59a68d4",
+      "reviewed_rule": "judicial_application_procedure",
+      "reviewed_formula_sha256": "1f9095dc138c1898becd1aa6b4e8f2a99125365dd44bc11d2fdf37f45a4d14d2",
+      "assumptions": "Assume the procedure is a State or Territory procedure. The draft laws-applicable flag is interpreted as the reviewed applicability finding.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/judiciary_application/judiciary-application-68-amend.json",
+      "candidate_sha256": "f91ecff1b6e91be3a4b588cf7cae824f38601470d5bddeb734a271dc464164c9",
+      "source_key": "judiciary-act-1903",
+      "version_id": "C2024C00864",
+      "source_sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163",
+      "provision_key": "v3:16239f807fc13bffea8aa443298c8ad60a653e5ed3d3a7c9ac423cf3d59a68d4",
+      "reviewed_rule": "judicial_application_amend_information",
+      "reviewed_formula_sha256": "1af725fc7f7cde43f8d47c31bf37a304a9e80e985541e4544cdc80af01573563",
+      "assumptions": "Assume the information concerns a Commonwealth offence. The reviewed rule additionally requires a defect in the information.",
+      "assignments": 16,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "assignment": {
+            "application": true,
+            "charge": true,
+            "court": true,
+            "defect": false
+          },
+          "candidate_inputs": {
+            "application_made": true,
+            "information_laid_before_court": true,
+            "offence_against_commonwealth_laws": true
+          },
+          "reviewed_inputs": {
+            "courtExercisingSectionJurisdiction": true,
+            "application": true,
+            "defectInInformation": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/judiciary_application/judiciary-application-68-decline.json",
+      "candidate_sha256": "6cd24f44499ca626f56ae2f90fc207d1af81ec4a53754442be75789f88173a1b",
+      "source_key": "judiciary-act-1903",
+      "version_id": "C2024C00864",
+      "source_sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163",
+      "provision_key": "v3:16239f807fc13bffea8aa443298c8ad60a653e5ed3d3a7c9ac423cf3d59a68d4",
+      "reviewed_rule": "judicial_application_decline_summary",
+      "reviewed_formula_sha256": "61275e5b6b6c387e40fac166bf2ed50283ca3a22523fccdde039b6e725b9dfd0",
+      "assumptions": "Assume jurisdiction was conferred under subsection 68(2). The draft adds a separate public-interest flag.",
+      "assignments": 16,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "assignment": {
+            "appropriate": true,
+            "otherState": true,
+            "publicInterest": false,
+            "stateCourt": true
+          },
+          "candidate_inputs": {
+            "jurisdiction_conferral": true,
+            "appropriateness": true,
+            "public_interest": false,
+            "offence_committed_in_another_state": true
+          },
+          "reviewed_inputs": {
+            "stateCourt": true,
+            "summaryUnder2": true,
+            "offenceOtherState": true,
+            "courtAppropriate": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/judiciary_application/judiciary-application-68-indictment.json",
+      "candidate_sha256": "fc045ee07a6d80a20a9270664329561fd65f85a5406c0d9de6f54f44dfaa9b99",
+      "source_key": "judiciary-act-1903",
+      "version_id": "C2024C00864",
+      "source_sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163",
+      "provision_key": "v3:16239f807fc13bffea8aa443298c8ad60a653e5ed3d3a7c9ac423cf3d59a68d4",
+      "reviewed_rule": "judicial_application_indictment_locality",
+      "reviewed_formula_sha256": "02f72b482f958c2a9848f2285f61c7072c96e5c4b83eb474ccfea2adc701fab5",
+      "assumptions": "Assume a Commonwealth indictment and a local limit under State or Territory law. The draft expresses the removal of the limit as a gate.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/judiciary_application/judiciary-application-68-committal.json",
+      "candidate_sha256": "2a0a34f2aa3dacd0bdbce4e6a6ffc9d0a51bc372b44c488dd9e19d8ec3dafc08",
+      "source_key": "judiciary-act-1903",
+      "version_id": "C2024C00864",
+      "source_sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163",
+      "provision_key": "v3:16239f807fc13bffea8aa443298c8ad60a653e5ed3d3a7c9ac423cf3d59a68d4",
+      "reviewed_rule": "judicial_application_guilty_committal",
+      "reviewed_formula_sha256": "806aec2a9c854d4192aee50a30291a27b5503fbc87da9bb2c14d96fd97c8028e",
+      "assumptions": "Assume a summary proceeding. Notice and the draft conviction or sentence flag are not separate statutory prerequisites in the reviewed gate.",
+      "assignments": 16,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/judiciary_application/judiciary-application-68-reference.json",
+      "candidate_sha256": "3aae2cdcb273d32367bc87f4d506043b8ad59058376ae4d10e6cad6375a0d8c7",
+      "source_key": "judiciary-act-1903",
+      "version_id": "C2024C00864",
+      "source_sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163",
+      "provision_key": "v3:16239f807fc13bffea8aa443298c8ad60a653e5ed3d3a7c9ac423cf3d59a68d4",
+      "reviewed_rule": "judicial_application_indictable_reference",
+      "reviewed_formula_sha256": "fa04b7200ec5dab16a6b29cdc6521296d9c2574d6af3d2f098334d184bafdb19",
+      "assumptions": "Assume the offence is against Commonwealth law. The flags denote a qualifying State or Territory provision and an indictable Commonwealth offence.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/judiciary_application/judiciary-application-68-waters.json",
+      "candidate_sha256": "a14372d7c6bf5dd6bf7765a2a0462a6bbc2e8df0a876ae55befab054ac2dfabb",
+      "source_key": "judiciary-act-1903",
+      "version_id": "C2024C00864",
+      "source_sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163",
+      "provision_key": "v3:16239f807fc13bffea8aa443298c8ad60a653e5ed3d3a7c9ac423cf3d59a68d4",
+      "reviewed_rule": "judicial_application_maritime_arrest",
+      "reviewed_formula_sha256": "84c8eed5c2e170956aff9312e86548285454cdc5fc92c9bd93140b1de819b649",
+      "assumptions": "Assume Commonwealth sovereignty over the waters. The draft also includes later custody and dealing steps in its gate.",
+      "assignments": 32,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/judiciary_application/judiciary-application-68-preserved.json",
+      "candidate_sha256": "f15b23749faf627b7aad89443e2be66cf2305208e5556bf2edf8f4db5af6f7b0",
+      "source_key": "judiciary-act-1903",
+      "version_id": "C2024C00864",
+      "source_sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163",
+      "provision_key": "v3:16239f807fc13bffea8aa443298c8ad60a653e5ed3d3a7c9ac423cf3d59a68d4",
+      "reviewed_rule": "judicial_application_other_powers_preserved",
+      "reviewed_formula_sha256": "72baeb0b74644b7034ba1d0ead2468614d5a5b0bd5283791de058481e4d50b2f",
+      "assumptions": "Assume each flag denotes a power or jurisdiction under another law. The draft requires all three examples.",
+      "assignments": 8,
+      "differences": 6,
+      "counterexamples": [
+        {
+          "assignment": {
+            "arrest": false,
+            "jurisdiction": false,
+            "other": true
+          },
+          "candidate_inputs": {
+            "jurisdiction_vested": false,
+            "power_of_arrest_conferrred": false,
+            "other_law_included": true
+          },
+          "reviewed_inputs": {
+            "powerOrJurisdictionUnderOtherLaw": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "arrest": false,
+            "jurisdiction": true,
+            "other": false
+          },
+          "candidate_inputs": {
+            "jurisdiction_vested": true,
+            "power_of_arrest_conferrred": false,
+            "other_law_included": false
+          },
+          "reviewed_inputs": {
+            "powerOrJurisdictionUnderOtherLaw": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "arrest": false,
+            "jurisdiction": true,
+            "other": true
+          },
+          "candidate_inputs": {
+            "jurisdiction_vested": true,
+            "power_of_arrest_conferrred": false,
+            "other_law_included": true
+          },
+          "reviewed_inputs": {
+            "powerOrJurisdictionUnderOtherLaw": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "arrest": true,
+            "jurisdiction": false,
+            "other": false
+          },
+          "candidate_inputs": {
+            "jurisdiction_vested": false,
+            "power_of_arrest_conferrred": true,
+            "other_law_included": false
+          },
+          "reviewed_inputs": {
+            "powerOrJurisdictionUnderOtherLaw": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "arrest": true,
+            "jurisdiction": false,
+            "other": true
+          },
+          "candidate_inputs": {
+            "jurisdiction_vested": false,
+            "power_of_arrest_conferrred": true,
+            "other_law_included": true
+          },
+          "reviewed_inputs": {
+            "powerOrJurisdictionUnderOtherLaw": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "arrest": true,
+            "jurisdiction": true,
+            "other": false
+          },
+          "candidate_inputs": {
+            "jurisdiction_vested": true,
+            "power_of_arrest_conferrred": true,
+            "other_law_included": false
+          },
+          "reviewed_inputs": {
+            "powerOrJurisdictionUnderOtherLaw": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/judiciary_application/judiciary-application-79-state.json",
+      "candidate_sha256": "a278f01d0c9c0256c014bcf0365ec6a2634516ed1c759283122071ce0ac81d6f",
+      "source_key": "judiciary-act-1903",
+      "version_id": "C2024C00864",
+      "source_sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163",
+      "provision_key": "v3:452909552d17f5a8c890970036a8f083c6a0181b328c3d22a7ea2b07b6d3d585",
+      "reviewed_rule": "judicial_application_state_law",
+      "reviewed_formula_sha256": "c655810bc0452c4d9409d49c1088155344921f53fdf33bbbba3385d9fd1d0960",
+      "assumptions": "The draft applicability flag is interpreted as the full section 79(1) gate, including forum and overriding law.",
+      "assignments": 32,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/judiciary_application/judiciary-application-79-tax.json",
+      "candidate_sha256": "77fc9eec9e5ffe1009505d004ced6d16be3b0f39691c4451cc7408ca2a8517cd",
+      "source_key": "judiciary-act-1903",
+      "version_id": "C2024C00864",
+      "source_sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163",
+      "provision_key": "v3:452909552d17f5a8c890970036a8f083c6a0181b328c3d22a7ea2b07b6d3d585",
+      "reviewed_rule": "judicial_application_invalid_tax_law",
+      "reviewed_formula_sha256": "42fefbacc56a1fe9d25c027d085eb86d34b9de8738c70d0ea519977a11c41bec",
+      "assumptions": "Assume the State or Territory law is otherwise applicable and the suit seeks recovery of the tax. The draft does not separately test applicability.",
+      "assignments": 8,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "assignment": {
+            "applicable": false,
+            "invalid": true,
+            "suit": true
+          },
+          "candidate_inputs": {
+            "state_or_territory_law": true,
+            "tax_recovery_suit": true,
+            "invalid_tax_imposed": true
+          },
+          "reviewed_inputs": {
+            "invalidStateTaxRecoverySuit": true,
+            "lawOtherwiseApplicable": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/judiciary_application_retry/judiciary-application-68-sentence.json",
+      "candidate_sha256": "5bd55e4a59f6472a57378f2863638237c9f91960fb2964af284a7c621355d9f0",
+      "source_key": "judiciary-act-1903",
+      "version_id": "C2024C00864",
+      "source_sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163",
+      "provision_key": "v3:16239f807fc13bffea8aa443298c8ad60a653e5ed3d3a7c9ac423cf3d59a68d4",
+      "reviewed_rule": "judicial_application_sentence_deeming",
+      "reviewed_formula_sha256": "a14a3b942945143b666c052ef848df0797b86161f296ebf3d8e616351caa9742",
+      "assumptions": "Assume the sentencing court is the court specified in subsection 68(10).",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/judiciary_application_retry/judiciary-application-80-common.json",
+      "candidate_sha256": "d77e59967ad71c680bfb4402d75f4877a3bc36c62d2b92990cbee8d6a0bc7b8c",
+      "source_key": "judiciary-act-1903",
+      "version_id": "C2024C00864",
+      "source_sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163",
+      "provision_key": "v3:1d5bd4a87272f0550f87b9e1964f31b335a3301a9412ca6cee05621fb6ff400a",
+      "reviewed_rule": "judicial_application_common_law",
+      "reviewed_formula_sha256": "6fdc1b5a29a8413346b93c81763d6b85def7813c039f9eb69cb3138a1adcad3a",
+      "assumptions": "The draft requires both inapplicability and insufficiency. The reviewed gate treats them as alternatives.",
+      "assignments": 32,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "assignment": {
+            "applicable": true,
+            "commonwealth": true,
+            "constitution": true,
+            "inapplicable": false,
+            "insufficient": true
+          },
+          "candidate_inputs": {
+            "commonwealth_law_inapplicable": false,
+            "commonwealth_law_insufficient": true,
+            "applicable": true,
+            "consistent_constitution": true,
+            "consistent_commonwealth_law": true
+          },
+          "reviewed_inputs": {
+            "commonwealthLawInapplicable": false,
+            "commonwealthLawInsufficient": true,
+            "applicable": true,
+            "consistentConstitution": true,
+            "consistentCommonwealthLaw": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "applicable": true,
+            "commonwealth": true,
+            "constitution": true,
+            "inapplicable": true,
+            "insufficient": false
+          },
+          "candidate_inputs": {
+            "commonwealth_law_inapplicable": true,
+            "commonwealth_law_insufficient": false,
+            "applicable": true,
+            "consistent_constitution": true,
+            "consistent_commonwealth_law": true
+          },
+          "reviewed_inputs": {
+            "commonwealthLawInapplicable": true,
+            "commonwealthLawInsufficient": false,
+            "applicable": true,
+            "consistentConstitution": true,
+            "consistentCommonwealthLaw": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    }
+  ],
+  "bindings_sha256": "b78e51e0f07e5904a1936b016e0db90f85ce2c00027d705b339d4214ff582e44"
+}

@@ -1,0 +1,83 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T10:42:10.957346+00:00",
+  "source": {
+    "key": "judiciary-act-1903",
+    "title": "Judiciary Act 1903",
+    "version_id": "C2024C00864",
+    "url": "https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub",
+    "sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163"
+  },
+  "provision": "68",
+  "provision_key": "v3:16239f807fc13bffea8aa443298c8ad60a653e5ed3d3a7c9ac423cf3d59a68d4",
+  "locator": "Part X — Criminal jurisdiction / Division 1 — Application of laws / section 68 Jurisdiction of State and Territory courts in criminal cases",
+  "extractor_version": 5,
+  "provision_sha256": "36aadf57c502b4a2c0db44ba64f1ca245ab8fce97104918530d8fb74182dc9a6",
+  "focus": "5B",
+  "focus_span": {
+    "start": 3005,
+    "end": 3056,
+    "sha256": "9dede2bfc66c671ebbc4c5ed81acf45131527fc8de10580a167293bfe39a9ece"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "What does State include for subsection (5A)? Name the rule judiciary_application_68_territory.",
+  "usage": {
+    "elapsed_ms": 1941.99,
+    "prompt_sha256": "1f8087452297f4140298bb2364f30220ebd0995a788d3baa4ecf7f5622cac27b",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 311,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 158,
+    "load_duration_ns": 127987002
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1941.99,
+        "prompt_sha256": "1f8087452297f4140298bb2364f30220ebd0995a788d3baa4ecf7f5622cac27b",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 311,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 158,
+        "load_duration_ns": 127987002
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "judiciary_application_68_territory",
+    "meaning": "true means State includes Territory as defined in subsection (5A)",
+    "inputs": [
+      "state_includes_territory"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "state_includes_territory",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "The rule does not model the full legal context of subsection (5A) or other subsections of section 68",
+      "Does not model the implications of 'State includes Territory' on jurisdictional outcomes",
+      "Does not model the interaction with other laws or legal principles"
+    ]
+  },
+  "formula": {
+    "var": "state_includes_territory"
+  },
+  "evidence_span": {
+    "start": 3005,
+    "end": 3055,
+    "sha256": "433cd7118086bdf05247945d32b6a35714dd9721c3604349115ca5d982294f15"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

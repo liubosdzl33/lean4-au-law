@@ -205414,6 +205414,634 @@
       "excerpt_sha256": "1ccef99a9314d6b02334b5f7b8871d72721012ab5e20e462cfd2644ce2467c54",
       "reviewed_on": "2026-12-18",
       "locator": "Part VII — Removal of causes / section 44 Remittal of matters by High Court to other courts / subsection (4)"
+    },
+    {
+      "id": "judicial_application_procedure",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subject to section 68, applicable State or Territory arrest, custody, bail and criminal procedure laws apply to Commonwealth charges within the conferred jurisdiction.",
+      "boolean_inputs": [
+        "stateTerritoryProcedure",
+        "commonwealthCharge",
+        "jurisdictionConferred",
+        "applicable"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "stateTerritoryProcedure"
+          },
+          {
+            "var": "commonwealthCharge"
+          },
+          {
+            "var": "jurisdictionConferred"
+          },
+          {
+            "var": "applicable"
+          }
+        ]
+      },
+      "source_key": "judiciary-act-1903",
+      "provision": "68",
+      "provision_key": "v3:16239f807fc13bffea8aa443298c8ad60a653e5ed3d3a7c9ac423cf3d59a68d4",
+      "extractor_version": 5,
+      "excerpt_sha256": "36aadf57c502b4a2c0db44ba64f1ca245ab8fce97104918530d8fb74182dc9a6",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part X — Criminal jurisdiction / Division 1 — Application of laws / section 68 Jurisdiction of State and Territory courts in criminal cases / subsection (1)"
+    },
+    {
+      "id": "judicial_application_like_jurisdiction",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "State and Territory courts exercising corresponding criminal jurisdiction have like jurisdiction for Commonwealth charges, subject to this section and Constitution section 80. The final flag denotes compliance with that section.",
+      "boolean_inputs": [
+        "courtExercisesCorrespondingJurisdiction",
+        "commonwealthCharge",
+        "subjectToConstitution80"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "courtExercisesCorrespondingJurisdiction"
+          },
+          {
+            "var": "commonwealthCharge"
+          },
+          {
+            "var": "subjectToConstitution80"
+          }
+        ]
+      },
+      "source_key": "judiciary-act-1903",
+      "provision": "68",
+      "provision_key": "v3:16239f807fc13bffea8aa443298c8ad60a653e5ed3d3a7c9ac423cf3d59a68d4",
+      "extractor_version": 5,
+      "excerpt_sha256": "36aadf57c502b4a2c0db44ba64f1ca245ab8fce97104918530d8fb74182dc9a6",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part X — Criminal jurisdiction / Division 1 — Application of laws / section 68 Jurisdiction of State and Territory courts in criminal cases / subsection (2)"
+    },
+    {
+      "id": "judicial_application_amend_information",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "On application the court may order amendment to remove a form or substance defect on terms it thinks fit.",
+      "boolean_inputs": [
+        "courtExercisingSectionJurisdiction",
+        "application",
+        "defectInInformation"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "courtExercisingSectionJurisdiction"
+          },
+          {
+            "var": "application"
+          },
+          {
+            "var": "defectInInformation"
+          }
+        ]
+      },
+      "source_key": "judiciary-act-1903",
+      "provision": "68",
+      "provision_key": "v3:16239f807fc13bffea8aa443298c8ad60a653e5ed3d3a7c9ac423cf3d59a68d4",
+      "extractor_version": 5,
+      "excerpt_sha256": "36aadf57c502b4a2c0db44ba64f1ca245ab8fce97104918530d8fb74182dc9a6",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part X — Criminal jurisdiction / Division 1 — Application of laws / section 68 Jurisdiction of State and Territory courts in criminal cases / subsection (4)"
+    },
+    {
+      "id": "judicial_application_summary_locality",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subject to (5A), the specified summary jurisdiction is conferred notwithstanding locality limits. The final flag denotes a locality limit that would otherwise apply.",
+      "boolean_inputs": [
+        "summaryJurisdiction",
+        "section2Or7",
+        "localLimit"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "summaryJurisdiction"
+          },
+          {
+            "var": "section2Or7"
+          },
+          {
+            "var": "localLimit"
+          }
+        ]
+      },
+      "source_key": "judiciary-act-1903",
+      "provision": "68",
+      "provision_key": "v3:16239f807fc13bffea8aa443298c8ad60a653e5ed3d3a7c9ac423cf3d59a68d4",
+      "extractor_version": 5,
+      "excerpt_sha256": "36aadf57c502b4a2c0db44ba64f1ca245ab8fce97104918530d8fb74182dc9a6",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part X — Criminal jurisdiction / Division 1 — Application of laws / section 68 Jurisdiction of State and Territory courts in criminal cases / subsection (5)"
+    },
+    {
+      "id": "judicial_application_decline_summary",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A State court may decline summary jurisdiction under (2) for an offence committed in another State if appropriate in all circumstances including public interest. Under (5B), State includes Territory.",
+      "boolean_inputs": [
+        "stateCourt",
+        "summaryUnder2",
+        "offenceOtherState",
+        "courtAppropriate"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "stateCourt"
+          },
+          {
+            "var": "summaryUnder2"
+          },
+          {
+            "var": "offenceOtherState"
+          },
+          {
+            "var": "courtAppropriate"
+          }
+        ]
+      },
+      "source_key": "judiciary-act-1903",
+      "provision": "68",
+      "provision_key": "v3:16239f807fc13bffea8aa443298c8ad60a653e5ed3d3a7c9ac423cf3d59a68d4",
+      "extractor_version": 5,
+      "excerpt_sha256": "36aadf57c502b4a2c0db44ba64f1ca245ab8fce97104918530d8fb74182dc9a6",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part X — Criminal jurisdiction / Division 1 — Application of laws / section 68 Jurisdiction of State and Territory courts in criminal cases / subsection (5A)"
+    },
+    {
+      "id": "judicial_application_state_includes_territory",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For subsection (5A), State includes Territory.",
+      "boolean_inputs": [
+        "stateOrTerritory"
+      ],
+      "formula": {
+        "var": "stateOrTerritory"
+      },
+      "source_key": "judiciary-act-1903",
+      "provision": "68",
+      "provision_key": "v3:16239f807fc13bffea8aa443298c8ad60a653e5ed3d3a7c9ac423cf3d59a68d4",
+      "extractor_version": 5,
+      "excerpt_sha256": "36aadf57c502b4a2c0db44ba64f1ca245ab8fce97104918530d8fb74182dc9a6",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part X — Criminal jurisdiction / Division 1 — Application of laws / section 68 Jurisdiction of State and Territory courts in criminal cases / subsection (5B)"
+    },
+    {
+      "id": "judicial_application_indictment_locality",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The specified examination, commitment, trial and conviction jurisdiction for Commonwealth offences outside a State or Territory applies notwithstanding locality limits.",
+      "boolean_inputs": [
+        "indictmentJurisdiction",
+        "offenceOutsideStateTerritory",
+        "localityLimit"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "indictmentJurisdiction"
+          },
+          {
+            "var": "offenceOutsideStateTerritory"
+          },
+          {
+            "var": "localityLimit"
+          }
+        ]
+      },
+      "source_key": "judiciary-act-1903",
+      "provision": "68",
+      "provision_key": "v3:16239f807fc13bffea8aa443298c8ad60a653e5ed3d3a7c9ac423cf3d59a68d4",
+      "extractor_version": 5,
+      "excerpt_sha256": "36aadf57c502b4a2c0db44ba64f1ca245ab8fce97104918530d8fb74182dc9a6",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part X — Criminal jurisdiction / Division 1 — Application of laws / section 68 Jurisdiction of State and Territory courts in criminal cases / subsection (5C)"
+    },
+    {
+      "id": "judicial_application_maritime_arrest",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (6) permits the stated arrest and custody route for a person who committed or is suspected of a Commonwealth offence in waters under Commonwealth sovereignty. Applicable State or Territory law is supplied.",
+      "boolean_inputs": [
+        "commonwealthOffenceCommittedOrSuspected",
+        "foundInCommonwealthWaters",
+        "applicableStateLaw"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "commonwealthOffenceCommittedOrSuspected"
+          },
+          {
+            "var": "foundInCommonwealthWaters"
+          },
+          {
+            "var": "applicableStateLaw"
+          }
+        ]
+      },
+      "source_key": "judiciary-act-1903",
+      "provision": "68",
+      "provision_key": "v3:16239f807fc13bffea8aa443298c8ad60a653e5ed3d3a7c9ac423cf3d59a68d4",
+      "extractor_version": 5,
+      "excerpt_sha256": "36aadf57c502b4a2c0db44ba64f1ca245ab8fce97104918530d8fb74182dc9a6",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part X — Criminal jurisdiction / Division 1 — Application of laws / section 68 Jurisdiction of State and Territory courts in criminal cases / subsection (6)"
+    },
+    {
+      "id": "judicial_application_guilty_committal",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The incorporated procedure includes qualifying committal for sentence or other dealing after a guilty plea to a charge prosecutable on indictment.",
+      "boolean_inputs": [
+        "summaryProceeding",
+        "guiltyPlea",
+        "indictableCharge",
+        "qualifyingStateProcedure"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "summaryProceeding"
+          },
+          {
+            "var": "guiltyPlea"
+          },
+          {
+            "var": "indictableCharge"
+          },
+          {
+            "var": "qualifyingStateProcedure"
+          }
+        ]
+      },
+      "source_key": "judiciary-act-1903",
+      "provision": "68",
+      "provision_key": "v3:16239f807fc13bffea8aa443298c8ad60a653e5ed3d3a7c9ac423cf3d59a68d4",
+      "extractor_version": 5,
+      "excerpt_sha256": "36aadf57c502b4a2c0db44ba64f1ca245ab8fce97104918530d8fb74182dc9a6",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part X — Criminal jurisdiction / Division 1 — Application of laws / section 68 Jurisdiction of State and Territory courts in criminal cases / subsection (7)"
+    },
+    {
+      "id": "judicial_application_later_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The procedure may apply despite the ordinary prosecution mode unless a later Act specifically provides otherwise.",
+      "boolean_inputs": [
+        "qualifyingProcedure",
+        "laterActSpecificallyOtherwise"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "qualifyingProcedure"
+          },
+          {
+            "not": {
+              "var": "laterActSpecificallyOtherwise"
+            }
+          }
+        ]
+      },
+      "source_key": "judiciary-act-1903",
+      "provision": "68",
+      "provision_key": "v3:16239f807fc13bffea8aa443298c8ad60a653e5ed3d3a7c9ac423cf3d59a68d4",
+      "extractor_version": 5,
+      "excerpt_sha256": "36aadf57c502b4a2c0db44ba64f1ca245ab8fce97104918530d8fb74182dc9a6",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part X — Criminal jurisdiction / Division 1 — Application of laws / section 68 Jurisdiction of State and Territory courts in criminal cases / subsection (8)"
+    },
+    {
+      "id": "judicial_application_indictable_reference",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A reference to indictable offences in the qualifying State or Territory provision includes Commonwealth offences prosecutable on indictment.",
+      "boolean_inputs": [
+        "qualifyingStateProvision",
+        "referenceToIndictable",
+        "commonwealthIndictable"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "qualifyingStateProvision"
+          },
+          {
+            "var": "referenceToIndictable"
+          },
+          {
+            "var": "commonwealthIndictable"
+          }
+        ]
+      },
+      "source_key": "judiciary-act-1903",
+      "provision": "68",
+      "provision_key": "v3:16239f807fc13bffea8aa443298c8ad60a653e5ed3d3a7c9ac423cf3d59a68d4",
+      "extractor_version": 5,
+      "excerpt_sha256": "36aadf57c502b4a2c0db44ba64f1ca245ab8fce97104918530d8fb74182dc9a6",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part X — Criminal jurisdiction / Division 1 — Application of laws / section 68 Jurisdiction of State and Territory courts in criminal cases / subsection (9)"
+    },
+    {
+      "id": "judicial_application_sentence_deeming",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For determining the available sentence, a person sentenced under the qualifying procedure by an indictment court is deemed prosecuted and convicted on indictment there.",
+      "boolean_inputs": [
+        "qualifyingProcedure",
+        "sentencingByIndictmentCourt"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "qualifyingProcedure"
+          },
+          {
+            "var": "sentencingByIndictmentCourt"
+          }
+        ]
+      },
+      "source_key": "judiciary-act-1903",
+      "provision": "68",
+      "provision_key": "v3:16239f807fc13bffea8aa443298c8ad60a653e5ed3d3a7c9ac423cf3d59a68d4",
+      "extractor_version": 5,
+      "excerpt_sha256": "36aadf57c502b4a2c0db44ba64f1ca245ab8fce97104918530d8fb74182dc9a6",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part X — Criminal jurisdiction / Division 1 — Application of laws / section 68 Jurisdiction of State and Territory courts in criminal cases / subsection (10)"
+    },
+    {
+      "id": "judicial_application_other_powers_preserved",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 68 does not exclude or limit other arrest powers or jurisdiction conferred by another law.",
+      "boolean_inputs": [
+        "powerOrJurisdictionUnderOtherLaw"
+      ],
+      "formula": {
+        "var": "powerOrJurisdictionUnderOtherLaw"
+      },
+      "source_key": "judiciary-act-1903",
+      "provision": "68",
+      "provision_key": "v3:16239f807fc13bffea8aa443298c8ad60a653e5ed3d3a7c9ac423cf3d59a68d4",
+      "extractor_version": 5,
+      "excerpt_sha256": "36aadf57c502b4a2c0db44ba64f1ca245ab8fce97104918530d8fb74182dc9a6",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part X — Criminal jurisdiction / Division 1 — Application of laws / section 68 Jurisdiction of State and Territory courts in criminal cases / subsection (11)"
+    },
+    {
+      "id": "judicial_application_state_law",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Applicable State or Territory laws bind courts exercising federal jurisdiction there unless the Constitution or Commonwealth law otherwise provides. This includes procedure, evidence and witness competence.",
+      "boolean_inputs": [
+        "federalJurisdiction",
+        "inStateOrTerritory",
+        "lawApplicable",
+        "constitutionOtherwise",
+        "commonwealthOtherwise"
+      ],
+      "formula": {
+        "and": [
+          {
+            "and": [
+              {
+                "var": "federalJurisdiction"
+              },
+              {
+                "var": "inStateOrTerritory"
+              },
+              {
+                "var": "lawApplicable"
+              }
+            ]
+          },
+          {
+            "not": {
+              "or": [
+                {
+                  "var": "constitutionOtherwise"
+                },
+                {
+                  "var": "commonwealthOtherwise"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "source_key": "judiciary-act-1903",
+      "provision": "79",
+      "provision_key": "v3:452909552d17f5a8c890970036a8f083c6a0181b328c3d22a7ea2b07b6d3d585",
+      "extractor_version": 5,
+      "excerpt_sha256": "725cfc34858e50d9b8040086ec55a0c57401adbc50d3bdaaec4deac1b432c08a",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part XI — Supplementary provisions / Division 2 — Application of laws / section 79 State or Territory laws to govern where applicable / subsection (1)"
+    },
+    {
+      "id": "judicial_application_special_location",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph (1A)(a) uses the State or Territory specified by subsection 68C(5) where that paragraph applies.",
+      "boolean_inputs": [
+        "section68CLocationApplies"
+      ],
+      "formula": {
+        "var": "section68CLocationApplies"
+      },
+      "source_key": "judiciary-act-1903",
+      "provision": "79",
+      "provision_key": "v3:452909552d17f5a8c890970036a8f083c6a0181b328c3d22a7ea2b07b6d3d585",
+      "extractor_version": 5,
+      "excerpt_sha256": "725cfc34858e50d9b8040086ec55a0c57401adbc50d3bdaaec4deac1b432c08a",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part XI — Supplementary provisions / Division 2 — Application of laws / section 79 State or Territory laws to govern where applicable / subsection (1A)"
+    },
+    {
+      "id": "judicial_application_transferred_location",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Otherwise a transferred or remitted proceeding uses the receiving State or Territory.",
+      "boolean_inputs": [
+        "section68CLocationApplies",
+        "transferredOrRemitted"
+      ],
+      "formula": {
+        "and": [
+          {
+            "not": {
+              "var": "section68CLocationApplies"
+            }
+          },
+          {
+            "var": "transferredOrRemitted"
+          }
+        ]
+      },
+      "source_key": "judiciary-act-1903",
+      "provision": "79",
+      "provision_key": "v3:452909552d17f5a8c890970036a8f083c6a0181b328c3d22a7ea2b07b6d3d585",
+      "extractor_version": 5,
+      "excerpt_sha256": "725cfc34858e50d9b8040086ec55a0c57401adbc50d3bdaaec4deac1b432c08a",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part XI — Supplementary provisions / Division 2 — Application of laws / section 79 State or Territory laws to govern where applicable / subsection (1A)"
+    },
+    {
+      "id": "judicial_application_commenced_location",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Otherwise the proceeding uses the State or Territory in which it commenced.",
+      "boolean_inputs": [
+        "section68CLocationApplies",
+        "transferredOrRemitted"
+      ],
+      "formula": {
+        "and": [
+          {
+            "not": {
+              "var": "section68CLocationApplies"
+            }
+          },
+          {
+            "not": {
+              "var": "transferredOrRemitted"
+            }
+          }
+        ]
+      },
+      "source_key": "judiciary-act-1903",
+      "provision": "79",
+      "provision_key": "v3:452909552d17f5a8c890970036a8f083c6a0181b328c3d22a7ea2b07b6d3d585",
+      "extractor_version": 5,
+      "excerpt_sha256": "725cfc34858e50d9b8040086ec55a0c57401adbc50d3bdaaec4deac1b432c08a",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part XI — Supplementary provisions / Division 2 — Application of laws / section 79 State or Territory laws to govern where applicable / subsection (1A)"
+    },
+    {
+      "id": "judicial_application_invalid_tax_law",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsections (2)–(3) preserve applicable State or Territory law for suits to recover amounts paid in connection with an invalidly purported tax, including limitation, notice and passing-on rules.",
+      "boolean_inputs": [
+        "invalidStateTaxRecoverySuit",
+        "lawOtherwiseApplicable"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "invalidStateTaxRecoverySuit"
+          },
+          {
+            "var": "lawOtherwiseApplicable"
+          }
+        ]
+      },
+      "source_key": "judiciary-act-1903",
+      "provision": "79",
+      "provision_key": "v3:452909552d17f5a8c890970036a8f083c6a0181b328c3d22a7ea2b07b6d3d585",
+      "extractor_version": 5,
+      "excerpt_sha256": "725cfc34858e50d9b8040086ec55a0c57401adbc50d3bdaaec4deac1b432c08a",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part XI — Supplementary provisions / Division 2 — Application of laws / section 79 State or Territory laws to govern where applicable / subsection (2)"
+    },
+    {
+      "id": "judicial_application_tax_examples",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (4) gives examples of amounts paid in connection with a tax. The list is not exhaustive.",
+      "boolean_inputs": [
+        "taxPayment",
+        "latePaymentPenalty",
+        "insufficientPaymentPenalty",
+        "customerPaymentReferableToTax"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "taxPayment"
+          },
+          {
+            "var": "latePaymentPenalty"
+          },
+          {
+            "var": "insufficientPaymentPenalty"
+          },
+          {
+            "var": "customerPaymentReferableToTax"
+          }
+        ]
+      },
+      "source_key": "judiciary-act-1903",
+      "provision": "79",
+      "provision_key": "v3:452909552d17f5a8c890970036a8f083c6a0181b328c3d22a7ea2b07b6d3d585",
+      "extractor_version": 5,
+      "excerpt_sha256": "725cfc34858e50d9b8040086ec55a0c57401adbc50d3bdaaec4deac1b432c08a",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part XI — Supplementary provisions / Division 2 — Application of laws / section 79 State or Territory laws to govern where applicable / subsection (4)"
+    },
+    {
+      "id": "judicial_application_common_law",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Australian common law, as constitutionally and locally modified, governs federal jurisdiction where Commonwealth laws do not apply or are insufficient for the stated purposes, so far as applicable and consistent.",
+      "boolean_inputs": [
+        "commonwealthLawInapplicable",
+        "commonwealthLawInsufficient",
+        "applicable",
+        "consistentConstitution",
+        "consistentCommonwealthLaw"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "var": "commonwealthLawInapplicable"
+              },
+              {
+                "var": "commonwealthLawInsufficient"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "applicable"
+              },
+              {
+                "var": "consistentConstitution"
+              },
+              {
+                "var": "consistentCommonwealthLaw"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "judiciary-act-1903",
+      "provision": "80",
+      "provision_key": "v3:1d5bd4a87272f0550f87b9e1964f31b335a3301a9412ca6cee05621fb6ff400a",
+      "extractor_version": 5,
+      "excerpt_sha256": "bca3964c42269c0df6f79ce49eeba35537b7797baacca2bd1271fc7d722d1401",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part XI — Supplementary provisions / Division 2 — Application of laws / section 80 Common law to govern"
+    },
+    {
+      "id": "judicial_application_local_modification",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 80 refers to Australian common law as modified by the Constitution and statute law in force in the State or Territory where the court is held.",
+      "boolean_inputs": [
+        "commonLawApplies",
+        "localStatuteModifies"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "commonLawApplies"
+          },
+          {
+            "var": "localStatuteModifies"
+          }
+        ]
+      },
+      "source_key": "judiciary-act-1903",
+      "provision": "80",
+      "provision_key": "v3:1d5bd4a87272f0550f87b9e1964f31b335a3301a9412ca6cee05621fb6ff400a",
+      "extractor_version": 5,
+      "excerpt_sha256": "bca3964c42269c0df6f79ce49eeba35537b7797baacca2bd1271fc7d722d1401",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part XI — Supplementary provisions / Division 2 — Application of laws / section 80 Common law to govern"
     }
   ]
 }

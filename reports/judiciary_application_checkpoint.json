@@ -1,0 +1,96 @@
+{
+  "updated_at_utc": "2026-12-18T10:44:12.764095+00:00",
+  "jobs_sha256": "ac45eb9776e81ad1f1da028a32c2ed813f1d79446753a45fa375ae9cd3160228",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "judiciary-application-68-procedure",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "6b931815b5b956087b89072103d3bb280a71bd804c022ee6289f218bda5b2eed"
+    },
+    {
+      "name": "judiciary-application-68-jurisdiction",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "5d7556447b6358eb9f8e22c4e690ec1f5a212726fd0c056e7477b70a9773f54e"
+    },
+    {
+      "name": "judiciary-application-68-amend",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "f91ecff1b6e91be3a4b588cf7cae824f38601470d5bddeb734a271dc464164c9"
+    },
+    {
+      "name": "judiciary-application-68-locality",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "df7367d908cd378af3fee4c18cf0250463278b92ee875d94cb139c3125ac9fd9"
+    },
+    {
+      "name": "judiciary-application-68-decline",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "6cd24f44499ca626f56ae2f90fc207d1af81ec4a53754442be75789f88173a1b"
+    },
+    {
+      "name": "judiciary-application-68-territory",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "fe24e3858d8166639a3936827c6a56b30e38062ce8aca1b603d97096e275702e"
+    },
+    {
+      "name": "judiciary-application-68-indictment",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "fc045ee07a6d80a20a9270664329561fd65f85a5406c0d9de6f54f44dfaa9b99"
+    },
+    {
+      "name": "judiciary-application-68-waters",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "a14372d7c6bf5dd6bf7765a2a0462a6bbc2e8df0a876ae55befab054ac2dfabb"
+    },
+    {
+      "name": "judiciary-application-68-committal",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "2a0a34f2aa3dacd0bdbce4e6a6ffc9d0a51bc372b44c488dd9e19d8ec3dafc08"
+    },
+    {
+      "name": "judiciary-application-68-exception",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "d32c9e9d03bc9c076d0a4fc5ccc16001ebe46da003dc7dbdb15ef81a36f8f15b"
+    },
+    {
+      "name": "judiciary-application-68-reference",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "3aae2cdcb273d32367bc87f4d506043b8ad59058376ae4d10e6cad6375a0d8c7"
+    },
+    {
+      "name": "judiciary-application-68-sentence",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 444, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 411, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: inputs must be distinct short lowercase identifiers\n",
+      "failure_report": "reports/candidates/judiciary_application/judiciary-application-68-sentence.judiciary_application_checkpoint.ac45eb9776e8.failure.json",
+      "failure_report_sha256": "3589d72cf4d966cc36909e0e6a15af811c20fda8773048f8e9453377c20e2fcc"
+    },
+    {
+      "name": "judiciary-application-68-preserved",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "f15b23749faf627b7aad89443e2be66cf2305208e5556bf2edf8f4db5af6f7b0"
+    },
+    {
+      "name": "judiciary-application-79-state",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "a278f01d0c9c0256c014bcf0365ec6a2634516ed1c759283122071ce0ac81d6f"
+    },
+    {
+      "name": "judiciary-application-79-location",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "1b79664b1b7fddb6e6acf14856a0f1130adfb86fe396d80bd5afe7091813ba29"
+    },
+    {
+      "name": "judiciary-application-79-tax",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "77fc9eec9e5ffe1009505d004ced6d16be3b0f39691c4451cc7408ca2a8517cd"
+    },
+    {
+      "name": "judiciary-application-80-common",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 444, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 411, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: inputs must be distinct short lowercase identifiers\n",
+      "failure_report": "reports/candidates/judiciary_application/judiciary-application-80-common.judiciary_application_checkpoint.ac45eb9776e8.failure.json",
+      "failure_report_sha256": "1043d89cf92535ee500d243418070eab445b97b4f8527a349cf9d321a661ec98"
+    }
+  ]
+}

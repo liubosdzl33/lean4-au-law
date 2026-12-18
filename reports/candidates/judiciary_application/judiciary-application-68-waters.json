@@ -1,0 +1,127 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T10:42:57.973503+00:00",
+  "source": {
+    "key": "judiciary-act-1903",
+    "title": "Judiciary Act 1903",
+    "version_id": "C2024C00864",
+    "url": "https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub",
+    "sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163"
+  },
+  "provision": "68",
+  "provision_key": "v3:16239f807fc13bffea8aa443298c8ad60a653e5ed3d3a7c9ac423cf3d59a68d4",
+  "locator": "Part X — Criminal jurisdiction / Division 1 — Application of laws / section 68 Jurisdiction of State and Territory courts in criminal cases",
+  "extractor_version": 5,
+  "provision_sha256": "36aadf57c502b4a2c0db44ba64f1ca245ab8fce97104918530d8fb74182dc9a6",
+  "focus": "6",
+  "focus_span": {
+    "start": 3633,
+    "end": 4348,
+    "sha256": "af67a6088df850e48936de86a34e4a649f5f9e91b565af3f73328361d139dec4"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "What conditions apply to the Commonwealth waters route? Name the rule judiciary_application_68_waters.",
+  "usage": {
+    "elapsed_ms": 3166.61,
+    "prompt_sha256": "c2604c0f36ba43e42241d460095279d9ce8c926dbd34fb104ae18a8d01a61745",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 436,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 302,
+    "load_duration_ns": 138353206
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 3166.61,
+        "prompt_sha256": "c2604c0f36ba43e42241d460095279d9ce8c926dbd34fb104ae18a8d01a61745",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 436,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 302,
+        "load_duration_ns": 138353206
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "judiciary_application_68_waters",
+    "meaning": "true means the person may be arrested and dealt with as if arrested in the State or Territory",
+    "inputs": [
+      "sovereignty_vested_commonwealth",
+      "person_found_waters",
+      "offence_against_commonwealth_law",
+      "arrest_per_state_territory_law",
+      "brought_into_custody_state_territory",
+      "dealt_with_as_if_arrested_state_territory"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "sovereignty_vested_commonwealth",
+          "value": true
+        },
+        {
+          "input": "person_found_waters",
+          "value": true
+        },
+        {
+          "input": "offence_against_commonwealth_law",
+          "value": true
+        },
+        {
+          "input": "arrest_per_state_territory_law",
+          "value": true
+        },
+        {
+          "input": "brought_into_custody_state_territory",
+          "value": true
+        },
+        {
+          "input": "dealt_with_as_if_arrested_state_territory",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the specific law of the State or Territory that applies",
+      "does not model the nature of the offence",
+      "does not model the exact procedure for arrest and custody"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "sovereignty_vested_commonwealth"
+      },
+      {
+        "var": "person_found_waters"
+      },
+      {
+        "var": "offence_against_commonwealth_law"
+      },
+      {
+        "var": "arrest_per_state_territory_law"
+      },
+      {
+        "var": "brought_into_custody_state_territory"
+      },
+      {
+        "var": "dealt_with_as_if_arrested_state_territory"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 3633,
+    "end": 4347,
+    "sha256": "28ae65013bf34a1f957e6cda1fe9dff38dabf511a42ab05561e666d455e72c21"
+  },
+  "truth_table_rows": 64,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

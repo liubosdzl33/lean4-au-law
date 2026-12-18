@@ -1,0 +1,38 @@
+{
+  "specs_sha256": {
+    "judiciary_application_68.json": "c9f9d0e09dd7d5eb68e88c8007bb085ed0e856b77742d3af58e05eea0312140b",
+    "judiciary_application_79.json": "136fee8b0766b4351312f544117b351b6017471d2608b603c7424de6690cd5a9",
+    "judiciary_application_80.json": "ab5692cbd8dfc28b445b36f58be835efeabbcd0d2cff43dd9456086efe63ea4f"
+  },
+  "cases": {
+    "procedure": 16,
+    "like_jurisdiction": 8,
+    "amend_information": 8,
+    "summary_locality": 8,
+    "decline_summary": 16,
+    "state_includes_territory": 2,
+    "indictment_locality": 8,
+    "maritime_arrest": 8,
+    "guilty_committal": 16,
+    "later_exception": 4,
+    "indictable_reference": 8,
+    "sentence_deeming": 4,
+    "other_powers_preserved": 2,
+    "state_law": 32,
+    "special_location": 2,
+    "transferred_location": 4,
+    "commenced_location": 4,
+    "invalid_tax_law": 4,
+    "tax_examples": 16,
+    "common_law": 32,
+    "local_modification": 4,
+    "committal": 32,
+    "state_law_composed": 32,
+    "common_law_composed": 32,
+    "decline": 16,
+    "location_priority": 4
+  },
+  "generated_sha256": "c24398307f6f2352feace6cf78516c5f2c6278d230efc7c7195b289d95961614",
+  "composition_sha256": "3698feb182c6feaa0b80a6359f981850f24001e2bb75a4678c82a72055de0b32",
+  "limits": "Finite checks cover supplied classifications and selected statutory routes. They do not determine applicable law, jurisdiction or judicial discretion."
+}

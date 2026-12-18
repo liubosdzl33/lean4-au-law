@@ -1,0 +1,82 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T10:43:45.544895+00:00",
+  "source": {
+    "key": "judiciary-act-1903",
+    "title": "Judiciary Act 1903",
+    "version_id": "C2024C00864",
+    "url": "https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub",
+    "sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163"
+  },
+  "provision": "79",
+  "provision_key": "v3:452909552d17f5a8c890970036a8f083c6a0181b328c3d22a7ea2b07b6d3d585",
+  "locator": "Part XI — Supplementary provisions / Division 2 — Application of laws / section 79 State or Territory laws to govern where applicable",
+  "extractor_version": 5,
+  "provision_sha256": "725cfc34858e50d9b8040086ec55a0c57401adbc50d3bdaaec4deac1b432c08a",
+  "focus": "1",
+  "focus_span": {
+    "start": 54,
+    "end": 396,
+    "sha256": "5c1c15eb6b11c0623d3b07459e7fafc080e2bda0cbef0edf8805a4326e2a62d5"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When do State or Territory laws bind a federal court? Name the rule judiciary_application_79_state.",
+  "usage": {
+    "elapsed_ms": 1033.04,
+    "prompt_sha256": "fb93f7b5dad651bf643f640f984e8da9188082d13eab8345be1fd9149681eb67",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 357,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 76,
+    "load_duration_ns": 137757154
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1033.04,
+        "prompt_sha256": "fb93f7b5dad651bf643f640f984e8da9188082d13eab8345be1fd9149681eb67",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 357,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 76,
+        "load_duration_ns": 137757154
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "judiciary_application_79_state",
+    "meaning": "state laws bind federal court when applicable",
+    "inputs": [
+      "laws_applicable"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "laws_applicable",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "constitutional_provisions",
+      "commonwealth_laws"
+    ]
+  },
+  "formula": {
+    "var": "laws_applicable"
+  },
+  "evidence_span": {
+    "start": 54,
+    "end": 395,
+    "sha256": "b379304874f4ffe4d733bbda3b4a0e4861890dc87e71c783d847186dee9fd99d"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

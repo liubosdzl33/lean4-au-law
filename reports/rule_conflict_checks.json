@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "9c59e854e9719f270830ddbfb430ab79b8d520c7cc46e450691861fcad780643",
+  "scenarios_sha256": "beaa311ed3c60e0efd45ac483691874be5782d2469783b765ba8fd11f4b2397c",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -29491,6 +29491,358 @@
           "source_key": "judiciary-act-1903",
           "provision": "44",
           "sha256": "afa4c73b29fa9f165e7b2e4b056841682515d6973983f2f2eff6ce0b4fbaa02c"
+        }
+      ]
+    },
+    {
+      "id": "judiciary-application-decline-jurisdiction",
+      "interpretation": "A court may have jurisdiction and still be permitted to decline its exercise under subsection (5A).",
+      "expect": "overlap",
+      "assignments": 64,
+      "enabled": 8,
+      "barred": 4,
+      "overlap": 1,
+      "witnesses": [
+        {
+          "summary": true,
+          "scope": true,
+          "local": true,
+          "state": true,
+          "other": true,
+          "appropriate": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "judicial_application_decline_summary",
+          "source_key": "judiciary-act-1903",
+          "provision": "68",
+          "sha256": "b9565f87bf88f331cc16eb42e7f5e9829af264caee9098b47ea883f1e4f7139d"
+        },
+        {
+          "id": "judicial_application_summary_locality",
+          "source_key": "judiciary-act-1903",
+          "provision": "68",
+          "sha256": "9a13421c00a11de411e1034bf0dd5dab57038302d1e6cb2fb04cb79334118894"
+        }
+      ]
+    },
+    {
+      "id": "judiciary-application-later-exception",
+      "interpretation": "A later Act specifically providing otherwise excludes the subsection (8) route.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "judicial_application_later_exception",
+          "source_key": "judiciary-act-1903",
+          "provision": "68",
+          "sha256": "71b91aadc8f3b67b71dfd3ec359f5ea0e5525d8363b86d24c58fc213e84400e0"
+        }
+      ]
+    },
+    {
+      "id": "judiciary-application-location-special",
+      "interpretation": "The section 68C location takes priority over transfer or remittal.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 2,
+      "barred": 1,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "judicial_application_special_location",
+          "source_key": "judiciary-act-1903",
+          "provision": "79",
+          "sha256": "2a60b5ae049d08c519e7e659d2e82c58a166ccabc362b75bfc93318722325056"
+        },
+        {
+          "id": "judicial_application_transferred_location",
+          "source_key": "judiciary-act-1903",
+          "provision": "79",
+          "sha256": "d871915058f8c4e7d474f97d4d8dab645350bf3a0db536803c48071486a3f192"
+        }
+      ]
+    },
+    {
+      "id": "judiciary-application-location-transfer",
+      "interpretation": "Absent a special location, transfer and commencement are alternative routes.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 1,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "judicial_application_commenced_location",
+          "source_key": "judiciary-act-1903",
+          "provision": "79",
+          "sha256": "4f02f35631414642bb81bc8355a6bd251024cbaab37680ef2ad60973ef2666fe"
+        },
+        {
+          "id": "judicial_application_transferred_location",
+          "source_key": "judiciary-act-1903",
+          "provision": "79",
+          "sha256": "d871915058f8c4e7d474f97d4d8dab645350bf3a0db536803c48071486a3f192"
+        }
+      ]
+    },
+    {
+      "id": "judiciary-application-state-override",
+      "interpretation": "A contrary constitutional provision prevents the selected State law from binding.",
+      "expect": "disjoint",
+      "assignments": 32,
+      "enabled": 1,
+      "barred": 16,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "judicial_application_state_law",
+          "source_key": "judiciary-act-1903",
+          "provision": "79",
+          "sha256": "25617e74cfb86e24e777674c904dcb042c23d89794050f8472c96440d0f57c9e"
+        }
+      ]
+    },
+    {
+      "id": "judiciary-application-commonwealth-override",
+      "interpretation": "A contrary Commonwealth law prevents the selected State law from binding.",
+      "expect": "disjoint",
+      "assignments": 32,
+      "enabled": 1,
+      "barred": 16,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "judicial_application_state_law",
+          "source_key": "judiciary-act-1903",
+          "provision": "79",
+          "sha256": "25617e74cfb86e24e777674c904dcb042c23d89794050f8472c96440d0f57c9e"
+        }
+      ]
+    },
+    {
+      "id": "judiciary-application-common-law-consistency",
+      "interpretation": "Section 80 requires consistency with the Constitution and Commonwealth laws.",
+      "expect": "disjoint",
+      "assignments": 32,
+      "enabled": 3,
+      "barred": 16,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "judicial_application_common_law",
+          "source_key": "judiciary-act-1903",
+          "provision": "80",
+          "sha256": "82213daaf5da0558614853e61b6deee6f695fe4acefcef21a8d4dfac5614cb67"
+        }
+      ]
+    },
+    {
+      "id": "judiciary-application-common-law-gap",
+      "interpretation": "Section 80 requires inapplicability or insufficiency of Commonwealth law for the stated purpose.",
+      "expect": "disjoint",
+      "assignments": 32,
+      "enabled": 3,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "judicial_application_common_law",
+          "source_key": "judiciary-act-1903",
+          "provision": "80",
+          "sha256": "82213daaf5da0558614853e61b6deee6f695fe4acefcef21a8d4dfac5614cb67"
+        }
+      ]
+    },
+    {
+      "id": "judiciary-application-state-and-common",
+      "interpretation": "Applicable State law and applicable common law may be relevant to distinct questions in a proceeding.",
+      "expect": "overlap",
+      "assignments": 256,
+      "enabled": 8,
+      "barred": 24,
+      "overlap": 3,
+      "witnesses": [
+        {
+          "federal": true,
+          "place": true,
+          "applicable": true,
+          "constitution": false,
+          "commonwealth": false,
+          "gap": false,
+          "insufficient": true,
+          "consistent": true
+        },
+        {
+          "federal": true,
+          "place": true,
+          "applicable": true,
+          "constitution": false,
+          "commonwealth": false,
+          "gap": true,
+          "insufficient": false,
+          "consistent": true
+        },
+        {
+          "federal": true,
+          "place": true,
+          "applicable": true,
+          "constitution": false,
+          "commonwealth": false,
+          "gap": true,
+          "insufficient": true,
+          "consistent": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "judicial_application_common_law",
+          "source_key": "judiciary-act-1903",
+          "provision": "80",
+          "sha256": "82213daaf5da0558614853e61b6deee6f695fe4acefcef21a8d4dfac5614cb67"
+        },
+        {
+          "id": "judicial_application_state_law",
+          "source_key": "judiciary-act-1903",
+          "provision": "79",
+          "sha256": "25617e74cfb86e24e777674c904dcb042c23d89794050f8472c96440d0f57c9e"
+        }
+      ]
+    },
+    {
+      "id": "judiciary-application-tax-law-and-override",
+      "interpretation": "Section 79(2) does not displace the constitutional and Commonwealth-law qualifications in subsection (1).",
+      "expect": "overlap",
+      "assignments": 64,
+      "enabled": 16,
+      "barred": 32,
+      "overlap": 8,
+      "witnesses": [
+        {
+          "federal": false,
+          "place": false,
+          "applicable": true,
+          "constitution": false,
+          "commonwealth": true,
+          "gap": true
+        },
+        {
+          "federal": false,
+          "place": false,
+          "applicable": true,
+          "constitution": true,
+          "commonwealth": true,
+          "gap": true
+        },
+        {
+          "federal": false,
+          "place": true,
+          "applicable": true,
+          "constitution": false,
+          "commonwealth": true,
+          "gap": true
+        },
+        {
+          "federal": false,
+          "place": true,
+          "applicable": true,
+          "constitution": true,
+          "commonwealth": true,
+          "gap": true
+        },
+        {
+          "federal": true,
+          "place": false,
+          "applicable": true,
+          "constitution": false,
+          "commonwealth": true,
+          "gap": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "judicial_application_invalid_tax_law",
+          "source_key": "judiciary-act-1903",
+          "provision": "79",
+          "sha256": "887f591135e74066d2e134f8a0e82e7f7e6f25b060e84d8bb3d7064dd3cb6ce3"
+        }
+      ]
+    },
+    {
+      "id": "judiciary-application-guilty-plea",
+      "interpretation": "The selected committal route requires a guilty plea.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 1,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "judicial_application_guilty_committal",
+          "source_key": "judiciary-act-1903",
+          "provision": "68",
+          "sha256": "54e996887803b1c17766065c0e50d96580ad642dd48a3954f727cd2acfcef091"
+        }
+      ]
+    },
+    {
+      "id": "judiciary-application-indictment-committal",
+      "interpretation": "The qualifying charge must be prosecutable on indictment.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 1,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "judicial_application_guilty_committal",
+          "source_key": "judiciary-act-1903",
+          "provision": "68",
+          "sha256": "54e996887803b1c17766065c0e50d96580ad642dd48a3954f727cd2acfcef091"
+        }
+      ]
+    },
+    {
+      "id": "judiciary-application-prior-orders",
+      "interpretation": "Prior orders continue until the High Court otherwise orders.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "judicial_removal_orders",
+          "source_key": "judiciary-act-1903",
+          "provision": "43",
+          "sha256": "d5d8b17a592dc421414533439a71b3d3ddc044527efcceddc00b8e27a1daf324"
         }
       ]
     }

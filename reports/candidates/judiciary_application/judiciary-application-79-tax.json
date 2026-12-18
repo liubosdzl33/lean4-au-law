@@ -1,0 +1,103 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T10:43:55.713778+00:00",
+  "source": {
+    "key": "judiciary-act-1903",
+    "title": "Judiciary Act 1903",
+    "version_id": "C2024C00864",
+    "url": "https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub",
+    "sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163"
+  },
+  "provision": "79",
+  "provision_key": "v3:452909552d17f5a8c890970036a8f083c6a0181b328c3d22a7ea2b07b6d3d585",
+  "locator": "Part XI — Supplementary provisions / Division 2 — Application of laws / section 79 State or Territory laws to govern where applicable",
+  "extractor_version": 5,
+  "provision_sha256": "725cfc34858e50d9b8040086ec55a0c57401adbc50d3bdaaec4deac1b432c08a",
+  "focus": "2",
+  "focus_span": {
+    "start": 998,
+    "end": 1299,
+    "sha256": "a5ce1cbc4e267cd9688da4852de8d381cd15cb8281aebc2b00c13dae550bba18"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "How does subsection (2) affect invalid tax recovery? Name the rule judiciary_application_79_tax.",
+  "usage": {
+    "elapsed_ms": 2070.57,
+    "prompt_sha256": "ef8e527f8705d8f12ec379e75b237e79be3abf9c168a351b8299dbb782a1f644",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 356,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 189,
+    "load_duration_ns": 131039372
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2070.57,
+        "prompt_sha256": "ef8e527f8705d8f12ec379e75b237e79be3abf9c168a351b8299dbb782a1f644",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 356,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 189,
+        "load_duration_ns": 131039372
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "judiciary_application_79_tax",
+    "meaning": "true means a State or Territory law may bind a court in tax recovery suits",
+    "inputs": [
+      "state_or_territory_law",
+      "tax_recovery_suit",
+      "invalid_tax_imposed"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "state_or_territory_law",
+          "value": true
+        },
+        {
+          "input": "tax_recovery_suit",
+          "value": true
+        },
+        {
+          "input": "invalid_tax_imposed",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the specific content of the State or Territory law",
+      "does not model the court's discretion in applying the law",
+      "does not model the legal validity of the tax in question"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "state_or_territory_law"
+      },
+      {
+        "var": "tax_recovery_suit"
+      },
+      {
+        "var": "invalid_tax_imposed"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 998,
+    "end": 1298,
+    "sha256": "c5a6be5af24ff457fc88b431397db22bd185607a46c6dad82e48513685715daf"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

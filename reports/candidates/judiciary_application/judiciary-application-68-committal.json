@@ -1,0 +1,119 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T10:43:04.122402+00:00",
+  "source": {
+    "key": "judiciary-act-1903",
+    "title": "Judiciary Act 1903",
+    "version_id": "C2024C00864",
+    "url": "https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub",
+    "sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163"
+  },
+  "provision": "68",
+  "provision_key": "v3:16239f807fc13bffea8aa443298c8ad60a653e5ed3d3a7c9ac423cf3d59a68d4",
+  "locator": "Part X — Criminal jurisdiction / Division 1 — Application of laws / section 68 Jurisdiction of State and Territory courts in criminal cases",
+  "extractor_version": 5,
+  "provision_sha256": "36aadf57c502b4a2c0db44ba64f1ca245ab8fce97104918530d8fb74182dc9a6",
+  "focus": "7",
+  "focus_span": {
+    "start": 4348,
+    "end": 5051,
+    "sha256": "4327e7f38a589581094fb89b658df58fccda55c7025524645d640d18a87314bd"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "What procedure is included by subsection (7)? Name the rule judiciary_application_68_committal.",
+  "usage": {
+    "elapsed_ms": 3801.51,
+    "prompt_sha256": "f72cdf4be620b44dfabf7ddda1d627dc2701d383462199486dab71c665972f7f",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 430,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 288,
+    "load_duration_ns": 141895630
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 3801.51,
+        "prompt_sha256": "f72cdf4be620b44dfabf7ddda1d627dc2701d383462199486dab71c665972f7f",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 430,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 288,
+        "load_duration_ns": 141895630
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "judiciary_application_68_committal",
+    "meaning": "true means a person who pleads guilty in a court of summary jurisdiction to a charge that could be prosecuted on indictment may be committed to a court with jurisdiction to try offences on indictment for sentencing or other disposition without being tried in that court",
+    "inputs": [
+      "notice_given",
+      "charge_prosecutable_indictment",
+      "pleaded_guilty_summary_jurisdiction",
+      "court_has_indictable_jurisdiction",
+      "conviction_or_sentence_under_provisions"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "notice_given",
+          "value": true
+        },
+        {
+          "input": "charge_prosecutable_indictment",
+          "value": true
+        },
+        {
+          "input": "pleaded_guilty_summary_jurisdiction",
+          "value": true
+        },
+        {
+          "input": "court_has_indictable_jurisdiction",
+          "value": true
+        },
+        {
+          "input": "conviction_or_sentence_under_provisions",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the specific law of the State or Territory",
+      "does not model the exact procedure referred to in subsection (1)",
+      "does not model the exact jurisdiction referred to in subsection (2)"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "notice_given"
+      },
+      {
+        "var": "charge_prosecutable_indictment"
+      },
+      {
+        "var": "pleaded_guilty_summary_jurisdiction"
+      },
+      {
+        "var": "court_has_indictable_jurisdiction"
+      },
+      {
+        "var": "conviction_or_sentence_under_provisions"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 4348,
+    "end": 5050,
+    "sha256": "fa39038f113b0ef9fc4674482565da2c792ef2e159b0718630848219f444a41b"
+  },
+  "truth_table_rows": 32,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

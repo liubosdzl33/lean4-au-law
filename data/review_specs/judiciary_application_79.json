@@ -1,0 +1,211 @@
+{
+  "source_key": "judiciary-act-1903",
+  "version_id": "C2024C00864",
+  "source_sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163",
+  "provision": "79",
+  "provision_key": "v3:452909552d17f5a8c890970036a8f083c6a0181b328c3d22a7ea2b07b6d3d585",
+  "provision_sha256": "725cfc34858e50d9b8040086ec55a0c57401adbc50d3bdaaec4deac1b432c08a",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "79": {
+      "start": 0,
+      "end": 2227,
+      "sha256": "725cfc34858e50d9b8040086ec55a0c57401adbc50d3bdaaec4deac1b432c08a"
+    },
+    "79(1)": {
+      "start": 54,
+      "end": 396,
+      "sha256": "5c1c15eb6b11c0623d3b07459e7fafc080e2bda0cbef0edf8805a4326e2a62d5"
+    },
+    "79(1A)": {
+      "start": 396,
+      "end": 998,
+      "sha256": "62f74b2e05fb42a3cfecf8c18950250085ec52d6520ca2f3242f7b9bcf3a7b29"
+    },
+    "79(2)": {
+      "start": 998,
+      "end": 1299,
+      "sha256": "a5ce1cbc4e267cd9688da4852de8d381cd15cb8281aebc2b00c13dae550bba18"
+    },
+    "79(4)": {
+      "start": 1762,
+      "end": 2227,
+      "sha256": "a138faa5afb6f95e52cfe74f9aa090b62cb9fc44865953e29d4886d8de44b4f4"
+    }
+  },
+  "rules": [
+    {
+      "id": "judicial_application_state_law",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "federalJurisdiction",
+        "inStateOrTerritory",
+        "lawApplicable",
+        "constitutionOtherwise",
+        "commonwealthOtherwise"
+      ],
+      "formula": {
+        "and": [
+          {
+            "and": [
+              {
+                "var": "federalJurisdiction"
+              },
+              {
+                "var": "inStateOrTerritory"
+              },
+              {
+                "var": "lawApplicable"
+              }
+            ]
+          },
+          {
+            "not": {
+              "or": [
+                {
+                  "var": "constitutionOtherwise"
+                },
+                {
+                  "var": "commonwealthOtherwise"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "review_note": "Applicable State or Territory laws bind courts exercising federal jurisdiction there unless the Constitution or Commonwealth law otherwise provides. This includes procedure, evidence and witness competence.",
+      "passage_ids": [
+        "79",
+        "79(1)"
+      ]
+    },
+    {
+      "id": "judicial_application_special_location",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1A",
+      "boolean_inputs": [
+        "section68CLocationApplies"
+      ],
+      "formula": {
+        "var": "section68CLocationApplies"
+      },
+      "review_note": "Paragraph (1A)(a) uses the State or Territory specified by subsection 68C(5) where that paragraph applies.",
+      "passage_ids": [
+        "79",
+        "79(1A)"
+      ]
+    },
+    {
+      "id": "judicial_application_transferred_location",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1A",
+      "boolean_inputs": [
+        "section68CLocationApplies",
+        "transferredOrRemitted"
+      ],
+      "formula": {
+        "and": [
+          {
+            "not": {
+              "var": "section68CLocationApplies"
+            }
+          },
+          {
+            "var": "transferredOrRemitted"
+          }
+        ]
+      },
+      "review_note": "Otherwise a transferred or remitted proceeding uses the receiving State or Territory.",
+      "passage_ids": [
+        "79",
+        "79(1A)"
+      ]
+    },
+    {
+      "id": "judicial_application_commenced_location",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1A",
+      "boolean_inputs": [
+        "section68CLocationApplies",
+        "transferredOrRemitted"
+      ],
+      "formula": {
+        "and": [
+          {
+            "not": {
+              "var": "section68CLocationApplies"
+            }
+          },
+          {
+            "not": {
+              "var": "transferredOrRemitted"
+            }
+          }
+        ]
+      },
+      "review_note": "Otherwise the proceeding uses the State or Territory in which it commenced.",
+      "passage_ids": [
+        "79",
+        "79(1A)"
+      ]
+    },
+    {
+      "id": "judicial_application_invalid_tax_law",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "invalidStateTaxRecoverySuit",
+        "lawOtherwiseApplicable"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "invalidStateTaxRecoverySuit"
+          },
+          {
+            "var": "lawOtherwiseApplicable"
+          }
+        ]
+      },
+      "review_note": "Subsections (2)–(3) preserve applicable State or Territory law for suits to recover amounts paid in connection with an invalidly purported tax, including limitation, notice and passing-on rules.",
+      "passage_ids": [
+        "79",
+        "79(2)"
+      ]
+    },
+    {
+      "id": "judicial_application_tax_examples",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "taxPayment",
+        "latePaymentPenalty",
+        "insufficientPaymentPenalty",
+        "customerPaymentReferableToTax"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "taxPayment"
+          },
+          {
+            "var": "latePaymentPenalty"
+          },
+          {
+            "var": "insufficientPaymentPenalty"
+          },
+          {
+            "var": "customerPaymentReferableToTax"
+          }
+        ]
+      },
+      "review_note": "Subsection (4) gives examples of amounts paid in connection with a tax. The list is not exhaustive.",
+      "passage_ids": [
+        "79",
+        "79(4)"
+      ]
+    }
+  ]
+}

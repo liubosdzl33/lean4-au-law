@@ -1,0 +1,119 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T10:45:54.317108+00:00",
+  "source": {
+    "key": "judiciary-act-1903",
+    "title": "Judiciary Act 1903",
+    "version_id": "C2024C00864",
+    "url": "https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub",
+    "sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163"
+  },
+  "provision": "80",
+  "provision_key": "v3:1d5bd4a87272f0550f87b9e1964f31b335a3301a9412ca6cee05621fb6ff400a",
+  "locator": "Part XI — Supplementary provisions / Division 2 — Application of laws / section 80 Common law to govern",
+  "extractor_version": 5,
+  "provision_sha256": "bca3964c42269c0df6f79ce49eeba35537b7797baacca2bd1271fc7d722d1401",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 616,
+    "sha256": "bca3964c42269c0df6f79ce49eeba35537b7797baacca2bd1271fc7d722d1401"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Model only the section 80 common law fallback. Use descriptive lowercase inputs for commonwealth_law_inapplicable, commonwealth_law_insufficient, applicable, consistent_constitution and consistent_commonwealth_law. Name the rule judiciary_application_80_common.",
+  "usage": {
+    "elapsed_ms": 2724.16,
+    "prompt_sha256": "457f268b4d7523912f7eadc49d5e9c4525aae1d36c7c88b1c09a31ed5f684300",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 438,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 257,
+    "load_duration_ns": 137080436
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2724.16,
+        "prompt_sha256": "457f268b4d7523912f7eadc49d5e9c4525aae1d36c7c88b1c09a31ed5f684300",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 438,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 257,
+        "load_duration_ns": 137080436
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "judiciary_application_80_common",
+    "meaning": "the common law in australia as modified by the constitution and statute law in force in the state or territory governs courts exercising federal jurisdiction in civil and criminal matters",
+    "inputs": [
+      "commonwealth_law_inapplicable",
+      "commonwealth_law_insufficient",
+      "applicable",
+      "consistent_constitution",
+      "consistent_commonwealth_law"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "commonwealth_law_inapplicable",
+          "value": true
+        },
+        {
+          "input": "commonwealth_law_insufficient",
+          "value": true
+        },
+        {
+          "input": "applicable",
+          "value": true
+        },
+        {
+          "input": "consistent_constitution",
+          "value": true
+        },
+        {
+          "input": "consistent_commonwealth_law",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2",
+    "limitations": [
+      "does not model the specific constitutional modifications to common law",
+      "does not model the exact statute law in force in the state or territory",
+      "does not model the exact conditions under which common law is applied in specific cases"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "commonwealth_law_inapplicable"
+      },
+      {
+        "var": "commonwealth_law_insufficient"
+      },
+      {
+        "var": "applicable"
+      },
+      {
+        "var": "consistent_constitution"
+      },
+      {
+        "var": "consistent_commonwealth_law"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 0,
+    "end": 616,
+    "sha256": "bca3964c42269c0df6f79ce49eeba35537b7797baacca2bd1271fc7d722d1401"
+  },
+  "truth_table_rows": 32,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

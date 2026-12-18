@@ -42519,6 +42519,124 @@
               "sha256": "5f873ecbbb94c77990b9cb4bc7c8f7c8107e1a8094e95f9f2d99eede2027305f"
             }
           }
+        },
+        "68": {
+          "provision_key": "v3:16239f807fc13bffea8aa443298c8ad60a653e5ed3d3a7c9ac423cf3d59a68d4",
+          "text_sha256": "36aadf57c502b4a2c0db44ba64f1ca245ab8fce97104918530d8fb74182dc9a6",
+          "passages": {
+            "68": {
+              "start": 0,
+              "end": 6339,
+              "sha256": "36aadf57c502b4a2c0db44ba64f1ca245ab8fce97104918530d8fb74182dc9a6"
+            },
+            "68(1)": {
+              "start": 64,
+              "end": 804,
+              "sha256": "5b00400fec3849a6e90529181ed3dbf029c9268a95a2cf289725b1330531e641"
+            },
+            "68(2)": {
+              "start": 804,
+              "end": 1461,
+              "sha256": "8f5f3d2ec1ed1c800cdcfb5ca1a11d2be22b620dcd5db9a9337498212a966170"
+            },
+            "68(4)": {
+              "start": 1461,
+              "end": 1882,
+              "sha256": "18ffad2625325f75d3644e67f517bc15da61c85e759858505f93629fc5b781f2"
+            },
+            "68(5)": {
+              "start": 1882,
+              "end": 2563,
+              "sha256": "bc9110e8d36f6f641f9d0f013f3f5088500ee4b933f36c3ee77eeae6e6f75512"
+            },
+            "68(5A)": {
+              "start": 2563,
+              "end": 3005,
+              "sha256": "d53245f1bdf7981590cef6ff32fe712c2a6f65b0f674170d364f869e5aed4940"
+            },
+            "68(5B)": {
+              "start": 3005,
+              "end": 3056,
+              "sha256": "9dede2bfc66c671ebbc4c5ed81acf45131527fc8de10580a167293bfe39a9ece"
+            },
+            "68(5C)": {
+              "start": 3056,
+              "end": 3633,
+              "sha256": "03d9a23195ab60a87cf44db9a2b929a8c2b2df8258441d3d53f52c1b2969d488"
+            },
+            "68(6)": {
+              "start": 3633,
+              "end": 4348,
+              "sha256": "af67a6088df850e48936de86a34e4a649f5f9e91b565af3f73328361d139dec4"
+            },
+            "68(7)": {
+              "start": 4348,
+              "end": 5051,
+              "sha256": "4327e7f38a589581094fb89b658df58fccda55c7025524645d640d18a87314bd"
+            },
+            "68(8)": {
+              "start": 5051,
+              "end": 5438,
+              "sha256": "5b02929b27f889751cb9709cb6419a21b428da73a33473db1b04687df92f253c"
+            },
+            "68(9)": {
+              "start": 5438,
+              "end": 5793,
+              "sha256": "42d753408d57347c816d8e9a3445e591e7df2214c9f14ecbaf11b058df637817"
+            },
+            "68(10)": {
+              "start": 5793,
+              "end": 6131,
+              "sha256": "090678c3063eb4d2cc25aa61a7b03ced4db060abcc4f7a789b448cab5b89a6fb"
+            },
+            "68(11)": {
+              "start": 6131,
+              "end": 6339,
+              "sha256": "04cc4d9b671ab0f5ad97116a7e03c20225ef36393ed8c1193c7f953d78b13b8a"
+            }
+          }
+        },
+        "79": {
+          "provision_key": "v3:452909552d17f5a8c890970036a8f083c6a0181b328c3d22a7ea2b07b6d3d585",
+          "text_sha256": "725cfc34858e50d9b8040086ec55a0c57401adbc50d3bdaaec4deac1b432c08a",
+          "passages": {
+            "79": {
+              "start": 0,
+              "end": 2227,
+              "sha256": "725cfc34858e50d9b8040086ec55a0c57401adbc50d3bdaaec4deac1b432c08a"
+            },
+            "79(1)": {
+              "start": 54,
+              "end": 396,
+              "sha256": "5c1c15eb6b11c0623d3b07459e7fafc080e2bda0cbef0edf8805a4326e2a62d5"
+            },
+            "79(1A)": {
+              "start": 396,
+              "end": 998,
+              "sha256": "62f74b2e05fb42a3cfecf8c18950250085ec52d6520ca2f3242f7b9bcf3a7b29"
+            },
+            "79(2)": {
+              "start": 998,
+              "end": 1299,
+              "sha256": "a5ce1cbc4e267cd9688da4852de8d381cd15cb8281aebc2b00c13dae550bba18"
+            },
+            "79(4)": {
+              "start": 1762,
+              "end": 2227,
+              "sha256": "a138faa5afb6f95e52cfe74f9aa090b62cb9fc44865953e29d4886d8de44b4f4"
+            }
+          }
+        },
+        "80": {
+          "provision_key": "v3:1d5bd4a87272f0550f87b9e1964f31b335a3301a9412ca6cee05621fb6ff400a",
+          "text_sha256": "bca3964c42269c0df6f79ce49eeba35537b7797baacca2bd1271fc7d722d1401",
+          "passages": {
+            "80": {
+              "start": 0,
+              "end": 616,
+              "sha256": "bca3964c42269c0df6f79ce49eeba35537b7797baacca2bd1271fc7d722d1401"
+            }
+          }
         }
       },
       "rule_passages": {
@@ -42662,6 +42780,88 @@
         "judicial_removal_without_hearing": [
           "44",
           "44(4)"
+        ],
+        "judicial_application_procedure": [
+          "68",
+          "68(1)"
+        ],
+        "judicial_application_like_jurisdiction": [
+          "68",
+          "68(2)"
+        ],
+        "judicial_application_amend_information": [
+          "68",
+          "68(4)"
+        ],
+        "judicial_application_summary_locality": [
+          "68",
+          "68(5)"
+        ],
+        "judicial_application_decline_summary": [
+          "68",
+          "68(5A)"
+        ],
+        "judicial_application_state_includes_territory": [
+          "68",
+          "68(5B)"
+        ],
+        "judicial_application_indictment_locality": [
+          "68",
+          "68(5C)"
+        ],
+        "judicial_application_maritime_arrest": [
+          "68",
+          "68(6)"
+        ],
+        "judicial_application_guilty_committal": [
+          "68",
+          "68(7)"
+        ],
+        "judicial_application_later_exception": [
+          "68",
+          "68(8)"
+        ],
+        "judicial_application_indictable_reference": [
+          "68",
+          "68(9)"
+        ],
+        "judicial_application_sentence_deeming": [
+          "68",
+          "68(10)"
+        ],
+        "judicial_application_other_powers_preserved": [
+          "68",
+          "68(11)"
+        ],
+        "judicial_application_state_law": [
+          "79",
+          "79(1)"
+        ],
+        "judicial_application_special_location": [
+          "79",
+          "79(1A)"
+        ],
+        "judicial_application_transferred_location": [
+          "79",
+          "79(1A)"
+        ],
+        "judicial_application_commenced_location": [
+          "79",
+          "79(1A)"
+        ],
+        "judicial_application_invalid_tax_law": [
+          "79",
+          "79(2)"
+        ],
+        "judicial_application_tax_examples": [
+          "79",
+          "79(4)"
+        ],
+        "judicial_application_common_law": [
+          "80"
+        ],
+        "judicial_application_local_modification": [
+          "80"
         ]
       }
     },

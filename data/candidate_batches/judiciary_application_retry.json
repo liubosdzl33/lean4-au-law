@@ -1,0 +1,18 @@
+{
+  "jobs": [
+    {
+      "name": "judiciary-application-68-sentence",
+      "source_key": "judiciary-act-1903",
+      "provision_key": "v3:16239f807fc13bffea8aa443298c8ad60a653e5ed3d3a7c9ac423cf3d59a68d4",
+      "focus": "10",
+      "task": "Model only the sentencing deeming rule in subsection 68(10). Use exactly the inputs qualifying_procedure and sentencing_by_indictment_court. Name the rule judiciary_application_68_sentence."
+    },
+    {
+      "name": "judiciary-application-80-common",
+      "source_key": "judiciary-act-1903",
+      "provision_key": "v3:1d5bd4a87272f0550f87b9e1964f31b335a3301a9412ca6cee05621fb6ff400a",
+      "focus": "",
+      "task": "Model only the section 80 common law fallback. Use descriptive lowercase inputs for commonwealth_law_inapplicable, commonwealth_law_insufficient, applicable, consistent_constitution and consistent_commonwealth_law. Name the rule judiciary_application_80_common."
+    }
+  ]
+}

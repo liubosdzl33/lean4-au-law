@@ -1,0 +1,133 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T10:43:51.293511+00:00",
+  "source": {
+    "key": "judiciary-act-1903",
+    "title": "Judiciary Act 1903",
+    "version_id": "C2024C00864",
+    "url": "https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub",
+    "sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163"
+  },
+  "provision": "79",
+  "provision_key": "v3:452909552d17f5a8c890970036a8f083c6a0181b328c3d22a7ea2b07b6d3d585",
+  "locator": "Part XI — Supplementary provisions / Division 2 — Application of laws / section 79 State or Territory laws to govern where applicable",
+  "extractor_version": 5,
+  "provision_sha256": "725cfc34858e50d9b8040086ec55a0c57401adbc50d3bdaaec4deac1b432c08a",
+  "focus": "1A",
+  "focus_span": {
+    "start": 396,
+    "end": 998,
+    "sha256": "62f74b2e05fb42a3cfecf8c18950250085ec52d6520ca2f3242f7b9bcf3a7b29"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Which location applies after transfer? Name the rule judiciary_application_79_location.",
+  "usage": {
+    "elapsed_ms": 3471.38,
+    "prompt_sha256": "f97db443fc774a07c52363bb92c68bd2cb501be546bbdd6c9fb9075f4b6c42be",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 436,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 265,
+    "load_duration_ns": 131703242
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 3471.38,
+        "prompt_sha256": "f97db443fc774a07c52363bb92c68bd2cb501be546bbdd6c9fb9075f4b6c42be",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 436,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 265,
+        "load_duration_ns": 131703242
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "judiciary_application_79_location",
+    "meaning": "true means the location is determined by the rules in subsection 1A",
+    "inputs": [
+      "laws_apply_state",
+      "proceeding_transferred",
+      "proceeding_commed_in_state",
+      "constitution_provides",
+      "commonwealth_laws_provides"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "laws_apply_state",
+          "value": true
+        },
+        {
+          "input": "proceeding_transferred",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "proceeding_commed_in_state",
+          "value": true
+        },
+        {
+          "input": "constitution_provides",
+          "value": false
+        },
+        {
+          "input": "commonwealth_laws_provides",
+          "value": false
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3, L4, L5, L6",
+    "limitations": [
+      "the rule does not model the exact determination of which State or Territory applies in all cases",
+      "the rule does not model the interaction between the Constitution and Commonwealth laws",
+      "the rule does not model the full scope of subsection 68C(5)"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "laws_apply_state"
+          },
+          {
+            "var": "proceeding_transferred"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "proceeding_commed_in_state"
+          },
+          {
+            "not": {
+              "var": "constitution_provides"
+            }
+          },
+          {
+            "not": {
+              "var": "commonwealth_laws_provides"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 396,
+    "end": 997,
+    "sha256": "980bec61c166ec2e27e325ac36b57bf20a124cecfc65f4cbd0cf2a516dac9265"
+  },
+  "truth_table_rows": 32,
+  "true_rows": 11,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

@@ -1,0 +1,430 @@
+{
+  "source_key": "judiciary-act-1903",
+  "version_id": "C2024C00864",
+  "source_sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163",
+  "provision": "68",
+  "provision_key": "v3:16239f807fc13bffea8aa443298c8ad60a653e5ed3d3a7c9ac423cf3d59a68d4",
+  "provision_sha256": "36aadf57c502b4a2c0db44ba64f1ca245ab8fce97104918530d8fb74182dc9a6",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "68": {
+      "start": 0,
+      "end": 6339,
+      "sha256": "36aadf57c502b4a2c0db44ba64f1ca245ab8fce97104918530d8fb74182dc9a6"
+    },
+    "68(1)": {
+      "start": 64,
+      "end": 804,
+      "sha256": "5b00400fec3849a6e90529181ed3dbf029c9268a95a2cf289725b1330531e641"
+    },
+    "68(2)": {
+      "start": 804,
+      "end": 1461,
+      "sha256": "8f5f3d2ec1ed1c800cdcfb5ca1a11d2be22b620dcd5db9a9337498212a966170"
+    },
+    "68(4)": {
+      "start": 1461,
+      "end": 1882,
+      "sha256": "18ffad2625325f75d3644e67f517bc15da61c85e759858505f93629fc5b781f2"
+    },
+    "68(5)": {
+      "start": 1882,
+      "end": 2563,
+      "sha256": "bc9110e8d36f6f641f9d0f013f3f5088500ee4b933f36c3ee77eeae6e6f75512"
+    },
+    "68(5A)": {
+      "start": 2563,
+      "end": 3005,
+      "sha256": "d53245f1bdf7981590cef6ff32fe712c2a6f65b0f674170d364f869e5aed4940"
+    },
+    "68(5B)": {
+      "start": 3005,
+      "end": 3056,
+      "sha256": "9dede2bfc66c671ebbc4c5ed81acf45131527fc8de10580a167293bfe39a9ece"
+    },
+    "68(5C)": {
+      "start": 3056,
+      "end": 3633,
+      "sha256": "03d9a23195ab60a87cf44db9a2b929a8c2b2df8258441d3d53f52c1b2969d488"
+    },
+    "68(6)": {
+      "start": 3633,
+      "end": 4348,
+      "sha256": "af67a6088df850e48936de86a34e4a649f5f9e91b565af3f73328361d139dec4"
+    },
+    "68(7)": {
+      "start": 4348,
+      "end": 5051,
+      "sha256": "4327e7f38a589581094fb89b658df58fccda55c7025524645d640d18a87314bd"
+    },
+    "68(8)": {
+      "start": 5051,
+      "end": 5438,
+      "sha256": "5b02929b27f889751cb9709cb6419a21b428da73a33473db1b04687df92f253c"
+    },
+    "68(9)": {
+      "start": 5438,
+      "end": 5793,
+      "sha256": "42d753408d57347c816d8e9a3445e591e7df2214c9f14ecbaf11b058df637817"
+    },
+    "68(10)": {
+      "start": 5793,
+      "end": 6131,
+      "sha256": "090678c3063eb4d2cc25aa61a7b03ced4db060abcc4f7a789b448cab5b89a6fb"
+    },
+    "68(11)": {
+      "start": 6131,
+      "end": 6339,
+      "sha256": "04cc4d9b671ab0f5ad97116a7e03c20225ef36393ed8c1193c7f953d78b13b8a"
+    }
+  },
+  "rules": [
+    {
+      "id": "judicial_application_procedure",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "stateTerritoryProcedure",
+        "commonwealthCharge",
+        "jurisdictionConferred",
+        "applicable"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "stateTerritoryProcedure"
+          },
+          {
+            "var": "commonwealthCharge"
+          },
+          {
+            "var": "jurisdictionConferred"
+          },
+          {
+            "var": "applicable"
+          }
+        ]
+      },
+      "review_note": "Subject to section 68, applicable State or Territory arrest, custody, bail and criminal procedure laws apply to Commonwealth charges within the conferred jurisdiction.",
+      "passage_ids": [
+        "68",
+        "68(1)"
+      ]
+    },
+    {
+      "id": "judicial_application_like_jurisdiction",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "courtExercisesCorrespondingJurisdiction",
+        "commonwealthCharge",
+        "subjectToConstitution80"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "courtExercisesCorrespondingJurisdiction"
+          },
+          {
+            "var": "commonwealthCharge"
+          },
+          {
+            "var": "subjectToConstitution80"
+          }
+        ]
+      },
+      "review_note": "State and Territory courts exercising corresponding criminal jurisdiction have like jurisdiction for Commonwealth charges, subject to this section and Constitution section 80. The final flag denotes compliance with that section.",
+      "passage_ids": [
+        "68",
+        "68(2)"
+      ]
+    },
+    {
+      "id": "judicial_application_amend_information",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "courtExercisingSectionJurisdiction",
+        "application",
+        "defectInInformation"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "courtExercisingSectionJurisdiction"
+          },
+          {
+            "var": "application"
+          },
+          {
+            "var": "defectInInformation"
+          }
+        ]
+      },
+      "review_note": "On application the court may order amendment to remove a form or substance defect on terms it thinks fit.",
+      "passage_ids": [
+        "68",
+        "68(4)"
+      ]
+    },
+    {
+      "id": "judicial_application_summary_locality",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "summaryJurisdiction",
+        "section2Or7",
+        "localLimit"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "summaryJurisdiction"
+          },
+          {
+            "var": "section2Or7"
+          },
+          {
+            "var": "localLimit"
+          }
+        ]
+      },
+      "review_note": "Subject to (5A), the specified summary jurisdiction is conferred notwithstanding locality limits. The final flag denotes a locality limit that would otherwise apply.",
+      "passage_ids": [
+        "68",
+        "68(5)"
+      ]
+    },
+    {
+      "id": "judicial_application_decline_summary",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5A",
+      "boolean_inputs": [
+        "stateCourt",
+        "summaryUnder2",
+        "offenceOtherState",
+        "courtAppropriate"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "stateCourt"
+          },
+          {
+            "var": "summaryUnder2"
+          },
+          {
+            "var": "offenceOtherState"
+          },
+          {
+            "var": "courtAppropriate"
+          }
+        ]
+      },
+      "review_note": "A State court may decline summary jurisdiction under (2) for an offence committed in another State if appropriate in all circumstances including public interest. Under (5B), State includes Territory.",
+      "passage_ids": [
+        "68",
+        "68(5A)"
+      ]
+    },
+    {
+      "id": "judicial_application_state_includes_territory",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5B",
+      "boolean_inputs": [
+        "stateOrTerritory"
+      ],
+      "formula": {
+        "var": "stateOrTerritory"
+      },
+      "review_note": "For subsection (5A), State includes Territory.",
+      "passage_ids": [
+        "68",
+        "68(5B)"
+      ]
+    },
+    {
+      "id": "judicial_application_indictment_locality",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5C",
+      "boolean_inputs": [
+        "indictmentJurisdiction",
+        "offenceOutsideStateTerritory",
+        "localityLimit"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "indictmentJurisdiction"
+          },
+          {
+            "var": "offenceOutsideStateTerritory"
+          },
+          {
+            "var": "localityLimit"
+          }
+        ]
+      },
+      "review_note": "The specified examination, commitment, trial and conviction jurisdiction for Commonwealth offences outside a State or Territory applies notwithstanding locality limits.",
+      "passage_ids": [
+        "68",
+        "68(5C)"
+      ]
+    },
+    {
+      "id": "judicial_application_maritime_arrest",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "6",
+      "boolean_inputs": [
+        "commonwealthOffenceCommittedOrSuspected",
+        "foundInCommonwealthWaters",
+        "applicableStateLaw"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "commonwealthOffenceCommittedOrSuspected"
+          },
+          {
+            "var": "foundInCommonwealthWaters"
+          },
+          {
+            "var": "applicableStateLaw"
+          }
+        ]
+      },
+      "review_note": "Subsection (6) permits the stated arrest and custody route for a person who committed or is suspected of a Commonwealth offence in waters under Commonwealth sovereignty. Applicable State or Territory law is supplied.",
+      "passage_ids": [
+        "68",
+        "68(6)"
+      ]
+    },
+    {
+      "id": "judicial_application_guilty_committal",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "7",
+      "boolean_inputs": [
+        "summaryProceeding",
+        "guiltyPlea",
+        "indictableCharge",
+        "qualifyingStateProcedure"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "summaryProceeding"
+          },
+          {
+            "var": "guiltyPlea"
+          },
+          {
+            "var": "indictableCharge"
+          },
+          {
+            "var": "qualifyingStateProcedure"
+          }
+        ]
+      },
+      "review_note": "The incorporated procedure includes qualifying committal for sentence or other dealing after a guilty plea to a charge prosecutable on indictment.",
+      "passage_ids": [
+        "68",
+        "68(7)"
+      ]
+    },
+    {
+      "id": "judicial_application_later_exception",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "8",
+      "boolean_inputs": [
+        "qualifyingProcedure",
+        "laterActSpecificallyOtherwise"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "qualifyingProcedure"
+          },
+          {
+            "not": {
+              "var": "laterActSpecificallyOtherwise"
+            }
+          }
+        ]
+      },
+      "review_note": "The procedure may apply despite the ordinary prosecution mode unless a later Act specifically provides otherwise.",
+      "passage_ids": [
+        "68",
+        "68(8)"
+      ]
+    },
+    {
+      "id": "judicial_application_indictable_reference",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "9",
+      "boolean_inputs": [
+        "qualifyingStateProvision",
+        "referenceToIndictable",
+        "commonwealthIndictable"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "qualifyingStateProvision"
+          },
+          {
+            "var": "referenceToIndictable"
+          },
+          {
+            "var": "commonwealthIndictable"
+          }
+        ]
+      },
+      "review_note": "A reference to indictable offences in the qualifying State or Territory provision includes Commonwealth offences prosecutable on indictment.",
+      "passage_ids": [
+        "68",
+        "68(9)"
+      ]
+    },
+    {
+      "id": "judicial_application_sentence_deeming",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "10",
+      "boolean_inputs": [
+        "qualifyingProcedure",
+        "sentencingByIndictmentCourt"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "qualifyingProcedure"
+          },
+          {
+            "var": "sentencingByIndictmentCourt"
+          }
+        ]
+      },
+      "review_note": "For determining the available sentence, a person sentenced under the qualifying procedure by an indictment court is deemed prosecuted and convicted on indictment there.",
+      "passage_ids": [
+        "68",
+        "68(10)"
+      ]
+    },
+    {
+      "id": "judicial_application_other_powers_preserved",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "11",
+      "boolean_inputs": [
+        "powerOrJurisdictionUnderOtherLaw"
+      ],
+      "formula": {
+        "var": "powerOrJurisdictionUnderOtherLaw"
+      },
+      "review_note": "Section 68 does not exclude or limit other arrest powers or jurisdiction conferred by another law.",
+      "passage_ids": [
+        "68",
+        "68(11)"
+      ]
+    }
+  ]
+}

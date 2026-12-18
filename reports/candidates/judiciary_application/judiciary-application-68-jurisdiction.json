@@ -1,0 +1,128 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T10:41:40.266986+00:00",
+  "source": {
+    "key": "judiciary-act-1903",
+    "title": "Judiciary Act 1903",
+    "version_id": "C2024C00864",
+    "url": "https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub",
+    "sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163"
+  },
+  "provision": "68",
+  "provision_key": "v3:16239f807fc13bffea8aa443298c8ad60a653e5ed3d3a7c9ac423cf3d59a68d4",
+  "locator": "Part X — Criminal jurisdiction / Division 1 — Application of laws / section 68 Jurisdiction of State and Territory courts in criminal cases",
+  "extractor_version": 5,
+  "provision_sha256": "36aadf57c502b4a2c0db44ba64f1ca245ab8fce97104918530d8fb74182dc9a6",
+  "focus": "2",
+  "focus_span": {
+    "start": 804,
+    "end": 1461,
+    "sha256": "8f5f3d2ec1ed1c800cdcfb5ca1a11d2be22b620dcd5db9a9337498212a966170"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When is like jurisdiction conferred on State or Territory courts? Name the rule judiciary_application_68_jurisdiction.",
+  "usage": {
+    "elapsed_ms": 2520.45,
+    "prompt_sha256": "0cd7ee0f1558f1f8b0f81e7f0ecfa206676ec8e33b4ce0640757484e5b56f455",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 438,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 233,
+    "load_duration_ns": 129168842
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2520.45,
+        "prompt_sha256": "0cd7ee0f1558f1f8b0f81e7f0ecfa206676ec8e33b4ce0640757484e5b56f455",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 438,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 233,
+        "load_duration_ns": 129168842
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "judiciary_application_68_jurisdiction",
+    "meaning": "true means the State or Territory court has jurisdiction over the matter as defined",
+    "inputs": [
+      "summary_conviction",
+      "examination_commitment",
+      "trial_conviction",
+      "appeals_connected"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "summary_conviction",
+          "value": true
+        },
+        {
+          "input": "examination_commitment",
+          "value": true
+        },
+        {
+          "input": "trial_conviction",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "appeals_connected",
+          "value": true
+        },
+        {
+          "input": "summary_conviction",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3, L4, L5",
+    "limitations": [
+      "does not model the constitutional constraints in section 80",
+      "does not model the exclusions in section 80 of the Constitution",
+      "does not model the specific nature of the offence against the Commonwealth"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "summary_conviction"
+          },
+          {
+            "var": "examination_commitment"
+          },
+          {
+            "var": "trial_conviction"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "appeals_connected"
+          },
+          {
+            "var": "summary_conviction"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 804,
+    "end": 1460,
+    "sha256": "9917279289a8a498a590d2d120c4f4eb59bcff79dc510d395f196845267ad4bb"
+  },
+  "truth_table_rows": 16,
+  "true_rows": 5,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

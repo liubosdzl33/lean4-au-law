@@ -1,0 +1,103 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T10:41:27.496427+00:00",
+  "source": {
+    "key": "judiciary-act-1903",
+    "title": "Judiciary Act 1903",
+    "version_id": "C2024C00864",
+    "url": "https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub",
+    "sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163"
+  },
+  "provision": "68",
+  "provision_key": "v3:16239f807fc13bffea8aa443298c8ad60a653e5ed3d3a7c9ac423cf3d59a68d4",
+  "locator": "Part X — Criminal jurisdiction / Division 1 — Application of laws / section 68 Jurisdiction of State and Territory courts in criminal cases",
+  "extractor_version": 5,
+  "provision_sha256": "36aadf57c502b4a2c0db44ba64f1ca245ab8fce97104918530d8fb74182dc9a6",
+  "focus": "1",
+  "focus_span": {
+    "start": 64,
+    "end": 804,
+    "sha256": "5b00400fec3849a6e90529181ed3dbf029c9268a95a2cf289725b1330531e641"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When do State or Territory criminal procedures apply? Name the rule judiciary_application_68_procedure.",
+  "usage": {
+    "elapsed_ms": 2345.81,
+    "prompt_sha256": "4c5450f13564d632dbdbe58903dfce98480a120dfa645958b73f1f7d24f0c94e",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 456,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 200,
+    "load_duration_ns": 131624371
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2345.81,
+        "prompt_sha256": "4c5450f13564d632dbdbe58903dfce98480a120dfa645958b73f1f7d24f0c94e",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 456,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 200,
+        "load_duration_ns": 131624371
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "judiciary_application_68_procedure",
+    "meaning": "true means the laws of a State or Territory apply to persons charged with Commonwealth offences where jurisdiction is conferred by this section",
+    "inputs": [
+      "jurisdiction_conferred",
+      "laws_applicable",
+      "offence_against_commonwealth"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "jurisdiction_conferred",
+          "value": true
+        },
+        {
+          "input": "laws_applicable",
+          "value": true
+        },
+        {
+          "input": "offence_against_commonwealth",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L6",
+    "limitations": [
+      "does not model the specific procedures listed in L2-L5",
+      "does not model the exclusions or exceptions in 'subject to this section'",
+      "does not model the exact conditions under which jurisdiction is conferred"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "jurisdiction_conferred"
+      },
+      {
+        "var": "laws_applicable"
+      },
+      {
+        "var": "offence_against_commonwealth"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 64,
+    "end": 803,
+    "sha256": "1a854a34110212173bfcf3f65099159f3e396b4ccd29e89c76c4d26920fe5ea3"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

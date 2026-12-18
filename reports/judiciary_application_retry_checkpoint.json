@@ -1,0 +1,17 @@
+{
+  "updated_at_utc": "2026-12-18T10:45:54.331450+00:00",
+  "jobs_sha256": "6411d644ac23fb56ca95eaab196eae1237c056913de4fec3fbfc66916a9cd79a",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "judiciary-application-68-sentence",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "5bd55e4a59f6472a57378f2863638237c9f91960fb2964af284a7c621355d9f0"
+    },
+    {
+      "name": "judiciary-application-80-common",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "d77e59967ad71c680bfb4402d75f4877a3bc36c62d2b92990cbee8d6a0bc7b8c"
+    }
+  ]
+}

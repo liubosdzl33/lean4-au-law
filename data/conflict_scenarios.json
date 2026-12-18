@@ -48807,6 +48807,500 @@
       },
       "expect": "disjoint",
       "interpretation": "Section 44(2A) requires the Commonwealth or its representative as a party."
+    },
+    {
+      "id": "judiciary-application-decline-jurisdiction",
+      "variables": [
+        "summary",
+        "scope",
+        "local",
+        "state",
+        "other",
+        "appropriate"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "judicial_application_summary_locality",
+          "inputs": {
+            "summaryJurisdiction": {
+              "var": "summary"
+            },
+            "section2Or7": {
+              "var": "scope"
+            },
+            "localLimit": {
+              "var": "local"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "judicial_application_decline_summary",
+          "inputs": {
+            "stateCourt": {
+              "var": "state"
+            },
+            "summaryUnder2": {
+              "var": "summary"
+            },
+            "offenceOtherState": {
+              "var": "other"
+            },
+            "courtAppropriate": {
+              "var": "appropriate"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "A court may have jurisdiction and still be permitted to decline its exercise under subsection (5A)."
+    },
+    {
+      "id": "judiciary-application-later-exception",
+      "variables": [
+        "procedure",
+        "exception"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "judicial_application_later_exception",
+          "inputs": {
+            "qualifyingProcedure": {
+              "var": "procedure"
+            },
+            "laterActSpecificallyOtherwise": {
+              "var": "exception"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "exception"
+      },
+      "expect": "disjoint",
+      "interpretation": "A later Act specifically providing otherwise excludes the subsection (8) route."
+    },
+    {
+      "id": "judiciary-application-location-special",
+      "variables": [
+        "special",
+        "transfer"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "judicial_application_special_location",
+          "inputs": {
+            "section68CLocationApplies": {
+              "var": "special"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "judicial_application_transferred_location",
+          "inputs": {
+            "section68CLocationApplies": {
+              "var": "special"
+            },
+            "transferredOrRemitted": {
+              "var": "transfer"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The section 68C location takes priority over transfer or remittal."
+    },
+    {
+      "id": "judiciary-application-location-transfer",
+      "variables": [
+        "special",
+        "transfer"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "judicial_application_transferred_location",
+          "inputs": {
+            "section68CLocationApplies": {
+              "var": "special"
+            },
+            "transferredOrRemitted": {
+              "var": "transfer"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "judicial_application_commenced_location",
+          "inputs": {
+            "section68CLocationApplies": {
+              "var": "special"
+            },
+            "transferredOrRemitted": {
+              "var": "transfer"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Absent a special location, transfer and commencement are alternative routes."
+    },
+    {
+      "id": "judiciary-application-state-override",
+      "variables": [
+        "federal",
+        "place",
+        "applicable",
+        "constitution",
+        "commonwealth"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "judicial_application_state_law",
+          "inputs": {
+            "federalJurisdiction": {
+              "var": "federal"
+            },
+            "inStateOrTerritory": {
+              "var": "place"
+            },
+            "lawApplicable": {
+              "var": "applicable"
+            },
+            "constitutionOtherwise": {
+              "var": "constitution"
+            },
+            "commonwealthOtherwise": {
+              "var": "commonwealth"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "constitution"
+      },
+      "expect": "disjoint",
+      "interpretation": "A contrary constitutional provision prevents the selected State law from binding."
+    },
+    {
+      "id": "judiciary-application-commonwealth-override",
+      "variables": [
+        "federal",
+        "place",
+        "applicable",
+        "constitution",
+        "commonwealth"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "judicial_application_state_law",
+          "inputs": {
+            "federalJurisdiction": {
+              "var": "federal"
+            },
+            "inStateOrTerritory": {
+              "var": "place"
+            },
+            "lawApplicable": {
+              "var": "applicable"
+            },
+            "constitutionOtherwise": {
+              "var": "constitution"
+            },
+            "commonwealthOtherwise": {
+              "var": "commonwealth"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "commonwealth"
+      },
+      "expect": "disjoint",
+      "interpretation": "A contrary Commonwealth law prevents the selected State law from binding."
+    },
+    {
+      "id": "judiciary-application-common-law-consistency",
+      "variables": [
+        "gap",
+        "insufficient",
+        "applicable",
+        "consistent",
+        "commonwealth"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "judicial_application_common_law",
+          "inputs": {
+            "commonwealthLawInapplicable": {
+              "var": "gap"
+            },
+            "commonwealthLawInsufficient": {
+              "var": "insufficient"
+            },
+            "applicable": {
+              "var": "applicable"
+            },
+            "consistentConstitution": {
+              "var": "consistent"
+            },
+            "consistentCommonwealthLaw": {
+              "not": {
+                "var": "commonwealth"
+              }
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "consistent"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Section 80 requires consistency with the Constitution and Commonwealth laws."
+    },
+    {
+      "id": "judiciary-application-common-law-gap",
+      "variables": [
+        "gap",
+        "insufficient",
+        "applicable",
+        "consistent",
+        "commonwealth"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "judicial_application_common_law",
+          "inputs": {
+            "commonwealthLawInapplicable": {
+              "var": "gap"
+            },
+            "commonwealthLawInsufficient": {
+              "var": "insufficient"
+            },
+            "applicable": {
+              "var": "applicable"
+            },
+            "consistentConstitution": {
+              "var": "consistent"
+            },
+            "consistentCommonwealthLaw": {
+              "not": {
+                "var": "commonwealth"
+              }
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "not": {
+              "var": "gap"
+            }
+          },
+          {
+            "not": {
+              "var": "insufficient"
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "Section 80 requires inapplicability or insufficiency of Commonwealth law for the stated purpose."
+    },
+    {
+      "id": "judiciary-application-state-and-common",
+      "variables": [
+        "federal",
+        "place",
+        "applicable",
+        "constitution",
+        "commonwealth",
+        "gap",
+        "insufficient",
+        "consistent"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "judicial_application_state_law",
+          "inputs": {
+            "federalJurisdiction": {
+              "var": "federal"
+            },
+            "inStateOrTerritory": {
+              "var": "place"
+            },
+            "lawApplicable": {
+              "var": "applicable"
+            },
+            "constitutionOtherwise": {
+              "var": "constitution"
+            },
+            "commonwealthOtherwise": {
+              "var": "commonwealth"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "judicial_application_common_law",
+          "inputs": {
+            "commonwealthLawInapplicable": {
+              "var": "gap"
+            },
+            "commonwealthLawInsufficient": {
+              "var": "insufficient"
+            },
+            "applicable": {
+              "var": "applicable"
+            },
+            "consistentConstitution": {
+              "var": "consistent"
+            },
+            "consistentCommonwealthLaw": {
+              "not": {
+                "var": "commonwealth"
+              }
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "Applicable State law and applicable common law may be relevant to distinct questions in a proceeding."
+    },
+    {
+      "id": "judiciary-application-tax-law-and-override",
+      "variables": [
+        "federal",
+        "place",
+        "applicable",
+        "constitution",
+        "commonwealth",
+        "gap"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "judicial_application_invalid_tax_law",
+          "inputs": {
+            "invalidStateTaxRecoverySuit": {
+              "var": "gap"
+            },
+            "lawOtherwiseApplicable": {
+              "var": "applicable"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "commonwealth"
+      },
+      "expect": "overlap",
+      "interpretation": "Section 79(2) does not displace the constitutional and Commonwealth-law qualifications in subsection (1)."
+    },
+    {
+      "id": "judiciary-application-guilty-plea",
+      "variables": [
+        "committal",
+        "guilty",
+        "indictable",
+        "qualifies"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "judicial_application_guilty_committal",
+          "inputs": {
+            "summaryProceeding": {
+              "var": "committal"
+            },
+            "guiltyPlea": {
+              "var": "guilty"
+            },
+            "indictableCharge": {
+              "var": "indictable"
+            },
+            "qualifyingStateProcedure": {
+              "var": "qualifies"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "guilty"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The selected committal route requires a guilty plea."
+    },
+    {
+      "id": "judiciary-application-indictment-committal",
+      "variables": [
+        "committal",
+        "guilty",
+        "indictable",
+        "qualifies"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "judicial_application_guilty_committal",
+          "inputs": {
+            "summaryProceeding": {
+              "var": "committal"
+            },
+            "guiltyPlea": {
+              "var": "guilty"
+            },
+            "indictableCharge": {
+              "var": "indictable"
+            },
+            "qualifyingStateProcedure": {
+              "var": "qualifies"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "indictable"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The qualifying charge must be prosecutable on indictment."
+    },
+    {
+      "id": "judiciary-application-prior-orders",
+      "variables": [
+        "removed",
+        "prior",
+        "otherwise"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "judicial_removal_orders",
+          "inputs": {
+            "removed": {
+              "var": "removed"
+            },
+            "priorOrderOrProceeding": {
+              "var": "prior"
+            },
+            "highCourtOtherwiseOrders": {
+              "var": "otherwise"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "otherwise"
+      },
+      "expect": "disjoint",
+      "interpretation": "Prior orders continue until the High Court otherwise orders."
     }
   ]
 }

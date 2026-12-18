@@ -1,0 +1,103 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T10:41:53.886050+00:00",
+  "source": {
+    "key": "judiciary-act-1903",
+    "title": "Judiciary Act 1903",
+    "version_id": "C2024C00864",
+    "url": "https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub",
+    "sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163"
+  },
+  "provision": "68",
+  "provision_key": "v3:16239f807fc13bffea8aa443298c8ad60a653e5ed3d3a7c9ac423cf3d59a68d4",
+  "locator": "Part X — Criminal jurisdiction / Division 1 — Application of laws / section 68 Jurisdiction of State and Territory courts in criminal cases",
+  "extractor_version": 5,
+  "provision_sha256": "36aadf57c502b4a2c0db44ba64f1ca245ab8fce97104918530d8fb74182dc9a6",
+  "focus": "5",
+  "focus_span": {
+    "start": 1882,
+    "end": 2563,
+    "sha256": "bc9110e8d36f6f641f9d0f013f3f5088500ee4b933f36c3ee77eeae6e6f75512"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "How does subsection (5) address locality limits? Name the rule judiciary_application_68_locality.",
+  "usage": {
+    "elapsed_ms": 2254.37,
+    "prompt_sha256": "df2ecb92b179464e1c4a75dd2fbb1079f24e7a4d64e119b1159f3ff5de7358cb",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 438,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 207,
+    "load_duration_ns": 141127713
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2254.37,
+        "prompt_sha256": "df2ecb92b179464e1c4a75dd2fbb1079f24e7a4d64e119b1159f3ff5de7358cb",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 438,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 207,
+        "load_duration_ns": 141127713
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "judiciary_application_68_locality",
+    "meaning": "true means the jurisdiction is not limited by locality under the law of the State or Territory",
+    "inputs": [
+      "jurisdiction_confere_subsec2",
+      "jurisdiction_confere_subsec7",
+      "law_of_state_territory"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "jurisdiction_confere_subsec2",
+          "value": true
+        },
+        {
+          "input": "jurisdiction_confere_subsec7",
+          "value": true
+        },
+        {
+          "input": "law_of_state_territory",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L4",
+    "limitations": [
+      "does not model the specific nature of the offences",
+      "does not model the exact provisions of the law of the State or Territory referred to in subsection (7)",
+      "does not model the interaction with subsection (5A)"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "jurisdiction_confere_subsec2"
+      },
+      {
+        "var": "jurisdiction_confere_subsec7"
+      },
+      {
+        "var": "law_of_state_territory"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 2432,
+    "end": 2562,
+    "sha256": "4c20c191dba22980936632d0bb8caa3377eb3074f425c6204415dfab2f8b2416"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

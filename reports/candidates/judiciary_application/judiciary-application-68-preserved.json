@@ -1,0 +1,103 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T10:43:41.644927+00:00",
+  "source": {
+    "key": "judiciary-act-1903",
+    "title": "Judiciary Act 1903",
+    "version_id": "C2024C00864",
+    "url": "https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub",
+    "sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163"
+  },
+  "provision": "68",
+  "provision_key": "v3:16239f807fc13bffea8aa443298c8ad60a653e5ed3d3a7c9ac423cf3d59a68d4",
+  "locator": "Part X — Criminal jurisdiction / Division 1 — Application of laws / section 68 Jurisdiction of State and Territory courts in criminal cases",
+  "extractor_version": 5,
+  "provision_sha256": "36aadf57c502b4a2c0db44ba64f1ca245ab8fce97104918530d8fb74182dc9a6",
+  "focus": "11",
+  "focus_span": {
+    "start": 6131,
+    "end": 6339,
+    "sha256": "04cc4d9b671ab0f5ad97116a7e03c20225ef36393ed8c1193c7f953d78b13b8a"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Does section 68 limit other jurisdiction? Name the rule judiciary_application_68_preserved.",
+  "usage": {
+    "elapsed_ms": 2111.74,
+    "prompt_sha256": "817fd628d0a0b30b1ed477960bbf6abfe1255ab6ac27921db9ccd2fb4e52df3b",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 336,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 195,
+    "load_duration_ns": 136399024
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2111.74,
+        "prompt_sha256": "817fd628d0a0b30b1ed477960bbf6abfe1255ab6ac27921db9ccd2fb4e52df3b",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 336,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 195,
+        "load_duration_ns": 136399024
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "judiciary_application_68_preserved",
+    "meaning": "true means that section 68 does not limit other jurisdiction",
+    "inputs": [
+      "jurisdiction_vested",
+      "power_of_arrest_conferrred",
+      "other_law_included"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "jurisdiction_vested",
+          "value": true
+        },
+        {
+          "input": "power_of_arrest_conferrred",
+          "value": true
+        },
+        {
+          "input": "other_law_included",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the specific content of 'any other law'",
+      "does not model the temporal aspect of 'an Act passed before the commencement'",
+      "does not model the exclusivity of 'nothing in this section excludes or limits'"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "jurisdiction_vested"
+      },
+      {
+        "var": "power_of_arrest_conferrred"
+      },
+      {
+        "var": "other_law_included"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 6131,
+    "end": 6339,
+    "sha256": "04cc4d9b671ab0f5ad97116a7e03c20225ef36393ed8c1193c7f953d78b13b8a"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

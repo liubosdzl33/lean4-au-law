@@ -1,0 +1,123 @@
+{
+  "jobs": [
+    {
+      "name": "judiciary-application-68-procedure",
+      "source_key": "judiciary-act-1903",
+      "provision_key": "v3:16239f807fc13bffea8aa443298c8ad60a653e5ed3d3a7c9ac423cf3d59a68d4",
+      "focus": "1",
+      "task": "When do State or Territory criminal procedures apply? Name the rule judiciary_application_68_procedure."
+    },
+    {
+      "name": "judiciary-application-68-jurisdiction",
+      "source_key": "judiciary-act-1903",
+      "provision_key": "v3:16239f807fc13bffea8aa443298c8ad60a653e5ed3d3a7c9ac423cf3d59a68d4",
+      "focus": "2",
+      "task": "When is like jurisdiction conferred on State or Territory courts? Name the rule judiciary_application_68_jurisdiction."
+    },
+    {
+      "name": "judiciary-application-68-amend",
+      "source_key": "judiciary-act-1903",
+      "provision_key": "v3:16239f807fc13bffea8aa443298c8ad60a653e5ed3d3a7c9ac423cf3d59a68d4",
+      "focus": "4",
+      "task": "When may the court order an information amended? Name the rule judiciary_application_68_amend."
+    },
+    {
+      "name": "judiciary-application-68-locality",
+      "source_key": "judiciary-act-1903",
+      "provision_key": "v3:16239f807fc13bffea8aa443298c8ad60a653e5ed3d3a7c9ac423cf3d59a68d4",
+      "focus": "5",
+      "task": "How does subsection (5) address locality limits? Name the rule judiciary_application_68_locality."
+    },
+    {
+      "name": "judiciary-application-68-decline",
+      "source_key": "judiciary-act-1903",
+      "provision_key": "v3:16239f807fc13bffea8aa443298c8ad60a653e5ed3d3a7c9ac423cf3d59a68d4",
+      "focus": "5A",
+      "task": "When may a court decline summary jurisdiction? Name the rule judiciary_application_68_decline."
+    },
+    {
+      "name": "judiciary-application-68-territory",
+      "source_key": "judiciary-act-1903",
+      "provision_key": "v3:16239f807fc13bffea8aa443298c8ad60a653e5ed3d3a7c9ac423cf3d59a68d4",
+      "focus": "5B",
+      "task": "What does State include for subsection (5A)? Name the rule judiciary_application_68_territory."
+    },
+    {
+      "name": "judiciary-application-68-indictment",
+      "source_key": "judiciary-act-1903",
+      "provision_key": "v3:16239f807fc13bffea8aa443298c8ad60a653e5ed3d3a7c9ac423cf3d59a68d4",
+      "focus": "5C",
+      "task": "When do locality limits not restrict indictment jurisdiction? Name the rule judiciary_application_68_indictment."
+    },
+    {
+      "name": "judiciary-application-68-waters",
+      "source_key": "judiciary-act-1903",
+      "provision_key": "v3:16239f807fc13bffea8aa443298c8ad60a653e5ed3d3a7c9ac423cf3d59a68d4",
+      "focus": "6",
+      "task": "What conditions apply to the Commonwealth waters route? Name the rule judiciary_application_68_waters."
+    },
+    {
+      "name": "judiciary-application-68-committal",
+      "source_key": "judiciary-act-1903",
+      "provision_key": "v3:16239f807fc13bffea8aa443298c8ad60a653e5ed3d3a7c9ac423cf3d59a68d4",
+      "focus": "7",
+      "task": "What procedure is included by subsection (7)? Name the rule judiciary_application_68_committal."
+    },
+    {
+      "name": "judiciary-application-68-exception",
+      "source_key": "judiciary-act-1903",
+      "provision_key": "v3:16239f807fc13bffea8aa443298c8ad60a653e5ed3d3a7c9ac423cf3d59a68d4",
+      "focus": "8",
+      "task": "When does a later Act displace subsection (8)? Name the rule judiciary_application_68_exception."
+    },
+    {
+      "name": "judiciary-application-68-reference",
+      "source_key": "judiciary-act-1903",
+      "provision_key": "v3:16239f807fc13bffea8aa443298c8ad60a653e5ed3d3a7c9ac423cf3d59a68d4",
+      "focus": "9",
+      "task": "How is a reference to indictable offences read? Name the rule judiciary_application_68_reference."
+    },
+    {
+      "name": "judiciary-application-68-sentence",
+      "source_key": "judiciary-act-1903",
+      "provision_key": "v3:16239f807fc13bffea8aa443298c8ad60a653e5ed3d3a7c9ac423cf3d59a68d4",
+      "focus": "10",
+      "task": "How is the person treated for sentencing? Name the rule judiciary_application_68_sentence."
+    },
+    {
+      "name": "judiciary-application-68-preserved",
+      "source_key": "judiciary-act-1903",
+      "provision_key": "v3:16239f807fc13bffea8aa443298c8ad60a653e5ed3d3a7c9ac423cf3d59a68d4",
+      "focus": "11",
+      "task": "Does section 68 limit other jurisdiction? Name the rule judiciary_application_68_preserved."
+    },
+    {
+      "name": "judiciary-application-79-state",
+      "source_key": "judiciary-act-1903",
+      "provision_key": "v3:452909552d17f5a8c890970036a8f083c6a0181b328c3d22a7ea2b07b6d3d585",
+      "focus": "1",
+      "task": "When do State or Territory laws bind a federal court? Name the rule judiciary_application_79_state."
+    },
+    {
+      "name": "judiciary-application-79-location",
+      "source_key": "judiciary-act-1903",
+      "provision_key": "v3:452909552d17f5a8c890970036a8f083c6a0181b328c3d22a7ea2b07b6d3d585",
+      "focus": "1A",
+      "task": "Which location applies after transfer? Name the rule judiciary_application_79_location."
+    },
+    {
+      "name": "judiciary-application-79-tax",
+      "source_key": "judiciary-act-1903",
+      "provision_key": "v3:452909552d17f5a8c890970036a8f083c6a0181b328c3d22a7ea2b07b6d3d585",
+      "focus": "2",
+      "task": "How does subsection (2) affect invalid tax recovery? Name the rule judiciary_application_79_tax."
+    },
+    {
+      "name": "judiciary-application-80-common",
+      "source_key": "judiciary-act-1903",
+      "provision_key": "v3:1d5bd4a87272f0550f87b9e1964f31b335a3301a9412ca6cee05621fb6ff400a",
+      "focus": "",
+      "task": "When does Australian common law govern federal jurisdiction? Name the rule judiciary_application_80_common."
+    }
+  ]
+}

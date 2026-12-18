@@ -1,0 +1,95 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T10:45:40.839206+00:00",
+  "source": {
+    "key": "judiciary-act-1903",
+    "title": "Judiciary Act 1903",
+    "version_id": "C2024C00864",
+    "url": "https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub",
+    "sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163"
+  },
+  "provision": "68",
+  "provision_key": "v3:16239f807fc13bffea8aa443298c8ad60a653e5ed3d3a7c9ac423cf3d59a68d4",
+  "locator": "Part X — Criminal jurisdiction / Division 1 — Application of laws / section 68 Jurisdiction of State and Territory courts in criminal cases",
+  "extractor_version": 5,
+  "provision_sha256": "36aadf57c502b4a2c0db44ba64f1ca245ab8fce97104918530d8fb74182dc9a6",
+  "focus": "10",
+  "focus_span": {
+    "start": 5793,
+    "end": 6131,
+    "sha256": "090678c3063eb4d2cc25aa61a7b03ced4db060abcc4f7a789b448cab5b89a6fb"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Model only the sentencing deeming rule in subsection 68(10). Use exactly the inputs qualifying_procedure and sentencing_by_indictment_court. Name the rule judiciary_application_68_sentence.",
+  "usage": {
+    "elapsed_ms": 2030.28,
+    "prompt_sha256": "a7e9a295e778c6b50eba40973fe169c7e134761a41bd49b64434d89b53b536ac",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 387,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 186,
+    "load_duration_ns": 140795594
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2030.28,
+        "prompt_sha256": "a7e9a295e778c6b50eba40973fe169c7e134761a41bd49b64434d89b53b536ac",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 387,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 186,
+        "load_duration_ns": 140795594
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "judiciary_application_68_sentence",
+    "meaning": "true means the person is deemed to have been prosecuted and convicted on indictment in the court for sentencing purposes",
+    "inputs": [
+      "qualifying_procedure",
+      "sentencing_by_indictment_court"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "qualifying_procedure",
+          "value": true
+        },
+        {
+          "input": "sentencing_by_indictment_court",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the specific procedure referred to in subsection (7)",
+      "does not model the jurisdictional requirements for trying offences on indictment",
+      "does not model the actual sentencing process beyond the deeming rule"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "qualifying_procedure"
+      },
+      {
+        "var": "sentencing_by_indictment_court"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 5793,
+    "end": 6130,
+    "sha256": "ae25590fdde7334667d0d7193c887c2621dc46e38194968f48c48757e4d8e29d"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

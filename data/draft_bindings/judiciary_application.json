@@ -1,0 +1,466 @@
+{
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/judiciary_application/judiciary-application-68-procedure.json",
+      "reviewed_rule": "judicial_application_procedure",
+      "variables": [
+        "applicable",
+        "charge",
+        "jurisdiction"
+      ],
+      "candidate_bindings": {
+        "jurisdiction_conferred": {
+          "var": "jurisdiction"
+        },
+        "laws_applicable": {
+          "var": "applicable"
+        },
+        "offence_against_commonwealth": {
+          "var": "charge"
+        }
+      },
+      "reviewed_bindings": {
+        "stateTerritoryProcedure": true,
+        "commonwealthCharge": {
+          "var": "charge"
+        },
+        "jurisdictionConferred": {
+          "var": "jurisdiction"
+        },
+        "applicable": {
+          "var": "applicable"
+        }
+      },
+      "assumptions": "Assume the procedure is a State or Territory procedure. The draft laws-applicable flag is interpreted as the reviewed applicability finding."
+    },
+    {
+      "candidate": "reports/candidates/judiciary_application/judiciary-application-68-amend.json",
+      "reviewed_rule": "judicial_application_amend_information",
+      "variables": [
+        "application",
+        "charge",
+        "court",
+        "defect"
+      ],
+      "candidate_bindings": {
+        "application_made": {
+          "var": "application"
+        },
+        "information_laid_before_court": {
+          "var": "court"
+        },
+        "offence_against_commonwealth_laws": {
+          "var": "charge"
+        }
+      },
+      "reviewed_bindings": {
+        "courtExercisingSectionJurisdiction": {
+          "and": [
+            {
+              "var": "court"
+            },
+            {
+              "var": "charge"
+            }
+          ]
+        },
+        "application": {
+          "var": "application"
+        },
+        "defectInInformation": {
+          "var": "defect"
+        }
+      },
+      "assumptions": "Assume the information concerns a Commonwealth offence. The reviewed rule additionally requires a defect in the information."
+    },
+    {
+      "candidate": "reports/candidates/judiciary_application/judiciary-application-68-decline.json",
+      "reviewed_rule": "judicial_application_decline_summary",
+      "variables": [
+        "appropriate",
+        "otherState",
+        "publicInterest",
+        "stateCourt"
+      ],
+      "candidate_bindings": {
+        "jurisdiction_conferral": {
+          "var": "stateCourt"
+        },
+        "appropriateness": {
+          "var": "appropriate"
+        },
+        "public_interest": {
+          "var": "publicInterest"
+        },
+        "offence_committed_in_another_state": {
+          "var": "otherState"
+        }
+      },
+      "reviewed_bindings": {
+        "stateCourt": {
+          "var": "stateCourt"
+        },
+        "summaryUnder2": true,
+        "offenceOtherState": {
+          "var": "otherState"
+        },
+        "courtAppropriate": {
+          "var": "appropriate"
+        }
+      },
+      "assumptions": "Assume jurisdiction was conferred under subsection 68(2). The draft adds a separate public-interest flag."
+    },
+    {
+      "candidate": "reports/candidates/judiciary_application/judiciary-application-68-indictment.json",
+      "reviewed_rule": "judicial_application_indictment_locality",
+      "variables": [
+        "jurisdiction",
+        "outside"
+      ],
+      "candidate_bindings": {
+        "indictment_charged": true,
+        "offence_commonwealth": true,
+        "offence_committed_elsewhere": {
+          "var": "outside"
+        },
+        "court_has_jurisdiction": {
+          "var": "jurisdiction"
+        }
+      },
+      "reviewed_bindings": {
+        "indictmentJurisdiction": {
+          "var": "jurisdiction"
+        },
+        "offenceOutsideStateTerritory": {
+          "var": "outside"
+        },
+        "localityLimit": true
+      },
+      "assumptions": "Assume a Commonwealth indictment and a local limit under State or Territory law. The draft expresses the removal of the limit as a gate."
+    },
+    {
+      "candidate": "reports/candidates/judiciary_application/judiciary-application-68-committal.json",
+      "reviewed_rule": "judicial_application_guilty_committal",
+      "variables": [
+        "court",
+        "guilty",
+        "indictable",
+        "procedure"
+      ],
+      "candidate_bindings": {
+        "notice_given": true,
+        "charge_prosecutable_indictment": {
+          "var": "indictable"
+        },
+        "pleaded_guilty_summary_jurisdiction": {
+          "var": "guilty"
+        },
+        "court_has_indictable_jurisdiction": {
+          "var": "court"
+        },
+        "conviction_or_sentence_under_provisions": {
+          "var": "procedure"
+        }
+      },
+      "reviewed_bindings": {
+        "summaryProceeding": true,
+        "guiltyPlea": {
+          "var": "guilty"
+        },
+        "indictableCharge": {
+          "var": "indictable"
+        },
+        "qualifyingStateProcedure": {
+          "and": [
+            {
+              "var": "court"
+            },
+            {
+              "var": "procedure"
+            }
+          ]
+        }
+      },
+      "assumptions": "Assume a summary proceeding. Notice and the draft conviction or sentence flag are not separate statutory prerequisites in the reviewed gate."
+    },
+    {
+      "candidate": "reports/candidates/judiciary_application/judiciary-application-68-reference.json",
+      "reviewed_rule": "judicial_application_indictable_reference",
+      "variables": [
+        "indictable",
+        "reference",
+        "stateProvision"
+      ],
+      "candidate_bindings": {
+        "reference_to_indictable_offences": {
+          "var": "reference"
+        },
+        "law_of_state_or_territory": {
+          "var": "stateProvision"
+        },
+        "offence_against_commonwealth_law": true,
+        "may_be_prosecuted_on_indictment": {
+          "var": "indictable"
+        }
+      },
+      "reviewed_bindings": {
+        "qualifyingStateProvision": {
+          "var": "stateProvision"
+        },
+        "referenceToIndictable": {
+          "var": "reference"
+        },
+        "commonwealthIndictable": {
+          "var": "indictable"
+        }
+      },
+      "assumptions": "Assume the offence is against Commonwealth law. The flags denote a qualifying State or Territory provision and an indictable Commonwealth offence."
+    },
+    {
+      "candidate": "reports/candidates/judiciary_application/judiciary-application-68-waters.json",
+      "reviewed_rule": "judicial_application_maritime_arrest",
+      "variables": [
+        "applicable",
+        "custody",
+        "dealing",
+        "offence",
+        "waters"
+      ],
+      "candidate_bindings": {
+        "sovereignty_vested_commonwealth": true,
+        "person_found_waters": {
+          "var": "waters"
+        },
+        "offence_against_commonwealth_law": {
+          "var": "offence"
+        },
+        "arrest_per_state_territory_law": {
+          "var": "applicable"
+        },
+        "brought_into_custody_state_territory": {
+          "var": "custody"
+        },
+        "dealt_with_as_if_arrested_state_territory": {
+          "var": "dealing"
+        }
+      },
+      "reviewed_bindings": {
+        "commonwealthOffenceCommittedOrSuspected": {
+          "var": "offence"
+        },
+        "foundInCommonwealthWaters": {
+          "var": "waters"
+        },
+        "applicableStateLaw": {
+          "and": [
+            {
+              "var": "applicable"
+            },
+            {
+              "var": "custody"
+            },
+            {
+              "var": "dealing"
+            }
+          ]
+        }
+      },
+      "assumptions": "Assume Commonwealth sovereignty over the waters. The draft also includes later custody and dealing steps in its gate."
+    },
+    {
+      "candidate": "reports/candidates/judiciary_application/judiciary-application-68-preserved.json",
+      "reviewed_rule": "judicial_application_other_powers_preserved",
+      "variables": [
+        "arrest",
+        "jurisdiction",
+        "other"
+      ],
+      "candidate_bindings": {
+        "jurisdiction_vested": {
+          "var": "jurisdiction"
+        },
+        "power_of_arrest_conferrred": {
+          "var": "arrest"
+        },
+        "other_law_included": {
+          "var": "other"
+        }
+      },
+      "reviewed_bindings": {
+        "powerOrJurisdictionUnderOtherLaw": {
+          "or": [
+            {
+              "var": "jurisdiction"
+            },
+            {
+              "var": "arrest"
+            },
+            {
+              "var": "other"
+            }
+          ]
+        }
+      },
+      "assumptions": "Assume each flag denotes a power or jurisdiction under another law. The draft requires all three examples."
+    },
+    {
+      "candidate": "reports/candidates/judiciary_application/judiciary-application-79-state.json",
+      "reviewed_rule": "judicial_application_state_law",
+      "variables": [
+        "applicable",
+        "commonwealth",
+        "constitution",
+        "federal",
+        "location"
+      ],
+      "candidate_bindings": {
+        "laws_applicable": {
+          "and": [
+            {
+              "var": "federal"
+            },
+            {
+              "var": "location"
+            },
+            {
+              "var": "applicable"
+            },
+            {
+              "not": {
+                "var": "constitution"
+              }
+            },
+            {
+              "not": {
+                "var": "commonwealth"
+              }
+            }
+          ]
+        }
+      },
+      "reviewed_bindings": {
+        "federalJurisdiction": {
+          "var": "federal"
+        },
+        "inStateOrTerritory": {
+          "var": "location"
+        },
+        "lawApplicable": {
+          "var": "applicable"
+        },
+        "constitutionOtherwise": {
+          "var": "constitution"
+        },
+        "commonwealthOtherwise": {
+          "var": "commonwealth"
+        }
+      },
+      "assumptions": "The draft applicability flag is interpreted as the full section 79(1) gate, including forum and overriding law."
+    },
+    {
+      "candidate": "reports/candidates/judiciary_application/judiciary-application-79-tax.json",
+      "reviewed_rule": "judicial_application_invalid_tax_law",
+      "variables": [
+        "applicable",
+        "invalid",
+        "suit"
+      ],
+      "candidate_bindings": {
+        "state_or_territory_law": true,
+        "tax_recovery_suit": {
+          "var": "suit"
+        },
+        "invalid_tax_imposed": {
+          "var": "invalid"
+        }
+      },
+      "reviewed_bindings": {
+        "invalidStateTaxRecoverySuit": {
+          "and": [
+            {
+              "var": "suit"
+            },
+            {
+              "var": "invalid"
+            }
+          ]
+        },
+        "lawOtherwiseApplicable": {
+          "var": "applicable"
+        }
+      },
+      "assumptions": "Assume the State or Territory law is otherwise applicable and the suit seeks recovery of the tax. The draft does not separately test applicability."
+    },
+    {
+      "candidate": "reports/candidates/judiciary_application_retry/judiciary-application-68-sentence.json",
+      "reviewed_rule": "judicial_application_sentence_deeming",
+      "variables": [
+        "procedure",
+        "sentencing"
+      ],
+      "candidate_bindings": {
+        "qualifying_procedure": {
+          "var": "procedure"
+        },
+        "sentencing_by_indictment_court": {
+          "var": "sentencing"
+        }
+      },
+      "reviewed_bindings": {
+        "qualifyingProcedure": {
+          "var": "procedure"
+        },
+        "sentencingByIndictmentCourt": {
+          "var": "sentencing"
+        }
+      },
+      "assumptions": "Assume the sentencing court is the court specified in subsection 68(10)."
+    },
+    {
+      "candidate": "reports/candidates/judiciary_application_retry/judiciary-application-80-common.json",
+      "reviewed_rule": "judicial_application_common_law",
+      "variables": [
+        "applicable",
+        "commonwealth",
+        "constitution",
+        "inapplicable",
+        "insufficient"
+      ],
+      "candidate_bindings": {
+        "commonwealth_law_inapplicable": {
+          "var": "inapplicable"
+        },
+        "commonwealth_law_insufficient": {
+          "var": "insufficient"
+        },
+        "applicable": {
+          "var": "applicable"
+        },
+        "consistent_constitution": {
+          "var": "constitution"
+        },
+        "consistent_commonwealth_law": {
+          "var": "commonwealth"
+        }
+      },
+      "reviewed_bindings": {
+        "commonwealthLawInapplicable": {
+          "var": "inapplicable"
+        },
+        "commonwealthLawInsufficient": {
+          "var": "insufficient"
+        },
+        "applicable": {
+          "var": "applicable"
+        },
+        "consistentConstitution": {
+          "var": "constitution"
+        },
+        "consistentCommonwealthLaw": {
+          "var": "commonwealth"
+        }
+      },
+      "assumptions": "The draft requires both inapplicability and insufficiency. The reviewed gate treats them as alternatives."
+    }
+  ]
+}

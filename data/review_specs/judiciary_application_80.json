@@ -1,0 +1,85 @@
+{
+  "source_key": "judiciary-act-1903",
+  "version_id": "C2024C00864",
+  "source_sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163",
+  "provision": "80",
+  "provision_key": "v3:1d5bd4a87272f0550f87b9e1964f31b335a3301a9412ca6cee05621fb6ff400a",
+  "provision_sha256": "bca3964c42269c0df6f79ce49eeba35537b7797baacca2bd1271fc7d722d1401",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "80": {
+      "start": 0,
+      "end": 616,
+      "sha256": "bca3964c42269c0df6f79ce49eeba35537b7797baacca2bd1271fc7d722d1401"
+    }
+  },
+  "rules": [
+    {
+      "id": "judicial_application_common_law",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "commonwealthLawInapplicable",
+        "commonwealthLawInsufficient",
+        "applicable",
+        "consistentConstitution",
+        "consistentCommonwealthLaw"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "var": "commonwealthLawInapplicable"
+              },
+              {
+                "var": "commonwealthLawInsufficient"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "applicable"
+              },
+              {
+                "var": "consistentConstitution"
+              },
+              {
+                "var": "consistentCommonwealthLaw"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Australian common law, as constitutionally and locally modified, governs federal jurisdiction where Commonwealth laws do not apply or are insufficient for the stated purposes, so far as applicable and consistent.",
+      "passage_ids": [
+        "80"
+      ]
+    },
+    {
+      "id": "judicial_application_local_modification",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "commonLawApplies",
+        "localStatuteModifies"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "commonLawApplies"
+          },
+          {
+            "var": "localStatuteModifies"
+          }
+        ]
+      },
+      "review_note": "Section 80 refers to Australian common law as modified by the Constitution and statute law in force in the State or Territory where the court is held.",
+      "passage_ids": [
+        "80"
+      ]
+    }
+  ]
+}

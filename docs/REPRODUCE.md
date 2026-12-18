@@ -148,3 +148,20 @@ scope, [`CORPORATIONS_181.md`](CORPORATIONS_181.md) for section 181,
 plus
 [`../reports/logic_conflict_report.md`](../reports/logic_conflict_report.md)
 for the current consistency check.
+
+## Refresh Commonwealth source indexes
+
+After adding or changing a campaign manifest, regenerate its dependent
+structural records, reference audit, inventory reconciliation, acquisition
+queue and public law index in order.
+
+```sh
+python3 tools/refresh_commonwealth_source_indexes.py --refresh
+python3 tools/refresh_commonwealth_source_indexes.py --check
+```
+
+Refresh reads the pinned source files from the source cache and may download
+missing files from the official URLs. Check uses committed artifacts and
+does not download source text. Review the generated changes, then run
+`lake build` and `python3 tools/audit_lean_axioms.py`. These commands do not
+promote local model proposals to reviewed legal rules.

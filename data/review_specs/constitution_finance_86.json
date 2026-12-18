@@ -1,0 +1,50 @@
+{
+  "source_key": "commonwealth-of-australia-constitution-act",
+  "version_id": "C2013Q00005",
+  "source_sha256": "3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b",
+  "provision": "86",
+  "provision_key": "v3:baa528029f1df005cf669f38f7dc58c95835987aaa09672edc5dece031b0d59a",
+  "provision_sha256": "96f681f0b875f6129d2f45cf7c495f2ad51c61768801922c4eef40a48bf57752",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "86": {
+      "start": 0,
+      "end": 212,
+      "sha256": "96f681f0b875f6129d2f45cf7c495f2ad51c61768801922c4eef40a48bf57752"
+    }
+  },
+  "rules": [
+    {
+      "id": "constitution_86_transfer",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "atEstablishment",
+        "customsOrExciseCollectionControl",
+        "bountyPaymentControl"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "atEstablishment"
+          },
+          {
+            "or": [
+              {
+                "var": "customsOrExciseCollectionControl"
+              },
+              {
+                "var": "bountyPaymentControl"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "At establishment customs and excise collection and control, and control of bounty payments, passed to the Commonwealth Executive.",
+      "passage_ids": [
+        "86"
+      ]
+    }
+  ]
+}

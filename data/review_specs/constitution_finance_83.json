@@ -1,0 +1,92 @@
+{
+  "source_key": "commonwealth-of-australia-constitution-act",
+  "version_id": "C2013Q00005",
+  "source_sha256": "3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b",
+  "provision": "83",
+  "provision_key": "v3:4c66193cd7112fb240ae7cd64e668f99b070df3f4b66e4b3a64f9f808e99db2e",
+  "provision_sha256": "d24fb1cde57676fe11bdab7057f816c6c84c01cc29d4b5c5ff5ebe4564503689",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "83": {
+      "start": 0,
+      "end": 453,
+      "sha256": "d24fb1cde57676fe11bdab7057f816c6c84c01cc29d4b5c5ff5ebe4564503689"
+    }
+  },
+  "rules": [
+    {
+      "id": "constitution_83_draw",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "drawFromTreasury",
+        "appropriationByLaw"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "drawFromTreasury"
+          },
+          {
+            "var": "appropriationByLaw"
+          }
+        ]
+      },
+      "review_note": "Treasury money may be drawn under appropriation made by law.",
+      "passage_ids": [
+        "83"
+      ]
+    },
+    {
+      "id": "constitution_83_transition",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "withinFirstMonthAfterFirstMeeting",
+        "governorGeneralInCouncil",
+        "necessaryMoney",
+        "transferredDepartmentMaintenance",
+        "firstElections"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "withinFirstMonthAfterFirstMeeting"
+          },
+          {
+            "var": "governorGeneralInCouncil"
+          },
+          {
+            "var": "necessaryMoney"
+          },
+          {
+            "or": [
+              {
+                "var": "transferredDepartmentMaintenance"
+              },
+              {
+                "var": "firstElections"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The original transitional authority allowed necessary spending for transferred departments or the first parliamentary elections before the specified expiry.",
+      "passage_ids": [
+        "83"
+      ]
+    },
+    {
+      "id": "constitution_83_months",
+      "kind": "reviewed_natural_constant",
+      "subsection": null,
+      "value": 1,
+      "unit": "months",
+      "review_note": "The historical authority expires one month after the first meeting of Parliament.",
+      "passage_ids": [
+        "83"
+      ]
+    }
+  ]
+}

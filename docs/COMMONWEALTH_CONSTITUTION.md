@@ -33,6 +33,8 @@ When Parliament otherwise provides, the default returns `none`.
   confer additional jurisdiction. Section 80 covers jury and venue conditions.
   Section 109 requires a supplied inconsistency finding and applies only to
   the extent of inconsistency.
+- The [finance and transfers model](CONSTITUTION_FINANCE.md) covers selected
+  effects of sections 81–90, including historical customs transitions.
 - Section 128 models ordinary and alternative submission conditions and
   referendum majorities. The state list must include all States. National
   votes include eligible Territory electors. Affected-state requirements and

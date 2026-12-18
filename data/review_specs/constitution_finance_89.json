@@ -1,0 +1,144 @@
+{
+  "source_key": "commonwealth-of-australia-constitution-act",
+  "version_id": "C2013Q00005",
+  "source_sha256": "3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b",
+  "provision": "89",
+  "provision_key": "v3:f2b3a77474a2ea7cf997d2218e40d16741e9620ddde321b9757c76fe4b21764a",
+  "provision_sha256": "9c26b0c0e807f47e5986384a630a27ceecdd4ead8d932332a5f2d56105c36e44",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "89": {
+      "start": 0,
+      "end": 666,
+      "sha256": "9c26b0c0e807f47e5986384a630a27ceecdd4ead8d932332a5f2d56105c36e44"
+    },
+    "89(i)": {
+      "start": 96,
+      "end": 196,
+      "sha256": "d201320a3e653040861dcc86f1b18ee95f144d996794b896b0acea93554fb7ec"
+    },
+    "89(ii)": {
+      "start": 197,
+      "end": 246,
+      "sha256": "f4a8d785cb84dd032e26b366f534bd247d38b5cf51879d10964d8f1e43dd236f"
+    },
+    "89(a)": {
+      "start": 247,
+      "end": 440,
+      "sha256": "6d59a234ea4f4b7a3c643ab42f0c7bcc2a78927b33fde91e0c6033057b86ef72"
+    },
+    "89(b)": {
+      "start": 441,
+      "end": 558,
+      "sha256": "eda28c9d0ebd2b5bc1088979c77bd9c780164472616044f1499576f19f8974e5"
+    },
+    "89(iii)": {
+      "start": 559,
+      "end": 666,
+      "sha256": "345f2d5e4d614b370e60a5cfda6db9c6c6c4c7ff8d07a3077f75f2d7aae7da4b"
+    }
+  },
+  "rules": [
+    {
+      "id": "constitution_89_credit",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "beforeUniformDuties",
+        "revenueCollectedInState"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "beforeUniformDuties"
+          },
+          {
+            "var": "revenueCollectedInState"
+          }
+        ]
+      },
+      "review_note": "Before uniform duties each State is credited with Commonwealth revenue collected in it.",
+      "passage_ids": [
+        "89(i)"
+      ]
+    },
+    {
+      "id": "constitution_89_department_debit",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "beforeUniformDuties",
+        "expenditureInState",
+        "solelyTransferredDepartmentMaintenanceAtTransfer"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "beforeUniformDuties"
+          },
+          {
+            "var": "expenditureInState"
+          },
+          {
+            "var": "solelyTransferredDepartmentMaintenanceAtTransfer"
+          }
+        ]
+      },
+      "review_note": "Debit expenditure in the State solely for maintenance or continuance of a transferred department as at transfer.",
+      "passage_ids": [
+        "89(a)"
+      ]
+    },
+    {
+      "id": "constitution_89_other_debit",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "beforeUniformDuties",
+        "otherCommonwealthExpenditure",
+        "populationShare"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "beforeUniformDuties"
+          },
+          {
+            "var": "otherCommonwealthExpenditure"
+          },
+          {
+            "var": "populationShare"
+          }
+        ]
+      },
+      "review_note": "Other expenditure is debited in proportion to State population.",
+      "passage_ids": [
+        "89(b)"
+      ]
+    },
+    {
+      "id": "constitution_89_payment",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "beforeUniformDuties",
+        "positiveStateBalance"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "beforeUniformDuties"
+          },
+          {
+            "var": "positiveStateBalance"
+          }
+        ]
+      },
+      "review_note": "Pay each State its favourable balance month by month before uniform duties.",
+      "passage_ids": [
+        "89(iii)"
+      ]
+    }
+  ]
+}

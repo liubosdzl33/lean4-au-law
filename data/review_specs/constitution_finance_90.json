@@ -1,0 +1,92 @@
+{
+  "source_key": "commonwealth-of-australia-constitution-act",
+  "version_id": "C2013Q00005",
+  "source_sha256": "3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b",
+  "provision": "90",
+  "provision_key": "v3:9495e8fd4a87a05e84c0b10a251a07cc4b3cee448313808df18e404aeff6ea74",
+  "provision_sha256": "9a2f05237d3ba837dd63555620b22de79400531da384f37645dbc271fdf7e12d",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "90": {
+      "start": 0,
+      "end": 716,
+      "sha256": "9a2f05237d3ba837dd63555620b22de79400531da384f37645dbc271fdf7e12d"
+    }
+  },
+  "rules": [
+    {
+      "id": "constitution_90_exclusive",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "uniformDutiesImposed",
+        "customsExciseOrProductionExportBounty"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "uniformDutiesImposed"
+          },
+          {
+            "var": "customsExciseOrProductionExportBounty"
+          }
+        ]
+      },
+      "review_note": "On uniform duties, parliamentary power over customs, excise and production or export bounties becomes exclusive.",
+      "passage_ids": [
+        "90"
+      ]
+    },
+    {
+      "id": "constitution_90_state_cease",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "uniformDutiesImposed",
+        "stateLawImposesDutyOrOffersBounty"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "uniformDutiesImposed"
+          },
+          {
+            "var": "stateLawImposesDutyOrOffersBounty"
+          }
+        ]
+      },
+      "review_note": "State laws imposing customs or excise or offering production or export bounties cease on uniform duties.",
+      "passage_ids": [
+        "90"
+      ]
+    },
+    {
+      "id": "constitution_90_saved_bounty",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "stateAuthority",
+        "lawfulGrantOrAgreement",
+        "before1898June30"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "stateAuthority"
+          },
+          {
+            "var": "lawfulGrantOrAgreement"
+          },
+          {
+            "var": "before1898June30"
+          }
+        ]
+      },
+      "review_note": "Lawful State bounty grants or agreements made before 30 June 1898 are saved, and otherwise are not.",
+      "passage_ids": [
+        "90"
+      ]
+    }
+  ]
+}

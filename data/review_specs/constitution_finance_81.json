@@ -1,0 +1,73 @@
+{
+  "source_key": "commonwealth-of-australia-constitution-act",
+  "version_id": "C2013Q00005",
+  "source_sha256": "3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b",
+  "provision": "81",
+  "provision_key": "v3:97b5a939aceb5c5cb9170bd9ae17f86422f12b5554e108592bd1b245a391e541",
+  "provision_sha256": "b5779f98a2a8e92ea45673e8b75b89ac9618969f7b8eefc60ad0b429d6e189ef",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "81": {
+      "start": 0,
+      "end": 305,
+      "sha256": "b5779f98a2a8e92ea45673e8b75b89ac9618969f7b8eefc60ad0b429d6e189ef"
+    }
+  },
+  "rules": [
+    {
+      "id": "constitution_81_fund",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "revenueOrMoney",
+        "raisedOrReceived",
+        "byExecutive"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "revenueOrMoney"
+          },
+          {
+            "var": "raisedOrReceived"
+          },
+          {
+            "var": "byExecutive"
+          }
+        ]
+      },
+      "review_note": "All revenues or moneys raised or received by the Commonwealth Executive form one Consolidated Revenue Fund.",
+      "passage_ids": [
+        "81"
+      ]
+    },
+    {
+      "id": "constitution_81_appropriation",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "commonwealthPurpose",
+        "constitutionalManner",
+        "subjectToChargesAndLiabilities"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "commonwealthPurpose"
+          },
+          {
+            "var": "constitutionalManner"
+          },
+          {
+            "var": "subjectToChargesAndLiabilities"
+          }
+        ]
+      },
+      "review_note": "Fund appropriation is for Commonwealth purposes in the constitutional manner subject to constitutional charges and liabilities.",
+      "passage_ids": [
+        "81"
+      ]
+    }
+  ]
+}

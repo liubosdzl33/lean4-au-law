@@ -1,0 +1,120 @@
+{
+  "source_key": "commonwealth-of-australia-constitution-act",
+  "version_id": "C2013Q00005",
+  "source_sha256": "3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b",
+  "provision": "87",
+  "provision_key": "v3:9519ef3df54b357614f7f13dd4750b0004e11fa273a2299e01e5dffd70f5e629",
+  "provision_sha256": "877ba9c3e110efbc9c914f9c27c6eb7a97495d7876ca9fb899eb549f6bc9f366",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "87": {
+      "start": 0,
+      "end": 498,
+      "sha256": "877ba9c3e110efbc9c914f9c27c6eb7a97495d7876ca9fb899eb549f6bc9f366"
+    }
+  },
+  "rules": [
+    {
+      "id": "constitution_87_period",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "withinFirstTenYears",
+        "parliamentOtherwiseProvided"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "withinFirstTenYears"
+          },
+          {
+            "not": {
+              "var": "parliamentOtherwiseProvided"
+            }
+          }
+        ]
+      },
+      "review_note": "The one-fourth restriction applies for ten years after establishment and thereafter until Parliament otherwise provides.",
+      "passage_ids": [
+        "87"
+      ]
+    },
+    {
+      "id": "constitution_87_limit",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "restrictionApplies",
+        "annualShareWithinQuarter"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "restrictionApplies"
+          },
+          {
+            "var": "annualShareWithinQuarter"
+          }
+        ]
+      },
+      "review_note": "During the applicable period no more than one-fourth of net customs and excise revenue is applied annually to Commonwealth expenditure.",
+      "passage_ids": [
+        "87"
+      ]
+    },
+    {
+      "id": "constitution_87_balance",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "restrictionApplies",
+        "balancePaidToStates",
+        "balanceAppliedToStateDebtInterest"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "restrictionApplies"
+          },
+          {
+            "or": [
+              {
+                "var": "balancePaidToStates"
+              },
+              {
+                "var": "balanceAppliedToStateDebtInterest"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The balance is paid to States or applied to interest on State debts taken over by the Commonwealth.",
+      "passage_ids": [
+        "87"
+      ]
+    },
+    {
+      "id": "constitution_87_years",
+      "kind": "reviewed_natural_constant",
+      "subsection": null,
+      "value": 10,
+      "unit": "years",
+      "review_note": "The initial period is ten years.",
+      "passage_ids": [
+        "87"
+      ]
+    },
+    {
+      "id": "constitution_87_denominator",
+      "kind": "reviewed_natural_constant",
+      "subsection": null,
+      "value": 4,
+      "unit": "quarter_denominator",
+      "review_note": "The maximum fraction of net revenue is one-fourth.",
+      "passage_ids": [
+        "87"
+      ]
+    }
+  ]
+}

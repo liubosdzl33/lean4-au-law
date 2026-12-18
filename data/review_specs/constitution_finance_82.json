@@ -1,0 +1,65 @@
+{
+  "source_key": "commonwealth-of-australia-constitution-act",
+  "version_id": "C2013Q00005",
+  "source_sha256": "3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b",
+  "provision": "82",
+  "provision_key": "v3:1b1e28338d6582169782107189b1dc28defb4184e4bdfb2700d01d335ef047ff",
+  "provision_sha256": "5fbc460c87c8582ab0a1a60e6eccfc7f46e6bb34d99faad3faa8b4f2231c37ba",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "82": {
+      "start": 0,
+      "end": 317,
+      "sha256": "5fbc460c87c8582ab0a1a60e6eccfc7f46e6bb34d99faad3faa8b4f2231c37ba"
+    }
+  },
+  "rules": [
+    {
+      "id": "constitution_82_first_charge",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "costChargeOrExpense",
+        "incidentToCollectionManagementReceipt"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "costChargeOrExpense"
+          },
+          {
+            "var": "incidentToCollectionManagementReceipt"
+          }
+        ]
+      },
+      "review_note": "Costs, charges and expenses of collection, management and receipt are the first charge on the Fund.",
+      "passage_ids": [
+        "82"
+      ]
+    },
+    {
+      "id": "constitution_82_expenditure",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "commonwealthRevenue",
+        "paymentOfCommonwealthExpenditure"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "commonwealthRevenue"
+          },
+          {
+            "var": "paymentOfCommonwealthExpenditure"
+          }
+        ]
+      },
+      "review_note": "Commonwealth revenue is first applied to payment of Commonwealth expenditure.",
+      "passage_ids": [
+        "82"
+      ]
+    }
+  ]
+}

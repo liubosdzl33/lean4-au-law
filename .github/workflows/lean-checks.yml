@@ -156,6 +156,8 @@ jobs:
           python3 tools/check_constitution_executive.py --check --verify-lean
           python3 tools/check_review_spec_links.py data/review_specs/constitution_judicature_*.json
           python3 tools/check_constitution_judicature.py --check --verify-lean
+          python3 tools/check_review_spec_links.py data/review_specs/constitution_finance_*.json
+          python3 tools/check_constitution_finance.py --check --verify-lean
       - name: Check federal acquisition queue and Judiciary Act jurisdiction
         run: |
           python3 -m tools.build_federal_acquisition_queue --check

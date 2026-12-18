@@ -1,0 +1,53 @@
+{
+  "source_key": "commonwealth-of-australia-constitution-act",
+  "version_id": "C2013Q00005",
+  "source_sha256": "3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b",
+  "provision": "88",
+  "provision_key": "v3:60a75f5d570df572ec1be3f4086257a5eef6e72fd5813778766b4daad8b5bf6f",
+  "provision_sha256": "e3c7298cde6ac03a7513e2950232b0e4c43d84e61a96f330170ca54af28ac70a",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "88": {
+      "start": 0,
+      "end": 135,
+      "sha256": "e3c7298cde6ac03a7513e2950232b0e4c43d84e61a96f330170ca54af28ac70a"
+    }
+  },
+  "rules": [
+    {
+      "id": "constitution_88_deadline",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "uniformCustomsImposed",
+        "withinTwoYearsOfEstablishment"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "uniformCustomsImposed"
+          },
+          {
+            "var": "withinTwoYearsOfEstablishment"
+          }
+        ]
+      },
+      "review_note": "Uniform customs duties were required within two years after establishment.",
+      "passage_ids": [
+        "88"
+      ]
+    },
+    {
+      "id": "constitution_88_years",
+      "kind": "reviewed_natural_constant",
+      "subsection": null,
+      "value": 2,
+      "unit": "years",
+      "review_note": "The deadline is two years after establishment.",
+      "passage_ids": [
+        "88"
+      ]
+    }
+  ]
+}

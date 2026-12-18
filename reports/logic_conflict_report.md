@@ -6,6 +6,17 @@ Australian, Western Australian, Victorian, Queensland, Tasmanian and
 Northern Territory pilots represented in Lean; this is not a review of all
 Australian legislation.
 
+
+## Constitution finance and transfers
+
+The [sections 81–90 model](../docs/CONSTITUTION_FINANCE.md) checks historical
+Treasury authority, officer compensation, property transfer routes and the
+change from pre-uniform to uniform customs duties. The configured checks
+separate the time-limited exception, retained and unretained officers,
+exclusive and non-exclusive property, and the two customs periods.
+These results concern the supplied classifications and do not establish
+a conflict or its absence across Australian law.
+
 ## Proxy appointments and corporate representatives
 
 The [appointment model](../docs/PROXY_APPOINTMENTS.md) checks 1,454 synthetic

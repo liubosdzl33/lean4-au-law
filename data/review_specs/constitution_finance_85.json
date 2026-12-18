@@ -1,0 +1,201 @@
+{
+  "source_key": "commonwealth-of-australia-constitution-act",
+  "version_id": "C2013Q00005",
+  "source_sha256": "3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b",
+  "provision": "85",
+  "provision_key": "v3:edce4771670ff8bee7a51d5f9497dec5ff5ea57755ac00cf358fbeb4d4d179f9",
+  "provision_sha256": "fa2ca077871d12c5069bcc4190c1a581816cb4ff14c9e93ead63586f3017917a",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "85": {
+      "start": 0,
+      "end": 1252,
+      "sha256": "fa2ca077871d12c5069bcc4190c1a581816cb4ff14c9e93ead63586f3017917a"
+    },
+    "85(i)": {
+      "start": 124,
+      "end": 423,
+      "sha256": "3b4c3341c2a63d71a8f49b905dec29c87d1e7b12cea1dc823f617583155d07ca"
+    },
+    "85(ii)": {
+      "start": 424,
+      "end": 854,
+      "sha256": "0b5e20edad2dd62fb6783a80a2fc8d9ba9fda8b5919c92912ff2e1a804e0aea8"
+    },
+    "85(iii)": {
+      "start": 855,
+      "end": 1107,
+      "sha256": "bbdf20714d0130ff80e4287135b7ce740e9142fc96304d60706f45a9781fa61d"
+    },
+    "85(iv)": {
+      "start": 1108,
+      "end": 1252,
+      "sha256": "9cb3025e74fd4c4b74c6a4c89542864203b1ae31fee13a39077fa67c2e194598"
+    }
+  },
+  "rules": [
+    {
+      "id": "constitution_85_vest",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "departmentTransferred",
+        "stateProperty",
+        "exclusivelyUsed",
+        "customsExciseOrBounties",
+        "withinDeclaredPeriod"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "departmentTransferred"
+          },
+          {
+            "var": "stateProperty"
+          },
+          {
+            "var": "exclusivelyUsed"
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "customsExciseOrBounties"
+                }
+              },
+              {
+                "var": "withinDeclaredPeriod"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Exclusive-use State property vests in the Commonwealth, subject to the declared period for customs, excise and bounties departments.",
+      "passage_ids": [
+        "85(i)"
+      ]
+    },
+    {
+      "id": "constitution_85_acquire",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "departmentTransferred",
+        "stateProperty",
+        "usedInConnection",
+        "exclusivelyUsed"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "departmentTransferred"
+          },
+          {
+            "var": "stateProperty"
+          },
+          {
+            "var": "usedInConnection"
+          },
+          {
+            "not": {
+              "var": "exclusivelyUsed"
+            }
+          }
+        ]
+      },
+      "review_note": "The Commonwealth may acquire non-exclusively used State property.",
+      "passage_ids": [
+        "85(ii)"
+      ]
+    },
+    {
+      "id": "constitution_85_value",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "propertyAcquisition",
+        "agreementOnValue"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "propertyAcquisition"
+          },
+          {
+            "not": {
+              "var": "agreementOnValue"
+            }
+          }
+        ]
+      },
+      "review_note": "Absent agreement, value is ascertained as nearly as may be under the State’s public-land acquisition valuation law at establishment.",
+      "passage_ids": [
+        "85(ii)"
+      ]
+    },
+    {
+      "id": "constitution_85_compensate",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "propertyPasses"
+      ],
+      "formula": {
+        "var": "propertyPasses"
+      },
+      "review_note": "The Commonwealth must compensate the State for property passing under the section.",
+      "passage_ids": [
+        "85(iii)"
+      ]
+    },
+    {
+      "id": "constitution_85_mode",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "propertyPasses",
+        "agreementOnMode"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "propertyPasses"
+          },
+          {
+            "not": {
+              "var": "agreementOnMode"
+            }
+          }
+        ]
+      },
+      "review_note": "Absent agreement on mode of compensation, it is determined under parliamentary laws.",
+      "passage_ids": [
+        "85(iii)"
+      ]
+    },
+    {
+      "id": "constitution_85_obligations",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "departmentTransferred",
+        "currentStateObligations"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "departmentTransferred"
+          },
+          {
+            "var": "currentStateObligations"
+          }
+        ]
+      },
+      "review_note": "At transfer the Commonwealth assumes current State obligations in respect of the department.",
+      "passage_ids": [
+        "85(iv)"
+      ]
+    }
+  ]
+}

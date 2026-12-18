@@ -37068,6 +37068,161 @@
               "sha256": "bae599483c302bc64c6104dc48966886b84865c478823e1783a7975b06636616"
             }
           }
+        },
+        "81": {
+          "provision_key": "v3:97b5a939aceb5c5cb9170bd9ae17f86422f12b5554e108592bd1b245a391e541",
+          "text_sha256": "b5779f98a2a8e92ea45673e8b75b89ac9618969f7b8eefc60ad0b429d6e189ef",
+          "passages": {
+            "81": {
+              "start": 0,
+              "end": 305,
+              "sha256": "b5779f98a2a8e92ea45673e8b75b89ac9618969f7b8eefc60ad0b429d6e189ef"
+            }
+          }
+        },
+        "82": {
+          "provision_key": "v3:1b1e28338d6582169782107189b1dc28defb4184e4bdfb2700d01d335ef047ff",
+          "text_sha256": "5fbc460c87c8582ab0a1a60e6eccfc7f46e6bb34d99faad3faa8b4f2231c37ba",
+          "passages": {
+            "82": {
+              "start": 0,
+              "end": 317,
+              "sha256": "5fbc460c87c8582ab0a1a60e6eccfc7f46e6bb34d99faad3faa8b4f2231c37ba"
+            }
+          }
+        },
+        "83": {
+          "provision_key": "v3:4c66193cd7112fb240ae7cd64e668f99b070df3f4b66e4b3a64f9f808e99db2e",
+          "text_sha256": "d24fb1cde57676fe11bdab7057f816c6c84c01cc29d4b5c5ff5ebe4564503689",
+          "passages": {
+            "83": {
+              "start": 0,
+              "end": 453,
+              "sha256": "d24fb1cde57676fe11bdab7057f816c6c84c01cc29d4b5c5ff5ebe4564503689"
+            }
+          }
+        },
+        "84": {
+          "provision_key": "v3:98bbd5daf283113ecf11438dd60d6ba576fc623508fa0ce78758c119a018fb59",
+          "text_sha256": "a3c30e0c7cb1d3341435244df580978682a1087740178a59b5272b61ec32334d",
+          "passages": {
+            "84": {
+              "start": 0,
+              "end": 1713,
+              "sha256": "a3c30e0c7cb1d3341435244df580978682a1087740178a59b5272b61ec32334d"
+            }
+          }
+        },
+        "85": {
+          "provision_key": "v3:edce4771670ff8bee7a51d5f9497dec5ff5ea57755ac00cf358fbeb4d4d179f9",
+          "text_sha256": "fa2ca077871d12c5069bcc4190c1a581816cb4ff14c9e93ead63586f3017917a",
+          "passages": {
+            "85": {
+              "start": 0,
+              "end": 1252,
+              "sha256": "fa2ca077871d12c5069bcc4190c1a581816cb4ff14c9e93ead63586f3017917a"
+            },
+            "85(i)": {
+              "start": 124,
+              "end": 423,
+              "sha256": "3b4c3341c2a63d71a8f49b905dec29c87d1e7b12cea1dc823f617583155d07ca"
+            },
+            "85(ii)": {
+              "start": 424,
+              "end": 854,
+              "sha256": "0b5e20edad2dd62fb6783a80a2fc8d9ba9fda8b5919c92912ff2e1a804e0aea8"
+            },
+            "85(iii)": {
+              "start": 855,
+              "end": 1107,
+              "sha256": "bbdf20714d0130ff80e4287135b7ce740e9142fc96304d60706f45a9781fa61d"
+            },
+            "85(iv)": {
+              "start": 1108,
+              "end": 1252,
+              "sha256": "9cb3025e74fd4c4b74c6a4c89542864203b1ae31fee13a39077fa67c2e194598"
+            }
+          }
+        },
+        "86": {
+          "provision_key": "v3:baa528029f1df005cf669f38f7dc58c95835987aaa09672edc5dece031b0d59a",
+          "text_sha256": "96f681f0b875f6129d2f45cf7c495f2ad51c61768801922c4eef40a48bf57752",
+          "passages": {
+            "86": {
+              "start": 0,
+              "end": 212,
+              "sha256": "96f681f0b875f6129d2f45cf7c495f2ad51c61768801922c4eef40a48bf57752"
+            }
+          }
+        },
+        "87": {
+          "provision_key": "v3:9519ef3df54b357614f7f13dd4750b0004e11fa273a2299e01e5dffd70f5e629",
+          "text_sha256": "877ba9c3e110efbc9c914f9c27c6eb7a97495d7876ca9fb899eb549f6bc9f366",
+          "passages": {
+            "87": {
+              "start": 0,
+              "end": 498,
+              "sha256": "877ba9c3e110efbc9c914f9c27c6eb7a97495d7876ca9fb899eb549f6bc9f366"
+            }
+          }
+        },
+        "88": {
+          "provision_key": "v3:60a75f5d570df572ec1be3f4086257a5eef6e72fd5813778766b4daad8b5bf6f",
+          "text_sha256": "e3c7298cde6ac03a7513e2950232b0e4c43d84e61a96f330170ca54af28ac70a",
+          "passages": {
+            "88": {
+              "start": 0,
+              "end": 135,
+              "sha256": "e3c7298cde6ac03a7513e2950232b0e4c43d84e61a96f330170ca54af28ac70a"
+            }
+          }
+        },
+        "89": {
+          "provision_key": "v3:f2b3a77474a2ea7cf997d2218e40d16741e9620ddde321b9757c76fe4b21764a",
+          "text_sha256": "9c26b0c0e807f47e5986384a630a27ceecdd4ead8d932332a5f2d56105c36e44",
+          "passages": {
+            "89": {
+              "start": 0,
+              "end": 666,
+              "sha256": "9c26b0c0e807f47e5986384a630a27ceecdd4ead8d932332a5f2d56105c36e44"
+            },
+            "89(i)": {
+              "start": 96,
+              "end": 196,
+              "sha256": "d201320a3e653040861dcc86f1b18ee95f144d996794b896b0acea93554fb7ec"
+            },
+            "89(ii)": {
+              "start": 197,
+              "end": 246,
+              "sha256": "f4a8d785cb84dd032e26b366f534bd247d38b5cf51879d10964d8f1e43dd236f"
+            },
+            "89(a)": {
+              "start": 247,
+              "end": 440,
+              "sha256": "6d59a234ea4f4b7a3c643ab42f0c7bcc2a78927b33fde91e0c6033057b86ef72"
+            },
+            "89(b)": {
+              "start": 441,
+              "end": 558,
+              "sha256": "eda28c9d0ebd2b5bc1088979c77bd9c780164472616044f1499576f19f8974e5"
+            },
+            "89(iii)": {
+              "start": 559,
+              "end": 666,
+              "sha256": "345f2d5e4d614b370e60a5cfda6db9c6c6c4c7ff8d07a3077f75f2d7aae7da4b"
+            }
+          }
+        },
+        "90": {
+          "provision_key": "v3:9495e8fd4a87a05e84c0b10a251a07cc4b3cee448313808df18e404aeff6ea74",
+          "text_sha256": "9a2f05237d3ba837dd63555620b22de79400531da384f37645dbc271fdf7e12d",
+          "passages": {
+            "90": {
+              "start": 0,
+              "end": 716,
+              "sha256": "9a2f05237d3ba837dd63555620b22de79400531da384f37645dbc271fdf7e12d"
+            }
+          }
         }
       },
       "rule_passages": {
@@ -37955,6 +38110,108 @@
         ],
         "constitution_80_outside": [
           "80"
+        ],
+        "constitution_81_fund": [
+          "81"
+        ],
+        "constitution_81_appropriation": [
+          "81"
+        ],
+        "constitution_82_first_charge": [
+          "82"
+        ],
+        "constitution_82_expenditure": [
+          "82"
+        ],
+        "constitution_83_draw": [
+          "83"
+        ],
+        "constitution_83_transition": [
+          "83"
+        ],
+        "constitution_83_months": [
+          "83"
+        ],
+        "constitution_84_control": [
+          "84"
+        ],
+        "constitution_84_compensation": [
+          "84"
+        ],
+        "constitution_84_rights": [
+          "84"
+        ],
+        "constitution_84_payment": [
+          "84"
+        ],
+        "constitution_84_share": [
+          "84"
+        ],
+        "constitution_84_initial": [
+          "84"
+        ],
+        "constitution_85_vest": [
+          "85(i)"
+        ],
+        "constitution_85_acquire": [
+          "85(ii)"
+        ],
+        "constitution_85_value": [
+          "85(ii)"
+        ],
+        "constitution_85_compensate": [
+          "85(iii)"
+        ],
+        "constitution_85_mode": [
+          "85(iii)"
+        ],
+        "constitution_85_obligations": [
+          "85(iv)"
+        ],
+        "constitution_86_transfer": [
+          "86"
+        ],
+        "constitution_87_period": [
+          "87"
+        ],
+        "constitution_87_limit": [
+          "87"
+        ],
+        "constitution_87_balance": [
+          "87"
+        ],
+        "constitution_87_years": [
+          "87"
+        ],
+        "constitution_87_denominator": [
+          "87"
+        ],
+        "constitution_88_deadline": [
+          "88"
+        ],
+        "constitution_88_years": [
+          "88"
+        ],
+        "constitution_89_credit": [
+          "89(i)"
+        ],
+        "constitution_89_department_debit": [
+          "89(a)"
+        ],
+        "constitution_89_other_debit": [
+          "89(b)"
+        ],
+        "constitution_89_payment": [
+          "89(iii)"
+        ],
+        "constitution_90_exclusive": [
+          "90"
+        ],
+        "constitution_90_state_cease": [
+          "90"
+        ],
+        "constitution_90_saved_bounty": [
+          "90"
         ]
       }
     },

@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "a22089b35eed56c69dbfb1b6ca0feaeb50b7250b571d359417cfbe6c47acc3b0",
+  "scenarios_sha256": "874359c061a8ead4d51814d8f72ef9135a5c6a81d099db77ebcc8fa78c42bdf7",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -24849,6 +24849,164 @@
           "source_key": "commonwealth-of-australia-constitution-act",
           "provision": "80",
           "sha256": "3152a71317422d2afd4a159f036bc8d757e4eb006ca81cbdb32a425dac1aa4cf"
+        }
+      ]
+    },
+    {
+      "id": "constitution-finance-transition-expired",
+      "interpretation": "The original Treasury exception cannot operate after its time limit.",
+      "expect": "disjoint",
+      "assignments": 32,
+      "enabled": 3,
+      "barred": 16,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "constitution_83_transition",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "83",
+          "sha256": "aa950f2ae48fd87f3de58c26fa0ec77e318dce44ba774e902a3ff52d95413706"
+        }
+      ]
+    },
+    {
+      "id": "constitution-finance-compensation-retained",
+      "interpretation": "A retained officer does not use the non-retention abolition compensation route.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "constitution_84_compensation",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "84",
+          "sha256": "98881a314fa31735b09b517127718ae445ed202567fff57e6081eb4980eadddc"
+        }
+      ]
+    },
+    {
+      "id": "constitution-finance-compensation-equal",
+      "interpretation": "An equal-emolument State appointment excludes the non-retention compensation route.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "constitution_84_compensation",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "84",
+          "sha256": "98881a314fa31735b09b517127718ae445ed202567fff57e6081eb4980eadddc"
+        }
+      ]
+    },
+    {
+      "id": "constitution-finance-property-routes",
+      "interpretation": "Exclusive-use vesting and discretionary acquisition of non-exclusive property have distinct routes.",
+      "expect": "disjoint",
+      "assignments": 64,
+      "enabled": 6,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "constitution_85_acquire",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "85",
+          "sha256": "a5fddd2e385b05e507701d1e50c076797b80ffa65bd440f9f6cfb4ab4bdff445"
+        },
+        {
+          "id": "constitution_85_vest",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "85",
+          "sha256": "dead496c816988737e85ea4f6fb43fc8a50da643bbac5fbb4ca7eb1d195b0f2f"
+        }
+      ]
+    },
+    {
+      "id": "constitution-finance-customs-period",
+      "interpretation": "The special customs vesting route is limited to the declared period.",
+      "expect": "disjoint",
+      "assignments": 32,
+      "enabled": 3,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "constitution_85_vest",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "85",
+          "sha256": "dead496c816988737e85ea4f6fb43fc8a50da643bbac5fbb4ca7eb1d195b0f2f"
+        }
+      ]
+    },
+    {
+      "id": "constitution-finance-payment-after-uniform",
+      "interpretation": "The section 89 monthly payment mechanism applies before uniform duties.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "constitution_89_payment",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "89",
+          "sha256": "681e754645ee865e1eac48446033210b43a2d023f52579f174319fcba48eefeb"
+        }
+      ]
+    },
+    {
+      "id": "constitution-finance-exclusive-before-uniform",
+      "interpretation": "Section 90 exclusivity is triggered by uniform duties.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "constitution_90_exclusive",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "90",
+          "sha256": "dba2db6b3fb1f490683ec17d9f8cdb09a0802235bc90d7572598541c299270a8"
+        }
+      ]
+    },
+    {
+      "id": "constitution-finance-state-cease-before-uniform",
+      "interpretation": "The section 90 cessation rule begins on imposition of uniform duties.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "constitution_90_state_cease",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "90",
+          "sha256": "3ec3ee94aa3757a16209b195669cec51c8bd833406d55748598a2b66947cfea8"
         }
       ]
     }

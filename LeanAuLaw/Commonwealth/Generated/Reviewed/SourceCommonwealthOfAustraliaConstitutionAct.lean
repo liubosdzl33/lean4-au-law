@@ -5041,6 +5041,639 @@ theorem constitution_80_outside_depends_on_placePrescribedByParliament :
 theorem constitution_80_outside_rejecting_assignment :
     constitution_80_outside false false false = false := rfl
 
+/- Reviewed on 2026-12-18. All revenues or moneys raised or received by the Commonwealth Executive form one Consolidated Revenue Fund.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter IV. — Finance and Trade. / section 81 Consolidated Revenue Fund..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: b5779f98a2a8e92ea45673e8b75b89ac9618969f7b8eefc60ad0b429d6e189ef. -/
+def constitution_81_fund (revenueOrMoney raisedOrReceived byExecutive : Bool) : Bool :=
+  (revenueOrMoney && raisedOrReceived && byExecutive)
+theorem constitution_81_fund_satisfying_assignment :
+    constitution_81_fund true true true = true := rfl
+theorem constitution_81_fund_depends_on_revenueOrMoney :
+    (constitution_81_fund false true true = false) ∧
+      constitution_81_fund true true true = true := by constructor <;> rfl
+theorem constitution_81_fund_depends_on_raisedOrReceived :
+    (constitution_81_fund true false true = false) ∧
+      constitution_81_fund true true true = true := by constructor <;> rfl
+theorem constitution_81_fund_depends_on_byExecutive :
+    (constitution_81_fund true true false = false) ∧
+      constitution_81_fund true true true = true := by constructor <;> rfl
+theorem constitution_81_fund_rejecting_assignment :
+    constitution_81_fund false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Fund appropriation is for Commonwealth purposes in the constitutional manner subject to constitutional charges and liabilities.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter IV. — Finance and Trade. / section 81 Consolidated Revenue Fund..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: b5779f98a2a8e92ea45673e8b75b89ac9618969f7b8eefc60ad0b429d6e189ef. -/
+def constitution_81_appropriation (commonwealthPurpose constitutionalManner subjectToChargesAndLiabilities : Bool) : Bool :=
+  (commonwealthPurpose && constitutionalManner && subjectToChargesAndLiabilities)
+theorem constitution_81_appropriation_satisfying_assignment :
+    constitution_81_appropriation true true true = true := rfl
+theorem constitution_81_appropriation_depends_on_commonwealthPurpose :
+    (constitution_81_appropriation false true true = false) ∧
+      constitution_81_appropriation true true true = true := by constructor <;> rfl
+theorem constitution_81_appropriation_depends_on_constitutionalManner :
+    (constitution_81_appropriation true false true = false) ∧
+      constitution_81_appropriation true true true = true := by constructor <;> rfl
+theorem constitution_81_appropriation_depends_on_subjectToChargesAndLiabilities :
+    (constitution_81_appropriation true true false = false) ∧
+      constitution_81_appropriation true true true = true := by constructor <;> rfl
+theorem constitution_81_appropriation_rejecting_assignment :
+    constitution_81_appropriation false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Costs, charges and expenses of collection, management and receipt are the first charge on the Fund.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter IV. — Finance and Trade. / section 82 Expenditure charged thereon..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 5fbc460c87c8582ab0a1a60e6eccfc7f46e6bb34d99faad3faa8b4f2231c37ba. -/
+def constitution_82_first_charge (costChargeOrExpense incidentToCollectionManagementReceipt : Bool) : Bool :=
+  (costChargeOrExpense && incidentToCollectionManagementReceipt)
+theorem constitution_82_first_charge_satisfying_assignment :
+    constitution_82_first_charge true true = true := rfl
+theorem constitution_82_first_charge_depends_on_costChargeOrExpense :
+    (constitution_82_first_charge false true = false) ∧
+      constitution_82_first_charge true true = true := by constructor <;> rfl
+theorem constitution_82_first_charge_depends_on_incidentToCollectionManagementReceipt :
+    (constitution_82_first_charge true false = false) ∧
+      constitution_82_first_charge true true = true := by constructor <;> rfl
+theorem constitution_82_first_charge_rejecting_assignment :
+    constitution_82_first_charge false false = false := rfl
+
+/- Reviewed on 2026-12-18. Commonwealth revenue is first applied to payment of Commonwealth expenditure.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter IV. — Finance and Trade. / section 82 Expenditure charged thereon..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 5fbc460c87c8582ab0a1a60e6eccfc7f46e6bb34d99faad3faa8b4f2231c37ba. -/
+def constitution_82_expenditure (commonwealthRevenue paymentOfCommonwealthExpenditure : Bool) : Bool :=
+  (commonwealthRevenue && paymentOfCommonwealthExpenditure)
+theorem constitution_82_expenditure_satisfying_assignment :
+    constitution_82_expenditure true true = true := rfl
+theorem constitution_82_expenditure_depends_on_commonwealthRevenue :
+    (constitution_82_expenditure false true = false) ∧
+      constitution_82_expenditure true true = true := by constructor <;> rfl
+theorem constitution_82_expenditure_depends_on_paymentOfCommonwealthExpenditure :
+    (constitution_82_expenditure true false = false) ∧
+      constitution_82_expenditure true true = true := by constructor <;> rfl
+theorem constitution_82_expenditure_rejecting_assignment :
+    constitution_82_expenditure false false = false := rfl
+
+/- Reviewed on 2026-12-18. Treasury money may be drawn under appropriation made by law.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter IV. — Finance and Trade. / section 83 Money to be appropriated by law..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: d24fb1cde57676fe11bdab7057f816c6c84c01cc29d4b5c5ff5ebe4564503689. -/
+def constitution_83_draw (drawFromTreasury appropriationByLaw : Bool) : Bool :=
+  (drawFromTreasury && appropriationByLaw)
+theorem constitution_83_draw_satisfying_assignment :
+    constitution_83_draw true true = true := rfl
+theorem constitution_83_draw_depends_on_drawFromTreasury :
+    (constitution_83_draw false true = false) ∧
+      constitution_83_draw true true = true := by constructor <;> rfl
+theorem constitution_83_draw_depends_on_appropriationByLaw :
+    (constitution_83_draw true false = false) ∧
+      constitution_83_draw true true = true := by constructor <;> rfl
+theorem constitution_83_draw_rejecting_assignment :
+    constitution_83_draw false false = false := rfl
+
+/- Reviewed on 2026-12-18. The original transitional authority allowed necessary spending for transferred departments or the first parliamentary elections before the specified expiry.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter IV. — Finance and Trade. / section 83 Money to be appropriated by law..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: d24fb1cde57676fe11bdab7057f816c6c84c01cc29d4b5c5ff5ebe4564503689. -/
+def constitution_83_transition (withinFirstMonthAfterFirstMeeting governorGeneralInCouncil necessaryMoney transferredDepartmentMaintenance firstElections : Bool) : Bool :=
+  (withinFirstMonthAfterFirstMeeting && governorGeneralInCouncil && necessaryMoney && (transferredDepartmentMaintenance || firstElections))
+theorem constitution_83_transition_satisfying_assignment :
+    constitution_83_transition true true true false true = true := rfl
+theorem constitution_83_transition_depends_on_withinFirstMonthAfterFirstMeeting :
+    (constitution_83_transition false true true false true = false) ∧
+      constitution_83_transition true true true false true = true := by constructor <;> rfl
+theorem constitution_83_transition_depends_on_governorGeneralInCouncil :
+    (constitution_83_transition true false true false true = false) ∧
+      constitution_83_transition true true true false true = true := by constructor <;> rfl
+theorem constitution_83_transition_depends_on_necessaryMoney :
+    (constitution_83_transition true true false false true = false) ∧
+      constitution_83_transition true true true false true = true := by constructor <;> rfl
+theorem constitution_83_transition_depends_on_transferredDepartmentMaintenance :
+    (constitution_83_transition true true true false false = false) ∧
+      constitution_83_transition true true true true false = true := by constructor <;> rfl
+theorem constitution_83_transition_depends_on_firstElections :
+    (constitution_83_transition true true true false false = false) ∧
+      constitution_83_transition true true true false true = true := by constructor <;> rfl
+theorem constitution_83_transition_rejecting_assignment :
+    constitution_83_transition false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The historical authority expires one month after the first meeting of Parliament.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter IV. — Finance and Trade. / section 83 Money to be appropriated by law..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: d24fb1cde57676fe11bdab7057f816c6c84c01cc29d4b5c5ff5ebe4564503689. -/
+/-- The source amount is expressed in months. -/
+def constitution_83_months : Nat := 1
+theorem constitution_83_months_equals_1 : constitution_83_months = 1 := rfl
+
+/- Reviewed on 2026-12-18. Officers of a transferred State department come under Commonwealth executive control.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter IV. — Finance and Trade. / section 84 Transfer of officers..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: a3c30e0c7cb1d3341435244df580978682a1087740178a59b5272b61ec32334d. -/
+def constitution_84_control (departmentTransferred officerOfDepartment : Bool) : Bool :=
+  (departmentTransferred && officerOfDepartment)
+theorem constitution_84_control_satisfying_assignment :
+    constitution_84_control true true = true := rfl
+theorem constitution_84_control_depends_on_departmentTransferred :
+    (constitution_84_control false true = false) ∧
+      constitution_84_control true true = true := by constructor <;> rfl
+theorem constitution_84_control_depends_on_officerOfDepartment :
+    (constitution_84_control true false = false) ∧
+      constitution_84_control true true = true := by constructor <;> rfl
+theorem constitution_84_control_rejecting_assignment :
+    constitution_84_control false false = false := rfl
+
+/- Reviewed on 2026-12-18. An unretained officer is entitled to State abolition compensation unless appointed to another State public office of equal emolument.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter IV. — Finance and Trade. / section 84 Transfer of officers..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: a3c30e0c7cb1d3341435244df580978682a1087740178a59b5272b61ec32334d. -/
+def constitution_84_compensation (transferredOfficer retained equalEmolumentStateOffice : Bool) : Bool :=
+  (transferredOfficer && (!retained) && (!equalEmolumentStateOffice))
+theorem constitution_84_compensation_satisfying_assignment :
+    constitution_84_compensation true false false = true := rfl
+theorem constitution_84_compensation_depends_on_transferredOfficer :
+    (constitution_84_compensation false false false = false) ∧
+      constitution_84_compensation true false false = true := by constructor <;> rfl
+theorem constitution_84_compensation_depends_on_retained :
+    (constitution_84_compensation true false false = true) ∧
+      constitution_84_compensation true true false = false := by constructor <;> rfl
+theorem constitution_84_compensation_depends_on_equalEmolumentStateOffice :
+    (constitution_84_compensation true false false = true) ∧
+      constitution_84_compensation true false true = false := by constructor <;> rfl
+theorem constitution_84_compensation_rejecting_assignment :
+    constitution_84_compensation false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Retained officers preserve existing and accruing rights and the State-law retirement entitlement as continuous service.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter IV. — Finance and Trade. / section 84 Transfer of officers..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: a3c30e0c7cb1d3341435244df580978682a1087740178a59b5272b61ec32334d. -/
+def constitution_84_rights (transferredOfficer retained : Bool) : Bool :=
+  (transferredOfficer && retained)
+theorem constitution_84_rights_satisfying_assignment :
+    constitution_84_rights true true = true := rfl
+theorem constitution_84_rights_depends_on_transferredOfficer :
+    (constitution_84_rights false true = false) ∧
+      constitution_84_rights true true = true := by constructor <;> rfl
+theorem constitution_84_rights_depends_on_retained :
+    (constitution_84_rights true false = false) ∧
+      constitution_84_rights true true = true := by constructor <;> rfl
+theorem constitution_84_rights_rejecting_assignment :
+    constitution_84_rights false false = false := rfl
+
+/- Reviewed on 2026-12-18. The Commonwealth pays the pension or retiring allowance.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter IV. — Finance and Trade. / section 84 Transfer of officers..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: a3c30e0c7cb1d3341435244df580978682a1087740178a59b5272b61ec32334d. -/
+def constitution_84_payment (retainedOfficer pensionOrRetiringAllowance : Bool) : Bool :=
+  (retainedOfficer && pensionOrRetiringAllowance)
+theorem constitution_84_payment_satisfying_assignment :
+    constitution_84_payment true true = true := rfl
+theorem constitution_84_payment_depends_on_retainedOfficer :
+    (constitution_84_payment false true = false) ∧
+      constitution_84_payment true true = true := by constructor <;> rfl
+theorem constitution_84_payment_depends_on_pensionOrRetiringAllowance :
+    (constitution_84_payment true false = false) ∧
+      constitution_84_payment true true = true := by constructor <;> rfl
+theorem constitution_84_payment_rejecting_assignment :
+    constitution_84_payment false false = false := rfl
+
+/- Reviewed on 2026-12-18. The State pays the Commonwealth the proportion based on State service over total service, using State salary at transfer.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter IV. — Finance and Trade. / section 84 Transfer of officers..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: a3c30e0c7cb1d3341435244df580978682a1087740178a59b5272b61ec32334d. -/
+def constitution_84_share (retainedOfficer pensionOrRetiringAllowance stateService : Bool) : Bool :=
+  (retainedOfficer && pensionOrRetiringAllowance && stateService)
+theorem constitution_84_share_satisfying_assignment :
+    constitution_84_share true true true = true := rfl
+theorem constitution_84_share_depends_on_retainedOfficer :
+    (constitution_84_share false true true = false) ∧
+      constitution_84_share true true true = true := by constructor <;> rfl
+theorem constitution_84_share_depends_on_pensionOrRetiringAllowance :
+    (constitution_84_share true false true = false) ∧
+      constitution_84_share true true true = true := by constructor <;> rfl
+theorem constitution_84_share_depends_on_stateService :
+    (constitution_84_share true true false = false) ∧
+      constitution_84_share true true true = true := by constructor <;> rfl
+theorem constitution_84_share_rejecting_assignment :
+    constitution_84_share false false false = false := rfl
+
+/- Reviewed on 2026-12-18. An officer transferred at establishment with the Governor’s consent on Executive Council advice has the rights of a retained transferred officer.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter IV. — Finance and Trade. / section 84 Transfer of officers..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: a3c30e0c7cb1d3341435244df580978682a1087740178a59b5272b61ec32334d. -/
+def constitution_84_initial (officerAtEstablishment statePublicService governorConsent executiveCouncilAdvice transferredToCommonwealth : Bool) : Bool :=
+  (officerAtEstablishment && statePublicService && governorConsent && executiveCouncilAdvice && transferredToCommonwealth)
+theorem constitution_84_initial_satisfying_assignment :
+    constitution_84_initial true true true true true = true := rfl
+theorem constitution_84_initial_depends_on_officerAtEstablishment :
+    (constitution_84_initial false true true true true = false) ∧
+      constitution_84_initial true true true true true = true := by constructor <;> rfl
+theorem constitution_84_initial_depends_on_statePublicService :
+    (constitution_84_initial true false true true true = false) ∧
+      constitution_84_initial true true true true true = true := by constructor <;> rfl
+theorem constitution_84_initial_depends_on_governorConsent :
+    (constitution_84_initial true true false true true = false) ∧
+      constitution_84_initial true true true true true = true := by constructor <;> rfl
+theorem constitution_84_initial_depends_on_executiveCouncilAdvice :
+    (constitution_84_initial true true true false true = false) ∧
+      constitution_84_initial true true true true true = true := by constructor <;> rfl
+theorem constitution_84_initial_depends_on_transferredToCommonwealth :
+    (constitution_84_initial true true true true false = false) ∧
+      constitution_84_initial true true true true true = true := by constructor <;> rfl
+theorem constitution_84_initial_rejecting_assignment :
+    constitution_84_initial false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Exclusive-use State property vests in the Commonwealth, subject to the declared period for customs, excise and bounties departments.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter IV. — Finance and Trade. / section 85 Transfer of property of State..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: fa2ca077871d12c5069bcc4190c1a581816cb4ff14c9e93ead63586f3017917a. -/
+def constitution_85_vest (departmentTransferred stateProperty exclusivelyUsed customsExciseOrBounties withinDeclaredPeriod : Bool) : Bool :=
+  (departmentTransferred && stateProperty && exclusivelyUsed && ((!customsExciseOrBounties) || withinDeclaredPeriod))
+theorem constitution_85_vest_satisfying_assignment :
+    constitution_85_vest true true true false false = true := rfl
+theorem constitution_85_vest_depends_on_departmentTransferred :
+    (constitution_85_vest false true true false false = false) ∧
+      constitution_85_vest true true true false false = true := by constructor <;> rfl
+theorem constitution_85_vest_depends_on_stateProperty :
+    (constitution_85_vest true false true false false = false) ∧
+      constitution_85_vest true true true false false = true := by constructor <;> rfl
+theorem constitution_85_vest_depends_on_exclusivelyUsed :
+    (constitution_85_vest true true false false false = false) ∧
+      constitution_85_vest true true true false false = true := by constructor <;> rfl
+theorem constitution_85_vest_depends_on_customsExciseOrBounties :
+    (constitution_85_vest true true true false false = true) ∧
+      constitution_85_vest true true true true false = false := by constructor <;> rfl
+theorem constitution_85_vest_depends_on_withinDeclaredPeriod :
+    (constitution_85_vest true true true true false = false) ∧
+      constitution_85_vest true true true true true = true := by constructor <;> rfl
+theorem constitution_85_vest_rejecting_assignment :
+    constitution_85_vest false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The Commonwealth may acquire non-exclusively used State property.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter IV. — Finance and Trade. / section 85 Transfer of property of State..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: fa2ca077871d12c5069bcc4190c1a581816cb4ff14c9e93ead63586f3017917a. -/
+def constitution_85_acquire (departmentTransferred stateProperty usedInConnection exclusivelyUsed : Bool) : Bool :=
+  (departmentTransferred && stateProperty && usedInConnection && (!exclusivelyUsed))
+theorem constitution_85_acquire_satisfying_assignment :
+    constitution_85_acquire true true true false = true := rfl
+theorem constitution_85_acquire_depends_on_departmentTransferred :
+    (constitution_85_acquire false true true false = false) ∧
+      constitution_85_acquire true true true false = true := by constructor <;> rfl
+theorem constitution_85_acquire_depends_on_stateProperty :
+    (constitution_85_acquire true false true false = false) ∧
+      constitution_85_acquire true true true false = true := by constructor <;> rfl
+theorem constitution_85_acquire_depends_on_usedInConnection :
+    (constitution_85_acquire true true false false = false) ∧
+      constitution_85_acquire true true true false = true := by constructor <;> rfl
+theorem constitution_85_acquire_depends_on_exclusivelyUsed :
+    (constitution_85_acquire true true true false = true) ∧
+      constitution_85_acquire true true true true = false := by constructor <;> rfl
+theorem constitution_85_acquire_rejecting_assignment :
+    constitution_85_acquire false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Absent agreement, value is ascertained as nearly as may be under the State’s public-land acquisition valuation law at establishment.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter IV. — Finance and Trade. / section 85 Transfer of property of State..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: fa2ca077871d12c5069bcc4190c1a581816cb4ff14c9e93ead63586f3017917a. -/
+def constitution_85_value (propertyAcquisition agreementOnValue : Bool) : Bool :=
+  (propertyAcquisition && (!agreementOnValue))
+theorem constitution_85_value_satisfying_assignment :
+    constitution_85_value true false = true := rfl
+theorem constitution_85_value_depends_on_propertyAcquisition :
+    (constitution_85_value false false = false) ∧
+      constitution_85_value true false = true := by constructor <;> rfl
+theorem constitution_85_value_depends_on_agreementOnValue :
+    (constitution_85_value true false = true) ∧
+      constitution_85_value true true = false := by constructor <;> rfl
+theorem constitution_85_value_rejecting_assignment :
+    constitution_85_value false false = false := rfl
+
+/- Reviewed on 2026-12-18. The Commonwealth must compensate the State for property passing under the section.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter IV. — Finance and Trade. / section 85 Transfer of property of State..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: fa2ca077871d12c5069bcc4190c1a581816cb4ff14c9e93ead63586f3017917a. -/
+def constitution_85_compensate (propertyPasses : Bool) : Bool :=
+  propertyPasses
+theorem constitution_85_compensate_satisfying_assignment :
+    constitution_85_compensate true = true := rfl
+theorem constitution_85_compensate_depends_on_propertyPasses :
+    (constitution_85_compensate false = false) ∧
+      constitution_85_compensate true = true := by constructor <;> rfl
+theorem constitution_85_compensate_rejecting_assignment :
+    constitution_85_compensate false = false := rfl
+
+/- Reviewed on 2026-12-18. Absent agreement on mode of compensation, it is determined under parliamentary laws.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter IV. — Finance and Trade. / section 85 Transfer of property of State..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: fa2ca077871d12c5069bcc4190c1a581816cb4ff14c9e93ead63586f3017917a. -/
+def constitution_85_mode (propertyPasses agreementOnMode : Bool) : Bool :=
+  (propertyPasses && (!agreementOnMode))
+theorem constitution_85_mode_satisfying_assignment :
+    constitution_85_mode true false = true := rfl
+theorem constitution_85_mode_depends_on_propertyPasses :
+    (constitution_85_mode false false = false) ∧
+      constitution_85_mode true false = true := by constructor <;> rfl
+theorem constitution_85_mode_depends_on_agreementOnMode :
+    (constitution_85_mode true false = true) ∧
+      constitution_85_mode true true = false := by constructor <;> rfl
+theorem constitution_85_mode_rejecting_assignment :
+    constitution_85_mode false false = false := rfl
+
+/- Reviewed on 2026-12-18. At transfer the Commonwealth assumes current State obligations in respect of the department.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter IV. — Finance and Trade. / section 85 Transfer of property of State..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: fa2ca077871d12c5069bcc4190c1a581816cb4ff14c9e93ead63586f3017917a. -/
+def constitution_85_obligations (departmentTransferred currentStateObligations : Bool) : Bool :=
+  (departmentTransferred && currentStateObligations)
+theorem constitution_85_obligations_satisfying_assignment :
+    constitution_85_obligations true true = true := rfl
+theorem constitution_85_obligations_depends_on_departmentTransferred :
+    (constitution_85_obligations false true = false) ∧
+      constitution_85_obligations true true = true := by constructor <;> rfl
+theorem constitution_85_obligations_depends_on_currentStateObligations :
+    (constitution_85_obligations true false = false) ∧
+      constitution_85_obligations true true = true := by constructor <;> rfl
+theorem constitution_85_obligations_rejecting_assignment :
+    constitution_85_obligations false false = false := rfl
+
+/- Reviewed on 2026-12-18. At establishment customs and excise collection and control, and control of bounty payments, passed to the Commonwealth Executive.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter IV. — Finance and Trade. / section 86.
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 96f681f0b875f6129d2f45cf7c495f2ad51c61768801922c4eef40a48bf57752. -/
+def constitution_86_transfer (atEstablishment customsOrExciseCollectionControl bountyPaymentControl : Bool) : Bool :=
+  (atEstablishment && (customsOrExciseCollectionControl || bountyPaymentControl))
+theorem constitution_86_transfer_satisfying_assignment :
+    constitution_86_transfer true false true = true := rfl
+theorem constitution_86_transfer_depends_on_atEstablishment :
+    (constitution_86_transfer false false true = false) ∧
+      constitution_86_transfer true false true = true := by constructor <;> rfl
+theorem constitution_86_transfer_depends_on_customsOrExciseCollectionControl :
+    (constitution_86_transfer true false false = false) ∧
+      constitution_86_transfer true true false = true := by constructor <;> rfl
+theorem constitution_86_transfer_depends_on_bountyPaymentControl :
+    (constitution_86_transfer true false false = false) ∧
+      constitution_86_transfer true false true = true := by constructor <;> rfl
+theorem constitution_86_transfer_rejecting_assignment :
+    constitution_86_transfer false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The one-fourth restriction applies for ten years after establishment and thereafter until Parliament otherwise provides.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter IV. — Finance and Trade. / section 87.
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 877ba9c3e110efbc9c914f9c27c6eb7a97495d7876ca9fb899eb549f6bc9f366. -/
+def constitution_87_period (withinFirstTenYears parliamentOtherwiseProvided : Bool) : Bool :=
+  (withinFirstTenYears || (!parliamentOtherwiseProvided))
+theorem constitution_87_period_satisfying_assignment :
+    constitution_87_period false false = true := rfl
+theorem constitution_87_period_depends_on_withinFirstTenYears :
+    (constitution_87_period false true = false) ∧
+      constitution_87_period true true = true := by constructor <;> rfl
+theorem constitution_87_period_depends_on_parliamentOtherwiseProvided :
+    (constitution_87_period false false = true) ∧
+      constitution_87_period false true = false := by constructor <;> rfl
+theorem constitution_87_period_rejecting_assignment :
+    constitution_87_period false true = false := rfl
+
+/- Reviewed on 2026-12-18. During the applicable period no more than one-fourth of net customs and excise revenue is applied annually to Commonwealth expenditure.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter IV. — Finance and Trade. / section 87.
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 877ba9c3e110efbc9c914f9c27c6eb7a97495d7876ca9fb899eb549f6bc9f366. -/
+def constitution_87_limit (restrictionApplies annualShareWithinQuarter : Bool) : Bool :=
+  (restrictionApplies && annualShareWithinQuarter)
+theorem constitution_87_limit_satisfying_assignment :
+    constitution_87_limit true true = true := rfl
+theorem constitution_87_limit_depends_on_restrictionApplies :
+    (constitution_87_limit false true = false) ∧
+      constitution_87_limit true true = true := by constructor <;> rfl
+theorem constitution_87_limit_depends_on_annualShareWithinQuarter :
+    (constitution_87_limit true false = false) ∧
+      constitution_87_limit true true = true := by constructor <;> rfl
+theorem constitution_87_limit_rejecting_assignment :
+    constitution_87_limit false false = false := rfl
+
+/- Reviewed on 2026-12-18. The balance is paid to States or applied to interest on State debts taken over by the Commonwealth.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter IV. — Finance and Trade. / section 87.
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 877ba9c3e110efbc9c914f9c27c6eb7a97495d7876ca9fb899eb549f6bc9f366. -/
+def constitution_87_balance (restrictionApplies balancePaidToStates balanceAppliedToStateDebtInterest : Bool) : Bool :=
+  (restrictionApplies && (balancePaidToStates || balanceAppliedToStateDebtInterest))
+theorem constitution_87_balance_satisfying_assignment :
+    constitution_87_balance true false true = true := rfl
+theorem constitution_87_balance_depends_on_restrictionApplies :
+    (constitution_87_balance false false true = false) ∧
+      constitution_87_balance true false true = true := by constructor <;> rfl
+theorem constitution_87_balance_depends_on_balancePaidToStates :
+    (constitution_87_balance true false false = false) ∧
+      constitution_87_balance true true false = true := by constructor <;> rfl
+theorem constitution_87_balance_depends_on_balanceAppliedToStateDebtInterest :
+    (constitution_87_balance true false false = false) ∧
+      constitution_87_balance true false true = true := by constructor <;> rfl
+theorem constitution_87_balance_rejecting_assignment :
+    constitution_87_balance false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The initial period is ten years.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter IV. — Finance and Trade. / section 87.
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 877ba9c3e110efbc9c914f9c27c6eb7a97495d7876ca9fb899eb549f6bc9f366. -/
+/-- The source amount is expressed in years. -/
+def constitution_87_years : Nat := 10
+theorem constitution_87_years_equals_10 : constitution_87_years = 10 := rfl
+
+/- Reviewed on 2026-12-18. The maximum fraction of net revenue is one-fourth.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter IV. — Finance and Trade. / section 87.
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 877ba9c3e110efbc9c914f9c27c6eb7a97495d7876ca9fb899eb549f6bc9f366. -/
+/-- The source amount is expressed in quarter_denominator. -/
+def constitution_87_denominator : Nat := 4
+theorem constitution_87_denominator_equals_4 : constitution_87_denominator = 4 := rfl
+
+/- Reviewed on 2026-12-18. Uniform customs duties were required within two years after establishment.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter IV. — Finance and Trade. / section 88 Uniform duties of customs..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: e3c7298cde6ac03a7513e2950232b0e4c43d84e61a96f330170ca54af28ac70a. -/
+def constitution_88_deadline (uniformCustomsImposed withinTwoYearsOfEstablishment : Bool) : Bool :=
+  (uniformCustomsImposed && withinTwoYearsOfEstablishment)
+theorem constitution_88_deadline_satisfying_assignment :
+    constitution_88_deadline true true = true := rfl
+theorem constitution_88_deadline_depends_on_uniformCustomsImposed :
+    (constitution_88_deadline false true = false) ∧
+      constitution_88_deadline true true = true := by constructor <;> rfl
+theorem constitution_88_deadline_depends_on_withinTwoYearsOfEstablishment :
+    (constitution_88_deadline true false = false) ∧
+      constitution_88_deadline true true = true := by constructor <;> rfl
+theorem constitution_88_deadline_rejecting_assignment :
+    constitution_88_deadline false false = false := rfl
+
+/- Reviewed on 2026-12-18. The deadline is two years after establishment.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter IV. — Finance and Trade. / section 88 Uniform duties of customs..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: e3c7298cde6ac03a7513e2950232b0e4c43d84e61a96f330170ca54af28ac70a. -/
+/-- The source amount is expressed in years. -/
+def constitution_88_years : Nat := 2
+theorem constitution_88_years_equals_2 : constitution_88_years = 2 := rfl
+
+/- Reviewed on 2026-12-18. Before uniform duties each State is credited with Commonwealth revenue collected in it.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter IV. — Finance and Trade. / section 89 Payment to States before uniform duties..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 9c26b0c0e807f47e5986384a630a27ceecdd4ead8d932332a5f2d56105c36e44. -/
+def constitution_89_credit (beforeUniformDuties revenueCollectedInState : Bool) : Bool :=
+  (beforeUniformDuties && revenueCollectedInState)
+theorem constitution_89_credit_satisfying_assignment :
+    constitution_89_credit true true = true := rfl
+theorem constitution_89_credit_depends_on_beforeUniformDuties :
+    (constitution_89_credit false true = false) ∧
+      constitution_89_credit true true = true := by constructor <;> rfl
+theorem constitution_89_credit_depends_on_revenueCollectedInState :
+    (constitution_89_credit true false = false) ∧
+      constitution_89_credit true true = true := by constructor <;> rfl
+theorem constitution_89_credit_rejecting_assignment :
+    constitution_89_credit false false = false := rfl
+
+/- Reviewed on 2026-12-18. Debit expenditure in the State solely for maintenance or continuance of a transferred department as at transfer.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter IV. — Finance and Trade. / section 89 Payment to States before uniform duties..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 9c26b0c0e807f47e5986384a630a27ceecdd4ead8d932332a5f2d56105c36e44. -/
+def constitution_89_department_debit (beforeUniformDuties expenditureInState solelyTransferredDepartmentMaintenanceAtTransfer : Bool) : Bool :=
+  (beforeUniformDuties && expenditureInState && solelyTransferredDepartmentMaintenanceAtTransfer)
+theorem constitution_89_department_debit_satisfying_assignment :
+    constitution_89_department_debit true true true = true := rfl
+theorem constitution_89_department_debit_depends_on_beforeUniformDuties :
+    (constitution_89_department_debit false true true = false) ∧
+      constitution_89_department_debit true true true = true := by constructor <;> rfl
+theorem constitution_89_department_debit_depends_on_expenditureInState :
+    (constitution_89_department_debit true false true = false) ∧
+      constitution_89_department_debit true true true = true := by constructor <;> rfl
+theorem constitution_89_department_debit_depends_on_solelyTransferredDepartmentMaintenanceAtTransfer :
+    (constitution_89_department_debit true true false = false) ∧
+      constitution_89_department_debit true true true = true := by constructor <;> rfl
+theorem constitution_89_department_debit_rejecting_assignment :
+    constitution_89_department_debit false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Other expenditure is debited in proportion to State population.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter IV. — Finance and Trade. / section 89 Payment to States before uniform duties..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 9c26b0c0e807f47e5986384a630a27ceecdd4ead8d932332a5f2d56105c36e44. -/
+def constitution_89_other_debit (beforeUniformDuties otherCommonwealthExpenditure populationShare : Bool) : Bool :=
+  (beforeUniformDuties && otherCommonwealthExpenditure && populationShare)
+theorem constitution_89_other_debit_satisfying_assignment :
+    constitution_89_other_debit true true true = true := rfl
+theorem constitution_89_other_debit_depends_on_beforeUniformDuties :
+    (constitution_89_other_debit false true true = false) ∧
+      constitution_89_other_debit true true true = true := by constructor <;> rfl
+theorem constitution_89_other_debit_depends_on_otherCommonwealthExpenditure :
+    (constitution_89_other_debit true false true = false) ∧
+      constitution_89_other_debit true true true = true := by constructor <;> rfl
+theorem constitution_89_other_debit_depends_on_populationShare :
+    (constitution_89_other_debit true true false = false) ∧
+      constitution_89_other_debit true true true = true := by constructor <;> rfl
+theorem constitution_89_other_debit_rejecting_assignment :
+    constitution_89_other_debit false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Pay each State its favourable balance month by month before uniform duties.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter IV. — Finance and Trade. / section 89 Payment to States before uniform duties..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 9c26b0c0e807f47e5986384a630a27ceecdd4ead8d932332a5f2d56105c36e44. -/
+def constitution_89_payment (beforeUniformDuties positiveStateBalance : Bool) : Bool :=
+  (beforeUniformDuties && positiveStateBalance)
+theorem constitution_89_payment_satisfying_assignment :
+    constitution_89_payment true true = true := rfl
+theorem constitution_89_payment_depends_on_beforeUniformDuties :
+    (constitution_89_payment false true = false) ∧
+      constitution_89_payment true true = true := by constructor <;> rfl
+theorem constitution_89_payment_depends_on_positiveStateBalance :
+    (constitution_89_payment true false = false) ∧
+      constitution_89_payment true true = true := by constructor <;> rfl
+theorem constitution_89_payment_rejecting_assignment :
+    constitution_89_payment false false = false := rfl
+
+/- Reviewed on 2026-12-18. On uniform duties, parliamentary power over customs, excise and production or export bounties becomes exclusive.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter IV. — Finance and Trade. / section 90 Exclusive power over customs, excise, and bounties..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 9a2f05237d3ba837dd63555620b22de79400531da384f37645dbc271fdf7e12d. -/
+def constitution_90_exclusive (uniformDutiesImposed customsExciseOrProductionExportBounty : Bool) : Bool :=
+  (uniformDutiesImposed && customsExciseOrProductionExportBounty)
+theorem constitution_90_exclusive_satisfying_assignment :
+    constitution_90_exclusive true true = true := rfl
+theorem constitution_90_exclusive_depends_on_uniformDutiesImposed :
+    (constitution_90_exclusive false true = false) ∧
+      constitution_90_exclusive true true = true := by constructor <;> rfl
+theorem constitution_90_exclusive_depends_on_customsExciseOrProductionExportBounty :
+    (constitution_90_exclusive true false = false) ∧
+      constitution_90_exclusive true true = true := by constructor <;> rfl
+theorem constitution_90_exclusive_rejecting_assignment :
+    constitution_90_exclusive false false = false := rfl
+
+/- Reviewed on 2026-12-18. State laws imposing customs or excise or offering production or export bounties cease on uniform duties.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter IV. — Finance and Trade. / section 90 Exclusive power over customs, excise, and bounties..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 9a2f05237d3ba837dd63555620b22de79400531da384f37645dbc271fdf7e12d. -/
+def constitution_90_state_cease (uniformDutiesImposed stateLawImposesDutyOrOffersBounty : Bool) : Bool :=
+  (uniformDutiesImposed && stateLawImposesDutyOrOffersBounty)
+theorem constitution_90_state_cease_satisfying_assignment :
+    constitution_90_state_cease true true = true := rfl
+theorem constitution_90_state_cease_depends_on_uniformDutiesImposed :
+    (constitution_90_state_cease false true = false) ∧
+      constitution_90_state_cease true true = true := by constructor <;> rfl
+theorem constitution_90_state_cease_depends_on_stateLawImposesDutyOrOffersBounty :
+    (constitution_90_state_cease true false = false) ∧
+      constitution_90_state_cease true true = true := by constructor <;> rfl
+theorem constitution_90_state_cease_rejecting_assignment :
+    constitution_90_state_cease false false = false := rfl
+
+/- Reviewed on 2026-12-18. Lawful State bounty grants or agreements made before 30 June 1898 are saved, and otherwise are not.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter IV. — Finance and Trade. / section 90 Exclusive power over customs, excise, and bounties..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 9a2f05237d3ba837dd63555620b22de79400531da384f37645dbc271fdf7e12d. -/
+def constitution_90_saved_bounty (stateAuthority lawfulGrantOrAgreement before1898June30 : Bool) : Bool :=
+  (stateAuthority && lawfulGrantOrAgreement && before1898June30)
+theorem constitution_90_saved_bounty_satisfying_assignment :
+    constitution_90_saved_bounty true true true = true := rfl
+theorem constitution_90_saved_bounty_depends_on_stateAuthority :
+    (constitution_90_saved_bounty false true true = false) ∧
+      constitution_90_saved_bounty true true true = true := by constructor <;> rfl
+theorem constitution_90_saved_bounty_depends_on_lawfulGrantOrAgreement :
+    (constitution_90_saved_bounty true false true = false) ∧
+      constitution_90_saved_bounty true true true = true := by constructor <;> rfl
+theorem constitution_90_saved_bounty_depends_on_before1898June30 :
+    (constitution_90_saved_bounty true true false = false) ∧
+      constitution_90_saved_bounty true true true = true := by constructor <;> rfl
+theorem constitution_90_saved_bounty_rejecting_assignment :
+    constitution_90_saved_bounty false false false = false := rfl
+
 def constitution_legislative_power_truth_table : List Bool :=
   (booleanAssignments 1).map (fun inputs =>
     match inputs with
@@ -7968,5 +8601,365 @@ theorem constitution_80_outside_input_assignments_are_distinct : (booleanAssignm
 theorem constitution_80_outside_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
 theorem constitution_80_outside_truth_table_true_count : booleanTrueCount constitution_80_outside_truth_table = 1 := by decide
 theorem constitution_80_outside_truth_table_false_count : booleanFalseCount constitution_80_outside_truth_table = 7 := by decide
+
+def constitution_81_fund_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [revenueOrMoney, raisedOrReceived, byExecutive] =>
+        constitution_81_fund revenueOrMoney raisedOrReceived byExecutive
+    | _ => false)
+theorem constitution_81_fund_truth_table_row_count : constitution_81_fund_truth_table.length = 8 := by simp [constitution_81_fund_truth_table, booleanAssignments_length]
+theorem constitution_81_fund_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem constitution_81_fund_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem constitution_81_fund_truth_table_true_count : booleanTrueCount constitution_81_fund_truth_table = 1 := by decide
+theorem constitution_81_fund_truth_table_false_count : booleanFalseCount constitution_81_fund_truth_table = 7 := by decide
+
+def constitution_81_appropriation_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [commonwealthPurpose, constitutionalManner, subjectToChargesAndLiabilities] =>
+        constitution_81_appropriation commonwealthPurpose constitutionalManner subjectToChargesAndLiabilities
+    | _ => false)
+theorem constitution_81_appropriation_truth_table_row_count : constitution_81_appropriation_truth_table.length = 8 := by simp [constitution_81_appropriation_truth_table, booleanAssignments_length]
+theorem constitution_81_appropriation_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem constitution_81_appropriation_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem constitution_81_appropriation_truth_table_true_count : booleanTrueCount constitution_81_appropriation_truth_table = 1 := by decide
+theorem constitution_81_appropriation_truth_table_false_count : booleanFalseCount constitution_81_appropriation_truth_table = 7 := by decide
+
+def constitution_82_first_charge_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [costChargeOrExpense, incidentToCollectionManagementReceipt] =>
+        constitution_82_first_charge costChargeOrExpense incidentToCollectionManagementReceipt
+    | _ => false)
+theorem constitution_82_first_charge_truth_table_row_count : constitution_82_first_charge_truth_table.length = 4 := by simp [constitution_82_first_charge_truth_table, booleanAssignments_length]
+theorem constitution_82_first_charge_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem constitution_82_first_charge_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem constitution_82_first_charge_truth_table_true_count : booleanTrueCount constitution_82_first_charge_truth_table = 1 := by decide
+theorem constitution_82_first_charge_truth_table_false_count : booleanFalseCount constitution_82_first_charge_truth_table = 3 := by decide
+
+def constitution_82_expenditure_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [commonwealthRevenue, paymentOfCommonwealthExpenditure] =>
+        constitution_82_expenditure commonwealthRevenue paymentOfCommonwealthExpenditure
+    | _ => false)
+theorem constitution_82_expenditure_truth_table_row_count : constitution_82_expenditure_truth_table.length = 4 := by simp [constitution_82_expenditure_truth_table, booleanAssignments_length]
+theorem constitution_82_expenditure_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem constitution_82_expenditure_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem constitution_82_expenditure_truth_table_true_count : booleanTrueCount constitution_82_expenditure_truth_table = 1 := by decide
+theorem constitution_82_expenditure_truth_table_false_count : booleanFalseCount constitution_82_expenditure_truth_table = 3 := by decide
+
+def constitution_83_draw_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [drawFromTreasury, appropriationByLaw] =>
+        constitution_83_draw drawFromTreasury appropriationByLaw
+    | _ => false)
+theorem constitution_83_draw_truth_table_row_count : constitution_83_draw_truth_table.length = 4 := by simp [constitution_83_draw_truth_table, booleanAssignments_length]
+theorem constitution_83_draw_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem constitution_83_draw_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem constitution_83_draw_truth_table_true_count : booleanTrueCount constitution_83_draw_truth_table = 1 := by decide
+theorem constitution_83_draw_truth_table_false_count : booleanFalseCount constitution_83_draw_truth_table = 3 := by decide
+
+def constitution_83_transition_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [withinFirstMonthAfterFirstMeeting, governorGeneralInCouncil, necessaryMoney, transferredDepartmentMaintenance, firstElections] =>
+        constitution_83_transition withinFirstMonthAfterFirstMeeting governorGeneralInCouncil necessaryMoney transferredDepartmentMaintenance firstElections
+    | _ => false)
+theorem constitution_83_transition_truth_table_row_count : constitution_83_transition_truth_table.length = 32 := by simp [constitution_83_transition_truth_table, booleanAssignments_length]
+theorem constitution_83_transition_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem constitution_83_transition_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem constitution_83_transition_truth_table_true_count : booleanTrueCount constitution_83_transition_truth_table = 3 := by decide
+theorem constitution_83_transition_truth_table_false_count : booleanFalseCount constitution_83_transition_truth_table = 29 := by decide
+
+def constitution_84_control_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [departmentTransferred, officerOfDepartment] =>
+        constitution_84_control departmentTransferred officerOfDepartment
+    | _ => false)
+theorem constitution_84_control_truth_table_row_count : constitution_84_control_truth_table.length = 4 := by simp [constitution_84_control_truth_table, booleanAssignments_length]
+theorem constitution_84_control_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem constitution_84_control_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem constitution_84_control_truth_table_true_count : booleanTrueCount constitution_84_control_truth_table = 1 := by decide
+theorem constitution_84_control_truth_table_false_count : booleanFalseCount constitution_84_control_truth_table = 3 := by decide
+
+def constitution_84_compensation_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [transferredOfficer, retained, equalEmolumentStateOffice] =>
+        constitution_84_compensation transferredOfficer retained equalEmolumentStateOffice
+    | _ => false)
+theorem constitution_84_compensation_truth_table_row_count : constitution_84_compensation_truth_table.length = 8 := by simp [constitution_84_compensation_truth_table, booleanAssignments_length]
+theorem constitution_84_compensation_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem constitution_84_compensation_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem constitution_84_compensation_truth_table_true_count : booleanTrueCount constitution_84_compensation_truth_table = 1 := by decide
+theorem constitution_84_compensation_truth_table_false_count : booleanFalseCount constitution_84_compensation_truth_table = 7 := by decide
+
+def constitution_84_rights_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [transferredOfficer, retained] =>
+        constitution_84_rights transferredOfficer retained
+    | _ => false)
+theorem constitution_84_rights_truth_table_row_count : constitution_84_rights_truth_table.length = 4 := by simp [constitution_84_rights_truth_table, booleanAssignments_length]
+theorem constitution_84_rights_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem constitution_84_rights_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem constitution_84_rights_truth_table_true_count : booleanTrueCount constitution_84_rights_truth_table = 1 := by decide
+theorem constitution_84_rights_truth_table_false_count : booleanFalseCount constitution_84_rights_truth_table = 3 := by decide
+
+def constitution_84_payment_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [retainedOfficer, pensionOrRetiringAllowance] =>
+        constitution_84_payment retainedOfficer pensionOrRetiringAllowance
+    | _ => false)
+theorem constitution_84_payment_truth_table_row_count : constitution_84_payment_truth_table.length = 4 := by simp [constitution_84_payment_truth_table, booleanAssignments_length]
+theorem constitution_84_payment_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem constitution_84_payment_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem constitution_84_payment_truth_table_true_count : booleanTrueCount constitution_84_payment_truth_table = 1 := by decide
+theorem constitution_84_payment_truth_table_false_count : booleanFalseCount constitution_84_payment_truth_table = 3 := by decide
+
+def constitution_84_share_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [retainedOfficer, pensionOrRetiringAllowance, stateService] =>
+        constitution_84_share retainedOfficer pensionOrRetiringAllowance stateService
+    | _ => false)
+theorem constitution_84_share_truth_table_row_count : constitution_84_share_truth_table.length = 8 := by simp [constitution_84_share_truth_table, booleanAssignments_length]
+theorem constitution_84_share_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem constitution_84_share_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem constitution_84_share_truth_table_true_count : booleanTrueCount constitution_84_share_truth_table = 1 := by decide
+theorem constitution_84_share_truth_table_false_count : booleanFalseCount constitution_84_share_truth_table = 7 := by decide
+
+def constitution_84_initial_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [officerAtEstablishment, statePublicService, governorConsent, executiveCouncilAdvice, transferredToCommonwealth] =>
+        constitution_84_initial officerAtEstablishment statePublicService governorConsent executiveCouncilAdvice transferredToCommonwealth
+    | _ => false)
+theorem constitution_84_initial_truth_table_row_count : constitution_84_initial_truth_table.length = 32 := by simp [constitution_84_initial_truth_table, booleanAssignments_length]
+theorem constitution_84_initial_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem constitution_84_initial_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem constitution_84_initial_truth_table_true_count : booleanTrueCount constitution_84_initial_truth_table = 1 := by decide
+theorem constitution_84_initial_truth_table_false_count : booleanFalseCount constitution_84_initial_truth_table = 31 := by decide
+
+def constitution_85_vest_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [departmentTransferred, stateProperty, exclusivelyUsed, customsExciseOrBounties, withinDeclaredPeriod] =>
+        constitution_85_vest departmentTransferred stateProperty exclusivelyUsed customsExciseOrBounties withinDeclaredPeriod
+    | _ => false)
+theorem constitution_85_vest_truth_table_row_count : constitution_85_vest_truth_table.length = 32 := by simp [constitution_85_vest_truth_table, booleanAssignments_length]
+theorem constitution_85_vest_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem constitution_85_vest_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem constitution_85_vest_truth_table_true_count : booleanTrueCount constitution_85_vest_truth_table = 3 := by decide
+theorem constitution_85_vest_truth_table_false_count : booleanFalseCount constitution_85_vest_truth_table = 29 := by decide
+
+def constitution_85_acquire_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [departmentTransferred, stateProperty, usedInConnection, exclusivelyUsed] =>
+        constitution_85_acquire departmentTransferred stateProperty usedInConnection exclusivelyUsed
+    | _ => false)
+theorem constitution_85_acquire_truth_table_row_count : constitution_85_acquire_truth_table.length = 16 := by simp [constitution_85_acquire_truth_table, booleanAssignments_length]
+theorem constitution_85_acquire_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem constitution_85_acquire_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem constitution_85_acquire_truth_table_true_count : booleanTrueCount constitution_85_acquire_truth_table = 1 := by decide
+theorem constitution_85_acquire_truth_table_false_count : booleanFalseCount constitution_85_acquire_truth_table = 15 := by decide
+
+def constitution_85_value_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [propertyAcquisition, agreementOnValue] =>
+        constitution_85_value propertyAcquisition agreementOnValue
+    | _ => false)
+theorem constitution_85_value_truth_table_row_count : constitution_85_value_truth_table.length = 4 := by simp [constitution_85_value_truth_table, booleanAssignments_length]
+theorem constitution_85_value_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem constitution_85_value_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem constitution_85_value_truth_table_true_count : booleanTrueCount constitution_85_value_truth_table = 1 := by decide
+theorem constitution_85_value_truth_table_false_count : booleanFalseCount constitution_85_value_truth_table = 3 := by decide
+
+def constitution_85_compensate_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [propertyPasses] =>
+        constitution_85_compensate propertyPasses
+    | _ => false)
+theorem constitution_85_compensate_truth_table_row_count : constitution_85_compensate_truth_table.length = 2 := by simp [constitution_85_compensate_truth_table, booleanAssignments_length]
+theorem constitution_85_compensate_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem constitution_85_compensate_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem constitution_85_compensate_truth_table_true_count : booleanTrueCount constitution_85_compensate_truth_table = 1 := by decide
+theorem constitution_85_compensate_truth_table_false_count : booleanFalseCount constitution_85_compensate_truth_table = 1 := by decide
+
+def constitution_85_mode_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [propertyPasses, agreementOnMode] =>
+        constitution_85_mode propertyPasses agreementOnMode
+    | _ => false)
+theorem constitution_85_mode_truth_table_row_count : constitution_85_mode_truth_table.length = 4 := by simp [constitution_85_mode_truth_table, booleanAssignments_length]
+theorem constitution_85_mode_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem constitution_85_mode_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem constitution_85_mode_truth_table_true_count : booleanTrueCount constitution_85_mode_truth_table = 1 := by decide
+theorem constitution_85_mode_truth_table_false_count : booleanFalseCount constitution_85_mode_truth_table = 3 := by decide
+
+def constitution_85_obligations_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [departmentTransferred, currentStateObligations] =>
+        constitution_85_obligations departmentTransferred currentStateObligations
+    | _ => false)
+theorem constitution_85_obligations_truth_table_row_count : constitution_85_obligations_truth_table.length = 4 := by simp [constitution_85_obligations_truth_table, booleanAssignments_length]
+theorem constitution_85_obligations_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem constitution_85_obligations_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem constitution_85_obligations_truth_table_true_count : booleanTrueCount constitution_85_obligations_truth_table = 1 := by decide
+theorem constitution_85_obligations_truth_table_false_count : booleanFalseCount constitution_85_obligations_truth_table = 3 := by decide
+
+def constitution_86_transfer_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [atEstablishment, customsOrExciseCollectionControl, bountyPaymentControl] =>
+        constitution_86_transfer atEstablishment customsOrExciseCollectionControl bountyPaymentControl
+    | _ => false)
+theorem constitution_86_transfer_truth_table_row_count : constitution_86_transfer_truth_table.length = 8 := by simp [constitution_86_transfer_truth_table, booleanAssignments_length]
+theorem constitution_86_transfer_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem constitution_86_transfer_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem constitution_86_transfer_truth_table_true_count : booleanTrueCount constitution_86_transfer_truth_table = 3 := by decide
+theorem constitution_86_transfer_truth_table_false_count : booleanFalseCount constitution_86_transfer_truth_table = 5 := by decide
+
+def constitution_87_period_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [withinFirstTenYears, parliamentOtherwiseProvided] =>
+        constitution_87_period withinFirstTenYears parliamentOtherwiseProvided
+    | _ => false)
+theorem constitution_87_period_truth_table_row_count : constitution_87_period_truth_table.length = 4 := by simp [constitution_87_period_truth_table, booleanAssignments_length]
+theorem constitution_87_period_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem constitution_87_period_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem constitution_87_period_truth_table_true_count : booleanTrueCount constitution_87_period_truth_table = 3 := by decide
+theorem constitution_87_period_truth_table_false_count : booleanFalseCount constitution_87_period_truth_table = 1 := by decide
+
+def constitution_87_limit_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [restrictionApplies, annualShareWithinQuarter] =>
+        constitution_87_limit restrictionApplies annualShareWithinQuarter
+    | _ => false)
+theorem constitution_87_limit_truth_table_row_count : constitution_87_limit_truth_table.length = 4 := by simp [constitution_87_limit_truth_table, booleanAssignments_length]
+theorem constitution_87_limit_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem constitution_87_limit_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem constitution_87_limit_truth_table_true_count : booleanTrueCount constitution_87_limit_truth_table = 1 := by decide
+theorem constitution_87_limit_truth_table_false_count : booleanFalseCount constitution_87_limit_truth_table = 3 := by decide
+
+def constitution_87_balance_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [restrictionApplies, balancePaidToStates, balanceAppliedToStateDebtInterest] =>
+        constitution_87_balance restrictionApplies balancePaidToStates balanceAppliedToStateDebtInterest
+    | _ => false)
+theorem constitution_87_balance_truth_table_row_count : constitution_87_balance_truth_table.length = 8 := by simp [constitution_87_balance_truth_table, booleanAssignments_length]
+theorem constitution_87_balance_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem constitution_87_balance_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem constitution_87_balance_truth_table_true_count : booleanTrueCount constitution_87_balance_truth_table = 3 := by decide
+theorem constitution_87_balance_truth_table_false_count : booleanFalseCount constitution_87_balance_truth_table = 5 := by decide
+
+def constitution_88_deadline_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [uniformCustomsImposed, withinTwoYearsOfEstablishment] =>
+        constitution_88_deadline uniformCustomsImposed withinTwoYearsOfEstablishment
+    | _ => false)
+theorem constitution_88_deadline_truth_table_row_count : constitution_88_deadline_truth_table.length = 4 := by simp [constitution_88_deadline_truth_table, booleanAssignments_length]
+theorem constitution_88_deadline_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem constitution_88_deadline_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem constitution_88_deadline_truth_table_true_count : booleanTrueCount constitution_88_deadline_truth_table = 1 := by decide
+theorem constitution_88_deadline_truth_table_false_count : booleanFalseCount constitution_88_deadline_truth_table = 3 := by decide
+
+def constitution_89_credit_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [beforeUniformDuties, revenueCollectedInState] =>
+        constitution_89_credit beforeUniformDuties revenueCollectedInState
+    | _ => false)
+theorem constitution_89_credit_truth_table_row_count : constitution_89_credit_truth_table.length = 4 := by simp [constitution_89_credit_truth_table, booleanAssignments_length]
+theorem constitution_89_credit_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem constitution_89_credit_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem constitution_89_credit_truth_table_true_count : booleanTrueCount constitution_89_credit_truth_table = 1 := by decide
+theorem constitution_89_credit_truth_table_false_count : booleanFalseCount constitution_89_credit_truth_table = 3 := by decide
+
+def constitution_89_department_debit_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [beforeUniformDuties, expenditureInState, solelyTransferredDepartmentMaintenanceAtTransfer] =>
+        constitution_89_department_debit beforeUniformDuties expenditureInState solelyTransferredDepartmentMaintenanceAtTransfer
+    | _ => false)
+theorem constitution_89_department_debit_truth_table_row_count : constitution_89_department_debit_truth_table.length = 8 := by simp [constitution_89_department_debit_truth_table, booleanAssignments_length]
+theorem constitution_89_department_debit_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem constitution_89_department_debit_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem constitution_89_department_debit_truth_table_true_count : booleanTrueCount constitution_89_department_debit_truth_table = 1 := by decide
+theorem constitution_89_department_debit_truth_table_false_count : booleanFalseCount constitution_89_department_debit_truth_table = 7 := by decide
+
+def constitution_89_other_debit_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [beforeUniformDuties, otherCommonwealthExpenditure, populationShare] =>
+        constitution_89_other_debit beforeUniformDuties otherCommonwealthExpenditure populationShare
+    | _ => false)
+theorem constitution_89_other_debit_truth_table_row_count : constitution_89_other_debit_truth_table.length = 8 := by simp [constitution_89_other_debit_truth_table, booleanAssignments_length]
+theorem constitution_89_other_debit_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem constitution_89_other_debit_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem constitution_89_other_debit_truth_table_true_count : booleanTrueCount constitution_89_other_debit_truth_table = 1 := by decide
+theorem constitution_89_other_debit_truth_table_false_count : booleanFalseCount constitution_89_other_debit_truth_table = 7 := by decide
+
+def constitution_89_payment_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [beforeUniformDuties, positiveStateBalance] =>
+        constitution_89_payment beforeUniformDuties positiveStateBalance
+    | _ => false)
+theorem constitution_89_payment_truth_table_row_count : constitution_89_payment_truth_table.length = 4 := by simp [constitution_89_payment_truth_table, booleanAssignments_length]
+theorem constitution_89_payment_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem constitution_89_payment_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem constitution_89_payment_truth_table_true_count : booleanTrueCount constitution_89_payment_truth_table = 1 := by decide
+theorem constitution_89_payment_truth_table_false_count : booleanFalseCount constitution_89_payment_truth_table = 3 := by decide
+
+def constitution_90_exclusive_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [uniformDutiesImposed, customsExciseOrProductionExportBounty] =>
+        constitution_90_exclusive uniformDutiesImposed customsExciseOrProductionExportBounty
+    | _ => false)
+theorem constitution_90_exclusive_truth_table_row_count : constitution_90_exclusive_truth_table.length = 4 := by simp [constitution_90_exclusive_truth_table, booleanAssignments_length]
+theorem constitution_90_exclusive_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem constitution_90_exclusive_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem constitution_90_exclusive_truth_table_true_count : booleanTrueCount constitution_90_exclusive_truth_table = 1 := by decide
+theorem constitution_90_exclusive_truth_table_false_count : booleanFalseCount constitution_90_exclusive_truth_table = 3 := by decide
+
+def constitution_90_state_cease_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [uniformDutiesImposed, stateLawImposesDutyOrOffersBounty] =>
+        constitution_90_state_cease uniformDutiesImposed stateLawImposesDutyOrOffersBounty
+    | _ => false)
+theorem constitution_90_state_cease_truth_table_row_count : constitution_90_state_cease_truth_table.length = 4 := by simp [constitution_90_state_cease_truth_table, booleanAssignments_length]
+theorem constitution_90_state_cease_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem constitution_90_state_cease_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem constitution_90_state_cease_truth_table_true_count : booleanTrueCount constitution_90_state_cease_truth_table = 1 := by decide
+theorem constitution_90_state_cease_truth_table_false_count : booleanFalseCount constitution_90_state_cease_truth_table = 3 := by decide
+
+def constitution_90_saved_bounty_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [stateAuthority, lawfulGrantOrAgreement, before1898June30] =>
+        constitution_90_saved_bounty stateAuthority lawfulGrantOrAgreement before1898June30
+    | _ => false)
+theorem constitution_90_saved_bounty_truth_table_row_count : constitution_90_saved_bounty_truth_table.length = 8 := by simp [constitution_90_saved_bounty_truth_table, booleanAssignments_length]
+theorem constitution_90_saved_bounty_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem constitution_90_saved_bounty_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem constitution_90_saved_bounty_truth_table_true_count : booleanTrueCount constitution_90_saved_bounty_truth_table = 1 := by decide
+theorem constitution_90_saved_bounty_truth_table_false_count : booleanFalseCount constitution_90_saved_bounty_truth_table = 7 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

@@ -1,0 +1,181 @@
+{
+  "source_key": "commonwealth-of-australia-constitution-act",
+  "version_id": "C2013Q00005",
+  "source_sha256": "3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b",
+  "provision": "84",
+  "provision_key": "v3:98bbd5daf283113ecf11438dd60d6ba576fc623508fa0ce78758c119a018fb59",
+  "provision_sha256": "a3c30e0c7cb1d3341435244df580978682a1087740178a59b5272b61ec32334d",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "84": {
+      "start": 0,
+      "end": 1713,
+      "sha256": "a3c30e0c7cb1d3341435244df580978682a1087740178a59b5272b61ec32334d"
+    }
+  },
+  "rules": [
+    {
+      "id": "constitution_84_control",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "departmentTransferred",
+        "officerOfDepartment"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "departmentTransferred"
+          },
+          {
+            "var": "officerOfDepartment"
+          }
+        ]
+      },
+      "review_note": "Officers of a transferred State department come under Commonwealth executive control.",
+      "passage_ids": [
+        "84"
+      ]
+    },
+    {
+      "id": "constitution_84_compensation",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "transferredOfficer",
+        "retained",
+        "equalEmolumentStateOffice"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "transferredOfficer"
+          },
+          {
+            "not": {
+              "var": "retained"
+            }
+          },
+          {
+            "not": {
+              "var": "equalEmolumentStateOffice"
+            }
+          }
+        ]
+      },
+      "review_note": "An unretained officer is entitled to State abolition compensation unless appointed to another State public office of equal emolument.",
+      "passage_ids": [
+        "84"
+      ]
+    },
+    {
+      "id": "constitution_84_rights",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "transferredOfficer",
+        "retained"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "transferredOfficer"
+          },
+          {
+            "var": "retained"
+          }
+        ]
+      },
+      "review_note": "Retained officers preserve existing and accruing rights and the State-law retirement entitlement as continuous service.",
+      "passage_ids": [
+        "84"
+      ]
+    },
+    {
+      "id": "constitution_84_payment",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "retainedOfficer",
+        "pensionOrRetiringAllowance"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "retainedOfficer"
+          },
+          {
+            "var": "pensionOrRetiringAllowance"
+          }
+        ]
+      },
+      "review_note": "The Commonwealth pays the pension or retiring allowance.",
+      "passage_ids": [
+        "84"
+      ]
+    },
+    {
+      "id": "constitution_84_share",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "retainedOfficer",
+        "pensionOrRetiringAllowance",
+        "stateService"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "retainedOfficer"
+          },
+          {
+            "var": "pensionOrRetiringAllowance"
+          },
+          {
+            "var": "stateService"
+          }
+        ]
+      },
+      "review_note": "The State pays the Commonwealth the proportion based on State service over total service, using State salary at transfer.",
+      "passage_ids": [
+        "84"
+      ]
+    },
+    {
+      "id": "constitution_84_initial",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "officerAtEstablishment",
+        "statePublicService",
+        "governorConsent",
+        "executiveCouncilAdvice",
+        "transferredToCommonwealth"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "officerAtEstablishment"
+          },
+          {
+            "var": "statePublicService"
+          },
+          {
+            "var": "governorConsent"
+          },
+          {
+            "var": "executiveCouncilAdvice"
+          },
+          {
+            "var": "transferredToCommonwealth"
+          }
+        ]
+      },
+      "review_note": "An officer transferred at establishment with the Governor’s consent on Executive Council advice has the rights of a retained transferred officer.",
+      "passage_ids": [
+        "84"
+      ]
+    }
+  ]
+}

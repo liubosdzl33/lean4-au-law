@@ -189503,6 +189503,944 @@
       "excerpt_sha256": "f5add35b8bbf7c04ea732a1584542350b073b650784eb0d89ac8e49b5b25daaf",
       "reviewed_on": "2026-12-18",
       "locator": "Chapter III. — The Judicature. / section 80 Trial by jury."
+    },
+    {
+      "id": "constitution_81_fund",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "All revenues or moneys raised or received by the Commonwealth Executive form one Consolidated Revenue Fund.",
+      "boolean_inputs": [
+        "revenueOrMoney",
+        "raisedOrReceived",
+        "byExecutive"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "revenueOrMoney"
+          },
+          {
+            "var": "raisedOrReceived"
+          },
+          {
+            "var": "byExecutive"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "81",
+      "provision_key": "v3:97b5a939aceb5c5cb9170bd9ae17f86422f12b5554e108592bd1b245a391e541",
+      "extractor_version": 5,
+      "excerpt_sha256": "b5779f98a2a8e92ea45673e8b75b89ac9618969f7b8eefc60ad0b429d6e189ef",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter IV. — Finance and Trade. / section 81 Consolidated Revenue Fund."
+    },
+    {
+      "id": "constitution_81_appropriation",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Fund appropriation is for Commonwealth purposes in the constitutional manner subject to constitutional charges and liabilities.",
+      "boolean_inputs": [
+        "commonwealthPurpose",
+        "constitutionalManner",
+        "subjectToChargesAndLiabilities"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "commonwealthPurpose"
+          },
+          {
+            "var": "constitutionalManner"
+          },
+          {
+            "var": "subjectToChargesAndLiabilities"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "81",
+      "provision_key": "v3:97b5a939aceb5c5cb9170bd9ae17f86422f12b5554e108592bd1b245a391e541",
+      "extractor_version": 5,
+      "excerpt_sha256": "b5779f98a2a8e92ea45673e8b75b89ac9618969f7b8eefc60ad0b429d6e189ef",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter IV. — Finance and Trade. / section 81 Consolidated Revenue Fund."
+    },
+    {
+      "id": "constitution_82_first_charge",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Costs, charges and expenses of collection, management and receipt are the first charge on the Fund.",
+      "boolean_inputs": [
+        "costChargeOrExpense",
+        "incidentToCollectionManagementReceipt"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "costChargeOrExpense"
+          },
+          {
+            "var": "incidentToCollectionManagementReceipt"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "82",
+      "provision_key": "v3:1b1e28338d6582169782107189b1dc28defb4184e4bdfb2700d01d335ef047ff",
+      "extractor_version": 5,
+      "excerpt_sha256": "5fbc460c87c8582ab0a1a60e6eccfc7f46e6bb34d99faad3faa8b4f2231c37ba",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter IV. — Finance and Trade. / section 82 Expenditure charged thereon."
+    },
+    {
+      "id": "constitution_82_expenditure",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Commonwealth revenue is first applied to payment of Commonwealth expenditure.",
+      "boolean_inputs": [
+        "commonwealthRevenue",
+        "paymentOfCommonwealthExpenditure"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "commonwealthRevenue"
+          },
+          {
+            "var": "paymentOfCommonwealthExpenditure"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "82",
+      "provision_key": "v3:1b1e28338d6582169782107189b1dc28defb4184e4bdfb2700d01d335ef047ff",
+      "extractor_version": 5,
+      "excerpt_sha256": "5fbc460c87c8582ab0a1a60e6eccfc7f46e6bb34d99faad3faa8b4f2231c37ba",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter IV. — Finance and Trade. / section 82 Expenditure charged thereon."
+    },
+    {
+      "id": "constitution_83_draw",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Treasury money may be drawn under appropriation made by law.",
+      "boolean_inputs": [
+        "drawFromTreasury",
+        "appropriationByLaw"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "drawFromTreasury"
+          },
+          {
+            "var": "appropriationByLaw"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "83",
+      "provision_key": "v3:4c66193cd7112fb240ae7cd64e668f99b070df3f4b66e4b3a64f9f808e99db2e",
+      "extractor_version": 5,
+      "excerpt_sha256": "d24fb1cde57676fe11bdab7057f816c6c84c01cc29d4b5c5ff5ebe4564503689",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter IV. — Finance and Trade. / section 83 Money to be appropriated by law."
+    },
+    {
+      "id": "constitution_83_transition",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The original transitional authority allowed necessary spending for transferred departments or the first parliamentary elections before the specified expiry.",
+      "boolean_inputs": [
+        "withinFirstMonthAfterFirstMeeting",
+        "governorGeneralInCouncil",
+        "necessaryMoney",
+        "transferredDepartmentMaintenance",
+        "firstElections"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "withinFirstMonthAfterFirstMeeting"
+          },
+          {
+            "var": "governorGeneralInCouncil"
+          },
+          {
+            "var": "necessaryMoney"
+          },
+          {
+            "or": [
+              {
+                "var": "transferredDepartmentMaintenance"
+              },
+              {
+                "var": "firstElections"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "83",
+      "provision_key": "v3:4c66193cd7112fb240ae7cd64e668f99b070df3f4b66e4b3a64f9f808e99db2e",
+      "extractor_version": 5,
+      "excerpt_sha256": "d24fb1cde57676fe11bdab7057f816c6c84c01cc29d4b5c5ff5ebe4564503689",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter IV. — Finance and Trade. / section 83 Money to be appropriated by law."
+    },
+    {
+      "id": "constitution_83_months",
+      "kind": "reviewed_natural_constant",
+      "review_note": "The historical authority expires one month after the first meeting of Parliament.",
+      "unit": "months",
+      "value": 1,
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "83",
+      "provision_key": "v3:4c66193cd7112fb240ae7cd64e668f99b070df3f4b66e4b3a64f9f808e99db2e",
+      "extractor_version": 5,
+      "excerpt_sha256": "d24fb1cde57676fe11bdab7057f816c6c84c01cc29d4b5c5ff5ebe4564503689",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter IV. — Finance and Trade. / section 83 Money to be appropriated by law."
+    },
+    {
+      "id": "constitution_84_control",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Officers of a transferred State department come under Commonwealth executive control.",
+      "boolean_inputs": [
+        "departmentTransferred",
+        "officerOfDepartment"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "departmentTransferred"
+          },
+          {
+            "var": "officerOfDepartment"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "84",
+      "provision_key": "v3:98bbd5daf283113ecf11438dd60d6ba576fc623508fa0ce78758c119a018fb59",
+      "extractor_version": 5,
+      "excerpt_sha256": "a3c30e0c7cb1d3341435244df580978682a1087740178a59b5272b61ec32334d",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter IV. — Finance and Trade. / section 84 Transfer of officers."
+    },
+    {
+      "id": "constitution_84_compensation",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An unretained officer is entitled to State abolition compensation unless appointed to another State public office of equal emolument.",
+      "boolean_inputs": [
+        "transferredOfficer",
+        "retained",
+        "equalEmolumentStateOffice"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "transferredOfficer"
+          },
+          {
+            "not": {
+              "var": "retained"
+            }
+          },
+          {
+            "not": {
+              "var": "equalEmolumentStateOffice"
+            }
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "84",
+      "provision_key": "v3:98bbd5daf283113ecf11438dd60d6ba576fc623508fa0ce78758c119a018fb59",
+      "extractor_version": 5,
+      "excerpt_sha256": "a3c30e0c7cb1d3341435244df580978682a1087740178a59b5272b61ec32334d",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter IV. — Finance and Trade. / section 84 Transfer of officers."
+    },
+    {
+      "id": "constitution_84_rights",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Retained officers preserve existing and accruing rights and the State-law retirement entitlement as continuous service.",
+      "boolean_inputs": [
+        "transferredOfficer",
+        "retained"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "transferredOfficer"
+          },
+          {
+            "var": "retained"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "84",
+      "provision_key": "v3:98bbd5daf283113ecf11438dd60d6ba576fc623508fa0ce78758c119a018fb59",
+      "extractor_version": 5,
+      "excerpt_sha256": "a3c30e0c7cb1d3341435244df580978682a1087740178a59b5272b61ec32334d",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter IV. — Finance and Trade. / section 84 Transfer of officers."
+    },
+    {
+      "id": "constitution_84_payment",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Commonwealth pays the pension or retiring allowance.",
+      "boolean_inputs": [
+        "retainedOfficer",
+        "pensionOrRetiringAllowance"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "retainedOfficer"
+          },
+          {
+            "var": "pensionOrRetiringAllowance"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "84",
+      "provision_key": "v3:98bbd5daf283113ecf11438dd60d6ba576fc623508fa0ce78758c119a018fb59",
+      "extractor_version": 5,
+      "excerpt_sha256": "a3c30e0c7cb1d3341435244df580978682a1087740178a59b5272b61ec32334d",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter IV. — Finance and Trade. / section 84 Transfer of officers."
+    },
+    {
+      "id": "constitution_84_share",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The State pays the Commonwealth the proportion based on State service over total service, using State salary at transfer.",
+      "boolean_inputs": [
+        "retainedOfficer",
+        "pensionOrRetiringAllowance",
+        "stateService"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "retainedOfficer"
+          },
+          {
+            "var": "pensionOrRetiringAllowance"
+          },
+          {
+            "var": "stateService"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "84",
+      "provision_key": "v3:98bbd5daf283113ecf11438dd60d6ba576fc623508fa0ce78758c119a018fb59",
+      "extractor_version": 5,
+      "excerpt_sha256": "a3c30e0c7cb1d3341435244df580978682a1087740178a59b5272b61ec32334d",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter IV. — Finance and Trade. / section 84 Transfer of officers."
+    },
+    {
+      "id": "constitution_84_initial",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An officer transferred at establishment with the Governor’s consent on Executive Council advice has the rights of a retained transferred officer.",
+      "boolean_inputs": [
+        "officerAtEstablishment",
+        "statePublicService",
+        "governorConsent",
+        "executiveCouncilAdvice",
+        "transferredToCommonwealth"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "officerAtEstablishment"
+          },
+          {
+            "var": "statePublicService"
+          },
+          {
+            "var": "governorConsent"
+          },
+          {
+            "var": "executiveCouncilAdvice"
+          },
+          {
+            "var": "transferredToCommonwealth"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "84",
+      "provision_key": "v3:98bbd5daf283113ecf11438dd60d6ba576fc623508fa0ce78758c119a018fb59",
+      "extractor_version": 5,
+      "excerpt_sha256": "a3c30e0c7cb1d3341435244df580978682a1087740178a59b5272b61ec32334d",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter IV. — Finance and Trade. / section 84 Transfer of officers."
+    },
+    {
+      "id": "constitution_85_vest",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Exclusive-use State property vests in the Commonwealth, subject to the declared period for customs, excise and bounties departments.",
+      "boolean_inputs": [
+        "departmentTransferred",
+        "stateProperty",
+        "exclusivelyUsed",
+        "customsExciseOrBounties",
+        "withinDeclaredPeriod"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "departmentTransferred"
+          },
+          {
+            "var": "stateProperty"
+          },
+          {
+            "var": "exclusivelyUsed"
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "customsExciseOrBounties"
+                }
+              },
+              {
+                "var": "withinDeclaredPeriod"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "85",
+      "provision_key": "v3:edce4771670ff8bee7a51d5f9497dec5ff5ea57755ac00cf358fbeb4d4d179f9",
+      "extractor_version": 5,
+      "excerpt_sha256": "fa2ca077871d12c5069bcc4190c1a581816cb4ff14c9e93ead63586f3017917a",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter IV. — Finance and Trade. / section 85 Transfer of property of State."
+    },
+    {
+      "id": "constitution_85_acquire",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Commonwealth may acquire non-exclusively used State property.",
+      "boolean_inputs": [
+        "departmentTransferred",
+        "stateProperty",
+        "usedInConnection",
+        "exclusivelyUsed"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "departmentTransferred"
+          },
+          {
+            "var": "stateProperty"
+          },
+          {
+            "var": "usedInConnection"
+          },
+          {
+            "not": {
+              "var": "exclusivelyUsed"
+            }
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "85",
+      "provision_key": "v3:edce4771670ff8bee7a51d5f9497dec5ff5ea57755ac00cf358fbeb4d4d179f9",
+      "extractor_version": 5,
+      "excerpt_sha256": "fa2ca077871d12c5069bcc4190c1a581816cb4ff14c9e93ead63586f3017917a",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter IV. — Finance and Trade. / section 85 Transfer of property of State."
+    },
+    {
+      "id": "constitution_85_value",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Absent agreement, value is ascertained as nearly as may be under the State’s public-land acquisition valuation law at establishment.",
+      "boolean_inputs": [
+        "propertyAcquisition",
+        "agreementOnValue"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "propertyAcquisition"
+          },
+          {
+            "not": {
+              "var": "agreementOnValue"
+            }
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "85",
+      "provision_key": "v3:edce4771670ff8bee7a51d5f9497dec5ff5ea57755ac00cf358fbeb4d4d179f9",
+      "extractor_version": 5,
+      "excerpt_sha256": "fa2ca077871d12c5069bcc4190c1a581816cb4ff14c9e93ead63586f3017917a",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter IV. — Finance and Trade. / section 85 Transfer of property of State."
+    },
+    {
+      "id": "constitution_85_compensate",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Commonwealth must compensate the State for property passing under the section.",
+      "boolean_inputs": [
+        "propertyPasses"
+      ],
+      "formula": {
+        "var": "propertyPasses"
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "85",
+      "provision_key": "v3:edce4771670ff8bee7a51d5f9497dec5ff5ea57755ac00cf358fbeb4d4d179f9",
+      "extractor_version": 5,
+      "excerpt_sha256": "fa2ca077871d12c5069bcc4190c1a581816cb4ff14c9e93ead63586f3017917a",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter IV. — Finance and Trade. / section 85 Transfer of property of State."
+    },
+    {
+      "id": "constitution_85_mode",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Absent agreement on mode of compensation, it is determined under parliamentary laws.",
+      "boolean_inputs": [
+        "propertyPasses",
+        "agreementOnMode"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "propertyPasses"
+          },
+          {
+            "not": {
+              "var": "agreementOnMode"
+            }
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "85",
+      "provision_key": "v3:edce4771670ff8bee7a51d5f9497dec5ff5ea57755ac00cf358fbeb4d4d179f9",
+      "extractor_version": 5,
+      "excerpt_sha256": "fa2ca077871d12c5069bcc4190c1a581816cb4ff14c9e93ead63586f3017917a",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter IV. — Finance and Trade. / section 85 Transfer of property of State."
+    },
+    {
+      "id": "constitution_85_obligations",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "At transfer the Commonwealth assumes current State obligations in respect of the department.",
+      "boolean_inputs": [
+        "departmentTransferred",
+        "currentStateObligations"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "departmentTransferred"
+          },
+          {
+            "var": "currentStateObligations"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "85",
+      "provision_key": "v3:edce4771670ff8bee7a51d5f9497dec5ff5ea57755ac00cf358fbeb4d4d179f9",
+      "extractor_version": 5,
+      "excerpt_sha256": "fa2ca077871d12c5069bcc4190c1a581816cb4ff14c9e93ead63586f3017917a",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter IV. — Finance and Trade. / section 85 Transfer of property of State."
+    },
+    {
+      "id": "constitution_86_transfer",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "At establishment customs and excise collection and control, and control of bounty payments, passed to the Commonwealth Executive.",
+      "boolean_inputs": [
+        "atEstablishment",
+        "customsOrExciseCollectionControl",
+        "bountyPaymentControl"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "atEstablishment"
+          },
+          {
+            "or": [
+              {
+                "var": "customsOrExciseCollectionControl"
+              },
+              {
+                "var": "bountyPaymentControl"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "86",
+      "provision_key": "v3:baa528029f1df005cf669f38f7dc58c95835987aaa09672edc5dece031b0d59a",
+      "extractor_version": 5,
+      "excerpt_sha256": "96f681f0b875f6129d2f45cf7c495f2ad51c61768801922c4eef40a48bf57752",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter IV. — Finance and Trade. / section 86"
+    },
+    {
+      "id": "constitution_87_period",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The one-fourth restriction applies for ten years after establishment and thereafter until Parliament otherwise provides.",
+      "boolean_inputs": [
+        "withinFirstTenYears",
+        "parliamentOtherwiseProvided"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "withinFirstTenYears"
+          },
+          {
+            "not": {
+              "var": "parliamentOtherwiseProvided"
+            }
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "87",
+      "provision_key": "v3:9519ef3df54b357614f7f13dd4750b0004e11fa273a2299e01e5dffd70f5e629",
+      "extractor_version": 5,
+      "excerpt_sha256": "877ba9c3e110efbc9c914f9c27c6eb7a97495d7876ca9fb899eb549f6bc9f366",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter IV. — Finance and Trade. / section 87"
+    },
+    {
+      "id": "constitution_87_limit",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "During the applicable period no more than one-fourth of net customs and excise revenue is applied annually to Commonwealth expenditure.",
+      "boolean_inputs": [
+        "restrictionApplies",
+        "annualShareWithinQuarter"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "restrictionApplies"
+          },
+          {
+            "var": "annualShareWithinQuarter"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "87",
+      "provision_key": "v3:9519ef3df54b357614f7f13dd4750b0004e11fa273a2299e01e5dffd70f5e629",
+      "extractor_version": 5,
+      "excerpt_sha256": "877ba9c3e110efbc9c914f9c27c6eb7a97495d7876ca9fb899eb549f6bc9f366",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter IV. — Finance and Trade. / section 87"
+    },
+    {
+      "id": "constitution_87_balance",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The balance is paid to States or applied to interest on State debts taken over by the Commonwealth.",
+      "boolean_inputs": [
+        "restrictionApplies",
+        "balancePaidToStates",
+        "balanceAppliedToStateDebtInterest"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "restrictionApplies"
+          },
+          {
+            "or": [
+              {
+                "var": "balancePaidToStates"
+              },
+              {
+                "var": "balanceAppliedToStateDebtInterest"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "87",
+      "provision_key": "v3:9519ef3df54b357614f7f13dd4750b0004e11fa273a2299e01e5dffd70f5e629",
+      "extractor_version": 5,
+      "excerpt_sha256": "877ba9c3e110efbc9c914f9c27c6eb7a97495d7876ca9fb899eb549f6bc9f366",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter IV. — Finance and Trade. / section 87"
+    },
+    {
+      "id": "constitution_87_years",
+      "kind": "reviewed_natural_constant",
+      "review_note": "The initial period is ten years.",
+      "unit": "years",
+      "value": 10,
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "87",
+      "provision_key": "v3:9519ef3df54b357614f7f13dd4750b0004e11fa273a2299e01e5dffd70f5e629",
+      "extractor_version": 5,
+      "excerpt_sha256": "877ba9c3e110efbc9c914f9c27c6eb7a97495d7876ca9fb899eb549f6bc9f366",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter IV. — Finance and Trade. / section 87"
+    },
+    {
+      "id": "constitution_87_denominator",
+      "kind": "reviewed_natural_constant",
+      "review_note": "The maximum fraction of net revenue is one-fourth.",
+      "unit": "quarter_denominator",
+      "value": 4,
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "87",
+      "provision_key": "v3:9519ef3df54b357614f7f13dd4750b0004e11fa273a2299e01e5dffd70f5e629",
+      "extractor_version": 5,
+      "excerpt_sha256": "877ba9c3e110efbc9c914f9c27c6eb7a97495d7876ca9fb899eb549f6bc9f366",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter IV. — Finance and Trade. / section 87"
+    },
+    {
+      "id": "constitution_88_deadline",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Uniform customs duties were required within two years after establishment.",
+      "boolean_inputs": [
+        "uniformCustomsImposed",
+        "withinTwoYearsOfEstablishment"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "uniformCustomsImposed"
+          },
+          {
+            "var": "withinTwoYearsOfEstablishment"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "88",
+      "provision_key": "v3:60a75f5d570df572ec1be3f4086257a5eef6e72fd5813778766b4daad8b5bf6f",
+      "extractor_version": 5,
+      "excerpt_sha256": "e3c7298cde6ac03a7513e2950232b0e4c43d84e61a96f330170ca54af28ac70a",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter IV. — Finance and Trade. / section 88 Uniform duties of customs."
+    },
+    {
+      "id": "constitution_88_years",
+      "kind": "reviewed_natural_constant",
+      "review_note": "The deadline is two years after establishment.",
+      "unit": "years",
+      "value": 2,
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "88",
+      "provision_key": "v3:60a75f5d570df572ec1be3f4086257a5eef6e72fd5813778766b4daad8b5bf6f",
+      "extractor_version": 5,
+      "excerpt_sha256": "e3c7298cde6ac03a7513e2950232b0e4c43d84e61a96f330170ca54af28ac70a",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter IV. — Finance and Trade. / section 88 Uniform duties of customs."
+    },
+    {
+      "id": "constitution_89_credit",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Before uniform duties each State is credited with Commonwealth revenue collected in it.",
+      "boolean_inputs": [
+        "beforeUniformDuties",
+        "revenueCollectedInState"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "beforeUniformDuties"
+          },
+          {
+            "var": "revenueCollectedInState"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "89",
+      "provision_key": "v3:f2b3a77474a2ea7cf997d2218e40d16741e9620ddde321b9757c76fe4b21764a",
+      "extractor_version": 5,
+      "excerpt_sha256": "9c26b0c0e807f47e5986384a630a27ceecdd4ead8d932332a5f2d56105c36e44",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter IV. — Finance and Trade. / section 89 Payment to States before uniform duties."
+    },
+    {
+      "id": "constitution_89_department_debit",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Debit expenditure in the State solely for maintenance or continuance of a transferred department as at transfer.",
+      "boolean_inputs": [
+        "beforeUniformDuties",
+        "expenditureInState",
+        "solelyTransferredDepartmentMaintenanceAtTransfer"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "beforeUniformDuties"
+          },
+          {
+            "var": "expenditureInState"
+          },
+          {
+            "var": "solelyTransferredDepartmentMaintenanceAtTransfer"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "89",
+      "provision_key": "v3:f2b3a77474a2ea7cf997d2218e40d16741e9620ddde321b9757c76fe4b21764a",
+      "extractor_version": 5,
+      "excerpt_sha256": "9c26b0c0e807f47e5986384a630a27ceecdd4ead8d932332a5f2d56105c36e44",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter IV. — Finance and Trade. / section 89 Payment to States before uniform duties."
+    },
+    {
+      "id": "constitution_89_other_debit",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Other expenditure is debited in proportion to State population.",
+      "boolean_inputs": [
+        "beforeUniformDuties",
+        "otherCommonwealthExpenditure",
+        "populationShare"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "beforeUniformDuties"
+          },
+          {
+            "var": "otherCommonwealthExpenditure"
+          },
+          {
+            "var": "populationShare"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "89",
+      "provision_key": "v3:f2b3a77474a2ea7cf997d2218e40d16741e9620ddde321b9757c76fe4b21764a",
+      "extractor_version": 5,
+      "excerpt_sha256": "9c26b0c0e807f47e5986384a630a27ceecdd4ead8d932332a5f2d56105c36e44",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter IV. — Finance and Trade. / section 89 Payment to States before uniform duties."
+    },
+    {
+      "id": "constitution_89_payment",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Pay each State its favourable balance month by month before uniform duties.",
+      "boolean_inputs": [
+        "beforeUniformDuties",
+        "positiveStateBalance"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "beforeUniformDuties"
+          },
+          {
+            "var": "positiveStateBalance"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "89",
+      "provision_key": "v3:f2b3a77474a2ea7cf997d2218e40d16741e9620ddde321b9757c76fe4b21764a",
+      "extractor_version": 5,
+      "excerpt_sha256": "9c26b0c0e807f47e5986384a630a27ceecdd4ead8d932332a5f2d56105c36e44",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter IV. — Finance and Trade. / section 89 Payment to States before uniform duties."
+    },
+    {
+      "id": "constitution_90_exclusive",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "On uniform duties, parliamentary power over customs, excise and production or export bounties becomes exclusive.",
+      "boolean_inputs": [
+        "uniformDutiesImposed",
+        "customsExciseOrProductionExportBounty"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "uniformDutiesImposed"
+          },
+          {
+            "var": "customsExciseOrProductionExportBounty"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "90",
+      "provision_key": "v3:9495e8fd4a87a05e84c0b10a251a07cc4b3cee448313808df18e404aeff6ea74",
+      "extractor_version": 5,
+      "excerpt_sha256": "9a2f05237d3ba837dd63555620b22de79400531da384f37645dbc271fdf7e12d",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter IV. — Finance and Trade. / section 90 Exclusive power over customs, excise, and bounties."
+    },
+    {
+      "id": "constitution_90_state_cease",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "State laws imposing customs or excise or offering production or export bounties cease on uniform duties.",
+      "boolean_inputs": [
+        "uniformDutiesImposed",
+        "stateLawImposesDutyOrOffersBounty"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "uniformDutiesImposed"
+          },
+          {
+            "var": "stateLawImposesDutyOrOffersBounty"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "90",
+      "provision_key": "v3:9495e8fd4a87a05e84c0b10a251a07cc4b3cee448313808df18e404aeff6ea74",
+      "extractor_version": 5,
+      "excerpt_sha256": "9a2f05237d3ba837dd63555620b22de79400531da384f37645dbc271fdf7e12d",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter IV. — Finance and Trade. / section 90 Exclusive power over customs, excise, and bounties."
+    },
+    {
+      "id": "constitution_90_saved_bounty",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Lawful State bounty grants or agreements made before 30 June 1898 are saved, and otherwise are not.",
+      "boolean_inputs": [
+        "stateAuthority",
+        "lawfulGrantOrAgreement",
+        "before1898June30"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "stateAuthority"
+          },
+          {
+            "var": "lawfulGrantOrAgreement"
+          },
+          {
+            "var": "before1898June30"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "90",
+      "provision_key": "v3:9495e8fd4a87a05e84c0b10a251a07cc4b3cee448313808df18e404aeff6ea74",
+      "extractor_version": 5,
+      "excerpt_sha256": "9a2f05237d3ba837dd63555620b22de79400531da384f37645dbc271fdf7e12d",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter IV. — Finance and Trade. / section 90 Exclusive power over customs, excise, and bounties."
     }
   ]
 }

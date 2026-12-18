@@ -21,6 +21,12 @@ jobs:
           test: false
           lint: false
           use-mathlib-cache: false
+      - name: Check Corporations Act related-party benefits
+        run: |
+          python3 -m tools.check_corporate_related_benefits --check --verify-lean
+          python3 -m tools.draft_corporate_related_benefits --check --verify-lean
+          python3 -m tools.compare_corporate_related_benefits_drafts --check --verify-lean
+          lake env lean examples/CorporateRelatedBenefits.lean
       - name: Check Evidence Act privilege loss
         run: |
           python3 -m tools.check_evidence_privilege_loss --check --verify-lean

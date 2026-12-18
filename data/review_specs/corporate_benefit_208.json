@@ -1,0 +1,95 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "208",
+  "provision_key": "v3:6fa231a9cff61832a9a3944769d8416ccc053ab7ec0f4f8f5d61ba3cec213219",
+  "provision_sha256": "fb3b1804bf4ddfb64ed62e2ff85b8a61cb004b9e83312a53c51766c3040a66b0",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "208": {
+      "start": 0,
+      "end": 1200,
+      "sha256": "fb3b1804bf4ddfb64ed62e2ff85b8a61cb004b9e83312a53c51766c3040a66b0"
+    },
+    "208(1)": {
+      "start": 51,
+      "end": 697,
+      "sha256": "63ad5bbff96c89604cb22fdf5a19c175a45948a9348b833e6614491cbff9aaf5"
+    },
+    "208(2)": {
+      "start": 698,
+      "end": 1200,
+      "sha256": "07b5aeb9f16ef5c2e1e28186aeb77c32d40414cdead325f7682bfcc07d2323b8"
+    }
+  },
+  "rules": [
+    {
+      "id": "corporate_benefit_approval",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "approvalUnder217To227",
+        "benefitWithin15Months",
+        "statutoryException"
+      ],
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "approvalUnder217To227"
+              },
+              {
+                "var": "benefitWithin15Months"
+              }
+            ]
+          },
+          {
+            "var": "statutoryException"
+          }
+        ]
+      },
+      "review_note": "For a public company or controlled entity giving a related party a financial benefit, approval under sections 217\u2013227 and provision within 15 months are required unless an exception in sections 210\u2013216 applies.",
+      "passage_ids": [
+        "208(1)"
+      ]
+    },
+    {
+      "id": "corporate_benefit_contract",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "benefitRequiredByContract",
+        "makingApprovedAsBenefit",
+        "contractWithin15MonthsAfter",
+        "contractBeforeAndConditional"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "benefitRequiredByContract"
+          },
+          {
+            "var": "makingApprovedAsBenefit"
+          },
+          {
+            "or": [
+              {
+                "var": "contractWithin15MonthsAfter"
+              },
+              {
+                "var": "contractBeforeAndConditional"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Where the contract is approved as a benefit and made within 15 months after approval, or before approval conditional on it, approval for a required benefit is deemed given without the 15-month benefit limit.",
+      "passage_ids": [
+        "208(2)"
+      ]
+    }
+  ]
+}

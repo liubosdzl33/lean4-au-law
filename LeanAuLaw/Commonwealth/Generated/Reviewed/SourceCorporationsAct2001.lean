@@ -13167,6 +13167,375 @@ theorem corp_derivative_indemnity_depends_on_requiresIndemnification :
 theorem corp_derivative_indemnity_rejecting_assignment :
     corp_derivative_indemnity false false = false := rfl
 
+/- Reviewed on 2026-12-19. For a public company or controlled entity giving a related party a financial benefit, approval under sections 217–227 and provision within 15 months are required unless an exception in sections 210–216 applies.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2E — Related party transactions / Part 2E.1 — Member approval needed for related party benefit / Division 1 — Need for member approval / section 208 Need for member approval for financial benefit / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: fb3b1804bf4ddfb64ed62e2ff85b8a61cb004b9e83312a53c51766c3040a66b0. -/
+def corporate_benefit_approval (approvalUnder217To227 benefitWithin15Months statutoryException : Bool) : Bool :=
+  ((approvalUnder217To227 && benefitWithin15Months) || statutoryException)
+theorem corporate_benefit_approval_satisfying_assignment :
+    corporate_benefit_approval false false true = true := rfl
+theorem corporate_benefit_approval_depends_on_approvalUnder217To227 :
+    (corporate_benefit_approval false true false = false) ∧
+      corporate_benefit_approval true true false = true := by constructor <;> rfl
+theorem corporate_benefit_approval_depends_on_benefitWithin15Months :
+    (corporate_benefit_approval true false false = false) ∧
+      corporate_benefit_approval true true false = true := by constructor <;> rfl
+theorem corporate_benefit_approval_depends_on_statutoryException :
+    (corporate_benefit_approval false false false = false) ∧
+      corporate_benefit_approval false false true = true := by constructor <;> rfl
+theorem corporate_benefit_approval_rejecting_assignment :
+    corporate_benefit_approval false false false = false := rfl
+
+/- Reviewed on 2026-12-19. Where the contract is approved as a benefit and made within 15 months after approval, or before approval conditional on it, approval for a required benefit is deemed given without the 15-month benefit limit.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2E — Related party transactions / Part 2E.1 — Member approval needed for related party benefit / Division 1 — Need for member approval / section 208 Need for member approval for financial benefit / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: fb3b1804bf4ddfb64ed62e2ff85b8a61cb004b9e83312a53c51766c3040a66b0. -/
+def corporate_benefit_contract (benefitRequiredByContract makingApprovedAsBenefit contractWithin15MonthsAfter contractBeforeAndConditional : Bool) : Bool :=
+  (benefitRequiredByContract && makingApprovedAsBenefit && (contractWithin15MonthsAfter || contractBeforeAndConditional))
+theorem corporate_benefit_contract_satisfying_assignment :
+    corporate_benefit_contract true true false true = true := rfl
+theorem corporate_benefit_contract_depends_on_benefitRequiredByContract :
+    (corporate_benefit_contract false true false true = false) ∧
+      corporate_benefit_contract true true false true = true := by constructor <;> rfl
+theorem corporate_benefit_contract_depends_on_makingApprovedAsBenefit :
+    (corporate_benefit_contract true false false true = false) ∧
+      corporate_benefit_contract true true false true = true := by constructor <;> rfl
+theorem corporate_benefit_contract_depends_on_contractWithin15MonthsAfter :
+    (corporate_benefit_contract true true false false = false) ∧
+      corporate_benefit_contract true true true false = true := by constructor <;> rfl
+theorem corporate_benefit_contract_depends_on_contractBeforeAndConditional :
+    (corporate_benefit_contract true true false false = false) ∧
+      corporate_benefit_contract true true false true = true := by constructor <;> rfl
+theorem corporate_benefit_contract_rejecting_assignment :
+    corporate_benefit_contract false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. A section 208 contravention does not affect connected contract or transaction validity and does not make the company or entity guilty of an offence under this provision.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2E — Related party transactions / Part 2E.1 — Member approval needed for related party benefit / Division 1 — Need for member approval / section 209 Consequences of breach / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 29845df390f02b20b58daec400db72870feaa40b820a10d62a35cbdebbedbd83. -/
+def corporate_benefit_validity (companyOrEntityContravenes208 : Bool) : Bool :=
+  companyOrEntityContravenes208
+theorem corporate_benefit_validity_satisfying_assignment :
+    corporate_benefit_validity true = true := rfl
+theorem corporate_benefit_validity_depends_on_companyOrEntityContravenes208 :
+    (corporate_benefit_validity false = false) ∧
+      corporate_benefit_validity true = true := by constructor <;> rfl
+theorem corporate_benefit_validity_rejecting_assignment :
+    corporate_benefit_validity false = false := rfl
+
+/- Reviewed on 2026-12-19. A person involved in a section 208 contravention by the company or entity contravenes subsection 209(2). Involvement is a section 79 finding.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2E — Related party transactions / Part 2E.1 — Member approval needed for related party benefit / Division 1 — Need for member approval / section 209 Consequences of breach / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 29845df390f02b20b58daec400db72870feaa40b820a10d62a35cbdebbedbd83. -/
+def corporate_benefit_involvement (involvedIn208Contravention : Bool) : Bool :=
+  involvedIn208Contravention
+theorem corporate_benefit_involvement_satisfying_assignment :
+    corporate_benefit_involvement true = true := rfl
+theorem corporate_benefit_involvement_depends_on_involvedIn208Contravention :
+    (corporate_benefit_involvement false = false) ∧
+      corporate_benefit_involvement true = true := by constructor <;> rfl
+theorem corporate_benefit_involvement_rejecting_assignment :
+    corporate_benefit_involvement false = false := rfl
+
+/- Reviewed on 2026-12-19. Dishonest involvement in the company or entity’s section 208 contravention is an offence under subsection 209(3).
+   Source: Corporations Act 2001, C2026C00545, Chapter 2E — Related party transactions / Part 2E.1 — Member approval needed for related party benefit / Division 1 — Need for member approval / section 209 Consequences of breach / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 29845df390f02b20b58daec400db72870feaa40b820a10d62a35cbdebbedbd83. -/
+def corporate_benefit_dishonest_involvement (involvedIn208Contravention involvementDishonest : Bool) : Bool :=
+  (involvedIn208Contravention && involvementDishonest)
+theorem corporate_benefit_dishonest_involvement_satisfying_assignment :
+    corporate_benefit_dishonest_involvement true true = true := rfl
+theorem corporate_benefit_dishonest_involvement_depends_on_involvedIn208Contravention :
+    (corporate_benefit_dishonest_involvement false true = false) ∧
+      corporate_benefit_dishonest_involvement true true = true := by constructor <;> rfl
+theorem corporate_benefit_dishonest_involvement_depends_on_involvementDishonest :
+    (corporate_benefit_dishonest_involvement true false = false) ∧
+      corporate_benefit_dishonest_involvement true true = true := by constructor <;> rfl
+theorem corporate_benefit_dishonest_involvement_rejecting_assignment :
+    corporate_benefit_dishonest_involvement false false = false := rfl
+
+/- Reviewed on 2026-12-19. Approval is unnecessary for terms reasonable in hypothetical arm’s-length dealings or less favourable to the related party than those terms.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2E — Related party transactions / Part 2E.1 — Member approval needed for related party benefit / Division 2 — Exceptions to the requirement for member approval / section 210 Arm’s length terms.
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: b478defa696e259c549731c7c757334905282413b03c3ed6267ee463be609b7b. -/
+def corporate_benefit_arms_length (reasonableIfAtArmsLength lessFavourableToRelatedParty : Bool) : Bool :=
+  (reasonableIfAtArmsLength || lessFavourableToRelatedParty)
+theorem corporate_benefit_arms_length_satisfying_assignment :
+    corporate_benefit_arms_length false true = true := rfl
+theorem corporate_benefit_arms_length_depends_on_reasonableIfAtArmsLength :
+    (corporate_benefit_arms_length false false = false) ∧
+      corporate_benefit_arms_length true false = true := by constructor <;> rfl
+theorem corporate_benefit_arms_length_depends_on_lessFavourableToRelatedParty :
+    (corporate_benefit_arms_length false false = false) ∧
+      corporate_benefit_arms_length false true = true := by constructor <;> rfl
+theorem corporate_benefit_arms_length_rejecting_assignment :
+    corporate_benefit_arms_length false false = false := rfl
+
+/- Reviewed on 2026-12-19. Reasonable remuneration of a related party as officer or employee of a listed group entity is excepted. Both giver and recipient circumstances, including responsibilities, matter.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2E — Related party transactions / Part 2E.1 — Member approval needed for related party benefit / Division 2 — Exceptions to the requirement for member approval / section 211 Remuneration and reimbursement for officer or employee / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 8b48a9bd08412594e4bbdc16c243e6f5f9b851ed386727fcf322f9582f402c71. -/
+def corporate_benefit_remuneration (remunerationToRelatedParty eligibleOfficerOrEmployee reasonableForGiver reasonableForRecipient : Bool) : Bool :=
+  (remunerationToRelatedParty && eligibleOfficerOrEmployee && reasonableForGiver && reasonableForRecipient)
+theorem corporate_benefit_remuneration_satisfying_assignment :
+    corporate_benefit_remuneration true true true true = true := rfl
+theorem corporate_benefit_remuneration_depends_on_remunerationToRelatedParty :
+    (corporate_benefit_remuneration false true true true = false) ∧
+      corporate_benefit_remuneration true true true true = true := by constructor <;> rfl
+theorem corporate_benefit_remuneration_depends_on_eligibleOfficerOrEmployee :
+    (corporate_benefit_remuneration true false true true = false) ∧
+      corporate_benefit_remuneration true true true true = true := by constructor <;> rfl
+theorem corporate_benefit_remuneration_depends_on_reasonableForGiver :
+    (corporate_benefit_remuneration true true false true = false) ∧
+      corporate_benefit_remuneration true true true true = true := by constructor <;> rfl
+theorem corporate_benefit_remuneration_depends_on_reasonableForRecipient :
+    (corporate_benefit_remuneration true true true false = false) ∧
+      corporate_benefit_remuneration true true true true = true := by constructor <;> rfl
+theorem corporate_benefit_remuneration_rejecting_assignment :
+    corporate_benefit_remuneration false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. Payment or reimbursement of expenses incurred or to be incurred in performing listed officer or employee duties is excepted if reasonable for the giver.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2E — Related party transactions / Part 2E.1 — Member approval needed for related party benefit / Division 2 — Exceptions to the requirement for member approval / section 211 Remuneration and reimbursement for officer or employee / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 8b48a9bd08412594e4bbdc16c243e6f5f9b851ed386727fcf322f9582f402c71. -/
+def corporate_benefit_expenses (paymentOrReimbursementOfDutyExpenses eligibleOfficerOrEmployee reasonableForGiver : Bool) : Bool :=
+  (paymentOrReimbursementOfDutyExpenses && eligibleOfficerOrEmployee && reasonableForGiver)
+theorem corporate_benefit_expenses_satisfying_assignment :
+    corporate_benefit_expenses true true true = true := rfl
+theorem corporate_benefit_expenses_depends_on_paymentOrReimbursementOfDutyExpenses :
+    (corporate_benefit_expenses false true true = false) ∧
+      corporate_benefit_expenses true true true = true := by constructor <;> rfl
+theorem corporate_benefit_expenses_depends_on_eligibleOfficerOrEmployee :
+    (corporate_benefit_expenses true false true = false) ∧
+      corporate_benefit_expenses true true true = true := by constructor <;> rfl
+theorem corporate_benefit_expenses_depends_on_reasonableForGiver :
+    (corporate_benefit_expenses true true false = false) ∧
+      corporate_benefit_expenses true true true = true := by constructor <;> rfl
+theorem corporate_benefit_expenses_rejecting_assignment :
+    corporate_benefit_expenses false false false = false := rfl
+
+/- Reviewed on 2026-12-19. A body’s contribution to a fund or scheme for an officer’s or dependants’ superannuation benefits is remuneration to that officer.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2E — Related party transactions / Part 2E.1 — Member approval needed for related party benefit / Division 2 — Exceptions to the requirement for member approval / section 211 Remuneration and reimbursement for officer or employee / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 8b48a9bd08412594e4bbdc16c243e6f5f9b851ed386727fcf322f9582f402c71. -/
+def corporate_benefit_superannuation (bodyContributionToSuperForOfficerOrDependants : Bool) : Bool :=
+  bodyContributionToSuperForOfficerOrDependants
+theorem corporate_benefit_superannuation_satisfying_assignment :
+    corporate_benefit_superannuation true = true := rfl
+theorem corporate_benefit_superannuation_depends_on_bodyContributionToSuperForOfficerOrDependants :
+    (corporate_benefit_superannuation false = false) ∧
+      corporate_benefit_superannuation true = true := by constructor <;> rfl
+theorem corporate_benefit_superannuation_rejecting_assignment :
+    corporate_benefit_superannuation false = false := rfl
+
+/- Reviewed on 2026-12-19. A benefit because a person ceased to hold office or employment as an officer or employee is remuneration in the specified capacity.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2E — Related party transactions / Part 2E.1 — Member approval needed for related party benefit / Division 2 — Exceptions to the requirement for member approval / section 211 Remuneration and reimbursement for officer or employee / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 8b48a9bd08412594e4bbdc16c243e6f5f9b851ed386727fcf322f9582f402c71. -/
+def corporate_benefit_cessation (benefitBecauseOfficerOrEmployeeCeasedOffice : Bool) : Bool :=
+  benefitBecauseOfficerOrEmployeeCeasedOffice
+theorem corporate_benefit_cessation_satisfying_assignment :
+    corporate_benefit_cessation true = true := rfl
+theorem corporate_benefit_cessation_depends_on_benefitBecauseOfficerOrEmployeeCeasedOffice :
+    (corporate_benefit_cessation false = false) ∧
+      corporate_benefit_cessation true = true := by constructor <;> rfl
+theorem corporate_benefit_cessation_rejecting_assignment :
+    corporate_benefit_cessation false = false := rfl
+
+/- Reviewed on 2026-12-19. An officer’s specified liability indemnity, exemption, insurance premium or agreement is excepted if reasonable. Sections 199A–199C may still prohibit it.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2E — Related party transactions / Part 2E.1 — Member approval needed for related party benefit / Division 2 — Exceptions to the requirement for member approval / section 212 Indemnities, exemptions, insurance premiums and payment for legal costs for officers / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 30b6cb26c114898d5f141a66cbbb8e82afd4f096769cf7b990fd37e2ecb6a3a0. -/
+def corporate_benefit_indemnity (relatedPartyOfficer specifiedIndemnityExemptionOrInsurance reasonableForGiver : Bool) : Bool :=
+  (relatedPartyOfficer && specifiedIndemnityExemptionOrInsurance && reasonableForGiver)
+theorem corporate_benefit_indemnity_satisfying_assignment :
+    corporate_benefit_indemnity true true true = true := rfl
+theorem corporate_benefit_indemnity_depends_on_relatedPartyOfficer :
+    (corporate_benefit_indemnity false true true = false) ∧
+      corporate_benefit_indemnity true true true = true := by constructor <;> rfl
+theorem corporate_benefit_indemnity_depends_on_specifiedIndemnityExemptionOrInsurance :
+    (corporate_benefit_indemnity true false true = false) ∧
+      corporate_benefit_indemnity true true true = true := by constructor <;> rfl
+theorem corporate_benefit_indemnity_depends_on_reasonableForGiver :
+    (corporate_benefit_indemnity true true false = false) ∧
+      corporate_benefit_indemnity true true true = true := by constructor <;> rfl
+theorem corporate_benefit_indemnity_rejecting_assignment :
+    corporate_benefit_indemnity false false false = false := rfl
+
+/- Reviewed on 2026-12-19. Legal-cost payments or agreements for the specified officer liability require reasonableness and either section 199A inapplicability or repayment if the costs become non-indemnifiable.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2E — Related party transactions / Part 2E.1 — Member approval needed for related party benefit / Division 2 — Exceptions to the requirement for member approval / section 212 Indemnities, exemptions, insurance premiums and payment for legal costs for officers / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 30b6cb26c114898d5f141a66cbbb8e82afd4f096769cf7b990fd37e2ecb6a3a0. -/
+def corporate_benefit_legal_costs (relatedPartyOfficer paymentForDefenceCostsOfOfficerLiability section199ANotApplicable repaymentRequiredIf199AProhibits reasonableForGiver : Bool) : Bool :=
+  (relatedPartyOfficer && paymentForDefenceCostsOfOfficerLiability && (section199ANotApplicable || repaymentRequiredIf199AProhibits) && reasonableForGiver)
+theorem corporate_benefit_legal_costs_satisfying_assignment :
+    corporate_benefit_legal_costs true true false true true = true := rfl
+theorem corporate_benefit_legal_costs_depends_on_relatedPartyOfficer :
+    (corporate_benefit_legal_costs false true false true true = false) ∧
+      corporate_benefit_legal_costs true true false true true = true := by constructor <;> rfl
+theorem corporate_benefit_legal_costs_depends_on_paymentForDefenceCostsOfOfficerLiability :
+    (corporate_benefit_legal_costs true false false true true = false) ∧
+      corporate_benefit_legal_costs true true false true true = true := by constructor <;> rfl
+theorem corporate_benefit_legal_costs_depends_on_section199ANotApplicable :
+    (corporate_benefit_legal_costs true true false false true = false) ∧
+      corporate_benefit_legal_costs true true true false true = true := by constructor <;> rfl
+theorem corporate_benefit_legal_costs_depends_on_repaymentRequiredIf199AProhibits :
+    (corporate_benefit_legal_costs true true false false true = false) ∧
+      corporate_benefit_legal_costs true true false true true = true := by constructor <;> rfl
+theorem corporate_benefit_legal_costs_depends_on_reasonableForGiver :
+    (corporate_benefit_legal_costs true true false true false = false) ∧
+      corporate_benefit_legal_costs true true false true true = true := by constructor <;> rfl
+theorem corporate_benefit_legal_costs_rejecting_assignment :
+    corporate_benefit_legal_costs false false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. Assess reasonableness at agreement time for an agreement, otherwise at the time of the benefit. Disregard other financial benefits to the officer.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2E — Related party transactions / Part 2E.1 — Member approval needed for related party benefit / Division 2 — Exceptions to the requirement for member approval / section 212 Indemnities, exemptions, insurance premiums and payment for legal costs for officers / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 30b6cb26c114898d5f141a66cbbb8e82afd4f096769cf7b990fd37e2ecb6a3a0. -/
+def corporate_benefit_reasonableness_time (agreementBenefit assessedAtAgreementTime assessedAtBenefitTime : Bool) : Bool :=
+  ((agreementBenefit && assessedAtAgreementTime) || ((!agreementBenefit) && assessedAtBenefitTime))
+theorem corporate_benefit_reasonableness_time_satisfying_assignment :
+    corporate_benefit_reasonableness_time false false true = true := rfl
+theorem corporate_benefit_reasonableness_time_depends_on_agreementBenefit :
+    (corporate_benefit_reasonableness_time false false true = true) ∧
+      corporate_benefit_reasonableness_time true false true = false := by constructor <;> rfl
+theorem corporate_benefit_reasonableness_time_depends_on_assessedAtAgreementTime :
+    (corporate_benefit_reasonableness_time true false false = false) ∧
+      corporate_benefit_reasonableness_time true true false = true := by constructor <;> rfl
+theorem corporate_benefit_reasonableness_time_depends_on_assessedAtBenefitTime :
+    (corporate_benefit_reasonableness_time false false false = false) ∧
+      corporate_benefit_reasonableness_time false false true = true := by constructor <;> rfl
+theorem corporate_benefit_reasonableness_time_rejecting_assignment :
+    corporate_benefit_reasonableness_time false false false = false := rfl
+
+/- Reviewed on 2026-12-19. Approval is unnecessary where the current benefit plus the qualifying other benefits in the financial year does not exceed the prescribed amount.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2E — Related party transactions / Part 2E.1 — Member approval needed for related party benefit / Division 2 — Exceptions to the requirement for member approval / section 213 Small amounts given to related entity / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 9f92dd6817d13cfba868de55a604c384391a62a661ba2ae2d7bf27093835c88c. -/
+def corporate_benefit_small_amount (totalOfQualifyingBenefitsAtOrBelowPrescribed : Bool) : Bool :=
+  totalOfQualifyingBenefitsAtOrBelowPrescribed
+theorem corporate_benefit_small_amount_satisfying_assignment :
+    corporate_benefit_small_amount true = true := rfl
+theorem corporate_benefit_small_amount_depends_on_totalOfQualifyingBenefitsAtOrBelowPrescribed :
+    (corporate_benefit_small_amount false = false) ∧
+      corporate_benefit_small_amount true = true := by constructor <;> rfl
+theorem corporate_benefit_small_amount_rejecting_assignment :
+    corporate_benefit_small_amount false = false := rfl
+
+/- Reviewed on 2026-12-19. For aggregation include benefits from the company and entities controlled when given, and disregard repaid amounts and amounts within another exception. Subsection (1) limits the relevant other benefits.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2E — Related party transactions / Part 2E.1 — Member approval needed for related party benefit / Division 2 — Exceptions to the requirement for member approval / section 213 Small amounts given to related entity / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 9f92dd6817d13cfba868de55a604c384391a62a661ba2ae2d7bf27093835c88c. -/
+def corporate_benefit_aggregation (givenInFinancialYear byCompanyOrControlledAtTime repaid otherException : Bool) : Bool :=
+  (givenInFinancialYear && byCompanyOrControlledAtTime && (!(repaid || otherException)))
+theorem corporate_benefit_aggregation_satisfying_assignment :
+    corporate_benefit_aggregation true true false false = true := rfl
+theorem corporate_benefit_aggregation_depends_on_givenInFinancialYear :
+    (corporate_benefit_aggregation false true false false = false) ∧
+      corporate_benefit_aggregation true true false false = true := by constructor <;> rfl
+theorem corporate_benefit_aggregation_depends_on_byCompanyOrControlledAtTime :
+    (corporate_benefit_aggregation true false false false = false) ∧
+      corporate_benefit_aggregation true true false false = true := by constructor <;> rfl
+theorem corporate_benefit_aggregation_depends_on_repaid :
+    (corporate_benefit_aggregation true true false false = true) ∧
+      corporate_benefit_aggregation true true true false = false := by constructor <;> rfl
+theorem corporate_benefit_aggregation_depends_on_otherException :
+    (corporate_benefit_aggregation true true false false = true) ∧
+      corporate_benefit_aggregation true true false true = false := by constructor <;> rfl
+theorem corporate_benefit_aggregation_rejecting_assignment :
+    corporate_benefit_aggregation false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. Approval is unnecessary for the specified benefit to or by a closely-held subsidiary.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2E — Related party transactions / Part 2E.1 — Member approval needed for related party benefit / Division 2 — Exceptions to the requirement for member approval / section 214 Benefit to or by closely ‑ held subsidiary / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: a0e0e0bad28f17efe7bec1d96f94146c0730f729a81ed9d04c8467908956b5c6. -/
+def corporate_benefit_subsidiary_benefit (bodyToCloselyHeldSubsidiary closelyHeldToParentOrControlledEntity : Bool) : Bool :=
+  (bodyToCloselyHeldSubsidiary || closelyHeldToParentOrControlledEntity)
+theorem corporate_benefit_subsidiary_benefit_satisfying_assignment :
+    corporate_benefit_subsidiary_benefit false true = true := rfl
+theorem corporate_benefit_subsidiary_benefit_depends_on_bodyToCloselyHeldSubsidiary :
+    (corporate_benefit_subsidiary_benefit false false = false) ∧
+      corporate_benefit_subsidiary_benefit true false = true := by constructor <;> rfl
+theorem corporate_benefit_subsidiary_benefit_depends_on_closelyHeldToParentOrControlledEntity :
+    (corporate_benefit_subsidiary_benefit false false = false) ∧
+      corporate_benefit_subsidiary_benefit false true = true := by constructor <;> rfl
+theorem corporate_benefit_subsidiary_benefit_rejecting_assignment :
+    corporate_benefit_subsidiary_benefit false false = false := rfl
+
+/- Reviewed on 2026-12-19. A member must be the parent, its nominee, a closely-held subsidiary of the parent or that subsidiary’s nominee. Apply the definition recursively and disregard non-voting shares under subsection (3).
+   Source: Corporations Act 2001, C2026C00545, Chapter 2E — Related party transactions / Part 2E.1 — Member approval needed for related party benefit / Division 2 — Exceptions to the requirement for member approval / section 214 Benefit to or by closely ‑ held subsidiary / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: a0e0e0bad28f17efe7bec1d96f94146c0730f729a81ed9d04c8467908956b5c6. -/
+def corporate_benefit_permitted_member (parent nomineeOfParent closelyHeldSubsidiary nomineeOfSuchSubsidiary : Bool) : Bool :=
+  (parent || nomineeOfParent || closelyHeldSubsidiary || nomineeOfSuchSubsidiary)
+theorem corporate_benefit_permitted_member_satisfying_assignment :
+    corporate_benefit_permitted_member false false false true = true := rfl
+theorem corporate_benefit_permitted_member_depends_on_parent :
+    (corporate_benefit_permitted_member false false false false = false) ∧
+      corporate_benefit_permitted_member true false false false = true := by constructor <;> rfl
+theorem corporate_benefit_permitted_member_depends_on_nomineeOfParent :
+    (corporate_benefit_permitted_member false false false false = false) ∧
+      corporate_benefit_permitted_member false true false false = true := by constructor <;> rfl
+theorem corporate_benefit_permitted_member_depends_on_closelyHeldSubsidiary :
+    (corporate_benefit_permitted_member false false false false = false) ∧
+      corporate_benefit_permitted_member false false true false = true := by constructor <;> rfl
+theorem corporate_benefit_permitted_member_depends_on_nomineeOfSuchSubsidiary :
+    (corporate_benefit_permitted_member false false false false = false) ∧
+      corporate_benefit_permitted_member false false false true = true := by constructor <;> rfl
+theorem corporate_benefit_permitted_member_rejecting_assignment :
+    corporate_benefit_permitted_member false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. Approval is unnecessary for a benefit given in the related party’s capacity as member that does not discriminate unfairly against other members.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2E — Related party transactions / Part 2E.1 — Member approval needed for related party benefit / Division 2 — Exceptions to the requirement for member approval / section 215 Benefits to members that do not discriminate unfairly.
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 6f5324624ffe1565e93498c04f589cb4e11345b9f5df1ef1aa7c1f5a1bb797f9. -/
+def corporate_benefit_member_benefit (inCapacityAsMember noUnfairDiscrimination : Bool) : Bool :=
+  (inCapacityAsMember && noUnfairDiscrimination)
+theorem corporate_benefit_member_benefit_satisfying_assignment :
+    corporate_benefit_member_benefit true true = true := rfl
+theorem corporate_benefit_member_benefit_depends_on_inCapacityAsMember :
+    (corporate_benefit_member_benefit false true = false) ∧
+      corporate_benefit_member_benefit true true = true := by constructor <;> rfl
+theorem corporate_benefit_member_benefit_depends_on_noUnfairDiscrimination :
+    (corporate_benefit_member_benefit true false = false) ∧
+      corporate_benefit_member_benefit true true = true := by constructor <;> rfl
+theorem corporate_benefit_member_benefit_rejecting_assignment :
+    corporate_benefit_member_benefit false false = false := rfl
+
+/- Reviewed on 2026-12-19. Approval is unnecessary for a benefit given under a court order.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2E — Related party transactions / Part 2E.1 — Member approval needed for related party benefit / Division 2 — Exceptions to the requirement for member approval / section 216 Court order.
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: adacfb6e83c86a5dabc8c44da3964e2a29f332b5654126f5c47d22c516b344d9. -/
+def corporate_benefit_court_order (benefitUnderCourtOrder : Bool) : Bool :=
+  benefitUnderCourtOrder
+theorem corporate_benefit_court_order_satisfying_assignment :
+    corporate_benefit_court_order true = true := rfl
+theorem corporate_benefit_court_order_depends_on_benefitUnderCourtOrder :
+    (corporate_benefit_court_order false = false) ∧
+      corporate_benefit_court_order true = true := by constructor <;> rfl
+theorem corporate_benefit_court_order_rejecting_assignment :
+    corporate_benefit_court_order false = false := rfl
+
 def corporations_act_2001_section_1041h_scope_truth_table : List Bool :=
   (booleanAssignments 5).map (fun inputs =>
     match inputs with
@@ -21374,5 +21743,233 @@ theorem corp_derivative_indemnity_input_assignments_are_distinct : (booleanAssig
 theorem corp_derivative_indemnity_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
 theorem corp_derivative_indemnity_truth_table_true_count : booleanTrueCount corp_derivative_indemnity_truth_table = 1 := by decide
 theorem corp_derivative_indemnity_truth_table_false_count : booleanFalseCount corp_derivative_indemnity_truth_table = 3 := by decide
+
+def corporate_benefit_approval_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [approvalUnder217To227, benefitWithin15Months, statutoryException] =>
+        corporate_benefit_approval approvalUnder217To227 benefitWithin15Months statutoryException
+    | _ => false)
+theorem corporate_benefit_approval_truth_table_row_count : corporate_benefit_approval_truth_table.length = 8 := by simp [corporate_benefit_approval_truth_table, booleanAssignments_length]
+theorem corporate_benefit_approval_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corporate_benefit_approval_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corporate_benefit_approval_truth_table_true_count : booleanTrueCount corporate_benefit_approval_truth_table = 5 := by decide
+theorem corporate_benefit_approval_truth_table_false_count : booleanFalseCount corporate_benefit_approval_truth_table = 3 := by decide
+
+def corporate_benefit_contract_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [benefitRequiredByContract, makingApprovedAsBenefit, contractWithin15MonthsAfter, contractBeforeAndConditional] =>
+        corporate_benefit_contract benefitRequiredByContract makingApprovedAsBenefit contractWithin15MonthsAfter contractBeforeAndConditional
+    | _ => false)
+theorem corporate_benefit_contract_truth_table_row_count : corporate_benefit_contract_truth_table.length = 16 := by simp [corporate_benefit_contract_truth_table, booleanAssignments_length]
+theorem corporate_benefit_contract_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem corporate_benefit_contract_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem corporate_benefit_contract_truth_table_true_count : booleanTrueCount corporate_benefit_contract_truth_table = 3 := by decide
+theorem corporate_benefit_contract_truth_table_false_count : booleanFalseCount corporate_benefit_contract_truth_table = 13 := by decide
+
+def corporate_benefit_validity_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [companyOrEntityContravenes208] =>
+        corporate_benefit_validity companyOrEntityContravenes208
+    | _ => false)
+theorem corporate_benefit_validity_truth_table_row_count : corporate_benefit_validity_truth_table.length = 2 := by simp [corporate_benefit_validity_truth_table, booleanAssignments_length]
+theorem corporate_benefit_validity_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corporate_benefit_validity_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corporate_benefit_validity_truth_table_true_count : booleanTrueCount corporate_benefit_validity_truth_table = 1 := by decide
+theorem corporate_benefit_validity_truth_table_false_count : booleanFalseCount corporate_benefit_validity_truth_table = 1 := by decide
+
+def corporate_benefit_involvement_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [involvedIn208Contravention] =>
+        corporate_benefit_involvement involvedIn208Contravention
+    | _ => false)
+theorem corporate_benefit_involvement_truth_table_row_count : corporate_benefit_involvement_truth_table.length = 2 := by simp [corporate_benefit_involvement_truth_table, booleanAssignments_length]
+theorem corporate_benefit_involvement_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corporate_benefit_involvement_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corporate_benefit_involvement_truth_table_true_count : booleanTrueCount corporate_benefit_involvement_truth_table = 1 := by decide
+theorem corporate_benefit_involvement_truth_table_false_count : booleanFalseCount corporate_benefit_involvement_truth_table = 1 := by decide
+
+def corporate_benefit_dishonest_involvement_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [involvedIn208Contravention, involvementDishonest] =>
+        corporate_benefit_dishonest_involvement involvedIn208Contravention involvementDishonest
+    | _ => false)
+theorem corporate_benefit_dishonest_involvement_truth_table_row_count : corporate_benefit_dishonest_involvement_truth_table.length = 4 := by simp [corporate_benefit_dishonest_involvement_truth_table, booleanAssignments_length]
+theorem corporate_benefit_dishonest_involvement_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corporate_benefit_dishonest_involvement_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corporate_benefit_dishonest_involvement_truth_table_true_count : booleanTrueCount corporate_benefit_dishonest_involvement_truth_table = 1 := by decide
+theorem corporate_benefit_dishonest_involvement_truth_table_false_count : booleanFalseCount corporate_benefit_dishonest_involvement_truth_table = 3 := by decide
+
+def corporate_benefit_arms_length_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [reasonableIfAtArmsLength, lessFavourableToRelatedParty] =>
+        corporate_benefit_arms_length reasonableIfAtArmsLength lessFavourableToRelatedParty
+    | _ => false)
+theorem corporate_benefit_arms_length_truth_table_row_count : corporate_benefit_arms_length_truth_table.length = 4 := by simp [corporate_benefit_arms_length_truth_table, booleanAssignments_length]
+theorem corporate_benefit_arms_length_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corporate_benefit_arms_length_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corporate_benefit_arms_length_truth_table_true_count : booleanTrueCount corporate_benefit_arms_length_truth_table = 3 := by decide
+theorem corporate_benefit_arms_length_truth_table_false_count : booleanFalseCount corporate_benefit_arms_length_truth_table = 1 := by decide
+
+def corporate_benefit_remuneration_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [remunerationToRelatedParty, eligibleOfficerOrEmployee, reasonableForGiver, reasonableForRecipient] =>
+        corporate_benefit_remuneration remunerationToRelatedParty eligibleOfficerOrEmployee reasonableForGiver reasonableForRecipient
+    | _ => false)
+theorem corporate_benefit_remuneration_truth_table_row_count : corporate_benefit_remuneration_truth_table.length = 16 := by simp [corporate_benefit_remuneration_truth_table, booleanAssignments_length]
+theorem corporate_benefit_remuneration_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem corporate_benefit_remuneration_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem corporate_benefit_remuneration_truth_table_true_count : booleanTrueCount corporate_benefit_remuneration_truth_table = 1 := by decide
+theorem corporate_benefit_remuneration_truth_table_false_count : booleanFalseCount corporate_benefit_remuneration_truth_table = 15 := by decide
+
+def corporate_benefit_expenses_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [paymentOrReimbursementOfDutyExpenses, eligibleOfficerOrEmployee, reasonableForGiver] =>
+        corporate_benefit_expenses paymentOrReimbursementOfDutyExpenses eligibleOfficerOrEmployee reasonableForGiver
+    | _ => false)
+theorem corporate_benefit_expenses_truth_table_row_count : corporate_benefit_expenses_truth_table.length = 8 := by simp [corporate_benefit_expenses_truth_table, booleanAssignments_length]
+theorem corporate_benefit_expenses_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corporate_benefit_expenses_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corporate_benefit_expenses_truth_table_true_count : booleanTrueCount corporate_benefit_expenses_truth_table = 1 := by decide
+theorem corporate_benefit_expenses_truth_table_false_count : booleanFalseCount corporate_benefit_expenses_truth_table = 7 := by decide
+
+def corporate_benefit_superannuation_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [bodyContributionToSuperForOfficerOrDependants] =>
+        corporate_benefit_superannuation bodyContributionToSuperForOfficerOrDependants
+    | _ => false)
+theorem corporate_benefit_superannuation_truth_table_row_count : corporate_benefit_superannuation_truth_table.length = 2 := by simp [corporate_benefit_superannuation_truth_table, booleanAssignments_length]
+theorem corporate_benefit_superannuation_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corporate_benefit_superannuation_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corporate_benefit_superannuation_truth_table_true_count : booleanTrueCount corporate_benefit_superannuation_truth_table = 1 := by decide
+theorem corporate_benefit_superannuation_truth_table_false_count : booleanFalseCount corporate_benefit_superannuation_truth_table = 1 := by decide
+
+def corporate_benefit_cessation_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [benefitBecauseOfficerOrEmployeeCeasedOffice] =>
+        corporate_benefit_cessation benefitBecauseOfficerOrEmployeeCeasedOffice
+    | _ => false)
+theorem corporate_benefit_cessation_truth_table_row_count : corporate_benefit_cessation_truth_table.length = 2 := by simp [corporate_benefit_cessation_truth_table, booleanAssignments_length]
+theorem corporate_benefit_cessation_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corporate_benefit_cessation_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corporate_benefit_cessation_truth_table_true_count : booleanTrueCount corporate_benefit_cessation_truth_table = 1 := by decide
+theorem corporate_benefit_cessation_truth_table_false_count : booleanFalseCount corporate_benefit_cessation_truth_table = 1 := by decide
+
+def corporate_benefit_indemnity_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [relatedPartyOfficer, specifiedIndemnityExemptionOrInsurance, reasonableForGiver] =>
+        corporate_benefit_indemnity relatedPartyOfficer specifiedIndemnityExemptionOrInsurance reasonableForGiver
+    | _ => false)
+theorem corporate_benefit_indemnity_truth_table_row_count : corporate_benefit_indemnity_truth_table.length = 8 := by simp [corporate_benefit_indemnity_truth_table, booleanAssignments_length]
+theorem corporate_benefit_indemnity_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corporate_benefit_indemnity_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corporate_benefit_indemnity_truth_table_true_count : booleanTrueCount corporate_benefit_indemnity_truth_table = 1 := by decide
+theorem corporate_benefit_indemnity_truth_table_false_count : booleanFalseCount corporate_benefit_indemnity_truth_table = 7 := by decide
+
+def corporate_benefit_legal_costs_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [relatedPartyOfficer, paymentForDefenceCostsOfOfficerLiability, section199ANotApplicable, repaymentRequiredIf199AProhibits, reasonableForGiver] =>
+        corporate_benefit_legal_costs relatedPartyOfficer paymentForDefenceCostsOfOfficerLiability section199ANotApplicable repaymentRequiredIf199AProhibits reasonableForGiver
+    | _ => false)
+theorem corporate_benefit_legal_costs_truth_table_row_count : corporate_benefit_legal_costs_truth_table.length = 32 := by simp [corporate_benefit_legal_costs_truth_table, booleanAssignments_length]
+theorem corporate_benefit_legal_costs_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem corporate_benefit_legal_costs_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem corporate_benefit_legal_costs_truth_table_true_count : booleanTrueCount corporate_benefit_legal_costs_truth_table = 3 := by decide
+theorem corporate_benefit_legal_costs_truth_table_false_count : booleanFalseCount corporate_benefit_legal_costs_truth_table = 29 := by decide
+
+def corporate_benefit_reasonableness_time_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [agreementBenefit, assessedAtAgreementTime, assessedAtBenefitTime] =>
+        corporate_benefit_reasonableness_time agreementBenefit assessedAtAgreementTime assessedAtBenefitTime
+    | _ => false)
+theorem corporate_benefit_reasonableness_time_truth_table_row_count : corporate_benefit_reasonableness_time_truth_table.length = 8 := by simp [corporate_benefit_reasonableness_time_truth_table, booleanAssignments_length]
+theorem corporate_benefit_reasonableness_time_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corporate_benefit_reasonableness_time_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corporate_benefit_reasonableness_time_truth_table_true_count : booleanTrueCount corporate_benefit_reasonableness_time_truth_table = 4 := by decide
+theorem corporate_benefit_reasonableness_time_truth_table_false_count : booleanFalseCount corporate_benefit_reasonableness_time_truth_table = 4 := by decide
+
+def corporate_benefit_small_amount_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [totalOfQualifyingBenefitsAtOrBelowPrescribed] =>
+        corporate_benefit_small_amount totalOfQualifyingBenefitsAtOrBelowPrescribed
+    | _ => false)
+theorem corporate_benefit_small_amount_truth_table_row_count : corporate_benefit_small_amount_truth_table.length = 2 := by simp [corporate_benefit_small_amount_truth_table, booleanAssignments_length]
+theorem corporate_benefit_small_amount_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corporate_benefit_small_amount_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corporate_benefit_small_amount_truth_table_true_count : booleanTrueCount corporate_benefit_small_amount_truth_table = 1 := by decide
+theorem corporate_benefit_small_amount_truth_table_false_count : booleanFalseCount corporate_benefit_small_amount_truth_table = 1 := by decide
+
+def corporate_benefit_aggregation_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [givenInFinancialYear, byCompanyOrControlledAtTime, repaid, otherException] =>
+        corporate_benefit_aggregation givenInFinancialYear byCompanyOrControlledAtTime repaid otherException
+    | _ => false)
+theorem corporate_benefit_aggregation_truth_table_row_count : corporate_benefit_aggregation_truth_table.length = 16 := by simp [corporate_benefit_aggregation_truth_table, booleanAssignments_length]
+theorem corporate_benefit_aggregation_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem corporate_benefit_aggregation_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem corporate_benefit_aggregation_truth_table_true_count : booleanTrueCount corporate_benefit_aggregation_truth_table = 1 := by decide
+theorem corporate_benefit_aggregation_truth_table_false_count : booleanFalseCount corporate_benefit_aggregation_truth_table = 15 := by decide
+
+def corporate_benefit_subsidiary_benefit_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [bodyToCloselyHeldSubsidiary, closelyHeldToParentOrControlledEntity] =>
+        corporate_benefit_subsidiary_benefit bodyToCloselyHeldSubsidiary closelyHeldToParentOrControlledEntity
+    | _ => false)
+theorem corporate_benefit_subsidiary_benefit_truth_table_row_count : corporate_benefit_subsidiary_benefit_truth_table.length = 4 := by simp [corporate_benefit_subsidiary_benefit_truth_table, booleanAssignments_length]
+theorem corporate_benefit_subsidiary_benefit_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corporate_benefit_subsidiary_benefit_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corporate_benefit_subsidiary_benefit_truth_table_true_count : booleanTrueCount corporate_benefit_subsidiary_benefit_truth_table = 3 := by decide
+theorem corporate_benefit_subsidiary_benefit_truth_table_false_count : booleanFalseCount corporate_benefit_subsidiary_benefit_truth_table = 1 := by decide
+
+def corporate_benefit_permitted_member_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [parent, nomineeOfParent, closelyHeldSubsidiary, nomineeOfSuchSubsidiary] =>
+        corporate_benefit_permitted_member parent nomineeOfParent closelyHeldSubsidiary nomineeOfSuchSubsidiary
+    | _ => false)
+theorem corporate_benefit_permitted_member_truth_table_row_count : corporate_benefit_permitted_member_truth_table.length = 16 := by simp [corporate_benefit_permitted_member_truth_table, booleanAssignments_length]
+theorem corporate_benefit_permitted_member_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem corporate_benefit_permitted_member_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem corporate_benefit_permitted_member_truth_table_true_count : booleanTrueCount corporate_benefit_permitted_member_truth_table = 15 := by decide
+theorem corporate_benefit_permitted_member_truth_table_false_count : booleanFalseCount corporate_benefit_permitted_member_truth_table = 1 := by decide
+
+def corporate_benefit_member_benefit_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [inCapacityAsMember, noUnfairDiscrimination] =>
+        corporate_benefit_member_benefit inCapacityAsMember noUnfairDiscrimination
+    | _ => false)
+theorem corporate_benefit_member_benefit_truth_table_row_count : corporate_benefit_member_benefit_truth_table.length = 4 := by simp [corporate_benefit_member_benefit_truth_table, booleanAssignments_length]
+theorem corporate_benefit_member_benefit_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corporate_benefit_member_benefit_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corporate_benefit_member_benefit_truth_table_true_count : booleanTrueCount corporate_benefit_member_benefit_truth_table = 1 := by decide
+theorem corporate_benefit_member_benefit_truth_table_false_count : booleanFalseCount corporate_benefit_member_benefit_truth_table = 3 := by decide
+
+def corporate_benefit_court_order_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [benefitUnderCourtOrder] =>
+        corporate_benefit_court_order benefitUnderCourtOrder
+    | _ => false)
+theorem corporate_benefit_court_order_truth_table_row_count : corporate_benefit_court_order_truth_table.length = 2 := by simp [corporate_benefit_court_order_truth_table, booleanAssignments_length]
+theorem corporate_benefit_court_order_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corporate_benefit_court_order_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corporate_benefit_court_order_truth_table_true_count : booleanTrueCount corporate_benefit_court_order_truth_table = 1 := by decide
+theorem corporate_benefit_court_order_truth_table_false_count : booleanFalseCount corporate_benefit_court_order_truth_table = 1 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

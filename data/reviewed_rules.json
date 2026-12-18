@@ -215573,6 +215573,543 @@
       "excerpt_sha256": "4533bc0250d9f867def603a7c1bcd9d79726d0d1fac1081e111f787649ae5fc7",
       "reviewed_on": "2026-12-19",
       "locator": "Chapter 3 — Admissibility of evidence / Part 3.10 — Privileges / Division 1 — Client legal privilege / section 126 Loss of client legal privilege: related communications and documents"
+    },
+    {
+      "id": "corporate_benefit_approval",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For a public company or controlled entity giving a related party a financial benefit, approval under sections 217–227 and provision within 15 months are required unless an exception in sections 210–216 applies.",
+      "boolean_inputs": [
+        "approvalUnder217To227",
+        "benefitWithin15Months",
+        "statutoryException"
+      ],
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "approvalUnder217To227"
+              },
+              {
+                "var": "benefitWithin15Months"
+              }
+            ]
+          },
+          {
+            "var": "statutoryException"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "208",
+      "provision_key": "v3:6fa231a9cff61832a9a3944769d8416ccc053ab7ec0f4f8f5d61ba3cec213219",
+      "extractor_version": 5,
+      "excerpt_sha256": "fb3b1804bf4ddfb64ed62e2ff85b8a61cb004b9e83312a53c51766c3040a66b0",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 2E — Related party transactions / Part 2E.1 — Member approval needed for related party benefit / Division 1 — Need for member approval / section 208 Need for member approval for financial benefit / subsection (1)"
+    },
+    {
+      "id": "corporate_benefit_contract",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Where the contract is approved as a benefit and made within 15 months after approval, or before approval conditional on it, approval for a required benefit is deemed given without the 15-month benefit limit.",
+      "boolean_inputs": [
+        "benefitRequiredByContract",
+        "makingApprovedAsBenefit",
+        "contractWithin15MonthsAfter",
+        "contractBeforeAndConditional"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "benefitRequiredByContract"
+          },
+          {
+            "var": "makingApprovedAsBenefit"
+          },
+          {
+            "or": [
+              {
+                "var": "contractWithin15MonthsAfter"
+              },
+              {
+                "var": "contractBeforeAndConditional"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "208",
+      "provision_key": "v3:6fa231a9cff61832a9a3944769d8416ccc053ab7ec0f4f8f5d61ba3cec213219",
+      "extractor_version": 5,
+      "excerpt_sha256": "fb3b1804bf4ddfb64ed62e2ff85b8a61cb004b9e83312a53c51766c3040a66b0",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 2E — Related party transactions / Part 2E.1 — Member approval needed for related party benefit / Division 1 — Need for member approval / section 208 Need for member approval for financial benefit / subsection (2)"
+    },
+    {
+      "id": "corporate_benefit_validity",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A section 208 contravention does not affect connected contract or transaction validity and does not make the company or entity guilty of an offence under this provision.",
+      "boolean_inputs": [
+        "companyOrEntityContravenes208"
+      ],
+      "formula": {
+        "var": "companyOrEntityContravenes208"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "209",
+      "provision_key": "v3:166f89421131803943d7af50f45b3344a301b6ce09cecc31c675b358ebc019ed",
+      "extractor_version": 5,
+      "excerpt_sha256": "29845df390f02b20b58daec400db72870feaa40b820a10d62a35cbdebbedbd83",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 2E — Related party transactions / Part 2E.1 — Member approval needed for related party benefit / Division 1 — Need for member approval / section 209 Consequences of breach / subsection (1)"
+    },
+    {
+      "id": "corporate_benefit_involvement",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A person involved in a section 208 contravention by the company or entity contravenes subsection 209(2). Involvement is a section 79 finding.",
+      "boolean_inputs": [
+        "involvedIn208Contravention"
+      ],
+      "formula": {
+        "var": "involvedIn208Contravention"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "209",
+      "provision_key": "v3:166f89421131803943d7af50f45b3344a301b6ce09cecc31c675b358ebc019ed",
+      "extractor_version": 5,
+      "excerpt_sha256": "29845df390f02b20b58daec400db72870feaa40b820a10d62a35cbdebbedbd83",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 2E — Related party transactions / Part 2E.1 — Member approval needed for related party benefit / Division 1 — Need for member approval / section 209 Consequences of breach / subsection (2)"
+    },
+    {
+      "id": "corporate_benefit_dishonest_involvement",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Dishonest involvement in the company or entity’s section 208 contravention is an offence under subsection 209(3).",
+      "boolean_inputs": [
+        "involvedIn208Contravention",
+        "involvementDishonest"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "involvedIn208Contravention"
+          },
+          {
+            "var": "involvementDishonest"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "209",
+      "provision_key": "v3:166f89421131803943d7af50f45b3344a301b6ce09cecc31c675b358ebc019ed",
+      "extractor_version": 5,
+      "excerpt_sha256": "29845df390f02b20b58daec400db72870feaa40b820a10d62a35cbdebbedbd83",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 2E — Related party transactions / Part 2E.1 — Member approval needed for related party benefit / Division 1 — Need for member approval / section 209 Consequences of breach / subsection (3)"
+    },
+    {
+      "id": "corporate_benefit_arms_length",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Approval is unnecessary for terms reasonable in hypothetical arm’s-length dealings or less favourable to the related party than those terms.",
+      "boolean_inputs": [
+        "reasonableIfAtArmsLength",
+        "lessFavourableToRelatedParty"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "reasonableIfAtArmsLength"
+          },
+          {
+            "var": "lessFavourableToRelatedParty"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "210",
+      "provision_key": "v3:837a8f7f3d1c6241b03c1de1460decd7a84b9a1c99545270514a9bea64b9625e",
+      "extractor_version": 5,
+      "excerpt_sha256": "b478defa696e259c549731c7c757334905282413b03c3ed6267ee463be609b7b",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 2E — Related party transactions / Part 2E.1 — Member approval needed for related party benefit / Division 2 — Exceptions to the requirement for member approval / section 210 Arm’s length terms"
+    },
+    {
+      "id": "corporate_benefit_remuneration",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Reasonable remuneration of a related party as officer or employee of a listed group entity is excepted. Both giver and recipient circumstances, including responsibilities, matter.",
+      "boolean_inputs": [
+        "remunerationToRelatedParty",
+        "eligibleOfficerOrEmployee",
+        "reasonableForGiver",
+        "reasonableForRecipient"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "remunerationToRelatedParty"
+          },
+          {
+            "var": "eligibleOfficerOrEmployee"
+          },
+          {
+            "var": "reasonableForGiver"
+          },
+          {
+            "var": "reasonableForRecipient"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "211",
+      "provision_key": "v3:3f9164e418829349182605cf2febc80a16c7b8e68f50f20dbebbdc75cc385f7b",
+      "extractor_version": 5,
+      "excerpt_sha256": "8b48a9bd08412594e4bbdc16c243e6f5f9b851ed386727fcf322f9582f402c71",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 2E — Related party transactions / Part 2E.1 — Member approval needed for related party benefit / Division 2 — Exceptions to the requirement for member approval / section 211 Remuneration and reimbursement for officer or employee / subsection (1)"
+    },
+    {
+      "id": "corporate_benefit_expenses",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Payment or reimbursement of expenses incurred or to be incurred in performing listed officer or employee duties is excepted if reasonable for the giver.",
+      "boolean_inputs": [
+        "paymentOrReimbursementOfDutyExpenses",
+        "eligibleOfficerOrEmployee",
+        "reasonableForGiver"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "paymentOrReimbursementOfDutyExpenses"
+          },
+          {
+            "var": "eligibleOfficerOrEmployee"
+          },
+          {
+            "var": "reasonableForGiver"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "211",
+      "provision_key": "v3:3f9164e418829349182605cf2febc80a16c7b8e68f50f20dbebbdc75cc385f7b",
+      "extractor_version": 5,
+      "excerpt_sha256": "8b48a9bd08412594e4bbdc16c243e6f5f9b851ed386727fcf322f9582f402c71",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 2E — Related party transactions / Part 2E.1 — Member approval needed for related party benefit / Division 2 — Exceptions to the requirement for member approval / section 211 Remuneration and reimbursement for officer or employee / subsection (2)"
+    },
+    {
+      "id": "corporate_benefit_superannuation",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A body’s contribution to a fund or scheme for an officer’s or dependants’ superannuation benefits is remuneration to that officer.",
+      "boolean_inputs": [
+        "bodyContributionToSuperForOfficerOrDependants"
+      ],
+      "formula": {
+        "var": "bodyContributionToSuperForOfficerOrDependants"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "211",
+      "provision_key": "v3:3f9164e418829349182605cf2febc80a16c7b8e68f50f20dbebbdc75cc385f7b",
+      "extractor_version": 5,
+      "excerpt_sha256": "8b48a9bd08412594e4bbdc16c243e6f5f9b851ed386727fcf322f9582f402c71",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 2E — Related party transactions / Part 2E.1 — Member approval needed for related party benefit / Division 2 — Exceptions to the requirement for member approval / section 211 Remuneration and reimbursement for officer or employee / subsection (3)"
+    },
+    {
+      "id": "corporate_benefit_cessation",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A benefit because a person ceased to hold office or employment as an officer or employee is remuneration in the specified capacity.",
+      "boolean_inputs": [
+        "benefitBecauseOfficerOrEmployeeCeasedOffice"
+      ],
+      "formula": {
+        "var": "benefitBecauseOfficerOrEmployeeCeasedOffice"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "211",
+      "provision_key": "v3:3f9164e418829349182605cf2febc80a16c7b8e68f50f20dbebbdc75cc385f7b",
+      "extractor_version": 5,
+      "excerpt_sha256": "8b48a9bd08412594e4bbdc16c243e6f5f9b851ed386727fcf322f9582f402c71",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 2E — Related party transactions / Part 2E.1 — Member approval needed for related party benefit / Division 2 — Exceptions to the requirement for member approval / section 211 Remuneration and reimbursement for officer or employee / subsection (3)"
+    },
+    {
+      "id": "corporate_benefit_indemnity",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An officer’s specified liability indemnity, exemption, insurance premium or agreement is excepted if reasonable. Sections 199A–199C may still prohibit it.",
+      "boolean_inputs": [
+        "relatedPartyOfficer",
+        "specifiedIndemnityExemptionOrInsurance",
+        "reasonableForGiver"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "relatedPartyOfficer"
+          },
+          {
+            "var": "specifiedIndemnityExemptionOrInsurance"
+          },
+          {
+            "var": "reasonableForGiver"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "212",
+      "provision_key": "v3:bee41a9a5727470d5d1e479042183cd181504ac7e511b1be49ad0a6cad8c0cfa",
+      "extractor_version": 5,
+      "excerpt_sha256": "30b6cb26c114898d5f141a66cbbb8e82afd4f096769cf7b990fd37e2ecb6a3a0",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 2E — Related party transactions / Part 2E.1 — Member approval needed for related party benefit / Division 2 — Exceptions to the requirement for member approval / section 212 Indemnities, exemptions, insurance premiums and payment for legal costs for officers / subsection (1)"
+    },
+    {
+      "id": "corporate_benefit_legal_costs",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Legal-cost payments or agreements for the specified officer liability require reasonableness and either section 199A inapplicability or repayment if the costs become non-indemnifiable.",
+      "boolean_inputs": [
+        "relatedPartyOfficer",
+        "paymentForDefenceCostsOfOfficerLiability",
+        "section199ANotApplicable",
+        "repaymentRequiredIf199AProhibits",
+        "reasonableForGiver"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "relatedPartyOfficer"
+          },
+          {
+            "var": "paymentForDefenceCostsOfOfficerLiability"
+          },
+          {
+            "or": [
+              {
+                "var": "section199ANotApplicable"
+              },
+              {
+                "var": "repaymentRequiredIf199AProhibits"
+              }
+            ]
+          },
+          {
+            "var": "reasonableForGiver"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "212",
+      "provision_key": "v3:bee41a9a5727470d5d1e479042183cd181504ac7e511b1be49ad0a6cad8c0cfa",
+      "extractor_version": 5,
+      "excerpt_sha256": "30b6cb26c114898d5f141a66cbbb8e82afd4f096769cf7b990fd37e2ecb6a3a0",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 2E — Related party transactions / Part 2E.1 — Member approval needed for related party benefit / Division 2 — Exceptions to the requirement for member approval / section 212 Indemnities, exemptions, insurance premiums and payment for legal costs for officers / subsection (2)"
+    },
+    {
+      "id": "corporate_benefit_reasonableness_time",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Assess reasonableness at agreement time for an agreement, otherwise at the time of the benefit. Disregard other financial benefits to the officer.",
+      "boolean_inputs": [
+        "agreementBenefit",
+        "assessedAtAgreementTime",
+        "assessedAtBenefitTime"
+      ],
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "agreementBenefit"
+              },
+              {
+                "var": "assessedAtAgreementTime"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "not": {
+                  "var": "agreementBenefit"
+                }
+              },
+              {
+                "var": "assessedAtBenefitTime"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "212",
+      "provision_key": "v3:bee41a9a5727470d5d1e479042183cd181504ac7e511b1be49ad0a6cad8c0cfa",
+      "extractor_version": 5,
+      "excerpt_sha256": "30b6cb26c114898d5f141a66cbbb8e82afd4f096769cf7b990fd37e2ecb6a3a0",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 2E — Related party transactions / Part 2E.1 — Member approval needed for related party benefit / Division 2 — Exceptions to the requirement for member approval / section 212 Indemnities, exemptions, insurance premiums and payment for legal costs for officers / subsection (3)"
+    },
+    {
+      "id": "corporate_benefit_small_amount",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Approval is unnecessary where the current benefit plus the qualifying other benefits in the financial year does not exceed the prescribed amount.",
+      "boolean_inputs": [
+        "totalOfQualifyingBenefitsAtOrBelowPrescribed"
+      ],
+      "formula": {
+        "var": "totalOfQualifyingBenefitsAtOrBelowPrescribed"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "213",
+      "provision_key": "v3:26b75ced6c9b06db334050f181ca1ffbf6caa78014b16b9ebb689b421c10f7a6",
+      "extractor_version": 5,
+      "excerpt_sha256": "9f92dd6817d13cfba868de55a604c384391a62a661ba2ae2d7bf27093835c88c",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 2E — Related party transactions / Part 2E.1 — Member approval needed for related party benefit / Division 2 — Exceptions to the requirement for member approval / section 213 Small amounts given to related entity / subsection (1)"
+    },
+    {
+      "id": "corporate_benefit_aggregation",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For aggregation include benefits from the company and entities controlled when given, and disregard repaid amounts and amounts within another exception. Subsection (1) limits the relevant other benefits.",
+      "boolean_inputs": [
+        "givenInFinancialYear",
+        "byCompanyOrControlledAtTime",
+        "repaid",
+        "otherException"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "givenInFinancialYear"
+          },
+          {
+            "var": "byCompanyOrControlledAtTime"
+          },
+          {
+            "not": {
+              "or": [
+                {
+                  "var": "repaid"
+                },
+                {
+                  "var": "otherException"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "213",
+      "provision_key": "v3:26b75ced6c9b06db334050f181ca1ffbf6caa78014b16b9ebb689b421c10f7a6",
+      "extractor_version": 5,
+      "excerpt_sha256": "9f92dd6817d13cfba868de55a604c384391a62a661ba2ae2d7bf27093835c88c",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 2E — Related party transactions / Part 2E.1 — Member approval needed for related party benefit / Division 2 — Exceptions to the requirement for member approval / section 213 Small amounts given to related entity / subsection (2)"
+    },
+    {
+      "id": "corporate_benefit_subsidiary_benefit",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Approval is unnecessary for the specified benefit to or by a closely-held subsidiary.",
+      "boolean_inputs": [
+        "bodyToCloselyHeldSubsidiary",
+        "closelyHeldToParentOrControlledEntity"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "bodyToCloselyHeldSubsidiary"
+          },
+          {
+            "var": "closelyHeldToParentOrControlledEntity"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "214",
+      "provision_key": "v3:1155117aab379110d87e2c3b90ba743240fa45cecfaa680e469855051d483e69",
+      "extractor_version": 5,
+      "excerpt_sha256": "a0e0e0bad28f17efe7bec1d96f94146c0730f729a81ed9d04c8467908956b5c6",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 2E — Related party transactions / Part 2E.1 — Member approval needed for related party benefit / Division 2 — Exceptions to the requirement for member approval / section 214 Benefit to or by closely ‑ held subsidiary / subsection (1)"
+    },
+    {
+      "id": "corporate_benefit_permitted_member",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A member must be the parent, its nominee, a closely-held subsidiary of the parent or that subsidiary’s nominee. Apply the definition recursively and disregard non-voting shares under subsection (3).",
+      "boolean_inputs": [
+        "parent",
+        "nomineeOfParent",
+        "closelyHeldSubsidiary",
+        "nomineeOfSuchSubsidiary"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "parent"
+          },
+          {
+            "var": "nomineeOfParent"
+          },
+          {
+            "var": "closelyHeldSubsidiary"
+          },
+          {
+            "var": "nomineeOfSuchSubsidiary"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "214",
+      "provision_key": "v3:1155117aab379110d87e2c3b90ba743240fa45cecfaa680e469855051d483e69",
+      "extractor_version": 5,
+      "excerpt_sha256": "a0e0e0bad28f17efe7bec1d96f94146c0730f729a81ed9d04c8467908956b5c6",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 2E — Related party transactions / Part 2E.1 — Member approval needed for related party benefit / Division 2 — Exceptions to the requirement for member approval / section 214 Benefit to or by closely ‑ held subsidiary / subsection (2)"
+    },
+    {
+      "id": "corporate_benefit_member_benefit",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Approval is unnecessary for a benefit given in the related party’s capacity as member that does not discriminate unfairly against other members.",
+      "boolean_inputs": [
+        "inCapacityAsMember",
+        "noUnfairDiscrimination"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "inCapacityAsMember"
+          },
+          {
+            "var": "noUnfairDiscrimination"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "215",
+      "provision_key": "v3:44956160e0ca783a336ff7337a499f12be5b1969d2e04f9f8267c1f98c996d62",
+      "extractor_version": 5,
+      "excerpt_sha256": "6f5324624ffe1565e93498c04f589cb4e11345b9f5df1ef1aa7c1f5a1bb797f9",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 2E — Related party transactions / Part 2E.1 — Member approval needed for related party benefit / Division 2 — Exceptions to the requirement for member approval / section 215 Benefits to members that do not discriminate unfairly"
+    },
+    {
+      "id": "corporate_benefit_court_order",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Approval is unnecessary for a benefit given under a court order.",
+      "boolean_inputs": [
+        "benefitUnderCourtOrder"
+      ],
+      "formula": {
+        "var": "benefitUnderCourtOrder"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "216",
+      "provision_key": "v3:aecd794fa6cba82f3ce2399aeab7afd05ae574b8e8784776f95283d340c3de04",
+      "extractor_version": 5,
+      "excerpt_sha256": "adacfb6e83c86a5dabc8c44da3964e2a29f332b5654126f5c47d22c516b344d9",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 2E — Related party transactions / Part 2E.1 — Member approval needed for related party benefit / Division 2 — Exceptions to the requirement for member approval / section 216 Court order"
     }
   ]
 }

@@ -1,0 +1,81 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "213",
+  "provision_key": "v3:26b75ced6c9b06db334050f181ca1ffbf6caa78014b16b9ebb689b421c10f7a6",
+  "provision_sha256": "9f92dd6817d13cfba868de55a604c384391a62a661ba2ae2d7bf27093835c88c",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "213": {
+      "start": 0,
+      "end": 1109,
+      "sha256": "9f92dd6817d13cfba868de55a604c384391a62a661ba2ae2d7bf27093835c88c"
+    },
+    "213(1)": {
+      "start": 42,
+      "end": 524,
+      "sha256": "b4b327cef07c5278d9825e6a5c74abd3943b8833747c3fc67afe87bb1bdc5f63"
+    },
+    "213(2)": {
+      "start": 525,
+      "end": 1109,
+      "sha256": "dd9142e11a30e27ef3e64b356438dbf7882be2f1624a059ae6bf3822f22e2992"
+    }
+  },
+  "rules": [
+    {
+      "id": "corporate_benefit_small_amount",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "totalOfQualifyingBenefitsAtOrBelowPrescribed"
+      ],
+      "formula": {
+        "var": "totalOfQualifyingBenefitsAtOrBelowPrescribed"
+      },
+      "review_note": "Approval is unnecessary where the current benefit plus the qualifying other benefits in the financial year does not exceed the prescribed amount.",
+      "passage_ids": [
+        "213(1)"
+      ]
+    },
+    {
+      "id": "corporate_benefit_aggregation",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "givenInFinancialYear",
+        "byCompanyOrControlledAtTime",
+        "repaid",
+        "otherException"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "givenInFinancialYear"
+          },
+          {
+            "var": "byCompanyOrControlledAtTime"
+          },
+          {
+            "not": {
+              "or": [
+                {
+                  "var": "repaid"
+                },
+                {
+                  "var": "otherException"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "review_note": "For aggregation include benefits from the company and entities controlled when given, and disregard repaid amounts and amounts within another exception. Subsection (1) limits the relevant other benefits.",
+      "passage_ids": [
+        "213(2)"
+      ]
+    }
+  ]
+}

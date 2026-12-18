@@ -1,0 +1,34 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "216",
+  "provision_key": "v3:aecd794fa6cba82f3ce2399aeab7afd05ae574b8e8784776f95283d340c3de04",
+  "provision_sha256": "adacfb6e83c86a5dabc8c44da3964e2a29f332b5654126f5c47d22c516b344d9",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "216": {
+      "start": 0,
+      "end": 100,
+      "sha256": "adacfb6e83c86a5dabc8c44da3964e2a29f332b5654126f5c47d22c516b344d9"
+    }
+  },
+  "rules": [
+    {
+      "id": "corporate_benefit_court_order",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "benefitUnderCourtOrder"
+      ],
+      "formula": {
+        "var": "benefitUnderCourtOrder"
+      },
+      "review_note": "Approval is unnecessary for a benefit given under a court order.",
+      "passage_ids": [
+        "216"
+      ]
+    }
+  ]
+}

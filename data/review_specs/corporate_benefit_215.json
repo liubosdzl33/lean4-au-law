@@ -1,0 +1,42 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "215",
+  "provision_key": "v3:44956160e0ca783a336ff7337a499f12be5b1969d2e04f9f8267c1f98c996d62",
+  "provision_sha256": "6f5324624ffe1565e93498c04f589cb4e11345b9f5df1ef1aa7c1f5a1bb797f9",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "215": {
+      "start": 0,
+      "end": 325,
+      "sha256": "6f5324624ffe1565e93498c04f589cb4e11345b9f5df1ef1aa7c1f5a1bb797f9"
+    }
+  },
+  "rules": [
+    {
+      "id": "corporate_benefit_member_benefit",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "inCapacityAsMember",
+        "noUnfairDiscrimination"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "inCapacityAsMember"
+          },
+          {
+            "var": "noUnfairDiscrimination"
+          }
+        ]
+      },
+      "review_note": "Approval is unnecessary for a benefit given in the related party\u2019s capacity as member that does not discriminate unfairly against other members.",
+      "passage_ids": [
+        "215"
+      ]
+    }
+  ]
+}

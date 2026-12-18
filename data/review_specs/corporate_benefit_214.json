@@ -1,0 +1,88 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "214",
+  "provision_key": "v3:1155117aab379110d87e2c3b90ba743240fa45cecfaa680e469855051d483e69",
+  "provision_sha256": "a0e0e0bad28f17efe7bec1d96f94146c0730f729a81ed9d04c8467908956b5c6",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "214": {
+      "start": 0,
+      "end": 835,
+      "sha256": "a0e0e0bad28f17efe7bec1d96f94146c0730f729a81ed9d04c8467908956b5c6"
+    },
+    "214(1)": {
+      "start": 47,
+      "end": 297,
+      "sha256": "73f1597d191ae8eedbca05c5aa9a3d30713676f3e87f572c597f15eb1f3bbd6e"
+    },
+    "214(2)": {
+      "start": 298,
+      "end": 750,
+      "sha256": "5af763b238d4f9ebf37e3fdf594f4b8ab6b724d8bdd4b1c46d144334035448bd"
+    },
+    "214(3)": {
+      "start": 751,
+      "end": 835,
+      "sha256": "6d2d49fe07c0cb105b14afaa454585ee3eaa72fda1301d178e23e593be25c822"
+    }
+  },
+  "rules": [
+    {
+      "id": "corporate_benefit_subsidiary_benefit",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "bodyToCloselyHeldSubsidiary",
+        "closelyHeldToParentOrControlledEntity"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "bodyToCloselyHeldSubsidiary"
+          },
+          {
+            "var": "closelyHeldToParentOrControlledEntity"
+          }
+        ]
+      },
+      "review_note": "Approval is unnecessary for the specified benefit to or by a closely-held subsidiary.",
+      "passage_ids": [
+        "214(1)"
+      ]
+    },
+    {
+      "id": "corporate_benefit_permitted_member",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "parent",
+        "nomineeOfParent",
+        "closelyHeldSubsidiary",
+        "nomineeOfSuchSubsidiary"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "parent"
+          },
+          {
+            "var": "nomineeOfParent"
+          },
+          {
+            "var": "closelyHeldSubsidiary"
+          },
+          {
+            "var": "nomineeOfSuchSubsidiary"
+          }
+        ]
+      },
+      "review_note": "A member must be the parent, its nominee, a closely-held subsidiary of the parent or that subsidiary\u2019s nominee. Apply the definition recursively and disregard non-voting shares under subsection (3).",
+      "passage_ids": [
+        "214(2)"
+      ]
+    }
+  ]
+}

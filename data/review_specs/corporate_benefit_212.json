@@ -1,0 +1,140 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "212",
+  "provision_key": "v3:bee41a9a5727470d5d1e479042183cd181504ac7e511b1be49ad0a6cad8c0cfa",
+  "provision_sha256": "30b6cb26c114898d5f141a66cbbb8e82afd4f096769cf7b990fd37e2ecb6a3a0",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "212": {
+      "start": 0,
+      "end": 2136,
+      "sha256": "30b6cb26c114898d5f141a66cbbb8e82afd4f096769cf7b990fd37e2ecb6a3a0"
+    },
+    "212(1)": {
+      "start": 136,
+      "end": 825,
+      "sha256": "1dc95f6d05363be04639c4152817d5f746ff56f903a4890e2f090d9a047a1097"
+    },
+    "212(2)": {
+      "start": 826,
+      "end": 1620,
+      "sha256": "4d55217aac7192c9c39a018c678858830a69359c4768e4d27fadeb45e7c6a8e4"
+    },
+    "212(3)": {
+      "start": 1621,
+      "end": 2136,
+      "sha256": "4d222e7a78fc0ae3e323f783159fb6fc1a329048666917b71c66843739543f15"
+    }
+  },
+  "rules": [
+    {
+      "id": "corporate_benefit_indemnity",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "relatedPartyOfficer",
+        "specifiedIndemnityExemptionOrInsurance",
+        "reasonableForGiver"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "relatedPartyOfficer"
+          },
+          {
+            "var": "specifiedIndemnityExemptionOrInsurance"
+          },
+          {
+            "var": "reasonableForGiver"
+          }
+        ]
+      },
+      "review_note": "An officer\u2019s specified liability indemnity, exemption, insurance premium or agreement is excepted if reasonable. Sections 199A\u2013199C may still prohibit it.",
+      "passage_ids": [
+        "212(1)"
+      ]
+    },
+    {
+      "id": "corporate_benefit_legal_costs",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "relatedPartyOfficer",
+        "paymentForDefenceCostsOfOfficerLiability",
+        "section199ANotApplicable",
+        "repaymentRequiredIf199AProhibits",
+        "reasonableForGiver"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "relatedPartyOfficer"
+          },
+          {
+            "var": "paymentForDefenceCostsOfOfficerLiability"
+          },
+          {
+            "or": [
+              {
+                "var": "section199ANotApplicable"
+              },
+              {
+                "var": "repaymentRequiredIf199AProhibits"
+              }
+            ]
+          },
+          {
+            "var": "reasonableForGiver"
+          }
+        ]
+      },
+      "review_note": "Legal-cost payments or agreements for the specified officer liability require reasonableness and either section 199A inapplicability or repayment if the costs become non-indemnifiable.",
+      "passage_ids": [
+        "212(2)"
+      ]
+    },
+    {
+      "id": "corporate_benefit_reasonableness_time",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "agreementBenefit",
+        "assessedAtAgreementTime",
+        "assessedAtBenefitTime"
+      ],
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "agreementBenefit"
+              },
+              {
+                "var": "assessedAtAgreementTime"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "not": {
+                  "var": "agreementBenefit"
+                }
+              },
+              {
+                "var": "assessedAtBenefitTime"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Assess reasonableness at agreement time for an agreement, otherwise at the time of the benefit. Disregard other financial benefits to the officer.",
+      "passage_ids": [
+        "212(3)"
+      ]
+    }
+  ]
+}

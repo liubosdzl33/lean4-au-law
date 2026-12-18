@@ -1,0 +1,40 @@
+{
+  "evidence_sha256": "bad46617b658a1da7aae36631e62118e0c0a95faad19f9e96e6f758ab9cf32ff",
+  "specs_sha256": {
+    "corporate_benefit_208.json": "fa08791a5726bcd2eecd566dd136ea4fd973a8dc1f38188bd3b34415fc4a5651",
+    "corporate_benefit_209.json": "2915e8a48643b83fb28eee8fe92beb5d141857a652825f761a1159cfdb6efd1b",
+    "corporate_benefit_210.json": "1463e84cc79ea577bb53fd9fa8ef4c5dda3b68d4eddfab0f8fe6438511efaf3c",
+    "corporate_benefit_211.json": "7d58fba5b23c3c215d2ff4a30c7d0b268e8ad917ae0ea748bee2e220be3a8a98",
+    "corporate_benefit_212.json": "6e5e2c8b992a6deec8a879dc8ddd294bd819ff10a676951cd0de7d5d1f165558",
+    "corporate_benefit_213.json": "16979a4f7ecc51f66c8cfa2dfd7acdefc5a2e133f1b2452ef510094c3ab39c7a",
+    "corporate_benefit_214.json": "cee136edaa9e89eb5438ebdca0f08d9cbeb4b30d4b457afc2d7c63fa70921c7d",
+    "corporate_benefit_215.json": "b0c650ab528a2583e455dc138949bb3e399836511fcb23f77a03f39cebb456b5",
+    "corporate_benefit_216.json": "3e3b53ac042599ccf48d182b348ca196530bf3086296a117368d858b5d045b63"
+  },
+  "model_sha256": "54fa3a2cb3f3286fe4f6bfc99bf00efe590a59cf729fb785af2d948ec6ec46d0",
+  "generated_sha256": "5e4c70bb9d2c87d81f885c0ce7e3d27737e054e799699e64b319b5a26788e11d",
+  "cases": {
+    "approval": 8,
+    "contract": 16,
+    "validity": 2,
+    "involvement": 2,
+    "dishonest_involvement": 4,
+    "arms_length": 4,
+    "remuneration": 16,
+    "expenses": 8,
+    "superannuation": 2,
+    "cessation": 2,
+    "indemnity": 8,
+    "legal_costs": 32,
+    "reasonableness_time": 8,
+    "small_amount": 2,
+    "aggregation": 16,
+    "subsidiary_benefit": 4,
+    "permitted_member": 16,
+    "member_benefit": 4,
+    "court_order": 2
+  },
+  "assignments": 156,
+  "route_assignments": 512,
+  "limits": "Selected related-party benefit screens only. Legal findings and other admissibility rules remain external."
+}

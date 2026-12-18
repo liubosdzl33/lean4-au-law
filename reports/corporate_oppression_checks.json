@@ -31,7 +31,7 @@
     "composed_standing": 128,
     "order_power": 352
   },
-  "generated_sha256": "ed8accd2d91e6caee27a0912f151a44a0226ba945dd174602abc7dfb89b9b206",
+  "generated_sha256": "5e4c70bb9d2c87d81f885c0ce7e3d27737e054e799699e64b319b5a26788e11d",
   "composition_sha256": "a758c592748de2a322797d513e1a87f9ae5497d46721c308d1d77ca324d6ae21",
   "version_comparison_sha256": "6e4255f02f2f9626729de487dca3ca99b9f6250c62edd73c3bcd5837a1fcf3ee",
   "limits": "Exhaustive Boolean checks of selected rules and compositions. Legal findings and judicial discretion are supplied."

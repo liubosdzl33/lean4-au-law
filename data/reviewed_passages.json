@@ -6142,6 +6142,185 @@
               "sha256": "b0384dff0b870fc87f36904800a5744a80ddb8dc035a2fb769a6fae659259885"
             }
           }
+        },
+        "208": {
+          "provision_key": "v3:6fa231a9cff61832a9a3944769d8416ccc053ab7ec0f4f8f5d61ba3cec213219",
+          "text_sha256": "fb3b1804bf4ddfb64ed62e2ff85b8a61cb004b9e83312a53c51766c3040a66b0",
+          "passages": {
+            "208": {
+              "start": 0,
+              "end": 1200,
+              "sha256": "fb3b1804bf4ddfb64ed62e2ff85b8a61cb004b9e83312a53c51766c3040a66b0"
+            },
+            "208(1)": {
+              "start": 51,
+              "end": 697,
+              "sha256": "63ad5bbff96c89604cb22fdf5a19c175a45948a9348b833e6614491cbff9aaf5"
+            },
+            "208(2)": {
+              "start": 698,
+              "end": 1200,
+              "sha256": "07b5aeb9f16ef5c2e1e28186aeb77c32d40414cdead325f7682bfcc07d2323b8"
+            }
+          }
+        },
+        "209": {
+          "provision_key": "v3:166f89421131803943d7af50f45b3344a301b6ce09cecc31c675b358ebc019ed",
+          "text_sha256": "29845df390f02b20b58daec400db72870feaa40b820a10d62a35cbdebbedbd83",
+          "passages": {
+            "209": {
+              "start": 0,
+              "end": 871,
+              "sha256": "29845df390f02b20b58daec400db72870feaa40b820a10d62a35cbdebbedbd83"
+            },
+            "209(1)": {
+              "start": 27,
+              "end": 405,
+              "sha256": "de9afecf5b20bd89b37f4219dcdbb00582c16c230deb9fff9d7887ce27335146"
+            },
+            "209(2)": {
+              "start": 406,
+              "end": 720,
+              "sha256": "09c5ab304573d07b9135c7607868b186228ece9cc10c833846dcead53cae6707"
+            },
+            "209(3)": {
+              "start": 721,
+              "end": 871,
+              "sha256": "e5c1d4ba875eb7520cda8ad7c214340774df1f1645e3913bdf9a61febe76b893"
+            }
+          }
+        },
+        "210": {
+          "provision_key": "v3:837a8f7f3d1c6241b03c1de1460decd7a84b9a1c99545270514a9bea64b9625e",
+          "text_sha256": "b478defa696e259c549731c7c757334905282413b03c3ed6267ee463be609b7b",
+          "passages": {
+            "210": {
+              "start": 0,
+              "end": 317,
+              "sha256": "b478defa696e259c549731c7c757334905282413b03c3ed6267ee463be609b7b"
+            }
+          }
+        },
+        "211": {
+          "provision_key": "v3:3f9164e418829349182605cf2febc80a16c7b8e68f50f20dbebbdc75cc385f7b",
+          "text_sha256": "8b48a9bd08412594e4bbdc16c243e6f5f9b851ed386727fcf322f9582f402c71",
+          "passages": {
+            "211": {
+              "start": 0,
+              "end": 1944,
+              "sha256": "8b48a9bd08412594e4bbdc16c243e6f5f9b851ed386727fcf322f9582f402c71"
+            },
+            "211(1)": {
+              "start": 101,
+              "end": 766,
+              "sha256": "3a623ce0f4b743929674c1d288966a322de23c7a7a7be947bdecc9a5a1bafb50"
+            },
+            "211(2)": {
+              "start": 767,
+              "end": 1353,
+              "sha256": "803fd39c530ddfdfc50f36d281dd8f103174250e1c1e2ad59a35e24f41415b2c"
+            },
+            "211(3)": {
+              "start": 1354,
+              "end": 1944,
+              "sha256": "db4413f285c8b534646dc5cfe0c48d98aefe8b922986316ffbe6df2ad9aa934d"
+            }
+          }
+        },
+        "212": {
+          "provision_key": "v3:bee41a9a5727470d5d1e479042183cd181504ac7e511b1be49ad0a6cad8c0cfa",
+          "text_sha256": "30b6cb26c114898d5f141a66cbbb8e82afd4f096769cf7b990fd37e2ecb6a3a0",
+          "passages": {
+            "212": {
+              "start": 0,
+              "end": 2136,
+              "sha256": "30b6cb26c114898d5f141a66cbbb8e82afd4f096769cf7b990fd37e2ecb6a3a0"
+            },
+            "212(1)": {
+              "start": 136,
+              "end": 825,
+              "sha256": "1dc95f6d05363be04639c4152817d5f746ff56f903a4890e2f090d9a047a1097"
+            },
+            "212(2)": {
+              "start": 826,
+              "end": 1620,
+              "sha256": "4d55217aac7192c9c39a018c678858830a69359c4768e4d27fadeb45e7c6a8e4"
+            },
+            "212(3)": {
+              "start": 1621,
+              "end": 2136,
+              "sha256": "4d222e7a78fc0ae3e323f783159fb6fc1a329048666917b71c66843739543f15"
+            }
+          }
+        },
+        "213": {
+          "provision_key": "v3:26b75ced6c9b06db334050f181ca1ffbf6caa78014b16b9ebb689b421c10f7a6",
+          "text_sha256": "9f92dd6817d13cfba868de55a604c384391a62a661ba2ae2d7bf27093835c88c",
+          "passages": {
+            "213": {
+              "start": 0,
+              "end": 1109,
+              "sha256": "9f92dd6817d13cfba868de55a604c384391a62a661ba2ae2d7bf27093835c88c"
+            },
+            "213(1)": {
+              "start": 42,
+              "end": 524,
+              "sha256": "b4b327cef07c5278d9825e6a5c74abd3943b8833747c3fc67afe87bb1bdc5f63"
+            },
+            "213(2)": {
+              "start": 525,
+              "end": 1109,
+              "sha256": "dd9142e11a30e27ef3e64b356438dbf7882be2f1624a059ae6bf3822f22e2992"
+            }
+          }
+        },
+        "214": {
+          "provision_key": "v3:1155117aab379110d87e2c3b90ba743240fa45cecfaa680e469855051d483e69",
+          "text_sha256": "a0e0e0bad28f17efe7bec1d96f94146c0730f729a81ed9d04c8467908956b5c6",
+          "passages": {
+            "214": {
+              "start": 0,
+              "end": 835,
+              "sha256": "a0e0e0bad28f17efe7bec1d96f94146c0730f729a81ed9d04c8467908956b5c6"
+            },
+            "214(1)": {
+              "start": 47,
+              "end": 297,
+              "sha256": "73f1597d191ae8eedbca05c5aa9a3d30713676f3e87f572c597f15eb1f3bbd6e"
+            },
+            "214(2)": {
+              "start": 298,
+              "end": 750,
+              "sha256": "5af763b238d4f9ebf37e3fdf594f4b8ab6b724d8bdd4b1c46d144334035448bd"
+            },
+            "214(3)": {
+              "start": 751,
+              "end": 835,
+              "sha256": "6d2d49fe07c0cb105b14afaa454585ee3eaa72fda1301d178e23e593be25c822"
+            }
+          }
+        },
+        "215": {
+          "provision_key": "v3:44956160e0ca783a336ff7337a499f12be5b1969d2e04f9f8267c1f98c996d62",
+          "text_sha256": "6f5324624ffe1565e93498c04f589cb4e11345b9f5df1ef1aa7c1f5a1bb797f9",
+          "passages": {
+            "215": {
+              "start": 0,
+              "end": 325,
+              "sha256": "6f5324624ffe1565e93498c04f589cb4e11345b9f5df1ef1aa7c1f5a1bb797f9"
+            }
+          }
+        },
+        "216": {
+          "provision_key": "v3:aecd794fa6cba82f3ce2399aeab7afd05ae574b8e8784776f95283d340c3de04",
+          "text_sha256": "adacfb6e83c86a5dabc8c44da3964e2a29f332b5654126f5c47d22c516b344d9",
+          "passages": {
+            "216": {
+              "start": 0,
+              "end": 100,
+              "sha256": "adacfb6e83c86a5dabc8c44da3964e2a29f332b5654126f5c47d22c516b344d9"
+            }
+          }
         }
       },
       "rule_passages": {
@@ -8268,6 +8447,63 @@
         ],
         "corp_derivative_indemnity": [
           "242"
+        ],
+        "corporate_benefit_approval": [
+          "208(1)"
+        ],
+        "corporate_benefit_contract": [
+          "208(2)"
+        ],
+        "corporate_benefit_validity": [
+          "209(1)"
+        ],
+        "corporate_benefit_involvement": [
+          "209(2)"
+        ],
+        "corporate_benefit_dishonest_involvement": [
+          "209(3)"
+        ],
+        "corporate_benefit_arms_length": [
+          "210"
+        ],
+        "corporate_benefit_remuneration": [
+          "211(1)"
+        ],
+        "corporate_benefit_expenses": [
+          "211(2)"
+        ],
+        "corporate_benefit_superannuation": [
+          "211(3)"
+        ],
+        "corporate_benefit_cessation": [
+          "211(3)"
+        ],
+        "corporate_benefit_indemnity": [
+          "212(1)"
+        ],
+        "corporate_benefit_legal_costs": [
+          "212(2)"
+        ],
+        "corporate_benefit_reasonableness_time": [
+          "212(3)"
+        ],
+        "corporate_benefit_small_amount": [
+          "213(1)"
+        ],
+        "corporate_benefit_aggregation": [
+          "213(2)"
+        ],
+        "corporate_benefit_subsidiary_benefit": [
+          "214(1)"
+        ],
+        "corporate_benefit_permitted_member": [
+          "214(2)"
+        ],
+        "corporate_benefit_member_benefit": [
+          "215"
+        ],
+        "corporate_benefit_court_order": [
+          "216"
         ]
       }
     },

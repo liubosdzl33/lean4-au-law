@@ -1,0 +1,473 @@
+{
+  "config": {
+    "source_key": "corporations-act-2001",
+    "version_id": "C2026C00545",
+    "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+    "model": "qwen3:8b",
+    "jobs": {
+      "208_1": {
+        "task": "For an in-scope related-party benefit, when is section 208(1) satisfied?",
+        "inputs": [
+          "approval_under_217_to_227",
+          "benefit_within_15_months",
+          "statutory_exception"
+        ]
+      },
+      "210": {
+        "task": "When does the arm's-length exception remove member approval?",
+        "inputs": [
+          "reasonable_at_arms_length",
+          "less_favourable_to_related_party"
+        ]
+      },
+      "212_2": {
+        "task": "When does the officer legal costs exception apply?",
+        "inputs": [
+          "related_party_officer",
+          "specified_defence_payment",
+          "section_199a_not_applicable",
+          "repayment_if_nonindemnifiable",
+          "reasonable_for_giver"
+        ]
+      },
+      "213_2": {
+        "task": "When is an amount included in the section 213 aggregation?",
+        "inputs": [
+          "given_in_financial_year",
+          "company_or_controlled_at_time",
+          "repaid",
+          "other_exception"
+        ]
+      }
+    }
+  },
+  "drafts": {
+    "208_1": {
+      "binding": {
+        "section": "208",
+        "focus": "1",
+        "start": 51,
+        "end": 698,
+        "sha256": "a0b607ecfb94eeb1ef05189f4e1d4a09b2552b5bb419c51bb28c7a02ffcd9e9a"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3076.3,
+            "prompt_sha256": "995b043043ecc887bc0637914c4c0e569c5160c0719ebe01c88b935528ade6ee",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 489,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 250,
+            "load_duration_ns": 135660474,
+            "input_vocabulary": [
+              "approval_under_217_to_227",
+              "benefit_within_15_months",
+              "statutory_exception"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "approval_under_217_to_227",
+        "meaning": "true means the public company or entity obtained the approval of the public company’s members in the way set out in sections 217 to 227",
+        "inputs": [
+          "approval_under_217_to_227",
+          "benefit_within_15_months",
+          "statutory_exception"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "approval_under_217_to_227",
+              "value": true
+            },
+            {
+              "input": "benefit_within_15_months",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "statutory_exception",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L3, L4, L5",
+        "limitations": [
+          "Does not model the definition of 'related party' or 'financial benefit'",
+          "Does not model the specifics of the approval process under sections 217 to 227",
+          "Does not model the exceptions set out in sections 210 to 216"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "approval_under_217_to_227"
+              },
+              {
+                "var": "benefit_within_15_months"
+              }
+            ]
+          },
+          {
+            "var": "statutory_exception"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 182,
+        "end": 438,
+        "sha256": "d8edf0d370338407ae34778a10d48a4259beac950a3cec22e0981d05597acbdf",
+        "truth_table_rows": 8,
+        "true_rows": 5,
+        "line_ids": [
+          "L3",
+          "L4",
+          "L5"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_approval_under_217_to_227 (arg_approval_under_217_to_227 arg_benefit_within_15_months arg_statutory_exception : Bool) : Bool :=\n  ((arg_approval_under_217_to_227 && arg_benefit_within_15_months) || arg_statutory_exception)\ntheorem candidate_approval_under_217_to_227_has_true_case : candidate_approval_under_217_to_227 false false true = true := by decide\ntheorem candidate_approval_under_217_to_227_has_false_case : candidate_approval_under_217_to_227 false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "210": {
+      "binding": {
+        "section": "210",
+        "focus": "",
+        "start": 0,
+        "end": 317,
+        "sha256": "b478defa696e259c549731c7c757334905282413b03c3ed6267ee463be609b7b"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2448.63,
+            "prompt_sha256": "34bde999897aca775a5e68769768d1962bac7cdecce2e7a807909012f751f266",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 360,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 185,
+            "load_duration_ns": 130646835,
+            "input_vocabulary": [
+              "reasonable_at_arms_length",
+              "less_favourable_to_related_party"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "arm_s_length_exception_removes_member_approval",
+        "meaning": "true means the arm's-length exception applies and member approval is not required",
+        "inputs": [
+          "reasonable_at_arms_length",
+          "less_favourable_to_related_party"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "reasonable_at_arms_length",
+              "value": true
+            },
+            {
+              "input": "less_favourable_to_related_party",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L3, L4",
+        "limitations": [
+          "does not model the definition of 'reasonable in the circumstances' or 'terms'",
+          "does not model the requirement that the benefit must be given to a related party",
+          "does not model the requirement that the company or entity must be a public company or entity"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "reasonable_at_arms_length"
+          },
+          {
+            "var": "less_favourable_to_related_party"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 96,
+        "end": 317,
+        "sha256": "ef8e4317b713f4be5a95e5152db3c326ac70563b96a5b04408d062ce29bff330",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L3",
+          "L4"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_arm_s_length_exception_removes_member_approval (arg_reasonable_at_arms_length arg_less_favourable_to_related_party : Bool) : Bool :=\n  (arg_reasonable_at_arms_length && arg_less_favourable_to_related_party)\ntheorem candidate_arm_s_length_exception_removes_member_approval_has_true_case : candidate_arm_s_length_exception_removes_member_approval true true = true := by decide\ntheorem candidate_arm_s_length_exception_removes_member_approval_has_false_case : candidate_arm_s_length_exception_removes_member_approval false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "212_2": {
+      "binding": {
+        "section": "212",
+        "focus": "2",
+        "start": 826,
+        "end": 1621,
+        "sha256": "ff86771d7991923dc287ba509eb8d24ce7fc1f828158142425bb95302eb381ae"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 4510.1,
+            "prompt_sha256": "ddae170a0107fcf2d78ea1dea97785ee98dc942f57628e88686c5211505e4938",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 501,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 330,
+            "load_duration_ns": 134927472,
+            "input_vocabulary": [
+              "related_party_officer",
+              "specified_defence_payment",
+              "section_199a_not_applicable",
+              "repayment_if_nonindemnifiable",
+              "reasonable_for_giver"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "officer_legal_costs_exception_applies",
+        "meaning": "true means the officer legal costs exception applies under subsection 2(2) of section 212",
+        "inputs": [
+          "related_party_officer",
+          "specified_defence_payment",
+          "section_199a_not_applicable",
+          "repayment_if_nonindemnifiable",
+          "reasonable_for_giver"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "related_party_officer",
+              "value": true
+            },
+            {
+              "input": "specified_defence_payment",
+              "value": true
+            },
+            {
+              "input": "section_199a_not_applicable",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "related_party_officer",
+              "value": true
+            },
+            {
+              "input": "specified_defence_payment",
+              "value": true
+            },
+            {
+              "input": "repayment_if_nonindemnifiable",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "related_party_officer",
+              "value": true
+            },
+            {
+              "input": "specified_defence_payment",
+              "value": true
+            },
+            {
+              "input": "reasonable_for_giver",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "does not model the specific action for a liability incurred as an officer",
+          "does not model the application of section 199A to the costs",
+          "does not model the reasonableness test in full context"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "related_party_officer"
+              },
+              {
+                "var": "specified_defence_payment"
+              },
+              {
+                "var": "section_199a_not_applicable"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "related_party_officer"
+              },
+              {
+                "var": "specified_defence_payment"
+              },
+              {
+                "var": "repayment_if_nonindemnifiable"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "related_party_officer"
+              },
+              {
+                "var": "specified_defence_payment"
+              },
+              {
+                "var": "reasonable_for_giver"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 424,
+        "sha256": "5f365b6ab63748617855fd4301aadb56feb93db7106089a295f9a012d9da0fba",
+        "truth_table_rows": 32,
+        "true_rows": 7,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_officer_legal_costs_exception_applies (arg_related_party_officer arg_specified_defence_payment arg_section_199a_not_applicable arg_repayment_if_nonindemnifiable arg_reasonable_for_giver : Bool) : Bool :=\n  ((arg_related_party_officer && arg_specified_defence_payment && arg_section_199a_not_applicable) || (arg_related_party_officer && arg_specified_defence_payment && arg_repayment_if_nonindemnifiable) || (arg_related_party_officer && arg_specified_defence_payment && arg_reasonable_for_giver))\ntheorem candidate_officer_legal_costs_exception_applies_has_true_case : candidate_officer_legal_costs_exception_applies true true false false true = true := by decide\ntheorem candidate_officer_legal_costs_exception_applies_has_false_case : candidate_officer_legal_costs_exception_applies false false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "213_2": {
+      "binding": {
+        "section": "213",
+        "focus": "2",
+        "start": 525,
+        "end": 1109,
+        "sha256": "dd9142e11a30e27ef3e64b356438dbf7882be2f1624a059ae6bf3822f22e2992"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2407.71,
+            "prompt_sha256": "25792a20a20d1f0e332466006e9d5520fc9fc56896525618db05937e71fcdf16",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 446,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 201,
+            "load_duration_ns": 134625508,
+            "input_vocabulary": [
+              "given_in_financial_year",
+              "company_or_controlled_at_time",
+              "repaid",
+              "other_exception"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "amount_included_in_aggregation",
+        "meaning": "true means the amount is included in the section 213 aggregation",
+        "inputs": [
+          "given_in_financial_year",
+          "company_or_controlled_at_time",
+          "repaid",
+          "other_exception"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "given_in_financial_year",
+              "value": true
+            },
+            {
+              "input": "company_or_controlled_at_time",
+              "value": true
+            },
+            {
+              "input": "repaid",
+              "value": false
+            },
+            {
+              "input": "other_exception",
+              "value": false
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "does not model the definition of 'related party'",
+          "does not model the definition of 'financial benefit'",
+          "does not model the definition of 'entity'"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "given_in_financial_year"
+          },
+          {
+            "var": "company_or_controlled_at_time"
+          },
+          {
+            "not": {
+              "var": "repaid"
+            }
+          },
+          {
+            "not": {
+              "var": "other_exception"
+            }
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 241,
+        "sha256": "810a4b1e4cd97903bcbc337a2f05c3b865738718dc0f4c97fef4c0bc6a196249",
+        "truth_table_rows": 16,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_amount_included_in_aggregation (arg_given_in_financial_year arg_company_or_controlled_at_time arg_repaid arg_other_exception : Bool) : Bool :=\n  (arg_given_in_financial_year && arg_company_or_controlled_at_time && (!arg_repaid) && (!arg_other_exception))\ntheorem candidate_amount_included_in_aggregation_has_true_case : candidate_amount_included_in_aggregation true true false false = true := by decide\ntheorem candidate_amount_included_in_aggregation_has_false_case : candidate_amount_included_in_aggregation false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "summary": {
-    "reports": 159,
-    "counted_rows": 1286,
-    "assignments": 28537,
-    "disagreements": 9209,
-    "reports_with_disagreements": 122,
+    "reports": 160,
+    "counted_rows": 1290,
+    "assignments": 28597,
+    "disagreements": 9215,
+    "reports_with_disagreements": 123,
     "uncounted_rows": 258,
     "unbound_rows": 29,
     "unsupported_containers": 0
@@ -602,6 +602,30 @@
       "uncounted_rows": 8,
       "unbound_rows": 0,
       "disagreement_rows": [],
+      "container": "list"
+    },
+    {
+      "file": "corporate_benefit_comparisons.json",
+      "sha256": "e094a3028c104a898106eab87d4245efc7e10b9a638d1a1cea52c4512deb81db",
+      "counted_rows": 4,
+      "assignments": 60,
+      "disagreements": 6,
+      "uncounted_rows": 0,
+      "unbound_rows": 0,
+      "disagreement_rows": [
+        {
+          "row": 2,
+          "label": "210",
+          "assignments": 4,
+          "disagreements": 2
+        },
+        {
+          "row": 3,
+          "label": "212_2",
+          "assignments": 32,
+          "disagreements": 4
+        }
+      ],
       "container": "list"
     },
     {

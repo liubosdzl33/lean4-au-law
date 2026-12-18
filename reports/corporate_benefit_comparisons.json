@@ -1,0 +1,126 @@
+{
+  "drafts_sha256": "89b0b8989ac0dfaeb40e6829a327a74056c4d67c3deaa221a64627bc7a7b9022",
+  "model_sha256": "54fa3a2cb3f3286fe4f6bfc99bf00efe590a59cf729fb785af2d948ec6ec46d0",
+  "checks_sha256": "ed61ebd7366f0be2e3fd82a43db2739a9228786154a906fbe93bbfce908261c5",
+  "comparisons": [
+    {
+      "section": "208_1",
+      "status": "compared",
+      "cases": 8,
+      "disagreements": 0,
+      "witnesses": [],
+      "usage": {
+        "attempts": 1,
+        "prompt_tokens": 489,
+        "generated_tokens": 250,
+        "elapsed_ms": 3076.3,
+        "attempts_without_usage": 0
+      }
+    },
+    {
+      "section": "210",
+      "status": "compared",
+      "cases": 4,
+      "disagreements": 2,
+      "witnesses": [
+        {
+          "inputs": {
+            "reasonable_at_arms_length": false,
+            "less_favourable_to_related_party": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "reasonable_at_arms_length": true,
+            "less_favourable_to_related_party": false
+          },
+          "draft": false,
+          "model": true
+        }
+      ],
+      "usage": {
+        "attempts": 1,
+        "prompt_tokens": 360,
+        "generated_tokens": 185,
+        "elapsed_ms": 2448.63,
+        "attempts_without_usage": 0
+      }
+    },
+    {
+      "section": "212_2",
+      "status": "compared",
+      "cases": 32,
+      "disagreements": 4,
+      "witnesses": [
+        {
+          "inputs": {
+            "related_party_officer": true,
+            "specified_defence_payment": true,
+            "section_199a_not_applicable": false,
+            "repayment_if_nonindemnifiable": false,
+            "reasonable_for_giver": true
+          },
+          "draft": true,
+          "model": false
+        },
+        {
+          "inputs": {
+            "related_party_officer": true,
+            "specified_defence_payment": true,
+            "section_199a_not_applicable": false,
+            "repayment_if_nonindemnifiable": true,
+            "reasonable_for_giver": false
+          },
+          "draft": true,
+          "model": false
+        },
+        {
+          "inputs": {
+            "related_party_officer": true,
+            "specified_defence_payment": true,
+            "section_199a_not_applicable": true,
+            "repayment_if_nonindemnifiable": false,
+            "reasonable_for_giver": false
+          },
+          "draft": true,
+          "model": false
+        },
+        {
+          "inputs": {
+            "related_party_officer": true,
+            "specified_defence_payment": true,
+            "section_199a_not_applicable": true,
+            "repayment_if_nonindemnifiable": true,
+            "reasonable_for_giver": false
+          },
+          "draft": true,
+          "model": false
+        }
+      ],
+      "usage": {
+        "attempts": 1,
+        "prompt_tokens": 501,
+        "generated_tokens": 330,
+        "elapsed_ms": 4510.1,
+        "attempts_without_usage": 0
+      }
+    },
+    {
+      "section": "213_2",
+      "status": "compared",
+      "cases": 16,
+      "disagreements": 0,
+      "witnesses": [],
+      "usage": {
+        "attempts": 1,
+        "prompt_tokens": 446,
+        "generated_tokens": 201,
+        "elapsed_ms": 2407.71,
+        "attempts_without_usage": 0
+      }
+    }
+  ],
+  "limits": "Section 208(1) assumes the related-party scope. Sections 210, 212(2) and 213(2) compare the supplied exception and aggregation findings. Drafts remain unreviewed."
+}

@@ -1,0 +1,100 @@
+{
+  "source_key": "freedom-of-information-act-1982",
+  "version_id": "C2026C00433",
+  "source_sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e",
+  "provision": "33",
+  "provision_key": "v3:f2667ac50e70c774d21dd5464055b566062868d7a4b20a4efdd55cfbdac5aa8b",
+  "provision_sha256": "9f9dd99a04b7eccd17e28793fcd2d7e915b9d9eca1d633aaa9611a751dea6133",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "33": {
+      "start": 0,
+      "end": 759,
+      "sha256": "9f9dd99a04b7eccd17e28793fcd2d7e915b9d9eca1d633aaa9611a751dea6133"
+    }
+  },
+  "rules": [
+    {
+      "id": "foi_security_damage",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "securityDamage",
+        "defenceDamage",
+        "internationalRelationsDamage"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "securityDamage"
+          },
+          {
+            "var": "defenceDamage"
+          },
+          {
+            "var": "internationalRelationsDamage"
+          }
+        ]
+      },
+      "review_note": "Paragraph 33(a) covers damage or reasonably expected damage to Commonwealth security, defence or international relations. Inputs include the statutory expectation threshold.",
+      "passage_ids": [
+        "33"
+      ]
+    },
+    {
+      "id": "foi_security_confidence",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "wouldDivulge",
+        "communicatedInConfidence",
+        "qualifyingSender",
+        "qualifyingRecipient"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "wouldDivulge"
+          },
+          {
+            "var": "communicatedInConfidence"
+          },
+          {
+            "var": "qualifyingSender"
+          },
+          {
+            "var": "qualifyingRecipient"
+          }
+        ]
+      },
+      "review_note": "Paragraph 33(b) requires disclosure of information communicated in confidence by or on behalf of a foreign government, its authority or an international organisation to a specified Commonwealth recipient.",
+      "passage_ids": [
+        "33"
+      ]
+    },
+    {
+      "id": "foi_security_exempt",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "damageGround",
+        "confidenceGround"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "damageGround"
+          },
+          {
+            "var": "confidenceGround"
+          }
+        ]
+      },
+      "review_note": "Section 33 exempts a document on either paragraph (a) or paragraph (b) grounds.",
+      "passage_ids": [
+        "33"
+      ]
+    }
+  ]
+}

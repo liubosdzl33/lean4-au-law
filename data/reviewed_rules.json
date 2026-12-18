@@ -195893,6 +195893,944 @@
       "excerpt_sha256": "ed54161d05868b2527492d0dbcd223cebc66a98e7c26ec6fa67c0194bdb8d970",
       "reviewed_on": "2026-12-18",
       "locator": "Part III — Access to documents / section 27A Consultation—documents affecting personal privacy"
+    },
+    {
+      "id": "foi_charge_notice_required",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 29(1) requires written notice when liability for a charge is decided under the regulations.",
+      "boolean_inputs": [
+        "liabilityDecidedUnderRegulations"
+      ],
+      "formula": {
+        "var": "liabilityDecidedUnderRegulations"
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "29",
+      "provision_key": "v3:490d001a76f38ad5c7b2d4f3a450eb27fc5b2cd9c4d485857eba2cf73fc9e4b8",
+      "extractor_version": 5,
+      "excerpt_sha256": "259f7032a445e9122c56f612a1bcb17ae778ecb701fda4c29db4aa019297a1fa",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part III — Access to documents / section 29 Charges"
+    },
+    {
+      "id": "foi_charge_notice_complete",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraphs 29(1)(a)–(g) specify the notice contents. Inputs for period, options and factors denote the full statutory information, including any allowed further period and reasons for a contention.",
+      "boolean_inputs": [
+        "written",
+        "liability",
+        "preliminaryAmount",
+        "basis",
+        "contentionRight",
+        "reductionFactors",
+        "depositAmount",
+        "responsePeriod",
+        "responseOptions",
+        "withdrawalWarning"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "written"
+          },
+          {
+            "var": "liability"
+          },
+          {
+            "var": "preliminaryAmount"
+          },
+          {
+            "var": "basis"
+          },
+          {
+            "var": "contentionRight"
+          },
+          {
+            "var": "reductionFactors"
+          },
+          {
+            "var": "depositAmount"
+          },
+          {
+            "var": "responsePeriod"
+          },
+          {
+            "var": "responseOptions"
+          },
+          {
+            "var": "withdrawalWarning"
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "29",
+      "provision_key": "v3:490d001a76f38ad5c7b2d4f3a450eb27fc5b2cd9c4d485857eba2cf73fc9e4b8",
+      "extractor_version": 5,
+      "excerpt_sha256": "259f7032a445e9122c56f612a1bcb17ae778ecb701fda4c29db4aa019297a1fa",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part III — Access to documents / section 29 Charges"
+    },
+    {
+      "id": "foi_charge_response_days",
+      "kind": "reviewed_natural_constant",
+      "review_note": "Paragraph 29(1)(f) provides 30 days after notice, or a further period allowed by the agency or Minister.",
+      "unit": "days",
+      "value": 30,
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "29",
+      "provision_key": "v3:490d001a76f38ad5c7b2d4f3a450eb27fc5b2cd9c4d485857eba2cf73fc9e4b8",
+      "extractor_version": 5,
+      "excerpt_sha256": "259f7032a445e9122c56f612a1bcb17ae778ecb701fda4c29db4aa019297a1fa",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part III — Access to documents / section 29 Charges"
+    },
+    {
+      "id": "foi_charge_deemed_withdrawn",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 29(2) deems withdrawal if the applicant fails to notify in the manner and time in 29(1)(f).",
+      "boolean_inputs": [
+        "responsePeriodEnded",
+        "validResponse"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "responsePeriodEnded"
+          },
+          {
+            "not": {
+              "var": "validResponse"
+            }
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "29",
+      "provision_key": "v3:490d001a76f38ad5c7b2d4f3a450eb27fc5b2cd9c4d485857eba2cf73fc9e4b8",
+      "extractor_version": 5,
+      "excerpt_sha256": "259f7032a445e9122c56f612a1bcb17ae778ecb701fda4c29db4aa019297a1fa",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part III — Access to documents / section 29 Charges"
+    },
+    {
+      "id": "foi_charge_wait_satisfied",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 29(3) bars imposing a charge until notification in the specified manner or expiry of the period. Other requirements may still apply.",
+      "boolean_inputs": [
+        "validResponse",
+        "responsePeriodEnded"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "validResponse"
+          },
+          {
+            "var": "responsePeriodEnded"
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "29",
+      "provision_key": "v3:490d001a76f38ad5c7b2d4f3a450eb27fc5b2cd9c4d485857eba2cf73fc9e4b8",
+      "extractor_version": 5,
+      "excerpt_sha256": "259f7032a445e9122c56f612a1bcb17ae778ecb701fda4c29db4aa019297a1fa",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part III — Access to documents / section 29 Charges"
+    },
+    {
+      "id": "foi_charge_response_valid",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph 29(1)(f) specifies written timely agreement, a reasoned contention, or withdrawal.",
+      "boolean_inputs": [
+        "writtenToAgencyOrMinister",
+        "timely",
+        "agreesToPay",
+        "contestsWithReasons",
+        "withdraws"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "writtenToAgencyOrMinister"
+          },
+          {
+            "var": "timely"
+          },
+          {
+            "or": [
+              {
+                "var": "agreesToPay"
+              },
+              {
+                "var": "contestsWithReasons"
+              },
+              {
+                "var": "withdraws"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "29",
+      "provision_key": "v3:490d001a76f38ad5c7b2d4f3a450eb27fc5b2cd9c4d485857eba2cf73fc9e4b8",
+      "extractor_version": 5,
+      "excerpt_sha256": "259f7032a445e9122c56f612a1bcb17ae778ecb701fda4c29db4aa019297a1fa",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part III — Access to documents / section 29 Charges"
+    },
+    {
+      "id": "foi_charge_reduction_power",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 29(4) permits reduction or non-imposition when the notified contention seeks that outcome.",
+      "boolean_inputs": [
+        "notifiedUnderTwo",
+        "contendsReduceOrWaive"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "notifiedUnderTwo"
+          },
+          {
+            "var": "contendsReduceOrWaive"
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "29",
+      "provision_key": "v3:490d001a76f38ad5c7b2d4f3a450eb27fc5b2cd9c4d485857eba2cf73fc9e4b8",
+      "extractor_version": 5,
+      "excerpt_sha256": "259f7032a445e9122c56f612a1bcb17ae778ecb701fda4c29db4aa019297a1fa",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part III — Access to documents / section 29 Charges"
+    },
+    {
+      "id": "foi_charge_factors_required",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 29(5) requires consideration of hardship to the applicant or represented person and public interest, including a substantial section of the public. Other matters may be considered.",
+      "boolean_inputs": [
+        "decidingReductionOrWaiver",
+        "hardshipConsidered",
+        "publicInterestConsidered"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "decidingReductionOrWaiver"
+          },
+          {
+            "var": "hardshipConsidered"
+          },
+          {
+            "var": "publicInterestConsidered"
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "29",
+      "provision_key": "v3:490d001a76f38ad5c7b2d4f3a450eb27fc5b2cd9c4d485857eba2cf73fc9e4b8",
+      "extractor_version": 5,
+      "excerpt_sha256": "259f7032a445e9122c56f612a1bcb17ae778ecb701fda4c29db4aa019297a1fa",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part III — Access to documents / section 29 Charges"
+    },
+    {
+      "id": "foi_charge_decision_steps_required",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 29(6) requires all reasonable steps to notify as soon as practicable and no later than 30 days.",
+      "boolean_inputs": [
+        "contentionUnderOneFii"
+      ],
+      "formula": {
+        "var": "contentionUnderOneFii"
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "29",
+      "provision_key": "v3:490d001a76f38ad5c7b2d4f3a450eb27fc5b2cd9c4d485857eba2cf73fc9e4b8",
+      "extractor_version": 5,
+      "excerpt_sha256": "259f7032a445e9122c56f612a1bcb17ae778ecb701fda4c29db4aa019297a1fa",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part III — Access to documents / section 29 Charges"
+    },
+    {
+      "id": "foi_charge_decision_days",
+      "kind": "reviewed_natural_constant",
+      "review_note": "Subsection 29(6) specifies 30 days after the contention notification.",
+      "unit": "days",
+      "value": 30,
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "29",
+      "provision_key": "v3:490d001a76f38ad5c7b2d4f3a450eb27fc5b2cd9c4d485857eba2cf73fc9e4b8",
+      "extractor_version": 5,
+      "excerpt_sha256": "259f7032a445e9122c56f612a1bcb17ae778ecb701fda4c29db4aa019297a1fa",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part III — Access to documents / section 29 Charges"
+    },
+    {
+      "id": "foi_charge_preliminary_deemed",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 29(7) deems the preliminary assessment the decision on the last day if the period has elapsed without notice.",
+      "boolean_inputs": [
+        "contentionUnderOneFii",
+        "thirtyDaysElapsed",
+        "decisionNoticeReceived"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "contentionUnderOneFii"
+          },
+          {
+            "var": "thirtyDaysElapsed"
+          },
+          {
+            "not": {
+              "var": "decisionNoticeReceived"
+            }
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "29",
+      "provision_key": "v3:490d001a76f38ad5c7b2d4f3a450eb27fc5b2cd9c4d485857eba2cf73fc9e4b8",
+      "extractor_version": 5,
+      "excerpt_sha256": "259f7032a445e9122c56f612a1bcb17ae778ecb701fda4c29db4aa019297a1fa",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part III — Access to documents / section 29 Charges"
+    },
+    {
+      "id": "foi_charge_rejection_notice",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 29(8) requires written notice of a rejection and reasons for it.",
+      "boolean_inputs": [
+        "reductionContention",
+        "rejectedInWholeOrPart"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "reductionContention"
+          },
+          {
+            "var": "rejectedInWholeOrPart"
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "29",
+      "provision_key": "v3:490d001a76f38ad5c7b2d4f3a450eb27fc5b2cd9c4d485857eba2cf73fc9e4b8",
+      "extractor_version": 5,
+      "excerpt_sha256": "259f7032a445e9122c56f612a1bcb17ae778ecb701fda4c29db4aa019297a1fa",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part III — Access to documents / section 29 Charges"
+    },
+    {
+      "id": "foi_charge_rejection_notice_complete",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsections 29(8) and (9) require reasons, identity and appropriate review and complaint procedures, including applicable internal and IC review particulars.",
+      "boolean_inputs": [
+        "written",
+        "decision",
+        "reasons",
+        "nameDesignation",
+        "reviewRights",
+        "complaintRights",
+        "procedures"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "written"
+          },
+          {
+            "var": "decision"
+          },
+          {
+            "var": "reasons"
+          },
+          {
+            "var": "nameDesignation"
+          },
+          {
+            "var": "reviewRights"
+          },
+          {
+            "var": "complaintRights"
+          },
+          {
+            "var": "procedures"
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "29",
+      "provision_key": "v3:490d001a76f38ad5c7b2d4f3a450eb27fc5b2cd9c4d485857eba2cf73fc9e4b8",
+      "extractor_version": 5,
+      "excerpt_sha256": "259f7032a445e9122c56f612a1bcb17ae778ecb701fda4c29db4aa019297a1fa",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part III — Access to documents / section 29 Charges"
+    },
+    {
+      "id": "foi_charge_adjr_excluded",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 29(10) excludes section 13 of the Administrative Decisions (Judicial Review) Act 1977.",
+      "boolean_inputs": [
+        "decisionUnderEight"
+      ],
+      "formula": {
+        "var": "decisionUnderEight"
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "29",
+      "provision_key": "v3:490d001a76f38ad5c7b2d4f3a450eb27fc5b2cd9c4d485857eba2cf73fc9e4b8",
+      "extractor_version": 5,
+      "excerpt_sha256": "259f7032a445e9122c56f612a1bcb17ae778ecb701fda4c29db4aa019297a1fa",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part III — Access to documents / section 29 Charges"
+    },
+    {
+      "id": "foi_charge_notice_omission",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 29(11) permits omission of matter that would make an agency document exempt.",
+      "boolean_inputs": [
+        "inclusionWouldMakeExempt"
+      ],
+      "formula": {
+        "var": "inclusionWouldMakeExempt"
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "29",
+      "provision_key": "v3:490d001a76f38ad5c7b2d4f3a450eb27fc5b2cd9c4d485857eba2cf73fc9e4b8",
+      "extractor_version": 5,
+      "excerpt_sha256": "259f7032a445e9122c56f612a1bcb17ae778ecb701fda4c29db4aa019297a1fa",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part III — Access to documents / section 29 Charges"
+    },
+    {
+      "id": "foi_charge_pause_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 31(1) requires receipt of the specified charge liability notice before the applicable processing period ends.",
+      "boolean_inputs": [
+        "noticeUnderOneOrSix",
+        "liabilityForRequest",
+        "beforeProcessingEnd"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "noticeUnderOneOrSix"
+          },
+          {
+            "var": "liabilityForRequest"
+          },
+          {
+            "var": "beforeProcessingEnd"
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "31",
+      "provision_key": "v3:12ceffa6a2ffdd6107241bd765393c6664afdbfbf2fcea0ec9fab7b4666a4276",
+      "extractor_version": 5,
+      "excerpt_sha256": "f31580e4bf9eadfefdd527dc2171afc0a30621b5aae816f2427ecdb3d9500ce4",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part III — Access to documents / section 31 Decision to impose charge—extended period for processing request"
+    },
+    {
+      "id": "foi_charge_original_payment_end",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph 31(2)(a) identifies payment of the charge or prescribed deposit, regardless of review.",
+      "boolean_inputs": [
+        "chargePaid",
+        "prescribedDepositPaid"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "chargePaid"
+          },
+          {
+            "var": "prescribedDepositPaid"
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "31",
+      "provision_key": "v3:12ceffa6a2ffdd6107241bd765393c6664afdbfbf2fcea0ec9fab7b4666a4276",
+      "extractor_version": 5,
+      "excerpt_sha256": "f31580e4bf9eadfefdd527dc2171afc0a30621b5aae816f2427ecdb3d9500ce4",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part III — Access to documents / section 31 Decision to impose charge—extended period for processing request"
+    },
+    {
+      "id": "foi_charge_changed_payment_end",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph 31(2)(b) identifies payment of the changed charge or prescribed deposit.",
+      "boolean_inputs": [
+        "chargeChangedOnReviewOrSection29",
+        "changedChargePaidOrDeposit"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "chargeChangedOnReviewOrSection29"
+          },
+          {
+            "var": "changedChargePaidOrDeposit"
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "31",
+      "provision_key": "v3:12ceffa6a2ffdd6107241bd765393c6664afdbfbf2fcea0ec9fab7b4666a4276",
+      "extractor_version": 5,
+      "excerpt_sha256": "f31580e4bf9eadfefdd527dc2171afc0a30621b5aae816f2427ecdb3d9500ce4",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part III — Access to documents / section 31 Decision to impose charge—extended period for processing request"
+    },
+    {
+      "id": "foi_charge_waiver_end",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph 31(2)(c) identifies notice of a decision that the charge is not imposed.",
+      "boolean_inputs": [
+        "noChargeDecisionUnder29OrReview",
+        "applicantNotified"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "noChargeDecisionUnder29OrReview"
+          },
+          {
+            "var": "applicantNotified"
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "31",
+      "provision_key": "v3:12ceffa6a2ffdd6107241bd765393c6664afdbfbf2fcea0ec9fab7b4666a4276",
+      "extractor_version": 5,
+      "excerpt_sha256": "f31580e4bf9eadfefdd527dc2171afc0a30621b5aae816f2427ecdb3d9500ce4",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part III — Access to documents / section 31 Decision to impose charge—extended period for processing request"
+    },
+    {
+      "id": "foi_charge_interval_disregarded",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 31(2) disregards days from charge notice to the earliest qualifying endpoint. An endpoint must be established; no end date is inferred.",
+      "boolean_inputs": [
+        "sectionApplies",
+        "qualifyingEndpoint"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "sectionApplies"
+          },
+          {
+            "var": "qualifyingEndpoint"
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "31",
+      "provision_key": "v3:12ceffa6a2ffdd6107241bd765393c6664afdbfbf2fcea0ec9fab7b4666a4276",
+      "extractor_version": 5,
+      "excerpt_sha256": "f31580e4bf9eadfefdd527dc2171afc0a30621b5aae816f2427ecdb3d9500ce4",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part III — Access to documents / section 31 Decision to impose charge—extended period for processing request"
+    },
+    {
+      "id": "foi_exemption_independent",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph 32(a) prevents construing an exemption as limited by another exemption provision.",
+      "boolean_inputs": [
+        "thisExemptionApplies"
+      ],
+      "formula": {
+        "var": "thisExemptionApplies"
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "32",
+      "provision_key": "v3:f2c86fc5c9a6db377d66c6dcccb7ef1f387088bef6514527d76c24f729befe29",
+      "extractor_version": 5,
+      "excerpt_sha256": "9775d7826399e679afc3142379328f30cd1263fe69565eb4106678344bf40081",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part IV — Exempt documents / Division 1 — Preliminary / section 32 Interpretation"
+    },
+    {
+      "id": "foi_exemptions_coexist",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph 32(b) permits two exemption provisions to apply to the same document.",
+      "boolean_inputs": [
+        "firstExemptionApplies",
+        "secondExemptionApplies"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "firstExemptionApplies"
+          },
+          {
+            "var": "secondExemptionApplies"
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "32",
+      "provision_key": "v3:f2c86fc5c9a6db377d66c6dcccb7ef1f387088bef6514527d76c24f729befe29",
+      "extractor_version": 5,
+      "excerpt_sha256": "9775d7826399e679afc3142379328f30cd1263fe69565eb4106678344bf40081",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part IV — Exempt documents / Division 1 — Preliminary / section 32 Interpretation"
+    },
+    {
+      "id": "foi_security_damage",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph 33(a) covers damage or reasonably expected damage to Commonwealth security, defence or international relations. Inputs include the statutory expectation threshold.",
+      "boolean_inputs": [
+        "securityDamage",
+        "defenceDamage",
+        "internationalRelationsDamage"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "securityDamage"
+          },
+          {
+            "var": "defenceDamage"
+          },
+          {
+            "var": "internationalRelationsDamage"
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "33",
+      "provision_key": "v3:f2667ac50e70c774d21dd5464055b566062868d7a4b20a4efdd55cfbdac5aa8b",
+      "extractor_version": 5,
+      "excerpt_sha256": "9f9dd99a04b7eccd17e28793fcd2d7e915b9d9eca1d633aaa9611a751dea6133",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part IV — Exempt documents / Division 2 — Exemptions / section 33 Documents affecting national security, defence or international relations"
+    },
+    {
+      "id": "foi_security_confidence",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph 33(b) requires disclosure of information communicated in confidence by or on behalf of a foreign government, its authority or an international organisation to a specified Commonwealth recipient.",
+      "boolean_inputs": [
+        "wouldDivulge",
+        "communicatedInConfidence",
+        "qualifyingSender",
+        "qualifyingRecipient"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "wouldDivulge"
+          },
+          {
+            "var": "communicatedInConfidence"
+          },
+          {
+            "var": "qualifyingSender"
+          },
+          {
+            "var": "qualifyingRecipient"
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "33",
+      "provision_key": "v3:f2667ac50e70c774d21dd5464055b566062868d7a4b20a4efdd55cfbdac5aa8b",
+      "extractor_version": 5,
+      "excerpt_sha256": "9f9dd99a04b7eccd17e28793fcd2d7e915b9d9eca1d633aaa9611a751dea6133",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part IV — Exempt documents / Division 2 — Exemptions / section 33 Documents affecting national security, defence or international relations"
+    },
+    {
+      "id": "foi_security_exempt",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 33 exempts a document on either paragraph (a) or paragraph (b) grounds.",
+      "boolean_inputs": [
+        "damageGround",
+        "confidenceGround"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "damageGround"
+          },
+          {
+            "var": "confidenceGround"
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "33",
+      "provision_key": "v3:f2667ac50e70c774d21dd5464055b566062868d7a4b20a4efdd55cfbdac5aa8b",
+      "extractor_version": 5,
+      "excerpt_sha256": "9f9dd99a04b7eccd17e28793fcd2d7e915b9d9eca1d633aaa9611a751dea6133",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part IV — Exempt documents / Division 2 — Exemptions / section 33 Documents affecting national security, defence or international relations"
+    },
+    {
+      "id": "foi_cabinet_submission",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph 34(1)(a) requires submission or ministerial proposal and dominant purpose of submission for Cabinet consideration.",
+      "boolean_inputs": [
+        "submittedOrMinisterProposed",
+        "dominantSubmissionPurpose"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "submittedOrMinisterProposed"
+          },
+          {
+            "var": "dominantSubmissionPurpose"
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "34",
+      "provision_key": "v3:85ea089705fe69d81aaa4301291a7a3512bab21fb9186325eeeb3719e6cbe01f",
+      "extractor_version": 5,
+      "excerpt_sha256": "2bf5d6858ff5306f6c9d26d213a554befa71b9e49b450871725fe3b49e084083",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part IV — Exempt documents / Division 2 — Exemptions / section 34 Cabinet documents"
+    },
+    {
+      "id": "foi_cabinet_briefing",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph 34(1)(c) covers documents created for the dominant purpose of briefing a Minister on a paragraph (a) document.",
+      "boolean_inputs": [
+        "dominantBriefingPurpose",
+        "paragraphADocument"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "dominantBriefingPurpose"
+          },
+          {
+            "var": "paragraphADocument"
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "34",
+      "provision_key": "v3:85ea089705fe69d81aaa4301291a7a3512bab21fb9186325eeeb3719e6cbe01f",
+      "extractor_version": 5,
+      "excerpt_sha256": "2bf5d6858ff5306f6c9d26d213a554befa71b9e49b450871725fe3b49e084083",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part IV — Exempt documents / Division 2 — Exemptions / section 34 Cabinet documents"
+    },
+    {
+      "id": "foi_cabinet_draft",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph 34(1)(d) covers drafts of paragraph (a), (b) or (c) documents.",
+      "boolean_inputs": [
+        "draftOfA",
+        "draftOfB",
+        "draftOfC"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "draftOfA"
+          },
+          {
+            "var": "draftOfB"
+          },
+          {
+            "var": "draftOfC"
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "34",
+      "provision_key": "v3:85ea089705fe69d81aaa4301291a7a3512bab21fb9186325eeeb3719e6cbe01f",
+      "extractor_version": 5,
+      "excerpt_sha256": "2bf5d6858ff5306f6c9d26d213a554befa71b9e49b450871725fe3b49e084083",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part IV — Exempt documents / Division 2 — Exemptions / section 34 Cabinet documents"
+    },
+    {
+      "id": "foi_cabinet_general",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 34(1) lists the four general grounds. Exceptions in subsections (5) and (6) are considered separately.",
+      "boolean_inputs": [
+        "submission",
+        "officialRecord",
+        "briefing",
+        "draft"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "submission"
+          },
+          {
+            "var": "officialRecord"
+          },
+          {
+            "var": "briefing"
+          },
+          {
+            "var": "draft"
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "34",
+      "provision_key": "v3:85ea089705fe69d81aaa4301291a7a3512bab21fb9186325eeeb3719e6cbe01f",
+      "extractor_version": 5,
+      "excerpt_sha256": "2bf5d6858ff5306f6c9d26d213a554befa71b9e49b450871725fe3b49e084083",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part IV — Exempt documents / Division 2 — Exemptions / section 34 Cabinet documents"
+    },
+    {
+      "id": "foi_cabinet_copy_extent",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 34(2) exempts to the extent of a copy, part or extract of a subsection (1) document.",
+      "boolean_inputs": [
+        "copyPartOrExtract",
+        "sourceUnderOne"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "copyPartOrExtract"
+          },
+          {
+            "var": "sourceUnderOne"
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "34",
+      "provision_key": "v3:85ea089705fe69d81aaa4301291a7a3512bab21fb9186325eeeb3719e6cbe01f",
+      "extractor_version": 5,
+      "excerpt_sha256": "2bf5d6858ff5306f6c9d26d213a554befa71b9e49b450871725fe3b49e084083",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part IV — Exempt documents / Division 2 — Exemptions / section 34 Cabinet documents"
+    },
+    {
+      "id": "foi_cabinet_deliberation",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 34(3) protects information revealing a Cabinet deliberation or decision unless its existence was officially disclosed.",
+      "boolean_inputs": [
+        "wouldRevealDeliberationOrDecision",
+        "existenceOfficiallyDisclosed"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "wouldRevealDeliberationOrDecision"
+          },
+          {
+            "not": {
+              "var": "existenceOfficiallyDisclosed"
+            }
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "34",
+      "provision_key": "v3:85ea089705fe69d81aaa4301291a7a3512bab21fb9186325eeeb3719e6cbe01f",
+      "extractor_version": 5,
+      "excerpt_sha256": "2bf5d6858ff5306f6c9d26d213a554befa71b9e49b450871725fe3b49e084083",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part IV — Exempt documents / Division 2 — Exemptions / section 34 Cabinet documents"
+    },
+    {
+      "id": "foi_cabinet_attachment_alone_insufficient",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 34(4) prevents exemption solely because of attachment to a covered document. The attachment may independently qualify.",
+      "boolean_inputs": [
+        "attachmentOnly"
+      ],
+      "formula": {
+        "var": "attachmentOnly"
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "34",
+      "provision_key": "v3:85ea089705fe69d81aaa4301291a7a3512bab21fb9186325eeeb3719e6cbe01f",
+      "extractor_version": 5,
+      "excerpt_sha256": "2bf5d6858ff5306f6c9d26d213a554befa71b9e49b450871725fe3b49e084083",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part IV — Exempt documents / Division 2 — Exemptions / section 34 Cabinet documents"
+    },
+    {
+      "id": "foi_cabinet_exemption_available",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 34(5) excludes a document by which a Cabinet decision is officially published.",
+      "boolean_inputs": [
+        "otherwiseExempt",
+        "officialPublication"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "otherwiseExempt"
+          },
+          {
+            "not": {
+              "var": "officialPublication"
+            }
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "34",
+      "provision_key": "v3:85ea089705fe69d81aaa4301291a7a3512bab21fb9186325eeeb3719e6cbe01f",
+      "extractor_version": 5,
+      "excerpt_sha256": "2bf5d6858ff5306f6c9d26d213a554befa71b9e49b450871725fe3b49e084083",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part IV — Exempt documents / Division 2 — Exemptions / section 34 Cabinet documents"
+    },
+    {
+      "id": "foi_cabinet_factual_excluded",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 34(6) excludes purely factual material from this section unless disclosure would reveal a deliberation or decision whose existence has not been officially disclosed.",
+      "boolean_inputs": [
+        "coveredUnderOneToThree",
+        "purelyFactual",
+        "wouldRevealDeliberationOrDecision",
+        "existenceOfficiallyDisclosed"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "coveredUnderOneToThree"
+          },
+          {
+            "var": "purelyFactual"
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "wouldRevealDeliberationOrDecision"
+                }
+              },
+              {
+                "var": "existenceOfficiallyDisclosed"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "34",
+      "provision_key": "v3:85ea089705fe69d81aaa4301291a7a3512bab21fb9186325eeeb3719e6cbe01f",
+      "extractor_version": 5,
+      "excerpt_sha256": "2bf5d6858ff5306f6c9d26d213a554befa71b9e49b450871725fe3b49e084083",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part IV — Exempt documents / Division 2 — Exemptions / section 34 Cabinet documents"
     }
   ]
 }

@@ -1,0 +1,102 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T07:41:02.937107+00:00",
+  "source": {
+    "key": "freedom-of-information-act-1982",
+    "title": "Freedom of Information Act 1982",
+    "version_id": "C2026C00433",
+    "url": "https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub",
+    "sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e"
+  },
+  "provision": "34",
+  "provision_key": "v3:85ea089705fe69d81aaa4301291a7a3512bab21fb9186325eeeb3719e6cbe01f",
+  "locator": "Part IV — Exempt documents / Division 2 — Exemptions / section 34 Cabinet documents",
+  "extractor_version": 5,
+  "provision_sha256": "2bf5d6858ff5306f6c9d26d213a554befa71b9e49b450871725fe3b49e084083",
+  "focus": "6",
+  "focus_span": {
+    "start": 1298,
+    "end": 1656,
+    "sha256": "8653cd7809e2f9f750919bc3706cfe0d8835a32e3677ecc7291625e1ded8235b"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When is purely factual material not exempt by section 34(6)?",
+  "usage": {
+    "elapsed_ms": 1924.64,
+    "prompt_sha256": "72b59574b32a6ba6c22e3f3603db08931c344e3c16af4a596aa9c058eac7f98d",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 366,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 169,
+    "load_duration_ns": 133394616
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1924.64,
+        "prompt_sha256": "72b59574b32a6ba6c22e3f3603db08931c344e3c16af4a596aa9c058eac7f98d",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 366,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 169,
+        "load_duration_ns": 133394616
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "is_purely_factual_material_not_exempt",
+    "meaning": "true means the information consists of purely factual material and does not meet the conditions in subsection (6)(a) and (6)(b)",
+    "inputs": [
+      "purely_factual_material",
+      "not_reveal_cabinet_deliberation",
+      "existence_disclosed"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "purely_factual_material",
+          "value": true
+        },
+        {
+          "input": "not_reveal_cabinet_deliberation",
+          "value": true
+        },
+        {
+          "input": "existence_disclosed",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3",
+    "limitations": [
+      "the legal interpretation of 'purely factual material' is not modeled",
+      "the determination of Cabinet deliberation or decision is not modeled"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "purely_factual_material"
+      },
+      {
+        "var": "not_reveal_cabinet_deliberation"
+      },
+      {
+        "var": "existence_disclosed"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 1298,
+    "end": 1656,
+    "sha256": "8653cd7809e2f9f750919bc3706cfe0d8835a32e3677ecc7291625e1ded8235b"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

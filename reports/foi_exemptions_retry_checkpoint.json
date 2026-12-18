@@ -1,0 +1,12 @@
+{
+  "updated_at_utc": "2026-12-18T07:41:56.601104+00:00",
+  "jobs_sha256": "0d8299ecb13fd6dc7a2aec36c19c4314f8df2badfb48bea0da7aa881077ed4ea",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "foi-exemptions-coexist",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "fe126bad74276a81e2fcfb1e4f9149f4309a00f2c557ba1887cff67a8a2e0e40"
+    }
+  ]
+}

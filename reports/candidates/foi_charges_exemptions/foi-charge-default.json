@@ -1,0 +1,94 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T07:40:08.015786+00:00",
+  "source": {
+    "key": "freedom-of-information-act-1982",
+    "title": "Freedom of Information Act 1982",
+    "version_id": "C2026C00433",
+    "url": "https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub",
+    "sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e"
+  },
+  "provision": "29",
+  "provision_key": "v3:490d001a76f38ad5c7b2d4f3a450eb27fc5b2cd9c4d485857eba2cf73fc9e4b8",
+  "locator": "Part III — Access to documents / section 29 Charges",
+  "extractor_version": 5,
+  "provision_sha256": "259f7032a445e9122c56f612a1bcb17ae778ecb701fda4c29db4aa019297a1fa",
+  "focus": "7",
+  "focus_span": {
+    "start": 3408,
+    "end": 3963,
+    "sha256": "f552f9e8725d3bd940adc2cc16ca169ddbbcc5280578143f56c3b538dbb607dc"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When is the preliminary charge assessment deemed the decision under subsection 29(7)?",
+  "usage": {
+    "elapsed_ms": 1452.07,
+    "prompt_sha256": "7acd26423e6261fbc866956f844a59b2d314b7099125f917e1b456de217fa338",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 413,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 125,
+    "load_duration_ns": 133470470
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1452.07,
+        "prompt_sha256": "7acd26423e6261fbc866956f844a59b2d314b7099125f917e1b456de217fa338",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 413,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 125,
+        "load_duration_ns": 133470470
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "preliminary_charge_assessment_deemed_decision",
+    "meaning": "the preliminary charge assessment is considered the official decision under subsection 29(7)",
+    "inputs": [
+      "period_30_days_elapsed",
+      "notice_of_decision_not_received"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "period_30_days_elapsed",
+          "value": true
+        },
+        {
+          "input": "notice_of_decision_not_received",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2, L3",
+    "limitations": [
+      "the legal effect of the deemed decision",
+      "the procedural requirements for the deemed decision"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "period_30_days_elapsed"
+      },
+      {
+        "var": "notice_of_decision_not_received"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 3416,
+    "end": 3610,
+    "sha256": "384f9acf7b24991275e4ec6d953291558a2557e8a178fead897968ef75d18758"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

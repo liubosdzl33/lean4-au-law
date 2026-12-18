@@ -1,0 +1,738 @@
+{
+  "method": "Exhaustive Boolean comparison under supplied bindings and domain.",
+  "limits": "Agreement does not establish source fidelity. No drafts are approved.",
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/foi_charges_exemptions/foi-charge-withdrawal.json",
+      "candidate_sha256": "1ea9a282a15ffeb1d4b7ae30cfae21e29ee2b099cb1924060482591a5833661b",
+      "source_key": "freedom-of-information-act-1982",
+      "version_id": "C2026C00433",
+      "source_sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e",
+      "provision_key": "v3:490d001a76f38ad5c7b2d4f3a450eb27fc5b2cd9c4d485857eba2cf73fc9e4b8",
+      "reviewed_rule": "foi_charge_deemed_withdrawn",
+      "reviewed_formula_sha256": "da88d89bd2fd636e68e8a42f54d154c228f04a9b93c988d5013a6a8f78699993",
+      "assumptions": "The applicant notice is a valid response under paragraph 29(1)(f).",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/foi_charges_exemptions/foi-charge-impose.json",
+      "candidate_sha256": "d47c9a27434f5c2e3c4560dcbf96861c4587829b048900b0f3c82ab1cfa2d82b",
+      "source_key": "freedom-of-information-act-1982",
+      "version_id": "C2026C00433",
+      "source_sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e",
+      "provision_key": "v3:490d001a76f38ad5c7b2d4f3a450eb27fc5b2cd9c4d485857eba2cf73fc9e4b8",
+      "reviewed_rule": "foi_charge_wait_satisfied",
+      "reviewed_formula_sha256": "bf9373ffd909c7bcdcf2f71a0a8df2abbfb7ce74c0800d648a15cb81c3cd6d3b",
+      "assumptions": "Notice given means a valid applicant response. This compares the waiting condition alone.",
+      "assignments": 4,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "assignment": {
+            "valid": false,
+            "ended": true
+          },
+          "candidate_inputs": {
+            "notice_given": false,
+            "period_expired": true
+          },
+          "reviewed_inputs": {
+            "validResponse": false,
+            "responsePeriodEnded": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "valid": true,
+            "ended": false
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "period_expired": false
+          },
+          "reviewed_inputs": {
+            "validResponse": true,
+            "responsePeriodEnded": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/foi_charges_exemptions/foi-charge-reduction.json",
+      "candidate_sha256": "6d406b91b303369382fab7ab9b0aa071a990705f1c97d46ee7a5af160bc36482",
+      "source_key": "freedom-of-information-act-1982",
+      "version_id": "C2026C00433",
+      "source_sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e",
+      "provision_key": "v3:490d001a76f38ad5c7b2d4f3a450eb27fc5b2cd9c4d485857eba2cf73fc9e4b8",
+      "reviewed_rule": "foi_charge_reduction_power",
+      "reviewed_formula_sha256": "61f0c5b7814dcc50cae6abfa9b1e8f9a4b8bf96214c1bacb879eefc62c643ea1",
+      "assumptions": "Notice means notification under subsection 29(2) in the manner required by paragraph 29(1)(f)(ii).",
+      "assignments": 4,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "assignment": {
+            "notified": true,
+            "seeksReduction": false
+          },
+          "candidate_inputs": {
+            "notice_given": true
+          },
+          "reviewed_inputs": {
+            "notifiedUnderTwo": true,
+            "contendsReduceOrWaive": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/foi_charges_exemptions/foi-charge-default.json",
+      "candidate_sha256": "dade51a0dbdc7a73a992e2560259e9803b6e7dbee213dbdf0dd4e7c80e7cb2aa",
+      "source_key": "freedom-of-information-act-1982",
+      "version_id": "C2026C00433",
+      "source_sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e",
+      "provision_key": "v3:490d001a76f38ad5c7b2d4f3a450eb27fc5b2cd9c4d485857eba2cf73fc9e4b8",
+      "reviewed_rule": "foi_charge_preliminary_deemed",
+      "reviewed_formula_sha256": "c8b39c057a93a7fa9e7d272c3b03fafe89d250fcb40b6d8856bb3168b223edc9",
+      "assumptions": "A qualifying contention has been notified.",
+      "assignments": 8,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "assignment": {
+            "contention": false,
+            "elapsed": true,
+            "received": false
+          },
+          "candidate_inputs": {
+            "period_30_days_elapsed": true,
+            "notice_of_decision_not_received": true
+          },
+          "reviewed_inputs": {
+            "contentionUnderOneFii": false,
+            "thirtyDaysElapsed": true,
+            "decisionNoticeReceived": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/foi_charges_exemptions/foi-charge-reject.json",
+      "candidate_sha256": "a199dce9bf2edc75e3688009cd0f11be84c1e1049a7b3fcb1d4d00c99c21153d",
+      "source_key": "freedom-of-information-act-1982",
+      "version_id": "C2026C00433",
+      "source_sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e",
+      "provision_key": "v3:490d001a76f38ad5c7b2d4f3a450eb27fc5b2cd9c4d485857eba2cf73fc9e4b8",
+      "reviewed_rule": "foi_charge_rejection_notice",
+      "reviewed_formula_sha256": "ffc592ece81f285ed0e5a02795f8046a9e81e91450d17adb261b9d01ecffc927",
+      "assumptions": "The contention seeks reduction or non-imposition and rejection includes partial rejection.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/foi_charges_exemptions/foi-processing-charge.json",
+      "candidate_sha256": "e34929a44fa6f0fb75b44c25d14be72ce5d6cce6821e1ea3a3b7d9920c637295",
+      "source_key": "freedom-of-information-act-1982",
+      "version_id": "C2026C00433",
+      "source_sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e",
+      "provision_key": "v3:12ceffa6a2ffdd6107241bd765393c6664afdbfbf2fcea0ec9fab7b4666a4276",
+      "reviewed_rule": "foi_charge_pause_scope",
+      "reviewed_formula_sha256": "a83fe75269efa765f6f3b9b39c2a38ea8f69e9bc20c1ba8b7e4a0ee353b7715f",
+      "assumptions": "Notice denotes a notice under subsection 29(1) or (6). Liability for this request is assessed separately.",
+      "assignments": 8,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "assignment": {
+            "notice": true,
+            "liability": false,
+            "before": true
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "processing_period_not_expired": true
+          },
+          "reviewed_inputs": {
+            "noticeUnderOneOrSix": true,
+            "liabilityForRequest": false,
+            "beforeProcessingEnd": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/foi_charges_exemptions/foi-processing-pause.json",
+      "candidate_sha256": "649a5355b38198f644323fb192e123cba00c6124814ec96c8152a124847bada3",
+      "source_key": "freedom-of-information-act-1982",
+      "version_id": "C2026C00433",
+      "source_sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e",
+      "provision_key": "v3:12ceffa6a2ffdd6107241bd765393c6664afdbfbf2fcea0ec9fab7b4666a4276",
+      "reviewed_rule": "foi_charge_interval_disregarded",
+      "reviewed_formula_sha256": "1e1117b22449af06da19f5cba0c2e400a6df895391b197698c5d9203393eadc6",
+      "assumptions": "Section 31 applies. Each event includes the statutory qualification, including notification for a waiver.",
+      "assignments": 8,
+      "differences": 6,
+      "counterexamples": [
+        {
+          "assignment": {
+            "scope": true,
+            "paid": false,
+            "changed": false,
+            "waived": true
+          },
+          "candidate_inputs": {
+            "charge_paid": false,
+            "charge_paid_as_changed": false,
+            "charge_not_imposed": true
+          },
+          "reviewed_inputs": {
+            "sectionApplies": true,
+            "qualifyingEndpoint": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "scope": true,
+            "paid": false,
+            "changed": true,
+            "waived": false
+          },
+          "candidate_inputs": {
+            "charge_paid": false,
+            "charge_paid_as_changed": true,
+            "charge_not_imposed": false
+          },
+          "reviewed_inputs": {
+            "sectionApplies": true,
+            "qualifyingEndpoint": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "scope": true,
+            "paid": false,
+            "changed": true,
+            "waived": true
+          },
+          "candidate_inputs": {
+            "charge_paid": false,
+            "charge_paid_as_changed": true,
+            "charge_not_imposed": true
+          },
+          "reviewed_inputs": {
+            "sectionApplies": true,
+            "qualifyingEndpoint": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "scope": true,
+            "paid": true,
+            "changed": false,
+            "waived": false
+          },
+          "candidate_inputs": {
+            "charge_paid": true,
+            "charge_paid_as_changed": false,
+            "charge_not_imposed": false
+          },
+          "reviewed_inputs": {
+            "sectionApplies": true,
+            "qualifyingEndpoint": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "scope": true,
+            "paid": true,
+            "changed": false,
+            "waived": true
+          },
+          "candidate_inputs": {
+            "charge_paid": true,
+            "charge_paid_as_changed": false,
+            "charge_not_imposed": true
+          },
+          "reviewed_inputs": {
+            "sectionApplies": true,
+            "qualifyingEndpoint": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "scope": true,
+            "paid": true,
+            "changed": true,
+            "waived": false
+          },
+          "candidate_inputs": {
+            "charge_paid": true,
+            "charge_paid_as_changed": true,
+            "charge_not_imposed": false
+          },
+          "reviewed_inputs": {
+            "sectionApplies": true,
+            "qualifyingEndpoint": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/foi_charges_exemptions/foi-exemptions-coexist.json",
+      "candidate_sha256": "fe126bad74276a81e2fcfb1e4f9149f4309a00f2c557ba1887cff67a8a2e0e40",
+      "source_key": "freedom-of-information-act-1982",
+      "version_id": "C2026C00433",
+      "source_sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e",
+      "provision_key": "v3:f2c86fc5c9a6db377d66c6dcccb7ef1f387088bef6514527d76c24f729befe29",
+      "reviewed_rule": "foi_exemptions_coexist",
+      "reviewed_formula_sha256": "a7803f59d1bed6037b25e258450dbbf79272f2c8ec6f661b14d7890e3b525ab5",
+      "assumptions": "Both inputs describe independent exemption provisions applying to the same document.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/foi_charges_exemptions/foi-security-damage.json",
+      "candidate_sha256": "c1b3f86ca7e823a80213465c2cdf9a04f7374203604095f692a77cc09ff05b71",
+      "source_key": "freedom-of-information-act-1982",
+      "version_id": "C2026C00433",
+      "source_sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e",
+      "provision_key": "v3:f2667ac50e70c774d21dd5464055b566062868d7a4b20a4efdd55cfbdac5aa8b",
+      "reviewed_rule": "foi_security_damage",
+      "reviewed_formula_sha256": "48b0e2de1d4d863342afdf743ff8161653c91a48b6fc52ea62dc70f7f927d02d",
+      "assumptions": "Each damage input includes actual or reasonably expected damage under paragraph 33(a).",
+      "assignments": 8,
+      "differences": 6,
+      "counterexamples": [
+        {
+          "assignment": {
+            "security": false,
+            "defence": false,
+            "international": true
+          },
+          "candidate_inputs": {
+            "security_damage": false,
+            "defence_damage": false,
+            "international_relations_damage": true
+          },
+          "reviewed_inputs": {
+            "securityDamage": false,
+            "defenceDamage": false,
+            "internationalRelationsDamage": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "security": false,
+            "defence": true,
+            "international": false
+          },
+          "candidate_inputs": {
+            "security_damage": false,
+            "defence_damage": true,
+            "international_relations_damage": false
+          },
+          "reviewed_inputs": {
+            "securityDamage": false,
+            "defenceDamage": true,
+            "internationalRelationsDamage": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "security": false,
+            "defence": true,
+            "international": true
+          },
+          "candidate_inputs": {
+            "security_damage": false,
+            "defence_damage": true,
+            "international_relations_damage": true
+          },
+          "reviewed_inputs": {
+            "securityDamage": false,
+            "defenceDamage": true,
+            "internationalRelationsDamage": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "security": true,
+            "defence": false,
+            "international": false
+          },
+          "candidate_inputs": {
+            "security_damage": true,
+            "defence_damage": false,
+            "international_relations_damage": false
+          },
+          "reviewed_inputs": {
+            "securityDamage": true,
+            "defenceDamage": false,
+            "internationalRelationsDamage": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "security": true,
+            "defence": false,
+            "international": true
+          },
+          "candidate_inputs": {
+            "security_damage": true,
+            "defence_damage": false,
+            "international_relations_damage": true
+          },
+          "reviewed_inputs": {
+            "securityDamage": true,
+            "defenceDamage": false,
+            "internationalRelationsDamage": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "security": true,
+            "defence": true,
+            "international": false
+          },
+          "candidate_inputs": {
+            "security_damage": true,
+            "defence_damage": true,
+            "international_relations_damage": false
+          },
+          "reviewed_inputs": {
+            "securityDamage": true,
+            "defenceDamage": true,
+            "internationalRelationsDamage": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/foi_charges_exemptions/foi-security-confidence.json",
+      "candidate_sha256": "1a00bf4d939f8391b636ca2e147c38b07ddc657c8d7e810bdf5993806bd12cc2",
+      "source_key": "freedom-of-information-act-1982",
+      "version_id": "C2026C00433",
+      "source_sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e",
+      "provision_key": "v3:f2667ac50e70c774d21dd5464055b566062868d7a4b20a4efdd55cfbdac5aa8b",
+      "reviewed_rule": "foi_security_confidence",
+      "reviewed_formula_sha256": "21bc756fa7f4ae28d46bcab981bca38114af41836c92a4f10d452ee1f67f5cc0",
+      "assumptions": "Disclosure would divulge the communication. Sender and recipient flags denote qualifying entities under paragraph 33(b).",
+      "assignments": 32,
+      "differences": 8,
+      "counterexamples": [
+        {
+          "assignment": {
+            "confidential": true,
+            "foreign": false,
+            "international": true,
+            "government": false,
+            "authority": true
+          },
+          "candidate_inputs": {
+            "communication_confidential": true,
+            "foreign_government": false,
+            "international_organization": true,
+            "communication_to_government": false,
+            "communication_to_commonwealth_authority": true
+          },
+          "reviewed_inputs": {
+            "wouldDivulge": true,
+            "communicatedInConfidence": true,
+            "qualifyingSender": true,
+            "qualifyingRecipient": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "confidential": true,
+            "foreign": false,
+            "international": true,
+            "government": true,
+            "authority": false
+          },
+          "candidate_inputs": {
+            "communication_confidential": true,
+            "foreign_government": false,
+            "international_organization": true,
+            "communication_to_government": true,
+            "communication_to_commonwealth_authority": false
+          },
+          "reviewed_inputs": {
+            "wouldDivulge": true,
+            "communicatedInConfidence": true,
+            "qualifyingSender": true,
+            "qualifyingRecipient": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "confidential": true,
+            "foreign": false,
+            "international": true,
+            "government": true,
+            "authority": true
+          },
+          "candidate_inputs": {
+            "communication_confidential": true,
+            "foreign_government": false,
+            "international_organization": true,
+            "communication_to_government": true,
+            "communication_to_commonwealth_authority": true
+          },
+          "reviewed_inputs": {
+            "wouldDivulge": true,
+            "communicatedInConfidence": true,
+            "qualifyingSender": true,
+            "qualifyingRecipient": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "confidential": true,
+            "foreign": true,
+            "international": false,
+            "government": false,
+            "authority": true
+          },
+          "candidate_inputs": {
+            "communication_confidential": true,
+            "foreign_government": true,
+            "international_organization": false,
+            "communication_to_government": false,
+            "communication_to_commonwealth_authority": true
+          },
+          "reviewed_inputs": {
+            "wouldDivulge": true,
+            "communicatedInConfidence": true,
+            "qualifyingSender": true,
+            "qualifyingRecipient": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "confidential": true,
+            "foreign": true,
+            "international": false,
+            "government": true,
+            "authority": false
+          },
+          "candidate_inputs": {
+            "communication_confidential": true,
+            "foreign_government": true,
+            "international_organization": false,
+            "communication_to_government": true,
+            "communication_to_commonwealth_authority": false
+          },
+          "reviewed_inputs": {
+            "wouldDivulge": true,
+            "communicatedInConfidence": true,
+            "qualifyingSender": true,
+            "qualifyingRecipient": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "confidential": true,
+            "foreign": true,
+            "international": false,
+            "government": true,
+            "authority": true
+          },
+          "candidate_inputs": {
+            "communication_confidential": true,
+            "foreign_government": true,
+            "international_organization": false,
+            "communication_to_government": true,
+            "communication_to_commonwealth_authority": true
+          },
+          "reviewed_inputs": {
+            "wouldDivulge": true,
+            "communicatedInConfidence": true,
+            "qualifyingSender": true,
+            "qualifyingRecipient": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "confidential": true,
+            "foreign": true,
+            "international": true,
+            "government": false,
+            "authority": true
+          },
+          "candidate_inputs": {
+            "communication_confidential": true,
+            "foreign_government": true,
+            "international_organization": true,
+            "communication_to_government": false,
+            "communication_to_commonwealth_authority": true
+          },
+          "reviewed_inputs": {
+            "wouldDivulge": true,
+            "communicatedInConfidence": true,
+            "qualifyingSender": true,
+            "qualifyingRecipient": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "confidential": true,
+            "foreign": true,
+            "international": true,
+            "government": true,
+            "authority": false
+          },
+          "candidate_inputs": {
+            "communication_confidential": true,
+            "foreign_government": true,
+            "international_organization": true,
+            "communication_to_government": true,
+            "communication_to_commonwealth_authority": false
+          },
+          "reviewed_inputs": {
+            "wouldDivulge": true,
+            "communicatedInConfidence": true,
+            "qualifyingSender": true,
+            "qualifyingRecipient": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/foi_charges_exemptions/foi-cabinet-purpose.json",
+      "candidate_sha256": "9d68f89eb91ea9f4006655a6a79b436416f9d668d2f917907a05794cde671c5d",
+      "source_key": "freedom-of-information-act-1982",
+      "version_id": "C2026C00433",
+      "source_sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e",
+      "provision_key": "v3:85ea089705fe69d81aaa4301291a7a3512bab21fb9186325eeeb3719e6cbe01f",
+      "reviewed_rule": "foi_cabinet_general",
+      "reviewed_formula_sha256": "5ee35a55bed5d3fa6c6e12811c7250242d808da5d3eb69007cc0430c9ddbb3bf",
+      "assumptions": "Only actual submission, official records and qualifying drafts are considered. Exceptions are separate.",
+      "assignments": 16,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/foi_charges_exemptions/foi-cabinet-factual.json",
+      "candidate_sha256": "149118c5ec309d3d47a77b0e6b8c38f62f99bec5c24cfe52ba6f85761f7c2a05",
+      "source_key": "freedom-of-information-act-1982",
+      "version_id": "C2026C00433",
+      "source_sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e",
+      "provision_key": "v3:85ea089705fe69d81aaa4301291a7a3512bab21fb9186325eeeb3719e6cbe01f",
+      "reviewed_rule": "foi_cabinet_factual_excluded",
+      "reviewed_formula_sha256": "2502f4c7a115a47071d3b540d82e1fb1eacd8d51b60e4098e6c1ef5f5fef7507",
+      "assumptions": "The information is in a subsection 34(1)–(3) document. Disclosure includes revealing a decision as well as a deliberation.",
+      "assignments": 8,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "assignment": {
+            "factual": true,
+            "reveals": false,
+            "disclosed": false
+          },
+          "candidate_inputs": {
+            "purely_factual_material": true,
+            "not_reveal_cabinet_deliberation": true,
+            "existence_disclosed": false
+          },
+          "reviewed_inputs": {
+            "coveredUnderOneToThree": true,
+            "purelyFactual": true,
+            "wouldRevealDeliberationOrDecision": false,
+            "existenceOfficiallyDisclosed": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "factual": true,
+            "reveals": true,
+            "disclosed": true
+          },
+          "candidate_inputs": {
+            "purely_factual_material": true,
+            "not_reveal_cabinet_deliberation": false,
+            "existence_disclosed": true
+          },
+          "reviewed_inputs": {
+            "coveredUnderOneToThree": true,
+            "purelyFactual": true,
+            "wouldRevealDeliberationOrDecision": true,
+            "existenceOfficiallyDisclosed": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    }
+  ],
+  "bindings_sha256": "4025fbe8c6845c23a07e04d30af6d893c04f194aaae445ea5d0aace95497b91a"
+}

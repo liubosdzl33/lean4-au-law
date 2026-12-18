@@ -1,0 +1,89 @@
+{
+  "updated_at_utc": "2026-12-18T07:41:02.949933+00:00",
+  "jobs_sha256": "1be8d2af9fe397b293e10bdeeae9be2fd4d17b9725ba882e2b6638078a1d4a1b",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "foi-charge-notice",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "5fa410e8b4b664f7f02c1c086407c0386e674153dd32f191bb03b29ac72d99b3"
+    },
+    {
+      "name": "foi-charge-withdrawal",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "1ea9a282a15ffeb1d4b7ae30cfae21e29ee2b099cb1924060482591a5833661b"
+    },
+    {
+      "name": "foi-charge-impose",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "d47c9a27434f5c2e3c4560dcbf96861c4587829b048900b0f3c82ab1cfa2d82b"
+    },
+    {
+      "name": "foi-charge-reduction",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "6d406b91b303369382fab7ab9b0aa071a990705f1c97d46ee7a5af160bc36482"
+    },
+    {
+      "name": "foi-charge-factors",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "10c39e176747f6e6aaed8c58d6f3be5466464049b76aa4d91af70aaa45665143"
+    },
+    {
+      "name": "foi-charge-deadline",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "0f89b13cc461dbecbc911d200655fff2ea8d0342578a8b0e38a946372d2b842f"
+    },
+    {
+      "name": "foi-charge-default",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "dade51a0dbdc7a73a992e2560259e9803b6e7dbee213dbdf0dd4e7c80e7cb2aa"
+    },
+    {
+      "name": "foi-charge-reject",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "a199dce9bf2edc75e3688009cd0f11be84c1e1049a7b3fcb1d4d00c99c21153d"
+    },
+    {
+      "name": "foi-charge-review",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "f6b51ed90745e2744e2fc26da2205cff82522c1926ab63ce1dbb0c5b2e347761"
+    },
+    {
+      "name": "foi-processing-charge",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "e34929a44fa6f0fb75b44c25d14be72ce5d6cce6821e1ea3a3b7d9920c637295"
+    },
+    {
+      "name": "foi-processing-pause",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "649a5355b38198f644323fb192e123cba00c6124814ec96c8152a124847bada3"
+    },
+    {
+      "name": "foi-exemption-overlap",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 444, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 411, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: input does not affect the predicate: exemption_applies\n",
+      "failure_report": "reports/candidates/foi_charges_exemptions/foi-exemption-overlap.foi_charges_exemptions_checkpoint.1be8d2af9fe3.failure.json",
+      "failure_report_sha256": "a3e958974022f3a067810ff7a0a7e88b64375eb52ddffa0febe7a44e6f844e33"
+    },
+    {
+      "name": "foi-security-damage",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "c1b3f86ca7e823a80213465c2cdf9a04f7374203604095f692a77cc09ff05b71"
+    },
+    {
+      "name": "foi-security-confidence",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "1a00bf4d939f8391b636ca2e147c38b07ddc657c8d7e810bdf5993806bd12cc2"
+    },
+    {
+      "name": "foi-cabinet-purpose",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "9d68f89eb91ea9f4006655a6a79b436416f9d668d2f917907a05794cde671c5d"
+    },
+    {
+      "name": "foi-cabinet-factual",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "149118c5ec309d3d47a77b0e6b8c38f62f99bec5c24cfe52ba6f85761f7c2a05"
+    }
+  ]
+}

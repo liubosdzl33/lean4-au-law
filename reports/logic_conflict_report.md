@@ -11,9 +11,16 @@ Australian legislation.
 
 
 The [configured interaction audit](rule_conflict_checks.json) passes all
-1,081 checks. Of these, 169 have expected overlapping routes or effects.
+1,089 checks. Of these, 171 have expected overlapping routes or effects.
 Overlap may indicate a statutory override or distinct effects. It does not
 establish a contradiction. This audit does not cover every Australian law.
+
+## FOI charges and exemptions
+
+The [charge and exemption model](../docs/FOI_CHARGES_EXEMPTIONS.md) adds eight
+configured checks for charge timing, Cabinet exceptions and alternative
+security grounds. Payment routes and section 33 grounds may overlap.
+The earliest qualifying payment or waiver notice controls the charge interval.
 
 ## FOI notices and third-party consultation
 

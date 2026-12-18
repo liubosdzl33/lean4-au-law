@@ -43767,6 +43767,281 @@
       },
       "expect": "overlap",
       "interpretation": "A document may contain both business and personal information. Separate supporting submissions can create both stays."
+    },
+    {
+      "id": "foi-charge-before-response-or-expiry",
+      "variables": [
+        "valid",
+        "ended"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "foi_charge_wait_satisfied",
+          "inputs": {
+            "validResponse": {
+              "var": "valid"
+            },
+            "responsePeriodEnded": {
+              "var": "ended"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "not": {
+              "var": "valid"
+            }
+          },
+          {
+            "not": {
+              "var": "ended"
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "A charge cannot be imposed under subsection 29(3) before a valid response or expiry."
+    },
+    {
+      "id": "foi-charge-withdrawal-valid-response",
+      "variables": [
+        "ended",
+        "valid"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "foi_charge_deemed_withdrawn",
+          "inputs": {
+            "responsePeriodEnded": {
+              "var": "ended"
+            },
+            "validResponse": {
+              "var": "valid"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "valid"
+      },
+      "expect": "disjoint",
+      "interpretation": "A timely valid response prevents deemed withdrawal under subsection 29(2)."
+    },
+    {
+      "id": "foi-charge-default-after-notice",
+      "variables": [
+        "contention",
+        "elapsed",
+        "received"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "foi_charge_preliminary_deemed",
+          "inputs": {
+            "contentionUnderOneFii": {
+              "var": "contention"
+            },
+            "thirtyDaysElapsed": {
+              "var": "elapsed"
+            },
+            "decisionNoticeReceived": {
+              "var": "received"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "received"
+      },
+      "expect": "disjoint",
+      "interpretation": "A received decision notice prevents the subsection 29(7) default."
+    },
+    {
+      "id": "foi-charge-pause-after-processing",
+      "variables": [
+        "notice",
+        "liability",
+        "before"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "foi_charge_pause_scope",
+          "inputs": {
+            "noticeUnderOneOrSix": {
+              "var": "notice"
+            },
+            "liabilityForRequest": {
+              "var": "liability"
+            },
+            "beforeProcessingEnd": {
+              "var": "before"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "before"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Section 31 requires receipt before the processing period ends."
+    },
+    {
+      "id": "foi-cabinet-official-publication",
+      "variables": [
+        "basis",
+        "publication"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "foi_cabinet_exemption_available",
+          "inputs": {
+            "otherwiseExempt": {
+              "var": "basis"
+            },
+            "officialPublication": {
+              "var": "publication"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "publication"
+      },
+      "expect": "disjoint",
+      "interpretation": "Subsection 34(5) excludes official publications from this exemption."
+    },
+    {
+      "id": "foi-cabinet-factual-versus-deliberation",
+      "variables": [
+        "covered",
+        "factual",
+        "reveal",
+        "disclosed"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "foi_cabinet_factual_excluded",
+          "inputs": {
+            "coveredUnderOneToThree": {
+              "var": "covered"
+            },
+            "purelyFactual": {
+              "var": "factual"
+            },
+            "wouldRevealDeliberationOrDecision": {
+              "var": "reveal"
+            },
+            "existenceOfficiallyDisclosed": {
+              "var": "disclosed"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "foi_cabinet_deliberation",
+          "inputs": {
+            "wouldRevealDeliberationOrDecision": {
+              "var": "reveal"
+            },
+            "existenceOfficiallyDisclosed": {
+              "var": "disclosed"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The factual-material exception does not apply to disclosure revealing an undisclosed Cabinet deliberation or decision."
+    },
+    {
+      "id": "foi-security-alternative-grounds",
+      "variables": [
+        "security",
+        "defence",
+        "international",
+        "divulge",
+        "confidential",
+        "sender",
+        "recipient"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "foi_security_damage",
+          "inputs": {
+            "securityDamage": {
+              "var": "security"
+            },
+            "defenceDamage": {
+              "var": "defence"
+            },
+            "internationalRelationsDamage": {
+              "var": "international"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "foi_security_confidence",
+          "inputs": {
+            "wouldDivulge": {
+              "var": "divulge"
+            },
+            "communicatedInConfidence": {
+              "var": "confidential"
+            },
+            "qualifyingSender": {
+              "var": "sender"
+            },
+            "qualifyingRecipient": {
+              "var": "recipient"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "The two independent section 33 grounds may apply to the same document."
+    },
+    {
+      "id": "foi-charge-payment-routes",
+      "variables": [
+        "paid",
+        "deposit",
+        "changed",
+        "changedPaid"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "foi_charge_original_payment_end",
+          "inputs": {
+            "chargePaid": {
+              "var": "paid"
+            },
+            "prescribedDepositPaid": {
+              "var": "deposit"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "foi_charge_changed_payment_end",
+          "inputs": {
+            "chargeChangedOnReviewOrSection29": {
+              "var": "changed"
+            },
+            "changedChargePaidOrDeposit": {
+              "var": "changedPaid"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "Qualifying payment routes may coincide. The earliest qualifying endpoint controls the interval."
     }
   ]
 }

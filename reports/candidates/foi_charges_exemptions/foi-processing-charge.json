@@ -1,0 +1,95 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T07:40:21.954876+00:00",
+  "source": {
+    "key": "freedom-of-information-act-1982",
+    "title": "Freedom of Information Act 1982",
+    "version_id": "C2026C00433",
+    "url": "https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub",
+    "sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e"
+  },
+  "provision": "31",
+  "provision_key": "v3:12ceffa6a2ffdd6107241bd765393c6664afdbfbf2fcea0ec9fab7b4666a4276",
+  "locator": "Part III — Access to documents / section 31 Decision to impose charge—extended period for processing request",
+  "extractor_version": 5,
+  "provision_sha256": "f31580e4bf9eadfefdd527dc2171afc0a30621b5aae816f2427ecdb3d9500ce4",
+  "focus": "1",
+  "focus_span": {
+    "start": 74,
+    "end": 576,
+    "sha256": "17b4093fb42c52ec8c33df6344641d2c8f99e666d1a38fa0f8f735432a11055c"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When does section 31 apply to a charge notice?",
+  "usage": {
+    "elapsed_ms": 2025.18,
+    "prompt_sha256": "d26931321a2deb13446ccea7666c75ad68ff5c79494f1cf2bcc6eea7f18aa0de",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 406,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 169,
+    "load_duration_ns": 130900875
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2025.18,
+        "prompt_sha256": "d26931321a2deb13446ccea7666c75ad68ff5c79494f1cf2bcc6eea7f18aa0de",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 406,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 169,
+        "load_duration_ns": 130900875
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "section_31_applies",
+    "meaning": "true means the conditions in subsection 1 of section 31 are satisfied",
+    "inputs": [
+      "notice_given",
+      "processing_period_not_expired"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "notice_given",
+          "value": true
+        },
+        {
+          "input": "processing_period_not_expired",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3",
+    "limitations": [
+      "unmodeled: the definition of 'charge notice day' and 'processing period'",
+      "unmodeled: the effect of unpaid charges on the processing period",
+      "unmodeled: the exact mechanism of 'period as extended'"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "notice_given"
+      },
+      {
+        "var": "processing_period_not_expired"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 74,
+    "end": 501,
+    "sha256": "3b062541a32c6fae3389da1de3cd93b107950f8c9388b04a070ff7780e84e2b0"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

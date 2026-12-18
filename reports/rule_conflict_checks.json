@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "c506a17c0b7753684f7b0aa0843996ffba9aac5f6f65bda9aebe8dd070107b4e",
+  "scenarios_sha256": "807a0a52848cdcb7de5759804fd972bb54f77de37d346918a4ac67be2fe5f768",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -26254,6 +26254,241 @@
           "source_key": "freedom-of-information-act-1982",
           "provision": "27A",
           "sha256": "853f4f8f892094da06a19c51babaa5f8ea35333d593c2452613f4a6bdc8135e0"
+        }
+      ]
+    },
+    {
+      "id": "foi-charge-before-response-or-expiry",
+      "interpretation": "A charge cannot be imposed under subsection 29(3) before a valid response or expiry.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 3,
+      "barred": 1,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "foi_charge_wait_satisfied",
+          "source_key": "freedom-of-information-act-1982",
+          "provision": "29",
+          "sha256": "b3e8fd94fbaf655719eecf08eb9072c07057b47e85375bd4ebef1b099c12ad6f"
+        }
+      ]
+    },
+    {
+      "id": "foi-charge-withdrawal-valid-response",
+      "interpretation": "A timely valid response prevents deemed withdrawal under subsection 29(2).",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "foi_charge_deemed_withdrawn",
+          "source_key": "freedom-of-information-act-1982",
+          "provision": "29",
+          "sha256": "be3fc64ec3dc728fd154cd4d4bca010321c9050f40672968c7e6380414f6c55f"
+        }
+      ]
+    },
+    {
+      "id": "foi-charge-default-after-notice",
+      "interpretation": "A received decision notice prevents the subsection 29(7) default.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "foi_charge_preliminary_deemed",
+          "source_key": "freedom-of-information-act-1982",
+          "provision": "29",
+          "sha256": "bed2dbfa4118a9d58bbf81c363c69373450590bda0b640309bc0871eb6077724"
+        }
+      ]
+    },
+    {
+      "id": "foi-charge-pause-after-processing",
+      "interpretation": "Section 31 requires receipt before the processing period ends.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "foi_charge_pause_scope",
+          "source_key": "freedom-of-information-act-1982",
+          "provision": "31",
+          "sha256": "98a6a5e3d07dceb086d4cb34227f991efefba34a0c1cceec3c951cee48845cc4"
+        }
+      ]
+    },
+    {
+      "id": "foi-cabinet-official-publication",
+      "interpretation": "Subsection 34(5) excludes official publications from this exemption.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "foi_cabinet_exemption_available",
+          "source_key": "freedom-of-information-act-1982",
+          "provision": "34",
+          "sha256": "debceb9b214a95ebc42a447e374cd632252f485bb4ea1d507a84a8cd119811a0"
+        }
+      ]
+    },
+    {
+      "id": "foi-cabinet-factual-versus-deliberation",
+      "interpretation": "The factual-material exception does not apply to disclosure revealing an undisclosed Cabinet deliberation or decision.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 3,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "foi_cabinet_deliberation",
+          "source_key": "freedom-of-information-act-1982",
+          "provision": "34",
+          "sha256": "393bf5b88c904c716b5980b782c9a9d674c0f175cd9f57765d602b74139fab91"
+        },
+        {
+          "id": "foi_cabinet_factual_excluded",
+          "source_key": "freedom-of-information-act-1982",
+          "provision": "34",
+          "sha256": "ff9c3c20703cf654914ab91aded0862fc0041cf8c2281030e44038ad6166af3b"
+        }
+      ]
+    },
+    {
+      "id": "foi-security-alternative-grounds",
+      "interpretation": "The two independent section 33 grounds may apply to the same document.",
+      "expect": "overlap",
+      "assignments": 128,
+      "enabled": 112,
+      "barred": 8,
+      "overlap": 7,
+      "witnesses": [
+        {
+          "security": false,
+          "defence": false,
+          "international": true,
+          "divulge": true,
+          "confidential": true,
+          "sender": true,
+          "recipient": true
+        },
+        {
+          "security": false,
+          "defence": true,
+          "international": false,
+          "divulge": true,
+          "confidential": true,
+          "sender": true,
+          "recipient": true
+        },
+        {
+          "security": false,
+          "defence": true,
+          "international": true,
+          "divulge": true,
+          "confidential": true,
+          "sender": true,
+          "recipient": true
+        },
+        {
+          "security": true,
+          "defence": false,
+          "international": false,
+          "divulge": true,
+          "confidential": true,
+          "sender": true,
+          "recipient": true
+        },
+        {
+          "security": true,
+          "defence": false,
+          "international": true,
+          "divulge": true,
+          "confidential": true,
+          "sender": true,
+          "recipient": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "foi_security_confidence",
+          "source_key": "freedom-of-information-act-1982",
+          "provision": "33",
+          "sha256": "d7b52645539175ba58c789623fb91dabf69c7565d873be6da16e4c72071f1b17"
+        },
+        {
+          "id": "foi_security_damage",
+          "source_key": "freedom-of-information-act-1982",
+          "provision": "33",
+          "sha256": "cc2a96489bc3f3ef03461b3abcb88bc4a7f8cb8089d09e393b485eed31725fd0"
+        }
+      ]
+    },
+    {
+      "id": "foi-charge-payment-routes",
+      "interpretation": "Qualifying payment routes may coincide. The earliest qualifying endpoint controls the interval.",
+      "expect": "overlap",
+      "assignments": 16,
+      "enabled": 12,
+      "barred": 4,
+      "overlap": 3,
+      "witnesses": [
+        {
+          "paid": false,
+          "deposit": true,
+          "changed": true,
+          "changedPaid": true
+        },
+        {
+          "paid": true,
+          "deposit": false,
+          "changed": true,
+          "changedPaid": true
+        },
+        {
+          "paid": true,
+          "deposit": true,
+          "changed": true,
+          "changedPaid": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "foi_charge_changed_payment_end",
+          "source_key": "freedom-of-information-act-1982",
+          "provision": "31",
+          "sha256": "9cb6bcc5955bd4eda174c37357f88a4bc7c92390fa825cc6ba29e1aa72d3bb33"
+        },
+        {
+          "id": "foi_charge_original_payment_end",
+          "source_key": "freedom-of-information-act-1982",
+          "provision": "31",
+          "sha256": "6f7101cc0938de274b8618dae06d67cabc0932eafe69d832877d76e451a1ee21"
         }
       ]
     }

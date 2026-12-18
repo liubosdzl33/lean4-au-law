@@ -1,0 +1,81 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T07:39:32.764810+00:00",
+  "source": {
+    "key": "freedom-of-information-act-1982",
+    "title": "Freedom of Information Act 1982",
+    "version_id": "C2026C00433",
+    "url": "https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub",
+    "sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e"
+  },
+  "provision": "29",
+  "provision_key": "v3:490d001a76f38ad5c7b2d4f3a450eb27fc5b2cd9c4d485857eba2cf73fc9e4b8",
+  "locator": "Part III — Access to documents / section 29 Charges",
+  "extractor_version": 5,
+  "provision_sha256": "259f7032a445e9122c56f612a1bcb17ae778ecb701fda4c29db4aa019297a1fa",
+  "focus": "4",
+  "focus_span": {
+    "start": 2234,
+    "end": 2512,
+    "sha256": "f1c485a67eebbf513406ca51acdd1048c4a7ffdeaa4d70a76f17471c80c9203c"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When may a charge be reduced or not imposed under subsection 29(4)?",
+  "usage": {
+    "elapsed_ms": 1207.34,
+    "prompt_sha256": "40d77c58b3581fd99b5186b72a60841e1f57bd2c981fd8bc98503fcf1556a3dc",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 336,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 92,
+    "load_duration_ns": 128049277
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1207.34,
+        "prompt_sha256": "40d77c58b3581fd99b5186b72a60841e1f57bd2c981fd8bc98503fcf1556a3dc",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 336,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 92,
+        "load_duration_ns": 128049277
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "charge_reduced_or_not_imposed",
+    "meaning": "true means the agency or Minister decides to reduce or not impose the charge",
+    "inputs": [
+      "notice_given"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "notice_given",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the applicant must have notified the agency or Minister in the manner mentioned in subparagraph (1)(f)(ii)"
+    ]
+  },
+  "formula": {
+    "var": "notice_given"
+  },
+  "evidence_span": {
+    "start": 2234,
+    "end": 2511,
+    "sha256": "d060011c671ea46d5f40003b4d0b83e14b5df51318ec044cd8e1d53c5c33b900"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

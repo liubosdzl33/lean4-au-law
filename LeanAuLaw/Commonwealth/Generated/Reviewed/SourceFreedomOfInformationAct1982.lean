@@ -2065,6 +2065,663 @@ theorem foi_privacy_information_scope_depends_on_personalInformation :
 theorem foi_privacy_information_scope_rejecting_assignment :
     foi_privacy_information_scope false false = false := rfl
 
+/- Reviewed on 2026-12-18. Subsection 29(1) requires written notice when liability for a charge is decided under the regulations.
+   Source: Freedom of Information Act 1982, C2026C00433, Part III — Access to documents / section 29 Charges.
+   Source URL: https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub
+   Source SHA-256: 0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e
+   Extracted provision SHA-256: 259f7032a445e9122c56f612a1bcb17ae778ecb701fda4c29db4aa019297a1fa. -/
+def foi_charge_notice_required (liabilityDecidedUnderRegulations : Bool) : Bool :=
+  liabilityDecidedUnderRegulations
+theorem foi_charge_notice_required_satisfying_assignment :
+    foi_charge_notice_required true = true := rfl
+theorem foi_charge_notice_required_depends_on_liabilityDecidedUnderRegulations :
+    (foi_charge_notice_required false = false) ∧
+      foi_charge_notice_required true = true := by constructor <;> rfl
+theorem foi_charge_notice_required_rejecting_assignment :
+    foi_charge_notice_required false = false := rfl
+
+/- Reviewed on 2026-12-18. Paragraphs 29(1)(a)–(g) specify the notice contents. Inputs for period, options and factors denote the full statutory information, including any allowed further period and reasons for a contention.
+   Source: Freedom of Information Act 1982, C2026C00433, Part III — Access to documents / section 29 Charges.
+   Source URL: https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub
+   Source SHA-256: 0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e
+   Extracted provision SHA-256: 259f7032a445e9122c56f612a1bcb17ae778ecb701fda4c29db4aa019297a1fa. -/
+def foi_charge_notice_complete (written liability preliminaryAmount basis contentionRight reductionFactors depositAmount responsePeriod responseOptions withdrawalWarning : Bool) : Bool :=
+  (written && liability && preliminaryAmount && basis && contentionRight && reductionFactors && depositAmount && responsePeriod && responseOptions && withdrawalWarning)
+theorem foi_charge_notice_complete_satisfying_assignment :
+    foi_charge_notice_complete true true true true true true true true true true = true := rfl
+theorem foi_charge_notice_complete_depends_on_written :
+    (foi_charge_notice_complete false true true true true true true true true true = false) ∧
+      foi_charge_notice_complete true true true true true true true true true true = true := by constructor <;> rfl
+theorem foi_charge_notice_complete_depends_on_liability :
+    (foi_charge_notice_complete true false true true true true true true true true = false) ∧
+      foi_charge_notice_complete true true true true true true true true true true = true := by constructor <;> rfl
+theorem foi_charge_notice_complete_depends_on_preliminaryAmount :
+    (foi_charge_notice_complete true true false true true true true true true true = false) ∧
+      foi_charge_notice_complete true true true true true true true true true true = true := by constructor <;> rfl
+theorem foi_charge_notice_complete_depends_on_basis :
+    (foi_charge_notice_complete true true true false true true true true true true = false) ∧
+      foi_charge_notice_complete true true true true true true true true true true = true := by constructor <;> rfl
+theorem foi_charge_notice_complete_depends_on_contentionRight :
+    (foi_charge_notice_complete true true true true false true true true true true = false) ∧
+      foi_charge_notice_complete true true true true true true true true true true = true := by constructor <;> rfl
+theorem foi_charge_notice_complete_depends_on_reductionFactors :
+    (foi_charge_notice_complete true true true true true false true true true true = false) ∧
+      foi_charge_notice_complete true true true true true true true true true true = true := by constructor <;> rfl
+theorem foi_charge_notice_complete_depends_on_depositAmount :
+    (foi_charge_notice_complete true true true true true true false true true true = false) ∧
+      foi_charge_notice_complete true true true true true true true true true true = true := by constructor <;> rfl
+theorem foi_charge_notice_complete_depends_on_responsePeriod :
+    (foi_charge_notice_complete true true true true true true true false true true = false) ∧
+      foi_charge_notice_complete true true true true true true true true true true = true := by constructor <;> rfl
+theorem foi_charge_notice_complete_depends_on_responseOptions :
+    (foi_charge_notice_complete true true true true true true true true false true = false) ∧
+      foi_charge_notice_complete true true true true true true true true true true = true := by constructor <;> rfl
+theorem foi_charge_notice_complete_depends_on_withdrawalWarning :
+    (foi_charge_notice_complete true true true true true true true true true false = false) ∧
+      foi_charge_notice_complete true true true true true true true true true true = true := by constructor <;> rfl
+theorem foi_charge_notice_complete_rejecting_assignment :
+    foi_charge_notice_complete false false false false false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Paragraph 29(1)(f) provides 30 days after notice, or a further period allowed by the agency or Minister.
+   Source: Freedom of Information Act 1982, C2026C00433, Part III — Access to documents / section 29 Charges.
+   Source URL: https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub
+   Source SHA-256: 0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e
+   Extracted provision SHA-256: 259f7032a445e9122c56f612a1bcb17ae778ecb701fda4c29db4aa019297a1fa. -/
+/-- The source amount is expressed in days. -/
+def foi_charge_response_days : Nat := 30
+theorem foi_charge_response_days_equals_30 : foi_charge_response_days = 30 := rfl
+
+/- Reviewed on 2026-12-18. Subsection 29(2) deems withdrawal if the applicant fails to notify in the manner and time in 29(1)(f).
+   Source: Freedom of Information Act 1982, C2026C00433, Part III — Access to documents / section 29 Charges.
+   Source URL: https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub
+   Source SHA-256: 0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e
+   Extracted provision SHA-256: 259f7032a445e9122c56f612a1bcb17ae778ecb701fda4c29db4aa019297a1fa. -/
+def foi_charge_deemed_withdrawn (responsePeriodEnded validResponse : Bool) : Bool :=
+  (responsePeriodEnded && (!validResponse))
+theorem foi_charge_deemed_withdrawn_satisfying_assignment :
+    foi_charge_deemed_withdrawn true false = true := rfl
+theorem foi_charge_deemed_withdrawn_depends_on_responsePeriodEnded :
+    (foi_charge_deemed_withdrawn false false = false) ∧
+      foi_charge_deemed_withdrawn true false = true := by constructor <;> rfl
+theorem foi_charge_deemed_withdrawn_depends_on_validResponse :
+    (foi_charge_deemed_withdrawn true false = true) ∧
+      foi_charge_deemed_withdrawn true true = false := by constructor <;> rfl
+theorem foi_charge_deemed_withdrawn_rejecting_assignment :
+    foi_charge_deemed_withdrawn false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection 29(3) bars imposing a charge until notification in the specified manner or expiry of the period. Other requirements may still apply.
+   Source: Freedom of Information Act 1982, C2026C00433, Part III — Access to documents / section 29 Charges.
+   Source URL: https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub
+   Source SHA-256: 0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e
+   Extracted provision SHA-256: 259f7032a445e9122c56f612a1bcb17ae778ecb701fda4c29db4aa019297a1fa. -/
+def foi_charge_wait_satisfied (validResponse responsePeriodEnded : Bool) : Bool :=
+  (validResponse || responsePeriodEnded)
+theorem foi_charge_wait_satisfied_satisfying_assignment :
+    foi_charge_wait_satisfied false true = true := rfl
+theorem foi_charge_wait_satisfied_depends_on_validResponse :
+    (foi_charge_wait_satisfied false false = false) ∧
+      foi_charge_wait_satisfied true false = true := by constructor <;> rfl
+theorem foi_charge_wait_satisfied_depends_on_responsePeriodEnded :
+    (foi_charge_wait_satisfied false false = false) ∧
+      foi_charge_wait_satisfied false true = true := by constructor <;> rfl
+theorem foi_charge_wait_satisfied_rejecting_assignment :
+    foi_charge_wait_satisfied false false = false := rfl
+
+/- Reviewed on 2026-12-18. Paragraph 29(1)(f) specifies written timely agreement, a reasoned contention, or withdrawal.
+   Source: Freedom of Information Act 1982, C2026C00433, Part III — Access to documents / section 29 Charges.
+   Source URL: https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub
+   Source SHA-256: 0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e
+   Extracted provision SHA-256: 259f7032a445e9122c56f612a1bcb17ae778ecb701fda4c29db4aa019297a1fa. -/
+def foi_charge_response_valid (writtenToAgencyOrMinister timely agreesToPay contestsWithReasons withdraws : Bool) : Bool :=
+  (writtenToAgencyOrMinister && timely && (agreesToPay || contestsWithReasons || withdraws))
+theorem foi_charge_response_valid_satisfying_assignment :
+    foi_charge_response_valid true true false false true = true := rfl
+theorem foi_charge_response_valid_depends_on_writtenToAgencyOrMinister :
+    (foi_charge_response_valid false true false false true = false) ∧
+      foi_charge_response_valid true true false false true = true := by constructor <;> rfl
+theorem foi_charge_response_valid_depends_on_timely :
+    (foi_charge_response_valid true false false false true = false) ∧
+      foi_charge_response_valid true true false false true = true := by constructor <;> rfl
+theorem foi_charge_response_valid_depends_on_agreesToPay :
+    (foi_charge_response_valid true true false false false = false) ∧
+      foi_charge_response_valid true true true false false = true := by constructor <;> rfl
+theorem foi_charge_response_valid_depends_on_contestsWithReasons :
+    (foi_charge_response_valid true true false false false = false) ∧
+      foi_charge_response_valid true true false true false = true := by constructor <;> rfl
+theorem foi_charge_response_valid_depends_on_withdraws :
+    (foi_charge_response_valid true true false false false = false) ∧
+      foi_charge_response_valid true true false false true = true := by constructor <;> rfl
+theorem foi_charge_response_valid_rejecting_assignment :
+    foi_charge_response_valid false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection 29(4) permits reduction or non-imposition when the notified contention seeks that outcome.
+   Source: Freedom of Information Act 1982, C2026C00433, Part III — Access to documents / section 29 Charges.
+   Source URL: https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub
+   Source SHA-256: 0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e
+   Extracted provision SHA-256: 259f7032a445e9122c56f612a1bcb17ae778ecb701fda4c29db4aa019297a1fa. -/
+def foi_charge_reduction_power (notifiedUnderTwo contendsReduceOrWaive : Bool) : Bool :=
+  (notifiedUnderTwo && contendsReduceOrWaive)
+theorem foi_charge_reduction_power_satisfying_assignment :
+    foi_charge_reduction_power true true = true := rfl
+theorem foi_charge_reduction_power_depends_on_notifiedUnderTwo :
+    (foi_charge_reduction_power false true = false) ∧
+      foi_charge_reduction_power true true = true := by constructor <;> rfl
+theorem foi_charge_reduction_power_depends_on_contendsReduceOrWaive :
+    (foi_charge_reduction_power true false = false) ∧
+      foi_charge_reduction_power true true = true := by constructor <;> rfl
+theorem foi_charge_reduction_power_rejecting_assignment :
+    foi_charge_reduction_power false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection 29(5) requires consideration of hardship to the applicant or represented person and public interest, including a substantial section of the public. Other matters may be considered.
+   Source: Freedom of Information Act 1982, C2026C00433, Part III — Access to documents / section 29 Charges.
+   Source URL: https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub
+   Source SHA-256: 0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e
+   Extracted provision SHA-256: 259f7032a445e9122c56f612a1bcb17ae778ecb701fda4c29db4aa019297a1fa. -/
+def foi_charge_factors_required (decidingReductionOrWaiver hardshipConsidered publicInterestConsidered : Bool) : Bool :=
+  (decidingReductionOrWaiver && hardshipConsidered && publicInterestConsidered)
+theorem foi_charge_factors_required_satisfying_assignment :
+    foi_charge_factors_required true true true = true := rfl
+theorem foi_charge_factors_required_depends_on_decidingReductionOrWaiver :
+    (foi_charge_factors_required false true true = false) ∧
+      foi_charge_factors_required true true true = true := by constructor <;> rfl
+theorem foi_charge_factors_required_depends_on_hardshipConsidered :
+    (foi_charge_factors_required true false true = false) ∧
+      foi_charge_factors_required true true true = true := by constructor <;> rfl
+theorem foi_charge_factors_required_depends_on_publicInterestConsidered :
+    (foi_charge_factors_required true true false = false) ∧
+      foi_charge_factors_required true true true = true := by constructor <;> rfl
+theorem foi_charge_factors_required_rejecting_assignment :
+    foi_charge_factors_required false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection 29(6) requires all reasonable steps to notify as soon as practicable and no later than 30 days.
+   Source: Freedom of Information Act 1982, C2026C00433, Part III — Access to documents / section 29 Charges.
+   Source URL: https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub
+   Source SHA-256: 0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e
+   Extracted provision SHA-256: 259f7032a445e9122c56f612a1bcb17ae778ecb701fda4c29db4aa019297a1fa. -/
+def foi_charge_decision_steps_required (contentionUnderOneFii : Bool) : Bool :=
+  contentionUnderOneFii
+theorem foi_charge_decision_steps_required_satisfying_assignment :
+    foi_charge_decision_steps_required true = true := rfl
+theorem foi_charge_decision_steps_required_depends_on_contentionUnderOneFii :
+    (foi_charge_decision_steps_required false = false) ∧
+      foi_charge_decision_steps_required true = true := by constructor <;> rfl
+theorem foi_charge_decision_steps_required_rejecting_assignment :
+    foi_charge_decision_steps_required false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection 29(6) specifies 30 days after the contention notification.
+   Source: Freedom of Information Act 1982, C2026C00433, Part III — Access to documents / section 29 Charges.
+   Source URL: https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub
+   Source SHA-256: 0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e
+   Extracted provision SHA-256: 259f7032a445e9122c56f612a1bcb17ae778ecb701fda4c29db4aa019297a1fa. -/
+/-- The source amount is expressed in days. -/
+def foi_charge_decision_days : Nat := 30
+theorem foi_charge_decision_days_equals_30 : foi_charge_decision_days = 30 := rfl
+
+/- Reviewed on 2026-12-18. Subsection 29(7) deems the preliminary assessment the decision on the last day if the period has elapsed without notice.
+   Source: Freedom of Information Act 1982, C2026C00433, Part III — Access to documents / section 29 Charges.
+   Source URL: https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub
+   Source SHA-256: 0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e
+   Extracted provision SHA-256: 259f7032a445e9122c56f612a1bcb17ae778ecb701fda4c29db4aa019297a1fa. -/
+def foi_charge_preliminary_deemed (contentionUnderOneFii thirtyDaysElapsed decisionNoticeReceived : Bool) : Bool :=
+  (contentionUnderOneFii && thirtyDaysElapsed && (!decisionNoticeReceived))
+theorem foi_charge_preliminary_deemed_satisfying_assignment :
+    foi_charge_preliminary_deemed true true false = true := rfl
+theorem foi_charge_preliminary_deemed_depends_on_contentionUnderOneFii :
+    (foi_charge_preliminary_deemed false true false = false) ∧
+      foi_charge_preliminary_deemed true true false = true := by constructor <;> rfl
+theorem foi_charge_preliminary_deemed_depends_on_thirtyDaysElapsed :
+    (foi_charge_preliminary_deemed true false false = false) ∧
+      foi_charge_preliminary_deemed true true false = true := by constructor <;> rfl
+theorem foi_charge_preliminary_deemed_depends_on_decisionNoticeReceived :
+    (foi_charge_preliminary_deemed true true false = true) ∧
+      foi_charge_preliminary_deemed true true true = false := by constructor <;> rfl
+theorem foi_charge_preliminary_deemed_rejecting_assignment :
+    foi_charge_preliminary_deemed false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection 29(8) requires written notice of a rejection and reasons for it.
+   Source: Freedom of Information Act 1982, C2026C00433, Part III — Access to documents / section 29 Charges.
+   Source URL: https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub
+   Source SHA-256: 0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e
+   Extracted provision SHA-256: 259f7032a445e9122c56f612a1bcb17ae778ecb701fda4c29db4aa019297a1fa. -/
+def foi_charge_rejection_notice (reductionContention rejectedInWholeOrPart : Bool) : Bool :=
+  (reductionContention && rejectedInWholeOrPart)
+theorem foi_charge_rejection_notice_satisfying_assignment :
+    foi_charge_rejection_notice true true = true := rfl
+theorem foi_charge_rejection_notice_depends_on_reductionContention :
+    (foi_charge_rejection_notice false true = false) ∧
+      foi_charge_rejection_notice true true = true := by constructor <;> rfl
+theorem foi_charge_rejection_notice_depends_on_rejectedInWholeOrPart :
+    (foi_charge_rejection_notice true false = false) ∧
+      foi_charge_rejection_notice true true = true := by constructor <;> rfl
+theorem foi_charge_rejection_notice_rejecting_assignment :
+    foi_charge_rejection_notice false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsections 29(8) and (9) require reasons, identity and appropriate review and complaint procedures, including applicable internal and IC review particulars.
+   Source: Freedom of Information Act 1982, C2026C00433, Part III — Access to documents / section 29 Charges.
+   Source URL: https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub
+   Source SHA-256: 0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e
+   Extracted provision SHA-256: 259f7032a445e9122c56f612a1bcb17ae778ecb701fda4c29db4aa019297a1fa. -/
+def foi_charge_rejection_notice_complete (written decision reasons nameDesignation reviewRights complaintRights procedures : Bool) : Bool :=
+  (written && decision && reasons && nameDesignation && reviewRights && complaintRights && procedures)
+theorem foi_charge_rejection_notice_complete_satisfying_assignment :
+    foi_charge_rejection_notice_complete true true true true true true true = true := rfl
+theorem foi_charge_rejection_notice_complete_depends_on_written :
+    (foi_charge_rejection_notice_complete false true true true true true true = false) ∧
+      foi_charge_rejection_notice_complete true true true true true true true = true := by constructor <;> rfl
+theorem foi_charge_rejection_notice_complete_depends_on_decision :
+    (foi_charge_rejection_notice_complete true false true true true true true = false) ∧
+      foi_charge_rejection_notice_complete true true true true true true true = true := by constructor <;> rfl
+theorem foi_charge_rejection_notice_complete_depends_on_reasons :
+    (foi_charge_rejection_notice_complete true true false true true true true = false) ∧
+      foi_charge_rejection_notice_complete true true true true true true true = true := by constructor <;> rfl
+theorem foi_charge_rejection_notice_complete_depends_on_nameDesignation :
+    (foi_charge_rejection_notice_complete true true true false true true true = false) ∧
+      foi_charge_rejection_notice_complete true true true true true true true = true := by constructor <;> rfl
+theorem foi_charge_rejection_notice_complete_depends_on_reviewRights :
+    (foi_charge_rejection_notice_complete true true true true false true true = false) ∧
+      foi_charge_rejection_notice_complete true true true true true true true = true := by constructor <;> rfl
+theorem foi_charge_rejection_notice_complete_depends_on_complaintRights :
+    (foi_charge_rejection_notice_complete true true true true true false true = false) ∧
+      foi_charge_rejection_notice_complete true true true true true true true = true := by constructor <;> rfl
+theorem foi_charge_rejection_notice_complete_depends_on_procedures :
+    (foi_charge_rejection_notice_complete true true true true true true false = false) ∧
+      foi_charge_rejection_notice_complete true true true true true true true = true := by constructor <;> rfl
+theorem foi_charge_rejection_notice_complete_rejecting_assignment :
+    foi_charge_rejection_notice_complete false false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection 29(10) excludes section 13 of the Administrative Decisions (Judicial Review) Act 1977.
+   Source: Freedom of Information Act 1982, C2026C00433, Part III — Access to documents / section 29 Charges.
+   Source URL: https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub
+   Source SHA-256: 0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e
+   Extracted provision SHA-256: 259f7032a445e9122c56f612a1bcb17ae778ecb701fda4c29db4aa019297a1fa. -/
+def foi_charge_adjr_excluded (decisionUnderEight : Bool) : Bool :=
+  decisionUnderEight
+theorem foi_charge_adjr_excluded_satisfying_assignment :
+    foi_charge_adjr_excluded true = true := rfl
+theorem foi_charge_adjr_excluded_depends_on_decisionUnderEight :
+    (foi_charge_adjr_excluded false = false) ∧
+      foi_charge_adjr_excluded true = true := by constructor <;> rfl
+theorem foi_charge_adjr_excluded_rejecting_assignment :
+    foi_charge_adjr_excluded false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection 29(11) permits omission of matter that would make an agency document exempt.
+   Source: Freedom of Information Act 1982, C2026C00433, Part III — Access to documents / section 29 Charges.
+   Source URL: https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub
+   Source SHA-256: 0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e
+   Extracted provision SHA-256: 259f7032a445e9122c56f612a1bcb17ae778ecb701fda4c29db4aa019297a1fa. -/
+def foi_charge_notice_omission (inclusionWouldMakeExempt : Bool) : Bool :=
+  inclusionWouldMakeExempt
+theorem foi_charge_notice_omission_satisfying_assignment :
+    foi_charge_notice_omission true = true := rfl
+theorem foi_charge_notice_omission_depends_on_inclusionWouldMakeExempt :
+    (foi_charge_notice_omission false = false) ∧
+      foi_charge_notice_omission true = true := by constructor <;> rfl
+theorem foi_charge_notice_omission_rejecting_assignment :
+    foi_charge_notice_omission false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection 31(1) requires receipt of the specified charge liability notice before the applicable processing period ends.
+   Source: Freedom of Information Act 1982, C2026C00433, Part III — Access to documents / section 31 Decision to impose charge—extended period for processing request.
+   Source URL: https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub
+   Source SHA-256: 0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e
+   Extracted provision SHA-256: f31580e4bf9eadfefdd527dc2171afc0a30621b5aae816f2427ecdb3d9500ce4. -/
+def foi_charge_pause_scope (noticeUnderOneOrSix liabilityForRequest beforeProcessingEnd : Bool) : Bool :=
+  (noticeUnderOneOrSix && liabilityForRequest && beforeProcessingEnd)
+theorem foi_charge_pause_scope_satisfying_assignment :
+    foi_charge_pause_scope true true true = true := rfl
+theorem foi_charge_pause_scope_depends_on_noticeUnderOneOrSix :
+    (foi_charge_pause_scope false true true = false) ∧
+      foi_charge_pause_scope true true true = true := by constructor <;> rfl
+theorem foi_charge_pause_scope_depends_on_liabilityForRequest :
+    (foi_charge_pause_scope true false true = false) ∧
+      foi_charge_pause_scope true true true = true := by constructor <;> rfl
+theorem foi_charge_pause_scope_depends_on_beforeProcessingEnd :
+    (foi_charge_pause_scope true true false = false) ∧
+      foi_charge_pause_scope true true true = true := by constructor <;> rfl
+theorem foi_charge_pause_scope_rejecting_assignment :
+    foi_charge_pause_scope false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Paragraph 31(2)(a) identifies payment of the charge or prescribed deposit, regardless of review.
+   Source: Freedom of Information Act 1982, C2026C00433, Part III — Access to documents / section 31 Decision to impose charge—extended period for processing request.
+   Source URL: https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub
+   Source SHA-256: 0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e
+   Extracted provision SHA-256: f31580e4bf9eadfefdd527dc2171afc0a30621b5aae816f2427ecdb3d9500ce4. -/
+def foi_charge_original_payment_end (chargePaid prescribedDepositPaid : Bool) : Bool :=
+  (chargePaid || prescribedDepositPaid)
+theorem foi_charge_original_payment_end_satisfying_assignment :
+    foi_charge_original_payment_end false true = true := rfl
+theorem foi_charge_original_payment_end_depends_on_chargePaid :
+    (foi_charge_original_payment_end false false = false) ∧
+      foi_charge_original_payment_end true false = true := by constructor <;> rfl
+theorem foi_charge_original_payment_end_depends_on_prescribedDepositPaid :
+    (foi_charge_original_payment_end false false = false) ∧
+      foi_charge_original_payment_end false true = true := by constructor <;> rfl
+theorem foi_charge_original_payment_end_rejecting_assignment :
+    foi_charge_original_payment_end false false = false := rfl
+
+/- Reviewed on 2026-12-18. Paragraph 31(2)(b) identifies payment of the changed charge or prescribed deposit.
+   Source: Freedom of Information Act 1982, C2026C00433, Part III — Access to documents / section 31 Decision to impose charge—extended period for processing request.
+   Source URL: https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub
+   Source SHA-256: 0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e
+   Extracted provision SHA-256: f31580e4bf9eadfefdd527dc2171afc0a30621b5aae816f2427ecdb3d9500ce4. -/
+def foi_charge_changed_payment_end (chargeChangedOnReviewOrSection29 changedChargePaidOrDeposit : Bool) : Bool :=
+  (chargeChangedOnReviewOrSection29 && changedChargePaidOrDeposit)
+theorem foi_charge_changed_payment_end_satisfying_assignment :
+    foi_charge_changed_payment_end true true = true := rfl
+theorem foi_charge_changed_payment_end_depends_on_chargeChangedOnReviewOrSection29 :
+    (foi_charge_changed_payment_end false true = false) ∧
+      foi_charge_changed_payment_end true true = true := by constructor <;> rfl
+theorem foi_charge_changed_payment_end_depends_on_changedChargePaidOrDeposit :
+    (foi_charge_changed_payment_end true false = false) ∧
+      foi_charge_changed_payment_end true true = true := by constructor <;> rfl
+theorem foi_charge_changed_payment_end_rejecting_assignment :
+    foi_charge_changed_payment_end false false = false := rfl
+
+/- Reviewed on 2026-12-18. Paragraph 31(2)(c) identifies notice of a decision that the charge is not imposed.
+   Source: Freedom of Information Act 1982, C2026C00433, Part III — Access to documents / section 31 Decision to impose charge—extended period for processing request.
+   Source URL: https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub
+   Source SHA-256: 0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e
+   Extracted provision SHA-256: f31580e4bf9eadfefdd527dc2171afc0a30621b5aae816f2427ecdb3d9500ce4. -/
+def foi_charge_waiver_end (noChargeDecisionUnder29OrReview applicantNotified : Bool) : Bool :=
+  (noChargeDecisionUnder29OrReview && applicantNotified)
+theorem foi_charge_waiver_end_satisfying_assignment :
+    foi_charge_waiver_end true true = true := rfl
+theorem foi_charge_waiver_end_depends_on_noChargeDecisionUnder29OrReview :
+    (foi_charge_waiver_end false true = false) ∧
+      foi_charge_waiver_end true true = true := by constructor <;> rfl
+theorem foi_charge_waiver_end_depends_on_applicantNotified :
+    (foi_charge_waiver_end true false = false) ∧
+      foi_charge_waiver_end true true = true := by constructor <;> rfl
+theorem foi_charge_waiver_end_rejecting_assignment :
+    foi_charge_waiver_end false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection 31(2) disregards days from charge notice to the earliest qualifying endpoint. An endpoint must be established; no end date is inferred.
+   Source: Freedom of Information Act 1982, C2026C00433, Part III — Access to documents / section 31 Decision to impose charge—extended period for processing request.
+   Source URL: https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub
+   Source SHA-256: 0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e
+   Extracted provision SHA-256: f31580e4bf9eadfefdd527dc2171afc0a30621b5aae816f2427ecdb3d9500ce4. -/
+def foi_charge_interval_disregarded (sectionApplies qualifyingEndpoint : Bool) : Bool :=
+  (sectionApplies && qualifyingEndpoint)
+theorem foi_charge_interval_disregarded_satisfying_assignment :
+    foi_charge_interval_disregarded true true = true := rfl
+theorem foi_charge_interval_disregarded_depends_on_sectionApplies :
+    (foi_charge_interval_disregarded false true = false) ∧
+      foi_charge_interval_disregarded true true = true := by constructor <;> rfl
+theorem foi_charge_interval_disregarded_depends_on_qualifyingEndpoint :
+    (foi_charge_interval_disregarded true false = false) ∧
+      foi_charge_interval_disregarded true true = true := by constructor <;> rfl
+theorem foi_charge_interval_disregarded_rejecting_assignment :
+    foi_charge_interval_disregarded false false = false := rfl
+
+/- Reviewed on 2026-12-18. Paragraph 32(a) prevents construing an exemption as limited by another exemption provision.
+   Source: Freedom of Information Act 1982, C2026C00433, Part IV — Exempt documents / Division 1 — Preliminary / section 32 Interpretation.
+   Source URL: https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub
+   Source SHA-256: 0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e
+   Extracted provision SHA-256: 9775d7826399e679afc3142379328f30cd1263fe69565eb4106678344bf40081. -/
+def foi_exemption_independent (thisExemptionApplies : Bool) : Bool :=
+  thisExemptionApplies
+theorem foi_exemption_independent_satisfying_assignment :
+    foi_exemption_independent true = true := rfl
+theorem foi_exemption_independent_depends_on_thisExemptionApplies :
+    (foi_exemption_independent false = false) ∧
+      foi_exemption_independent true = true := by constructor <;> rfl
+theorem foi_exemption_independent_rejecting_assignment :
+    foi_exemption_independent false = false := rfl
+
+/- Reviewed on 2026-12-18. Paragraph 32(b) permits two exemption provisions to apply to the same document.
+   Source: Freedom of Information Act 1982, C2026C00433, Part IV — Exempt documents / Division 1 — Preliminary / section 32 Interpretation.
+   Source URL: https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub
+   Source SHA-256: 0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e
+   Extracted provision SHA-256: 9775d7826399e679afc3142379328f30cd1263fe69565eb4106678344bf40081. -/
+def foi_exemptions_coexist (firstExemptionApplies secondExemptionApplies : Bool) : Bool :=
+  (firstExemptionApplies && secondExemptionApplies)
+theorem foi_exemptions_coexist_satisfying_assignment :
+    foi_exemptions_coexist true true = true := rfl
+theorem foi_exemptions_coexist_depends_on_firstExemptionApplies :
+    (foi_exemptions_coexist false true = false) ∧
+      foi_exemptions_coexist true true = true := by constructor <;> rfl
+theorem foi_exemptions_coexist_depends_on_secondExemptionApplies :
+    (foi_exemptions_coexist true false = false) ∧
+      foi_exemptions_coexist true true = true := by constructor <;> rfl
+theorem foi_exemptions_coexist_rejecting_assignment :
+    foi_exemptions_coexist false false = false := rfl
+
+/- Reviewed on 2026-12-18. Paragraph 33(a) covers damage or reasonably expected damage to Commonwealth security, defence or international relations. Inputs include the statutory expectation threshold.
+   Source: Freedom of Information Act 1982, C2026C00433, Part IV — Exempt documents / Division 2 — Exemptions / section 33 Documents affecting national security, defence or international relations.
+   Source URL: https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub
+   Source SHA-256: 0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e
+   Extracted provision SHA-256: 9f9dd99a04b7eccd17e28793fcd2d7e915b9d9eca1d633aaa9611a751dea6133. -/
+def foi_security_damage (securityDamage defenceDamage internationalRelationsDamage : Bool) : Bool :=
+  (securityDamage || defenceDamage || internationalRelationsDamage)
+theorem foi_security_damage_satisfying_assignment :
+    foi_security_damage false false true = true := rfl
+theorem foi_security_damage_depends_on_securityDamage :
+    (foi_security_damage false false false = false) ∧
+      foi_security_damage true false false = true := by constructor <;> rfl
+theorem foi_security_damage_depends_on_defenceDamage :
+    (foi_security_damage false false false = false) ∧
+      foi_security_damage false true false = true := by constructor <;> rfl
+theorem foi_security_damage_depends_on_internationalRelationsDamage :
+    (foi_security_damage false false false = false) ∧
+      foi_security_damage false false true = true := by constructor <;> rfl
+theorem foi_security_damage_rejecting_assignment :
+    foi_security_damage false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Paragraph 33(b) requires disclosure of information communicated in confidence by or on behalf of a foreign government, its authority or an international organisation to a specified Commonwealth recipient.
+   Source: Freedom of Information Act 1982, C2026C00433, Part IV — Exempt documents / Division 2 — Exemptions / section 33 Documents affecting national security, defence or international relations.
+   Source URL: https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub
+   Source SHA-256: 0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e
+   Extracted provision SHA-256: 9f9dd99a04b7eccd17e28793fcd2d7e915b9d9eca1d633aaa9611a751dea6133. -/
+def foi_security_confidence (wouldDivulge communicatedInConfidence qualifyingSender qualifyingRecipient : Bool) : Bool :=
+  (wouldDivulge && communicatedInConfidence && qualifyingSender && qualifyingRecipient)
+theorem foi_security_confidence_satisfying_assignment :
+    foi_security_confidence true true true true = true := rfl
+theorem foi_security_confidence_depends_on_wouldDivulge :
+    (foi_security_confidence false true true true = false) ∧
+      foi_security_confidence true true true true = true := by constructor <;> rfl
+theorem foi_security_confidence_depends_on_communicatedInConfidence :
+    (foi_security_confidence true false true true = false) ∧
+      foi_security_confidence true true true true = true := by constructor <;> rfl
+theorem foi_security_confidence_depends_on_qualifyingSender :
+    (foi_security_confidence true true false true = false) ∧
+      foi_security_confidence true true true true = true := by constructor <;> rfl
+theorem foi_security_confidence_depends_on_qualifyingRecipient :
+    (foi_security_confidence true true true false = false) ∧
+      foi_security_confidence true true true true = true := by constructor <;> rfl
+theorem foi_security_confidence_rejecting_assignment :
+    foi_security_confidence false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Section 33 exempts a document on either paragraph (a) or paragraph (b) grounds.
+   Source: Freedom of Information Act 1982, C2026C00433, Part IV — Exempt documents / Division 2 — Exemptions / section 33 Documents affecting national security, defence or international relations.
+   Source URL: https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub
+   Source SHA-256: 0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e
+   Extracted provision SHA-256: 9f9dd99a04b7eccd17e28793fcd2d7e915b9d9eca1d633aaa9611a751dea6133. -/
+def foi_security_exempt (damageGround confidenceGround : Bool) : Bool :=
+  (damageGround || confidenceGround)
+theorem foi_security_exempt_satisfying_assignment :
+    foi_security_exempt false true = true := rfl
+theorem foi_security_exempt_depends_on_damageGround :
+    (foi_security_exempt false false = false) ∧
+      foi_security_exempt true false = true := by constructor <;> rfl
+theorem foi_security_exempt_depends_on_confidenceGround :
+    (foi_security_exempt false false = false) ∧
+      foi_security_exempt false true = true := by constructor <;> rfl
+theorem foi_security_exempt_rejecting_assignment :
+    foi_security_exempt false false = false := rfl
+
+/- Reviewed on 2026-12-18. Paragraph 34(1)(a) requires submission or ministerial proposal and dominant purpose of submission for Cabinet consideration.
+   Source: Freedom of Information Act 1982, C2026C00433, Part IV — Exempt documents / Division 2 — Exemptions / section 34 Cabinet documents.
+   Source URL: https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub
+   Source SHA-256: 0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e
+   Extracted provision SHA-256: 2bf5d6858ff5306f6c9d26d213a554befa71b9e49b450871725fe3b49e084083. -/
+def foi_cabinet_submission (submittedOrMinisterProposed dominantSubmissionPurpose : Bool) : Bool :=
+  (submittedOrMinisterProposed && dominantSubmissionPurpose)
+theorem foi_cabinet_submission_satisfying_assignment :
+    foi_cabinet_submission true true = true := rfl
+theorem foi_cabinet_submission_depends_on_submittedOrMinisterProposed :
+    (foi_cabinet_submission false true = false) ∧
+      foi_cabinet_submission true true = true := by constructor <;> rfl
+theorem foi_cabinet_submission_depends_on_dominantSubmissionPurpose :
+    (foi_cabinet_submission true false = false) ∧
+      foi_cabinet_submission true true = true := by constructor <;> rfl
+theorem foi_cabinet_submission_rejecting_assignment :
+    foi_cabinet_submission false false = false := rfl
+
+/- Reviewed on 2026-12-18. Paragraph 34(1)(c) covers documents created for the dominant purpose of briefing a Minister on a paragraph (a) document.
+   Source: Freedom of Information Act 1982, C2026C00433, Part IV — Exempt documents / Division 2 — Exemptions / section 34 Cabinet documents.
+   Source URL: https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub
+   Source SHA-256: 0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e
+   Extracted provision SHA-256: 2bf5d6858ff5306f6c9d26d213a554befa71b9e49b450871725fe3b49e084083. -/
+def foi_cabinet_briefing (dominantBriefingPurpose paragraphADocument : Bool) : Bool :=
+  (dominantBriefingPurpose && paragraphADocument)
+theorem foi_cabinet_briefing_satisfying_assignment :
+    foi_cabinet_briefing true true = true := rfl
+theorem foi_cabinet_briefing_depends_on_dominantBriefingPurpose :
+    (foi_cabinet_briefing false true = false) ∧
+      foi_cabinet_briefing true true = true := by constructor <;> rfl
+theorem foi_cabinet_briefing_depends_on_paragraphADocument :
+    (foi_cabinet_briefing true false = false) ∧
+      foi_cabinet_briefing true true = true := by constructor <;> rfl
+theorem foi_cabinet_briefing_rejecting_assignment :
+    foi_cabinet_briefing false false = false := rfl
+
+/- Reviewed on 2026-12-18. Paragraph 34(1)(d) covers drafts of paragraph (a), (b) or (c) documents.
+   Source: Freedom of Information Act 1982, C2026C00433, Part IV — Exempt documents / Division 2 — Exemptions / section 34 Cabinet documents.
+   Source URL: https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub
+   Source SHA-256: 0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e
+   Extracted provision SHA-256: 2bf5d6858ff5306f6c9d26d213a554befa71b9e49b450871725fe3b49e084083. -/
+def foi_cabinet_draft (draftOfA draftOfB draftOfC : Bool) : Bool :=
+  (draftOfA || draftOfB || draftOfC)
+theorem foi_cabinet_draft_satisfying_assignment :
+    foi_cabinet_draft false false true = true := rfl
+theorem foi_cabinet_draft_depends_on_draftOfA :
+    (foi_cabinet_draft false false false = false) ∧
+      foi_cabinet_draft true false false = true := by constructor <;> rfl
+theorem foi_cabinet_draft_depends_on_draftOfB :
+    (foi_cabinet_draft false false false = false) ∧
+      foi_cabinet_draft false true false = true := by constructor <;> rfl
+theorem foi_cabinet_draft_depends_on_draftOfC :
+    (foi_cabinet_draft false false false = false) ∧
+      foi_cabinet_draft false false true = true := by constructor <;> rfl
+theorem foi_cabinet_draft_rejecting_assignment :
+    foi_cabinet_draft false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection 34(1) lists the four general grounds. Exceptions in subsections (5) and (6) are considered separately.
+   Source: Freedom of Information Act 1982, C2026C00433, Part IV — Exempt documents / Division 2 — Exemptions / section 34 Cabinet documents.
+   Source URL: https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub
+   Source SHA-256: 0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e
+   Extracted provision SHA-256: 2bf5d6858ff5306f6c9d26d213a554befa71b9e49b450871725fe3b49e084083. -/
+def foi_cabinet_general (submission officialRecord briefing draft : Bool) : Bool :=
+  (submission || officialRecord || briefing || draft)
+theorem foi_cabinet_general_satisfying_assignment :
+    foi_cabinet_general false false false true = true := rfl
+theorem foi_cabinet_general_depends_on_submission :
+    (foi_cabinet_general false false false false = false) ∧
+      foi_cabinet_general true false false false = true := by constructor <;> rfl
+theorem foi_cabinet_general_depends_on_officialRecord :
+    (foi_cabinet_general false false false false = false) ∧
+      foi_cabinet_general false true false false = true := by constructor <;> rfl
+theorem foi_cabinet_general_depends_on_briefing :
+    (foi_cabinet_general false false false false = false) ∧
+      foi_cabinet_general false false true false = true := by constructor <;> rfl
+theorem foi_cabinet_general_depends_on_draft :
+    (foi_cabinet_general false false false false = false) ∧
+      foi_cabinet_general false false false true = true := by constructor <;> rfl
+theorem foi_cabinet_general_rejecting_assignment :
+    foi_cabinet_general false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection 34(2) exempts to the extent of a copy, part or extract of a subsection (1) document.
+   Source: Freedom of Information Act 1982, C2026C00433, Part IV — Exempt documents / Division 2 — Exemptions / section 34 Cabinet documents.
+   Source URL: https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub
+   Source SHA-256: 0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e
+   Extracted provision SHA-256: 2bf5d6858ff5306f6c9d26d213a554befa71b9e49b450871725fe3b49e084083. -/
+def foi_cabinet_copy_extent (copyPartOrExtract sourceUnderOne : Bool) : Bool :=
+  (copyPartOrExtract && sourceUnderOne)
+theorem foi_cabinet_copy_extent_satisfying_assignment :
+    foi_cabinet_copy_extent true true = true := rfl
+theorem foi_cabinet_copy_extent_depends_on_copyPartOrExtract :
+    (foi_cabinet_copy_extent false true = false) ∧
+      foi_cabinet_copy_extent true true = true := by constructor <;> rfl
+theorem foi_cabinet_copy_extent_depends_on_sourceUnderOne :
+    (foi_cabinet_copy_extent true false = false) ∧
+      foi_cabinet_copy_extent true true = true := by constructor <;> rfl
+theorem foi_cabinet_copy_extent_rejecting_assignment :
+    foi_cabinet_copy_extent false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection 34(3) protects information revealing a Cabinet deliberation or decision unless its existence was officially disclosed.
+   Source: Freedom of Information Act 1982, C2026C00433, Part IV — Exempt documents / Division 2 — Exemptions / section 34 Cabinet documents.
+   Source URL: https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub
+   Source SHA-256: 0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e
+   Extracted provision SHA-256: 2bf5d6858ff5306f6c9d26d213a554befa71b9e49b450871725fe3b49e084083. -/
+def foi_cabinet_deliberation (wouldRevealDeliberationOrDecision existenceOfficiallyDisclosed : Bool) : Bool :=
+  (wouldRevealDeliberationOrDecision && (!existenceOfficiallyDisclosed))
+theorem foi_cabinet_deliberation_satisfying_assignment :
+    foi_cabinet_deliberation true false = true := rfl
+theorem foi_cabinet_deliberation_depends_on_wouldRevealDeliberationOrDecision :
+    (foi_cabinet_deliberation false false = false) ∧
+      foi_cabinet_deliberation true false = true := by constructor <;> rfl
+theorem foi_cabinet_deliberation_depends_on_existenceOfficiallyDisclosed :
+    (foi_cabinet_deliberation true false = true) ∧
+      foi_cabinet_deliberation true true = false := by constructor <;> rfl
+theorem foi_cabinet_deliberation_rejecting_assignment :
+    foi_cabinet_deliberation false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection 34(4) prevents exemption solely because of attachment to a covered document. The attachment may independently qualify.
+   Source: Freedom of Information Act 1982, C2026C00433, Part IV — Exempt documents / Division 2 — Exemptions / section 34 Cabinet documents.
+   Source URL: https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub
+   Source SHA-256: 0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e
+   Extracted provision SHA-256: 2bf5d6858ff5306f6c9d26d213a554befa71b9e49b450871725fe3b49e084083. -/
+def foi_cabinet_attachment_alone_insufficient (attachmentOnly : Bool) : Bool :=
+  attachmentOnly
+theorem foi_cabinet_attachment_alone_insufficient_satisfying_assignment :
+    foi_cabinet_attachment_alone_insufficient true = true := rfl
+theorem foi_cabinet_attachment_alone_insufficient_depends_on_attachmentOnly :
+    (foi_cabinet_attachment_alone_insufficient false = false) ∧
+      foi_cabinet_attachment_alone_insufficient true = true := by constructor <;> rfl
+theorem foi_cabinet_attachment_alone_insufficient_rejecting_assignment :
+    foi_cabinet_attachment_alone_insufficient false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection 34(5) excludes a document by which a Cabinet decision is officially published.
+   Source: Freedom of Information Act 1982, C2026C00433, Part IV — Exempt documents / Division 2 — Exemptions / section 34 Cabinet documents.
+   Source URL: https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub
+   Source SHA-256: 0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e
+   Extracted provision SHA-256: 2bf5d6858ff5306f6c9d26d213a554befa71b9e49b450871725fe3b49e084083. -/
+def foi_cabinet_exemption_available (otherwiseExempt officialPublication : Bool) : Bool :=
+  (otherwiseExempt && (!officialPublication))
+theorem foi_cabinet_exemption_available_satisfying_assignment :
+    foi_cabinet_exemption_available true false = true := rfl
+theorem foi_cabinet_exemption_available_depends_on_otherwiseExempt :
+    (foi_cabinet_exemption_available false false = false) ∧
+      foi_cabinet_exemption_available true false = true := by constructor <;> rfl
+theorem foi_cabinet_exemption_available_depends_on_officialPublication :
+    (foi_cabinet_exemption_available true false = true) ∧
+      foi_cabinet_exemption_available true true = false := by constructor <;> rfl
+theorem foi_cabinet_exemption_available_rejecting_assignment :
+    foi_cabinet_exemption_available false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection 34(6) excludes purely factual material from this section unless disclosure would reveal a deliberation or decision whose existence has not been officially disclosed.
+   Source: Freedom of Information Act 1982, C2026C00433, Part IV — Exempt documents / Division 2 — Exemptions / section 34 Cabinet documents.
+   Source URL: https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub
+   Source SHA-256: 0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e
+   Extracted provision SHA-256: 2bf5d6858ff5306f6c9d26d213a554befa71b9e49b450871725fe3b49e084083. -/
+def foi_cabinet_factual_excluded (coveredUnderOneToThree purelyFactual wouldRevealDeliberationOrDecision existenceOfficiallyDisclosed : Bool) : Bool :=
+  (coveredUnderOneToThree && purelyFactual && ((!wouldRevealDeliberationOrDecision) || existenceOfficiallyDisclosed))
+theorem foi_cabinet_factual_excluded_satisfying_assignment :
+    foi_cabinet_factual_excluded true true false false = true := rfl
+theorem foi_cabinet_factual_excluded_depends_on_coveredUnderOneToThree :
+    (foi_cabinet_factual_excluded false true false false = false) ∧
+      foi_cabinet_factual_excluded true true false false = true := by constructor <;> rfl
+theorem foi_cabinet_factual_excluded_depends_on_purelyFactual :
+    (foi_cabinet_factual_excluded true false false false = false) ∧
+      foi_cabinet_factual_excluded true true false false = true := by constructor <;> rfl
+theorem foi_cabinet_factual_excluded_depends_on_wouldRevealDeliberationOrDecision :
+    (foi_cabinet_factual_excluded true true false false = true) ∧
+      foi_cabinet_factual_excluded true true true false = false := by constructor <;> rfl
+theorem foi_cabinet_factual_excluded_depends_on_existenceOfficiallyDisclosed :
+    (foi_cabinet_factual_excluded true true true false = false) ∧
+      foi_cabinet_factual_excluded true true true true = true := by constructor <;> rfl
+theorem foi_cabinet_factual_excluded_rejecting_assignment :
+    foi_cabinet_factual_excluded false false false false = false := rfl
+
 def foi_document_access_right_truth_table : List Bool :=
   (booleanAssignments 4).map (fun inputs =>
     match inputs with
@@ -3240,5 +3897,389 @@ theorem foi_privacy_information_scope_input_assignments_are_distinct : (booleanA
 theorem foi_privacy_information_scope_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
 theorem foi_privacy_information_scope_truth_table_true_count : booleanTrueCount foi_privacy_information_scope_truth_table = 1 := by decide
 theorem foi_privacy_information_scope_truth_table_false_count : booleanFalseCount foi_privacy_information_scope_truth_table = 3 := by decide
+
+def foi_charge_notice_required_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [liabilityDecidedUnderRegulations] =>
+        foi_charge_notice_required liabilityDecidedUnderRegulations
+    | _ => false)
+theorem foi_charge_notice_required_truth_table_row_count : foi_charge_notice_required_truth_table.length = 2 := by simp [foi_charge_notice_required_truth_table, booleanAssignments_length]
+theorem foi_charge_notice_required_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem foi_charge_notice_required_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem foi_charge_notice_required_truth_table_true_count : booleanTrueCount foi_charge_notice_required_truth_table = 1 := by decide
+theorem foi_charge_notice_required_truth_table_false_count : booleanFalseCount foi_charge_notice_required_truth_table = 1 := by decide
+
+def foi_charge_notice_complete_truth_table : List Bool :=
+  (booleanAssignments 10).map (fun inputs =>
+    match inputs with
+    | [written, liability, preliminaryAmount, basis, contentionRight, reductionFactors, depositAmount, responsePeriod, responseOptions, withdrawalWarning] =>
+        foi_charge_notice_complete written liability preliminaryAmount basis contentionRight reductionFactors depositAmount responsePeriod responseOptions withdrawalWarning
+    | _ => false)
+theorem foi_charge_notice_complete_truth_table_row_count : foi_charge_notice_complete_truth_table.length = 1024 := by simp [foi_charge_notice_complete_truth_table, booleanAssignments_length]
+theorem foi_charge_notice_complete_input_assignments_are_distinct : (booleanAssignments 10).Nodup := booleanAssignments_nodup 10
+theorem foi_charge_notice_complete_input_rows_have_expected_width : (booleanAssignments 10).all (fun row => row.length == 10) = true := booleanAssignments_width_all 10
+theorem foi_charge_notice_complete_truth_table_true_count : booleanTrueCount foi_charge_notice_complete_truth_table = 1 := by decide
+theorem foi_charge_notice_complete_truth_table_false_count : booleanFalseCount foi_charge_notice_complete_truth_table = 1023 := by decide
+
+def foi_charge_deemed_withdrawn_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [responsePeriodEnded, validResponse] =>
+        foi_charge_deemed_withdrawn responsePeriodEnded validResponse
+    | _ => false)
+theorem foi_charge_deemed_withdrawn_truth_table_row_count : foi_charge_deemed_withdrawn_truth_table.length = 4 := by simp [foi_charge_deemed_withdrawn_truth_table, booleanAssignments_length]
+theorem foi_charge_deemed_withdrawn_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem foi_charge_deemed_withdrawn_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem foi_charge_deemed_withdrawn_truth_table_true_count : booleanTrueCount foi_charge_deemed_withdrawn_truth_table = 1 := by decide
+theorem foi_charge_deemed_withdrawn_truth_table_false_count : booleanFalseCount foi_charge_deemed_withdrawn_truth_table = 3 := by decide
+
+def foi_charge_wait_satisfied_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [validResponse, responsePeriodEnded] =>
+        foi_charge_wait_satisfied validResponse responsePeriodEnded
+    | _ => false)
+theorem foi_charge_wait_satisfied_truth_table_row_count : foi_charge_wait_satisfied_truth_table.length = 4 := by simp [foi_charge_wait_satisfied_truth_table, booleanAssignments_length]
+theorem foi_charge_wait_satisfied_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem foi_charge_wait_satisfied_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem foi_charge_wait_satisfied_truth_table_true_count : booleanTrueCount foi_charge_wait_satisfied_truth_table = 3 := by decide
+theorem foi_charge_wait_satisfied_truth_table_false_count : booleanFalseCount foi_charge_wait_satisfied_truth_table = 1 := by decide
+
+def foi_charge_response_valid_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [writtenToAgencyOrMinister, timely, agreesToPay, contestsWithReasons, withdraws] =>
+        foi_charge_response_valid writtenToAgencyOrMinister timely agreesToPay contestsWithReasons withdraws
+    | _ => false)
+theorem foi_charge_response_valid_truth_table_row_count : foi_charge_response_valid_truth_table.length = 32 := by simp [foi_charge_response_valid_truth_table, booleanAssignments_length]
+theorem foi_charge_response_valid_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem foi_charge_response_valid_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem foi_charge_response_valid_truth_table_true_count : booleanTrueCount foi_charge_response_valid_truth_table = 7 := by decide
+theorem foi_charge_response_valid_truth_table_false_count : booleanFalseCount foi_charge_response_valid_truth_table = 25 := by decide
+
+def foi_charge_reduction_power_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [notifiedUnderTwo, contendsReduceOrWaive] =>
+        foi_charge_reduction_power notifiedUnderTwo contendsReduceOrWaive
+    | _ => false)
+theorem foi_charge_reduction_power_truth_table_row_count : foi_charge_reduction_power_truth_table.length = 4 := by simp [foi_charge_reduction_power_truth_table, booleanAssignments_length]
+theorem foi_charge_reduction_power_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem foi_charge_reduction_power_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem foi_charge_reduction_power_truth_table_true_count : booleanTrueCount foi_charge_reduction_power_truth_table = 1 := by decide
+theorem foi_charge_reduction_power_truth_table_false_count : booleanFalseCount foi_charge_reduction_power_truth_table = 3 := by decide
+
+def foi_charge_factors_required_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [decidingReductionOrWaiver, hardshipConsidered, publicInterestConsidered] =>
+        foi_charge_factors_required decidingReductionOrWaiver hardshipConsidered publicInterestConsidered
+    | _ => false)
+theorem foi_charge_factors_required_truth_table_row_count : foi_charge_factors_required_truth_table.length = 8 := by simp [foi_charge_factors_required_truth_table, booleanAssignments_length]
+theorem foi_charge_factors_required_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem foi_charge_factors_required_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem foi_charge_factors_required_truth_table_true_count : booleanTrueCount foi_charge_factors_required_truth_table = 1 := by decide
+theorem foi_charge_factors_required_truth_table_false_count : booleanFalseCount foi_charge_factors_required_truth_table = 7 := by decide
+
+def foi_charge_decision_steps_required_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [contentionUnderOneFii] =>
+        foi_charge_decision_steps_required contentionUnderOneFii
+    | _ => false)
+theorem foi_charge_decision_steps_required_truth_table_row_count : foi_charge_decision_steps_required_truth_table.length = 2 := by simp [foi_charge_decision_steps_required_truth_table, booleanAssignments_length]
+theorem foi_charge_decision_steps_required_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem foi_charge_decision_steps_required_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem foi_charge_decision_steps_required_truth_table_true_count : booleanTrueCount foi_charge_decision_steps_required_truth_table = 1 := by decide
+theorem foi_charge_decision_steps_required_truth_table_false_count : booleanFalseCount foi_charge_decision_steps_required_truth_table = 1 := by decide
+
+def foi_charge_preliminary_deemed_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [contentionUnderOneFii, thirtyDaysElapsed, decisionNoticeReceived] =>
+        foi_charge_preliminary_deemed contentionUnderOneFii thirtyDaysElapsed decisionNoticeReceived
+    | _ => false)
+theorem foi_charge_preliminary_deemed_truth_table_row_count : foi_charge_preliminary_deemed_truth_table.length = 8 := by simp [foi_charge_preliminary_deemed_truth_table, booleanAssignments_length]
+theorem foi_charge_preliminary_deemed_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem foi_charge_preliminary_deemed_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem foi_charge_preliminary_deemed_truth_table_true_count : booleanTrueCount foi_charge_preliminary_deemed_truth_table = 1 := by decide
+theorem foi_charge_preliminary_deemed_truth_table_false_count : booleanFalseCount foi_charge_preliminary_deemed_truth_table = 7 := by decide
+
+def foi_charge_rejection_notice_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [reductionContention, rejectedInWholeOrPart] =>
+        foi_charge_rejection_notice reductionContention rejectedInWholeOrPart
+    | _ => false)
+theorem foi_charge_rejection_notice_truth_table_row_count : foi_charge_rejection_notice_truth_table.length = 4 := by simp [foi_charge_rejection_notice_truth_table, booleanAssignments_length]
+theorem foi_charge_rejection_notice_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem foi_charge_rejection_notice_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem foi_charge_rejection_notice_truth_table_true_count : booleanTrueCount foi_charge_rejection_notice_truth_table = 1 := by decide
+theorem foi_charge_rejection_notice_truth_table_false_count : booleanFalseCount foi_charge_rejection_notice_truth_table = 3 := by decide
+
+def foi_charge_rejection_notice_complete_truth_table : List Bool :=
+  (booleanAssignments 7).map (fun inputs =>
+    match inputs with
+    | [written, decision, reasons, nameDesignation, reviewRights, complaintRights, procedures] =>
+        foi_charge_rejection_notice_complete written decision reasons nameDesignation reviewRights complaintRights procedures
+    | _ => false)
+theorem foi_charge_rejection_notice_complete_truth_table_row_count : foi_charge_rejection_notice_complete_truth_table.length = 128 := by simp [foi_charge_rejection_notice_complete_truth_table, booleanAssignments_length]
+theorem foi_charge_rejection_notice_complete_input_assignments_are_distinct : (booleanAssignments 7).Nodup := booleanAssignments_nodup 7
+theorem foi_charge_rejection_notice_complete_input_rows_have_expected_width : (booleanAssignments 7).all (fun row => row.length == 7) = true := booleanAssignments_width_all 7
+theorem foi_charge_rejection_notice_complete_truth_table_true_count : booleanTrueCount foi_charge_rejection_notice_complete_truth_table = 1 := by decide
+theorem foi_charge_rejection_notice_complete_truth_table_false_count : booleanFalseCount foi_charge_rejection_notice_complete_truth_table = 127 := by decide
+
+def foi_charge_adjr_excluded_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [decisionUnderEight] =>
+        foi_charge_adjr_excluded decisionUnderEight
+    | _ => false)
+theorem foi_charge_adjr_excluded_truth_table_row_count : foi_charge_adjr_excluded_truth_table.length = 2 := by simp [foi_charge_adjr_excluded_truth_table, booleanAssignments_length]
+theorem foi_charge_adjr_excluded_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem foi_charge_adjr_excluded_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem foi_charge_adjr_excluded_truth_table_true_count : booleanTrueCount foi_charge_adjr_excluded_truth_table = 1 := by decide
+theorem foi_charge_adjr_excluded_truth_table_false_count : booleanFalseCount foi_charge_adjr_excluded_truth_table = 1 := by decide
+
+def foi_charge_notice_omission_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [inclusionWouldMakeExempt] =>
+        foi_charge_notice_omission inclusionWouldMakeExempt
+    | _ => false)
+theorem foi_charge_notice_omission_truth_table_row_count : foi_charge_notice_omission_truth_table.length = 2 := by simp [foi_charge_notice_omission_truth_table, booleanAssignments_length]
+theorem foi_charge_notice_omission_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem foi_charge_notice_omission_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem foi_charge_notice_omission_truth_table_true_count : booleanTrueCount foi_charge_notice_omission_truth_table = 1 := by decide
+theorem foi_charge_notice_omission_truth_table_false_count : booleanFalseCount foi_charge_notice_omission_truth_table = 1 := by decide
+
+def foi_charge_pause_scope_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [noticeUnderOneOrSix, liabilityForRequest, beforeProcessingEnd] =>
+        foi_charge_pause_scope noticeUnderOneOrSix liabilityForRequest beforeProcessingEnd
+    | _ => false)
+theorem foi_charge_pause_scope_truth_table_row_count : foi_charge_pause_scope_truth_table.length = 8 := by simp [foi_charge_pause_scope_truth_table, booleanAssignments_length]
+theorem foi_charge_pause_scope_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem foi_charge_pause_scope_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem foi_charge_pause_scope_truth_table_true_count : booleanTrueCount foi_charge_pause_scope_truth_table = 1 := by decide
+theorem foi_charge_pause_scope_truth_table_false_count : booleanFalseCount foi_charge_pause_scope_truth_table = 7 := by decide
+
+def foi_charge_original_payment_end_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [chargePaid, prescribedDepositPaid] =>
+        foi_charge_original_payment_end chargePaid prescribedDepositPaid
+    | _ => false)
+theorem foi_charge_original_payment_end_truth_table_row_count : foi_charge_original_payment_end_truth_table.length = 4 := by simp [foi_charge_original_payment_end_truth_table, booleanAssignments_length]
+theorem foi_charge_original_payment_end_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem foi_charge_original_payment_end_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem foi_charge_original_payment_end_truth_table_true_count : booleanTrueCount foi_charge_original_payment_end_truth_table = 3 := by decide
+theorem foi_charge_original_payment_end_truth_table_false_count : booleanFalseCount foi_charge_original_payment_end_truth_table = 1 := by decide
+
+def foi_charge_changed_payment_end_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [chargeChangedOnReviewOrSection29, changedChargePaidOrDeposit] =>
+        foi_charge_changed_payment_end chargeChangedOnReviewOrSection29 changedChargePaidOrDeposit
+    | _ => false)
+theorem foi_charge_changed_payment_end_truth_table_row_count : foi_charge_changed_payment_end_truth_table.length = 4 := by simp [foi_charge_changed_payment_end_truth_table, booleanAssignments_length]
+theorem foi_charge_changed_payment_end_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem foi_charge_changed_payment_end_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem foi_charge_changed_payment_end_truth_table_true_count : booleanTrueCount foi_charge_changed_payment_end_truth_table = 1 := by decide
+theorem foi_charge_changed_payment_end_truth_table_false_count : booleanFalseCount foi_charge_changed_payment_end_truth_table = 3 := by decide
+
+def foi_charge_waiver_end_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [noChargeDecisionUnder29OrReview, applicantNotified] =>
+        foi_charge_waiver_end noChargeDecisionUnder29OrReview applicantNotified
+    | _ => false)
+theorem foi_charge_waiver_end_truth_table_row_count : foi_charge_waiver_end_truth_table.length = 4 := by simp [foi_charge_waiver_end_truth_table, booleanAssignments_length]
+theorem foi_charge_waiver_end_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem foi_charge_waiver_end_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem foi_charge_waiver_end_truth_table_true_count : booleanTrueCount foi_charge_waiver_end_truth_table = 1 := by decide
+theorem foi_charge_waiver_end_truth_table_false_count : booleanFalseCount foi_charge_waiver_end_truth_table = 3 := by decide
+
+def foi_charge_interval_disregarded_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [sectionApplies, qualifyingEndpoint] =>
+        foi_charge_interval_disregarded sectionApplies qualifyingEndpoint
+    | _ => false)
+theorem foi_charge_interval_disregarded_truth_table_row_count : foi_charge_interval_disregarded_truth_table.length = 4 := by simp [foi_charge_interval_disregarded_truth_table, booleanAssignments_length]
+theorem foi_charge_interval_disregarded_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem foi_charge_interval_disregarded_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem foi_charge_interval_disregarded_truth_table_true_count : booleanTrueCount foi_charge_interval_disregarded_truth_table = 1 := by decide
+theorem foi_charge_interval_disregarded_truth_table_false_count : booleanFalseCount foi_charge_interval_disregarded_truth_table = 3 := by decide
+
+def foi_exemption_independent_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [thisExemptionApplies] =>
+        foi_exemption_independent thisExemptionApplies
+    | _ => false)
+theorem foi_exemption_independent_truth_table_row_count : foi_exemption_independent_truth_table.length = 2 := by simp [foi_exemption_independent_truth_table, booleanAssignments_length]
+theorem foi_exemption_independent_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem foi_exemption_independent_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem foi_exemption_independent_truth_table_true_count : booleanTrueCount foi_exemption_independent_truth_table = 1 := by decide
+theorem foi_exemption_independent_truth_table_false_count : booleanFalseCount foi_exemption_independent_truth_table = 1 := by decide
+
+def foi_exemptions_coexist_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [firstExemptionApplies, secondExemptionApplies] =>
+        foi_exemptions_coexist firstExemptionApplies secondExemptionApplies
+    | _ => false)
+theorem foi_exemptions_coexist_truth_table_row_count : foi_exemptions_coexist_truth_table.length = 4 := by simp [foi_exemptions_coexist_truth_table, booleanAssignments_length]
+theorem foi_exemptions_coexist_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem foi_exemptions_coexist_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem foi_exemptions_coexist_truth_table_true_count : booleanTrueCount foi_exemptions_coexist_truth_table = 1 := by decide
+theorem foi_exemptions_coexist_truth_table_false_count : booleanFalseCount foi_exemptions_coexist_truth_table = 3 := by decide
+
+def foi_security_damage_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [securityDamage, defenceDamage, internationalRelationsDamage] =>
+        foi_security_damage securityDamage defenceDamage internationalRelationsDamage
+    | _ => false)
+theorem foi_security_damage_truth_table_row_count : foi_security_damage_truth_table.length = 8 := by simp [foi_security_damage_truth_table, booleanAssignments_length]
+theorem foi_security_damage_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem foi_security_damage_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem foi_security_damage_truth_table_true_count : booleanTrueCount foi_security_damage_truth_table = 7 := by decide
+theorem foi_security_damage_truth_table_false_count : booleanFalseCount foi_security_damage_truth_table = 1 := by decide
+
+def foi_security_confidence_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [wouldDivulge, communicatedInConfidence, qualifyingSender, qualifyingRecipient] =>
+        foi_security_confidence wouldDivulge communicatedInConfidence qualifyingSender qualifyingRecipient
+    | _ => false)
+theorem foi_security_confidence_truth_table_row_count : foi_security_confidence_truth_table.length = 16 := by simp [foi_security_confidence_truth_table, booleanAssignments_length]
+theorem foi_security_confidence_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem foi_security_confidence_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem foi_security_confidence_truth_table_true_count : booleanTrueCount foi_security_confidence_truth_table = 1 := by decide
+theorem foi_security_confidence_truth_table_false_count : booleanFalseCount foi_security_confidence_truth_table = 15 := by decide
+
+def foi_security_exempt_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [damageGround, confidenceGround] =>
+        foi_security_exempt damageGround confidenceGround
+    | _ => false)
+theorem foi_security_exempt_truth_table_row_count : foi_security_exempt_truth_table.length = 4 := by simp [foi_security_exempt_truth_table, booleanAssignments_length]
+theorem foi_security_exempt_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem foi_security_exempt_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem foi_security_exempt_truth_table_true_count : booleanTrueCount foi_security_exempt_truth_table = 3 := by decide
+theorem foi_security_exempt_truth_table_false_count : booleanFalseCount foi_security_exempt_truth_table = 1 := by decide
+
+def foi_cabinet_submission_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [submittedOrMinisterProposed, dominantSubmissionPurpose] =>
+        foi_cabinet_submission submittedOrMinisterProposed dominantSubmissionPurpose
+    | _ => false)
+theorem foi_cabinet_submission_truth_table_row_count : foi_cabinet_submission_truth_table.length = 4 := by simp [foi_cabinet_submission_truth_table, booleanAssignments_length]
+theorem foi_cabinet_submission_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem foi_cabinet_submission_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem foi_cabinet_submission_truth_table_true_count : booleanTrueCount foi_cabinet_submission_truth_table = 1 := by decide
+theorem foi_cabinet_submission_truth_table_false_count : booleanFalseCount foi_cabinet_submission_truth_table = 3 := by decide
+
+def foi_cabinet_briefing_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [dominantBriefingPurpose, paragraphADocument] =>
+        foi_cabinet_briefing dominantBriefingPurpose paragraphADocument
+    | _ => false)
+theorem foi_cabinet_briefing_truth_table_row_count : foi_cabinet_briefing_truth_table.length = 4 := by simp [foi_cabinet_briefing_truth_table, booleanAssignments_length]
+theorem foi_cabinet_briefing_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem foi_cabinet_briefing_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem foi_cabinet_briefing_truth_table_true_count : booleanTrueCount foi_cabinet_briefing_truth_table = 1 := by decide
+theorem foi_cabinet_briefing_truth_table_false_count : booleanFalseCount foi_cabinet_briefing_truth_table = 3 := by decide
+
+def foi_cabinet_draft_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [draftOfA, draftOfB, draftOfC] =>
+        foi_cabinet_draft draftOfA draftOfB draftOfC
+    | _ => false)
+theorem foi_cabinet_draft_truth_table_row_count : foi_cabinet_draft_truth_table.length = 8 := by simp [foi_cabinet_draft_truth_table, booleanAssignments_length]
+theorem foi_cabinet_draft_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem foi_cabinet_draft_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem foi_cabinet_draft_truth_table_true_count : booleanTrueCount foi_cabinet_draft_truth_table = 7 := by decide
+theorem foi_cabinet_draft_truth_table_false_count : booleanFalseCount foi_cabinet_draft_truth_table = 1 := by decide
+
+def foi_cabinet_general_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [submission, officialRecord, briefing, draft] =>
+        foi_cabinet_general submission officialRecord briefing draft
+    | _ => false)
+theorem foi_cabinet_general_truth_table_row_count : foi_cabinet_general_truth_table.length = 16 := by simp [foi_cabinet_general_truth_table, booleanAssignments_length]
+theorem foi_cabinet_general_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem foi_cabinet_general_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem foi_cabinet_general_truth_table_true_count : booleanTrueCount foi_cabinet_general_truth_table = 15 := by decide
+theorem foi_cabinet_general_truth_table_false_count : booleanFalseCount foi_cabinet_general_truth_table = 1 := by decide
+
+def foi_cabinet_copy_extent_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [copyPartOrExtract, sourceUnderOne] =>
+        foi_cabinet_copy_extent copyPartOrExtract sourceUnderOne
+    | _ => false)
+theorem foi_cabinet_copy_extent_truth_table_row_count : foi_cabinet_copy_extent_truth_table.length = 4 := by simp [foi_cabinet_copy_extent_truth_table, booleanAssignments_length]
+theorem foi_cabinet_copy_extent_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem foi_cabinet_copy_extent_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem foi_cabinet_copy_extent_truth_table_true_count : booleanTrueCount foi_cabinet_copy_extent_truth_table = 1 := by decide
+theorem foi_cabinet_copy_extent_truth_table_false_count : booleanFalseCount foi_cabinet_copy_extent_truth_table = 3 := by decide
+
+def foi_cabinet_deliberation_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [wouldRevealDeliberationOrDecision, existenceOfficiallyDisclosed] =>
+        foi_cabinet_deliberation wouldRevealDeliberationOrDecision existenceOfficiallyDisclosed
+    | _ => false)
+theorem foi_cabinet_deliberation_truth_table_row_count : foi_cabinet_deliberation_truth_table.length = 4 := by simp [foi_cabinet_deliberation_truth_table, booleanAssignments_length]
+theorem foi_cabinet_deliberation_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem foi_cabinet_deliberation_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem foi_cabinet_deliberation_truth_table_true_count : booleanTrueCount foi_cabinet_deliberation_truth_table = 1 := by decide
+theorem foi_cabinet_deliberation_truth_table_false_count : booleanFalseCount foi_cabinet_deliberation_truth_table = 3 := by decide
+
+def foi_cabinet_attachment_alone_insufficient_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [attachmentOnly] =>
+        foi_cabinet_attachment_alone_insufficient attachmentOnly
+    | _ => false)
+theorem foi_cabinet_attachment_alone_insufficient_truth_table_row_count : foi_cabinet_attachment_alone_insufficient_truth_table.length = 2 := by simp [foi_cabinet_attachment_alone_insufficient_truth_table, booleanAssignments_length]
+theorem foi_cabinet_attachment_alone_insufficient_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem foi_cabinet_attachment_alone_insufficient_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem foi_cabinet_attachment_alone_insufficient_truth_table_true_count : booleanTrueCount foi_cabinet_attachment_alone_insufficient_truth_table = 1 := by decide
+theorem foi_cabinet_attachment_alone_insufficient_truth_table_false_count : booleanFalseCount foi_cabinet_attachment_alone_insufficient_truth_table = 1 := by decide
+
+def foi_cabinet_exemption_available_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [otherwiseExempt, officialPublication] =>
+        foi_cabinet_exemption_available otherwiseExempt officialPublication
+    | _ => false)
+theorem foi_cabinet_exemption_available_truth_table_row_count : foi_cabinet_exemption_available_truth_table.length = 4 := by simp [foi_cabinet_exemption_available_truth_table, booleanAssignments_length]
+theorem foi_cabinet_exemption_available_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem foi_cabinet_exemption_available_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem foi_cabinet_exemption_available_truth_table_true_count : booleanTrueCount foi_cabinet_exemption_available_truth_table = 1 := by decide
+theorem foi_cabinet_exemption_available_truth_table_false_count : booleanFalseCount foi_cabinet_exemption_available_truth_table = 3 := by decide
+
+def foi_cabinet_factual_excluded_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [coveredUnderOneToThree, purelyFactual, wouldRevealDeliberationOrDecision, existenceOfficiallyDisclosed] =>
+        foi_cabinet_factual_excluded coveredUnderOneToThree purelyFactual wouldRevealDeliberationOrDecision existenceOfficiallyDisclosed
+    | _ => false)
+theorem foi_cabinet_factual_excluded_truth_table_row_count : foi_cabinet_factual_excluded_truth_table.length = 16 := by simp [foi_cabinet_factual_excluded_truth_table, booleanAssignments_length]
+theorem foi_cabinet_factual_excluded_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem foi_cabinet_factual_excluded_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem foi_cabinet_factual_excluded_truth_table_true_count : booleanTrueCount foi_cabinet_factual_excluded_truth_table = 3 := by decide
+theorem foi_cabinet_factual_excluded_truth_table_false_count : booleanFalseCount foi_cabinet_factual_excluded_truth_table = 13 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

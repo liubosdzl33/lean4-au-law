@@ -1,0 +1,48 @@
+{
+  "status": "failed_validation",
+  "model": "qwen3:8b",
+  "source_key": "freedom-of-information-act-1982",
+  "source_sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e",
+  "extractor_version": 5,
+  "provision_key": "v3:f2c86fc5c9a6db377d66c6dcccb7ef1f387088bef6514527d76c24f729befe29",
+  "focus": "",
+  "focus_sha256": "9775d7826399e679afc3142379328f30cd1263fe69565eb4106678344bf40081",
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1655.56,
+        "prompt_sha256": "8569a2eb6261c515487cbd50e2ddf7fa4491286f0d93b7e895bc744668178b52",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 400,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 147,
+        "load_duration_ns": 131975052
+      },
+      "validation_error": "input does not affect the predicate: exemption_applies"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 1879.11,
+        "prompt_sha256": "2a71591a6e865967aed6dc3ec2bf4a189140dc6c92b169cbff6cf8c31a56468c",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 571,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 147,
+        "load_duration_ns": 131980842
+      },
+      "validation_error": "input does not affect the predicate: exemption_applies"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 2108.61,
+        "prompt_sha256": "2a71591a6e865967aed6dc3ec2bf4a189140dc6c92b169cbff6cf8c31a56468c",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 571,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 147,
+        "load_duration_ns": 128421531
+      },
+      "validation_error": "input does not affect the predicate: exemption_applies"
+    }
+  ]
+}

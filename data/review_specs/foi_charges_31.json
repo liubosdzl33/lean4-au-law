@@ -1,0 +1,138 @@
+{
+  "source_key": "freedom-of-information-act-1982",
+  "version_id": "C2026C00433",
+  "source_sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e",
+  "provision": "31",
+  "provision_key": "v3:12ceffa6a2ffdd6107241bd765393c6664afdbfbf2fcea0ec9fab7b4666a4276",
+  "provision_sha256": "f31580e4bf9eadfefdd527dc2171afc0a30621b5aae816f2427ecdb3d9500ce4",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "31": {
+      "start": 0,
+      "end": 1756,
+      "sha256": "f31580e4bf9eadfefdd527dc2171afc0a30621b5aae816f2427ecdb3d9500ce4"
+    }
+  },
+  "rules": [
+    {
+      "id": "foi_charge_pause_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "noticeUnderOneOrSix",
+        "liabilityForRequest",
+        "beforeProcessingEnd"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "noticeUnderOneOrSix"
+          },
+          {
+            "var": "liabilityForRequest"
+          },
+          {
+            "var": "beforeProcessingEnd"
+          }
+        ]
+      },
+      "review_note": "Subsection 31(1) requires receipt of the specified charge liability notice before the applicable processing period ends.",
+      "passage_ids": [
+        "31"
+      ]
+    },
+    {
+      "id": "foi_charge_original_payment_end",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "chargePaid",
+        "prescribedDepositPaid"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "chargePaid"
+          },
+          {
+            "var": "prescribedDepositPaid"
+          }
+        ]
+      },
+      "review_note": "Paragraph 31(2)(a) identifies payment of the charge or prescribed deposit, regardless of review.",
+      "passage_ids": [
+        "31"
+      ]
+    },
+    {
+      "id": "foi_charge_changed_payment_end",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "chargeChangedOnReviewOrSection29",
+        "changedChargePaidOrDeposit"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "chargeChangedOnReviewOrSection29"
+          },
+          {
+            "var": "changedChargePaidOrDeposit"
+          }
+        ]
+      },
+      "review_note": "Paragraph 31(2)(b) identifies payment of the changed charge or prescribed deposit.",
+      "passage_ids": [
+        "31"
+      ]
+    },
+    {
+      "id": "foi_charge_waiver_end",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "noChargeDecisionUnder29OrReview",
+        "applicantNotified"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "noChargeDecisionUnder29OrReview"
+          },
+          {
+            "var": "applicantNotified"
+          }
+        ]
+      },
+      "review_note": "Paragraph 31(2)(c) identifies notice of a decision that the charge is not imposed.",
+      "passage_ids": [
+        "31"
+      ]
+    },
+    {
+      "id": "foi_charge_interval_disregarded",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "sectionApplies",
+        "qualifyingEndpoint"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "sectionApplies"
+          },
+          {
+            "var": "qualifyingEndpoint"
+          }
+        ]
+      },
+      "review_note": "Subsection 31(2) disregards days from charge notice to the earliest qualifying endpoint. An endpoint must be established; no end date is inferred.",
+      "passage_ids": [
+        "31"
+      ]
+    }
+  ]
+}

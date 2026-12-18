@@ -1,0 +1,11 @@
+{
+  "jobs": [
+    {
+      "name": "foi-exemptions-coexist",
+      "source_key": "freedom-of-information-act-1982",
+      "provision_key": "v3:f2c86fc5c9a6db377d66c6dcccb7ef1f387088bef6514527d76c24f729befe29",
+      "focus": "",
+      "task": "When do two exemption provisions apply to the same document under paragraph 32(b)?"
+    }
+  ]
+}

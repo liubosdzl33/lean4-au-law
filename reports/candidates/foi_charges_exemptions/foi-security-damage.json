@@ -1,0 +1,103 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T07:40:39.363147+00:00",
+  "source": {
+    "key": "freedom-of-information-act-1982",
+    "title": "Freedom of Information Act 1982",
+    "version_id": "C2026C00433",
+    "url": "https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub",
+    "sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e"
+  },
+  "provision": "33",
+  "provision_key": "v3:f2667ac50e70c774d21dd5464055b566062868d7a4b20a4efdd55cfbdac5aa8b",
+  "locator": "Part IV — Exempt documents / Division 2 — Exemptions / section 33 Documents affecting national security, defence or international relations",
+  "extractor_version": 5,
+  "provision_sha256": "9f9dd99a04b7eccd17e28793fcd2d7e915b9d9eca1d633aaa9611a751dea6133",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 759,
+    "sha256": "9f9dd99a04b7eccd17e28793fcd2d7e915b9d9eca1d633aaa9611a751dea6133"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When is a document exempt on the damage ground in paragraph 33(a)?",
+  "usage": {
+    "elapsed_ms": 2107.77,
+    "prompt_sha256": "db1c903274187c9a384a4d6b5982631fe5e05d0102dcf53beb033cbbbad7e3f7",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 465,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 187,
+    "load_duration_ns": 137136508
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2107.77,
+        "prompt_sha256": "db1c903274187c9a384a4d6b5982631fe5e05d0102dcf53beb033cbbbad7e3f7",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 465,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 187,
+        "load_duration_ns": 137136508
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "exempt_by_damage_ground",
+    "meaning": "true means disclosure would cause damage to security, defence, or international relations",
+    "inputs": [
+      "security_damage",
+      "defence_damage",
+      "international_relations_damage"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "security_damage",
+          "value": true
+        },
+        {
+          "input": "defence_damage",
+          "value": true
+        },
+        {
+          "input": "international_relations_damage",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L3, L4, L5, L6",
+    "limitations": [
+      "does not model 'could reasonably be expected to' as a separate condition",
+      "does not model the 'confidence' requirement in subsection 33(b)",
+      "does not model the 'foreign government' or 'international organization' criteria"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "security_damage"
+      },
+      {
+        "var": "defence_damage"
+      },
+      {
+        "var": "international_relations_damage"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 156,
+    "end": 356,
+    "sha256": "8a0f7ce62a102a932944bc11decbba2c8e0a193c159682a6e74465643c391ab8"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

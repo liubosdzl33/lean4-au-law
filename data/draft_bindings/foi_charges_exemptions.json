@@ -1,0 +1,395 @@
+{
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/foi_charges_exemptions/foi-charge-withdrawal.json",
+      "reviewed_rule": "foi_charge_deemed_withdrawn",
+      "variables": [
+        "valid",
+        "ended"
+      ],
+      "candidate_bindings": {
+        "notice_given": {
+          "var": "valid"
+        },
+        "period_expired": {
+          "var": "ended"
+        }
+      },
+      "reviewed_bindings": {
+        "responsePeriodEnded": {
+          "var": "ended"
+        },
+        "validResponse": {
+          "var": "valid"
+        }
+      },
+      "assumptions": "The applicant notice is a valid response under paragraph 29(1)(f)."
+    },
+    {
+      "candidate": "reports/candidates/foi_charges_exemptions/foi-charge-impose.json",
+      "reviewed_rule": "foi_charge_wait_satisfied",
+      "variables": [
+        "valid",
+        "ended"
+      ],
+      "candidate_bindings": {
+        "notice_given": {
+          "var": "valid"
+        },
+        "period_expired": {
+          "var": "ended"
+        }
+      },
+      "reviewed_bindings": {
+        "validResponse": {
+          "var": "valid"
+        },
+        "responsePeriodEnded": {
+          "var": "ended"
+        }
+      },
+      "assumptions": "Notice given means a valid applicant response. This compares the waiting condition alone."
+    },
+    {
+      "candidate": "reports/candidates/foi_charges_exemptions/foi-charge-reduction.json",
+      "reviewed_rule": "foi_charge_reduction_power",
+      "variables": [
+        "notified",
+        "seeksReduction"
+      ],
+      "candidate_bindings": {
+        "notice_given": {
+          "var": "notified"
+        }
+      },
+      "reviewed_bindings": {
+        "notifiedUnderTwo": {
+          "var": "notified"
+        },
+        "contendsReduceOrWaive": {
+          "var": "seeksReduction"
+        }
+      },
+      "assumptions": "Notice means notification under subsection 29(2) in the manner required by paragraph 29(1)(f)(ii)."
+    },
+    {
+      "candidate": "reports/candidates/foi_charges_exemptions/foi-charge-default.json",
+      "reviewed_rule": "foi_charge_preliminary_deemed",
+      "variables": [
+        "contention",
+        "elapsed",
+        "received"
+      ],
+      "candidate_bindings": {
+        "period_30_days_elapsed": {
+          "var": "elapsed"
+        },
+        "notice_of_decision_not_received": {
+          "not": {
+            "var": "received"
+          }
+        }
+      },
+      "reviewed_bindings": {
+        "contentionUnderOneFii": {
+          "var": "contention"
+        },
+        "thirtyDaysElapsed": {
+          "var": "elapsed"
+        },
+        "decisionNoticeReceived": {
+          "var": "received"
+        }
+      },
+      "assumptions": "A qualifying contention has been notified."
+    },
+    {
+      "candidate": "reports/candidates/foi_charges_exemptions/foi-charge-reject.json",
+      "reviewed_rule": "foi_charge_rejection_notice",
+      "variables": [
+        "contention",
+        "reject"
+      ],
+      "candidate_bindings": {
+        "contention_made": {
+          "var": "contention"
+        },
+        "decision_to_reject": {
+          "var": "reject"
+        }
+      },
+      "reviewed_bindings": {
+        "reductionContention": {
+          "var": "contention"
+        },
+        "rejectedInWholeOrPart": {
+          "var": "reject"
+        }
+      },
+      "assumptions": "The contention seeks reduction or non-imposition and rejection includes partial rejection."
+    },
+    {
+      "candidate": "reports/candidates/foi_charges_exemptions/foi-processing-charge.json",
+      "reviewed_rule": "foi_charge_pause_scope",
+      "variables": [
+        "notice",
+        "liability",
+        "before"
+      ],
+      "candidate_bindings": {
+        "notice_given": {
+          "var": "notice"
+        },
+        "processing_period_not_expired": {
+          "var": "before"
+        }
+      },
+      "reviewed_bindings": {
+        "noticeUnderOneOrSix": {
+          "var": "notice"
+        },
+        "liabilityForRequest": {
+          "var": "liability"
+        },
+        "beforeProcessingEnd": {
+          "var": "before"
+        }
+      },
+      "assumptions": "Notice denotes a notice under subsection 29(1) or (6). Liability for this request is assessed separately."
+    },
+    {
+      "candidate": "reports/candidates/foi_charges_exemptions/foi-processing-pause.json",
+      "reviewed_rule": "foi_charge_interval_disregarded",
+      "variables": [
+        "scope",
+        "paid",
+        "changed",
+        "waived"
+      ],
+      "candidate_bindings": {
+        "charge_paid": {
+          "var": "paid"
+        },
+        "charge_paid_as_changed": {
+          "var": "changed"
+        },
+        "charge_not_imposed": {
+          "var": "waived"
+        }
+      },
+      "reviewed_bindings": {
+        "sectionApplies": {
+          "var": "scope"
+        },
+        "qualifyingEndpoint": {
+          "or": [
+            {
+              "var": "paid"
+            },
+            {
+              "var": "changed"
+            },
+            {
+              "var": "waived"
+            }
+          ]
+        }
+      },
+      "assumptions": "Section 31 applies. Each event includes the statutory qualification, including notification for a waiver.",
+      "domain": {
+        "var": "scope"
+      }
+    },
+    {
+      "candidate": "reports/candidates/foi_charges_exemptions/foi-exemptions-coexist.json",
+      "reviewed_rule": "foi_exemptions_coexist",
+      "variables": [
+        "first",
+        "second"
+      ],
+      "candidate_bindings": {
+        "exemption_provision_1": {
+          "var": "first"
+        },
+        "exemption_provision_2": {
+          "var": "second"
+        }
+      },
+      "reviewed_bindings": {
+        "firstExemptionApplies": {
+          "var": "first"
+        },
+        "secondExemptionApplies": {
+          "var": "second"
+        }
+      },
+      "assumptions": "Both inputs describe independent exemption provisions applying to the same document."
+    },
+    {
+      "candidate": "reports/candidates/foi_charges_exemptions/foi-security-damage.json",
+      "reviewed_rule": "foi_security_damage",
+      "variables": [
+        "security",
+        "defence",
+        "international"
+      ],
+      "candidate_bindings": {
+        "security_damage": {
+          "var": "security"
+        },
+        "defence_damage": {
+          "var": "defence"
+        },
+        "international_relations_damage": {
+          "var": "international"
+        }
+      },
+      "reviewed_bindings": {
+        "securityDamage": {
+          "var": "security"
+        },
+        "defenceDamage": {
+          "var": "defence"
+        },
+        "internationalRelationsDamage": {
+          "var": "international"
+        }
+      },
+      "assumptions": "Each damage input includes actual or reasonably expected damage under paragraph 33(a)."
+    },
+    {
+      "candidate": "reports/candidates/foi_charges_exemptions/foi-security-confidence.json",
+      "reviewed_rule": "foi_security_confidence",
+      "variables": [
+        "confidential",
+        "foreign",
+        "international",
+        "government",
+        "authority"
+      ],
+      "candidate_bindings": {
+        "communication_confidential": {
+          "var": "confidential"
+        },
+        "foreign_government": {
+          "var": "foreign"
+        },
+        "international_organization": {
+          "var": "international"
+        },
+        "communication_to_government": {
+          "var": "government"
+        },
+        "communication_to_commonwealth_authority": {
+          "var": "authority"
+        }
+      },
+      "reviewed_bindings": {
+        "wouldDivulge": true,
+        "communicatedInConfidence": {
+          "var": "confidential"
+        },
+        "qualifyingSender": {
+          "or": [
+            {
+              "var": "foreign"
+            },
+            {
+              "var": "international"
+            }
+          ]
+        },
+        "qualifyingRecipient": {
+          "or": [
+            {
+              "var": "government"
+            },
+            {
+              "var": "authority"
+            }
+          ]
+        }
+      },
+      "assumptions": "Disclosure would divulge the communication. Sender and recipient flags denote qualifying entities under paragraph 33(b)."
+    },
+    {
+      "candidate": "reports/candidates/foi_charges_exemptions/foi-cabinet-purpose.json",
+      "reviewed_rule": "foi_cabinet_general",
+      "variables": [
+        "submitted",
+        "dominant",
+        "official",
+        "draft"
+      ],
+      "candidate_bindings": {
+        "submitted_to_cabinet": {
+          "var": "submitted"
+        },
+        "dominant_purpose_cabinet": {
+          "var": "dominant"
+        },
+        "official_record_cabinet": {
+          "var": "official"
+        },
+        "draft_of_exempt_document": {
+          "var": "draft"
+        }
+      },
+      "reviewed_bindings": {
+        "submission": {
+          "and": [
+            {
+              "var": "submitted"
+            },
+            {
+              "var": "dominant"
+            }
+          ]
+        },
+        "officialRecord": {
+          "var": "official"
+        },
+        "briefing": false,
+        "draft": {
+          "var": "draft"
+        }
+      },
+      "assumptions": "Only actual submission, official records and qualifying drafts are considered. Exceptions are separate."
+    },
+    {
+      "candidate": "reports/candidates/foi_charges_exemptions/foi-cabinet-factual.json",
+      "reviewed_rule": "foi_cabinet_factual_excluded",
+      "variables": [
+        "factual",
+        "reveals",
+        "disclosed"
+      ],
+      "candidate_bindings": {
+        "purely_factual_material": {
+          "var": "factual"
+        },
+        "not_reveal_cabinet_deliberation": {
+          "not": {
+            "var": "reveals"
+          }
+        },
+        "existence_disclosed": {
+          "var": "disclosed"
+        }
+      },
+      "reviewed_bindings": {
+        "coveredUnderOneToThree": true,
+        "purelyFactual": {
+          "var": "factual"
+        },
+        "wouldRevealDeliberationOrDecision": {
+          "var": "reveals"
+        },
+        "existenceOfficiallyDisclosed": {
+          "var": "disclosed"
+        }
+      },
+      "assumptions": "The information is in a subsection 34(1)\u2013(3) document. Disclosure includes revealing a decision as well as a deliberation."
+    }
+  ]
+}

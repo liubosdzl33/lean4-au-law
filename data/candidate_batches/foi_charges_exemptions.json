@@ -1,0 +1,116 @@
+{
+  "jobs": [
+    {
+      "name": "foi-charge-notice",
+      "source_key": "freedom-of-information-act-1982",
+      "provision_key": "v3:490d001a76f38ad5c7b2d4f3a450eb27fc5b2cd9c4d485857eba2cf73fc9e4b8",
+      "focus": "1",
+      "task": "When is written charge notice required under subsection 29(1)?"
+    },
+    {
+      "name": "foi-charge-withdrawal",
+      "source_key": "freedom-of-information-act-1982",
+      "provision_key": "v3:490d001a76f38ad5c7b2d4f3a450eb27fc5b2cd9c4d485857eba2cf73fc9e4b8",
+      "focus": "2",
+      "task": "When is a request taken to be withdrawn under subsection 29(2)?"
+    },
+    {
+      "name": "foi-charge-impose",
+      "source_key": "freedom-of-information-act-1982",
+      "provision_key": "v3:490d001a76f38ad5c7b2d4f3a450eb27fc5b2cd9c4d485857eba2cf73fc9e4b8",
+      "focus": "3",
+      "task": "When does subsection 29(3) permit imposition of a charge?"
+    },
+    {
+      "name": "foi-charge-reduction",
+      "source_key": "freedom-of-information-act-1982",
+      "provision_key": "v3:490d001a76f38ad5c7b2d4f3a450eb27fc5b2cd9c4d485857eba2cf73fc9e4b8",
+      "focus": "4",
+      "task": "When may a charge be reduced or not imposed under subsection 29(4)?"
+    },
+    {
+      "name": "foi-charge-factors",
+      "source_key": "freedom-of-information-act-1982",
+      "provision_key": "v3:490d001a76f38ad5c7b2d4f3a450eb27fc5b2cd9c4d485857eba2cf73fc9e4b8",
+      "focus": "5",
+      "task": "What factors must be considered under subsection 29(5)? Focus on financial hardship."
+    },
+    {
+      "name": "foi-charge-deadline",
+      "source_key": "freedom-of-information-act-1982",
+      "provision_key": "v3:490d001a76f38ad5c7b2d4f3a450eb27fc5b2cd9c4d485857eba2cf73fc9e4b8",
+      "focus": "6",
+      "task": "When must reasonable steps be taken to notify the charge decision under subsection 29(6)?"
+    },
+    {
+      "name": "foi-charge-default",
+      "source_key": "freedom-of-information-act-1982",
+      "provision_key": "v3:490d001a76f38ad5c7b2d4f3a450eb27fc5b2cd9c4d485857eba2cf73fc9e4b8",
+      "focus": "7",
+      "task": "When is the preliminary charge assessment deemed the decision under subsection 29(7)?"
+    },
+    {
+      "name": "foi-charge-reject",
+      "source_key": "freedom-of-information-act-1982",
+      "provision_key": "v3:490d001a76f38ad5c7b2d4f3a450eb27fc5b2cd9c4d485857eba2cf73fc9e4b8",
+      "focus": "8",
+      "task": "When is written notice of rejection of a charge contention required?"
+    },
+    {
+      "name": "foi-charge-review",
+      "source_key": "freedom-of-information-act-1982",
+      "provision_key": "v3:490d001a76f38ad5c7b2d4f3a450eb27fc5b2cd9c4d485857eba2cf73fc9e4b8",
+      "focus": "9",
+      "task": "What review information must a subsection 29(8) notice contain?"
+    },
+    {
+      "name": "foi-processing-charge",
+      "source_key": "freedom-of-information-act-1982",
+      "provision_key": "v3:12ceffa6a2ffdd6107241bd765393c6664afdbfbf2fcea0ec9fab7b4666a4276",
+      "focus": "1",
+      "task": "When does section 31 apply to a charge notice?"
+    },
+    {
+      "name": "foi-processing-pause",
+      "source_key": "freedom-of-information-act-1982",
+      "provision_key": "v3:12ceffa6a2ffdd6107241bd765393c6664afdbfbf2fcea0ec9fab7b4666a4276",
+      "focus": "2",
+      "task": "When does the unpaid charge interval get disregarded under subsection 31(2)?"
+    },
+    {
+      "name": "foi-exemption-overlap",
+      "source_key": "freedom-of-information-act-1982",
+      "provision_key": "v3:f2c86fc5c9a6db377d66c6dcccb7ef1f387088bef6514527d76c24f729befe29",
+      "focus": "",
+      "task": "Does another exemption provision prevent an exemption applying under section 32?"
+    },
+    {
+      "name": "foi-security-damage",
+      "source_key": "freedom-of-information-act-1982",
+      "provision_key": "v3:f2667ac50e70c774d21dd5464055b566062868d7a4b20a4efdd55cfbdac5aa8b",
+      "focus": "",
+      "task": "When is a document exempt on the damage ground in paragraph 33(a)?"
+    },
+    {
+      "name": "foi-security-confidence",
+      "source_key": "freedom-of-information-act-1982",
+      "provision_key": "v3:f2667ac50e70c774d21dd5464055b566062868d7a4b20a4efdd55cfbdac5aa8b",
+      "focus": "",
+      "task": "When is a document exempt on the confidential communication ground in paragraph 33(b)?"
+    },
+    {
+      "name": "foi-cabinet-purpose",
+      "source_key": "freedom-of-information-act-1982",
+      "provision_key": "v3:85ea089705fe69d81aaa4301291a7a3512bab21fb9186325eeeb3719e6cbe01f",
+      "focus": "1",
+      "task": "When does paragraph 34(1)(a) exempt a Cabinet document?"
+    },
+    {
+      "name": "foi-cabinet-factual",
+      "source_key": "freedom-of-information-act-1982",
+      "provision_key": "v3:85ea089705fe69d81aaa4301291a7a3512bab21fb9186325eeeb3719e6cbe01f",
+      "focus": "6",
+      "task": "When is purely factual material not exempt by section 34(6)?"
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "source_key": "freedom-of-information-act-1982",
+  "version_id": "C2026C00433",
+  "source_sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e",
+  "provision": "32",
+  "provision_key": "v3:f2c86fc5c9a6db377d66c6dcccb7ef1f387088bef6514527d76c24f729befe29",
+  "provision_sha256": "9775d7826399e679afc3142379328f30cd1263fe69565eb4106678344bf40081",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "32": {
+      "start": 0,
+      "end": 528,
+      "sha256": "9775d7826399e679afc3142379328f30cd1263fe69565eb4106678344bf40081"
+    }
+  },
+  "rules": [
+    {
+      "id": "foi_exemption_independent",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "thisExemptionApplies"
+      ],
+      "formula": {
+        "var": "thisExemptionApplies"
+      },
+      "review_note": "Paragraph 32(a) prevents construing an exemption as limited by another exemption provision.",
+      "passage_ids": [
+        "32"
+      ]
+    },
+    {
+      "id": "foi_exemptions_coexist",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "firstExemptionApplies",
+        "secondExemptionApplies"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "firstExemptionApplies"
+          },
+          {
+            "var": "secondExemptionApplies"
+          }
+        ]
+      },
+      "review_note": "Paragraph 32(b) permits two exemption provisions to apply to the same document.",
+      "passage_ids": [
+        "32"
+      ]
+    }
+  ]
+}

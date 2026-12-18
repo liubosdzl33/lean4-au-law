@@ -1,0 +1,248 @@
+{
+  "source_key": "freedom-of-information-act-1982",
+  "version_id": "C2026C00433",
+  "source_sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e",
+  "provision": "34",
+  "provision_key": "v3:85ea089705fe69d81aaa4301291a7a3512bab21fb9186325eeeb3719e6cbe01f",
+  "provision_sha256": "2bf5d6858ff5306f6c9d26d213a554befa71b9e49b450871725fe3b49e084083",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "34": {
+      "start": 0,
+      "end": 1656,
+      "sha256": "2bf5d6858ff5306f6c9d26d213a554befa71b9e49b450871725fe3b49e084083"
+    }
+  },
+  "rules": [
+    {
+      "id": "foi_cabinet_submission",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "submittedOrMinisterProposed",
+        "dominantSubmissionPurpose"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "submittedOrMinisterProposed"
+          },
+          {
+            "var": "dominantSubmissionPurpose"
+          }
+        ]
+      },
+      "review_note": "Paragraph 34(1)(a) requires submission or ministerial proposal and dominant purpose of submission for Cabinet consideration.",
+      "passage_ids": [
+        "34"
+      ]
+    },
+    {
+      "id": "foi_cabinet_briefing",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "dominantBriefingPurpose",
+        "paragraphADocument"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "dominantBriefingPurpose"
+          },
+          {
+            "var": "paragraphADocument"
+          }
+        ]
+      },
+      "review_note": "Paragraph 34(1)(c) covers documents created for the dominant purpose of briefing a Minister on a paragraph (a) document.",
+      "passage_ids": [
+        "34"
+      ]
+    },
+    {
+      "id": "foi_cabinet_draft",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "draftOfA",
+        "draftOfB",
+        "draftOfC"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "draftOfA"
+          },
+          {
+            "var": "draftOfB"
+          },
+          {
+            "var": "draftOfC"
+          }
+        ]
+      },
+      "review_note": "Paragraph 34(1)(d) covers drafts of paragraph (a), (b) or (c) documents.",
+      "passage_ids": [
+        "34"
+      ]
+    },
+    {
+      "id": "foi_cabinet_general",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "submission",
+        "officialRecord",
+        "briefing",
+        "draft"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "submission"
+          },
+          {
+            "var": "officialRecord"
+          },
+          {
+            "var": "briefing"
+          },
+          {
+            "var": "draft"
+          }
+        ]
+      },
+      "review_note": "Subsection 34(1) lists the four general grounds. Exceptions in subsections (5) and (6) are considered separately.",
+      "passage_ids": [
+        "34"
+      ]
+    },
+    {
+      "id": "foi_cabinet_copy_extent",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "copyPartOrExtract",
+        "sourceUnderOne"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "copyPartOrExtract"
+          },
+          {
+            "var": "sourceUnderOne"
+          }
+        ]
+      },
+      "review_note": "Subsection 34(2) exempts to the extent of a copy, part or extract of a subsection (1) document.",
+      "passage_ids": [
+        "34"
+      ]
+    },
+    {
+      "id": "foi_cabinet_deliberation",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "wouldRevealDeliberationOrDecision",
+        "existenceOfficiallyDisclosed"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "wouldRevealDeliberationOrDecision"
+          },
+          {
+            "not": {
+              "var": "existenceOfficiallyDisclosed"
+            }
+          }
+        ]
+      },
+      "review_note": "Subsection 34(3) protects information revealing a Cabinet deliberation or decision unless its existence was officially disclosed.",
+      "passage_ids": [
+        "34"
+      ]
+    },
+    {
+      "id": "foi_cabinet_attachment_alone_insufficient",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "attachmentOnly"
+      ],
+      "formula": {
+        "var": "attachmentOnly"
+      },
+      "review_note": "Subsection 34(4) prevents exemption solely because of attachment to a covered document. The attachment may independently qualify.",
+      "passage_ids": [
+        "34"
+      ]
+    },
+    {
+      "id": "foi_cabinet_exemption_available",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "otherwiseExempt",
+        "officialPublication"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "otherwiseExempt"
+          },
+          {
+            "not": {
+              "var": "officialPublication"
+            }
+          }
+        ]
+      },
+      "review_note": "Subsection 34(5) excludes a document by which a Cabinet decision is officially published.",
+      "passage_ids": [
+        "34"
+      ]
+    },
+    {
+      "id": "foi_cabinet_factual_excluded",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "coveredUnderOneToThree",
+        "purelyFactual",
+        "wouldRevealDeliberationOrDecision",
+        "existenceOfficiallyDisclosed"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "coveredUnderOneToThree"
+          },
+          {
+            "var": "purelyFactual"
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "wouldRevealDeliberationOrDecision"
+                }
+              },
+              {
+                "var": "existenceOfficiallyDisclosed"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Subsection 34(6) excludes purely factual material from this section unless disclosure would reveal a deliberation or decision whose existence has not been officially disclosed.",
+      "passage_ids": [
+        "34"
+      ]
+    }
+  ]
+}

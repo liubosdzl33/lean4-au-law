@@ -17,6 +17,8 @@
     "data/inventory_snapshots/commonwealth_frl_notifiableinstrument_in_force_500_overlap50_adjustedstride_2026-12-14.json": "d81a04bdabb9f7c503e3197760a1c5d708db1fb99da3a674e30a6392f9db5a28",
     "data/inventory_snapshots/commonwealth_frl_current_in_force_versions_2026-12-17.json": "ba8fd1dc598488154b2e4feb5fbf17487b592284aaa4a1295d849c3e1ec2516c",
     "data/manifest_reviewed_rules.json": "777b5b37e0452c7998e50f8348c14b278a02973c7e3bf06bed2a2c0b52500ad8",
+    "data/campaign_manifests/administrative-decisions-judicial-review-act-1977-C2026C00448.json": "ee4487867b1e5553a9a4c972ba39825caa843921b1b8bf69ed207f6438458990",
+    "data/campaign_manifests/administrative-review-tribunal-act-2024-C2026C00529.json": "6a2bca1185bcc7e233894261f0811e59ba73013c24f014cd57ed35cee9f0e8ee",
     "data/campaign_manifests/australian-securities-and-investments-commission-act-2001-C2026C00504.json": "7a4dd6e220350347b60231da653ed0bbdf0a8b5fe74f4784c5eccb3c963ed5ff",
     "data/campaign_manifests/banking-act-1959-C2026C00104.json": "2b1ec1ac88baabd2329a7eefb9867538400fdf3e6d85995a70e51e1c8be3938f",
     "data/campaign_manifests/commonwealth-and-biosecurity.json": "a472d01e493ee49e01d7b6a826aea0d737b1a6aeefea9b33578492ca0988bdbf",
@@ -33,6 +35,7 @@
     "data/campaign_manifests/freedom-of-information-act-1982-C2026C00433.json": "1445de2044f645fe78100d8f2dbf551733a977465d6a7ca697115b59eb18ac9e",
     "data/campaign_manifests/judiciary-act-1903-C2024C00864.json": "a3e3eac86c00f082925c4a3accf8e90b4fd2469c84b1308ada9f59af0bdb22cd",
     "data/campaign_manifests/national-health-act-1953-C2026C00540.json": "c8a70d9990f65a606d1b5006cfaef72bf8087098fe8859cf3089eca345e935df",
+    "data/campaign_manifests/ombudsman-act-1976-C2026C00475.json": "feef4154cd6e946f4d7c68dc4b16fe2a988d071fc00e6733965f89eda08b8703",
     "data/campaign_manifests/privacy-act-1988-C2026C00555.json": "1657b7db6ff2efedefc03656d675e6f76f52e52cf49cf0b18f46fd02cabdb293",
     "data/campaign_manifests/social-security-act-1991-C2026C00519.json": "f27af53503a9d9b379d94da5c5619c7e6c69f3cbbd4478d7841dfa844938eae7",
     "data/campaign_manifests/taxation-administration-act-1953-C2026C00516.json": "74700d2f1b5e0aba9ffcde1234847965571990a3991fb864ec16efcc92abfd51",
@@ -53,17 +56,17 @@
   "stage_counts": {
     "current_version_missing": 27,
     "has_reviewed_rules": 18,
-    "pinned_needs_review": 5,
+    "pinned_needs_review": 8,
     "registered_version_missing": 269,
-    "source_pin_missing": 51378,
+    "source_pin_missing": 51375,
     "title_metadata_missing": 54
   },
   "collection_stage_counts": {
     "Act": {
       "has_reviewed_rules": 15,
-      "pinned_needs_review": 5,
+      "pinned_needs_review": 8,
       "registered_version_missing": 141,
-      "source_pin_missing": 4638
+      "source_pin_missing": 4635
     },
     "AdministrativeArrangementsOrder": {
       "source_pin_missing": 1
@@ -98,9 +101,9 @@
   },
   "principal_act_stage_counts": {
     "has_reviewed_rules": 15,
-    "pinned_needs_review": 5,
+    "pinned_needs_review": 8,
     "registered_version_missing": 17,
-    "source_pin_missing": 1227
+    "source_pin_missing": 1224
   },
   "first_queue_rows": [
     {
@@ -200,6 +203,54 @@
       "reviewed_rule_count": 0
     },
     {
+      "title_id": "C2004A01611",
+      "titles": [
+        "Ombudsman Act 1976"
+      ],
+      "collection": "Act",
+      "principal": true,
+      "stage": "pinned_needs_review",
+      "next_action": "Verify cached text and queue provisions for review.",
+      "current_versions": [
+        {
+          "register_id": "C2026C00475",
+          "start": "2026-10-17T00:00:00"
+        }
+      ],
+      "matching_pins": [
+        {
+          "key": "ombudsman-act-1976",
+          "version_id": "C2026C00475",
+          "sha256": "63036cacf9f4ad331ab0312f9fd1821cceb21815def95a2a1b4a60e2b764514a"
+        }
+      ],
+      "reviewed_rule_count": 0
+    },
+    {
+      "title_id": "C2004A01697",
+      "titles": [
+        "Administrative Decisions (Judicial Review) Act 1977"
+      ],
+      "collection": "Act",
+      "principal": true,
+      "stage": "pinned_needs_review",
+      "next_action": "Verify cached text and queue provisions for review.",
+      "current_versions": [
+        {
+          "register_id": "C2026C00448",
+          "start": "2026-09-29T00:00:00"
+        }
+      ],
+      "matching_pins": [
+        {
+          "key": "administrative-decisions-judicial-review-act-1977",
+          "version_id": "C2026C00448",
+          "sha256": "9011e6afbe86f5d27d02473ec0f408a925185d40dac50aa08b7ac3f4a3ce3328"
+        }
+      ],
+      "reviewed_rule_count": 0
+    },
+    {
       "title_id": "C2015A00061",
       "titles": [
         "Biosecurity Act 2015"
@@ -219,6 +270,30 @@
           "key": "biosecurity-act-2015",
           "version_id": "C2026C00403",
           "sha256": "0ee036a04e471d50f327e0e61f9b645ae79089234a88edec17ca72310db35f0d"
+        }
+      ],
+      "reviewed_rule_count": 0
+    },
+    {
+      "title_id": "C2024A00040",
+      "titles": [
+        "Administrative Review Tribunal Act 2024"
+      ],
+      "collection": "Act",
+      "principal": true,
+      "stage": "pinned_needs_review",
+      "next_action": "Verify cached text and queue provisions for review.",
+      "current_versions": [
+        {
+          "register_id": "C2026C00529",
+          "start": "2026-11-27T00:00:00"
+        }
+      ],
+      "matching_pins": [
+        {
+          "key": "administrative-review-tribunal-act-2024",
+          "version_id": "C2026C00529",
+          "sha256": "9281fb88a7559ea1190ae5e506b5541d0035d64d901cf90635c7c7d08f5ec4c4"
         }
       ],
       "reviewed_rule_count": 0
@@ -510,78 +585,6 @@
         }
       ],
       "reviewed_rule_count": 253
-    },
-    {
-      "title_id": "C2004A04858",
-      "titles": [
-        "Evidence Act 1995"
-      ],
-      "collection": "Act",
-      "principal": true,
-      "stage": "has_reviewed_rules",
-      "next_action": "Audit remaining provisions and review gaps for this version.",
-      "current_versions": [
-        {
-          "register_id": "C2025C00340",
-          "start": "2025-06-10T00:00:00"
-        }
-      ],
-      "matching_pins": [
-        {
-          "key": "evidence-act-1995",
-          "version_id": "C2025C00340",
-          "sha256": "d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313"
-        }
-      ],
-      "reviewed_rule_count": 248
-    },
-    {
-      "title_id": "C2009A00028",
-      "titles": [
-        "Fair Work Act 2009"
-      ],
-      "collection": "Act",
-      "principal": true,
-      "stage": "has_reviewed_rules",
-      "next_action": "Audit remaining provisions and review gaps for this version.",
-      "current_versions": [
-        {
-          "register_id": "C2026C00355",
-          "start": "2026-07-07T00:00:00"
-        }
-      ],
-      "matching_pins": [
-        {
-          "key": "fair-work-act-2009",
-          "version_id": "C2026C00355",
-          "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
-        }
-      ],
-      "reviewed_rule_count": 927
-    },
-    {
-      "title_id": "C2013A00020",
-      "titles": [
-        "National Disability Insurance Scheme Act 2013"
-      ],
-      "collection": "Act",
-      "principal": true,
-      "stage": "has_reviewed_rules",
-      "next_action": "Audit remaining provisions and review gaps for this version.",
-      "current_versions": [
-        {
-          "register_id": "C2026C00517",
-          "start": "2026-12-01T00:00:00"
-        }
-      ],
-      "matching_pins": [
-        {
-          "key": "national-disability-insurance-scheme-act-2013",
-          "version_id": "C2026C00517",
-          "sha256": "e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def"
-        }
-      ],
-      "reviewed_rule_count": 516
     }
   ],
   "limits": [

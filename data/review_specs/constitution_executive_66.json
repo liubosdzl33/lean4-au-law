@@ -1,0 +1,80 @@
+{
+  "source_key": "commonwealth-of-australia-constitution-act",
+  "version_id": "C2013Q00005",
+  "source_sha256": "3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b",
+  "provision": "66",
+  "provision_key": "v3:f76ef5a5ae3977ef8c207c45de9515cf99b1f5db880c969ba3c71a0a6d1ff3f8",
+  "provision_sha256": "f14d8295929853d429e99f64cf9d4ba7fd510c7bf70bb410c3f7a60796d60038",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "66": {
+      "start": 0,
+      "end": 275,
+      "sha256": "f14d8295929853d429e99f64cf9d4ba7fd510c7bf70bb410c3f7a60796d60038"
+    }
+  },
+  "rules": [
+    {
+      "id": "constitution_66_cap",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "notOtherwiseProvided",
+        "annualWithinCap"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "notOtherwiseProvided"
+          },
+          {
+            "var": "annualWithinCap"
+          }
+        ]
+      },
+      "review_note": "Until Parliament otherwise provides, the annual aggregate salary sum shall not exceed twelve thousand pounds.",
+      "passage_ids": [
+        "66"
+      ]
+    },
+    {
+      "id": "constitution_66_payment",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "toQueen",
+        "fromConsolidatedRevenueFund",
+        "forMinisterSalaries"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "toQueen"
+          },
+          {
+            "var": "fromConsolidatedRevenueFund"
+          },
+          {
+            "var": "forMinisterSalaries"
+          }
+        ]
+      },
+      "review_note": "The annual sum is payable to the Queen from the Commonwealth Consolidated Revenue Fund for Ministers’ salaries.",
+      "passage_ids": [
+        "66"
+      ]
+    },
+    {
+      "id": "constitution_66_pounds",
+      "kind": "reviewed_natural_constant",
+      "subsection": null,
+      "value": 12000,
+      "unit": "pounds_per_year",
+      "review_note": "The default cap is an aggregate annual sum of twelve thousand pounds.",
+      "passage_ids": [
+        "66"
+      ]
+    }
+  ]
+}

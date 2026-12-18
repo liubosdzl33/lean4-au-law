@@ -3874,6 +3874,435 @@ theorem constitution_58_return_depends_on_presented :
 theorem constitution_58_return_rejecting_assignment :
     constitution_58_return false = false := rfl
 
+/- Reviewed on 2026-12-18. The Commonwealth executive power is vested in the Queen.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter II. — The Executive Government. / section 61 Executive power..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 27b8f6962f28d723ac3db7523deb454eb96f47c0e59347ffc318993d28127f94. -/
+def constitution_61_vested (inQueen : Bool) : Bool :=
+  inQueen
+theorem constitution_61_vested_satisfying_assignment :
+    constitution_61_vested true = true := rfl
+theorem constitution_61_vested_depends_on_inQueen :
+    (constitution_61_vested false = false) ∧
+      constitution_61_vested true = true := by constructor <;> rfl
+theorem constitution_61_vested_rejecting_assignment :
+    constitution_61_vested false = false := rfl
+
+/- Reviewed on 2026-12-18. The Governor-General as representative exercises power extending to execution and maintenance of the Constitution and Commonwealth laws.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter II. — The Executive Government. / section 61 Executive power..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 27b8f6962f28d723ac3db7523deb454eb96f47c0e59347ffc318993d28127f94. -/
+def constitution_61_exercise (governorGeneral representative executionOrMaintenance constitutionOrCommonwealthLaw : Bool) : Bool :=
+  (governorGeneral && representative && executionOrMaintenance && constitutionOrCommonwealthLaw)
+theorem constitution_61_exercise_satisfying_assignment :
+    constitution_61_exercise true true true true = true := rfl
+theorem constitution_61_exercise_depends_on_governorGeneral :
+    (constitution_61_exercise false true true true = false) ∧
+      constitution_61_exercise true true true true = true := by constructor <;> rfl
+theorem constitution_61_exercise_depends_on_representative :
+    (constitution_61_exercise true false true true = false) ∧
+      constitution_61_exercise true true true true = true := by constructor <;> rfl
+theorem constitution_61_exercise_depends_on_executionOrMaintenance :
+    (constitution_61_exercise true true false true = false) ∧
+      constitution_61_exercise true true true true = true := by constructor <;> rfl
+theorem constitution_61_exercise_depends_on_constitutionOrCommonwealthLaw :
+    (constitution_61_exercise true true true false = false) ∧
+      constitution_61_exercise true true true true = true := by constructor <;> rfl
+theorem constitution_61_exercise_rejecting_assignment :
+    constitution_61_exercise false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The Federal Executive Council advises the Governor-General in government.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter II. — The Executive Government. / section 62 Federal Executive Council..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 8e65f87ae335b7874f51b49e735e8556058d81f835d48e8c9b4c2c74ebf033c9. -/
+def constitution_62_advice (council advisesGovernorGeneral : Bool) : Bool :=
+  (council && advisesGovernorGeneral)
+theorem constitution_62_advice_satisfying_assignment :
+    constitution_62_advice true true = true := rfl
+theorem constitution_62_advice_depends_on_council :
+    (constitution_62_advice false true = false) ∧
+      constitution_62_advice true true = true := by constructor <;> rfl
+theorem constitution_62_advice_depends_on_advisesGovernorGeneral :
+    (constitution_62_advice true false = false) ∧
+      constitution_62_advice true true = true := by constructor <;> rfl
+theorem constitution_62_advice_rejecting_assignment :
+    constitution_62_advice false false = false := rfl
+
+/- Reviewed on 2026-12-18. Council members are chosen and summoned by the Governor-General and sworn.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter II. — The Executive Government. / section 62 Federal Executive Council..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 8e65f87ae335b7874f51b49e735e8556058d81f835d48e8c9b4c2c74ebf033c9. -/
+def constitution_62_members (chosenByGG summonedByGG sworn : Bool) : Bool :=
+  (chosenByGG && summonedByGG && sworn)
+theorem constitution_62_members_satisfying_assignment :
+    constitution_62_members true true true = true := rfl
+theorem constitution_62_members_depends_on_chosenByGG :
+    (constitution_62_members false true true = false) ∧
+      constitution_62_members true true true = true := by constructor <;> rfl
+theorem constitution_62_members_depends_on_summonedByGG :
+    (constitution_62_members true false true = false) ∧
+      constitution_62_members true true true = true := by constructor <;> rfl
+theorem constitution_62_members_depends_on_sworn :
+    (constitution_62_members true true false = false) ∧
+      constitution_62_members true true true = true := by constructor <;> rfl
+theorem constitution_62_members_rejecting_assignment :
+    constitution_62_members false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Council members hold office during the Governor-General’s pleasure.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter II. — The Executive Government. / section 62 Federal Executive Council..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 8e65f87ae335b7874f51b49e735e8556058d81f835d48e8c9b4c2c74ebf033c9. -/
+def constitution_62_tenure (duringPleasure : Bool) : Bool :=
+  duringPleasure
+theorem constitution_62_tenure_satisfying_assignment :
+    constitution_62_tenure true = true := rfl
+theorem constitution_62_tenure_depends_on_duringPleasure :
+    (constitution_62_tenure false = false) ∧
+      constitution_62_tenure true = true := by constructor <;> rfl
+theorem constitution_62_tenure_rejecting_assignment :
+    constitution_62_tenure false = false := rfl
+
+/- Reviewed on 2026-12-18. Governor-General in Council means the Governor-General acting with Federal Executive Council advice.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter II. — The Executive Government. / section 63 Provisions referring to Governor-General..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: bd960474334c12776078639db4b9b905341529ce38ec64f7a3d21d3a46d84814. -/
+def constitution_63_in_council (governorGeneral federalExecutiveAdvice : Bool) : Bool :=
+  (governorGeneral && federalExecutiveAdvice)
+theorem constitution_63_in_council_satisfying_assignment :
+    constitution_63_in_council true true = true := rfl
+theorem constitution_63_in_council_depends_on_governorGeneral :
+    (constitution_63_in_council false true = false) ∧
+      constitution_63_in_council true true = true := by constructor <;> rfl
+theorem constitution_63_in_council_depends_on_federalExecutiveAdvice :
+    (constitution_63_in_council true false = false) ∧
+      constitution_63_in_council true true = true := by constructor <;> rfl
+theorem constitution_63_in_council_rejecting_assignment :
+    constitution_63_in_council false false = false := rfl
+
+/- Reviewed on 2026-12-18. The Governor-General in Council may establish Commonwealth departments of State.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter II. — The Executive Government. / section 64 Ministers of State..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 92590639815112030e17e7ab4a2871c161af414c1328fd0c6a68c311ed0b430d. -/
+def constitution_64_establish (governorGeneralInCouncil : Bool) : Bool :=
+  governorGeneralInCouncil
+theorem constitution_64_establish_satisfying_assignment :
+    constitution_64_establish true = true := rfl
+theorem constitution_64_establish_depends_on_governorGeneralInCouncil :
+    (constitution_64_establish false = false) ∧
+      constitution_64_establish true = true := by constructor <;> rfl
+theorem constitution_64_establish_rejecting_assignment :
+    constitution_64_establish false = false := rfl
+
+/- Reviewed on 2026-12-18. The Governor-General may appoint officers to administer the established departments.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter II. — The Executive Government. / section 64 Ministers of State..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 92590639815112030e17e7ab4a2871c161af414c1328fd0c6a68c311ed0b430d. -/
+def constitution_64_appoint (governorGeneral officer administersDepartment : Bool) : Bool :=
+  (governorGeneral && officer && administersDepartment)
+theorem constitution_64_appoint_satisfying_assignment :
+    constitution_64_appoint true true true = true := rfl
+theorem constitution_64_appoint_depends_on_governorGeneral :
+    (constitution_64_appoint false true true = false) ∧
+      constitution_64_appoint true true true = true := by constructor <;> rfl
+theorem constitution_64_appoint_depends_on_officer :
+    (constitution_64_appoint true false true = false) ∧
+      constitution_64_appoint true true true = true := by constructor <;> rfl
+theorem constitution_64_appoint_depends_on_administersDepartment :
+    (constitution_64_appoint true true false = false) ∧
+      constitution_64_appoint true true true = true := by constructor <;> rfl
+theorem constitution_64_appoint_rejecting_assignment :
+    constitution_64_appoint false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Such officers hold during the Governor-General’s pleasure, are Executive Councillors and are Ministers of State.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter II. — The Executive Government. / section 64 Ministers of State..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 92590639815112030e17e7ab4a2871c161af414c1328fd0c6a68c311ed0b430d. -/
+def constitution_64_status (appointedOfficer : Bool) : Bool :=
+  appointedOfficer
+theorem constitution_64_status_satisfying_assignment :
+    constitution_64_status true = true := rfl
+theorem constitution_64_status_depends_on_appointedOfficer :
+    (constitution_64_status false = false) ∧
+      constitution_64_status true = true := by constructor <;> rfl
+theorem constitution_64_status_rejecting_assignment :
+    constitution_64_status false = false := rfl
+
+/- Reviewed on 2026-12-18. After the first general election a Minister cannot hold office longer than three months unless a member of either House.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter II. — The Executive Government. / section 64 Ministers of State..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 92590639815112030e17e7ab4a2871c161af414c1328fd0c6a68c311ed0b430d. -/
+def constitution_64_membership (afterFirstElection beyondThreeMonths isOrBecomesMember : Bool) : Bool :=
+  ((!afterFirstElection) || (!beyondThreeMonths) || isOrBecomesMember)
+theorem constitution_64_membership_satisfying_assignment :
+    constitution_64_membership false false false = true := rfl
+theorem constitution_64_membership_depends_on_afterFirstElection :
+    (constitution_64_membership false true false = true) ∧
+      constitution_64_membership true true false = false := by constructor <;> rfl
+theorem constitution_64_membership_depends_on_beyondThreeMonths :
+    (constitution_64_membership true false false = true) ∧
+      constitution_64_membership true true false = false := by constructor <;> rfl
+theorem constitution_64_membership_depends_on_isOrBecomesMember :
+    (constitution_64_membership true true false = false) ∧
+      constitution_64_membership true true true = true := by constructor <;> rfl
+theorem constitution_64_membership_rejecting_assignment :
+    constitution_64_membership true true false = false := rfl
+
+/- Reviewed on 2026-12-18. The parliamentary membership limit is three months.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter II. — The Executive Government. / section 64 Ministers of State..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 92590639815112030e17e7ab4a2871c161af414c1328fd0c6a68c311ed0b430d. -/
+/-- The source amount is expressed in months. -/
+def constitution_64_months : Nat := 3
+theorem constitution_64_months_equals_3 : constitution_64_months = 3 := rfl
+
+/- Reviewed on 2026-12-18. Until Parliament otherwise provides, Ministers shall not exceed seven.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter II. — The Executive Government. / section 65 Number of Ministers..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 0c4dedaa88d48149e0b5b6cdf8489110a702bdc58180eb1e9e43e4c90c7bf162. -/
+def constitution_65_count (notOtherwiseProvided withinSeven : Bool) : Bool :=
+  (notOtherwiseProvided && withinSeven)
+theorem constitution_65_count_satisfying_assignment :
+    constitution_65_count true true = true := rfl
+theorem constitution_65_count_depends_on_notOtherwiseProvided :
+    (constitution_65_count false true = false) ∧
+      constitution_65_count true true = true := by constructor <;> rfl
+theorem constitution_65_count_depends_on_withinSeven :
+    (constitution_65_count true false = false) ∧
+      constitution_65_count true true = true := by constructor <;> rfl
+theorem constitution_65_count_rejecting_assignment :
+    constitution_65_count false false = false := rfl
+
+/- Reviewed on 2026-12-18. Ministerial offices are those prescribed by Parliament.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter II. — The Executive Government. / section 65 Number of Ministers..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 0c4dedaa88d48149e0b5b6cdf8489110a702bdc58180eb1e9e43e4c90c7bf162. -/
+def constitution_65_parliament_offices (parliamentPrescribed : Bool) : Bool :=
+  parliamentPrescribed
+theorem constitution_65_parliament_offices_satisfying_assignment :
+    constitution_65_parliament_offices true = true := rfl
+theorem constitution_65_parliament_offices_depends_on_parliamentPrescribed :
+    (constitution_65_parliament_offices false = false) ∧
+      constitution_65_parliament_offices true = true := by constructor <;> rfl
+theorem constitution_65_parliament_offices_rejecting_assignment :
+    constitution_65_parliament_offices false = false := rfl
+
+/- Reviewed on 2026-12-18. In the absence of parliamentary provision the Governor-General directs the offices.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter II. — The Executive Government. / section 65 Number of Ministers..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 0c4dedaa88d48149e0b5b6cdf8489110a702bdc58180eb1e9e43e4c90c7bf162. -/
+def constitution_65_gg_offices (noParliamentProvision governorGeneralDirected : Bool) : Bool :=
+  (noParliamentProvision && governorGeneralDirected)
+theorem constitution_65_gg_offices_satisfying_assignment :
+    constitution_65_gg_offices true true = true := rfl
+theorem constitution_65_gg_offices_depends_on_noParliamentProvision :
+    (constitution_65_gg_offices false true = false) ∧
+      constitution_65_gg_offices true true = true := by constructor <;> rfl
+theorem constitution_65_gg_offices_depends_on_governorGeneralDirected :
+    (constitution_65_gg_offices true false = false) ∧
+      constitution_65_gg_offices true true = true := by constructor <;> rfl
+theorem constitution_65_gg_offices_rejecting_assignment :
+    constitution_65_gg_offices false false = false := rfl
+
+/- Reviewed on 2026-12-18. The historical default maximum is seven Ministers.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter II. — The Executive Government. / section 65 Number of Ministers..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 0c4dedaa88d48149e0b5b6cdf8489110a702bdc58180eb1e9e43e4c90c7bf162. -/
+/-- The source amount is expressed in ministers. -/
+def constitution_65_maximum : Nat := 7
+theorem constitution_65_maximum_equals_7 : constitution_65_maximum = 7 := rfl
+
+/- Reviewed on 2026-12-18. Until Parliament otherwise provides, the annual aggregate salary sum shall not exceed twelve thousand pounds.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter II. — The Executive Government. / section 66 Salaries of Ministers..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: f14d8295929853d429e99f64cf9d4ba7fd510c7bf70bb410c3f7a60796d60038. -/
+def constitution_66_cap (notOtherwiseProvided annualWithinCap : Bool) : Bool :=
+  (notOtherwiseProvided && annualWithinCap)
+theorem constitution_66_cap_satisfying_assignment :
+    constitution_66_cap true true = true := rfl
+theorem constitution_66_cap_depends_on_notOtherwiseProvided :
+    (constitution_66_cap false true = false) ∧
+      constitution_66_cap true true = true := by constructor <;> rfl
+theorem constitution_66_cap_depends_on_annualWithinCap :
+    (constitution_66_cap true false = false) ∧
+      constitution_66_cap true true = true := by constructor <;> rfl
+theorem constitution_66_cap_rejecting_assignment :
+    constitution_66_cap false false = false := rfl
+
+/- Reviewed on 2026-12-18. The annual sum is payable to the Queen from the Commonwealth Consolidated Revenue Fund for Ministers’ salaries.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter II. — The Executive Government. / section 66 Salaries of Ministers..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: f14d8295929853d429e99f64cf9d4ba7fd510c7bf70bb410c3f7a60796d60038. -/
+def constitution_66_payment (toQueen fromConsolidatedRevenueFund forMinisterSalaries : Bool) : Bool :=
+  (toQueen && fromConsolidatedRevenueFund && forMinisterSalaries)
+theorem constitution_66_payment_satisfying_assignment :
+    constitution_66_payment true true true = true := rfl
+theorem constitution_66_payment_depends_on_toQueen :
+    (constitution_66_payment false true true = false) ∧
+      constitution_66_payment true true true = true := by constructor <;> rfl
+theorem constitution_66_payment_depends_on_fromConsolidatedRevenueFund :
+    (constitution_66_payment true false true = false) ∧
+      constitution_66_payment true true true = true := by constructor <;> rfl
+theorem constitution_66_payment_depends_on_forMinisterSalaries :
+    (constitution_66_payment true true false = false) ∧
+      constitution_66_payment true true true = true := by constructor <;> rfl
+theorem constitution_66_payment_rejecting_assignment :
+    constitution_66_payment false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The default cap is an aggregate annual sum of twelve thousand pounds.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter II. — The Executive Government. / section 66 Salaries of Ministers..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: f14d8295929853d429e99f64cf9d4ba7fd510c7bf70bb410c3f7a60796d60038. -/
+/-- The source amount is expressed in pounds_per_year. -/
+def constitution_66_pounds : Nat := 12000
+theorem constitution_66_pounds_equals_12000 : constitution_66_pounds = 12000 := rfl
+
+/- Reviewed on 2026-12-18. Until Parliament otherwise provides, appointment of other executive officers rests with the Governor-General in Council unless delegated.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter II. — The Executive Government. / section 67 Appointment of civil servants..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: a879fab1e794afc0347eafdd07d77f53fc84ca7f0606da72919dd4f5854b345f. -/
+def constitution_67_default_appointment (notOtherwiseProvided otherExecutiveOfficer delegatedAppointment : Bool) : Bool :=
+  (notOtherwiseProvided && otherExecutiveOfficer && (!delegatedAppointment))
+theorem constitution_67_default_appointment_satisfying_assignment :
+    constitution_67_default_appointment true true false = true := rfl
+theorem constitution_67_default_appointment_depends_on_notOtherwiseProvided :
+    (constitution_67_default_appointment false true false = false) ∧
+      constitution_67_default_appointment true true false = true := by constructor <;> rfl
+theorem constitution_67_default_appointment_depends_on_otherExecutiveOfficer :
+    (constitution_67_default_appointment true false false = false) ∧
+      constitution_67_default_appointment true true false = true := by constructor <;> rfl
+theorem constitution_67_default_appointment_depends_on_delegatedAppointment :
+    (constitution_67_default_appointment true true false = true) ∧
+      constitution_67_default_appointment true true true = false := by constructor <;> rfl
+theorem constitution_67_default_appointment_rejecting_assignment :
+    constitution_67_default_appointment false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Appointment may be delegated by the Governor-General in Council or Commonwealth law.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter II. — The Executive Government. / section 67 Appointment of civil servants..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: a879fab1e794afc0347eafdd07d77f53fc84ca7f0606da72919dd4f5854b345f. -/
+def constitution_67_delegation (byGovernorGeneralInCouncil byCommonwealthLaw : Bool) : Bool :=
+  (byGovernorGeneralInCouncil || byCommonwealthLaw)
+theorem constitution_67_delegation_satisfying_assignment :
+    constitution_67_delegation false true = true := rfl
+theorem constitution_67_delegation_depends_on_byGovernorGeneralInCouncil :
+    (constitution_67_delegation false false = false) ∧
+      constitution_67_delegation true false = true := by constructor <;> rfl
+theorem constitution_67_delegation_depends_on_byCommonwealthLaw :
+    (constitution_67_delegation false false = false) ∧
+      constitution_67_delegation false true = true := by constructor <;> rfl
+theorem constitution_67_delegation_rejecting_assignment :
+    constitution_67_delegation false false = false := rfl
+
+/- Reviewed on 2026-12-18. Until Parliament otherwise provides, removal of other executive officers rests with the Governor-General in Council.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter II. — The Executive Government. / section 67 Appointment of civil servants..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: a879fab1e794afc0347eafdd07d77f53fc84ca7f0606da72919dd4f5854b345f. -/
+def constitution_67_removal (notOtherwiseProvided otherExecutiveOfficer : Bool) : Bool :=
+  (notOtherwiseProvided && otherExecutiveOfficer)
+theorem constitution_67_removal_satisfying_assignment :
+    constitution_67_removal true true = true := rfl
+theorem constitution_67_removal_depends_on_notOtherwiseProvided :
+    (constitution_67_removal false true = false) ∧
+      constitution_67_removal true true = true := by constructor <;> rfl
+theorem constitution_67_removal_depends_on_otherExecutiveOfficer :
+    (constitution_67_removal true false = false) ∧
+      constitution_67_removal true true = true := by constructor <;> rfl
+theorem constitution_67_removal_rejecting_assignment :
+    constitution_67_removal false false = false := rfl
+
+/- Reviewed on 2026-12-18. Command in chief of Commonwealth naval and military forces is vested in the Governor-General as the Queen’s representative.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter II. — The Executive Government. / section 68 Command of naval and military forces..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: e7c560cdbd7f64493e98d51f07e8210f8fa17a2e2b3b7aee9398e6c218590217. -/
+def constitution_68_vesting (governorGeneral queenRepresentative commonwealthForces : Bool) : Bool :=
+  (governorGeneral && queenRepresentative && commonwealthForces)
+theorem constitution_68_vesting_satisfying_assignment :
+    constitution_68_vesting true true true = true := rfl
+theorem constitution_68_vesting_depends_on_governorGeneral :
+    (constitution_68_vesting false true true = false) ∧
+      constitution_68_vesting true true true = true := by constructor <;> rfl
+theorem constitution_68_vesting_depends_on_queenRepresentative :
+    (constitution_68_vesting true false true = false) ∧
+      constitution_68_vesting true true true = true := by constructor <;> rfl
+theorem constitution_68_vesting_depends_on_commonwealthForces :
+    (constitution_68_vesting true true false = false) ∧
+      constitution_68_vesting true true true = true := by constructor <;> rfl
+theorem constitution_68_vesting_rejecting_assignment :
+    constitution_68_vesting false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The listed departments transfer on dates proclaimed after Commonwealth establishment.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter II. — The Executive Government. / section 69 Transfer of certain departments..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 159179013b4af9739a6bfc519b7debbfeb0e04bc3447a677908fe294005f1207. -/
+def constitution_69_proclaimed (listedProclaimedDepartment proclamationAfterEstablishment : Bool) : Bool :=
+  (listedProclaimedDepartment && proclamationAfterEstablishment)
+theorem constitution_69_proclaimed_satisfying_assignment :
+    constitution_69_proclaimed true true = true := rfl
+theorem constitution_69_proclaimed_depends_on_listedProclaimedDepartment :
+    (constitution_69_proclaimed false true = false) ∧
+      constitution_69_proclaimed true true = true := by constructor <;> rfl
+theorem constitution_69_proclaimed_depends_on_proclamationAfterEstablishment :
+    (constitution_69_proclaimed true false = false) ∧
+      constitution_69_proclaimed true true = true := by constructor <;> rfl
+theorem constitution_69_proclaimed_rejecting_assignment :
+    constitution_69_proclaimed false false = false := rfl
+
+/- Reviewed on 2026-12-18. Customs and excise departments transfer on establishment of the Commonwealth.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter II. — The Executive Government. / section 69 Transfer of certain departments..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 159179013b4af9739a6bfc519b7debbfeb0e04bc3447a677908fe294005f1207. -/
+def constitution_69_establishment (customsOrExcise : Bool) : Bool :=
+  customsOrExcise
+theorem constitution_69_establishment_satisfying_assignment :
+    constitution_69_establishment true = true := rfl
+theorem constitution_69_establishment_depends_on_customsOrExcise :
+    (constitution_69_establishment false = false) ∧
+      constitution_69_establishment true = true := by constructor <;> rfl
+theorem constitution_69_establishment_rejecting_assignment :
+    constitution_69_establishment false = false := rfl
+
+/- Reviewed on 2026-12-18. Powers and functions vested in colonial authorities at establishment transfer for matters passing to the Commonwealth Executive.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter II. — The Executive Government. / section 70 Certain powers of Governors to vest in Governor-General..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: e0e5521378e4df75de22570466bebd7b237bb0585458b5a784cfc2e4b249b364. -/
+def constitution_70_transfer (matterPassesToExecutive vestedAtEstablishment : Bool) : Bool :=
+  (matterPassesToExecutive && vestedAtEstablishment)
+theorem constitution_70_transfer_satisfying_assignment :
+    constitution_70_transfer true true = true := rfl
+theorem constitution_70_transfer_depends_on_matterPassesToExecutive :
+    (constitution_70_transfer false true = false) ∧
+      constitution_70_transfer true true = true := by constructor <;> rfl
+theorem constitution_70_transfer_depends_on_vestedAtEstablishment :
+    (constitution_70_transfer true false = false) ∧
+      constitution_70_transfer true true = true := by constructor <;> rfl
+theorem constitution_70_transfer_rejecting_assignment :
+    constitution_70_transfer false false = false := rfl
+
 def constitution_legislative_power_truth_table : List Bool :=
   (booleanAssignments 1).map (fun inputs =>
     match inputs with
@@ -6057,5 +6486,269 @@ theorem constitution_58_return_input_assignments_are_distinct : (booleanAssignme
 theorem constitution_58_return_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
 theorem constitution_58_return_truth_table_true_count : booleanTrueCount constitution_58_return_truth_table = 1 := by decide
 theorem constitution_58_return_truth_table_false_count : booleanFalseCount constitution_58_return_truth_table = 1 := by decide
+
+def constitution_61_vested_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [inQueen] =>
+        constitution_61_vested inQueen
+    | _ => false)
+theorem constitution_61_vested_truth_table_row_count : constitution_61_vested_truth_table.length = 2 := by simp [constitution_61_vested_truth_table, booleanAssignments_length]
+theorem constitution_61_vested_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem constitution_61_vested_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem constitution_61_vested_truth_table_true_count : booleanTrueCount constitution_61_vested_truth_table = 1 := by decide
+theorem constitution_61_vested_truth_table_false_count : booleanFalseCount constitution_61_vested_truth_table = 1 := by decide
+
+def constitution_61_exercise_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [governorGeneral, representative, executionOrMaintenance, constitutionOrCommonwealthLaw] =>
+        constitution_61_exercise governorGeneral representative executionOrMaintenance constitutionOrCommonwealthLaw
+    | _ => false)
+theorem constitution_61_exercise_truth_table_row_count : constitution_61_exercise_truth_table.length = 16 := by simp [constitution_61_exercise_truth_table, booleanAssignments_length]
+theorem constitution_61_exercise_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem constitution_61_exercise_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem constitution_61_exercise_truth_table_true_count : booleanTrueCount constitution_61_exercise_truth_table = 1 := by decide
+theorem constitution_61_exercise_truth_table_false_count : booleanFalseCount constitution_61_exercise_truth_table = 15 := by decide
+
+def constitution_62_advice_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [council, advisesGovernorGeneral] =>
+        constitution_62_advice council advisesGovernorGeneral
+    | _ => false)
+theorem constitution_62_advice_truth_table_row_count : constitution_62_advice_truth_table.length = 4 := by simp [constitution_62_advice_truth_table, booleanAssignments_length]
+theorem constitution_62_advice_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem constitution_62_advice_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem constitution_62_advice_truth_table_true_count : booleanTrueCount constitution_62_advice_truth_table = 1 := by decide
+theorem constitution_62_advice_truth_table_false_count : booleanFalseCount constitution_62_advice_truth_table = 3 := by decide
+
+def constitution_62_members_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [chosenByGG, summonedByGG, sworn] =>
+        constitution_62_members chosenByGG summonedByGG sworn
+    | _ => false)
+theorem constitution_62_members_truth_table_row_count : constitution_62_members_truth_table.length = 8 := by simp [constitution_62_members_truth_table, booleanAssignments_length]
+theorem constitution_62_members_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem constitution_62_members_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem constitution_62_members_truth_table_true_count : booleanTrueCount constitution_62_members_truth_table = 1 := by decide
+theorem constitution_62_members_truth_table_false_count : booleanFalseCount constitution_62_members_truth_table = 7 := by decide
+
+def constitution_62_tenure_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [duringPleasure] =>
+        constitution_62_tenure duringPleasure
+    | _ => false)
+theorem constitution_62_tenure_truth_table_row_count : constitution_62_tenure_truth_table.length = 2 := by simp [constitution_62_tenure_truth_table, booleanAssignments_length]
+theorem constitution_62_tenure_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem constitution_62_tenure_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem constitution_62_tenure_truth_table_true_count : booleanTrueCount constitution_62_tenure_truth_table = 1 := by decide
+theorem constitution_62_tenure_truth_table_false_count : booleanFalseCount constitution_62_tenure_truth_table = 1 := by decide
+
+def constitution_63_in_council_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [governorGeneral, federalExecutiveAdvice] =>
+        constitution_63_in_council governorGeneral federalExecutiveAdvice
+    | _ => false)
+theorem constitution_63_in_council_truth_table_row_count : constitution_63_in_council_truth_table.length = 4 := by simp [constitution_63_in_council_truth_table, booleanAssignments_length]
+theorem constitution_63_in_council_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem constitution_63_in_council_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem constitution_63_in_council_truth_table_true_count : booleanTrueCount constitution_63_in_council_truth_table = 1 := by decide
+theorem constitution_63_in_council_truth_table_false_count : booleanFalseCount constitution_63_in_council_truth_table = 3 := by decide
+
+def constitution_64_establish_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [governorGeneralInCouncil] =>
+        constitution_64_establish governorGeneralInCouncil
+    | _ => false)
+theorem constitution_64_establish_truth_table_row_count : constitution_64_establish_truth_table.length = 2 := by simp [constitution_64_establish_truth_table, booleanAssignments_length]
+theorem constitution_64_establish_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem constitution_64_establish_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem constitution_64_establish_truth_table_true_count : booleanTrueCount constitution_64_establish_truth_table = 1 := by decide
+theorem constitution_64_establish_truth_table_false_count : booleanFalseCount constitution_64_establish_truth_table = 1 := by decide
+
+def constitution_64_appoint_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [governorGeneral, officer, administersDepartment] =>
+        constitution_64_appoint governorGeneral officer administersDepartment
+    | _ => false)
+theorem constitution_64_appoint_truth_table_row_count : constitution_64_appoint_truth_table.length = 8 := by simp [constitution_64_appoint_truth_table, booleanAssignments_length]
+theorem constitution_64_appoint_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem constitution_64_appoint_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem constitution_64_appoint_truth_table_true_count : booleanTrueCount constitution_64_appoint_truth_table = 1 := by decide
+theorem constitution_64_appoint_truth_table_false_count : booleanFalseCount constitution_64_appoint_truth_table = 7 := by decide
+
+def constitution_64_status_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [appointedOfficer] =>
+        constitution_64_status appointedOfficer
+    | _ => false)
+theorem constitution_64_status_truth_table_row_count : constitution_64_status_truth_table.length = 2 := by simp [constitution_64_status_truth_table, booleanAssignments_length]
+theorem constitution_64_status_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem constitution_64_status_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem constitution_64_status_truth_table_true_count : booleanTrueCount constitution_64_status_truth_table = 1 := by decide
+theorem constitution_64_status_truth_table_false_count : booleanFalseCount constitution_64_status_truth_table = 1 := by decide
+
+def constitution_64_membership_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [afterFirstElection, beyondThreeMonths, isOrBecomesMember] =>
+        constitution_64_membership afterFirstElection beyondThreeMonths isOrBecomesMember
+    | _ => false)
+theorem constitution_64_membership_truth_table_row_count : constitution_64_membership_truth_table.length = 8 := by simp [constitution_64_membership_truth_table, booleanAssignments_length]
+theorem constitution_64_membership_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem constitution_64_membership_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem constitution_64_membership_truth_table_true_count : booleanTrueCount constitution_64_membership_truth_table = 7 := by decide
+theorem constitution_64_membership_truth_table_false_count : booleanFalseCount constitution_64_membership_truth_table = 1 := by decide
+
+def constitution_65_count_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [notOtherwiseProvided, withinSeven] =>
+        constitution_65_count notOtherwiseProvided withinSeven
+    | _ => false)
+theorem constitution_65_count_truth_table_row_count : constitution_65_count_truth_table.length = 4 := by simp [constitution_65_count_truth_table, booleanAssignments_length]
+theorem constitution_65_count_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem constitution_65_count_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem constitution_65_count_truth_table_true_count : booleanTrueCount constitution_65_count_truth_table = 1 := by decide
+theorem constitution_65_count_truth_table_false_count : booleanFalseCount constitution_65_count_truth_table = 3 := by decide
+
+def constitution_65_parliament_offices_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [parliamentPrescribed] =>
+        constitution_65_parliament_offices parliamentPrescribed
+    | _ => false)
+theorem constitution_65_parliament_offices_truth_table_row_count : constitution_65_parliament_offices_truth_table.length = 2 := by simp [constitution_65_parliament_offices_truth_table, booleanAssignments_length]
+theorem constitution_65_parliament_offices_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem constitution_65_parliament_offices_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem constitution_65_parliament_offices_truth_table_true_count : booleanTrueCount constitution_65_parliament_offices_truth_table = 1 := by decide
+theorem constitution_65_parliament_offices_truth_table_false_count : booleanFalseCount constitution_65_parliament_offices_truth_table = 1 := by decide
+
+def constitution_65_gg_offices_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [noParliamentProvision, governorGeneralDirected] =>
+        constitution_65_gg_offices noParliamentProvision governorGeneralDirected
+    | _ => false)
+theorem constitution_65_gg_offices_truth_table_row_count : constitution_65_gg_offices_truth_table.length = 4 := by simp [constitution_65_gg_offices_truth_table, booleanAssignments_length]
+theorem constitution_65_gg_offices_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem constitution_65_gg_offices_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem constitution_65_gg_offices_truth_table_true_count : booleanTrueCount constitution_65_gg_offices_truth_table = 1 := by decide
+theorem constitution_65_gg_offices_truth_table_false_count : booleanFalseCount constitution_65_gg_offices_truth_table = 3 := by decide
+
+def constitution_66_cap_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [notOtherwiseProvided, annualWithinCap] =>
+        constitution_66_cap notOtherwiseProvided annualWithinCap
+    | _ => false)
+theorem constitution_66_cap_truth_table_row_count : constitution_66_cap_truth_table.length = 4 := by simp [constitution_66_cap_truth_table, booleanAssignments_length]
+theorem constitution_66_cap_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem constitution_66_cap_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem constitution_66_cap_truth_table_true_count : booleanTrueCount constitution_66_cap_truth_table = 1 := by decide
+theorem constitution_66_cap_truth_table_false_count : booleanFalseCount constitution_66_cap_truth_table = 3 := by decide
+
+def constitution_66_payment_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [toQueen, fromConsolidatedRevenueFund, forMinisterSalaries] =>
+        constitution_66_payment toQueen fromConsolidatedRevenueFund forMinisterSalaries
+    | _ => false)
+theorem constitution_66_payment_truth_table_row_count : constitution_66_payment_truth_table.length = 8 := by simp [constitution_66_payment_truth_table, booleanAssignments_length]
+theorem constitution_66_payment_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem constitution_66_payment_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem constitution_66_payment_truth_table_true_count : booleanTrueCount constitution_66_payment_truth_table = 1 := by decide
+theorem constitution_66_payment_truth_table_false_count : booleanFalseCount constitution_66_payment_truth_table = 7 := by decide
+
+def constitution_67_default_appointment_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [notOtherwiseProvided, otherExecutiveOfficer, delegatedAppointment] =>
+        constitution_67_default_appointment notOtherwiseProvided otherExecutiveOfficer delegatedAppointment
+    | _ => false)
+theorem constitution_67_default_appointment_truth_table_row_count : constitution_67_default_appointment_truth_table.length = 8 := by simp [constitution_67_default_appointment_truth_table, booleanAssignments_length]
+theorem constitution_67_default_appointment_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem constitution_67_default_appointment_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem constitution_67_default_appointment_truth_table_true_count : booleanTrueCount constitution_67_default_appointment_truth_table = 1 := by decide
+theorem constitution_67_default_appointment_truth_table_false_count : booleanFalseCount constitution_67_default_appointment_truth_table = 7 := by decide
+
+def constitution_67_delegation_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [byGovernorGeneralInCouncil, byCommonwealthLaw] =>
+        constitution_67_delegation byGovernorGeneralInCouncil byCommonwealthLaw
+    | _ => false)
+theorem constitution_67_delegation_truth_table_row_count : constitution_67_delegation_truth_table.length = 4 := by simp [constitution_67_delegation_truth_table, booleanAssignments_length]
+theorem constitution_67_delegation_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem constitution_67_delegation_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem constitution_67_delegation_truth_table_true_count : booleanTrueCount constitution_67_delegation_truth_table = 3 := by decide
+theorem constitution_67_delegation_truth_table_false_count : booleanFalseCount constitution_67_delegation_truth_table = 1 := by decide
+
+def constitution_67_removal_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [notOtherwiseProvided, otherExecutiveOfficer] =>
+        constitution_67_removal notOtherwiseProvided otherExecutiveOfficer
+    | _ => false)
+theorem constitution_67_removal_truth_table_row_count : constitution_67_removal_truth_table.length = 4 := by simp [constitution_67_removal_truth_table, booleanAssignments_length]
+theorem constitution_67_removal_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem constitution_67_removal_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem constitution_67_removal_truth_table_true_count : booleanTrueCount constitution_67_removal_truth_table = 1 := by decide
+theorem constitution_67_removal_truth_table_false_count : booleanFalseCount constitution_67_removal_truth_table = 3 := by decide
+
+def constitution_68_vesting_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [governorGeneral, queenRepresentative, commonwealthForces] =>
+        constitution_68_vesting governorGeneral queenRepresentative commonwealthForces
+    | _ => false)
+theorem constitution_68_vesting_truth_table_row_count : constitution_68_vesting_truth_table.length = 8 := by simp [constitution_68_vesting_truth_table, booleanAssignments_length]
+theorem constitution_68_vesting_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem constitution_68_vesting_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem constitution_68_vesting_truth_table_true_count : booleanTrueCount constitution_68_vesting_truth_table = 1 := by decide
+theorem constitution_68_vesting_truth_table_false_count : booleanFalseCount constitution_68_vesting_truth_table = 7 := by decide
+
+def constitution_69_proclaimed_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [listedProclaimedDepartment, proclamationAfterEstablishment] =>
+        constitution_69_proclaimed listedProclaimedDepartment proclamationAfterEstablishment
+    | _ => false)
+theorem constitution_69_proclaimed_truth_table_row_count : constitution_69_proclaimed_truth_table.length = 4 := by simp [constitution_69_proclaimed_truth_table, booleanAssignments_length]
+theorem constitution_69_proclaimed_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem constitution_69_proclaimed_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem constitution_69_proclaimed_truth_table_true_count : booleanTrueCount constitution_69_proclaimed_truth_table = 1 := by decide
+theorem constitution_69_proclaimed_truth_table_false_count : booleanFalseCount constitution_69_proclaimed_truth_table = 3 := by decide
+
+def constitution_69_establishment_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [customsOrExcise] =>
+        constitution_69_establishment customsOrExcise
+    | _ => false)
+theorem constitution_69_establishment_truth_table_row_count : constitution_69_establishment_truth_table.length = 2 := by simp [constitution_69_establishment_truth_table, booleanAssignments_length]
+theorem constitution_69_establishment_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem constitution_69_establishment_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem constitution_69_establishment_truth_table_true_count : booleanTrueCount constitution_69_establishment_truth_table = 1 := by decide
+theorem constitution_69_establishment_truth_table_false_count : booleanFalseCount constitution_69_establishment_truth_table = 1 := by decide
+
+def constitution_70_transfer_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [matterPassesToExecutive, vestedAtEstablishment] =>
+        constitution_70_transfer matterPassesToExecutive vestedAtEstablishment
+    | _ => false)
+theorem constitution_70_transfer_truth_table_row_count : constitution_70_transfer_truth_table.length = 4 := by simp [constitution_70_transfer_truth_table, booleanAssignments_length]
+theorem constitution_70_transfer_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem constitution_70_transfer_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem constitution_70_transfer_truth_table_true_count : booleanTrueCount constitution_70_transfer_truth_table = 1 := by decide
+theorem constitution_70_transfer_truth_table_false_count : booleanFalseCount constitution_70_transfer_truth_table = 3 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

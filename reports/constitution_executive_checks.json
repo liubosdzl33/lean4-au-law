@@ -1,0 +1,59 @@
+{
+  "model_sha256": "9dd726125d75e19fc9123f5b3573d59183eae8f3309ba1e6036ce711e1a88b6d",
+  "spec_sha256": {
+    "61": "e5f5793af1ece86c07c176eeae03ba649646edb1242c072b65635ca37b0cba5f",
+    "62": "2fc252baa378f5d2edb63446bd9afd78322c319b5c115a5e6eaaf10c63e359dd",
+    "63": "2cf6bd62f9aed7493e6779ec71f5525d62fd4add1e18ea83929ba98bde3960cc",
+    "64": "053e8fde926e674e03abf0ad9b177d0b6fb09b83a91666e1beba60071b36fd57",
+    "65": "4d55be467479d307c64b16ce55f68419d62d04a0f65c6220b65f5c2e987123ab",
+    "66": "31b64d16d72e00ecae1265e3d8a436ce354a8e87dfac9d37f01cdadc8ab58920",
+    "67": "afa4c5404e86c773fc280bdf59203a248a35039117e4383642b29d10317efbe5",
+    "68": "17a35eb6881a28cf5995725a537141dea6c4e30fc6b77ad2985d3fed57a36bca",
+    "69": "b99bc92685606d236ba6f590443e1754095d9f4d7f42813097761afa4de80d10",
+    "70": "997f5bffab6aa9d1f4062bf70a7897d7ade48bc6d85d26cf7bc9ec7e1eca6556"
+  },
+  "draft_sha256": "7101d8eed791c285e7942a76677d845d47ea05e60f2f054eac82d12c330f6369",
+  "checks": {
+    "vested61": 2,
+    "tenure62": 2,
+    "establish64": 2,
+    "status64": 2,
+    "ministerStatus64": 2,
+    "advice62": 4,
+    "council63": 4,
+    "removal67": 4,
+    "transfer70": 4,
+    "members62": 8,
+    "appoint64": 8,
+    "payment66": 8,
+    "command68": 8,
+    "appointment67": 8,
+    "exercise61": 16,
+    "delegation67": 16,
+    "membership64": 32,
+    "count65": 8,
+    "offices65": 4,
+    "salary66": 8,
+    "transfer69": 14,
+    "successor70": 3
+  },
+  "draft_review": {
+    "61": "Executive power is vested in the Queen and exercised by the Governor-General as representative for execution and maintenance of the Constitution and Commonwealth laws.",
+    "62": "The Federal Executive Council advises the Governor-General. Its members are chosen, summoned and sworn, and hold office during pleasure.",
+    "63": "Governor-General in Council means the Governor-General acting with Federal Executive Council advice.",
+    "64": "The Governor-General appoints departmental officers as Ministers. They hold office during pleasure and are Executive Councillors. The parliamentary membership condition follows the first election.",
+    "65": "The historical default is seven Ministers. Parliament prescribes offices or, absent provision, the Governor-General directs them.",
+    "66": "The historical annual aggregate salary cap is twelve thousand pounds, payable to the Queen from the Consolidated Revenue Fund.",
+    "67": "The default appointment and removal authority is the Governor-General in Council. The delegation qualification concerns appointment.",
+    "68": "Command in chief is vested in the Governor-General as the Queen's representative.",
+    "69": "The listed departments transfer on proclaimed dates after establishment, while customs and excise transfer on establishment.",
+    "70": "Powers vested at establishment transfer for matters passing to the Commonwealth Executive, to the appropriate successor authority."
+  },
+  "usage": {
+    "prompt_tokens": 3629,
+    "generated_tokens": 1596,
+    "load_duration_ns": 1318109383,
+    "total_duration_ns": 17462856000
+  },
+  "limits": "Calendar findings and appropriate successor authority are supplied. Historical defaults are not current-law determinations."
+}

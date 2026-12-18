@@ -36895,6 +36895,94 @@
               "sha256": "63b6964f7c1d504cd2daf922df1a28dcedcc895623f8f3fe568d3c54c1131a56"
             }
           }
+        },
+        "62": {
+          "provision_key": "v3:3aabdafc60a2ee0efb1b2a8ee45241a07f2cb712331bd45372fd8ac975947953",
+          "text_sha256": "8e65f87ae335b7874f51b49e735e8556058d81f835d48e8c9b4c2c74ebf033c9",
+          "passages": {
+            "62": {
+              "start": 0,
+              "end": 306,
+              "sha256": "8e65f87ae335b7874f51b49e735e8556058d81f835d48e8c9b4c2c74ebf033c9"
+            }
+          }
+        },
+        "63": {
+          "provision_key": "v3:4aed92d68502c63d9c85a3daf64608c4b63b8e23d37a9f5ccb3e88589750c52f",
+          "text_sha256": "bd960474334c12776078639db4b9b905341529ce38ec64f7a3d21d3a46d84814",
+          "passages": {
+            "63": {
+              "start": 0,
+              "end": 243,
+              "sha256": "bd960474334c12776078639db4b9b905341529ce38ec64f7a3d21d3a46d84814"
+            }
+          }
+        },
+        "65": {
+          "provision_key": "v3:4218587ce4a6c0111f37e113e4ad4d4ef9fe89cb5eb7ab1b2a5475998954a9dd",
+          "text_sha256": "0c4dedaa88d48149e0b5b6cdf8489110a702bdc58180eb1e9e43e4c90c7bf162",
+          "passages": {
+            "65": {
+              "start": 0,
+              "end": 248,
+              "sha256": "0c4dedaa88d48149e0b5b6cdf8489110a702bdc58180eb1e9e43e4c90c7bf162"
+            }
+          }
+        },
+        "66": {
+          "provision_key": "v3:f76ef5a5ae3977ef8c207c45de9515cf99b1f5db880c969ba3c71a0a6d1ff3f8",
+          "text_sha256": "f14d8295929853d429e99f64cf9d4ba7fd510c7bf70bb410c3f7a60796d60038",
+          "passages": {
+            "66": {
+              "start": 0,
+              "end": 275,
+              "sha256": "f14d8295929853d429e99f64cf9d4ba7fd510c7bf70bb410c3f7a60796d60038"
+            }
+          }
+        },
+        "67": {
+          "provision_key": "v3:42f34a153922b6265382c8d6914e7f0507e9dceddadb12a74097e8e0e9514ed5",
+          "text_sha256": "a879fab1e794afc0347eafdd07d77f53fc84ca7f0606da72919dd4f5854b345f",
+          "passages": {
+            "67": {
+              "start": 0,
+              "end": 353,
+              "sha256": "a879fab1e794afc0347eafdd07d77f53fc84ca7f0606da72919dd4f5854b345f"
+            }
+          }
+        },
+        "68": {
+          "provision_key": "v3:a5e3a36d0840fcd31f3579aecc56de97a4c5b5f5835a5142feb09744d5df8fb4",
+          "text_sha256": "e7c560cdbd7f64493e98d51f07e8210f8fa17a2e2b3b7aee9398e6c218590217",
+          "passages": {
+            "68": {
+              "start": 0,
+              "end": 180,
+              "sha256": "e7c560cdbd7f64493e98d51f07e8210f8fa17a2e2b3b7aee9398e6c218590217"
+            }
+          }
+        },
+        "69": {
+          "provision_key": "v3:9523221e1f91a3c7cea5144a54393af158b33ca048608160594ad3b2537a0b7f",
+          "text_sha256": "159179013b4af9739a6bfc519b7debbfeb0e04bc3447a677908fe294005f1207",
+          "passages": {
+            "69": {
+              "start": 0,
+              "end": 497,
+              "sha256": "159179013b4af9739a6bfc519b7debbfeb0e04bc3447a677908fe294005f1207"
+            }
+          }
+        },
+        "70": {
+          "provision_key": "v3:faa62a00f42a5f740757ca9e979492348bd4bb5427d1c0d6743372a932e03635",
+          "text_sha256": "e0e5521378e4df75de22570466bebd7b237bb0585458b5a784cfc2e4b249b364",
+          "passages": {
+            "70": {
+              "start": 0,
+              "end": 555,
+              "sha256": "e0e5521378e4df75de22570466bebd7b237bb0585458b5a784cfc2e4b249b364"
+            }
+          }
         }
       },
       "rule_passages": {
@@ -37581,6 +37669,81 @@
         ],
         "constitution_58_return": [
           "58"
+        ],
+        "constitution_61_vested": [
+          "61"
+        ],
+        "constitution_61_exercise": [
+          "61"
+        ],
+        "constitution_62_advice": [
+          "62"
+        ],
+        "constitution_62_members": [
+          "62"
+        ],
+        "constitution_62_tenure": [
+          "62"
+        ],
+        "constitution_63_in_council": [
+          "63"
+        ],
+        "constitution_64_establish": [
+          "64"
+        ],
+        "constitution_64_appoint": [
+          "64"
+        ],
+        "constitution_64_status": [
+          "64"
+        ],
+        "constitution_64_membership": [
+          "64"
+        ],
+        "constitution_64_months": [
+          "64"
+        ],
+        "constitution_65_count": [
+          "65"
+        ],
+        "constitution_65_parliament_offices": [
+          "65"
+        ],
+        "constitution_65_gg_offices": [
+          "65"
+        ],
+        "constitution_65_maximum": [
+          "65"
+        ],
+        "constitution_66_cap": [
+          "66"
+        ],
+        "constitution_66_payment": [
+          "66"
+        ],
+        "constitution_66_pounds": [
+          "66"
+        ],
+        "constitution_67_default_appointment": [
+          "67"
+        ],
+        "constitution_67_delegation": [
+          "67"
+        ],
+        "constitution_67_removal": [
+          "67"
+        ],
+        "constitution_68_vesting": [
+          "68"
+        ],
+        "constitution_69_proclaimed": [
+          "69"
+        ],
+        "constitution_69_establishment": [
+          "69"
+        ],
+        "constitution_70_transfer": [
+          "70"
         ]
       }
     },

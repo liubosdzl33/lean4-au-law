@@ -1,0 +1,57 @@
+{
+  "source_key": "commonwealth-of-australia-constitution-act",
+  "version_id": "C2013Q00005",
+  "source_sha256": "3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b",
+  "provision": "69",
+  "provision_key": "v3:9523221e1f91a3c7cea5144a54393af158b33ca048608160594ad3b2537a0b7f",
+  "provision_sha256": "159179013b4af9739a6bfc519b7debbfeb0e04bc3447a677908fe294005f1207",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "69": {
+      "start": 0,
+      "end": 497,
+      "sha256": "159179013b4af9739a6bfc519b7debbfeb0e04bc3447a677908fe294005f1207"
+    }
+  },
+  "rules": [
+    {
+      "id": "constitution_69_proclaimed",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "listedProclaimedDepartment",
+        "proclamationAfterEstablishment"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "listedProclaimedDepartment"
+          },
+          {
+            "var": "proclamationAfterEstablishment"
+          }
+        ]
+      },
+      "review_note": "The listed departments transfer on dates proclaimed after Commonwealth establishment.",
+      "passage_ids": [
+        "69"
+      ]
+    },
+    {
+      "id": "constitution_69_establishment",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "customsOrExcise"
+      ],
+      "formula": {
+        "var": "customsOrExcise"
+      },
+      "review_note": "Customs and excise departments transfer on establishment of the Commonwealth.",
+      "passage_ids": [
+        "69"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "source_key": "commonwealth-of-australia-constitution-act",
+  "version_id": "C2013Q00005",
+  "source_sha256": "3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b",
+  "provision": "61",
+  "provision_key": "v3:dc96b1ec2412f4d81dadfd8e197fd92895d78e257aee600a6e735f5bd97ec1c6",
+  "provision_sha256": "27b8f6962f28d723ac3db7523deb454eb96f47c0e59347ffc318993d28127f94",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "61": {
+      "start": 0,
+      "end": 262,
+      "sha256": "27b8f6962f28d723ac3db7523deb454eb96f47c0e59347ffc318993d28127f94"
+    }
+  },
+  "rules": [
+    {
+      "id": "constitution_61_vested",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "inQueen"
+      ],
+      "formula": {
+        "var": "inQueen"
+      },
+      "review_note": "The Commonwealth executive power is vested in the Queen.",
+      "passage_ids": [
+        "61"
+      ]
+    },
+    {
+      "id": "constitution_61_exercise",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "governorGeneral",
+        "representative",
+        "executionOrMaintenance",
+        "constitutionOrCommonwealthLaw"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "governorGeneral"
+          },
+          {
+            "var": "representative"
+          },
+          {
+            "var": "executionOrMaintenance"
+          },
+          {
+            "var": "constitutionOrCommonwealthLaw"
+          }
+        ]
+      },
+      "review_note": "The Governor-General as representative exercises power extending to execution and maintenance of the Constitution and Commonwealth laws.",
+      "passage_ids": [
+        "61"
+      ]
+    }
+  ]
+}

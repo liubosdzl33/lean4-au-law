@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "60cb16fa96a8f4324fcbd34cf1cbf8a43f111f4bacb7a3f902dd034679043530",
+  "scenarios_sha256": "91ac3280f8983dc2cd3aedb9852f84b3eee08b66f50172a8055222b2538eca63",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -24375,6 +24375,221 @@
           "source_key": "commonwealth-of-australia-constitution-act",
           "provision": "60",
           "sha256": "c17d1cfcfd9c19838e8f9c7e7204591d0470a4944674dbb8d0699e6fb5d17ecb"
+        }
+      ]
+    },
+    {
+      "id": "constitution-executive-representative",
+      "interpretation": "The Governor-General exercises executive power as the sovereign’s representative.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 1,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "constitution_61_exercise",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "61",
+          "sha256": "f71fb68a4405f5c9e840cce40ccf84b7763b48d6520dd3afaaf08e84029cd992"
+        }
+      ]
+    },
+    {
+      "id": "constitution-council-oath",
+      "interpretation": "Executive Councillors must be sworn.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "constitution_62_members",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "62",
+          "sha256": "c0f32fcbd6764fc2c78246eb7d2dcedae3704409ee8752a15ca52b437dd9ab5f"
+        }
+      ]
+    },
+    {
+      "id": "constitution-in-council-advice",
+      "interpretation": "Governor-General in Council requires Federal Executive Council advice.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "constitution_63_in_council",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "63",
+          "sha256": "b9188162c44c5085e062b3c122b0e6f741f8fdf1dab63d5e5d98c86833af0df3"
+        }
+      ]
+    },
+    {
+      "id": "constitution-executive-minister-membership",
+      "interpretation": "After the first election the three-month limit applies without parliamentary membership.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 7,
+      "barred": 1,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "constitution_64_membership",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "64",
+          "sha256": "211211cb46bc29e1c37e766f4cc5b6853060738536065c25d2d2b76c3337f022"
+        }
+      ]
+    },
+    {
+      "id": "constitution-minister-default",
+      "interpretation": "The historical default limits Ministers to seven.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "constitution_65_count",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "65",
+          "sha256": "459b200fdd32237a48118afc2883bc35c7b54f26413e110e0c017b34c3b2a07c"
+        }
+      ]
+    },
+    {
+      "id": "constitution-minister-salary-cap",
+      "interpretation": "The historical aggregate annual salary sum is capped.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "constitution_66_cap",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "66",
+          "sha256": "3f691aac4cda94f0508b9e4a7a3c298f9d0ede0f74aab919859ca5591e7daf23"
+        }
+      ]
+    },
+    {
+      "id": "constitution-civil-appointment-delegation",
+      "interpretation": "A delegated appointment does not use the default appointment route.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "constitution_67_default_appointment",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "67",
+          "sha256": "e78373cbd2adedad173517fd90d5323c379e855f55111a35dfd8670692ef4b7c"
+        }
+      ]
+    },
+    {
+      "id": "constitution-civil-removal-independent",
+      "interpretation": "Appointment delegation can coexist with the default removal authority.",
+      "expect": "overlap",
+      "assignments": 8,
+      "enabled": 2,
+      "barred": 4,
+      "overlap": 1,
+      "witnesses": [
+        {
+          "default": true,
+          "officer": true,
+          "delegated": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "constitution_67_removal",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "67",
+          "sha256": "f515a124c9b8d32306b2d5c7bc097adec5dfc026f6ab61e57d2d21dbf913fb75"
+        }
+      ]
+    },
+    {
+      "id": "constitution-command-representative",
+      "interpretation": "The constitutional vesting names the Governor-General as representative.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "constitution_68_vesting",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "68",
+          "sha256": "85560a70510409467d74b1b1e5bd9a3debd47da682cbe899e62906a557c29192"
+        }
+      ]
+    },
+    {
+      "id": "constitution-department-proclamation",
+      "interpretation": "The listed proclamation route requires the specified proclamation.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "constitution_69_proclaimed",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "69",
+          "sha256": "446b169916992610211b4322bcc1252ed4f9af70c141a3a49fd3b1f356a022aa"
+        }
+      ]
+    },
+    {
+      "id": "constitution-successor-matter",
+      "interpretation": "The transfer concerns matters passing to the Commonwealth Executive.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "constitution_70_transfer",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "70",
+          "sha256": "caa0e2ffcee38a25c45a9eabea954522f589ebddd66ac12e9766af8a3f4bfa57"
         }
       ]
     }

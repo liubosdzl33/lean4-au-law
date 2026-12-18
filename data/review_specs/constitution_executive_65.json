@@ -1,0 +1,91 @@
+{
+  "source_key": "commonwealth-of-australia-constitution-act",
+  "version_id": "C2013Q00005",
+  "source_sha256": "3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b",
+  "provision": "65",
+  "provision_key": "v3:4218587ce4a6c0111f37e113e4ad4d4ef9fe89cb5eb7ab1b2a5475998954a9dd",
+  "provision_sha256": "0c4dedaa88d48149e0b5b6cdf8489110a702bdc58180eb1e9e43e4c90c7bf162",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "65": {
+      "start": 0,
+      "end": 248,
+      "sha256": "0c4dedaa88d48149e0b5b6cdf8489110a702bdc58180eb1e9e43e4c90c7bf162"
+    }
+  },
+  "rules": [
+    {
+      "id": "constitution_65_count",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "notOtherwiseProvided",
+        "withinSeven"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "notOtherwiseProvided"
+          },
+          {
+            "var": "withinSeven"
+          }
+        ]
+      },
+      "review_note": "Until Parliament otherwise provides, Ministers shall not exceed seven.",
+      "passage_ids": [
+        "65"
+      ]
+    },
+    {
+      "id": "constitution_65_parliament_offices",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "parliamentPrescribed"
+      ],
+      "formula": {
+        "var": "parliamentPrescribed"
+      },
+      "review_note": "Ministerial offices are those prescribed by Parliament.",
+      "passage_ids": [
+        "65"
+      ]
+    },
+    {
+      "id": "constitution_65_gg_offices",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "noParliamentProvision",
+        "governorGeneralDirected"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "noParliamentProvision"
+          },
+          {
+            "var": "governorGeneralDirected"
+          }
+        ]
+      },
+      "review_note": "In the absence of parliamentary provision the Governor-General directs the offices.",
+      "passage_ids": [
+        "65"
+      ]
+    },
+    {
+      "id": "constitution_65_maximum",
+      "kind": "reviewed_natural_constant",
+      "subsection": null,
+      "value": 7,
+      "unit": "ministers",
+      "review_note": "The historical default maximum is seven Ministers.",
+      "passage_ids": [
+        "65"
+      ]
+    }
+  ]
+}

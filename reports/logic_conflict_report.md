@@ -5331,3 +5331,11 @@ The [legislative procedure model](../docs/CONSTITUTION_LEGISLATION.md) adds sect
 origination and amendment limits, appropriation and tax conditions, the
 double-dissolution exclusion, joint-sitting prerequisites and assent notices.
 These checks cover configured interactions only.
+
+## Constitution executive government
+
+The [executive model](../docs/CONSTITUTION_EXECUTIVE.md) adds sections 61–70. The
+[interaction checks](rule_conflict_checks.json) screen representative capacity,
+Council advice, ministerial membership and historical limits, appointment
+delegation, and transfer conditions. These checks cover configured interactions
+only.

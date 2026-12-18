@@ -1,0 +1,94 @@
+{
+  "source_key": "commonwealth-of-australia-constitution-act",
+  "version_id": "C2013Q00005",
+  "source_sha256": "3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b",
+  "provision": "67",
+  "provision_key": "v3:42f34a153922b6265382c8d6914e7f0507e9dceddadb12a74097e8e0e9514ed5",
+  "provision_sha256": "a879fab1e794afc0347eafdd07d77f53fc84ca7f0606da72919dd4f5854b345f",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "67": {
+      "start": 0,
+      "end": 353,
+      "sha256": "a879fab1e794afc0347eafdd07d77f53fc84ca7f0606da72919dd4f5854b345f"
+    }
+  },
+  "rules": [
+    {
+      "id": "constitution_67_default_appointment",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "notOtherwiseProvided",
+        "otherExecutiveOfficer",
+        "delegatedAppointment"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "notOtherwiseProvided"
+          },
+          {
+            "var": "otherExecutiveOfficer"
+          },
+          {
+            "not": {
+              "var": "delegatedAppointment"
+            }
+          }
+        ]
+      },
+      "review_note": "Until Parliament otherwise provides, appointment of other executive officers rests with the Governor-General in Council unless delegated.",
+      "passage_ids": [
+        "67"
+      ]
+    },
+    {
+      "id": "constitution_67_delegation",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "byGovernorGeneralInCouncil",
+        "byCommonwealthLaw"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "byGovernorGeneralInCouncil"
+          },
+          {
+            "var": "byCommonwealthLaw"
+          }
+        ]
+      },
+      "review_note": "Appointment may be delegated by the Governor-General in Council or Commonwealth law.",
+      "passage_ids": [
+        "67"
+      ]
+    },
+    {
+      "id": "constitution_67_removal",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "notOtherwiseProvided",
+        "otherExecutiveOfficer"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "notOtherwiseProvided"
+          },
+          {
+            "var": "otherExecutiveOfficer"
+          }
+        ]
+      },
+      "review_note": "Until Parliament otherwise provides, removal of other executive officers rests with the Governor-General in Council.",
+      "passage_ids": [
+        "67"
+      ]
+    }
+  ]
+}

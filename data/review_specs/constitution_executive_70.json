@@ -1,0 +1,42 @@
+{
+  "source_key": "commonwealth-of-australia-constitution-act",
+  "version_id": "C2013Q00005",
+  "source_sha256": "3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b",
+  "provision": "70",
+  "provision_key": "v3:faa62a00f42a5f740757ca9e979492348bd4bb5427d1c0d6743372a932e03635",
+  "provision_sha256": "e0e5521378e4df75de22570466bebd7b237bb0585458b5a784cfc2e4b249b364",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "70": {
+      "start": 0,
+      "end": 555,
+      "sha256": "e0e5521378e4df75de22570466bebd7b237bb0585458b5a784cfc2e4b249b364"
+    }
+  },
+  "rules": [
+    {
+      "id": "constitution_70_transfer",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "matterPassesToExecutive",
+        "vestedAtEstablishment"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "matterPassesToExecutive"
+          },
+          {
+            "var": "vestedAtEstablishment"
+          }
+        ]
+      },
+      "review_note": "Powers and functions vested in colonial authorities at establishment transfer for matters passing to the Commonwealth Executive.",
+      "passage_ids": [
+        "70"
+      ]
+    }
+  ]
+}

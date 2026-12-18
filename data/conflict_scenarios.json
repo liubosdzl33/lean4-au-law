@@ -40881,6 +40881,334 @@
       },
       "expect": "disjoint",
       "interpretation": "A reserved law requires timely notification of assent."
+    },
+    {
+      "id": "constitution-executive-representative",
+      "variables": [
+        "gg",
+        "rep",
+        "action",
+        "law"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "constitution_61_exercise",
+          "inputs": {
+            "governorGeneral": {
+              "var": "gg"
+            },
+            "representative": {
+              "var": "rep"
+            },
+            "executionOrMaintenance": {
+              "var": "action"
+            },
+            "constitutionOrCommonwealthLaw": {
+              "var": "law"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "rep"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The Governor-General exercises executive power as the sovereign\u2019s representative."
+    },
+    {
+      "id": "constitution-council-oath",
+      "variables": [
+        "chosen",
+        "summoned",
+        "sworn"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "constitution_62_members",
+          "inputs": {
+            "chosenByGG": {
+              "var": "chosen"
+            },
+            "summonedByGG": {
+              "var": "summoned"
+            },
+            "sworn": {
+              "var": "sworn"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "sworn"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Executive Councillors must be sworn."
+    },
+    {
+      "id": "constitution-in-council-advice",
+      "variables": [
+        "gg",
+        "advice"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "constitution_63_in_council",
+          "inputs": {
+            "governorGeneral": {
+              "var": "gg"
+            },
+            "federalExecutiveAdvice": {
+              "var": "advice"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "advice"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Governor-General in Council requires Federal Executive Council advice."
+    },
+    {
+      "id": "constitution-executive-minister-membership",
+      "variables": [
+        "after",
+        "beyond",
+        "member"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "constitution_64_membership",
+          "inputs": {
+            "afterFirstElection": {
+              "var": "after"
+            },
+            "beyondThreeMonths": {
+              "var": "beyond"
+            },
+            "isOrBecomesMember": {
+              "var": "member"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "var": "after"
+          },
+          {
+            "var": "beyond"
+          },
+          {
+            "not": {
+              "var": "member"
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "After the first election the three-month limit applies without parliamentary membership."
+    },
+    {
+      "id": "constitution-minister-default",
+      "variables": [
+        "default",
+        "within"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "constitution_65_count",
+          "inputs": {
+            "notOtherwiseProvided": {
+              "var": "default"
+            },
+            "withinSeven": {
+              "var": "within"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "within"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The historical default limits Ministers to seven."
+    },
+    {
+      "id": "constitution-minister-salary-cap",
+      "variables": [
+        "default",
+        "within"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "constitution_66_cap",
+          "inputs": {
+            "notOtherwiseProvided": {
+              "var": "default"
+            },
+            "annualWithinCap": {
+              "var": "within"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "within"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The historical aggregate annual salary sum is capped."
+    },
+    {
+      "id": "constitution-civil-appointment-delegation",
+      "variables": [
+        "default",
+        "officer",
+        "delegated"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "constitution_67_default_appointment",
+          "inputs": {
+            "notOtherwiseProvided": {
+              "var": "default"
+            },
+            "otherExecutiveOfficer": {
+              "var": "officer"
+            },
+            "delegatedAppointment": {
+              "var": "delegated"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "delegated"
+      },
+      "expect": "disjoint",
+      "interpretation": "A delegated appointment does not use the default appointment route."
+    },
+    {
+      "id": "constitution-civil-removal-independent",
+      "variables": [
+        "default",
+        "officer",
+        "delegated"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "constitution_67_removal",
+          "inputs": {
+            "notOtherwiseProvided": {
+              "var": "default"
+            },
+            "otherExecutiveOfficer": {
+              "var": "officer"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "delegated"
+      },
+      "expect": "overlap",
+      "interpretation": "Appointment delegation can coexist with the default removal authority."
+    },
+    {
+      "id": "constitution-command-representative",
+      "variables": [
+        "gg",
+        "rep",
+        "forces"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "constitution_68_vesting",
+          "inputs": {
+            "governorGeneral": {
+              "var": "gg"
+            },
+            "queenRepresentative": {
+              "var": "rep"
+            },
+            "commonwealthForces": {
+              "var": "forces"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "rep"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The constitutional vesting names the Governor-General as representative."
+    },
+    {
+      "id": "constitution-department-proclamation",
+      "variables": [
+        "listed",
+        "proclaimed"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "constitution_69_proclaimed",
+          "inputs": {
+            "listedProclaimedDepartment": {
+              "var": "listed"
+            },
+            "proclamationAfterEstablishment": {
+              "var": "proclaimed"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "proclaimed"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The listed proclamation route requires the specified proclamation."
+    },
+    {
+      "id": "constitution-successor-matter",
+      "variables": [
+        "matter",
+        "vested"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "constitution_70_transfer",
+          "inputs": {
+            "matterPassesToExecutive": {
+              "var": "matter"
+            },
+            "vestedAtEstablishment": {
+              "var": "vested"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "matter"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The transfer concerns matters passing to the Commonwealth Executive."
     }
   ]
 }

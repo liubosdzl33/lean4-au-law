@@ -14,6 +14,9 @@ remain in the local cache outside Git.
 
 ## Models
 
+The [citation and reference model](QLD_REFERENCES.md) covers selected sections
+14F–14J and distinguishes whole-law remaking from provision remaking.
+
 The [commencement and continuity model](QLD_COMMENCEMENT.md) covers selected
 sections 15–15E, 19A and 20B. It includes an audit of default-rule precedence.
 

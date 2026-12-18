@@ -1,0 +1,14 @@
+{
+  "source_key": "qld-acts-interpretation-act-1954",
+  "version_id": "2024-02-01",
+  "source_sha256": "8175d6711c37517cfe212fc7357d05a1ba98d38f3ac9f8a3a3b48e5c738ca69d",
+  "source_url": "https://www.legislation.qld.gov.au/view/whole/pdf/inforce/2024-02-01/act-1954-003",
+  "extractor": "layout-whitespace-v1",
+  "section_sha256": {
+    "14F": "974e1c7d30cb87218193cb8760deb688d3ee648cddb4dd48e1553b4138f88df1",
+    "14G": "3ccdf20254876f67a9901857ca9830d401c631772536783780dff7044910f1c8",
+    "14H": "48b82210d229673546e975291fc9ae9831fff65d30de677721757d887ca76c96",
+    "14I": "f8ccd9a80fb3f6bf7e66cb7755c612924bdff6752558bc226e89471c84ee2d49",
+    "14J": "a73f66a6067c9247bdf6f3ffae1919142d91ef8d78e251d7b9ea4557b680c34b"
+  }
+}

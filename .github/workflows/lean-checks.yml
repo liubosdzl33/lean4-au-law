@@ -21,6 +21,10 @@ jobs:
           test: false
           lint: false
           use-mathlib-cache: false
+      - name: Check Queensland citation and reference rules
+        run: |
+          python3 tools/verify_qld_references.py --check --verify-lean
+          python3 tools/compare_qld_reference_drafts.py --check --verify-lean
       - name: Check Queensland commencement and continuity
         run: |
           python3 tools/verify_qld_commencement.py --check --verify-lean

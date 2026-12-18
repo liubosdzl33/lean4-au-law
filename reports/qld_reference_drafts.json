@@ -1,0 +1,309 @@
+{
+  "config": {
+    "source_key": "qld-acts-interpretation-act-1954",
+    "version_id": "2024-02-01",
+    "source_sha256": "8175d6711c37517cfe212fc7357d05a1ba98d38f3ac9f8a3a3b48e5c738ca69d",
+    "model": "qwen3:8b",
+    "jobs": [
+      [
+        "14G",
+        "2",
+        "When does the reference satisfy the official-copy requirement?"
+      ],
+      [
+        "14H",
+        "2",
+        "When is a remade provision included in a reference to a provision?"
+      ],
+      [
+        "14I",
+        "1",
+        "When does a reference include an amended short title or citation?"
+      ]
+    ]
+  },
+  "drafts": {
+    "14G(2)": {
+      "binding": {
+        "section": "14G",
+        "subsection": "2",
+        "start": 131,
+        "end": 241,
+        "text_sha256": "76c26607f91ba79cf38cd60ed8ed4c07f56612c2316033780c86ddbe5840d36a"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2349.81,
+            "prompt_sha256": "d5b46ab44fc611d7f6b85eb80d1d9a676bf31add1b9724716299c75e772d5c2c",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 282,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 168,
+            "load_duration_ns": 132499835
+          },
+          "error": "inputs must describe specific source conditions, not generic placeholders"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2234.73,
+            "prompt_sha256": "800d6601c397f8c59db5f0a0d7f128e8f193d81d4f42561c6bf8efdf9cfaf0dd",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 302,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 215,
+            "load_duration_ns": 128369791
+          },
+          "error": "inputs must be distinct short lowercase identifiers"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 1659.91,
+            "prompt_sha256": "13f077debbfbed194df99b6ba5b8384d98f919b50469ca02d8eea589da06294e",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 317,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 151,
+            "load_duration_ns": 127748927,
+            "input_vocabulary": [
+              "official_copy_of_act",
+              "official_copy_of_amended_act"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "reference_satisfies_official_copy_requirement",
+        "meaning": "true means the reference is made according to an official copy of the Act or the Act as amended",
+        "inputs": [
+          "official_copy_of_act",
+          "official_copy_of_amended_act"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "official_copy_of_act",
+              "value": true
+            },
+            {
+              "input": "official_copy_of_amended_act",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "the subsection does not specify how to determine whether a copy is official",
+          "it does not define 'amended' in this context",
+          "it does not clarify the form or medium of the official copy"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "official_copy_of_act"
+          },
+          {
+            "var": "official_copy_of_amended_act"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 109,
+        "sha256": "72a78a6eac7afd40cfb7e13c48981ea67cd2f82d4ac6305af7f74656923e2c3b",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_reference_satisfies_official_copy_requirement (arg_official_copy_of_act arg_official_copy_of_amended_act : Bool) : Bool :=\n  (arg_official_copy_of_act && arg_official_copy_of_amended_act)\ntheorem candidate_reference_satisfies_official_copy_requirement_has_true_case : candidate_reference_satisfies_official_copy_requirement true true = true := by decide\ntheorem candidate_reference_satisfies_official_copy_requirement_has_false_case : candidate_reference_satisfies_official_copy_requirement false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "14H(2)": {
+      "binding": {
+        "section": "14H",
+        "subsection": "2",
+        "start": 741,
+        "end": 1186,
+        "text_sha256": "9e4d2c0b3e658f24955193e3eaabd6446cc36e54bb8e2725756ec815c0cd838a"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2295.13,
+            "prompt_sha256": "0fb1ede72ccfc99ead7097a2b2128e19bc0fc8040b22afaa12150a2051549f11",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 377,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 219,
+            "load_duration_ns": 130022566
+          }
+        }
+      ],
+      "candidate": {
+        "name": "remade_provision_included",
+        "meaning": "true means the provision has been omitted and remade (with or without modification and whether in the law or another law) since the reference was made",
+        "inputs": [
+          "provision_omitted",
+          "provision_remade",
+          "modification_present",
+          "remade_in_same_or_other_act"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "provision_omitted",
+              "value": true
+            },
+            {
+              "input": "provision_remade",
+              "value": true
+            },
+            {
+              "input": "modification_present",
+              "value": true
+            },
+            {
+              "input": "remade_in_same_or_other_act",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L5, L6, L7",
+        "limitations": [
+          "the timing of the reference is not modeled",
+          "the original provision's status is not modeled",
+          "the amendment history of the remade provision is not modeled"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "provision_omitted"
+          },
+          {
+            "var": "provision_remade"
+          },
+          {
+            "var": "modification_present"
+          },
+          {
+            "var": "remade_in_same_or_other_act"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 215,
+        "end": 382,
+        "sha256": "d047b91873ba9f72b2b912687ebfc08cbee72b70e7661e1c250115d89eb2b291",
+        "truth_table_rows": 16,
+        "true_rows": 1,
+        "line_ids": [
+          "L5",
+          "L6",
+          "L7"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_remade_provision_included (arg_provision_omitted arg_provision_remade arg_modification_present arg_remade_in_same_or_other_act : Bool) : Bool :=\n  (arg_provision_omitted && arg_provision_remade && arg_modification_present && arg_remade_in_same_or_other_act)\ntheorem candidate_remade_provision_included_has_true_case : candidate_remade_provision_included true true true true = true := by decide\ntheorem candidate_remade_provision_included_has_false_case : candidate_remade_provision_included false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "14I(1)": {
+      "binding": {
+        "section": "14I",
+        "subsection": "1",
+        "start": 59,
+        "end": 232,
+        "text_sha256": "b39e45d075019079bcbbe9374ff99765d35e101ed4d618b56506d7d4a0f87328"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1854.82,
+            "prompt_sha256": "d8eb42d0a5d6b789b2f30111e137494b6f6ef9ecafe4af35248c9e95e3ac38ee",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 289,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 175,
+            "load_duration_ns": 131401417
+          },
+          "error": "name must be a short lowercase identifier"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 1512.99,
+            "prompt_sha256": "e2099ebb50488dfa2c9161aebb2fc56f45980088853c64965f62e1f12abd7be8",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 306,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 136,
+            "load_duration_ns": 130270279
+          }
+        }
+      ],
+      "candidate": {
+        "name": "reference_includes_amended_citation",
+        "meaning": "true means the reference includes the amended short title or citation",
+        "inputs": [
+          "short_title_or_citation_amended",
+          "reference_to_short_title_or_citation"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "short_title_or_citation_amended",
+              "value": true
+            },
+            {
+              "input": "reference_to_short_title_or_citation",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "does not model the legal context of 'amended' or the specific nature of the reference"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "short_title_or_citation_amended"
+          },
+          {
+            "var": "reference_to_short_title_or_citation"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 172,
+        "sha256": "1720311b371fe16abad6daf61cfd4dc8ff9324d3d0e0bed582aa59bf6251c5a6",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_reference_includes_amended_citation (arg_short_title_or_citation_amended arg_reference_to_short_title_or_citation : Bool) : Bool :=\n  (arg_short_title_or_citation_amended && arg_reference_to_short_title_or_citation)\ntheorem candidate_reference_includes_amended_citation_has_true_case : candidate_reference_includes_amended_citation true true = true := by decide\ntheorem candidate_reference_includes_amended_citation_has_false_case : candidate_reference_includes_amended_citation false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

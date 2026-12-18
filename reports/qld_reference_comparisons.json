@@ -1,0 +1,64 @@
+{
+  "source_sha256": "8175d6711c37517cfe212fc7357d05a1ba98d38f3ac9f8a3a3b48e5c738ca69d",
+  "drafts_sha256": "bc734a3f3f5f75e4e9909a7c912c29c34bf4c81be56d3057db371834f5f2cf99",
+  "model_sha256": "356544ca9926f437e7dd75481d5139e0f763e107dbe3c9034025903c67cf202e",
+  "checks_sha256": "d8ec3ae20c62936e0d41ba276517be16b6a91fb880c55e984a83f17524e8f04f",
+  "usage": {
+    "attempts": 6,
+    "prompt_tokens": 1873,
+    "generated_tokens": 1064,
+    "attempts_without_usage": 0
+  },
+  "comparisons": [
+    {
+      "section": "14G(2)",
+      "assumptions": "The reference is by provision. Each input denotes use of the corresponding official copy.",
+      "cases": 4,
+      "disagreements": 2,
+      "witnesses": [
+        {
+          "inputs": {
+            "official_copy_of_act": false,
+            "official_copy_of_amended_act": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "official_copy_of_act": true,
+            "official_copy_of_amended_act": false
+          },
+          "draft": false,
+          "model": true
+        }
+      ]
+    },
+    {
+      "section": "14H(2)",
+      "assumptions": "Compare only the remaking route. Omission and remaking, if present, occur since the reference; the target is the version at or since remaking. The remaking is within the same or another Act. Modification may be present or absent.",
+      "cases": 8,
+      "disagreements": 1,
+      "witnesses": [
+        {
+          "inputs": {
+            "provision_omitted": true,
+            "provision_remade": true,
+            "modification_present": false,
+            "remade_in_same_or_other_act": true
+          },
+          "draft": false,
+          "model": true
+        }
+      ]
+    },
+    {
+      "section": "14I(1)",
+      "assumptions": "The reference is to a short title or citation and the candidate target is the amended title or citation.",
+      "cases": 2,
+      "disagreements": 0,
+      "witnesses": []
+    }
+  ],
+  "limits": "Restricted hypotheses about draft inputs. Disagreements concern candidate encodings, not conflicts in the Act."
+}

@@ -1,0 +1,8 @@
+{
+  "source_sha256": "8175d6711c37517cfe212fc7357d05a1ba98d38f3ac9f8a3a3b48e5c738ca69d",
+  "pins_sha256": "304c50163102aedfd6662f6671cff2a3cdec26b1abe102d6572d699be85c787f",
+  "model_sha256": "356544ca9926f437e7dd75481d5139e0f763e107dbe3c9034025903c67cf202e",
+  "checks_sha256": "420b0d949f1b511895b084da3c607684c84301ac03f8d11b140fb8b09a814d50",
+  "cases": 132,
+  "limits": "Finite supplied classifications and version relationships. These checks do not establish legal fidelity or whole-Act consistency."
+}

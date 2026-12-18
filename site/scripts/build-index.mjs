@@ -7,6 +7,8 @@ const root = dirname(site);
 const content = join(site, 'public/content');
 const leanSources = join(site, 'public/lean-source');
 const curated = {
+  'docs/GST_REGISTRATION.md': ['Legal models', 'GST registration and cancellation', 'Selected registration, cancellation and backdating rules.'],
+  'reports/gst_registration_conflicts.md': ['Methods & evidence', 'GST registration interactions', 'Review registration checks and local draft differences.'],
   'docs/GST_SUPPLIES_AND_CREDITS.md': ['Legal models', 'GST supplies and credits', 'Selected taxable supply, valuation, registration and input credit rules.'],
   'reports/gst_supplies_and_credits_conflicts.md': ['Methods & evidence', 'GST interaction checks', 'Inspect GST scenarios and local draft disagreements.'],
   'docs/PUBLIC_GOVERNANCE_REPORTING.md': ['Legal models', 'Public governance reporting', 'Selected PGPA Act and Rule annual reporting requirements.'],

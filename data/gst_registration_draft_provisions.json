@@ -1,0 +1,32 @@
+{
+  "source_key": "goods-and-services-tax-act-1999",
+  "version_id": "C2026C00081",
+  "source_sha256": "a7e144d6139becf287ec49b86dbc9f7d07eb2de69a72b1e7ab3ad07deca52cb5",
+  "source_url": "https://www.legislation.gov.au/C2004A00446/2026-01-01/2026-01-01/text/original/epub",
+  "provisions": {
+    "23-10": {
+      "label": "23-10",
+      "locator": "Chapter 2 — The basic rules / Part 2 ‑ 5 — Registration / Division 23 — Who is required to be registered and who may be registered / section 23-10 Who may be registered",
+      "provision_key": "v3:c49cfa3f1569f65f42b74bf1458fbd3c1cc29b93c0ff0ab4e7f758935a641c4d",
+      "text": "23 ‑ 10 Who may be registered\n(1) You may be * registered under this Act if you are carrying on an * enterprise (whether or not your * GST turnover is at, above or below the * registration turnover threshold).\n(2) You may be * registered under this Act if you intend to carry on an * enterprise from a particular date."
+    },
+    "25-5": {
+      "label": "25-5",
+      "locator": "Chapter 2 — The basic rules / Part 2 ‑ 5 — Registration / Division 25 — How you become registered, and how your registration can be cancelled / Subdivision 25 ‑ A — How you become registered / section 25-5 When the Commissioner must register you",
+      "provision_key": "v3:dac221dc8ad51014103c204b6ce0db1a2bdd83bb76f21f827c2c6858816f766f",
+      "text": "25 ‑ 5 When the Commissioner must register you\n(1) The Commissioner must * register you if:\n(a) you have applied for registration in an * approved form; and\n(b) the Commissioner is satisfied that you are * carrying on an * enterprise, or you intend to carry on an enterprise from a particular date specified in your application.\nNote: Refusing to register you under this subsection is a reviewable GST decision (see Subdivision 110 ‑ F in Schedule 1 to the Taxation Administration Act 1953 ).\n(2) The Commissioner must * register you (even if you have not applied for registration) if the Commissioner is satisfied that you are * required to be registered.\nNote: Registering you under this subsection is a reviewable GST decision (see Subdivision 110 ‑ F in Schedule 1 to the Taxation Administration Act 1953 ).\n(3) The Commissioner must notify you in writing of any decision he or she makes in relation to you under this section. If the Commissioner decides to * register you, the notice must specify the following:\n(a) the date of effect of your registration;\n(b) your registration number;\n(c) the tax periods that apply to you."
+    },
+    "25-55": {
+      "label": "25-55",
+      "locator": "Chapter 2 — The basic rules / Part 2 ‑ 5 — Registration / Division 25 — How you become registered, and how your registration can be cancelled / Subdivision 25 ‑ B — How your registration can be cancelled / section 25-55 When the Commissioner must cancel registration",
+      "provision_key": "v3:7a3f800d02cb9bccb035fab10551099eb6238cbe419aa4459209b8f5379b0ee8",
+      "text": "25 ‑ 55 When the Commissioner must cancel registration\n(1) The Commissioner must cancel your * registration if:\n(a) you have applied for cancellation of registration in the * approved form; and\n(b) at the time you applied for cancellation of registration, you had been registered for at least 12 months; and\n(c) the Commissioner is satisfied that you are not * required to be registered.\nNote: Refusing to cancel your registration under this subsection is a reviewable GST decision (see Subdivision 110 ‑ F in Schedule 1 to the Taxation Administration Act 1953 ).\n(2) The Commissioner must cancel your * registration (even if you have not applied for cancellation of your registration) if:\n(a) the Commissioner is satisfied that you are not * carrying on an * enterprise; and\n(b) the Commissioner believes on reasonable grounds that you are not likely to carry on an enterprise for at least 12 months.\nNote: Cancelling your registration under this subsection is a reviewable GST decision (see Subdivision 110 ‑ F in Schedule 1 to the Taxation Administration Act 1953 ).\n(3) The Commissioner must notify you of any decision he or she makes in relation to you under this section. If the Commissioner decides to cancel your * registration, the notice must specify the date of effect of the cancellation."
+    },
+    "25-57": {
+      "label": "25-57",
+      "locator": "Chapter 2 — The basic rules / Part 2 ‑ 5 — Registration / Division 25 — How you become registered, and how your registration can be cancelled / Subdivision 25 ‑ B — How your registration can be cancelled / section 25-57 When the Commissioner may cancel your registration",
+      "provision_key": "v3:d76f108e7e11ef110d8d588c34cdfb50006ccd09cbbe0583303aa0427b4ba517",
+      "text": "25 ‑ 57 When the Commissioner may cancel your registration\n(1) The Commissioner may cancel your * registration if:\n(a) less than 12 months after being registered, you apply for cancellation of registration in the * approved form; and\n(b) the Commissioner is satisfied that you are not * required to be registered.\nNote: Refusing to cancel your registration under this subsection is a reviewable GST decision (see Subdivision 110 ‑ F in Schedule 1 to the Taxation Administration Act 1953 ).\n(2) In considering your application, the Commissioner may have regard to:\n(a) how long you have been * registered; and\n(b) whether you have previously been registered; and\n(c) any other relevant matters.\n(3) The Commissioner must notify you of any decision he or she makes in relation to you under this section. If the Commissioner decides to cancel your * registration, the notice must specify the date of effect of the cancellation."
+    }
+  }
+}

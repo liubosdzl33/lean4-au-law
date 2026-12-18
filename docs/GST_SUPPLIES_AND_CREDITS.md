@@ -7,6 +7,8 @@ alongside the [source pins](../data/gst_supplies_and_credits_source.json).
 The pins record section identities and text hashes, as well as the hashes and
 alternative descriptions of four formula images in the official EPUB.
 
+See also the [registration and cancellation model](GST_REGISTRATION.md).
+
 ## What the model covers
 
 Section 9-5 tests whether the relevant extent of a supply is taxable.

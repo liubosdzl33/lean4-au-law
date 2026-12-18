@@ -1,0 +1,74 @@
+{
+  "source_sha256": "a7e144d6139becf287ec49b86dbc9f7d07eb2de69a72b1e7ab3ad07deca52cb5",
+  "drafts_sha256": "998af570274b67a7cbcc59f4949fbd42821e82c1cf03cae102dc3643f659c7d1",
+  "model_sha256": "b28557afec6ee6a893689c8d5c410f3b72bcb278347348c1ca7a50754fc1d324",
+  "checks_sha256": "8d6f96da0f7304f57d4741ec14c9e9280814318111d10d5cb8efec0193510272",
+  "usage": {
+    "attempts": 4,
+    "prompt_tokens": 1724,
+    "generated_tokens": 723,
+    "attempts_without_usage": 0
+  },
+  "comparisons": [
+    {
+      "section": "23-10",
+      "status": "compared",
+      "assumptions": "The intention concerns an enterprise from a particular date.",
+      "cases": 4,
+      "disagreements": 0,
+      "excluded_cases": 0,
+      "unrestricted_disagreements": 0,
+      "witnesses": []
+    },
+    {
+      "section": "25-5(1)",
+      "status": "compared",
+      "assumptions": "The application is in approved form and findings concern the same entity.",
+      "cases": 8,
+      "disagreements": 2,
+      "excluded_cases": 0,
+      "unrestricted_disagreements": 2,
+      "witnesses": [
+        {
+          "inputs": {
+            "approved_application": true,
+            "satisfied_enterprise": false,
+            "intends_from_specified_date": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "approved_application": true,
+            "satisfied_enterprise": true,
+            "intends_from_specified_date": false
+          },
+          "draft": false,
+          "model": true
+        }
+      ]
+    },
+    {
+      "section": "25-55(1)",
+      "status": "compared",
+      "assumptions": "Only the on-application mandatory route is considered.",
+      "cases": 8,
+      "disagreements": 0,
+      "excluded_cases": 0,
+      "unrestricted_disagreements": 0,
+      "witnesses": []
+    },
+    {
+      "section": "25-57(1)",
+      "status": "compared",
+      "assumptions": "Only the discretionary route is considered, not the exercise of discretion.",
+      "cases": 8,
+      "disagreements": 0,
+      "excluded_cases": 0,
+      "unrestricted_disagreements": 0,
+      "witnesses": []
+    }
+  ],
+  "limits": "Disagreements concern candidate encodings under supplied findings."
+}

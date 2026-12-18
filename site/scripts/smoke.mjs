@@ -224,6 +224,11 @@ try {
   await page.getByRole('link', { name: 'Explore the visual guides' }).click();
   await page.getByRole('heading', { name: 'Project posters', exact: true }).waitFor();
   await page.getByRole('button', { name: 'Search documentation' }).click();
+  await page.getByRole('textbox', { name: 'Search project documentation' }).fill('GST registration and cancellation');
+  await page.getByRole('dialog').getByRole('link', { name: /GST registration and cancellation/ }).first().click();
+  await page.getByRole('heading', { name: 'GST registration and cancellation', exact: true }).waitFor();
+  await page.getByRole('heading', { name: 'Rules represented' }).waitFor();
+  await page.getByRole('button', { name: 'Search documentation' }).click();
   await page.getByRole('textbox', { name: 'Search project documentation' }).fill('Capital gains events');
   await page.getByRole('dialog').getByRole('link', { name: /Capital gains events/ }).click();
   await page.getByRole('heading', { name: 'Capital gains events', exact: true }).waitFor();

@@ -1,0 +1,74 @@
+{
+  "source_key": "goods-and-services-tax-act-1999",
+  "version_id": "C2026C00081",
+  "source_sha256": "a7e144d6139becf287ec49b86dbc9f7d07eb2de69a72b1e7ab3ad07deca52cb5",
+  "source_url": "https://www.legislation.gov.au/C2004A00446/2026-01-01/2026-01-01/text/original/epub",
+  "model_path": "LeanAuLaw/Commonwealth/GstRegistration.lean",
+  "sections": {
+    "23-5": {
+      "locator": "Chapter 2 \u2014 The basic rules / Part 2 \u2011 5 \u2014 Registration / Division 23 \u2014 Who is required to be registered and who may be registered / section 23-5 Who is required to be registered",
+      "provision_key": "v3:668c628aa379c60d4c13fc336dc108bd4ff60d6e6ab29c06ced236c5758213b3",
+      "text_sha256": "96ef40ad49ef28568d5d998975a41e18788b616b19ca9699dd566d3b6a868cf3"
+    },
+    "23-10": {
+      "locator": "Chapter 2 \u2014 The basic rules / Part 2 \u2011 5 \u2014 Registration / Division 23 \u2014 Who is required to be registered and who may be registered / section 23-10 Who may be registered",
+      "provision_key": "v3:c49cfa3f1569f65f42b74bf1458fbd3c1cc29b93c0ff0ab4e7f758935a641c4d",
+      "text_sha256": "1083c151a47d33f643df27c58cab44f8688dd9456834c99fd33a1b9f74665ed4"
+    },
+    "23-15": {
+      "locator": "Chapter 2 \u2014 The basic rules / Part 2 \u2011 5 \u2014 Registration / Division 23 \u2014 Who is required to be registered and who may be registered / section 23-15 The registration turnover threshold",
+      "provision_key": "v3:c7bf37998f3bd65fb605fd927c8941d9af3070ac2d5761c75bb45cd60bd47ce5",
+      "text_sha256": "4c73ea46673d139ceef61f73acb8d9b3b408cf9389c8f7bb7668256b02770f2c"
+    },
+    "23-20": {
+      "locator": "Chapter 2 \u2014 The basic rules / Part 2 \u2011 5 \u2014 Registration / Division 23 \u2014 Who is required to be registered and who may be registered / section 23-20 Not registered for 4 years",
+      "provision_key": "v3:b870078153c6a24c84ac915c58a7a1fb4cea7d687e5ecb8b96529a355322609b",
+      "text_sha256": "f1921eaf8dc6a9fad555d4154b50aaa4e87a740e6fc2265bcf8053d9ddc26585"
+    },
+    "25-1": {
+      "locator": "Chapter 2 \u2014 The basic rules / Part 2 \u2011 5 \u2014 Registration / Division 25 \u2014 How you become registered, and how your registration can be cancelled / Subdivision 25 \u2011 A \u2014 How you become registered / section 25-1 When you must apply for registration",
+      "provision_key": "v3:e6bfe8cab88ecef258550a28245c4659d6e1be814e5bb2151e3e5453331d3edf",
+      "text_sha256": "1b352ca87b8a454f0d37234fee791322cb683dbaf5b3212874c6b14b73e5fd45"
+    },
+    "25-5": {
+      "locator": "Chapter 2 \u2014 The basic rules / Part 2 \u2011 5 \u2014 Registration / Division 25 \u2014 How you become registered, and how your registration can be cancelled / Subdivision 25 \u2011 A \u2014 How you become registered / section 25-5 When the Commissioner must register you",
+      "provision_key": "v3:dac221dc8ad51014103c204b6ce0db1a2bdd83bb76f21f827c2c6858816f766f",
+      "text_sha256": "fe95c5a0f361aa0cdf11b7de38b6ad3c8b37743d6210173118e601ea3931abbe"
+    },
+    "25-10": {
+      "locator": "Chapter 2 \u2014 The basic rules / Part 2 \u2011 5 \u2014 Registration / Division 25 \u2014 How you become registered, and how your registration can be cancelled / Subdivision 25 \u2011 A \u2014 How you become registered / section 25-10 The date of effect of your registration",
+      "provision_key": "v3:0ac47b0dbaa9aa9d9c74656f2477fac4fcd4f0e763359739ea4a8b35ea72109a",
+      "text_sha256": "2b6c64290249607d9407926c909ceda5cc78a08c0821d723ddda9c634e3d0075"
+    },
+    "25-15": {
+      "locator": "Chapter 2 \u2014 The basic rules / Part 2 \u2011 5 \u2014 Registration / Division 25 \u2014 How you become registered, and how your registration can be cancelled / Subdivision 25 \u2011 A \u2014 How you become registered / section 25-15 Effect of backdating your registration",
+      "provision_key": "v3:f6db89cc6e42093d0479b4508de4f02e7c78b7492e664c59f1efa37221709e90",
+      "text_sha256": "556bb90ae6611e63d658b81ed9f5f464ccfa5cd0ed5926c59cbe50c435ea3cc1"
+    },
+    "25-50": {
+      "locator": "Chapter 2 \u2014 The basic rules / Part 2 \u2011 5 \u2014 Registration / Division 25 \u2014 How you become registered, and how your registration can be cancelled / Subdivision 25 \u2011 B \u2014 How your registration can be cancelled / section 25-50 When you must apply for cancellation of registration",
+      "provision_key": "v3:c77bf68f08d69b9e8ab34c1f82646db35c4c551631ee0beb2d6becfb9b329d6c",
+      "text_sha256": "c445206eb1d009ad62c02e0150fe85bb7ff134e3253c0733a870026d18ec465a"
+    },
+    "25-55": {
+      "locator": "Chapter 2 \u2014 The basic rules / Part 2 \u2011 5 \u2014 Registration / Division 25 \u2014 How you become registered, and how your registration can be cancelled / Subdivision 25 \u2011 B \u2014 How your registration can be cancelled / section 25-55 When the Commissioner must cancel registration",
+      "provision_key": "v3:7a3f800d02cb9bccb035fab10551099eb6238cbe419aa4459209b8f5379b0ee8",
+      "text_sha256": "90e82e1ec4dc3c92091f719f60beb64c3cecbb1b49d7f2e029a9c9e1149b2fc9"
+    },
+    "25-57": {
+      "locator": "Chapter 2 \u2014 The basic rules / Part 2 \u2011 5 \u2014 Registration / Division 25 \u2014 How you become registered, and how your registration can be cancelled / Subdivision 25 \u2011 B \u2014 How your registration can be cancelled / section 25-57 When the Commissioner may cancel your registration",
+      "provision_key": "v3:d76f108e7e11ef110d8d588c34cdfb50006ccd09cbbe0583303aa0427b4ba517",
+      "text_sha256": "27577c61e5553640a73cd6fbcabd88bf7d95354d6982d7fe655c8bd873d5eccf"
+    },
+    "25-60": {
+      "locator": "Chapter 2 \u2014 The basic rules / Part 2 \u2011 5 \u2014 Registration / Division 25 \u2014 How you become registered, and how your registration can be cancelled / Subdivision 25 \u2011 B \u2014 How your registration can be cancelled / section 25-60 The date of effect of your cancellation",
+      "provision_key": "v3:c72f04720707cca61063057f9742b4759f5a37620a5eaea98f7746146d547ba7",
+      "text_sha256": "83de3db6b5e2ea59015afc155cacb067bf4bfebdb3ebac924e4e6ca64c19e1da"
+    },
+    "25-65": {
+      "locator": "Chapter 2 \u2014 The basic rules / Part 2 \u2011 5 \u2014 Registration / Division 25 \u2014 How you become registered, and how your registration can be cancelled / Subdivision 25 \u2011 B \u2014 How your registration can be cancelled / section 25-65 Effect of backdating your cancellation of registration",
+      "provision_key": "v3:70649a6600318fae634da422b166bd1b99e7b02ec3414e99803fb7f1da7fa11b",
+      "text_sha256": "526d6e9081daa0982cbb25bd223e506b8317d390339e848e7a7df0114e31f988"
+    }
+  }
+}

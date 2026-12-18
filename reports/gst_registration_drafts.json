@@ -1,0 +1,399 @@
+{
+  "config": {
+    "source_key": "goods-and-services-tax-act-1999",
+    "version_id": "C2026C00081",
+    "source_sha256": "a7e144d6139becf287ec49b86dbc9f7d07eb2de69a72b1e7ab3ad07deca52cb5",
+    "model": "qwen3:8b",
+    "jobs": {
+      "23-10": {
+        "section": "23-10",
+        "focus": "",
+        "task": "Determine whether the supplied facts permit registration.",
+        "inputs": [
+          "carrying_enterprise",
+          "intends_from_particular_date"
+        ]
+      },
+      "25-5(1)": {
+        "section": "25-5",
+        "focus": "1",
+        "task": "Determine whether the Commissioner must register on application under subsection 1.",
+        "inputs": [
+          "approved_application",
+          "satisfied_enterprise",
+          "intends_from_specified_date"
+        ]
+      },
+      "25-55(1)": {
+        "section": "25-55",
+        "focus": "1",
+        "task": "Determine whether cancellation is mandatory on application under subsection 1.",
+        "inputs": [
+          "approved_application",
+          "registered_at_least_12_months",
+          "satisfied_not_required"
+        ]
+      },
+      "25-57(1)": {
+        "section": "25-57",
+        "focus": "1",
+        "task": "Determine whether cancellation is permitted under subsection 1.",
+        "inputs": [
+          "applied_within_12_months",
+          "approved_application",
+          "satisfied_not_required"
+        ]
+      }
+    }
+  },
+  "drafts": {
+    "23-10": {
+      "binding": {
+        "section": "23-10",
+        "focus": "",
+        "start": 0,
+        "end": 318,
+        "text_sha256": "1083c151a47d33f643df27c58cab44f8688dd9456834c99fd33a1b9f74665ed4"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1959.06,
+            "prompt_sha256": "5334e66c58425745d5aeb5eb26a0d7b029670fb678180816fdb5f6d1c2dc8202",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 386,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 179,
+            "load_duration_ns": 132770460,
+            "input_vocabulary": [
+              "carrying_enterprise",
+              "intends_from_particular_date"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "can_be_registered",
+        "meaning": "true means the facts permit registration under section 23-10",
+        "inputs": [
+          "carrying_enterprise",
+          "intends_from_particular_date"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "carrying_enterprise",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "intends_from_particular_date",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L2, L3",
+        "limitations": [
+          "does not model the definition of 'enterprise' or 'particular date'",
+          "does not model the interaction between carrying on an enterprise and intending to carry on an enterprise",
+          "does not model the registration turnover threshold"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "var": "carrying_enterprise"
+          },
+          {
+            "var": "intends_from_particular_date"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 30,
+        "end": 318,
+        "sha256": "40ffd585b74e6849a117ad81ffbcc0ff801745d12d9ebcc18a11130f06a4004b",
+        "truth_table_rows": 4,
+        "true_rows": 3,
+        "line_ids": [
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_can_be_registered (arg_carrying_enterprise arg_intends_from_particular_date : Bool) : Bool :=\n  (arg_carrying_enterprise || arg_intends_from_particular_date)\ntheorem candidate_can_be_registered_has_true_case : candidate_can_be_registered false true = true := by decide\ntheorem candidate_can_be_registered_has_false_case : candidate_can_be_registered false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "25-5(1)": {
+      "binding": {
+        "section": "25-5",
+        "focus": "1",
+        "start": 47,
+        "end": 493,
+        "text_sha256": "4dfaf0244f43f04080a937c50f0422b35f68befb420883495c2a64cd75bdf866"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2383.21,
+            "prompt_sha256": "14848aed894e7547d37fc408e93b94913aebf6486b10915746ae395256dac31e",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 439,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 193,
+            "load_duration_ns": 135003073,
+            "input_vocabulary": [
+              "approved_application",
+              "satisfied_enterprise",
+              "intends_from_specified_date"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "must_register_on_application",
+        "meaning": "true means the Commissioner is required to register the applicant under subsection 1",
+        "inputs": [
+          "approved_application",
+          "satisfied_enterprise",
+          "intends_from_specified_date"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "approved_application",
+              "value": true
+            },
+            {
+              "input": "satisfied_enterprise",
+              "value": true
+            },
+            {
+              "input": "intends_from_specified_date",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "the note about reviewable GST decision is not modeled",
+          "the legal consequences of registration are not modeled",
+          "the definition of 'approved form' is not modeled",
+          "the definition of 'carrying on an enterprise' is not modeled"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "approved_application"
+          },
+          {
+            "var": "satisfied_enterprise"
+          },
+          {
+            "var": "intends_from_specified_date"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 281,
+        "sha256": "041f786cacc76ccbb8f48f7c6686c6421f58d646361a3ce48bbf31005b193787",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_must_register_on_application (arg_approved_application arg_satisfied_enterprise arg_intends_from_specified_date : Bool) : Bool :=\n  (arg_approved_application && arg_satisfied_enterprise && arg_intends_from_specified_date)\ntheorem candidate_must_register_on_application_has_true_case : candidate_must_register_on_application true true true = true := by decide\ntheorem candidate_must_register_on_application_has_false_case : candidate_must_register_on_application false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "25-55(1)": {
+      "binding": {
+        "section": "25-55",
+        "focus": "1",
+        "start": 55,
+        "end": 564,
+        "text_sha256": "3f25ac2863544f96066d394c5155cadf9425c78a1e88ae019cd76c97d7ce7dc5"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2276.86,
+            "prompt_sha256": "d1b9bb1b93754b758af726104320f452d52e9e2831ba40738305e718dbf2ed47",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 461,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 185,
+            "load_duration_ns": 132489063,
+            "input_vocabulary": [
+              "approved_application",
+              "registered_at_least_12_months",
+              "satisfied_not_required"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "cancellation_mandatory_on_application",
+        "meaning": "true means the Commissioner must cancel registration under subsection 1",
+        "inputs": [
+          "approved_application",
+          "registered_at_least_12_months",
+          "satisfied_not_required"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "approved_application",
+              "value": true
+            },
+            {
+              "input": "registered_at_least_12_months",
+              "value": true
+            },
+            {
+              "input": "satisfied_not_required",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "the Commissioner's satisfaction is not explicitly modeled as a condition in the gate",
+          "the note about reviewable GST decision is not modeled",
+          "the legal effect of the Commissioner's decision is not modeled"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "approved_application"
+          },
+          {
+            "var": "registered_at_least_12_months"
+          },
+          {
+            "var": "satisfied_not_required"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 252,
+        "sha256": "fb4b823b8c4d6c304b99c818c566a06d253f59b395ef9dc45f6dfaf0b678e4e9",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_cancellation_mandatory_on_application (arg_approved_application arg_registered_at_least_12_months arg_satisfied_not_required : Bool) : Bool :=\n  (arg_approved_application && arg_registered_at_least_12_months && arg_satisfied_not_required)\ntheorem candidate_cancellation_mandatory_on_application_has_true_case : candidate_cancellation_mandatory_on_application true true true = true := by decide\ntheorem candidate_cancellation_mandatory_on_application_has_false_case : candidate_cancellation_mandatory_on_application false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "25-57(1)": {
+      "binding": {
+        "section": "25-57",
+        "focus": "1",
+        "start": 59,
+        "end": 490,
+        "text_sha256": "74f8136e3732b30d45d25e3adb306bffe3399c6ffec8a109d517b88579d2f986"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2678.89,
+            "prompt_sha256": "b023236d9c3173df5b6632016a0ce7c00005bf03b43e5ac6635b92c1272ed208",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 438,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 166,
+            "load_duration_ns": 135716917,
+            "input_vocabulary": [
+              "applied_within_12_months",
+              "approved_application",
+              "satisfied_not_required"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "cancellation_permitted",
+        "meaning": "true means the Commissioner may cancel registration under subsection 1",
+        "inputs": [
+          "applied_within_12_months",
+          "approved_application",
+          "satisfied_not_required"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "applied_within_12_months",
+              "value": true
+            },
+            {
+              "input": "approved_application",
+              "value": true
+            },
+            {
+              "input": "satisfied_not_required",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "the note about reviewable GST decision is not modeled",
+          "the legal effect of the Commissioner's decision is not modeled"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "applied_within_12_months"
+          },
+          {
+            "var": "approved_application"
+          },
+          {
+            "var": "satisfied_not_required"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 254,
+        "sha256": "574a8569f9f7e9f12e887d4db7bba4cbea693cf37aafa06190fcc4e98045dcf8",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_cancellation_permitted (arg_applied_within_12_months arg_approved_application arg_satisfied_not_required : Bool) : Bool :=\n  (arg_applied_within_12_months && arg_approved_application && arg_satisfied_not_required)\ntheorem candidate_cancellation_permitted_has_true_case : candidate_cancellation_permitted true true true = true := by decide\ntheorem candidate_cancellation_permitted_has_false_case : candidate_cancellation_permitted false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

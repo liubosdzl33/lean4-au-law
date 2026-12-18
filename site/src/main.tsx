@@ -200,9 +200,13 @@ function Home({ section }: { section: string | null }) {
       <div><div className="eyebrow"><span className="pixel-dot"/> PROJECT PURPOSE</div>
         <h2 id="purpose-heading">Why formalise legislation?</h2>
       </div>
-      <div><p>Legislation often combines conditions, exceptions and cross-references. This project makes selected interpretations explicit so researchers can inspect assumptions, test examples and study how rules interact.</p>
-        <p>Use the law index to compare official text with Lean models, or explore the guides to reproduce checks and contribute a reviewed rule. The models are experimental and do not provide legal advice.</p>
-        <a className="text-link" href={docHref('reproduce')}>Reproduce the checks <Icon name="arrow" size={17}/></a>
+      <div><p>Legislation combines conditions, exceptions and cross-references. This research project represents selected Australian provisions in Lean 4 so readers can inspect assumptions, test examples and study how rules interact.</p>
+        <p>Start with a law record to compare the published text and available model. Some records contain only the structure of an Act, and many provisions remain unmodeled. A checked proof establishes a property of the encoded definition. Legal interpretation still requires review.</p>
+        <div className="walk-links">
+          <a className="text-link" href="#/laws">Browse law records <Icon name="arrow" size={17}/></a>
+          <a className="text-link" href={docHref('reproduce')}>Reproduce the checks <Icon name="arrow" size={17}/></a>
+        </div>
+        <p className="purpose-disclaimer">The models are experimental and do not provide legal advice.</p>
       </div>
     </section>
     <section id="reading-paths" className="reader-paths page-width" aria-labelledby="reader-paths-heading">
@@ -229,7 +233,7 @@ function Home({ section }: { section: string | null }) {
             <a className="text-link" href={docHref('conflict_checks')}>Read about conflict checks <Icon name="arrow" size={17}/></a>
           </div>
         </div>
-        <ol className="steps">{[['Pin the source','Record the official compilation and its hash.'],['Review the conditions','Inspect provisions, exceptions and assumptions.'],['Check in Lean','Build definitions, proofs and interaction checks.']].map(([title, text], i) =>
+        <ol className="steps">{[['Pin the source','Record the official compilation and its hash.'],['Review the conditions','Inspect provisions, exceptions and assumptions.'],['Check in Lean','Build definitions and proofs for the selected encoding.'],['Test interactions','Compare explicitly modeled rules using stated assumptions.']].map(([title, text], i) =>
           <li key={title}><span>0{i + 1}</span><div><strong>{title}</strong><p>{text}</p></div></li>)}</ol>
       </div>
     </section>
@@ -301,7 +305,7 @@ const guidePaths: GuidePath[] = [
       links: [['Build and publish the portal', 'portal_how_to'], ['Reproduce the checks', 'reproduce'], ['Contribute a rule', 'contributing']] },
     { title: 'Reference', description: 'Look up sources, reports and project details.', icon: 'layers',
       slug: 'reference', audience: 'Readers looking up evidence', outcome: 'Find recorded law versions, source attribution and the definitions used in coverage reports.',
-      links: [['Browse the law index', 'law-index'], ['Portal routes and data', 'portal_reference'], ['Sources and attribution', 'sources'], ['Coverage methodology', 'formalization_gap']] },
+      links: [['Browse the law index', 'law-index'], ['Portal routes and data', 'portal_reference'], ['Template and design provenance', 'portal_template'], ['Sources and attribution', 'sources'], ['Coverage methodology', 'formalization_gap']] },
     { title: 'Explanation', description: 'Understand the choices behind the project.', icon: 'chart',
       slug: 'explanation', audience: 'Researchers and reviewers', outcome: 'Understand how source versions, interpretations, proofs and conflict checks fit together.',
       links: [['How the portal represents law', 'portal_explanation'], ['Conflict checks', 'conflict_checks'], ['Related projects', 'related_work']] },

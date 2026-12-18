@@ -52,6 +52,8 @@ jobs:
       - uses: actions/configure-pages@v5
       - name: Check law index and README
         run: python3 tools/build_law_index.py --check
+      - name: Check template provenance
+        run: python3 site/scripts/check-template.py
       - name: Install portal dependencies
         working-directory: site
         run: npm ci

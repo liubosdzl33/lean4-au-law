@@ -32,6 +32,8 @@ try {
   await page.goto(base);
   await page.getByRole('heading', { name: 'Australian law, in Lean 4.' }).waitFor();
   await page.getByRole('heading', { name: 'Why formalise legislation?' }).waitFor();
+  await page.getByRole('link', { name: 'Browse law records', exact: true }).waitFor();
+  await page.getByText('Legal interpretation still requires review.', { exact: false }).waitFor();
   await page.getByRole('heading', { name: 'Follow one provision' }).waitFor();
   const trail = page.locator('.trail-stages');
   assert.equal(await trail.getByRole('listitem').count(), 3);
@@ -208,6 +210,10 @@ try {
     assert.equal(await page.getByRole('navigation', { name: 'Documentation paths' }).getByRole('link').count(), 5);
     await page.getByRole('link', { name: 'All documentation' }).click();
   }
+  await page.goto(base + '#/guide/reference');
+  await page.getByRole('link', { name: 'Template and design provenance' }).click();
+  await page.getByRole('heading', { name: 'Portal template and design provenance', exact: true }).waitFor();
+  await page.getByRole('heading', { name: 'Verify the retained files' }).waitFor();
   await page.goto(base + '#/guide/reference');
   await page.getByRole('link', { name: 'Browse the law index' }).click();
   await page.getByRole('heading', { name: 'Law index', exact: true }).waitFor();

@@ -74,6 +74,7 @@ const curated = {
   'docs/ALL_LAWS_CAMPAIGN.md': ['Start here', 'National campaign', 'Progress across the legislation campaign.'],
   'reports/logic_conflict_report.md': ['Methods & evidence', 'Logic conflict report', 'Recorded interactions, draft differences and review findings.'],
   'reports/campaign_coverage_audit.md': ['Methods & evidence', 'Campaign coverage audit', 'Proposal checkpoint coverage for pinned sources.'],
+  'docs/PORTAL_TEMPLATE.md': ['Methods & evidence', 'Portal template and design provenance', 'Map the supplied template to the static portal and verify retained assets.'],
   'docs/REPRODUCE.md': ['Start here', 'Reproduce the build', 'Run the source, model and Lean checks.'],
   'docs/FORMALIZATION_GAP.md': ['Methods & evidence', 'Coverage methodology', 'How pinned headings are matched to reviewed rules.'],
   'docs/CONFLICT_CHECKS.md': ['Methods & evidence', 'Conflict checks', 'Check interactions between explicitly bound rules.'],

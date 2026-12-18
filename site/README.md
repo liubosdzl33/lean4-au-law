@@ -116,6 +116,10 @@ corresponding tutorial update. With the project built and Lean/Lake on PATH,
 run `npm run test:lean-example` to check all 128 browser table rows against
 the actual Lean definition.
 
+For the template-to-portal mapping and optional archive verification, see the
+[template provenance guide](../docs/PORTAL_TEMPLATE.md). The provenance check
+also runs in the Pages workflow.
+
 ## Updating the law index
 
 From the repository root, run

@@ -1,0 +1,16 @@
+{
+  "template": "Law Firm by htmlbeans",
+  "archive_sha256": "6eeb55f6970b2833a555b7b4795696cf7e6cfecbde9493a3fb3655525b533bd5",
+  "archive_members": {
+    "markup-package/index.html": "c8812deb6b06f830c11b43f3149b2c8cc582a859c87d672c74947c1e05a9b1e4",
+    "markup-package/css/bootstrap.css": "742063e311f4538df4e6bd1636788d1d7af684c7eeb579534d736aece420f994",
+    "markup-package/css/all.css": "618da9897c536147c0c135d77a02a700747a1ec9e28c01a08b29845d2b7b6a42",
+    "Documentation/index.html": "f209509d75501ff6b23798cda813416679fbd66dbca25f385866608d0a0d1c75",
+    "Documentation/css/all.css": "475e4c9ab346a226dcd92931c0a6e0147d5f42dca25f17ce9c6da13c5f5b5aa9"
+  },
+  "retained_files": {
+    "src/vendor/law-firm-bootstrap.css": "2de59895c989ce959ca89cd7075748fab04e194dccc1218f91e36a6445c0b1d9",
+    "src/vendor/law-firm-layout.css": "6de5f307eb18b755d64219fbad2a2be1dacb54a64026f9941a2f391678624101",
+    "src/vendor/law-firm-manual.css": "51a01c3079dd9ffd7fd2b868dca7972111453a9bcb4bc906b989a59f8c0b496a"
+  }
+}

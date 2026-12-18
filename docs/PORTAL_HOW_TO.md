@@ -44,3 +44,5 @@ The four Diátaxis reading paths are defined in `site/src/main.tsx` in
 `guidePaths`. Add an indexed document ID to the relevant path and check the
 link in the production preview. The guided example and law index use the
 special IDs `walkthrough` and `law-index`.
+
+To check the supplied template's retained assets, follow the [template provenance guide](PORTAL_TEMPLATE.md).

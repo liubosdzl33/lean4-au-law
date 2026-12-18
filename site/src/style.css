@@ -318,6 +318,7 @@ button, input, select { font-family: var(--sans); }
 .purpose-section h2 { margin-top: 9px; font-weight: 400; }
 .purpose-section p { color: var(--muted); margin-bottom: 12px; }
 .purpose-section .text-link { margin-top: 4px; }
+.purpose-section .purpose-disclaimer { margin-top: 16px; font-size: .9rem; }
 @media (max-width: 720px) {
   .purpose-section { grid-template-columns: 1fr; gap: 12px; padding-bottom: 28px; }
 }

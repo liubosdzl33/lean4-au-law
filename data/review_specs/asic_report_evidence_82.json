@@ -1,0 +1,142 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "82",
+  "provision_key": "v3:24a53dbd15018cdd5a9b07e8a335a1eac8b8716f46bb63be3de9740b37274653",
+  "provision_sha256": "cb938ed5cbf508015b4d47cca26060b41be6e12518c98259ce0700d35436aa45",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "82": {
+      "start": 0,
+      "end": 1990,
+      "sha256": "cb938ed5cbf508015b4d47cca26060b41be6e12518c98259ce0700d35436aa45"
+    },
+    "82(1)": {
+      "start": 41,
+      "end": 157,
+      "sha256": "f11307cf1e51ccdedc234478dbe74e7f96c126a8fcd45d2806401971892fd890"
+    },
+    "82(2)": {
+      "start": 158,
+      "end": 552,
+      "sha256": "a41e8244f5484e545fe9fd43f2ef0e3ee8f6f7497cb6cbe2dc0237ff8d19ee2e"
+    },
+    "82(3)": {
+      "start": 553,
+      "end": 1115,
+      "sha256": "7179fea8afcc42601713f52692c7742a09bb0502381273baaf37a1c29341f4e8"
+    },
+    "82(4)": {
+      "start": 1116,
+      "end": 1277,
+      "sha256": "01bf3ff6965d1584868062e466bef11d8be3e0c2ba9b982c8c8def1383f27673"
+    },
+    "82(5)": {
+      "start": 1278,
+      "end": 1990,
+      "sha256": "e2cdbe89232953e19dc892fa73148ada52053ed61c5f77274479d019d62d7fec"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_82_access",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "courtSatisfiedCopy",
+        "courtSatisfiedOpportunity"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "courtSatisfiedCopy"
+          },
+          {
+            "var": "courtSatisfiedOpportunity"
+          }
+        ]
+      },
+      "review_note": "The court or tribunal must be satisfied the other party received a copy and the party and lawyer had reasonable opportunity to examine and use it.",
+      "passage_ids": [
+        "82(2)"
+      ]
+    },
+    {
+      "id": "asic_82_apply",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "otherParty",
+        "specifiedQualifiedPerson"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "otherParty"
+          },
+          {
+            "var": "specifiedQualifiedPerson"
+          }
+        ]
+      },
+      "review_note": "The other party may apply before or after admission to cross-examine a specified qualifying person.",
+      "passage_ids": [
+        "82(3)"
+      ]
+    },
+    {
+      "id": "asic_82_grant",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "validApplication",
+        "inappropriate"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "validApplication"
+          },
+          {
+            "not": {
+              "var": "inappropriate"
+            }
+          }
+        ]
+      },
+      "review_note": "The court must grant a subsection 3 application unless it considers that inappropriate in all circumstances.",
+      "passage_ids": [
+        "82(4)"
+      ]
+    },
+    {
+      "id": "asic_82_refuse",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "applicationGranted",
+        "unavailableOrAbsent",
+        "unfairPrejudice"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "applicationGranted"
+          },
+          {
+            "var": "unavailableOrAbsent"
+          },
+          {
+            "var": "unfairPrejudice"
+          }
+        ]
+      },
+      "review_note": "If the court grants an application and cross-examination cannot occur, unfair prejudice requires refusal or treating the copy as unadmitted.",
+      "passage_ids": [
+        "82(5)"
+      ]
+    }
+  ]
+}

@@ -178345,6 +178345,318 @@
       "excerpt_sha256": "021e7e91d91b97faf08a6a52c5387d39df7a63242884a45023c86fd7e7f5c67b",
       "reviewed_on": "2026-12-18",
       "locator": "Part 3 — Investigations and information ‑ gathering / Division 9 — Evidentiary use of certain material / section 79 Objection to admission of statements made at examination / subsection (3)"
+    },
+    {
+      "id": "asic_80_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The book relates to at least one of the matters specified in subsection 1.",
+      "boolean_inputs": [
+        "corporate",
+        "audit30A",
+        "audit30B",
+        "section31",
+        "section32A"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "corporate"
+          },
+          {
+            "var": "audit30A"
+          },
+          {
+            "var": "audit30B"
+          },
+          {
+            "var": "section31"
+          },
+          {
+            "var": "section32A"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "80",
+      "provision_key": "v3:ca2e863524c5aec7a77af54f1fddc87d878296341e54d04eb33890b931dd76ad",
+      "extractor_version": 5,
+      "excerpt_sha256": "652ab94a55e9e6db8d86073181b3e251aeea9d72d9a6a75e9c3d0ab63864b72e",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 9 — Evidentiary use of certain material / section 80 Copies of, or extracts from, certain books / subsection (1)"
+    },
+    {
+      "id": "asic_80_admit",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Admission as the original requires a true copy to be proved. Section 37 is not required.",
+      "boolean_inputs": [
+        "scope",
+        "trueCopyProved"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "scope"
+          },
+          {
+            "var": "trueCopyProved"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "80",
+      "provision_key": "v3:ca2e863524c5aec7a77af54f1fddc87d878296341e54d04eb33890b931dd76ad",
+      "extractor_version": 5,
+      "excerpt_sha256": "652ab94a55e9e6db8d86073181b3e251aeea9d72d9a6a75e9c3d0ab63864b72e",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 9 — Evidentiary use of certain material / section 80 Copies of, or extracts from, certain books / subsection (2)"
+    },
+    {
+      "id": "asic_80_comparison",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A person who compared the copy or extract may give evidence by any of these methods.",
+      "boolean_inputs": [
+        "compared",
+        "oral",
+        "affidavit",
+        "statutoryDeclaration"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "compared"
+          },
+          {
+            "or": [
+              {
+                "var": "oral"
+              },
+              {
+                "var": "affidavit"
+              },
+              {
+                "var": "statutoryDeclaration"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "80",
+      "provision_key": "v3:ca2e863524c5aec7a77af54f1fddc87d878296341e54d04eb33890b931dd76ad",
+      "extractor_version": 5,
+      "excerpt_sha256": "652ab94a55e9e6db8d86073181b3e251aeea9d72d9a6a75e9c3d0ab63864b72e",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 9 — Evidentiary use of certain material / section 80 Copies of, or extracts from, certain books / subsection (3)"
+    },
+    {
+      "id": "asic_81_report",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A copy purporting to be certified by ASIC qualifies in a non-criminal proceeding, subject to section 82.",
+      "boolean_inputs": [
+        "division1",
+        "certifiedPurport",
+        "nonCriminal"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "division1"
+          },
+          {
+            "var": "certifiedPurport"
+          },
+          {
+            "var": "nonCriminal"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "81",
+      "provision_key": "v3:8ba1cdad0b308e958bce83f9a88fd78cb6a73e8a3467ebc78c14e89ed63da40e",
+      "extractor_version": 5,
+      "excerpt_sha256": "be808c5630ebb7c70a3cdad855eb456f84796b94470a923cf615977635568722",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 9 — Evidentiary use of certain material / section 81 Report under Division 1"
+    },
+    {
+      "id": "asic_81_opinion",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The report of the opinion must be for paragraph 461(1)(h) or subparagraph 583(c)(iii) of the Corporations Act.",
+      "boolean_inputs": [
+        "qualifyingReport",
+        "specifiedOpinion"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "qualifyingReport"
+          },
+          {
+            "var": "specifiedOpinion"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "81",
+      "provision_key": "v3:8ba1cdad0b308e958bce83f9a88fd78cb6a73e8a3467ebc78c14e89ed63da40e",
+      "extractor_version": 5,
+      "excerpt_sha256": "be808c5630ebb7c70a3cdad855eb456f84796b94470a923cf615977635568722",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 9 — Evidentiary use of certain material / section 81 Report under Division 1"
+    },
+    {
+      "id": "asic_81_facts",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Prima facie evidence extends to facts or matters stated to have been found by ASIC.",
+      "boolean_inputs": [
+        "qualifyingReport",
+        "statesFound"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "qualifyingReport"
+          },
+          {
+            "var": "statesFound"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "81",
+      "provision_key": "v3:8ba1cdad0b308e958bce83f9a88fd78cb6a73e8a3467ebc78c14e89ed63da40e",
+      "extractor_version": 5,
+      "excerpt_sha256": "be808c5630ebb7c70a3cdad855eb456f84796b94470a923cf615977635568722",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 9 — Evidentiary use of certain material / section 81 Report under Division 1"
+    },
+    {
+      "id": "asic_82_access",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The court or tribunal must be satisfied the other party received a copy and the party and lawyer had reasonable opportunity to examine and use it.",
+      "boolean_inputs": [
+        "courtSatisfiedCopy",
+        "courtSatisfiedOpportunity"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "courtSatisfiedCopy"
+          },
+          {
+            "var": "courtSatisfiedOpportunity"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "82",
+      "provision_key": "v3:24a53dbd15018cdd5a9b07e8a335a1eac8b8716f46bb63be3de9740b37274653",
+      "extractor_version": 5,
+      "excerpt_sha256": "cb938ed5cbf508015b4d47cca26060b41be6e12518c98259ce0700d35436aa45",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 9 — Evidentiary use of certain material / section 82 Exceptions to admissibility of report / subsection (2)"
+    },
+    {
+      "id": "asic_82_apply",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The other party may apply before or after admission to cross-examine a specified qualifying person.",
+      "boolean_inputs": [
+        "otherParty",
+        "specifiedQualifiedPerson"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "otherParty"
+          },
+          {
+            "var": "specifiedQualifiedPerson"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "82",
+      "provision_key": "v3:24a53dbd15018cdd5a9b07e8a335a1eac8b8716f46bb63be3de9740b37274653",
+      "extractor_version": 5,
+      "excerpt_sha256": "cb938ed5cbf508015b4d47cca26060b41be6e12518c98259ce0700d35436aa45",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 9 — Evidentiary use of certain material / section 82 Exceptions to admissibility of report / subsection (3)"
+    },
+    {
+      "id": "asic_82_grant",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The court must grant a subsection 3 application unless it considers that inappropriate in all circumstances.",
+      "boolean_inputs": [
+        "validApplication",
+        "inappropriate"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "validApplication"
+          },
+          {
+            "not": {
+              "var": "inappropriate"
+            }
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "82",
+      "provision_key": "v3:24a53dbd15018cdd5a9b07e8a335a1eac8b8716f46bb63be3de9740b37274653",
+      "extractor_version": 5,
+      "excerpt_sha256": "cb938ed5cbf508015b4d47cca26060b41be6e12518c98259ce0700d35436aa45",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 9 — Evidentiary use of certain material / section 82 Exceptions to admissibility of report / subsection (4)"
+    },
+    {
+      "id": "asic_82_refuse",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "If the court grants an application and cross-examination cannot occur, unfair prejudice requires refusal or treating the copy as unadmitted.",
+      "boolean_inputs": [
+        "applicationGranted",
+        "unavailableOrAbsent",
+        "unfairPrejudice"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "applicationGranted"
+          },
+          {
+            "var": "unavailableOrAbsent"
+          },
+          {
+            "var": "unfairPrejudice"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "82",
+      "provision_key": "v3:24a53dbd15018cdd5a9b07e8a335a1eac8b8716f46bb63be3de9740b37274653",
+      "extractor_version": 5,
+      "excerpt_sha256": "cb938ed5cbf508015b4d47cca26060b41be6e12518c98259ce0700d35436aa45",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 9 — Evidentiary use of certain material / section 82 Exceptions to admissibility of report / subsection (5)"
+    },
+    {
+      "id": "asic_83_preserve",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "This Division does not make evidence inadmissible if it would otherwise have been admissible.",
+      "boolean_inputs": [
+        "otherwiseAdmissible"
+      ],
+      "formula": {
+        "var": "otherwiseAdmissible"
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "83",
+      "provision_key": "v3:85dd0f4b5be0985720553a9f43460e434da5d191568ae6af86d2f2edf2740742",
+      "extractor_version": 5,
+      "excerpt_sha256": "1c3061a990bb45fefea8b0de66ecf1f3a290f483f561ab7b5096e8a856fe9e7f",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 9 — Evidentiary use of certain material / section 83 Material otherwise admissible"
     }
   ]
 }

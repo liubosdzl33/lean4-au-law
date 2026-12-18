@@ -13195,6 +13195,222 @@ theorem asic_79_notice_days_equals_14 : asic_79_notice_days = 14 := rfl
 def asic_79_objection_days : Nat := 14
 theorem asic_79_objection_days_equals_14 : asic_79_objection_days = 14 := rfl
 
+/- Reviewed on 2026-12-18. The book relates to at least one of the matters specified in subsection 1.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 9 — Evidentiary use of certain material / section 80 Copies of, or extracts from, certain books / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 652ab94a55e9e6db8d86073181b3e251aeea9d72d9a6a75e9c3d0ab63864b72e. -/
+def asic_80_scope (corporate audit30A audit30B section31 section32A : Bool) : Bool :=
+  (corporate || audit30A || audit30B || section31 || section32A)
+theorem asic_80_scope_satisfying_assignment :
+    asic_80_scope false false false false true = true := rfl
+theorem asic_80_scope_depends_on_corporate :
+    (asic_80_scope false false false false false = false) ∧
+      asic_80_scope true false false false false = true := by constructor <;> rfl
+theorem asic_80_scope_depends_on_audit30A :
+    (asic_80_scope false false false false false = false) ∧
+      asic_80_scope false true false false false = true := by constructor <;> rfl
+theorem asic_80_scope_depends_on_audit30B :
+    (asic_80_scope false false false false false = false) ∧
+      asic_80_scope false false true false false = true := by constructor <;> rfl
+theorem asic_80_scope_depends_on_section31 :
+    (asic_80_scope false false false false false = false) ∧
+      asic_80_scope false false false true false = true := by constructor <;> rfl
+theorem asic_80_scope_depends_on_section32A :
+    (asic_80_scope false false false false false = false) ∧
+      asic_80_scope false false false false true = true := by constructor <;> rfl
+theorem asic_80_scope_rejecting_assignment :
+    asic_80_scope false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Admission as the original requires a true copy to be proved. Section 37 is not required.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 9 — Evidentiary use of certain material / section 80 Copies of, or extracts from, certain books / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 652ab94a55e9e6db8d86073181b3e251aeea9d72d9a6a75e9c3d0ab63864b72e. -/
+def asic_80_admit (scope trueCopyProved : Bool) : Bool :=
+  (scope && trueCopyProved)
+theorem asic_80_admit_satisfying_assignment :
+    asic_80_admit true true = true := rfl
+theorem asic_80_admit_depends_on_scope :
+    (asic_80_admit false true = false) ∧
+      asic_80_admit true true = true := by constructor <;> rfl
+theorem asic_80_admit_depends_on_trueCopyProved :
+    (asic_80_admit true false = false) ∧
+      asic_80_admit true true = true := by constructor <;> rfl
+theorem asic_80_admit_rejecting_assignment :
+    asic_80_admit false false = false := rfl
+
+/- Reviewed on 2026-12-18. A person who compared the copy or extract may give evidence by any of these methods.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 9 — Evidentiary use of certain material / section 80 Copies of, or extracts from, certain books / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 652ab94a55e9e6db8d86073181b3e251aeea9d72d9a6a75e9c3d0ab63864b72e. -/
+def asic_80_comparison (compared oral affidavit statutoryDeclaration : Bool) : Bool :=
+  (compared && (oral || affidavit || statutoryDeclaration))
+theorem asic_80_comparison_satisfying_assignment :
+    asic_80_comparison true false false true = true := rfl
+theorem asic_80_comparison_depends_on_compared :
+    (asic_80_comparison false false false true = false) ∧
+      asic_80_comparison true false false true = true := by constructor <;> rfl
+theorem asic_80_comparison_depends_on_oral :
+    (asic_80_comparison true false false false = false) ∧
+      asic_80_comparison true true false false = true := by constructor <;> rfl
+theorem asic_80_comparison_depends_on_affidavit :
+    (asic_80_comparison true false false false = false) ∧
+      asic_80_comparison true false true false = true := by constructor <;> rfl
+theorem asic_80_comparison_depends_on_statutoryDeclaration :
+    (asic_80_comparison true false false false = false) ∧
+      asic_80_comparison true false false true = true := by constructor <;> rfl
+theorem asic_80_comparison_rejecting_assignment :
+    asic_80_comparison false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. A copy purporting to be certified by ASIC qualifies in a non-criminal proceeding, subject to section 82.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 9 — Evidentiary use of certain material / section 81 Report under Division 1.
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: be808c5630ebb7c70a3cdad855eb456f84796b94470a923cf615977635568722. -/
+def asic_81_report (division1 certifiedPurport nonCriminal : Bool) : Bool :=
+  (division1 && certifiedPurport && nonCriminal)
+theorem asic_81_report_satisfying_assignment :
+    asic_81_report true true true = true := rfl
+theorem asic_81_report_depends_on_division1 :
+    (asic_81_report false true true = false) ∧
+      asic_81_report true true true = true := by constructor <;> rfl
+theorem asic_81_report_depends_on_certifiedPurport :
+    (asic_81_report true false true = false) ∧
+      asic_81_report true true true = true := by constructor <;> rfl
+theorem asic_81_report_depends_on_nonCriminal :
+    (asic_81_report true true false = false) ∧
+      asic_81_report true true true = true := by constructor <;> rfl
+theorem asic_81_report_rejecting_assignment :
+    asic_81_report false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The report of the opinion must be for paragraph 461(1)(h) or subparagraph 583(c)(iii) of the Corporations Act.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 9 — Evidentiary use of certain material / section 81 Report under Division 1.
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: be808c5630ebb7c70a3cdad855eb456f84796b94470a923cf615977635568722. -/
+def asic_81_opinion (qualifyingReport specifiedOpinion : Bool) : Bool :=
+  (qualifyingReport && specifiedOpinion)
+theorem asic_81_opinion_satisfying_assignment :
+    asic_81_opinion true true = true := rfl
+theorem asic_81_opinion_depends_on_qualifyingReport :
+    (asic_81_opinion false true = false) ∧
+      asic_81_opinion true true = true := by constructor <;> rfl
+theorem asic_81_opinion_depends_on_specifiedOpinion :
+    (asic_81_opinion true false = false) ∧
+      asic_81_opinion true true = true := by constructor <;> rfl
+theorem asic_81_opinion_rejecting_assignment :
+    asic_81_opinion false false = false := rfl
+
+/- Reviewed on 2026-12-18. Prima facie evidence extends to facts or matters stated to have been found by ASIC.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 9 — Evidentiary use of certain material / section 81 Report under Division 1.
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: be808c5630ebb7c70a3cdad855eb456f84796b94470a923cf615977635568722. -/
+def asic_81_facts (qualifyingReport statesFound : Bool) : Bool :=
+  (qualifyingReport && statesFound)
+theorem asic_81_facts_satisfying_assignment :
+    asic_81_facts true true = true := rfl
+theorem asic_81_facts_depends_on_qualifyingReport :
+    (asic_81_facts false true = false) ∧
+      asic_81_facts true true = true := by constructor <;> rfl
+theorem asic_81_facts_depends_on_statesFound :
+    (asic_81_facts true false = false) ∧
+      asic_81_facts true true = true := by constructor <;> rfl
+theorem asic_81_facts_rejecting_assignment :
+    asic_81_facts false false = false := rfl
+
+/- Reviewed on 2026-12-18. The court or tribunal must be satisfied the other party received a copy and the party and lawyer had reasonable opportunity to examine and use it.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 9 — Evidentiary use of certain material / section 82 Exceptions to admissibility of report / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: cb938ed5cbf508015b4d47cca26060b41be6e12518c98259ce0700d35436aa45. -/
+def asic_82_access (courtSatisfiedCopy courtSatisfiedOpportunity : Bool) : Bool :=
+  (courtSatisfiedCopy && courtSatisfiedOpportunity)
+theorem asic_82_access_satisfying_assignment :
+    asic_82_access true true = true := rfl
+theorem asic_82_access_depends_on_courtSatisfiedCopy :
+    (asic_82_access false true = false) ∧
+      asic_82_access true true = true := by constructor <;> rfl
+theorem asic_82_access_depends_on_courtSatisfiedOpportunity :
+    (asic_82_access true false = false) ∧
+      asic_82_access true true = true := by constructor <;> rfl
+theorem asic_82_access_rejecting_assignment :
+    asic_82_access false false = false := rfl
+
+/- Reviewed on 2026-12-18. The other party may apply before or after admission to cross-examine a specified qualifying person.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 9 — Evidentiary use of certain material / section 82 Exceptions to admissibility of report / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: cb938ed5cbf508015b4d47cca26060b41be6e12518c98259ce0700d35436aa45. -/
+def asic_82_apply (otherParty specifiedQualifiedPerson : Bool) : Bool :=
+  (otherParty && specifiedQualifiedPerson)
+theorem asic_82_apply_satisfying_assignment :
+    asic_82_apply true true = true := rfl
+theorem asic_82_apply_depends_on_otherParty :
+    (asic_82_apply false true = false) ∧
+      asic_82_apply true true = true := by constructor <;> rfl
+theorem asic_82_apply_depends_on_specifiedQualifiedPerson :
+    (asic_82_apply true false = false) ∧
+      asic_82_apply true true = true := by constructor <;> rfl
+theorem asic_82_apply_rejecting_assignment :
+    asic_82_apply false false = false := rfl
+
+/- Reviewed on 2026-12-18. The court must grant a subsection 3 application unless it considers that inappropriate in all circumstances.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 9 — Evidentiary use of certain material / section 82 Exceptions to admissibility of report / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: cb938ed5cbf508015b4d47cca26060b41be6e12518c98259ce0700d35436aa45. -/
+def asic_82_grant (validApplication inappropriate : Bool) : Bool :=
+  (validApplication && (!inappropriate))
+theorem asic_82_grant_satisfying_assignment :
+    asic_82_grant true false = true := rfl
+theorem asic_82_grant_depends_on_validApplication :
+    (asic_82_grant false false = false) ∧
+      asic_82_grant true false = true := by constructor <;> rfl
+theorem asic_82_grant_depends_on_inappropriate :
+    (asic_82_grant true false = true) ∧
+      asic_82_grant true true = false := by constructor <;> rfl
+theorem asic_82_grant_rejecting_assignment :
+    asic_82_grant false false = false := rfl
+
+/- Reviewed on 2026-12-18. If the court grants an application and cross-examination cannot occur, unfair prejudice requires refusal or treating the copy as unadmitted.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 9 — Evidentiary use of certain material / section 82 Exceptions to admissibility of report / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: cb938ed5cbf508015b4d47cca26060b41be6e12518c98259ce0700d35436aa45. -/
+def asic_82_refuse (applicationGranted unavailableOrAbsent unfairPrejudice : Bool) : Bool :=
+  (applicationGranted && unavailableOrAbsent && unfairPrejudice)
+theorem asic_82_refuse_satisfying_assignment :
+    asic_82_refuse true true true = true := rfl
+theorem asic_82_refuse_depends_on_applicationGranted :
+    (asic_82_refuse false true true = false) ∧
+      asic_82_refuse true true true = true := by constructor <;> rfl
+theorem asic_82_refuse_depends_on_unavailableOrAbsent :
+    (asic_82_refuse true false true = false) ∧
+      asic_82_refuse true true true = true := by constructor <;> rfl
+theorem asic_82_refuse_depends_on_unfairPrejudice :
+    (asic_82_refuse true true false = false) ∧
+      asic_82_refuse true true true = true := by constructor <;> rfl
+theorem asic_82_refuse_rejecting_assignment :
+    asic_82_refuse false false false = false := rfl
+
+/- Reviewed on 2026-12-18. This Division does not make evidence inadmissible if it would otherwise have been admissible.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 9 — Evidentiary use of certain material / section 83 Material otherwise admissible.
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 1c3061a990bb45fefea8b0de66ecf1f3a290f483f561ab7b5096e8a856fe9e7f. -/
+def asic_83_preserve (otherwiseAdmissible : Bool) : Bool :=
+  otherwiseAdmissible
+theorem asic_83_preserve_satisfying_assignment :
+    asic_83_preserve true = true := rfl
+theorem asic_83_preserve_depends_on_otherwiseAdmissible :
+    (asic_83_preserve false = false) ∧
+      asic_83_preserve true = true := by constructor <;> rfl
+theorem asic_83_preserve_rejecting_assignment :
+    asic_83_preserve false = false := rfl
+
 def asic_12da_base_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
     match inputs with
@@ -20586,5 +20802,137 @@ theorem asic_79_hearing_objection_input_assignments_are_distinct : (booleanAssig
 theorem asic_79_hearing_objection_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
 theorem asic_79_hearing_objection_truth_table_true_count : booleanTrueCount asic_79_hearing_objection_truth_table = 1 := by decide
 theorem asic_79_hearing_objection_truth_table_false_count : booleanFalseCount asic_79_hearing_objection_truth_table = 7 := by decide
+
+def asic_80_scope_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [corporate, audit30A, audit30B, section31, section32A] =>
+        asic_80_scope corporate audit30A audit30B section31 section32A
+    | _ => false)
+theorem asic_80_scope_truth_table_row_count : asic_80_scope_truth_table.length = 32 := by simp [asic_80_scope_truth_table, booleanAssignments_length]
+theorem asic_80_scope_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem asic_80_scope_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem asic_80_scope_truth_table_true_count : booleanTrueCount asic_80_scope_truth_table = 31 := by decide
+theorem asic_80_scope_truth_table_false_count : booleanFalseCount asic_80_scope_truth_table = 1 := by decide
+
+def asic_80_admit_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [scope, trueCopyProved] =>
+        asic_80_admit scope trueCopyProved
+    | _ => false)
+theorem asic_80_admit_truth_table_row_count : asic_80_admit_truth_table.length = 4 := by simp [asic_80_admit_truth_table, booleanAssignments_length]
+theorem asic_80_admit_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_80_admit_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_80_admit_truth_table_true_count : booleanTrueCount asic_80_admit_truth_table = 1 := by decide
+theorem asic_80_admit_truth_table_false_count : booleanFalseCount asic_80_admit_truth_table = 3 := by decide
+
+def asic_80_comparison_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [compared, oral, affidavit, statutoryDeclaration] =>
+        asic_80_comparison compared oral affidavit statutoryDeclaration
+    | _ => false)
+theorem asic_80_comparison_truth_table_row_count : asic_80_comparison_truth_table.length = 16 := by simp [asic_80_comparison_truth_table, booleanAssignments_length]
+theorem asic_80_comparison_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem asic_80_comparison_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem asic_80_comparison_truth_table_true_count : booleanTrueCount asic_80_comparison_truth_table = 7 := by decide
+theorem asic_80_comparison_truth_table_false_count : booleanFalseCount asic_80_comparison_truth_table = 9 := by decide
+
+def asic_81_report_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [division1, certifiedPurport, nonCriminal] =>
+        asic_81_report division1 certifiedPurport nonCriminal
+    | _ => false)
+theorem asic_81_report_truth_table_row_count : asic_81_report_truth_table.length = 8 := by simp [asic_81_report_truth_table, booleanAssignments_length]
+theorem asic_81_report_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_81_report_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_81_report_truth_table_true_count : booleanTrueCount asic_81_report_truth_table = 1 := by decide
+theorem asic_81_report_truth_table_false_count : booleanFalseCount asic_81_report_truth_table = 7 := by decide
+
+def asic_81_opinion_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [qualifyingReport, specifiedOpinion] =>
+        asic_81_opinion qualifyingReport specifiedOpinion
+    | _ => false)
+theorem asic_81_opinion_truth_table_row_count : asic_81_opinion_truth_table.length = 4 := by simp [asic_81_opinion_truth_table, booleanAssignments_length]
+theorem asic_81_opinion_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_81_opinion_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_81_opinion_truth_table_true_count : booleanTrueCount asic_81_opinion_truth_table = 1 := by decide
+theorem asic_81_opinion_truth_table_false_count : booleanFalseCount asic_81_opinion_truth_table = 3 := by decide
+
+def asic_81_facts_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [qualifyingReport, statesFound] =>
+        asic_81_facts qualifyingReport statesFound
+    | _ => false)
+theorem asic_81_facts_truth_table_row_count : asic_81_facts_truth_table.length = 4 := by simp [asic_81_facts_truth_table, booleanAssignments_length]
+theorem asic_81_facts_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_81_facts_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_81_facts_truth_table_true_count : booleanTrueCount asic_81_facts_truth_table = 1 := by decide
+theorem asic_81_facts_truth_table_false_count : booleanFalseCount asic_81_facts_truth_table = 3 := by decide
+
+def asic_82_access_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [courtSatisfiedCopy, courtSatisfiedOpportunity] =>
+        asic_82_access courtSatisfiedCopy courtSatisfiedOpportunity
+    | _ => false)
+theorem asic_82_access_truth_table_row_count : asic_82_access_truth_table.length = 4 := by simp [asic_82_access_truth_table, booleanAssignments_length]
+theorem asic_82_access_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_82_access_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_82_access_truth_table_true_count : booleanTrueCount asic_82_access_truth_table = 1 := by decide
+theorem asic_82_access_truth_table_false_count : booleanFalseCount asic_82_access_truth_table = 3 := by decide
+
+def asic_82_apply_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [otherParty, specifiedQualifiedPerson] =>
+        asic_82_apply otherParty specifiedQualifiedPerson
+    | _ => false)
+theorem asic_82_apply_truth_table_row_count : asic_82_apply_truth_table.length = 4 := by simp [asic_82_apply_truth_table, booleanAssignments_length]
+theorem asic_82_apply_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_82_apply_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_82_apply_truth_table_true_count : booleanTrueCount asic_82_apply_truth_table = 1 := by decide
+theorem asic_82_apply_truth_table_false_count : booleanFalseCount asic_82_apply_truth_table = 3 := by decide
+
+def asic_82_grant_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [validApplication, inappropriate] =>
+        asic_82_grant validApplication inappropriate
+    | _ => false)
+theorem asic_82_grant_truth_table_row_count : asic_82_grant_truth_table.length = 4 := by simp [asic_82_grant_truth_table, booleanAssignments_length]
+theorem asic_82_grant_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_82_grant_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_82_grant_truth_table_true_count : booleanTrueCount asic_82_grant_truth_table = 1 := by decide
+theorem asic_82_grant_truth_table_false_count : booleanFalseCount asic_82_grant_truth_table = 3 := by decide
+
+def asic_82_refuse_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [applicationGranted, unavailableOrAbsent, unfairPrejudice] =>
+        asic_82_refuse applicationGranted unavailableOrAbsent unfairPrejudice
+    | _ => false)
+theorem asic_82_refuse_truth_table_row_count : asic_82_refuse_truth_table.length = 8 := by simp [asic_82_refuse_truth_table, booleanAssignments_length]
+theorem asic_82_refuse_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_82_refuse_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_82_refuse_truth_table_true_count : booleanTrueCount asic_82_refuse_truth_table = 1 := by decide
+theorem asic_82_refuse_truth_table_false_count : booleanFalseCount asic_82_refuse_truth_table = 7 := by decide
+
+def asic_83_preserve_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [otherwiseAdmissible] =>
+        asic_83_preserve otherwiseAdmissible
+    | _ => false)
+theorem asic_83_preserve_truth_table_row_count : asic_83_preserve_truth_table.length = 2 := by simp [asic_83_preserve_truth_table, booleanAssignments_length]
+theorem asic_83_preserve_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem asic_83_preserve_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem asic_83_preserve_truth_table_true_count : booleanTrueCount asic_83_preserve_truth_table = 1 := by decide
+theorem asic_83_preserve_truth_table_false_count : booleanFalseCount asic_83_preserve_truth_table = 1 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "b1607fa631d9f58a74bdc0ea9874d8c657b7c98ef29038558160cd8c16a1a858",
+  "scenarios_sha256": "4d5233f0d8b3420e4d32fd4c096d946ea661639804ca469ae0a3a9c3497f368c",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -21216,6 +21216,173 @@
           "source_key": "australian-securities-and-investments-commission-act-2001",
           "provision": "79",
           "sha256": "9d5db48de1dec03523bc79be8a3096c6860dfbfc0e36362767035bdbd51e1060"
+        }
+      ]
+    },
+    {
+      "id": "asic-copy-proof",
+      "interpretation": "Section 80 admission requires proof of a true copy.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_80_admit",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "80",
+          "sha256": "2d00af8b79360e51217d76d37d96a8c8d2ff36d3ddd84df673ef91162b508c74"
+        }
+      ]
+    },
+    {
+      "id": "asic-report-criminal",
+      "interpretation": "Section 81 does not provide the report route in criminal proceedings.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_81_report",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "81",
+          "sha256": "1ca4b6bae632c51db03c140ef2a0bb016115ab346b122e53abca53e1739b88e5"
+        }
+      ]
+    },
+    {
+      "id": "asic-report-access",
+      "interpretation": "The court must be satisfied that the copy was given to the other party.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_82_access",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "82",
+          "sha256": "47ff35bbe65036df8b44a26a016d1a9d6c9ec1ef517bb08f990e0675dedaae98"
+        }
+      ]
+    },
+    {
+      "id": "asic-report-opportunity",
+      "interpretation": "The court must be satisfied about reasonable opportunity for the party and lawyer.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_82_access",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "82",
+          "sha256": "47ff35bbe65036df8b44a26a016d1a9d6c9ec1ef517bb08f990e0675dedaae98"
+        }
+      ]
+    },
+    {
+      "id": "asic-report-grant",
+      "interpretation": "The mandatory grant rule excludes applications considered inappropriate in all circumstances.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_82_grant",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "82",
+          "sha256": "6253d470595be4f85a60a2bef141a68153f5b3406a22d840632094f942d5912e"
+        }
+      ]
+    },
+    {
+      "id": "asic-report-refusal",
+      "interpretation": "Mandatory refusal requires the court’s unfair-prejudice finding.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_82_refuse",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "82",
+          "sha256": "2169ef7b6f13a5bdd43df03b85210f4cd49fdfa5bd69a790afcac7f0be2895c2"
+        }
+      ]
+    },
+    {
+      "id": "asic-report-override",
+      "interpretation": "Section 82(5) can override the base section 81 route against another party.",
+      "expect": "overlap",
+      "assignments": 64,
+      "enabled": 8,
+      "barred": 8,
+      "overlap": 1,
+      "witnesses": [
+        {
+          "division": true,
+          "certified": true,
+          "noncriminal": true,
+          "granted": true,
+          "absent": true,
+          "prejudice": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_81_report",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "81",
+          "sha256": "1ca4b6bae632c51db03c140ef2a0bb016115ab346b122e53abca53e1739b88e5"
+        },
+        {
+          "id": "asic_82_refuse",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "82",
+          "sha256": "2169ef7b6f13a5bdd43df03b85210f4cd49fdfa5bd69a790afcac7f0be2895c2"
+        }
+      ]
+    },
+    {
+      "id": "asic-report-preserve",
+      "interpretation": "Section 83 preserves existing admissibility and creates no independent route.",
+      "expect": "disjoint",
+      "assignments": 2,
+      "enabled": 1,
+      "barred": 1,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_83_preserve",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "83",
+          "sha256": "ad68586cf355295c61105b86354605cd72ef132f249f66eb92299e16ddeed430"
         }
       ]
     }

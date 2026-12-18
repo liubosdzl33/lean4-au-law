@@ -5198,3 +5198,11 @@ The [evidence model](../docs/ASIC_EXAMINATION_EVIDENCE.md) adds sections
 76–79. The [interaction checks](rule_conflict_checks.json) screen privilege,
 unavailability, cross-examination limits and notice and objection requirements.
 These checks cover configured interactions only.
+
+## ASIC report and copy evidence
+
+The [report evidence model](../docs/ASIC_REPORT_EVIDENCE.md) adds sections
+80–83. The [interaction checks](rule_conflict_checks.json) screen true-copy
+proof, criminal proceedings, delivery, opportunity, mandatory grant and
+unfair-prejudice refusal. The section 82 override of the base section 81 route
+is an intended overlap. These checks cover configured interactions only.

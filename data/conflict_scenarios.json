@@ -35547,6 +35547,242 @@
       },
       "expect": "disjoint",
       "interpretation": "A valid prior objection removes the subsection 79(7) bar."
+    },
+    {
+      "id": "asic-copy-proof",
+      "variables": [
+        "scope",
+        "proved"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_80_admit",
+          "inputs": {
+            "scope": {
+              "var": "scope"
+            },
+            "trueCopyProved": {
+              "var": "proved"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "proved"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Section 80 admission requires proof of a true copy."
+    },
+    {
+      "id": "asic-report-criminal",
+      "variables": [
+        "division",
+        "certified",
+        "noncriminal"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_81_report",
+          "inputs": {
+            "division1": {
+              "var": "division"
+            },
+            "certifiedPurport": {
+              "var": "certified"
+            },
+            "nonCriminal": {
+              "var": "noncriminal"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "noncriminal"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Section 81 does not provide the report route in criminal proceedings."
+    },
+    {
+      "id": "asic-report-access",
+      "variables": [
+        "copy",
+        "opportunity"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_82_access",
+          "inputs": {
+            "courtSatisfiedCopy": {
+              "var": "copy"
+            },
+            "courtSatisfiedOpportunity": {
+              "var": "opportunity"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "copy"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The court must be satisfied that the copy was given to the other party."
+    },
+    {
+      "id": "asic-report-opportunity",
+      "variables": [
+        "copy",
+        "opportunity"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_82_access",
+          "inputs": {
+            "courtSatisfiedCopy": {
+              "var": "copy"
+            },
+            "courtSatisfiedOpportunity": {
+              "var": "opportunity"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "opportunity"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The court must be satisfied about reasonable opportunity for the party and lawyer."
+    },
+    {
+      "id": "asic-report-grant",
+      "variables": [
+        "valid",
+        "inappropriate"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_82_grant",
+          "inputs": {
+            "validApplication": {
+              "var": "valid"
+            },
+            "inappropriate": {
+              "var": "inappropriate"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "inappropriate"
+      },
+      "expect": "disjoint",
+      "interpretation": "The mandatory grant rule excludes applications considered inappropriate in all circumstances."
+    },
+    {
+      "id": "asic-report-refusal",
+      "variables": [
+        "granted",
+        "absent",
+        "prejudice"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_82_refuse",
+          "inputs": {
+            "applicationGranted": {
+              "var": "granted"
+            },
+            "unavailableOrAbsent": {
+              "var": "absent"
+            },
+            "unfairPrejudice": {
+              "var": "prejudice"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "prejudice"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Mandatory refusal requires the court\u2019s unfair-prejudice finding."
+    },
+    {
+      "id": "asic-report-override",
+      "variables": [
+        "division",
+        "certified",
+        "noncriminal",
+        "granted",
+        "absent",
+        "prejudice"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_81_report",
+          "inputs": {
+            "division1": {
+              "var": "division"
+            },
+            "certifiedPurport": {
+              "var": "certified"
+            },
+            "nonCriminal": {
+              "var": "noncriminal"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "asic_82_refuse",
+          "inputs": {
+            "applicationGranted": {
+              "var": "granted"
+            },
+            "unavailableOrAbsent": {
+              "var": "absent"
+            },
+            "unfairPrejudice": {
+              "var": "prejudice"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "Section 82(5) can override the base section 81 route against another party."
+    },
+    {
+      "id": "asic-report-preserve",
+      "variables": [
+        "otherwise"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_83_preserve",
+          "inputs": {
+            "otherwiseAdmissible": {
+              "var": "otherwise"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "otherwise"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Section 83 preserves existing admissibility and creates no independent route."
     }
   ]
 }

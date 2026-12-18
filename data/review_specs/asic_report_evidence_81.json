@@ -1,0 +1,92 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "81",
+  "provision_key": "v3:8ba1cdad0b308e958bce83f9a88fd78cb6a73e8a3467ebc78c14e89ed63da40e",
+  "provision_sha256": "be808c5630ebb7c70a3cdad855eb456f84796b94470a923cf615977635568722",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "81": {
+      "start": 0,
+      "end": 466,
+      "sha256": "be808c5630ebb7c70a3cdad855eb456f84796b94470a923cf615977635568722"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_81_report",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "division1",
+        "certifiedPurport",
+        "nonCriminal"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "division1"
+          },
+          {
+            "var": "certifiedPurport"
+          },
+          {
+            "var": "nonCriminal"
+          }
+        ]
+      },
+      "review_note": "A copy purporting to be certified by ASIC qualifies in a non-criminal proceeding, subject to section 82.",
+      "passage_ids": [
+        "81"
+      ]
+    },
+    {
+      "id": "asic_81_opinion",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "qualifyingReport",
+        "specifiedOpinion"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "qualifyingReport"
+          },
+          {
+            "var": "specifiedOpinion"
+          }
+        ]
+      },
+      "review_note": "The report of the opinion must be for paragraph 461(1)(h) or subparagraph 583(c)(iii) of the Corporations Act.",
+      "passage_ids": [
+        "81"
+      ]
+    },
+    {
+      "id": "asic_81_facts",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "qualifyingReport",
+        "statesFound"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "qualifyingReport"
+          },
+          {
+            "var": "statesFound"
+          }
+        ]
+      },
+      "review_note": "Prima facie evidence extends to facts or matters stated to have been found by ASIC.",
+      "passage_ids": [
+        "81"
+      ]
+    }
+  ]
+}

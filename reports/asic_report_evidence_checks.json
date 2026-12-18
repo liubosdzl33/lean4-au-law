@@ -1,0 +1,77 @@
+{
+  "model_sha256": "b991b8ae1b97d3819561dffc9a738154ca3bed0e350c065d5ca71ace00e96585",
+  "spec_sha256": {
+    "80": "65e6716ce739fa8f66dd1f350f0d8b5271012a34198a159e5ac9a7dc95f175ae",
+    "81": "b2334299c3459cd83420d63bb0a1dbc2950db4f776522e101877b2d1edc6df3e",
+    "82": "20f9275a87ab7e0d8eddd3afac6b7e7ba17d399fea7659fb03a0cbe4a2d6c88d",
+    "83": "6d9b5601a5fa04af4287205a8df550ab297f88b6a6431d3c6602005ef1ee76a5"
+  },
+  "draft_sha256": "7d07b1c867b7e593b2671fbce6a8ddf45e1ecc71fb6ae20446dd5fa810325221",
+  "checks": [
+    {
+      "scenario": "copy80",
+      "assignments": 12
+    },
+    {
+      "scenario": "comparison80",
+      "assignments": 8
+    },
+    {
+      "scenario": "reportQualifies",
+      "assignments": 32
+    },
+    {
+      "scenario": "opinionEvidence",
+      "assignments": 32
+    },
+    {
+      "scenario": "findingEvidence",
+      "assignments": 32
+    },
+    {
+      "scenario": "apply82",
+      "assignments": 10
+    },
+    {
+      "scenario": "grant82",
+      "assignments": 32
+    },
+    {
+      "scenario": "refuse82",
+      "assignments": 32
+    },
+    {
+      "scenario": "admit81subject82",
+      "assignments": 512
+    },
+    {
+      "scenario": "preserve83",
+      "assignments": 2
+    }
+  ],
+  "draft_review": [
+    {
+      "provision": "80",
+      "note": "The draft omits the express oral, affidavit and statutory declaration comparison route and the section 37 qualification."
+    },
+    {
+      "provision": "81",
+      "note": "The report covers stated findings and the specified opinion purposes. Section 82 separately limits use against another party."
+    },
+    {
+      "provision": "82",
+      "note": "The draft omits provision of the copy, applications before or after admission, mandatory grant and unfair-prejudice refusal."
+    },
+    {
+      "provision": "83",
+      "note": "The draft captures the preservation rule. The model leaves independent admissibility as a supplied fact."
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 2179,
+    "generated_tokens": 636,
+    "load_duration_ns": 546524048,
+    "total_duration_ns": 7602339057
+  },
+  "limits": "Court findings and relevant person roles are supplied. Finite checks do not establish legal correctness."
+}

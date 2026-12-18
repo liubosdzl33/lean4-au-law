@@ -1,0 +1,34 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "83",
+  "provision_key": "v3:85dd0f4b5be0985720553a9f43460e434da5d191568ae6af86d2f2edf2740742",
+  "provision_sha256": "1c3061a990bb45fefea8b0de66ecf1f3a290f483f561ab7b5096e8a856fe9e7f",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "83": {
+      "start": 0,
+      "end": 214,
+      "sha256": "1c3061a990bb45fefea8b0de66ecf1f3a290f483f561ab7b5096e8a856fe9e7f"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_83_preserve",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "otherwiseAdmissible"
+      ],
+      "formula": {
+        "var": "otherwiseAdmissible"
+      },
+      "review_note": "This Division does not make evidence inadmissible if it would otherwise have been admissible.",
+      "passage_ids": [
+        "83"
+      ]
+    }
+  ]
+}

@@ -5191,3 +5191,10 @@ The [orders model](../docs/ASIC_ORDERS.md) adds sections 71–73 and 75.
 The [interaction checks](rule_conflict_checks.json) screen the information
 failure, order categories, operator rights, Gazette notice and copies.
 These checks cover configured interactions only.
+
+## ASIC examination evidence
+
+The [evidence model](../docs/ASIC_EXAMINATION_EVIDENCE.md) adds sections
+76–79. The [interaction checks](rule_conflict_checks.json) screen privilege,
+unavailability, cross-examination limits and notice and objection requirements.
+These checks cover configured interactions only.

@@ -12820,6 +12820,381 @@ theorem asic_75_comply_rejecting_assignment :
 def asic_75_units : Nat := 60
 theorem asic_75_units_equals_60 : asic_75_units = 60 := rfl
 
+/- Reviewed on 2026-12-18. A statement is admissible against its maker unless a listed exception applies.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 9 — Evidentiary use of certain material / section 76 Statements made at an examination: proceedings against examinee / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: a37f9fd8bc19535fdac07afb631e2010841644c86e82e6ca3b988a4a15c60503. -/
+def asic_76_admit (ownExamination againstPerson excluded68 irrelevant objection qualifiedOther otherTendered privileged objectionPrivilege : Bool) : Bool :=
+  (ownExamination && againstPerson && (!excluded68) && (!(irrelevant && objection)) && (!(qualifiedOther && (!otherTendered) && objection)) && (!(privileged && objectionPrivilege)))
+theorem asic_76_admit_satisfying_assignment :
+    asic_76_admit true true false false false false false false false = true := rfl
+theorem asic_76_admit_depends_on_ownExamination :
+    (asic_76_admit false true false false false false false false false = false) ∧
+      asic_76_admit true true false false false false false false false = true := by constructor <;> rfl
+theorem asic_76_admit_depends_on_againstPerson :
+    (asic_76_admit true false false false false false false false false = false) ∧
+      asic_76_admit true true false false false false false false false = true := by constructor <;> rfl
+theorem asic_76_admit_depends_on_excluded68 :
+    (asic_76_admit true true false false false false false false false = true) ∧
+      asic_76_admit true true true false false false false false false = false := by constructor <;> rfl
+theorem asic_76_admit_depends_on_irrelevant :
+    (asic_76_admit true true false false true false false false false = true) ∧
+      asic_76_admit true true false true true false false false false = false := by constructor <;> rfl
+theorem asic_76_admit_depends_on_objection :
+    (asic_76_admit true true false false false true false false false = true) ∧
+      asic_76_admit true true false false true true false false false = false := by constructor <;> rfl
+theorem asic_76_admit_depends_on_qualifiedOther :
+    (asic_76_admit true true false false true false false false false = true) ∧
+      asic_76_admit true true false false true true false false false = false := by constructor <;> rfl
+theorem asic_76_admit_depends_on_otherTendered :
+    (asic_76_admit true true false false true true false false false = false) ∧
+      asic_76_admit true true false false true true true false false = true := by constructor <;> rfl
+theorem asic_76_admit_depends_on_privileged :
+    (asic_76_admit true true false false false false false false true = true) ∧
+      asic_76_admit true true false false false false false true true = false := by constructor <;> rfl
+theorem asic_76_admit_depends_on_objectionPrivilege :
+    (asic_76_admit true true false false false false false true false = true) ∧
+      asic_76_admit true true false false false false false true true = false := by constructor <;> rfl
+theorem asic_76_admit_rejecting_assignment :
+    asic_76_admit false false false false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The rule also applies in jointly heard proceedings against another person.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 9 — Evidentiary use of certain material / section 76 Statements made at an examination: proceedings against examinee / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: a37f9fd8bc19535fdac07afb631e2010841644c86e82e6ca3b988a4a15c60503. -/
+def asic_76_joint (againstPerson jointProceeding : Bool) : Bool :=
+  (againstPerson && jointProceeding)
+theorem asic_76_joint_satisfying_assignment :
+    asic_76_joint true true = true := rfl
+theorem asic_76_joint_depends_on_againstPerson :
+    (asic_76_joint false true = false) ∧
+      asic_76_joint true true = true := by constructor <;> rfl
+theorem asic_76_joint_depends_on_jointProceeding :
+    (asic_76_joint true false = false) ∧
+      asic_76_joint true true = true := by constructor <;> rfl
+theorem asic_76_joint_rejecting_assignment :
+    asic_76_joint false false = false := rfl
+
+/- Reviewed on 2026-12-18. A signed or otherwise prescribed-authenticated written record is prima facie evidence of recorded statements.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 9 — Evidentiary use of certain material / section 76 Statements made at an examination: proceedings against examinee / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: a37f9fd8bc19535fdac07afb631e2010841644c86e82e6ca3b988a4a15c60503. -/
+def asic_76_record (writtenRecord signed24_2 prescribedAuthentication : Bool) : Bool :=
+  (writtenRecord && (signed24_2 || prescribedAuthentication))
+theorem asic_76_record_satisfying_assignment :
+    asic_76_record true false true = true := rfl
+theorem asic_76_record_depends_on_writtenRecord :
+    (asic_76_record false false true = false) ∧
+      asic_76_record true false true = true := by constructor <;> rfl
+theorem asic_76_record_depends_on_signed24_2 :
+    (asic_76_record true false false = false) ∧
+      asic_76_record true true false = true := by constructor <;> rfl
+theorem asic_76_record_depends_on_prescribedAuthentication :
+    (asic_76_record true false false = false) ∧
+      asic_76_record true false true = true := by constructor <;> rfl
+theorem asic_76_record_rejecting_assignment :
+    asic_76_record false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The court or tribunal may find the witness dead, unfit, outside and impracticable to secure, or unfindable after reasonable steps.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 9 — Evidentiary use of certain material / section 77 Statements made at an examination: other proceedings.
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 8c3b387ac8857632474f03892d86b92126fefa61b87ef8a1e89c9171ee1a1a84. -/
+def asic_77_unavailable (dead unfit outsideJurisdiction impracticable notFound reasonableSteps : Bool) : Bool :=
+  (dead || unfit || (outsideJurisdiction && impracticable) || (notFound && reasonableSteps))
+theorem asic_77_unavailable_satisfying_assignment :
+    asic_77_unavailable false false false false true true = true := rfl
+theorem asic_77_unavailable_depends_on_dead :
+    (asic_77_unavailable false false false false false false = false) ∧
+      asic_77_unavailable true false false false false false = true := by constructor <;> rfl
+theorem asic_77_unavailable_depends_on_unfit :
+    (asic_77_unavailable false false false false false false = false) ∧
+      asic_77_unavailable false true false false false false = true := by constructor <;> rfl
+theorem asic_77_unavailable_depends_on_outsideJurisdiction :
+    (asic_77_unavailable false false false true false false = false) ∧
+      asic_77_unavailable false false true true false false = true := by constructor <;> rfl
+theorem asic_77_unavailable_depends_on_impracticable :
+    (asic_77_unavailable false false true false false false = false) ∧
+      asic_77_unavailable false false true true false false = true := by constructor <;> rfl
+theorem asic_77_unavailable_depends_on_notFound :
+    (asic_77_unavailable false false false false false true = false) ∧
+      asic_77_unavailable false false false false true true = true := by constructor <;> rfl
+theorem asic_77_unavailable_depends_on_reasonableSteps :
+    (asic_77_unavailable false false false false true false = false) ∧
+      asic_77_unavailable false false false false true true = true := by constructor <;> rfl
+theorem asic_77_unavailable_rejecting_assignment :
+    asic_77_unavailable false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. A qualifying statement is admissible if unavailability appears to the court or tribunal, or the fallback does not encounter an unfulfilled request to call the witness.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 9 — Evidentiary use of certain material / section 77 Statements made at an examination: other proceedings.
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 8c3b387ac8857632474f03892d86b92126fefa61b87ef8a1e89c9171ee1a1a84. -/
+def asic_77_admit (directAdmissible ownExamination tendsToEstablish appearsUnavailable requiredToCall called : Bool) : Bool :=
+  (directAdmissible && ownExamination && tendsToEstablish && (appearsUnavailable || ((!requiredToCall) || called)))
+theorem asic_77_admit_satisfying_assignment :
+    asic_77_admit true true true false false false = true := rfl
+theorem asic_77_admit_depends_on_directAdmissible :
+    (asic_77_admit false true true false false false = false) ∧
+      asic_77_admit true true true false false false = true := by constructor <;> rfl
+theorem asic_77_admit_depends_on_ownExamination :
+    (asic_77_admit true false true false false false = false) ∧
+      asic_77_admit true true true false false false = true := by constructor <;> rfl
+theorem asic_77_admit_depends_on_tendsToEstablish :
+    (asic_77_admit true true false false false false = false) ∧
+      asic_77_admit true true true false false false = true := by constructor <;> rfl
+theorem asic_77_admit_depends_on_appearsUnavailable :
+    (asic_77_admit true true true false true false = false) ∧
+      asic_77_admit true true true true true false = true := by constructor <;> rfl
+theorem asic_77_admit_depends_on_requiredToCall :
+    (asic_77_admit true true true false false false = true) ∧
+      asic_77_admit true true true false true false = false := by constructor <;> rfl
+theorem asic_77_admit_depends_on_called :
+    (asic_77_admit true true true false true false = false) ∧
+      asic_77_admit true true true false true true = true := by constructor <;> rfl
+theorem asic_77_admit_rejecting_assignment :
+    asic_77_admit false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Weight requires regard to elapsed time, possible reasons to conceal or misrepresent, and other relevant accuracy circumstances.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 9 — Evidentiary use of certain material / section 78 Weight of evidence admitted under section 77 / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: b729f9d3481b34476f2a8ca28c0df703906dc82b567d90208819b70ec29bc935. -/
+def asic_78_weight (admitted77 elapsedConsidered reasonsConsidered circumstancesConsidered : Bool) : Bool :=
+  (admitted77 && elapsedConsidered && reasonsConsidered && circumstancesConsidered)
+theorem asic_78_weight_satisfying_assignment :
+    asic_78_weight true true true true = true := rfl
+theorem asic_78_weight_depends_on_admitted77 :
+    (asic_78_weight false true true true = false) ∧
+      asic_78_weight true true true true = true := by constructor <;> rfl
+theorem asic_78_weight_depends_on_elapsedConsidered :
+    (asic_78_weight true false true true = false) ∧
+      asic_78_weight true true true true = true := by constructor <;> rfl
+theorem asic_78_weight_depends_on_reasonsConsidered :
+    (asic_78_weight true true false true = false) ∧
+      asic_78_weight true true true true = true := by constructor <;> rfl
+theorem asic_78_weight_depends_on_circumstancesConsidered :
+    (asic_78_weight true true true false = false) ∧
+      asic_78_weight true true true true = true := by constructor <;> rfl
+theorem asic_78_weight_rejecting_assignment :
+    asic_78_weight false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. If not called, otherwise admissible evidence supporting or destroying credibility is admissible.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 9 — Evidentiary use of certain material / section 78 Weight of evidence admitted under section 77 / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: b729f9d3481b34476f2a8ca28c0df703906dc82b567d90208819b70ec29bc935. -/
+def asic_78_credibility (admitted77 notCalled credibilityEvidence otherwiseAdmissible : Bool) : Bool :=
+  (admitted77 && notCalled && credibilityEvidence && otherwiseAdmissible)
+theorem asic_78_credibility_satisfying_assignment :
+    asic_78_credibility true true true true = true := rfl
+theorem asic_78_credibility_depends_on_admitted77 :
+    (asic_78_credibility false true true true = false) ∧
+      asic_78_credibility true true true true = true := by constructor <;> rfl
+theorem asic_78_credibility_depends_on_notCalled :
+    (asic_78_credibility true false true true = false) ∧
+      asic_78_credibility true true true true = true := by constructor <;> rfl
+theorem asic_78_credibility_depends_on_credibilityEvidence :
+    (asic_78_credibility true true false true = false) ∧
+      asic_78_credibility true true true true = true := by constructor <;> rfl
+theorem asic_78_credibility_depends_on_otherwiseAdmissible :
+    (asic_78_credibility true true true false = false) ∧
+      asic_78_credibility true true true true = true := by constructor <;> rfl
+theorem asic_78_credibility_rejecting_assignment :
+    asic_78_credibility false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. If not called, evidence may show inconsistency with another statement made at any time.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 9 — Evidentiary use of certain material / section 78 Weight of evidence admitted under section 77 / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: b729f9d3481b34476f2a8ca28c0df703906dc82b567d90208819b70ec29bc935. -/
+def asic_78_inconsistent (admitted77 notCalled inconsistentStatement : Bool) : Bool :=
+  (admitted77 && notCalled && inconsistentStatement)
+theorem asic_78_inconsistent_satisfying_assignment :
+    asic_78_inconsistent true true true = true := rfl
+theorem asic_78_inconsistent_depends_on_admitted77 :
+    (asic_78_inconsistent false true true = false) ∧
+      asic_78_inconsistent true true true = true := by constructor <;> rfl
+theorem asic_78_inconsistent_depends_on_notCalled :
+    (asic_78_inconsistent true false true = false) ∧
+      asic_78_inconsistent true true true = true := by constructor <;> rfl
+theorem asic_78_inconsistent_depends_on_inconsistentStatement :
+    (asic_78_inconsistent true true false = false) ∧
+      asic_78_inconsistent true true true = true := by constructor <;> rfl
+theorem asic_78_inconsistent_rejecting_assignment :
+    asic_78_inconsistent false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Evidence is not admissible under this section if it would be inadmissible on the specified cross-examination hypothesis.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 9 — Evidentiary use of certain material / section 78 Weight of evidence admitted under section 77 / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: b729f9d3481b34476f2a8ca28c0df703906dc82b567d90208819b70ec29bc935. -/
+def asic_78_cross_limit (admitted77 inadmissibleIfDenied : Bool) : Bool :=
+  (admitted77 && (!inadmissibleIfDenied))
+theorem asic_78_cross_limit_satisfying_assignment :
+    asic_78_cross_limit true false = true := rfl
+theorem asic_78_cross_limit_depends_on_admitted77 :
+    (asic_78_cross_limit false false = false) ∧
+      asic_78_cross_limit true false = true := by constructor <;> rfl
+theorem asic_78_cross_limit_depends_on_inadmissibleIfDenied :
+    (asic_78_cross_limit true false = true) ∧
+      asic_78_cross_limit true true = false := by constructor <;> rfl
+theorem asic_78_cross_limit_rejecting_assignment :
+    asic_78_cross_limit false false = false := rfl
+
+/- Reviewed on 2026-12-18. The adducing party may give the specified written notice at least 14 days before the first hearing day, with statements set out or attached.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 9 — Evidentiary use of certain material / section 79 Objection to admission of statements made at examination / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 021e7e91d91b97faf08a6a52c5387d39df7a63242884a45023c86fd7e7f5c67b. -/
+def asic_79_notice (written otherParty beforeAtLeast14 willApplyStatements willApplyEvidence specifies : Bool) : Bool :=
+  (written && otherParty && beforeAtLeast14 && willApplyStatements && willApplyEvidence && specifies)
+theorem asic_79_notice_satisfying_assignment :
+    asic_79_notice true true true true true true = true := rfl
+theorem asic_79_notice_depends_on_written :
+    (asic_79_notice false true true true true true = false) ∧
+      asic_79_notice true true true true true true = true := by constructor <;> rfl
+theorem asic_79_notice_depends_on_otherParty :
+    (asic_79_notice true false true true true true = false) ∧
+      asic_79_notice true true true true true true = true := by constructor <;> rfl
+theorem asic_79_notice_depends_on_beforeAtLeast14 :
+    (asic_79_notice true true false true true true = false) ∧
+      asic_79_notice true true true true true true = true := by constructor <;> rfl
+theorem asic_79_notice_depends_on_willApplyStatements :
+    (asic_79_notice true true true false true true = false) ∧
+      asic_79_notice true true true true true true = true := by constructor <;> rfl
+theorem asic_79_notice_depends_on_willApplyEvidence :
+    (asic_79_notice true true true true false true = false) ∧
+      asic_79_notice true true true true true true = true := by constructor <;> rfl
+theorem asic_79_notice_depends_on_specifies :
+    (asic_79_notice true true true true true false = false) ∧
+      asic_79_notice true true true true true true = true := by constructor <;> rfl
+theorem asic_79_notice_rejecting_assignment :
+    asic_79_notice false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. A written objection specifies statements and grounds for each within the applicable period.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 9 — Evidentiary use of certain material / section 79 Objection to admission of statements made at examination / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 021e7e91d91b97faf08a6a52c5387d39df7a63242884a45023c86fd7e7f5c67b. -/
+def asic_79_object (afterNotice timely written specifiesStatements groundsEach : Bool) : Bool :=
+  (afterNotice && timely && written && specifiesStatements && groundsEach)
+theorem asic_79_object_satisfying_assignment :
+    asic_79_object true true true true true = true := rfl
+theorem asic_79_object_depends_on_afterNotice :
+    (asic_79_object false true true true true = false) ∧
+      asic_79_object true true true true true = true := by constructor <;> rfl
+theorem asic_79_object_depends_on_timely :
+    (asic_79_object true false true true true = false) ∧
+      asic_79_object true true true true true = true := by constructor <;> rfl
+theorem asic_79_object_depends_on_written :
+    (asic_79_object true true false true true = false) ∧
+      asic_79_object true true true true true = true := by constructor <;> rfl
+theorem asic_79_object_depends_on_specifiesStatements :
+    (asic_79_object true true true false true = false) ∧
+      asic_79_object true true true true true = true := by constructor <;> rfl
+theorem asic_79_object_depends_on_groundsEach :
+    (asic_79_object true true true true false = false) ∧
+      asic_79_object true true true true true = true := by constructor <;> rfl
+theorem asic_79_object_rejecting_assignment :
+    asic_79_object false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The period may be extended by the court or tribunal or agreement of the parties concerned.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 9 — Evidentiary use of certain material / section 79 Objection to admission of statements made at examination / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 021e7e91d91b97faf08a6a52c5387d39df7a63242884a45023c86fd7e7f5c67b. -/
+def asic_79_extension (courtOrTribunal agreement : Bool) : Bool :=
+  (courtOrTribunal || agreement)
+theorem asic_79_extension_satisfying_assignment :
+    asic_79_extension false true = true := rfl
+theorem asic_79_extension_depends_on_courtOrTribunal :
+    (asic_79_extension false false = false) ∧
+      asic_79_extension true false = true := by constructor <;> rfl
+theorem asic_79_extension_depends_on_agreement :
+    (asic_79_extension false false = false) ∧
+      asic_79_extension false true = true := by constructor <;> rfl
+theorem asic_79_extension_rejecting_assignment :
+    asic_79_extension false false = false := rfl
+
+/- Reviewed on 2026-12-18. On receiving a subsection 3 notice the adducing party must give the court or tribunal the notices and accompanying writing.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 9 — Evidentiary use of certain material / section 79 Objection to admission of statements made at examination / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 021e7e91d91b97faf08a6a52c5387d39df7a63242884a45023c86fd7e7f5c67b. -/
+def asic_79_copies (validObjection noticeAndAttachments objectionCopy : Bool) : Bool :=
+  (validObjection && noticeAndAttachments && objectionCopy)
+theorem asic_79_copies_satisfying_assignment :
+    asic_79_copies true true true = true := rfl
+theorem asic_79_copies_depends_on_validObjection :
+    (asic_79_copies false true true = false) ∧
+      asic_79_copies true true true = true := by constructor <;> rfl
+theorem asic_79_copies_depends_on_noticeAndAttachments :
+    (asic_79_copies true false true = false) ∧
+      asic_79_copies true true true = true := by constructor <;> rfl
+theorem asic_79_copies_depends_on_objectionCopy :
+    (asic_79_copies true true false = false) ∧
+      asic_79_copies true true true = true := by constructor <;> rfl
+theorem asic_79_copies_rejecting_assignment :
+    asic_79_copies false false false = false := rfl
+
+/- Reviewed on 2026-12-18. If subsection 5 is complied with, objections may be determined preliminarily or deferred.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 9 — Evidentiary use of certain material / section 79 Objection to admission of statements made at examination / subsection (6).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 021e7e91d91b97faf08a6a52c5387d39df7a63242884a45023c86fd7e7f5c67b. -/
+def asic_79_decide (copiesProvided : Bool) : Bool :=
+  copiesProvided
+theorem asic_79_decide_satisfying_assignment :
+    asic_79_decide true = true := rfl
+theorem asic_79_decide_depends_on_copiesProvided :
+    (asic_79_decide false = false) ∧
+      asic_79_decide true = true := by constructor <;> rfl
+theorem asic_79_decide_rejecting_assignment :
+    asic_79_decide false = false := rfl
+
+/- Reviewed on 2026-12-18. After valid notice, an objection at hearing is barred unless previously validly made or leave is given.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 9 — Evidentiary use of certain material / section 79 Objection to admission of statements made at examination / subsection (7).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 021e7e91d91b97faf08a6a52c5387d39df7a63242884a45023c86fd7e7f5c67b. -/
+def asic_79_hearing_objection (validNotice priorValidObjection leave : Bool) : Bool :=
+  (validNotice && (!(priorValidObjection || leave)))
+theorem asic_79_hearing_objection_satisfying_assignment :
+    asic_79_hearing_objection true false false = true := rfl
+theorem asic_79_hearing_objection_depends_on_validNotice :
+    (asic_79_hearing_objection false false false = false) ∧
+      asic_79_hearing_objection true false false = true := by constructor <;> rfl
+theorem asic_79_hearing_objection_depends_on_priorValidObjection :
+    (asic_79_hearing_objection true false false = true) ∧
+      asic_79_hearing_objection true true false = false := by constructor <;> rfl
+theorem asic_79_hearing_objection_depends_on_leave :
+    (asic_79_hearing_objection true false false = true) ∧
+      asic_79_hearing_objection true false true = false := by constructor <;> rfl
+theorem asic_79_hearing_objection_rejecting_assignment :
+    asic_79_hearing_objection false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The notice is given not less than 14 days before the first hearing day.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 9 — Evidentiary use of certain material / section 79 Objection to admission of statements made at examination / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 021e7e91d91b97faf08a6a52c5387d39df7a63242884a45023c86fd7e7f5c67b. -/
+/-- The source amount is expressed in days. -/
+def asic_79_notice_days : Nat := 14
+theorem asic_79_notice_days_equals_14 : asic_79_notice_days = 14 := rfl
+
+/- Reviewed on 2026-12-18. The objection period is 14 days after notice, subject to extension.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 9 — Evidentiary use of certain material / section 79 Objection to admission of statements made at examination / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 021e7e91d91b97faf08a6a52c5387d39df7a63242884a45023c86fd7e7f5c67b. -/
+/-- The source amount is expressed in days. -/
+def asic_79_objection_days : Nat := 14
+theorem asic_79_objection_days_equals_14 : asic_79_objection_days = 14 := rfl
+
 def asic_12da_base_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
     match inputs with
@@ -20031,5 +20406,185 @@ theorem asic_75_comply_input_assignments_are_distinct : (booleanAssignments 2).N
 theorem asic_75_comply_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
 theorem asic_75_comply_truth_table_true_count : booleanTrueCount asic_75_comply_truth_table = 1 := by decide
 theorem asic_75_comply_truth_table_false_count : booleanFalseCount asic_75_comply_truth_table = 3 := by decide
+
+def asic_76_admit_truth_table : List Bool :=
+  (booleanAssignments 9).map (fun inputs =>
+    match inputs with
+    | [ownExamination, againstPerson, excluded68, irrelevant, objection, qualifiedOther, otherTendered, privileged, objectionPrivilege] =>
+        asic_76_admit ownExamination againstPerson excluded68 irrelevant objection qualifiedOther otherTendered privileged objectionPrivilege
+    | _ => false)
+theorem asic_76_admit_truth_table_row_count : asic_76_admit_truth_table.length = 512 := by simp [asic_76_admit_truth_table, booleanAssignments_length]
+theorem asic_76_admit_input_assignments_are_distinct : (booleanAssignments 9).Nodup := booleanAssignments_nodup 9
+theorem asic_76_admit_input_rows_have_expected_width : (booleanAssignments 9).all (fun row => row.length == 9) = true := booleanAssignments_width_all 9
+theorem asic_76_admit_truth_table_true_count : booleanTrueCount asic_76_admit_truth_table = 33 := by decide
+theorem asic_76_admit_truth_table_false_count : booleanFalseCount asic_76_admit_truth_table = 479 := by decide
+
+def asic_76_joint_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [againstPerson, jointProceeding] =>
+        asic_76_joint againstPerson jointProceeding
+    | _ => false)
+theorem asic_76_joint_truth_table_row_count : asic_76_joint_truth_table.length = 4 := by simp [asic_76_joint_truth_table, booleanAssignments_length]
+theorem asic_76_joint_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_76_joint_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_76_joint_truth_table_true_count : booleanTrueCount asic_76_joint_truth_table = 1 := by decide
+theorem asic_76_joint_truth_table_false_count : booleanFalseCount asic_76_joint_truth_table = 3 := by decide
+
+def asic_76_record_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [writtenRecord, signed24_2, prescribedAuthentication] =>
+        asic_76_record writtenRecord signed24_2 prescribedAuthentication
+    | _ => false)
+theorem asic_76_record_truth_table_row_count : asic_76_record_truth_table.length = 8 := by simp [asic_76_record_truth_table, booleanAssignments_length]
+theorem asic_76_record_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_76_record_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_76_record_truth_table_true_count : booleanTrueCount asic_76_record_truth_table = 3 := by decide
+theorem asic_76_record_truth_table_false_count : booleanFalseCount asic_76_record_truth_table = 5 := by decide
+
+def asic_77_unavailable_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [dead, unfit, outsideJurisdiction, impracticable, notFound, reasonableSteps] =>
+        asic_77_unavailable dead unfit outsideJurisdiction impracticable notFound reasonableSteps
+    | _ => false)
+theorem asic_77_unavailable_truth_table_row_count : asic_77_unavailable_truth_table.length = 64 := by simp [asic_77_unavailable_truth_table, booleanAssignments_length]
+theorem asic_77_unavailable_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem asic_77_unavailable_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem asic_77_unavailable_truth_table_true_count : booleanTrueCount asic_77_unavailable_truth_table = 55 := by decide
+theorem asic_77_unavailable_truth_table_false_count : booleanFalseCount asic_77_unavailable_truth_table = 9 := by decide
+
+def asic_77_admit_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [directAdmissible, ownExamination, tendsToEstablish, appearsUnavailable, requiredToCall, called] =>
+        asic_77_admit directAdmissible ownExamination tendsToEstablish appearsUnavailable requiredToCall called
+    | _ => false)
+theorem asic_77_admit_truth_table_row_count : asic_77_admit_truth_table.length = 64 := by simp [asic_77_admit_truth_table, booleanAssignments_length]
+theorem asic_77_admit_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem asic_77_admit_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem asic_77_admit_truth_table_true_count : booleanTrueCount asic_77_admit_truth_table = 7 := by decide
+theorem asic_77_admit_truth_table_false_count : booleanFalseCount asic_77_admit_truth_table = 57 := by decide
+
+def asic_78_weight_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [admitted77, elapsedConsidered, reasonsConsidered, circumstancesConsidered] =>
+        asic_78_weight admitted77 elapsedConsidered reasonsConsidered circumstancesConsidered
+    | _ => false)
+theorem asic_78_weight_truth_table_row_count : asic_78_weight_truth_table.length = 16 := by simp [asic_78_weight_truth_table, booleanAssignments_length]
+theorem asic_78_weight_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem asic_78_weight_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem asic_78_weight_truth_table_true_count : booleanTrueCount asic_78_weight_truth_table = 1 := by decide
+theorem asic_78_weight_truth_table_false_count : booleanFalseCount asic_78_weight_truth_table = 15 := by decide
+
+def asic_78_credibility_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [admitted77, notCalled, credibilityEvidence, otherwiseAdmissible] =>
+        asic_78_credibility admitted77 notCalled credibilityEvidence otherwiseAdmissible
+    | _ => false)
+theorem asic_78_credibility_truth_table_row_count : asic_78_credibility_truth_table.length = 16 := by simp [asic_78_credibility_truth_table, booleanAssignments_length]
+theorem asic_78_credibility_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem asic_78_credibility_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem asic_78_credibility_truth_table_true_count : booleanTrueCount asic_78_credibility_truth_table = 1 := by decide
+theorem asic_78_credibility_truth_table_false_count : booleanFalseCount asic_78_credibility_truth_table = 15 := by decide
+
+def asic_78_inconsistent_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [admitted77, notCalled, inconsistentStatement] =>
+        asic_78_inconsistent admitted77 notCalled inconsistentStatement
+    | _ => false)
+theorem asic_78_inconsistent_truth_table_row_count : asic_78_inconsistent_truth_table.length = 8 := by simp [asic_78_inconsistent_truth_table, booleanAssignments_length]
+theorem asic_78_inconsistent_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_78_inconsistent_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_78_inconsistent_truth_table_true_count : booleanTrueCount asic_78_inconsistent_truth_table = 1 := by decide
+theorem asic_78_inconsistent_truth_table_false_count : booleanFalseCount asic_78_inconsistent_truth_table = 7 := by decide
+
+def asic_78_cross_limit_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [admitted77, inadmissibleIfDenied] =>
+        asic_78_cross_limit admitted77 inadmissibleIfDenied
+    | _ => false)
+theorem asic_78_cross_limit_truth_table_row_count : asic_78_cross_limit_truth_table.length = 4 := by simp [asic_78_cross_limit_truth_table, booleanAssignments_length]
+theorem asic_78_cross_limit_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_78_cross_limit_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_78_cross_limit_truth_table_true_count : booleanTrueCount asic_78_cross_limit_truth_table = 1 := by decide
+theorem asic_78_cross_limit_truth_table_false_count : booleanFalseCount asic_78_cross_limit_truth_table = 3 := by decide
+
+def asic_79_notice_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [written, otherParty, beforeAtLeast14, willApplyStatements, willApplyEvidence, specifies] =>
+        asic_79_notice written otherParty beforeAtLeast14 willApplyStatements willApplyEvidence specifies
+    | _ => false)
+theorem asic_79_notice_truth_table_row_count : asic_79_notice_truth_table.length = 64 := by simp [asic_79_notice_truth_table, booleanAssignments_length]
+theorem asic_79_notice_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem asic_79_notice_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem asic_79_notice_truth_table_true_count : booleanTrueCount asic_79_notice_truth_table = 1 := by decide
+theorem asic_79_notice_truth_table_false_count : booleanFalseCount asic_79_notice_truth_table = 63 := by decide
+
+def asic_79_object_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [afterNotice, timely, written, specifiesStatements, groundsEach] =>
+        asic_79_object afterNotice timely written specifiesStatements groundsEach
+    | _ => false)
+theorem asic_79_object_truth_table_row_count : asic_79_object_truth_table.length = 32 := by simp [asic_79_object_truth_table, booleanAssignments_length]
+theorem asic_79_object_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem asic_79_object_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem asic_79_object_truth_table_true_count : booleanTrueCount asic_79_object_truth_table = 1 := by decide
+theorem asic_79_object_truth_table_false_count : booleanFalseCount asic_79_object_truth_table = 31 := by decide
+
+def asic_79_extension_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [courtOrTribunal, agreement] =>
+        asic_79_extension courtOrTribunal agreement
+    | _ => false)
+theorem asic_79_extension_truth_table_row_count : asic_79_extension_truth_table.length = 4 := by simp [asic_79_extension_truth_table, booleanAssignments_length]
+theorem asic_79_extension_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_79_extension_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_79_extension_truth_table_true_count : booleanTrueCount asic_79_extension_truth_table = 3 := by decide
+theorem asic_79_extension_truth_table_false_count : booleanFalseCount asic_79_extension_truth_table = 1 := by decide
+
+def asic_79_copies_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [validObjection, noticeAndAttachments, objectionCopy] =>
+        asic_79_copies validObjection noticeAndAttachments objectionCopy
+    | _ => false)
+theorem asic_79_copies_truth_table_row_count : asic_79_copies_truth_table.length = 8 := by simp [asic_79_copies_truth_table, booleanAssignments_length]
+theorem asic_79_copies_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_79_copies_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_79_copies_truth_table_true_count : booleanTrueCount asic_79_copies_truth_table = 1 := by decide
+theorem asic_79_copies_truth_table_false_count : booleanFalseCount asic_79_copies_truth_table = 7 := by decide
+
+def asic_79_decide_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [copiesProvided] =>
+        asic_79_decide copiesProvided
+    | _ => false)
+theorem asic_79_decide_truth_table_row_count : asic_79_decide_truth_table.length = 2 := by simp [asic_79_decide_truth_table, booleanAssignments_length]
+theorem asic_79_decide_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem asic_79_decide_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem asic_79_decide_truth_table_true_count : booleanTrueCount asic_79_decide_truth_table = 1 := by decide
+theorem asic_79_decide_truth_table_false_count : booleanFalseCount asic_79_decide_truth_table = 1 := by decide
+
+def asic_79_hearing_objection_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [validNotice, priorValidObjection, leave] =>
+        asic_79_hearing_objection validNotice priorValidObjection leave
+    | _ => false)
+theorem asic_79_hearing_objection_truth_table_row_count : asic_79_hearing_objection_truth_table.length = 8 := by simp [asic_79_hearing_objection_truth_table, booleanAssignments_length]
+theorem asic_79_hearing_objection_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_79_hearing_objection_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_79_hearing_objection_truth_table_true_count : booleanTrueCount asic_79_hearing_objection_truth_table = 1 := by decide
+theorem asic_79_hearing_objection_truth_table_false_count : booleanFalseCount asic_79_hearing_objection_truth_table = 7 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

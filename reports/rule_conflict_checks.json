@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "e3df0bf1ebfd0348c01dd8af689f7d817df3113c7d87fa597532f18044a58f06",
+  "scenarios_sha256": "b1607fa631d9f58a74bdc0ea9874d8c657b7c98ef29038558160cd8c16a1a858",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -21083,6 +21083,139 @@
           "source_key": "australian-securities-and-investments-commission-act-2001",
           "provision": "75",
           "sha256": "c50b29479d4357efa404b5827c7f8674eb42fbd90b6f8ea9898efed0a24639e1"
+        }
+      ]
+    },
+    {
+      "id": "asic-76-68-exclusion",
+      "interpretation": "Section 76 admission is subject to the section 68(3) exclusion.",
+      "expect": "disjoint",
+      "assignments": 512,
+      "enabled": 33,
+      "barred": 256,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_76_admit",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "76",
+          "sha256": "09085310058b304b2eb1655a8085a9c5f5306422013f324b0aff7c0580a7f278"
+        }
+      ]
+    },
+    {
+      "id": "asic-77-direct",
+      "interpretation": "Section 77 requires admissible direct evidence of the matter.",
+      "expect": "disjoint",
+      "assignments": 64,
+      "enabled": 7,
+      "barred": 32,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_77_admit",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "77",
+          "sha256": "76255f3f96c09e272fe878eca41948ad3e4a282b07046c86239dec939c448365"
+        }
+      ]
+    },
+    {
+      "id": "asic-77-unfulfilled-call",
+      "interpretation": "The fallback is unavailable where a required call is not made.",
+      "expect": "disjoint",
+      "assignments": 64,
+      "enabled": 7,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_77_admit",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "77",
+          "sha256": "76255f3f96c09e272fe878eca41948ad3e4a282b07046c86239dec939c448365"
+        }
+      ]
+    },
+    {
+      "id": "asic-78-cross-limit",
+      "interpretation": "Section 78 excludes evidence inadmissible on the specified cross-examination hypothesis.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_78_cross_limit",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "78",
+          "sha256": "617bb9de688a667d4a910c4ec06cf2bdb8fd41f4ee9099b5b3e6ec833bccc1e6"
+        }
+      ]
+    },
+    {
+      "id": "asic-79-notice-time",
+      "interpretation": "The optional notice must meet the 14-day lead time.",
+      "expect": "disjoint",
+      "assignments": 64,
+      "enabled": 1,
+      "barred": 32,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_79_notice",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "79",
+          "sha256": "680b67ed2dfdb0f4ce96af82192912888a13a8544ca331e8dbf061a9a0c2c0a9"
+        }
+      ]
+    },
+    {
+      "id": "asic-79-hearing-leave",
+      "interpretation": "Leave removes the subsection 79(7) objection bar.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_79_hearing_objection",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "79",
+          "sha256": "9d5db48de1dec03523bc79be8a3096c6860dfbfc0e36362767035bdbd51e1060"
+        }
+      ]
+    },
+    {
+      "id": "asic-79-prior",
+      "interpretation": "A valid prior objection removes the subsection 79(7) bar.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_79_hearing_objection",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "79",
+          "sha256": "9d5db48de1dec03523bc79be8a3096c6860dfbfc0e36362767035bdbd51e1060"
         }
       ]
     }

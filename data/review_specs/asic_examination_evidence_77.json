@@ -1,0 +1,115 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "77",
+  "provision_key": "v3:181365ff1adafd0d4d8e83d025ebf56093261b5a9cb6274f50edef63e02296f6",
+  "provision_sha256": "8c3b387ac8857632474f03892d86b92126fefa61b87ef8a1e89c9171ee1a1a84",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "77": {
+      "start": 0,
+      "end": 1044,
+      "sha256": "8c3b387ac8857632474f03892d86b92126fefa61b87ef8a1e89c9171ee1a1a84"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_77_unavailable",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "dead",
+        "unfit",
+        "outsideJurisdiction",
+        "impracticable",
+        "notFound",
+        "reasonableSteps"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "dead"
+          },
+          {
+            "var": "unfit"
+          },
+          {
+            "and": [
+              {
+                "var": "outsideJurisdiction"
+              },
+              {
+                "var": "impracticable"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "notFound"
+              },
+              {
+                "var": "reasonableSteps"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The court or tribunal may find the witness dead, unfit, outside and impracticable to secure, or unfindable after reasonable steps.",
+      "passage_ids": [
+        "77"
+      ]
+    },
+    {
+      "id": "asic_77_admit",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "directAdmissible",
+        "ownExamination",
+        "tendsToEstablish",
+        "appearsUnavailable",
+        "requiredToCall",
+        "called"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "directAdmissible"
+          },
+          {
+            "var": "ownExamination"
+          },
+          {
+            "var": "tendsToEstablish"
+          },
+          {
+            "or": [
+              {
+                "var": "appearsUnavailable"
+              },
+              {
+                "or": [
+                  {
+                    "not": {
+                      "var": "requiredToCall"
+                    }
+                  },
+                  {
+                    "var": "called"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "A qualifying statement is admissible if unavailability appears to the court or tribunal, or the fallback does not encounter an unfulfilled request to call the witness.",
+      "passage_ids": [
+        "77"
+      ]
+    }
+  ]
+}

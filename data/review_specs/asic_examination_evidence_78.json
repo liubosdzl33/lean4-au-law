@@ -1,0 +1,153 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "78",
+  "provision_key": "v3:6bb524b2b94ecd772966d33993b34c148c6c956aa3d4eca1cf5be94982df90f8",
+  "provision_sha256": "b729f9d3481b34476f2a8ca28c0df703906dc82b567d90208819b70ec29bc935",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "78": {
+      "start": 0,
+      "end": 1259,
+      "sha256": "b729f9d3481b34476f2a8ca28c0df703906dc82b567d90208819b70ec29bc935"
+    },
+    "78(1)": {
+      "start": 48,
+      "end": 197,
+      "sha256": "4a6900613b9eed8188d62e19cf8a6eb5a2cf9a3f37b285871dce7ada5635a4c2"
+    },
+    "78(2)": {
+      "start": 198,
+      "end": 601,
+      "sha256": "aa976a4a2e498a5352c065f65b730d0cc3229d17d701769b257797fd95812327"
+    },
+    "78(3)": {
+      "start": 602,
+      "end": 983,
+      "sha256": "17b2bca7754c520d66cf91937ca0e8bce2e391230701c200018757f529ec6eb9"
+    },
+    "78(4)": {
+      "start": 984,
+      "end": 1259,
+      "sha256": "3cf09388f8494ce46cd263f2b00814511c071216d94a8a4b59a70273dac714ea"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_78_weight",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "admitted77",
+        "elapsedConsidered",
+        "reasonsConsidered",
+        "circumstancesConsidered"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "admitted77"
+          },
+          {
+            "var": "elapsedConsidered"
+          },
+          {
+            "var": "reasonsConsidered"
+          },
+          {
+            "var": "circumstancesConsidered"
+          }
+        ]
+      },
+      "review_note": "Weight requires regard to elapsed time, possible reasons to conceal or misrepresent, and other relevant accuracy circumstances.",
+      "passage_ids": [
+        "78(2)"
+      ]
+    },
+    {
+      "id": "asic_78_credibility",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "admitted77",
+        "notCalled",
+        "credibilityEvidence",
+        "otherwiseAdmissible"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "admitted77"
+          },
+          {
+            "var": "notCalled"
+          },
+          {
+            "var": "credibilityEvidence"
+          },
+          {
+            "var": "otherwiseAdmissible"
+          }
+        ]
+      },
+      "review_note": "If not called, otherwise admissible evidence supporting or destroying credibility is admissible.",
+      "passage_ids": [
+        "78(3)"
+      ]
+    },
+    {
+      "id": "asic_78_inconsistent",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "admitted77",
+        "notCalled",
+        "inconsistentStatement"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "admitted77"
+          },
+          {
+            "var": "notCalled"
+          },
+          {
+            "var": "inconsistentStatement"
+          }
+        ]
+      },
+      "review_note": "If not called, evidence may show inconsistency with another statement made at any time.",
+      "passage_ids": [
+        "78(3)"
+      ]
+    },
+    {
+      "id": "asic_78_cross_limit",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "admitted77",
+        "inadmissibleIfDenied"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "admitted77"
+          },
+          {
+            "not": {
+              "var": "inadmissibleIfDenied"
+            }
+          }
+        ]
+      },
+      "review_note": "Evidence is not admissible under this section if it would be inadmissible on the specified cross-examination hypothesis.",
+      "passage_ids": [
+        "78(4)"
+      ]
+    }
+  ]
+}

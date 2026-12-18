@@ -177760,6 +177760,591 @@
       "excerpt_sha256": "c16b4b1a3485c8b4db91ff78fbe78ce228854dbf4b9444e27b2b6b242fc69259",
       "reviewed_on": "2026-12-18",
       "locator": "Part 3 — Investigations and information ‑ gathering / Division 8 — ASIC’s powers where non ‑ compliance with Part / section 75 Orders under this Division / subsection (5)"
+    },
+    {
+      "id": "asic_76_admit",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A statement is admissible against its maker unless a listed exception applies.",
+      "boolean_inputs": [
+        "ownExamination",
+        "againstPerson",
+        "excluded68",
+        "irrelevant",
+        "objection",
+        "qualifiedOther",
+        "otherTendered",
+        "privileged",
+        "objectionPrivilege"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "ownExamination"
+          },
+          {
+            "var": "againstPerson"
+          },
+          {
+            "not": {
+              "var": "excluded68"
+            }
+          },
+          {
+            "not": {
+              "and": [
+                {
+                  "var": "irrelevant"
+                },
+                {
+                  "var": "objection"
+                }
+              ]
+            }
+          },
+          {
+            "not": {
+              "and": [
+                {
+                  "var": "qualifiedOther"
+                },
+                {
+                  "not": {
+                    "var": "otherTendered"
+                  }
+                },
+                {
+                  "var": "objection"
+                }
+              ]
+            }
+          },
+          {
+            "not": {
+              "and": [
+                {
+                  "var": "privileged"
+                },
+                {
+                  "var": "objectionPrivilege"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "76",
+      "provision_key": "v3:1e08f6b17deb1e030c899546ff1ff0ba45308e8747205998228dbadf08c884ba",
+      "extractor_version": 5,
+      "excerpt_sha256": "a37f9fd8bc19535fdac07afb631e2010841644c86e82e6ca3b988a4a15c60503",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 9 — Evidentiary use of certain material / section 76 Statements made at an examination: proceedings against examinee / subsection (1)"
+    },
+    {
+      "id": "asic_76_joint",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The rule also applies in jointly heard proceedings against another person.",
+      "boolean_inputs": [
+        "againstPerson",
+        "jointProceeding"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "againstPerson"
+          },
+          {
+            "var": "jointProceeding"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "76",
+      "provision_key": "v3:1e08f6b17deb1e030c899546ff1ff0ba45308e8747205998228dbadf08c884ba",
+      "extractor_version": 5,
+      "excerpt_sha256": "a37f9fd8bc19535fdac07afb631e2010841644c86e82e6ca3b988a4a15c60503",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 9 — Evidentiary use of certain material / section 76 Statements made at an examination: proceedings against examinee / subsection (2)"
+    },
+    {
+      "id": "asic_76_record",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A signed or otherwise prescribed-authenticated written record is prima facie evidence of recorded statements.",
+      "boolean_inputs": [
+        "writtenRecord",
+        "signed24_2",
+        "prescribedAuthentication"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "writtenRecord"
+          },
+          {
+            "or": [
+              {
+                "var": "signed24_2"
+              },
+              {
+                "var": "prescribedAuthentication"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "76",
+      "provision_key": "v3:1e08f6b17deb1e030c899546ff1ff0ba45308e8747205998228dbadf08c884ba",
+      "extractor_version": 5,
+      "excerpt_sha256": "a37f9fd8bc19535fdac07afb631e2010841644c86e82e6ca3b988a4a15c60503",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 9 — Evidentiary use of certain material / section 76 Statements made at an examination: proceedings against examinee / subsection (3)"
+    },
+    {
+      "id": "asic_77_unavailable",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The court or tribunal may find the witness dead, unfit, outside and impracticable to secure, or unfindable after reasonable steps.",
+      "boolean_inputs": [
+        "dead",
+        "unfit",
+        "outsideJurisdiction",
+        "impracticable",
+        "notFound",
+        "reasonableSteps"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "dead"
+          },
+          {
+            "var": "unfit"
+          },
+          {
+            "and": [
+              {
+                "var": "outsideJurisdiction"
+              },
+              {
+                "var": "impracticable"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "notFound"
+              },
+              {
+                "var": "reasonableSteps"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "77",
+      "provision_key": "v3:181365ff1adafd0d4d8e83d025ebf56093261b5a9cb6274f50edef63e02296f6",
+      "extractor_version": 5,
+      "excerpt_sha256": "8c3b387ac8857632474f03892d86b92126fefa61b87ef8a1e89c9171ee1a1a84",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 9 — Evidentiary use of certain material / section 77 Statements made at an examination: other proceedings"
+    },
+    {
+      "id": "asic_77_admit",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A qualifying statement is admissible if unavailability appears to the court or tribunal, or the fallback does not encounter an unfulfilled request to call the witness.",
+      "boolean_inputs": [
+        "directAdmissible",
+        "ownExamination",
+        "tendsToEstablish",
+        "appearsUnavailable",
+        "requiredToCall",
+        "called"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "directAdmissible"
+          },
+          {
+            "var": "ownExamination"
+          },
+          {
+            "var": "tendsToEstablish"
+          },
+          {
+            "or": [
+              {
+                "var": "appearsUnavailable"
+              },
+              {
+                "or": [
+                  {
+                    "not": {
+                      "var": "requiredToCall"
+                    }
+                  },
+                  {
+                    "var": "called"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "77",
+      "provision_key": "v3:181365ff1adafd0d4d8e83d025ebf56093261b5a9cb6274f50edef63e02296f6",
+      "extractor_version": 5,
+      "excerpt_sha256": "8c3b387ac8857632474f03892d86b92126fefa61b87ef8a1e89c9171ee1a1a84",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 9 — Evidentiary use of certain material / section 77 Statements made at an examination: other proceedings"
+    },
+    {
+      "id": "asic_78_weight",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Weight requires regard to elapsed time, possible reasons to conceal or misrepresent, and other relevant accuracy circumstances.",
+      "boolean_inputs": [
+        "admitted77",
+        "elapsedConsidered",
+        "reasonsConsidered",
+        "circumstancesConsidered"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "admitted77"
+          },
+          {
+            "var": "elapsedConsidered"
+          },
+          {
+            "var": "reasonsConsidered"
+          },
+          {
+            "var": "circumstancesConsidered"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "78",
+      "provision_key": "v3:6bb524b2b94ecd772966d33993b34c148c6c956aa3d4eca1cf5be94982df90f8",
+      "extractor_version": 5,
+      "excerpt_sha256": "b729f9d3481b34476f2a8ca28c0df703906dc82b567d90208819b70ec29bc935",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 9 — Evidentiary use of certain material / section 78 Weight of evidence admitted under section 77 / subsection (2)"
+    },
+    {
+      "id": "asic_78_credibility",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "If not called, otherwise admissible evidence supporting or destroying credibility is admissible.",
+      "boolean_inputs": [
+        "admitted77",
+        "notCalled",
+        "credibilityEvidence",
+        "otherwiseAdmissible"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "admitted77"
+          },
+          {
+            "var": "notCalled"
+          },
+          {
+            "var": "credibilityEvidence"
+          },
+          {
+            "var": "otherwiseAdmissible"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "78",
+      "provision_key": "v3:6bb524b2b94ecd772966d33993b34c148c6c956aa3d4eca1cf5be94982df90f8",
+      "extractor_version": 5,
+      "excerpt_sha256": "b729f9d3481b34476f2a8ca28c0df703906dc82b567d90208819b70ec29bc935",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 9 — Evidentiary use of certain material / section 78 Weight of evidence admitted under section 77 / subsection (3)"
+    },
+    {
+      "id": "asic_78_inconsistent",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "If not called, evidence may show inconsistency with another statement made at any time.",
+      "boolean_inputs": [
+        "admitted77",
+        "notCalled",
+        "inconsistentStatement"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "admitted77"
+          },
+          {
+            "var": "notCalled"
+          },
+          {
+            "var": "inconsistentStatement"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "78",
+      "provision_key": "v3:6bb524b2b94ecd772966d33993b34c148c6c956aa3d4eca1cf5be94982df90f8",
+      "extractor_version": 5,
+      "excerpt_sha256": "b729f9d3481b34476f2a8ca28c0df703906dc82b567d90208819b70ec29bc935",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 9 — Evidentiary use of certain material / section 78 Weight of evidence admitted under section 77 / subsection (3)"
+    },
+    {
+      "id": "asic_78_cross_limit",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Evidence is not admissible under this section if it would be inadmissible on the specified cross-examination hypothesis.",
+      "boolean_inputs": [
+        "admitted77",
+        "inadmissibleIfDenied"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "admitted77"
+          },
+          {
+            "not": {
+              "var": "inadmissibleIfDenied"
+            }
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "78",
+      "provision_key": "v3:6bb524b2b94ecd772966d33993b34c148c6c956aa3d4eca1cf5be94982df90f8",
+      "extractor_version": 5,
+      "excerpt_sha256": "b729f9d3481b34476f2a8ca28c0df703906dc82b567d90208819b70ec29bc935",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 9 — Evidentiary use of certain material / section 78 Weight of evidence admitted under section 77 / subsection (4)"
+    },
+    {
+      "id": "asic_79_notice",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The adducing party may give the specified written notice at least 14 days before the first hearing day, with statements set out or attached.",
+      "boolean_inputs": [
+        "written",
+        "otherParty",
+        "beforeAtLeast14",
+        "willApplyStatements",
+        "willApplyEvidence",
+        "specifies"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "written"
+          },
+          {
+            "var": "otherParty"
+          },
+          {
+            "var": "beforeAtLeast14"
+          },
+          {
+            "var": "willApplyStatements"
+          },
+          {
+            "var": "willApplyEvidence"
+          },
+          {
+            "var": "specifies"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "79",
+      "provision_key": "v3:a9d59df6302b7b8cb4734bccb7e19f6dbb5a2f41a7b8a79861bc8b72aec7cc67",
+      "extractor_version": 5,
+      "excerpt_sha256": "021e7e91d91b97faf08a6a52c5387d39df7a63242884a45023c86fd7e7f5c67b",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 9 — Evidentiary use of certain material / section 79 Objection to admission of statements made at examination / subsection (1)"
+    },
+    {
+      "id": "asic_79_object",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A written objection specifies statements and grounds for each within the applicable period.",
+      "boolean_inputs": [
+        "afterNotice",
+        "timely",
+        "written",
+        "specifiesStatements",
+        "groundsEach"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "afterNotice"
+          },
+          {
+            "var": "timely"
+          },
+          {
+            "var": "written"
+          },
+          {
+            "var": "specifiesStatements"
+          },
+          {
+            "var": "groundsEach"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "79",
+      "provision_key": "v3:a9d59df6302b7b8cb4734bccb7e19f6dbb5a2f41a7b8a79861bc8b72aec7cc67",
+      "extractor_version": 5,
+      "excerpt_sha256": "021e7e91d91b97faf08a6a52c5387d39df7a63242884a45023c86fd7e7f5c67b",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 9 — Evidentiary use of certain material / section 79 Objection to admission of statements made at examination / subsection (3)"
+    },
+    {
+      "id": "asic_79_extension",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The period may be extended by the court or tribunal or agreement of the parties concerned.",
+      "boolean_inputs": [
+        "courtOrTribunal",
+        "agreement"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "courtOrTribunal"
+          },
+          {
+            "var": "agreement"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "79",
+      "provision_key": "v3:a9d59df6302b7b8cb4734bccb7e19f6dbb5a2f41a7b8a79861bc8b72aec7cc67",
+      "extractor_version": 5,
+      "excerpt_sha256": "021e7e91d91b97faf08a6a52c5387d39df7a63242884a45023c86fd7e7f5c67b",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 9 — Evidentiary use of certain material / section 79 Objection to admission of statements made at examination / subsection (4)"
+    },
+    {
+      "id": "asic_79_copies",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "On receiving a subsection 3 notice the adducing party must give the court or tribunal the notices and accompanying writing.",
+      "boolean_inputs": [
+        "validObjection",
+        "noticeAndAttachments",
+        "objectionCopy"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "validObjection"
+          },
+          {
+            "var": "noticeAndAttachments"
+          },
+          {
+            "var": "objectionCopy"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "79",
+      "provision_key": "v3:a9d59df6302b7b8cb4734bccb7e19f6dbb5a2f41a7b8a79861bc8b72aec7cc67",
+      "extractor_version": 5,
+      "excerpt_sha256": "021e7e91d91b97faf08a6a52c5387d39df7a63242884a45023c86fd7e7f5c67b",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 9 — Evidentiary use of certain material / section 79 Objection to admission of statements made at examination / subsection (5)"
+    },
+    {
+      "id": "asic_79_decide",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "If subsection 5 is complied with, objections may be determined preliminarily or deferred.",
+      "boolean_inputs": [
+        "copiesProvided"
+      ],
+      "formula": {
+        "var": "copiesProvided"
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "79",
+      "provision_key": "v3:a9d59df6302b7b8cb4734bccb7e19f6dbb5a2f41a7b8a79861bc8b72aec7cc67",
+      "extractor_version": 5,
+      "excerpt_sha256": "021e7e91d91b97faf08a6a52c5387d39df7a63242884a45023c86fd7e7f5c67b",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 9 — Evidentiary use of certain material / section 79 Objection to admission of statements made at examination / subsection (6)"
+    },
+    {
+      "id": "asic_79_hearing_objection",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "After valid notice, an objection at hearing is barred unless previously validly made or leave is given.",
+      "boolean_inputs": [
+        "validNotice",
+        "priorValidObjection",
+        "leave"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "validNotice"
+          },
+          {
+            "not": {
+              "or": [
+                {
+                  "var": "priorValidObjection"
+                },
+                {
+                  "var": "leave"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "79",
+      "provision_key": "v3:a9d59df6302b7b8cb4734bccb7e19f6dbb5a2f41a7b8a79861bc8b72aec7cc67",
+      "extractor_version": 5,
+      "excerpt_sha256": "021e7e91d91b97faf08a6a52c5387d39df7a63242884a45023c86fd7e7f5c67b",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 9 — Evidentiary use of certain material / section 79 Objection to admission of statements made at examination / subsection (7)"
+    },
+    {
+      "id": "asic_79_notice_days",
+      "kind": "reviewed_natural_constant",
+      "review_note": "The notice is given not less than 14 days before the first hearing day.",
+      "unit": "days",
+      "value": 14,
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "79",
+      "provision_key": "v3:a9d59df6302b7b8cb4734bccb7e19f6dbb5a2f41a7b8a79861bc8b72aec7cc67",
+      "extractor_version": 5,
+      "excerpt_sha256": "021e7e91d91b97faf08a6a52c5387d39df7a63242884a45023c86fd7e7f5c67b",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 9 — Evidentiary use of certain material / section 79 Objection to admission of statements made at examination / subsection (1)"
+    },
+    {
+      "id": "asic_79_objection_days",
+      "kind": "reviewed_natural_constant",
+      "review_note": "The objection period is 14 days after notice, subject to extension.",
+      "unit": "days",
+      "value": 14,
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "79",
+      "provision_key": "v3:a9d59df6302b7b8cb4734bccb7e19f6dbb5a2f41a7b8a79861bc8b72aec7cc67",
+      "extractor_version": 5,
+      "excerpt_sha256": "021e7e91d91b97faf08a6a52c5387d39df7a63242884a45023c86fd7e7f5c67b",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 9 — Evidentiary use of certain material / section 79 Objection to admission of statements made at examination / subsection (3)"
     }
   ]
 }

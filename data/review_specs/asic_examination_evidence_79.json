@@ -1,0 +1,248 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "79",
+  "provision_key": "v3:a9d59df6302b7b8cb4734bccb7e19f6dbb5a2f41a7b8a79861bc8b72aec7cc67",
+  "provision_sha256": "021e7e91d91b97faf08a6a52c5387d39df7a63242884a45023c86fd7e7f5c67b",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "79": {
+      "start": 0,
+      "end": 2016,
+      "sha256": "021e7e91d91b97faf08a6a52c5387d39df7a63242884a45023c86fd7e7f5c67b"
+    },
+    "79(1)": {
+      "start": 60,
+      "end": 480,
+      "sha256": "d8b356a41227f8dc4371ac0f472481488ffa98f3a4b0c58c8b42603cfccfb281"
+    },
+    "79(2)": {
+      "start": 481,
+      "end": 598,
+      "sha256": "5c499b410f1f9ac853abd2412bf8405fe0ea46b73b0d9e4b9bd248243178555e"
+    },
+    "79(3)": {
+      "start": 599,
+      "end": 925,
+      "sha256": "41c279d38c0cd72dcd1a4332d3295e1ecb746f95ad454740d7faaa0c3124948b"
+    },
+    "79(4)": {
+      "start": 926,
+      "end": 1057,
+      "sha256": "04a526b413e0278b4ecd9d766704be602ddbf2197f5cc5c1586f7990ffd052e4"
+    },
+    "79(5)": {
+      "start": 1058,
+      "end": 1324,
+      "sha256": "9981ece2b414e637a0062f1947aee5ae53d8ec82cdf551e8f08f7c8dcf1ee3d1"
+    },
+    "79(6)": {
+      "start": 1325,
+      "end": 1562,
+      "sha256": "8f52ef8bdfb7c3fc50e97b1c8dd9d5ced4b9e87d33ee549283939cb86734030c"
+    },
+    "79(7)": {
+      "start": 1563,
+      "end": 2016,
+      "sha256": "c6399ec1d63ae3d64498673a04055de0913ecde38d9041f5b97618c246d61587"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_79_notice",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "written",
+        "otherParty",
+        "beforeAtLeast14",
+        "willApplyStatements",
+        "willApplyEvidence",
+        "specifies"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "written"
+          },
+          {
+            "var": "otherParty"
+          },
+          {
+            "var": "beforeAtLeast14"
+          },
+          {
+            "var": "willApplyStatements"
+          },
+          {
+            "var": "willApplyEvidence"
+          },
+          {
+            "var": "specifies"
+          }
+        ]
+      },
+      "review_note": "The adducing party may give the specified written notice at least 14 days before the first hearing day, with statements set out or attached.",
+      "passage_ids": [
+        "79(1)"
+      ]
+    },
+    {
+      "id": "asic_79_object",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "afterNotice",
+        "timely",
+        "written",
+        "specifiesStatements",
+        "groundsEach"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "afterNotice"
+          },
+          {
+            "var": "timely"
+          },
+          {
+            "var": "written"
+          },
+          {
+            "var": "specifiesStatements"
+          },
+          {
+            "var": "groundsEach"
+          }
+        ]
+      },
+      "review_note": "A written objection specifies statements and grounds for each within the applicable period.",
+      "passage_ids": [
+        "79(3)"
+      ]
+    },
+    {
+      "id": "asic_79_extension",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "courtOrTribunal",
+        "agreement"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "courtOrTribunal"
+          },
+          {
+            "var": "agreement"
+          }
+        ]
+      },
+      "review_note": "The period may be extended by the court or tribunal or agreement of the parties concerned.",
+      "passage_ids": [
+        "79(4)"
+      ]
+    },
+    {
+      "id": "asic_79_copies",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "validObjection",
+        "noticeAndAttachments",
+        "objectionCopy"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "validObjection"
+          },
+          {
+            "var": "noticeAndAttachments"
+          },
+          {
+            "var": "objectionCopy"
+          }
+        ]
+      },
+      "review_note": "On receiving a subsection 3 notice the adducing party must give the court or tribunal the notices and accompanying writing.",
+      "passage_ids": [
+        "79(5)"
+      ]
+    },
+    {
+      "id": "asic_79_decide",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "6",
+      "boolean_inputs": [
+        "copiesProvided"
+      ],
+      "formula": {
+        "var": "copiesProvided"
+      },
+      "review_note": "If subsection 5 is complied with, objections may be determined preliminarily or deferred.",
+      "passage_ids": [
+        "79(6)"
+      ]
+    },
+    {
+      "id": "asic_79_hearing_objection",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "7",
+      "boolean_inputs": [
+        "validNotice",
+        "priorValidObjection",
+        "leave"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "validNotice"
+          },
+          {
+            "not": {
+              "or": [
+                {
+                  "var": "priorValidObjection"
+                },
+                {
+                  "var": "leave"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "review_note": "After valid notice, an objection at hearing is barred unless previously validly made or leave is given.",
+      "passage_ids": [
+        "79(7)"
+      ]
+    },
+    {
+      "id": "asic_79_notice_days",
+      "kind": "reviewed_natural_constant",
+      "subsection": "1",
+      "value": 14,
+      "unit": "days",
+      "review_note": "The notice is given not less than 14 days before the first hearing day.",
+      "passage_ids": [
+        "79(1)"
+      ]
+    },
+    {
+      "id": "asic_79_objection_days",
+      "kind": "reviewed_natural_constant",
+      "subsection": "3",
+      "value": 14,
+      "unit": "days",
+      "review_note": "The objection period is 14 days after notice, subject to extension.",
+      "passage_ids": [
+        "79(3)"
+      ]
+    }
+  ]
+}

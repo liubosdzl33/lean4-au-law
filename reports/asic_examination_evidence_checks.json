@@ -1,0 +1,65 @@
+{
+  "model_sha256": "9a505693f8e266b573e1fd00caf8411129b8e44f832d7f04f920bb31a743afac",
+  "spec_sha256": {
+    "76": "f92aee14d7a32c961a23f98b96dcaae3bcaca754a8e315b2de25005fad30f7a6",
+    "77": "0818bd233b25ca2c05374ae5e6f2ce1b00a7a1bb2e96437e41730348b6e572b3",
+    "78": "22a477fb8b66ef880f757108a1af40b6037b6c6dd86a2c8eda537d0fdab1599b",
+    "79": "582a760306380150fb07d34ee23b82ada1aeccd6c5a7b30f1a853ca1318abf91"
+  },
+  "draft_sha256": "43d68f4f5bc396bdbad584de6619747bce4bf19aa69cda7c27482acf6c917f65",
+  "checks": [
+    {
+      "scenario": "admit76",
+      "assignments": 256
+    },
+    {
+      "scenario": "unavailable",
+      "assignments": 64
+    },
+    {
+      "scenario": "admit77",
+      "assignments": 2048
+    },
+    {
+      "scenario": "weight",
+      "assignments": 16
+    },
+    {
+      "scenario": "notice79",
+      "assignments": 160
+    },
+    {
+      "scenario": "objection79",
+      "assignments": 640
+    },
+    {
+      "scenario": "hearing-bar",
+      "assignments": 8
+    }
+  ],
+  "draft_review": [
+    {
+      "provision": "76",
+      "note": "The draft omits the qualified-statement objection, privilege objection and prima facie record rule."
+    },
+    {
+      "provision": "77",
+      "note": "The draft conflates being outside the hearing jurisdiction with being unfindable and omits the fallback call request."
+    },
+    {
+      "provision": "78",
+      "note": "The draft suggests a fixed direction for weight. The model requires consideration without assigning a weight."
+    },
+    {
+      "provision": "79",
+      "note": "The initial notice is optional. The model distinguishes its validity, objections, extensions and the hearing bar."
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 2503,
+    "generated_tokens": 692,
+    "load_duration_ns": 542447113,
+    "total_duration_ns": 7733680671
+  },
+  "limits": "Relevance, privilege, apparent unavailability and legal day counts are supplied. These examples do not establish legal correctness."
+}

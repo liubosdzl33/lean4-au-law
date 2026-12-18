@@ -1,0 +1,164 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "76",
+  "provision_key": "v3:1e08f6b17deb1e030c899546ff1ff0ba45308e8747205998228dbadf08c884ba",
+  "provision_sha256": "a37f9fd8bc19535fdac07afb631e2010841644c86e82e6ca3b988a4a15c60503",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "76": {
+      "start": 0,
+      "end": 1469,
+      "sha256": "a37f9fd8bc19535fdac07afb631e2010841644c86e82e6ca3b988a4a15c60503"
+    },
+    "76(1)": {
+      "start": 67,
+      "end": 954,
+      "sha256": "b94b7a48ab68928395cad6ed8f1692eafa0f2589b7ecee14dbf22acfb6998241"
+    },
+    "76(2)": {
+      "start": 955,
+      "end": 1097,
+      "sha256": "4a08bc089f149a36bc7b697c4b13de8033086dcda7a4e7e793c0cc19ece1c257"
+    },
+    "76(3)": {
+      "start": 1098,
+      "end": 1469,
+      "sha256": "eed462d00910171b9a876b83711170f3ab89a2d44418dc9c098985e588df1b71"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_76_admit",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "ownExamination",
+        "againstPerson",
+        "excluded68",
+        "irrelevant",
+        "objection",
+        "qualifiedOther",
+        "otherTendered",
+        "privileged",
+        "objectionPrivilege"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "ownExamination"
+          },
+          {
+            "var": "againstPerson"
+          },
+          {
+            "not": {
+              "var": "excluded68"
+            }
+          },
+          {
+            "not": {
+              "and": [
+                {
+                  "var": "irrelevant"
+                },
+                {
+                  "var": "objection"
+                }
+              ]
+            }
+          },
+          {
+            "not": {
+              "and": [
+                {
+                  "var": "qualifiedOther"
+                },
+                {
+                  "not": {
+                    "var": "otherTendered"
+                  }
+                },
+                {
+                  "var": "objection"
+                }
+              ]
+            }
+          },
+          {
+            "not": {
+              "and": [
+                {
+                  "var": "privileged"
+                },
+                {
+                  "var": "objectionPrivilege"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "review_note": "A statement is admissible against its maker unless a listed exception applies.",
+      "passage_ids": [
+        "76(1)"
+      ]
+    },
+    {
+      "id": "asic_76_joint",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "againstPerson",
+        "jointProceeding"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "againstPerson"
+          },
+          {
+            "var": "jointProceeding"
+          }
+        ]
+      },
+      "review_note": "The rule also applies in jointly heard proceedings against another person.",
+      "passage_ids": [
+        "76(2)"
+      ]
+    },
+    {
+      "id": "asic_76_record",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "writtenRecord",
+        "signed24_2",
+        "prescribedAuthentication"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "writtenRecord"
+          },
+          {
+            "or": [
+              {
+                "var": "signed24_2"
+              },
+              {
+                "var": "prescribedAuthentication"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "A signed or otherwise prescribed-authenticated written record is prima facie evidence of recorded statements.",
+      "passage_ids": [
+        "76(3)"
+      ]
+    }
+  ]
+}

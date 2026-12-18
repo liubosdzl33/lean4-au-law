@@ -35270,6 +35270,283 @@
       },
       "expect": "disjoint",
       "interpretation": "The non-compliance screen requires failure to comply with an order in force."
+    },
+    {
+      "id": "asic-76-68-exclusion",
+      "variables": [
+        "own",
+        "against",
+        "excluded",
+        "irrelevant",
+        "object",
+        "qualified",
+        "tendered",
+        "privileged",
+        "privilegeObject"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_76_admit",
+          "inputs": {
+            "ownExamination": {
+              "var": "own"
+            },
+            "againstPerson": {
+              "var": "against"
+            },
+            "excluded68": {
+              "var": "excluded"
+            },
+            "irrelevant": {
+              "var": "irrelevant"
+            },
+            "objection": {
+              "var": "object"
+            },
+            "qualifiedOther": {
+              "var": "qualified"
+            },
+            "otherTendered": {
+              "var": "tendered"
+            },
+            "privileged": {
+              "var": "privileged"
+            },
+            "objectionPrivilege": {
+              "var": "privilegeObject"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "excluded"
+      },
+      "expect": "disjoint",
+      "interpretation": "Section 76 admission is subject to the section 68(3) exclusion."
+    },
+    {
+      "id": "asic-77-direct",
+      "variables": [
+        "direct",
+        "own",
+        "tends",
+        "unavailable",
+        "required",
+        "called"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_77_admit",
+          "inputs": {
+            "directAdmissible": {
+              "var": "direct"
+            },
+            "ownExamination": {
+              "var": "own"
+            },
+            "tendsToEstablish": {
+              "var": "tends"
+            },
+            "appearsUnavailable": {
+              "var": "unavailable"
+            },
+            "requiredToCall": {
+              "var": "required"
+            },
+            "called": {
+              "var": "called"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "direct"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Section 77 requires admissible direct evidence of the matter."
+    },
+    {
+      "id": "asic-77-unfulfilled-call",
+      "variables": [
+        "direct",
+        "own",
+        "tends",
+        "unavailable",
+        "required",
+        "called"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_77_admit",
+          "inputs": {
+            "directAdmissible": {
+              "var": "direct"
+            },
+            "ownExamination": {
+              "var": "own"
+            },
+            "tendsToEstablish": {
+              "var": "tends"
+            },
+            "appearsUnavailable": {
+              "var": "unavailable"
+            },
+            "requiredToCall": {
+              "var": "required"
+            },
+            "called": {
+              "var": "called"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "not": {
+              "var": "unavailable"
+            }
+          },
+          {
+            "var": "required"
+          },
+          {
+            "not": {
+              "var": "called"
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "The fallback is unavailable where a required call is not made."
+    },
+    {
+      "id": "asic-78-cross-limit",
+      "variables": [
+        "admitted",
+        "denied"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_78_cross_limit",
+          "inputs": {
+            "admitted77": {
+              "var": "admitted"
+            },
+            "inadmissibleIfDenied": {
+              "var": "denied"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "denied"
+      },
+      "expect": "disjoint",
+      "interpretation": "Section 78 excludes evidence inadmissible on the specified cross-examination hypothesis."
+    },
+    {
+      "id": "asic-79-notice-time",
+      "variables": [
+        "written",
+        "party",
+        "before",
+        "statements",
+        "evidence",
+        "specifies"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_79_notice",
+          "inputs": {
+            "written": {
+              "var": "written"
+            },
+            "otherParty": {
+              "var": "party"
+            },
+            "beforeAtLeast14": {
+              "var": "before"
+            },
+            "willApplyStatements": {
+              "var": "statements"
+            },
+            "willApplyEvidence": {
+              "var": "evidence"
+            },
+            "specifies": {
+              "var": "specifies"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "before"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The optional notice must meet the 14-day lead time."
+    },
+    {
+      "id": "asic-79-hearing-leave",
+      "variables": [
+        "valid",
+        "prior",
+        "leave"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_79_hearing_objection",
+          "inputs": {
+            "validNotice": {
+              "var": "valid"
+            },
+            "priorValidObjection": {
+              "var": "prior"
+            },
+            "leave": {
+              "var": "leave"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "leave"
+      },
+      "expect": "disjoint",
+      "interpretation": "Leave removes the subsection 79(7) objection bar."
+    },
+    {
+      "id": "asic-79-prior",
+      "variables": [
+        "valid",
+        "prior",
+        "leave"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_79_hearing_objection",
+          "inputs": {
+            "validNotice": {
+              "var": "valid"
+            },
+            "priorValidObjection": {
+              "var": "prior"
+            },
+            "leave": {
+              "var": "leave"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "prior"
+      },
+      "expect": "disjoint",
+      "interpretation": "A valid prior objection removes the subsection 79(7) bar."
     }
   ]
 }

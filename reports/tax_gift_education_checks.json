@@ -1,0 +1,19 @@
+{
+  "source_key": "income-tax-assessment-act-1997",
+  "version_id": "C2026C00471",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "evidence_sha256": "69bbeaff7353224600583bc2bf7e03a447b53ed77d9a544dcbb57d2b2ed03dda",
+  "model_sha256": "14852641d7a98d0d546ad1dee0745650220c1176d34066b28da2a93ad22af186",
+  "finite_cases": {
+    "formalDeclaration": 16,
+    "declaredPurpose30": 16,
+    "declaredFacilities30": 16,
+    "purposeScreen30": 1024,
+    "residentialUse35": 32,
+    "provider35": 32,
+    "ruralHostel35": 8,
+    "hostelFundItem2111": 64
+  },
+  "total_cases": 1208,
+  "limits": "Selected necessary screens only. Other Division 30 requirements and legal findings remain open."
+}

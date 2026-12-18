@@ -159,5 +159,12 @@
     "source_pins": "data/acts_instrument_powers_source.json",
     "model_path": "LeanAuLaw/Commonwealth/ActsInstrumentPowers.lean",
     "label": "Acts instrument powers"
+  },
+  {
+    "source_key": "income-tax-assessment-act-1997",
+    "version_id": "C2026C00471",
+    "source_pins": "data/tax_gift_education_source.json",
+    "model_path": "LeanAuLaw/Commonwealth/TaxGiftEducation.lean",
+    "label": "Education gift conditions"
   }
 ]

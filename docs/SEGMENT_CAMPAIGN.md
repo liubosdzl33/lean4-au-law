@@ -1,5 +1,8 @@
 # Continuous source-segment drafting
 
+The [Lean export guide](SEGMENT_LEAN_EXPORT.md) packages checked drafts into
+source-bound, unreviewed Lean shards for review.
+
 See the [second GPU worker guide](SECOND_GPU_WORKER.md) for partitioning work across computers.
 
 The [campaign runner](../tools/run_segment_campaign.py) processes pinned

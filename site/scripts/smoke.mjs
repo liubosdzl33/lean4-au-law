@@ -120,6 +120,12 @@ try {
   await page.getByRole('searchbox', { name: 'Find in this file' }).fill('theorem variation_cannot_preserve_excess');
   await page.getByRole('button', { name: 'Next match' }).click();
   await page.locator('.selected-line').getByText(/theorem variation_cannot_preserve_excess/).waitFor();
+  await page.goto(base + '#/laws/' + encodeURIComponent('income-tax-assessment-act-1997:C2026C00471'));
+  await page.getByRole('link', { name: /Education gift conditions/ }).click();
+  await page.getByRole('heading', { name: 'Inspect Lean source' }).waitFor();
+  await page.getByRole('searchbox', { name: 'Find in this file' }).fill('theorem fund_item_requires_public_fund');
+  await page.getByRole('button', { name: 'Next match' }).click();
+  await page.locator('.selected-line').getByText(/theorem fund_item_requires_public_fund/).waitFor();
   await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Law index', exact: true }).click();
   await page.getByRole('searchbox', { name: 'Search laws' }).fill('Commonwealth Electoral Act 1918');
   await page.locator('.law-table tbody tr').getByRole('link', { name: 'Commonwealth Electoral Act 1918' }).click();

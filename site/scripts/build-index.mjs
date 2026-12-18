@@ -7,6 +7,9 @@ const root = dirname(site);
 const content = join(site, 'public/content');
 const leanSources = join(site, 'public/lean-source');
 const curated = {
+  'docs/TAX_GIFT_EDUCATION.md': ['Legal models', 'Education gift conditions', 'Explore tertiary-purpose and rural-hostel gift screens.'],
+  'reports/tax_gift_education_conflicts.md': ['Methods & evidence', 'Education gift interactions', 'Inspect selected gift conditions and local draft disagreements.'],
+  'docs/SEGMENT_LEAN_EXPORT.md': ['Project operations', 'Export local drafts to Lean', 'Package and verify source-bound unreviewed proposals in Lean shards.'],
   'docs/ACTS_INSTRUMENT_POWERS.md': ['Legal models', 'Acts instrument powers', 'Explore instrument powers, ongoing conditions and limits.'],
   'reports/acts_instrument_powers_conflicts.md': ['Methods & evidence', 'Acts instrument interactions', 'Inspect power limits and local drafting disagreements.'],
   'docs/ACTS_CONSTRUCTION_DEFAULTS.md': ['Legal models', 'Acts construction defaults', 'Explore reference, material, evidence and time defaults.'],

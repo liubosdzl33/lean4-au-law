@@ -1,0 +1,541 @@
+{
+  "config": {
+    "source_key": "income-tax-assessment-act-1997",
+    "version_id": "C2026C00471",
+    "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+    "model": "qwen3:8b",
+    "jobs": {
+      "30-30(2)": {
+        "binding": {
+          "section": "30-30",
+          "focus": "2",
+          "start": 640,
+          "end": 722,
+          "sha256": "ec9a7071f9eb19b020c65f6ce4727a8b73a9f64c6ed49ec57625958f121bd31b",
+          "provision_key": "v3:9625501b3b0415f69954dc8a2168ed747b407536caede32b36216c0ce51195d7"
+        },
+        "task": "Determine whether the declaration satisfies the form requirement.",
+        "inputs": [
+          "in_writing",
+          "signed_by_minister"
+        ]
+      },
+      "30-35(2)": {
+        "binding": {
+          "section": "30-35",
+          "focus": "2",
+          "start": 242,
+          "end": 592,
+          "sha256": "8cdeb309cabea515841d24cb31347848f8b15cc79d88f7fdefdb901878d5ddb3",
+          "provision_key": "v3:6a264c3aab858b15e05feadb3ff5e3387605c0545d411712e29cd04900ee4244"
+        },
+        "task": "Determine whether the residential use conditions are met.",
+        "inputs": [
+          "used_or_planned",
+          "principally_residential",
+          "students_usually_rural",
+          "qualifying_education",
+          "school_same_area"
+        ]
+      },
+      "30-35(4)": {
+        "binding": {
+          "section": "30-35",
+          "focus": "4",
+          "start": 697,
+          "end": 1042,
+          "sha256": "9efed575f0bb697c0a2cdd4b7adaca58f03ae64de2013b2e81b1cd0618864174",
+          "provision_key": "v3:6a264c3aab858b15e05feadb3ff5e3387605c0545d411712e29cd04900ee4244"
+        },
+        "task": "Determine whether the accommodation provider meets subsection (4).",
+        "inputs": [
+          "government",
+          "public_authority",
+          "company",
+          "nonprofit_members",
+          "constitution_prohibits_distributions"
+        ]
+      }
+    }
+  },
+  "drafts": {
+    "30-30(2)": {
+      "binding": {
+        "section": "30-30",
+        "focus": "2",
+        "start": 640,
+        "end": 722,
+        "sha256": "ec9a7071f9eb19b020c65f6ce4727a8b73a9f64c6ed49ec57625958f121bd31b",
+        "provision_key": "v3:9625501b3b0415f69954dc8a2168ed747b407536caede32b36216c0ce51195d7"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1694.94,
+            "prompt_sha256": "d64deb7562f2d399a5303ee0dc1b519e66d325eab73ab1a6e641c1f780f0557a",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 348,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 151,
+            "load_duration_ns": 131486737,
+            "input_vocabulary": [
+              "in_writing",
+              "signed_by_minister"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "form_requirement_satisfied",
+        "meaning": "true means the declaration meets the form requirements as stated",
+        "inputs": [
+          "in_writing",
+          "signed_by_minister"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "in_writing",
+              "value": true
+            },
+            {
+              "input": "signed_by_minister",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "does not model the content or validity of the declaration beyond form",
+          "does not model the specific requirements of subsection (1)",
+          "does not model the legal consequences of satisfying the form requirement"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "in_writing"
+          },
+          {
+            "var": "signed_by_minister"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 82,
+        "sha256": "ec9a7071f9eb19b020c65f6ce4727a8b73a9f64c6ed49ec57625958f121bd31b",
+        "truth_table_rows": 4,
+        "true_rows": 1
+      },
+      "comparison": {
+        "cases": 4,
+        "mismatches": []
+      }
+    },
+    "30-35(2)": {
+      "binding": {
+        "section": "30-35",
+        "focus": "2",
+        "start": 242,
+        "end": 592,
+        "sha256": "8cdeb309cabea515841d24cb31347848f8b15cc79d88f7fdefdb901878d5ddb3",
+        "provision_key": "v3:6a264c3aab858b15e05feadb3ff5e3387605c0545d411712e29cd04900ee4244"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3107.44,
+            "prompt_sha256": "0be33112cc2e708c3c34689c96cbb93ce93f61e6883511a337afef8da87ce2d4",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 417,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 237,
+            "load_duration_ns": 133533277,
+            "input_vocabulary": [
+              "used_or_planned",
+              "principally_residential",
+              "students_usually_rural",
+              "qualifying_education",
+              "school_same_area"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "residential_use_conditions_met",
+        "meaning": "true means the building is used or planned to be used principally for residential accommodation of students meeting the criteria",
+        "inputs": [
+          "used_or_planned",
+          "principally_residential",
+          "students_usually_rural",
+          "qualifying_education",
+          "school_same_area"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "used_or_planned",
+              "value": true
+            },
+            {
+              "input": "principally_residential",
+              "value": true
+            },
+            {
+              "input": "students_usually_rural",
+              "value": true
+            },
+            {
+              "input": "qualifying_education",
+              "value": true
+            },
+            {
+              "input": "school_same_area",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "Does not model the specific educational programs or disability criteria",
+          "Does not model the exact definition of 'rural area'",
+          "Does not model the exact definition of 'primary or secondary education'"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "used_or_planned"
+          },
+          {
+            "var": "principally_residential"
+          },
+          {
+            "var": "students_usually_rural"
+          },
+          {
+            "var": "qualifying_education"
+          },
+          {
+            "var": "school_same_area"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 349,
+        "sha256": "506a82c34187302c985e6a73b63355aefc1f54228fd25a2c083b348837ff9785",
+        "truth_table_rows": 32,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "comparison": {
+        "cases": 32,
+        "mismatches": []
+      }
+    },
+    "30-35(4)": {
+      "binding": {
+        "section": "30-35",
+        "focus": "4",
+        "start": 697,
+        "end": 1042,
+        "sha256": "9efed575f0bb697c0a2cdd4b7adaca58f03ae64de2013b2e81b1cd0618864174",
+        "provision_key": "v3:6a264c3aab858b15e05feadb3ff5e3387605c0545d411712e29cd04900ee4244"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3555.78,
+            "prompt_sha256": "59aaf4a9835968c5dfd08cc3e70e1b4df4d2ec0a961ae58173f50025f47f2349",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 433,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 253,
+            "load_duration_ns": 133611969,
+            "input_vocabulary": [
+              "government",
+              "public_authority",
+              "company",
+              "nonprofit_members",
+              "constitution_prohibits_distributions"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "accommodation_provider_meets_subsection_4",
+        "meaning": "true means the accommodation provider satisfies the condition in subsection (4) of section 30-35",
+        "inputs": [
+          "government",
+          "public_authority",
+          "company",
+          "nonprofit_members",
+          "constitution_prohibits_distributions"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "government",
+              "value": true
+            },
+            {
+              "input": "public_authority",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "company",
+              "value": true
+            },
+            {
+              "input": "nonprofit_members",
+              "value": false
+            },
+            {
+              "input": "constitution_prohibits_distributions",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "does not model the requirement that the accommodation must be 'residential' as defined in the Act",
+          "does not model the requirement that the accommodation must be 'provided by' the entity",
+          "does not model the requirement that the accommodation must be for 'rural schools hostel buildings'"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "government"
+              },
+              {
+                "var": "public_authority"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "company"
+              },
+              {
+                "not": {
+                  "var": "nonprofit_members"
+                }
+              },
+              {
+                "var": "constitution_prohibits_distributions"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 130,
+        "sha256": "a295c828efbab7b180e8472c7d8dc3f06102db9d8447de514769cee146307f95",
+        "truth_table_rows": 32,
+        "true_rows": 11,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "comparison": {
+        "cases": 32,
+        "mismatches": [
+          {
+            "inputs": {
+              "government": false,
+              "public_authority": false,
+              "company": true,
+              "nonprofit_members": false,
+              "constitution_prohibits_distributions": true
+            },
+            "candidate": true,
+            "reference": false
+          },
+          {
+            "inputs": {
+              "government": false,
+              "public_authority": false,
+              "company": true,
+              "nonprofit_members": true,
+              "constitution_prohibits_distributions": true
+            },
+            "candidate": false,
+            "reference": true
+          },
+          {
+            "inputs": {
+              "government": false,
+              "public_authority": true,
+              "company": false,
+              "nonprofit_members": false,
+              "constitution_prohibits_distributions": false
+            },
+            "candidate": false,
+            "reference": true
+          },
+          {
+            "inputs": {
+              "government": false,
+              "public_authority": true,
+              "company": false,
+              "nonprofit_members": false,
+              "constitution_prohibits_distributions": true
+            },
+            "candidate": false,
+            "reference": true
+          },
+          {
+            "inputs": {
+              "government": false,
+              "public_authority": true,
+              "company": false,
+              "nonprofit_members": true,
+              "constitution_prohibits_distributions": false
+            },
+            "candidate": false,
+            "reference": true
+          },
+          {
+            "inputs": {
+              "government": false,
+              "public_authority": true,
+              "company": false,
+              "nonprofit_members": true,
+              "constitution_prohibits_distributions": true
+            },
+            "candidate": false,
+            "reference": true
+          },
+          {
+            "inputs": {
+              "government": false,
+              "public_authority": true,
+              "company": true,
+              "nonprofit_members": false,
+              "constitution_prohibits_distributions": false
+            },
+            "candidate": false,
+            "reference": true
+          },
+          {
+            "inputs": {
+              "government": false,
+              "public_authority": true,
+              "company": true,
+              "nonprofit_members": true,
+              "constitution_prohibits_distributions": false
+            },
+            "candidate": false,
+            "reference": true
+          },
+          {
+            "inputs": {
+              "government": false,
+              "public_authority": true,
+              "company": true,
+              "nonprofit_members": true,
+              "constitution_prohibits_distributions": true
+            },
+            "candidate": false,
+            "reference": true
+          },
+          {
+            "inputs": {
+              "government": true,
+              "public_authority": false,
+              "company": false,
+              "nonprofit_members": false,
+              "constitution_prohibits_distributions": false
+            },
+            "candidate": false,
+            "reference": true
+          },
+          {
+            "inputs": {
+              "government": true,
+              "public_authority": false,
+              "company": false,
+              "nonprofit_members": false,
+              "constitution_prohibits_distributions": true
+            },
+            "candidate": false,
+            "reference": true
+          },
+          {
+            "inputs": {
+              "government": true,
+              "public_authority": false,
+              "company": false,
+              "nonprofit_members": true,
+              "constitution_prohibits_distributions": false
+            },
+            "candidate": false,
+            "reference": true
+          },
+          {
+            "inputs": {
+              "government": true,
+              "public_authority": false,
+              "company": false,
+              "nonprofit_members": true,
+              "constitution_prohibits_distributions": true
+            },
+            "candidate": false,
+            "reference": true
+          },
+          {
+            "inputs": {
+              "government": true,
+              "public_authority": false,
+              "company": true,
+              "nonprofit_members": false,
+              "constitution_prohibits_distributions": false
+            },
+            "candidate": false,
+            "reference": true
+          },
+          {
+            "inputs": {
+              "government": true,
+              "public_authority": false,
+              "company": true,
+              "nonprofit_members": true,
+              "constitution_prohibits_distributions": false
+            },
+            "candidate": false,
+            "reference": true
+          },
+          {
+            "inputs": {
+              "government": true,
+              "public_authority": false,
+              "company": true,
+              "nonprofit_members": true,
+              "constitution_prohibits_distributions": true
+            },
+            "candidate": false,
+            "reference": true
+          }
+        ]
+      }
+    }
+  }
+}

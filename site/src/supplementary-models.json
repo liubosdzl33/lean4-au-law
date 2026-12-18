@@ -47,5 +47,12 @@
     "source_pins": "data/foreign_resident_discount_source.json",
     "model_path": "LeanAuLaw/Commonwealth/ForeignResidentDiscount.lean",
     "label": "Foreign-resident capital gains discount"
+  },
+  {
+    "source_key": "income-tax-assessment-act-1997",
+    "version_id": "C2026C00558",
+    "source_pins": "data/discount_acquisition_timing_source.json",
+    "model_path": "LeanAuLaw/Commonwealth/DiscountAcquisitionTiming.lean",
+    "label": "Discount acquisition timing"
   }
 ]

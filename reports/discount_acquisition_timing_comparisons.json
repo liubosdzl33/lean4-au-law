@@ -1,0 +1,102 @@
+{
+  "source_sha256": "99a56941d707d29c0cc4bbb724e1a97c24bd9a6baee0953f3a317ed5463eaac2",
+  "drafts_sha256": "705d9f271351c218ae8597b3621325414a68c710e9562e39f1cb36c811d848c8",
+  "model_sha256": "841f25bdc747612a5b966ef3b66e15f1e4697a821a04cd92aed84d1ebe09cb8a",
+  "checks_sha256": "80bdba0944647971d44122b944ad7f06f5a2105f55cbfbf08bab2f9bf8045fba",
+  "usage": {
+    "attempts": 3,
+    "prompt_tokens": 1719,
+    "generated_tokens": 624,
+    "attempts_without_usage": 0
+  },
+  "comparisons": [
+    {
+      "section": "115-30(2)",
+      "status": "compared",
+      "cases": 8,
+      "disagreements": 8,
+      "witnesses": [
+        {
+          "inputs": {
+            "event_eight": false,
+            "beneficiary_interest": false,
+            "holding_test": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "event_eight": false,
+            "beneficiary_interest": false,
+            "holding_test": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "event_eight": false,
+            "beneficiary_interest": true,
+            "holding_test": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "event_eight": false,
+            "beneficiary_interest": true,
+            "holding_test": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "event_eight": true,
+            "beneficiary_interest": false,
+            "holding_test": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "event_eight": true,
+            "beneficiary_interest": false,
+            "holding_test": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "event_eight": true,
+            "beneficiary_interest": true,
+            "holding_test": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "event_eight": true,
+            "beneficiary_interest": true,
+            "holding_test": true
+          },
+          "draft": true,
+          "model": false
+        }
+      ]
+    },
+    {
+      "section": "115-34(1)",
+      "status": "no valid draft",
+      "cases": 0,
+      "disagreements": null,
+      "witnesses": []
+    }
+  ],
+  "limits": "Draft comparisons use supplied findings and the sections 115-30 and 115-34."
+}

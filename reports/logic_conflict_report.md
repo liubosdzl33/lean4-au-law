@@ -5595,3 +5595,7 @@ The [housing interaction report](affordable_housing_conflicts.md) covers selecte
 ## Foreign-resident discount
 
 The [foreign-resident interaction report](foreign_resident_discount_conflicts.md) covers selected percentage and new-dwelling routes.
+
+## Discount acquisition timing
+
+The [timing interaction report](discount_acquisition_timing_conflicts.md) checks selected rollover and inheritance exceptions.

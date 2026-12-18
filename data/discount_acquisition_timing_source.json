@@ -1,0 +1,9 @@
+{
+  "source_key": "income-tax-assessment-act-1997",
+  "version_id": "C2026C00558",
+  "source_sha256": "99a56941d707d29c0cc4bbb724e1a97c24bd9a6baee0953f3a317ed5463eaac2",
+  "source_url": "https://www.legislation.gov.au/C2004A05138/2026-12-01/2026-12-01/text/original/epub",
+  "model_path": "LeanAuLaw/Commonwealth/DiscountAcquisitionTiming.lean",
+  "bridge_sha256": "14a8070cd848e6637098679e2da3560d7ac4eb23da2de7d2e2d10c8563d0f51d",
+  "evidence_sha256": "b2371298e85e3740e9699566d8e9589a1e389699c72526e38938fff93fa5ff17"
+}

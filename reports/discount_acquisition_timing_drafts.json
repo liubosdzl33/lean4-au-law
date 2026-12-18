@@ -1,0 +1,226 @@
+{
+  "config": {
+    "source_key": "income-tax-assessment-act-1997",
+    "version_id": "C2026C00558",
+    "source_sha256": "99a56941d707d29c0cc4bbb724e1a97c24bd9a6baee0953f3a317ed5463eaac2",
+    "model": "qwen3:8b",
+    "jobs": {
+      "115-30(2)": {
+        "section": "115-30",
+        "focus": "2",
+        "task": "Determine whether trustee asset holding time counts for the selected test.",
+        "inputs": [
+          "event_eight",
+          "beneficiary_interest",
+          "holding_test"
+        ]
+      },
+      "115-34(1)": {
+        "section": "115-34",
+        "focus": "1",
+        "task": "Determine whether section 115-34 applies to the share.",
+        "inputs": [
+          "share",
+          "event_occurs",
+          "held_under_twelve_months",
+          "qualifying_rollover"
+        ]
+      }
+    }
+  },
+  "drafts": {
+    "115-30(2)": {
+      "binding": {
+        "section": "115-30",
+        "focus": "2",
+        "start": 4581,
+        "end": 4960,
+        "text_sha256": "1dee6146ffd7ca39ae246bf8907ac40fd5105d06f787831afbd06f1edc534f17"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2230.61,
+            "prompt_sha256": "dd19836cf01b0057d5b16c4f3c4a8e0a8321ff1ca94cc6f8b537fe1454c2fd4f",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 432,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 181,
+            "load_duration_ns": 132658541,
+            "input_vocabulary": [
+              "event_eight",
+              "beneficiary_interest",
+              "holding_test"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "trustee_asset_holding_time_counts",
+        "meaning": "true means the trustee's asset holding time is considered for the selected test",
+        "inputs": [
+          "event_eight",
+          "beneficiary_interest",
+          "holding_test"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "event_eight",
+              "value": true
+            },
+            {
+              "input": "beneficiary_interest",
+              "value": true
+            },
+            {
+              "input": "holding_test",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "trustee_asset_holding_time_counts is not affected by the note in L2",
+          "trustee_asset_holding_time_counts is not modeled in relation to L3"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "event_eight"
+          },
+          {
+            "var": "beneficiary_interest"
+          },
+          {
+            "var": "holding_test"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 248,
+        "sha256": "82ebfeb9ef0207c92811d19c57c7eae0b81c5cdab4cd6c6e4dff42e2011911b9",
+        "truth_table_rows": 8,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_trustee_asset_holding_time_counts (arg_event_eight arg_beneficiary_interest arg_holding_test : Bool) : Bool :=\n  (arg_event_eight && arg_beneficiary_interest && arg_holding_test)\ntheorem candidate_trustee_asset_holding_time_counts_has_true_case : candidate_trustee_asset_holding_time_counts true true true = true := by decide\ntheorem candidate_trustee_asset_holding_time_counts_has_false_case : candidate_trustee_asset_holding_time_counts false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "115-34(1)": {
+      "binding": {
+        "section": "115-34",
+        "focus": "1",
+        "start": 101,
+        "end": 1091,
+        "text_sha256": "28cb2f23ca2e35a3ef1bf913d0fae365972885401094188eac3245dd29800968"
+      },
+      "status": "failed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2604.55,
+            "prompt_sha256": "08266b85f1604fef55ed5818e00c70a50da7d7cda050446c1eead1f9b0facc4c",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 625,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 211,
+            "load_duration_ns": 126660465,
+            "input_vocabulary": [
+              "share",
+              "event_occurs",
+              "held_under_twelve_months",
+              "qualifying_rollover"
+            ]
+          },
+          "error": "declare all supplied input names",
+          "candidate": {
+            "name": "section_115_34_applies",
+            "meaning": "true means the section applies to the share",
+            "inputs": [
+              "event_occurs",
+              "held_under_twelve_months",
+              "qualifying_rollover"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "event_occurs",
+                  "value": true
+                },
+                {
+                  "input": "held_under_twelve_months",
+                  "value": true
+                },
+                {
+                  "input": "qualifying_rollover",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3",
+            "limitations": [
+              "the specific type of qualifying rollover (Subdivisions 122-A, 122-B, 124-N) is not modeled",
+              "the requirement that the share was acquired as a replacement asset is not fully captured",
+              "the connection to CGT assets and businesses is not explicitly modeled"
+            ]
+          }
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2853.82,
+            "prompt_sha256": "b13e4f6b345beed08c318470c5d67df999e0c9350a3b4c41b6fb2171d13160f1",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 662,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 232,
+            "load_duration_ns": 130039172,
+            "input_vocabulary": [
+              "share",
+              "event_occurs",
+              "held_under_twelve_months",
+              "qualifying_rollover"
+            ]
+          },
+          "error": "declare all supplied input names",
+          "candidate": {
+            "name": "section_115_34_applies",
+            "meaning": "true means the section applies to the share",
+            "inputs": [
+              "event_occurs",
+              "held_under_twelve_months",
+              "qualifying_rollover"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "event_occurs",
+                  "value": true
+                },
+                {
+                  "input": "held_under_twelve_months",
+                  "value": true
+                },
+                {
+                  "input": "qualifying_rollover",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3",
+            "limitations": [
+              "the specific type of qualifying rollover (Subdivision 122-A, 122-B, or 124-N) is not modeled",
+              "the requirement that the share is 'your share' is not modeled",
+              "the requirement that the CGT event happens to the share is not fully modeled beyond 'event_occurs'"
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

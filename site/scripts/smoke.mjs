@@ -253,6 +253,11 @@ try {
   await page.getByRole('searchbox', { name: 'Find in this file' }).fill('def percentage115');
   await page.getByRole('button', { name: 'Next match' }).click();
   await page.locator('.selected-line').getByText(/def percentage115/).waitFor();
+  await page.goto(base + '#/laws/income-tax-assessment-act-1997%3AC2026C00558');
+  await page.getByRole('link', { name: 'Discount acquisition timing →' }).click();
+  await page.getByRole('searchbox', { name: 'Find in this file' }).fill('def holdingAfter34');
+  await page.getByRole('button', { name: 'Next match' }).click();
+  await page.locator('.selected-line').getByText(/def holdingAfter34/).waitFor();
   await page.goto(base + '#/laws');
   await page.getByRole('searchbox', { name: 'Search laws' }).fill('Income Tax Assessment Act 1997');
   await page.locator('.law-table tbody').getByRole('link', { name: 'Income Tax Assessment Act 1997', exact: true }).first().click();

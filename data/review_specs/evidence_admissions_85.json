@@ -1,0 +1,147 @@
+{
+  "source_key": "evidence-act-1995",
+  "version_id": "C2025C00340",
+  "source_sha256": "d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313",
+  "provision": "85",
+  "provision_key": "v3:45bcfa04d6c3e87ad48c4baf57c30d0d522e7e616e058401e6595a6f3881ebfb",
+  "provision_sha256": "c14f4a1a1dd9b7badbf5e9ebaca7822b6f6c9e6b1198ee8be9959f5a8e425a10",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "85": {
+      "start": 0,
+      "end": 1517,
+      "sha256": "c14f4a1a1dd9b7badbf5e9ebaca7822b6f6c9e6b1198ee8be9959f5a8e425a10"
+    },
+    "85(1)": {
+      "start": 65,
+      "end": 737,
+      "sha256": "70f5b299bcaca8e3e7f96ec68cde7a5c4b1700010bc819fa2ef72fb5484a8ae1"
+    },
+    "85(2)": {
+      "start": 738,
+      "end": 931,
+      "sha256": "c38bef4d643b0ad07fb7006506a9572637942c572687e2c153398dd62789771e"
+    },
+    "85(3)": {
+      "start": 932,
+      "end": 1517,
+      "sha256": "79725600fafe5851a5807678b2bb13a1f00a0006dd1f92471ec73635c11670ea"
+    }
+  },
+  "rules": [
+    {
+      "id": "evidence_admissions_reliability_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "criminal",
+        "defendant",
+        "toOrInPresenceOfOfficialInvestigatingAtTime",
+        "resultedFromAct",
+        "otherPersonCapable",
+        "knownOrReasonablyBelieved"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "criminal"
+          },
+          {
+            "var": "defendant"
+          },
+          {
+            "or": [
+              {
+                "var": "toOrInPresenceOfOfficialInvestigatingAtTime"
+              },
+              {
+                "and": [
+                  {
+                    "var": "resultedFromAct"
+                  },
+                  {
+                    "var": "otherPersonCapable"
+                  },
+                  {
+                    "var": "knownOrReasonablyBelieved"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The defendant admission must be in criminal proceedings and either to or in the presence of an official then investigating an offence or possible offence, or result from an act by a person capable of influencing prosecution and known or reasonably believed by the defendant to be so capable.",
+      "passage_ids": [
+        "85(1)"
+      ]
+    },
+    {
+      "id": "evidence_admissions_reliability_bar",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "inScope",
+        "truthUnlikelyAdverselyAffected"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "inScope"
+          },
+          {
+            "not": {
+              "var": "truthUnlikelyAdverselyAffected"
+            }
+          }
+        ]
+      },
+      "review_note": "Within subsection (1), evidence is inadmissible unless the circumstances make it unlikely the truth was adversely affected. The court supplies that evaluative finding.",
+      "passage_ids": [
+        "85(2)"
+      ]
+    },
+    {
+      "id": "evidence_admissions_reliability_factors",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "relevantCharacteristicsConsidered",
+        "responseToQuestioning",
+        "questionNatureAndMannerConsidered",
+        "threatsPromisesInducementsConsidered"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "relevantCharacteristicsConsidered"
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "responseToQuestioning"
+                }
+              },
+              {
+                "and": [
+                  {
+                    "var": "questionNatureAndMannerConsidered"
+                  },
+                  {
+                    "var": "threatsPromisesInducementsConsidered"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The court must consider relevant conditions and characteristics and, for a response to questioning, the nature and manner of questions and threats, promises or other inducements. Other relevant matters are not excluded.",
+      "passage_ids": [
+        "85(3)"
+      ]
+    }
+  ]
+}

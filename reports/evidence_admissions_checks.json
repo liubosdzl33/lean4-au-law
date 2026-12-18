@@ -1,0 +1,35 @@
+{
+  "specs_sha256": {
+    "evidence_admissions_84.json": "c1e63ce52ec083f16a4f740bf72d20eb458575caa172bedf6b11cd137471041a",
+    "evidence_admissions_85.json": "9f25a98835596acf1f6fb23bf720ccc621bfe8deacd9b95fc0e671c4fbe0c7f9",
+    "evidence_admissions_86.json": "d5d1db32a63edca65378f263aa9accba4561cf396260a3f84318017c0710bebc",
+    "evidence_admissions_87.json": "453fc8305f9055afdfa580cef2d5761fa0c281c061ffbd026a340fd9c09bba73",
+    "evidence_admissions_88.json": "ffdaf2b36bbdf56c725d6b771476d14633c19af39f355475d6ddf4947e84d7f5",
+    "evidence_admissions_89.json": "91aa63f0409c53b8e72712adbe37393c2d9489b0edeb49072e6942ea3e4e83ee",
+    "evidence_admissions_90.json": "b02f18b945de3ee2f4617904b14f445b4ccbc2a48c090d4560b149ffb2f8980f"
+  },
+  "model_sha256": "aadc39bdebadfced8faab096ab03818981366808c7614e9d956d576617fb8d44",
+  "generated_sha256": "40ec2264243ea1cb71a0b0738e3e632dd1770fedd3f91b44382b72b88434fe49",
+  "cases": {
+    "conduct_bar": 4,
+    "reliability_scope": 64,
+    "reliability_bar": 4,
+    "reliability_factors": 16,
+    "oral_record_scope": 16,
+    "oral_record_document": 4,
+    "oral_record_acknowledged": 16,
+    "oral_record_bar": 32,
+    "authority_admission": 32,
+    "authority_hearsay_exception": 16,
+    "maker_finding": 4,
+    "silence_scope": 8,
+    "silence_inference_bar": 4,
+    "silence_evidence_bar": 4,
+    "silence_fact_in_issue": 4,
+    "discretion_to_exclude": 8,
+    "reliabilityComposition": 128,
+    "oralRecordComposition": 64
+  },
+  "assignments": 428,
+  "limits": "Supplied findings determine scope and judicial evaluations. A false bar does not establish admissibility. Discretion does not compel exclusion."
+}

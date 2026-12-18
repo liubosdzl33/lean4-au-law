@@ -5749,6 +5749,354 @@ theorem evidence_interlocutory_source_exception_depends_on_partyAdducesSourceEvi
 theorem evidence_interlocutory_source_exception_rejecting_assignment :
     evidence_interlocutory_source_exception false false = false := rfl
 
+/- Reviewed on 2026-12-19. Section 84(1) bars admission unless the court is satisfied the admission and its making were not influenced by the specified conduct or threat. Subsection (2) requires the opposing party to raise the issue. The output is the section 84 bar.
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.4 — Admissions / section 84 Exclusion of admissions influenced by violence and certain other conduct.
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: 3e4785eb2a35d8882ada43490c39ab6c759f58a16b6f3dd7bc9cef62111cad2c. -/
+def evidence_admissions_conduct_bar (issueRaisedByOpposingParty courtSatisfiedNoInfluence : Bool) : Bool :=
+  (issueRaisedByOpposingParty && (!courtSatisfiedNoInfluence))
+theorem evidence_admissions_conduct_bar_satisfying_assignment :
+    evidence_admissions_conduct_bar true false = true := rfl
+theorem evidence_admissions_conduct_bar_depends_on_issueRaisedByOpposingParty :
+    (evidence_admissions_conduct_bar false false = false) ∧
+      evidence_admissions_conduct_bar true false = true := by constructor <;> rfl
+theorem evidence_admissions_conduct_bar_depends_on_courtSatisfiedNoInfluence :
+    (evidence_admissions_conduct_bar true false = true) ∧
+      evidence_admissions_conduct_bar true true = false := by constructor <;> rfl
+theorem evidence_admissions_conduct_bar_rejecting_assignment :
+    evidence_admissions_conduct_bar false false = false := rfl
+
+/- Reviewed on 2026-12-19. The defendant admission must be in criminal proceedings and either to or in the presence of an official then investigating an offence or possible offence, or result from an act by a person capable of influencing prosecution and known or reasonably believed by the defendant to be so capable.
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.4 — Admissions / section 85 Criminal proceedings: reliability of admissions by defendants / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: c14f4a1a1dd9b7badbf5e9ebaca7822b6f6c9e6b1198ee8be9959f5a8e425a10. -/
+def evidence_admissions_reliability_scope (criminal defendant toOrInPresenceOfOfficialInvestigatingAtTime resultedFromAct otherPersonCapable knownOrReasonablyBelieved : Bool) : Bool :=
+  (criminal && defendant && (toOrInPresenceOfOfficialInvestigatingAtTime || (resultedFromAct && otherPersonCapable && knownOrReasonablyBelieved)))
+theorem evidence_admissions_reliability_scope_satisfying_assignment :
+    evidence_admissions_reliability_scope true true false true true true = true := rfl
+theorem evidence_admissions_reliability_scope_depends_on_criminal :
+    (evidence_admissions_reliability_scope false true false true true true = false) ∧
+      evidence_admissions_reliability_scope true true false true true true = true := by constructor <;> rfl
+theorem evidence_admissions_reliability_scope_depends_on_defendant :
+    (evidence_admissions_reliability_scope true false false true true true = false) ∧
+      evidence_admissions_reliability_scope true true false true true true = true := by constructor <;> rfl
+theorem evidence_admissions_reliability_scope_depends_on_toOrInPresenceOfOfficialInvestigatingAtTime :
+    (evidence_admissions_reliability_scope true true false false false false = false) ∧
+      evidence_admissions_reliability_scope true true true false false false = true := by constructor <;> rfl
+theorem evidence_admissions_reliability_scope_depends_on_resultedFromAct :
+    (evidence_admissions_reliability_scope true true false false true true = false) ∧
+      evidence_admissions_reliability_scope true true false true true true = true := by constructor <;> rfl
+theorem evidence_admissions_reliability_scope_depends_on_otherPersonCapable :
+    (evidence_admissions_reliability_scope true true false true false true = false) ∧
+      evidence_admissions_reliability_scope true true false true true true = true := by constructor <;> rfl
+theorem evidence_admissions_reliability_scope_depends_on_knownOrReasonablyBelieved :
+    (evidence_admissions_reliability_scope true true false true true false = false) ∧
+      evidence_admissions_reliability_scope true true false true true true = true := by constructor <;> rfl
+theorem evidence_admissions_reliability_scope_rejecting_assignment :
+    evidence_admissions_reliability_scope false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. Within subsection (1), evidence is inadmissible unless the circumstances make it unlikely the truth was adversely affected. The court supplies that evaluative finding.
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.4 — Admissions / section 85 Criminal proceedings: reliability of admissions by defendants / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: c14f4a1a1dd9b7badbf5e9ebaca7822b6f6c9e6b1198ee8be9959f5a8e425a10. -/
+def evidence_admissions_reliability_bar (inScope truthUnlikelyAdverselyAffected : Bool) : Bool :=
+  (inScope && (!truthUnlikelyAdverselyAffected))
+theorem evidence_admissions_reliability_bar_satisfying_assignment :
+    evidence_admissions_reliability_bar true false = true := rfl
+theorem evidence_admissions_reliability_bar_depends_on_inScope :
+    (evidence_admissions_reliability_bar false false = false) ∧
+      evidence_admissions_reliability_bar true false = true := by constructor <;> rfl
+theorem evidence_admissions_reliability_bar_depends_on_truthUnlikelyAdverselyAffected :
+    (evidence_admissions_reliability_bar true false = true) ∧
+      evidence_admissions_reliability_bar true true = false := by constructor <;> rfl
+theorem evidence_admissions_reliability_bar_rejecting_assignment :
+    evidence_admissions_reliability_bar false false = false := rfl
+
+/- Reviewed on 2026-12-19. The court must consider relevant conditions and characteristics and, for a response to questioning, the nature and manner of questions and threats, promises or other inducements. Other relevant matters are not excluded.
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.4 — Admissions / section 85 Criminal proceedings: reliability of admissions by defendants / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: c14f4a1a1dd9b7badbf5e9ebaca7822b6f6c9e6b1198ee8be9959f5a8e425a10. -/
+def evidence_admissions_reliability_factors (relevantCharacteristicsConsidered responseToQuestioning questionNatureAndMannerConsidered threatsPromisesInducementsConsidered : Bool) : Bool :=
+  (relevantCharacteristicsConsidered && ((!responseToQuestioning) || (questionNatureAndMannerConsidered && threatsPromisesInducementsConsidered)))
+theorem evidence_admissions_reliability_factors_satisfying_assignment :
+    evidence_admissions_reliability_factors true false false false = true := rfl
+theorem evidence_admissions_reliability_factors_depends_on_relevantCharacteristicsConsidered :
+    (evidence_admissions_reliability_factors false false false false = false) ∧
+      evidence_admissions_reliability_factors true false false false = true := by constructor <;> rfl
+theorem evidence_admissions_reliability_factors_depends_on_responseToQuestioning :
+    (evidence_admissions_reliability_factors true false false false = true) ∧
+      evidence_admissions_reliability_factors true true false false = false := by constructor <;> rfl
+theorem evidence_admissions_reliability_factors_depends_on_questionNatureAndMannerConsidered :
+    (evidence_admissions_reliability_factors true true false true = false) ∧
+      evidence_admissions_reliability_factors true true true true = true := by constructor <;> rfl
+theorem evidence_admissions_reliability_factors_depends_on_threatsPromisesInducementsConsidered :
+    (evidence_admissions_reliability_factors true true true false = false) ∧
+      evidence_admissions_reliability_factors true true true true = true := by constructor <;> rfl
+theorem evidence_admissions_reliability_factors_rejecting_assignment :
+    evidence_admissions_reliability_factors false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. Subsection (1) limits the section to a defendant oral admission to an investigating official in response to the official’s question or representation in a criminal proceeding.
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.4 — Admissions / section 86 Exclusion of records of oral questioning / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: f6b8c2324d56818f237ca38c48b24a1909b266c0b4d4234256ea032e1ccf309d. -/
+def evidence_admissions_oral_record_scope (criminal defendantOralAdmission toInvestigatingOfficial inResponseToQuestionOrRepresentation : Bool) : Bool :=
+  (criminal && defendantOralAdmission && toInvestigatingOfficial && inResponseToQuestionOrRepresentation)
+theorem evidence_admissions_oral_record_scope_satisfying_assignment :
+    evidence_admissions_oral_record_scope true true true true = true := rfl
+theorem evidence_admissions_oral_record_scope_depends_on_criminal :
+    (evidence_admissions_oral_record_scope false true true true = false) ∧
+      evidence_admissions_oral_record_scope true true true true = true := by constructor <;> rfl
+theorem evidence_admissions_oral_record_scope_depends_on_defendantOralAdmission :
+    (evidence_admissions_oral_record_scope true false true true = false) ∧
+      evidence_admissions_oral_record_scope true true true true = true := by constructor <;> rfl
+theorem evidence_admissions_oral_record_scope_depends_on_toInvestigatingOfficial :
+    (evidence_admissions_oral_record_scope true true false true = false) ∧
+      evidence_admissions_oral_record_scope true true true true = true := by constructor <;> rfl
+theorem evidence_admissions_oral_record_scope_depends_on_inResponseToQuestionOrRepresentation :
+    (evidence_admissions_oral_record_scope true true true false = false) ∧
+      evidence_admissions_oral_record_scope true true true true = true := by constructor <;> rfl
+theorem evidence_admissions_oral_record_scope_rejecting_assignment :
+    evidence_admissions_oral_record_scope false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The definition excludes sound recordings and their transcripts, and recordings of visual images and sounds or transcripts of the sounds so recorded. The output assumes an item otherwise qualifying as a document.
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.4 — Admissions / section 86 Exclusion of records of oral questioning / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: f6b8c2324d56818f237ca38c48b24a1909b266c0b4d4234256ea032e1ccf309d. -/
+def evidence_admissions_oral_record_document (soundRecordingOrTranscript audiovisualRecordingOrSoundTranscript : Bool) : Bool :=
+  ((!soundRecordingOrTranscript) && (!audiovisualRecordingOrSoundTranscript))
+theorem evidence_admissions_oral_record_document_satisfying_assignment :
+    evidence_admissions_oral_record_document false false = true := rfl
+theorem evidence_admissions_oral_record_document_depends_on_soundRecordingOrTranscript :
+    (evidence_admissions_oral_record_document false false = true) ∧
+      evidence_admissions_oral_record_document true false = false := by constructor <;> rfl
+theorem evidence_admissions_oral_record_document_depends_on_audiovisualRecordingOrSoundTranscript :
+    (evidence_admissions_oral_record_document false false = true) ∧
+      evidence_admissions_oral_record_document false true = false := by constructor <;> rfl
+theorem evidence_admissions_oral_record_document_rejecting_assignment :
+    evidence_admissions_oral_record_document false true = false := rfl
+
+/- Reviewed on 2026-12-19. Acknowledgment of a true record must be made by signing, initialling or otherwise marking the document.
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.4 — Admissions / section 86 Exclusion of records of oral questioning / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: f6b8c2324d56818f237ca38c48b24a1909b266c0b4d4234256ea032e1ccf309d. -/
+def evidence_admissions_oral_record_acknowledged (acknowledgedTrue signed initialled otherwiseMarked : Bool) : Bool :=
+  (acknowledgedTrue && (signed || initialled || otherwiseMarked))
+theorem evidence_admissions_oral_record_acknowledged_satisfying_assignment :
+    evidence_admissions_oral_record_acknowledged true false false true = true := rfl
+theorem evidence_admissions_oral_record_acknowledged_depends_on_acknowledgedTrue :
+    (evidence_admissions_oral_record_acknowledged false false false true = false) ∧
+      evidence_admissions_oral_record_acknowledged true false false true = true := by constructor <;> rfl
+theorem evidence_admissions_oral_record_acknowledged_depends_on_signed :
+    (evidence_admissions_oral_record_acknowledged true false false false = false) ∧
+      evidence_admissions_oral_record_acknowledged true true false false = true := by constructor <;> rfl
+theorem evidence_admissions_oral_record_acknowledged_depends_on_initialled :
+    (evidence_admissions_oral_record_acknowledged true false false false = false) ∧
+      evidence_admissions_oral_record_acknowledged true false true false = true := by constructor <;> rfl
+theorem evidence_admissions_oral_record_acknowledged_depends_on_otherwiseMarked :
+    (evidence_admissions_oral_record_acknowledged true false false false = false) ∧
+      evidence_admissions_oral_record_acknowledged true false false true = true := by constructor <;> rfl
+theorem evidence_admissions_oral_record_acknowledged_rejecting_assignment :
+    evidence_admissions_oral_record_acknowledged false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. A document prepared by or on behalf of the official to prove the contents of the question, representation or response is barred unless acknowledged as a true record in the manner required by subsection (3).
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.4 — Admissions / section 86 Exclusion of records of oral questioning / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: f6b8c2324d56818f237ca38c48b24a1909b266c0b4d4234256ea032e1ccf309d. -/
+def evidence_admissions_oral_record_bar (inScope coveredDocument preparedByOrOnBehalfOfOfficial toProveContents acknowledgedTrueByMark : Bool) : Bool :=
+  (inScope && coveredDocument && preparedByOrOnBehalfOfOfficial && toProveContents && (!acknowledgedTrueByMark))
+theorem evidence_admissions_oral_record_bar_satisfying_assignment :
+    evidence_admissions_oral_record_bar true true true true false = true := rfl
+theorem evidence_admissions_oral_record_bar_depends_on_inScope :
+    (evidence_admissions_oral_record_bar false true true true false = false) ∧
+      evidence_admissions_oral_record_bar true true true true false = true := by constructor <;> rfl
+theorem evidence_admissions_oral_record_bar_depends_on_coveredDocument :
+    (evidence_admissions_oral_record_bar true false true true false = false) ∧
+      evidence_admissions_oral_record_bar true true true true false = true := by constructor <;> rfl
+theorem evidence_admissions_oral_record_bar_depends_on_preparedByOrOnBehalfOfOfficial :
+    (evidence_admissions_oral_record_bar true true false true false = false) ∧
+      evidence_admissions_oral_record_bar true true true true false = true := by constructor <;> rfl
+theorem evidence_admissions_oral_record_bar_depends_on_toProveContents :
+    (evidence_admissions_oral_record_bar true true true false false = false) ∧
+      evidence_admissions_oral_record_bar true true true true false = true := by constructor <;> rfl
+theorem evidence_admissions_oral_record_bar_depends_on_acknowledgedTrueByMark :
+    (evidence_admissions_oral_record_bar true true true true false = true) ∧
+      evidence_admissions_oral_record_bar true true true true true = false := by constructor <;> rfl
+theorem evidence_admissions_oral_record_bar_rejecting_assignment :
+    evidence_admissions_oral_record_bar false false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The court is to admit the representation for determining whether it is also a party admission if reasonably open to find one of the three authority, employment or common-purpose grounds. Common purpose need not be lawful.
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.4 — Admissions / section 87 Admissions made with authority / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: 121a738d2b0d7b87e77d7ee72c079e00216f9e82afe5e761b7a67a39d3308b19. -/
+def evidence_admissions_authority_admission (reasonablyOpen authorityToSpeakOnMatterAtTime employeeOrAuthorisedAtTime matterWithinScope furtheranceCommonPurposeWithParty : Bool) : Bool :=
+  (reasonablyOpen && (authorityToSpeakOnMatterAtTime || (employeeOrAuthorisedAtTime && matterWithinScope) || furtheranceCommonPurposeWithParty))
+theorem evidence_admissions_authority_admission_satisfying_assignment :
+    evidence_admissions_authority_admission true false false false true = true := rfl
+theorem evidence_admissions_authority_admission_depends_on_reasonablyOpen :
+    (evidence_admissions_authority_admission false false false false true = false) ∧
+      evidence_admissions_authority_admission true false false false true = true := by constructor <;> rfl
+theorem evidence_admissions_authority_admission_depends_on_authorityToSpeakOnMatterAtTime :
+    (evidence_admissions_authority_admission true false false false false = false) ∧
+      evidence_admissions_authority_admission true true false false false = true := by constructor <;> rfl
+theorem evidence_admissions_authority_admission_depends_on_employeeOrAuthorisedAtTime :
+    (evidence_admissions_authority_admission true false false true false = false) ∧
+      evidence_admissions_authority_admission true false true true false = true := by constructor <;> rfl
+theorem evidence_admissions_authority_admission_depends_on_matterWithinScope :
+    (evidence_admissions_authority_admission true false true false false = false) ∧
+      evidence_admissions_authority_admission true false true true false = true := by constructor <;> rfl
+theorem evidence_admissions_authority_admission_depends_on_furtheranceCommonPurposeWithParty :
+    (evidence_admissions_authority_admission true false false false false = false) ∧
+      evidence_admissions_authority_admission true false false false true = true := by constructor <;> rfl
+theorem evidence_admissions_authority_admission_rejecting_assignment :
+    evidence_admissions_authority_admission false false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. For section 87 purposes the hearsay rule does not apply to the person’s previous representation tending to prove authority to speak, employment or authority to act, or its scope.
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.4 — Admissions / section 87 Admissions made with authority / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: 121a738d2b0d7b87e77d7ee72c079e00216f9e82afe5e761b7a67a39d3308b19. -/
+def evidence_admissions_authority_hearsay_exception (representationByPerson tendsToProveAuthority tendsToProveEmploymentOrAuthority tendsToProveScope : Bool) : Bool :=
+  (representationByPerson && (tendsToProveAuthority || tendsToProveEmploymentOrAuthority || tendsToProveScope))
+theorem evidence_admissions_authority_hearsay_exception_satisfying_assignment :
+    evidence_admissions_authority_hearsay_exception true false false true = true := rfl
+theorem evidence_admissions_authority_hearsay_exception_depends_on_representationByPerson :
+    (evidence_admissions_authority_hearsay_exception false false false true = false) ∧
+      evidence_admissions_authority_hearsay_exception true false false true = true := by constructor <;> rfl
+theorem evidence_admissions_authority_hearsay_exception_depends_on_tendsToProveAuthority :
+    (evidence_admissions_authority_hearsay_exception true false false false = false) ∧
+      evidence_admissions_authority_hearsay_exception true true false false = true := by constructor <;> rfl
+theorem evidence_admissions_authority_hearsay_exception_depends_on_tendsToProveEmploymentOrAuthority :
+    (evidence_admissions_authority_hearsay_exception true false false false = false) ∧
+      evidence_admissions_authority_hearsay_exception true false true false = true := by constructor <;> rfl
+theorem evidence_admissions_authority_hearsay_exception_depends_on_tendsToProveScope :
+    (evidence_admissions_authority_hearsay_exception true false false false = false) ∧
+      evidence_admissions_authority_hearsay_exception true false false true = true := by constructor <;> rfl
+theorem evidence_admissions_authority_hearsay_exception_rejecting_assignment :
+    evidence_admissions_authority_hearsay_exception false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. For the purpose of determining admissibility of admission evidence, the court is to find a particular person made it if reasonably open to find that the person did so.
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.4 — Admissions / section 88 Proof of admissions.
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: 12e052b3b58ed2e332fdb8884d24c6de41a2011b89eaf372fdea087b824e7d3d. -/
+def evidence_admissions_maker_finding (determiningAdmissionAdmissibility reasonablyOpenPersonMade : Bool) : Bool :=
+  (determiningAdmissionAdmissibility && reasonablyOpenPersonMade)
+theorem evidence_admissions_maker_finding_satisfying_assignment :
+    evidence_admissions_maker_finding true true = true := rfl
+theorem evidence_admissions_maker_finding_depends_on_determiningAdmissionAdmissibility :
+    (evidence_admissions_maker_finding false true = false) ∧
+      evidence_admissions_maker_finding true true = true := by constructor <;> rfl
+theorem evidence_admissions_maker_finding_depends_on_reasonablyOpenPersonMade :
+    (evidence_admissions_maker_finding true false = false) ∧
+      evidence_admissions_maker_finding true true = true := by constructor <;> rfl
+theorem evidence_admissions_maker_finding_rejecting_assignment :
+    evidence_admissions_maker_finding false false = false := rfl
+
+/- Reviewed on 2026-12-19. The restriction concerns criminal proceedings and a failure or refusal by a party or another person to answer questions or respond to a representation by an investigating official then performing investigation functions.
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.4 — Admissions / section 89 Evidence of silence / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: 2cb52a14298468c12f15ecaed21f6c8d0c5c7f954d080a0681b4a4dce5240ac2. -/
+def evidence_admissions_silence_scope (criminal failureOrRefusalToAnswerOrRespond officialInvestigatingAtTime : Bool) : Bool :=
+  (criminal && failureOrRefusalToAnswerOrRespond && officialInvestigatingAtTime)
+theorem evidence_admissions_silence_scope_satisfying_assignment :
+    evidence_admissions_silence_scope true true true = true := rfl
+theorem evidence_admissions_silence_scope_depends_on_criminal :
+    (evidence_admissions_silence_scope false true true = false) ∧
+      evidence_admissions_silence_scope true true true = true := by constructor <;> rfl
+theorem evidence_admissions_silence_scope_depends_on_failureOrRefusalToAnswerOrRespond :
+    (evidence_admissions_silence_scope true false true = false) ∧
+      evidence_admissions_silence_scope true true true = true := by constructor <;> rfl
+theorem evidence_admissions_silence_scope_depends_on_officialInvestigatingAtTime :
+    (evidence_admissions_silence_scope true true false = false) ∧
+      evidence_admissions_silence_scope true true true = true := by constructor <;> rfl
+theorem evidence_admissions_silence_scope_rejecting_assignment :
+    evidence_admissions_silence_scope false false false = false := rfl
+
+/- Reviewed on 2026-12-19. An unfavourable inference, including consciousness of guilt or credibility, must not be drawn from the specified evidence.
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.4 — Admissions / section 89 Evidence of silence / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: 2cb52a14298468c12f15ecaed21f6c8d0c5c7f954d080a0681b4a4dce5240ac2. -/
+def evidence_admissions_silence_inference_bar (inScope inferenceUnfavourableToParty : Bool) : Bool :=
+  (inScope && inferenceUnfavourableToParty)
+theorem evidence_admissions_silence_inference_bar_satisfying_assignment :
+    evidence_admissions_silence_inference_bar true true = true := rfl
+theorem evidence_admissions_silence_inference_bar_depends_on_inScope :
+    (evidence_admissions_silence_inference_bar false true = false) ∧
+      evidence_admissions_silence_inference_bar true true = true := by constructor <;> rfl
+theorem evidence_admissions_silence_inference_bar_depends_on_inferenceUnfavourableToParty :
+    (evidence_admissions_silence_inference_bar true false = false) ∧
+      evidence_admissions_silence_inference_bar true true = true := by constructor <;> rfl
+theorem evidence_admissions_silence_inference_bar_rejecting_assignment :
+    evidence_admissions_silence_inference_bar false false = false := rfl
+
+/- Reviewed on 2026-12-19. Evidence of the specified failure or refusal is inadmissible if its only use is to draw the prohibited inference.
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.4 — Admissions / section 89 Evidence of silence / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: 2cb52a14298468c12f15ecaed21f6c8d0c5c7f954d080a0681b4a4dce5240ac2. -/
+def evidence_admissions_silence_evidence_bar (inScope onlyUseIsUnfavourableInference : Bool) : Bool :=
+  (inScope && onlyUseIsUnfavourableInference)
+theorem evidence_admissions_silence_evidence_bar_satisfying_assignment :
+    evidence_admissions_silence_evidence_bar true true = true := rfl
+theorem evidence_admissions_silence_evidence_bar_depends_on_inScope :
+    (evidence_admissions_silence_evidence_bar false true = false) ∧
+      evidence_admissions_silence_evidence_bar true true = true := by constructor <;> rfl
+theorem evidence_admissions_silence_evidence_bar_depends_on_onlyUseIsUnfavourableInference :
+    (evidence_admissions_silence_evidence_bar true false = false) ∧
+      evidence_admissions_silence_evidence_bar true true = true := by constructor <;> rfl
+theorem evidence_admissions_silence_evidence_bar_rejecting_assignment :
+    evidence_admissions_silence_evidence_bar false false = false := rfl
+
+/- Reviewed on 2026-12-19. Subsection (1) does not prevent using evidence to prove the failure or refusal if it is a fact in issue. This is not a general admissibility finding.
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.4 — Admissions / section 89 Evidence of silence / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: 2cb52a14298468c12f15ecaed21f6c8d0c5c7f954d080a0681b4a4dce5240ac2. -/
+def evidence_admissions_silence_fact_in_issue (inScope failureOrRefusalFactInIssue : Bool) : Bool :=
+  (inScope && failureOrRefusalFactInIssue)
+theorem evidence_admissions_silence_fact_in_issue_satisfying_assignment :
+    evidence_admissions_silence_fact_in_issue true true = true := rfl
+theorem evidence_admissions_silence_fact_in_issue_depends_on_inScope :
+    (evidence_admissions_silence_fact_in_issue false true = false) ∧
+      evidence_admissions_silence_fact_in_issue true true = true := by constructor <;> rfl
+theorem evidence_admissions_silence_fact_in_issue_depends_on_failureOrRefusalFactInIssue :
+    (evidence_admissions_silence_fact_in_issue true false = false) ∧
+      evidence_admissions_silence_fact_in_issue true true = true := by constructor <;> rfl
+theorem evidence_admissions_silence_fact_in_issue_rejecting_assignment :
+    evidence_admissions_silence_fact_in_issue false false = false := rfl
+
+/- Reviewed on 2026-12-19. In criminal proceedings the court may refuse admission evidence, generally or for a particular fact, if adduced by the prosecution and use would be unfair to a defendant having regard to the circumstances. The discretion is not automatic exclusion.
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.4 — Admissions / section 90 Discretion to exclude admissions.
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: 22ff5cda34fd2624f0b0191bd02716e0d3e10cb2a8e06072bc76e91f9c8e1cd9. -/
+def evidence_admissions_discretion_to_exclude (criminal prosecutionAdduces unfairToDefendantHavingRegardToCircumstances : Bool) : Bool :=
+  (criminal && prosecutionAdduces && unfairToDefendantHavingRegardToCircumstances)
+theorem evidence_admissions_discretion_to_exclude_satisfying_assignment :
+    evidence_admissions_discretion_to_exclude true true true = true := rfl
+theorem evidence_admissions_discretion_to_exclude_depends_on_criminal :
+    (evidence_admissions_discretion_to_exclude false true true = false) ∧
+      evidence_admissions_discretion_to_exclude true true true = true := by constructor <;> rfl
+theorem evidence_admissions_discretion_to_exclude_depends_on_prosecutionAdduces :
+    (evidence_admissions_discretion_to_exclude true false true = false) ∧
+      evidence_admissions_discretion_to_exclude true true true = true := by constructor <;> rfl
+theorem evidence_admissions_discretion_to_exclude_depends_on_unfairToDefendantHavingRegardToCircumstances :
+    (evidence_admissions_discretion_to_exclude true true false = false) ∧
+      evidence_admissions_discretion_to_exclude true true true = true := by constructor <;> rfl
+theorem evidence_admissions_discretion_to_exclude_rejecting_assignment :
+    evidence_admissions_discretion_to_exclude false false false = false := rfl
+
 def evidence_act_1995_s135_discretionary_refusal_ground_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
     match inputs with
@@ -8784,5 +9132,197 @@ theorem evidence_interlocutory_source_exception_input_assignments_are_distinct :
 theorem evidence_interlocutory_source_exception_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
 theorem evidence_interlocutory_source_exception_truth_table_true_count : booleanTrueCount evidence_interlocutory_source_exception_truth_table = 1 := by decide
 theorem evidence_interlocutory_source_exception_truth_table_false_count : booleanFalseCount evidence_interlocutory_source_exception_truth_table = 3 := by decide
+
+def evidence_admissions_conduct_bar_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [issueRaisedByOpposingParty, courtSatisfiedNoInfluence] =>
+        evidence_admissions_conduct_bar issueRaisedByOpposingParty courtSatisfiedNoInfluence
+    | _ => false)
+theorem evidence_admissions_conduct_bar_truth_table_row_count : evidence_admissions_conduct_bar_truth_table.length = 4 := by simp [evidence_admissions_conduct_bar_truth_table, booleanAssignments_length]
+theorem evidence_admissions_conduct_bar_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem evidence_admissions_conduct_bar_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem evidence_admissions_conduct_bar_truth_table_true_count : booleanTrueCount evidence_admissions_conduct_bar_truth_table = 1 := by decide
+theorem evidence_admissions_conduct_bar_truth_table_false_count : booleanFalseCount evidence_admissions_conduct_bar_truth_table = 3 := by decide
+
+def evidence_admissions_reliability_scope_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [criminal, defendant, toOrInPresenceOfOfficialInvestigatingAtTime, resultedFromAct, otherPersonCapable, knownOrReasonablyBelieved] =>
+        evidence_admissions_reliability_scope criminal defendant toOrInPresenceOfOfficialInvestigatingAtTime resultedFromAct otherPersonCapable knownOrReasonablyBelieved
+    | _ => false)
+theorem evidence_admissions_reliability_scope_truth_table_row_count : evidence_admissions_reliability_scope_truth_table.length = 64 := by simp [evidence_admissions_reliability_scope_truth_table, booleanAssignments_length]
+theorem evidence_admissions_reliability_scope_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem evidence_admissions_reliability_scope_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem evidence_admissions_reliability_scope_truth_table_true_count : booleanTrueCount evidence_admissions_reliability_scope_truth_table = 9 := by decide
+theorem evidence_admissions_reliability_scope_truth_table_false_count : booleanFalseCount evidence_admissions_reliability_scope_truth_table = 55 := by decide
+
+def evidence_admissions_reliability_bar_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [inScope, truthUnlikelyAdverselyAffected] =>
+        evidence_admissions_reliability_bar inScope truthUnlikelyAdverselyAffected
+    | _ => false)
+theorem evidence_admissions_reliability_bar_truth_table_row_count : evidence_admissions_reliability_bar_truth_table.length = 4 := by simp [evidence_admissions_reliability_bar_truth_table, booleanAssignments_length]
+theorem evidence_admissions_reliability_bar_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem evidence_admissions_reliability_bar_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem evidence_admissions_reliability_bar_truth_table_true_count : booleanTrueCount evidence_admissions_reliability_bar_truth_table = 1 := by decide
+theorem evidence_admissions_reliability_bar_truth_table_false_count : booleanFalseCount evidence_admissions_reliability_bar_truth_table = 3 := by decide
+
+def evidence_admissions_reliability_factors_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [relevantCharacteristicsConsidered, responseToQuestioning, questionNatureAndMannerConsidered, threatsPromisesInducementsConsidered] =>
+        evidence_admissions_reliability_factors relevantCharacteristicsConsidered responseToQuestioning questionNatureAndMannerConsidered threatsPromisesInducementsConsidered
+    | _ => false)
+theorem evidence_admissions_reliability_factors_truth_table_row_count : evidence_admissions_reliability_factors_truth_table.length = 16 := by simp [evidence_admissions_reliability_factors_truth_table, booleanAssignments_length]
+theorem evidence_admissions_reliability_factors_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem evidence_admissions_reliability_factors_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem evidence_admissions_reliability_factors_truth_table_true_count : booleanTrueCount evidence_admissions_reliability_factors_truth_table = 5 := by decide
+theorem evidence_admissions_reliability_factors_truth_table_false_count : booleanFalseCount evidence_admissions_reliability_factors_truth_table = 11 := by decide
+
+def evidence_admissions_oral_record_scope_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [criminal, defendantOralAdmission, toInvestigatingOfficial, inResponseToQuestionOrRepresentation] =>
+        evidence_admissions_oral_record_scope criminal defendantOralAdmission toInvestigatingOfficial inResponseToQuestionOrRepresentation
+    | _ => false)
+theorem evidence_admissions_oral_record_scope_truth_table_row_count : evidence_admissions_oral_record_scope_truth_table.length = 16 := by simp [evidence_admissions_oral_record_scope_truth_table, booleanAssignments_length]
+theorem evidence_admissions_oral_record_scope_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem evidence_admissions_oral_record_scope_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem evidence_admissions_oral_record_scope_truth_table_true_count : booleanTrueCount evidence_admissions_oral_record_scope_truth_table = 1 := by decide
+theorem evidence_admissions_oral_record_scope_truth_table_false_count : booleanFalseCount evidence_admissions_oral_record_scope_truth_table = 15 := by decide
+
+def evidence_admissions_oral_record_document_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [soundRecordingOrTranscript, audiovisualRecordingOrSoundTranscript] =>
+        evidence_admissions_oral_record_document soundRecordingOrTranscript audiovisualRecordingOrSoundTranscript
+    | _ => false)
+theorem evidence_admissions_oral_record_document_truth_table_row_count : evidence_admissions_oral_record_document_truth_table.length = 4 := by simp [evidence_admissions_oral_record_document_truth_table, booleanAssignments_length]
+theorem evidence_admissions_oral_record_document_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem evidence_admissions_oral_record_document_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem evidence_admissions_oral_record_document_truth_table_true_count : booleanTrueCount evidence_admissions_oral_record_document_truth_table = 1 := by decide
+theorem evidence_admissions_oral_record_document_truth_table_false_count : booleanFalseCount evidence_admissions_oral_record_document_truth_table = 3 := by decide
+
+def evidence_admissions_oral_record_acknowledged_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [acknowledgedTrue, signed, initialled, otherwiseMarked] =>
+        evidence_admissions_oral_record_acknowledged acknowledgedTrue signed initialled otherwiseMarked
+    | _ => false)
+theorem evidence_admissions_oral_record_acknowledged_truth_table_row_count : evidence_admissions_oral_record_acknowledged_truth_table.length = 16 := by simp [evidence_admissions_oral_record_acknowledged_truth_table, booleanAssignments_length]
+theorem evidence_admissions_oral_record_acknowledged_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem evidence_admissions_oral_record_acknowledged_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem evidence_admissions_oral_record_acknowledged_truth_table_true_count : booleanTrueCount evidence_admissions_oral_record_acknowledged_truth_table = 7 := by decide
+theorem evidence_admissions_oral_record_acknowledged_truth_table_false_count : booleanFalseCount evidence_admissions_oral_record_acknowledged_truth_table = 9 := by decide
+
+def evidence_admissions_oral_record_bar_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [inScope, coveredDocument, preparedByOrOnBehalfOfOfficial, toProveContents, acknowledgedTrueByMark] =>
+        evidence_admissions_oral_record_bar inScope coveredDocument preparedByOrOnBehalfOfOfficial toProveContents acknowledgedTrueByMark
+    | _ => false)
+theorem evidence_admissions_oral_record_bar_truth_table_row_count : evidence_admissions_oral_record_bar_truth_table.length = 32 := by simp [evidence_admissions_oral_record_bar_truth_table, booleanAssignments_length]
+theorem evidence_admissions_oral_record_bar_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem evidence_admissions_oral_record_bar_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem evidence_admissions_oral_record_bar_truth_table_true_count : booleanTrueCount evidence_admissions_oral_record_bar_truth_table = 1 := by decide
+theorem evidence_admissions_oral_record_bar_truth_table_false_count : booleanFalseCount evidence_admissions_oral_record_bar_truth_table = 31 := by decide
+
+def evidence_admissions_authority_admission_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [reasonablyOpen, authorityToSpeakOnMatterAtTime, employeeOrAuthorisedAtTime, matterWithinScope, furtheranceCommonPurposeWithParty] =>
+        evidence_admissions_authority_admission reasonablyOpen authorityToSpeakOnMatterAtTime employeeOrAuthorisedAtTime matterWithinScope furtheranceCommonPurposeWithParty
+    | _ => false)
+theorem evidence_admissions_authority_admission_truth_table_row_count : evidence_admissions_authority_admission_truth_table.length = 32 := by simp [evidence_admissions_authority_admission_truth_table, booleanAssignments_length]
+theorem evidence_admissions_authority_admission_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem evidence_admissions_authority_admission_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem evidence_admissions_authority_admission_truth_table_true_count : booleanTrueCount evidence_admissions_authority_admission_truth_table = 13 := by decide
+theorem evidence_admissions_authority_admission_truth_table_false_count : booleanFalseCount evidence_admissions_authority_admission_truth_table = 19 := by decide
+
+def evidence_admissions_authority_hearsay_exception_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [representationByPerson, tendsToProveAuthority, tendsToProveEmploymentOrAuthority, tendsToProveScope] =>
+        evidence_admissions_authority_hearsay_exception representationByPerson tendsToProveAuthority tendsToProveEmploymentOrAuthority tendsToProveScope
+    | _ => false)
+theorem evidence_admissions_authority_hearsay_exception_truth_table_row_count : evidence_admissions_authority_hearsay_exception_truth_table.length = 16 := by simp [evidence_admissions_authority_hearsay_exception_truth_table, booleanAssignments_length]
+theorem evidence_admissions_authority_hearsay_exception_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem evidence_admissions_authority_hearsay_exception_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem evidence_admissions_authority_hearsay_exception_truth_table_true_count : booleanTrueCount evidence_admissions_authority_hearsay_exception_truth_table = 7 := by decide
+theorem evidence_admissions_authority_hearsay_exception_truth_table_false_count : booleanFalseCount evidence_admissions_authority_hearsay_exception_truth_table = 9 := by decide
+
+def evidence_admissions_maker_finding_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [determiningAdmissionAdmissibility, reasonablyOpenPersonMade] =>
+        evidence_admissions_maker_finding determiningAdmissionAdmissibility reasonablyOpenPersonMade
+    | _ => false)
+theorem evidence_admissions_maker_finding_truth_table_row_count : evidence_admissions_maker_finding_truth_table.length = 4 := by simp [evidence_admissions_maker_finding_truth_table, booleanAssignments_length]
+theorem evidence_admissions_maker_finding_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem evidence_admissions_maker_finding_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem evidence_admissions_maker_finding_truth_table_true_count : booleanTrueCount evidence_admissions_maker_finding_truth_table = 1 := by decide
+theorem evidence_admissions_maker_finding_truth_table_false_count : booleanFalseCount evidence_admissions_maker_finding_truth_table = 3 := by decide
+
+def evidence_admissions_silence_scope_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [criminal, failureOrRefusalToAnswerOrRespond, officialInvestigatingAtTime] =>
+        evidence_admissions_silence_scope criminal failureOrRefusalToAnswerOrRespond officialInvestigatingAtTime
+    | _ => false)
+theorem evidence_admissions_silence_scope_truth_table_row_count : evidence_admissions_silence_scope_truth_table.length = 8 := by simp [evidence_admissions_silence_scope_truth_table, booleanAssignments_length]
+theorem evidence_admissions_silence_scope_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem evidence_admissions_silence_scope_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem evidence_admissions_silence_scope_truth_table_true_count : booleanTrueCount evidence_admissions_silence_scope_truth_table = 1 := by decide
+theorem evidence_admissions_silence_scope_truth_table_false_count : booleanFalseCount evidence_admissions_silence_scope_truth_table = 7 := by decide
+
+def evidence_admissions_silence_inference_bar_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [inScope, inferenceUnfavourableToParty] =>
+        evidence_admissions_silence_inference_bar inScope inferenceUnfavourableToParty
+    | _ => false)
+theorem evidence_admissions_silence_inference_bar_truth_table_row_count : evidence_admissions_silence_inference_bar_truth_table.length = 4 := by simp [evidence_admissions_silence_inference_bar_truth_table, booleanAssignments_length]
+theorem evidence_admissions_silence_inference_bar_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem evidence_admissions_silence_inference_bar_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem evidence_admissions_silence_inference_bar_truth_table_true_count : booleanTrueCount evidence_admissions_silence_inference_bar_truth_table = 1 := by decide
+theorem evidence_admissions_silence_inference_bar_truth_table_false_count : booleanFalseCount evidence_admissions_silence_inference_bar_truth_table = 3 := by decide
+
+def evidence_admissions_silence_evidence_bar_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [inScope, onlyUseIsUnfavourableInference] =>
+        evidence_admissions_silence_evidence_bar inScope onlyUseIsUnfavourableInference
+    | _ => false)
+theorem evidence_admissions_silence_evidence_bar_truth_table_row_count : evidence_admissions_silence_evidence_bar_truth_table.length = 4 := by simp [evidence_admissions_silence_evidence_bar_truth_table, booleanAssignments_length]
+theorem evidence_admissions_silence_evidence_bar_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem evidence_admissions_silence_evidence_bar_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem evidence_admissions_silence_evidence_bar_truth_table_true_count : booleanTrueCount evidence_admissions_silence_evidence_bar_truth_table = 1 := by decide
+theorem evidence_admissions_silence_evidence_bar_truth_table_false_count : booleanFalseCount evidence_admissions_silence_evidence_bar_truth_table = 3 := by decide
+
+def evidence_admissions_silence_fact_in_issue_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [inScope, failureOrRefusalFactInIssue] =>
+        evidence_admissions_silence_fact_in_issue inScope failureOrRefusalFactInIssue
+    | _ => false)
+theorem evidence_admissions_silence_fact_in_issue_truth_table_row_count : evidence_admissions_silence_fact_in_issue_truth_table.length = 4 := by simp [evidence_admissions_silence_fact_in_issue_truth_table, booleanAssignments_length]
+theorem evidence_admissions_silence_fact_in_issue_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem evidence_admissions_silence_fact_in_issue_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem evidence_admissions_silence_fact_in_issue_truth_table_true_count : booleanTrueCount evidence_admissions_silence_fact_in_issue_truth_table = 1 := by decide
+theorem evidence_admissions_silence_fact_in_issue_truth_table_false_count : booleanFalseCount evidence_admissions_silence_fact_in_issue_truth_table = 3 := by decide
+
+def evidence_admissions_discretion_to_exclude_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [criminal, prosecutionAdduces, unfairToDefendantHavingRegardToCircumstances] =>
+        evidence_admissions_discretion_to_exclude criminal prosecutionAdduces unfairToDefendantHavingRegardToCircumstances
+    | _ => false)
+theorem evidence_admissions_discretion_to_exclude_truth_table_row_count : evidence_admissions_discretion_to_exclude_truth_table.length = 8 := by simp [evidence_admissions_discretion_to_exclude_truth_table, booleanAssignments_length]
+theorem evidence_admissions_discretion_to_exclude_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem evidence_admissions_discretion_to_exclude_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem evidence_admissions_discretion_to_exclude_truth_table_true_count : booleanTrueCount evidence_admissions_discretion_to_exclude_truth_table = 1 := by decide
+theorem evidence_admissions_discretion_to_exclude_truth_table_false_count : booleanFalseCount evidence_admissions_discretion_to_exclude_truth_table = 7 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

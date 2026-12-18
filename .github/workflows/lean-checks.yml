@@ -21,6 +21,10 @@ jobs:
           test: false
           lint: false
           use-mathlib-cache: false
+      - name: Check Evidence Act admissions
+        run: |
+          python3 -m tools.check_evidence_admissions --check --verify-lean
+          python3 -m tools.compare_evidence_admissions_drafts --check --verify-lean
       - name: Check Evidence Act reputation and interlocutory exceptions
         run: |
           python3 -m tools.check_evidence_reputation --check --verify-lean

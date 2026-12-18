@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
   "summary": {
-    "reports": 153,
-    "counted_rows": 1270,
-    "assignments": 28317,
-    "disagreements": 9185,
-    "reports_with_disagreements": 118,
-    "uncounted_rows": 249,
-    "unbound_rows": 24,
+    "reports": 154,
+    "counted_rows": 1273,
+    "assignments": 28331,
+    "disagreements": 9191,
+    "reports_with_disagreements": 119,
+    "uncounted_rows": 253,
+    "unbound_rows": 28,
     "unsupported_containers": 0
   },
   "reports": [
@@ -888,6 +888,24 @@
       "uncounted_rows": 0,
       "unbound_rows": 0,
       "disagreement_rows": [],
+      "container": "list"
+    },
+    {
+      "file": "evidence_admissions_comparisons.json",
+      "sha256": "4ded0aaae0b04ed4f9c3fed674859ba0f6aec7f5197ac7e5e6ea9fb635e7ce7c",
+      "counted_rows": 3,
+      "assignments": 14,
+      "disagreements": 6,
+      "uncounted_rows": 4,
+      "unbound_rows": 4,
+      "disagreement_rows": [
+        {
+          "row": 4,
+          "label": "87",
+          "assignments": 8,
+          "disagreements": 6
+        }
+      ],
       "container": "list"
     },
     {

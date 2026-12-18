@@ -1,0 +1,135 @@
+{
+  "source_key": "evidence-act-1995",
+  "version_id": "C2025C00340",
+  "source_sha256": "d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313",
+  "provision": "89",
+  "provision_key": "v3:5a2588b45b82488fc9afa3cfd75329af131d5ce8631a875c3ba84972eff19ab7",
+  "provision_sha256": "2cb52a14298468c12f15ecaed21f6c8d0c5c7f954d080a0681b4a4dce5240ac2",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "89": {
+      "start": 0,
+      "end": 927,
+      "sha256": "2cb52a14298468c12f15ecaed21f6c8d0c5c7f954d080a0681b4a4dce5240ac2"
+    },
+    "89(1)": {
+      "start": 23,
+      "end": 456,
+      "sha256": "44962cddfdb969d53b19f644f6d311d7c26ecbe1e4faae75f59b34d6647a45bb"
+    },
+    "89(2)": {
+      "start": 457,
+      "end": 550,
+      "sha256": "2d9dd5b759880516157db91382d2bb4593c6711164ccf0fc2c1bdc8a68cfe246"
+    },
+    "89(3)": {
+      "start": 551,
+      "end": 787,
+      "sha256": "4f94a0507c803c666807fcaac7362ede82610618a25283662eed8557c1a7b16e"
+    },
+    "89(4)": {
+      "start": 788,
+      "end": 927,
+      "sha256": "edbd97a59d8a5ec9308d559ad2c59f46ff7dd860be407329e7761aa962ed4436"
+    }
+  },
+  "rules": [
+    {
+      "id": "evidence_admissions_silence_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "criminal",
+        "failureOrRefusalToAnswerOrRespond",
+        "officialInvestigatingAtTime"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "criminal"
+          },
+          {
+            "var": "failureOrRefusalToAnswerOrRespond"
+          },
+          {
+            "var": "officialInvestigatingAtTime"
+          }
+        ]
+      },
+      "review_note": "The restriction concerns criminal proceedings and a failure or refusal by a party or another person to answer questions or respond to a representation by an investigating official then performing investigation functions.",
+      "passage_ids": [
+        "89(1)"
+      ]
+    },
+    {
+      "id": "evidence_admissions_silence_inference_bar",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "inScope",
+        "inferenceUnfavourableToParty"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "inScope"
+          },
+          {
+            "var": "inferenceUnfavourableToParty"
+          }
+        ]
+      },
+      "review_note": "An unfavourable inference, including consciousness of guilt or credibility, must not be drawn from the specified evidence.",
+      "passage_ids": [
+        "89(1)"
+      ]
+    },
+    {
+      "id": "evidence_admissions_silence_evidence_bar",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "inScope",
+        "onlyUseIsUnfavourableInference"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "inScope"
+          },
+          {
+            "var": "onlyUseIsUnfavourableInference"
+          }
+        ]
+      },
+      "review_note": "Evidence of the specified failure or refusal is inadmissible if its only use is to draw the prohibited inference.",
+      "passage_ids": [
+        "89(2)"
+      ]
+    },
+    {
+      "id": "evidence_admissions_silence_fact_in_issue",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "inScope",
+        "failureOrRefusalFactInIssue"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "inScope"
+          },
+          {
+            "var": "failureOrRefusalFactInIssue"
+          }
+        ]
+      },
+      "review_note": "Subsection (1) does not prevent using evidence to prove the failure or refusal if it is a fact in issue. This is not a general admissibility finding.",
+      "passage_ids": [
+        "89(3)"
+      ]
+    }
+  ]
+}

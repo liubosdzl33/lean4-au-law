@@ -1,0 +1,114 @@
+{
+  "draft_sha256": "4d652c455f59e672ae519e7d6dd157165c451ff8bbdd7d08b950ed75a15ba8c6",
+  "specs_sha256": {
+    "84": "c1e63ce52ec083f16a4f740bf72d20eb458575caa172bedf6b11cd137471041a",
+    "85": "9f25a98835596acf1f6fb23bf720ccc621bfe8deacd9b95fc0e671c4fbe0c7f9",
+    "86": "d5d1db32a63edca65378f263aa9accba4561cf396260a3f84318017c0710bebc",
+    "87": "453fc8305f9055afdfa580cef2d5761fa0c281c061ffbd026a340fd9c09bba73",
+    "88": "ffdaf2b36bbdf56c725d6b771476d14633c19af39f355475d6ddf4947e84d7f5",
+    "89": "91aa63f0409c53b8e72712adbe37393c2d9489b0edeb49072e6942ea3e4e83ee",
+    "90": "b02f18b945de3ee2f4617904b14f445b4ccbc2a48c090d4560b149ffb2f8980f"
+  },
+  "limits": "Finite comparisons under supplied assumptions do not establish legal fidelity.",
+  "comparisons": [
+    {
+      "section": "84",
+      "status": "unbound",
+      "reason": "The draft does not distinguish the court's satisfaction about absence of influence from actual influence, and omits threats."
+    },
+    {
+      "section": "85",
+      "status": "unbound",
+      "reason": "The draft omits defendant knowledge or reasonable belief and conflates scope with reliability."
+    },
+    {
+      "section": "86",
+      "status": "unbound",
+      "reason": "The draft does not identify preparation by or for the official, the response requirement or acknowledgment by marking."
+    },
+    {
+      "section": "87",
+      "status": "compared",
+      "assignments": 8,
+      "differences": 6,
+      "examples": [
+        {
+          "findings": {
+            "authority": false,
+            "employeeInScope": false,
+            "commonPurpose": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "authority": false,
+            "employeeInScope": true,
+            "commonPurpose": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "authority": false,
+            "employeeInScope": true,
+            "commonPurpose": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "authority": true,
+            "employeeInScope": false,
+            "commonPurpose": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "authority": true,
+            "employeeInScope": false,
+            "commonPurpose": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "authority": true,
+            "employeeInScope": true,
+            "commonPurpose": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ],
+      "assumptions": "Assume it is reasonably open to find the specified grounds, authority concerns the matter at the time, employment or authority is within scope, and common purpose is in furtherance with the party."
+    },
+    {
+      "section": "88",
+      "status": "compared",
+      "assignments": 2,
+      "differences": 0,
+      "examples": [],
+      "assumptions": "Assume the finding concerns a particular person making the admission and is for admissibility."
+    },
+    {
+      "section": "89",
+      "status": "unbound",
+      "reason": "The draft uses notice and a question as inputs and omits failure or refusal and the separate use restrictions."
+    },
+    {
+      "section": "90",
+      "status": "compared",
+      "assignments": 4,
+      "differences": 0,
+      "examples": [],
+      "assumptions": "Assume a criminal proceeding. The output denotes discretion available, not an exclusion order."
+    }
+  ]
+}

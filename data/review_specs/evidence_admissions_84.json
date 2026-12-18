@@ -1,0 +1,54 @@
+{
+  "source_key": "evidence-act-1995",
+  "version_id": "C2025C00340",
+  "source_sha256": "d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313",
+  "provision": "84",
+  "provision_key": "v3:4a9c7622dab2abd40329eab581899abf13e9330fd675a963c001571c68e69924",
+  "provision_sha256": "3e4785eb2a35d8882ada43490c39ab6c759f58a16b6f3dd7bc9cef62111cad2c",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "84": {
+      "start": 0,
+      "end": 597,
+      "sha256": "3e4785eb2a35d8882ada43490c39ab6c759f58a16b6f3dd7bc9cef62111cad2c"
+    },
+    "84(1)": {
+      "start": 76,
+      "end": 402,
+      "sha256": "577eb3d473f6722b4c984772f9c96714414b6f1c45dcbb651d3b0d0e7e629864"
+    },
+    "84(2)": {
+      "start": 403,
+      "end": 597,
+      "sha256": "ddb4dc8f5d8b9b1b4da9d8a1313807f9a6ed58243c5928bf5208f928f0cf04a1"
+    }
+  },
+  "rules": [
+    {
+      "id": "evidence_admissions_conduct_bar",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "issueRaisedByOpposingParty",
+        "courtSatisfiedNoInfluence"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "issueRaisedByOpposingParty"
+          },
+          {
+            "not": {
+              "var": "courtSatisfiedNoInfluence"
+            }
+          }
+        ]
+      },
+      "review_note": "Section 84(1) bars admission unless the court is satisfied the admission and its making were not influenced by the specified conduct or threat. Subsection (2) requires the opposing party to raise the issue. The output is the section 84 bar.",
+      "passage_ids": [
+        "84"
+      ]
+    }
+  ]
+}

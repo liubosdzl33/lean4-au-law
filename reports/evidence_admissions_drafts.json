@@ -1,0 +1,703 @@
+{
+  "config": {
+    "source_key": "evidence-act-1995",
+    "version_id": "C2025C00340",
+    "source_sha256": "d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313",
+    "model": "qwen3:8b",
+    "jobs": {
+      "84": "When is evidence of an admission excluded because of conduct or threats?",
+      "85": "When does the criminal admission reliability rule apply and what must the court consider?",
+      "86": "When is a document recording oral questioning excluded?",
+      "87": "When must a representation be admitted as an authorised party admission?",
+      "88": "When must the court find that a particular person made an admission?",
+      "89": "When is an inference from silence prohibited and when is the evidence inadmissible?",
+      "90": "When may the court exclude prosecution admission evidence as unfair?"
+    }
+  },
+  "drafts": {
+    "84": {
+      "binding": {
+        "section": "84",
+        "provision_key": "v3:4a9c7622dab2abd40329eab581899abf13e9330fd675a963c001571c68e69924",
+        "sha256": "3e4785eb2a35d8882ada43490c39ab6c759f58a16b6f3dd7bc9cef62111cad2c"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 6105.0,
+            "prompt_sha256": "7efe028d06fc8a607e5303ff7fb99c9e6375feeb7f2bf566da88085845285e66",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 432,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 390,
+            "load_duration_ns": 133084084
+          },
+          "error": "unknown or repeated input, or non-Boolean literal"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2673.33,
+            "prompt_sha256": "09e2cf573eef487bf9a4c479d481331dca46948856bac713ab52cae44ffcc3f9",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 452,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 192,
+            "load_duration_ns": 141960067
+          }
+        }
+      ],
+      "candidate": {
+        "name": "admission_excluded_by_conduct",
+        "meaning": "evidence of an admission is excluded because the admission was influenced by conduct or threats",
+        "inputs": [
+          "court_satisfied",
+          "admission_influenced_by_conduct",
+          "party_raised_issue"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "court_satisfied",
+              "value": false
+            },
+            {
+              "input": "admission_influenced_by_conduct",
+              "value": true
+            },
+            {
+              "input": "party_raised_issue",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "does not model the specific type of conduct or threat",
+          "does not model the nature of the admission",
+          "does not model the legal standard of 'satisfaction' by the court"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "not": {
+              "var": "court_satisfied"
+            }
+          },
+          {
+            "var": "admission_influenced_by_conduct"
+          },
+          {
+            "var": "party_raised_issue"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 364,
+        "sha256": "25c5b66529472ee10b570a5dea6126653d217bacb4f7bc7041051f5b02c53dd0",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_admission_excluded_by_conduct (arg_court_satisfied arg_admission_influenced_by_conduct arg_party_raised_issue : Bool) : Bool :=\n  ((!arg_court_satisfied) && arg_admission_influenced_by_conduct && arg_party_raised_issue)\ntheorem candidate_admission_excluded_by_conduct_has_true_case : candidate_admission_excluded_by_conduct false true true = true := by decide\ntheorem candidate_admission_excluded_by_conduct_has_false_case : candidate_admission_excluded_by_conduct false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "85": {
+      "binding": {
+        "section": "85",
+        "provision_key": "v3:45bcfa04d6c3e87ad48c4baf57c30d0d522e7e616e058401e6595a6f3881ebfb",
+        "sha256": "c14f4a1a1dd9b7badbf5e9ebaca7822b6f6c9e6b1198ee8be9959f5a8e425a10"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 4770.27,
+            "prompt_sha256": "80ba942782ebbff9a8fd52fc2c59b1e6b8e6b510e114d3af559d4e9234d4b38e",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 648,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 331,
+            "load_duration_ns": 140036922
+          },
+          "error": "input does not affect the predicate: evidence_of_admission"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 4376.79,
+            "prompt_sha256": "450bf5492c500b6a7fdad817ca806647fb4dd91665172b4a443793e8bd49f403",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 669,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 345,
+            "load_duration_ns": 129357827
+          },
+          "error": "inputs must be distinct short lowercase identifiers"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 5149.51,
+            "prompt_sha256": "3655bee93736005d497fb000d7483e9b4d09d4e2e63fd6ce8983ccab2acdf77c",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 665,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 375,
+            "load_duration_ns": 131506187
+          }
+        }
+      ],
+      "candidate": {
+        "name": "criminal_admission_reliability_rule_applies",
+        "meaning": "the court must consider the reliability of the admission",
+        "inputs": [
+          "evidence_of_admission",
+          "criminal_proceeding",
+          "investigating_official_presence",
+          "person_capable_of_influencing",
+          "truth_of_admission_unaffected"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "evidence_of_admission",
+              "value": true
+            },
+            {
+              "input": "criminal_proceeding",
+              "value": true
+            },
+            {
+              "input": "investigating_official_presence",
+              "value": true
+            },
+            {
+              "input": "person_capable_of_influencing",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "evidence_of_admission",
+              "value": true
+            },
+            {
+              "input": "criminal_proceeding",
+              "value": true
+            },
+            {
+              "input": "investigating_official_presence",
+              "value": true
+            },
+            {
+              "input": "truth_of_admission_unaffected",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "evidence_of_admission",
+              "value": true
+            },
+            {
+              "input": "criminal_proceeding",
+              "value": true
+            },
+            {
+              "input": "person_capable_of_influencing",
+              "value": true
+            },
+            {
+              "input": "truth_of_admission_unaffected",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "the nature of the questions and the manner in which they were put",
+          "the nature of any threat, promise or other inducement made to the person questioned",
+          "any relevant condition or characteristic of the person who made the admission"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "evidence_of_admission"
+              },
+              {
+                "var": "criminal_proceeding"
+              },
+              {
+                "var": "investigating_official_presence"
+              },
+              {
+                "var": "person_capable_of_influencing"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "evidence_of_admission"
+              },
+              {
+                "var": "criminal_proceeding"
+              },
+              {
+                "var": "investigating_official_presence"
+              },
+              {
+                "var": "truth_of_admission_unaffected"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "evidence_of_admission"
+              },
+              {
+                "var": "criminal_proceeding"
+              },
+              {
+                "var": "person_capable_of_influencing"
+              },
+              {
+                "var": "truth_of_admission_unaffected"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 374,
+        "sha256": "3beac7ffa6f880826b7aa7467889e885d54b0731d8389069c51c0ee2d893b12e",
+        "truth_table_rows": 32,
+        "true_rows": 4,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_criminal_admission_reliability_rule_applies (arg_evidence_of_admission arg_criminal_proceeding arg_investigating_official_presence arg_person_capable_of_influencing arg_truth_of_admission_unaffected : Bool) : Bool :=\n  ((arg_evidence_of_admission && arg_criminal_proceeding && arg_investigating_official_presence && arg_person_capable_of_influencing) || (arg_evidence_of_admission && arg_criminal_proceeding && arg_investigating_official_presence && arg_truth_of_admission_unaffected) || (arg_evidence_of_admission && arg_criminal_proceeding && arg_person_capable_of_influencing && arg_truth_of_admission_unaffected))\ntheorem candidate_criminal_admission_reliability_rule_applies_has_true_case : candidate_criminal_admission_reliability_rule_applies true true false true true = true := by decide\ntheorem candidate_criminal_admission_reliability_rule_applies_has_false_case : candidate_criminal_admission_reliability_rule_applies false false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "86": {
+      "binding": {
+        "section": "86",
+        "provision_key": "v3:2a6f716e508a12be86d1b9ae5784bd0a7f40c01ba90acdf082de65503ad41a56",
+        "sha256": "f6b8c2324d56818f237ca38c48b24a1909b266c0b4d4234256ea032e1ccf309d"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2066.76,
+            "prompt_sha256": "0920f6caff369f5f8d1cfbd3a46fed26c322957e51c758461ade2c2440f36b0c",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 473,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 188,
+            "load_duration_ns": 139704584
+          }
+        }
+      ],
+      "candidate": {
+        "name": "excluded_document",
+        "meaning": "true means the document is excluded from admissibility",
+        "inputs": [
+          "acknowledgment_given",
+          "document_type",
+          "criminal_proceeding",
+          "oral_admission"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "criminal_proceeding",
+              "value": true
+            },
+            {
+              "input": "oral_admission",
+              "value": true
+            },
+            {
+              "input": "document_type",
+              "value": false
+            },
+            {
+              "input": "acknowledgment_given",
+              "value": false
+            }
+          ]
+        ],
+        "evidence": "L2, L3, L4",
+        "limitations": [
+          "does not model the specific content of the question or response",
+          "does not model the nature of the investigating official",
+          "does not model the context of the questioning"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "criminal_proceeding"
+          },
+          {
+            "var": "oral_admission"
+          },
+          {
+            "not": {
+              "var": "document_type"
+            }
+          },
+          {
+            "not": {
+              "var": "acknowledgment_given"
+            }
+          }
+        ]
+      },
+      "evidence": {
+        "start": 44,
+        "end": 606,
+        "sha256": "815746e6b2e33bdb1ec6fbe950095ebf9413443d89214a0912b2300ab17cefd8",
+        "truth_table_rows": 16,
+        "true_rows": 1,
+        "line_ids": [
+          "L2",
+          "L3",
+          "L4"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_excluded_document (arg_acknowledgment_given arg_document_type arg_criminal_proceeding arg_oral_admission : Bool) : Bool :=\n  (arg_criminal_proceeding && arg_oral_admission && (!arg_document_type) && (!arg_acknowledgment_given))\ntheorem candidate_excluded_document_has_true_case : candidate_excluded_document false false true true = true := by decide\ntheorem candidate_excluded_document_has_false_case : candidate_excluded_document false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "87": {
+      "binding": {
+        "section": "87",
+        "provision_key": "v3:8522dbf26033f848dfdf3959884eac8378eb61991d186fd5b5bfaabc7ffa8ff0",
+        "sha256": "121a738d2b0d7b87e77d7ee72c079e00216f9e82afe5e761b7a67a39d3308b19"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3267.18,
+            "prompt_sha256": "b589677f8dbc4c7b333b3406cbc3e50e05e134ecff88060d043e8b4e2dbb6113",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 577,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 195,
+            "load_duration_ns": 134145338
+          },
+          "error": "name must be a short lowercase identifier"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 1760.16,
+            "prompt_sha256": "d466614476b52a8fcc0c8e3785bcee6f2878a020385f56346737d06acb0f5e43",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 594,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 167,
+            "load_duration_ns": 132403244
+          }
+        }
+      ],
+      "candidate": {
+        "name": "representation_admitted_as_admission",
+        "meaning": "true means the representation is admitted as an authorised party admission",
+        "inputs": [
+          "authority_to_make_statements",
+          "employee_or_authority_to_act",
+          "common_purpose"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "authority_to_make_statements",
+              "value": true
+            },
+            {
+              "input": "employee_or_authority_to_act",
+              "value": true
+            },
+            {
+              "input": "common_purpose",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L2, L3, L4",
+        "limitations": [
+          "hearsay_rule_not_applied",
+          "reasonableness_of_findings_not_modeled"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "authority_to_make_statements"
+          },
+          {
+            "var": "employee_or_authority_to_act"
+          },
+          {
+            "var": "common_purpose"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 34,
+        "end": 661,
+        "sha256": "5418829f7499308f2c78b5b580f917231aea6503758d048d78e9176fed7e3344",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L2",
+          "L3",
+          "L4"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_representation_admitted_as_admission (arg_authority_to_make_statements arg_employee_or_authority_to_act arg_common_purpose : Bool) : Bool :=\n  (arg_authority_to_make_statements && arg_employee_or_authority_to_act && arg_common_purpose)\ntheorem candidate_representation_admitted_as_admission_has_true_case : candidate_representation_admitted_as_admission true true true = true := by decide\ntheorem candidate_representation_admitted_as_admission_has_false_case : candidate_representation_admitted_as_admission false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "88": {
+      "binding": {
+        "section": "88",
+        "provision_key": "v3:7eca529e77514db15b011dae9152e01955e171fe582ed0202a5edaf472a9358b",
+        "sha256": "12e052b3b58ed2e332fdb8884d24c6de41a2011b89eaf372fdea087b824e7d3d"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1174.79,
+            "prompt_sha256": "6732bae1214276db9d2c89de3961c7f4caea9a03f632c92a7ff4484e8cee8b1c",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 336,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 98,
+            "load_duration_ns": 134103689
+          }
+        }
+      ],
+      "candidate": {
+        "name": "admission_made",
+        "meaning": "true means the court is to find that a particular person made the admission",
+        "inputs": [
+          "reasonably_open_to_find"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "reasonably_open_to_find",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L2",
+        "limitations": [
+          "the standard of reasonableness is not defined in this subsection",
+          "the term 'particular person' is not further specified"
+        ]
+      },
+      "formula": {
+        "var": "reasonably_open_to_find"
+      },
+      "evidence": {
+        "start": 23,
+        "end": 234,
+        "sha256": "5d550094177dbde2b96fef4be22bf547faab6dbd296708770062c03c3104744f",
+        "truth_table_rows": 2,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_admission_made (arg_reasonably_open_to_find : Bool) : Bool :=\n  arg_reasonably_open_to_find\ntheorem candidate_admission_made_has_true_case : candidate_admission_made true = true := by decide\ntheorem candidate_admission_made_has_false_case : candidate_admission_made false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "89": {
+      "binding": {
+        "section": "89",
+        "provision_key": "v3:5a2588b45b82488fc9afa3cfd75329af131d5ce8631a875c3ba84972eff19ab7",
+        "sha256": "2cb52a14298468c12f15ecaed21f6c8d0c5c7f954d080a0681b4a4dce5240ac2"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3369.73,
+            "prompt_sha256": "636015c2bb2df6fce447867f0b8eed209383053088391631bae9a277ddac240a",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 524,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 194,
+            "load_duration_ns": 133580743
+          }
+        }
+      ],
+      "candidate": {
+        "name": "inference_from_silence_prohibited",
+        "meaning": "true means an inference unfavourable to a party is drawn from evidence of failure or refusal to answer a question or respond to a representation",
+        "inputs": [
+          "notice_given",
+          "investigating_official_functions",
+          "representation_made",
+          "question_asked"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "notice_given",
+              "value": true
+            },
+            {
+              "input": "investigating_official_functions",
+              "value": true
+            },
+            {
+              "input": "representation_made",
+              "value": true
+            },
+            {
+              "input": "question_asked",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L2, L3, L4",
+        "limitations": [
+          "failure_to_answer_not_fact_in_issue",
+          "evidence_only_for_inference"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "notice_given"
+          },
+          {
+            "var": "investigating_official_functions"
+          },
+          {
+            "var": "representation_made"
+          },
+          {
+            "var": "question_asked"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 23,
+        "end": 249,
+        "sha256": "8a1157c937b9f303e6c0808cd8dee151a6a945be4654bf2e8fcccbdf70ccf64a",
+        "truth_table_rows": 16,
+        "true_rows": 1,
+        "line_ids": [
+          "L2",
+          "L3",
+          "L4"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_inference_from_silence_prohibited (arg_notice_given arg_investigating_official_functions arg_representation_made arg_question_asked : Bool) : Bool :=\n  (arg_notice_given && arg_investigating_official_functions && arg_representation_made && arg_question_asked)\ntheorem candidate_inference_from_silence_prohibited_has_true_case : candidate_inference_from_silence_prohibited true true true true = true := by decide\ntheorem candidate_inference_from_silence_prohibited_has_false_case : candidate_inference_from_silence_prohibited false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "90": {
+      "binding": {
+        "section": "90",
+        "provision_key": "v3:9b898ed8c5b99ed5ed25d2ba7a1d438f378f8ceec812afa29609bfea0800f312",
+        "sha256": "22ff5cda34fd2624f0b0191bd02716e0d3e10cb2a8e06072bc76e91f9c8e1cd9"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2170.05,
+            "prompt_sha256": "225d2d98d4620619cceccd87dff9456d42f16e9142eb8ead6335aedb190addce",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 397,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 176,
+            "load_duration_ns": 135336979
+          }
+        }
+      ],
+      "candidate": {
+        "name": "exclude_prosecution_admission_as_unfair",
+        "meaning": "the court may exclude prosecution admission evidence as unfair",
+        "inputs": [
+          "evidence_adduced_by_prosecution",
+          "unfair_to_defendant_based_on_circumstances"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "evidence_adduced_by_prosecution",
+              "value": true
+            },
+            {
+              "input": "unfair_to_defendant_based_on_circumstances",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L4",
+        "limitations": [
+          "does not model the specific circumstances of the admission",
+          "does not model the discretion of the court beyond the stated criteria",
+          "does not model the distinction between admissions and other evidence"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "evidence_adduced_by_prosecution"
+          },
+          {
+            "var": "unfair_to_defendant_based_on_circumstances"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 234,
+        "end": 360,
+        "sha256": "21b84e109b66ead313bceaff6ea98d7f81d027178dcf7dc87db1dd869920caa2",
+        "truth_table_rows": 4,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_exclude_prosecution_admission_as_unfair (arg_evidence_adduced_by_prosecution arg_unfair_to_defendant_based_on_circumstances : Bool) : Bool :=\n  (arg_evidence_adduced_by_prosecution && arg_unfair_to_defendant_based_on_circumstances)\ntheorem candidate_exclude_prosecution_admission_as_unfair_has_true_case : candidate_exclude_prosecution_admission_as_unfair true true = true := by decide\ntheorem candidate_exclude_prosecution_admission_as_unfair_has_false_case : candidate_exclude_prosecution_admission_as_unfair false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

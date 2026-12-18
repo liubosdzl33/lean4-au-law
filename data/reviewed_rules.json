@@ -212877,6 +212877,546 @@
       "excerpt_sha256": "c9416d1b606b5f9f3b4c3f29268191fbd1abad27ff628ba15bed006667660bf2",
       "reviewed_on": "2026-12-19",
       "locator": "Chapter 3 — Admissibility of evidence / Part 3.2 — Hearsay / Division 3 — Other exceptions to the hearsay rule / section 75 Exception: interlocutory proceedings"
+    },
+    {
+      "id": "evidence_admissions_conduct_bar",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 84(1) bars admission unless the court is satisfied the admission and its making were not influenced by the specified conduct or threat. Subsection (2) requires the opposing party to raise the issue. The output is the section 84 bar.",
+      "boolean_inputs": [
+        "issueRaisedByOpposingParty",
+        "courtSatisfiedNoInfluence"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "issueRaisedByOpposingParty"
+          },
+          {
+            "not": {
+              "var": "courtSatisfiedNoInfluence"
+            }
+          }
+        ]
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "84",
+      "provision_key": "v3:4a9c7622dab2abd40329eab581899abf13e9330fd675a963c001571c68e69924",
+      "extractor_version": 5,
+      "excerpt_sha256": "3e4785eb2a35d8882ada43490c39ab6c759f58a16b6f3dd7bc9cef62111cad2c",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.4 — Admissions / section 84 Exclusion of admissions influenced by violence and certain other conduct"
+    },
+    {
+      "id": "evidence_admissions_reliability_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The defendant admission must be in criminal proceedings and either to or in the presence of an official then investigating an offence or possible offence, or result from an act by a person capable of influencing prosecution and known or reasonably believed by the defendant to be so capable.",
+      "boolean_inputs": [
+        "criminal",
+        "defendant",
+        "toOrInPresenceOfOfficialInvestigatingAtTime",
+        "resultedFromAct",
+        "otherPersonCapable",
+        "knownOrReasonablyBelieved"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "criminal"
+          },
+          {
+            "var": "defendant"
+          },
+          {
+            "or": [
+              {
+                "var": "toOrInPresenceOfOfficialInvestigatingAtTime"
+              },
+              {
+                "and": [
+                  {
+                    "var": "resultedFromAct"
+                  },
+                  {
+                    "var": "otherPersonCapable"
+                  },
+                  {
+                    "var": "knownOrReasonablyBelieved"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "85",
+      "provision_key": "v3:45bcfa04d6c3e87ad48c4baf57c30d0d522e7e616e058401e6595a6f3881ebfb",
+      "extractor_version": 5,
+      "excerpt_sha256": "c14f4a1a1dd9b7badbf5e9ebaca7822b6f6c9e6b1198ee8be9959f5a8e425a10",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.4 — Admissions / section 85 Criminal proceedings: reliability of admissions by defendants / subsection (1)"
+    },
+    {
+      "id": "evidence_admissions_reliability_bar",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Within subsection (1), evidence is inadmissible unless the circumstances make it unlikely the truth was adversely affected. The court supplies that evaluative finding.",
+      "boolean_inputs": [
+        "inScope",
+        "truthUnlikelyAdverselyAffected"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "inScope"
+          },
+          {
+            "not": {
+              "var": "truthUnlikelyAdverselyAffected"
+            }
+          }
+        ]
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "85",
+      "provision_key": "v3:45bcfa04d6c3e87ad48c4baf57c30d0d522e7e616e058401e6595a6f3881ebfb",
+      "extractor_version": 5,
+      "excerpt_sha256": "c14f4a1a1dd9b7badbf5e9ebaca7822b6f6c9e6b1198ee8be9959f5a8e425a10",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.4 — Admissions / section 85 Criminal proceedings: reliability of admissions by defendants / subsection (2)"
+    },
+    {
+      "id": "evidence_admissions_reliability_factors",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The court must consider relevant conditions and characteristics and, for a response to questioning, the nature and manner of questions and threats, promises or other inducements. Other relevant matters are not excluded.",
+      "boolean_inputs": [
+        "relevantCharacteristicsConsidered",
+        "responseToQuestioning",
+        "questionNatureAndMannerConsidered",
+        "threatsPromisesInducementsConsidered"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "relevantCharacteristicsConsidered"
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "responseToQuestioning"
+                }
+              },
+              {
+                "and": [
+                  {
+                    "var": "questionNatureAndMannerConsidered"
+                  },
+                  {
+                    "var": "threatsPromisesInducementsConsidered"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "85",
+      "provision_key": "v3:45bcfa04d6c3e87ad48c4baf57c30d0d522e7e616e058401e6595a6f3881ebfb",
+      "extractor_version": 5,
+      "excerpt_sha256": "c14f4a1a1dd9b7badbf5e9ebaca7822b6f6c9e6b1198ee8be9959f5a8e425a10",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.4 — Admissions / section 85 Criminal proceedings: reliability of admissions by defendants / subsection (3)"
+    },
+    {
+      "id": "evidence_admissions_oral_record_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (1) limits the section to a defendant oral admission to an investigating official in response to the official’s question or representation in a criminal proceeding.",
+      "boolean_inputs": [
+        "criminal",
+        "defendantOralAdmission",
+        "toInvestigatingOfficial",
+        "inResponseToQuestionOrRepresentation"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "criminal"
+          },
+          {
+            "var": "defendantOralAdmission"
+          },
+          {
+            "var": "toInvestigatingOfficial"
+          },
+          {
+            "var": "inResponseToQuestionOrRepresentation"
+          }
+        ]
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "86",
+      "provision_key": "v3:2a6f716e508a12be86d1b9ae5784bd0a7f40c01ba90acdf082de65503ad41a56",
+      "extractor_version": 5,
+      "excerpt_sha256": "f6b8c2324d56818f237ca38c48b24a1909b266c0b4d4234256ea032e1ccf309d",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.4 — Admissions / section 86 Exclusion of records of oral questioning / subsection (1)"
+    },
+    {
+      "id": "evidence_admissions_oral_record_document",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The definition excludes sound recordings and their transcripts, and recordings of visual images and sounds or transcripts of the sounds so recorded. The output assumes an item otherwise qualifying as a document.",
+      "boolean_inputs": [
+        "soundRecordingOrTranscript",
+        "audiovisualRecordingOrSoundTranscript"
+      ],
+      "formula": {
+        "and": [
+          {
+            "not": {
+              "var": "soundRecordingOrTranscript"
+            }
+          },
+          {
+            "not": {
+              "var": "audiovisualRecordingOrSoundTranscript"
+            }
+          }
+        ]
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "86",
+      "provision_key": "v3:2a6f716e508a12be86d1b9ae5784bd0a7f40c01ba90acdf082de65503ad41a56",
+      "extractor_version": 5,
+      "excerpt_sha256": "f6b8c2324d56818f237ca38c48b24a1909b266c0b4d4234256ea032e1ccf309d",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.4 — Admissions / section 86 Exclusion of records of oral questioning / subsection (4)"
+    },
+    {
+      "id": "evidence_admissions_oral_record_acknowledged",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Acknowledgment of a true record must be made by signing, initialling or otherwise marking the document.",
+      "boolean_inputs": [
+        "acknowledgedTrue",
+        "signed",
+        "initialled",
+        "otherwiseMarked"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "acknowledgedTrue"
+          },
+          {
+            "or": [
+              {
+                "var": "signed"
+              },
+              {
+                "var": "initialled"
+              },
+              {
+                "var": "otherwiseMarked"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "86",
+      "provision_key": "v3:2a6f716e508a12be86d1b9ae5784bd0a7f40c01ba90acdf082de65503ad41a56",
+      "extractor_version": 5,
+      "excerpt_sha256": "f6b8c2324d56818f237ca38c48b24a1909b266c0b4d4234256ea032e1ccf309d",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.4 — Admissions / section 86 Exclusion of records of oral questioning / subsection (3)"
+    },
+    {
+      "id": "evidence_admissions_oral_record_bar",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A document prepared by or on behalf of the official to prove the contents of the question, representation or response is barred unless acknowledged as a true record in the manner required by subsection (3).",
+      "boolean_inputs": [
+        "inScope",
+        "coveredDocument",
+        "preparedByOrOnBehalfOfOfficial",
+        "toProveContents",
+        "acknowledgedTrueByMark"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "inScope"
+          },
+          {
+            "var": "coveredDocument"
+          },
+          {
+            "var": "preparedByOrOnBehalfOfOfficial"
+          },
+          {
+            "var": "toProveContents"
+          },
+          {
+            "not": {
+              "var": "acknowledgedTrueByMark"
+            }
+          }
+        ]
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "86",
+      "provision_key": "v3:2a6f716e508a12be86d1b9ae5784bd0a7f40c01ba90acdf082de65503ad41a56",
+      "extractor_version": 5,
+      "excerpt_sha256": "f6b8c2324d56818f237ca38c48b24a1909b266c0b4d4234256ea032e1ccf309d",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.4 — Admissions / section 86 Exclusion of records of oral questioning / subsection (2)"
+    },
+    {
+      "id": "evidence_admissions_authority_admission",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The court is to admit the representation for determining whether it is also a party admission if reasonably open to find one of the three authority, employment or common-purpose grounds. Common purpose need not be lawful.",
+      "boolean_inputs": [
+        "reasonablyOpen",
+        "authorityToSpeakOnMatterAtTime",
+        "employeeOrAuthorisedAtTime",
+        "matterWithinScope",
+        "furtheranceCommonPurposeWithParty"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "reasonablyOpen"
+          },
+          {
+            "or": [
+              {
+                "var": "authorityToSpeakOnMatterAtTime"
+              },
+              {
+                "and": [
+                  {
+                    "var": "employeeOrAuthorisedAtTime"
+                  },
+                  {
+                    "var": "matterWithinScope"
+                  }
+                ]
+              },
+              {
+                "var": "furtheranceCommonPurposeWithParty"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "87",
+      "provision_key": "v3:8522dbf26033f848dfdf3959884eac8378eb61991d186fd5b5bfaabc7ffa8ff0",
+      "extractor_version": 5,
+      "excerpt_sha256": "121a738d2b0d7b87e77d7ee72c079e00216f9e82afe5e761b7a67a39d3308b19",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.4 — Admissions / section 87 Admissions made with authority / subsection (1)"
+    },
+    {
+      "id": "evidence_admissions_authority_hearsay_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For section 87 purposes the hearsay rule does not apply to the person’s previous representation tending to prove authority to speak, employment or authority to act, or its scope.",
+      "boolean_inputs": [
+        "representationByPerson",
+        "tendsToProveAuthority",
+        "tendsToProveEmploymentOrAuthority",
+        "tendsToProveScope"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "representationByPerson"
+          },
+          {
+            "or": [
+              {
+                "var": "tendsToProveAuthority"
+              },
+              {
+                "var": "tendsToProveEmploymentOrAuthority"
+              },
+              {
+                "var": "tendsToProveScope"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "87",
+      "provision_key": "v3:8522dbf26033f848dfdf3959884eac8378eb61991d186fd5b5bfaabc7ffa8ff0",
+      "extractor_version": 5,
+      "excerpt_sha256": "121a738d2b0d7b87e77d7ee72c079e00216f9e82afe5e761b7a67a39d3308b19",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.4 — Admissions / section 87 Admissions made with authority / subsection (2)"
+    },
+    {
+      "id": "evidence_admissions_maker_finding",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For the purpose of determining admissibility of admission evidence, the court is to find a particular person made it if reasonably open to find that the person did so.",
+      "boolean_inputs": [
+        "determiningAdmissionAdmissibility",
+        "reasonablyOpenPersonMade"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "determiningAdmissionAdmissibility"
+          },
+          {
+            "var": "reasonablyOpenPersonMade"
+          }
+        ]
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "88",
+      "provision_key": "v3:7eca529e77514db15b011dae9152e01955e171fe582ed0202a5edaf472a9358b",
+      "extractor_version": 5,
+      "excerpt_sha256": "12e052b3b58ed2e332fdb8884d24c6de41a2011b89eaf372fdea087b824e7d3d",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.4 — Admissions / section 88 Proof of admissions"
+    },
+    {
+      "id": "evidence_admissions_silence_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The restriction concerns criminal proceedings and a failure or refusal by a party or another person to answer questions or respond to a representation by an investigating official then performing investigation functions.",
+      "boolean_inputs": [
+        "criminal",
+        "failureOrRefusalToAnswerOrRespond",
+        "officialInvestigatingAtTime"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "criminal"
+          },
+          {
+            "var": "failureOrRefusalToAnswerOrRespond"
+          },
+          {
+            "var": "officialInvestigatingAtTime"
+          }
+        ]
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "89",
+      "provision_key": "v3:5a2588b45b82488fc9afa3cfd75329af131d5ce8631a875c3ba84972eff19ab7",
+      "extractor_version": 5,
+      "excerpt_sha256": "2cb52a14298468c12f15ecaed21f6c8d0c5c7f954d080a0681b4a4dce5240ac2",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.4 — Admissions / section 89 Evidence of silence / subsection (1)"
+    },
+    {
+      "id": "evidence_admissions_silence_inference_bar",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An unfavourable inference, including consciousness of guilt or credibility, must not be drawn from the specified evidence.",
+      "boolean_inputs": [
+        "inScope",
+        "inferenceUnfavourableToParty"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "inScope"
+          },
+          {
+            "var": "inferenceUnfavourableToParty"
+          }
+        ]
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "89",
+      "provision_key": "v3:5a2588b45b82488fc9afa3cfd75329af131d5ce8631a875c3ba84972eff19ab7",
+      "extractor_version": 5,
+      "excerpt_sha256": "2cb52a14298468c12f15ecaed21f6c8d0c5c7f954d080a0681b4a4dce5240ac2",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.4 — Admissions / section 89 Evidence of silence / subsection (1)"
+    },
+    {
+      "id": "evidence_admissions_silence_evidence_bar",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Evidence of the specified failure or refusal is inadmissible if its only use is to draw the prohibited inference.",
+      "boolean_inputs": [
+        "inScope",
+        "onlyUseIsUnfavourableInference"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "inScope"
+          },
+          {
+            "var": "onlyUseIsUnfavourableInference"
+          }
+        ]
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "89",
+      "provision_key": "v3:5a2588b45b82488fc9afa3cfd75329af131d5ce8631a875c3ba84972eff19ab7",
+      "extractor_version": 5,
+      "excerpt_sha256": "2cb52a14298468c12f15ecaed21f6c8d0c5c7f954d080a0681b4a4dce5240ac2",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.4 — Admissions / section 89 Evidence of silence / subsection (2)"
+    },
+    {
+      "id": "evidence_admissions_silence_fact_in_issue",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (1) does not prevent using evidence to prove the failure or refusal if it is a fact in issue. This is not a general admissibility finding.",
+      "boolean_inputs": [
+        "inScope",
+        "failureOrRefusalFactInIssue"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "inScope"
+          },
+          {
+            "var": "failureOrRefusalFactInIssue"
+          }
+        ]
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "89",
+      "provision_key": "v3:5a2588b45b82488fc9afa3cfd75329af131d5ce8631a875c3ba84972eff19ab7",
+      "extractor_version": 5,
+      "excerpt_sha256": "2cb52a14298468c12f15ecaed21f6c8d0c5c7f954d080a0681b4a4dce5240ac2",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.4 — Admissions / section 89 Evidence of silence / subsection (3)"
+    },
+    {
+      "id": "evidence_admissions_discretion_to_exclude",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "In criminal proceedings the court may refuse admission evidence, generally or for a particular fact, if adduced by the prosecution and use would be unfair to a defendant having regard to the circumstances. The discretion is not automatic exclusion.",
+      "boolean_inputs": [
+        "criminal",
+        "prosecutionAdduces",
+        "unfairToDefendantHavingRegardToCircumstances"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "criminal"
+          },
+          {
+            "var": "prosecutionAdduces"
+          },
+          {
+            "var": "unfairToDefendantHavingRegardToCircumstances"
+          }
+        ]
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "90",
+      "provision_key": "v3:9b898ed8c5b99ed5ed25d2ba7a1d438f378f8ceec812afa29609bfea0800f312",
+      "extractor_version": 5,
+      "excerpt_sha256": "22ff5cda34fd2624f0b0191bd02716e0d3e10cb2a8e06072bc76e91f9c8e1cd9",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.4 — Admissions / section 90 Discretion to exclude admissions"
     }
   ]
 }

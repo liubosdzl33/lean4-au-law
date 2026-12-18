@@ -1,0 +1,55 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "119",
+  "provision_key": "v3:2672a5796e4941078104577126f88b0545ea13654e0c8cb304eed4d9493c25d8",
+  "provision_sha256": "9835be13d39ec5436ec48fe773b4702aac241976e9043335f8772e0775b01789",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "119": {
+      "start": 0,
+      "end": 194,
+      "sha256": "9835be13d39ec5436ec48fe773b4702aac241976e9043335f8772e0775b01789"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_119_limit",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "actingDuringVacancy",
+        "withinTwelveMonths"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "actingDuringVacancy"
+            }
+          },
+          {
+            "var": "withinTwelveMonths"
+          }
+        ]
+      },
+      "review_note": "An appointment under sections 116–118 to act during a vacancy must not continue for more than 12 months.",
+      "passage_ids": [
+        "119"
+      ]
+    },
+    {
+      "id": "asic_119_max_months",
+      "kind": "reviewed_natural_constant",
+      "subsection": null,
+      "value": 12,
+      "unit": "months",
+      "review_note": "The vacancy acting limit is 12 months.",
+      "passage_ids": [
+        "119"
+      ]
+    }
+  ]
+}

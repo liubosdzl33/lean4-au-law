@@ -1,0 +1,82 @@
+{
+  "model_sha256": "792f8981567b8bd843e15b95f1f399a699376ed4f8d3ec8696073eb3dd109912",
+  "spec_sha256": {
+    "116": "f452d3bc207513c583562379c80359220b422c71ab87ca55928b1e0633afb21e",
+    "117": "27a6e9b8c8f240402f68d99779905e0ea5e671c925f2c2cfd9a9218b7197d2c5",
+    "118": "3865d498b0447bc4b7628086df69fecfa28284a0e4a29fec3624173e579f1011",
+    "119": "9299694070cfcbbb55e2de73141abb808c8d000b170f303e0255bf82ef581a83",
+    "120": "250ced52b0ec7a9d650df7b24d45932ac0627a33b6561be39ebdbec5b145b58b"
+  },
+  "draft_sha256": "3081da76ad7012a4d5406407f68e9bd28f68ed7e494161227046e66c4776d5c7",
+  "checks": [
+    {
+      "scenario": "full116",
+      "assignments": 10
+    },
+    {
+      "scenario": "part116",
+      "assignments": 55
+    },
+    {
+      "scenario": "substitute116",
+      "assignments": 32
+    },
+    {
+      "scenario": "reference116",
+      "assignments": 8
+    },
+    {
+      "scenario": "chair117",
+      "assignments": 8
+    },
+    {
+      "scenario": "employ120",
+      "assignments": 8
+    },
+    {
+      "scenario": "transfer120",
+      "assignments": 8
+    },
+    {
+      "scenario": "protected120",
+      "assignments": 8
+    },
+    {
+      "scenario": "deputy118",
+      "assignments": 32
+    },
+    {
+      "scenario": "limit119",
+      "assignments": 40
+    }
+  ],
+  "draft_review": [
+    {
+      "provision": "116",
+      "note": "The numerical routes differ. Substitute appointments also cover acting as deputy and specified inability."
+    },
+    {
+      "provision": "117",
+      "note": "Only a member may act as Chairperson during vacancy or absence."
+    },
+    {
+      "provision": "118",
+      "note": "The vacancy route uses fewer than two officeholders, with separate absence and acting-chair routes."
+    },
+    {
+      "provision": "119",
+      "note": "The twelve-month limit concerns acting during a vacancy under sections 116\u2013118."
+    },
+    {
+      "provision": "120",
+      "note": "The draft omits the Chairperson's written-agreement power and the precise transfer conditions and protected period."
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 2409,
+    "generated_tokens": 790,
+    "load_duration_ns": 687798569,
+    "total_duration_ns": 9357541152
+  },
+  "limits": "Counts and Public Service Act classifications are supplied. Whole-month examples do not resolve legal calendar calculations. Finite checks do not establish legal correctness."
+}

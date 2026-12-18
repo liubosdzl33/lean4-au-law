@@ -181241,6 +181241,376 @@
       "excerpt_sha256": "2d14cd3e3afe5bc6710a8d533a5db79c45bd75d57baf305192b42e29b4254149",
       "reviewed_on": "2026-12-18",
       "locator": "Part 5 — ASIC’s members / Division 1 — Terms and conditions / section 115 Other terms and conditions"
+    },
+    {
+      "id": "asic_116_full",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Minister may appoint a full-time acting member while the relevant total is below eight.",
+      "boolean_inputs": [
+        "belowEight"
+      ],
+      "formula": {
+        "var": "belowEight"
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "116",
+      "provision_key": "v3:0b0eb98d7a4dd33e0f9b9c20ca257b02745548d59405770abf579de6667c580a",
+      "extractor_version": 5,
+      "excerpt_sha256": "e0e892f7d260b190f415f65f33574b139a3b7c9e577381263d279a91e195978a",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 5 — ASIC’s members / Division 2 — Acting appointments / section 116 Acting members / subsection (1)"
+    },
+    {
+      "id": "asic_116_part",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A part-time acting appointment requires a relevant total below eight and at least three full-time members or qualifying acting members.",
+      "boolean_inputs": [
+        "belowEight",
+        "atLeastThreeFull"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "belowEight"
+          },
+          {
+            "var": "atLeastThreeFull"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "116",
+      "provision_key": "v3:0b0eb98d7a4dd33e0f9b9c20ca257b02745548d59405770abf579de6667c580a",
+      "extractor_version": 5,
+      "excerpt_sha256": "e0e892f7d260b190f415f65f33574b139a3b7c9e577381263d279a91e195978a",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 5 — ASIC’s members / Division 2 — Acting appointments / section 116 Acting members / subsection (1)"
+    },
+    {
+      "id": "asic_116_substitute",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A matching acting appointment may cover an eligible member’s absence, acting as deputy, or part-time inability.",
+      "boolean_inputs": [
+        "matchingOffice",
+        "absent",
+        "actingDeputy",
+        "partTimeUnable"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "matchingOffice"
+          },
+          {
+            "or": [
+              {
+                "var": "absent"
+              },
+              {
+                "var": "actingDeputy"
+              },
+              {
+                "var": "partTimeUnable"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "116",
+      "provision_key": "v3:0b0eb98d7a4dd33e0f9b9c20ca257b02745548d59405770abf579de6667c580a",
+      "extractor_version": 5,
+      "excerpt_sha256": "e0e892f7d260b190f415f65f33574b139a3b7c9e577381263d279a91e195978a",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 5 — ASIC’s members / Division 2 — Acting appointments / section 116 Acting members / subsection (1)"
+    },
+    {
+      "id": "asic_116_reference",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Act references to members include acting members unless a contrary intention appears.",
+      "boolean_inputs": [
+        "actingUnderSection",
+        "contraryIntention"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "actingUnderSection"
+          },
+          {
+            "not": {
+              "var": "contraryIntention"
+            }
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "116",
+      "provision_key": "v3:0b0eb98d7a4dd33e0f9b9c20ca257b02745548d59405770abf579de6667c580a",
+      "extractor_version": 5,
+      "excerpt_sha256": "e0e892f7d260b190f415f65f33574b139a3b7c9e577381263d279a91e195978a",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 5 — ASIC’s members / Division 2 — Acting appointments / section 116 Acting members / subsection (2)"
+    },
+    {
+      "id": "asic_116_max_members",
+      "kind": "reviewed_natural_constant",
+      "review_note": "The relevant total must be less than eight.",
+      "unit": "members",
+      "value": 8,
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "116",
+      "provision_key": "v3:0b0eb98d7a4dd33e0f9b9c20ca257b02745548d59405770abf579de6667c580a",
+      "extractor_version": 5,
+      "excerpt_sha256": "e0e892f7d260b190f415f65f33574b139a3b7c9e577381263d279a91e195978a",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 5 — ASIC’s members / Division 2 — Acting appointments / section 116 Acting members / subsection (1)"
+    },
+    {
+      "id": "asic_116_min_full",
+      "kind": "reviewed_natural_constant",
+      "review_note": "A part-time appointment requires at least three qualifying full-time members.",
+      "unit": "members",
+      "value": 3,
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "116",
+      "provision_key": "v3:0b0eb98d7a4dd33e0f9b9c20ca257b02745548d59405770abf579de6667c580a",
+      "extractor_version": 5,
+      "excerpt_sha256": "e0e892f7d260b190f415f65f33574b139a3b7c9e577381263d279a91e195978a",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 5 — ASIC’s members / Division 2 — Acting appointments / section 116 Acting members / subsection (1)"
+    },
+    {
+      "id": "asic_117_act",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Minister may appoint a member to act during a Chairperson vacancy or absence.",
+      "boolean_inputs": [
+        "member",
+        "vacancy",
+        "chairAbsent"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "member"
+          },
+          {
+            "or": [
+              {
+                "var": "vacancy"
+              },
+              {
+                "var": "chairAbsent"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "117",
+      "provision_key": "v3:dfdd872670d32f4ade5760ea9e61773fdac47b80b00955a7aebd5047f58d5697",
+      "extractor_version": 5,
+      "excerpt_sha256": "a4882820f129a9ee966c4da4c94358dac65232f646d18eee8ca924863bdca591",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 5 — ASIC’s members / Division 2 — Acting appointments / section 117 Acting Chairperson"
+    },
+    {
+      "id": "asic_118_act",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A member may act as deputy when fewer than two hold office, a deputy is absent, or a deputy acts as Chairperson.",
+      "boolean_inputs": [
+        "member",
+        "fewerThanTwo",
+        "deputyAbsent",
+        "deputyActingChair"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "member"
+          },
+          {
+            "or": [
+              {
+                "var": "fewerThanTwo"
+              },
+              {
+                "var": "deputyAbsent"
+              },
+              {
+                "var": "deputyActingChair"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "118",
+      "provision_key": "v3:f0902394da90bd6cb46be3b1f36472fbf0ef258b8e05fc3b88cc6bfc2dc49c25",
+      "extractor_version": 5,
+      "excerpt_sha256": "3ede900920f3eb0d2a2c5661bd20c95d52ba123dee3bd78dc7009c590243b10a",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 5 — ASIC’s members / Division 2 — Acting appointments / section 118 Acting Deputy Chairperson"
+    },
+    {
+      "id": "asic_118_deputies",
+      "kind": "reviewed_natural_constant",
+      "review_note": "The vacancy route applies when fewer than two hold the deputy office.",
+      "unit": "members",
+      "value": 2,
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "118",
+      "provision_key": "v3:f0902394da90bd6cb46be3b1f36472fbf0ef258b8e05fc3b88cc6bfc2dc49c25",
+      "extractor_version": 5,
+      "excerpt_sha256": "3ede900920f3eb0d2a2c5661bd20c95d52ba123dee3bd78dc7009c590243b10a",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 5 — ASIC’s members / Division 2 — Acting appointments / section 118 Acting Deputy Chairperson"
+    },
+    {
+      "id": "asic_119_limit",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An appointment under sections 116–118 to act during a vacancy must not continue for more than 12 months.",
+      "boolean_inputs": [
+        "actingDuringVacancy",
+        "withinTwelveMonths"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "actingDuringVacancy"
+            }
+          },
+          {
+            "var": "withinTwelveMonths"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "119",
+      "provision_key": "v3:2672a5796e4941078104577126f88b0545ea13654e0c8cb304eed4d9493c25d8",
+      "extractor_version": 5,
+      "excerpt_sha256": "9835be13d39ec5436ec48fe773b4702aac241976e9043335f8772e0775b01789",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 5 — ASIC’s members / Division 2 — Acting appointments / section 119 Limitation on appointments to act during vacancy"
+    },
+    {
+      "id": "asic_119_max_months",
+      "kind": "reviewed_natural_constant",
+      "review_note": "The vacancy acting limit is 12 months.",
+      "unit": "months",
+      "value": 12,
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "119",
+      "provision_key": "v3:2672a5796e4941078104577126f88b0545ea13654e0c8cb304eed4d9493c25d8",
+      "extractor_version": 5,
+      "excerpt_sha256": "9835be13d39ec5436ec48fe773b4702aac241976e9043335f8772e0775b01789",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 5 — ASIC’s members / Division 2 — Acting appointments / section 119 Limitation on appointments to act during vacancy"
+    },
+    {
+      "id": "asic_120_employ",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Chairperson may employ necessary permanent, temporary or casual staff on behalf of ASIC under written agreements.",
+      "boolean_inputs": [
+        "chairOnBehalf",
+        "writtenAgreement",
+        "consideredNecessary"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "chairOnBehalf"
+          },
+          {
+            "var": "writtenAgreement"
+          },
+          {
+            "var": "consideredNecessary"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "120",
+      "provision_key": "v3:584b0c01e641d1d786cd72d2df29aa6691be64515f9e5126e5cd5900f6042457",
+      "extractor_version": 5,
+      "excerpt_sha256": "290985b41d1147ca4837409515bfea680fb09402679577f93d5225246079b1c8",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 6 — ASIC’s staff / section 120 Staff / subsection (1)"
+    },
+    {
+      "id": "asic_120_terms",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Chairperson determines employment terms including remuneration.",
+      "boolean_inputs": [
+        "chairDetermination"
+      ],
+      "formula": {
+        "var": "chairDetermination"
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "120",
+      "provision_key": "v3:584b0c01e641d1d786cd72d2df29aa6691be64515f9e5126e5cd5900f6042457",
+      "extractor_version": 5,
+      "excerpt_sha256": "290985b41d1147ca4837409515bfea680fb09402679577f93d5225246079b1c8",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 6 — ASIC’s staff / section 120 Staff / subsection (2)"
+    },
+    {
+      "id": "asic_120_transfer",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A person transferred by the specified determination from APS to non-APS ASIC employment is taken to be employed under subsection 1.",
+      "boolean_inputs": [
+        "determination72b",
+        "ceasedAPS",
+        "becameNonAPSofASIC"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "determination72b"
+          },
+          {
+            "var": "ceasedAPS"
+          },
+          {
+            "var": "becameNonAPSofASIC"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "120",
+      "provision_key": "v3:584b0c01e641d1d786cd72d2df29aa6691be64515f9e5126e5cd5900f6042457",
+      "extractor_version": 5,
+      "excerpt_sha256": "290985b41d1147ca4837409515bfea680fb09402679577f93d5225246079b1c8",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 6 — ASIC’s staff / section 120 Staff / subsection (3)"
+    },
+    {
+      "id": "asic_120_protected",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "During the applicable section 72(3) period the transferred person retains the specified remuneration and conditions despite subsection 2.",
+      "boolean_inputs": [
+        "transfer",
+        "period72Effect"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "transfer"
+          },
+          {
+            "var": "period72Effect"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "120",
+      "provision_key": "v3:584b0c01e641d1d786cd72d2df29aa6691be64515f9e5126e5cd5900f6042457",
+      "extractor_version": 5,
+      "excerpt_sha256": "290985b41d1147ca4837409515bfea680fb09402679577f93d5225246079b1c8",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 6 — ASIC’s staff / section 120 Staff / subsection (4)"
     }
   ]
 }

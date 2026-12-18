@@ -1,0 +1,50 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "117",
+  "provision_key": "v3:dfdd872670d32f4ade5760ea9e61773fdac47b80b00955a7aebd5047f58d5697",
+  "provision_sha256": "a4882820f129a9ee966c4da4c94358dac65232f646d18eee8ca924863bdca591",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "117": {
+      "start": 0,
+      "end": 408,
+      "sha256": "a4882820f129a9ee966c4da4c94358dac65232f646d18eee8ca924863bdca591"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_117_act",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "member",
+        "vacancy",
+        "chairAbsent"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "member"
+          },
+          {
+            "or": [
+              {
+                "var": "vacancy"
+              },
+              {
+                "var": "chairAbsent"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The Minister may appoint a member to act during a Chairperson vacancy or absence.",
+      "passage_ids": [
+        "117"
+      ]
+    }
+  ]
+}

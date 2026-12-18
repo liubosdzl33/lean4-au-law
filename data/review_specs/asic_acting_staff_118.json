@@ -1,0 +1,65 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "118",
+  "provision_key": "v3:f0902394da90bd6cb46be3b1f36472fbf0ef258b8e05fc3b88cc6bfc2dc49c25",
+  "provision_sha256": "3ede900920f3eb0d2a2c5661bd20c95d52ba123dee3bd78dc7009c590243b10a",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "118": {
+      "start": 0,
+      "end": 408,
+      "sha256": "3ede900920f3eb0d2a2c5661bd20c95d52ba123dee3bd78dc7009c590243b10a"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_118_act",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "member",
+        "fewerThanTwo",
+        "deputyAbsent",
+        "deputyActingChair"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "member"
+          },
+          {
+            "or": [
+              {
+                "var": "fewerThanTwo"
+              },
+              {
+                "var": "deputyAbsent"
+              },
+              {
+                "var": "deputyActingChair"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "A member may act as deputy when fewer than two hold office, a deputy is absent, or a deputy acts as Chairperson.",
+      "passage_ids": [
+        "118"
+      ]
+    },
+    {
+      "id": "asic_118_deputies",
+      "kind": "reviewed_natural_constant",
+      "subsection": null,
+      "value": 2,
+      "unit": "members",
+      "review_note": "The vacancy route applies when fewer than two hold the deputy office.",
+      "passage_ids": [
+        "118"
+      ]
+    }
+  ]
+}

@@ -37496,6 +37496,282 @@
       },
       "expect": "disjoint",
       "interpretation": "A new determination excludes 1990 scheme members."
+    },
+    {
+      "id": "asic-acting-part-full",
+      "variables": [
+        "below",
+        "full"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_116_part",
+          "inputs": {
+            "belowEight": {
+              "var": "below"
+            },
+            "atLeastThreeFull": {
+              "var": "full"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "full"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "A part-time appointment requires three qualifying full-time members."
+    },
+    {
+      "id": "asic-acting-substitute",
+      "variables": [
+        "matching",
+        "absent",
+        "acting",
+        "unable"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_116_substitute",
+          "inputs": {
+            "matchingOffice": {
+              "var": "matching"
+            },
+            "absent": {
+              "var": "absent"
+            },
+            "actingDeputy": {
+              "var": "acting"
+            },
+            "partTimeUnable": {
+              "var": "unable"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "matching"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "A substitute must match the relevant office."
+    },
+    {
+      "id": "asic-acting-reference",
+      "variables": [
+        "acting",
+        "contrary"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_116_reference",
+          "inputs": {
+            "actingUnderSection": {
+              "var": "acting"
+            },
+            "contraryIntention": {
+              "var": "contrary"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "contrary"
+      },
+      "expect": "disjoint",
+      "interpretation": "Contrary intention limits inclusion of acting members."
+    },
+    {
+      "id": "asic-acting-chair-member",
+      "variables": [
+        "member",
+        "vacancy",
+        "absent"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_117_act",
+          "inputs": {
+            "member": {
+              "var": "member"
+            },
+            "vacancy": {
+              "var": "vacancy"
+            },
+            "chairAbsent": {
+              "var": "absent"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "member"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "An acting Chairperson must be a member."
+    },
+    {
+      "id": "asic-acting-deputy-member",
+      "variables": [
+        "member",
+        "fewer",
+        "absent",
+        "acting"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_118_act",
+          "inputs": {
+            "member": {
+              "var": "member"
+            },
+            "fewerThanTwo": {
+              "var": "fewer"
+            },
+            "deputyAbsent": {
+              "var": "absent"
+            },
+            "deputyActingChair": {
+              "var": "acting"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "member"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "An acting Deputy Chairperson must be a member."
+    },
+    {
+      "id": "asic-acting-vacancy-limit",
+      "variables": [
+        "vacancy",
+        "within"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_119_limit",
+          "inputs": {
+            "actingDuringVacancy": {
+              "var": "vacancy"
+            },
+            "withinTwelveMonths": {
+              "var": "within"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "var": "vacancy"
+          },
+          {
+            "not": {
+              "var": "within"
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "Acting during a vacancy cannot continue beyond twelve months."
+    },
+    {
+      "id": "asic-staff-writing",
+      "variables": [
+        "chair",
+        "written",
+        "necessary"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_120_employ",
+          "inputs": {
+            "chairOnBehalf": {
+              "var": "chair"
+            },
+            "writtenAgreement": {
+              "var": "written"
+            },
+            "consideredNecessary": {
+              "var": "necessary"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "written"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Staff employment under subsection 1 uses written agreements."
+    },
+    {
+      "id": "asic-staff-transfer",
+      "variables": [
+        "determination",
+        "ceased",
+        "became"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_120_transfer",
+          "inputs": {
+            "determination72b": {
+              "var": "determination"
+            },
+            "ceasedAPS": {
+              "var": "ceased"
+            },
+            "becameNonAPSofASIC": {
+              "var": "became"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "became"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The transfer requires becoming a non-APS ASIC employee."
+    },
+    {
+      "id": "asic-staff-protection",
+      "variables": [
+        "transfer",
+        "period"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_120_protected",
+          "inputs": {
+            "transfer": {
+              "var": "transfer"
+            },
+            "period72Effect": {
+              "var": "period"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "period"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Transferred terms are protected during the applicable statutory period."
     }
   ]
 }

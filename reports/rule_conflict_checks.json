@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "673b561aec60938cd6d30e46731b826f2d4114abf516f0b308f3eedb4cf39b1f",
+  "scenarios_sha256": "aff2c88498d5eedd95a57aa001281175fc1959501c94f13caaed1e97dfc12d80",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -22393,6 +22393,177 @@
           "source_key": "australian-securities-and-investments-commission-act-2001",
           "provision": "114",
           "sha256": "9cf4840bf1df18c9556b4eeca94b70df4f217b1be521d3df4eba9653be69b952"
+        }
+      ]
+    },
+    {
+      "id": "asic-acting-part-full",
+      "interpretation": "A part-time appointment requires three qualifying full-time members.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_116_part",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "116",
+          "sha256": "fab8b57f995463ed6cc658ed6ba3ff6de5e2162dba1f45c30c08915a459dd81e"
+        }
+      ]
+    },
+    {
+      "id": "asic-acting-substitute",
+      "interpretation": "A substitute must match the relevant office.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 7,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_116_substitute",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "116",
+          "sha256": "9c9fcf5d8b5a7748658c22741af09db5852863036576b091ed48f53738a8ed06"
+        }
+      ]
+    },
+    {
+      "id": "asic-acting-reference",
+      "interpretation": "Contrary intention limits inclusion of acting members.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_116_reference",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "116",
+          "sha256": "cd7eeea0ff45dc5093a01ad98f56fed901c254c40641d1bae84c94f458425570"
+        }
+      ]
+    },
+    {
+      "id": "asic-acting-chair-member",
+      "interpretation": "An acting Chairperson must be a member.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 3,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_117_act",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "117",
+          "sha256": "af792b2b0a98fa0dde177fdba1ba3c5f32264c0bd90db7cefc3b90943b4ebb14"
+        }
+      ]
+    },
+    {
+      "id": "asic-acting-deputy-member",
+      "interpretation": "An acting Deputy Chairperson must be a member.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 7,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_118_act",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "118",
+          "sha256": "2a9792c791fbeab26cc4aafea381eaab0c90cbaa96b641b2216f75723adaa20f"
+        }
+      ]
+    },
+    {
+      "id": "asic-acting-vacancy-limit",
+      "interpretation": "Acting during a vacancy cannot continue beyond twelve months.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 3,
+      "barred": 1,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_119_limit",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "119",
+          "sha256": "1a143f4752f96770d8ffe9be539e7739de466b7f19297d580371dc6891cd632d"
+        }
+      ]
+    },
+    {
+      "id": "asic-staff-writing",
+      "interpretation": "Staff employment under subsection 1 uses written agreements.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_120_employ",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "120",
+          "sha256": "cbb84dc28f2da7773ae24d86c4aae78f9e1e65818b7fa4eca65b909583f7f928"
+        }
+      ]
+    },
+    {
+      "id": "asic-staff-transfer",
+      "interpretation": "The transfer requires becoming a non-APS ASIC employee.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_120_transfer",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "120",
+          "sha256": "9979b8b7857f6c91016b035c11a9449fff69ac9c1635f5f295dc229a6a150e74"
+        }
+      ]
+    },
+    {
+      "id": "asic-staff-protection",
+      "interpretation": "Transferred terms are protected during the applicable statutory period.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_120_protected",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "120",
+          "sha256": "4d179331231ba7fc1f2766bdb54af5d01dfd74a3d6d2fac6cc6ba5d8d4d018d0"
         }
       ]
     }

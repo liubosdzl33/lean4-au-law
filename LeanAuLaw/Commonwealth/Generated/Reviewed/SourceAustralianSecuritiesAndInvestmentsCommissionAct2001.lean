@@ -15169,6 +15169,255 @@ theorem asic_115_terms_depends_on_ministerWritten :
 theorem asic_115_terms_rejecting_assignment :
     asic_115_terms false false = false := rfl
 
+/- Reviewed on 2026-12-18. The Minister may appoint a full-time acting member while the relevant total is below eight.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 5 — ASIC’s members / Division 2 — Acting appointments / section 116 Acting members / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: e0e892f7d260b190f415f65f33574b139a3b7c9e577381263d279a91e195978a. -/
+def asic_116_full (belowEight : Bool) : Bool :=
+  belowEight
+theorem asic_116_full_satisfying_assignment :
+    asic_116_full true = true := rfl
+theorem asic_116_full_depends_on_belowEight :
+    (asic_116_full false = false) ∧
+      asic_116_full true = true := by constructor <;> rfl
+theorem asic_116_full_rejecting_assignment :
+    asic_116_full false = false := rfl
+
+/- Reviewed on 2026-12-18. A part-time acting appointment requires a relevant total below eight and at least three full-time members or qualifying acting members.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 5 — ASIC’s members / Division 2 — Acting appointments / section 116 Acting members / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: e0e892f7d260b190f415f65f33574b139a3b7c9e577381263d279a91e195978a. -/
+def asic_116_part (belowEight atLeastThreeFull : Bool) : Bool :=
+  (belowEight && atLeastThreeFull)
+theorem asic_116_part_satisfying_assignment :
+    asic_116_part true true = true := rfl
+theorem asic_116_part_depends_on_belowEight :
+    (asic_116_part false true = false) ∧
+      asic_116_part true true = true := by constructor <;> rfl
+theorem asic_116_part_depends_on_atLeastThreeFull :
+    (asic_116_part true false = false) ∧
+      asic_116_part true true = true := by constructor <;> rfl
+theorem asic_116_part_rejecting_assignment :
+    asic_116_part false false = false := rfl
+
+/- Reviewed on 2026-12-18. A matching acting appointment may cover an eligible member’s absence, acting as deputy, or part-time inability.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 5 — ASIC’s members / Division 2 — Acting appointments / section 116 Acting members / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: e0e892f7d260b190f415f65f33574b139a3b7c9e577381263d279a91e195978a. -/
+def asic_116_substitute (matchingOffice absent actingDeputy partTimeUnable : Bool) : Bool :=
+  (matchingOffice && (absent || actingDeputy || partTimeUnable))
+theorem asic_116_substitute_satisfying_assignment :
+    asic_116_substitute true false false true = true := rfl
+theorem asic_116_substitute_depends_on_matchingOffice :
+    (asic_116_substitute false false false true = false) ∧
+      asic_116_substitute true false false true = true := by constructor <;> rfl
+theorem asic_116_substitute_depends_on_absent :
+    (asic_116_substitute true false false false = false) ∧
+      asic_116_substitute true true false false = true := by constructor <;> rfl
+theorem asic_116_substitute_depends_on_actingDeputy :
+    (asic_116_substitute true false false false = false) ∧
+      asic_116_substitute true false true false = true := by constructor <;> rfl
+theorem asic_116_substitute_depends_on_partTimeUnable :
+    (asic_116_substitute true false false false = false) ∧
+      asic_116_substitute true false false true = true := by constructor <;> rfl
+theorem asic_116_substitute_rejecting_assignment :
+    asic_116_substitute false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Act references to members include acting members unless a contrary intention appears.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 5 — ASIC’s members / Division 2 — Acting appointments / section 116 Acting members / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: e0e892f7d260b190f415f65f33574b139a3b7c9e577381263d279a91e195978a. -/
+def asic_116_reference (actingUnderSection contraryIntention : Bool) : Bool :=
+  (actingUnderSection && (!contraryIntention))
+theorem asic_116_reference_satisfying_assignment :
+    asic_116_reference true false = true := rfl
+theorem asic_116_reference_depends_on_actingUnderSection :
+    (asic_116_reference false false = false) ∧
+      asic_116_reference true false = true := by constructor <;> rfl
+theorem asic_116_reference_depends_on_contraryIntention :
+    (asic_116_reference true false = true) ∧
+      asic_116_reference true true = false := by constructor <;> rfl
+theorem asic_116_reference_rejecting_assignment :
+    asic_116_reference false false = false := rfl
+
+/- Reviewed on 2026-12-18. The relevant total must be less than eight.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 5 — ASIC’s members / Division 2 — Acting appointments / section 116 Acting members / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: e0e892f7d260b190f415f65f33574b139a3b7c9e577381263d279a91e195978a. -/
+/-- The source amount is expressed in members. -/
+def asic_116_max_members : Nat := 8
+theorem asic_116_max_members_equals_8 : asic_116_max_members = 8 := rfl
+
+/- Reviewed on 2026-12-18. A part-time appointment requires at least three qualifying full-time members.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 5 — ASIC’s members / Division 2 — Acting appointments / section 116 Acting members / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: e0e892f7d260b190f415f65f33574b139a3b7c9e577381263d279a91e195978a. -/
+/-- The source amount is expressed in members. -/
+def asic_116_min_full : Nat := 3
+theorem asic_116_min_full_equals_3 : asic_116_min_full = 3 := rfl
+
+/- Reviewed on 2026-12-18. The Minister may appoint a member to act during a Chairperson vacancy or absence.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 5 — ASIC’s members / Division 2 — Acting appointments / section 117 Acting Chairperson.
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: a4882820f129a9ee966c4da4c94358dac65232f646d18eee8ca924863bdca591. -/
+def asic_117_act (member vacancy chairAbsent : Bool) : Bool :=
+  (member && (vacancy || chairAbsent))
+theorem asic_117_act_satisfying_assignment :
+    asic_117_act true false true = true := rfl
+theorem asic_117_act_depends_on_member :
+    (asic_117_act false false true = false) ∧
+      asic_117_act true false true = true := by constructor <;> rfl
+theorem asic_117_act_depends_on_vacancy :
+    (asic_117_act true false false = false) ∧
+      asic_117_act true true false = true := by constructor <;> rfl
+theorem asic_117_act_depends_on_chairAbsent :
+    (asic_117_act true false false = false) ∧
+      asic_117_act true false true = true := by constructor <;> rfl
+theorem asic_117_act_rejecting_assignment :
+    asic_117_act false false false = false := rfl
+
+/- Reviewed on 2026-12-18. A member may act as deputy when fewer than two hold office, a deputy is absent, or a deputy acts as Chairperson.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 5 — ASIC’s members / Division 2 — Acting appointments / section 118 Acting Deputy Chairperson.
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 3ede900920f3eb0d2a2c5661bd20c95d52ba123dee3bd78dc7009c590243b10a. -/
+def asic_118_act (member fewerThanTwo deputyAbsent deputyActingChair : Bool) : Bool :=
+  (member && (fewerThanTwo || deputyAbsent || deputyActingChair))
+theorem asic_118_act_satisfying_assignment :
+    asic_118_act true false false true = true := rfl
+theorem asic_118_act_depends_on_member :
+    (asic_118_act false false false true = false) ∧
+      asic_118_act true false false true = true := by constructor <;> rfl
+theorem asic_118_act_depends_on_fewerThanTwo :
+    (asic_118_act true false false false = false) ∧
+      asic_118_act true true false false = true := by constructor <;> rfl
+theorem asic_118_act_depends_on_deputyAbsent :
+    (asic_118_act true false false false = false) ∧
+      asic_118_act true false true false = true := by constructor <;> rfl
+theorem asic_118_act_depends_on_deputyActingChair :
+    (asic_118_act true false false false = false) ∧
+      asic_118_act true false false true = true := by constructor <;> rfl
+theorem asic_118_act_rejecting_assignment :
+    asic_118_act false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The vacancy route applies when fewer than two hold the deputy office.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 5 — ASIC’s members / Division 2 — Acting appointments / section 118 Acting Deputy Chairperson.
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 3ede900920f3eb0d2a2c5661bd20c95d52ba123dee3bd78dc7009c590243b10a. -/
+/-- The source amount is expressed in members. -/
+def asic_118_deputies : Nat := 2
+theorem asic_118_deputies_equals_2 : asic_118_deputies = 2 := rfl
+
+/- Reviewed on 2026-12-18. An appointment under sections 116–118 to act during a vacancy must not continue for more than 12 months.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 5 — ASIC’s members / Division 2 — Acting appointments / section 119 Limitation on appointments to act during vacancy.
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 9835be13d39ec5436ec48fe773b4702aac241976e9043335f8772e0775b01789. -/
+def asic_119_limit (actingDuringVacancy withinTwelveMonths : Bool) : Bool :=
+  ((!actingDuringVacancy) || withinTwelveMonths)
+theorem asic_119_limit_satisfying_assignment :
+    asic_119_limit false false = true := rfl
+theorem asic_119_limit_depends_on_actingDuringVacancy :
+    (asic_119_limit false false = true) ∧
+      asic_119_limit true false = false := by constructor <;> rfl
+theorem asic_119_limit_depends_on_withinTwelveMonths :
+    (asic_119_limit true false = false) ∧
+      asic_119_limit true true = true := by constructor <;> rfl
+theorem asic_119_limit_rejecting_assignment :
+    asic_119_limit true false = false := rfl
+
+/- Reviewed on 2026-12-18. The vacancy acting limit is 12 months.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 5 — ASIC’s members / Division 2 — Acting appointments / section 119 Limitation on appointments to act during vacancy.
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 9835be13d39ec5436ec48fe773b4702aac241976e9043335f8772e0775b01789. -/
+/-- The source amount is expressed in months. -/
+def asic_119_max_months : Nat := 12
+theorem asic_119_max_months_equals_12 : asic_119_max_months = 12 := rfl
+
+/- Reviewed on 2026-12-18. The Chairperson may employ necessary permanent, temporary or casual staff on behalf of ASIC under written agreements.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 6 — ASIC’s staff / section 120 Staff / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 290985b41d1147ca4837409515bfea680fb09402679577f93d5225246079b1c8. -/
+def asic_120_employ (chairOnBehalf writtenAgreement consideredNecessary : Bool) : Bool :=
+  (chairOnBehalf && writtenAgreement && consideredNecessary)
+theorem asic_120_employ_satisfying_assignment :
+    asic_120_employ true true true = true := rfl
+theorem asic_120_employ_depends_on_chairOnBehalf :
+    (asic_120_employ false true true = false) ∧
+      asic_120_employ true true true = true := by constructor <;> rfl
+theorem asic_120_employ_depends_on_writtenAgreement :
+    (asic_120_employ true false true = false) ∧
+      asic_120_employ true true true = true := by constructor <;> rfl
+theorem asic_120_employ_depends_on_consideredNecessary :
+    (asic_120_employ true true false = false) ∧
+      asic_120_employ true true true = true := by constructor <;> rfl
+theorem asic_120_employ_rejecting_assignment :
+    asic_120_employ false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The Chairperson determines employment terms including remuneration.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 6 — ASIC’s staff / section 120 Staff / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 290985b41d1147ca4837409515bfea680fb09402679577f93d5225246079b1c8. -/
+def asic_120_terms (chairDetermination : Bool) : Bool :=
+  chairDetermination
+theorem asic_120_terms_satisfying_assignment :
+    asic_120_terms true = true := rfl
+theorem asic_120_terms_depends_on_chairDetermination :
+    (asic_120_terms false = false) ∧
+      asic_120_terms true = true := by constructor <;> rfl
+theorem asic_120_terms_rejecting_assignment :
+    asic_120_terms false = false := rfl
+
+/- Reviewed on 2026-12-18. A person transferred by the specified determination from APS to non-APS ASIC employment is taken to be employed under subsection 1.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 6 — ASIC’s staff / section 120 Staff / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 290985b41d1147ca4837409515bfea680fb09402679577f93d5225246079b1c8. -/
+def asic_120_transfer (determination72b ceasedAPS becameNonAPSofASIC : Bool) : Bool :=
+  (determination72b && ceasedAPS && becameNonAPSofASIC)
+theorem asic_120_transfer_satisfying_assignment :
+    asic_120_transfer true true true = true := rfl
+theorem asic_120_transfer_depends_on_determination72b :
+    (asic_120_transfer false true true = false) ∧
+      asic_120_transfer true true true = true := by constructor <;> rfl
+theorem asic_120_transfer_depends_on_ceasedAPS :
+    (asic_120_transfer true false true = false) ∧
+      asic_120_transfer true true true = true := by constructor <;> rfl
+theorem asic_120_transfer_depends_on_becameNonAPSofASIC :
+    (asic_120_transfer true true false = false) ∧
+      asic_120_transfer true true true = true := by constructor <;> rfl
+theorem asic_120_transfer_rejecting_assignment :
+    asic_120_transfer false false false = false := rfl
+
+/- Reviewed on 2026-12-18. During the applicable section 72(3) period the transferred person retains the specified remuneration and conditions despite subsection 2.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 6 — ASIC’s staff / section 120 Staff / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 290985b41d1147ca4837409515bfea680fb09402679577f93d5225246079b1c8. -/
+def asic_120_protected (transfer period72Effect : Bool) : Bool :=
+  (transfer && period72Effect)
+theorem asic_120_protected_satisfying_assignment :
+    asic_120_protected true true = true := rfl
+theorem asic_120_protected_depends_on_transfer :
+    (asic_120_protected false true = false) ∧
+      asic_120_protected true true = true := by constructor <;> rfl
+theorem asic_120_protected_depends_on_period72Effect :
+    (asic_120_protected true false = false) ∧
+      asic_120_protected true true = true := by constructor <;> rfl
+theorem asic_120_protected_rejecting_assignment :
+    asic_120_protected false false = false := rfl
+
 def asic_12da_base_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
     match inputs with
@@ -23736,5 +23985,137 @@ theorem asic_115_terms_input_assignments_are_distinct : (booleanAssignments 2).N
 theorem asic_115_terms_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
 theorem asic_115_terms_truth_table_true_count : booleanTrueCount asic_115_terms_truth_table = 1 := by decide
 theorem asic_115_terms_truth_table_false_count : booleanFalseCount asic_115_terms_truth_table = 3 := by decide
+
+def asic_116_full_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [belowEight] =>
+        asic_116_full belowEight
+    | _ => false)
+theorem asic_116_full_truth_table_row_count : asic_116_full_truth_table.length = 2 := by simp [asic_116_full_truth_table, booleanAssignments_length]
+theorem asic_116_full_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem asic_116_full_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem asic_116_full_truth_table_true_count : booleanTrueCount asic_116_full_truth_table = 1 := by decide
+theorem asic_116_full_truth_table_false_count : booleanFalseCount asic_116_full_truth_table = 1 := by decide
+
+def asic_116_part_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [belowEight, atLeastThreeFull] =>
+        asic_116_part belowEight atLeastThreeFull
+    | _ => false)
+theorem asic_116_part_truth_table_row_count : asic_116_part_truth_table.length = 4 := by simp [asic_116_part_truth_table, booleanAssignments_length]
+theorem asic_116_part_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_116_part_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_116_part_truth_table_true_count : booleanTrueCount asic_116_part_truth_table = 1 := by decide
+theorem asic_116_part_truth_table_false_count : booleanFalseCount asic_116_part_truth_table = 3 := by decide
+
+def asic_116_substitute_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [matchingOffice, absent, actingDeputy, partTimeUnable] =>
+        asic_116_substitute matchingOffice absent actingDeputy partTimeUnable
+    | _ => false)
+theorem asic_116_substitute_truth_table_row_count : asic_116_substitute_truth_table.length = 16 := by simp [asic_116_substitute_truth_table, booleanAssignments_length]
+theorem asic_116_substitute_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem asic_116_substitute_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem asic_116_substitute_truth_table_true_count : booleanTrueCount asic_116_substitute_truth_table = 7 := by decide
+theorem asic_116_substitute_truth_table_false_count : booleanFalseCount asic_116_substitute_truth_table = 9 := by decide
+
+def asic_116_reference_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [actingUnderSection, contraryIntention] =>
+        asic_116_reference actingUnderSection contraryIntention
+    | _ => false)
+theorem asic_116_reference_truth_table_row_count : asic_116_reference_truth_table.length = 4 := by simp [asic_116_reference_truth_table, booleanAssignments_length]
+theorem asic_116_reference_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_116_reference_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_116_reference_truth_table_true_count : booleanTrueCount asic_116_reference_truth_table = 1 := by decide
+theorem asic_116_reference_truth_table_false_count : booleanFalseCount asic_116_reference_truth_table = 3 := by decide
+
+def asic_117_act_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [member, vacancy, chairAbsent] =>
+        asic_117_act member vacancy chairAbsent
+    | _ => false)
+theorem asic_117_act_truth_table_row_count : asic_117_act_truth_table.length = 8 := by simp [asic_117_act_truth_table, booleanAssignments_length]
+theorem asic_117_act_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_117_act_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_117_act_truth_table_true_count : booleanTrueCount asic_117_act_truth_table = 3 := by decide
+theorem asic_117_act_truth_table_false_count : booleanFalseCount asic_117_act_truth_table = 5 := by decide
+
+def asic_118_act_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [member, fewerThanTwo, deputyAbsent, deputyActingChair] =>
+        asic_118_act member fewerThanTwo deputyAbsent deputyActingChair
+    | _ => false)
+theorem asic_118_act_truth_table_row_count : asic_118_act_truth_table.length = 16 := by simp [asic_118_act_truth_table, booleanAssignments_length]
+theorem asic_118_act_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem asic_118_act_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem asic_118_act_truth_table_true_count : booleanTrueCount asic_118_act_truth_table = 7 := by decide
+theorem asic_118_act_truth_table_false_count : booleanFalseCount asic_118_act_truth_table = 9 := by decide
+
+def asic_119_limit_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [actingDuringVacancy, withinTwelveMonths] =>
+        asic_119_limit actingDuringVacancy withinTwelveMonths
+    | _ => false)
+theorem asic_119_limit_truth_table_row_count : asic_119_limit_truth_table.length = 4 := by simp [asic_119_limit_truth_table, booleanAssignments_length]
+theorem asic_119_limit_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_119_limit_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_119_limit_truth_table_true_count : booleanTrueCount asic_119_limit_truth_table = 3 := by decide
+theorem asic_119_limit_truth_table_false_count : booleanFalseCount asic_119_limit_truth_table = 1 := by decide
+
+def asic_120_employ_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [chairOnBehalf, writtenAgreement, consideredNecessary] =>
+        asic_120_employ chairOnBehalf writtenAgreement consideredNecessary
+    | _ => false)
+theorem asic_120_employ_truth_table_row_count : asic_120_employ_truth_table.length = 8 := by simp [asic_120_employ_truth_table, booleanAssignments_length]
+theorem asic_120_employ_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_120_employ_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_120_employ_truth_table_true_count : booleanTrueCount asic_120_employ_truth_table = 1 := by decide
+theorem asic_120_employ_truth_table_false_count : booleanFalseCount asic_120_employ_truth_table = 7 := by decide
+
+def asic_120_terms_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [chairDetermination] =>
+        asic_120_terms chairDetermination
+    | _ => false)
+theorem asic_120_terms_truth_table_row_count : asic_120_terms_truth_table.length = 2 := by simp [asic_120_terms_truth_table, booleanAssignments_length]
+theorem asic_120_terms_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem asic_120_terms_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem asic_120_terms_truth_table_true_count : booleanTrueCount asic_120_terms_truth_table = 1 := by decide
+theorem asic_120_terms_truth_table_false_count : booleanFalseCount asic_120_terms_truth_table = 1 := by decide
+
+def asic_120_transfer_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [determination72b, ceasedAPS, becameNonAPSofASIC] =>
+        asic_120_transfer determination72b ceasedAPS becameNonAPSofASIC
+    | _ => false)
+theorem asic_120_transfer_truth_table_row_count : asic_120_transfer_truth_table.length = 8 := by simp [asic_120_transfer_truth_table, booleanAssignments_length]
+theorem asic_120_transfer_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_120_transfer_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_120_transfer_truth_table_true_count : booleanTrueCount asic_120_transfer_truth_table = 1 := by decide
+theorem asic_120_transfer_truth_table_false_count : booleanFalseCount asic_120_transfer_truth_table = 7 := by decide
+
+def asic_120_protected_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [transfer, period72Effect] =>
+        asic_120_protected transfer period72Effect
+    | _ => false)
+theorem asic_120_protected_truth_table_row_count : asic_120_protected_truth_table.length = 4 := by simp [asic_120_protected_truth_table, booleanAssignments_length]
+theorem asic_120_protected_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_120_protected_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_120_protected_truth_table_true_count : booleanTrueCount asic_120_protected_truth_table = 1 := by decide
+theorem asic_120_protected_truth_table_false_count : booleanFalseCount asic_120_protected_truth_table = 3 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

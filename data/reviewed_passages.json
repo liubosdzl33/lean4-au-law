@@ -43346,6 +43346,91 @@
               "sha256": "2d14cd3e3afe5bc6710a8d533a5db79c45bd75d57baf305192b42e29b4254149"
             }
           }
+        },
+        "116": {
+          "provision_key": "v3:0b0eb98d7a4dd33e0f9b9c20ca257b02745548d59405770abf579de6667c580a",
+          "text_sha256": "e0e892f7d260b190f415f65f33574b139a3b7c9e577381263d279a91e195978a",
+          "passages": {
+            "116": {
+              "start": 0,
+              "end": 1278,
+              "sha256": "e0e892f7d260b190f415f65f33574b139a3b7c9e577381263d279a91e195978a"
+            },
+            "116(1)": {
+              "start": 19,
+              "end": 985,
+              "sha256": "3a0fe5f153296c7ff01a8eee92135855eeea1d2aee9862991e38db63316c4fd6"
+            },
+            "116(2)": {
+              "start": 986,
+              "end": 1278,
+              "sha256": "db0f009d493fce1c3ad32231bd308b0c62464de87541320a42054f169fd255b7"
+            }
+          }
+        },
+        "117": {
+          "provision_key": "v3:dfdd872670d32f4ade5760ea9e61773fdac47b80b00955a7aebd5047f58d5697",
+          "text_sha256": "a4882820f129a9ee966c4da4c94358dac65232f646d18eee8ca924863bdca591",
+          "passages": {
+            "117": {
+              "start": 0,
+              "end": 408,
+              "sha256": "a4882820f129a9ee966c4da4c94358dac65232f646d18eee8ca924863bdca591"
+            }
+          }
+        },
+        "118": {
+          "provision_key": "v3:f0902394da90bd6cb46be3b1f36472fbf0ef258b8e05fc3b88cc6bfc2dc49c25",
+          "text_sha256": "3ede900920f3eb0d2a2c5661bd20c95d52ba123dee3bd78dc7009c590243b10a",
+          "passages": {
+            "118": {
+              "start": 0,
+              "end": 408,
+              "sha256": "3ede900920f3eb0d2a2c5661bd20c95d52ba123dee3bd78dc7009c590243b10a"
+            }
+          }
+        },
+        "119": {
+          "provision_key": "v3:2672a5796e4941078104577126f88b0545ea13654e0c8cb304eed4d9493c25d8",
+          "text_sha256": "9835be13d39ec5436ec48fe773b4702aac241976e9043335f8772e0775b01789",
+          "passages": {
+            "119": {
+              "start": 0,
+              "end": 194,
+              "sha256": "9835be13d39ec5436ec48fe773b4702aac241976e9043335f8772e0775b01789"
+            }
+          }
+        },
+        "120": {
+          "provision_key": "v3:584b0c01e641d1d786cd72d2df29aa6691be64515f9e5126e5cd5900f6042457",
+          "text_sha256": "290985b41d1147ca4837409515bfea680fb09402679577f93d5225246079b1c8",
+          "passages": {
+            "120": {
+              "start": 0,
+              "end": 1323,
+              "sha256": "290985b41d1147ca4837409515bfea680fb09402679577f93d5225246079b1c8"
+            },
+            "120(1)": {
+              "start": 10,
+              "end": 236,
+              "sha256": "fcf4b1de0cfb1f9f1cfaf86e93522f6c98ce6bc244b1ad6384c489061717e3cb"
+            },
+            "120(2)": {
+              "start": 237,
+              "end": 408,
+              "sha256": "2152ed5e7f79fd7fb16d5f8fdc8526279e2bb584e8c17347e7ded5bd8e9b0f88"
+            },
+            "120(3)": {
+              "start": 409,
+              "end": 979,
+              "sha256": "657ff0b37958cf4c226681d769f882c6b0b01bcd7abb5f312b6fd33bd73e95d1"
+            },
+            "120(4)": {
+              "start": 980,
+              "end": 1323,
+              "sha256": "c0b63e486163303a7e29fb359be2e69b79421f7acf13066bf8ab4babf5f2a130"
+            }
+          }
         }
       },
       "rule_passages": {
@@ -45693,6 +45778,51 @@
         ],
         "asic_115_terms": [
           "115"
+        ],
+        "asic_116_full": [
+          "116(1)"
+        ],
+        "asic_116_part": [
+          "116(1)"
+        ],
+        "asic_116_substitute": [
+          "116(1)"
+        ],
+        "asic_116_reference": [
+          "116(2)"
+        ],
+        "asic_116_max_members": [
+          "116(1)"
+        ],
+        "asic_116_min_full": [
+          "116(1)"
+        ],
+        "asic_117_act": [
+          "117"
+        ],
+        "asic_118_act": [
+          "118"
+        ],
+        "asic_118_deputies": [
+          "118"
+        ],
+        "asic_119_limit": [
+          "119"
+        ],
+        "asic_119_max_months": [
+          "119"
+        ],
+        "asic_120_employ": [
+          "120(1)"
+        ],
+        "asic_120_terms": [
+          "120(2)"
+        ],
+        "asic_120_transfer": [
+          "120(3)"
+        ],
+        "asic_120_protected": [
+          "120(4)"
         ]
       }
     }

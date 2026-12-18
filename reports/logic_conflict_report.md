@@ -5252,3 +5252,10 @@ The [member conditions model](../docs/ASIC_MEMBER_CONDITIONS.md) adds sections
 reasonable excuse, retirement consent, invalidity certificates, benefit
 opinions and superannuation eligibility. These checks cover configured
 interactions only.
+
+## ASIC acting appointments and staff
+
+The [acting and staff model](../docs/ASIC_ACTING_AND_STAFF.md) adds sections
+116–120. The [interaction checks](rule_conflict_checks.json) screen acting
+membership thresholds, substitution, vacancy limits, written agreements and
+transfer protections. These checks cover configured interactions only.

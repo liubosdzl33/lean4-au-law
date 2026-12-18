@@ -1,0 +1,131 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "120",
+  "provision_key": "v3:584b0c01e641d1d786cd72d2df29aa6691be64515f9e5126e5cd5900f6042457",
+  "provision_sha256": "290985b41d1147ca4837409515bfea680fb09402679577f93d5225246079b1c8",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "120": {
+      "start": 0,
+      "end": 1323,
+      "sha256": "290985b41d1147ca4837409515bfea680fb09402679577f93d5225246079b1c8"
+    },
+    "120(1)": {
+      "start": 10,
+      "end": 236,
+      "sha256": "fcf4b1de0cfb1f9f1cfaf86e93522f6c98ce6bc244b1ad6384c489061717e3cb"
+    },
+    "120(2)": {
+      "start": 237,
+      "end": 408,
+      "sha256": "2152ed5e7f79fd7fb16d5f8fdc8526279e2bb584e8c17347e7ded5bd8e9b0f88"
+    },
+    "120(3)": {
+      "start": 409,
+      "end": 979,
+      "sha256": "657ff0b37958cf4c226681d769f882c6b0b01bcd7abb5f312b6fd33bd73e95d1"
+    },
+    "120(4)": {
+      "start": 980,
+      "end": 1323,
+      "sha256": "c0b63e486163303a7e29fb359be2e69b79421f7acf13066bf8ab4babf5f2a130"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_120_employ",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "chairOnBehalf",
+        "writtenAgreement",
+        "consideredNecessary"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "chairOnBehalf"
+          },
+          {
+            "var": "writtenAgreement"
+          },
+          {
+            "var": "consideredNecessary"
+          }
+        ]
+      },
+      "review_note": "The Chairperson may employ necessary permanent, temporary or casual staff on behalf of ASIC under written agreements.",
+      "passage_ids": [
+        "120(1)"
+      ]
+    },
+    {
+      "id": "asic_120_terms",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "chairDetermination"
+      ],
+      "formula": {
+        "var": "chairDetermination"
+      },
+      "review_note": "The Chairperson determines employment terms including remuneration.",
+      "passage_ids": [
+        "120(2)"
+      ]
+    },
+    {
+      "id": "asic_120_transfer",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "determination72b",
+        "ceasedAPS",
+        "becameNonAPSofASIC"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "determination72b"
+          },
+          {
+            "var": "ceasedAPS"
+          },
+          {
+            "var": "becameNonAPSofASIC"
+          }
+        ]
+      },
+      "review_note": "A person transferred by the specified determination from APS to non-APS ASIC employment is taken to be employed under subsection 1.",
+      "passage_ids": [
+        "120(3)"
+      ]
+    },
+    {
+      "id": "asic_120_protected",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "transfer",
+        "period72Effect"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "transfer"
+          },
+          {
+            "var": "period72Effect"
+          }
+        ]
+      },
+      "review_note": "During the applicable section 72(3) period the transferred person retains the specified remuneration and conditions despite subsection 2.",
+      "passage_ids": [
+        "120(4)"
+      ]
+    }
+  ]
+}

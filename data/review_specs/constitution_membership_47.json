@@ -1,0 +1,46 @@
+{
+  "source_key": "commonwealth-of-australia-constitution-act",
+  "version_id": "C2013Q00005",
+  "source_sha256": "3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b",
+  "provision": "47",
+  "provision_key": "v3:b63aabe7e4af83a6f23d5b75aa1024b69153e5091cc668d06b003dfe297c2396",
+  "provision_sha256": "85e101e5e32f48edb687907feeb726e3b3caf48aadd875ca35040e20406c9e1a",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "47": {
+      "start": 0,
+      "end": 346,
+      "sha256": "85e101e5e32f48edb687907feeb726e3b3caf48aadd875ca35040e20406c9e1a"
+    }
+  },
+  "rules": [
+    {
+      "id": "constitution_47_house",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "notOtherwiseProvided",
+        "qualificationOrVacancyOrDisputedElection",
+        "relevantHouse"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "notOtherwiseProvided"
+          },
+          {
+            "var": "qualificationOrVacancyOrDisputedElection"
+          },
+          {
+            "var": "relevantHouse"
+          }
+        ]
+      },
+      "review_note": "Until Parliament otherwise provides, the House where the question arises determines qualification, vacancy or disputed election questions.",
+      "passage_ids": [
+        "47"
+      ]
+    }
+  ]
+}

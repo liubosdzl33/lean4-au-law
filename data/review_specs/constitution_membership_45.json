@@ -1,0 +1,93 @@
+{
+  "source_key": "commonwealth-of-australia-constitution-act",
+  "version_id": "C2013Q00005",
+  "source_sha256": "3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b",
+  "provision": "45",
+  "provision_key": "v3:082a1903d379cd38a0d19ea60d6f008c21898f8bdb1d77c7076ca775dedadb40",
+  "provision_sha256": "1d1da9568f758b4d99d63f9ef80e9f5eb5067484e5bbc250c0d64d58e799cca5",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "45": {
+      "start": 0,
+      "end": 552,
+      "sha256": "1d1da9568f758b4d99d63f9ef80e9f5eb5067484e5bbc250c0d64d58e799cca5"
+    }
+  },
+  "rules": [
+    {
+      "id": "constitution_45_fee",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "takesOrAgrees",
+        "directOrIndirect",
+        "feeOrHonorarium",
+        "commonwealthServices",
+        "parliamentaryServicesToPersonOrState"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "takesOrAgrees"
+          },
+          {
+            "var": "directOrIndirect"
+          },
+          {
+            "var": "feeOrHonorarium"
+          },
+          {
+            "or": [
+              {
+                "var": "commonwealthServices"
+              },
+              {
+                "var": "parliamentaryServicesToPersonOrState"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The specified direct or indirect fee or honorarium for services is a vacancy ground.",
+      "passage_ids": [
+        "45"
+      ]
+    },
+    {
+      "id": "constitution_45_vacancy",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "member",
+        "becomesDisabled",
+        "takesInsolvencyBenefit",
+        "feeGround"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "member"
+          },
+          {
+            "or": [
+              {
+                "var": "becomesDisabled"
+              },
+              {
+                "var": "takesInsolvencyBenefit"
+              },
+              {
+                "var": "feeGround"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "A member’s place becomes vacant on a section 44 disability, insolvency-law benefit, or specified fee ground.",
+      "passage_ids": [
+        "45"
+      ]
+    }
+  ]
+}

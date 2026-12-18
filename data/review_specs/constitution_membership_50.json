@@ -1,0 +1,57 @@
+{
+  "source_key": "commonwealth-of-australia-constitution-act",
+  "version_id": "C2013Q00005",
+  "source_sha256": "3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b",
+  "provision": "50",
+  "provision_key": "v3:c99f73f617b290aff74a9ffc5f8abf9ecc5ca1802eb0b361f05d7931907ab32e",
+  "provision_sha256": "f98b4b8c92a0f4c4c73c1d0521040a9b73108a4c7b81e7b99d1289d652295f45",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "50": {
+      "start": 0,
+      "end": 295,
+      "sha256": "f98b4b8c92a0f4c4c73c1d0521040a9b73108a4c7b81e7b99d1289d652295f45"
+    }
+  },
+  "rules": [
+    {
+      "id": "constitution_50_privileges",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "modeOfExerciseOrUpholding"
+      ],
+      "formula": {
+        "var": "modeOfExerciseOrUpholding"
+      },
+      "review_note": "Each House may make rules on the mode of exercising and upholding its powers, privileges and immunities.",
+      "passage_ids": [
+        "50"
+      ]
+    },
+    {
+      "id": "constitution_50_business",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "orderOrConduct",
+        "separatelyOrJointly"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "orderOrConduct"
+          },
+          {
+            "var": "separatelyOrJointly"
+          }
+        ]
+      },
+      "review_note": "Each House may make rules for the order and conduct of business and proceedings separately or jointly with the other House.",
+      "passage_ids": [
+        "50"
+      ]
+    }
+  ]
+}

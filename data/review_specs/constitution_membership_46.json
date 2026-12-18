@@ -1,0 +1,61 @@
+{
+  "source_key": "commonwealth-of-australia-constitution-act",
+  "version_id": "C2013Q00005",
+  "source_sha256": "3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b",
+  "provision": "46",
+  "provision_key": "v3:33ac29531c66f2b62df3d6686dc4f5ddf5909253a9306777101f117ccffb21b8",
+  "provision_sha256": "4474cdf399f018a500be183c343dad0876b0c69a7392210c59af97cf5f0d9cbc",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "46": {
+      "start": 0,
+      "end": 370,
+      "sha256": "4474cdf399f018a500be183c343dad0876b0c69a7392210c59af97cf5f0d9cbc"
+    }
+  },
+  "rules": [
+    {
+      "id": "constitution_46_liability",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "notOtherwiseProvided",
+        "incapable",
+        "sitting",
+        "claimantSuesCompetentCourt"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "notOtherwiseProvided"
+          },
+          {
+            "var": "incapable"
+          },
+          {
+            "var": "sitting"
+          },
+          {
+            "var": "claimantSuesCompetentCourt"
+          }
+        ]
+      },
+      "review_note": "Until Parliament otherwise provides, a disqualified sitting member is liable for each day to a person suing in a competent court.",
+      "passage_ids": [
+        "46"
+      ]
+    },
+    {
+      "id": "constitution_46_pounds_per_day",
+      "kind": "reviewed_natural_constant",
+      "subsection": null,
+      "value": 100,
+      "unit": "pounds_per_day",
+      "review_note": "The historical default amount is one hundred pounds per day.",
+      "passage_ids": [
+        "46"
+      ]
+    }
+  ]
+}

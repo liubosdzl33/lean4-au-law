@@ -546,3 +546,5 @@ import LeanAuLaw.Commonwealth.ConstitutionSenateMembers
 import LeanAuLaw.Commonwealth.ConstitutionHouse
 
 import LeanAuLaw.Commonwealth.ConstitutionHouseElections
+
+import LeanAuLaw.Commonwealth.ConstitutionMembership

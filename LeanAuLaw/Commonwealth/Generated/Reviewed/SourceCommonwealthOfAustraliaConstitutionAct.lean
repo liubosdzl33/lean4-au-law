@@ -2134,6 +2134,462 @@ theorem constitution_40_casting_rejecting_assignment :
 def constitution_40_casting_votes : Nat := 1
 theorem constitution_40_casting_votes_equals_1 : constitution_40_casting_votes = 1 := rfl
 
+/- Reviewed on 2026-12-18. An adult with a continuing State voting right cannot be prevented by Commonwealth law from voting in federal elections.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part IV. — Both Houses of the Parliament. / section 41 Right of electors of States..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 5b4e100a65b2d6a5a5d8e8d75b7418bb7615b7e88eb53d15209bb2324babcef9. -/
+def constitution_41_protection (adult stateVotingRight rightContinues : Bool) : Bool :=
+  (adult && stateVotingRight && rightContinues)
+theorem constitution_41_protection_satisfying_assignment :
+    constitution_41_protection true true true = true := rfl
+theorem constitution_41_protection_depends_on_adult :
+    (constitution_41_protection false true true = false) ∧
+      constitution_41_protection true true true = true := by constructor <;> rfl
+theorem constitution_41_protection_depends_on_stateVotingRight :
+    (constitution_41_protection true false true = false) ∧
+      constitution_41_protection true true true = true := by constructor <;> rfl
+theorem constitution_41_protection_depends_on_rightContinues :
+    (constitution_41_protection true true false = false) ∧
+      constitution_41_protection true true true = true := by constructor <;> rfl
+theorem constitution_41_protection_rejecting_assignment :
+    constitution_41_protection false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Each senator and member must make and subscribe the scheduled oath or affirmation before the Governor-General or an authorised person before taking the seat.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part IV. — Both Houses of the Parliament. / section 42 Oath or affirmation of allegiance..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 4d812db5ee0089965a863041075513c6e34e534773c303aca2996be92f9f1c38. -/
+def constitution_42_oath (senatorOrMember beforeSeat made subscribed prescribedForm beforeGovernorGeneralOrDelegate : Bool) : Bool :=
+  (senatorOrMember && beforeSeat && made && subscribed && prescribedForm && beforeGovernorGeneralOrDelegate)
+theorem constitution_42_oath_satisfying_assignment :
+    constitution_42_oath true true true true true true = true := rfl
+theorem constitution_42_oath_depends_on_senatorOrMember :
+    (constitution_42_oath false true true true true true = false) ∧
+      constitution_42_oath true true true true true true = true := by constructor <;> rfl
+theorem constitution_42_oath_depends_on_beforeSeat :
+    (constitution_42_oath true false true true true true = false) ∧
+      constitution_42_oath true true true true true true = true := by constructor <;> rfl
+theorem constitution_42_oath_depends_on_made :
+    (constitution_42_oath true true false true true true = false) ∧
+      constitution_42_oath true true true true true true = true := by constructor <;> rfl
+theorem constitution_42_oath_depends_on_subscribed :
+    (constitution_42_oath true true true false true true = false) ∧
+      constitution_42_oath true true true true true true = true := by constructor <;> rfl
+theorem constitution_42_oath_depends_on_prescribedForm :
+    (constitution_42_oath true true true true false true = false) ∧
+      constitution_42_oath true true true true true true = true := by constructor <;> rfl
+theorem constitution_42_oath_depends_on_beforeGovernorGeneralOrDelegate :
+    (constitution_42_oath true true true true true false = false) ∧
+      constitution_42_oath true true true true true true = true := by constructor <;> rfl
+theorem constitution_42_oath_rejecting_assignment :
+    constitution_42_oath false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. A member of either House cannot be chosen or sit as a member of the other House.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part IV. — Both Houses of the Parliament. / section 43 Member of one House ineligible for other..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: b5dec5cee30e963ec7e2bc26034f17d4d47831f3f74bdf11df5389c6e3c0c30a. -/
+def constitution_43_ineligible (memberOtherHouse : Bool) : Bool :=
+  memberOtherHouse
+theorem constitution_43_ineligible_satisfying_assignment :
+    constitution_43_ineligible true = true := rfl
+theorem constitution_43_ineligible_depends_on_memberOtherHouse :
+    (constitution_43_ineligible false = false) ∧
+      constitution_43_ineligible true = true := by constructor <;> rfl
+theorem constitution_43_ineligible_rejecting_assignment :
+    constitution_43_ineligible false = false := rfl
+
+/- Reviewed on 2026-12-18. The foreign-power ground includes acknowledgment of allegiance, subject or citizenship status, or entitlement to rights or privileges.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part IV. — Both Houses of the Parliament. / section 44 Disqualification..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: bb3e79409771c4fc1014b91a8652bd3072a13040283f87dd75f7f79e52516fc2. -/
+def constitution_44_foreign (acknowledgesAllegiance foreignSubjectOrCitizen foreignRights : Bool) : Bool :=
+  (acknowledgesAllegiance || foreignSubjectOrCitizen || foreignRights)
+theorem constitution_44_foreign_satisfying_assignment :
+    constitution_44_foreign false false true = true := rfl
+theorem constitution_44_foreign_depends_on_acknowledgesAllegiance :
+    (constitution_44_foreign false false false = false) ∧
+      constitution_44_foreign true false false = true := by constructor <;> rfl
+theorem constitution_44_foreign_depends_on_foreignSubjectOrCitizen :
+    (constitution_44_foreign false false false = false) ∧
+      constitution_44_foreign false true false = true := by constructor <;> rfl
+theorem constitution_44_foreign_depends_on_foreignRights :
+    (constitution_44_foreign false false false = false) ∧
+      constitution_44_foreign false false true = true := by constructor <;> rfl
+theorem constitution_44_foreign_rejecting_assignment :
+    constitution_44_foreign false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Treason attainder or conviction with sentence status for an offence punishable by at least one year triggers paragraph ii.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part IV. — Both Houses of the Parliament. / section 44 Disqualification..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: bb3e79409771c4fc1014b91a8652bd3072a13040283f87dd75f7f79e52516fc2. -/
+def constitution_44_conviction (attaintedTreason convicted underOrSubjectToSentence offencePunishableAtLeastYear : Bool) : Bool :=
+  (attaintedTreason || (convicted && underOrSubjectToSentence && offencePunishableAtLeastYear))
+theorem constitution_44_conviction_satisfying_assignment :
+    constitution_44_conviction false true true true = true := rfl
+theorem constitution_44_conviction_depends_on_attaintedTreason :
+    (constitution_44_conviction false false false false = false) ∧
+      constitution_44_conviction true false false false = true := by constructor <;> rfl
+theorem constitution_44_conviction_depends_on_convicted :
+    (constitution_44_conviction false false true true = false) ∧
+      constitution_44_conviction false true true true = true := by constructor <;> rfl
+theorem constitution_44_conviction_depends_on_underOrSubjectToSentence :
+    (constitution_44_conviction false true false true = false) ∧
+      constitution_44_conviction false true true true = true := by constructor <;> rfl
+theorem constitution_44_conviction_depends_on_offencePunishableAtLeastYear :
+    (constitution_44_conviction false true true false = false) ∧
+      constitution_44_conviction false true true true = true := by constructor <;> rfl
+theorem constitution_44_conviction_rejecting_assignment :
+    constitution_44_conviction false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. An undischarged bankrupt or insolvent is disqualified.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part IV. — Both Houses of the Parliament. / section 44 Disqualification..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: bb3e79409771c4fc1014b91a8652bd3072a13040283f87dd75f7f79e52516fc2. -/
+def constitution_44_bankrupt (undischargedBankruptOrInsolvent : Bool) : Bool :=
+  undischargedBankruptOrInsolvent
+theorem constitution_44_bankrupt_satisfying_assignment :
+    constitution_44_bankrupt true = true := rfl
+theorem constitution_44_bankrupt_depends_on_undischargedBankruptOrInsolvent :
+    (constitution_44_bankrupt false = false) ∧
+      constitution_44_bankrupt true = true := by constructor <;> rfl
+theorem constitution_44_bankrupt_rejecting_assignment :
+    constitution_44_bankrupt false = false := rfl
+
+/- Reviewed on 2026-12-18. Paragraph iv excludes the specified ministerial offices and military receipts. Apply the exception to the particular ground.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part IV. — Both Houses of the Parliament. / section 44 Disqualification..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: bb3e79409771c4fc1014b91a8652bd3072a13040283f87dd75f7f79e52516fc2. -/
+def constitution_44_iv_exception (commonwealthMinister stateMinister imperialMilitaryReceipt commonwealthMilitaryPay notWhollyEmployed : Bool) : Bool :=
+  (commonwealthMinister || stateMinister || imperialMilitaryReceipt || (commonwealthMilitaryPay && notWhollyEmployed))
+theorem constitution_44_iv_exception_satisfying_assignment :
+    constitution_44_iv_exception false false false true true = true := rfl
+theorem constitution_44_iv_exception_depends_on_commonwealthMinister :
+    (constitution_44_iv_exception false false false false false = false) ∧
+      constitution_44_iv_exception true false false false false = true := by constructor <;> rfl
+theorem constitution_44_iv_exception_depends_on_stateMinister :
+    (constitution_44_iv_exception false false false false false = false) ∧
+      constitution_44_iv_exception false true false false false = true := by constructor <;> rfl
+theorem constitution_44_iv_exception_depends_on_imperialMilitaryReceipt :
+    (constitution_44_iv_exception false false false false false = false) ∧
+      constitution_44_iv_exception false false true false false = true := by constructor <;> rfl
+theorem constitution_44_iv_exception_depends_on_commonwealthMilitaryPay :
+    (constitution_44_iv_exception false false false false true = false) ∧
+      constitution_44_iv_exception false false false true true = true := by constructor <;> rfl
+theorem constitution_44_iv_exception_depends_on_notWhollyEmployed :
+    (constitution_44_iv_exception false false false true false = false) ∧
+      constitution_44_iv_exception false false false true true = true := by constructor <;> rfl
+theorem constitution_44_iv_exception_rejecting_assignment :
+    constitution_44_iv_exception false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. An office of profit or Crown-pleasure Commonwealth revenue pension is a ground unless the paragraph iv exception applies to it.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part IV. — Both Houses of the Parliament. / section 44 Disqualification..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: bb3e79409771c4fc1014b91a8652bd3072a13040283f87dd75f7f79e52516fc2. -/
+def constitution_44_iv_ground (officeOrPension exceptionApplies : Bool) : Bool :=
+  (officeOrPension && (!exceptionApplies))
+theorem constitution_44_iv_ground_satisfying_assignment :
+    constitution_44_iv_ground true false = true := rfl
+theorem constitution_44_iv_ground_depends_on_officeOrPension :
+    (constitution_44_iv_ground false false = false) ∧
+      constitution_44_iv_ground true false = true := by constructor <;> rfl
+theorem constitution_44_iv_ground_depends_on_exceptionApplies :
+    (constitution_44_iv_ground true false = true) ∧
+      constitution_44_iv_ground true true = false := by constructor <;> rfl
+theorem constitution_44_iv_ground_rejecting_assignment :
+    constitution_44_iv_ground false false = false := rfl
+
+/- Reviewed on 2026-12-18. The agreement interest exception requires membership in common with other members of an incorporated company of more than 25 persons.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part IV. — Both Houses of the Parliament. / section 44 Disqualification..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: bb3e79409771c4fc1014b91a8652bd3072a13040283f87dd75f7f79e52516fc2. -/
+def constitution_44_v_exception (incorporated member inCommon moreThanTwentyFive : Bool) : Bool :=
+  (incorporated && member && inCommon && moreThanTwentyFive)
+theorem constitution_44_v_exception_satisfying_assignment :
+    constitution_44_v_exception true true true true = true := rfl
+theorem constitution_44_v_exception_depends_on_incorporated :
+    (constitution_44_v_exception false true true true = false) ∧
+      constitution_44_v_exception true true true true = true := by constructor <;> rfl
+theorem constitution_44_v_exception_depends_on_member :
+    (constitution_44_v_exception true false true true = false) ∧
+      constitution_44_v_exception true true true true = true := by constructor <;> rfl
+theorem constitution_44_v_exception_depends_on_inCommon :
+    (constitution_44_v_exception true true false true = false) ∧
+      constitution_44_v_exception true true true true = true := by constructor <;> rfl
+theorem constitution_44_v_exception_depends_on_moreThanTwentyFive :
+    (constitution_44_v_exception true true true false = false) ∧
+      constitution_44_v_exception true true true true = true := by constructor <;> rfl
+theorem constitution_44_v_exception_rejecting_assignment :
+    constitution_44_v_exception false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. A direct or indirect pecuniary interest in a Commonwealth Public Service agreement is a ground unless the company exception applies.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part IV. — Both Houses of the Parliament. / section 44 Disqualification..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: bb3e79409771c4fc1014b91a8652bd3072a13040283f87dd75f7f79e52516fc2. -/
+def constitution_44_v_ground (pecuniaryInterest publicServiceAgreement exceptionApplies : Bool) : Bool :=
+  (pecuniaryInterest && publicServiceAgreement && (!exceptionApplies))
+theorem constitution_44_v_ground_satisfying_assignment :
+    constitution_44_v_ground true true false = true := rfl
+theorem constitution_44_v_ground_depends_on_pecuniaryInterest :
+    (constitution_44_v_ground false true false = false) ∧
+      constitution_44_v_ground true true false = true := by constructor <;> rfl
+theorem constitution_44_v_ground_depends_on_publicServiceAgreement :
+    (constitution_44_v_ground true false false = false) ∧
+      constitution_44_v_ground true true false = true := by constructor <;> rfl
+theorem constitution_44_v_ground_depends_on_exceptionApplies :
+    (constitution_44_v_ground true true false = true) ∧
+      constitution_44_v_ground true true true = false := by constructor <;> rfl
+theorem constitution_44_v_ground_rejecting_assignment :
+    constitution_44_v_ground false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Any applicable paragraph disqualifies a person from being chosen or sitting in either House.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part IV. — Both Houses of the Parliament. / section 44 Disqualification..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: bb3e79409771c4fc1014b91a8652bd3072a13040283f87dd75f7f79e52516fc2. -/
+def constitution_44_any (foreign conviction bankruptcy office agreement : Bool) : Bool :=
+  (foreign || conviction || bankruptcy || office || agreement)
+theorem constitution_44_any_satisfying_assignment :
+    constitution_44_any false false false false true = true := rfl
+theorem constitution_44_any_depends_on_foreign :
+    (constitution_44_any false false false false false = false) ∧
+      constitution_44_any true false false false false = true := by constructor <;> rfl
+theorem constitution_44_any_depends_on_conviction :
+    (constitution_44_any false false false false false = false) ∧
+      constitution_44_any false true false false false = true := by constructor <;> rfl
+theorem constitution_44_any_depends_on_bankruptcy :
+    (constitution_44_any false false false false false = false) ∧
+      constitution_44_any false false true false false = true := by constructor <;> rfl
+theorem constitution_44_any_depends_on_office :
+    (constitution_44_any false false false false false = false) ∧
+      constitution_44_any false false false true false = true := by constructor <;> rfl
+theorem constitution_44_any_depends_on_agreement :
+    (constitution_44_any false false false false false = false) ∧
+      constitution_44_any false false false false true = true := by constructor <;> rfl
+theorem constitution_44_any_rejecting_assignment :
+    constitution_44_any false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Paragraph ii refers to the maximum punishable term of one year or longer.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part IV. — Both Houses of the Parliament. / section 44 Disqualification..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: bb3e79409771c4fc1014b91a8652bd3072a13040283f87dd75f7f79e52516fc2. -/
+/-- The source amount is expressed in years. -/
+def constitution_44_sentence_years : Nat := 1
+theorem constitution_44_sentence_years_equals_1 : constitution_44_sentence_years = 1 := rfl
+
+/- Reviewed on 2026-12-18. The company exception requires more than 25 members.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part IV. — Both Houses of the Parliament. / section 44 Disqualification..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: bb3e79409771c4fc1014b91a8652bd3072a13040283f87dd75f7f79e52516fc2. -/
+/-- The source amount is expressed in persons. -/
+def constitution_44_company_threshold : Nat := 25
+theorem constitution_44_company_threshold_equals_25 : constitution_44_company_threshold = 25 := rfl
+
+/- Reviewed on 2026-12-18. The specified direct or indirect fee or honorarium for services is a vacancy ground.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part IV. — Both Houses of the Parliament. / section 45 Vacancy on happening of disqualification..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 1d1da9568f758b4d99d63f9ef80e9f5eb5067484e5bbc250c0d64d58e799cca5. -/
+def constitution_45_fee (takesOrAgrees directOrIndirect feeOrHonorarium commonwealthServices parliamentaryServicesToPersonOrState : Bool) : Bool :=
+  (takesOrAgrees && directOrIndirect && feeOrHonorarium && (commonwealthServices || parliamentaryServicesToPersonOrState))
+theorem constitution_45_fee_satisfying_assignment :
+    constitution_45_fee true true true false true = true := rfl
+theorem constitution_45_fee_depends_on_takesOrAgrees :
+    (constitution_45_fee false true true false true = false) ∧
+      constitution_45_fee true true true false true = true := by constructor <;> rfl
+theorem constitution_45_fee_depends_on_directOrIndirect :
+    (constitution_45_fee true false true false true = false) ∧
+      constitution_45_fee true true true false true = true := by constructor <;> rfl
+theorem constitution_45_fee_depends_on_feeOrHonorarium :
+    (constitution_45_fee true true false false true = false) ∧
+      constitution_45_fee true true true false true = true := by constructor <;> rfl
+theorem constitution_45_fee_depends_on_commonwealthServices :
+    (constitution_45_fee true true true false false = false) ∧
+      constitution_45_fee true true true true false = true := by constructor <;> rfl
+theorem constitution_45_fee_depends_on_parliamentaryServicesToPersonOrState :
+    (constitution_45_fee true true true false false = false) ∧
+      constitution_45_fee true true true false true = true := by constructor <;> rfl
+theorem constitution_45_fee_rejecting_assignment :
+    constitution_45_fee false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. A member’s place becomes vacant on a section 44 disability, insolvency-law benefit, or specified fee ground.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part IV. — Both Houses of the Parliament. / section 45 Vacancy on happening of disqualification..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 1d1da9568f758b4d99d63f9ef80e9f5eb5067484e5bbc250c0d64d58e799cca5. -/
+def constitution_45_vacancy (member becomesDisabled takesInsolvencyBenefit feeGround : Bool) : Bool :=
+  (member && (becomesDisabled || takesInsolvencyBenefit || feeGround))
+theorem constitution_45_vacancy_satisfying_assignment :
+    constitution_45_vacancy true false false true = true := rfl
+theorem constitution_45_vacancy_depends_on_member :
+    (constitution_45_vacancy false false false true = false) ∧
+      constitution_45_vacancy true false false true = true := by constructor <;> rfl
+theorem constitution_45_vacancy_depends_on_becomesDisabled :
+    (constitution_45_vacancy true false false false = false) ∧
+      constitution_45_vacancy true true false false = true := by constructor <;> rfl
+theorem constitution_45_vacancy_depends_on_takesInsolvencyBenefit :
+    (constitution_45_vacancy true false false false = false) ∧
+      constitution_45_vacancy true false true false = true := by constructor <;> rfl
+theorem constitution_45_vacancy_depends_on_feeGround :
+    (constitution_45_vacancy true false false false = false) ∧
+      constitution_45_vacancy true false false true = true := by constructor <;> rfl
+theorem constitution_45_vacancy_rejecting_assignment :
+    constitution_45_vacancy false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Until Parliament otherwise provides, a disqualified sitting member is liable for each day to a person suing in a competent court.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part IV. — Both Houses of the Parliament. / section 46 Penalty for sitting when disqualified..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 4474cdf399f018a500be183c343dad0876b0c69a7392210c59af97cf5f0d9cbc. -/
+def constitution_46_liability (notOtherwiseProvided incapable sitting claimantSuesCompetentCourt : Bool) : Bool :=
+  (notOtherwiseProvided && incapable && sitting && claimantSuesCompetentCourt)
+theorem constitution_46_liability_satisfying_assignment :
+    constitution_46_liability true true true true = true := rfl
+theorem constitution_46_liability_depends_on_notOtherwiseProvided :
+    (constitution_46_liability false true true true = false) ∧
+      constitution_46_liability true true true true = true := by constructor <;> rfl
+theorem constitution_46_liability_depends_on_incapable :
+    (constitution_46_liability true false true true = false) ∧
+      constitution_46_liability true true true true = true := by constructor <;> rfl
+theorem constitution_46_liability_depends_on_sitting :
+    (constitution_46_liability true true false true = false) ∧
+      constitution_46_liability true true true true = true := by constructor <;> rfl
+theorem constitution_46_liability_depends_on_claimantSuesCompetentCourt :
+    (constitution_46_liability true true true false = false) ∧
+      constitution_46_liability true true true true = true := by constructor <;> rfl
+theorem constitution_46_liability_rejecting_assignment :
+    constitution_46_liability false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The historical default amount is one hundred pounds per day.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part IV. — Both Houses of the Parliament. / section 46 Penalty for sitting when disqualified..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 4474cdf399f018a500be183c343dad0876b0c69a7392210c59af97cf5f0d9cbc. -/
+/-- The source amount is expressed in pounds_per_day. -/
+def constitution_46_pounds_per_day : Nat := 100
+theorem constitution_46_pounds_per_day_equals_100 : constitution_46_pounds_per_day = 100 := rfl
+
+/- Reviewed on 2026-12-18. Until Parliament otherwise provides, the House where the question arises determines qualification, vacancy or disputed election questions.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part IV. — Both Houses of the Parliament. / section 47 Disputed elections..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 85e101e5e32f48edb687907feeb726e3b3caf48aadd875ca35040e20406c9e1a. -/
+def constitution_47_house (notOtherwiseProvided qualificationOrVacancyOrDisputedElection relevantHouse : Bool) : Bool :=
+  (notOtherwiseProvided && qualificationOrVacancyOrDisputedElection && relevantHouse)
+theorem constitution_47_house_satisfying_assignment :
+    constitution_47_house true true true = true := rfl
+theorem constitution_47_house_depends_on_notOtherwiseProvided :
+    (constitution_47_house false true true = false) ∧
+      constitution_47_house true true true = true := by constructor <;> rfl
+theorem constitution_47_house_depends_on_qualificationOrVacancyOrDisputedElection :
+    (constitution_47_house true false true = false) ∧
+      constitution_47_house true true true = true := by constructor <;> rfl
+theorem constitution_47_house_depends_on_relevantHouse :
+    (constitution_47_house true true false = false) ∧
+      constitution_47_house true true true = true := by constructor <;> rfl
+theorem constitution_47_house_rejecting_assignment :
+    constitution_47_house false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The historical default allowance runs from the day the member takes the seat.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part IV. — Both Houses of the Parliament. / section 48 Allowance to members..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 772d603cfc0231e3fdf8bea4282ec042d9aea0087b1df59393ef57ed842364a1. -/
+def constitution_48_allowance (notOtherwiseProvided seatTaken : Bool) : Bool :=
+  (notOtherwiseProvided && seatTaken)
+theorem constitution_48_allowance_satisfying_assignment :
+    constitution_48_allowance true true = true := rfl
+theorem constitution_48_allowance_depends_on_notOtherwiseProvided :
+    (constitution_48_allowance false true = false) ∧
+      constitution_48_allowance true true = true := by constructor <;> rfl
+theorem constitution_48_allowance_depends_on_seatTaken :
+    (constitution_48_allowance true false = false) ∧
+      constitution_48_allowance true true = true := by constructor <;> rfl
+theorem constitution_48_allowance_rejecting_assignment :
+    constitution_48_allowance false false = false := rfl
+
+/- Reviewed on 2026-12-18. The historical default allowance is four hundred pounds a year.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part IV. — Both Houses of the Parliament. / section 48 Allowance to members..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 772d603cfc0231e3fdf8bea4282ec042d9aea0087b1df59393ef57ed842364a1. -/
+/-- The source amount is expressed in pounds_per_year. -/
+def constitution_48_pounds_per_year : Nat := 400
+theorem constitution_48_pounds_per_year_equals_400 : constitution_48_pounds_per_year = 400 := rfl
+
+/- Reviewed on 2026-12-18. The powers, privileges and immunities are as declared by Parliament.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part IV. — Both Houses of the Parliament. / section 49 Privileges, &c. of Houses..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: a8755bb16c9801dbf8e81e3509d21cb6b8fb2b77c8a15b7981545c9cc6b66691. -/
+def constitution_49_declared (declaredByParliament : Bool) : Bool :=
+  declaredByParliament
+theorem constitution_49_declared_satisfying_assignment :
+    constitution_49_declared true = true := rfl
+theorem constitution_49_declared_depends_on_declaredByParliament :
+    (constitution_49_declared false = false) ∧
+      constitution_49_declared true = true := by constructor <;> rfl
+theorem constitution_49_declared_rejecting_assignment :
+    constitution_49_declared false = false := rfl
+
+/- Reviewed on 2026-12-18. Until declared, the powers, privileges and immunities are those of the UK Commons and its members and committees at Commonwealth establishment.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part IV. — Both Houses of the Parliament. / section 49 Privileges, &c. of Houses..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: a8755bb16c9801dbf8e81e3509d21cb6b8fb2b77c8a15b7981545c9cc6b66691. -/
+def constitution_49_default (notDeclared : Bool) : Bool :=
+  notDeclared
+theorem constitution_49_default_satisfying_assignment :
+    constitution_49_default true = true := rfl
+theorem constitution_49_default_depends_on_notDeclared :
+    (constitution_49_default false = false) ∧
+      constitution_49_default true = true := by constructor <;> rfl
+theorem constitution_49_default_rejecting_assignment :
+    constitution_49_default false = false := rfl
+
+/- Reviewed on 2026-12-18. Each House may make rules on the mode of exercising and upholding its powers, privileges and immunities.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part IV. — Both Houses of the Parliament. / section 50 Rules and orders..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: f98b4b8c92a0f4c4c73c1d0521040a9b73108a4c7b81e7b99d1289d652295f45. -/
+def constitution_50_privileges (modeOfExerciseOrUpholding : Bool) : Bool :=
+  modeOfExerciseOrUpholding
+theorem constitution_50_privileges_satisfying_assignment :
+    constitution_50_privileges true = true := rfl
+theorem constitution_50_privileges_depends_on_modeOfExerciseOrUpholding :
+    (constitution_50_privileges false = false) ∧
+      constitution_50_privileges true = true := by constructor <;> rfl
+theorem constitution_50_privileges_rejecting_assignment :
+    constitution_50_privileges false = false := rfl
+
+/- Reviewed on 2026-12-18. Each House may make rules for the order and conduct of business and proceedings separately or jointly with the other House.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part IV. — Both Houses of the Parliament. / section 50 Rules and orders..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: f98b4b8c92a0f4c4c73c1d0521040a9b73108a4c7b81e7b99d1289d652295f45. -/
+def constitution_50_business (orderOrConduct separatelyOrJointly : Bool) : Bool :=
+  (orderOrConduct && separatelyOrJointly)
+theorem constitution_50_business_satisfying_assignment :
+    constitution_50_business true true = true := rfl
+theorem constitution_50_business_depends_on_orderOrConduct :
+    (constitution_50_business false true = false) ∧
+      constitution_50_business true true = true := by constructor <;> rfl
+theorem constitution_50_business_depends_on_separatelyOrJointly :
+    (constitution_50_business true false = false) ∧
+      constitution_50_business true true = true := by constructor <;> rfl
+theorem constitution_50_business_rejecting_assignment :
+    constitution_50_business false false = false := rfl
+
 def constitution_legislative_power_truth_table : List Bool :=
   (booleanAssignments 1).map (fun inputs =>
     match inputs with
@@ -3297,5 +3753,245 @@ theorem constitution_40_casting_input_assignments_are_distinct : (booleanAssignm
 theorem constitution_40_casting_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
 theorem constitution_40_casting_truth_table_true_count : booleanTrueCount constitution_40_casting_truth_table = 1 := by decide
 theorem constitution_40_casting_truth_table_false_count : booleanFalseCount constitution_40_casting_truth_table = 1 := by decide
+
+def constitution_41_protection_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [adult, stateVotingRight, rightContinues] =>
+        constitution_41_protection adult stateVotingRight rightContinues
+    | _ => false)
+theorem constitution_41_protection_truth_table_row_count : constitution_41_protection_truth_table.length = 8 := by simp [constitution_41_protection_truth_table, booleanAssignments_length]
+theorem constitution_41_protection_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem constitution_41_protection_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem constitution_41_protection_truth_table_true_count : booleanTrueCount constitution_41_protection_truth_table = 1 := by decide
+theorem constitution_41_protection_truth_table_false_count : booleanFalseCount constitution_41_protection_truth_table = 7 := by decide
+
+def constitution_42_oath_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [senatorOrMember, beforeSeat, made, subscribed, prescribedForm, beforeGovernorGeneralOrDelegate] =>
+        constitution_42_oath senatorOrMember beforeSeat made subscribed prescribedForm beforeGovernorGeneralOrDelegate
+    | _ => false)
+theorem constitution_42_oath_truth_table_row_count : constitution_42_oath_truth_table.length = 64 := by simp [constitution_42_oath_truth_table, booleanAssignments_length]
+theorem constitution_42_oath_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem constitution_42_oath_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem constitution_42_oath_truth_table_true_count : booleanTrueCount constitution_42_oath_truth_table = 1 := by decide
+theorem constitution_42_oath_truth_table_false_count : booleanFalseCount constitution_42_oath_truth_table = 63 := by decide
+
+def constitution_43_ineligible_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [memberOtherHouse] =>
+        constitution_43_ineligible memberOtherHouse
+    | _ => false)
+theorem constitution_43_ineligible_truth_table_row_count : constitution_43_ineligible_truth_table.length = 2 := by simp [constitution_43_ineligible_truth_table, booleanAssignments_length]
+theorem constitution_43_ineligible_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem constitution_43_ineligible_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem constitution_43_ineligible_truth_table_true_count : booleanTrueCount constitution_43_ineligible_truth_table = 1 := by decide
+theorem constitution_43_ineligible_truth_table_false_count : booleanFalseCount constitution_43_ineligible_truth_table = 1 := by decide
+
+def constitution_44_foreign_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [acknowledgesAllegiance, foreignSubjectOrCitizen, foreignRights] =>
+        constitution_44_foreign acknowledgesAllegiance foreignSubjectOrCitizen foreignRights
+    | _ => false)
+theorem constitution_44_foreign_truth_table_row_count : constitution_44_foreign_truth_table.length = 8 := by simp [constitution_44_foreign_truth_table, booleanAssignments_length]
+theorem constitution_44_foreign_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem constitution_44_foreign_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem constitution_44_foreign_truth_table_true_count : booleanTrueCount constitution_44_foreign_truth_table = 7 := by decide
+theorem constitution_44_foreign_truth_table_false_count : booleanFalseCount constitution_44_foreign_truth_table = 1 := by decide
+
+def constitution_44_conviction_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [attaintedTreason, convicted, underOrSubjectToSentence, offencePunishableAtLeastYear] =>
+        constitution_44_conviction attaintedTreason convicted underOrSubjectToSentence offencePunishableAtLeastYear
+    | _ => false)
+theorem constitution_44_conviction_truth_table_row_count : constitution_44_conviction_truth_table.length = 16 := by simp [constitution_44_conviction_truth_table, booleanAssignments_length]
+theorem constitution_44_conviction_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem constitution_44_conviction_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem constitution_44_conviction_truth_table_true_count : booleanTrueCount constitution_44_conviction_truth_table = 9 := by decide
+theorem constitution_44_conviction_truth_table_false_count : booleanFalseCount constitution_44_conviction_truth_table = 7 := by decide
+
+def constitution_44_bankrupt_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [undischargedBankruptOrInsolvent] =>
+        constitution_44_bankrupt undischargedBankruptOrInsolvent
+    | _ => false)
+theorem constitution_44_bankrupt_truth_table_row_count : constitution_44_bankrupt_truth_table.length = 2 := by simp [constitution_44_bankrupt_truth_table, booleanAssignments_length]
+theorem constitution_44_bankrupt_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem constitution_44_bankrupt_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem constitution_44_bankrupt_truth_table_true_count : booleanTrueCount constitution_44_bankrupt_truth_table = 1 := by decide
+theorem constitution_44_bankrupt_truth_table_false_count : booleanFalseCount constitution_44_bankrupt_truth_table = 1 := by decide
+
+def constitution_44_iv_exception_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [commonwealthMinister, stateMinister, imperialMilitaryReceipt, commonwealthMilitaryPay, notWhollyEmployed] =>
+        constitution_44_iv_exception commonwealthMinister stateMinister imperialMilitaryReceipt commonwealthMilitaryPay notWhollyEmployed
+    | _ => false)
+theorem constitution_44_iv_exception_truth_table_row_count : constitution_44_iv_exception_truth_table.length = 32 := by simp [constitution_44_iv_exception_truth_table, booleanAssignments_length]
+theorem constitution_44_iv_exception_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem constitution_44_iv_exception_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem constitution_44_iv_exception_truth_table_true_count : booleanTrueCount constitution_44_iv_exception_truth_table = 29 := by decide
+theorem constitution_44_iv_exception_truth_table_false_count : booleanFalseCount constitution_44_iv_exception_truth_table = 3 := by decide
+
+def constitution_44_iv_ground_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [officeOrPension, exceptionApplies] =>
+        constitution_44_iv_ground officeOrPension exceptionApplies
+    | _ => false)
+theorem constitution_44_iv_ground_truth_table_row_count : constitution_44_iv_ground_truth_table.length = 4 := by simp [constitution_44_iv_ground_truth_table, booleanAssignments_length]
+theorem constitution_44_iv_ground_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem constitution_44_iv_ground_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem constitution_44_iv_ground_truth_table_true_count : booleanTrueCount constitution_44_iv_ground_truth_table = 1 := by decide
+theorem constitution_44_iv_ground_truth_table_false_count : booleanFalseCount constitution_44_iv_ground_truth_table = 3 := by decide
+
+def constitution_44_v_exception_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [incorporated, member, inCommon, moreThanTwentyFive] =>
+        constitution_44_v_exception incorporated member inCommon moreThanTwentyFive
+    | _ => false)
+theorem constitution_44_v_exception_truth_table_row_count : constitution_44_v_exception_truth_table.length = 16 := by simp [constitution_44_v_exception_truth_table, booleanAssignments_length]
+theorem constitution_44_v_exception_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem constitution_44_v_exception_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem constitution_44_v_exception_truth_table_true_count : booleanTrueCount constitution_44_v_exception_truth_table = 1 := by decide
+theorem constitution_44_v_exception_truth_table_false_count : booleanFalseCount constitution_44_v_exception_truth_table = 15 := by decide
+
+def constitution_44_v_ground_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [pecuniaryInterest, publicServiceAgreement, exceptionApplies] =>
+        constitution_44_v_ground pecuniaryInterest publicServiceAgreement exceptionApplies
+    | _ => false)
+theorem constitution_44_v_ground_truth_table_row_count : constitution_44_v_ground_truth_table.length = 8 := by simp [constitution_44_v_ground_truth_table, booleanAssignments_length]
+theorem constitution_44_v_ground_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem constitution_44_v_ground_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem constitution_44_v_ground_truth_table_true_count : booleanTrueCount constitution_44_v_ground_truth_table = 1 := by decide
+theorem constitution_44_v_ground_truth_table_false_count : booleanFalseCount constitution_44_v_ground_truth_table = 7 := by decide
+
+def constitution_44_any_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [foreign, conviction, bankruptcy, office, agreement] =>
+        constitution_44_any foreign conviction bankruptcy office agreement
+    | _ => false)
+theorem constitution_44_any_truth_table_row_count : constitution_44_any_truth_table.length = 32 := by simp [constitution_44_any_truth_table, booleanAssignments_length]
+theorem constitution_44_any_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem constitution_44_any_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem constitution_44_any_truth_table_true_count : booleanTrueCount constitution_44_any_truth_table = 31 := by decide
+theorem constitution_44_any_truth_table_false_count : booleanFalseCount constitution_44_any_truth_table = 1 := by decide
+
+def constitution_45_fee_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [takesOrAgrees, directOrIndirect, feeOrHonorarium, commonwealthServices, parliamentaryServicesToPersonOrState] =>
+        constitution_45_fee takesOrAgrees directOrIndirect feeOrHonorarium commonwealthServices parliamentaryServicesToPersonOrState
+    | _ => false)
+theorem constitution_45_fee_truth_table_row_count : constitution_45_fee_truth_table.length = 32 := by simp [constitution_45_fee_truth_table, booleanAssignments_length]
+theorem constitution_45_fee_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem constitution_45_fee_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem constitution_45_fee_truth_table_true_count : booleanTrueCount constitution_45_fee_truth_table = 3 := by decide
+theorem constitution_45_fee_truth_table_false_count : booleanFalseCount constitution_45_fee_truth_table = 29 := by decide
+
+def constitution_45_vacancy_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [member, becomesDisabled, takesInsolvencyBenefit, feeGround] =>
+        constitution_45_vacancy member becomesDisabled takesInsolvencyBenefit feeGround
+    | _ => false)
+theorem constitution_45_vacancy_truth_table_row_count : constitution_45_vacancy_truth_table.length = 16 := by simp [constitution_45_vacancy_truth_table, booleanAssignments_length]
+theorem constitution_45_vacancy_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem constitution_45_vacancy_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem constitution_45_vacancy_truth_table_true_count : booleanTrueCount constitution_45_vacancy_truth_table = 7 := by decide
+theorem constitution_45_vacancy_truth_table_false_count : booleanFalseCount constitution_45_vacancy_truth_table = 9 := by decide
+
+def constitution_46_liability_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [notOtherwiseProvided, incapable, sitting, claimantSuesCompetentCourt] =>
+        constitution_46_liability notOtherwiseProvided incapable sitting claimantSuesCompetentCourt
+    | _ => false)
+theorem constitution_46_liability_truth_table_row_count : constitution_46_liability_truth_table.length = 16 := by simp [constitution_46_liability_truth_table, booleanAssignments_length]
+theorem constitution_46_liability_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem constitution_46_liability_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem constitution_46_liability_truth_table_true_count : booleanTrueCount constitution_46_liability_truth_table = 1 := by decide
+theorem constitution_46_liability_truth_table_false_count : booleanFalseCount constitution_46_liability_truth_table = 15 := by decide
+
+def constitution_47_house_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [notOtherwiseProvided, qualificationOrVacancyOrDisputedElection, relevantHouse] =>
+        constitution_47_house notOtherwiseProvided qualificationOrVacancyOrDisputedElection relevantHouse
+    | _ => false)
+theorem constitution_47_house_truth_table_row_count : constitution_47_house_truth_table.length = 8 := by simp [constitution_47_house_truth_table, booleanAssignments_length]
+theorem constitution_47_house_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem constitution_47_house_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem constitution_47_house_truth_table_true_count : booleanTrueCount constitution_47_house_truth_table = 1 := by decide
+theorem constitution_47_house_truth_table_false_count : booleanFalseCount constitution_47_house_truth_table = 7 := by decide
+
+def constitution_48_allowance_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [notOtherwiseProvided, seatTaken] =>
+        constitution_48_allowance notOtherwiseProvided seatTaken
+    | _ => false)
+theorem constitution_48_allowance_truth_table_row_count : constitution_48_allowance_truth_table.length = 4 := by simp [constitution_48_allowance_truth_table, booleanAssignments_length]
+theorem constitution_48_allowance_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem constitution_48_allowance_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem constitution_48_allowance_truth_table_true_count : booleanTrueCount constitution_48_allowance_truth_table = 1 := by decide
+theorem constitution_48_allowance_truth_table_false_count : booleanFalseCount constitution_48_allowance_truth_table = 3 := by decide
+
+def constitution_49_declared_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [declaredByParliament] =>
+        constitution_49_declared declaredByParliament
+    | _ => false)
+theorem constitution_49_declared_truth_table_row_count : constitution_49_declared_truth_table.length = 2 := by simp [constitution_49_declared_truth_table, booleanAssignments_length]
+theorem constitution_49_declared_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem constitution_49_declared_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem constitution_49_declared_truth_table_true_count : booleanTrueCount constitution_49_declared_truth_table = 1 := by decide
+theorem constitution_49_declared_truth_table_false_count : booleanFalseCount constitution_49_declared_truth_table = 1 := by decide
+
+def constitution_49_default_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [notDeclared] =>
+        constitution_49_default notDeclared
+    | _ => false)
+theorem constitution_49_default_truth_table_row_count : constitution_49_default_truth_table.length = 2 := by simp [constitution_49_default_truth_table, booleanAssignments_length]
+theorem constitution_49_default_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem constitution_49_default_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem constitution_49_default_truth_table_true_count : booleanTrueCount constitution_49_default_truth_table = 1 := by decide
+theorem constitution_49_default_truth_table_false_count : booleanFalseCount constitution_49_default_truth_table = 1 := by decide
+
+def constitution_50_privileges_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [modeOfExerciseOrUpholding] =>
+        constitution_50_privileges modeOfExerciseOrUpholding
+    | _ => false)
+theorem constitution_50_privileges_truth_table_row_count : constitution_50_privileges_truth_table.length = 2 := by simp [constitution_50_privileges_truth_table, booleanAssignments_length]
+theorem constitution_50_privileges_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem constitution_50_privileges_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem constitution_50_privileges_truth_table_true_count : booleanTrueCount constitution_50_privileges_truth_table = 1 := by decide
+theorem constitution_50_privileges_truth_table_false_count : booleanFalseCount constitution_50_privileges_truth_table = 1 := by decide
+
+def constitution_50_business_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [orderOrConduct, separatelyOrJointly] =>
+        constitution_50_business orderOrConduct separatelyOrJointly
+    | _ => false)
+theorem constitution_50_business_truth_table_row_count : constitution_50_business_truth_table.length = 4 := by simp [constitution_50_business_truth_table, booleanAssignments_length]
+theorem constitution_50_business_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem constitution_50_business_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem constitution_50_business_truth_table_true_count : booleanTrueCount constitution_50_business_truth_table = 1 := by decide
+theorem constitution_50_business_truth_table_false_count : booleanFalseCount constitution_50_business_truth_table = 3 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

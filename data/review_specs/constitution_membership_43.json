@@ -1,0 +1,34 @@
+{
+  "source_key": "commonwealth-of-australia-constitution-act",
+  "version_id": "C2013Q00005",
+  "source_sha256": "3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b",
+  "provision": "43",
+  "provision_key": "v3:f146fba5cb08f356b78c1820b617dd91dddf645a197dd16dcbb45157b96e817d",
+  "provision_sha256": "b5dec5cee30e963ec7e2bc26034f17d4d47831f3f74bdf11df5389c6e3c0c30a",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "43": {
+      "start": 0,
+      "end": 169,
+      "sha256": "b5dec5cee30e963ec7e2bc26034f17d4d47831f3f74bdf11df5389c6e3c0c30a"
+    }
+  },
+  "rules": [
+    {
+      "id": "constitution_43_ineligible",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "memberOtherHouse"
+      ],
+      "formula": {
+        "var": "memberOtherHouse"
+      },
+      "review_note": "A member of either House cannot be chosen or sit as a member of the other House.",
+      "passage_ids": [
+        "43"
+      ]
+    }
+  ]
+}

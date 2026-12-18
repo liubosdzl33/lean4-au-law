@@ -1,0 +1,53 @@
+{
+  "source_key": "commonwealth-of-australia-constitution-act",
+  "version_id": "C2013Q00005",
+  "source_sha256": "3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b",
+  "provision": "48",
+  "provision_key": "v3:cd441ceedcf1f8e28326643e3e2f7b26cf62790ca650b229d52363e854f67877",
+  "provision_sha256": "772d603cfc0231e3fdf8bea4282ec042d9aea0087b1df59393ef57ed842364a1",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "48": {
+      "start": 0,
+      "end": 241,
+      "sha256": "772d603cfc0231e3fdf8bea4282ec042d9aea0087b1df59393ef57ed842364a1"
+    }
+  },
+  "rules": [
+    {
+      "id": "constitution_48_allowance",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "notOtherwiseProvided",
+        "seatTaken"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "notOtherwiseProvided"
+          },
+          {
+            "var": "seatTaken"
+          }
+        ]
+      },
+      "review_note": "The historical default allowance runs from the day the member takes the seat.",
+      "passage_ids": [
+        "48"
+      ]
+    },
+    {
+      "id": "constitution_48_pounds_per_year",
+      "kind": "reviewed_natural_constant",
+      "subsection": null,
+      "value": 400,
+      "unit": "pounds_per_year",
+      "review_note": "The historical default allowance is four hundred pounds a year.",
+      "passage_ids": [
+        "48"
+      ]
+    }
+  ]
+}

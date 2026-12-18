@@ -1,0 +1,46 @@
+{
+  "source_key": "commonwealth-of-australia-constitution-act",
+  "version_id": "C2013Q00005",
+  "source_sha256": "3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b",
+  "provision": "41",
+  "provision_key": "v3:f9d27da02e2b88edde427dfc1077a663bd8c6a88f522ca0fcebccb730d708a1b",
+  "provision_sha256": "5b4e100a65b2d6a5a5d8e8d75b7418bb7615b7e88eb53d15209bb2324babcef9",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "41": {
+      "start": 0,
+      "end": 313,
+      "sha256": "5b4e100a65b2d6a5a5d8e8d75b7418bb7615b7e88eb53d15209bb2324babcef9"
+    }
+  },
+  "rules": [
+    {
+      "id": "constitution_41_protection",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "adult",
+        "stateVotingRight",
+        "rightContinues"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "adult"
+          },
+          {
+            "var": "stateVotingRight"
+          },
+          {
+            "var": "rightContinues"
+          }
+        ]
+      },
+      "review_note": "An adult with a continuing State voting right cannot be prevented by Commonwealth law from voting in federal elections.",
+      "passage_ids": [
+        "41"
+      ]
+    }
+  ]
+}

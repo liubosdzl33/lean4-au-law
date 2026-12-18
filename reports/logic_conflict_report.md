@@ -5306,3 +5306,11 @@ The [elections model](../docs/CONSTITUTION_HOUSE_ELECTIONS.md) adds sections
 and fallback, historical qualification conditions, resignation, absence,
 quorum and the Speaker's casting vote. These checks cover configured
 interactions only.
+
+## Constitution membership and parliamentary powers
+
+The [membership model](../docs/CONSTITUTION_MEMBERSHIP.md) adds sections 41–50.
+The [interaction checks](rule_conflict_checks.json) screen voting protection,
+oath subscription, disqualification grounds and exceptions, vacancy, fees,
+historical liability, determination and allowance. These checks cover
+configured interactions only.

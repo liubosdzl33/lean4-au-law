@@ -1,0 +1,58 @@
+{
+  "source_key": "commonwealth-of-australia-constitution-act",
+  "version_id": "C2013Q00005",
+  "source_sha256": "3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b",
+  "provision": "42",
+  "provision_key": "v3:91dfe743d619712964f97c1d8436c53dfb1d35cefc278df358f1b98032c35408",
+  "provision_sha256": "4d812db5ee0089965a863041075513c6e34e534773c303aca2996be92f9f1c38",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "42": {
+      "start": 0,
+      "end": 309,
+      "sha256": "4d812db5ee0089965a863041075513c6e34e534773c303aca2996be92f9f1c38"
+    }
+  },
+  "rules": [
+    {
+      "id": "constitution_42_oath",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "senatorOrMember",
+        "beforeSeat",
+        "made",
+        "subscribed",
+        "prescribedForm",
+        "beforeGovernorGeneralOrDelegate"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "senatorOrMember"
+          },
+          {
+            "var": "beforeSeat"
+          },
+          {
+            "var": "made"
+          },
+          {
+            "var": "subscribed"
+          },
+          {
+            "var": "prescribedForm"
+          },
+          {
+            "var": "beforeGovernorGeneralOrDelegate"
+          }
+        ]
+      },
+      "review_note": "Each senator and member must make and subscribe the scheduled oath or affirmation before the Governor-General or an authorised person before taking the seat.",
+      "passage_ids": [
+        "42"
+      ]
+    }
+  ]
+}

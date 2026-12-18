@@ -1,0 +1,135 @@
+{
+  "model_sha256": "1fc08a82f502454b1cade96164cb012e094805e5da8dbf0512b8fdcc59ef55ab",
+  "spec_sha256": {
+    "41": "59fcb6cb320d3bdc928736143f3650e4b9437918e984a69a12426fe2ae611c0f",
+    "42": "3016de1bb731de082478d66f7aa6d35ee28e669e0a4118f61e2b217cdcbf83ab",
+    "43": "51183e6a94ad90c6d1ac2e272e1b114a6ab3bde712e849470c33c597cf73a273",
+    "44": "9bdc085ad06b5ee5a8fd1434ab57c3402728369bcad4753103e9e74c939ab243",
+    "45": "b403bd2d0d5a151ad96776d967aec8204ccbc0890ded46efdee1d9998114fac1",
+    "46": "edc31f27dd8bc1c668489bee888ec13e08362a0daadc443fa1498873b5fedd85",
+    "47": "5c22bc62395ef1f46aac7eb2c5e8da64f48c3f0d3dc4f51bd9f6692c411b5c9e",
+    "48": "35ee85c79f460d7f46c80fbef3650c618b88423c466e4c6663e3fde798c9f9c6",
+    "49": "1cd32caa6bab242cfc436a3cd7f5205c4bfebc1fc6ac5822df7ba2a0ea8ea561",
+    "50": "cc279ab728d145338e76482ebda698674734446d1d427a8be8b0a45d7ca517df"
+  },
+  "draft_sha256": "4d2fff7cc46e564eba849bc1aaf463f2a9dfc1877af61060b32077c0b0e170b2",
+  "checks": [
+    {
+      "scenario": "elector41",
+      "assignments": 8
+    },
+    {
+      "scenario": "foreign44",
+      "assignments": 8
+    },
+    {
+      "scenario": "oath42",
+      "assignments": 64
+    },
+    {
+      "scenario": "office44",
+      "assignments": 64
+    },
+    {
+      "scenario": "otherHouse43",
+      "assignments": 2
+    },
+    {
+      "scenario": "bankrupt44",
+      "assignments": 2
+    },
+    {
+      "scenario": "privilege50",
+      "assignments": 2
+    },
+    {
+      "scenario": "privilege49",
+      "assignments": 2
+    },
+    {
+      "scenario": "conviction44",
+      "assignments": 24
+    },
+    {
+      "scenario": "agreement44",
+      "assignments": 96
+    },
+    {
+      "scenario": "any44",
+      "assignments": 32
+    },
+    {
+      "scenario": "fee45",
+      "assignments": 32
+    },
+    {
+      "scenario": "vacancy45",
+      "assignments": 16
+    },
+    {
+      "scenario": "liability46",
+      "assignments": 48
+    },
+    {
+      "scenario": "determination47",
+      "assignments": 8
+    },
+    {
+      "scenario": "allowance48",
+      "assignments": 4
+    },
+    {
+      "scenario": "business50",
+      "assignments": 4
+    }
+  ],
+  "draft_review": [
+    {
+      "provision": "41",
+      "note": "The protection applies to an adult whose State voting right continues."
+    },
+    {
+      "provision": "42",
+      "note": "Members must make and subscribe the scheduled oath or affirmation before taking their seats, before the Governor-General or an authorised person."
+    },
+    {
+      "provision": "43",
+      "note": "Membership of one House prevents being chosen or sitting in the other."
+    },
+    {
+      "provision": "44",
+      "note": "The five disqualification grounds have distinct conditions. Sentence exposure and the narrow office and company exceptions are modelled separately."
+    },
+    {
+      "provision": "45",
+      "note": "A sitting member's place becomes vacant on a disability, an insolvency-law benefit or the specified fee ground."
+    },
+    {
+      "provision": "46",
+      "note": "The historical default is one hundred pounds per sitting day, payable to a person suing in a competent court."
+    },
+    {
+      "provision": "47",
+      "note": "Until Parliament otherwise provides, the relevant House determines qualification, vacancy and disputed election questions."
+    },
+    {
+      "provision": "48",
+      "note": "The historical default is four hundred pounds per year from taking the seat, until Parliament otherwise provides."
+    },
+    {
+      "provision": "49",
+      "note": "Parliament may declare the privileges; until declared the reference is to the UK Commons at Commonwealth establishment."
+    },
+    {
+      "provision": "50",
+      "note": "Each House may make rules on exercising privileges and on the order and conduct of business and proceedings."
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 3973,
+    "generated_tokens": 1706,
+    "load_duration_ns": 1350618750,
+    "total_duration_ns": 19566584873
+  },
+  "limits": "Legal findings and applicable exceptions are supplied per ground. Finite checks do not establish legal correctness."
+}

@@ -39607,6 +39607,450 @@
       },
       "expect": "disjoint",
       "interpretation": "The Speaker has a casting vote only on equality."
+    },
+    {
+      "id": "constitution-elector-protection-continuance",
+      "variables": [
+        "adult",
+        "right",
+        "continues"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "constitution_41_protection",
+          "inputs": {
+            "adult": {
+              "var": "adult"
+            },
+            "stateVotingRight": {
+              "var": "right"
+            },
+            "rightContinues": {
+              "var": "continues"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "continues"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The protection lasts while the State voting right continues."
+    },
+    {
+      "id": "constitution-oath-subscription",
+      "variables": [
+        "member",
+        "before",
+        "made",
+        "subscribed",
+        "form",
+        "official"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "constitution_42_oath",
+          "inputs": {
+            "senatorOrMember": {
+              "var": "member"
+            },
+            "beforeSeat": {
+              "var": "before"
+            },
+            "made": {
+              "var": "made"
+            },
+            "subscribed": {
+              "var": "subscribed"
+            },
+            "prescribedForm": {
+              "var": "form"
+            },
+            "beforeGovernorGeneralOrDelegate": {
+              "var": "official"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "subscribed"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The oath or affirmation must be subscribed before taking the seat."
+    },
+    {
+      "id": "constitution-foreign-independent",
+      "variables": [
+        "foreign",
+        "conviction",
+        "bankruptcy",
+        "office",
+        "agreement"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "constitution_44_any",
+          "inputs": {
+            "foreign": {
+              "var": "foreign"
+            },
+            "conviction": {
+              "var": "conviction"
+            },
+            "bankruptcy": {
+              "var": "bankruptcy"
+            },
+            "office": {
+              "var": "office"
+            },
+            "agreement": {
+              "var": "agreement"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "var": "foreign"
+          },
+          {
+            "not": {
+              "var": "conviction"
+            }
+          },
+          {
+            "not": {
+              "var": "bankruptcy"
+            }
+          },
+          {
+            "not": {
+              "var": "office"
+            }
+          },
+          {
+            "not": {
+              "var": "agreement"
+            }
+          }
+        ]
+      },
+      "expect": "overlap",
+      "interpretation": "A foreign-power ground can disqualify independently when the other grounds are absent."
+    },
+    {
+      "id": "constitution-conviction-sentence",
+      "variables": [
+        "treason",
+        "convicted",
+        "sentence",
+        "punishable"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "constitution_44_conviction",
+          "inputs": {
+            "attaintedTreason": {
+              "var": "treason"
+            },
+            "convicted": {
+              "var": "convicted"
+            },
+            "underOrSubjectToSentence": {
+              "var": "sentence"
+            },
+            "offencePunishableAtLeastYear": {
+              "var": "punishable"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "not": {
+              "var": "treason"
+            }
+          },
+          {
+            "not": {
+              "var": "punishable"
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "Outside treason, the offence must be punishable by at least one year."
+    },
+    {
+      "id": "constitution-office-exception",
+      "variables": [
+        "office",
+        "exception"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "constitution_44_iv_ground",
+          "inputs": {
+            "officeOrPension": {
+              "var": "office"
+            },
+            "exceptionApplies": {
+              "var": "exception"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "exception"
+      },
+      "expect": "disjoint",
+      "interpretation": "An applicable paragraph iv exception removes that candidate ground."
+    },
+    {
+      "id": "constitution-company-exception",
+      "variables": [
+        "interest",
+        "agreement",
+        "exception"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "constitution_44_v_ground",
+          "inputs": {
+            "pecuniaryInterest": {
+              "var": "interest"
+            },
+            "publicServiceAgreement": {
+              "var": "agreement"
+            },
+            "exceptionApplies": {
+              "var": "exception"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "exception"
+      },
+      "expect": "disjoint",
+      "interpretation": "An applicable company exception removes the paragraph v ground."
+    },
+    {
+      "id": "constitution-company-membership",
+      "variables": [
+        "incorporated",
+        "member",
+        "common",
+        "more"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "constitution_44_v_exception",
+          "inputs": {
+            "incorporated": {
+              "var": "incorporated"
+            },
+            "member": {
+              "var": "member"
+            },
+            "inCommon": {
+              "var": "common"
+            },
+            "moreThanTwentyFive": {
+              "var": "more"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "more"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The company must consist of more than 25 persons."
+    },
+    {
+      "id": "constitution-vacancy-member",
+      "variables": [
+        "member",
+        "disabled",
+        "insolvency",
+        "fee"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "constitution_45_vacancy",
+          "inputs": {
+            "member": {
+              "var": "member"
+            },
+            "becomesDisabled": {
+              "var": "disabled"
+            },
+            "takesInsolvencyBenefit": {
+              "var": "insolvency"
+            },
+            "feeGround": {
+              "var": "fee"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "member"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Section 45 concerns a member\u2019s place."
+    },
+    {
+      "id": "constitution-fee-service",
+      "variables": [
+        "takes",
+        "direct",
+        "fee",
+        "commonwealth",
+        "parliamentary"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "constitution_45_fee",
+          "inputs": {
+            "takesOrAgrees": {
+              "var": "takes"
+            },
+            "directOrIndirect": {
+              "var": "direct"
+            },
+            "feeOrHonorarium": {
+              "var": "fee"
+            },
+            "commonwealthServices": {
+              "var": "commonwealth"
+            },
+            "parliamentaryServicesToPersonOrState": {
+              "var": "parliamentary"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "not": {
+              "var": "commonwealth"
+            }
+          },
+          {
+            "not": {
+              "var": "parliamentary"
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "The fee must relate to one of the specified services."
+    },
+    {
+      "id": "constitution-penalty-default",
+      "variables": [
+        "default",
+        "incapable",
+        "sitting",
+        "suit"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "constitution_46_liability",
+          "inputs": {
+            "notOtherwiseProvided": {
+              "var": "default"
+            },
+            "incapable": {
+              "var": "incapable"
+            },
+            "sitting": {
+              "var": "sitting"
+            },
+            "claimantSuesCompetentCourt": {
+              "var": "suit"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "default"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The historical default applies until Parliament otherwise provides."
+    },
+    {
+      "id": "constitution-determination-house",
+      "variables": [
+        "default",
+        "question",
+        "house"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "constitution_47_house",
+          "inputs": {
+            "notOtherwiseProvided": {
+              "var": "default"
+            },
+            "qualificationOrVacancyOrDisputedElection": {
+              "var": "question"
+            },
+            "relevantHouse": {
+              "var": "house"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "house"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The default determination belongs to the House where the question arises."
+    },
+    {
+      "id": "constitution-allowance-seat",
+      "variables": [
+        "default",
+        "seat"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "constitution_48_allowance",
+          "inputs": {
+            "notOtherwiseProvided": {
+              "var": "default"
+            },
+            "seatTaken": {
+              "var": "seat"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "seat"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The historical allowance starts when the seat is taken."
     }
   ]
 }

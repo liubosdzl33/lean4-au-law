@@ -1,0 +1,277 @@
+{
+  "source_key": "commonwealth-of-australia-constitution-act",
+  "version_id": "C2013Q00005",
+  "source_sha256": "3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b",
+  "provision": "44",
+  "provision_key": "v3:abe6f5f7f66d8eeeecd1a99e0bdb9a88a379d1b011826f18a939bd945448ca79",
+  "provision_sha256": "bb3e79409771c4fc1014b91a8652bd3072a13040283f87dd75f7f79e52516fc2",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "44": {
+      "start": 0,
+      "end": 1484,
+      "sha256": "bb3e79409771c4fc1014b91a8652bd3072a13040283f87dd75f7f79e52516fc2"
+    }
+  },
+  "rules": [
+    {
+      "id": "constitution_44_foreign",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "acknowledgesAllegiance",
+        "foreignSubjectOrCitizen",
+        "foreignRights"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "acknowledgesAllegiance"
+          },
+          {
+            "var": "foreignSubjectOrCitizen"
+          },
+          {
+            "var": "foreignRights"
+          }
+        ]
+      },
+      "review_note": "The foreign-power ground includes acknowledgment of allegiance, subject or citizenship status, or entitlement to rights or privileges.",
+      "passage_ids": [
+        "44"
+      ]
+    },
+    {
+      "id": "constitution_44_conviction",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "attaintedTreason",
+        "convicted",
+        "underOrSubjectToSentence",
+        "offencePunishableAtLeastYear"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "attaintedTreason"
+          },
+          {
+            "and": [
+              {
+                "var": "convicted"
+              },
+              {
+                "var": "underOrSubjectToSentence"
+              },
+              {
+                "var": "offencePunishableAtLeastYear"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Treason attainder or conviction with sentence status for an offence punishable by at least one year triggers paragraph ii.",
+      "passage_ids": [
+        "44"
+      ]
+    },
+    {
+      "id": "constitution_44_bankrupt",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "undischargedBankruptOrInsolvent"
+      ],
+      "formula": {
+        "var": "undischargedBankruptOrInsolvent"
+      },
+      "review_note": "An undischarged bankrupt or insolvent is disqualified.",
+      "passage_ids": [
+        "44"
+      ]
+    },
+    {
+      "id": "constitution_44_iv_exception",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "commonwealthMinister",
+        "stateMinister",
+        "imperialMilitaryReceipt",
+        "commonwealthMilitaryPay",
+        "notWhollyEmployed"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "commonwealthMinister"
+          },
+          {
+            "var": "stateMinister"
+          },
+          {
+            "var": "imperialMilitaryReceipt"
+          },
+          {
+            "and": [
+              {
+                "var": "commonwealthMilitaryPay"
+              },
+              {
+                "var": "notWhollyEmployed"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Paragraph iv excludes the specified ministerial offices and military receipts. Apply the exception to the particular ground.",
+      "passage_ids": [
+        "44"
+      ]
+    },
+    {
+      "id": "constitution_44_iv_ground",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "officeOrPension",
+        "exceptionApplies"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "officeOrPension"
+          },
+          {
+            "not": {
+              "var": "exceptionApplies"
+            }
+          }
+        ]
+      },
+      "review_note": "An office of profit or Crown-pleasure Commonwealth revenue pension is a ground unless the paragraph iv exception applies to it.",
+      "passage_ids": [
+        "44"
+      ]
+    },
+    {
+      "id": "constitution_44_v_exception",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "incorporated",
+        "member",
+        "inCommon",
+        "moreThanTwentyFive"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "incorporated"
+          },
+          {
+            "var": "member"
+          },
+          {
+            "var": "inCommon"
+          },
+          {
+            "var": "moreThanTwentyFive"
+          }
+        ]
+      },
+      "review_note": "The agreement interest exception requires membership in common with other members of an incorporated company of more than 25 persons.",
+      "passage_ids": [
+        "44"
+      ]
+    },
+    {
+      "id": "constitution_44_v_ground",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "pecuniaryInterest",
+        "publicServiceAgreement",
+        "exceptionApplies"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "pecuniaryInterest"
+          },
+          {
+            "var": "publicServiceAgreement"
+          },
+          {
+            "not": {
+              "var": "exceptionApplies"
+            }
+          }
+        ]
+      },
+      "review_note": "A direct or indirect pecuniary interest in a Commonwealth Public Service agreement is a ground unless the company exception applies.",
+      "passage_ids": [
+        "44"
+      ]
+    },
+    {
+      "id": "constitution_44_any",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "foreign",
+        "conviction",
+        "bankruptcy",
+        "office",
+        "agreement"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "foreign"
+          },
+          {
+            "var": "conviction"
+          },
+          {
+            "var": "bankruptcy"
+          },
+          {
+            "var": "office"
+          },
+          {
+            "var": "agreement"
+          }
+        ]
+      },
+      "review_note": "Any applicable paragraph disqualifies a person from being chosen or sitting in either House.",
+      "passage_ids": [
+        "44"
+      ]
+    },
+    {
+      "id": "constitution_44_sentence_years",
+      "kind": "reviewed_natural_constant",
+      "subsection": null,
+      "value": 1,
+      "unit": "years",
+      "review_note": "Paragraph ii refers to the maximum punishable term of one year or longer.",
+      "passage_ids": [
+        "44"
+      ]
+    },
+    {
+      "id": "constitution_44_company_threshold",
+      "kind": "reviewed_natural_constant",
+      "subsection": null,
+      "value": 25,
+      "unit": "persons",
+      "review_note": "The company exception requires more than 25 members.",
+      "passage_ids": [
+        "44"
+      ]
+    }
+  ]
+}

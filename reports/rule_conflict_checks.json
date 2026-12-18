@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "4254814e0f4ed82757e9b0985c42a169d6a8bcac9b68445fd07ea1280c6c4c4e",
+  "scenarios_sha256": "98f02028506fdabc83a7a0c19925eacab1b13fbc2905c7b9332d3b2330f300be",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -23672,6 +23672,242 @@
           "source_key": "commonwealth-of-australia-constitution-act",
           "provision": "40",
           "sha256": "9e95d6716c9d05badfca46396fa4507b79b59d234193b673c28bdd91056fa5f1"
+        }
+      ]
+    },
+    {
+      "id": "constitution-elector-protection-continuance",
+      "interpretation": "The protection lasts while the State voting right continues.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "constitution_41_protection",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "41",
+          "sha256": "c1f67b65d86aa58f064288be54139fcc4ae170dd6ecea18bd69a55df59c71ef7"
+        }
+      ]
+    },
+    {
+      "id": "constitution-oath-subscription",
+      "interpretation": "The oath or affirmation must be subscribed before taking the seat.",
+      "expect": "disjoint",
+      "assignments": 64,
+      "enabled": 1,
+      "barred": 32,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "constitution_42_oath",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "42",
+          "sha256": "25479f0e36cb09959dabbb04ff444ef448407fe5b6050ab9e7953c6838cfad47"
+        }
+      ]
+    },
+    {
+      "id": "constitution-foreign-independent",
+      "interpretation": "A foreign-power ground can disqualify independently when the other grounds are absent.",
+      "expect": "overlap",
+      "assignments": 32,
+      "enabled": 31,
+      "barred": 1,
+      "overlap": 1,
+      "witnesses": [
+        {
+          "foreign": true,
+          "conviction": false,
+          "bankruptcy": false,
+          "office": false,
+          "agreement": false
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "constitution_44_any",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "44",
+          "sha256": "09af14c37eb1fcd99363f98a2cd21879bffaab580209f2b7f1b091ffbeee2160"
+        }
+      ]
+    },
+    {
+      "id": "constitution-conviction-sentence",
+      "interpretation": "Outside treason, the offence must be punishable by at least one year.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 9,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "constitution_44_conviction",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "44",
+          "sha256": "ffdd3c17cfdf990b8e323006b76ad86e48765124bf3b5c0505c5aaa12c26d1cf"
+        }
+      ]
+    },
+    {
+      "id": "constitution-office-exception",
+      "interpretation": "An applicable paragraph iv exception removes that candidate ground.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "constitution_44_iv_ground",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "44",
+          "sha256": "56752ea0f5b37d3c731fa305e071a471cc5e6edc9a85b17b66556cf92291b74c"
+        }
+      ]
+    },
+    {
+      "id": "constitution-company-exception",
+      "interpretation": "An applicable company exception removes the paragraph v ground.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "constitution_44_v_ground",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "44",
+          "sha256": "af21d7db44e79c49512a1cb290d5b5dadbab761822cefb548292f848a7c05689"
+        }
+      ]
+    },
+    {
+      "id": "constitution-company-membership",
+      "interpretation": "The company must consist of more than 25 persons.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 1,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "constitution_44_v_exception",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "44",
+          "sha256": "5039dbab94dc58f6556930e2ec8cbad8a59216053f1c1d8a645e587bd04ac7d2"
+        }
+      ]
+    },
+    {
+      "id": "constitution-vacancy-member",
+      "interpretation": "Section 45 concerns a member’s place.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 7,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "constitution_45_vacancy",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "45",
+          "sha256": "09b494f7510eb3e2ac99a04e7426d0823dd72640badcaaca7be32744c9e8b332"
+        }
+      ]
+    },
+    {
+      "id": "constitution-fee-service",
+      "interpretation": "The fee must relate to one of the specified services.",
+      "expect": "disjoint",
+      "assignments": 32,
+      "enabled": 3,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "constitution_45_fee",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "45",
+          "sha256": "966db72f6de7b755a1d7a4bc16dfbd3639b9fe520d5af9f6b8c8c46e1dec3d69"
+        }
+      ]
+    },
+    {
+      "id": "constitution-penalty-default",
+      "interpretation": "The historical default applies until Parliament otherwise provides.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 1,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "constitution_46_liability",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "46",
+          "sha256": "b6aa4110d538869f345ff63456b08fbf568c852fd0a420f8c956e959813d5e69"
+        }
+      ]
+    },
+    {
+      "id": "constitution-determination-house",
+      "interpretation": "The default determination belongs to the House where the question arises.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "constitution_47_house",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "47",
+          "sha256": "03bf36abaa2fb5eb1c1f039392f520232bf632ada4196dc8f3d28f0c18061b24"
+        }
+      ]
+    },
+    {
+      "id": "constitution-allowance-seat",
+      "interpretation": "The historical allowance starts when the seat is taken.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "constitution_48_allowance",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "48",
+          "sha256": "fb1f4093349d951320bfe5d60957133b2ae49d53282bb86266e543667445d644"
         }
       ]
     }

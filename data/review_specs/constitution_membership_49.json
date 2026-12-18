@@ -1,0 +1,49 @@
+{
+  "source_key": "commonwealth-of-australia-constitution-act",
+  "version_id": "C2013Q00005",
+  "source_sha256": "3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b",
+  "provision": "49",
+  "provision_key": "v3:aeed68774ee0af695966e59bcdb5fce63d025691cf5ea5ab50f68fe04c3c0d4f",
+  "provision_sha256": "a8755bb16c9801dbf8e81e3509d21cb6b8fb2b77c8a15b7981545c9cc6b66691",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "49": {
+      "start": 0,
+      "end": 391,
+      "sha256": "a8755bb16c9801dbf8e81e3509d21cb6b8fb2b77c8a15b7981545c9cc6b66691"
+    }
+  },
+  "rules": [
+    {
+      "id": "constitution_49_declared",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "declaredByParliament"
+      ],
+      "formula": {
+        "var": "declaredByParliament"
+      },
+      "review_note": "The powers, privileges and immunities are as declared by Parliament.",
+      "passage_ids": [
+        "49"
+      ]
+    },
+    {
+      "id": "constitution_49_default",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "notDeclared"
+      ],
+      "formula": {
+        "var": "notDeclared"
+      },
+      "review_note": "Until declared, the powers, privileges and immunities are those of the UK Commons and its members and committees at Commonwealth establishment.",
+      "passage_ids": [
+        "49"
+      ]
+    }
+  ]
+}

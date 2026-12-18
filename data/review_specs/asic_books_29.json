@@ -1,0 +1,137 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "29",
+  "provision_key": "v3:526ffca70cf7133c5a8997d1e0544bb3088b7c9ad66e6a325537867398e585e1",
+  "provision_sha256": "6be29342ac26dc69f6cde43c58e3fb9179b288ae4810fee425956ccfeea09de7",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "29": {
+      "start": 0,
+      "end": 723,
+      "sha256": "6be29342ac26dc69f6cde43c58e3fb9179b288ae4810fee425956ccfeea09de7"
+    },
+    "29(1)": {
+      "start": 41,
+      "end": 236,
+      "sha256": "fbae8f61179e5cb7b8e5f02e20fda0445dfdab0b3eba30273cd51a52c8977fe6"
+    },
+    "29(2)": {
+      "start": 237,
+      "end": 407,
+      "sha256": "3db678f23063e4911a52e1f4a0f819345fa6a3ad2df6194e416950f8484dd159"
+    },
+    "29(2A)": {
+      "start": 408,
+      "end": 592,
+      "sha256": "0696baf10de8aac3f6228c5e289e94257e295adeabf0f77c34d5c375464df597"
+    },
+    "29(3)": {
+      "start": 593,
+      "end": 723,
+      "sha256": "a4247513d5a60f2b35219732e37ff004d8b404d955b22cd5359ed79cf5ca94b1"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_29_inspect",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "requiredBook",
+        "excludedProvision",
+        "writtenAuthorisation"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "requiredBook"
+          },
+          {
+            "not": {
+              "var": "excludedProvision"
+            }
+          },
+          {
+            "var": "writtenAuthorisation"
+          }
+        ]
+      },
+      "review_note": "Books required under the non-excluded corporations legislation are open without charge to a person authorised in writing.",
+      "passage_ids": [
+        "29(1)"
+      ]
+    },
+    {
+      "id": "asic_29_require",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "authorised",
+        "possession"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "authorised"
+          },
+          {
+            "var": "possession"
+          }
+        ]
+      },
+      "review_note": "An authorised person may require the holder to make the book available for inspection.",
+      "passage_ids": [
+        "29(2)"
+      ]
+    },
+    {
+      "id": "asic_29_strict",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2A",
+      "boolean_inputs": [
+        "offence63_3",
+        "relatesTo29_2"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "offence63_3"
+          },
+          {
+            "var": "relatesTo29_2"
+          }
+        ]
+      },
+      "review_note": "The specified section 63(3) offence is strict liability.",
+      "passage_ids": [
+        "29(2A)"
+      ]
+    },
+    {
+      "id": "asic_29_authorisation",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "general",
+        "limitedByBooks"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "general"
+          },
+          {
+            "var": "limitedByBooks"
+          }
+        ]
+      },
+      "review_note": "Authorisation may be general or limited by reference to the books.",
+      "passage_ids": [
+        "29(3)"
+      ]
+    }
+  ]
+}

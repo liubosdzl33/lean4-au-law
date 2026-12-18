@@ -170252,6 +170252,752 @@
       "excerpt_sha256": "c02674e826aa36e115948e2129474d0b0fa2ee58437fffe61a1d4f9712a10203",
       "reviewed_on": "2026-12-18",
       "locator": "Part 3 — Investigations and information ‑ gathering / Division 2 — Examination of persons / section 27 Record to accompany report / subsection (2)"
+    },
+    {
+      "id": "asic_28_purpose",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Division power is limited to the listed purposes or contraventions, except sections 29, 30A, 30B and 39A. The other-law route requires the specified jurisdiction and corporate or fraud connection.",
+      "boolean_inputs": [
+        "performanceFunctions",
+        "compliance",
+        "corporationsOrOtherLaw",
+        "division1Investigation"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "performanceFunctions"
+          },
+          {
+            "var": "compliance"
+          },
+          {
+            "var": "corporationsOrOtherLaw"
+          },
+          {
+            "var": "division1Investigation"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "28",
+      "provision_key": "v3:bd933507ae289662d4f37cbecd21b5b9b239609ff91996a01441ed4fb2d16a5f",
+      "extractor_version": 5,
+      "excerpt_sha256": "9b5912a986c6361735ca933478f53540cd257083d9ba32e05a739013350f93e7",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 3 — Inspection of books and audit information ‑ gathering powers / section 28 When certain powers may be exercised"
+    },
+    {
+      "id": "asic_29_inspect",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Books required under the non-excluded corporations legislation are open without charge to a person authorised in writing.",
+      "boolean_inputs": [
+        "requiredBook",
+        "excludedProvision",
+        "writtenAuthorisation"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "requiredBook"
+          },
+          {
+            "not": {
+              "var": "excludedProvision"
+            }
+          },
+          {
+            "var": "writtenAuthorisation"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "29",
+      "provision_key": "v3:526ffca70cf7133c5a8997d1e0544bb3088b7c9ad66e6a325537867398e585e1",
+      "extractor_version": 5,
+      "excerpt_sha256": "6be29342ac26dc69f6cde43c58e3fb9179b288ae4810fee425956ccfeea09de7",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 3 — Inspection of books and audit information ‑ gathering powers / section 29 ASIC may inspect books without charge / subsection (1)"
+    },
+    {
+      "id": "asic_29_require",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An authorised person may require the holder to make the book available for inspection.",
+      "boolean_inputs": [
+        "authorised",
+        "possession"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "authorised"
+          },
+          {
+            "var": "possession"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "29",
+      "provision_key": "v3:526ffca70cf7133c5a8997d1e0544bb3088b7c9ad66e6a325537867398e585e1",
+      "extractor_version": 5,
+      "excerpt_sha256": "6be29342ac26dc69f6cde43c58e3fb9179b288ae4810fee425956ccfeea09de7",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 3 — Inspection of books and audit information ‑ gathering powers / section 29 ASIC may inspect books without charge / subsection (2)"
+    },
+    {
+      "id": "asic_29_strict",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The specified section 63(3) offence is strict liability.",
+      "boolean_inputs": [
+        "offence63_3",
+        "relatesTo29_2"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "offence63_3"
+          },
+          {
+            "var": "relatesTo29_2"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "29",
+      "provision_key": "v3:526ffca70cf7133c5a8997d1e0544bb3088b7c9ad66e6a325537867398e585e1",
+      "extractor_version": 5,
+      "excerpt_sha256": "6be29342ac26dc69f6cde43c58e3fb9179b288ae4810fee425956ccfeea09de7",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 3 — Inspection of books and audit information ‑ gathering powers / section 29 ASIC may inspect books without charge / subsection (2A)"
+    },
+    {
+      "id": "asic_29_authorisation",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Authorisation may be general or limited by reference to the books.",
+      "boolean_inputs": [
+        "general",
+        "limitedByBooks"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "general"
+          },
+          {
+            "var": "limitedByBooks"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "29",
+      "provision_key": "v3:526ffca70cf7133c5a8997d1e0544bb3088b7c9ad66e6a325537867398e585e1",
+      "extractor_version": 5,
+      "excerpt_sha256": "6be29342ac26dc69f6cde43c58e3fb9179b288ae4810fee425956ccfeea09de7",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 3 — Inspection of books and audit information ‑ gathering powers / section 29 ASIC may inspect books without charge / subsection (3)"
+    },
+    {
+      "id": "asic_30_corporate",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "ASIC may require specified books about the affairs of a non-exempt body from the body or an eligible person, at the specified place and time.",
+      "boolean_inputs": [
+        "nonExemptBody",
+        "eligiblePersonForBody",
+        "written",
+        "specifiedMemberOrStaff",
+        "specifiedPlaceTime",
+        "specifiedBooksAboutAffairs"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "var": "nonExemptBody"
+              },
+              {
+                "var": "eligiblePersonForBody"
+              }
+            ]
+          },
+          {
+            "var": "written"
+          },
+          {
+            "var": "specifiedMemberOrStaff"
+          },
+          {
+            "var": "specifiedPlaceTime"
+          },
+          {
+            "var": "specifiedBooksAboutAffairs"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "30",
+      "provision_key": "v3:abaec506e519024501513587d06e9cc87ac7c9774615db96999d5ec84ba1c57b",
+      "extractor_version": 5,
+      "excerpt_sha256": "93619d759ca21466604b791a5fbd3649878e0effc6cdcec2ec4a5ef4f54fa939",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 3 — Inspection of books and audit information ‑ gathering powers / section 30 Notice to produce books about affairs of body corporate or registered scheme / subsection (1)"
+    },
+    {
+      "id": "asic_30_scheme",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "ASIC may require specified books about scheme operation from the responsible entity or its eligible person.",
+      "boolean_inputs": [
+        "responsibleEntity",
+        "eligiblePersonForEntity",
+        "written",
+        "specifiedMemberOrStaff",
+        "specifiedPlaceTime",
+        "specifiedBooksAboutOperation"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "var": "responsibleEntity"
+              },
+              {
+                "var": "eligiblePersonForEntity"
+              }
+            ]
+          },
+          {
+            "var": "written"
+          },
+          {
+            "var": "specifiedMemberOrStaff"
+          },
+          {
+            "var": "specifiedPlaceTime"
+          },
+          {
+            "var": "specifiedBooksAboutOperation"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "30",
+      "provision_key": "v3:abaec506e519024501513587d06e9cc87ac7c9774615db96999d5ec84ba1c57b",
+      "extractor_version": 5,
+      "excerpt_sha256": "93619d759ca21466604b791a5fbd3649878e0effc6cdcec2ec4a5ef4f54fa939",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 3 — Inspection of books and audit information ‑ gathering powers / section 30 Notice to produce books about affairs of body corporate or registered scheme / subsection (2)"
+    },
+    {
+      "id": "asic_30a_notice",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An Australian auditor may be required by written notice to give specified information or produce specified books at the specified place and time, subject to subsection (2).",
+      "boolean_inputs": [
+        "australianAuditor",
+        "written",
+        "specifiedInformationOrBooks",
+        "specifiedMemberOrStaff",
+        "specifiedPlaceTime",
+        "permittedPurpose"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "australianAuditor"
+          },
+          {
+            "var": "written"
+          },
+          {
+            "var": "specifiedInformationOrBooks"
+          },
+          {
+            "var": "specifiedMemberOrStaff"
+          },
+          {
+            "var": "specifiedPlaceTime"
+          },
+          {
+            "var": "permittedPurpose"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "30A",
+      "provision_key": "v3:dfd987c837d104e65416f63825c945d4c57396d5635ed10e6105c20cd6c33a99",
+      "extractor_version": 5,
+      "excerpt_sha256": "33c682254bcc3c396190506e3d9ef6e2aec03c2f81ee1d26a7135d412f21b996",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 3 — Inspection of books and audit information ‑ gathering powers / section 30A Notice to auditors concerning information and books / subsection (1)"
+    },
+    {
+      "id": "asic_30a_functions",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "ASIC functions and powers relating to Corporations Act, ACNC or overseas audit requirements are permitted.",
+      "boolean_inputs": [
+        "functionsRelatingToAuditRequirements"
+      ],
+      "formula": {
+        "var": "functionsRelatingToAuditRequirements"
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "30A",
+      "provision_key": "v3:dfd987c837d104e65416f63825c945d4c57396d5635ed10e6105c20cd6c33a99",
+      "extractor_version": 5,
+      "excerpt_sha256": "33c682254bcc3c396190506e3d9ef6e2aec03c2f81ee1d26a7135d412f21b996",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 3 — Inspection of books and audit information ‑ gathering powers / section 30A Notice to auditors concerning information and books / subsection (2)"
+    },
+    {
+      "id": "asic_30a_compliance",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "ASIC may ascertain compliance with Corporations Act or ACNC audit requirements or assist in ascertaining overseas compliance.",
+      "boolean_inputs": [
+        "ascertainCorporationsOrAcnc",
+        "assistOverseas"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "ascertainCorporationsOrAcnc"
+          },
+          {
+            "var": "assistOverseas"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "30A",
+      "provision_key": "v3:dfd987c837d104e65416f63825c945d4c57396d5635ed10e6105c20cd6c33a99",
+      "extractor_version": 5,
+      "excerpt_sha256": "33c682254bcc3c396190506e3d9ef6e2aec03c2f81ee1d26a7135d412f21b996",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 3 — Inspection of books and audit information ‑ gathering powers / section 30A Notice to auditors concerning information and books / subsection (2)"
+    },
+    {
+      "id": "asic_30a_contravention",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The contravention route covers Corporations Act or ACNC audit requirements or the specified other-law audit contravention.",
+      "boolean_inputs": [
+        "allegedOrSuspected",
+        "auditRequirementsContravention",
+        "otherLawAuditContravention"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "allegedOrSuspected"
+          },
+          {
+            "or": [
+              {
+                "var": "auditRequirementsContravention"
+              },
+              {
+                "var": "otherLawAuditContravention"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "30A",
+      "provision_key": "v3:dfd987c837d104e65416f63825c945d4c57396d5635ed10e6105c20cd6c33a99",
+      "extractor_version": 5,
+      "excerpt_sha256": "33c682254bcc3c396190506e3d9ef6e2aec03c2f81ee1d26a7135d412f21b996",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 3 — Inspection of books and audit information ‑ gathering powers / section 30A Notice to auditors concerning information and books / subsection (2)"
+    },
+    {
+      "id": "asic_30a_investigation",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A Division 1 investigation must relate to a contravention in paragraph (2)(c).",
+      "boolean_inputs": [
+        "division1Investigation",
+        "relatesToCoveredContravention"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "division1Investigation"
+          },
+          {
+            "var": "relatesToCoveredContravention"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "30A",
+      "provision_key": "v3:dfd987c837d104e65416f63825c945d4c57396d5635ed10e6105c20cd6c33a99",
+      "extractor_version": 5,
+      "excerpt_sha256": "33c682254bcc3c396190506e3d9ef6e2aec03c2f81ee1d26a7135d412f21b996",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 3 — Inspection of books and audit information ‑ gathering powers / section 30A Notice to auditors concerning information and books / subsection (2)"
+    },
+    {
+      "id": "asic_30a_examples",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Examples include adopted or proposed audit policies and procedures, conducted or proposed audits and prescribed audit matters.",
+      "boolean_inputs": [
+        "auditPolicyOrProcedure",
+        "auditsOtherOrPrescribedMatter"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "auditPolicyOrProcedure"
+          },
+          {
+            "var": "auditsOtherOrPrescribedMatter"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "30A",
+      "provision_key": "v3:dfd987c837d104e65416f63825c945d4c57396d5635ed10e6105c20cd6c33a99",
+      "extractor_version": 5,
+      "excerpt_sha256": "33c682254bcc3c396190506e3d9ef6e2aec03c2f81ee1d26a7135d412f21b996",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 3 — Inspection of books and audit information ‑ gathering powers / section 30A Notice to auditors concerning information and books / subsection (3)"
+    },
+    {
+      "id": "asic_30a_confidentiality",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A notice may require compliance despite breach of confidentiality owed by the auditor to an audited body.",
+      "boolean_inputs": [
+        "auditor",
+        "owesAuditedBody"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "auditor"
+          },
+          {
+            "var": "owesAuditedBody"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "30A",
+      "provision_key": "v3:dfd987c837d104e65416f63825c945d4c57396d5635ed10e6105c20cd6c33a99",
+      "extractor_version": 5,
+      "excerpt_sha256": "33c682254bcc3c396190506e3d9ef6e2aec03c2f81ee1d26a7135d412f21b996",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 3 — Inspection of books and audit information ‑ gathering powers / section 30A Notice to auditors concerning information and books / subsection (4)"
+    },
+    {
+      "id": "asic_30a_extend",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "ASIC may extend the period by written notice to the Australian auditor who received the original notice.",
+      "boolean_inputs": [
+        "writtenNotice",
+        "toAuditor",
+        "receivedNotice1"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "writtenNotice"
+          },
+          {
+            "var": "toAuditor"
+          },
+          {
+            "var": "receivedNotice1"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "30A",
+      "provision_key": "v3:dfd987c837d104e65416f63825c945d4c57396d5635ed10e6105c20cd6c33a99",
+      "extractor_version": 5,
+      "excerpt_sha256": "33c682254bcc3c396190506e3d9ef6e2aec03c2f81ee1d26a7135d412f21b996",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 3 — Inspection of books and audit information ‑ gathering powers / section 30A Notice to auditors concerning information and books / subsection (5)"
+    },
+    {
+      "id": "asic_30b_notice",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "ASIC may require specified information and books from a registered liquidator at the specified place and time, subject to subsection (2).",
+      "boolean_inputs": [
+        "registeredLiquidator",
+        "written",
+        "specifiedInformationAndBooks",
+        "specifiedMemberOrStaff",
+        "specifiedPlaceTime",
+        "permittedPurpose"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "registeredLiquidator"
+          },
+          {
+            "var": "written"
+          },
+          {
+            "var": "specifiedInformationAndBooks"
+          },
+          {
+            "var": "specifiedMemberOrStaff"
+          },
+          {
+            "var": "specifiedPlaceTime"
+          },
+          {
+            "var": "permittedPurpose"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "30B",
+      "provision_key": "v3:2967251f9dd0c34a06baed01bfb39f0c67e726572bfd5186db7d87e108e9f020",
+      "extractor_version": 5,
+      "excerpt_sha256": "cb284a8486c1c473903daefdfd6f94403056bb2c1d0dbfa5676949f3b6b0b963",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 3 — Inspection of books and audit information ‑ gathering powers / section 30B Notice to registered liquidators concerning information and books / subsection (1)"
+    },
+    {
+      "id": "asic_30b_functions",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "ASIC functions or compliance with the liquidator requirements are permitted purposes.",
+      "boolean_inputs": [
+        "functionsRelatingToLiquidatorRequirements",
+        "ascertainCompliance"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "functionsRelatingToLiquidatorRequirements"
+          },
+          {
+            "var": "ascertainCompliance"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "30B",
+      "provision_key": "v3:2967251f9dd0c34a06baed01bfb39f0c67e726572bfd5186db7d87e108e9f020",
+      "extractor_version": 5,
+      "excerpt_sha256": "cb284a8486c1c473903daefdfd6f94403056bb2c1d0dbfa5676949f3b6b0b963",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 3 — Inspection of books and audit information ‑ gathering powers / section 30B Notice to registered liquidators concerning information and books / subsection (2)"
+    },
+    {
+      "id": "asic_30b_contravention",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The contravention route covers liquidator requirements or specified other-law contraventions relating to the liquidator’s functions.",
+      "boolean_inputs": [
+        "allegedOrSuspected",
+        "liquidatorRequirementsContravention",
+        "otherLawLiquidatorContravention"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "allegedOrSuspected"
+          },
+          {
+            "or": [
+              {
+                "var": "liquidatorRequirementsContravention"
+              },
+              {
+                "var": "otherLawLiquidatorContravention"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "30B",
+      "provision_key": "v3:2967251f9dd0c34a06baed01bfb39f0c67e726572bfd5186db7d87e108e9f020",
+      "extractor_version": 5,
+      "excerpt_sha256": "cb284a8486c1c473903daefdfd6f94403056bb2c1d0dbfa5676949f3b6b0b963",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 3 — Inspection of books and audit information ‑ gathering powers / section 30B Notice to registered liquidators concerning information and books / subsection (2)"
+    },
+    {
+      "id": "asic_30b_investigation",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A Division 1 investigation must relate to a paragraph (2)(c) contravention.",
+      "boolean_inputs": [
+        "division1Investigation",
+        "relatesToCoveredContravention"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "division1Investigation"
+          },
+          {
+            "var": "relatesToCoveredContravention"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "30B",
+      "provision_key": "v3:2967251f9dd0c34a06baed01bfb39f0c67e726572bfd5186db7d87e108e9f020",
+      "extractor_version": 5,
+      "excerpt_sha256": "cb284a8486c1c473903daefdfd6f94403056bb2c1d0dbfa5676949f3b6b0b963",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 3 — Inspection of books and audit information ‑ gathering powers / section 30B Notice to registered liquidators concerning information and books / subsection (2)"
+    },
+    {
+      "id": "asic_30b_requirements",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Liquidator requirements concern registered liquidators, external administration or property control under Chapter 5, Schedule 2 or related provisions.",
+      "boolean_inputs": [
+        "chapter5",
+        "schedule2",
+        "relatedProvisions"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "chapter5"
+          },
+          {
+            "var": "schedule2"
+          },
+          {
+            "var": "relatedProvisions"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "30B",
+      "provision_key": "v3:2967251f9dd0c34a06baed01bfb39f0c67e726572bfd5186db7d87e108e9f020",
+      "extractor_version": 5,
+      "excerpt_sha256": "cb284a8486c1c473903daefdfd6f94403056bb2c1d0dbfa5676949f3b6b0b963",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 3 — Inspection of books and audit information ‑ gathering powers / section 30B Notice to registered liquidators concerning information and books / subsection (3)"
+    },
+    {
+      "id": "asic_30b_examples",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Examples include adopted or proposed policies and procedures, actual or proposed administrations and property control, and prescribed matters.",
+      "boolean_inputs": [
+        "policies",
+        "procedures",
+        "administration",
+        "propertyControl",
+        "prescribedMatter"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "policies"
+          },
+          {
+            "var": "procedures"
+          },
+          {
+            "var": "administration"
+          },
+          {
+            "var": "propertyControl"
+          },
+          {
+            "var": "prescribedMatter"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "30B",
+      "provision_key": "v3:2967251f9dd0c34a06baed01bfb39f0c67e726572bfd5186db7d87e108e9f020",
+      "extractor_version": 5,
+      "excerpt_sha256": "cb284a8486c1c473903daefdfd6f94403056bb2c1d0dbfa5676949f3b6b0b963",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 3 — Inspection of books and audit information ‑ gathering powers / section 30B Notice to registered liquidators concerning information and books / subsection (4)"
+    },
+    {
+      "id": "asic_30b_confidentiality",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A notice may require compliance despite confidentiality owed to a company or corporation in the specified administration or control categories.",
+      "boolean_inputs": [
+        "liquidator",
+        "owesRelevantCompanyOrCorporation"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "liquidator"
+          },
+          {
+            "var": "owesRelevantCompanyOrCorporation"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "30B",
+      "provision_key": "v3:2967251f9dd0c34a06baed01bfb39f0c67e726572bfd5186db7d87e108e9f020",
+      "extractor_version": 5,
+      "excerpt_sha256": "cb284a8486c1c473903daefdfd6f94403056bb2c1d0dbfa5676949f3b6b0b963",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 3 — Inspection of books and audit information ‑ gathering powers / section 30B Notice to registered liquidators concerning information and books / subsection (5)"
+    },
+    {
+      "id": "asic_30b_extend",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "ASIC may extend the period by written notice to the registered liquidator who received the original notice.",
+      "boolean_inputs": [
+        "writtenNotice",
+        "toRegisteredLiquidator",
+        "receivedNotice1"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "writtenNotice"
+          },
+          {
+            "var": "toRegisteredLiquidator"
+          },
+          {
+            "var": "receivedNotice1"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "30B",
+      "provision_key": "v3:2967251f9dd0c34a06baed01bfb39f0c67e726572bfd5186db7d87e108e9f020",
+      "extractor_version": 5,
+      "excerpt_sha256": "cb284a8486c1c473903daefdfd6f94403056bb2c1d0dbfa5676949f3b6b0b963",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 3 — Inspection of books and audit information ‑ gathering powers / section 30B Notice to registered liquidators concerning information and books / subsection (6)"
+    },
+    {
+      "id": "asic_30b_control",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Control includes receivership, possession or control to enforce a security interest, and associated management functions or powers of a receiver or controller.",
+      "boolean_inputs": [
+        "receivership",
+        "possessionOrControlForSecurity",
+        "relatedManagementFunctions"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "receivership"
+          },
+          {
+            "var": "possessionOrControlForSecurity"
+          },
+          {
+            "var": "relatedManagementFunctions"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "30B",
+      "provision_key": "v3:2967251f9dd0c34a06baed01bfb39f0c67e726572bfd5186db7d87e108e9f020",
+      "extractor_version": 5,
+      "excerpt_sha256": "cb284a8486c1c473903daefdfd6f94403056bb2c1d0dbfa5676949f3b6b0b963",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 3 — Inspection of books and audit information ‑ gathering powers / section 30B Notice to registered liquidators concerning information and books / subsection (7)"
     }
   ]
 }

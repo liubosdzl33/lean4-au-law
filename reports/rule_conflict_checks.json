@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "164cb3694f71faf3717a6858cb22f6931d0ec0bb485d4ce578b7b1368d441b4f",
+  "scenarios_sha256": "c5b05cbd7994c9ebb88100d9d8e2cb506059c841801de362858bebd6f0b368dc",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -19563,6 +19563,115 @@
           "source_key": "australian-securities-and-investments-commission-act-2001",
           "provision": "27",
           "sha256": "49c7df3b69899f92706b3c030e6c0ea4e98fa3667f5a8b6bab159073063a438c"
+        }
+      ]
+    },
+    {
+      "id": "asic-29-excluded",
+      "interpretation": "The inspection route excludes books required only under excluded provisions.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_29_inspect",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "29",
+          "sha256": "dda5338f067f9c5abe9ac051d55b004346f8224d79de40d20af74714be1a6873"
+        }
+      ]
+    },
+    {
+      "id": "asic-30a-purpose",
+      "interpretation": "An auditor notice requires a permitted section 30A purpose.",
+      "expect": "disjoint",
+      "assignments": 64,
+      "enabled": 1,
+      "barred": 32,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_30a_notice",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "30A",
+          "sha256": "57890a8b161b18d480b2946f2bdb1fe11a8316e4bd1079231672d6414c56f933"
+        }
+      ]
+    },
+    {
+      "id": "asic-30b-purpose",
+      "interpretation": "A liquidator notice requires a permitted section 30B purpose.",
+      "expect": "disjoint",
+      "assignments": 64,
+      "enabled": 1,
+      "barred": 32,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_30b_notice",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "30B",
+          "sha256": "c9b8472398121ef174dee5a7fda0cabe89baf4ec78e7b750177a849b047bb2fd"
+        }
+      ]
+    },
+    {
+      "id": "asic-30a-extended-confidentiality",
+      "interpretation": "The confidentiality provision and extension power can both apply.",
+      "expect": "overlap",
+      "assignments": 32,
+      "enabled": 8,
+      "barred": 4,
+      "overlap": 1,
+      "witnesses": [
+        {
+          "auditor": true,
+          "owed": true,
+          "written": true,
+          "recipient": true,
+          "received": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_30a_confidentiality",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "30A",
+          "sha256": "073c3f54c51c5d61a85d1cd4acbefe2386d2ca958abcc14732bdbfa6ca4ad87e"
+        },
+        {
+          "id": "asic_30a_extend",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "30A",
+          "sha256": "2efd5d9e2c056283da8b2afeff70b65bb8e2880458c52ecee69645576027e15a"
+        }
+      ]
+    },
+    {
+      "id": "asic-30b-contravention",
+      "interpretation": "The contravention route requires an allegation or suspicion.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 3,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_30b_contravention",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "30B",
+          "sha256": "b364e840e4f85af340774de4efeea0be7314505ffb3f2db692bd17771125b7fc"
         }
       ]
     }

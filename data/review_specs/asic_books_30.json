@@ -1,0 +1,115 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "30",
+  "provision_key": "v3:abaec506e519024501513587d06e9cc87ac7c9774615db96999d5ec84ba1c57b",
+  "provision_sha256": "93619d759ca21466604b791a5fbd3649878e0effc6cdcec2ec4a5ef4f54fa939",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "30": {
+      "start": 0,
+      "end": 904,
+      "sha256": "93619d759ca21466604b791a5fbd3649878e0effc6cdcec2ec4a5ef4f54fa939"
+    },
+    "30(1)": {
+      "start": 80,
+      "end": 492,
+      "sha256": "3a3bbe7a88f23103e8b0449069028fc1cc91adf8f064902d15484ded617a785d"
+    },
+    "30(2)": {
+      "start": 493,
+      "end": 904,
+      "sha256": "ccaf988ab291c611668e82651343d783018bb5d39f431ca65d6f4e910040a0d2"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_30_corporate",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "nonExemptBody",
+        "eligiblePersonForBody",
+        "written",
+        "specifiedMemberOrStaff",
+        "specifiedPlaceTime",
+        "specifiedBooksAboutAffairs"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "var": "nonExemptBody"
+              },
+              {
+                "var": "eligiblePersonForBody"
+              }
+            ]
+          },
+          {
+            "var": "written"
+          },
+          {
+            "var": "specifiedMemberOrStaff"
+          },
+          {
+            "var": "specifiedPlaceTime"
+          },
+          {
+            "var": "specifiedBooksAboutAffairs"
+          }
+        ]
+      },
+      "review_note": "ASIC may require specified books about the affairs of a non-exempt body from the body or an eligible person, at the specified place and time.",
+      "passage_ids": [
+        "30(1)"
+      ]
+    },
+    {
+      "id": "asic_30_scheme",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "responsibleEntity",
+        "eligiblePersonForEntity",
+        "written",
+        "specifiedMemberOrStaff",
+        "specifiedPlaceTime",
+        "specifiedBooksAboutOperation"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "var": "responsibleEntity"
+              },
+              {
+                "var": "eligiblePersonForEntity"
+              }
+            ]
+          },
+          {
+            "var": "written"
+          },
+          {
+            "var": "specifiedMemberOrStaff"
+          },
+          {
+            "var": "specifiedPlaceTime"
+          },
+          {
+            "var": "specifiedBooksAboutOperation"
+          }
+        ]
+      },
+      "review_note": "ASIC may require specified books about scheme operation from the responsible entity or its eligible person.",
+      "passage_ids": [
+        "30(2)"
+      ]
+    }
+  ]
+}

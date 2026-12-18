@@ -32593,6 +32593,193 @@
       },
       "expect": "disjoint",
       "interpretation": "The original report attachment rule concerns existing records."
+    },
+    {
+      "id": "asic-29-excluded",
+      "variables": [
+        "required",
+        "excluded",
+        "written"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_29_inspect",
+          "inputs": {
+            "requiredBook": {
+              "var": "required"
+            },
+            "excludedProvision": {
+              "var": "excluded"
+            },
+            "writtenAuthorisation": {
+              "var": "written"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "excluded"
+      },
+      "expect": "disjoint",
+      "interpretation": "The inspection route excludes books required only under excluded provisions."
+    },
+    {
+      "id": "asic-30a-purpose",
+      "variables": [
+        "auditor",
+        "written",
+        "info",
+        "member",
+        "time",
+        "purpose"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_30a_notice",
+          "inputs": {
+            "australianAuditor": {
+              "var": "auditor"
+            },
+            "written": {
+              "var": "written"
+            },
+            "specifiedInformationOrBooks": {
+              "var": "info"
+            },
+            "specifiedMemberOrStaff": {
+              "var": "member"
+            },
+            "specifiedPlaceTime": {
+              "var": "time"
+            },
+            "permittedPurpose": {
+              "var": "purpose"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "purpose"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "An auditor notice requires a permitted section 30A purpose."
+    },
+    {
+      "id": "asic-30b-purpose",
+      "variables": [
+        "liquidator",
+        "written",
+        "info",
+        "member",
+        "time",
+        "purpose"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_30b_notice",
+          "inputs": {
+            "registeredLiquidator": {
+              "var": "liquidator"
+            },
+            "written": {
+              "var": "written"
+            },
+            "specifiedInformationAndBooks": {
+              "var": "info"
+            },
+            "specifiedMemberOrStaff": {
+              "var": "member"
+            },
+            "specifiedPlaceTime": {
+              "var": "time"
+            },
+            "permittedPurpose": {
+              "var": "purpose"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "purpose"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "A liquidator notice requires a permitted section 30B purpose."
+    },
+    {
+      "id": "asic-30a-extended-confidentiality",
+      "variables": [
+        "auditor",
+        "owed",
+        "written",
+        "recipient",
+        "received"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_30a_confidentiality",
+          "inputs": {
+            "auditor": {
+              "var": "auditor"
+            },
+            "owesAuditedBody": {
+              "var": "owed"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "asic_30a_extend",
+          "inputs": {
+            "writtenNotice": {
+              "var": "written"
+            },
+            "toAuditor": {
+              "var": "recipient"
+            },
+            "receivedNotice1": {
+              "var": "received"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "The confidentiality provision and extension power can both apply."
+    },
+    {
+      "id": "asic-30b-contravention",
+      "variables": [
+        "alleged",
+        "requirements",
+        "other"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_30b_contravention",
+          "inputs": {
+            "allegedOrSuspected": {
+              "var": "alleged"
+            },
+            "liquidatorRequirementsContravention": {
+              "var": "requirements"
+            },
+            "otherLawLiquidatorContravention": {
+              "var": "other"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "alleged"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The contravention route requires an allegation or suspicion."
     }
   ]
 }

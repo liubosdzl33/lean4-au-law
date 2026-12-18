@@ -1,0 +1,110 @@
+{
+  "model_sha256": "ff9888cde2dcf93e12362bb86fd3ca7440a8a539426d963b343a435c653403eb",
+  "spec_sha256": {
+    "28": "a206f6ad8b805f8cd37061207a283866de6fc740ba153e915e8aec03977b9cc9",
+    "29": "4c6156754e16269283976bf09eb238fbe6885e55e8b566bc050dbfeea2bd160f",
+    "30": "ca5c2c57bcf815469f1716917127c8c89efbce4d5a8a0133f6833df6e4af5546",
+    "30A": "c8dbf542f463e446799abf93a03b612f8b56cd1d67907f81611b2e98344b7503",
+    "30B": "c974d25fd8f4eccf3ad3e3e189f66936cd7efeff6bc3966b0567c29466e4a3d7"
+  },
+  "draft_sha256": "431bd143815dc6a5a449eb8ed5cefe0b37ff691d298d2d029541cbc3dd5a907f",
+  "checks": [
+    {
+      "scenario": "general-other-law",
+      "assignments": 512
+    },
+    {
+      "scenario": "audit-other-law",
+      "assignments": 512
+    },
+    {
+      "scenario": "liquidator-other-law",
+      "assignments": 512
+    },
+    {
+      "scenario": "inspection",
+      "assignments": 16
+    },
+    {
+      "scenario": "general-gate",
+      "assignments": 80
+    },
+    {
+      "scenario": "corporate-notice",
+      "assignments": 32
+    },
+    {
+      "scenario": "scheme-notice",
+      "assignments": 32
+    },
+    {
+      "scenario": "audit-functions",
+      "assignments": 4
+    },
+    {
+      "scenario": "audit-ascertain",
+      "assignments": 4
+    },
+    {
+      "scenario": "audit-breach",
+      "assignments": 8
+    },
+    {
+      "scenario": "audit-investigation",
+      "assignments": 8
+    },
+    {
+      "scenario": "liquidator-purpose",
+      "assignments": 2
+    },
+    {
+      "scenario": "audit-extension",
+      "assignments": 8
+    },
+    {
+      "scenario": "liquidator-extension",
+      "assignments": 8
+    },
+    {
+      "scenario": "property-control",
+      "assignments": 8
+    },
+    {
+      "scenario": "audit-example",
+      "assignments": 4
+    },
+    {
+      "scenario": "liquidator-example",
+      "assignments": 6
+    }
+  ],
+  "draft_review": [
+    {
+      "provision": "28",
+      "note": "The draft omits the alleged-contravention and Division 1 investigation routes."
+    },
+    {
+      "provision": "29",
+      "note": "The draft needs written authorisation covering the book and the strict-liability cross-reference."
+    },
+    {
+      "provision": "30",
+      "note": "The draft omits the separate body and scheme recipients, specified delivery and section 28 gate."
+    },
+    {
+      "provision": "30A",
+      "note": "The draft omits overseas and ACNC routes, the specific other-law gate and written extensions."
+    },
+    {
+      "provision": "30B",
+      "note": "The draft omits the other-law nexus, non-exhaustive examples and the precise confidentiality override."
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 3548,
+    "generated_tokens": 795,
+    "load_duration_ns": 647600304,
+    "total_duration_ns": 9765876083
+  },
+  "limits": "Statutory classifications, purposes, authorisations and confidentiality obligations are supplied."
+}

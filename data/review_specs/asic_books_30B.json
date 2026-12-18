@@ -1,0 +1,309 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "30B",
+  "provision_key": "v3:2967251f9dd0c34a06baed01bfb39f0c67e726572bfd5186db7d87e108e9f020",
+  "provision_sha256": "cb284a8486c1c473903daefdfd6f94403056bb2c1d0dbfa5676949f3b6b0b963",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "30B": {
+      "start": 0,
+      "end": 3950,
+      "sha256": "cb284a8486c1c473903daefdfd6f94403056bb2c1d0dbfa5676949f3b6b0b963"
+    },
+    "30B(1)": {
+      "start": 70,
+      "end": 423,
+      "sha256": "60f9ba52efc7b8b0bae5ba2f0add9e609b00696e0244b8babf4e42c08777d054"
+    },
+    "30B(2)": {
+      "start": 424,
+      "end": 1301,
+      "sha256": "6ea3a3c1d03d2f05a99180be9bd5b41577efeb9162ceb27363dcaaf1ea45eb41"
+    },
+    "30B(3)": {
+      "start": 1302,
+      "end": 1661,
+      "sha256": "61a47584944a69f3df085e3d805a738a90419a49c7cf4e763da9931c6d0ac4ee"
+    },
+    "30B(4)": {
+      "start": 1662,
+      "end": 2665,
+      "sha256": "1f6026d58d1eaf0c3c2c4210fb9a712234cbc373633b57f4fe21259316fb0e7f"
+    },
+    "30B(5)": {
+      "start": 2666,
+      "end": 3096,
+      "sha256": "3e49c244e8a8e756ca2a7dc855d32a651b14c6d89d958ddb01786278e16758c9"
+    },
+    "30B(6)": {
+      "start": 3097,
+      "end": 3358,
+      "sha256": "de33662b4b38fcb2090ae439ecbf41cb9bdbce0180c39df17f4378619979072b"
+    },
+    "30B(7)": {
+      "start": 3359,
+      "end": 3950,
+      "sha256": "c4a3ecd4311655e287dc415d9a84add297424c8080324970713ca5cf01a9e858"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_30b_notice",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "registeredLiquidator",
+        "written",
+        "specifiedInformationAndBooks",
+        "specifiedMemberOrStaff",
+        "specifiedPlaceTime",
+        "permittedPurpose"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "registeredLiquidator"
+          },
+          {
+            "var": "written"
+          },
+          {
+            "var": "specifiedInformationAndBooks"
+          },
+          {
+            "var": "specifiedMemberOrStaff"
+          },
+          {
+            "var": "specifiedPlaceTime"
+          },
+          {
+            "var": "permittedPurpose"
+          }
+        ]
+      },
+      "review_note": "ASIC may require specified information and books from a registered liquidator at the specified place and time, subject to subsection (2).",
+      "passage_ids": [
+        "30B(1)"
+      ]
+    },
+    {
+      "id": "asic_30b_functions",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "functionsRelatingToLiquidatorRequirements",
+        "ascertainCompliance"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "functionsRelatingToLiquidatorRequirements"
+          },
+          {
+            "var": "ascertainCompliance"
+          }
+        ]
+      },
+      "review_note": "ASIC functions or compliance with the liquidator requirements are permitted purposes.",
+      "passage_ids": [
+        "30B(2)"
+      ]
+    },
+    {
+      "id": "asic_30b_contravention",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "allegedOrSuspected",
+        "liquidatorRequirementsContravention",
+        "otherLawLiquidatorContravention"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "allegedOrSuspected"
+          },
+          {
+            "or": [
+              {
+                "var": "liquidatorRequirementsContravention"
+              },
+              {
+                "var": "otherLawLiquidatorContravention"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The contravention route covers liquidator requirements or specified other-law contraventions relating to the liquidator’s functions.",
+      "passage_ids": [
+        "30B(2)"
+      ]
+    },
+    {
+      "id": "asic_30b_investigation",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "division1Investigation",
+        "relatesToCoveredContravention"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "division1Investigation"
+          },
+          {
+            "var": "relatesToCoveredContravention"
+          }
+        ]
+      },
+      "review_note": "A Division 1 investigation must relate to a paragraph (2)(c) contravention.",
+      "passage_ids": [
+        "30B(2)"
+      ]
+    },
+    {
+      "id": "asic_30b_requirements",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "chapter5",
+        "schedule2",
+        "relatedProvisions"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "chapter5"
+          },
+          {
+            "var": "schedule2"
+          },
+          {
+            "var": "relatedProvisions"
+          }
+        ]
+      },
+      "review_note": "Liquidator requirements concern registered liquidators, external administration or property control under Chapter 5, Schedule 2 or related provisions.",
+      "passage_ids": [
+        "30B(3)"
+      ]
+    },
+    {
+      "id": "asic_30b_examples",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "policies",
+        "procedures",
+        "administration",
+        "propertyControl",
+        "prescribedMatter"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "policies"
+          },
+          {
+            "var": "procedures"
+          },
+          {
+            "var": "administration"
+          },
+          {
+            "var": "propertyControl"
+          },
+          {
+            "var": "prescribedMatter"
+          }
+        ]
+      },
+      "review_note": "Examples include adopted or proposed policies and procedures, actual or proposed administrations and property control, and prescribed matters.",
+      "passage_ids": [
+        "30B(4)"
+      ]
+    },
+    {
+      "id": "asic_30b_confidentiality",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "liquidator",
+        "owesRelevantCompanyOrCorporation"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "liquidator"
+          },
+          {
+            "var": "owesRelevantCompanyOrCorporation"
+          }
+        ]
+      },
+      "review_note": "A notice may require compliance despite confidentiality owed to a company or corporation in the specified administration or control categories.",
+      "passage_ids": [
+        "30B(5)"
+      ]
+    },
+    {
+      "id": "asic_30b_extend",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "6",
+      "boolean_inputs": [
+        "writtenNotice",
+        "toRegisteredLiquidator",
+        "receivedNotice1"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "writtenNotice"
+          },
+          {
+            "var": "toRegisteredLiquidator"
+          },
+          {
+            "var": "receivedNotice1"
+          }
+        ]
+      },
+      "review_note": "ASIC may extend the period by written notice to the registered liquidator who received the original notice.",
+      "passage_ids": [
+        "30B(6)"
+      ]
+    },
+    {
+      "id": "asic_30b_control",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "7",
+      "boolean_inputs": [
+        "receivership",
+        "possessionOrControlForSecurity",
+        "relatedManagementFunctions"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "receivership"
+          },
+          {
+            "var": "possessionOrControlForSecurity"
+          },
+          {
+            "var": "relatedManagementFunctions"
+          }
+        ]
+      },
+      "review_note": "Control includes receivership, possession or control to enforce a security interest, and associated management functions or powers of a receiver or controller.",
+      "passage_ids": [
+        "30B(7)"
+      ]
+    }
+  ]
+}

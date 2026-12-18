@@ -1,0 +1,50 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "28",
+  "provision_key": "v3:bd933507ae289662d4f37cbecd21b5b9b239609ff91996a01441ed4fb2d16a5f",
+  "provision_sha256": "9b5912a986c6361735ca933478f53540cd257083d9ba32e05a739013350f93e7",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "28": {
+      "start": 0,
+      "end": 803,
+      "sha256": "9b5912a986c6361735ca933478f53540cd257083d9ba32e05a739013350f93e7"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_28_purpose",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "performanceFunctions",
+        "compliance",
+        "corporationsOrOtherLaw",
+        "division1Investigation"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "performanceFunctions"
+          },
+          {
+            "var": "compliance"
+          },
+          {
+            "var": "corporationsOrOtherLaw"
+          },
+          {
+            "var": "division1Investigation"
+          }
+        ]
+      },
+      "review_note": "The Division power is limited to the listed purposes or contraventions, except sections 29, 30A, 30B and 39A. The other-law route requires the specified jurisdiction and corporate or fraud connection.",
+      "passage_ids": [
+        "28"
+      ]
+    }
+  ]
+}

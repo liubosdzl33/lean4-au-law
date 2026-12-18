@@ -5103,3 +5103,11 @@ require the notice scope, screen permitted attendance and distinguish
 recording powers from the duty on request. Lawyer participation can
 coincide with a stop direction. The use restriction applies outside the
 specified proceeding connection and conditions bind the specified copies.
+## ASIC inspection and production
+
+The [books model](../docs/ASIC_BOOKS.md) adds sections 28–30B. The
+[interaction checks](rule_conflict_checks.json) screen excluded books,
+required purposes for auditor and liquidator notices, and the allegation
+condition for the liquidator contravention route. Sections 30A and 30B
+have their own purpose gates. Their confidentiality provisions can
+coincide with the extension powers on supplied findings.

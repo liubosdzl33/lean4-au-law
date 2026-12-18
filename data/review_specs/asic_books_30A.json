@@ -1,0 +1,248 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "30A",
+  "provision_key": "v3:dfd987c837d104e65416f63825c945d4c57396d5635ed10e6105c20cd6c33a99",
+  "provision_sha256": "33c682254bcc3c396190506e3d9ef6e2aec03c2f81ee1d26a7135d412f21b996",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "30A": {
+      "start": 0,
+      "end": 2988,
+      "sha256": "33c682254bcc3c396190506e3d9ef6e2aec03c2f81ee1d26a7135d412f21b996"
+    },
+    "30A(1)": {
+      "start": 56,
+      "end": 403,
+      "sha256": "c241ceeb62d5e2980665ca59d483bd970e81fa5b37e9845783c9e62ee1e54438"
+    },
+    "30A(2)": {
+      "start": 404,
+      "end": 1770,
+      "sha256": "8120ec6be4ed0febb94ea1b50da41c98847af3a488c808971abf18c05f339056"
+    },
+    "30A(3)": {
+      "start": 1771,
+      "end": 2498,
+      "sha256": "85d864c53a5b5b13558b96d60c8dfa96d935756532aecb009a15413db806c206"
+    },
+    "30A(4)": {
+      "start": 2499,
+      "end": 2742,
+      "sha256": "1ac5e55f8bef861eae83c673cfc03ed7a673fecf3575dd866b4f2a43fe3a2345"
+    },
+    "30A(5)": {
+      "start": 2743,
+      "end": 2988,
+      "sha256": "e1b6dc23bfe2cc6a2eb854bf5c0c04d03f6ac3180e1cf9612b55484fe6bae21e"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_30a_notice",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "australianAuditor",
+        "written",
+        "specifiedInformationOrBooks",
+        "specifiedMemberOrStaff",
+        "specifiedPlaceTime",
+        "permittedPurpose"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "australianAuditor"
+          },
+          {
+            "var": "written"
+          },
+          {
+            "var": "specifiedInformationOrBooks"
+          },
+          {
+            "var": "specifiedMemberOrStaff"
+          },
+          {
+            "var": "specifiedPlaceTime"
+          },
+          {
+            "var": "permittedPurpose"
+          }
+        ]
+      },
+      "review_note": "An Australian auditor may be required by written notice to give specified information or produce specified books at the specified place and time, subject to subsection (2).",
+      "passage_ids": [
+        "30A(1)"
+      ]
+    },
+    {
+      "id": "asic_30a_functions",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "functionsRelatingToAuditRequirements"
+      ],
+      "formula": {
+        "var": "functionsRelatingToAuditRequirements"
+      },
+      "review_note": "ASIC functions and powers relating to Corporations Act, ACNC or overseas audit requirements are permitted.",
+      "passage_ids": [
+        "30A(2)"
+      ]
+    },
+    {
+      "id": "asic_30a_compliance",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "ascertainCorporationsOrAcnc",
+        "assistOverseas"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "ascertainCorporationsOrAcnc"
+          },
+          {
+            "var": "assistOverseas"
+          }
+        ]
+      },
+      "review_note": "ASIC may ascertain compliance with Corporations Act or ACNC audit requirements or assist in ascertaining overseas compliance.",
+      "passage_ids": [
+        "30A(2)"
+      ]
+    },
+    {
+      "id": "asic_30a_contravention",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "allegedOrSuspected",
+        "auditRequirementsContravention",
+        "otherLawAuditContravention"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "allegedOrSuspected"
+          },
+          {
+            "or": [
+              {
+                "var": "auditRequirementsContravention"
+              },
+              {
+                "var": "otherLawAuditContravention"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The contravention route covers Corporations Act or ACNC audit requirements or the specified other-law audit contravention.",
+      "passage_ids": [
+        "30A(2)"
+      ]
+    },
+    {
+      "id": "asic_30a_investigation",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "division1Investigation",
+        "relatesToCoveredContravention"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "division1Investigation"
+          },
+          {
+            "var": "relatesToCoveredContravention"
+          }
+        ]
+      },
+      "review_note": "A Division 1 investigation must relate to a contravention in paragraph (2)(c).",
+      "passage_ids": [
+        "30A(2)"
+      ]
+    },
+    {
+      "id": "asic_30a_examples",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "auditPolicyOrProcedure",
+        "auditsOtherOrPrescribedMatter"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "auditPolicyOrProcedure"
+          },
+          {
+            "var": "auditsOtherOrPrescribedMatter"
+          }
+        ]
+      },
+      "review_note": "Examples include adopted or proposed audit policies and procedures, conducted or proposed audits and prescribed audit matters.",
+      "passage_ids": [
+        "30A(3)"
+      ]
+    },
+    {
+      "id": "asic_30a_confidentiality",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "auditor",
+        "owesAuditedBody"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "auditor"
+          },
+          {
+            "var": "owesAuditedBody"
+          }
+        ]
+      },
+      "review_note": "A notice may require compliance despite breach of confidentiality owed by the auditor to an audited body.",
+      "passage_ids": [
+        "30A(4)"
+      ]
+    },
+    {
+      "id": "asic_30a_extend",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "writtenNotice",
+        "toAuditor",
+        "receivedNotice1"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "writtenNotice"
+          },
+          {
+            "var": "toAuditor"
+          },
+          {
+            "var": "receivedNotice1"
+          }
+        ]
+      },
+      "review_note": "ASIC may extend the period by written notice to the Australian auditor who received the original notice.",
+      "passage_ids": [
+        "30A(5)"
+      ]
+    }
+  ]
+}

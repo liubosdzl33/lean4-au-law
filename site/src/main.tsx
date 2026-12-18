@@ -1,7 +1,9 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { asset, comparison, docById, docHref, docs, gap, matrix, repo, searchDocs, sourceTitles, type Doc } from './content';
+import example from './generated-walkthrough.json';
 import './vendor/law-firm-bootstrap.css';
+import './vendor/law-firm-layout.css';
 import './style.css';
 const LawsPage = lazy(() => import('./LawsPage'));
 const MarkdownDoc = lazy(() => import('./MarkdownDoc'));
@@ -75,6 +77,42 @@ function Footer() {
     <p className="footer-note">Unofficial research software. Consult official legislation for authoritative text. This portal does not provide legal advice.</p>
   </div></footer>;
 }
+function ExamplePreview() {
+  const [scenario, setScenario] = useState(0);
+  const examples = [
+    { label: 'Witness route', findings: [true, true, true, false, false, true, false], note: 'A qualifying witness and undue delay satisfy the selected conditions.' },
+    { label: 'Document route', findings: [true, true, false, true, true, false, false], note: 'A qualifying document and undue expense satisfy the selected conditions.' },
+    { label: 'No reason supplied', findings: [true, true, true, false, false, false, false], note: 'Neither undue expense, undue delay nor impracticability is supplied.' },
+  ];
+  const selected = examples[scenario];
+  const mask = selected.findings.reduce((n, value, i) => n | (Number(value) << i), 0);
+  return <section className="example-preview page-width" aria-labelledby="example-heading">
+    <div className="example-intro">
+      <div className="eyebrow"><span className="pixel-dot"/> WORKED EXAMPLE</div>
+      <h2 id="example-heading">See a rule in action</h2>
+      <p>Evidence Act 1995, section 64(2) supplies a useful example of a civil hearsay route. Try hypothetical findings and inspect the selected rule.</p>
+      <div className="walk-links">
+        <a className="text-link" href={example.source.url}>Official compilation <Icon name="external" size={16}/></a>
+        <a className="text-link" href="#/learn">Open the full tutorial <Icon name="arrow" size={17}/></a>
+      </div>
+    </div>
+    <div className="example-panel">
+      <div className="overline">BROWSER DEMONSTRATION</div>
+      <div className="example-options" aria-label="Example findings">
+        {examples.map((item, i) => <button key={item.label} aria-pressed={scenario === i} onClick={() => setScenario(i)}>{item.label}</button>)}
+      </div>
+      <div className="example-result" role="status" aria-live="polite">
+        <strong>{example.truthTable[mask] ? 'Selected gate passes' : 'Selected gate does not pass'}</strong>
+        <p>{selected.note}</p>
+      </div>
+      <details>
+        <summary>Inspect the Lean definition</summary>
+        <pre className="walk-code"><code>{example.definition.replaceAll(' && ', ' &&\n    ')}</code></pre>
+      </details>
+      <p className="example-limit">The browser uses a generated truth table. The result covers this selected model and does not determine admissibility.</p>
+    </div>
+  </section>;
+}
 function Home() {
   const s = gap.summary;
   const cards: { icon: IconName; label: string; text: string; href: string }[] = [
@@ -82,7 +120,7 @@ function Home() {
     { icon: 'book', label: 'Read the documentation', text: 'Follow the methods, worked examples and contribution guide, with links to the source files.', href: '#/docs' },
     { icon: 'chart', label: 'Inspect coverage', text: 'Review the pinned-source audit and understand which headings have source-linked rules.', href: '#/coverage' },
   ];
-  return <>
+  return <div className="portal-template">
     <section className="main-gallery beans-gallery atlas-hero" aria-label="Project introduction">
       <div className="beans-mask"><div className="beans-slide">
       <div className="container atlas-container">
@@ -159,6 +197,7 @@ function Home() {
           <li key={title}><span>0{i + 1}</span><div><strong>{title}</strong><p>{text}</p></div></li>)}</ol>
       </div>
     </section>
+    <ExamplePreview/>
     <section className="poster-section page-width">
       <div className="section-heading"><div><div className="eyebrow"><span className="pixel-dot"/> VISUAL GUIDES</div><h2>Project posters</h2></div>
         <a className="text-link" href={docHref('posters-readme')}>Poster guide <Icon name="arrow" size={17}/></a>
@@ -175,7 +214,7 @@ function Home() {
       <p className="poster-credit">Explore the <a href={docHref('related_work')}>reference projects</a> and <a href={docHref('contributing')}>contribution guide</a> to learn how to take part.</p>
     </section>
     <div className="page-width notice"><Icon name="layers" size={22}/><p><strong>Coverage is incomplete.</strong> A heading with a rule can still contain unmodeled conditions. These figures do not measure the share of Australian law verified.</p></div>
-  </>;
+  </div>;
 }
 let searchIndexPromise: Promise<Record<string, string>> | undefined;
 function useSearchIndex(enabled: boolean) {

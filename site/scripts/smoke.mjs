@@ -37,6 +37,14 @@ try {
   await page.getByRole('link', { name: 'Project posters', exact: true }).first().waitFor();
   await page.getByRole('link', { name: 'Reproduce the checks' }).waitFor();
   await page.locator('.art-frame img').evaluate(img => img.decode());
+  await page.getByRole('heading', { name: 'See a rule in action' }).waitFor();
+  await page.getByRole('button', { name: 'Document route' }).click();
+  await page.getByText('A qualifying document and undue expense satisfy the selected conditions.').waitFor();
+  await page.getByRole('button', { name: 'No reason supplied' }).click();
+  await page.getByText('Selected gate does not pass').waitFor();
+  await page.getByText('Inspect the Lean definition').click();
+  await page.locator('.example-panel pre').getByText(/evidence_civil_available_expense_exception/).waitFor();
+  await page.getByRole('button', { name: 'Witness route' }).click();
   await page.getByRole('link', { name: 'Start the guided tutorial' }).click();
   await page.getByRole('heading', { name: 'From source to a Lean rule' }).waitFor();
   await page.getByRole('link', { name: /Official compilation/ }).waitFor();

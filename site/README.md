@@ -56,15 +56,20 @@ the published URL.
 
 The supplied Law Firm template by htmlbeans informs the portal's wrapper,
 header and navigation, gallery introduction, and section and service-card
-structure. The application uses the Bootstrap 3.3.5 stylesheet and matching
+structure. Selected rules from `markup-package/css/all.css` are retained in
+`src/vendor/law-firm-layout.css` with their source hash and scoped to the
+overview. Project styles adapt those rules for readable research content.
+The application also uses the Bootstrap 3.3.5 stylesheet and matching
 glyphicons from the supplied archive, retained in `src/vendor` and
 `src/fonts`. Bootstrap is distributed under the MIT licence in
 `src/vendor/LICENSE.bootstrap`.
 
 The research content, responsive styles and courthouse illustration are
-adapted for this project. The template's marketing pages, external fonts,
-jQuery and placeholder imagery are not needed. React handles navigation and
-search locally.
+adapted for this project. React handles navigation and search locally. The
+legacy template scripts, external fonts and marketing pages are not loaded.
+The overview includes a browser-local example using the same generated truth
+table as the guided tutorial. Its switches illustrate one selected rule and
+cannot determine admissibility under the whole Act.
 
 The documentation landing page follows [Diátaxis](https://diataxis.fr/)
 with tutorials, how-to guides, reference and explanation. Tutorials teach

@@ -5619,3 +5619,8 @@ The [environmental referral reform report](environmental_referral_reform_conflic
 The [assessment interaction report](environmental_assessment_conflicts.md)
 checks selected section 87A routes and later assessment reforms, including
 information requests and notices.
+
+## Assessment approach changes
+
+The [change interaction report](environmental_assessment_change_conflicts.md)
+checks the prospective section 92 table, report cutoffs and notice duties.

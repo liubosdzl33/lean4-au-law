@@ -82,5 +82,12 @@
     "source_pins": "data/environmental_assessment_source.json",
     "model_path": "LeanAuLaw/Commonwealth/EnvironmentalAssessment.lean",
     "label": "Environmental assessment"
+  },
+  {
+    "source_key": "environment-protection-and-biodiversity-conservation-act-1999",
+    "version_id": "C2026C00369",
+    "source_pins": "data/environmental_assessment_change_source.json",
+    "model_path": "LeanAuLaw/Commonwealth/EnvironmentalAssessmentChange.lean",
+    "label": "Environmental assessment changes"
   }
 ]

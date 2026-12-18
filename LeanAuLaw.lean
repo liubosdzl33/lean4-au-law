@@ -664,3 +664,5 @@ import LeanAuLaw.Commonwealth.EnvironmentalReferrals
 import LeanAuLaw.Commonwealth.EnvironmentalReferralReform
 
 import LeanAuLaw.Commonwealth.EnvironmentalAssessment
+
+import LeanAuLaw.Commonwealth.EnvironmentalAssessmentChange

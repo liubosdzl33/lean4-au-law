@@ -8,6 +8,8 @@ const content = join(site, 'public/content');
 const leanSources = join(site, 'public/lean-source');
 const curated = {
   'docs/ENVIRONMENTAL_REFERRAL_REFORM.md': ['Legal models', 'Environmental referral reform', 'Trace the August compilation and later reform amendments.'],
+  'reports/environmental_assessment_change_conflicts.md': ['Methods & evidence', 'Assessment change interactions', 'Inspect change tables, cutoffs and notification duties.'],
+  'docs/ENVIRONMENTAL_ASSESSMENT_CHANGE.md': ['Model guides', 'Changing assessment approach', 'Explore the prospective section 92 rules.'],
   'reports/environmental_assessment_conflicts.md': ['Methods & evidence', 'Environmental assessment interactions', 'Inspect assessment choices, information requests and notices.'],
   'docs/ENVIRONMENTAL_ASSESSMENT.md': ['Model guides', 'Environmental assessment', 'Explore assessment rules and their source evidence.'],
   'reports/environmental_referral_reform_conflicts.md': ['Methods & evidence', 'Environmental referral reform interactions', 'Inspect referral, continuation and lapse checks.'],

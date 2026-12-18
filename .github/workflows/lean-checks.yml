@@ -72,6 +72,8 @@ jobs:
           lake env lean examples/EnvironmentalReferralReformInteraction.lean
           python3 tools/verify_environmental_assessment.py --check --verify-lean
           lake env lean examples/EnvironmentalAssessmentInteraction.lean
+          python3 tools/verify_environmental_assessment_change.py --check --verify-lean
+          lake env lean examples/EnvironmentalAssessmentChange.lean
       - name: Check environmental referrals
         run: |
           python3 tools/verify_environmental_referrals.py --check --verify-lean

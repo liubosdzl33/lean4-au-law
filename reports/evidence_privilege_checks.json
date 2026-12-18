@@ -1,0 +1,26 @@
+{
+  "evidence_sha256": "d6ee169f64d79cec526b09278e56a877fb96d4913e986f5b8fe26f34ea536915",
+  "specs_sha256": {
+    "evidence_privilege_117.json": "df17e1b7710c6507ea2fb1232714ff219cd10eb7503e7b6e30910055bd2a5051",
+    "evidence_privilege_118.json": "04e4de5da99aa2c8c543b045e00946cd2e445fbf63a0221a62b9a23883251e70",
+    "evidence_privilege_119.json": "383de5ede24c8a5ee02b1352bb556db77ed2a2b2e1af150532178a67576713cb",
+    "evidence_privilege_120.json": "3f533804d8d51a9780ac2404f13dcfbbad43280ff246c1a84d25159c34fff550",
+    "evidence_privilege_121.json": "804e7e431b7f4c55bfd55c16c56475ad3977b08b56a9957c42fe0f31cbd0230b"
+  },
+  "model_sha256": "4f99b0edef16c0c62195e3ae985775604a53b7000336083ddbb0ef56f226f108",
+  "generated_sha256": "9f269803291db24275daf562c02c7de35ccd8e72e3853022ca55716f4b863d33",
+  "cases": {
+    "confidential_communication": 8,
+    "confidential_document": 8,
+    "act_reference": 4,
+    "advice_bar": 64,
+    "litigation_bar": 128,
+    "unrepresented_bar": 64,
+    "deceased_exception": 4,
+    "enforcement_exception": 4,
+    "right_exception": 4
+  },
+  "assignments": 288,
+  "route_assignments": 16,
+  "limits": "Selected privilege bars and exceptions only. Legal findings and other admissibility rules remain external."
+}

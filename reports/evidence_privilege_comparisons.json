@@ -1,0 +1,85 @@
+{
+  "drafts_sha256": "b6d43f5ab1653fdf40fd91d3178889493fa90a3dc3409e011f3a9595c9cfe3b5",
+  "model_sha256": "4f99b0edef16c0c62195e3ae985775604a53b7000336083ddbb0ef56f226f108",
+  "checks_sha256": "893eb8d638e3a76c993c6bc44100644732fd84826bdd2d63c039036928f07bb3",
+  "comparisons": [
+    {
+      "section": "118",
+      "status": "no valid draft",
+      "usage": {
+        "attempts": 4,
+        "prompt_tokens": 2216,
+        "generated_tokens": 913,
+        "elapsed_ms": 12050.93,
+        "attempts_without_usage": 0
+      }
+    },
+    {
+      "section": "119",
+      "status": "compared",
+      "cases": 128,
+      "disagreements": 2,
+      "witnesses": [
+        {
+          "inputs": {
+            "client_objects": true,
+            "court_finds_disclosure": true,
+            "confidential_communication": false,
+            "confidential_document": true,
+            "dominant_legal_services": true,
+            "qualifying_proceeding": true,
+            "client_possible_party": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "client_objects": true,
+            "court_finds_disclosure": true,
+            "confidential_communication": true,
+            "confidential_document": false,
+            "dominant_legal_services": true,
+            "qualifying_proceeding": true,
+            "client_possible_party": true
+          },
+          "draft": false,
+          "model": true
+        }
+      ],
+      "usage": {
+        "attempts": 2,
+        "prompt_tokens": 1098,
+        "generated_tokens": 409,
+        "elapsed_ms": 5376.13,
+        "attempts_without_usage": 0
+      }
+    },
+    {
+      "section": "120",
+      "status": "no valid draft",
+      "usage": {
+        "attempts": 4,
+        "prompt_tokens": 2333,
+        "generated_tokens": 1275,
+        "elapsed_ms": 17779.29,
+        "attempts_without_usage": 0
+      }
+    },
+    {
+      "section": "121_1",
+      "status": "compared",
+      "cases": 4,
+      "disagreements": 0,
+      "witnesses": [],
+      "usage": {
+        "attempts": 1,
+        "prompt_tokens": 323,
+        "generated_tokens": 174,
+        "elapsed_ms": 1984.82,
+        "attempts_without_usage": 0
+      }
+    }
+  ],
+  "limits": "Sections 118–120 compare supplied objection, disclosure and purpose findings. Section 121(1) compares the deceased-client or party exception. Drafts remain unreviewed."
+}

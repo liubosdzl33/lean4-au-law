@@ -7096,6 +7096,213 @@ theorem evidence_character_cross_leave_bar_depends_on_leaveGranted :
 theorem evidence_character_cross_leave_bar_rejecting_assignment :
     evidence_character_cross_leave_bar false false false = false := rfl
 
+/- Reviewed on 2026-12-19. A confidential communication is made where at the time the maker or recipient has an express or implied obligation not to disclose its contents, whether or not arising under law.
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.10 — Privileges / Division 1 — Client legal privilege / section 117 Definitions / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: 86a2cc9c29a323cb4dcfd0ab671337cf83c39f654d548be3e25eba01f3820e7f. -/
+def evidence_privilege_confidential_communication (communicationMade makerObligationAtTime recipientObligationAtTime : Bool) : Bool :=
+  (communicationMade && (makerObligationAtTime || recipientObligationAtTime))
+theorem evidence_privilege_confidential_communication_satisfying_assignment :
+    evidence_privilege_confidential_communication true false true = true := rfl
+theorem evidence_privilege_confidential_communication_depends_on_communicationMade :
+    (evidence_privilege_confidential_communication false false true = false) ∧
+      evidence_privilege_confidential_communication true false true = true := by constructor <;> rfl
+theorem evidence_privilege_confidential_communication_depends_on_makerObligationAtTime :
+    (evidence_privilege_confidential_communication true false false = false) ∧
+      evidence_privilege_confidential_communication true true false = true := by constructor <;> rfl
+theorem evidence_privilege_confidential_communication_depends_on_recipientObligationAtTime :
+    (evidence_privilege_confidential_communication true false false = false) ∧
+      evidence_privilege_confidential_communication true false true = true := by constructor <;> rfl
+theorem evidence_privilege_confidential_communication_rejecting_assignment :
+    evidence_privilege_confidential_communication false false false = false := rfl
+
+/- Reviewed on 2026-12-19. A confidential document is prepared where at the time the preparer or person for whom it is prepared has an express or implied obligation not to disclose its contents.
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.10 — Privileges / Division 1 — Client legal privilege / section 117 Definitions / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: 86a2cc9c29a323cb4dcfd0ab671337cf83c39f654d548be3e25eba01f3820e7f. -/
+def evidence_privilege_confidential_document (documentPrepared preparerObligationAtTime beneficiaryObligationAtTime : Bool) : Bool :=
+  (documentPrepared && (preparerObligationAtTime || beneficiaryObligationAtTime))
+theorem evidence_privilege_confidential_document_satisfying_assignment :
+    evidence_privilege_confidential_document true false true = true := rfl
+theorem evidence_privilege_confidential_document_depends_on_documentPrepared :
+    (evidence_privilege_confidential_document false false true = false) ∧
+      evidence_privilege_confidential_document true false true = true := by constructor <;> rfl
+theorem evidence_privilege_confidential_document_depends_on_preparerObligationAtTime :
+    (evidence_privilege_confidential_document true false false = false) ∧
+      evidence_privilege_confidential_document true true false = true := by constructor <;> rfl
+theorem evidence_privilege_confidential_document_depends_on_beneficiaryObligationAtTime :
+    (evidence_privilege_confidential_document true false false = false) ∧
+      evidence_privilege_confidential_document true false true = true := by constructor <;> rfl
+theorem evidence_privilege_confidential_document_rejecting_assignment :
+    evidence_privilege_confidential_document false false false = false := rfl
+
+/- Reviewed on 2026-12-19. A reference in this Division to commission of an act includes failure to act.
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.10 — Privileges / Division 1 — Client legal privilege / section 117 Definitions / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: 86a2cc9c29a323cb4dcfd0ab671337cf83c39f654d548be3e25eba01f3820e7f. -/
+def evidence_privilege_act_reference (commissionOfAct failureToAct : Bool) : Bool :=
+  (commissionOfAct || failureToAct)
+theorem evidence_privilege_act_reference_satisfying_assignment :
+    evidence_privilege_act_reference false true = true := rfl
+theorem evidence_privilege_act_reference_depends_on_commissionOfAct :
+    (evidence_privilege_act_reference false false = false) ∧
+      evidence_privilege_act_reference true false = true := by constructor <;> rfl
+theorem evidence_privilege_act_reference_depends_on_failureToAct :
+    (evidence_privilege_act_reference false false = false) ∧
+      evidence_privilege_act_reference false true = true := by constructor <;> rfl
+theorem evidence_privilege_act_reference_rejecting_assignment :
+    evidence_privilege_act_reference false false = false := rfl
+
+/- Reviewed on 2026-12-19. On client objection, the court must not allow evidence it finds would disclose the specified confidential communication or document contents for the dominant purpose of legal advice to the client.
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.10 — Privileges / Division 1 — Client legal privilege / section 118 Legal advice.
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: a1564a2d59ee000bdaee34575a3b7f318435d731eec8c3f863546397e605cc7f. -/
+def evidence_privilege_advice_bar (clientObjects courtFindsDisclosure confidentialClientLawyerCommunication confidentialLawyersForClientCommunication confidentialDocumentContents dominantLegalAdvicePurpose : Bool) : Bool :=
+  (clientObjects && courtFindsDisclosure && (confidentialClientLawyerCommunication || confidentialLawyersForClientCommunication || confidentialDocumentContents) && dominantLegalAdvicePurpose)
+theorem evidence_privilege_advice_bar_satisfying_assignment :
+    evidence_privilege_advice_bar true true false false true true = true := rfl
+theorem evidence_privilege_advice_bar_depends_on_clientObjects :
+    (evidence_privilege_advice_bar false true false false true true = false) ∧
+      evidence_privilege_advice_bar true true false false true true = true := by constructor <;> rfl
+theorem evidence_privilege_advice_bar_depends_on_courtFindsDisclosure :
+    (evidence_privilege_advice_bar true false false false true true = false) ∧
+      evidence_privilege_advice_bar true true false false true true = true := by constructor <;> rfl
+theorem evidence_privilege_advice_bar_depends_on_confidentialClientLawyerCommunication :
+    (evidence_privilege_advice_bar true true false false false true = false) ∧
+      evidence_privilege_advice_bar true true true false false true = true := by constructor <;> rfl
+theorem evidence_privilege_advice_bar_depends_on_confidentialLawyersForClientCommunication :
+    (evidence_privilege_advice_bar true true false false false true = false) ∧
+      evidence_privilege_advice_bar true true false true false true = true := by constructor <;> rfl
+theorem evidence_privilege_advice_bar_depends_on_confidentialDocumentContents :
+    (evidence_privilege_advice_bar true true false false false true = false) ∧
+      evidence_privilege_advice_bar true true false false true true = true := by constructor <;> rfl
+theorem evidence_privilege_advice_bar_depends_on_dominantLegalAdvicePurpose :
+    (evidence_privilege_advice_bar true true false false true false = false) ∧
+      evidence_privilege_advice_bar true true false false true true = true := by constructor <;> rfl
+theorem evidence_privilege_advice_bar_rejecting_assignment :
+    evidence_privilege_advice_bar false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. On client objection, the court must not allow evidence it finds would disclose the specified confidential communication or document contents for the dominant purpose of professional legal services relating to a qualifying proceeding in which the client is, may be, was or might have been a party.
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.10 — Privileges / Division 1 — Client legal privilege / section 119 Litigation.
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: d8907ae780778dc90513fc2ff6427e9157ed5512c129d660f2b9171dacafb899. -/
+def evidence_privilege_litigation_bar (clientObjects courtFindsDisclosure confidentialClientOrActingLawyerAndAnotherCommunication confidentialDocumentContents dominantLegalServicesPurpose qualifyingProceeding clientPartyOrPossibleParty : Bool) : Bool :=
+  (clientObjects && courtFindsDisclosure && (confidentialClientOrActingLawyerAndAnotherCommunication || confidentialDocumentContents) && dominantLegalServicesPurpose && qualifyingProceeding && clientPartyOrPossibleParty)
+theorem evidence_privilege_litigation_bar_satisfying_assignment :
+    evidence_privilege_litigation_bar true true false true true true true = true := rfl
+theorem evidence_privilege_litigation_bar_depends_on_clientObjects :
+    (evidence_privilege_litigation_bar false true false true true true true = false) ∧
+      evidence_privilege_litigation_bar true true false true true true true = true := by constructor <;> rfl
+theorem evidence_privilege_litigation_bar_depends_on_courtFindsDisclosure :
+    (evidence_privilege_litigation_bar true false false true true true true = false) ∧
+      evidence_privilege_litigation_bar true true false true true true true = true := by constructor <;> rfl
+theorem evidence_privilege_litigation_bar_depends_on_confidentialClientOrActingLawyerAndAnotherCommunication :
+    (evidence_privilege_litigation_bar true true false false true true true = false) ∧
+      evidence_privilege_litigation_bar true true true false true true true = true := by constructor <;> rfl
+theorem evidence_privilege_litigation_bar_depends_on_confidentialDocumentContents :
+    (evidence_privilege_litigation_bar true true false false true true true = false) ∧
+      evidence_privilege_litigation_bar true true false true true true true = true := by constructor <;> rfl
+theorem evidence_privilege_litigation_bar_depends_on_dominantLegalServicesPurpose :
+    (evidence_privilege_litigation_bar true true false true false true true = false) ∧
+      evidence_privilege_litigation_bar true true false true true true true = true := by constructor <;> rfl
+theorem evidence_privilege_litigation_bar_depends_on_qualifyingProceeding :
+    (evidence_privilege_litigation_bar true true false true true false true = false) ∧
+      evidence_privilege_litigation_bar true true false true true true true = true := by constructor <;> rfl
+theorem evidence_privilege_litigation_bar_depends_on_clientPartyOrPossibleParty :
+    (evidence_privilege_litigation_bar true true false true true true false = false) ∧
+      evidence_privilege_litigation_bar true true false true true true true = true := by constructor <;> rfl
+theorem evidence_privilege_litigation_bar_rejecting_assignment :
+    evidence_privilege_litigation_bar false false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. For a party unrepresented by a lawyer in the proceeding, objection and a court finding of disclosure of the specified confidential communication or document contents for the dominant purpose of preparing for or conducting the proceeding engage the bar.
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.10 — Privileges / Division 1 — Client legal privilege / section 120 Unrepresented parties / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: 794d91618f2b71272e77168755f38578a1a39328d33a6dac0a01ec7e9d72a248. -/
+def evidence_privilege_unrepresented_bar (partyUnrepresented partyObjects courtFindsDisclosure confidentialPartyCommunication confidentialDocumentByOrAtPartyDirectionOrRequest dominantProceedingPreparationOrConduct : Bool) : Bool :=
+  (partyUnrepresented && partyObjects && courtFindsDisclosure && (confidentialPartyCommunication || confidentialDocumentByOrAtPartyDirectionOrRequest) && dominantProceedingPreparationOrConduct)
+theorem evidence_privilege_unrepresented_bar_satisfying_assignment :
+    evidence_privilege_unrepresented_bar true true true false true true = true := rfl
+theorem evidence_privilege_unrepresented_bar_depends_on_partyUnrepresented :
+    (evidence_privilege_unrepresented_bar false true true false true true = false) ∧
+      evidence_privilege_unrepresented_bar true true true false true true = true := by constructor <;> rfl
+theorem evidence_privilege_unrepresented_bar_depends_on_partyObjects :
+    (evidence_privilege_unrepresented_bar true false true false true true = false) ∧
+      evidence_privilege_unrepresented_bar true true true false true true = true := by constructor <;> rfl
+theorem evidence_privilege_unrepresented_bar_depends_on_courtFindsDisclosure :
+    (evidence_privilege_unrepresented_bar true true false false true true = false) ∧
+      evidence_privilege_unrepresented_bar true true true false true true = true := by constructor <;> rfl
+theorem evidence_privilege_unrepresented_bar_depends_on_confidentialPartyCommunication :
+    (evidence_privilege_unrepresented_bar true true true false false true = false) ∧
+      evidence_privilege_unrepresented_bar true true true true false true = true := by constructor <;> rfl
+theorem evidence_privilege_unrepresented_bar_depends_on_confidentialDocumentByOrAtPartyDirectionOrRequest :
+    (evidence_privilege_unrepresented_bar true true true false false true = false) ∧
+      evidence_privilege_unrepresented_bar true true true false true true = true := by constructor <;> rfl
+theorem evidence_privilege_unrepresented_bar_depends_on_dominantProceedingPreparationOrConduct :
+    (evidence_privilege_unrepresented_bar true true true false true false = false) ∧
+      evidence_privilege_unrepresented_bar true true true false true true = true := by constructor <;> rfl
+theorem evidence_privilege_unrepresented_bar_rejecting_assignment :
+    evidence_privilege_unrepresented_bar false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The Division does not prevent evidence relevant to a question about the intentions or competence in law of a deceased client or party.
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.10 — Privileges / Division 1 — Client legal privilege / section 121 Loss of client legal privilege: generally / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: 081d5da939e7230c4bc88894563fb4870e9edac01c2e1ce2c0280903e9fd4173. -/
+def evidence_privilege_deceased_exception (clientOrPartyDeceased relevantToIntentionsOrCompetence : Bool) : Bool :=
+  (clientOrPartyDeceased && relevantToIntentionsOrCompetence)
+theorem evidence_privilege_deceased_exception_satisfying_assignment :
+    evidence_privilege_deceased_exception true true = true := rfl
+theorem evidence_privilege_deceased_exception_depends_on_clientOrPartyDeceased :
+    (evidence_privilege_deceased_exception false true = false) ∧
+      evidence_privilege_deceased_exception true true = true := by constructor <;> rfl
+theorem evidence_privilege_deceased_exception_depends_on_relevantToIntentionsOrCompetence :
+    (evidence_privilege_deceased_exception true false = false) ∧
+      evidence_privilege_deceased_exception true true = true := by constructor <;> rfl
+theorem evidence_privilege_deceased_exception_rejecting_assignment :
+    evidence_privilege_deceased_exception false false = false := rfl
+
+/- Reviewed on 2026-12-19. The Division does not prevent evidence where withholding it would prevent, or could reasonably be expected to prevent, enforcement of an Australian court order.
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.10 — Privileges / Division 1 — Client legal privilege / section 121 Loss of client legal privilege: generally / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: 081d5da939e7230c4bc88894563fb4870e9edac01c2e1ce2c0280903e9fd4173. -/
+def evidence_privilege_enforcement_exception (australianCourtOrder withoutEvidencePreventsOrExpectedToPreventEnforcement : Bool) : Bool :=
+  (australianCourtOrder && withoutEvidencePreventsOrExpectedToPreventEnforcement)
+theorem evidence_privilege_enforcement_exception_satisfying_assignment :
+    evidence_privilege_enforcement_exception true true = true := rfl
+theorem evidence_privilege_enforcement_exception_depends_on_australianCourtOrder :
+    (evidence_privilege_enforcement_exception false true = false) ∧
+      evidence_privilege_enforcement_exception true true = true := by constructor <;> rfl
+theorem evidence_privilege_enforcement_exception_depends_on_withoutEvidencePreventsOrExpectedToPreventEnforcement :
+    (evidence_privilege_enforcement_exception true false = false) ∧
+      evidence_privilege_enforcement_exception true true = true := by constructor <;> rfl
+theorem evidence_privilege_enforcement_exception_rejecting_assignment :
+    evidence_privilege_enforcement_exception false false = false := rfl
+
+/- Reviewed on 2026-12-19. The Division does not prevent evidence of a communication or document that affects a person’s right.
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.10 — Privileges / Division 1 — Client legal privilege / section 121 Loss of client legal privilege: generally / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: 081d5da939e7230c4bc88894563fb4870e9edac01c2e1ce2c0280903e9fd4173. -/
+def evidence_privilege_right_exception (communicationOrDocument affectsPersonRight : Bool) : Bool :=
+  (communicationOrDocument && affectsPersonRight)
+theorem evidence_privilege_right_exception_satisfying_assignment :
+    evidence_privilege_right_exception true true = true := rfl
+theorem evidence_privilege_right_exception_depends_on_communicationOrDocument :
+    (evidence_privilege_right_exception false true = false) ∧
+      evidence_privilege_right_exception true true = true := by constructor <;> rfl
+theorem evidence_privilege_right_exception_depends_on_affectsPersonRight :
+    (evidence_privilege_right_exception true false = false) ∧
+      evidence_privilege_right_exception true true = true := by constructor <;> rfl
+theorem evidence_privilege_right_exception_rejecting_assignment :
+    evidence_privilege_right_exception false false = false := rfl
+
 def evidence_act_1995_s135_discretionary_refusal_ground_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
     match inputs with
@@ -10911,5 +11118,113 @@ theorem evidence_character_cross_leave_bar_input_assignments_are_distinct : (boo
 theorem evidence_character_cross_leave_bar_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
 theorem evidence_character_cross_leave_bar_truth_table_true_count : booleanTrueCount evidence_character_cross_leave_bar_truth_table = 1 := by decide
 theorem evidence_character_cross_leave_bar_truth_table_false_count : booleanFalseCount evidence_character_cross_leave_bar_truth_table = 7 := by decide
+
+def evidence_privilege_confidential_communication_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [communicationMade, makerObligationAtTime, recipientObligationAtTime] =>
+        evidence_privilege_confidential_communication communicationMade makerObligationAtTime recipientObligationAtTime
+    | _ => false)
+theorem evidence_privilege_confidential_communication_truth_table_row_count : evidence_privilege_confidential_communication_truth_table.length = 8 := by simp [evidence_privilege_confidential_communication_truth_table, booleanAssignments_length]
+theorem evidence_privilege_confidential_communication_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem evidence_privilege_confidential_communication_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem evidence_privilege_confidential_communication_truth_table_true_count : booleanTrueCount evidence_privilege_confidential_communication_truth_table = 3 := by decide
+theorem evidence_privilege_confidential_communication_truth_table_false_count : booleanFalseCount evidence_privilege_confidential_communication_truth_table = 5 := by decide
+
+def evidence_privilege_confidential_document_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [documentPrepared, preparerObligationAtTime, beneficiaryObligationAtTime] =>
+        evidence_privilege_confidential_document documentPrepared preparerObligationAtTime beneficiaryObligationAtTime
+    | _ => false)
+theorem evidence_privilege_confidential_document_truth_table_row_count : evidence_privilege_confidential_document_truth_table.length = 8 := by simp [evidence_privilege_confidential_document_truth_table, booleanAssignments_length]
+theorem evidence_privilege_confidential_document_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem evidence_privilege_confidential_document_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem evidence_privilege_confidential_document_truth_table_true_count : booleanTrueCount evidence_privilege_confidential_document_truth_table = 3 := by decide
+theorem evidence_privilege_confidential_document_truth_table_false_count : booleanFalseCount evidence_privilege_confidential_document_truth_table = 5 := by decide
+
+def evidence_privilege_act_reference_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [commissionOfAct, failureToAct] =>
+        evidence_privilege_act_reference commissionOfAct failureToAct
+    | _ => false)
+theorem evidence_privilege_act_reference_truth_table_row_count : evidence_privilege_act_reference_truth_table.length = 4 := by simp [evidence_privilege_act_reference_truth_table, booleanAssignments_length]
+theorem evidence_privilege_act_reference_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem evidence_privilege_act_reference_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem evidence_privilege_act_reference_truth_table_true_count : booleanTrueCount evidence_privilege_act_reference_truth_table = 3 := by decide
+theorem evidence_privilege_act_reference_truth_table_false_count : booleanFalseCount evidence_privilege_act_reference_truth_table = 1 := by decide
+
+def evidence_privilege_advice_bar_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [clientObjects, courtFindsDisclosure, confidentialClientLawyerCommunication, confidentialLawyersForClientCommunication, confidentialDocumentContents, dominantLegalAdvicePurpose] =>
+        evidence_privilege_advice_bar clientObjects courtFindsDisclosure confidentialClientLawyerCommunication confidentialLawyersForClientCommunication confidentialDocumentContents dominantLegalAdvicePurpose
+    | _ => false)
+theorem evidence_privilege_advice_bar_truth_table_row_count : evidence_privilege_advice_bar_truth_table.length = 64 := by simp [evidence_privilege_advice_bar_truth_table, booleanAssignments_length]
+theorem evidence_privilege_advice_bar_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem evidence_privilege_advice_bar_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem evidence_privilege_advice_bar_truth_table_true_count : booleanTrueCount evidence_privilege_advice_bar_truth_table = 7 := by decide
+theorem evidence_privilege_advice_bar_truth_table_false_count : booleanFalseCount evidence_privilege_advice_bar_truth_table = 57 := by decide
+
+def evidence_privilege_litigation_bar_truth_table : List Bool :=
+  (booleanAssignments 7).map (fun inputs =>
+    match inputs with
+    | [clientObjects, courtFindsDisclosure, confidentialClientOrActingLawyerAndAnotherCommunication, confidentialDocumentContents, dominantLegalServicesPurpose, qualifyingProceeding, clientPartyOrPossibleParty] =>
+        evidence_privilege_litigation_bar clientObjects courtFindsDisclosure confidentialClientOrActingLawyerAndAnotherCommunication confidentialDocumentContents dominantLegalServicesPurpose qualifyingProceeding clientPartyOrPossibleParty
+    | _ => false)
+theorem evidence_privilege_litigation_bar_truth_table_row_count : evidence_privilege_litigation_bar_truth_table.length = 128 := by simp [evidence_privilege_litigation_bar_truth_table, booleanAssignments_length]
+theorem evidence_privilege_litigation_bar_input_assignments_are_distinct : (booleanAssignments 7).Nodup := booleanAssignments_nodup 7
+theorem evidence_privilege_litigation_bar_input_rows_have_expected_width : (booleanAssignments 7).all (fun row => row.length == 7) = true := booleanAssignments_width_all 7
+theorem evidence_privilege_litigation_bar_truth_table_true_count : booleanTrueCount evidence_privilege_litigation_bar_truth_table = 3 := by decide
+theorem evidence_privilege_litigation_bar_truth_table_false_count : booleanFalseCount evidence_privilege_litigation_bar_truth_table = 125 := by decide
+
+def evidence_privilege_unrepresented_bar_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [partyUnrepresented, partyObjects, courtFindsDisclosure, confidentialPartyCommunication, confidentialDocumentByOrAtPartyDirectionOrRequest, dominantProceedingPreparationOrConduct] =>
+        evidence_privilege_unrepresented_bar partyUnrepresented partyObjects courtFindsDisclosure confidentialPartyCommunication confidentialDocumentByOrAtPartyDirectionOrRequest dominantProceedingPreparationOrConduct
+    | _ => false)
+theorem evidence_privilege_unrepresented_bar_truth_table_row_count : evidence_privilege_unrepresented_bar_truth_table.length = 64 := by simp [evidence_privilege_unrepresented_bar_truth_table, booleanAssignments_length]
+theorem evidence_privilege_unrepresented_bar_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem evidence_privilege_unrepresented_bar_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem evidence_privilege_unrepresented_bar_truth_table_true_count : booleanTrueCount evidence_privilege_unrepresented_bar_truth_table = 3 := by decide
+theorem evidence_privilege_unrepresented_bar_truth_table_false_count : booleanFalseCount evidence_privilege_unrepresented_bar_truth_table = 61 := by decide
+
+def evidence_privilege_deceased_exception_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [clientOrPartyDeceased, relevantToIntentionsOrCompetence] =>
+        evidence_privilege_deceased_exception clientOrPartyDeceased relevantToIntentionsOrCompetence
+    | _ => false)
+theorem evidence_privilege_deceased_exception_truth_table_row_count : evidence_privilege_deceased_exception_truth_table.length = 4 := by simp [evidence_privilege_deceased_exception_truth_table, booleanAssignments_length]
+theorem evidence_privilege_deceased_exception_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem evidence_privilege_deceased_exception_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem evidence_privilege_deceased_exception_truth_table_true_count : booleanTrueCount evidence_privilege_deceased_exception_truth_table = 1 := by decide
+theorem evidence_privilege_deceased_exception_truth_table_false_count : booleanFalseCount evidence_privilege_deceased_exception_truth_table = 3 := by decide
+
+def evidence_privilege_enforcement_exception_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [australianCourtOrder, withoutEvidencePreventsOrExpectedToPreventEnforcement] =>
+        evidence_privilege_enforcement_exception australianCourtOrder withoutEvidencePreventsOrExpectedToPreventEnforcement
+    | _ => false)
+theorem evidence_privilege_enforcement_exception_truth_table_row_count : evidence_privilege_enforcement_exception_truth_table.length = 4 := by simp [evidence_privilege_enforcement_exception_truth_table, booleanAssignments_length]
+theorem evidence_privilege_enforcement_exception_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem evidence_privilege_enforcement_exception_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem evidence_privilege_enforcement_exception_truth_table_true_count : booleanTrueCount evidence_privilege_enforcement_exception_truth_table = 1 := by decide
+theorem evidence_privilege_enforcement_exception_truth_table_false_count : booleanFalseCount evidence_privilege_enforcement_exception_truth_table = 3 := by decide
+
+def evidence_privilege_right_exception_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [communicationOrDocument, affectsPersonRight] =>
+        evidence_privilege_right_exception communicationOrDocument affectsPersonRight
+    | _ => false)
+theorem evidence_privilege_right_exception_truth_table_row_count : evidence_privilege_right_exception_truth_table.length = 4 := by simp [evidence_privilege_right_exception_truth_table, booleanAssignments_length]
+theorem evidence_privilege_right_exception_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem evidence_privilege_right_exception_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem evidence_privilege_right_exception_truth_table_true_count : booleanTrueCount evidence_privilege_right_exception_truth_table = 1 := by decide
+theorem evidence_privilege_right_exception_truth_table_false_count : booleanFalseCount evidence_privilege_right_exception_truth_table = 3 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

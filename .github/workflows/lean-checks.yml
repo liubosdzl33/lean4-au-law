@@ -21,6 +21,11 @@ jobs:
           test: false
           lint: false
           use-mathlib-cache: false
+      - name: Check Evidence Act client legal privilege
+        run: |
+          python3 -m tools.check_evidence_privilege --check --verify-lean
+          python3 -m tools.draft_evidence_privilege --check --verify-lean
+          python3 -m tools.compare_evidence_privilege_drafts --check --verify-lean
       - name: Check Evidence Act character evidence
         run: |
           python3 -m tools.check_evidence_character --check --verify-lean

@@ -2,7 +2,7 @@
 
 This index links recorded comparisons that contain disagreements. Open each report for the assumptions and counterexamples. It does not establish that statutes conflict.
 
-Across 157 reports, 1281 rows provide numeric counts. 121 reports record disagreements. 29 rows are explicitly unbound. 255 rows lack supported counts and 0 reports use an unsupported container.
+Across 158 reports, 1283 rows provide numeric counts. 122 reports record disagreements. 29 rows are explicitly unbound. 257 rows lack supported counts and 0 reports use an unsupported container.
 
 Counts may overlap and include hypothetical assignments. Each report uses its own scope and assumptions. The [machine-readable index](comparison_review_index.json) records input hashes and all report entries.
 
@@ -36,6 +36,7 @@ Counts may overlap and include hypothetical assignments. Each report uses its ow
 | [evidence_credibility_comparisons.json](evidence_credibility_comparisons.json) | 1 | 2 |
 | [evidence_credibility_extra_comparisons.json](evidence_credibility_extra_comparisons.json) | 2 | 8 |
 | [evidence_judgments_comparisons.json](evidence_judgments_comparisons.json) | 2 | 8 |
+| [evidence_privilege_comparisons.json](evidence_privilege_comparisons.json) | 1 | 2 |
 | [evidence_tendency_comparisons.json](evidence_tendency_comparisons.json) | 1 | 2 |
 | [fair_casual_choice_comparisons.json](fair_casual_choice_comparisons.json) | 2 | 59 |
 | [fair_instruments_comparisons.json](fair_instruments_comparisons.json) | 10 | 49 |

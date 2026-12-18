@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
   "summary": {
-    "reports": 157,
-    "counted_rows": 1281,
-    "assignments": 28385,
-    "disagreements": 9207,
-    "reports_with_disagreements": 121,
-    "uncounted_rows": 255,
+    "reports": 158,
+    "counted_rows": 1283,
+    "assignments": 28517,
+    "disagreements": 9209,
+    "reports_with_disagreements": 122,
+    "uncounted_rows": 257,
     "unbound_rows": 29,
     "unsupported_containers": 0
   },
@@ -981,6 +981,24 @@
           "label": "93",
           "assignments": 8,
           "disagreements": 6
+        }
+      ],
+      "container": "list"
+    },
+    {
+      "file": "evidence_privilege_comparisons.json",
+      "sha256": "4f134ec4e7339cfe093f0eccda7920d75a31c789b04f613308f31f1a6d975656",
+      "counted_rows": 2,
+      "assignments": 132,
+      "disagreements": 2,
+      "uncounted_rows": 2,
+      "unbound_rows": 0,
+      "disagreement_rows": [
+        {
+          "row": 2,
+          "label": "119",
+          "assignments": 128,
+          "disagreements": 2
         }
       ],
       "container": "list"

@@ -34997,6 +34997,91 @@
               "sha256": "bbdda86a65ce62fcf36a83b02ee94a2b3137a210afaccb5600749ddf73ae47cd"
             }
           }
+        },
+        "117": {
+          "provision_key": "v3:6af8f102aa2398e56203b9e0319ec0a64ad52b4bad3df2e46da86f2db25e837f",
+          "text_sha256": "86a2cc9c29a323cb4dcfd0ab671337cf83c39f654d548be3e25eba01f3820e7f",
+          "passages": {
+            "117": {
+              "start": 0,
+              "end": 2450,
+              "sha256": "86a2cc9c29a323cb4dcfd0ab671337cf83c39f654d548be3e25eba01f3820e7f"
+            },
+            "117(1)": {
+              "start": 16,
+              "end": 2347,
+              "sha256": "0b640d058ca87b373c6fff701d4aee6e4e2275dcdb1ad9aae2f5cfc70b032c86"
+            },
+            "117(2)": {
+              "start": 2348,
+              "end": 2450,
+              "sha256": "e833942133958eba05bc2f44c201906c2ee9ea00c7aa185e1e465eece31253db"
+            }
+          }
+        },
+        "118": {
+          "provision_key": "v3:ff2e54944bf96cd2f992b76a53ac13aa4d3721c754f8f74e302e744786787077",
+          "text_sha256": "a1564a2d59ee000bdaee34575a3b7f318435d731eec8c3f863546397e605cc7f",
+          "passages": {
+            "118": {
+              "start": 0,
+              "end": 544,
+              "sha256": "a1564a2d59ee000bdaee34575a3b7f318435d731eec8c3f863546397e605cc7f"
+            }
+          }
+        },
+        "119": {
+          "provision_key": "v3:5ed764079965eb28b532f7edef2da66eff8084d8e87ad7dd96e2e76b86db960f",
+          "text_sha256": "d8907ae780778dc90513fc2ff6427e9157ed5512c129d660f2b9171dacafb899",
+          "passages": {
+            "119": {
+              "start": 0,
+              "end": 705,
+              "sha256": "d8907ae780778dc90513fc2ff6427e9157ed5512c129d660f2b9171dacafb899"
+            }
+          }
+        },
+        "120": {
+          "provision_key": "v3:663be5808339693204fe4a38a28e39b8650e946d5e2573657487bc2e35cc8d46",
+          "text_sha256": "794d91618f2b71272e77168755f38578a1a39328d33a6dac0a01ec7e9d72a248",
+          "passages": {
+            "120": {
+              "start": 0,
+              "end": 507,
+              "sha256": "794d91618f2b71272e77168755f38578a1a39328d33a6dac0a01ec7e9d72a248"
+            },
+            "120(1)": {
+              "start": 26,
+              "end": 507,
+              "sha256": "1609080e535a4c72b49f80f752f9ef091b83deebce6a32a9dde045154f9948f5"
+            }
+          }
+        },
+        "121": {
+          "provision_key": "v3:5a03bcfcac0da12d2a4b7ae109f95f7f9570b54cae3530fdab03a8d6eddadb7a",
+          "text_sha256": "081d5da939e7230c4bc88894563fb4870e9edac01c2e1ce2c0280903e9fd4173",
+          "passages": {
+            "121": {
+              "start": 0,
+              "end": 580,
+              "sha256": "081d5da939e7230c4bc88894563fb4870e9edac01c2e1ce2c0280903e9fd4173"
+            },
+            "121(1)": {
+              "start": 46,
+              "end": 212,
+              "sha256": "38c4282cdfdb4cb4c413a027b12924a0760a8c3ea9f8735653d8b7f15d60453f"
+            },
+            "121(2)": {
+              "start": 213,
+              "end": 455,
+              "sha256": "82db31510fae72aff20f6f0e7c4856118651f85b7c3413ae519b1d6405f7c7d4"
+            },
+            "121(3)": {
+              "start": 456,
+              "end": 580,
+              "sha256": "b8319c3bf46011922ddb4e497ae37dbe48fa33041b132469a8996aa16e52c1bf"
+            }
+          }
         }
       },
       "rule_passages": {
@@ -35407,6 +35492,33 @@
         ],
         "evidence_character_cross_leave_bar": [
           "112"
+        ],
+        "evidence_privilege_confidential_communication": [
+          "117(1)"
+        ],
+        "evidence_privilege_confidential_document": [
+          "117(1)"
+        ],
+        "evidence_privilege_act_reference": [
+          "117(2)"
+        ],
+        "evidence_privilege_advice_bar": [
+          "118"
+        ],
+        "evidence_privilege_litigation_bar": [
+          "119"
+        ],
+        "evidence_privilege_unrepresented_bar": [
+          "120(1)"
+        ],
+        "evidence_privilege_deceased_exception": [
+          "121(1)"
+        ],
+        "evidence_privilege_enforcement_exception": [
+          "121(2)"
+        ],
+        "evidence_privilege_right_exception": [
+          "121(3)"
         ]
       }
     },

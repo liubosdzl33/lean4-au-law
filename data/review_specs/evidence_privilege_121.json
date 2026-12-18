@@ -1,0 +1,103 @@
+{
+  "source_key": "evidence-act-1995",
+  "version_id": "C2025C00340",
+  "source_sha256": "d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313",
+  "provision": "121",
+  "provision_key": "v3:5a03bcfcac0da12d2a4b7ae109f95f7f9570b54cae3530fdab03a8d6eddadb7a",
+  "provision_sha256": "081d5da939e7230c4bc88894563fb4870e9edac01c2e1ce2c0280903e9fd4173",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "121": {
+      "start": 0,
+      "end": 580,
+      "sha256": "081d5da939e7230c4bc88894563fb4870e9edac01c2e1ce2c0280903e9fd4173"
+    },
+    "121(1)": {
+      "start": 46,
+      "end": 212,
+      "sha256": "38c4282cdfdb4cb4c413a027b12924a0760a8c3ea9f8735653d8b7f15d60453f"
+    },
+    "121(2)": {
+      "start": 213,
+      "end": 455,
+      "sha256": "82db31510fae72aff20f6f0e7c4856118651f85b7c3413ae519b1d6405f7c7d4"
+    },
+    "121(3)": {
+      "start": 456,
+      "end": 580,
+      "sha256": "b8319c3bf46011922ddb4e497ae37dbe48fa33041b132469a8996aa16e52c1bf"
+    }
+  },
+  "rules": [
+    {
+      "id": "evidence_privilege_deceased_exception",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "clientOrPartyDeceased",
+        "relevantToIntentionsOrCompetence"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "clientOrPartyDeceased"
+          },
+          {
+            "var": "relevantToIntentionsOrCompetence"
+          }
+        ]
+      },
+      "review_note": "The Division does not prevent evidence relevant to a question about the intentions or competence in law of a deceased client or party.",
+      "passage_ids": [
+        "121(1)"
+      ]
+    },
+    {
+      "id": "evidence_privilege_enforcement_exception",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "australianCourtOrder",
+        "withoutEvidencePreventsOrExpectedToPreventEnforcement"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "australianCourtOrder"
+          },
+          {
+            "var": "withoutEvidencePreventsOrExpectedToPreventEnforcement"
+          }
+        ]
+      },
+      "review_note": "The Division does not prevent evidence where withholding it would prevent, or could reasonably be expected to prevent, enforcement of an Australian court order.",
+      "passage_ids": [
+        "121(2)"
+      ]
+    },
+    {
+      "id": "evidence_privilege_right_exception",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "communicationOrDocument",
+        "affectsPersonRight"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "communicationOrDocument"
+          },
+          {
+            "var": "affectsPersonRight"
+          }
+        ]
+      },
+      "review_note": "The Division does not prevent evidence of a communication or document that affects a person\u2019s right.",
+      "passage_ids": [
+        "121(3)"
+      ]
+    }
+  ]
+}

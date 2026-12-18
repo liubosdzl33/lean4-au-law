@@ -214893,6 +214893,320 @@
       "excerpt_sha256": "bbdda86a65ce62fcf36a83b02ee94a2b3137a210afaccb5600749ddf73ae47cd",
       "reviewed_on": "2026-12-19",
       "locator": "Chapter 3 — Admissibility of evidence / Part 3.8 — Character / section 112 Leave required to cross ‑ examine about character of accused or co ‑ accused"
+    },
+    {
+      "id": "evidence_privilege_confidential_communication",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A confidential communication is made where at the time the maker or recipient has an express or implied obligation not to disclose its contents, whether or not arising under law.",
+      "boolean_inputs": [
+        "communicationMade",
+        "makerObligationAtTime",
+        "recipientObligationAtTime"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "communicationMade"
+          },
+          {
+            "or": [
+              {
+                "var": "makerObligationAtTime"
+              },
+              {
+                "var": "recipientObligationAtTime"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "117",
+      "provision_key": "v3:6af8f102aa2398e56203b9e0319ec0a64ad52b4bad3df2e46da86f2db25e837f",
+      "extractor_version": 5,
+      "excerpt_sha256": "86a2cc9c29a323cb4dcfd0ab671337cf83c39f654d548be3e25eba01f3820e7f",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.10 — Privileges / Division 1 — Client legal privilege / section 117 Definitions / subsection (1)"
+    },
+    {
+      "id": "evidence_privilege_confidential_document",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A confidential document is prepared where at the time the preparer or person for whom it is prepared has an express or implied obligation not to disclose its contents.",
+      "boolean_inputs": [
+        "documentPrepared",
+        "preparerObligationAtTime",
+        "beneficiaryObligationAtTime"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "documentPrepared"
+          },
+          {
+            "or": [
+              {
+                "var": "preparerObligationAtTime"
+              },
+              {
+                "var": "beneficiaryObligationAtTime"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "117",
+      "provision_key": "v3:6af8f102aa2398e56203b9e0319ec0a64ad52b4bad3df2e46da86f2db25e837f",
+      "extractor_version": 5,
+      "excerpt_sha256": "86a2cc9c29a323cb4dcfd0ab671337cf83c39f654d548be3e25eba01f3820e7f",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.10 — Privileges / Division 1 — Client legal privilege / section 117 Definitions / subsection (1)"
+    },
+    {
+      "id": "evidence_privilege_act_reference",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A reference in this Division to commission of an act includes failure to act.",
+      "boolean_inputs": [
+        "commissionOfAct",
+        "failureToAct"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "commissionOfAct"
+          },
+          {
+            "var": "failureToAct"
+          }
+        ]
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "117",
+      "provision_key": "v3:6af8f102aa2398e56203b9e0319ec0a64ad52b4bad3df2e46da86f2db25e837f",
+      "extractor_version": 5,
+      "excerpt_sha256": "86a2cc9c29a323cb4dcfd0ab671337cf83c39f654d548be3e25eba01f3820e7f",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.10 — Privileges / Division 1 — Client legal privilege / section 117 Definitions / subsection (2)"
+    },
+    {
+      "id": "evidence_privilege_advice_bar",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "On client objection, the court must not allow evidence it finds would disclose the specified confidential communication or document contents for the dominant purpose of legal advice to the client.",
+      "boolean_inputs": [
+        "clientObjects",
+        "courtFindsDisclosure",
+        "confidentialClientLawyerCommunication",
+        "confidentialLawyersForClientCommunication",
+        "confidentialDocumentContents",
+        "dominantLegalAdvicePurpose"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "clientObjects"
+          },
+          {
+            "var": "courtFindsDisclosure"
+          },
+          {
+            "or": [
+              {
+                "var": "confidentialClientLawyerCommunication"
+              },
+              {
+                "var": "confidentialLawyersForClientCommunication"
+              },
+              {
+                "var": "confidentialDocumentContents"
+              }
+            ]
+          },
+          {
+            "var": "dominantLegalAdvicePurpose"
+          }
+        ]
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "118",
+      "provision_key": "v3:ff2e54944bf96cd2f992b76a53ac13aa4d3721c754f8f74e302e744786787077",
+      "extractor_version": 5,
+      "excerpt_sha256": "a1564a2d59ee000bdaee34575a3b7f318435d731eec8c3f863546397e605cc7f",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.10 — Privileges / Division 1 — Client legal privilege / section 118 Legal advice"
+    },
+    {
+      "id": "evidence_privilege_litigation_bar",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "On client objection, the court must not allow evidence it finds would disclose the specified confidential communication or document contents for the dominant purpose of professional legal services relating to a qualifying proceeding in which the client is, may be, was or might have been a party.",
+      "boolean_inputs": [
+        "clientObjects",
+        "courtFindsDisclosure",
+        "confidentialClientOrActingLawyerAndAnotherCommunication",
+        "confidentialDocumentContents",
+        "dominantLegalServicesPurpose",
+        "qualifyingProceeding",
+        "clientPartyOrPossibleParty"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "clientObjects"
+          },
+          {
+            "var": "courtFindsDisclosure"
+          },
+          {
+            "or": [
+              {
+                "var": "confidentialClientOrActingLawyerAndAnotherCommunication"
+              },
+              {
+                "var": "confidentialDocumentContents"
+              }
+            ]
+          },
+          {
+            "var": "dominantLegalServicesPurpose"
+          },
+          {
+            "var": "qualifyingProceeding"
+          },
+          {
+            "var": "clientPartyOrPossibleParty"
+          }
+        ]
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "119",
+      "provision_key": "v3:5ed764079965eb28b532f7edef2da66eff8084d8e87ad7dd96e2e76b86db960f",
+      "extractor_version": 5,
+      "excerpt_sha256": "d8907ae780778dc90513fc2ff6427e9157ed5512c129d660f2b9171dacafb899",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.10 — Privileges / Division 1 — Client legal privilege / section 119 Litigation"
+    },
+    {
+      "id": "evidence_privilege_unrepresented_bar",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For a party unrepresented by a lawyer in the proceeding, objection and a court finding of disclosure of the specified confidential communication or document contents for the dominant purpose of preparing for or conducting the proceeding engage the bar.",
+      "boolean_inputs": [
+        "partyUnrepresented",
+        "partyObjects",
+        "courtFindsDisclosure",
+        "confidentialPartyCommunication",
+        "confidentialDocumentByOrAtPartyDirectionOrRequest",
+        "dominantProceedingPreparationOrConduct"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "partyUnrepresented"
+          },
+          {
+            "var": "partyObjects"
+          },
+          {
+            "var": "courtFindsDisclosure"
+          },
+          {
+            "or": [
+              {
+                "var": "confidentialPartyCommunication"
+              },
+              {
+                "var": "confidentialDocumentByOrAtPartyDirectionOrRequest"
+              }
+            ]
+          },
+          {
+            "var": "dominantProceedingPreparationOrConduct"
+          }
+        ]
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "120",
+      "provision_key": "v3:663be5808339693204fe4a38a28e39b8650e946d5e2573657487bc2e35cc8d46",
+      "extractor_version": 5,
+      "excerpt_sha256": "794d91618f2b71272e77168755f38578a1a39328d33a6dac0a01ec7e9d72a248",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.10 — Privileges / Division 1 — Client legal privilege / section 120 Unrepresented parties / subsection (1)"
+    },
+    {
+      "id": "evidence_privilege_deceased_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Division does not prevent evidence relevant to a question about the intentions or competence in law of a deceased client or party.",
+      "boolean_inputs": [
+        "clientOrPartyDeceased",
+        "relevantToIntentionsOrCompetence"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "clientOrPartyDeceased"
+          },
+          {
+            "var": "relevantToIntentionsOrCompetence"
+          }
+        ]
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "121",
+      "provision_key": "v3:5a03bcfcac0da12d2a4b7ae109f95f7f9570b54cae3530fdab03a8d6eddadb7a",
+      "extractor_version": 5,
+      "excerpt_sha256": "081d5da939e7230c4bc88894563fb4870e9edac01c2e1ce2c0280903e9fd4173",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.10 — Privileges / Division 1 — Client legal privilege / section 121 Loss of client legal privilege: generally / subsection (1)"
+    },
+    {
+      "id": "evidence_privilege_enforcement_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Division does not prevent evidence where withholding it would prevent, or could reasonably be expected to prevent, enforcement of an Australian court order.",
+      "boolean_inputs": [
+        "australianCourtOrder",
+        "withoutEvidencePreventsOrExpectedToPreventEnforcement"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "australianCourtOrder"
+          },
+          {
+            "var": "withoutEvidencePreventsOrExpectedToPreventEnforcement"
+          }
+        ]
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "121",
+      "provision_key": "v3:5a03bcfcac0da12d2a4b7ae109f95f7f9570b54cae3530fdab03a8d6eddadb7a",
+      "extractor_version": 5,
+      "excerpt_sha256": "081d5da939e7230c4bc88894563fb4870e9edac01c2e1ce2c0280903e9fd4173",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.10 — Privileges / Division 1 — Client legal privilege / section 121 Loss of client legal privilege: generally / subsection (2)"
+    },
+    {
+      "id": "evidence_privilege_right_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Division does not prevent evidence of a communication or document that affects a person’s right.",
+      "boolean_inputs": [
+        "communicationOrDocument",
+        "affectsPersonRight"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "communicationOrDocument"
+          },
+          {
+            "var": "affectsPersonRight"
+          }
+        ]
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "121",
+      "provision_key": "v3:5a03bcfcac0da12d2a4b7ae109f95f7f9570b54cae3530fdab03a8d6eddadb7a",
+      "extractor_version": 5,
+      "excerpt_sha256": "081d5da939e7230c4bc88894563fb4870e9edac01c2e1ce2c0280903e9fd4173",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.10 — Privileges / Division 1 — Client legal privilege / section 121 Loss of client legal privilege: generally / subsection (3)"
     }
   ]
 }

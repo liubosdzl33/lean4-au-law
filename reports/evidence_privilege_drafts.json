@@ -1,0 +1,975 @@
+{
+  "config": {
+    "source_key": "evidence-act-1995",
+    "version_id": "C2025C00340",
+    "source_sha256": "d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313",
+    "model": "qwen3:8b",
+    "jobs": {
+      "118": {
+        "task": "When does section 118 prevent disclosure for legal advice?",
+        "inputs": [
+          "client_objects",
+          "court_finds_disclosure",
+          "confidential_client_lawyer",
+          "confidential_lawyers_for_client",
+          "confidential_document",
+          "dominant_advice"
+        ]
+      },
+      "119": {
+        "task": "When does section 119 prevent disclosure for litigation?",
+        "inputs": [
+          "client_objects",
+          "court_finds_disclosure",
+          "confidential_communication",
+          "confidential_document",
+          "dominant_legal_services",
+          "qualifying_proceeding",
+          "client_possible_party"
+        ]
+      },
+      "120": {
+        "task": "When does section 120 prevent disclosure for an unrepresented party?",
+        "inputs": [
+          "party_unrepresented",
+          "party_objects",
+          "court_finds_disclosure",
+          "confidential_communication",
+          "confidential_document",
+          "dominant_proceeding_purpose"
+        ]
+      },
+      "121_1": {
+        "task": "When does section 121(1) allow evidence concerning a deceased client or party?",
+        "inputs": [
+          "client_or_party_deceased",
+          "relevant_to_intentions_or_competence"
+        ]
+      }
+    }
+  },
+  "drafts": {
+    "118": {
+      "binding": {
+        "section": "118",
+        "focus": "",
+        "start": 0,
+        "end": 544,
+        "sha256": "a1564a2d59ee000bdaee34575a3b7f318435d731eec8c3f863546397e605cc7f"
+      },
+      "status": "failed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2313.02,
+            "prompt_sha256": "c14243439111574a88bf9e20073b50f400c2e66e025e793204cb22c8bd9ada97",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 431,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 177,
+            "load_duration_ns": 129452449,
+            "input_vocabulary": [
+              "client_objects",
+              "court_finds_disclosure",
+              "confidential_client_lawyer",
+              "confidential_lawyers_for_client",
+              "confidential_document",
+              "dominant_advice"
+            ]
+          },
+          "error": "declare exactly the supplied inputs",
+          "candidate": {
+            "name": "prevent_disclosure_legal_advice",
+            "meaning": "true means the court finds disclosure would result in the contents of a confidential document prepared for the dominant purpose of providing legal advice to the client",
+            "inputs": [
+              "confidential_document",
+              "dominant_advice"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "confidential_document",
+                  "value": true
+                },
+                {
+                  "input": "dominant_advice",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L6",
+            "limitations": [
+              "does not model the client's objection",
+              "does not model the court's finding",
+              "does not model the nature of the communication",
+              "does not model the involvement of multiple lawyers"
+            ]
+          }
+        },
+        {
+          "usage": {
+            "elapsed_ms": 1967.65,
+            "prompt_sha256": "bba22659fcadb3d870df8bca4417d923fd90a9c676005e62427799cd854c6a59",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 590,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 166,
+            "load_duration_ns": 134899317,
+            "input_vocabulary": [
+              "client_objects",
+              "court_finds_disclosure",
+              "confidential_client_lawyer",
+              "confidential_lawyers_for_client",
+              "confidential_document",
+              "dominant_advice"
+            ]
+          },
+          "error": "declare exactly the supplied inputs",
+          "candidate": {
+            "name": "prevent_disclosure_legal_advice",
+            "meaning": "true means the court finds disclosure would result in the contents of a confidential document prepared for the dominant purpose of providing legal advice to the client",
+            "inputs": [
+              "confidential_document",
+              "dominant_advice",
+              "court_finds_disclosure",
+              "client_objects"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "court_finds_disclosure",
+                  "value": true
+                },
+                {
+                  "input": "client_objects",
+                  "value": true
+                },
+                {
+                  "input": "confidential_document",
+                  "value": true
+                },
+                {
+                  "input": "dominant_advice",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L2, L3, L4",
+            "limitations": [
+              "does not model the nature of the communication",
+              "does not model the involvement of multiple lawyers"
+            ]
+          }
+        },
+        {
+          "usage": {
+            "elapsed_ms": 4683.67,
+            "prompt_sha256": "baf75d01f7da6479154931cbeed835af038f41580324a870ff7cf412043a6c77",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 483,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 308,
+            "load_duration_ns": 134028729,
+            "input_vocabulary": [
+              "client_objects",
+              "court_finds_disclosure",
+              "confidential_client_lawyer",
+              "confidential_lawyers_for_client",
+              "confidential_document",
+              "dominant_advice"
+            ]
+          },
+          "error": "declare exactly the supplied inputs",
+          "candidate": {
+            "name": "prevent_disclosure_legal_advice",
+            "meaning": "true means the court finds that adducing the evidence would result in disclosure of legal advice",
+            "inputs": [
+              "court_finds_disclosure",
+              "confidential_client_lawyer",
+              "confidential_lawyers_for_client",
+              "confidential_document",
+              "dominant_advice"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "court_finds_disclosure",
+                  "value": true
+                },
+                {
+                  "input": "confidential_client_lawyer",
+                  "value": true
+                },
+                {
+                  "input": "dominant_advice",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "court_finds_disclosure",
+                  "value": true
+                },
+                {
+                  "input": "confidential_lawyers_for_client",
+                  "value": true
+                },
+                {
+                  "input": "dominant_advice",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "court_finds_disclosure",
+                  "value": true
+                },
+                {
+                  "input": "confidential_document",
+                  "value": true
+                },
+                {
+                  "input": "dominant_advice",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L2, L3, L4",
+            "limitations": [
+              "does not model the specific content of the communication",
+              "does not model the nature of the legal advice",
+              "does not model the intent of the client or lawyer"
+            ]
+          }
+        },
+        {
+          "usage": {
+            "elapsed_ms": 3086.59,
+            "prompt_sha256": "35ef7bfeec790e47d2135b62e6442a0b6a9fb812eaecafea40c599ff70190d19",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 712,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 262,
+            "load_duration_ns": 131829321,
+            "input_vocabulary": [
+              "client_objects",
+              "court_finds_disclosure",
+              "confidential_client_lawyer",
+              "confidential_lawyers_for_client",
+              "confidential_document",
+              "dominant_advice"
+            ]
+          },
+          "error": "declare exactly the supplied inputs",
+          "candidate": {
+            "name": "prevent_disclosure_legal_advice",
+            "meaning": "true means the court finds that adducing the evidence would result in disclosure of legal advice",
+            "inputs": [
+              "court_finds_disclosure",
+              "confidential_client_lawyer",
+              "confidential_lawyers_for_client",
+              "confidential_document",
+              "dominant_advice"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "court_finds_disclosure",
+                  "value": true
+                },
+                {
+                  "input": "confidential_client_lawyer",
+                  "value": true
+                },
+                {
+                  "input": "dominant_advice",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "court_finds_disclosure",
+                  "value": true
+                },
+                {
+                  "input": "confidential_lawyers_for_client",
+                  "value": true
+                },
+                {
+                  "input": "dominant_advice",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "court_finds_disclosure",
+                  "value": true
+                },
+                {
+                  "input": "confidential_document",
+                  "value": true
+                },
+                {
+                  "input": "dominant_advice",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L2, L3, L4",
+            "limitations": [
+              "does not model the specific content of the communication",
+              "does not model the nature of the legal advice",
+              "does not model the intent of the client or lawyer"
+            ]
+          }
+        }
+      ]
+    },
+    "119": {
+      "binding": {
+        "section": "119",
+        "focus": "",
+        "start": 0,
+        "end": 705,
+        "sha256": "d8907ae780778dc90513fc2ff6427e9157ed5512c129d660f2b9171dacafb899"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3061.67,
+            "prompt_sha256": "23ec54b43bc02fff02138b165468944c7d3ea1c189adbff9491c86f3e2cb83c2",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 450,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 211,
+            "load_duration_ns": 135734669,
+            "input_vocabulary": [
+              "client_objects",
+              "court_finds_disclosure",
+              "confidential_communication",
+              "confidential_document",
+              "dominant_legal_services",
+              "qualifying_proceeding",
+              "client_possible_party"
+            ]
+          },
+          "error": "declare exactly the supplied inputs",
+          "candidate": {
+            "name": "prevent_disclosure_litigation",
+            "meaning": "true means disclosure is prevented for litigation",
+            "inputs": [
+              "confidential_communication",
+              "confidential_document",
+              "dominant_legal_services",
+              "qualifying_proceeding",
+              "client_possible_party"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "confidential_communication",
+                  "value": true
+                },
+                {
+                  "input": "confidential_document",
+                  "value": true
+                },
+                {
+                  "input": "dominant_legal_services",
+                  "value": true
+                },
+                {
+                  "input": "qualifying_proceeding",
+                  "value": true
+                },
+                {
+                  "input": "client_possible_party",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L2, L3, L4",
+            "limitations": [
+              "does not model the objection by a client",
+              "does not model the court's finding",
+              "does not model the nature of the evidence being adduced"
+            ]
+          }
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2314.46,
+            "prompt_sha256": "6cb4e4c20a0db918319d9b1785058c38f0da240f248db131d29cd66dd4a8c8de",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 648,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 198,
+            "load_duration_ns": 134961374,
+            "input_vocabulary": [
+              "client_objects",
+              "court_finds_disclosure",
+              "confidential_communication",
+              "confidential_document",
+              "dominant_legal_services",
+              "qualifying_proceeding",
+              "client_possible_party"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "prevent_disclosure_litigation",
+        "meaning": "true means disclosure is prevented for litigation",
+        "inputs": [
+          "confidential_communication",
+          "confidential_document",
+          "dominant_legal_services",
+          "qualifying_proceeding",
+          "client_possible_party",
+          "court_finds_disclosure",
+          "client_objects"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "confidential_communication",
+              "value": true
+            },
+            {
+              "input": "confidential_document",
+              "value": true
+            },
+            {
+              "input": "dominant_legal_services",
+              "value": true
+            },
+            {
+              "input": "qualifying_proceeding",
+              "value": true
+            },
+            {
+              "input": "client_possible_party",
+              "value": true
+            },
+            {
+              "input": "court_finds_disclosure",
+              "value": true
+            },
+            {
+              "input": "client_objects",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "does not model the nature of the evidence being adduced"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "confidential_communication"
+          },
+          {
+            "var": "confidential_document"
+          },
+          {
+            "var": "dominant_legal_services"
+          },
+          {
+            "var": "qualifying_proceeding"
+          },
+          {
+            "var": "client_possible_party"
+          },
+          {
+            "var": "court_finds_disclosure"
+          },
+          {
+            "var": "client_objects"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 300,
+        "sha256": "a3b50eef711601d89bbedc5e1574b8707f7f46ee7856d680a9c225db1406056f",
+        "truth_table_rows": 128,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_prevent_disclosure_litigation (arg_confidential_communication arg_confidential_document arg_dominant_legal_services arg_qualifying_proceeding arg_client_possible_party arg_court_finds_disclosure arg_client_objects : Bool) : Bool :=\n  (arg_confidential_communication && arg_confidential_document && arg_dominant_legal_services && arg_qualifying_proceeding && arg_client_possible_party && arg_court_finds_disclosure && arg_client_objects)\ntheorem candidate_prevent_disclosure_litigation_has_true_case : candidate_prevent_disclosure_litigation true true true true true true true = true := by decide\ntheorem candidate_prevent_disclosure_litigation_has_false_case : candidate_prevent_disclosure_litigation false false false false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "120": {
+      "binding": {
+        "section": "120",
+        "focus": "1",
+        "start": 26,
+        "end": 507,
+        "sha256": "1609080e535a4c72b49f80f752f9ef091b83deebce6a32a9dde045154f9948f5"
+      },
+      "status": "failed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2745.36,
+            "prompt_sha256": "77532fafaa16e3f1be26f273d7395de6cdb83ec21a33aa57ce6ee768a9bdd0a7",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 406,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 232,
+            "load_duration_ns": 142724166,
+            "input_vocabulary": [
+              "party_unrepresented",
+              "party_objects",
+              "court_finds_disclosure",
+              "confidential_communication",
+              "confidential_document",
+              "dominant_proceeding_purpose"
+            ]
+          },
+          "error": "declare exactly the supplied inputs",
+          "candidate": {
+            "name": "gate_prevent_disclosure_unrepresented",
+            "meaning": "true means disclosure is prevented for an unrepresented party",
+            "inputs": [
+              "party_unrepresented",
+              "court_finds_disclosure",
+              "confidential_communication",
+              "confidential_document",
+              "dominant_proceeding_purpose"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "party_unrepresented",
+                  "value": true
+                },
+                {
+                  "input": "court_finds_disclosure",
+                  "value": true
+                },
+                {
+                  "input": "confidential_communication",
+                  "value": true
+                },
+                {
+                  "input": "confidential_document",
+                  "value": true
+                },
+                {
+                  "input": "dominant_proceeding_purpose",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3",
+            "limitations": [
+              "does not model the specific content of the confidential communication or document",
+              "does not model the nature of the proceeding or the type of evidence",
+              "does not model the legal standard for 'dominant purpose'"
+            ]
+          }
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2327.17,
+            "prompt_sha256": "00411a29a6f53c7e14ac448d01cc9f912f383bacbd853531d203cde43fcc0a0f",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 626,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 201,
+            "load_duration_ns": 137625278,
+            "input_vocabulary": [
+              "party_unrepresented",
+              "party_objects",
+              "court_finds_disclosure",
+              "confidential_communication",
+              "confidential_document",
+              "dominant_proceeding_purpose"
+            ]
+          },
+          "error": "declare exactly the supplied inputs",
+          "candidate": {
+            "name": "gate_prevent_disclosure_unrepresented",
+            "meaning": "true means disclosure is prevented for an unrepresented party",
+            "inputs": [
+              "party_unrepresented",
+              "court_finds_disclosure",
+              "confidential_communication",
+              "confidential_document",
+              "dominant_proceeding_purpose"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "party_unrepresented",
+                  "value": true
+                },
+                {
+                  "input": "court_finds_disclosure",
+                  "value": true
+                },
+                {
+                  "input": "confidential_communication",
+                  "value": true
+                },
+                {
+                  "input": "confidential_document",
+                  "value": true
+                },
+                {
+                  "input": "dominant_proceeding_purpose",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3",
+            "limitations": [
+              "does not model the specific content of the confidential communication or document",
+              "does not model the nature of the proceeding or the type of evidence",
+              "does not model the legal standard for 'dominant purpose'"
+            ]
+          }
+        },
+        {
+          "usage": {
+            "elapsed_ms": 6504.62,
+            "prompt_sha256": "3cb33ed7efcc7e34cc96e1bd5f2273ac52b20e562d1f35704cd7167629c9d06c",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 456,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 422,
+            "load_duration_ns": 134939380,
+            "input_vocabulary": [
+              "party_unrepresented",
+              "party_objects",
+              "court_finds_disclosure",
+              "confidential_communication",
+              "confidential_document",
+              "dominant_proceeding_purpose"
+            ]
+          },
+          "error": "declare exactly the supplied inputs",
+          "candidate": {
+            "name": "gate_prevents_disclosure_unrepresented",
+            "meaning": "true means disclosure is prevented for an unrepresented party",
+            "inputs": [
+              "party_unrepresented",
+              "court_finds_disclosure",
+              "confidential_communication",
+              "confidential_document",
+              "dominant_proceeding_purpose"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "party_unrepresented",
+                  "value": true
+                },
+                {
+                  "input": "court_finds_disclosure",
+                  "value": true
+                },
+                {
+                  "input": "confidential_communication",
+                  "value": true
+                },
+                {
+                  "input": "confidential_document",
+                  "value": true
+                },
+                {
+                  "input": "dominant_proceeding_purpose",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "party_unrepresented",
+                  "value": true
+                },
+                {
+                  "input": "court_finds_disclosure",
+                  "value": true
+                },
+                {
+                  "input": "confidential_communication",
+                  "value": true
+                },
+                {
+                  "input": "confidential_document",
+                  "value": true
+                },
+                {
+                  "input": "dominant_proceeding_purpose",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "party_unrepresented",
+                  "value": true
+                },
+                {
+                  "input": "court_finds_disclosure",
+                  "value": true
+                },
+                {
+                  "input": "confidential_communication",
+                  "value": true
+                },
+                {
+                  "input": "confidential_document",
+                  "value": true
+                },
+                {
+                  "input": "dominant_proceeding_purpose",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "party_unrepresented",
+                  "value": true
+                },
+                {
+                  "input": "court_finds_disclosure",
+                  "value": true
+                },
+                {
+                  "input": "confidential_communication",
+                  "value": true
+                },
+                {
+                  "input": "confidential_document",
+                  "value": true
+                },
+                {
+                  "input": "dominant_proceeding_purpose",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3",
+            "limitations": [
+              "party_objects is not modeled",
+              "the condition of 'for the dominant purpose of preparing for or conducting the proceeding' is modeled as 'dominant_proceeding_purpose' but may not fully capture the legal nuance"
+            ]
+          }
+        },
+        {
+          "usage": {
+            "elapsed_ms": 6202.14,
+            "prompt_sha256": "914ea54cda5285b0bad8fd1d5381853abc3fbe676481448aefb2a37e33434342",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 845,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 420,
+            "load_duration_ns": 134991077,
+            "input_vocabulary": [
+              "party_unrepresented",
+              "party_objects",
+              "court_finds_disclosure",
+              "confidential_communication",
+              "confidential_document",
+              "dominant_proceeding_purpose"
+            ]
+          },
+          "error": "declare exactly the supplied inputs",
+          "candidate": {
+            "name": "gate_prevents_disclosure_unrepresented",
+            "meaning": "true means disclosure is prevented for an unrepresented party",
+            "inputs": [
+              "party_unrepresented",
+              "court_finds_disclosure",
+              "confidential_communication",
+              "confidential_document",
+              "dominant_proceeding_purpose"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "party_unrepresented",
+                  "value": true
+                },
+                {
+                  "input": "court_finds_disclosure",
+                  "value": true
+                },
+                {
+                  "input": "confidential_communication",
+                  "value": true
+                },
+                {
+                  "input": "confidential_document",
+                  "value": true
+                },
+                {
+                  "input": "dominant_proceeding_purpose",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "party_unrepresented",
+                  "value": true
+                },
+                {
+                  "input": "court_finds_disclosure",
+                  "value": true
+                },
+                {
+                  "input": "confidential_communication",
+                  "value": true
+                },
+                {
+                  "input": "confidential_document",
+                  "value": true
+                },
+                {
+                  "input": "dominant_proceeding_purpose",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "party_unrepresented",
+                  "value": true
+                },
+                {
+                  "input": "court_finds_disclosure",
+                  "value": true
+                },
+                {
+                  "input": "confidential_communication",
+                  "value": true
+                },
+                {
+                  "input": "confidential_document",
+                  "value": true
+                },
+                {
+                  "input": "dominant_proceeding_purpose",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "party_unrepresented",
+                  "value": true
+                },
+                {
+                  "input": "court_finds_disclosure",
+                  "value": true
+                },
+                {
+                  "input": "confidential_communication",
+                  "value": true
+                },
+                {
+                  "input": "confidential_document",
+                  "value": true
+                },
+                {
+                  "input": "dominant_proceeding_purpose",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3",
+            "limitations": [
+              "party_objects is not modeled",
+              "the condition of 'for the dominant purpose of preparing for or conducting the proceeding' is modeled as 'dominant_proceeding_purpose' but may not fully capture the legal nuance"
+            ]
+          }
+        }
+      ]
+    },
+    "121_1": {
+      "binding": {
+        "section": "121",
+        "focus": "1",
+        "start": 46,
+        "end": 213,
+        "sha256": "2fd48d9334613aa1a9d59e03eee2f60d1b2f587c708e9a6f57121419d4bbd62c"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1984.82,
+            "prompt_sha256": "5666705607f72f8361fe3b9987cb0bc22e7b4b675bf33d5b1f4bea2699f8a646",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 323,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 174,
+            "load_duration_ns": 142232141,
+            "input_vocabulary": [
+              "client_or_party_deceased",
+              "relevant_to_intentions_or_competence"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "allow_evidence_deceased",
+        "meaning": "true means evidence is allowed when the deceased client or party's intentions or legal competence are in question",
+        "inputs": [
+          "client_or_party_deceased",
+          "relevant_to_intentions_or_competence"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "client_or_party_deceased",
+              "value": true
+            },
+            {
+              "input": "relevant_to_intentions_or_competence",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "does not model the legal context of the evidence being admissible under other rules",
+          "does not model the nature of the evidence being relevant",
+          "does not model the burden or standard of proof required"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "client_or_party_deceased"
+          },
+          {
+            "var": "relevant_to_intentions_or_competence"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 166,
+        "sha256": "38c4282cdfdb4cb4c413a027b12924a0760a8c3ea9f8735653d8b7f15d60453f",
+        "truth_table_rows": 4,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_allow_evidence_deceased (arg_client_or_party_deceased arg_relevant_to_intentions_or_competence : Bool) : Bool :=\n  (arg_client_or_party_deceased && arg_relevant_to_intentions_or_competence)\ntheorem candidate_allow_evidence_deceased_has_true_case : candidate_allow_evidence_deceased true true = true := by decide\ntheorem candidate_allow_evidence_deceased_has_false_case : candidate_allow_evidence_deceased false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

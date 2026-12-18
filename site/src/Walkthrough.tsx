@@ -65,7 +65,7 @@ export default function Walkthrough({ section }: { section: string | null }) {
           <strong>{passes ? 'Selected gate passes' : 'Selected gate does not pass'}</strong>
           <ul>{gates.map(([label, ok]) => <li key={label}><span>{ok ? 'Pass' : 'Fail'}</span> {label}</li>)}</ul>
         </div>
-        <button className="filter-reset" onClick={() => setValues([...initial])}>Reset findings</button>
+        <button className="filter-reset" onClick={() => setValues([...initial])}>Reset</button>
       </div>
     </section>
     <section id="definition" className="walk-section">
@@ -74,10 +74,10 @@ export default function Walkthrough({ section }: { section: string | null }) {
         <p>The browser uses a truth table generated from the reviewed rule ledger. Lean checks the repository’s definitions and theorems during the build. This demonstration does not determine admissibility under the whole Act.</p>
         <pre className="walk-code"><code>{example.definition.replaceAll(' && ', ' &&\n    ')}</code></pre>
         <div className="walk-links">
-          <a className="text-link" href={sourceHref(example.source.key, example.source.version_id, 'model', example.definitionLine)}>Read definition in portal</a>
-          <a className="text-link" href={repo + '/blob/main/' + leanPath}>Generated Lean source</a>
-          <a className="text-link" href={docHref('reproduce')}>Reproduce the checks</a>
-          <a className="text-link" href={docHref('contributing')}>Contribute a rule</a>
+          <a className="text-link" href={sourceHref(example.source.key, example.source.version_id, 'model', example.definitionLine)}>Read definition</a>
+          <a className="text-link" href={repo + '/blob/main/' + leanPath}>GitHub source</a>
+          <a className="text-link" href={docHref('reproduce')}>Checks guide</a>
+          <a className="text-link" href={docHref('contributing')}>Contribute</a>
         </div>
       </div>
     </section>

@@ -19,7 +19,7 @@ export default function LawsPage({ lawKey }: { lawKey?: string }) {
   }, [query, jurisdiction, status]);
   if (lawKey) {
     const law = laws.find(item => item.key + ':' + item.version === lawKey);
-    if (!law) return <div className="page-width feature-page"><h1>Law version not found</h1><a className="text-link" href="#/laws">Return to the law index</a></div>;
+    if (!law) return <div className="page-width feature-page"><h1>Law version not found</h1><a className="text-link" href="#/laws">Back to laws</a></div>;
     const extras = additionalModels(law.key, law.version);
     return <article className="page-width feature-page law-detail">
       <div className="breadcrumbs"><a href="#/">Portal</a><span>/</span><a href="#/laws">Law index</a><span>/</span> Source record</div>
@@ -40,10 +40,10 @@ export default function LawsPage({ lawKey }: { lawKey?: string }) {
         <section className="data-card"><span className="overline">02 · FORMAL MODEL</span><h2>Lean representation</h2>
           <p>{law.status === 'Source structure only' ? 'This file records extracted source headings. Some instruments also include provisional local citation candidates.' : law.model_path ? 'Inspect the definitions and proofs for the selected provisions in this file.' : 'This version has no indexed Lean model yet.'}</p>
           <div className="walk-links">
-            {law.model_path && <a className="text-link" href={sourceHref(law.key, law.version, 'model')}>Read model in portal →</a>}
-            {law.structure_path && <a className="text-link" href={sourceHref(law.key, law.version, 'structure')}>Read structure in portal →</a>}
-            {law.model_path && <a className="text-link" href={repo + '/blob/main/' + law.model_path} target="_blank" rel="noreferrer">View Lean source ↗</a>}
-            {law.structure_path && law.structure_path !== law.model_path && <a className="text-link" href={repo + '/blob/main/' + law.structure_path} target="_blank" rel="noreferrer">View source structure ↗</a>}
+            {law.model_path && <a className="text-link" href={sourceHref(law.key, law.version, 'model')}>Read model →</a>}
+            {law.structure_path && <a className="text-link" href={sourceHref(law.key, law.version, 'structure')}>Read structure →</a>}
+            {law.model_path && <a className="text-link" href={repo + '/blob/main/' + law.model_path} target="_blank" rel="noreferrer">GitHub model ↗</a>}
+            {law.structure_path && law.structure_path !== law.model_path && <a className="text-link" href={repo + '/blob/main/' + law.structure_path} target="_blank" rel="noreferrer">GitHub structure ↗</a>}
           </div>
         </section>
       </div>
@@ -69,7 +69,7 @@ export default function LawsPage({ lawKey }: { lawKey?: string }) {
       <label>Model status<select value={status} onChange={e => setStatus(e.target.value)}>
         <option value="">All statuses</option>{statuses.map(s => <option key={s}>{s}</option>)}
       </select></label>
-      {(query || jurisdiction || status) && <button className="filter-reset" onClick={() => { setQuery(''); setJurisdiction(''); setStatus(''); }}>Clear filters</button>}
+      {(query || jurisdiction || status) && <button className="filter-reset" onClick={() => { setQuery(''); setJurisdiction(''); setStatus(''); }}>Reset filters</button>}
     </div>
     <p className="results-count" role="status">{filtered.length} of {laws.length} indexed versions</p>
     {filtered.length ? <div className="table-scroll law-table"><table>

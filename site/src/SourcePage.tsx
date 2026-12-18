@@ -40,8 +40,8 @@ export default function SourcePage({ lawKey, file, line }: { lawKey: string; fil
       return () => cancelAnimationFrame(frame);
     }
   }, [lines, line, selected]);
-  if (!law) return <div className="page-width feature-page"><h1>Law version not found</h1><a href="#/laws">Return to law index</a></div>;
-  if (!path) return <div className="page-width feature-page"><h1>Source file unavailable</h1><a href={'#/laws/' + encodeURIComponent(lawKey)}>Return to source record</a></div>;
+  if (!law) return <div className="page-width feature-page"><h1>Law version not found</h1><a href="#/laws">Back to laws</a></div>;
+  if (!path) return <div className="page-width feature-page"><h1>Source file unavailable</h1><a href={'#/laws/' + encodeURIComponent(lawKey)}>Back to record</a></div>;
   const href = (n: number) => sourceHref(law.key, law.version, kind, n);
   const nextMatch = () => matches.find(n => n > selected) || matches[0];
   return <article className="page-width feature-page source-reader">
@@ -59,8 +59,8 @@ export default function SourcePage({ lawKey, file, line }: { lawKey: string; fil
         href={sourceHref(law.key, law.version, `extra-${index}`)}
         aria-current={kind === `extra-${index}` ? 'page' : undefined}>{model.label}</a>)}
     </div>
-    <div className="reader-filebar"><code>{path}</code><a className="text-link" href={repo + '/blob/main/' + path}>Open on GitHub ↗</a></div>
-    {error ? <p role="alert">Could not load the source file. <a href={repo + '/blob/main/' + path}>Read it on GitHub</a>.</p> :
+    <div className="reader-filebar"><code>{path}</code><a className="text-link" href={repo + '/blob/main/' + path}>GitHub ↗</a></div>
+    {error ? <p role="alert">Could not load the source file. <a href={repo + '/blob/main/' + path}>GitHub</a>.</p> :
       !lines ? <p role="status">Loading source…</p> : <>
       <form className="reader-search" onSubmit={event => { event.preventDefault(); const n = nextMatch(); if (n) window.location.hash = href(n).slice(1); }}>
         <label>Find in this file<input type="search" value={query} onChange={event => setQuery(event.target.value)} placeholder="Definition or theorem name"/></label>

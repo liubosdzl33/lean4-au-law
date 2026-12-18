@@ -31,7 +31,7 @@ export default function RecordSpotlight() {
         {examples.map((item, index) => <button key={item.key} type="button" aria-pressed={selected === index}
           onClick={() => setSelected(index)}>{item.label}</button>)}
       </div>
-      <a className="text-link" href="#/laws">Browse the full law index <span aria-hidden="true">→</span></a>
+      <a className="text-link" href="#/laws">All laws <span aria-hidden="true">→</span></a>
     </div>
     <article className="spotlight-record" aria-live="polite">
       <div className="spotlight-record-top"><span className="overline">{law.jurisdiction}</span><span className="spotlight-status">{law.status}</span></div>
@@ -40,10 +40,10 @@ export default function RecordSpotlight() {
       <dl><div><dt>Recorded version</dt><dd>{law.version}</dd></div>
         {law.date && <div><dt>Recorded date</dt><dd>{law.date}</dd></div>}</dl>
       <div className="spotlight-links">
-        <a className="text-link" href={record}>View law record <span aria-hidden="true">→</span></a>
+        <a className="text-link" href={record}>View record <span aria-hidden="true">→</span></a>
         <a className="text-link" href={law.official_url} target="_blank" rel="noreferrer">Official text ↗</a>
         {(isStructure ? law.structure_path : law.model_path) &&
-          <a className="text-link" href={reader}>{isStructure ? 'Read source structure' : 'Read Lean model'} <span aria-hidden="true">→</span></a>}
+          <a className="text-link" href={reader}>{isStructure ? 'Read structure' : 'Read model'} <span aria-hidden="true">→</span></a>}
       </div>
     </article>
   </section>;

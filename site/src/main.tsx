@@ -41,7 +41,7 @@ function Mark() {
   </svg>;
 }
 const nav = [
-  ['Overview', '#/'], ['Law index', '#/laws'], ['Documentation', '#/docs'], ['Benchmarks', '#/benchmarks'], ['Coverage', '#/coverage'],
+  ['Overview', '#/'], ['Laws', '#/laws'], ['Docs', '#/docs'], ['Benchmarks', '#/benchmarks'], ['Coverage', '#/coverage'],
 ] as const;
 function getRoute() {
   const hash = window.location.hash.slice(1) || '/';
@@ -55,7 +55,7 @@ function Header({ path, onSearch, theme, onTheme }: { path: string; onSearch: ()
   return <header id="header" className="site-header">
     <div className="header-top"><div className="header-top-inner">
       <span><span className="header-status-dot"/> Open research project</span>
-      <div><a href={docHref('posters-readme')}>Project posters</a><a href={repo}>Repository <Icon name="external" size={13}/></a></div>
+      <div><a href={docHref('posters-readme')}>Posters</a><a href={repo}>GitHub <Icon name="external" size={13}/></a></div>
     </div></div>
     <div className="header-inner">
       <a href="#/" className="brand"><Mark/><span>Lean4 <b>AU Law</b><small>RESEARCH PORTAL</small></span></a>
@@ -97,7 +97,7 @@ function ExamplePreview() {
       <p>Evidence Act 1995, section 64(2) supplies a useful example of a civil hearsay route. Try hypothetical findings and inspect the selected rule.</p>
       <div className="walk-links">
         <a className="text-link" href={example.source.url}>Official compilation <Icon name="external" size={16}/></a>
-        <a className="text-link" href="#/learn">Open the full tutorial <Icon name="arrow" size={17}/></a>
+        <a className="text-link" href="#/learn">Tutorial <Icon name="arrow" size={17}/></a>
       </div>
     </div>
     <div className="example-panel">
@@ -119,15 +119,15 @@ function ExamplePreview() {
 }
 function SourceTrail() {
   const stages = [
-    { label: 'Official source', detail: 'Read the pinned Evidence Act 1995 compilation and its surrounding provisions.', href: example.source.url, action: 'Open compilation' },
-    { label: 'Reviewed interpretation', detail: 'Inspect the selected section 64(2) conditions and the assumptions recorded for them.', href: repo + '/blob/main/data/review_specs/evidence_64.json', action: 'Read review specification' },
-    { label: 'Lean definition and proofs', detail: 'See the Boolean definition and the theorems checked for this encoding.', href: sourceHref(example.source.key, example.source.version_id, 'model', example.definitionLine), action: 'Inspect Lean source' },
+    { label: 'Official source', detail: 'Read the pinned Evidence Act 1995 compilation and its surrounding provisions.', href: example.source.url, action: 'Official text' },
+    { label: 'Reviewed interpretation', detail: 'Inspect the selected section 64(2) conditions and the assumptions recorded for them.', href: repo + '/blob/main/data/review_specs/evidence_64.json', action: 'Review notes' },
+    { label: 'Lean definition and proofs', detail: 'See the Boolean definition and the theorems checked for this encoding.', href: sourceHref(example.source.key, example.source.version_id, 'model', example.definitionLine), action: 'Lean source' },
   ];
   return <section id="trail" className="source-trail page-width" aria-labelledby="source-trail-heading">
     <div className="section-heading"><div>
       <div className="eyebrow"><span className="pixel-dot"/> SOURCE TO LEAN</div>
       <h2 id="source-trail-heading">Follow one provision</h2>
-    </div><a className="text-link" href="#/learn">Try the guided example <Icon name="arrow" size={17}/></a></div>
+    </div><a className="text-link" href="#/learn">Try example <Icon name="arrow" size={17}/></a></div>
     <p className="trail-intro">Lean 4 is a proof assistant that checks mathematical statements about a formal model. Follow these links to see how one selected legal provision is represented.</p>
     <ol className="trail-stages">{stages.map((stage, i) => <li key={stage.label}>
       <span className="trail-number" aria-hidden="true">0{i + 1}</span>
@@ -146,9 +146,9 @@ function Home({ section }: { section: string | null }) {
   }, [section]);
   const s = gap.summary;
   const cards: { icon: IconName; label: string; text: string; href: string }[] = [
-    { icon: 'layers', label: 'Explore the law index', text: 'Find official compilations alongside the available Lean files and see where models are still missing.', href: '#/laws' },
-    { icon: 'book', label: 'Read the documentation', text: 'Follow the methods, worked examples and contribution guide, with links to the source files.', href: '#/docs' },
-    { icon: 'chart', label: 'Inspect coverage', text: 'Review the pinned-source audit and understand which headings have source-linked rules.', href: '#/coverage' },
+    { icon: 'layers', label: 'Browse laws', text: 'Find official compilations alongside the available Lean files and see where models are still missing.', href: '#/laws' },
+    { icon: 'book', label: 'Read docs', text: 'Follow the methods, worked examples and contribution guide, with links to the source files.', href: '#/docs' },
+    { icon: 'chart', label: 'View coverage', text: 'Review the pinned-source audit and understand which headings have source-linked rules.', href: '#/coverage' },
   ];
   return <div className="portal-template">
     <section className="main-gallery beans-gallery atlas-hero" aria-label="Project introduction">
@@ -160,10 +160,10 @@ function Home({ section }: { section: string | null }) {
             <h1>Australian law,<br/>in <span>Lean 4.</span></h1>
             <p className="hero-description">Lean4 AU Law is an open research project mapping selected Australian legislation into Lean 4. Explore official texts, inspect formal models and follow the evidence behind checked proofs.</p>
             <div className="hero-actions">
-              <a className="button primary" href="#/laws">Explore the law index <Icon name="arrow" size={19}/></a>
-              <a className="button secondary" href="#/docs"><Icon name="book" size={18}/> Read the guide</a>
+              <a className="button primary" href="#/laws">Browse laws <Icon name="arrow" size={19}/></a>
+              <a className="button secondary" href="#/docs"><Icon name="book" size={18}/> Read docs</a>
             </div>
-            <a className="text-link hero-tutorial-link" href="#/learn">Start the guided tutorial <Icon name="arrow" size={17}/></a>
+            <a className="text-link hero-tutorial-link" href="#/learn">Tutorial <Icon name="arrow" size={17}/></a>
           </div>
           <div className="col-sm-6 atlas-figure-wrap">
             <figure className="art-frame">
@@ -205,8 +205,8 @@ function Home({ section }: { section: string | null }) {
       <div><p>Legislation combines conditions, exceptions and cross-references. This research project represents selected Australian provisions in Lean 4 so readers can inspect assumptions, test examples and study how rules interact.</p>
         <p>Start with a law record to compare the published text and available model. Some records contain only the structure of an Act, and many provisions remain unmodeled. A checked proof establishes a property of the encoded definition. Legal interpretation still requires review.</p>
         <div className="walk-links">
-          <a className="text-link" href="#/laws">Browse law records <Icon name="arrow" size={17}/></a>
-          <a className="text-link" href={docHref('reproduce')}>Reproduce the checks <Icon name="arrow" size={17}/></a>
+          <a className="text-link" href="#/laws">Browse laws <Icon name="arrow" size={17}/></a>
+          <a className="text-link" href={docHref('reproduce')}>Checks guide <Icon name="arrow" size={17}/></a>
         </div>
         <p className="purpose-disclaimer">The models are experimental and do not provide legal advice.</p>
       </div>
@@ -214,7 +214,7 @@ function Home({ section }: { section: string | null }) {
     <section id="reading-paths" className="reader-paths page-width" aria-labelledby="reader-paths-heading">
       <div className="section-heading"><div><div className="eyebrow"><span className="pixel-dot"/> DOCUMENTATION</div>
         <h2 id="reader-paths-heading">Choose a reading path</h2></div>
-        <a className="text-link" href="#/docs">All documentation <Icon name="arrow" size={17}/></a>
+        <a className="text-link" href="#/docs">All docs <Icon name="arrow" size={17}/></a>
       </div>
       <p className="reader-intro">The guide follows <a href="https://diataxis.fr/">Diátaxis</a>. Choose the kind of help you need to explore the project.</p>
       <div className="reader-grid">{[
@@ -231,8 +231,8 @@ function Home({ section }: { section: string | null }) {
         <div><div className="eyebrow"><span className="pixel-dot"/> THE METHOD</div><h2>From legislation<br/>to a checked model</h2>
           <p>Lean checks claims about an encoded model. Reviewing the official text, its context and the model’s assumptions remains essential.</p>
           <div className="walk-links">
-            <a className="text-link" href="#/learn">Try the guided example <Icon name="arrow" size={17}/></a>
-            <a className="text-link" href={docHref('conflict_checks')}>Read about conflict checks <Icon name="arrow" size={17}/></a>
+            <a className="text-link" href="#/learn">Try example <Icon name="arrow" size={17}/></a>
+            <a className="text-link" href={docHref('conflict_checks')}>Conflict guide <Icon name="arrow" size={17}/></a>
           </div>
         </div>
         <ol className="steps">{[['Pin the source','Record the official compilation and its hash.'],['Draft and review','Local models propose conditions. Review the text, exceptions and assumptions.'],['Check in Lean','Build definitions and proofs for the selected encoding.'],['Test interactions','Compare explicitly modeled rules using stated assumptions.']].map(([title, text], i) =>
@@ -244,8 +244,8 @@ function Home({ section }: { section: string | null }) {
           <h3>How local AI helps</h3>
           <p>The drafting pipeline uses locally hosted models to propose rules from bounded source segments. A proposal can compile and still miss a legal condition. Review the source and assumptions before treating it as a reviewed model.</p>
           <div className="walk-links">
-            <a className="text-link" href={docHref('segment_campaign')}>Read the drafting workflow <Icon name="arrow" size={16}/></a>
-            <a className="text-link" href="#/benchmarks">Explore model benchmarks <Icon name="arrow" size={16}/></a>
+            <a className="text-link" href={docHref('segment_campaign')}>Drafting guide <Icon name="arrow" size={16}/></a>
+            <a className="text-link" href="#/benchmarks">Benchmarks <Icon name="arrow" size={16}/></a>
           </div>
         </div>
         <div className="method-measurements">
@@ -255,7 +255,7 @@ function Home({ section }: { section: string | null }) {
             <div><dt>Local matrix</dt><dd>{matrix.models} model tags across {matrix.sources} sources</dd></div>
           </dl>
           <p>JSON parsing measures output format. The benchmark also records a Luna CLI comparison with different usage accounting.</p>
-          <a className="text-link" href={docHref('benchmark')}>Read benchmark methods <Icon name="arrow" size={16}/></a>
+          <a className="text-link" href={docHref('benchmark')}>Benchmark guide <Icon name="arrow" size={16}/></a>
         </div>
       </div>
     </section>
@@ -329,16 +329,16 @@ type GuidePath = {
 const guidePaths: GuidePath[] = [
     { title: 'Tutorials', description: 'Learn by following a worked example.', icon: 'book',
       slug: 'tutorials', audience: 'New readers', outcome: 'Trace a provision from its official text to a selected Lean definition and experiment with hypothetical findings.',
-      links: [['Try the guided Lean example', 'walkthrough'], ['Read the portal tutorial', 'portal_tutorial'], ['Read a civil hearsay model', 'civil_hearsay'], ['Explore the visual guides', 'posters-readme']] },
+      links: [['Try example', 'walkthrough'], ['Portal tutorial', 'portal_tutorial'], ['Hearsay model', 'civil_hearsay'], ['Posters', 'posters-readme']] },
     { title: 'How-to guides', description: 'Complete a practical task in the repository.', icon: 'terminal',
       slug: 'how-to', audience: 'Developers and contributors', outcome: 'Build the portal, reproduce the checks and prepare a source-linked contribution.',
-      links: [['Build and publish the portal', 'portal_how_to'], ['Reproduce the checks', 'reproduce'], ['Contribute a rule', 'contributing']] },
+      links: [['Build & publish', 'portal_how_to'], ['Checks guide', 'reproduce'], ['Contribute', 'contributing']] },
     { title: 'Reference', description: 'Look up sources, reports and project details.', icon: 'layers',
       slug: 'reference', audience: 'Readers looking up evidence', outcome: 'Find recorded law versions, source attribution and the definitions used in coverage reports.',
-      links: [['Browse the law index', 'law-index'], ['Portal routes and data', 'portal_reference'], ['Template and design provenance', 'portal_template'], ['Sources and attribution', 'sources'], ['Coverage methodology', 'formalization_gap']] },
+      links: [['Browse laws', 'law-index'], ['Portal reference', 'portal_reference'], ['Template credits', 'portal_template'], ['Sources', 'sources'], ['Coverage guide', 'formalization_gap']] },
     { title: 'Explanation', description: 'Understand the choices behind the project.', icon: 'chart',
       slug: 'explanation', audience: 'Researchers and reviewers', outcome: 'Understand how source versions, interpretations, proofs and conflict checks fit together.',
-      links: [['How the portal represents law', 'portal_explanation'], ['Reader guide', 'portal_reader_guide'], ['Conflict checks', 'conflict_checks'], ['Related projects', 'related_work']] },
+      links: [['Portal explanation', 'portal_explanation'], ['Reader guide', 'portal_reader_guide'], ['Conflict checks', 'conflict_checks'], ['Related projects', 'related_work']] },
 ];
 function guideLink(id: string) { return id === 'walkthrough' ? '#/learn' : id === 'law-index' ? '#/laws' : docHref(id); }
 const docsSections = [
@@ -396,7 +396,7 @@ function DocsIntro({ section }: { section: string | null }) {
         <h2>Follow a provision into Lean</h2>
         <p>See an official source, try a small rule and inspect its Lean definition. The example covers one selected provision.</p>
       </div>
-      <a className="button primary" href="#/learn">Start the tutorial <Icon name="arrow" size={18}/></a>
+      <a className="button primary" href="#/learn">Tutorial <Icon name="arrow" size={18}/></a>
     </section>
     <section id="guide-paths" className="block">
       <div className="docs-path-heading"><h2>Choose a guide</h2><p>Diátaxis organises the material by what you want to do.</p></div>
@@ -404,10 +404,10 @@ function DocsIntro({ section }: { section: string | null }) {
         <span className="card-icon"><Icon name={path.icon}/></span>
         <h2>{path.title}</h2><p>{path.description}</p>
         <ul>{path.links.map(([label, id]) => <li key={id}><a href={guideLink(id)}>{label} <Icon name="arrow" size={15}/></a></li>)}</ul>
-        <a className="guide-path-link" href={'#/guide/' + path.slug}>Explore this path <Icon name="arrow" size={15}/><span className="sr-only"> for {path.title}</span></a>
+        <a className="guide-path-link" href={'#/guide/' + path.slug}>Open guide <Icon name="arrow" size={15}/><span className="sr-only"> for {path.title}</span></a>
       </section>)}</div>
       <p className="docs-intro-note">Use the documentation index to browse all project guides and reports.</p>
-      <p className="docs-intro-note"><a className="text-link" href={docHref('portal_reader_guide')}>Read the portal reader guide <Icon name="arrow" size={16}/></a></p>
+      <p className="docs-intro-note"><a className="text-link" href={docHref('portal_reader_guide')}>Reader guide <Icon name="arrow" size={16}/></a></p>
     </section>
     <section id="evidence-guide" className="block docs-detail-block">
       <div className="overline">READING THE EVIDENCE</div>
@@ -420,8 +420,8 @@ function DocsIntro({ section }: { section: string | null }) {
       </ol>
       <p>Some records contain only source structure. A checked theorem describes the encoded model and does not establish that the model captures every legal condition.</p>
       <div className="docs-detail-links">
-        <a className="text-link" href="#/laws">Browse law records <Icon name="arrow" size={16}/></a>
-        <a className="text-link" href={docHref('portal_explanation')}>Read the explanation <Icon name="arrow" size={16}/></a>
+        <a className="text-link" href="#/laws">Browse laws <Icon name="arrow" size={16}/></a>
+        <a className="text-link" href={docHref('portal_explanation')}>Explanation <Icon name="arrow" size={16}/></a>
       </div>
     </section>
     <section id="maintainer-guide" className="block docs-detail-block">
@@ -429,8 +429,8 @@ function DocsIntro({ section }: { section: string | null }) {
       <h2>Build and contribute</h2>
       <p>Use the how-to guides to run the project checks, build this portal and propose a source-linked rule for review.</p>
       <div className="docs-detail-links">
-        <a className="text-link" href={docHref('portal_how_to')}>Build the portal <Icon name="arrow" size={16}/></a>
-        <a className="text-link" href={docHref('contributing')}>Contribution guide <Icon name="arrow" size={16}/></a>
+        <a className="text-link" href={docHref('portal_how_to')}>Build guide <Icon name="arrow" size={16}/></a>
+        <a className="text-link" href={docHref('contributing')}>Contribute <Icon name="arrow" size={16}/></a>
       </div>
     </section>
     </div>
@@ -455,7 +455,7 @@ function GuidePage({ slug }: { slug: string }) {
       </section>
       <nav className="guide-switcher" aria-label="Documentation paths"><div className="overline">OTHER READING PATHS</div>
         {guidePaths.map(item => <a key={item.slug} href={'#/guide/' + item.slug} aria-current={item.slug === slug ? 'page' : undefined}>{item.title}</a>)}
-        <a href="#/docs">All documentation</a>
+        <a href="#/docs">All docs</a>
       </nav>
     </div>
   </div>;
@@ -475,7 +475,7 @@ function DocsPage({ id, section }: { id?: string; section: string | null }) {
   }, [section]);
   return <div className="docs-layout page-width">
     <aside className={mobileNav ? 'docs-sidebar expanded' : 'docs-sidebar'}>
-      <button className="sidebar-toggle" onClick={() => setMobileNav(!mobileNav)} aria-expanded={mobileNav}>Documentation index <Icon name={mobileNav ? 'close' : 'menu'} size={17}/></button>
+      <button className="sidebar-toggle" onClick={() => setMobileNav(!mobileNav)} aria-expanded={mobileNav}>Docs index <Icon name={mobileNav ? 'close' : 'menu'} size={17}/></button>
       <div className="sidebar-inner">
         <div className="overline">DOCUMENTATION</div>
         <label className="sidebar-search"><Icon name="search" size={17}/><input value={filter} onChange={e => setFilter(e.target.value)} placeholder="Filter documents" aria-label="Filter documents"/></label>
@@ -530,7 +530,7 @@ function Benchmarks() {
       <button key={k} className={sort === k ? 'chosen' : ''} onClick={() => setSort(k)}>{['Time', 'Valid JSON', 'Model'][i]}</button>)}</div>
     <div className="table-scroll"><table><thead><tr><th>Model</th><th>Valid JSON</th><th>Calls</th><th>Seconds</th></tr></thead>
       <tbody>{sorted.map(r => <tr key={r.model}><td><code>{r.model}</code></td><td>{r.valid_json}/{r.samples}</td><td>{r.calls}</td><td>{(r.elapsed_ms.sum / 1000).toFixed(2)}</td></tr>)}</tbody></table></div>
-    <p><a className="text-link" href={docHref('benchmark')}>Read benchmark methodology <Icon name="arrow" size={17}/></a></p>
+    <p><a className="text-link" href={docHref('benchmark')}>Benchmark guide <Icon name="arrow" size={17}/></a></p>
   </div>;
 }
 function Coverage() {
@@ -551,7 +551,7 @@ function Coverage() {
       <div className="source-bar"><span style={{width: (100 * s.headings_with_matching_rules / s.extracted_headings) + '%'}}/></div>
       <code>{s.headings_with_matching_rules}/{s.extracted_headings}</code>
     </div>)}</div>
-    <p><a className="text-link" href={docHref('formalization_gap')}>Read coverage methodology <Icon name="arrow" size={17}/></a></p>
+    <p><a className="text-link" href={docHref('formalization_gap')}>Coverage guide <Icon name="arrow" size={17}/></a></p>
   </div>;
 }
 function App() {

@@ -714,3 +714,5 @@ import LeanAuLaw.Victoria.RoomingHouseUrgentRatings
 import LeanAuLaw.Commonwealth.EvidenceReputation
 
 import LeanAuLaw.Commonwealth.EvidenceAdmissions
+
+import LeanAuLaw.Commonwealth.EvidenceJudgments

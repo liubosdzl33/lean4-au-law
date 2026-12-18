@@ -43,3 +43,17 @@ unreviewed proposals and four failed retries. Forty attempts used 44,993
 prompt tokens and 9,837 generated tokens, including the imported pilot.
 The snapshot leaves 523 baseline segments unattempted. It records
 compilation and source binding, with legal review still outstanding.
+
+## Extended batch
+
+The [52-record summary](segment_retry_batch_52.json) and
+[source-bound snapshot](segment_retry_batch_52.jsonl) retain the original
+32 records and add 20 attempts at previously failed segments. Seventeen of
+the additional segments produced unreviewed proposals and three failed.
+The 26 additional inference attempts used 19,675 prompt tokens and
+7,872 generated tokens. The full batch leaves 503 baseline failures
+unattempted. These counts do not measure legal correctness.
+
+The snapshot was checked against the pinned source and its 45 successful
+proposals recompiled in Lean. Rechecking baseline record hashes also requires
+the original local checkpoint.

@@ -55,6 +55,19 @@ The [worked example](examples/ReadCivilHearsay.lean) can be run with
 6. After changing a comparison report, run
    `python3 tools/build_comparison_review_index.py` and commit the generated
    review index. Use `--check` to verify it is current.
+7. After changing the reviewed ledger or passage index, refresh the current
+   queues and their bindings before running CI.
+
+   ```sh
+   python3 -m tools.build_federal_acquisition_queue
+   python3 tools/plan_subsection_worklist.py --limit 50 --output reports/next_subsection_batch.json
+   python3 tools/build_subsection_draft_jobs.py --worklist reports/next_subsection_batch.json --limit 20 --output data/draft_jobs/next_subsection.json
+   python3 tools/check_subsection_queue.py
+   ```
+
+   Keep archived checkpoints and their job snapshots together. Refresh the
+   [coverage audit](docs/FORMALIZATION_GAP.md) and
+   [benchmark evidence](docs/BENCHMARK.md) when their inputs change.
 
 ## Submit a change
 

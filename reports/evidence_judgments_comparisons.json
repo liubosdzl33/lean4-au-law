@@ -1,0 +1,102 @@
+{
+  "draft_sha256": "5dc508389285c15072259d95370ef2f67be415e920338433046f92d5940d04de",
+  "specs_sha256": {
+    "91": "fde20a4135908729a573760ec382c5d47145f7484e1f8d403af9ca8ba0b7c123",
+    "92": "963d4ff7ab459b8aa8bd652e8e3b65b7bf92768a8932bfb19a9c2dcf3071b83d",
+    "93": "7c9d77301a979f8b6ec824e389fb2fe1832e0c16eb7376c6641971a88ad6b5dc"
+  },
+  "limits": "Finite comparisons under supplied assumptions do not establish legal fidelity.",
+  "comparisons": [
+    {
+      "section": "91",
+      "status": "compared",
+      "assignments": 2,
+      "differences": 2,
+      "examples": [
+        {
+          "findings": {
+            "factInIssue": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "factInIssue": true
+          },
+          "draft": true,
+          "reference": false
+        }
+      ],
+      "assumptions": "Assume evidence of a decision in an Australian or overseas proceeding, no section 92 exception and no other bar. Compare only absence of the section 91(1) bar."
+    },
+    {
+      "section": "92",
+      "status": "unbound",
+      "reason": "The draft combines distinct exceptions, omits quashing or setting aside, and treats a pardon as favourable."
+    },
+    {
+      "section": "93",
+      "status": "compared",
+      "assignments": 8,
+      "differences": 6,
+      "examples": [
+        {
+          "findings": {
+            "defamation": false,
+            "rem": false,
+            "estoppel": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "defamation": false,
+            "rem": true,
+            "estoppel": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "defamation": false,
+            "rem": true,
+            "estoppel": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "defamation": true,
+            "rem": false,
+            "estoppel": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "defamation": true,
+            "rem": false,
+            "estoppel": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "defamation": true,
+            "rem": true,
+            "estoppel": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ],
+      "assumptions": "The defamation flag denotes a law about the admission or effect of conviction evidence. Each flag identifies a separate saved category."
+    }
+  ]
+}

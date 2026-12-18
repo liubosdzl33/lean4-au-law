@@ -90,3 +90,24 @@ python3 tools/verify_segment_retry_snapshot.py \
   --summary reports/segment_retry_batch_snapshot.json \
   --seed reports/segment_retry_pilot_strict.json --verify-lean
 ```
+
+## Extended batch
+
+The [52-record snapshot](../reports/segment_retry_batch_52.jsonl) extends
+the original batch. Its [summary](../reports/segment_retry_batch_52.json)
+records 45 unreviewed proposals and seven failed retries. The 20 new
+segments used 26 inference attempts. To verify the snapshot
+
+```sh
+export PATH="$HOME/.elan/bin:$PATH"
+python3 tools/verify_segment_retry_snapshot.py \
+  --manifest data/manifest_reviewed_rules.json \
+  --sidecar reports/segment_retry_batch_52.jsonl \
+  --summary reports/segment_retry_batch_52.json \
+  --seed reports/segment_retry_pilot_strict.json --verify-lean
+```
+
+To continue, copy the snapshot to a local sidecar and run
+`tools/retry_failed_segments.py` with the matching original checkpoint.
+Keep published snapshots unchanged. The shared model lock serializes
+inference with the campaign worker.

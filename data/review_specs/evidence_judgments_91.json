@@ -1,0 +1,79 @@
+{
+  "source_key": "evidence-act-1995",
+  "version_id": "C2025C00340",
+  "source_sha256": "d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313",
+  "provision": "91",
+  "provision_key": "v3:29589c752fb868fd46de31fdd30919f3e956260c4debb74d597354c4ec342951",
+  "provision_sha256": "359c36bb89cfb0c47c6aabbfc79bb7c07449183f84c70dbb5a3e07db87d75a66",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "91": {
+      "start": 0,
+      "end": 526,
+      "sha256": "359c36bb89cfb0c47c6aabbfc79bb7c07449183f84c70dbb5a3e07db87d75a66"
+    },
+    "91(1)": {
+      "start": 54,
+      "end": 237,
+      "sha256": "916cee9a802dac287365b20f282a4fd5bd6aab1cee8fa821f501d698953491fe"
+    },
+    "91(2)": {
+      "start": 238,
+      "end": 526,
+      "sha256": "d545c85f844f27259a61a5e1d48c3ffd9b7f46fd21afd9171ec9f14bd30021d7"
+    }
+  },
+  "rules": [
+    {
+      "id": "evidence_judgments_decision_bar",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "decisionOrFinding",
+        "australianOrOverseasProceeding",
+        "factInIssueInThatProceeding"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "decisionOrFinding"
+          },
+          {
+            "var": "australianOrOverseasProceeding"
+          },
+          {
+            "var": "factInIssueInThatProceeding"
+          }
+        ]
+      },
+      "review_note": "Evidence of a decision or finding of fact in an Australian or overseas proceeding is not admissible to prove a fact in issue in that proceeding, subject to exceptions.",
+      "passage_ids": [
+        "91(1)"
+      ]
+    },
+    {
+      "id": "evidence_judgments_other_use_bar",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "inadmissibleForFactUnderPart",
+        "usedToProveThatFact"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "inadmissibleForFactUnderPart"
+          },
+          {
+            "var": "usedToProveThatFact"
+          }
+        ]
+      },
+      "review_note": "Evidence inadmissible under this Part to prove a fact may not be used to prove it even if relevant for another purpose.",
+      "passage_ids": [
+        "91(2)"
+      ]
+    }
+  ]
+}

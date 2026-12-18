@@ -1,0 +1,335 @@
+{
+  "config": {
+    "source_key": "evidence-act-1995",
+    "version_id": "C2025C00340",
+    "source_sha256": "d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313",
+    "model": "qwen3:8b",
+    "jobs": {
+      "91": "When may a decision or finding be used to prove a fact in issue?",
+      "92": "What exceptions apply to probate orders and convictions, and to hearsay and opinion?",
+      "93": "What laws or judgments are saved from this Part?"
+    }
+  },
+  "drafts": {
+    "91": {
+      "binding": {
+        "section": "91",
+        "provision_key": "v3:29589c752fb868fd46de31fdd30919f3e956260c4debb74d597354c4ec342951",
+        "sha256": "359c36bb89cfb0c47c6aabbfc79bb7c07449183f84c70dbb5a3e07db87d75a66"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2160.09,
+            "prompt_sha256": "904c449a52963ebadbac7c957036ea377d62cf720e064234ccf04fe1928aab30",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 420,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 181,
+            "load_duration_ns": 137711986
+          }
+        }
+      ],
+      "candidate": {
+        "name": "can_evidence_be_used_to_prove_fact_in_issue",
+        "meaning": "true means the evidence may be used to prove the existence of a fact in issue",
+        "inputs": [
+          "evidence_of_decision",
+          "fact_in_issue",
+          "australian_or_overseas_proceeding"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "evidence_of_decision",
+              "value": true
+            },
+            {
+              "input": "fact_in_issue",
+              "value": true
+            },
+            {
+              "input": "australian_or_overseas_proceeding",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L2",
+        "limitations": [
+          "evidence_of_decision",
+          "fact_in_issue",
+          "australian_or_overseas_proceeding"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "evidence_of_decision"
+          },
+          {
+            "var": "fact_in_issue"
+          },
+          {
+            "var": "australian_or_overseas_proceeding"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 54,
+        "end": 237,
+        "sha256": "916cee9a802dac287365b20f282a4fd5bd6aab1cee8fa821f501d698953491fe",
+        "truth_table_rows": 8,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_can_evidence_be_used_to_prove_fact_in_issue (arg_evidence_of_decision arg_fact_in_issue arg_australian_or_overseas_proceeding : Bool) : Bool :=\n  (arg_evidence_of_decision && arg_fact_in_issue && arg_australian_or_overseas_proceeding)\ntheorem candidate_can_evidence_be_used_to_prove_fact_in_issue_has_true_case : candidate_can_evidence_be_used_to_prove_fact_in_issue true true true = true := by decide\ntheorem candidate_can_evidence_be_used_to_prove_fact_in_issue_has_false_case : candidate_can_evidence_be_used_to_prove_fact_in_issue false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "92": {
+      "binding": {
+        "section": "92",
+        "provision_key": "v3:3e3a1c215a129ffe454e9fc6788059254c95dcd1255398b4f1d4296c6d47f1fc",
+        "sha256": "e91206eb62b1fc657d7c8c68fc2d01398459d1aefe90c485a733b4a30c33d8df"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3839.77,
+            "prompt_sha256": "02a2d1d0e58835efd82b1c7582723d3e89227be1d330b949b0ee580f451c04f7",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 516,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 297,
+            "load_duration_ns": 132862258
+          },
+          "error": "unknown or repeated input, or non-Boolean literal"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 3605.37,
+            "prompt_sha256": "c4648a7b749b9405814dfa7a74bfb4b0bb50131eda35bad7911dfea94a014858",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 536,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 282,
+            "load_duration_ns": 127798337
+          }
+        }
+      ],
+      "candidate": {
+        "name": "probate_convictions_hearsay_exception",
+        "meaning": "true means the evidence of probate, convictions, or hearsay is exempt from the hearsay and opinion rules as stated",
+        "inputs": [
+          "probate_grant",
+          "death_date",
+          "testamentary_document",
+          "civil_proceeding",
+          "conviction",
+          "review_instituted",
+          "appeal_instituted",
+          "pardon_given"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "probate_grant",
+              "value": true
+            },
+            {
+              "input": "death_date",
+              "value": true
+            },
+            {
+              "input": "testamentary_document",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "civil_proceeding",
+              "value": true
+            },
+            {
+              "input": "conviction",
+              "value": true
+            },
+            {
+              "input": "review_instituted",
+              "value": false
+            },
+            {
+              "input": "appeal_instituted",
+              "value": false
+            },
+            {
+              "input": "pardon_given",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "hearsay_rule",
+          "opinion_rule",
+          "conviction_review",
+          "pardon_status"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "probate_grant"
+              },
+              {
+                "var": "death_date"
+              },
+              {
+                "var": "testamentary_document"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "civil_proceeding"
+              },
+              {
+                "var": "conviction"
+              },
+              {
+                "not": {
+                  "var": "review_instituted"
+                }
+              },
+              {
+                "not": {
+                  "var": "appeal_instituted"
+                }
+              },
+              {
+                "var": "pardon_given"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 224,
+        "sha256": "43db39bdf6b7760359c2447f16d4bcef99e296e1d085ff7c2bec5b5bc21d4b79",
+        "truth_table_rows": 256,
+        "true_rows": 39,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_probate_convictions_hearsay_exception (arg_probate_grant arg_death_date arg_testamentary_document arg_civil_proceeding arg_conviction arg_review_instituted arg_appeal_instituted arg_pardon_given : Bool) : Bool :=\n  ((arg_probate_grant && arg_death_date && arg_testamentary_document) || (arg_civil_proceeding && arg_conviction && (!arg_review_instituted) && (!arg_appeal_instituted) && arg_pardon_given))\ntheorem candidate_probate_convictions_hearsay_exception_has_true_case : candidate_probate_convictions_hearsay_exception false false false true true false false true = true := by decide\ntheorem candidate_probate_convictions_hearsay_exception_has_false_case : candidate_probate_convictions_hearsay_exception false false false false false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "93": {
+      "binding": {
+        "section": "93",
+        "provision_key": "v3:62b735398b2a3a2ed0cbb2b411a82c00c191dff51a7ee6b70395d35ef9b84ba3",
+        "sha256": "42e61e42d3166620ba5d09ba7d95d7b97aeb2a84f8bf50438bee83da00276b4a"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2406.02,
+            "prompt_sha256": "bfca038a8822f63220a86e9752ddb5c3a34f1b9c1a547894d09003b084c2ebb3",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 370,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 218,
+            "load_duration_ns": 138360162
+          },
+          "error": "inputs must be distinct short lowercase identifiers"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 1788.28,
+            "prompt_sha256": "b628ae352b93e0fdb7834fa00927aea5626bd336bade4395d7fa551b3025bd72",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 387,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 146,
+            "load_duration_ns": 135369477
+          }
+        }
+      ],
+      "candidate": {
+        "name": "savings_applies",
+        "meaning": "true means the law or judgment is not affected by this Part",
+        "inputs": [
+          "law_defamation_evidence",
+          "judgment_in_rem",
+          "res_judicata_estoppel"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "law_defamation_evidence",
+              "value": true
+            },
+            {
+              "input": "judgment_in_rem",
+              "value": true
+            },
+            {
+              "input": "res_judicata_estoppel",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L2, L3, L4",
+        "limitations": [
+          "admissibility of evidence not modeled",
+          "effect of conviction not modeled",
+          "specific legal terms not modeled"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "law_defamation_evidence"
+          },
+          {
+            "var": "judgment_in_rem"
+          },
+          {
+            "var": "res_judicata_estoppel"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 11,
+        "end": 240,
+        "sha256": "34705e9398a7c83402202ef80e6fb5e35a70a81d498d255f709210972e238709",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L2",
+          "L3",
+          "L4"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_savings_applies (arg_law_defamation_evidence arg_judgment_in_rem arg_res_judicata_estoppel : Bool) : Bool :=\n  (arg_law_defamation_evidence && arg_judgment_in_rem && arg_res_judicata_estoppel)\ntheorem candidate_savings_applies_has_true_case : candidate_savings_applies true true true = true := by decide\ntheorem candidate_savings_applies_has_false_case : candidate_savings_applies false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

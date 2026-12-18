@@ -1,0 +1,121 @@
+{
+  "source_key": "evidence-act-1995",
+  "version_id": "C2025C00340",
+  "source_sha256": "d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313",
+  "provision": "92",
+  "provision_key": "v3:3e3a1c215a129ffe454e9fc6788059254c95dcd1255398b4f1d4296c6d47f1fc",
+  "provision_sha256": "e91206eb62b1fc657d7c8c68fc2d01398459d1aefe90c485a733b4a30c33d8df",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "92": {
+      "start": 0,
+      "end": 802,
+      "sha256": "e91206eb62b1fc657d7c8c68fc2d01398459d1aefe90c485a733b4a30c33d8df"
+    },
+    "92(1)": {
+      "start": 14,
+      "end": 274,
+      "sha256": "eeb77c99d8ac7eb0ee2ba7822224597949748e977496465de9c5c591f8a12015"
+    },
+    "92(2)": {
+      "start": 275,
+      "end": 696,
+      "sha256": "8acba099b141bf0789521a39c09498f49c14061bf437f67a99ca0523125bb822"
+    },
+    "92(3)": {
+      "start": 697,
+      "end": 802,
+      "sha256": "369bd27351eb04a19df6f5875a95312a0cb69e0b0578b1690a92dd71cf904d8f"
+    }
+  },
+  "rules": [
+    {
+      "id": "evidence_judgments_probate_exception",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "probateAdministrationOrSimilarCourtOrder",
+        "toProveDeathOrDate",
+        "toProveDueExecution"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "probateAdministrationOrSimilarCourtOrder"
+          },
+          {
+            "or": [
+              {
+                "var": "toProveDeathOrDate"
+              },
+              {
+                "var": "toProveDueExecution"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Section 91(1) does not prevent admission or use of a grant of probate, letters of administration or similar court order to prove death, date of death or due execution of a testamentary document.",
+      "passage_ids": [
+        "92(1)"
+      ]
+    },
+    {
+      "id": "evidence_judgments_conviction_exception",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "civil",
+        "partyOrPredecessorConvicted",
+        "pendingReviewOrAppeal",
+        "quashedOrSetAside",
+        "pardoned"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "civil"
+          },
+          {
+            "var": "partyOrPredecessorConvicted"
+          },
+          {
+            "not": {
+              "or": [
+                {
+                  "var": "pendingReviewOrAppeal"
+                },
+                {
+                  "var": "quashedOrSetAside"
+                },
+                {
+                  "var": "pardoned"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "review_note": "In civil proceedings section 91(1) does not prevent evidence of a conviction of a party or a person through or under whom a party claims, except a pending review or appeal, a quashed or set-aside conviction, or a pardoned conviction.",
+      "passage_ids": [
+        "92(2)"
+      ]
+    },
+    {
+      "id": "evidence_judgments_hearsay_opinion_exception",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "evidenceOfKindReferredToInSection"
+      ],
+      "formula": {
+        "var": "evidenceOfKindReferredToInSection"
+      },
+      "review_note": "The hearsay and opinion rules do not apply to evidence of a kind referred to in section 92. The caller must establish the applicable kind and conditions.",
+      "passage_ids": [
+        "92(3)"
+      ]
+    }
+  ]
+}

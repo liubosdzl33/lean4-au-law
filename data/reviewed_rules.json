@@ -213417,6 +213417,188 @@
       "excerpt_sha256": "22ff5cda34fd2624f0b0191bd02716e0d3e10cb2a8e06072bc76e91f9c8e1cd9",
       "reviewed_on": "2026-12-19",
       "locator": "Chapter 3 — Admissibility of evidence / Part 3.4 — Admissions / section 90 Discretion to exclude admissions"
+    },
+    {
+      "id": "evidence_judgments_decision_bar",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Evidence of a decision or finding of fact in an Australian or overseas proceeding is not admissible to prove a fact in issue in that proceeding, subject to exceptions.",
+      "boolean_inputs": [
+        "decisionOrFinding",
+        "australianOrOverseasProceeding",
+        "factInIssueInThatProceeding"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "decisionOrFinding"
+          },
+          {
+            "var": "australianOrOverseasProceeding"
+          },
+          {
+            "var": "factInIssueInThatProceeding"
+          }
+        ]
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "91",
+      "provision_key": "v3:29589c752fb868fd46de31fdd30919f3e956260c4debb74d597354c4ec342951",
+      "extractor_version": 5,
+      "excerpt_sha256": "359c36bb89cfb0c47c6aabbfc79bb7c07449183f84c70dbb5a3e07db87d75a66",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.5 — Evidence of judgments and convictions / section 91 Exclusion of evidence of judgments and convictions / subsection (1)"
+    },
+    {
+      "id": "evidence_judgments_other_use_bar",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Evidence inadmissible under this Part to prove a fact may not be used to prove it even if relevant for another purpose.",
+      "boolean_inputs": [
+        "inadmissibleForFactUnderPart",
+        "usedToProveThatFact"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "inadmissibleForFactUnderPart"
+          },
+          {
+            "var": "usedToProveThatFact"
+          }
+        ]
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "91",
+      "provision_key": "v3:29589c752fb868fd46de31fdd30919f3e956260c4debb74d597354c4ec342951",
+      "extractor_version": 5,
+      "excerpt_sha256": "359c36bb89cfb0c47c6aabbfc79bb7c07449183f84c70dbb5a3e07db87d75a66",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.5 — Evidence of judgments and convictions / section 91 Exclusion of evidence of judgments and convictions / subsection (2)"
+    },
+    {
+      "id": "evidence_judgments_probate_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 91(1) does not prevent admission or use of a grant of probate, letters of administration or similar court order to prove death, date of death or due execution of a testamentary document.",
+      "boolean_inputs": [
+        "probateAdministrationOrSimilarCourtOrder",
+        "toProveDeathOrDate",
+        "toProveDueExecution"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "probateAdministrationOrSimilarCourtOrder"
+          },
+          {
+            "or": [
+              {
+                "var": "toProveDeathOrDate"
+              },
+              {
+                "var": "toProveDueExecution"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "92",
+      "provision_key": "v3:3e3a1c215a129ffe454e9fc6788059254c95dcd1255398b4f1d4296c6d47f1fc",
+      "extractor_version": 5,
+      "excerpt_sha256": "e91206eb62b1fc657d7c8c68fc2d01398459d1aefe90c485a733b4a30c33d8df",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.5 — Evidence of judgments and convictions / section 92 Exceptions / subsection (1)"
+    },
+    {
+      "id": "evidence_judgments_conviction_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "In civil proceedings section 91(1) does not prevent evidence of a conviction of a party or a person through or under whom a party claims, except a pending review or appeal, a quashed or set-aside conviction, or a pardoned conviction.",
+      "boolean_inputs": [
+        "civil",
+        "partyOrPredecessorConvicted",
+        "pendingReviewOrAppeal",
+        "quashedOrSetAside",
+        "pardoned"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "civil"
+          },
+          {
+            "var": "partyOrPredecessorConvicted"
+          },
+          {
+            "not": {
+              "or": [
+                {
+                  "var": "pendingReviewOrAppeal"
+                },
+                {
+                  "var": "quashedOrSetAside"
+                },
+                {
+                  "var": "pardoned"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "92",
+      "provision_key": "v3:3e3a1c215a129ffe454e9fc6788059254c95dcd1255398b4f1d4296c6d47f1fc",
+      "extractor_version": 5,
+      "excerpt_sha256": "e91206eb62b1fc657d7c8c68fc2d01398459d1aefe90c485a733b4a30c33d8df",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.5 — Evidence of judgments and convictions / section 92 Exceptions / subsection (2)"
+    },
+    {
+      "id": "evidence_judgments_hearsay_opinion_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The hearsay and opinion rules do not apply to evidence of a kind referred to in section 92. The caller must establish the applicable kind and conditions.",
+      "boolean_inputs": [
+        "evidenceOfKindReferredToInSection"
+      ],
+      "formula": {
+        "var": "evidenceOfKindReferredToInSection"
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "92",
+      "provision_key": "v3:3e3a1c215a129ffe454e9fc6788059254c95dcd1255398b4f1d4296c6d47f1fc",
+      "extractor_version": 5,
+      "excerpt_sha256": "e91206eb62b1fc657d7c8c68fc2d01398459d1aefe90c485a733b4a30c33d8df",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.5 — Evidence of judgments and convictions / section 92 Exceptions / subsection (3)"
+    },
+    {
+      "id": "evidence_judgments_savings",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "This Part does not affect a law about admission or effect of conviction evidence in defamation proceedings, a judgment in rem, or the law of res judicata or issue estoppel. The result identifies a saved category.",
+      "boolean_inputs": [
+        "defamationConvictionLaw",
+        "judgmentInRem",
+        "resJudicataOrIssueEstoppelLaw"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "defamationConvictionLaw"
+          },
+          {
+            "var": "judgmentInRem"
+          },
+          {
+            "var": "resJudicataOrIssueEstoppelLaw"
+          }
+        ]
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "93",
+      "provision_key": "v3:62b735398b2a3a2ed0cbb2b411a82c00c191dff51a7ee6b70395d35ef9b84ba3",
+      "extractor_version": 5,
+      "excerpt_sha256": "42e61e42d3166620ba5d09ba7d95d7b97aeb2a84f8bf50438bee83da00276b4a",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.5 — Evidence of judgments and convictions / section 93 Savings"
     }
   ]
 }

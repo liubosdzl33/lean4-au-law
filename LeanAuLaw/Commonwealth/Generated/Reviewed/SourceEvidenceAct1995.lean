@@ -6097,6 +6097,129 @@ theorem evidence_admissions_discretion_to_exclude_depends_on_unfairToDefendantHa
 theorem evidence_admissions_discretion_to_exclude_rejecting_assignment :
     evidence_admissions_discretion_to_exclude false false false = false := rfl
 
+/- Reviewed on 2026-12-19. Evidence of a decision or finding of fact in an Australian or overseas proceeding is not admissible to prove a fact in issue in that proceeding, subject to exceptions.
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.5 — Evidence of judgments and convictions / section 91 Exclusion of evidence of judgments and convictions / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: 359c36bb89cfb0c47c6aabbfc79bb7c07449183f84c70dbb5a3e07db87d75a66. -/
+def evidence_judgments_decision_bar (decisionOrFinding australianOrOverseasProceeding factInIssueInThatProceeding : Bool) : Bool :=
+  (decisionOrFinding && australianOrOverseasProceeding && factInIssueInThatProceeding)
+theorem evidence_judgments_decision_bar_satisfying_assignment :
+    evidence_judgments_decision_bar true true true = true := rfl
+theorem evidence_judgments_decision_bar_depends_on_decisionOrFinding :
+    (evidence_judgments_decision_bar false true true = false) ∧
+      evidence_judgments_decision_bar true true true = true := by constructor <;> rfl
+theorem evidence_judgments_decision_bar_depends_on_australianOrOverseasProceeding :
+    (evidence_judgments_decision_bar true false true = false) ∧
+      evidence_judgments_decision_bar true true true = true := by constructor <;> rfl
+theorem evidence_judgments_decision_bar_depends_on_factInIssueInThatProceeding :
+    (evidence_judgments_decision_bar true true false = false) ∧
+      evidence_judgments_decision_bar true true true = true := by constructor <;> rfl
+theorem evidence_judgments_decision_bar_rejecting_assignment :
+    evidence_judgments_decision_bar false false false = false := rfl
+
+/- Reviewed on 2026-12-19. Evidence inadmissible under this Part to prove a fact may not be used to prove it even if relevant for another purpose.
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.5 — Evidence of judgments and convictions / section 91 Exclusion of evidence of judgments and convictions / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: 359c36bb89cfb0c47c6aabbfc79bb7c07449183f84c70dbb5a3e07db87d75a66. -/
+def evidence_judgments_other_use_bar (inadmissibleForFactUnderPart usedToProveThatFact : Bool) : Bool :=
+  (inadmissibleForFactUnderPart && usedToProveThatFact)
+theorem evidence_judgments_other_use_bar_satisfying_assignment :
+    evidence_judgments_other_use_bar true true = true := rfl
+theorem evidence_judgments_other_use_bar_depends_on_inadmissibleForFactUnderPart :
+    (evidence_judgments_other_use_bar false true = false) ∧
+      evidence_judgments_other_use_bar true true = true := by constructor <;> rfl
+theorem evidence_judgments_other_use_bar_depends_on_usedToProveThatFact :
+    (evidence_judgments_other_use_bar true false = false) ∧
+      evidence_judgments_other_use_bar true true = true := by constructor <;> rfl
+theorem evidence_judgments_other_use_bar_rejecting_assignment :
+    evidence_judgments_other_use_bar false false = false := rfl
+
+/- Reviewed on 2026-12-19. Section 91(1) does not prevent admission or use of a grant of probate, letters of administration or similar court order to prove death, date of death or due execution of a testamentary document.
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.5 — Evidence of judgments and convictions / section 92 Exceptions / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: e91206eb62b1fc657d7c8c68fc2d01398459d1aefe90c485a733b4a30c33d8df. -/
+def evidence_judgments_probate_exception (probateAdministrationOrSimilarCourtOrder toProveDeathOrDate toProveDueExecution : Bool) : Bool :=
+  (probateAdministrationOrSimilarCourtOrder && (toProveDeathOrDate || toProveDueExecution))
+theorem evidence_judgments_probate_exception_satisfying_assignment :
+    evidence_judgments_probate_exception true false true = true := rfl
+theorem evidence_judgments_probate_exception_depends_on_probateAdministrationOrSimilarCourtOrder :
+    (evidence_judgments_probate_exception false false true = false) ∧
+      evidence_judgments_probate_exception true false true = true := by constructor <;> rfl
+theorem evidence_judgments_probate_exception_depends_on_toProveDeathOrDate :
+    (evidence_judgments_probate_exception true false false = false) ∧
+      evidence_judgments_probate_exception true true false = true := by constructor <;> rfl
+theorem evidence_judgments_probate_exception_depends_on_toProveDueExecution :
+    (evidence_judgments_probate_exception true false false = false) ∧
+      evidence_judgments_probate_exception true false true = true := by constructor <;> rfl
+theorem evidence_judgments_probate_exception_rejecting_assignment :
+    evidence_judgments_probate_exception false false false = false := rfl
+
+/- Reviewed on 2026-12-19. In civil proceedings section 91(1) does not prevent evidence of a conviction of a party or a person through or under whom a party claims, except a pending review or appeal, a quashed or set-aside conviction, or a pardoned conviction.
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.5 — Evidence of judgments and convictions / section 92 Exceptions / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: e91206eb62b1fc657d7c8c68fc2d01398459d1aefe90c485a733b4a30c33d8df. -/
+def evidence_judgments_conviction_exception (civil partyOrPredecessorConvicted pendingReviewOrAppeal quashedOrSetAside pardoned : Bool) : Bool :=
+  (civil && partyOrPredecessorConvicted && (!(pendingReviewOrAppeal || quashedOrSetAside || pardoned)))
+theorem evidence_judgments_conviction_exception_satisfying_assignment :
+    evidence_judgments_conviction_exception true true false false false = true := rfl
+theorem evidence_judgments_conviction_exception_depends_on_civil :
+    (evidence_judgments_conviction_exception false true false false false = false) ∧
+      evidence_judgments_conviction_exception true true false false false = true := by constructor <;> rfl
+theorem evidence_judgments_conviction_exception_depends_on_partyOrPredecessorConvicted :
+    (evidence_judgments_conviction_exception true false false false false = false) ∧
+      evidence_judgments_conviction_exception true true false false false = true := by constructor <;> rfl
+theorem evidence_judgments_conviction_exception_depends_on_pendingReviewOrAppeal :
+    (evidence_judgments_conviction_exception true true false false false = true) ∧
+      evidence_judgments_conviction_exception true true true false false = false := by constructor <;> rfl
+theorem evidence_judgments_conviction_exception_depends_on_quashedOrSetAside :
+    (evidence_judgments_conviction_exception true true false false false = true) ∧
+      evidence_judgments_conviction_exception true true false true false = false := by constructor <;> rfl
+theorem evidence_judgments_conviction_exception_depends_on_pardoned :
+    (evidence_judgments_conviction_exception true true false false false = true) ∧
+      evidence_judgments_conviction_exception true true false false true = false := by constructor <;> rfl
+theorem evidence_judgments_conviction_exception_rejecting_assignment :
+    evidence_judgments_conviction_exception false false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The hearsay and opinion rules do not apply to evidence of a kind referred to in section 92. The caller must establish the applicable kind and conditions.
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.5 — Evidence of judgments and convictions / section 92 Exceptions / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: e91206eb62b1fc657d7c8c68fc2d01398459d1aefe90c485a733b4a30c33d8df. -/
+def evidence_judgments_hearsay_opinion_exception (evidenceOfKindReferredToInSection : Bool) : Bool :=
+  evidenceOfKindReferredToInSection
+theorem evidence_judgments_hearsay_opinion_exception_satisfying_assignment :
+    evidence_judgments_hearsay_opinion_exception true = true := rfl
+theorem evidence_judgments_hearsay_opinion_exception_depends_on_evidenceOfKindReferredToInSection :
+    (evidence_judgments_hearsay_opinion_exception false = false) ∧
+      evidence_judgments_hearsay_opinion_exception true = true := by constructor <;> rfl
+theorem evidence_judgments_hearsay_opinion_exception_rejecting_assignment :
+    evidence_judgments_hearsay_opinion_exception false = false := rfl
+
+/- Reviewed on 2026-12-19. This Part does not affect a law about admission or effect of conviction evidence in defamation proceedings, a judgment in rem, or the law of res judicata or issue estoppel. The result identifies a saved category.
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.5 — Evidence of judgments and convictions / section 93 Savings.
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: 42e61e42d3166620ba5d09ba7d95d7b97aeb2a84f8bf50438bee83da00276b4a. -/
+def evidence_judgments_savings (defamationConvictionLaw judgmentInRem resJudicataOrIssueEstoppelLaw : Bool) : Bool :=
+  (defamationConvictionLaw || judgmentInRem || resJudicataOrIssueEstoppelLaw)
+theorem evidence_judgments_savings_satisfying_assignment :
+    evidence_judgments_savings false false true = true := rfl
+theorem evidence_judgments_savings_depends_on_defamationConvictionLaw :
+    (evidence_judgments_savings false false false = false) ∧
+      evidence_judgments_savings true false false = true := by constructor <;> rfl
+theorem evidence_judgments_savings_depends_on_judgmentInRem :
+    (evidence_judgments_savings false false false = false) ∧
+      evidence_judgments_savings false true false = true := by constructor <;> rfl
+theorem evidence_judgments_savings_depends_on_resJudicataOrIssueEstoppelLaw :
+    (evidence_judgments_savings false false false = false) ∧
+      evidence_judgments_savings false false true = true := by constructor <;> rfl
+theorem evidence_judgments_savings_rejecting_assignment :
+    evidence_judgments_savings false false false = false := rfl
+
 def evidence_act_1995_s135_discretionary_refusal_ground_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
     match inputs with
@@ -9324,5 +9447,77 @@ theorem evidence_admissions_discretion_to_exclude_input_assignments_are_distinct
 theorem evidence_admissions_discretion_to_exclude_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
 theorem evidence_admissions_discretion_to_exclude_truth_table_true_count : booleanTrueCount evidence_admissions_discretion_to_exclude_truth_table = 1 := by decide
 theorem evidence_admissions_discretion_to_exclude_truth_table_false_count : booleanFalseCount evidence_admissions_discretion_to_exclude_truth_table = 7 := by decide
+
+def evidence_judgments_decision_bar_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [decisionOrFinding, australianOrOverseasProceeding, factInIssueInThatProceeding] =>
+        evidence_judgments_decision_bar decisionOrFinding australianOrOverseasProceeding factInIssueInThatProceeding
+    | _ => false)
+theorem evidence_judgments_decision_bar_truth_table_row_count : evidence_judgments_decision_bar_truth_table.length = 8 := by simp [evidence_judgments_decision_bar_truth_table, booleanAssignments_length]
+theorem evidence_judgments_decision_bar_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem evidence_judgments_decision_bar_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem evidence_judgments_decision_bar_truth_table_true_count : booleanTrueCount evidence_judgments_decision_bar_truth_table = 1 := by decide
+theorem evidence_judgments_decision_bar_truth_table_false_count : booleanFalseCount evidence_judgments_decision_bar_truth_table = 7 := by decide
+
+def evidence_judgments_other_use_bar_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [inadmissibleForFactUnderPart, usedToProveThatFact] =>
+        evidence_judgments_other_use_bar inadmissibleForFactUnderPart usedToProveThatFact
+    | _ => false)
+theorem evidence_judgments_other_use_bar_truth_table_row_count : evidence_judgments_other_use_bar_truth_table.length = 4 := by simp [evidence_judgments_other_use_bar_truth_table, booleanAssignments_length]
+theorem evidence_judgments_other_use_bar_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem evidence_judgments_other_use_bar_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem evidence_judgments_other_use_bar_truth_table_true_count : booleanTrueCount evidence_judgments_other_use_bar_truth_table = 1 := by decide
+theorem evidence_judgments_other_use_bar_truth_table_false_count : booleanFalseCount evidence_judgments_other_use_bar_truth_table = 3 := by decide
+
+def evidence_judgments_probate_exception_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [probateAdministrationOrSimilarCourtOrder, toProveDeathOrDate, toProveDueExecution] =>
+        evidence_judgments_probate_exception probateAdministrationOrSimilarCourtOrder toProveDeathOrDate toProveDueExecution
+    | _ => false)
+theorem evidence_judgments_probate_exception_truth_table_row_count : evidence_judgments_probate_exception_truth_table.length = 8 := by simp [evidence_judgments_probate_exception_truth_table, booleanAssignments_length]
+theorem evidence_judgments_probate_exception_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem evidence_judgments_probate_exception_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem evidence_judgments_probate_exception_truth_table_true_count : booleanTrueCount evidence_judgments_probate_exception_truth_table = 3 := by decide
+theorem evidence_judgments_probate_exception_truth_table_false_count : booleanFalseCount evidence_judgments_probate_exception_truth_table = 5 := by decide
+
+def evidence_judgments_conviction_exception_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [civil, partyOrPredecessorConvicted, pendingReviewOrAppeal, quashedOrSetAside, pardoned] =>
+        evidence_judgments_conviction_exception civil partyOrPredecessorConvicted pendingReviewOrAppeal quashedOrSetAside pardoned
+    | _ => false)
+theorem evidence_judgments_conviction_exception_truth_table_row_count : evidence_judgments_conviction_exception_truth_table.length = 32 := by simp [evidence_judgments_conviction_exception_truth_table, booleanAssignments_length]
+theorem evidence_judgments_conviction_exception_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem evidence_judgments_conviction_exception_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem evidence_judgments_conviction_exception_truth_table_true_count : booleanTrueCount evidence_judgments_conviction_exception_truth_table = 1 := by decide
+theorem evidence_judgments_conviction_exception_truth_table_false_count : booleanFalseCount evidence_judgments_conviction_exception_truth_table = 31 := by decide
+
+def evidence_judgments_hearsay_opinion_exception_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [evidenceOfKindReferredToInSection] =>
+        evidence_judgments_hearsay_opinion_exception evidenceOfKindReferredToInSection
+    | _ => false)
+theorem evidence_judgments_hearsay_opinion_exception_truth_table_row_count : evidence_judgments_hearsay_opinion_exception_truth_table.length = 2 := by simp [evidence_judgments_hearsay_opinion_exception_truth_table, booleanAssignments_length]
+theorem evidence_judgments_hearsay_opinion_exception_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem evidence_judgments_hearsay_opinion_exception_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem evidence_judgments_hearsay_opinion_exception_truth_table_true_count : booleanTrueCount evidence_judgments_hearsay_opinion_exception_truth_table = 1 := by decide
+theorem evidence_judgments_hearsay_opinion_exception_truth_table_false_count : booleanFalseCount evidence_judgments_hearsay_opinion_exception_truth_table = 1 := by decide
+
+def evidence_judgments_savings_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [defamationConvictionLaw, judgmentInRem, resJudicataOrIssueEstoppelLaw] =>
+        evidence_judgments_savings defamationConvictionLaw judgmentInRem resJudicataOrIssueEstoppelLaw
+    | _ => false)
+theorem evidence_judgments_savings_truth_table_row_count : evidence_judgments_savings_truth_table.length = 8 := by simp [evidence_judgments_savings_truth_table, booleanAssignments_length]
+theorem evidence_judgments_savings_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem evidence_judgments_savings_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem evidence_judgments_savings_truth_table_true_count : booleanTrueCount evidence_judgments_savings_truth_table = 7 := by decide
+theorem evidence_judgments_savings_truth_table_false_count : booleanFalseCount evidence_judgments_savings_truth_table = 1 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

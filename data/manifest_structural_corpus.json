@@ -22,6 +22,7 @@
     "data/campaign_manifests/national-health-act-1953-C2026C00540.json": "c8a70d9990f65a606d1b5006cfaef72bf8087098fe8859cf3089eca345e935df",
     "data/campaign_manifests/ombudsman-act-1976-C2026C00475.json": "feef4154cd6e946f4d7c68dc4b16fe2a988d071fc00e6733965f89eda08b8703",
     "data/campaign_manifests/privacy-act-1988-C2026C00555.json": "1657b7db6ff2efedefc03656d675e6f76f52e52cf49cf0b18f46fd02cabdb293",
+    "data/campaign_manifests/public-governance-reporting-C2026C00499.json": "6e594ca6184643ee7ab87a47838673d208cf9f54106f99cb20aef7bda657d799",
     "data/campaign_manifests/social-security-act-1991-C2026C00519.json": "f27af53503a9d9b379d94da5c5619c7e6c69f3cbbd4478d7841dfa844938eae7",
     "data/campaign_manifests/taxation-administration-act-1953-C2026C00516.json": "74700d2f1b5e0aba9ffcde1234847965571990a3991fb864ec16efcc92abfd51"
   },
@@ -516,6 +517,36 @@
       "sha256": "63036cacf9f4ad331ab0312f9fd1821cceb21815def95a2a1b4a60e2b764514a",
       "origin_manifest": "data/campaign_manifests/ombudsman-act-1976-C2026C00475.json",
       "module_name": "SourceOmbudsmanAct1976"
+    },
+    {
+      "key": "public-governance-performance-and-accountability-act-2013",
+      "title": "Public Governance, Performance and Accountability Act 2013",
+      "series_id": "C2013A00123",
+      "version_id": "C2026C00499",
+      "version_date": "2026-12-01",
+      "status": "inForce",
+      "status_as_at": "2026-12-19",
+      "format": "epub",
+      "display_url": "https://www.legislation.gov.au/C2013A00123/2026-12-01/2026-12-01/text/original/epub/OEBPS/document_1/document_1.html",
+      "url": "https://www.legislation.gov.au/C2013A00123/2026-12-01/2026-12-01/text/original/epub",
+      "sha256": "8a305f2c72f7ae4389c5102fcd4980e53a553de76c2bf7109839d70f088de7fe",
+      "origin_manifest": "data/campaign_manifests/public-governance-reporting-C2026C00499.json",
+      "module_name": "SourcePublicGovernancePerformanceAndAccountabilityAct2013"
+    },
+    {
+      "key": "public-governance-performance-and-accountability-rule-2014",
+      "title": "Public Governance, Performance and Accountability Rule 2014",
+      "series_id": "F2014L00911",
+      "version_id": "F2026C01353",
+      "version_date": "2026-12-01",
+      "status": "inForce",
+      "status_as_at": "2026-12-19",
+      "format": "epub",
+      "display_url": "https://www.legislation.gov.au/F2014L00911/2026-12-01/2026-12-01/text/original/epub/OEBPS/document_1/document_1.html",
+      "url": "https://www.legislation.gov.au/F2014L00911/2026-12-01/2026-12-01/text/original/epub",
+      "sha256": "f605c98d4daae48b680cb4dd655c4677171f3c2b977c22f2f090f9fe4a43677d",
+      "origin_manifest": "data/campaign_manifests/public-governance-reporting-C2026C00499.json",
+      "module_name": "SourcePublicGovernancePerformanceAndAccountabilityRule2014"
     }
   ],
   "limits": "Pinned versions from reviewed and campaign manifests. Presence does not imply substantive formalisation."

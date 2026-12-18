@@ -1,0 +1,35 @@
+{
+  "source_key": "public-governance-performance-and-accountability-act-2013",
+  "version_id": "C2026C00499",
+  "source_sha256": "8a305f2c72f7ae4389c5102fcd4980e53a553de76c2bf7109839d70f088de7fe",
+  "source_url": "https://www.legislation.gov.au/C2013A00123/2026-12-01/2026-12-01/text/original/epub",
+  "model_path": "LeanAuLaw/Commonwealth/PublicGovernanceReporting.lean",
+  "extractor": "commonwealth-provisions-v5",
+  "sections": {
+    "38": {
+      "locator": "Chapter 2 \u2014 Commonwealth entities and the Commonwealth / Part 2 \u2011 3 \u2014 Planning, performance and accountability / Division 3 \u2014 Performance of Commonwealth entities / section 38 Measuring and assessing performance of Commonwealth entities",
+      "provision_key": "v3:1f8e586672f760044dfc2b35115757eaaca987643f7aa665b1c40ab609e0063b",
+      "text_sha256": "8ce739316d98046841f3dc8ddc54634cd23d6a7f5b0e48e3a54b96fd56996e5b"
+    },
+    "39": {
+      "locator": "Chapter 2 \u2014 Commonwealth entities and the Commonwealth / Part 2 \u2011 3 \u2014 Planning, performance and accountability / Division 3 \u2014 Performance of Commonwealth entities / section 39 Annual performance statements for Commonwealth entities",
+      "provision_key": "v3:4b6a5e061a95d33f71b5bd9797238195ce5070acef55f5dea8f7caa0c2376645",
+      "text_sha256": "ac7e16e94517beba6af66de0f13c958f6551c2e5517fa1167a71b7c9ce95033d"
+    },
+    "42": {
+      "locator": "Chapter 2 \u2014 Commonwealth entities and the Commonwealth / Part 2 \u2011 3 \u2014 Planning, performance and accountability / Division 4 \u2014 Financial reporting and auditing for Commonwealth entities / section 42 Annual financial statements for Commonwealth entities",
+      "provision_key": "v3:96dc6fba7b1ecd1953b9de0577ba784912f2873c40a68641b09cc74737ff8c52",
+      "text_sha256": "4b7d3450a4ce90391743ca89e689cc8e24f3cacdb0c67f75a3b1f72760dce974"
+    },
+    "43": {
+      "locator": "Chapter 2 \u2014 Commonwealth entities and the Commonwealth / Part 2 \u2011 3 \u2014 Planning, performance and accountability / Division 4 \u2014 Financial reporting and auditing for Commonwealth entities / section 43 Audit of annual financial statements for Commonwealth entities",
+      "provision_key": "v3:a39d0a7078c482539b546a2caf45e6e2c82bf07d6873b8d7b03f61bbf02997d2",
+      "text_sha256": "49d5f7f7258a58c950342aee931eb43560c3bbee87cc98082c3207929250031b"
+    },
+    "46": {
+      "locator": "Chapter 2 \u2014 Commonwealth entities and the Commonwealth / Part 2 \u2011 3 \u2014 Planning, performance and accountability / Division 6 \u2014 Annual report for Commonwealth entities / section 46 Annual report for Commonwealth entities",
+      "provision_key": "v3:1791c3c99929116981fc922396709a15a84474629a441de214c65b7bb3cabf2b",
+      "text_sha256": "60f86dcc9c33656b9e2a7aaa6d7217d49d2e8ef66bb83655db7d8798cc415e0a"
+    }
+  }
+}

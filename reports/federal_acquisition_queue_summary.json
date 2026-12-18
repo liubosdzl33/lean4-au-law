@@ -38,6 +38,7 @@
     "data/campaign_manifests/national-health-act-1953-C2026C00540.json": "c8a70d9990f65a606d1b5006cfaef72bf8087098fe8859cf3089eca345e935df",
     "data/campaign_manifests/ombudsman-act-1976-C2026C00475.json": "feef4154cd6e946f4d7c68dc4b16fe2a988d071fc00e6733965f89eda08b8703",
     "data/campaign_manifests/privacy-act-1988-C2026C00555.json": "1657b7db6ff2efedefc03656d675e6f76f52e52cf49cf0b18f46fd02cabdb293",
+    "data/campaign_manifests/public-governance-reporting-C2026C00499.json": "6e594ca6184643ee7ab87a47838673d208cf9f54106f99cb20aef7bda657d799",
     "data/campaign_manifests/social-security-act-1991-C2026C00519.json": "f27af53503a9d9b379d94da5c5619c7e6c69f3cbbd4478d7841dfa844938eae7",
     "data/campaign_manifests/taxation-administration-act-1953-C2026C00516.json": "74700d2f1b5e0aba9ffcde1234847965571990a3991fb864ec16efcc92abfd51",
     "data/reviewed_rules.json": "7206102dc594871fe6417052c7ec06fa093db3a5c4f93c168b8bb57b899a3056"
@@ -57,17 +58,17 @@
   "stage_counts": {
     "current_version_missing": 27,
     "has_reviewed_rules": 18,
-    "pinned_needs_review": 9,
+    "pinned_needs_review": 10,
     "registered_version_missing": 269,
-    "source_pin_missing": 51374,
+    "source_pin_missing": 51373,
     "title_metadata_missing": 54
   },
   "collection_stage_counts": {
     "Act": {
       "has_reviewed_rules": 15,
-      "pinned_needs_review": 9,
+      "pinned_needs_review": 10,
       "registered_version_missing": 141,
-      "source_pin_missing": 4634
+      "source_pin_missing": 4633
     },
     "AdministrativeArrangementsOrder": {
       "source_pin_missing": 1
@@ -102,9 +103,9 @@
   },
   "principal_act_stage_counts": {
     "has_reviewed_rules": 15,
-    "pinned_needs_review": 9,
+    "pinned_needs_review": 10,
     "registered_version_missing": 17,
-    "source_pin_missing": 1223
+    "source_pin_missing": 1222
   },
   "first_queue_rows": [
     {
@@ -271,6 +272,30 @@
           "key": "administrative-decisions-judicial-review-act-1977",
           "version_id": "C2026C00448",
           "sha256": "9011e6afbe86f5d27d02473ec0f408a925185d40dac50aa08b7ac3f4a3ce3328"
+        }
+      ],
+      "reviewed_rule_count": 0
+    },
+    {
+      "title_id": "C2013A00123",
+      "titles": [
+        "Public Governance, Performance and Accountability Act 2013"
+      ],
+      "collection": "Act",
+      "principal": true,
+      "stage": "pinned_needs_review",
+      "next_action": "Verify cached text and queue provisions for review.",
+      "current_versions": [
+        {
+          "register_id": "C2026C00499",
+          "start": "2026-12-01T00:00:00"
+        }
+      ],
+      "matching_pins": [
+        {
+          "key": "public-governance-performance-and-accountability-act-2013",
+          "version_id": "C2026C00499",
+          "sha256": "8a305f2c72f7ae4389c5102fcd4980e53a553de76c2bf7109839d70f088de7fe"
         }
       ],
       "reviewed_rule_count": 0
@@ -562,30 +587,6 @@
         }
       ],
       "reviewed_rule_count": 850
-    },
-    {
-      "title_id": "C2004A02562",
-      "titles": [
-        "Freedom of Information Act 1982"
-      ],
-      "collection": "Act",
-      "principal": true,
-      "stage": "has_reviewed_rules",
-      "next_action": "Audit remaining provisions and review gaps for this version.",
-      "current_versions": [
-        {
-          "register_id": "C2026C00433",
-          "start": "2026-09-29T00:00:00"
-        }
-      ],
-      "matching_pins": [
-        {
-          "key": "freedom-of-information-act-1982",
-          "version_id": "C2026C00433",
-          "sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e"
-        }
-      ],
-      "reviewed_rule_count": 200
     }
   ],
   "limits": [

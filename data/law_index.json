@@ -442,6 +442,32 @@
     "manifest": "data/manifest_reviewed_rules.json"
   },
   {
+    "key": "public-governance-performance-and-accountability-act-2013",
+    "title": "Public Governance, Performance and Accountability Act 2013",
+    "jurisdiction": "Commonwealth",
+    "version": "C2026C00499",
+    "date": "2026-12-01",
+    "official_url": "https://www.legislation.gov.au/C2013A00123/2026-12-01/2026-12-01/text/original/epub/OEBPS/document_1/document_1.html",
+    "register_url": "https://www.legislation.gov.au/C2013A00123/2026-12-01/2026-12-01/text/original/epub/OEBPS/document_1/document_1.html",
+    "model_path": "LeanAuLaw/Commonwealth/PublicGovernanceReporting.lean",
+    "structure_path": "LeanAuLaw/Commonwealth/Generated/Structure/SourcePublicGovernancePerformanceAndAccountabilityAct2013.lean",
+    "status": "Selected Lean model",
+    "manifest": "data/campaign_manifests/public-governance-reporting-C2026C00499.json"
+  },
+  {
+    "key": "public-governance-performance-and-accountability-rule-2014",
+    "title": "Public Governance, Performance and Accountability Rule 2014",
+    "jurisdiction": "Commonwealth",
+    "version": "F2026C01353",
+    "date": "2026-12-01",
+    "official_url": "https://www.legislation.gov.au/F2014L00911/2026-12-01/2026-12-01/text/original/epub/OEBPS/document_1/document_1.html",
+    "register_url": "https://www.legislation.gov.au/F2014L00911/2026-12-01/2026-12-01/text/original/epub/OEBPS/document_1/document_1.html",
+    "model_path": "LeanAuLaw/Commonwealth/PublicGovernanceReporting.lean",
+    "structure_path": "LeanAuLaw/Commonwealth/Generated/Structure/SourcePublicGovernancePerformanceAndAccountabilityRule2014.lean",
+    "status": "Selected Lean model",
+    "manifest": "data/campaign_manifests/public-governance-reporting-C2026C00499.json"
+  },
+  {
     "key": "social-security-act-1991",
     "title": "Social Security Act 1991",
     "jurisdiction": "Commonwealth",

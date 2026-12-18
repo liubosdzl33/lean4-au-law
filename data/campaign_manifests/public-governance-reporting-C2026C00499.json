@@ -1,0 +1,40 @@
+{
+  "jurisdiction": "Commonwealth of Australia",
+  "publisher": "Federal Register of Legislation; Office of Parliamentary Counsel",
+  "checked_at": "2026-12-19",
+  "reuse": {
+    "license": "CC BY 4.0, except the Commonwealth Coat of Arms and material otherwise identified as third-party content",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "terms_url": "https://www.legislation.gov.au/terms-of-use",
+    "attribution_template": "Sourced from the Federal Register of Legislation at 2026-12-19. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au."
+  },
+  "sources": [
+    {
+      "key": "public-governance-performance-and-accountability-act-2013",
+      "title": "Public Governance, Performance and Accountability Act 2013",
+      "series_id": "C2013A00123",
+      "version_id": "C2026C00499",
+      "version_date": "2026-12-01",
+      "status": "inForce",
+      "status_as_at": "2026-12-19",
+      "format": "epub",
+      "display_url": "https://www.legislation.gov.au/C2013A00123/2026-12-01/2026-12-01/text/original/epub/OEBPS/document_1/document_1.html",
+      "url": "https://www.legislation.gov.au/C2013A00123/2026-12-01/2026-12-01/text/original/epub",
+      "sha256": "8a305f2c72f7ae4389c5102fcd4980e53a553de76c2bf7109839d70f088de7fe"
+    },
+    {
+      "key": "public-governance-performance-and-accountability-rule-2014",
+      "title": "Public Governance, Performance and Accountability Rule 2014",
+      "series_id": "F2014L00911",
+      "version_id": "F2026C01353",
+      "version_date": "2026-12-01",
+      "status": "inForce",
+      "status_as_at": "2026-12-19",
+      "format": "epub",
+      "display_url": "https://www.legislation.gov.au/F2014L00911/2026-12-01/2026-12-01/text/original/epub/OEBPS/document_1/document_1.html",
+      "url": "https://www.legislation.gov.au/F2014L00911/2026-12-01/2026-12-01/text/original/epub",
+      "sha256": "f605c98d4daae48b680cb4dd655c4677171f3c2b977c22f2f090f9fe4a43677d"
+    }
+  ],
+  "purpose": "Pin the official compilation for structural extraction and gradual source-bound formalisation."
+}

@@ -58,6 +58,13 @@ jobs:
           python3 tools/draft_legislation_registration.py --check
           python3 tools/compare_legislation_registration_drafts.py --check --verify-lean
           lake env lean examples/LegislationScrutinyInteraction.lean
+      - name: Check public governance reporting
+        run: |
+          python3 tools/verify_public_governance_reporting.py --check --verify-lean
+          python3 tools/draft_public_governance_reporting.py --check
+          python3 tools/compare_public_governance_reporting_drafts.py --check --verify-lean
+          python3 tools/compare_pgpa_paragraph_probe.py --check --verify-lean
+          lake env lean examples/PublicGovernanceReportingInteraction.lean
       - name: Check Electoral Act roll routes
         run: |
           python3 tools/verify_electoral_roll_routes.py --check --verify-lean

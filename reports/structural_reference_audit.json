@@ -1,5 +1,5 @@
 {
-  "manifest_sha256": "06ff769600b1cfa8fbad78501ee49b0321f0e3b81fed7ae1baa922e4ce93387f",
+  "manifest_sha256": "b20fb22e5e0246e2f04296b231ddeca0ae92968114405d385b06a91bcc985cce",
   "extractor_version": 5,
   "sources": [
     {
@@ -4653,14 +4653,293 @@
           }
         ]
       }
+    },
+    {
+      "source_key": "public-governance-performance-and-accountability-act-2013",
+      "version_id": "C2026C00499",
+      "source_sha256": "8a305f2c72f7ae4389c5102fcd4980e53a553de76c2bf7109839d70f088de7fe",
+      "counts": {
+        "one_local_label": 70,
+        "qualified_unresolved": 7,
+        "relative_plural_or_subdivision": 62
+      },
+      "examples": {
+        "one_local_label": [
+          {
+            "origin_key": "v3:4b6990849bf9ed7abf986b60678cec04b977ab3f81091a931a2e48485f1db370",
+            "origin_label": "6",
+            "offset": 350,
+            "citation": "section 8",
+            "label": "8",
+            "local_label_matches": [
+              "v3:db7b8e87d979a3259ffdf7dceb2fcef99c879eb6efed2fefa47b69d7cb77e6e0"
+            ],
+            "match_count": 1
+          },
+          {
+            "origin_key": "v3:4b6990849bf9ed7abf986b60678cec04b977ab3f81091a931a2e48485f1db370",
+            "origin_label": "6",
+            "offset": 730,
+            "citation": "section 10",
+            "label": "10",
+            "local_label_matches": [
+              "v3:be730d49052493471039eb6df8a075d189e5543dda25e68f819d8b54563d7303"
+            ],
+            "match_count": 1
+          },
+          {
+            "origin_key": "v3:4b6990849bf9ed7abf986b60678cec04b977ab3f81091a931a2e48485f1db370",
+            "origin_label": "6",
+            "offset": 882,
+            "citation": "section 11",
+            "label": "11",
+            "local_label_matches": [
+              "v3:e3c2e69464a5cd9908019a1fd9e931ffb0b5084929a0394ef757a5966599d701"
+            ],
+            "match_count": 1
+          }
+        ],
+        "qualified_unresolved": [
+          {
+            "origin_key": "v3:db7b8e87d979a3259ffdf7dceb2fcef99c879eb6efed2fefa47b69d7cb77e6e0",
+            "origin_label": "8",
+            "offset": 250,
+            "citation": "section 7",
+            "label": "7",
+            "local_label_matches": [],
+            "match_count": 0
+          },
+          {
+            "origin_key": "v3:db7b8e87d979a3259ffdf7dceb2fcef99c879eb6efed2fefa47b69d7cb77e6e0",
+            "origin_label": "8",
+            "offset": 1042,
+            "citation": "section 81",
+            "label": "81",
+            "local_label_matches": [],
+            "match_count": 0
+          },
+          {
+            "origin_key": "v3:db7b8e87d979a3259ffdf7dceb2fcef99c879eb6efed2fefa47b69d7cb77e6e0",
+            "origin_label": "8",
+            "offset": 1966,
+            "citation": "section 34",
+            "label": "34",
+            "local_label_matches": [],
+            "match_count": 0
+          }
+        ],
+        "relative_plural_or_subdivision": [
+          {
+            "origin_key": "v3:bd5872814f94a5ef655f9fa699631ac9de59b8e9d40cf274ea9f7b40831cd4f9",
+            "origin_label": "2",
+            "offset": 326,
+            "citation": "Sections 1",
+            "label": "1",
+            "local_label_matches": [],
+            "match_count": 0
+          },
+          {
+            "origin_key": "v3:bd5872814f94a5ef655f9fa699631ac9de59b8e9d40cf274ea9f7b40831cd4f9",
+            "origin_label": "2",
+            "offset": 431,
+            "citation": "Sections 6",
+            "label": "6",
+            "local_label_matches": [],
+            "match_count": 0
+          },
+          {
+            "origin_key": "v3:4b6990849bf9ed7abf986b60678cec04b977ab3f81091a931a2e48485f1db370",
+            "origin_label": "6",
+            "offset": 3629,
+            "citation": "subsection 89(1)",
+            "label": "89",
+            "local_label_matches": [],
+            "match_count": 0
+          }
+        ]
+      }
+    },
+    {
+      "source_key": "public-governance-performance-and-accountability-rule-2014",
+      "version_id": "F2026C01353",
+      "source_sha256": "f605c98d4daae48b680cb4dd655c4677171f3c2b977c22f2f090f9fe4a43677d",
+      "counts": {
+        "multiple_local_labels": 5,
+        "no_local_label": 15,
+        "one_local_label": 39,
+        "qualified_unresolved": 55,
+        "relative_plural_or_subdivision": 190
+      },
+      "examples": {
+        "multiple_local_labels": [
+          {
+            "origin_key": "v3:342a77171a5d90f432785e474674518a53397c2fa8cdfd3c50af02ad1b526ab1",
+            "origin_label": "13",
+            "offset": 948,
+            "citation": "section 12",
+            "label": "12",
+            "local_label_matches": [
+              "v3:bbf6b15e618f522b70edda01e124280026709115e9ed1339cbab58d5e1974511",
+              "v3:d336dbd5f03dfae30bd14ae8e6d6a98c0f163fb36c7968de14e0dbbba232f1ba"
+            ],
+            "match_count": 2
+          },
+          {
+            "origin_key": "v3:781d7175bbb69a9ba14aa7e387e85a34be9223cb43790f97b0e4ec7ec24e11ed",
+            "origin_label": "14",
+            "offset": 768,
+            "citation": "section 12",
+            "label": "12",
+            "local_label_matches": [
+              "v3:bbf6b15e618f522b70edda01e124280026709115e9ed1339cbab58d5e1974511",
+              "v3:d336dbd5f03dfae30bd14ae8e6d6a98c0f163fb36c7968de14e0dbbba232f1ba"
+            ],
+            "match_count": 2
+          },
+          {
+            "origin_key": "v3:caa33443826e5ec42aa01b93169559bc4c2929d8cdfc0128aaffb4231175da79",
+            "origin_label": "16A",
+            "offset": 973,
+            "citation": "section 12",
+            "label": "12",
+            "local_label_matches": [
+              "v3:bbf6b15e618f522b70edda01e124280026709115e9ed1339cbab58d5e1974511",
+              "v3:d336dbd5f03dfae30bd14ae8e6d6a98c0f163fb36c7968de14e0dbbba232f1ba"
+            ],
+            "match_count": 2
+          }
+        ],
+        "no_local_label": [
+          {
+            "origin_key": "v3:594b3790456773d783bb692e347a100c2ec3e0118cc2b416e6ce7de6023550f8",
+            "origin_label": "1",
+            "offset": 82,
+            "citation": "Rule 2014",
+            "label": "2014",
+            "local_label_matches": [],
+            "match_count": 0
+          },
+          {
+            "origin_key": "v3:e253c3c6255800c0fa16d6e8e5b0a8b37a371e9fbb5ed177e208c098c7c11973",
+            "origin_label": "22B",
+            "offset": 526,
+            "citation": "section 61",
+            "label": "61",
+            "local_label_matches": [],
+            "match_count": 0
+          },
+          {
+            "origin_key": "v3:af21b09ffd8cd2dbfadec060f123c2bf44318c858c31bc9e2ad34930610562ae",
+            "origin_label": "29A",
+            "offset": 260,
+            "citation": "section 883D",
+            "label": "883d",
+            "local_label_matches": [],
+            "match_count": 0
+          }
+        ],
+        "one_local_label": [
+          {
+            "origin_key": "v3:bbf6b15e618f522b70edda01e124280026709115e9ed1339cbab58d5e1974511",
+            "origin_label": "12",
+            "offset": 1572,
+            "citation": "section 22B",
+            "label": "22b",
+            "local_label_matches": [
+              "v3:e253c3c6255800c0fa16d6e8e5b0a8b37a371e9fbb5ed177e208c098c7c11973"
+            ],
+            "match_count": 1
+          },
+          {
+            "origin_key": "v3:342a77171a5d90f432785e474674518a53397c2fa8cdfd3c50af02ad1b526ab1",
+            "origin_label": "13",
+            "offset": 423,
+            "citation": "section 16A",
+            "label": "16a",
+            "local_label_matches": [
+              "v3:caa33443826e5ec42aa01b93169559bc4c2929d8cdfc0128aaffb4231175da79"
+            ],
+            "match_count": 1
+          },
+          {
+            "origin_key": "v3:781d7175bbb69a9ba14aa7e387e85a34be9223cb43790f97b0e4ec7ec24e11ed",
+            "origin_label": "14",
+            "offset": 446,
+            "citation": "section 16A",
+            "label": "16a",
+            "local_label_matches": [
+              "v3:caa33443826e5ec42aa01b93169559bc4c2929d8cdfc0128aaffb4231175da79"
+            ],
+            "match_count": 1
+          }
+        ],
+        "qualified_unresolved": [
+          {
+            "origin_key": "v3:4e6abac3a070a0c47cc06c180b3d71c92bcedb58a2bb029f85ac2b593f652673",
+            "origin_label": "4",
+            "offset": 483,
+            "citation": "section 8",
+            "label": "8",
+            "local_label_matches": [],
+            "match_count": 0
+          },
+          {
+            "origin_key": "v3:4e6abac3a070a0c47cc06c180b3d71c92bcedb58a2bb029f85ac2b593f652673",
+            "origin_label": "4",
+            "offset": 2207,
+            "citation": "section 4",
+            "label": "4",
+            "local_label_matches": [],
+            "match_count": 0
+          },
+          {
+            "origin_key": "v3:4e6abac3a070a0c47cc06c180b3d71c92bcedb58a2bb029f85ac2b593f652673",
+            "origin_label": "4",
+            "offset": 2437,
+            "citation": "section 1",
+            "label": "1",
+            "local_label_matches": [],
+            "match_count": 0
+          }
+        ],
+        "relative_plural_or_subdivision": [
+          {
+            "origin_key": "v3:4e6abac3a070a0c47cc06c180b3d71c92bcedb58a2bb029f85ac2b593f652673",
+            "origin_label": "4",
+            "offset": 693,
+            "citation": "paragraph 97(1)(a)",
+            "label": "97",
+            "local_label_matches": [],
+            "match_count": 0
+          },
+          {
+            "origin_key": "v3:4e6abac3a070a0c47cc06c180b3d71c92bcedb58a2bb029f85ac2b593f652673",
+            "origin_label": "4",
+            "offset": 742,
+            "citation": "subsection 19(2)",
+            "label": "19",
+            "local_label_matches": [],
+            "match_count": 0
+          },
+          {
+            "origin_key": "v3:4e6abac3a070a0c47cc06c180b3d71c92bcedb58a2bb029f85ac2b593f652673",
+            "origin_label": "4",
+            "offset": 1939,
+            "citation": "Rules 17",
+            "label": "17",
+            "local_label_matches": [],
+            "match_count": 0
+          }
+        ]
+      }
     }
   ],
   "counts": {
-    "multiple_local_labels": 1309,
-    "no_local_label": 8989,
-    "one_local_label": 25240,
-    "qualified_unresolved": 5749,
-    "relative_plural_or_subdivision": 37012
+    "multiple_local_labels": 1314,
+    "no_local_label": 9004,
+    "one_local_label": 25349,
+    "qualified_unresolved": 5811,
+    "relative_plural_or_subdivision": 37264
   },
   "limits": "Lexical candidates only. A local label match does not establish instrument identity, subdivision, or legal correctness. Qualified and relative references require further resolution."
 }

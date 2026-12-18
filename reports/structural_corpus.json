@@ -1,5 +1,5 @@
 {
-  "manifest_sha256": "06ff769600b1cfa8fbad78501ee49b0321f0e3b81fed7ae1baa922e4ce93387f",
+  "manifest_sha256": "b20fb22e5e0246e2f04296b231ddeca0ae92968114405d385b06a91bcc985cce",
   "extractor_version": 5,
   "sources": [
     {
@@ -386,10 +386,32 @@
       "reference_candidates": 558,
       "lean_module": "LeanAuLaw/Commonwealth/Generated/Structure/SourceOmbudsmanAct1976.lean",
       "lean_sha256": "91fe6f939a42cf448fc288083552ff091dd3551976d77c1fa2fb05fee1169640"
+    },
+    {
+      "source_key": "public-governance-performance-and-accountability-act-2013",
+      "version_id": "C2026C00499",
+      "source_sha256": "8a305f2c72f7ae4389c5102fcd4980e53a553de76c2bf7109839d70f088de7fe",
+      "extractor_version": 5,
+      "heading_candidates": 118,
+      "local_label_candidates": 70,
+      "reference_candidates": 139,
+      "lean_module": "LeanAuLaw/Commonwealth/Generated/Structure/SourcePublicGovernancePerformanceAndAccountabilityAct2013.lean",
+      "lean_sha256": "a47f918dfc5ea83383c9ba501672c852c50da1fb68e67ce0f8b5f8b8330c4e27"
+    },
+    {
+      "source_key": "public-governance-performance-and-accountability-rule-2014",
+      "version_id": "F2026C01353",
+      "source_sha256": "f605c98d4daae48b680cb4dd655c4677171f3c2b977c22f2f090f9fe4a43677d",
+      "extractor_version": 5,
+      "heading_candidates": 136,
+      "local_label_candidates": 39,
+      "reference_candidates": 304,
+      "lean_module": "LeanAuLaw/Commonwealth/Generated/Structure/SourcePublicGovernancePerformanceAndAccountabilityRule2014.lean",
+      "lean_sha256": "ee28f221b31b7177bd1aa89d7319d8c257414bf3321639394bc96ef71531851f"
     }
   ],
-  "heading_candidates": 33761,
-  "local_label_candidates": 25240,
-  "reference_candidates": 78299,
+  "heading_candidates": 34015,
+  "local_label_candidates": 25349,
+  "reference_candidates": 78742,
   "limits": "Heading and reference candidates are parser output, not a complete legal inventory or resolved references."
 }

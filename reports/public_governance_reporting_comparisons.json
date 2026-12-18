@@ -1,0 +1,51 @@
+{
+  "source_sha256": "f605c98d4daae48b680cb4dd655c4677171f3c2b977c22f2f090f9fe4a43677d",
+  "drafts_sha256": "ba27e7a80e88853cd86734d63a64e147f6f2efaeb70f42c0586575369ee09018",
+  "model_sha256": "59673a83b9c941ce90c7413bc57ecf5c67b94b516d3981eca968b6d6e651acad",
+  "checks_sha256": "2003926c40dbc65a6b386d5b91279a70a50f32d5ee6a6aa56ce945eab0173371",
+  "usage": {
+    "attempts": 14,
+    "prompt_tokens": 14423,
+    "generated_tokens": 2259,
+    "attempts_without_usage": 0
+  },
+  "comparisons": [
+    {
+      "section": "16F(1)",
+      "status": "compared",
+      "assumptions": "The findings cover the corporate plan and every applicable portfolio statement.",
+      "cases": 4,
+      "disagreements": 0,
+      "excluded_cases": 0,
+      "unrestricted_disagreements": 0,
+      "witnesses": []
+    },
+    {
+      "section": "17BB",
+      "status": "no valid draft",
+      "assumptions": "The entity is corporate and the findings refer to the same annual report.",
+      "cases": 0,
+      "disagreements": null,
+      "witnesses": []
+    },
+    {
+      "section": "17AD(c)",
+      "status": "compared",
+      "assumptions": "Only the non-corporate performance-report paragraph is assessed.",
+      "cases": 4,
+      "disagreements": 0,
+      "excluded_cases": 0,
+      "unrestricted_disagreements": 0,
+      "witnesses": []
+    },
+    {
+      "section": "17BE(f)",
+      "status": "no valid draft",
+      "assumptions": "The direction or order is within paragraphs (d) or (e) for the reporting period.",
+      "cases": 0,
+      "disagreements": null,
+      "witnesses": []
+    }
+  ],
+  "limits": "Disagreements concern candidate encodings under supplied findings."
+}

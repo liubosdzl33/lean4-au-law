@@ -8,6 +8,8 @@ Australian legislation.
 
 The [Legislation Act scrutiny report](legislation_registration_conflicts.md)
 adds separately checked registration, disallowance and sunsetting interactions.
+The [public governance reporting report](public_governance_reporting_conflicts.md)
+checks selected Act and Rule requirements together.
 
 
 

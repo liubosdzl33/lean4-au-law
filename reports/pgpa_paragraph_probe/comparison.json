@@ -1,0 +1,13 @@
+{
+  "source_sha256": "f605c98d4daae48b680cb4dd655c4677171f3c2b977c22f2f090f9fe4a43677d",
+  "probe_sha256": "df525e8b92b86bc12ed5926503f653a739a961cb9b1722f3c607c45e76f8c3ff",
+  "model_sha256": "59673a83b9c941ce90c7413bc57ecf5c67b94b516d3981eca968b6d6e651acad",
+  "checks_sha256": "cf9cf47375c2fc07db9b4d2d296f1aebec277c04d0487277781e8b655329d6d6",
+  "cases": 2,
+  "disagreements": 0,
+  "witnesses": [],
+  "attempts": 1,
+  "prompt_tokens": 377,
+  "generated_tokens": 156,
+  "limits": "Compares the disclosure trigger only, assuming a qualifying direction or order."
+}

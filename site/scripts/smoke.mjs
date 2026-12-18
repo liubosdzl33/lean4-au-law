@@ -139,6 +139,16 @@ try {
   await page.locator('.law-table tbody tr').filter({ hasText: 'C2026C00553' })
     .getByRole('link', { name: 'Corporations Act 2001', exact: true }).click();
   assert.match(await page.getByRole('link', { name: 'View Lean source' }).getAttribute('href'), /CorporationsCurrent\.lean/);
+  for (const title of ['Public Governance, Performance and Accountability Act 2013', 'Public Governance, Performance and Accountability Rule 2014']) {
+    await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Law index', exact: true }).click();
+    await page.getByRole('searchbox', { name: 'Search laws' }).fill(title);
+    await page.locator('.law-table tbody tr').getByRole('link', { name: title, exact: true }).click();
+    assert.match(await page.getByRole('link', { name: 'View Lean source' }).getAttribute('href'), /PublicGovernanceReporting\.lean/);
+  }
+  await page.getByRole('link', { name: 'Read model in portal' }).click();
+  await page.getByRole('searchbox', { name: 'Find in this file' }).fill('def relatedDecisionDisclosure17BE');
+  await page.getByRole('button', { name: 'Next match' }).click();
+  await page.locator('.selected-line').getByText(/def relatedDecisionDisclosure17BE/).waitFor();
   await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Law index', exact: true }).click();
   await page.getByRole('searchbox', { name: 'Search laws' }).fill('Legislation Act 2003');
   await page.locator('.law-table tbody tr').getByRole('link', { name: 'Legislation Act 2003', exact: true }).click();

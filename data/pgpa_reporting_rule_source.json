@@ -1,0 +1,40 @@
+{
+  "source_key": "public-governance-performance-and-accountability-rule-2014",
+  "version_id": "F2026C01353",
+  "source_sha256": "f605c98d4daae48b680cb4dd655c4677171f3c2b977c22f2f090f9fe4a43677d",
+  "source_url": "https://www.legislation.gov.au/F2014L00911/2026-12-01/2026-12-01/text/original/epub",
+  "model_path": "LeanAuLaw/Commonwealth/PublicGovernanceReporting.lean",
+  "extractor": "commonwealth-provisions-v5",
+  "sections": {
+    "16F": {
+      "locator": "Chapter 2 \u2014 Commonwealth entities and the Commonwealth / Part 2 \u2011 3 \u2014 Planning, performance and accountability / Division 2 \u2014 Performance of Commonwealth entities / section 16F Annual performance statements for Commonwealth entities",
+      "provision_key": "v3:1f650c688561608c49fe3403589b4544ff022b12bf1b7a9dd28b4bea32b4cb69",
+      "text_sha256": "242d995d51d48e4850c314e010c73bf9e4d387c479aa301fce16dca7da287f09"
+    },
+    "17AB": {
+      "locator": "Chapter 2 \u2014 Commonwealth entities and the Commonwealth / Part 2 \u2011 3 \u2014 Planning, performance and accountability / Division 3A \u2014 Annual report for Commonwealth entities / Subdivision A \u2014 Annual report for non \u2011 corporate Commonwealth entities / section 17AB Parliamentary standards of presentation",
+      "provision_key": "v3:9c53fe4b141ad413d78f3819a3d868c385720ac7784d254e58171be2e51f3eef",
+      "text_sha256": "91b2c14652c4e97192545e8d625b90255bfeb10990d87f21a35605eb9390409d"
+    },
+    "17AD": {
+      "locator": "Chapter 2 \u2014 Commonwealth entities and the Commonwealth / Part 2 \u2011 3 \u2014 Planning, performance and accountability / Division 3A \u2014 Annual report for Commonwealth entities / Subdivision A \u2014 Annual report for non \u2011 corporate Commonwealth entities / section 17AD Specific requirements for annual reports",
+      "provision_key": "v3:dda6254ce8af34136bbb6faca6dda88eb5c51012c152c669ed1752a293ecb983",
+      "text_sha256": "40c5150cc3b6845f25f0c288a70165ec7ea444347d91f66c5436f9cdd7d403f5"
+    },
+    "17BB": {
+      "locator": "Chapter 2 \u2014 Commonwealth entities and the Commonwealth / Part 2 \u2011 3 \u2014 Planning, performance and accountability / Division 3A \u2014 Annual report for Commonwealth entities / Subdivision B \u2014 Annual report for corporate Commonwealth entities / section 17BB Approval of annual report by accountable authority",
+      "provision_key": "v3:c29a9a5d9b6469e02b1df30a596f4e7927ae43363e1fe653f657ebdd4633e5c7",
+      "text_sha256": "f0809100284254513298b7d79df46e3eb8dc53e697e251520a0f0375fd3d837e"
+    },
+    "17BC": {
+      "locator": "Chapter 2 \u2014 Commonwealth entities and the Commonwealth / Part 2 \u2011 3 \u2014 Planning, performance and accountability / Division 3A \u2014 Annual report for Commonwealth entities / Subdivision B \u2014 Annual report for corporate Commonwealth entities / section 17BC Parliamentary standards of presentation",
+      "provision_key": "v3:63b7029207b6cb03d36a3c35837bfb578af41128f303c2c4dcf6a5120c16d228",
+      "text_sha256": "4ad83333fb91fe61c607d899ae4206bddd3782dcb13a4c06e12d03c6b30a85e7"
+    },
+    "17BE": {
+      "locator": "Chapter 2 \u2014 Commonwealth entities and the Commonwealth / Part 2 \u2011 3 \u2014 Planning, performance and accountability / Division 3A \u2014 Annual report for Commonwealth entities / Subdivision B \u2014 Annual report for corporate Commonwealth entities / section 17BE Contents of annual report",
+      "provision_key": "v3:7557e6705685dc164e641cbce1415af081ad2f869aa2ae21d87127c24b160fed",
+      "text_sha256": "54b91dd3e594da39fdbfb529329549cf2870f2d6c7d330ed20ca349c28b04a96"
+    }
+  }
+}

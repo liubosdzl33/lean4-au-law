@@ -62,6 +62,21 @@ def hash_text(text: str) -> str:
 def focused_span(text: str, focus: str) -> tuple[int, int]:
     if not focus:
         return 0, len(text)
+    # Unnumbered subsections may have top-level lettered paragraphs. Accept
+    # only an unambiguous adjacent pair. Nested numbering can be ambiguous
+    # after text extraction, so reject it instead of guessing a boundary.
+    if re.fullmatch(r"p:[a-z]", focus):
+        letter = focus[-1]
+        if letter == "z":
+            raise ValueError("last paragraph requires an explicit end boundary")
+        headings = list(re.finditer(r"^\(([a-z])\) ", text, re.MULTILINE))
+        matches = [i for i, heading in enumerate(headings) if heading[1] == letter]
+        if len(matches) != 1 or matches[0] + 1 >= len(headings):
+            raise ValueError(f"paragraph {focus} is not uniquely bounded")
+        current, following = headings[matches[0]], headings[matches[0] + 1]
+        if following[1] != chr(ord(letter) + 1):
+            raise ValueError(f"paragraph {focus} has an ambiguous boundary")
+        return current.start(), following.start()
     match = re.fullmatch(r"([0-9]+[A-Z]*)(?:\(([a-z])\))?", focus)
     if not match:
         raise ValueError("focus must be a subsection number, optionally followed by a paragraph")
@@ -329,7 +344,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source-key", required=True)
     parser.add_argument("--provision", required=True, help="unique label or stable provision key")
-    parser.add_argument("--focus", default="", help="subsection, paragraph such as 1(n), or def:term")
+    parser.add_argument("--focus", default="", help="subsection, paragraph such as 1(n) or p:f, or def:term")
     parser.add_argument("--manifest", type=Path, default=ROOT / "data/manifest_reviewed_rules.json")
     parser.add_argument("--extractor-version", type=int, choices=(5, 6), default=5)
     parser.add_argument("--model", default="qwen3:8b")

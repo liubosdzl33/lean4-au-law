@@ -1,0 +1,89 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T15:50:36.680967+00:00",
+  "source": {
+    "key": "public-governance-performance-and-accountability-rule-2014",
+    "title": "Public Governance, Performance and Accountability Rule 2014",
+    "version_id": "F2026C01353",
+    "url": "https://www.legislation.gov.au/F2014L00911/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "f605c98d4daae48b680cb4dd655c4677171f3c2b977c22f2f090f9fe4a43677d"
+  },
+  "provision": "17BE",
+  "provision_key": "v3:7557e6705685dc164e641cbce1415af081ad2f869aa2ae21d87127c24b160fed",
+  "locator": "Chapter 2 — Commonwealth entities and the Commonwealth / Part 2 ‑ 3 — Planning, performance and accountability / Division 3A — Annual report for Commonwealth entities / Subdivision B — Annual report for corporate Commonwealth entities / section 17BE Contents of annual report",
+  "extractor_version": 5,
+  "provision_sha256": "54b91dd3e594da39fdbfb529329549cf2870f2d6c7d330ed20ca349c28b04a96",
+  "focus": "p:f",
+  "focus_span": {
+    "start": 779,
+    "end": 933,
+    "sha256": "b252f1566f7ac30760fde6ead64143f5c9ae8a2d563e95050d2c0b0eb7f8a213"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Determine whether particulars of non-compliance are required under paragraph 17BE(f).",
+  "usage": {
+    "elapsed_ms": 2068.02,
+    "prompt_sha256": "d86876a2f92fbb012f8035b8cd76f6fb245815e505fdc62dbd3adb4fd0d8a02b",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 377,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 156,
+    "load_duration_ns": 127896558,
+    "input_vocabulary": [
+      "noncompliance_during_period"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2068.02,
+        "prompt_sha256": "d86876a2f92fbb012f8035b8cd76f6fb245815e505fdc62dbd3adb4fd0d8a02b",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 377,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 156,
+        "load_duration_ns": 127896558,
+        "input_vocabulary": [
+          "noncompliance_during_period"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "noncompliance_during_period",
+    "meaning": "true means the entity has not complied with a direction or order referred to in paragraph (d) or (e) during the period",
+    "inputs": [
+      "noncompliance_during_period"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "noncompliance_during_period",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the specific direction or order referred to in paragraph (d) or (e) is not modeled",
+      "the definition of 'period' is not modeled",
+      "the consequences of noncompliance are not modeled"
+    ]
+  },
+  "formula": {
+    "var": "noncompliance_during_period"
+  },
+  "evidence_span": {
+    "start": 779,
+    "end": 932,
+    "sha256": "7b55e6b2bcee2388ab67514c33a3344c208c3de4d985bd985b664f051b74e6c3"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

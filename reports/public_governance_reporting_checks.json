@@ -1,0 +1,15 @@
+{
+  "source_sha256": [
+    "8a305f2c72f7ae4389c5102fcd4980e53a553de76c2bf7109839d70f088de7fe",
+    "f605c98d4daae48b680cb4dd655c4677171f3c2b977c22f2f090f9fe4a43677d"
+  ],
+  "pins_sha256": [
+    "7255cc765f3a50259d0903ad8094769f33f2fa372e717a938de3e714899dfb28",
+    "3b342c9f1cfdfced79efdc7b5d061b36310927cb0272bfab0b2b85386f8edb1c"
+  ],
+  "model_sha256": "59673a83b9c941ce90c7413bc57ecf5c67b94b516d3981eca968b6d6e651acad",
+  "checks_sha256": "1ae170aac4973b748a9984175b71e553717f926bc1b2c7dd0ce13e8348aac791",
+  "cases": 246,
+  "interaction_cases": 7,
+  "limits": "Selected reporting obligations and inclusions; other prescribed content and entity classifications require separate review."
+}

@@ -1,0 +1,616 @@
+{
+  "config": {
+    "source_key": "public-governance-performance-and-accountability-rule-2014",
+    "version_id": "F2026C01353",
+    "source_sha256": "f605c98d4daae48b680cb4dd655c4677171f3c2b977c22f2f090f9fe4a43677d",
+    "model": "qwen3:8b",
+    "jobs": {
+      "16F(1)": {
+        "section": "16F",
+        "focus": "1",
+        "task": "Which sources govern the method of measuring and assessing performance?",
+        "inputs": [
+          "plan_method",
+          "portfolio_methods"
+        ]
+      },
+      "17BB": {
+        "section": "17BB",
+        "focus": "",
+        "task": "What must a corporate entity annual report satisfy under section 17BB?",
+        "inputs": [
+          "approved",
+          "signed_by_authority_or_member",
+          "approval_details",
+          "responsibility_statement"
+        ]
+      },
+      "17AD(c)": {
+        "section": "17AD",
+        "focus": "",
+        "task": "For paragraph 17AD(c), which two reports must the performance report include?",
+        "inputs": [
+          "performance_under_16f",
+          "financial_under_17af"
+        ]
+      },
+      "17BE(f)": {
+        "section": "17BE",
+        "focus": "",
+        "task": "When are particulars required under paragraph 17BE(f), and what satisfies that requirement?",
+        "inputs": [
+          "noncompliance_during_period",
+          "particulars"
+        ]
+      }
+    }
+  },
+  "drafts": {
+    "16F(1)": {
+      "binding": {
+        "section": "16F",
+        "focus": "1",
+        "start": 1273,
+        "end": 2126,
+        "text_sha256": "c1baf71d9a5e2a038c372277218e80cbffb7f947ed60670f9f9dfb84b43af696"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2531.99,
+            "prompt_sha256": "8b9ee85a911e60eaf4e631779a63efc00c81ebf9a96202bcdef39c5f033fd4ea",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 449,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 198,
+            "load_duration_ns": 127020495,
+            "input_vocabulary": [
+              "plan_method",
+              "portfolio_methods"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "method_governed_by_plan_or_portfolio",
+        "meaning": "true means the method of measuring and assessing performance is set out in the entity’s corporate plan or in a Portfolio Budget Statement, Portfolio Additional Estimates Statement, or other portfolio estimates statement for the reporting period",
+        "inputs": [
+          "plan_method",
+          "portfolio_methods"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "plan_method",
+              "value": true
+            },
+            {
+              "input": "portfolio_methods",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "does not model the relationship between the corporate plan and portfolio statements",
+          "does not model the requirement to use the method set out in the corporate plan if no portfolio statement exists",
+          "does not model the inclusion of performance statements in the annual report"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "plan_method"
+          },
+          {
+            "var": "portfolio_methods"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 568,
+        "sha256": "97b2cfe37e060bf7b616c0d2cbbfafd10d0f4e951b1c535ad3c5ae63ef45543a",
+        "truth_table_rows": 4,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_method_governed_by_plan_or_portfolio (arg_plan_method arg_portfolio_methods : Bool) : Bool :=\n  (arg_plan_method && arg_portfolio_methods)\ntheorem candidate_method_governed_by_plan_or_portfolio_has_true_case : candidate_method_governed_by_plan_or_portfolio true true = true := by decide\ntheorem candidate_method_governed_by_plan_or_portfolio_has_false_case : candidate_method_governed_by_plan_or_portfolio false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "17BB": {
+      "binding": {
+        "section": "17BB",
+        "focus": "",
+        "start": 0,
+        "end": 557,
+        "text_sha256": "f0809100284254513298b7d79df46e3eb8dc53e697e251520a0f0375fd3d837e"
+      },
+      "status": "failed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2251.83,
+            "prompt_sha256": "3a0a5dd09756876d8dd68daf5bf64b8fe82d9901e5ecb78f75f37779f6f65245",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 453,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 192,
+            "load_duration_ns": 126620779,
+            "input_vocabulary": [
+              "approved",
+              "signed_by_authority_or_member",
+              "approval_details",
+              "responsibility_statement"
+            ]
+          },
+          "error": "declare all supplied input names"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 1651.14,
+            "prompt_sha256": "e8e5f5b1bf4af0ade4c4b1dc621116d9d66211c6368471576855315c26c36f3e",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 488,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 109,
+            "load_duration_ns": 131340114,
+            "input_vocabulary": [
+              "approved",
+              "signed_by_authority_or_member",
+              "approval_details",
+              "responsibility_statement"
+            ]
+          },
+          "error": "declare all supplied input names"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 1474.47,
+            "prompt_sha256": "e8e5f5b1bf4af0ade4c4b1dc621116d9d66211c6368471576855315c26c36f3e",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 488,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 118,
+            "load_duration_ns": 128169912,
+            "input_vocabulary": [
+              "approved",
+              "signed_by_authority_or_member",
+              "approval_details",
+              "responsibility_statement"
+            ]
+          },
+          "error": "declare all supplied input names",
+          "candidate": {
+            "name": "approved",
+            "meaning": "true means the annual report has been approved by the accountable authority of the entity",
+            "inputs": [
+              "approved"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "approved",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L3",
+            "limitations": [
+              "signed_by_authority_or_member is not required for approval",
+              "approval_details and responsibility_statement are separate requirements not modeled in this gate"
+            ]
+          }
+        },
+        {
+          "usage": {
+            "elapsed_ms": 1483.14,
+            "prompt_sha256": "e8e5f5b1bf4af0ade4c4b1dc621116d9d66211c6368471576855315c26c36f3e",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 488,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 137,
+            "load_duration_ns": 126987389,
+            "input_vocabulary": [
+              "approved",
+              "signed_by_authority_or_member",
+              "approval_details",
+              "responsibility_statement"
+            ]
+          },
+          "error": "declare all supplied input names",
+          "candidate": {
+            "name": "approved",
+            "meaning": "true means the annual report has been approved by the accountable authority of the entity",
+            "inputs": [
+              "approved"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "approved",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L3",
+            "limitations": [
+              "does not model the requirement to sign the report (signed_by_authority_or_member)",
+              "does not model the requirement to include approval details (approval_details)",
+              "does not model the requirement to state responsibility (responsibility_statement)"
+            ]
+          }
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2759.05,
+            "prompt_sha256": "4a9af7ed49595118beb8f6a5aad1bd41a527ed5e7f810f4348fc8b4a9ba18c7d",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 507,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 203,
+            "load_duration_ns": 127249441,
+            "input_vocabulary": [
+              "approved",
+              "signed_by_authority_or_member",
+              "approval_details",
+              "responsibility_statement"
+            ]
+          },
+          "error": "unknown or repeated input, or non-Boolean literal",
+          "candidate": {
+            "name": "approved",
+            "meaning": "the annual report has been approved by the accountable authority",
+            "inputs": [
+              "approved"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "approved",
+                  "value": true
+                },
+                {
+                  "input": "signed_by_authority_or_member",
+                  "value": true
+                },
+                {
+                  "input": "approval_details",
+                  "value": true
+                },
+                {
+                  "input": "responsibility_statement",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L3, L4, L5",
+            "limitations": [
+              "the requirement for approval is only applicable when the annual report is required to be submitted under section 17BB",
+              "the requirement for signing is only applicable when the annual report is required to be submitted under section 17BB",
+              "the requirement for approval details is only applicable when the annual report is required to be submitted under section 17BB",
+              "the requirement for responsibility statement is only applicable when the annual report is required to be submitted under section 17BB"
+            ]
+          }
+        },
+        {
+          "usage": {
+            "elapsed_ms": 1786.95,
+            "prompt_sha256": "afba318dbe3b7bd4d8b74044cec78ef28b91c1214ca1afec20f9d4c99ecb1c64",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 512,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 162,
+            "load_duration_ns": 127025851,
+            "input_vocabulary": [
+              "approved",
+              "signed_by_authority_or_member",
+              "approval_details",
+              "responsibility_statement"
+            ]
+          },
+          "error": "declare all supplied input names",
+          "candidate": {
+            "name": "annual_report_approved_and_signed",
+            "meaning": "The annual report is both approved and signed by the accountable authority or a member of the accountable authority.",
+            "inputs": [
+              "approved",
+              "signed_by_authority_or_member"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "approved",
+                  "value": true
+                },
+                {
+                  "input": "signed_by_authority_or_member",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L3, L4",
+            "limitations": [
+              "approval_details is not modeled as a required condition for the gate",
+              "responsibility_statement is not modeled as a required condition for the gate"
+            ]
+          }
+        }
+      ]
+    },
+    "17AD(c)": {
+      "binding": {
+        "section": "17AD",
+        "focus": "",
+        "start": 0,
+        "end": 1841,
+        "text_sha256": "40c5150cc3b6845f25f0c288a70165ec7ea444347d91f66c5436f9cdd7d403f5"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2649.77,
+            "prompt_sha256": "717e576a7da47b66c34b6e7c9f63988754ad30a8d3598ed501dd6de39e672f1d",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 781,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 196,
+            "load_duration_ns": 128778223,
+            "input_vocabulary": [
+              "performance_under_16f",
+              "financial_under_17af"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "performance_report_includes",
+        "meaning": "true means the performance report includes both the annual performance statements and the financial performance report",
+        "inputs": [
+          "performance_under_16f",
+          "financial_under_17af"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "performance_under_16f",
+              "value": true
+            },
+            {
+              "input": "financial_under_17af",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L6, L7",
+        "limitations": [
+          "Does not model the requirement for the report to be included in the annual report",
+          "Does not model the requirement for the report to be in accordance with specific sections of the Act and rule",
+          "Does not model the requirement for the report to be part of the performance report"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "performance_under_16f"
+          },
+          {
+            "var": "financial_under_17af"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 383,
+        "end": 638,
+        "sha256": "76b28c711aea047a07dcbf3853b72c8f95fd53d2fffe5d43ce0fa3ab418d4317",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L6",
+          "L7"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_performance_report_includes (arg_performance_under_16f arg_financial_under_17af : Bool) : Bool :=\n  (arg_performance_under_16f && arg_financial_under_17af)\ntheorem candidate_performance_report_includes_has_true_case : candidate_performance_report_includes true true = true := by decide\ntheorem candidate_performance_report_includes_has_false_case : candidate_performance_report_includes false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "17BE(f)": {
+      "binding": {
+        "section": "17BE",
+        "focus": "",
+        "start": 0,
+        "end": 5498,
+        "text_sha256": "54b91dd3e594da39fdbfb529329549cf2870f2d6c7d330ed20ca349c28b04a96"
+      },
+      "status": "failed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2346.94,
+            "prompt_sha256": "46f690ee770a7935574cd1df0b6140576fc3300b7ffdc66f0cb577dbc708a450",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 1679,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 152,
+            "load_duration_ns": 126895252,
+            "input_vocabulary": [
+              "noncompliance_during_period",
+              "particulars"
+            ]
+          },
+          "error": "declare all supplied input names"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2003.84,
+            "prompt_sha256": "260c0baf7285fde307bde9f0575531ad18014db10eb0945d46cca21e290ba920",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 1708,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 152,
+            "load_duration_ns": 130224966,
+            "input_vocabulary": [
+              "noncompliance_during_period",
+              "particulars"
+            ]
+          },
+          "error": "declare all supplied input names"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 1739.21,
+            "prompt_sha256": "260c0baf7285fde307bde9f0575531ad18014db10eb0945d46cca21e290ba920",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 1708,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 152,
+            "load_duration_ns": 133540194,
+            "input_vocabulary": [
+              "noncompliance_during_period",
+              "particulars"
+            ]
+          },
+          "error": "declare all supplied input names",
+          "candidate": {
+            "name": "particulars_required",
+            "meaning": "true means the entity has not complied with a direction or order referred to in paragraph (d) or (e) during the period",
+            "inputs": [
+              "noncompliance_during_period"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "noncompliance_during_period",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L10",
+            "limitations": [
+              "the specific nature of the noncompliance is not modeled",
+              "the consequences of noncompliance are not modeled",
+              "the process for determining noncompliance is not modeled"
+            ]
+          }
+        },
+        {
+          "usage": {
+            "elapsed_ms": 1888.39,
+            "prompt_sha256": "260c0baf7285fde307bde9f0575531ad18014db10eb0945d46cca21e290ba920",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 1708,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 152,
+            "load_duration_ns": 130418184,
+            "input_vocabulary": [
+              "noncompliance_during_period",
+              "particulars"
+            ]
+          },
+          "error": "declare all supplied input names",
+          "candidate": {
+            "name": "particulars_required",
+            "meaning": "true means the entity has not complied with a direction or order referred to in paragraph (d) or (e) during the period",
+            "inputs": [
+              "noncompliance_during_period"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "noncompliance_during_period",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L10",
+            "limitations": [
+              "the specific nature of the noncompliance is not modeled",
+              "the consequences of noncompliance are not modeled",
+              "the process for determining noncompliance is not modeled"
+            ]
+          }
+        },
+        {
+          "usage": {
+            "elapsed_ms": 1977.93,
+            "prompt_sha256": "52dfb3bce43b14957f47b5de7b84875146f377bd6e74474745a6ab1cf6397e3b",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 1727,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 168,
+            "load_duration_ns": 129922113,
+            "input_vocabulary": [
+              "noncompliance_during_period",
+              "particulars"
+            ]
+          },
+          "error": "declare all supplied input names",
+          "candidate": {
+            "name": "particulars_required",
+            "meaning": "true means the entity has not complied with a direction or order referred to in paragraph (d) or (e) during the period",
+            "inputs": [
+              "noncompliance_during_period"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "noncompliance_during_period",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L10",
+            "limitations": [
+              "the requirement does not apply if the entity has complied with all directions and orders referred to in paragraph (d) or (e)",
+              "the definition of 'noncompliance' is not explicitly modeled",
+              "the consequences of noncompliance are not modeled"
+            ]
+          }
+        },
+        {
+          "usage": {
+            "elapsed_ms": 1878.3,
+            "prompt_sha256": "52dfb3bce43b14957f47b5de7b84875146f377bd6e74474745a6ab1cf6397e3b",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 1727,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 168,
+            "load_duration_ns": 128794625,
+            "input_vocabulary": [
+              "noncompliance_during_period",
+              "particulars"
+            ]
+          },
+          "error": "declare all supplied input names",
+          "candidate": {
+            "name": "particulars_required",
+            "meaning": "true means the entity has not complied with a direction or order referred to in paragraph (d) or (e) during the period",
+            "inputs": [
+              "noncompliance_during_period"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "noncompliance_during_period",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L10",
+            "limitations": [
+              "the requirement does not apply if the entity has complied with all directions and orders referred to in paragraph (d) or (e)",
+              "the definition of 'noncompliance' is not explicitly modeled",
+              "the consequences of noncompliance are not modeled"
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

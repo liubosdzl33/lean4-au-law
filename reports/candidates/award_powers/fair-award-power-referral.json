@@ -1,0 +1,89 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T12:31:05.516215+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "161",
+  "provision_key": "v3:1de7bd27d900f86247c2037e10096fe4a0d35b6005a38c0839e4e9000ac3a494",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 5 — Exercising modern award powers / Subdivision B — Other situations / section 161 Variation of modern award on referral by Australian Human Rights Commission",
+  "extractor_version": 5,
+  "provision_sha256": "86446abccbac1e7926b0a09be0f702dcac08c07940ea06ed643697f14e05aec6",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 1306,
+    "sha256": "86446abccbac1e7926b0a09be0f702dcac08c07940ea06ed643697f14e05aec6"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose this gate for review. Subsection 161(1) requires review of an award referred under section 46PW of the Australian Human Rights Commission Act 1986. Name the rule fair_award_power_referral.",
+  "usage": {
+    "elapsed_ms": 2083.06,
+    "prompt_sha256": "f0dc70caeaf3678a75d3151ce65a3043dbda53663ac5359f41e901ed8f454b3f",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 676,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 180,
+    "load_duration_ns": 135771572,
+    "input_vocabulary": [
+      "section46_p_w_referral"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2083.06,
+        "prompt_sha256": "f0dc70caeaf3678a75d3151ce65a3043dbda53663ac5359f41e901ed8f454b3f",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 676,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 180,
+        "load_duration_ns": 135771572,
+        "input_vocabulary": [
+          "section46_p_w_referral"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "fair_award_power_referral",
+    "meaning": "true means the FWC must review a modern award referred under section 46PW of the Australian Human Rights Commission Act 1986",
+    "inputs": [
+      "section46_p_w_referral"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "section46_p_w_referral",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2",
+    "limitations": [
+      "the referral must be under section 46PW of the Australian Human Rights Commission Act 1986",
+      "the review is triggered by the referral, not by the content of the award",
+      "the FWC's obligation to review is unconditional upon receipt of the referral"
+    ]
+  },
+  "formula": {
+    "var": "section46_p_w_referral"
+  },
+  "evidence_span": {
+    "start": 80,
+    "end": 277,
+    "sha256": "d58e9516f968ab0a1416a937685d8af604b1d8216dceab359fe968b38de7ab4a"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

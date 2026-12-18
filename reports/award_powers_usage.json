@@ -1,0 +1,985 @@
+{
+  "batches": [
+    {
+      "checkpoint": "reports/award_powers_checkpoint.json",
+      "sha256": "66794a2f0049aa96450d783c4ad437b7b65769e6762ceb71972b1fe552dc9a89",
+      "model": "qwen3:8b",
+      "rows": [
+        {
+          "name": "fair-award-power-ordinary",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2786.78,
+                "prompt_sha256": "ea1434c9870ca315f7b58a8c244c33bee42877bdd9df8a4cec64f35ba31a815c",
+                "prompt_variant": "boolean-line-enum-v1",
+                "prompt_tokens": 998,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 243,
+                "load_duration_ns": 134750552,
+                "input_vocabulary": [
+                  "make_award",
+                  "revoke",
+                  "vary_award",
+                  "wage_variation",
+                  "default_fund_variation",
+                  "objective_necessary"
+                ]
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "fair-award-power-wages",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2716.31,
+                "prompt_sha256": "1ae54c6e5d5a8b17fa7694830d2dbeadc1136f006e0a9ef9cbbefe0ad68992c7",
+                "prompt_variant": "boolean-line-enum-v1",
+                "prompt_tokens": 981,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 239,
+                "load_duration_ns": 137329442,
+                "input_vocabulary": [
+                  "wage_variation",
+                  "work_value_justified",
+                  "outside_annual_review_necessary"
+                ]
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "fair-award-power-work-value",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2278.56,
+                "prompt_sha256": "8f9898de88b0f4c7495241a77aa93eb32def08c5eb969bae00f662a834ec8c26",
+                "prompt_variant": "boolean-line-enum-v1",
+                "prompt_tokens": 974,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 195,
+                "load_duration_ns": 132677032,
+                "input_vocabulary": [
+                  "nature",
+                  "skill_or_responsibility",
+                  "conditions"
+                ]
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "fair-award-power-work-value-process",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2452.39,
+                "prompt_sha256": "6cbad8cf1e73dbd20f5bc40ca92a96708b137378995ec4ea3b5c6ee45ee48c0d",
+                "prompt_variant": "boolean-line-enum-v1",
+                "prompt_tokens": 979,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 210,
+                "load_duration_ns": 134015592,
+                "input_vocabulary": [
+                  "free_of_gender_assumptions",
+                  "historical_gender_undervaluation_considered"
+                ]
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "fair-award-power-initiative",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2627.92,
+                "prompt_sha256": "2b8064ce5076c9fd87ef099d1eb60ff236b92b18110252d089ea1af74e2c1a7e",
+                "prompt_variant": "boolean-line-enum-v1",
+                "prompt_tokens": 962,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 219,
+                "load_duration_ns": 136598382,
+                "input_vocabulary": [
+                  "own_initiative",
+                  "valid_application"
+                ]
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "fair-award-power-terms-application",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2607.17,
+                "prompt_sha256": "2d418485386e998f751940f4a1af333a2983cb48f17f6612f563bf2e1b6d2ec8",
+                "prompt_variant": "boolean-line-enum-v1",
+                "prompt_tokens": 1299,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 214,
+                "load_duration_ns": 138020962,
+                "input_vocabulary": [
+                  "direct_standing",
+                  "representative_standing"
+                ]
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "fair-award-power-outworker-application",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2388.74,
+                "prompt_sha256": "c56a52fcb4b70f6cdb99c8c27225082e66728b28abe6c239120a4e0d219c2b2f",
+                "prompt_variant": "boolean-line-enum-v1",
+                "prompt_tokens": 1303,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 184,
+                "load_duration_ns": 142383379,
+                "input_vocabulary": [
+                  "direct_standing",
+                  "representative_standing"
+                ]
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "fair-award-power-increase-application",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2479.3,
+                "prompt_sha256": "e0448c470e6c5785e89e35a5ddab5d4ddcc90f4e1887fc87e48a16b175dfcbf9",
+                "prompt_variant": "boolean-line-enum-v1",
+                "prompt_tokens": 1296,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 203,
+                "load_duration_ns": 140356058,
+                "input_vocabulary": [
+                  "direct_standing",
+                  "representative_standing"
+                ]
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "fair-award-power-increase-outworker",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2512.96,
+                "prompt_sha256": "4aa3aed55a0209d2fdccced8e9820e7b7d8ed1b74e398bc15319af7225b8ae2a",
+                "prompt_variant": "boolean-line-enum-v1",
+                "prompt_tokens": 1298,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 210,
+                "load_duration_ns": 130092525,
+                "input_vocabulary": [
+                  "direct_standing",
+                  "representative_standing"
+                ]
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "fair-award-power-reduce-application",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2415.34,
+                "prompt_sha256": "fa5645fa1d977852ed5d2687191dc80371425f1441ea7dd2da9b99dd36dc53c5",
+                "prompt_variant": "boolean-line-enum-v1",
+                "prompt_tokens": 1298,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 197,
+                "load_duration_ns": 140554333,
+                "input_vocabulary": [
+                  "direct_standing",
+                  "representative_standing"
+                ]
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "fair-award-power-reduce-outworker",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2604.26,
+                "prompt_sha256": "090600c528689c713892fa2e14a1daa2c6fe6d51743f6c322ced148ab5014aec",
+                "prompt_variant": "boolean-line-enum-v1",
+                "prompt_tokens": 1300,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 205,
+                "load_duration_ns": 133101710,
+                "input_vocabulary": [
+                  "direct_standing",
+                  "representative_standing"
+                ]
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "fair-award-power-make-application",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2400.62,
+                "prompt_sha256": "1108d28700238301473066a1c82506738adecbb62b8f3460feb164080f94a150",
+                "prompt_variant": "boolean-line-enum-v1",
+                "prompt_tokens": 1296,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 196,
+                "load_duration_ns": 132841296,
+                "input_vocabulary": [
+                  "direct_standing",
+                  "representative_standing"
+                ]
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "fair-award-power-revoke-application",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2286.61,
+                "prompt_sha256": "f6606de14e9d41057cb14080698575063b8b99981c5ba178003ed3c8a0f10d26",
+                "prompt_variant": "boolean-line-enum-v1",
+                "prompt_tokens": 1295,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 184,
+                "load_duration_ns": 145179063,
+                "input_vocabulary": [
+                  "direct_standing",
+                  "representative_standing"
+                ]
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "fair-award-power-related-applications",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1972.19,
+                "prompt_sha256": "c4148ba97860ae146c2ba66f6628a11294b2a828f57d23cdd8199a5833324477",
+                "prompt_variant": "boolean-line-enum-v1",
+                "prompt_tokens": 1292,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 151,
+                "load_duration_ns": 137474157,
+                "input_vocabulary": [
+                  "related",
+                  "each_standing"
+                ]
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "fair-award-power-omit-name",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2262.92,
+                "prompt_sha256": "d7b60ae8e3eb3fae0c63491c34bcdba87fd8122dcdeb2308f38cd0ebc826eb6c",
+                "prompt_variant": "boolean-line-enum-v1",
+                "prompt_tokens": 721,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 189,
+                "load_duration_ns": 142659826,
+                "input_vocabulary": [
+                  "registration_cancelled",
+                  "ceased_to_exist"
+                ]
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "fair-award-power-transfer-name",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2153.46,
+                "prompt_sha256": "b161016fb6a40ac3a17a6822626e1a8f28d048b68becf51bf7a95f430d46890c",
+                "prompt_variant": "boolean-line-enum-v1",
+                "prompt_tokens": 729,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 194,
+                "load_duration_ns": 132823727,
+                "input_vocabulary": [
+                  "named_employer_award",
+                  "old_employer",
+                  "transfer_of_business"
+                ]
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "fair-award-power-name-initiative",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1985.05,
+                "prompt_sha256": "3bfea6be1aa4cc3b76b194b333607c0a9657e23fb61b891c0f1fbefd0c909651",
+                "prompt_variant": "boolean-line-enum-v1",
+                "prompt_tokens": 727,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 168,
+                "load_duration_ns": 131470056,
+                "input_vocabulary": [
+                  "name_change",
+                  "omission",
+                  "transfer",
+                  "own_initiative"
+                ]
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "fair-award-power-name-application",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2001.63,
+                "prompt_sha256": "83e9b60d41ccdd64249b93ba602d77906ed661ccd45ea08df8554711092c9c33",
+                "prompt_variant": "boolean-line-enum-v1",
+                "prompt_tokens": 721,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 157,
+                "load_duration_ns": 136003215,
+                "input_vocabulary": [
+                  "name_change_or_omission",
+                  "referred_entity_applies"
+                ]
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "fair-award-power-transfer-application",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 3871.43,
+                "prompt_sha256": "e038da74bc85095459e3dd8172c013039eb522f88102836406ebc57a972f26ca",
+                "prompt_variant": "boolean-line-enum-v1",
+                "prompt_tokens": 736,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 260,
+                "load_duration_ns": 136000245,
+                "input_vocabulary": [
+                  "transfer_case",
+                  "old_or_new_employer",
+                  "transferring_covered_employee",
+                  "entitled_organisation"
+                ]
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "fair-award-power-correction",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2092.55,
+                "prompt_sha256": "e59fb5597c0c0c55bbf15e049c3b5c87a64c2fc407b5587638b710dafb88733b",
+                "prompt_variant": "boolean-line-enum-v1",
+                "prompt_tokens": 533,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 183,
+                "load_duration_ns": 136846608,
+                "input_vocabulary": [
+                  "ambiguity",
+                  "uncertainty",
+                  "error"
+                ]
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "fair-award-power-correction-application",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2655.08,
+                "prompt_sha256": "f1740d193b8b7af4543ff8611b72237c0454521b386bc09f1921d07c9c5f39f0",
+                "prompt_variant": "boolean-line-enum-v1",
+                "prompt_tokens": 562,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 228,
+                "load_duration_ns": 159544602,
+                "input_vocabulary": [
+                  "own_initiative",
+                  "covered_applicant",
+                  "entitled_organisation",
+                  "outworker_terms",
+                  "entitled_outworker_organisation"
+                ]
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "fair-award-power-referral",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2083.06,
+                "prompt_sha256": "f0dc70caeaf3678a75d3151ce65a3043dbda53663ac5359f41e901ed8f454b3f",
+                "prompt_variant": "boolean-line-enum-v1",
+                "prompt_tokens": 676,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 180,
+                "load_duration_ns": 135771572,
+                "input_vocabulary": [
+                  "section46_p_w_referral"
+                ]
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "fair-award-power-commissioner-submission",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 3690.83,
+                "prompt_sha256": "3afec88727dc2d2902e61b1993a1e9cfd6f2ff050743f43b91a0cb8956410e38",
+                "prompt_variant": "boolean-line-enum-v1",
+                "prompt_tokens": 687,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 283,
+                "load_duration_ns": 146798519,
+                "input_vocabulary": [
+                  "age_referral",
+                  "disability_referral",
+                  "sex_referral",
+                  "corresponding_commissioner"
+                ]
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "fair-award-power-mandatory-variation",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2380.02,
+                "prompt_sha256": "3a69a324a5394a99053309def27bd0ac022eb36ea2a3bf3e3748fc55e295f738",
+                "prompt_variant": "boolean-line-enum-v1",
+                "prompt_tokens": 687,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 193,
+                "load_duration_ns": 146398843,
+                "input_vocabulary": [
+                  "reviewed",
+                  "fwc_considers_otherwise_unlawful"
+                ]
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "fair-award-power-reduce-coverage",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2184.68,
+                "prompt_sha256": "060bdad2f50bd4174d0200046fcaa97962c276af8713fad643cf4e826c23f0c7",
+                "prompt_variant": "boolean-line-enum-v1",
+                "prompt_tokens": 614,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 184,
+                "load_duration_ns": 136048887,
+                "input_vocabulary": [
+                  "stop_coverage",
+                  "appropriate_other_award",
+                  "not_miscellaneous"
+                ]
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "fair-award-power-make-coverage",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2258.19,
+                "prompt_sha256": "a07f11ed0e5eb20861fd72e1104fdebdf6987e49cd12fb49c9c24acddf1a67a1",
+                "prompt_variant": "boolean-line-enum-v1",
+                "prompt_tokens": 607,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 190,
+                "load_duration_ns": 135962455,
+                "input_vocabulary": [
+                  "make_award",
+                  "covers_employers_or_employees",
+                  "considered_existing_variation"
+                ]
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "fair-award-power-organisation-coverage",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2385.63,
+                "prompt_sha256": "b425d1de9c7a2f78dbf41a1b829c2d8a026b8aa1b112790e778ae46d064ebc64",
+                "prompt_variant": "boolean-line-enum-v1",
+                "prompt_tokens": 615,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 167,
+                "load_duration_ns": 138513774,
+                "input_vocabulary": [
+                  "make_or_vary",
+                  "organisation_becomes_covered",
+                  "entitled_to_represent"
+                ]
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "fair-award-power-revoke",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 3137.64,
+                "prompt_sha256": "fce0657ae367bb47db40404a71620605a666b716e70394f56abef77f720fc3e8",
+                "prompt_variant": "boolean-line-enum-v1",
+                "prompt_tokens": 466,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 191,
+                "load_duration_ns": 134286840,
+                "input_vocabulary": [
+                  "obsolete_or_incapable",
+                  "replacement_coverage"
+                ]
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "fair-award-power-earlier-allowed",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2362.13,
+                "prompt_sha256": "f8585c25c70d87687fc7869445b04f6f6c10078c2fce211ac804a6cb5383fb68",
+                "prompt_variant": "boolean-line-enum-v1",
+                "prompt_tokens": 659,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 164,
+                "load_duration_ns": 131586700,
+                "input_vocabulary": [
+                  "section160",
+                  "exceptional_circumstances"
+                ]
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "fair-award-power-nonwage-specified-day",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2211.87,
+                "prompt_sha256": "aa6a1b9cd6a009113973d43da32e2048a1d5cca166cf567f67dafccbdd420850",
+                "prompt_variant": "boolean-line-enum-v1",
+                "prompt_tokens": 661,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 195,
+                "load_duration_ns": 136970301,
+                "input_vocabulary": [
+                  "specified_before_made",
+                  "section160",
+                  "exceptional_circumstances"
+                ]
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "fair-award-power-nonwage-pay-period",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2119.2,
+                "prompt_sha256": "5b1ca284defe90cc98cefcfcc2bb0271e48999059d6d79b253a8fee7ff89b02f",
+                "prompt_variant": "boolean-line-enum-v1",
+                "prompt_tokens": 659,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 188,
+                "load_duration_ns": 130431513,
+                "input_vocabulary": [
+                  "full_period",
+                  "starts_on_or_after_operation"
+                ]
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "fair-award-power-other-day",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2246.61,
+                "prompt_sha256": "896c746fc0cec177c478abe7903ae878a682e6439fc3e09c913bc9ebe7028699",
+                "prompt_variant": "boolean-line-enum-v1",
+                "prompt_tokens": 827,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 162,
+                "load_duration_ns": 137219605,
+                "input_vocabulary": [
+                  "specified",
+                  "appropriate"
+                ]
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "fair-award-power-wage-specified-day",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 3128.67,
+                "prompt_sha256": "5aa2a7fb5b51a419eb31986c4384f8c37eb89ba07b1d09888cafbcf16138187b",
+                "prompt_variant": "boolean-line-enum-v1",
+                "prompt_tokens": 846,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 263,
+                "load_duration_ns": 127725842,
+                "input_vocabulary": [
+                  "specified_before_made",
+                  "section160",
+                  "exceptional_circumstances"
+                ]
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "fair-award-power-stages",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2423.9,
+                "prompt_sha256": "6bc4e264d2971a12f9d28e557dfc0550b6cd63fb999cf7d52939031f70bf48a9",
+                "prompt_variant": "boolean-line-enum-v1",
+                "prompt_tokens": 830,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 193,
+                "load_duration_ns": 129717943,
+                "input_vocabulary": [
+                  "stages_specified",
+                  "appropriate"
+                ]
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "fair-award-power-wage-pay-period",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2660.32,
+                "prompt_sha256": "d509aa5b8732aa19bf701073547b13ffd797df506cf64a7c08d2932b1f04dfca",
+                "prompt_variant": "boolean-line-enum-v1",
+                "prompt_tokens": 843,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 194,
+                "load_duration_ns": 132176150,
+                "input_vocabulary": [
+                  "full_period",
+                  "starts_on_or_after_relevant_day"
+                ]
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "fair-award-power-retrospective",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 3945.58,
+                "prompt_sha256": "79c29b12d9853fccc22ff09ae6e43bec9c3d4f34d1380e47c98876a4594ae230",
+                "prompt_variant": "boolean-line-enum-v1",
+                "prompt_tokens": 712,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 249,
+                "load_duration_ns": 133411179,
+                "input_vocabulary": [
+                  "varies_award",
+                  "earlier_operation",
+                  "under165or166"
+                ]
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "fair-award-power-approval-preserved",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1486.93,
+                "prompt_sha256": "be817214a5ae1b5cc5614c69f1a725627c7a450bfe33393d7d9c2bc5042d06a9",
+                "prompt_variant": "boolean-line-enum-v1",
+                "prompt_tokens": 697,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 117,
+                "load_duration_ns": 127188454,
+                "input_vocabulary": [
+                  "retrospective",
+                  "prior_approval"
+                ]
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "fair-award-power-penalty-bar",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2492.71,
+                "prompt_sha256": "23153096e2465c423fcff4499a4ba6448045529064865672be6357a681aaeefe",
+                "prompt_variant": "boolean-line-enum-v1",
+                "prompt_tokens": 719,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 225,
+                "load_duration_ns": 127325556,
+                "input_vocabulary": [
+                  "retrospective",
+                  "conduct_before_made",
+                  "no_contravention_but_for_retrospectivity"
+                ]
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "fair-award-power-publication",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1916.55,
+                "prompt_sha256": "ad942dd00622a5d87ebf85934d2a9235a6aed679fc91553f27217179daf3a2a0",
+                "prompt_variant": "boolean-line-enum-v1",
+                "prompt_tokens": 445,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 161,
+                "load_duration_ns": 131397678,
+                "input_vocabulary": [
+                  "fwc_varies_under_part_or_minimum_wages"
+                ]
+              },
+              "validation_error": "unknown or repeated input, or non-Boolean literal"
+            },
+            {
+              "usage": {
+                "elapsed_ms": 1983.64,
+                "prompt_sha256": "f610cd8cdeafe956f7c3b967a97410ff0dec336a79fc79a5687a9fa3624084f6",
+                "prompt_variant": "boolean-line-enum-v1",
+                "prompt_tokens": 604,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 123,
+                "load_duration_ns": 127655822,
+                "input_vocabulary": [
+                  "fwc_varies_under_part_or_minimum_wages"
+                ]
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "fair-award-power-publication-means",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1964.1,
+                "prompt_sha256": "ceb6135ac632cc5c06b6b037e6e0b6181d1aa7cee2b013507b7da05e28f42bd1",
+                "prompt_variant": "boolean-line-enum-v1",
+                "prompt_tokens": 440,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 180,
+                "load_duration_ns": 139694494,
+                "input_vocabulary": [
+                  "fwc_website",
+                  "other_appropriate_means"
+                ]
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        }
+      ]
+    }
+  ],
+  "attempt_count": 41,
+  "usage": {
+    "prompt_tokens": {
+      "sum": 34594,
+      "missing": 0
+    },
+    "generated_tokens": {
+      "sum": 8031,
+      "missing": 0
+    },
+    "elapsed_ms": {
+      "sum": 100613.53,
+      "missing": 0
+    }
+  },
+  "unmeasured_failed_jobs": 0,
+  "limits": "Counts cover recorded attempts in these checkpoints. Reused drafts add no new usage. Network failures may lack telemetry."
+}

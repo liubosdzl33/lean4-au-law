@@ -1,0 +1,92 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "161",
+  "provision_key": "v3:1de7bd27d900f86247c2037e10096fe4a0d35b6005a38c0839e4e9000ac3a494",
+  "provision_sha256": "86446abccbac1e7926b0a09be0f702dcac08c07940ea06ed643697f14e05aec6",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "161": {
+      "start": 0,
+      "end": 1306,
+      "sha256": "86446abccbac1e7926b0a09be0f702dcac08c07940ea06ed643697f14e05aec6"
+    }
+  },
+  "rules": [
+    {
+      "id": "fair_award_power_referral",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "section46PWReferral"
+      ],
+      "formula": {
+        "var": "section46PWReferral"
+      },
+      "review_note": "Subsection 161(1) requires review of an award referred under section 46PW of the Australian Human Rights Commission Act 1986.",
+      "passage_ids": [
+        "161"
+      ]
+    },
+    {
+      "id": "fair_award_power_commissioner_submission",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "ageReferral",
+        "disabilityReferral",
+        "sexReferral",
+        "correspondingCommissioner"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "var": "ageReferral"
+              },
+              {
+                "var": "disabilityReferral"
+              },
+              {
+                "var": "sexReferral"
+              }
+            ]
+          },
+          {
+            "var": "correspondingCommissioner"
+          }
+        ]
+      },
+      "review_note": "Subsection 161(2) entitles the corresponding Age, Disability or Sex Discrimination Commissioner to make submissions for a qualifying referral. Correspondence is supplied.",
+      "passage_ids": [
+        "161"
+      ]
+    },
+    {
+      "id": "fair_award_power_mandatory_variation",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "reviewed",
+        "fwcConsidersOtherwiseUnlawful"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "reviewed"
+          },
+          {
+            "var": "fwcConsidersOtherwiseUnlawful"
+          }
+        ]
+      },
+      "review_note": "Subsection 161(3) requires variation to remove a required act the FWC considers otherwise unlawful under a specified Act, disregarding direct compliance. The referral and review context are supplied.",
+      "passage_ids": [
+        "161"
+      ]
+    }
+  ]
+}

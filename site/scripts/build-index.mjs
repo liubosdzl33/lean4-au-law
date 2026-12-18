@@ -6,6 +6,7 @@ const site = dirname(dirname(fileURLToPath(import.meta.url)));
 const root = dirname(site);
 const content = join(site, 'public/content');
 const curated = {
+  'docs/MODERN_AWARD_POWERS.md': ['Legal models', 'Modern-award powers', 'Commission powers, application standing, coverage and commencement.'],
   'docs/MODERN_AWARD_TERMS.md': ['Legal models', 'Modern-award terms', 'Selected inclusion, coverage, flexibility and prohibited-term conditions.'],
   'docs/FAIR_WORK_INSTRUMENTS.md': ['Legal models', 'Fair Work awards and agreements', 'Coverage, application, NES terms and designated outworker exceptions.'],
   'docs/TAX_POLICY_BENEFITS.md': ['Legal models', 'Forestry and policy benefits', 'Selected forestry, work in progress and policy benefit routes.'],

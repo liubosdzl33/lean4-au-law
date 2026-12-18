@@ -1,0 +1,95 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T12:30:42.215769+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "159",
+  "provision_key": "v3:94eeb73783f3bae47e33fa56cb1316f7ee47cfcaad12e38f95c06858b8e91cc2",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 5 — Exercising modern award powers / Subdivision B — Other situations / section 159 Variation of modern award to update or omit name of employer, organisation or outworker entity",
+  "extractor_version": 5,
+  "provision_sha256": "2b212c831f13ed2800a6a29ee6ba761f3a32558eb46e9a2c5fce05632f4ada27",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 1313,
+    "sha256": "2b212c831f13ed2800a6a29ee6ba761f3a32558eb46e9a2c5fce05632f4ada27"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose this gate for review. Paragraph 159(2)(a) permits the FWC to act on its own initiative in any case under section 159. Name the rule fair_award_power_name_initiative.",
+  "usage": {
+    "elapsed_ms": 1985.05,
+    "prompt_sha256": "3bfea6be1aa4cc3b76b194b333607c0a9657e23fb61b891c0f1fbefd0c909651",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 727,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 168,
+    "load_duration_ns": 131470056,
+    "input_vocabulary": [
+      "name_change",
+      "omission",
+      "transfer",
+      "own_initiative"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1985.05,
+        "prompt_sha256": "3bfea6be1aa4cc3b76b194b333607c0a9657e23fb61b891c0f1fbefd0c909651",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 727,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 168,
+        "load_duration_ns": 131470056,
+        "input_vocabulary": [
+          "name_change",
+          "omission",
+          "transfer",
+          "own_initiative"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "fair_award_power_name_initiative",
+    "meaning": "true means the FWC may act on its own initiative to vary a modern award to update or omit the name of an employer, organisation or outworker entity",
+    "inputs": [
+      "own_initiative"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "own_initiative",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L9",
+    "limitations": [
+      "the FWC's own initiative is limited to cases under section 159",
+      "the FWC must have jurisdiction over the modern award",
+      "the FWC must have the power to vary the modern award under section 159"
+    ]
+  },
+  "formula": {
+    "var": "own_initiative"
+  },
+  "evidence_span": {
+    "start": 759,
+    "end": 800,
+    "sha256": "0107da2de0b35296c1bda0ad471e5ff4501aa3b02b4dc7e7802ec3996e3c4c6f"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

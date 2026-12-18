@@ -1,0 +1,96 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "167",
+  "provision_key": "v3:c6efbd84319c7cf6858ec804d66237d583e5e2d5bcd3cf503ab7dad67e49429a",
+  "provision_sha256": "9d6dec872bd2e884538347f9e26f4753d1200a7535159c1b8e4c472a19ad7524",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "167": {
+      "start": 0,
+      "end": 1404,
+      "sha256": "9d6dec872bd2e884538347f9e26f4753d1200a7535159c1b8e4c472a19ad7524"
+    }
+  },
+  "rules": [
+    {
+      "id": "fair_award_power_retrospective",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "variesAward",
+        "earlierOperation",
+        "under165or166"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "variesAward"
+          },
+          {
+            "var": "earlierOperation"
+          },
+          {
+            "var": "under165or166"
+          }
+        ]
+      },
+      "review_note": "Subsection 167(1) applies to retrospective variations under subsection 165(2) or 166(3).",
+      "passage_ids": [
+        "167"
+      ]
+    },
+    {
+      "id": "fair_award_power_approval_preserved",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "retrospective",
+        "priorApproval"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "retrospective"
+          },
+          {
+            "var": "priorApproval"
+          }
+        ]
+      },
+      "review_note": "Subsection 167(2) preserves validity of prior FWC approval of an agreement or variation despite the retrospective effect.",
+      "passage_ids": [
+        "167"
+      ]
+    },
+    {
+      "id": "fair_award_power_penalty_bar",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "retrospective",
+        "conductBeforeMade",
+        "noContraventionButForRetrospectivity"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "retrospective"
+          },
+          {
+            "var": "conductBeforeMade"
+          },
+          {
+            "var": "noContraventionButForRetrospectivity"
+          }
+        ]
+      },
+      "review_note": "Subsection 167(3) bars a pecuniary penalty on the specified contravention ground for prior conduct that would not contravene but for retrospective effect.",
+      "passage_ids": [
+        "167"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T12:31:25.276459+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "163",
+  "provision_key": "v3:7652dd17bfddce7872aa968ecdcb3e86440fff7b569e43d498e7e173d5fee548",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 6 — General provisions relating to modern award powers / section 163 Special criteria relating to changing coverage of modern awards",
+  "extractor_version": 5,
+  "provision_sha256": "19c2b8c6c19834a5ec3ce6f1e5a3c5fa5ba44cdf944f31605ff546b5bda82596",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 1162,
+    "sha256": "19c2b8c6c19834a5ec3ce6f1e5a3c5fa5ba44cdf944f31605ff546b5bda82596"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose this gate for review. Subsection 163(2) bars making an award covering employers or employees unless an existing-award variation was considered. Name the rule fair_award_power_make_coverage.",
+  "usage": {
+    "elapsed_ms": 2258.19,
+    "prompt_sha256": "a07f11ed0e5eb20861fd72e1104fdebdf6987e49cd12fb49c9c24acddf1a67a1",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 607,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 190,
+    "load_duration_ns": 135962455,
+    "input_vocabulary": [
+      "make_award",
+      "covers_employers_or_employees",
+      "considered_existing_variation"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2258.19,
+        "prompt_sha256": "a07f11ed0e5eb20861fd72e1104fdebdf6987e49cd12fb49c9c24acddf1a67a1",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 607,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 190,
+        "load_duration_ns": 135962455,
+        "input_vocabulary": [
+          "make_award",
+          "covers_employers_or_employees",
+          "considered_existing_variation"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "fair_award_power_make_coverage",
+    "meaning": "true means the FWC is allowed to make a modern award covering employers or employees",
+    "inputs": [
+      "make_award",
+      "covers_employers_or_employees",
+      "considered_existing_variation"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "make_award",
+          "value": true
+        },
+        {
+          "input": "covers_employers_or_employees",
+          "value": true
+        },
+        {
+          "input": "considered_existing_variation",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L5",
+    "limitations": [
+      "the rule does not account for the appropriateness of the alternative award",
+      "the rule does not specify the process for considering existing variations",
+      "the rule does not address the consequences of making a new award"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "make_award"
+      },
+      {
+        "var": "covers_employers_or_employees"
+      },
+      {
+        "var": "considered_existing_variation"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 446,
+    "end": 653,
+    "sha256": "2fd6c37bc8b34e80dfc40bd780375698dfffbc9eee3b2c06c50fdf313779ff95"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

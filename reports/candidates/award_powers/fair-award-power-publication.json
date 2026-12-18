@@ -1,0 +1,104 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T12:32:44.386131+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "168",
+  "provision_key": "v3:8fe065f2f858f59274b4f1b694b9ad74974281cad09e6691590c731e2b9e2644",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 6 — General provisions relating to modern award powers / section 168 Varied modern award must be published",
+  "extractor_version": 5,
+  "provision_sha256": "546dd5a6c2738c86ae15fa46eca89b5988f0f9af6c86e1e168b69a8214b26797",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 336,
+    "sha256": "546dd5a6c2738c86ae15fa46eca89b5988f0f9af6c86e1e168b69a8214b26797"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose this gate for review. Section 168 requires publication of the varied award as soon as practicable when the FWC varies it under the specified Parts. Name the rule fair_award_power_publication.",
+  "usage": {
+    "elapsed_ms": 1983.64,
+    "prompt_sha256": "f610cd8cdeafe956f7c3b967a97410ff0dec336a79fc79a5687a9fa3624084f6",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 604,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 123,
+    "load_duration_ns": 127655822,
+    "input_vocabulary": [
+      "fwc_varies_under_part_or_minimum_wages"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1916.55,
+        "prompt_sha256": "ad942dd00622a5d87ebf85934d2a9235a6aed679fc91553f27217179daf3a2a0",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 445,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 161,
+        "load_duration_ns": 131397678,
+        "input_vocabulary": [
+          "fwc_varies_under_part_or_minimum_wages"
+        ]
+      },
+      "validation_error": "unknown or repeated input, or non-Boolean literal"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 1983.64,
+        "prompt_sha256": "f610cd8cdeafe956f7c3b967a97410ff0dec336a79fc79a5687a9fa3624084f6",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 604,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 123,
+        "load_duration_ns": 127655822,
+        "input_vocabulary": [
+          "fwc_varies_under_part_or_minimum_wages"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "fair_award_power_publication",
+    "meaning": "true means the FWC must publish the varied modern award as soon as practicable",
+    "inputs": [
+      "fwc_varies_under_part_or_minimum_wages"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "fwc_varies_under_part_or_minimum_wages",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2",
+    "limitations": [
+      "Publication method is not modeled",
+      "Timing of publication is not modeled",
+      "Applicability to all varied awards is not modeled"
+    ]
+  },
+  "formula": {
+    "var": "fwc_varies_under_part_or_minimum_wages"
+  },
+  "evidence_span": {
+    "start": 0,
+    "end": 230,
+    "sha256": "f3d66a8d09393fdcd0411e40e47026ee12042363868542dc4e7b9e8b319a7302"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

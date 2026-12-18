@@ -1,0 +1,104 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T12:30:23.095760+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "158",
+  "provision_key": "v3:123145d4e70604b013ab490841a8a75bbcdd764ea784c9f94e0a1e98616b2baf",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 5 — Exercising modern award powers / Subdivision A — Exercise of powers if necessary to achieve modern awards objective / section 158 Applications to vary, revoke or make modern award",
+  "extractor_version": 5,
+  "provision_sha256": "3eb7d7c7b5616aec8fab1d274252f74b7119f7e8beaceabbddff59de1beaaae7",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 3600,
+    "sha256": "3eb7d7c7b5616aec8fab1d274252f74b7119f7e8beaceabbddff59de1beaaae7"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose this gate for review. Table item 8 covers revocation and a covered employer, employee or organisation, or an entitled representative organisation. Name the rule fair_award_power_revoke_application.",
+  "usage": {
+    "elapsed_ms": 2286.61,
+    "prompt_sha256": "f6606de14e9d41057cb14080698575063b8b99981c5ba178003ed3c8a0f10d26",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 1295,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 184,
+    "load_duration_ns": 145179063,
+    "input_vocabulary": [
+      "direct_standing",
+      "representative_standing"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2286.61,
+        "prompt_sha256": "f6606de14e9d41057cb14080698575063b8b99981c5ba178003ed3c8a0f10d26",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 1295,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 184,
+        "load_duration_ns": 145179063,
+        "input_vocabulary": [
+          "direct_standing",
+          "representative_standing"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "fair_award_power_revoke_application",
+    "meaning": "true means the applicant has the legal standing to apply for the revocation of a modern award.",
+    "inputs": [
+      "direct_standing",
+      "representative_standing"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "direct_standing",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "representative_standing",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L39, L40",
+    "limitations": [
+      "Does not model the conditions under which the FWC may dismiss an application (section 587).",
+      "Does not model the requirement for applications to be related (section 158(2))."
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "var": "direct_standing"
+      },
+      {
+        "var": "representative_standing"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 2937,
+    "end": 3169,
+    "sha256": "b489515cb1b98554cc1413acda46b3707853f1abb836b2668a80d1b6e53369a0"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 3,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

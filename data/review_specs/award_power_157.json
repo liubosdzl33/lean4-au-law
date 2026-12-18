@@ -1,0 +1,176 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "157",
+  "provision_key": "v3:ade20ace0d22b3ee745662a3f3ea27a8e90c05d7003abfe17b0007a5791cc0b5",
+  "provision_sha256": "e82f43c83edcb770f39d6f4d8bfc8e37eaf4f0825f07a929e5da2ade2b7e0d46",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "157": {
+      "start": 0,
+      "end": 2212,
+      "sha256": "e82f43c83edcb770f39d6f4d8bfc8e37eaf4f0825f07a929e5da2ade2b7e0d46"
+    }
+  },
+  "rules": [
+    {
+      "id": "fair_award_power_ordinary",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "make",
+        "revoke",
+        "vary",
+        "wageVariation",
+        "defaultFundVariation",
+        "objectiveNecessary"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "or": [
+                  {
+                    "var": "make"
+                  },
+                  {
+                    "var": "revoke"
+                  }
+                ]
+              },
+              {
+                "and": [
+                  {
+                    "var": "vary"
+                  },
+                  {
+                    "not": {
+                      "or": [
+                        {
+                          "var": "wageVariation"
+                        },
+                        {
+                          "var": "defaultFundVariation"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "var": "objectiveNecessary"
+          }
+        ]
+      },
+      "review_note": "Subsection 157(1) permits making, revoking or varying an award where necessary for the modern awards objective. The variation route excludes minimum wages and default fund terms. Other statutory criteria still apply.",
+      "passage_ids": [
+        "157"
+      ]
+    },
+    {
+      "id": "fair_award_power_wages",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "wageVariation",
+        "workValueJustified",
+        "outsideAnnualReviewNecessary"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "wageVariation"
+          },
+          {
+            "var": "workValueJustified"
+          },
+          {
+            "var": "outsideAnnualReviewNecessary"
+          }
+        ]
+      },
+      "review_note": "Subsection 157(2) permits a minimum-wage variation justified by work value reasons and necessary outside annual wage reviews to achieve the modern awards objective.",
+      "passage_ids": [
+        "157"
+      ]
+    },
+    {
+      "id": "fair_award_power_work_value",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "nature",
+        "skillOrResponsibility",
+        "conditions"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "nature"
+          },
+          {
+            "var": "skillOrResponsibility"
+          },
+          {
+            "var": "conditions"
+          }
+        ]
+      },
+      "review_note": "Subsection 157(2A) identifies nature, skill or responsibility, and conditions of work as work value matters. Justification is supplied.",
+      "passage_ids": [
+        "157"
+      ]
+    },
+    {
+      "id": "fair_award_power_work_value_process",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "freeOfGenderAssumptions",
+        "historicalGenderUndervaluationConsidered"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "freeOfGenderAssumptions"
+          },
+          {
+            "var": "historicalGenderUndervaluationConsidered"
+          }
+        ]
+      },
+      "review_note": "Subsection 157(2B) requires consideration free of gender assumptions and consideration of historical undervaluation due to gender assumptions.",
+      "passage_ids": [
+        "157"
+      ]
+    },
+    {
+      "id": "fair_award_power_initiative",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "ownInitiative",
+        "validApplication"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "ownInitiative"
+          },
+          {
+            "var": "validApplication"
+          }
+        ]
+      },
+      "review_note": "Subsection 157(3) allows own initiative or an application under section 158.",
+      "passage_ids": [
+        "157"
+      ]
+    }
+  ]
+}

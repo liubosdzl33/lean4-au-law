@@ -1,0 +1,506 @@
+{
+  "jobs": [
+    {
+      "name": "fair-award-power-ordinary",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:ade20ace0d22b3ee745662a3f3ea27a8e90c05d7003abfe17b0007a5791cc0b5",
+      "focus": "",
+      "task": "Propose this gate for review. Subsection 157(1) permits making, revoking or varying an award where necessary for the modern awards objective. The variation route excludes minimum wages and default fund terms. Other statutory criteria still apply. Name the rule fair_award_power_ordinary.",
+      "input_vocabulary": [
+        "make_award",
+        "revoke",
+        "vary_award",
+        "wage_variation",
+        "default_fund_variation",
+        "objective_necessary"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "fair-award-power-wages",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:ade20ace0d22b3ee745662a3f3ea27a8e90c05d7003abfe17b0007a5791cc0b5",
+      "focus": "",
+      "task": "Propose this gate for review. Subsection 157(2) permits a minimum-wage variation justified by work value reasons and necessary outside annual wage reviews to achieve the modern awards objective. Name the rule fair_award_power_wages.",
+      "input_vocabulary": [
+        "wage_variation",
+        "work_value_justified",
+        "outside_annual_review_necessary"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "fair-award-power-work-value",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:ade20ace0d22b3ee745662a3f3ea27a8e90c05d7003abfe17b0007a5791cc0b5",
+      "focus": "",
+      "task": "Propose this gate for review. Subsection 157(2A) identifies nature, skill or responsibility, and conditions of work as work value matters. Justification is supplied. Name the rule fair_award_power_work_value.",
+      "input_vocabulary": [
+        "nature",
+        "skill_or_responsibility",
+        "conditions"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "fair-award-power-work-value-process",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:ade20ace0d22b3ee745662a3f3ea27a8e90c05d7003abfe17b0007a5791cc0b5",
+      "focus": "",
+      "task": "Propose this gate for review. Subsection 157(2B) requires consideration free of gender assumptions and consideration of historical undervaluation due to gender assumptions. Name the rule fair_award_power_work_value_process.",
+      "input_vocabulary": [
+        "free_of_gender_assumptions",
+        "historical_gender_undervaluation_considered"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "fair-award-power-initiative",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:ade20ace0d22b3ee745662a3f3ea27a8e90c05d7003abfe17b0007a5791cc0b5",
+      "focus": "",
+      "task": "Propose this gate for review. Subsection 157(3) allows own initiative or an application under section 158. Name the rule fair_award_power_initiative.",
+      "input_vocabulary": [
+        "own_initiative",
+        "valid_application"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "fair-award-power-terms-application",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:123145d4e70604b013ab490841a8a75bbcdd764ea784c9f94e0a1e98616b2baf",
+      "focus": "",
+      "task": "Propose this gate for review. Table item 1 covers non-outworker, non-coverage terms and covered employers, employees or organisations, or an entitled representative organisation. Name the rule fair_award_power_terms_application.",
+      "input_vocabulary": [
+        "direct_standing",
+        "representative_standing"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "fair-award-power-outworker-application",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:123145d4e70604b013ab490841a8a75bbcdd764ea784c9f94e0a1e98616b2baf",
+      "focus": "",
+      "task": "Propose this gate for review. Table item 2 covers outworker terms and an employer, employee or outworker entity covered or to be covered, or an entitled outworker representative. Name the rule fair_award_power_outworker_application.",
+      "input_vocabulary": [
+        "direct_standing",
+        "representative_standing"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "fair-award-power-increase-application",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:123145d4e70604b013ab490841a8a75bbcdd764ea784c9f94e0a1e98616b2baf",
+      "focus": "",
+      "task": "Propose this gate for review. Table item 3 covers increasing ordinary coverage and a person or organisation that would become covered, or an entitled representative organisation. Name the rule fair_award_power_increase_application.",
+      "input_vocabulary": [
+        "direct_standing",
+        "representative_standing"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "fair-award-power-increase-outworker",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:123145d4e70604b013ab490841a8a75bbcdd764ea784c9f94e0a1e98616b2baf",
+      "focus": "",
+      "task": "Propose this gate for review. Table item 4 covers increasing outworker-entity coverage and the entity that would become covered, or an entitled outworker representative. Name the rule fair_award_power_increase_outworker.",
+      "input_vocabulary": [
+        "direct_standing",
+        "representative_standing"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "fair-award-power-reduce-application",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:123145d4e70604b013ab490841a8a75bbcdd764ea784c9f94e0a1e98616b2baf",
+      "focus": "",
+      "task": "Propose this gate for review. Table item 5 covers reducing ordinary coverage and a person or organisation that would cease to be covered, or an entitled representative organisation. Name the rule fair_award_power_reduce_application.",
+      "input_vocabulary": [
+        "direct_standing",
+        "representative_standing"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "fair-award-power-reduce-outworker",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:123145d4e70604b013ab490841a8a75bbcdd764ea784c9f94e0a1e98616b2baf",
+      "focus": "",
+      "task": "Propose this gate for review. Table item 6 covers reducing outworker-entity coverage and the entity that would cease to be covered, or an entitled outworker representative. Name the rule fair_award_power_reduce_outworker.",
+      "input_vocabulary": [
+        "direct_standing",
+        "representative_standing"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "fair-award-power-make-application",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:123145d4e70604b013ab490841a8a75bbcdd764ea784c9f94e0a1e98616b2baf",
+      "focus": "",
+      "task": "Propose this gate for review. Table item 7 covers making an award and an employer or employee that would be covered, or an entitled representative organisation. Name the rule fair_award_power_make_application.",
+      "input_vocabulary": [
+        "direct_standing",
+        "representative_standing"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "fair-award-power-revoke-application",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:123145d4e70604b013ab490841a8a75bbcdd764ea784c9f94e0a1e98616b2baf",
+      "focus": "",
+      "task": "Propose this gate for review. Table item 8 covers revocation and a covered employer, employee or organisation, or an entitled representative organisation. Name the rule fair_award_power_revoke_application.",
+      "input_vocabulary": [
+        "direct_standing",
+        "representative_standing"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "fair-award-power-related-applications",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:123145d4e70604b013ab490841a8a75bbcdd764ea784c9f94e0a1e98616b2baf",
+      "focus": "",
+      "task": "Propose this gate for review. Subsection 158(2) permits simultaneous applications for related things subject to standing for each. Name the rule fair_award_power_related_applications.",
+      "input_vocabulary": [
+        "related",
+        "each_standing"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "fair-award-power-omit-name",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:94eeb73783f3bae47e33fa56cb1316f7ee47cfcaad12e38f95c06858b8e91cc2",
+      "focus": "",
+      "task": "Propose this gate for review. Paragraph 159(1)(b) permits omission on cancellation of the organisation registration under the specified Act or cessation of existence. Name the rule fair_award_power_omit_name.",
+      "input_vocabulary": [
+        "registration_cancelled",
+        "ceased_to_exist"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "fair-award-power-transfer-name",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:94eeb73783f3bae47e33fa56cb1316f7ee47cfcaad12e38f95c06858b8e91cc2",
+      "focus": "",
+      "task": "Propose this gate for review. Paragraph 159(1)(c) permits reflecting a transfer of business for a named employer award where the named employer is the old employer. Name the rule fair_award_power_transfer_name.",
+      "input_vocabulary": [
+        "named_employer_award",
+        "old_employer",
+        "transfer_of_business"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "fair-award-power-name-initiative",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:94eeb73783f3bae47e33fa56cb1316f7ee47cfcaad12e38f95c06858b8e91cc2",
+      "focus": "",
+      "task": "Propose this gate for review. Paragraph 159(2)(a) permits the FWC to act on its own initiative in any case under section 159. Name the rule fair_award_power_name_initiative.",
+      "input_vocabulary": [
+        "name_change",
+        "omission",
+        "transfer",
+        "own_initiative"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "fair-award-power-name-application",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:94eeb73783f3bae47e33fa56cb1316f7ee47cfcaad12e38f95c06858b8e91cc2",
+      "focus": "",
+      "task": "Propose this gate for review. Paragraph 159(2)(b) permits an application by the entity referred to for name change or omission. Name the rule fair_award_power_name_application.",
+      "input_vocabulary": [
+        "name_change_or_omission",
+        "referred_entity_applies"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "fair-award-power-transfer-application",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:94eeb73783f3bae47e33fa56cb1316f7ee47cfcaad12e38f95c06858b8e91cc2",
+      "focus": "",
+      "task": "Propose this gate for review. Paragraph 159(2)(c) permits applications by the old or new employer, a transferring employee covered by the award, or an entitled representative organisation. Name the rule fair_award_power_transfer_application.",
+      "input_vocabulary": [
+        "transfer_case",
+        "old_or_new_employer",
+        "transferring_covered_employee",
+        "entitled_organisation"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "fair-award-power-correction",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:857ff9432ed896800a98b96e0a796198505ef4197252f5ec026553153bce96ec",
+      "focus": "",
+      "task": "Propose this gate for review. Subsection 160(1) permits a determination removing ambiguity or uncertainty or correcting an error. Name the rule fair_award_power_correction.",
+      "input_vocabulary": [
+        "ambiguity",
+        "uncertainty",
+        "error"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "fair-award-power-correction-application",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:857ff9432ed896800a98b96e0a796198505ef4197252f5ec026553153bce96ec",
+      "focus": "",
+      "task": "Propose this gate for review. Subsection 160(2) permits own initiative, a covered applicant, an entitled organisation or, for outworker terms, an entitled outworker organisation. Name the rule fair_award_power_correction_application.",
+      "input_vocabulary": [
+        "own_initiative",
+        "covered_applicant",
+        "entitled_organisation",
+        "outworker_terms",
+        "entitled_outworker_organisation"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "fair-award-power-referral",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:1de7bd27d900f86247c2037e10096fe4a0d35b6005a38c0839e4e9000ac3a494",
+      "focus": "",
+      "task": "Propose this gate for review. Subsection 161(1) requires review of an award referred under section 46PW of the Australian Human Rights Commission Act 1986. Name the rule fair_award_power_referral.",
+      "input_vocabulary": [
+        "section46_p_w_referral"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "fair-award-power-commissioner-submission",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:1de7bd27d900f86247c2037e10096fe4a0d35b6005a38c0839e4e9000ac3a494",
+      "focus": "",
+      "task": "Propose this gate for review. Subsection 161(2) entitles the corresponding Age, Disability or Sex Discrimination Commissioner to make submissions for a qualifying referral. Correspondence is supplied. Name the rule fair_award_power_commissioner_submission.",
+      "input_vocabulary": [
+        "age_referral",
+        "disability_referral",
+        "sex_referral",
+        "corresponding_commissioner"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "fair-award-power-mandatory-variation",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:1de7bd27d900f86247c2037e10096fe4a0d35b6005a38c0839e4e9000ac3a494",
+      "focus": "",
+      "task": "Propose this gate for review. Subsection 161(3) requires variation to remove a required act the FWC considers otherwise unlawful under a specified Act, disregarding direct compliance. The referral and review context are supplied. Name the rule fair_award_power_mandatory_variation.",
+      "input_vocabulary": [
+        "reviewed",
+        "fwc_considers_otherwise_unlawful"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "fair-award-power-reduce-coverage",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:7652dd17bfddce7872aa968ecdcb3e86440fff7b569e43d498e7e173d5fee548",
+      "focus": "",
+      "task": "Propose this gate for review. Subsection 163(1) bars a variation stopping coverage unless the FWC is satisfied of appropriate replacement coverage by another non-miscellaneous award. True indicates the bar. Name the rule fair_award_power_reduce_coverage.",
+      "input_vocabulary": [
+        "stop_coverage",
+        "appropriate_other_award",
+        "not_miscellaneous"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "fair-award-power-make-coverage",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:7652dd17bfddce7872aa968ecdcb3e86440fff7b569e43d498e7e173d5fee548",
+      "focus": "",
+      "task": "Propose this gate for review. Subsection 163(2) bars making an award covering employers or employees unless an existing-award variation was considered. Name the rule fair_award_power_make_coverage.",
+      "input_vocabulary": [
+        "make_award",
+        "covers_employers_or_employees",
+        "considered_existing_variation"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "fair-award-power-organisation-coverage",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:7652dd17bfddce7872aa968ecdcb3e86440fff7b569e43d498e7e173d5fee548",
+      "focus": "",
+      "task": "Propose this gate for review. Subsection 163(3) bars newly covering an organisation unless it is entitled to represent industrial interests of covered or prospectively covered employers or employees. Name the rule fair_award_power_organisation_coverage.",
+      "input_vocabulary": [
+        "make_or_vary",
+        "organisation_becomes_covered",
+        "entitled_to_represent"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "fair-award-power-revoke",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:a368d0e4e89a4102ebda41c2ef2747911e3dcd1da90b409279156ef69fc104fa",
+      "focus": "",
+      "task": "Propose this gate for review. Section 164 requires FWC satisfaction that the award is obsolete or incapable of operating, or all employees have or will have appropriate coverage by another non-miscellaneous award at revocation. Name the rule fair_award_power_revoke.",
+      "input_vocabulary": [
+        "obsolete_or_incapable",
+        "replacement_coverage"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "fair-award-power-earlier-allowed",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:0a6d7304052663ad59d3d9b1acc90f62041cd30c227e96ad3395a9c581815eb8",
+      "focus": "",
+      "task": "Propose this gate for review. Subsection 165(2) permits a specified earlier day only for a section 160 determination and exceptional circumstances justified to the FWC. Name the rule fair_award_power_earlier_allowed.",
+      "input_vocabulary": [
+        "section160",
+        "exceptional_circumstances"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "fair-award-power-nonwage-specified-day",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:0a6d7304052663ad59d3d9b1acc90f62041cd30c227e96ad3395a9c581815eb8",
+      "focus": "",
+      "task": "Propose this gate for review. Subsection 165(2) prohibits specifying a day before making unless both conditions hold. This tests the date restriction only. Name the rule fair_award_power_nonwage_specified_day.",
+      "input_vocabulary": [
+        "specified_before_made",
+        "section160",
+        "exceptional_circumstances"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "fair-award-power-nonwage-pay-period",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:0a6d7304052663ad59d3d9b1acc90f62041cd30c227e96ad3395a9c581815eb8",
+      "focus": "",
+      "task": "Propose this gate for review. Subsection 165(3) ties effect for an employee to the start of the first full pay period on or after operation. Firstness is supplied. Name the rule fair_award_power_nonwage_pay_period.",
+      "input_vocabulary": [
+        "full_period",
+        "starts_on_or_after_operation"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "fair-award-power-other-day",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:4ab51bfabf6037fa5699695a53257b1b750c69a6b03a217ba83f74aa55fb0b58",
+      "focus": "",
+      "task": "Propose this gate for review. Subsection 166(2) permits another specified day if the FWC is satisfied it is appropriate. Name the rule fair_award_power_other_day.",
+      "input_vocabulary": [
+        "specified",
+        "appropriate"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "fair-award-power-wage-specified-day",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:4ab51bfabf6037fa5699695a53257b1b750c69a6b03a217ba83f74aa55fb0b58",
+      "focus": "",
+      "task": "Propose this gate for review. Subsection 166(3) restricts an earlier specified day to section 160 determinations with exceptional circumstances. Name the rule fair_award_power_wage_specified_day.",
+      "input_vocabulary": [
+        "specified_before_made",
+        "section160",
+        "exceptional_circumstances"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "fair-award-power-stages",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:4ab51bfabf6037fa5699695a53257b1b750c69a6b03a217ba83f74aa55fb0b58",
+      "focus": "",
+      "task": "Propose this gate for review. Subsection 166(4) permits staged changes if specified and the FWC is satisfied it is appropriate. Name the rule fair_award_power_stages.",
+      "input_vocabulary": [
+        "stages_specified",
+        "appropriate"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "fair-award-power-wage-pay-period",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:4ab51bfabf6037fa5699695a53257b1b750c69a6b03a217ba83f74aa55fb0b58",
+      "focus": "",
+      "task": "Propose this gate for review. Subsection 166(5) uses the first full pay period on or after operation or the specified stage day. Firstness is supplied. Name the rule fair_award_power_wage_pay_period.",
+      "input_vocabulary": [
+        "full_period",
+        "starts_on_or_after_relevant_day"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "fair-award-power-retrospective",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:c6efbd84319c7cf6858ec804d66237d583e5e2d5bcd3cf503ab7dad67e49429a",
+      "focus": "",
+      "task": "Propose this gate for review. Subsection 167(1) applies to retrospective variations under subsection 165(2) or 166(3). Name the rule fair_award_power_retrospective.",
+      "input_vocabulary": [
+        "varies_award",
+        "earlier_operation",
+        "under165or166"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "fair-award-power-approval-preserved",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:c6efbd84319c7cf6858ec804d66237d583e5e2d5bcd3cf503ab7dad67e49429a",
+      "focus": "",
+      "task": "Propose this gate for review. Subsection 167(2) preserves validity of prior FWC approval of an agreement or variation despite the retrospective effect. Name the rule fair_award_power_approval_preserved.",
+      "input_vocabulary": [
+        "retrospective",
+        "prior_approval"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "fair-award-power-penalty-bar",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:c6efbd84319c7cf6858ec804d66237d583e5e2d5bcd3cf503ab7dad67e49429a",
+      "focus": "",
+      "task": "Propose this gate for review. Subsection 167(3) bars a pecuniary penalty on the specified contravention ground for prior conduct that would not contravene but for retrospective effect. Name the rule fair_award_power_penalty_bar.",
+      "input_vocabulary": [
+        "retrospective",
+        "conduct_before_made",
+        "no_contravention_but_for_retrospectivity"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "fair-award-power-publication",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:8fe065f2f858f59274b4f1b694b9ad74974281cad09e6691590c731e2b9e2644",
+      "focus": "",
+      "task": "Propose this gate for review. Section 168 requires publication of the varied award as soon as practicable when the FWC varies it under the specified Parts. Name the rule fair_award_power_publication.",
+      "input_vocabulary": [
+        "fwc_varies_under_part_or_minimum_wages"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "fair-award-power-publication-means",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:8fe065f2f858f59274b4f1b694b9ad74974281cad09e6691590c731e2b9e2644",
+      "focus": "",
+      "task": "Propose this gate for review. Subsection 168(2) allows the FWC website or another means the FWC considers appropriate. Name the rule fair_award_power_publication_means.",
+      "input_vocabulary": [
+        "fwc_website",
+        "other_appropriate_means"
+      ],
+      "constrain_evidence": true
+    }
+  ]
+}

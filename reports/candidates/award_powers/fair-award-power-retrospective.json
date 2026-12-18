@@ -1,0 +1,107 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T12:32:29.227063+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "167",
+  "provision_key": "v3:c6efbd84319c7cf6858ec804d66237d583e5e2d5bcd3cf503ab7dad67e49429a",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 6 — General provisions relating to modern award powers / section 167 Special rules relating to retrospective variations of awards",
+  "extractor_version": 5,
+  "provision_sha256": "9d6dec872bd2e884538347f9e26f4753d1200a7535159c1b8e4c472a19ad7524",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 1404,
+    "sha256": "9d6dec872bd2e884538347f9e26f4753d1200a7535159c1b8e4c472a19ad7524"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose this gate for review. Subsection 167(1) applies to retrospective variations under subsection 165(2) or 166(3). Name the rule fair_award_power_retrospective.",
+  "usage": {
+    "elapsed_ms": 3945.58,
+    "prompt_sha256": "79c29b12d9853fccc22ff09ae6e43bec9c3d4f34d1380e47c98876a4594ae230",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 712,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 249,
+    "load_duration_ns": 133411179,
+    "input_vocabulary": [
+      "varies_award",
+      "earlier_operation",
+      "under165or166"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 3945.58,
+        "prompt_sha256": "79c29b12d9853fccc22ff09ae6e43bec9c3d4f34d1380e47c98876a4594ae230",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 712,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 249,
+        "load_duration_ns": 133411179,
+        "input_vocabulary": [
+          "varies_award",
+          "earlier_operation",
+          "under165or166"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "fair_award_power_retrospective",
+    "meaning": "true means the determination has a retrospective effect because it comes into operation under subsection 165(2) or 166(3) on a day before the day on which the determination is made",
+    "inputs": [
+      "earlier_operation",
+      "varies_award"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "earlier_operation",
+          "value": true
+        },
+        {
+          "input": "varies_award",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L3",
+    "limitations": [
+      "under165or166",
+      "the validity of enterprise agreement approvals is not affected by the retrospective effect",
+      "the creation of liability to pay pecuniary penalty for past conduct is not allowed",
+      "the court's power to make other kinds of orders is unaffected",
+      "a determination varying a modern award could result in a contravention of a term of an enterprise agreement because of the effect of subsection 206(2)"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "earlier_operation"
+      },
+      {
+        "var": "varies_award"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 93,
+    "end": 312,
+    "sha256": "81125932fc90a4db6779cdb4581e506e35c9eded82190f0a15b717d25f2e4595"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

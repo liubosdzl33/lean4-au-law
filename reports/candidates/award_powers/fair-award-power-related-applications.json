@@ -1,0 +1,103 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T12:30:28.540037+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "158",
+  "provision_key": "v3:123145d4e70604b013ab490841a8a75bbcdd764ea784c9f94e0a1e98616b2baf",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 5 — Exercising modern award powers / Subdivision A — Exercise of powers if necessary to achieve modern awards objective / section 158 Applications to vary, revoke or make modern award",
+  "extractor_version": 5,
+  "provision_sha256": "3eb7d7c7b5616aec8fab1d274252f74b7119f7e8beaceabbddff59de1beaaae7",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 3600,
+    "sha256": "3eb7d7c7b5616aec8fab1d274252f74b7119f7e8beaceabbddff59de1beaaae7"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose this gate for review. Subsection 158(2) permits simultaneous applications for related things subject to standing for each. Name the rule fair_award_power_related_applications.",
+  "usage": {
+    "elapsed_ms": 1972.19,
+    "prompt_sha256": "c4148ba97860ae146c2ba66f6628a11294b2a828f57d23cdd8199a5833324477",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 1292,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 151,
+    "load_duration_ns": 137474157,
+    "input_vocabulary": [
+      "related",
+      "each_standing"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1972.19,
+        "prompt_sha256": "c4148ba97860ae146c2ba66f6628a11294b2a828f57d23cdd8199a5833324477",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 1292,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 151,
+        "load_duration_ns": 137474157,
+        "input_vocabulary": [
+          "related",
+          "each_standing"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "fair_award_power_related_applications",
+    "meaning": "true means that an applicant may make applications for 2 or more related things at the same time",
+    "inputs": [
+      "related",
+      "each_standing"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "related",
+          "value": true
+        },
+        {
+          "input": "each_standing",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L42",
+    "limitations": [
+      "the applications must be related",
+      "each application must have standing",
+      "the FWC may dismiss an application in certain circumstances (see section 587)"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "related"
+      },
+      {
+        "var": "each_standing"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 3294,
+    "end": 3465,
+    "sha256": "45636aedfee53b1351c0ad68743da6310a8c4a1f9cb830586c076830158701ce"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

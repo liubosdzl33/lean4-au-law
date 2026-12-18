@@ -1,0 +1,105 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T12:30:33.929318+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "159",
+  "provision_key": "v3:94eeb73783f3bae47e33fa56cb1316f7ee47cfcaad12e38f95c06858b8e91cc2",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 5 — Exercising modern award powers / Subdivision B — Other situations / section 159 Variation of modern award to update or omit name of employer, organisation or outworker entity",
+  "extractor_version": 5,
+  "provision_sha256": "2b212c831f13ed2800a6a29ee6ba761f3a32558eb46e9a2c5fce05632f4ada27",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 1313,
+    "sha256": "2b212c831f13ed2800a6a29ee6ba761f3a32558eb46e9a2c5fce05632f4ada27"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose this gate for review. Paragraph 159(1)(b) permits omission on cancellation of the organisation registration under the specified Act or cessation of existence. Name the rule fair_award_power_omit_name.",
+  "usage": {
+    "elapsed_ms": 2262.92,
+    "prompt_sha256": "d7b60ae8e3eb3fae0c63491c34bcdba87fd8122dcdeb2308f38cd0ebc826eb6c",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 721,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 189,
+    "load_duration_ns": 142659826,
+    "input_vocabulary": [
+      "registration_cancelled",
+      "ceased_to_exist"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2262.92,
+        "prompt_sha256": "d7b60ae8e3eb3fae0c63491c34bcdba87fd8122dcdeb2308f38cd0ebc826eb6c",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 721,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 189,
+        "load_duration_ns": 142659826,
+        "input_vocabulary": [
+          "registration_cancelled",
+          "ceased_to_exist"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "fair_award_power_omit_name",
+    "meaning": "true means the FWC may omit the name of an organisation, employer or outworker entity from the modern award",
+    "inputs": [
+      "registration_cancelled",
+      "ceased_to_exist"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "registration_cancelled",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "ceased_to_exist",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L5, L6",
+    "limitations": [
+      "the omission must be in accordance with the conditions in subsection (1)(b)",
+      "the FWC must have jurisdiction under the Fair Work Act 2009",
+      "the modern award must be subject to variation under this section"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "var": "registration_cancelled"
+      },
+      {
+        "var": "ceased_to_exist"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 346,
+    "end": 525,
+    "sha256": "8eccf49f56c0c1b88f61f4db369b3e20764b389bc011d0adb78f1e6959313eef"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 3,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

@@ -1,0 +1,121 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "166",
+  "provision_key": "v3:4ab51bfabf6037fa5699695a53257b1b750c69a6b03a217ba83f74aa55fb0b58",
+  "provision_sha256": "af231105dd2168c50f3f7099b191e3360b77f6136374ec115c934f70da21905b",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "166": {
+      "start": 0,
+      "end": 1957,
+      "sha256": "af231105dd2168c50f3f7099b191e3360b77f6136374ec115c934f70da21905b"
+    }
+  },
+  "rules": [
+    {
+      "id": "fair_award_power_other_day",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "specified",
+        "appropriate"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "specified"
+          },
+          {
+            "var": "appropriate"
+          }
+        ]
+      },
+      "review_note": "Subsection 166(2) permits another specified day if the FWC is satisfied it is appropriate.",
+      "passage_ids": [
+        "166"
+      ]
+    },
+    {
+      "id": "fair_award_power_wage_specified_day",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "specifiedBeforeMade",
+        "section160",
+        "exceptionalCircumstances"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "specifiedBeforeMade"
+            }
+          },
+          {
+            "and": [
+              {
+                "var": "section160"
+              },
+              {
+                "var": "exceptionalCircumstances"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Subsection 166(3) restricts an earlier specified day to section 160 determinations with exceptional circumstances.",
+      "passage_ids": [
+        "166"
+      ]
+    },
+    {
+      "id": "fair_award_power_stages",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "stagesSpecified",
+        "appropriate"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "stagesSpecified"
+          },
+          {
+            "var": "appropriate"
+          }
+        ]
+      },
+      "review_note": "Subsection 166(4) permits staged changes if specified and the FWC is satisfied it is appropriate.",
+      "passage_ids": [
+        "166"
+      ]
+    },
+    {
+      "id": "fair_award_power_wage_pay_period",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "fullPeriod",
+        "startsOnOrAfterRelevantDay"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "fullPeriod"
+          },
+          {
+            "var": "startsOnOrAfterRelevantDay"
+          }
+        ]
+      },
+      "review_note": "Subsection 166(5) uses the first full pay period on or after operation or the specified stage day. Firstness is supplied.",
+      "passage_ids": [
+        "166"
+      ]
+    }
+  ]
+}

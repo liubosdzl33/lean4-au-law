@@ -1,0 +1,162 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "159",
+  "provision_key": "v3:94eeb73783f3bae47e33fa56cb1316f7ee47cfcaad12e38f95c06858b8e91cc2",
+  "provision_sha256": "2b212c831f13ed2800a6a29ee6ba761f3a32558eb46e9a2c5fce05632f4ada27",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "159": {
+      "start": 0,
+      "end": 1313,
+      "sha256": "2b212c831f13ed2800a6a29ee6ba761f3a32558eb46e9a2c5fce05632f4ada27"
+    }
+  },
+  "rules": [
+    {
+      "id": "fair_award_power_omit_name",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "registrationCancelled",
+        "ceasedToExist"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "registrationCancelled"
+          },
+          {
+            "var": "ceasedToExist"
+          }
+        ]
+      },
+      "review_note": "Paragraph 159(1)(b) permits omission on cancellation of the organisation registration under the specified Act or cessation of existence.",
+      "passage_ids": [
+        "159"
+      ]
+    },
+    {
+      "id": "fair_award_power_transfer_name",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "namedEmployerAward",
+        "oldEmployer",
+        "transferOfBusiness"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "namedEmployerAward"
+          },
+          {
+            "var": "oldEmployer"
+          },
+          {
+            "var": "transferOfBusiness"
+          }
+        ]
+      },
+      "review_note": "Paragraph 159(1)(c) permits reflecting a transfer of business for a named employer award where the named employer is the old employer.",
+      "passage_ids": [
+        "159"
+      ]
+    },
+    {
+      "id": "fair_award_power_name_initiative",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "nameChange",
+        "omission",
+        "transfer",
+        "ownInitiative"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "var": "nameChange"
+              },
+              {
+                "var": "omission"
+              },
+              {
+                "var": "transfer"
+              }
+            ]
+          },
+          {
+            "var": "ownInitiative"
+          }
+        ]
+      },
+      "review_note": "Paragraph 159(2)(a) permits the FWC to act on its own initiative in any case under section 159.",
+      "passage_ids": [
+        "159"
+      ]
+    },
+    {
+      "id": "fair_award_power_name_application",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "nameChangeOrOmission",
+        "referredEntityApplies"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "nameChangeOrOmission"
+          },
+          {
+            "var": "referredEntityApplies"
+          }
+        ]
+      },
+      "review_note": "Paragraph 159(2)(b) permits an application by the entity referred to for name change or omission.",
+      "passage_ids": [
+        "159"
+      ]
+    },
+    {
+      "id": "fair_award_power_transfer_application",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "transferCase",
+        "oldOrNewEmployer",
+        "transferringCoveredEmployee",
+        "entitledOrganisation"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "transferCase"
+          },
+          {
+            "or": [
+              {
+                "var": "oldOrNewEmployer"
+              },
+              {
+                "var": "transferringCoveredEmployee"
+              },
+              {
+                "var": "entitledOrganisation"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Paragraph 159(2)(c) permits applications by the old or new employer, a transferring employee covered by the award, or an entitled representative organisation.",
+      "passage_ids": [
+        "159"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T12:29:06.233322+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "157",
+  "provision_key": "v3:ade20ace0d22b3ee745662a3f3ea27a8e90c05d7003abfe17b0007a5791cc0b5",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 5 — Exercising modern award powers / Subdivision A — Exercise of powers if necessary to achieve modern awards objective / section 157 FWC may vary etc. modern awards if necessary to achieve modern awards objective",
+  "extractor_version": 5,
+  "provision_sha256": "e82f43c83edcb770f39d6f4d8bfc8e37eaf4f0825f07a929e5da2ade2b7e0d46",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 2212,
+    "sha256": "e82f43c83edcb770f39d6f4d8bfc8e37eaf4f0825f07a929e5da2ade2b7e0d46"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose this gate for review. Subsection 157(2B) requires consideration free of gender assumptions and consideration of historical undervaluation due to gender assumptions. Name the rule fair_award_power_work_value_process.",
+  "usage": {
+    "elapsed_ms": 2452.39,
+    "prompt_sha256": "6cbad8cf1e73dbd20f5bc40ca92a96708b137378995ec4ea3b5c6ee45ee48c0d",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 979,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 210,
+    "load_duration_ns": 134015592,
+    "input_vocabulary": [
+      "free_of_gender_assumptions",
+      "historical_gender_undervaluation_considered"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2452.39,
+        "prompt_sha256": "6cbad8cf1e73dbd20f5bc40ca92a96708b137378995ec4ea3b5c6ee45ee48c0d",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 979,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 210,
+        "load_duration_ns": 134015592,
+        "input_vocabulary": [
+          "free_of_gender_assumptions",
+          "historical_gender_undervaluation_considered"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "fair_award_power_work_value_process",
+    "meaning": "the FWC's consideration of work value reasons must be free of assumptions based on gender and include consideration of whether historically the work has been undervalued because of assumptions based on gender",
+    "inputs": [
+      "free_of_gender_assumptions",
+      "historical_gender_undervaluation_considered"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "free_of_gender_assumptions",
+          "value": true
+        },
+        {
+          "input": "historical_gender_undervaluation_considered",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L20, L21",
+    "limitations": [
+      "does not model the specific work type or industry",
+      "does not model the process of determining work value",
+      "does not model the legal authority or procedural requirements for making determinations"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "free_of_gender_assumptions"
+      },
+      {
+        "var": "historical_gender_undervaluation_considered"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 1904,
+    "end": 2071,
+    "sha256": "70851ccaa63ed745c86587cd7452c443e4015f957435de9bd9aedf0b14a45781"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

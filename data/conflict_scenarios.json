@@ -51368,6 +51368,241 @@
       },
       "expect": "disjoint",
       "interpretation": "The selected State-based difference permission expires at the supplied five-year boundary."
+    },
+    {
+      "id": "award-power-wage-route-exclusion",
+      "variables": [
+        "make",
+        "revoke",
+        "vary",
+        "wage",
+        "fund",
+        "objective"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "fair_award_power_ordinary",
+          "inputs": {
+            "make": {
+              "var": "make"
+            },
+            "revoke": {
+              "var": "revoke"
+            },
+            "vary": {
+              "var": "vary"
+            },
+            "wageVariation": {
+              "var": "wage"
+            },
+            "defaultFundVariation": {
+              "var": "fund"
+            },
+            "objectiveNecessary": {
+              "var": "objective"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "var": "wage"
+          },
+          {
+            "not": {
+              "var": "make"
+            }
+          },
+          {
+            "not": {
+              "var": "revoke"
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "A wage variation alone cannot use the ordinary variation route."
+    },
+    {
+      "id": "award-power-work-value",
+      "variables": [
+        "wage",
+        "value",
+        "outside"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "fair_award_power_wages",
+          "inputs": {
+            "wageVariation": {
+              "var": "wage"
+            },
+            "workValueJustified": {
+              "var": "value"
+            },
+            "outsideAnnualReviewNecessary": {
+              "var": "outside"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "value"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The section 157(2) wage variation route requires work value justification."
+    },
+    {
+      "id": "award-power-replacement",
+      "variables": [
+        "stop",
+        "appropriate",
+        "nonMisc"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "fair_award_power_reduce_coverage",
+          "inputs": {
+            "stopCoverage": {
+              "var": "stop"
+            },
+            "appropriateOtherAward": {
+              "var": "appropriate"
+            },
+            "notMiscellaneous": {
+              "var": "nonMisc"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "var": "appropriate"
+          },
+          {
+            "var": "nonMisc"
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "Appropriate non-miscellaneous replacement coverage defeats the section 163(1) bar."
+    },
+    {
+      "id": "award-power-retrospective-date",
+      "variables": [
+        "earlier",
+        "correction",
+        "exceptional"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "fair_award_power_nonwage_specified_day",
+          "inputs": {
+            "specifiedBeforeMade": {
+              "var": "earlier"
+            },
+            "section160": {
+              "var": "correction"
+            },
+            "exceptionalCircumstances": {
+              "var": "exceptional"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "var": "earlier"
+          },
+          {
+            "not": {
+              "and": [
+                {
+                  "var": "correction"
+                },
+                {
+                  "var": "exceptional"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "An earlier specified day requires both section 160 and exceptional circumstances."
+    },
+    {
+      "id": "award-power-retrospective-effects",
+      "variables": [
+        "varies",
+        "earlier",
+        "under",
+        "prior",
+        "onlyRetro",
+        "approved"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "fair_award_power_penalty_bar",
+          "inputs": {
+            "retrospective": {
+              "rule": {
+                "id": "fair_award_power_retrospective",
+                "inputs": {
+                  "variesAward": {
+                    "var": "varies"
+                  },
+                  "earlierOperation": {
+                    "var": "earlier"
+                  },
+                  "under165or166": {
+                    "var": "under"
+                  }
+                }
+              }
+            },
+            "conductBeforeMade": {
+              "var": "prior"
+            },
+            "noContraventionButForRetrospectivity": {
+              "var": "onlyRetro"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "fair_award_power_approval_preserved",
+          "inputs": {
+            "retrospective": {
+              "rule": {
+                "id": "fair_award_power_retrospective",
+                "inputs": {
+                  "variesAward": {
+                    "var": "varies"
+                  },
+                  "earlierOperation": {
+                    "var": "earlier"
+                  },
+                  "under165or166": {
+                    "var": "under"
+                  }
+                }
+              }
+            },
+            "priorApproval": {
+              "var": "approved"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "A penalty bar and preservation of a prior approval can coexist as separate effects."
     }
   ]
 }

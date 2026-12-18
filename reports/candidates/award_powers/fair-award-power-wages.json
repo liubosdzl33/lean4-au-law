@@ -1,0 +1,113 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T12:28:51.129555+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "157",
+  "provision_key": "v3:ade20ace0d22b3ee745662a3f3ea27a8e90c05d7003abfe17b0007a5791cc0b5",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 5 — Exercising modern award powers / Subdivision A — Exercise of powers if necessary to achieve modern awards objective / section 157 FWC may vary etc. modern awards if necessary to achieve modern awards objective",
+  "extractor_version": 5,
+  "provision_sha256": "e82f43c83edcb770f39d6f4d8bfc8e37eaf4f0825f07a929e5da2ade2b7e0d46",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 2212,
+    "sha256": "e82f43c83edcb770f39d6f4d8bfc8e37eaf4f0825f07a929e5da2ade2b7e0d46"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose this gate for review. Subsection 157(2) permits a minimum-wage variation justified by work value reasons and necessary outside annual wage reviews to achieve the modern awards objective. Name the rule fair_award_power_wages.",
+  "usage": {
+    "elapsed_ms": 2716.31,
+    "prompt_sha256": "1ae54c6e5d5a8b17fa7694830d2dbeadc1136f006e0a9ef9cbbefe0ad68992c7",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 981,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 239,
+    "load_duration_ns": 137329442,
+    "input_vocabulary": [
+      "wage_variation",
+      "work_value_justified",
+      "outside_annual_review_necessary"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2716.31,
+        "prompt_sha256": "1ae54c6e5d5a8b17fa7694830d2dbeadc1136f006e0a9ef9cbbefe0ad68992c7",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 981,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 239,
+        "load_duration_ns": 137329442,
+        "input_vocabulary": [
+          "wage_variation",
+          "work_value_justified",
+          "outside_annual_review_necessary"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "fair_award_power_wages",
+    "meaning": "true means the variation of modern award minimum wages is permitted under subsection 157(2) when justified by work value reasons and necessary outside annual wage reviews.",
+    "inputs": [
+      "wage_variation",
+      "work_value_justified",
+      "outside_annual_review_necessary"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "wage_variation",
+          "value": true
+        },
+        {
+          "input": "work_value_justified",
+          "value": true
+        },
+        {
+          "input": "outside_annual_review_necessary",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L11, L12, L13",
+    "limitations": [
+      "the FWC must be constituted by a Full Bench or directed by the President to make the determination (refer to L7)",
+      "special criteria apply to changing coverage or revoking modern awards (refer to L8)",
+      "the minimum wages objective also applies when setting modern award minimum wages (refer to L9 and L14)"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "wage_variation"
+      },
+      {
+        "var": "work_value_justified"
+      },
+      {
+        "var": "outside_annual_review_necessary"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 1099,
+    "end": 1412,
+    "sha256": "423e58ff66f1dd7a56e1a84058d3726c93d7db0883075620058ec237bfd683e8"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

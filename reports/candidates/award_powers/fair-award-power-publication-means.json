@@ -1,0 +1,103 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T12:32:49.531440+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "168",
+  "provision_key": "v3:8fe065f2f858f59274b4f1b694b9ad74974281cad09e6691590c731e2b9e2644",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 6 — General provisions relating to modern award powers / section 168 Varied modern award must be published",
+  "extractor_version": 5,
+  "provision_sha256": "546dd5a6c2738c86ae15fa46eca89b5988f0f9af6c86e1e168b69a8214b26797",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 336,
+    "sha256": "546dd5a6c2738c86ae15fa46eca89b5988f0f9af6c86e1e168b69a8214b26797"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose this gate for review. Subsection 168(2) allows the FWC website or another means the FWC considers appropriate. Name the rule fair_award_power_publication_means.",
+  "usage": {
+    "elapsed_ms": 1964.1,
+    "prompt_sha256": "ceb6135ac632cc5c06b6b037e6e0b6181d1aa7cee2b013507b7da05e28f42bd1",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 440,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 180,
+    "load_duration_ns": 139694494,
+    "input_vocabulary": [
+      "fwc_website",
+      "other_appropriate_means"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1964.1,
+        "prompt_sha256": "ceb6135ac632cc5c06b6b037e6e0b6181d1aa7cee2b013507b7da05e28f42bd1",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 440,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 180,
+        "load_duration_ns": 139694494,
+        "input_vocabulary": [
+          "fwc_website",
+          "other_appropriate_means"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "fair_award_power_publication_means",
+    "meaning": "true means the FWC has selected a valid method for publication as permitted by subsection 168(2)",
+    "inputs": [
+      "fwc_website",
+      "other_appropriate_means"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "fwc_website",
+          "value": true
+        },
+        {
+          "input": "other_appropriate_means",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L3",
+    "limitations": [
+      "does not model the FWC's discretion in selecting 'other appropriate means'",
+      "does not model the requirement to publish 'as soon as practicable'",
+      "does not model the context of 'varied modern award'"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "fwc_website"
+      },
+      {
+        "var": "other_appropriate_means"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 231,
+    "end": 336,
+    "sha256": "9e1d6c0426866b6ea8dd0e207c61682d00199f456a86d3a81f247daf129caa65"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

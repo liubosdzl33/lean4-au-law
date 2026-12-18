@@ -1,0 +1,104 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T12:29:17.057714+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "158",
+  "provision_key": "v3:123145d4e70604b013ab490841a8a75bbcdd764ea784c9f94e0a1e98616b2baf",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 5 — Exercising modern award powers / Subdivision A — Exercise of powers if necessary to achieve modern awards objective / section 158 Applications to vary, revoke or make modern award",
+  "extractor_version": 5,
+  "provision_sha256": "3eb7d7c7b5616aec8fab1d274252f74b7119f7e8beaceabbddff59de1beaaae7",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 3600,
+    "sha256": "3eb7d7c7b5616aec8fab1d274252f74b7119f7e8beaceabbddff59de1beaaae7"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose this gate for review. Table item 1 covers non-outworker, non-coverage terms and covered employers, employees or organisations, or an entitled representative organisation. Name the rule fair_award_power_terms_application.",
+  "usage": {
+    "elapsed_ms": 2607.17,
+    "prompt_sha256": "2d418485386e998f751940f4a1af333a2983cb48f17f6612f563bf2e1b6d2ec8",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 1299,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 214,
+    "load_duration_ns": 138020962,
+    "input_vocabulary": [
+      "direct_standing",
+      "representative_standing"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2607.17,
+        "prompt_sha256": "2d418485386e998f751940f4a1af333a2983cb48f17f6612f563bf2e1b6d2ec8",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 1299,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 214,
+        "load_duration_ns": 138020962,
+        "input_vocabulary": [
+          "direct_standing",
+          "representative_standing"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "fair_award_power_terms_application",
+    "meaning": "true means the application meets the criteria for the type of modern award application described in the rule",
+    "inputs": [
+      "direct_standing",
+      "representative_standing"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "direct_standing",
+          "value": true
+        },
+        {
+          "input": "representative_standing",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L10, L11, L12",
+    "limitations": [
+      "the rule does not model the distinction between outworker terms and coverage terms",
+      "the rule does not model the specific types of applications (vary, omit, include, revoke, make)",
+      "the rule does not model the conditions for coverage terms (increase or reduce range)",
+      "the rule does not model the conditions for outworker terms (increase or reduce range)"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "direct_standing"
+      },
+      {
+        "var": "representative_standing"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 325,
+    "end": 668,
+    "sha256": "54e64c17a90a4cb921a90924bbf574842170046ff788b8cd73ccb782ebbe72d8"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

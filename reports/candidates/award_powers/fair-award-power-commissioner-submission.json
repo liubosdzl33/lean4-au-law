@@ -1,0 +1,153 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T12:31:11.456951+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "161",
+  "provision_key": "v3:1de7bd27d900f86247c2037e10096fe4a0d35b6005a38c0839e4e9000ac3a494",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 5 — Exercising modern award powers / Subdivision B — Other situations / section 161 Variation of modern award on referral by Australian Human Rights Commission",
+  "extractor_version": 5,
+  "provision_sha256": "86446abccbac1e7926b0a09be0f702dcac08c07940ea06ed643697f14e05aec6",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 1306,
+    "sha256": "86446abccbac1e7926b0a09be0f702dcac08c07940ea06ed643697f14e05aec6"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose this gate for review. Subsection 161(2) entitles the corresponding Age, Disability or Sex Discrimination Commissioner to make submissions for a qualifying referral. Correspondence is supplied. Name the rule fair_award_power_commissioner_submission.",
+  "usage": {
+    "elapsed_ms": 3690.83,
+    "prompt_sha256": "3afec88727dc2d2902e61b1993a1e9cfd6f2ff050743f43b91a0cb8956410e38",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 687,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 283,
+    "load_duration_ns": 146798519,
+    "input_vocabulary": [
+      "age_referral",
+      "disability_referral",
+      "sex_referral",
+      "corresponding_commissioner"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 3690.83,
+        "prompt_sha256": "3afec88727dc2d2902e61b1993a1e9cfd6f2ff050743f43b91a0cb8956410e38",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 687,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 283,
+        "load_duration_ns": 146798519,
+        "input_vocabulary": [
+          "age_referral",
+          "disability_referral",
+          "sex_referral",
+          "corresponding_commissioner"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "fair_award_power_commissioner_submission",
+    "meaning": "true means the corresponding commissioner is entitled to make submissions for a qualifying referral",
+    "inputs": [
+      "age_referral",
+      "disability_referral",
+      "sex_referral",
+      "corresponding_commissioner"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "age_referral",
+          "value": true
+        },
+        {
+          "input": "corresponding_commissioner",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "disability_referral",
+          "value": true
+        },
+        {
+          "input": "corresponding_commissioner",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "sex_referral",
+          "value": true
+        },
+        {
+          "input": "corresponding_commissioner",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L4, L5, L6",
+    "limitations": [
+      "does not model the requirement that the referral must be 'qualifying' as defined in the Act",
+      "does not model the requirement that the submission must be for 'consideration in the review'",
+      "does not model the requirement that the referral must be under section 46PW of the Australian Human Rights Commission Act 1986"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "age_referral"
+          },
+          {
+            "var": "corresponding_commissioner"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "disability_referral"
+          },
+          {
+            "var": "corresponding_commissioner"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "sex_referral"
+          },
+          {
+            "var": "corresponding_commissioner"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 373,
+    "end": 828,
+    "sha256": "2b880b7aed0a37961c8ff0126b1713d8f96da7599999883c432ae986579281fa"
+  },
+  "truth_table_rows": 16,
+  "true_rows": 7,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

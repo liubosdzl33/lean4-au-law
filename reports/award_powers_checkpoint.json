@@ -1,0 +1,207 @@
+{
+  "updated_at_utc": "2026-12-18T12:32:49.544517+00:00",
+  "jobs_sha256": "dc6c7b0219bc3ea78fc64be3ddec77ecc3ba60d20c30a40313d2efa0b7430658",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "fair-award-power-ordinary",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "dea1258ea0bc7e9ff15bf6c65b5cc18bea1b52bb93e49b8896c2104c5bd635ef"
+    },
+    {
+      "name": "fair-award-power-wages",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "6dfa7ee3460d9a7d0bfd6ff91f22339f401087445075ea84cdad14fa9919c5af"
+    },
+    {
+      "name": "fair-award-power-work-value",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "0fe571ef88fbb0e84e369c19ff3f8bfcbd337298ebb1fd7112c849abee935710"
+    },
+    {
+      "name": "fair-award-power-work-value-process",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "a70f74b88660dcb7cf9225038d42553f3472261f0bff3d4babb3924aa0ee05b0"
+    },
+    {
+      "name": "fair-award-power-initiative",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "c0a84bd2e28a4f000d828b42495b4cbb93abb3544874ddced7d4552f607415e6"
+    },
+    {
+      "name": "fair-award-power-terms-application",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "03742bdf95cf2f9bb4208e1e5fd7e63a8b657ba9c4f104bf3de25e16a6a00076"
+    },
+    {
+      "name": "fair-award-power-outworker-application",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "18d4739a04f07cca198a7c6833e37519d4cb8dfdc545f393d5110dc80f06889d"
+    },
+    {
+      "name": "fair-award-power-increase-application",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "3f62ff2eb75e06ad7cd70c9653a1b5014469e525240df09dc4b5d2a9888e813a"
+    },
+    {
+      "name": "fair-award-power-increase-outworker",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "0c9d1d492b9c8cd0e5c18b58b9900b576ff9d6ecdd0b2ea1528dec6ceb266238"
+    },
+    {
+      "name": "fair-award-power-reduce-application",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "bd92e0e06ea5fc16720e780e607feef18e3d812e3bebab398709cde4ae286393"
+    },
+    {
+      "name": "fair-award-power-reduce-outworker",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "cce38fb6de5bd08df6125d6304b840ae97d813e863749567064700b85f424b6b"
+    },
+    {
+      "name": "fair-award-power-make-application",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "26759032605103f9bea99936a2804d707da08af6a02b2743070561089c2ba6d6"
+    },
+    {
+      "name": "fair-award-power-revoke-application",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "77792fe477cd81a30c9c7dbdbbb7c2cc9e09ebdfcd4709401e8264d4311c8bbc"
+    },
+    {
+      "name": "fair-award-power-related-applications",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "1fa8b42c3dff07c314331bd425a58de588b0c648d5dc0224ac44644b076b4537"
+    },
+    {
+      "name": "fair-award-power-omit-name",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "114231169810d84cd5ca528e947e6bb6af3ec7fc5c21e2f61addceb44b88e77c"
+    },
+    {
+      "name": "fair-award-power-transfer-name",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "3ce63c525182932a1044bddc565eda1d03f824394f547c43f0813832f86d6e96"
+    },
+    {
+      "name": "fair-award-power-name-initiative",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "4e838796cc542c821570c3d2a171fa44c9b9b702dafb844ac199e48c49cebbb6"
+    },
+    {
+      "name": "fair-award-power-name-application",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "904214779441a5b85b856afa73b65db0567a2520062277d45752a2ab24ccad79"
+    },
+    {
+      "name": "fair-award-power-transfer-application",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "94f433593fba56bd7979fb0309e9f76614bcfd5b41bef638af28e869c9add6e4"
+    },
+    {
+      "name": "fair-award-power-correction",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "8ff64ca918384c1e374cf563baa7c43666b9a5bcabdfced85a432ce0b731f5f4"
+    },
+    {
+      "name": "fair-award-power-correction-application",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "4094369cd98621504fafc7f9629f560c4584ba889acef72905be16d5b4608509"
+    },
+    {
+      "name": "fair-award-power-referral",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "a8cf78558a2aec8787ca8b90d849e4053dbb98dba3d1d847f56efc0f941141f8"
+    },
+    {
+      "name": "fair-award-power-commissioner-submission",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "e3257e56b7b148178e5ca09c8eba4d61fc407a46baa8c5b6862c71d74d062791"
+    },
+    {
+      "name": "fair-award-power-mandatory-variation",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "1dabfc987c85dfff7b59f03e2c1320d6c1769da0737c7dbe93a022ca91d156fd"
+    },
+    {
+      "name": "fair-award-power-reduce-coverage",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "86c5938f7742dabafb7407948bdb5e9de20a6aa261cc0f03374a49a5c34d6bbf"
+    },
+    {
+      "name": "fair-award-power-make-coverage",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "d6e21051e23b7457651c53a379b2c042d9dd354d3f2a0c2b168097ed0d34f4dd"
+    },
+    {
+      "name": "fair-award-power-organisation-coverage",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "bd067677dedcc7d4f3b27b197c3dda0844740a3d3f746e5a553c64a46001b684"
+    },
+    {
+      "name": "fair-award-power-revoke",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "3ce761ea6f93c8108d7bc0d7d53d8d1e491cad5a057b0d8d0b692c241e2c946f"
+    },
+    {
+      "name": "fair-award-power-earlier-allowed",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "94ee6c8a4c180b6c204f9f398c4b1c01acc7e2b594b3483b9737ca85a3d1d932"
+    },
+    {
+      "name": "fair-award-power-nonwage-specified-day",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "65bbac33040764c5bd9f3ca263d57794d965a85c8dfc26d61534ec43468c4528"
+    },
+    {
+      "name": "fair-award-power-nonwage-pay-period",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "7b8cd1f4d67d61abc638d4b9ab8189930bdb00e7f01fb2acda4c29acf39d93d5"
+    },
+    {
+      "name": "fair-award-power-other-day",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "7a00dee42c225b644619dcd196ec9a5f5da7180a0cd309ae8bbeea7baa8c0ed6"
+    },
+    {
+      "name": "fair-award-power-wage-specified-day",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "f7a2286c680c8b22849113bdce31bded2034bd95fe55efc0e5f14a68338fa7ca"
+    },
+    {
+      "name": "fair-award-power-stages",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "75a6fc67931a5427391cade27ea80ddbadb2ab2d135b5dd48a93aada293989e8"
+    },
+    {
+      "name": "fair-award-power-wage-pay-period",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "59942b45b833af39bb6b276fb610efaa403af8238b0b5548e80d82ed14d86fb2"
+    },
+    {
+      "name": "fair-award-power-retrospective",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "76ec680013e2913f347e89883e71369dd8167e91aefdf8ceadd4c136b0a57297"
+    },
+    {
+      "name": "fair-award-power-approval-preserved",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "3962ba3bbc12aa9f2c99ebdd7e6ce0b32c5e7e8579d69c434ab3c07726aa6ce0"
+    },
+    {
+      "name": "fair-award-power-penalty-bar",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "57b09fada43e14b3ac0e1d309ed4657772c65282e2cd827a519105b4a3ad041e"
+    },
+    {
+      "name": "fair-award-power-publication",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "71097c39329fcb38aae54cc383940cc9e0cff598c4dded08c8f9b10071b39f11"
+    },
+    {
+      "name": "fair-award-power-publication-means",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "0b656b05c7e949a651ae846f66e8dd9e4e815611efbf4e98decf45275dfbad98"
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "488deb308244da5a4ae27a8c20c0e9f993e56e8f62eaab57621d7da797ca87bf",
+  "scenarios_sha256": "cc0b84f75ed31a93cedb767bad92562bb2d86b39c7f9e3c66ede7de0ca09655a",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -31141,6 +31141,122 @@
           "source_key": "fair-work-act-2009",
           "provision": "154",
           "sha256": "665d64cf1fc61dec930236e7ed8b61afba41009cb0d4107c67d9c22c7754cff1"
+        }
+      ]
+    },
+    {
+      "id": "award-power-wage-route-exclusion",
+      "interpretation": "A wage variation alone cannot use the ordinary variation route.",
+      "expect": "disjoint",
+      "assignments": 64,
+      "enabled": 25,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "fair_award_power_ordinary",
+          "source_key": "fair-work-act-2009",
+          "provision": "157",
+          "sha256": "8bc3cdbf99f963857fbfb45d80ce111ddda3bed10883ce5bf41ffdb94be8b8ff"
+        }
+      ]
+    },
+    {
+      "id": "award-power-work-value",
+      "interpretation": "The section 157(2) wage variation route requires work value justification.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "fair_award_power_wages",
+          "source_key": "fair-work-act-2009",
+          "provision": "157",
+          "sha256": "2defc9d4ae061c27838be4c63773f6a47402971d748f4dc99862c9302cac4adf"
+        }
+      ]
+    },
+    {
+      "id": "award-power-replacement",
+      "interpretation": "Appropriate non-miscellaneous replacement coverage defeats the section 163(1) bar.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 3,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "fair_award_power_reduce_coverage",
+          "source_key": "fair-work-act-2009",
+          "provision": "163",
+          "sha256": "70718302cafda46d62ffa5a6eb4910540e06b355d592ae91b8821537e73ec3c0"
+        }
+      ]
+    },
+    {
+      "id": "award-power-retrospective-date",
+      "interpretation": "An earlier specified day requires both section 160 and exceptional circumstances.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 5,
+      "barred": 3,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "fair_award_power_nonwage_specified_day",
+          "source_key": "fair-work-act-2009",
+          "provision": "165",
+          "sha256": "5112f90421d58c35201546c2691d91db636284e4fe3c2269ca35e25f632e7b2f"
+        }
+      ]
+    },
+    {
+      "id": "award-power-retrospective-effects",
+      "interpretation": "A penalty bar and preservation of a prior approval can coexist as separate effects.",
+      "expect": "overlap",
+      "assignments": 64,
+      "enabled": 2,
+      "barred": 4,
+      "overlap": 1,
+      "witnesses": [
+        {
+          "varies": true,
+          "earlier": true,
+          "under": true,
+          "prior": true,
+          "onlyRetro": true,
+          "approved": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "fair_award_power_approval_preserved",
+          "source_key": "fair-work-act-2009",
+          "provision": "167",
+          "sha256": "de44920a39863846241d3158d5fbf9bd51b3e793015c9b799aabb9ad17b59459"
+        },
+        {
+          "id": "fair_award_power_penalty_bar",
+          "source_key": "fair-work-act-2009",
+          "provision": "167",
+          "sha256": "87650014fb83e4853a0d31c8e7ab577c4cccd28c6581c5b83249fbefea62f801"
+        },
+        {
+          "id": "fair_award_power_retrospective",
+          "source_key": "fair-work-act-2009",
+          "provision": "167",
+          "sha256": "0737a8cf730df88916e75b8e39f54dc9b2d7e5acc727906e3c9eef535e75fed2"
         }
       ]
     }

@@ -1,0 +1,113 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T12:30:56.709306+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "160",
+  "provision_key": "v3:857ff9432ed896800a98b96e0a796198505ef4197252f5ec026553153bce96ec",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 5 — Exercising modern award powers / Subdivision B — Other situations / section 160 Variation of modern award to remove ambiguity or uncertainty or correct error",
+  "extractor_version": 5,
+  "provision_sha256": "effc321e4c8a22c8f0b63eeefca597c9ed800010045927bdb68c3c89959ab999",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 763,
+    "sha256": "effc321e4c8a22c8f0b63eeefca597c9ed800010045927bdb68c3c89959ab999"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose this gate for review. Subsection 160(1) permits a determination removing ambiguity or uncertainty or correcting an error. Name the rule fair_award_power_correction.",
+  "usage": {
+    "elapsed_ms": 2092.55,
+    "prompt_sha256": "e59fb5597c0c0c55bbf15e049c3b5c87a64c2fc407b5587638b710dafb88733b",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 533,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 183,
+    "load_duration_ns": 136846608,
+    "input_vocabulary": [
+      "ambiguity",
+      "uncertainty",
+      "error"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2092.55,
+        "prompt_sha256": "e59fb5597c0c0c55bbf15e049c3b5c87a64c2fc407b5587638b710dafb88733b",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 533,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 183,
+        "load_duration_ns": 136846608,
+        "input_vocabulary": [
+          "ambiguity",
+          "uncertainty",
+          "error"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "fair_award_power_correction",
+    "meaning": "true means the FWC may make a determination varying a modern award to remove an ambiguity or uncertainty or to correct an error",
+    "inputs": [
+      "ambiguity",
+      "uncertainty",
+      "error"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "ambiguity",
+          "value": true
+        },
+        {
+          "input": "uncertainty",
+          "value": true
+        },
+        {
+          "input": "error",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2",
+    "limitations": [
+      "the application must be made by an eligible party as per L4-L7",
+      "the determination must be made by the FWC",
+      "the variation must be limited to removing ambiguity, uncertainty, or correcting an error"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "ambiguity"
+      },
+      {
+        "var": "uncertainty"
+      },
+      {
+        "var": "error"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 82,
+    "end": 203,
+    "sha256": "1dfbb16f2442d967a9808e14155732b10cea46bdd41dfa8e1cd051d8dba455f3"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

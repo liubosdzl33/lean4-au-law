@@ -1,0 +1,57 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "168",
+  "provision_key": "v3:8fe065f2f858f59274b4f1b694b9ad74974281cad09e6691590c731e2b9e2644",
+  "provision_sha256": "546dd5a6c2738c86ae15fa46eca89b5988f0f9af6c86e1e168b69a8214b26797",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "168": {
+      "start": 0,
+      "end": 336,
+      "sha256": "546dd5a6c2738c86ae15fa46eca89b5988f0f9af6c86e1e168b69a8214b26797"
+    }
+  },
+  "rules": [
+    {
+      "id": "fair_award_power_publication",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "fwcVariesUnderPartOrMinimumWages"
+      ],
+      "formula": {
+        "var": "fwcVariesUnderPartOrMinimumWages"
+      },
+      "review_note": "Section 168 requires publication of the varied award as soon as practicable when the FWC varies it under the specified Parts.",
+      "passage_ids": [
+        "168"
+      ]
+    },
+    {
+      "id": "fair_award_power_publication_means",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "fwcWebsite",
+        "otherAppropriateMeans"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "fwcWebsite"
+          },
+          {
+            "var": "otherAppropriateMeans"
+          }
+        ]
+      },
+      "review_note": "Subsection 168(2) allows the FWC website or another means the FWC considers appropriate.",
+      "passage_ids": [
+        "168"
+      ]
+    }
+  ]
+}

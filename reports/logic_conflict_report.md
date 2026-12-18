@@ -11,9 +11,16 @@ Australian legislation.
 
 
 The [configured interaction audit](rule_conflict_checks.json) passes all
-1,265 checks. Of these, 211 have expected overlapping routes or effects.
+1,270 checks. Of these, 212 have expected overlapping routes or effects.
 Overlap may indicate a statutory override or distinct effects. It does not
 establish a contradiction. This audit does not cover every Australian law.
+
+## Modern-award powers
+
+Five scenarios check wage-route exclusions, work value, replacement coverage,
+earlier dates and retrospective effects. A penalty bar can coexist with
+preservation of a prior approval. The [powers guide](../docs/MODERN_AWARD_POWERS.md)
+describes the scope.
 
 ## Modern-award terms
 

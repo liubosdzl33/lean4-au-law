@@ -1,0 +1,142 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T12:31:01.283668+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "160",
+  "provision_key": "v3:857ff9432ed896800a98b96e0a796198505ef4197252f5ec026553153bce96ec",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 5 — Exercising modern award powers / Subdivision B — Other situations / section 160 Variation of modern award to remove ambiguity or uncertainty or correct error",
+  "extractor_version": 5,
+  "provision_sha256": "effc321e4c8a22c8f0b63eeefca597c9ed800010045927bdb68c3c89959ab999",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 763,
+    "sha256": "effc321e4c8a22c8f0b63eeefca597c9ed800010045927bdb68c3c89959ab999"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose this gate for review. Subsection 160(2) permits own initiative, a covered applicant, an entitled organisation or, for outworker terms, an entitled outworker organisation. Name the rule fair_award_power_correction_application.",
+  "usage": {
+    "elapsed_ms": 2655.08,
+    "prompt_sha256": "f1740d193b8b7af4543ff8611b72237c0454521b386bc09f1921d07c9c5f39f0",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 562,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 228,
+    "load_duration_ns": 159544602,
+    "input_vocabulary": [
+      "own_initiative",
+      "covered_applicant",
+      "entitled_organisation",
+      "outworker_terms",
+      "entitled_outworker_organisation"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2655.08,
+        "prompt_sha256": "f1740d193b8b7af4543ff8611b72237c0454521b386bc09f1921d07c9c5f39f0",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 562,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 228,
+        "load_duration_ns": 159544602,
+        "input_vocabulary": [
+          "own_initiative",
+          "covered_applicant",
+          "entitled_organisation",
+          "outworker_terms",
+          "entitled_outworker_organisation"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "fair_award_power_correction_application",
+    "meaning": "true means the FWC may make a determination to vary a modern award to remove ambiguity, uncertainty, or correct an error.",
+    "inputs": [
+      "own_initiative",
+      "covered_applicant",
+      "entitled_organisation",
+      "outworker_terms",
+      "entitled_outworker_organisation"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "own_initiative",
+          "value": true
+        },
+        {
+          "input": "covered_applicant",
+          "value": true
+        },
+        {
+          "input": "entitled_organisation",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "outworker_terms",
+          "value": true
+        },
+        {
+          "input": "entitled_outworker_organisation",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L3, L4, L5",
+    "limitations": [
+      "the FWC's discretion is not explicitly limited in the subsection",
+      "the conditions for application are not fully modeled in terms of legal thresholds"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "own_initiative"
+          },
+          {
+            "var": "covered_applicant"
+          },
+          {
+            "var": "entitled_organisation"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "outworker_terms"
+          },
+          {
+            "var": "entitled_outworker_organisation"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 204,
+    "end": 391,
+    "sha256": "c685962344f23553c01baeeda08ae6354ab7b5708d2e8409b700185c5415c3b9"
+  },
+  "truth_table_rows": 32,
+  "true_rows": 11,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

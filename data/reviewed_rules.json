@@ -211463,6 +211463,1194 @@
       "excerpt_sha256": "214f5d3298705dbe82135bab59d5301574e6d72ca9f2aacf187c0a1fff8d777d",
       "reviewed_on": "2026-12-18",
       "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 3 — Terms of modern awards / Subdivision D — Terms that must not be included in modern awards / section 155 Terms dealing with long service leave"
+    },
+    {
+      "id": "fair_award_power_ordinary",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 157(1) permits making, revoking or varying an award where necessary for the modern awards objective. The variation route excludes minimum wages and default fund terms. Other statutory criteria still apply.",
+      "boolean_inputs": [
+        "make",
+        "revoke",
+        "vary",
+        "wageVariation",
+        "defaultFundVariation",
+        "objectiveNecessary"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "or": [
+                  {
+                    "var": "make"
+                  },
+                  {
+                    "var": "revoke"
+                  }
+                ]
+              },
+              {
+                "and": [
+                  {
+                    "var": "vary"
+                  },
+                  {
+                    "not": {
+                      "or": [
+                        {
+                          "var": "wageVariation"
+                        },
+                        {
+                          "var": "defaultFundVariation"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "var": "objectiveNecessary"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "157",
+      "provision_key": "v3:ade20ace0d22b3ee745662a3f3ea27a8e90c05d7003abfe17b0007a5791cc0b5",
+      "extractor_version": 5,
+      "excerpt_sha256": "e82f43c83edcb770f39d6f4d8bfc8e37eaf4f0825f07a929e5da2ade2b7e0d46",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 5 — Exercising modern award powers / Subdivision A — Exercise of powers if necessary to achieve modern awards objective / section 157 FWC may vary etc. modern awards if necessary to achieve modern awards objective"
+    },
+    {
+      "id": "fair_award_power_wages",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 157(2) permits a minimum-wage variation justified by work value reasons and necessary outside annual wage reviews to achieve the modern awards objective.",
+      "boolean_inputs": [
+        "wageVariation",
+        "workValueJustified",
+        "outsideAnnualReviewNecessary"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "wageVariation"
+          },
+          {
+            "var": "workValueJustified"
+          },
+          {
+            "var": "outsideAnnualReviewNecessary"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "157",
+      "provision_key": "v3:ade20ace0d22b3ee745662a3f3ea27a8e90c05d7003abfe17b0007a5791cc0b5",
+      "extractor_version": 5,
+      "excerpt_sha256": "e82f43c83edcb770f39d6f4d8bfc8e37eaf4f0825f07a929e5da2ade2b7e0d46",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 5 — Exercising modern award powers / Subdivision A — Exercise of powers if necessary to achieve modern awards objective / section 157 FWC may vary etc. modern awards if necessary to achieve modern awards objective"
+    },
+    {
+      "id": "fair_award_power_work_value",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 157(2A) identifies nature, skill or responsibility, and conditions of work as work value matters. Justification is supplied.",
+      "boolean_inputs": [
+        "nature",
+        "skillOrResponsibility",
+        "conditions"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "nature"
+          },
+          {
+            "var": "skillOrResponsibility"
+          },
+          {
+            "var": "conditions"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "157",
+      "provision_key": "v3:ade20ace0d22b3ee745662a3f3ea27a8e90c05d7003abfe17b0007a5791cc0b5",
+      "extractor_version": 5,
+      "excerpt_sha256": "e82f43c83edcb770f39d6f4d8bfc8e37eaf4f0825f07a929e5da2ade2b7e0d46",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 5 — Exercising modern award powers / Subdivision A — Exercise of powers if necessary to achieve modern awards objective / section 157 FWC may vary etc. modern awards if necessary to achieve modern awards objective"
+    },
+    {
+      "id": "fair_award_power_work_value_process",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 157(2B) requires consideration free of gender assumptions and consideration of historical undervaluation due to gender assumptions.",
+      "boolean_inputs": [
+        "freeOfGenderAssumptions",
+        "historicalGenderUndervaluationConsidered"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "freeOfGenderAssumptions"
+          },
+          {
+            "var": "historicalGenderUndervaluationConsidered"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "157",
+      "provision_key": "v3:ade20ace0d22b3ee745662a3f3ea27a8e90c05d7003abfe17b0007a5791cc0b5",
+      "extractor_version": 5,
+      "excerpt_sha256": "e82f43c83edcb770f39d6f4d8bfc8e37eaf4f0825f07a929e5da2ade2b7e0d46",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 5 — Exercising modern award powers / Subdivision A — Exercise of powers if necessary to achieve modern awards objective / section 157 FWC may vary etc. modern awards if necessary to achieve modern awards objective"
+    },
+    {
+      "id": "fair_award_power_initiative",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 157(3) allows own initiative or an application under section 158.",
+      "boolean_inputs": [
+        "ownInitiative",
+        "validApplication"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "ownInitiative"
+          },
+          {
+            "var": "validApplication"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "157",
+      "provision_key": "v3:ade20ace0d22b3ee745662a3f3ea27a8e90c05d7003abfe17b0007a5791cc0b5",
+      "extractor_version": 5,
+      "excerpt_sha256": "e82f43c83edcb770f39d6f4d8bfc8e37eaf4f0825f07a929e5da2ade2b7e0d46",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 5 — Exercising modern award powers / Subdivision A — Exercise of powers if necessary to achieve modern awards objective / section 157 FWC may vary etc. modern awards if necessary to achieve modern awards objective"
+    },
+    {
+      "id": "fair_award_power_terms_application",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Table item 1 covers non-outworker, non-coverage terms and covered employers, employees or organisations, or an entitled representative organisation.",
+      "boolean_inputs": [
+        "directStanding",
+        "representativeStanding"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "directStanding"
+          },
+          {
+            "var": "representativeStanding"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "158",
+      "provision_key": "v3:123145d4e70604b013ab490841a8a75bbcdd764ea784c9f94e0a1e98616b2baf",
+      "extractor_version": 5,
+      "excerpt_sha256": "3eb7d7c7b5616aec8fab1d274252f74b7119f7e8beaceabbddff59de1beaaae7",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 5 — Exercising modern award powers / Subdivision A — Exercise of powers if necessary to achieve modern awards objective / section 158 Applications to vary, revoke or make modern award"
+    },
+    {
+      "id": "fair_award_power_outworker_application",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Table item 2 covers outworker terms and an employer, employee or outworker entity covered or to be covered, or an entitled outworker representative.",
+      "boolean_inputs": [
+        "directStanding",
+        "representativeStanding"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "directStanding"
+          },
+          {
+            "var": "representativeStanding"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "158",
+      "provision_key": "v3:123145d4e70604b013ab490841a8a75bbcdd764ea784c9f94e0a1e98616b2baf",
+      "extractor_version": 5,
+      "excerpt_sha256": "3eb7d7c7b5616aec8fab1d274252f74b7119f7e8beaceabbddff59de1beaaae7",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 5 — Exercising modern award powers / Subdivision A — Exercise of powers if necessary to achieve modern awards objective / section 158 Applications to vary, revoke or make modern award"
+    },
+    {
+      "id": "fair_award_power_increase_application",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Table item 3 covers increasing ordinary coverage and a person or organisation that would become covered, or an entitled representative organisation.",
+      "boolean_inputs": [
+        "directStanding",
+        "representativeStanding"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "directStanding"
+          },
+          {
+            "var": "representativeStanding"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "158",
+      "provision_key": "v3:123145d4e70604b013ab490841a8a75bbcdd764ea784c9f94e0a1e98616b2baf",
+      "extractor_version": 5,
+      "excerpt_sha256": "3eb7d7c7b5616aec8fab1d274252f74b7119f7e8beaceabbddff59de1beaaae7",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 5 — Exercising modern award powers / Subdivision A — Exercise of powers if necessary to achieve modern awards objective / section 158 Applications to vary, revoke or make modern award"
+    },
+    {
+      "id": "fair_award_power_increase_outworker",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Table item 4 covers increasing outworker-entity coverage and the entity that would become covered, or an entitled outworker representative.",
+      "boolean_inputs": [
+        "directStanding",
+        "representativeStanding"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "directStanding"
+          },
+          {
+            "var": "representativeStanding"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "158",
+      "provision_key": "v3:123145d4e70604b013ab490841a8a75bbcdd764ea784c9f94e0a1e98616b2baf",
+      "extractor_version": 5,
+      "excerpt_sha256": "3eb7d7c7b5616aec8fab1d274252f74b7119f7e8beaceabbddff59de1beaaae7",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 5 — Exercising modern award powers / Subdivision A — Exercise of powers if necessary to achieve modern awards objective / section 158 Applications to vary, revoke or make modern award"
+    },
+    {
+      "id": "fair_award_power_reduce_application",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Table item 5 covers reducing ordinary coverage and a person or organisation that would cease to be covered, or an entitled representative organisation.",
+      "boolean_inputs": [
+        "directStanding",
+        "representativeStanding"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "directStanding"
+          },
+          {
+            "var": "representativeStanding"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "158",
+      "provision_key": "v3:123145d4e70604b013ab490841a8a75bbcdd764ea784c9f94e0a1e98616b2baf",
+      "extractor_version": 5,
+      "excerpt_sha256": "3eb7d7c7b5616aec8fab1d274252f74b7119f7e8beaceabbddff59de1beaaae7",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 5 — Exercising modern award powers / Subdivision A — Exercise of powers if necessary to achieve modern awards objective / section 158 Applications to vary, revoke or make modern award"
+    },
+    {
+      "id": "fair_award_power_reduce_outworker",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Table item 6 covers reducing outworker-entity coverage and the entity that would cease to be covered, or an entitled outworker representative.",
+      "boolean_inputs": [
+        "directStanding",
+        "representativeStanding"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "directStanding"
+          },
+          {
+            "var": "representativeStanding"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "158",
+      "provision_key": "v3:123145d4e70604b013ab490841a8a75bbcdd764ea784c9f94e0a1e98616b2baf",
+      "extractor_version": 5,
+      "excerpt_sha256": "3eb7d7c7b5616aec8fab1d274252f74b7119f7e8beaceabbddff59de1beaaae7",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 5 — Exercising modern award powers / Subdivision A — Exercise of powers if necessary to achieve modern awards objective / section 158 Applications to vary, revoke or make modern award"
+    },
+    {
+      "id": "fair_award_power_make_application",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Table item 7 covers making an award and an employer or employee that would be covered, or an entitled representative organisation.",
+      "boolean_inputs": [
+        "directStanding",
+        "representativeStanding"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "directStanding"
+          },
+          {
+            "var": "representativeStanding"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "158",
+      "provision_key": "v3:123145d4e70604b013ab490841a8a75bbcdd764ea784c9f94e0a1e98616b2baf",
+      "extractor_version": 5,
+      "excerpt_sha256": "3eb7d7c7b5616aec8fab1d274252f74b7119f7e8beaceabbddff59de1beaaae7",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 5 — Exercising modern award powers / Subdivision A — Exercise of powers if necessary to achieve modern awards objective / section 158 Applications to vary, revoke or make modern award"
+    },
+    {
+      "id": "fair_award_power_revoke_application",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Table item 8 covers revocation and a covered employer, employee or organisation, or an entitled representative organisation.",
+      "boolean_inputs": [
+        "directStanding",
+        "representativeStanding"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "directStanding"
+          },
+          {
+            "var": "representativeStanding"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "158",
+      "provision_key": "v3:123145d4e70604b013ab490841a8a75bbcdd764ea784c9f94e0a1e98616b2baf",
+      "extractor_version": 5,
+      "excerpt_sha256": "3eb7d7c7b5616aec8fab1d274252f74b7119f7e8beaceabbddff59de1beaaae7",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 5 — Exercising modern award powers / Subdivision A — Exercise of powers if necessary to achieve modern awards objective / section 158 Applications to vary, revoke or make modern award"
+    },
+    {
+      "id": "fair_award_power_related_applications",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 158(2) permits simultaneous applications for related things subject to standing for each.",
+      "boolean_inputs": [
+        "related",
+        "eachStanding"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "related"
+          },
+          {
+            "var": "eachStanding"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "158",
+      "provision_key": "v3:123145d4e70604b013ab490841a8a75bbcdd764ea784c9f94e0a1e98616b2baf",
+      "extractor_version": 5,
+      "excerpt_sha256": "3eb7d7c7b5616aec8fab1d274252f74b7119f7e8beaceabbddff59de1beaaae7",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 5 — Exercising modern award powers / Subdivision A — Exercise of powers if necessary to achieve modern awards objective / section 158 Applications to vary, revoke or make modern award"
+    },
+    {
+      "id": "fair_award_power_omit_name",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph 159(1)(b) permits omission on cancellation of the organisation registration under the specified Act or cessation of existence.",
+      "boolean_inputs": [
+        "registrationCancelled",
+        "ceasedToExist"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "registrationCancelled"
+          },
+          {
+            "var": "ceasedToExist"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "159",
+      "provision_key": "v3:94eeb73783f3bae47e33fa56cb1316f7ee47cfcaad12e38f95c06858b8e91cc2",
+      "extractor_version": 5,
+      "excerpt_sha256": "2b212c831f13ed2800a6a29ee6ba761f3a32558eb46e9a2c5fce05632f4ada27",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 5 — Exercising modern award powers / Subdivision B — Other situations / section 159 Variation of modern award to update or omit name of employer, organisation or outworker entity"
+    },
+    {
+      "id": "fair_award_power_transfer_name",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph 159(1)(c) permits reflecting a transfer of business for a named employer award where the named employer is the old employer.",
+      "boolean_inputs": [
+        "namedEmployerAward",
+        "oldEmployer",
+        "transferOfBusiness"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "namedEmployerAward"
+          },
+          {
+            "var": "oldEmployer"
+          },
+          {
+            "var": "transferOfBusiness"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "159",
+      "provision_key": "v3:94eeb73783f3bae47e33fa56cb1316f7ee47cfcaad12e38f95c06858b8e91cc2",
+      "extractor_version": 5,
+      "excerpt_sha256": "2b212c831f13ed2800a6a29ee6ba761f3a32558eb46e9a2c5fce05632f4ada27",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 5 — Exercising modern award powers / Subdivision B — Other situations / section 159 Variation of modern award to update or omit name of employer, organisation or outworker entity"
+    },
+    {
+      "id": "fair_award_power_name_initiative",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph 159(2)(a) permits the FWC to act on its own initiative in any case under section 159.",
+      "boolean_inputs": [
+        "nameChange",
+        "omission",
+        "transfer",
+        "ownInitiative"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "var": "nameChange"
+              },
+              {
+                "var": "omission"
+              },
+              {
+                "var": "transfer"
+              }
+            ]
+          },
+          {
+            "var": "ownInitiative"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "159",
+      "provision_key": "v3:94eeb73783f3bae47e33fa56cb1316f7ee47cfcaad12e38f95c06858b8e91cc2",
+      "extractor_version": 5,
+      "excerpt_sha256": "2b212c831f13ed2800a6a29ee6ba761f3a32558eb46e9a2c5fce05632f4ada27",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 5 — Exercising modern award powers / Subdivision B — Other situations / section 159 Variation of modern award to update or omit name of employer, organisation or outworker entity"
+    },
+    {
+      "id": "fair_award_power_name_application",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph 159(2)(b) permits an application by the entity referred to for name change or omission.",
+      "boolean_inputs": [
+        "nameChangeOrOmission",
+        "referredEntityApplies"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "nameChangeOrOmission"
+          },
+          {
+            "var": "referredEntityApplies"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "159",
+      "provision_key": "v3:94eeb73783f3bae47e33fa56cb1316f7ee47cfcaad12e38f95c06858b8e91cc2",
+      "extractor_version": 5,
+      "excerpt_sha256": "2b212c831f13ed2800a6a29ee6ba761f3a32558eb46e9a2c5fce05632f4ada27",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 5 — Exercising modern award powers / Subdivision B — Other situations / section 159 Variation of modern award to update or omit name of employer, organisation or outworker entity"
+    },
+    {
+      "id": "fair_award_power_transfer_application",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph 159(2)(c) permits applications by the old or new employer, a transferring employee covered by the award, or an entitled representative organisation.",
+      "boolean_inputs": [
+        "transferCase",
+        "oldOrNewEmployer",
+        "transferringCoveredEmployee",
+        "entitledOrganisation"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "transferCase"
+          },
+          {
+            "or": [
+              {
+                "var": "oldOrNewEmployer"
+              },
+              {
+                "var": "transferringCoveredEmployee"
+              },
+              {
+                "var": "entitledOrganisation"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "159",
+      "provision_key": "v3:94eeb73783f3bae47e33fa56cb1316f7ee47cfcaad12e38f95c06858b8e91cc2",
+      "extractor_version": 5,
+      "excerpt_sha256": "2b212c831f13ed2800a6a29ee6ba761f3a32558eb46e9a2c5fce05632f4ada27",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 5 — Exercising modern award powers / Subdivision B — Other situations / section 159 Variation of modern award to update or omit name of employer, organisation or outworker entity"
+    },
+    {
+      "id": "fair_award_power_correction",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 160(1) permits a determination removing ambiguity or uncertainty or correcting an error.",
+      "boolean_inputs": [
+        "ambiguity",
+        "uncertainty",
+        "error"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "ambiguity"
+          },
+          {
+            "var": "uncertainty"
+          },
+          {
+            "var": "error"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "160",
+      "provision_key": "v3:857ff9432ed896800a98b96e0a796198505ef4197252f5ec026553153bce96ec",
+      "extractor_version": 5,
+      "excerpt_sha256": "effc321e4c8a22c8f0b63eeefca597c9ed800010045927bdb68c3c89959ab999",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 5 — Exercising modern award powers / Subdivision B — Other situations / section 160 Variation of modern award to remove ambiguity or uncertainty or correct error"
+    },
+    {
+      "id": "fair_award_power_correction_application",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 160(2) permits own initiative, a covered applicant, an entitled organisation or, for outworker terms, an entitled outworker organisation.",
+      "boolean_inputs": [
+        "ownInitiative",
+        "coveredApplicant",
+        "entitledOrganisation",
+        "outworkerTerms",
+        "entitledOutworkerOrganisation"
+      ],
+      "formula": {
+        "or": [
+          {
+            "or": [
+              {
+                "var": "ownInitiative"
+              },
+              {
+                "var": "coveredApplicant"
+              },
+              {
+                "var": "entitledOrganisation"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "outworkerTerms"
+              },
+              {
+                "var": "entitledOutworkerOrganisation"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "160",
+      "provision_key": "v3:857ff9432ed896800a98b96e0a796198505ef4197252f5ec026553153bce96ec",
+      "extractor_version": 5,
+      "excerpt_sha256": "effc321e4c8a22c8f0b63eeefca597c9ed800010045927bdb68c3c89959ab999",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 5 — Exercising modern award powers / Subdivision B — Other situations / section 160 Variation of modern award to remove ambiguity or uncertainty or correct error"
+    },
+    {
+      "id": "fair_award_power_referral",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 161(1) requires review of an award referred under section 46PW of the Australian Human Rights Commission Act 1986.",
+      "boolean_inputs": [
+        "section46PWReferral"
+      ],
+      "formula": {
+        "var": "section46PWReferral"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "161",
+      "provision_key": "v3:1de7bd27d900f86247c2037e10096fe4a0d35b6005a38c0839e4e9000ac3a494",
+      "extractor_version": 5,
+      "excerpt_sha256": "86446abccbac1e7926b0a09be0f702dcac08c07940ea06ed643697f14e05aec6",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 5 — Exercising modern award powers / Subdivision B — Other situations / section 161 Variation of modern award on referral by Australian Human Rights Commission"
+    },
+    {
+      "id": "fair_award_power_commissioner_submission",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 161(2) entitles the corresponding Age, Disability or Sex Discrimination Commissioner to make submissions for a qualifying referral. Correspondence is supplied.",
+      "boolean_inputs": [
+        "ageReferral",
+        "disabilityReferral",
+        "sexReferral",
+        "correspondingCommissioner"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "var": "ageReferral"
+              },
+              {
+                "var": "disabilityReferral"
+              },
+              {
+                "var": "sexReferral"
+              }
+            ]
+          },
+          {
+            "var": "correspondingCommissioner"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "161",
+      "provision_key": "v3:1de7bd27d900f86247c2037e10096fe4a0d35b6005a38c0839e4e9000ac3a494",
+      "extractor_version": 5,
+      "excerpt_sha256": "86446abccbac1e7926b0a09be0f702dcac08c07940ea06ed643697f14e05aec6",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 5 — Exercising modern award powers / Subdivision B — Other situations / section 161 Variation of modern award on referral by Australian Human Rights Commission"
+    },
+    {
+      "id": "fair_award_power_mandatory_variation",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 161(3) requires variation to remove a required act the FWC considers otherwise unlawful under a specified Act, disregarding direct compliance. The referral and review context are supplied.",
+      "boolean_inputs": [
+        "reviewed",
+        "fwcConsidersOtherwiseUnlawful"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "reviewed"
+          },
+          {
+            "var": "fwcConsidersOtherwiseUnlawful"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "161",
+      "provision_key": "v3:1de7bd27d900f86247c2037e10096fe4a0d35b6005a38c0839e4e9000ac3a494",
+      "extractor_version": 5,
+      "excerpt_sha256": "86446abccbac1e7926b0a09be0f702dcac08c07940ea06ed643697f14e05aec6",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 5 — Exercising modern award powers / Subdivision B — Other situations / section 161 Variation of modern award on referral by Australian Human Rights Commission"
+    },
+    {
+      "id": "fair_award_power_reduce_coverage",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 163(1) bars a variation stopping coverage unless the FWC is satisfied of appropriate replacement coverage by another non-miscellaneous award. True indicates the bar.",
+      "boolean_inputs": [
+        "stopCoverage",
+        "appropriateOtherAward",
+        "notMiscellaneous"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "stopCoverage"
+          },
+          {
+            "not": {
+              "and": [
+                {
+                  "var": "appropriateOtherAward"
+                },
+                {
+                  "var": "notMiscellaneous"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "163",
+      "provision_key": "v3:7652dd17bfddce7872aa968ecdcb3e86440fff7b569e43d498e7e173d5fee548",
+      "extractor_version": 5,
+      "excerpt_sha256": "19c2b8c6c19834a5ec3ce6f1e5a3c5fa5ba44cdf944f31605ff546b5bda82596",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 6 — General provisions relating to modern award powers / section 163 Special criteria relating to changing coverage of modern awards"
+    },
+    {
+      "id": "fair_award_power_make_coverage",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 163(2) bars making an award covering employers or employees unless an existing-award variation was considered.",
+      "boolean_inputs": [
+        "makeAward",
+        "coversEmployersOrEmployees",
+        "consideredExistingVariation"
+      ],
+      "formula": {
+        "and": [
+          {
+            "and": [
+              {
+                "var": "makeAward"
+              },
+              {
+                "var": "coversEmployersOrEmployees"
+              }
+            ]
+          },
+          {
+            "not": {
+              "var": "consideredExistingVariation"
+            }
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "163",
+      "provision_key": "v3:7652dd17bfddce7872aa968ecdcb3e86440fff7b569e43d498e7e173d5fee548",
+      "extractor_version": 5,
+      "excerpt_sha256": "19c2b8c6c19834a5ec3ce6f1e5a3c5fa5ba44cdf944f31605ff546b5bda82596",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 6 — General provisions relating to modern award powers / section 163 Special criteria relating to changing coverage of modern awards"
+    },
+    {
+      "id": "fair_award_power_organisation_coverage",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 163(3) bars newly covering an organisation unless it is entitled to represent industrial interests of covered or prospectively covered employers or employees.",
+      "boolean_inputs": [
+        "makeOrVary",
+        "organisationBecomesCovered",
+        "entitledToRepresent"
+      ],
+      "formula": {
+        "and": [
+          {
+            "and": [
+              {
+                "var": "makeOrVary"
+              },
+              {
+                "var": "organisationBecomesCovered"
+              }
+            ]
+          },
+          {
+            "not": {
+              "var": "entitledToRepresent"
+            }
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "163",
+      "provision_key": "v3:7652dd17bfddce7872aa968ecdcb3e86440fff7b569e43d498e7e173d5fee548",
+      "extractor_version": 5,
+      "excerpt_sha256": "19c2b8c6c19834a5ec3ce6f1e5a3c5fa5ba44cdf944f31605ff546b5bda82596",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 6 — General provisions relating to modern award powers / section 163 Special criteria relating to changing coverage of modern awards"
+    },
+    {
+      "id": "fair_award_power_revoke",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 164 requires FWC satisfaction that the award is obsolete or incapable of operating, or all employees have or will have appropriate coverage by another non-miscellaneous award at revocation.",
+      "boolean_inputs": [
+        "obsoleteOrIncapable",
+        "allAppropriatelyCoveredByOtherNonMiscellaneous"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "obsoleteOrIncapable"
+          },
+          {
+            "var": "allAppropriatelyCoveredByOtherNonMiscellaneous"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "164",
+      "provision_key": "v3:a368d0e4e89a4102ebda41c2ef2747911e3dcd1da90b409279156ef69fc104fa",
+      "extractor_version": 5,
+      "excerpt_sha256": "d80ee9bd8f6aec99ab9ba347224fa353c2ee3ef46462f0d6894068bd3144b233",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 6 — General provisions relating to modern award powers / section 164 Special criteria for revoking modern awards"
+    },
+    {
+      "id": "fair_award_power_earlier_allowed",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 165(2) permits a specified earlier day only for a section 160 determination and exceptional circumstances justified to the FWC.",
+      "boolean_inputs": [
+        "section160",
+        "exceptionalCircumstances"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "section160"
+          },
+          {
+            "var": "exceptionalCircumstances"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "165",
+      "provision_key": "v3:0a6d7304052663ad59d3d9b1acc90f62041cd30c227e96ad3395a9c581815eb8",
+      "extractor_version": 5,
+      "excerpt_sha256": "f503ae78f445bc663764e5c17d9b04668b2094294882e2bf68a14c6e47226c7c",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 6 — General provisions relating to modern award powers / section 165 When variation determinations come into operation, other than determinations setting, varying or revoking modern award minimum wages"
+    },
+    {
+      "id": "fair_award_power_nonwage_specified_day",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 165(2) prohibits specifying a day before making unless both conditions hold. This tests the date restriction only.",
+      "boolean_inputs": [
+        "specifiedBeforeMade",
+        "section160",
+        "exceptionalCircumstances"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "specifiedBeforeMade"
+            }
+          },
+          {
+            "and": [
+              {
+                "var": "section160"
+              },
+              {
+                "var": "exceptionalCircumstances"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "165",
+      "provision_key": "v3:0a6d7304052663ad59d3d9b1acc90f62041cd30c227e96ad3395a9c581815eb8",
+      "extractor_version": 5,
+      "excerpt_sha256": "f503ae78f445bc663764e5c17d9b04668b2094294882e2bf68a14c6e47226c7c",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 6 — General provisions relating to modern award powers / section 165 When variation determinations come into operation, other than determinations setting, varying or revoking modern award minimum wages"
+    },
+    {
+      "id": "fair_award_power_nonwage_pay_period",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 165(3) ties effect for an employee to the start of the first full pay period on or after operation. Firstness is supplied.",
+      "boolean_inputs": [
+        "fullPeriod",
+        "startsOnOrAfterOperation"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "fullPeriod"
+          },
+          {
+            "var": "startsOnOrAfterOperation"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "165",
+      "provision_key": "v3:0a6d7304052663ad59d3d9b1acc90f62041cd30c227e96ad3395a9c581815eb8",
+      "extractor_version": 5,
+      "excerpt_sha256": "f503ae78f445bc663764e5c17d9b04668b2094294882e2bf68a14c6e47226c7c",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 6 — General provisions relating to modern award powers / section 165 When variation determinations come into operation, other than determinations setting, varying or revoking modern award minimum wages"
+    },
+    {
+      "id": "fair_award_power_other_day",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 166(2) permits another specified day if the FWC is satisfied it is appropriate.",
+      "boolean_inputs": [
+        "specified",
+        "appropriate"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "specified"
+          },
+          {
+            "var": "appropriate"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "166",
+      "provision_key": "v3:4ab51bfabf6037fa5699695a53257b1b750c69a6b03a217ba83f74aa55fb0b58",
+      "extractor_version": 5,
+      "excerpt_sha256": "af231105dd2168c50f3f7099b191e3360b77f6136374ec115c934f70da21905b",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 6 — General provisions relating to modern award powers / section 166 When variation determinations setting, varying or revoking modern award minimum wages come into operation"
+    },
+    {
+      "id": "fair_award_power_wage_specified_day",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 166(3) restricts an earlier specified day to section 160 determinations with exceptional circumstances.",
+      "boolean_inputs": [
+        "specifiedBeforeMade",
+        "section160",
+        "exceptionalCircumstances"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "specifiedBeforeMade"
+            }
+          },
+          {
+            "and": [
+              {
+                "var": "section160"
+              },
+              {
+                "var": "exceptionalCircumstances"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "166",
+      "provision_key": "v3:4ab51bfabf6037fa5699695a53257b1b750c69a6b03a217ba83f74aa55fb0b58",
+      "extractor_version": 5,
+      "excerpt_sha256": "af231105dd2168c50f3f7099b191e3360b77f6136374ec115c934f70da21905b",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 6 — General provisions relating to modern award powers / section 166 When variation determinations setting, varying or revoking modern award minimum wages come into operation"
+    },
+    {
+      "id": "fair_award_power_stages",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 166(4) permits staged changes if specified and the FWC is satisfied it is appropriate.",
+      "boolean_inputs": [
+        "stagesSpecified",
+        "appropriate"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "stagesSpecified"
+          },
+          {
+            "var": "appropriate"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "166",
+      "provision_key": "v3:4ab51bfabf6037fa5699695a53257b1b750c69a6b03a217ba83f74aa55fb0b58",
+      "extractor_version": 5,
+      "excerpt_sha256": "af231105dd2168c50f3f7099b191e3360b77f6136374ec115c934f70da21905b",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 6 — General provisions relating to modern award powers / section 166 When variation determinations setting, varying or revoking modern award minimum wages come into operation"
+    },
+    {
+      "id": "fair_award_power_wage_pay_period",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 166(5) uses the first full pay period on or after operation or the specified stage day. Firstness is supplied.",
+      "boolean_inputs": [
+        "fullPeriod",
+        "startsOnOrAfterRelevantDay"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "fullPeriod"
+          },
+          {
+            "var": "startsOnOrAfterRelevantDay"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "166",
+      "provision_key": "v3:4ab51bfabf6037fa5699695a53257b1b750c69a6b03a217ba83f74aa55fb0b58",
+      "extractor_version": 5,
+      "excerpt_sha256": "af231105dd2168c50f3f7099b191e3360b77f6136374ec115c934f70da21905b",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 6 — General provisions relating to modern award powers / section 166 When variation determinations setting, varying or revoking modern award minimum wages come into operation"
+    },
+    {
+      "id": "fair_award_power_retrospective",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 167(1) applies to retrospective variations under subsection 165(2) or 166(3).",
+      "boolean_inputs": [
+        "variesAward",
+        "earlierOperation",
+        "under165or166"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "variesAward"
+          },
+          {
+            "var": "earlierOperation"
+          },
+          {
+            "var": "under165or166"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "167",
+      "provision_key": "v3:c6efbd84319c7cf6858ec804d66237d583e5e2d5bcd3cf503ab7dad67e49429a",
+      "extractor_version": 5,
+      "excerpt_sha256": "9d6dec872bd2e884538347f9e26f4753d1200a7535159c1b8e4c472a19ad7524",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 6 — General provisions relating to modern award powers / section 167 Special rules relating to retrospective variations of awards"
+    },
+    {
+      "id": "fair_award_power_approval_preserved",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 167(2) preserves validity of prior FWC approval of an agreement or variation despite the retrospective effect.",
+      "boolean_inputs": [
+        "retrospective",
+        "priorApproval"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "retrospective"
+          },
+          {
+            "var": "priorApproval"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "167",
+      "provision_key": "v3:c6efbd84319c7cf6858ec804d66237d583e5e2d5bcd3cf503ab7dad67e49429a",
+      "extractor_version": 5,
+      "excerpt_sha256": "9d6dec872bd2e884538347f9e26f4753d1200a7535159c1b8e4c472a19ad7524",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 6 — General provisions relating to modern award powers / section 167 Special rules relating to retrospective variations of awards"
+    },
+    {
+      "id": "fair_award_power_penalty_bar",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 167(3) bars a pecuniary penalty on the specified contravention ground for prior conduct that would not contravene but for retrospective effect.",
+      "boolean_inputs": [
+        "retrospective",
+        "conductBeforeMade",
+        "noContraventionButForRetrospectivity"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "retrospective"
+          },
+          {
+            "var": "conductBeforeMade"
+          },
+          {
+            "var": "noContraventionButForRetrospectivity"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "167",
+      "provision_key": "v3:c6efbd84319c7cf6858ec804d66237d583e5e2d5bcd3cf503ab7dad67e49429a",
+      "extractor_version": 5,
+      "excerpt_sha256": "9d6dec872bd2e884538347f9e26f4753d1200a7535159c1b8e4c472a19ad7524",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 6 — General provisions relating to modern award powers / section 167 Special rules relating to retrospective variations of awards"
+    },
+    {
+      "id": "fair_award_power_publication",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 168 requires publication of the varied award as soon as practicable when the FWC varies it under the specified Parts.",
+      "boolean_inputs": [
+        "fwcVariesUnderPartOrMinimumWages"
+      ],
+      "formula": {
+        "var": "fwcVariesUnderPartOrMinimumWages"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "168",
+      "provision_key": "v3:8fe065f2f858f59274b4f1b694b9ad74974281cad09e6691590c731e2b9e2644",
+      "extractor_version": 5,
+      "excerpt_sha256": "546dd5a6c2738c86ae15fa46eca89b5988f0f9af6c86e1e168b69a8214b26797",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 6 — General provisions relating to modern award powers / section 168 Varied modern award must be published"
+    },
+    {
+      "id": "fair_award_power_publication_means",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 168(2) allows the FWC website or another means the FWC considers appropriate.",
+      "boolean_inputs": [
+        "fwcWebsite",
+        "otherAppropriateMeans"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "fwcWebsite"
+          },
+          {
+            "var": "otherAppropriateMeans"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "168",
+      "provision_key": "v3:8fe065f2f858f59274b4f1b694b9ad74974281cad09e6691590c731e2b9e2644",
+      "extractor_version": 5,
+      "excerpt_sha256": "546dd5a6c2738c86ae15fa46eca89b5988f0f9af6c86e1e168b69a8214b26797",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 6 — General provisions relating to modern award powers / section 168 Varied modern award must be published"
     }
   ]
 }

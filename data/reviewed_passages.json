@@ -18214,6 +18214,127 @@
               "sha256": "214f5d3298705dbe82135bab59d5301574e6d72ca9f2aacf187c0a1fff8d777d"
             }
           }
+        },
+        "157": {
+          "provision_key": "v3:ade20ace0d22b3ee745662a3f3ea27a8e90c05d7003abfe17b0007a5791cc0b5",
+          "text_sha256": "e82f43c83edcb770f39d6f4d8bfc8e37eaf4f0825f07a929e5da2ade2b7e0d46",
+          "passages": {
+            "157": {
+              "start": 0,
+              "end": 2212,
+              "sha256": "e82f43c83edcb770f39d6f4d8bfc8e37eaf4f0825f07a929e5da2ade2b7e0d46"
+            }
+          }
+        },
+        "158": {
+          "provision_key": "v3:123145d4e70604b013ab490841a8a75bbcdd764ea784c9f94e0a1e98616b2baf",
+          "text_sha256": "3eb7d7c7b5616aec8fab1d274252f74b7119f7e8beaceabbddff59de1beaaae7",
+          "passages": {
+            "158": {
+              "start": 0,
+              "end": 3600,
+              "sha256": "3eb7d7c7b5616aec8fab1d274252f74b7119f7e8beaceabbddff59de1beaaae7"
+            }
+          }
+        },
+        "159": {
+          "provision_key": "v3:94eeb73783f3bae47e33fa56cb1316f7ee47cfcaad12e38f95c06858b8e91cc2",
+          "text_sha256": "2b212c831f13ed2800a6a29ee6ba761f3a32558eb46e9a2c5fce05632f4ada27",
+          "passages": {
+            "159": {
+              "start": 0,
+              "end": 1313,
+              "sha256": "2b212c831f13ed2800a6a29ee6ba761f3a32558eb46e9a2c5fce05632f4ada27"
+            }
+          }
+        },
+        "160": {
+          "provision_key": "v3:857ff9432ed896800a98b96e0a796198505ef4197252f5ec026553153bce96ec",
+          "text_sha256": "effc321e4c8a22c8f0b63eeefca597c9ed800010045927bdb68c3c89959ab999",
+          "passages": {
+            "160": {
+              "start": 0,
+              "end": 763,
+              "sha256": "effc321e4c8a22c8f0b63eeefca597c9ed800010045927bdb68c3c89959ab999"
+            }
+          }
+        },
+        "161": {
+          "provision_key": "v3:1de7bd27d900f86247c2037e10096fe4a0d35b6005a38c0839e4e9000ac3a494",
+          "text_sha256": "86446abccbac1e7926b0a09be0f702dcac08c07940ea06ed643697f14e05aec6",
+          "passages": {
+            "161": {
+              "start": 0,
+              "end": 1306,
+              "sha256": "86446abccbac1e7926b0a09be0f702dcac08c07940ea06ed643697f14e05aec6"
+            }
+          }
+        },
+        "163": {
+          "provision_key": "v3:7652dd17bfddce7872aa968ecdcb3e86440fff7b569e43d498e7e173d5fee548",
+          "text_sha256": "19c2b8c6c19834a5ec3ce6f1e5a3c5fa5ba44cdf944f31605ff546b5bda82596",
+          "passages": {
+            "163": {
+              "start": 0,
+              "end": 1162,
+              "sha256": "19c2b8c6c19834a5ec3ce6f1e5a3c5fa5ba44cdf944f31605ff546b5bda82596"
+            }
+          }
+        },
+        "164": {
+          "provision_key": "v3:a368d0e4e89a4102ebda41c2ef2747911e3dcd1da90b409279156ef69fc104fa",
+          "text_sha256": "d80ee9bd8f6aec99ab9ba347224fa353c2ee3ef46462f0d6894068bd3144b233",
+          "passages": {
+            "164": {
+              "start": 0,
+              "end": 428,
+              "sha256": "d80ee9bd8f6aec99ab9ba347224fa353c2ee3ef46462f0d6894068bd3144b233"
+            }
+          }
+        },
+        "165": {
+          "provision_key": "v3:0a6d7304052663ad59d3d9b1acc90f62041cd30c227e96ad3395a9c581815eb8",
+          "text_sha256": "f503ae78f445bc663764e5c17d9b04668b2094294882e2bf68a14c6e47226c7c",
+          "passages": {
+            "165": {
+              "start": 0,
+              "end": 1237,
+              "sha256": "f503ae78f445bc663764e5c17d9b04668b2094294882e2bf68a14c6e47226c7c"
+            }
+          }
+        },
+        "166": {
+          "provision_key": "v3:4ab51bfabf6037fa5699695a53257b1b750c69a6b03a217ba83f74aa55fb0b58",
+          "text_sha256": "af231105dd2168c50f3f7099b191e3360b77f6136374ec115c934f70da21905b",
+          "passages": {
+            "166": {
+              "start": 0,
+              "end": 1957,
+              "sha256": "af231105dd2168c50f3f7099b191e3360b77f6136374ec115c934f70da21905b"
+            }
+          }
+        },
+        "167": {
+          "provision_key": "v3:c6efbd84319c7cf6858ec804d66237d583e5e2d5bcd3cf503ab7dad67e49429a",
+          "text_sha256": "9d6dec872bd2e884538347f9e26f4753d1200a7535159c1b8e4c472a19ad7524",
+          "passages": {
+            "167": {
+              "start": 0,
+              "end": 1404,
+              "sha256": "9d6dec872bd2e884538347f9e26f4753d1200a7535159c1b8e4c472a19ad7524"
+            }
+          }
+        },
+        "168": {
+          "provision_key": "v3:8fe065f2f858f59274b4f1b694b9ad74974281cad09e6691590c731e2b9e2644",
+          "text_sha256": "546dd5a6c2738c86ae15fa46eca89b5988f0f9af6c86e1e168b69a8214b26797",
+          "passages": {
+            "168": {
+              "start": 0,
+              "end": 336,
+              "sha256": "546dd5a6c2738c86ae15fa46eca89b5988f0f9af6c86e1e168b69a8214b26797"
+            }
+          }
         }
       },
       "rule_passages": {
@@ -20945,6 +21066,126 @@
         ],
         "fair_award_term_long_service": [
           "155"
+        ],
+        "fair_award_power_ordinary": [
+          "157"
+        ],
+        "fair_award_power_wages": [
+          "157"
+        ],
+        "fair_award_power_work_value": [
+          "157"
+        ],
+        "fair_award_power_work_value_process": [
+          "157"
+        ],
+        "fair_award_power_initiative": [
+          "157"
+        ],
+        "fair_award_power_terms_application": [
+          "158"
+        ],
+        "fair_award_power_outworker_application": [
+          "158"
+        ],
+        "fair_award_power_increase_application": [
+          "158"
+        ],
+        "fair_award_power_increase_outworker": [
+          "158"
+        ],
+        "fair_award_power_reduce_application": [
+          "158"
+        ],
+        "fair_award_power_reduce_outworker": [
+          "158"
+        ],
+        "fair_award_power_make_application": [
+          "158"
+        ],
+        "fair_award_power_revoke_application": [
+          "158"
+        ],
+        "fair_award_power_related_applications": [
+          "158"
+        ],
+        "fair_award_power_omit_name": [
+          "159"
+        ],
+        "fair_award_power_transfer_name": [
+          "159"
+        ],
+        "fair_award_power_name_initiative": [
+          "159"
+        ],
+        "fair_award_power_name_application": [
+          "159"
+        ],
+        "fair_award_power_transfer_application": [
+          "159"
+        ],
+        "fair_award_power_correction": [
+          "160"
+        ],
+        "fair_award_power_correction_application": [
+          "160"
+        ],
+        "fair_award_power_referral": [
+          "161"
+        ],
+        "fair_award_power_commissioner_submission": [
+          "161"
+        ],
+        "fair_award_power_mandatory_variation": [
+          "161"
+        ],
+        "fair_award_power_reduce_coverage": [
+          "163"
+        ],
+        "fair_award_power_make_coverage": [
+          "163"
+        ],
+        "fair_award_power_organisation_coverage": [
+          "163"
+        ],
+        "fair_award_power_revoke": [
+          "164"
+        ],
+        "fair_award_power_earlier_allowed": [
+          "165"
+        ],
+        "fair_award_power_nonwage_specified_day": [
+          "165"
+        ],
+        "fair_award_power_nonwage_pay_period": [
+          "165"
+        ],
+        "fair_award_power_other_day": [
+          "166"
+        ],
+        "fair_award_power_wage_specified_day": [
+          "166"
+        ],
+        "fair_award_power_stages": [
+          "166"
+        ],
+        "fair_award_power_wage_pay_period": [
+          "166"
+        ],
+        "fair_award_power_retrospective": [
+          "167"
+        ],
+        "fair_award_power_approval_preserved": [
+          "167"
+        ],
+        "fair_award_power_penalty_bar": [
+          "167"
+        ],
+        "fair_award_power_publication": [
+          "168"
+        ],
+        "fair_award_power_publication_means": [
+          "168"
         ]
       }
     },

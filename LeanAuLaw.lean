@@ -602,3 +602,5 @@ import LeanAuLaw.Commonwealth.TaxPolicyBenefits
 import LeanAuLaw.Commonwealth.FairWorkInstrumentInteraction
 
 import LeanAuLaw.Commonwealth.ModernAwardTerms
+
+import LeanAuLaw.Commonwealth.ModernAwardPowers

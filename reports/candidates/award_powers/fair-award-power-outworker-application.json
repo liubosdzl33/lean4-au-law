@@ -1,0 +1,103 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T12:29:33.004364+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "158",
+  "provision_key": "v3:123145d4e70604b013ab490841a8a75bbcdd764ea784c9f94e0a1e98616b2baf",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 5 — Exercising modern award powers / Subdivision A — Exercise of powers if necessary to achieve modern awards objective / section 158 Applications to vary, revoke or make modern award",
+  "extractor_version": 5,
+  "provision_sha256": "3eb7d7c7b5616aec8fab1d274252f74b7119f7e8beaceabbddff59de1beaaae7",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 3600,
+    "sha256": "3eb7d7c7b5616aec8fab1d274252f74b7119f7e8beaceabbddff59de1beaaae7"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose this gate for review. Table item 2 covers outworker terms and an employer, employee or outworker entity covered or to be covered, or an entitled outworker representative. Name the rule fair_award_power_outworker_application.",
+  "usage": {
+    "elapsed_ms": 2388.74,
+    "prompt_sha256": "c56a52fcb4b70f6cdb99c8c27225082e66728b28abe6c239120a4e0d219c2b2f",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 1303,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 184,
+    "load_duration_ns": 142383379,
+    "input_vocabulary": [
+      "direct_standing",
+      "representative_standing"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2388.74,
+        "prompt_sha256": "c56a52fcb4b70f6cdb99c8c27225082e66728b28abe6c239120a4e0d219c2b2f",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 1303,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 184,
+        "load_duration_ns": 142383379,
+        "input_vocabulary": [
+          "direct_standing",
+          "representative_standing"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "fair_award_power_outworker_application",
+    "meaning": "true means the applicant has standing to apply for an outworker terms application under section 158",
+    "inputs": [
+      "direct_standing",
+      "representative_standing"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "direct_standing",
+          "value": true
+        },
+        {
+          "input": "representative_standing",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L14, L15, L16",
+    "limitations": [
+      "does not model the specific type of outworker terms application",
+      "does not model the conditions of coverage or entitlement to representation",
+      "does not model the relationship between the applicant and the outworker terms"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "direct_standing"
+      },
+      {
+        "var": "representative_standing"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 671,
+    "end": 998,
+    "sha256": "c934f7018356cdf5791ec1946d40724b3b57f3794f479329b120be1050f77c1b"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

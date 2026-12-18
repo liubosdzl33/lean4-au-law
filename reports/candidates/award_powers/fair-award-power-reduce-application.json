@@ -1,0 +1,103 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T12:30:03.191954+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "158",
+  "provision_key": "v3:123145d4e70604b013ab490841a8a75bbcdd764ea784c9f94e0a1e98616b2baf",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 5 — Exercising modern award powers / Subdivision A — Exercise of powers if necessary to achieve modern awards objective / section 158 Applications to vary, revoke or make modern award",
+  "extractor_version": 5,
+  "provision_sha256": "3eb7d7c7b5616aec8fab1d274252f74b7119f7e8beaceabbddff59de1beaaae7",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 3600,
+    "sha256": "3eb7d7c7b5616aec8fab1d274252f74b7119f7e8beaceabbddff59de1beaaae7"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose this gate for review. Table item 5 covers reducing ordinary coverage and a person or organisation that would cease to be covered, or an entitled representative organisation. Name the rule fair_award_power_reduce_application.",
+  "usage": {
+    "elapsed_ms": 2415.34,
+    "prompt_sha256": "fa5645fa1d977852ed5d2687191dc80371425f1441ea7dd2da9b99dd36dc53c5",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 1298,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 197,
+    "load_duration_ns": 140554333,
+    "input_vocabulary": [
+      "direct_standing",
+      "representative_standing"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2415.34,
+        "prompt_sha256": "fa5645fa1d977852ed5d2687191dc80371425f1441ea7dd2da9b99dd36dc53c5",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 1298,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 197,
+        "load_duration_ns": 140554333,
+        "input_vocabulary": [
+          "direct_standing",
+          "representative_standing"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "fair_award_power_reduce_application",
+    "meaning": "true means the application is valid for reducing coverage terms in a modern award",
+    "inputs": [
+      "direct_standing",
+      "representative_standing"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "direct_standing",
+          "value": true
+        },
+        {
+          "input": "representative_standing",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L26, L27, L28",
+    "limitations": [
+      "the application must be for reducing coverage terms",
+      "the applicant must be an employer, employee or organisation that would stop being covered by the modern award",
+      "the applicant must be an organisation entitled to represent the industrial interests of one or more employers or employees that would stop being covered by the modern award"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "direct_standing"
+      },
+      {
+        "var": "representative_standing"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 1806,
+    "end": 2220,
+    "sha256": "0f1c5551118e0d253e94d01854d3c1b634aeb3ef0bb04c959042970468a93bb6"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

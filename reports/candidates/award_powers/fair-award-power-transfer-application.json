@@ -1,0 +1,123 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T12:30:52.468985+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "159",
+  "provision_key": "v3:94eeb73783f3bae47e33fa56cb1316f7ee47cfcaad12e38f95c06858b8e91cc2",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 5 — Exercising modern award powers / Subdivision B — Other situations / section 159 Variation of modern award to update or omit name of employer, organisation or outworker entity",
+  "extractor_version": 5,
+  "provision_sha256": "2b212c831f13ed2800a6a29ee6ba761f3a32558eb46e9a2c5fce05632f4ada27",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 1313,
+    "sha256": "2b212c831f13ed2800a6a29ee6ba761f3a32558eb46e9a2c5fce05632f4ada27"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose this gate for review. Paragraph 159(2)(c) permits applications by the old or new employer, a transferring employee covered by the award, or an entitled representative organisation. Name the rule fair_award_power_transfer_application.",
+  "usage": {
+    "elapsed_ms": 3871.43,
+    "prompt_sha256": "e038da74bc85095459e3dd8172c013039eb522f88102836406ebc57a972f26ca",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 736,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 260,
+    "load_duration_ns": 136000245,
+    "input_vocabulary": [
+      "transfer_case",
+      "old_or_new_employer",
+      "transferring_covered_employee",
+      "entitled_organisation"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 3871.43,
+        "prompt_sha256": "e038da74bc85095459e3dd8172c013039eb522f88102836406ebc57a972f26ca",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 736,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 260,
+        "load_duration_ns": 136000245,
+        "input_vocabulary": [
+          "transfer_case",
+          "old_or_new_employer",
+          "transferring_covered_employee",
+          "entitled_organisation"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "fair_award_power_transfer_application",
+    "meaning": "true means the FWC may make a determination under section 159(2)(c) when the modern award is a named employer award and the named employer is the old employer in a transfer of business.",
+    "inputs": [
+      "transfer_case",
+      "old_or_new_employer",
+      "transferring_covered_employee",
+      "entitled_organisation"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "transfer_case",
+          "value": true
+        },
+        {
+          "input": "old_or_new_employer",
+          "value": true
+        },
+        {
+          "input": "transferring_covered_employee",
+          "value": true
+        },
+        {
+          "input": "entitled_organisation",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L11, L12, L13",
+    "limitations": [
+      "Does not model the requirement that the modern award must be a named employer award.",
+      "Does not model the requirement that the named employer must be the old employer in a transfer of business.",
+      "Does not model the requirement that the FWC must have jurisdiction under section 159."
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "transfer_case"
+      },
+      {
+        "var": "old_or_new_employer"
+      },
+      {
+        "var": "transferring_covered_employee"
+      },
+      {
+        "var": "entitled_organisation"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 939,
+    "end": 1138,
+    "sha256": "cc534db345261c386483e11d7c1fae38854d940d4d441b038aa4d86d7ad8b3d8"
+  },
+  "truth_table_rows": 16,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

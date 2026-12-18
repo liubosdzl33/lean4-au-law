@@ -1,0 +1,107 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T12:29:11.070888+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "157",
+  "provision_key": "v3:ade20ace0d22b3ee745662a3f3ea27a8e90c05d7003abfe17b0007a5791cc0b5",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 5 — Exercising modern award powers / Subdivision A — Exercise of powers if necessary to achieve modern awards objective / section 157 FWC may vary etc. modern awards if necessary to achieve modern awards objective",
+  "extractor_version": 5,
+  "provision_sha256": "e82f43c83edcb770f39d6f4d8bfc8e37eaf4f0825f07a929e5da2ade2b7e0d46",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 2212,
+    "sha256": "e82f43c83edcb770f39d6f4d8bfc8e37eaf4f0825f07a929e5da2ade2b7e0d46"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose this gate for review. Subsection 157(3) allows own initiative or an application under section 158. Name the rule fair_award_power_initiative.",
+  "usage": {
+    "elapsed_ms": 2627.92,
+    "prompt_sha256": "2b8064ce5076c9fd87ef099d1eb60ff236b92b18110252d089ea1af74e2c1a7e",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 962,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 219,
+    "load_duration_ns": 136598382,
+    "input_vocabulary": [
+      "own_initiative",
+      "valid_application"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2627.92,
+        "prompt_sha256": "2b8064ce5076c9fd87ef099d1eb60ff236b92b18110252d089ea1af74e2c1a7e",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 962,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 219,
+        "load_duration_ns": 136598382,
+        "input_vocabulary": [
+          "own_initiative",
+          "valid_application"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "fair_award_power_initiative",
+    "meaning": "true means the FWC may act on its own initiative or on application under section 158",
+    "inputs": [
+      "own_initiative",
+      "valid_application"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "own_initiative",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "valid_application",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L22, L23, L24",
+    "limitations": [
+      "the FWC must be satisfied that the action is necessary to achieve the modern awards objective",
+      "the FWC must be constituted by a Full Bench unless directed otherwise",
+      "special criteria apply to changing coverage or revoking awards",
+      "minimum wages objective applies when setting minimum wages",
+      "road transport objective applies if the FWC considers the matter relates to the road transport industry"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "var": "own_initiative"
+      },
+      {
+        "var": "valid_application"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 2072,
+    "end": 2212,
+    "sha256": "0218c05bd2b64fd7b4c29732b80b19b36a78c0008b5ad355a6c1f7b0cff43331"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 3,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

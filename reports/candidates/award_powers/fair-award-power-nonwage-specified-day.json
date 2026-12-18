@@ -1,0 +1,115 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T12:31:53.388190+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "165",
+  "provision_key": "v3:0a6d7304052663ad59d3d9b1acc90f62041cd30c227e96ad3395a9c581815eb8",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 6 — General provisions relating to modern award powers / section 165 When variation determinations come into operation, other than determinations setting, varying or revoking modern award minimum wages",
+  "extractor_version": 5,
+  "provision_sha256": "f503ae78f445bc663764e5c17d9b04668b2094294882e2bf68a14c6e47226c7c",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 1237,
+    "sha256": "f503ae78f445bc663764e5c17d9b04668b2094294882e2bf68a14c6e47226c7c"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose this gate for review. Subsection 165(2) prohibits specifying a day before making unless both conditions hold. This tests the date restriction only. Name the rule fair_award_power_nonwage_specified_day.",
+  "usage": {
+    "elapsed_ms": 2211.87,
+    "prompt_sha256": "aa6a1b9cd6a009113973d43da32e2048a1d5cca166cf567f67dafccbdd420850",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 661,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 195,
+    "load_duration_ns": 136970301,
+    "input_vocabulary": [
+      "specified_before_made",
+      "section160",
+      "exceptional_circumstances"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2211.87,
+        "prompt_sha256": "aa6a1b9cd6a009113973d43da32e2048a1d5cca166cf567f67dafccbdd420850",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 661,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 195,
+        "load_duration_ns": 136970301,
+        "input_vocabulary": [
+          "specified_before_made",
+          "section160",
+          "exceptional_circumstances"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "fair_award_power_nonwage_specified_day",
+    "meaning": "the specified day is not earlier than the day on which the determination is made",
+    "inputs": [
+      "specified_before_made",
+      "section160",
+      "exceptional_circumstances"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "specified_before_made",
+          "value": false
+        },
+        {
+          "input": "section160",
+          "value": true
+        },
+        {
+          "input": "exceptional_circumstances",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L6, L7, L8",
+    "limitations": [
+      "does not model the effect of the determination on employees",
+      "does not model the interaction with section 166",
+      "does not model the operation of the determination on the specified day"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "not": {
+          "var": "specified_before_made"
+        }
+      },
+      {
+        "var": "section160"
+      },
+      {
+        "var": "exceptional_circumstances"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 649,
+    "end": 975,
+    "sha256": "da8f08ea5e5f75a5acfd2417547a33da8f722a4561fd509e6eb5d6829a3ebb16"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

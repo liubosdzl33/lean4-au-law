@@ -1,0 +1,42 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "164",
+  "provision_key": "v3:a368d0e4e89a4102ebda41c2ef2747911e3dcd1da90b409279156ef69fc104fa",
+  "provision_sha256": "d80ee9bd8f6aec99ab9ba347224fa353c2ee3ef46462f0d6894068bd3144b233",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "164": {
+      "start": 0,
+      "end": 428,
+      "sha256": "d80ee9bd8f6aec99ab9ba347224fa353c2ee3ef46462f0d6894068bd3144b233"
+    }
+  },
+  "rules": [
+    {
+      "id": "fair_award_power_revoke",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "obsoleteOrIncapable",
+        "allAppropriatelyCoveredByOtherNonMiscellaneous"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "obsoleteOrIncapable"
+          },
+          {
+            "var": "allAppropriatelyCoveredByOtherNonMiscellaneous"
+          }
+        ]
+      },
+      "review_note": "Section 164 requires FWC satisfaction that the award is obsolete or incapable of operating, or all employees have or will have appropriate coverage by another non-miscellaneous award at revocation.",
+      "passage_ids": [
+        "164"
+      ]
+    }
+  ]
+}

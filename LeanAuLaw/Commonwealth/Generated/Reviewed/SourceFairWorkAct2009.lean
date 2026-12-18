@@ -16775,6 +16775,792 @@ theorem fair_award_term_long_service_depends_on_dealsWithLongServiceLeave :
 theorem fair_award_term_long_service_rejecting_assignment :
     fair_award_term_long_service false = false := rfl
 
+/- Reviewed on 2026-12-18. Subsection 157(1) permits making, revoking or varying an award where necessary for the modern awards objective. The variation route excludes minimum wages and default fund terms. Other statutory criteria still apply.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 5 — Exercising modern award powers / Subdivision A — Exercise of powers if necessary to achieve modern awards objective / section 157 FWC may vary etc. modern awards if necessary to achieve modern awards objective.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: e82f43c83edcb770f39d6f4d8bfc8e37eaf4f0825f07a929e5da2ade2b7e0d46. -/
+def fair_award_power_ordinary (make revoke vary wageVariation defaultFundVariation objectiveNecessary : Bool) : Bool :=
+  (((make || revoke) || (vary && (!(wageVariation || defaultFundVariation)))) && objectiveNecessary)
+theorem fair_award_power_ordinary_satisfying_assignment :
+    fair_award_power_ordinary false false true false false true = true := rfl
+theorem fair_award_power_ordinary_depends_on_make :
+    (fair_award_power_ordinary false false false false false true = false) ∧
+      fair_award_power_ordinary true false false false false true = true := by constructor <;> rfl
+theorem fair_award_power_ordinary_depends_on_revoke :
+    (fair_award_power_ordinary false false false false false true = false) ∧
+      fair_award_power_ordinary false true false false false true = true := by constructor <;> rfl
+theorem fair_award_power_ordinary_depends_on_vary :
+    (fair_award_power_ordinary false false false false false true = false) ∧
+      fair_award_power_ordinary false false true false false true = true := by constructor <;> rfl
+theorem fair_award_power_ordinary_depends_on_wageVariation :
+    (fair_award_power_ordinary false false true false false true = true) ∧
+      fair_award_power_ordinary false false true true false true = false := by constructor <;> rfl
+theorem fair_award_power_ordinary_depends_on_defaultFundVariation :
+    (fair_award_power_ordinary false false true false false true = true) ∧
+      fair_award_power_ordinary false false true false true true = false := by constructor <;> rfl
+theorem fair_award_power_ordinary_depends_on_objectiveNecessary :
+    (fair_award_power_ordinary false false true false false false = false) ∧
+      fair_award_power_ordinary false false true false false true = true := by constructor <;> rfl
+theorem fair_award_power_ordinary_rejecting_assignment :
+    fair_award_power_ordinary false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection 157(2) permits a minimum-wage variation justified by work value reasons and necessary outside annual wage reviews to achieve the modern awards objective.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 5 — Exercising modern award powers / Subdivision A — Exercise of powers if necessary to achieve modern awards objective / section 157 FWC may vary etc. modern awards if necessary to achieve modern awards objective.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: e82f43c83edcb770f39d6f4d8bfc8e37eaf4f0825f07a929e5da2ade2b7e0d46. -/
+def fair_award_power_wages (wageVariation workValueJustified outsideAnnualReviewNecessary : Bool) : Bool :=
+  (wageVariation && workValueJustified && outsideAnnualReviewNecessary)
+theorem fair_award_power_wages_satisfying_assignment :
+    fair_award_power_wages true true true = true := rfl
+theorem fair_award_power_wages_depends_on_wageVariation :
+    (fair_award_power_wages false true true = false) ∧
+      fair_award_power_wages true true true = true := by constructor <;> rfl
+theorem fair_award_power_wages_depends_on_workValueJustified :
+    (fair_award_power_wages true false true = false) ∧
+      fair_award_power_wages true true true = true := by constructor <;> rfl
+theorem fair_award_power_wages_depends_on_outsideAnnualReviewNecessary :
+    (fair_award_power_wages true true false = false) ∧
+      fair_award_power_wages true true true = true := by constructor <;> rfl
+theorem fair_award_power_wages_rejecting_assignment :
+    fair_award_power_wages false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection 157(2A) identifies nature, skill or responsibility, and conditions of work as work value matters. Justification is supplied.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 5 — Exercising modern award powers / Subdivision A — Exercise of powers if necessary to achieve modern awards objective / section 157 FWC may vary etc. modern awards if necessary to achieve modern awards objective.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: e82f43c83edcb770f39d6f4d8bfc8e37eaf4f0825f07a929e5da2ade2b7e0d46. -/
+def fair_award_power_work_value (nature skillOrResponsibility conditions : Bool) : Bool :=
+  (nature || skillOrResponsibility || conditions)
+theorem fair_award_power_work_value_satisfying_assignment :
+    fair_award_power_work_value false false true = true := rfl
+theorem fair_award_power_work_value_depends_on_nature :
+    (fair_award_power_work_value false false false = false) ∧
+      fair_award_power_work_value true false false = true := by constructor <;> rfl
+theorem fair_award_power_work_value_depends_on_skillOrResponsibility :
+    (fair_award_power_work_value false false false = false) ∧
+      fair_award_power_work_value false true false = true := by constructor <;> rfl
+theorem fair_award_power_work_value_depends_on_conditions :
+    (fair_award_power_work_value false false false = false) ∧
+      fair_award_power_work_value false false true = true := by constructor <;> rfl
+theorem fair_award_power_work_value_rejecting_assignment :
+    fair_award_power_work_value false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection 157(2B) requires consideration free of gender assumptions and consideration of historical undervaluation due to gender assumptions.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 5 — Exercising modern award powers / Subdivision A — Exercise of powers if necessary to achieve modern awards objective / section 157 FWC may vary etc. modern awards if necessary to achieve modern awards objective.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: e82f43c83edcb770f39d6f4d8bfc8e37eaf4f0825f07a929e5da2ade2b7e0d46. -/
+def fair_award_power_work_value_process (freeOfGenderAssumptions historicalGenderUndervaluationConsidered : Bool) : Bool :=
+  (freeOfGenderAssumptions && historicalGenderUndervaluationConsidered)
+theorem fair_award_power_work_value_process_satisfying_assignment :
+    fair_award_power_work_value_process true true = true := rfl
+theorem fair_award_power_work_value_process_depends_on_freeOfGenderAssumptions :
+    (fair_award_power_work_value_process false true = false) ∧
+      fair_award_power_work_value_process true true = true := by constructor <;> rfl
+theorem fair_award_power_work_value_process_depends_on_historicalGenderUndervaluationConsidered :
+    (fair_award_power_work_value_process true false = false) ∧
+      fair_award_power_work_value_process true true = true := by constructor <;> rfl
+theorem fair_award_power_work_value_process_rejecting_assignment :
+    fair_award_power_work_value_process false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection 157(3) allows own initiative or an application under section 158.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 5 — Exercising modern award powers / Subdivision A — Exercise of powers if necessary to achieve modern awards objective / section 157 FWC may vary etc. modern awards if necessary to achieve modern awards objective.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: e82f43c83edcb770f39d6f4d8bfc8e37eaf4f0825f07a929e5da2ade2b7e0d46. -/
+def fair_award_power_initiative (ownInitiative validApplication : Bool) : Bool :=
+  (ownInitiative || validApplication)
+theorem fair_award_power_initiative_satisfying_assignment :
+    fair_award_power_initiative false true = true := rfl
+theorem fair_award_power_initiative_depends_on_ownInitiative :
+    (fair_award_power_initiative false false = false) ∧
+      fair_award_power_initiative true false = true := by constructor <;> rfl
+theorem fair_award_power_initiative_depends_on_validApplication :
+    (fair_award_power_initiative false false = false) ∧
+      fair_award_power_initiative false true = true := by constructor <;> rfl
+theorem fair_award_power_initiative_rejecting_assignment :
+    fair_award_power_initiative false false = false := rfl
+
+/- Reviewed on 2026-12-18. Table item 1 covers non-outworker, non-coverage terms and covered employers, employees or organisations, or an entitled representative organisation.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 5 — Exercising modern award powers / Subdivision A — Exercise of powers if necessary to achieve modern awards objective / section 158 Applications to vary, revoke or make modern award.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 3eb7d7c7b5616aec8fab1d274252f74b7119f7e8beaceabbddff59de1beaaae7. -/
+def fair_award_power_terms_application (directStanding representativeStanding : Bool) : Bool :=
+  (directStanding || representativeStanding)
+theorem fair_award_power_terms_application_satisfying_assignment :
+    fair_award_power_terms_application false true = true := rfl
+theorem fair_award_power_terms_application_depends_on_directStanding :
+    (fair_award_power_terms_application false false = false) ∧
+      fair_award_power_terms_application true false = true := by constructor <;> rfl
+theorem fair_award_power_terms_application_depends_on_representativeStanding :
+    (fair_award_power_terms_application false false = false) ∧
+      fair_award_power_terms_application false true = true := by constructor <;> rfl
+theorem fair_award_power_terms_application_rejecting_assignment :
+    fair_award_power_terms_application false false = false := rfl
+
+/- Reviewed on 2026-12-18. Table item 2 covers outworker terms and an employer, employee or outworker entity covered or to be covered, or an entitled outworker representative.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 5 — Exercising modern award powers / Subdivision A — Exercise of powers if necessary to achieve modern awards objective / section 158 Applications to vary, revoke or make modern award.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 3eb7d7c7b5616aec8fab1d274252f74b7119f7e8beaceabbddff59de1beaaae7. -/
+def fair_award_power_outworker_application (directStanding representativeStanding : Bool) : Bool :=
+  (directStanding || representativeStanding)
+theorem fair_award_power_outworker_application_satisfying_assignment :
+    fair_award_power_outworker_application false true = true := rfl
+theorem fair_award_power_outworker_application_depends_on_directStanding :
+    (fair_award_power_outworker_application false false = false) ∧
+      fair_award_power_outworker_application true false = true := by constructor <;> rfl
+theorem fair_award_power_outworker_application_depends_on_representativeStanding :
+    (fair_award_power_outworker_application false false = false) ∧
+      fair_award_power_outworker_application false true = true := by constructor <;> rfl
+theorem fair_award_power_outworker_application_rejecting_assignment :
+    fair_award_power_outworker_application false false = false := rfl
+
+/- Reviewed on 2026-12-18. Table item 3 covers increasing ordinary coverage and a person or organisation that would become covered, or an entitled representative organisation.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 5 — Exercising modern award powers / Subdivision A — Exercise of powers if necessary to achieve modern awards objective / section 158 Applications to vary, revoke or make modern award.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 3eb7d7c7b5616aec8fab1d274252f74b7119f7e8beaceabbddff59de1beaaae7. -/
+def fair_award_power_increase_application (directStanding representativeStanding : Bool) : Bool :=
+  (directStanding || representativeStanding)
+theorem fair_award_power_increase_application_satisfying_assignment :
+    fair_award_power_increase_application false true = true := rfl
+theorem fair_award_power_increase_application_depends_on_directStanding :
+    (fair_award_power_increase_application false false = false) ∧
+      fair_award_power_increase_application true false = true := by constructor <;> rfl
+theorem fair_award_power_increase_application_depends_on_representativeStanding :
+    (fair_award_power_increase_application false false = false) ∧
+      fair_award_power_increase_application false true = true := by constructor <;> rfl
+theorem fair_award_power_increase_application_rejecting_assignment :
+    fair_award_power_increase_application false false = false := rfl
+
+/- Reviewed on 2026-12-18. Table item 4 covers increasing outworker-entity coverage and the entity that would become covered, or an entitled outworker representative.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 5 — Exercising modern award powers / Subdivision A — Exercise of powers if necessary to achieve modern awards objective / section 158 Applications to vary, revoke or make modern award.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 3eb7d7c7b5616aec8fab1d274252f74b7119f7e8beaceabbddff59de1beaaae7. -/
+def fair_award_power_increase_outworker (directStanding representativeStanding : Bool) : Bool :=
+  (directStanding || representativeStanding)
+theorem fair_award_power_increase_outworker_satisfying_assignment :
+    fair_award_power_increase_outworker false true = true := rfl
+theorem fair_award_power_increase_outworker_depends_on_directStanding :
+    (fair_award_power_increase_outworker false false = false) ∧
+      fair_award_power_increase_outworker true false = true := by constructor <;> rfl
+theorem fair_award_power_increase_outworker_depends_on_representativeStanding :
+    (fair_award_power_increase_outworker false false = false) ∧
+      fair_award_power_increase_outworker false true = true := by constructor <;> rfl
+theorem fair_award_power_increase_outworker_rejecting_assignment :
+    fair_award_power_increase_outworker false false = false := rfl
+
+/- Reviewed on 2026-12-18. Table item 5 covers reducing ordinary coverage and a person or organisation that would cease to be covered, or an entitled representative organisation.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 5 — Exercising modern award powers / Subdivision A — Exercise of powers if necessary to achieve modern awards objective / section 158 Applications to vary, revoke or make modern award.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 3eb7d7c7b5616aec8fab1d274252f74b7119f7e8beaceabbddff59de1beaaae7. -/
+def fair_award_power_reduce_application (directStanding representativeStanding : Bool) : Bool :=
+  (directStanding || representativeStanding)
+theorem fair_award_power_reduce_application_satisfying_assignment :
+    fair_award_power_reduce_application false true = true := rfl
+theorem fair_award_power_reduce_application_depends_on_directStanding :
+    (fair_award_power_reduce_application false false = false) ∧
+      fair_award_power_reduce_application true false = true := by constructor <;> rfl
+theorem fair_award_power_reduce_application_depends_on_representativeStanding :
+    (fair_award_power_reduce_application false false = false) ∧
+      fair_award_power_reduce_application false true = true := by constructor <;> rfl
+theorem fair_award_power_reduce_application_rejecting_assignment :
+    fair_award_power_reduce_application false false = false := rfl
+
+/- Reviewed on 2026-12-18. Table item 6 covers reducing outworker-entity coverage and the entity that would cease to be covered, or an entitled outworker representative.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 5 — Exercising modern award powers / Subdivision A — Exercise of powers if necessary to achieve modern awards objective / section 158 Applications to vary, revoke or make modern award.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 3eb7d7c7b5616aec8fab1d274252f74b7119f7e8beaceabbddff59de1beaaae7. -/
+def fair_award_power_reduce_outworker (directStanding representativeStanding : Bool) : Bool :=
+  (directStanding || representativeStanding)
+theorem fair_award_power_reduce_outworker_satisfying_assignment :
+    fair_award_power_reduce_outworker false true = true := rfl
+theorem fair_award_power_reduce_outworker_depends_on_directStanding :
+    (fair_award_power_reduce_outworker false false = false) ∧
+      fair_award_power_reduce_outworker true false = true := by constructor <;> rfl
+theorem fair_award_power_reduce_outworker_depends_on_representativeStanding :
+    (fair_award_power_reduce_outworker false false = false) ∧
+      fair_award_power_reduce_outworker false true = true := by constructor <;> rfl
+theorem fair_award_power_reduce_outworker_rejecting_assignment :
+    fair_award_power_reduce_outworker false false = false := rfl
+
+/- Reviewed on 2026-12-18. Table item 7 covers making an award and an employer or employee that would be covered, or an entitled representative organisation.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 5 — Exercising modern award powers / Subdivision A — Exercise of powers if necessary to achieve modern awards objective / section 158 Applications to vary, revoke or make modern award.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 3eb7d7c7b5616aec8fab1d274252f74b7119f7e8beaceabbddff59de1beaaae7. -/
+def fair_award_power_make_application (directStanding representativeStanding : Bool) : Bool :=
+  (directStanding || representativeStanding)
+theorem fair_award_power_make_application_satisfying_assignment :
+    fair_award_power_make_application false true = true := rfl
+theorem fair_award_power_make_application_depends_on_directStanding :
+    (fair_award_power_make_application false false = false) ∧
+      fair_award_power_make_application true false = true := by constructor <;> rfl
+theorem fair_award_power_make_application_depends_on_representativeStanding :
+    (fair_award_power_make_application false false = false) ∧
+      fair_award_power_make_application false true = true := by constructor <;> rfl
+theorem fair_award_power_make_application_rejecting_assignment :
+    fair_award_power_make_application false false = false := rfl
+
+/- Reviewed on 2026-12-18. Table item 8 covers revocation and a covered employer, employee or organisation, or an entitled representative organisation.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 5 — Exercising modern award powers / Subdivision A — Exercise of powers if necessary to achieve modern awards objective / section 158 Applications to vary, revoke or make modern award.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 3eb7d7c7b5616aec8fab1d274252f74b7119f7e8beaceabbddff59de1beaaae7. -/
+def fair_award_power_revoke_application (directStanding representativeStanding : Bool) : Bool :=
+  (directStanding || representativeStanding)
+theorem fair_award_power_revoke_application_satisfying_assignment :
+    fair_award_power_revoke_application false true = true := rfl
+theorem fair_award_power_revoke_application_depends_on_directStanding :
+    (fair_award_power_revoke_application false false = false) ∧
+      fair_award_power_revoke_application true false = true := by constructor <;> rfl
+theorem fair_award_power_revoke_application_depends_on_representativeStanding :
+    (fair_award_power_revoke_application false false = false) ∧
+      fair_award_power_revoke_application false true = true := by constructor <;> rfl
+theorem fair_award_power_revoke_application_rejecting_assignment :
+    fair_award_power_revoke_application false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection 158(2) permits simultaneous applications for related things subject to standing for each.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 5 — Exercising modern award powers / Subdivision A — Exercise of powers if necessary to achieve modern awards objective / section 158 Applications to vary, revoke or make modern award.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 3eb7d7c7b5616aec8fab1d274252f74b7119f7e8beaceabbddff59de1beaaae7. -/
+def fair_award_power_related_applications (related eachStanding : Bool) : Bool :=
+  (related && eachStanding)
+theorem fair_award_power_related_applications_satisfying_assignment :
+    fair_award_power_related_applications true true = true := rfl
+theorem fair_award_power_related_applications_depends_on_related :
+    (fair_award_power_related_applications false true = false) ∧
+      fair_award_power_related_applications true true = true := by constructor <;> rfl
+theorem fair_award_power_related_applications_depends_on_eachStanding :
+    (fair_award_power_related_applications true false = false) ∧
+      fair_award_power_related_applications true true = true := by constructor <;> rfl
+theorem fair_award_power_related_applications_rejecting_assignment :
+    fair_award_power_related_applications false false = false := rfl
+
+/- Reviewed on 2026-12-18. Paragraph 159(1)(b) permits omission on cancellation of the organisation registration under the specified Act or cessation of existence.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 5 — Exercising modern award powers / Subdivision B — Other situations / section 159 Variation of modern award to update or omit name of employer, organisation or outworker entity.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 2b212c831f13ed2800a6a29ee6ba761f3a32558eb46e9a2c5fce05632f4ada27. -/
+def fair_award_power_omit_name (registrationCancelled ceasedToExist : Bool) : Bool :=
+  (registrationCancelled || ceasedToExist)
+theorem fair_award_power_omit_name_satisfying_assignment :
+    fair_award_power_omit_name false true = true := rfl
+theorem fair_award_power_omit_name_depends_on_registrationCancelled :
+    (fair_award_power_omit_name false false = false) ∧
+      fair_award_power_omit_name true false = true := by constructor <;> rfl
+theorem fair_award_power_omit_name_depends_on_ceasedToExist :
+    (fair_award_power_omit_name false false = false) ∧
+      fair_award_power_omit_name false true = true := by constructor <;> rfl
+theorem fair_award_power_omit_name_rejecting_assignment :
+    fair_award_power_omit_name false false = false := rfl
+
+/- Reviewed on 2026-12-18. Paragraph 159(1)(c) permits reflecting a transfer of business for a named employer award where the named employer is the old employer.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 5 — Exercising modern award powers / Subdivision B — Other situations / section 159 Variation of modern award to update or omit name of employer, organisation or outworker entity.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 2b212c831f13ed2800a6a29ee6ba761f3a32558eb46e9a2c5fce05632f4ada27. -/
+def fair_award_power_transfer_name (namedEmployerAward oldEmployer transferOfBusiness : Bool) : Bool :=
+  (namedEmployerAward && oldEmployer && transferOfBusiness)
+theorem fair_award_power_transfer_name_satisfying_assignment :
+    fair_award_power_transfer_name true true true = true := rfl
+theorem fair_award_power_transfer_name_depends_on_namedEmployerAward :
+    (fair_award_power_transfer_name false true true = false) ∧
+      fair_award_power_transfer_name true true true = true := by constructor <;> rfl
+theorem fair_award_power_transfer_name_depends_on_oldEmployer :
+    (fair_award_power_transfer_name true false true = false) ∧
+      fair_award_power_transfer_name true true true = true := by constructor <;> rfl
+theorem fair_award_power_transfer_name_depends_on_transferOfBusiness :
+    (fair_award_power_transfer_name true true false = false) ∧
+      fair_award_power_transfer_name true true true = true := by constructor <;> rfl
+theorem fair_award_power_transfer_name_rejecting_assignment :
+    fair_award_power_transfer_name false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Paragraph 159(2)(a) permits the FWC to act on its own initiative in any case under section 159.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 5 — Exercising modern award powers / Subdivision B — Other situations / section 159 Variation of modern award to update or omit name of employer, organisation or outworker entity.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 2b212c831f13ed2800a6a29ee6ba761f3a32558eb46e9a2c5fce05632f4ada27. -/
+def fair_award_power_name_initiative (nameChange omission transfer ownInitiative : Bool) : Bool :=
+  ((nameChange || omission || transfer) && ownInitiative)
+theorem fair_award_power_name_initiative_satisfying_assignment :
+    fair_award_power_name_initiative false false true true = true := rfl
+theorem fair_award_power_name_initiative_depends_on_nameChange :
+    (fair_award_power_name_initiative false false false true = false) ∧
+      fair_award_power_name_initiative true false false true = true := by constructor <;> rfl
+theorem fair_award_power_name_initiative_depends_on_omission :
+    (fair_award_power_name_initiative false false false true = false) ∧
+      fair_award_power_name_initiative false true false true = true := by constructor <;> rfl
+theorem fair_award_power_name_initiative_depends_on_transfer :
+    (fair_award_power_name_initiative false false false true = false) ∧
+      fair_award_power_name_initiative false false true true = true := by constructor <;> rfl
+theorem fair_award_power_name_initiative_depends_on_ownInitiative :
+    (fair_award_power_name_initiative false false true false = false) ∧
+      fair_award_power_name_initiative false false true true = true := by constructor <;> rfl
+theorem fair_award_power_name_initiative_rejecting_assignment :
+    fair_award_power_name_initiative false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Paragraph 159(2)(b) permits an application by the entity referred to for name change or omission.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 5 — Exercising modern award powers / Subdivision B — Other situations / section 159 Variation of modern award to update or omit name of employer, organisation or outworker entity.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 2b212c831f13ed2800a6a29ee6ba761f3a32558eb46e9a2c5fce05632f4ada27. -/
+def fair_award_power_name_application (nameChangeOrOmission referredEntityApplies : Bool) : Bool :=
+  (nameChangeOrOmission && referredEntityApplies)
+theorem fair_award_power_name_application_satisfying_assignment :
+    fair_award_power_name_application true true = true := rfl
+theorem fair_award_power_name_application_depends_on_nameChangeOrOmission :
+    (fair_award_power_name_application false true = false) ∧
+      fair_award_power_name_application true true = true := by constructor <;> rfl
+theorem fair_award_power_name_application_depends_on_referredEntityApplies :
+    (fair_award_power_name_application true false = false) ∧
+      fair_award_power_name_application true true = true := by constructor <;> rfl
+theorem fair_award_power_name_application_rejecting_assignment :
+    fair_award_power_name_application false false = false := rfl
+
+/- Reviewed on 2026-12-18. Paragraph 159(2)(c) permits applications by the old or new employer, a transferring employee covered by the award, or an entitled representative organisation.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 5 — Exercising modern award powers / Subdivision B — Other situations / section 159 Variation of modern award to update or omit name of employer, organisation or outworker entity.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 2b212c831f13ed2800a6a29ee6ba761f3a32558eb46e9a2c5fce05632f4ada27. -/
+def fair_award_power_transfer_application (transferCase oldOrNewEmployer transferringCoveredEmployee entitledOrganisation : Bool) : Bool :=
+  (transferCase && (oldOrNewEmployer || transferringCoveredEmployee || entitledOrganisation))
+theorem fair_award_power_transfer_application_satisfying_assignment :
+    fair_award_power_transfer_application true false false true = true := rfl
+theorem fair_award_power_transfer_application_depends_on_transferCase :
+    (fair_award_power_transfer_application false false false true = false) ∧
+      fair_award_power_transfer_application true false false true = true := by constructor <;> rfl
+theorem fair_award_power_transfer_application_depends_on_oldOrNewEmployer :
+    (fair_award_power_transfer_application true false false false = false) ∧
+      fair_award_power_transfer_application true true false false = true := by constructor <;> rfl
+theorem fair_award_power_transfer_application_depends_on_transferringCoveredEmployee :
+    (fair_award_power_transfer_application true false false false = false) ∧
+      fair_award_power_transfer_application true false true false = true := by constructor <;> rfl
+theorem fair_award_power_transfer_application_depends_on_entitledOrganisation :
+    (fair_award_power_transfer_application true false false false = false) ∧
+      fair_award_power_transfer_application true false false true = true := by constructor <;> rfl
+theorem fair_award_power_transfer_application_rejecting_assignment :
+    fair_award_power_transfer_application false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection 160(1) permits a determination removing ambiguity or uncertainty or correcting an error.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 5 — Exercising modern award powers / Subdivision B — Other situations / section 160 Variation of modern award to remove ambiguity or uncertainty or correct error.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: effc321e4c8a22c8f0b63eeefca597c9ed800010045927bdb68c3c89959ab999. -/
+def fair_award_power_correction (ambiguity uncertainty error : Bool) : Bool :=
+  (ambiguity || uncertainty || error)
+theorem fair_award_power_correction_satisfying_assignment :
+    fair_award_power_correction false false true = true := rfl
+theorem fair_award_power_correction_depends_on_ambiguity :
+    (fair_award_power_correction false false false = false) ∧
+      fair_award_power_correction true false false = true := by constructor <;> rfl
+theorem fair_award_power_correction_depends_on_uncertainty :
+    (fair_award_power_correction false false false = false) ∧
+      fair_award_power_correction false true false = true := by constructor <;> rfl
+theorem fair_award_power_correction_depends_on_error :
+    (fair_award_power_correction false false false = false) ∧
+      fair_award_power_correction false false true = true := by constructor <;> rfl
+theorem fair_award_power_correction_rejecting_assignment :
+    fair_award_power_correction false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection 160(2) permits own initiative, a covered applicant, an entitled organisation or, for outworker terms, an entitled outworker organisation.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 5 — Exercising modern award powers / Subdivision B — Other situations / section 160 Variation of modern award to remove ambiguity or uncertainty or correct error.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: effc321e4c8a22c8f0b63eeefca597c9ed800010045927bdb68c3c89959ab999. -/
+def fair_award_power_correction_application (ownInitiative coveredApplicant entitledOrganisation outworkerTerms entitledOutworkerOrganisation : Bool) : Bool :=
+  ((ownInitiative || coveredApplicant || entitledOrganisation) || (outworkerTerms && entitledOutworkerOrganisation))
+theorem fair_award_power_correction_application_satisfying_assignment :
+    fair_award_power_correction_application false false false true true = true := rfl
+theorem fair_award_power_correction_application_depends_on_ownInitiative :
+    (fair_award_power_correction_application false false false false false = false) ∧
+      fair_award_power_correction_application true false false false false = true := by constructor <;> rfl
+theorem fair_award_power_correction_application_depends_on_coveredApplicant :
+    (fair_award_power_correction_application false false false false false = false) ∧
+      fair_award_power_correction_application false true false false false = true := by constructor <;> rfl
+theorem fair_award_power_correction_application_depends_on_entitledOrganisation :
+    (fair_award_power_correction_application false false false false false = false) ∧
+      fair_award_power_correction_application false false true false false = true := by constructor <;> rfl
+theorem fair_award_power_correction_application_depends_on_outworkerTerms :
+    (fair_award_power_correction_application false false false false true = false) ∧
+      fair_award_power_correction_application false false false true true = true := by constructor <;> rfl
+theorem fair_award_power_correction_application_depends_on_entitledOutworkerOrganisation :
+    (fair_award_power_correction_application false false false true false = false) ∧
+      fair_award_power_correction_application false false false true true = true := by constructor <;> rfl
+theorem fair_award_power_correction_application_rejecting_assignment :
+    fair_award_power_correction_application false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection 161(1) requires review of an award referred under section 46PW of the Australian Human Rights Commission Act 1986.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 5 — Exercising modern award powers / Subdivision B — Other situations / section 161 Variation of modern award on referral by Australian Human Rights Commission.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 86446abccbac1e7926b0a09be0f702dcac08c07940ea06ed643697f14e05aec6. -/
+def fair_award_power_referral (section46PWReferral : Bool) : Bool :=
+  section46PWReferral
+theorem fair_award_power_referral_satisfying_assignment :
+    fair_award_power_referral true = true := rfl
+theorem fair_award_power_referral_depends_on_section46PWReferral :
+    (fair_award_power_referral false = false) ∧
+      fair_award_power_referral true = true := by constructor <;> rfl
+theorem fair_award_power_referral_rejecting_assignment :
+    fair_award_power_referral false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection 161(2) entitles the corresponding Age, Disability or Sex Discrimination Commissioner to make submissions for a qualifying referral. Correspondence is supplied.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 5 — Exercising modern award powers / Subdivision B — Other situations / section 161 Variation of modern award on referral by Australian Human Rights Commission.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 86446abccbac1e7926b0a09be0f702dcac08c07940ea06ed643697f14e05aec6. -/
+def fair_award_power_commissioner_submission (ageReferral disabilityReferral sexReferral correspondingCommissioner : Bool) : Bool :=
+  ((ageReferral || disabilityReferral || sexReferral) && correspondingCommissioner)
+theorem fair_award_power_commissioner_submission_satisfying_assignment :
+    fair_award_power_commissioner_submission false false true true = true := rfl
+theorem fair_award_power_commissioner_submission_depends_on_ageReferral :
+    (fair_award_power_commissioner_submission false false false true = false) ∧
+      fair_award_power_commissioner_submission true false false true = true := by constructor <;> rfl
+theorem fair_award_power_commissioner_submission_depends_on_disabilityReferral :
+    (fair_award_power_commissioner_submission false false false true = false) ∧
+      fair_award_power_commissioner_submission false true false true = true := by constructor <;> rfl
+theorem fair_award_power_commissioner_submission_depends_on_sexReferral :
+    (fair_award_power_commissioner_submission false false false true = false) ∧
+      fair_award_power_commissioner_submission false false true true = true := by constructor <;> rfl
+theorem fair_award_power_commissioner_submission_depends_on_correspondingCommissioner :
+    (fair_award_power_commissioner_submission false false true false = false) ∧
+      fair_award_power_commissioner_submission false false true true = true := by constructor <;> rfl
+theorem fair_award_power_commissioner_submission_rejecting_assignment :
+    fair_award_power_commissioner_submission false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection 161(3) requires variation to remove a required act the FWC considers otherwise unlawful under a specified Act, disregarding direct compliance. The referral and review context are supplied.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 5 — Exercising modern award powers / Subdivision B — Other situations / section 161 Variation of modern award on referral by Australian Human Rights Commission.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 86446abccbac1e7926b0a09be0f702dcac08c07940ea06ed643697f14e05aec6. -/
+def fair_award_power_mandatory_variation (reviewed fwcConsidersOtherwiseUnlawful : Bool) : Bool :=
+  (reviewed && fwcConsidersOtherwiseUnlawful)
+theorem fair_award_power_mandatory_variation_satisfying_assignment :
+    fair_award_power_mandatory_variation true true = true := rfl
+theorem fair_award_power_mandatory_variation_depends_on_reviewed :
+    (fair_award_power_mandatory_variation false true = false) ∧
+      fair_award_power_mandatory_variation true true = true := by constructor <;> rfl
+theorem fair_award_power_mandatory_variation_depends_on_fwcConsidersOtherwiseUnlawful :
+    (fair_award_power_mandatory_variation true false = false) ∧
+      fair_award_power_mandatory_variation true true = true := by constructor <;> rfl
+theorem fair_award_power_mandatory_variation_rejecting_assignment :
+    fair_award_power_mandatory_variation false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection 163(1) bars a variation stopping coverage unless the FWC is satisfied of appropriate replacement coverage by another non-miscellaneous award. True indicates the bar.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 6 — General provisions relating to modern award powers / section 163 Special criteria relating to changing coverage of modern awards.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 19c2b8c6c19834a5ec3ce6f1e5a3c5fa5ba44cdf944f31605ff546b5bda82596. -/
+def fair_award_power_reduce_coverage (stopCoverage appropriateOtherAward notMiscellaneous : Bool) : Bool :=
+  (stopCoverage && (!(appropriateOtherAward && notMiscellaneous)))
+theorem fair_award_power_reduce_coverage_satisfying_assignment :
+    fair_award_power_reduce_coverage true false false = true := rfl
+theorem fair_award_power_reduce_coverage_depends_on_stopCoverage :
+    (fair_award_power_reduce_coverage false false false = false) ∧
+      fair_award_power_reduce_coverage true false false = true := by constructor <;> rfl
+theorem fair_award_power_reduce_coverage_depends_on_appropriateOtherAward :
+    (fair_award_power_reduce_coverage true false true = true) ∧
+      fair_award_power_reduce_coverage true true true = false := by constructor <;> rfl
+theorem fair_award_power_reduce_coverage_depends_on_notMiscellaneous :
+    (fair_award_power_reduce_coverage true true false = true) ∧
+      fair_award_power_reduce_coverage true true true = false := by constructor <;> rfl
+theorem fair_award_power_reduce_coverage_rejecting_assignment :
+    fair_award_power_reduce_coverage false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection 163(2) bars making an award covering employers or employees unless an existing-award variation was considered.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 6 — General provisions relating to modern award powers / section 163 Special criteria relating to changing coverage of modern awards.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 19c2b8c6c19834a5ec3ce6f1e5a3c5fa5ba44cdf944f31605ff546b5bda82596. -/
+def fair_award_power_make_coverage (makeAward coversEmployersOrEmployees consideredExistingVariation : Bool) : Bool :=
+  ((makeAward && coversEmployersOrEmployees) && (!consideredExistingVariation))
+theorem fair_award_power_make_coverage_satisfying_assignment :
+    fair_award_power_make_coverage true true false = true := rfl
+theorem fair_award_power_make_coverage_depends_on_makeAward :
+    (fair_award_power_make_coverage false true false = false) ∧
+      fair_award_power_make_coverage true true false = true := by constructor <;> rfl
+theorem fair_award_power_make_coverage_depends_on_coversEmployersOrEmployees :
+    (fair_award_power_make_coverage true false false = false) ∧
+      fair_award_power_make_coverage true true false = true := by constructor <;> rfl
+theorem fair_award_power_make_coverage_depends_on_consideredExistingVariation :
+    (fair_award_power_make_coverage true true false = true) ∧
+      fair_award_power_make_coverage true true true = false := by constructor <;> rfl
+theorem fair_award_power_make_coverage_rejecting_assignment :
+    fair_award_power_make_coverage false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection 163(3) bars newly covering an organisation unless it is entitled to represent industrial interests of covered or prospectively covered employers or employees.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 6 — General provisions relating to modern award powers / section 163 Special criteria relating to changing coverage of modern awards.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 19c2b8c6c19834a5ec3ce6f1e5a3c5fa5ba44cdf944f31605ff546b5bda82596. -/
+def fair_award_power_organisation_coverage (makeOrVary organisationBecomesCovered entitledToRepresent : Bool) : Bool :=
+  ((makeOrVary && organisationBecomesCovered) && (!entitledToRepresent))
+theorem fair_award_power_organisation_coverage_satisfying_assignment :
+    fair_award_power_organisation_coverage true true false = true := rfl
+theorem fair_award_power_organisation_coverage_depends_on_makeOrVary :
+    (fair_award_power_organisation_coverage false true false = false) ∧
+      fair_award_power_organisation_coverage true true false = true := by constructor <;> rfl
+theorem fair_award_power_organisation_coverage_depends_on_organisationBecomesCovered :
+    (fair_award_power_organisation_coverage true false false = false) ∧
+      fair_award_power_organisation_coverage true true false = true := by constructor <;> rfl
+theorem fair_award_power_organisation_coverage_depends_on_entitledToRepresent :
+    (fair_award_power_organisation_coverage true true false = true) ∧
+      fair_award_power_organisation_coverage true true true = false := by constructor <;> rfl
+theorem fair_award_power_organisation_coverage_rejecting_assignment :
+    fair_award_power_organisation_coverage false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Section 164 requires FWC satisfaction that the award is obsolete or incapable of operating, or all employees have or will have appropriate coverage by another non-miscellaneous award at revocation.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 6 — General provisions relating to modern award powers / section 164 Special criteria for revoking modern awards.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: d80ee9bd8f6aec99ab9ba347224fa353c2ee3ef46462f0d6894068bd3144b233. -/
+def fair_award_power_revoke (obsoleteOrIncapable allAppropriatelyCoveredByOtherNonMiscellaneous : Bool) : Bool :=
+  (obsoleteOrIncapable || allAppropriatelyCoveredByOtherNonMiscellaneous)
+theorem fair_award_power_revoke_satisfying_assignment :
+    fair_award_power_revoke false true = true := rfl
+theorem fair_award_power_revoke_depends_on_obsoleteOrIncapable :
+    (fair_award_power_revoke false false = false) ∧
+      fair_award_power_revoke true false = true := by constructor <;> rfl
+theorem fair_award_power_revoke_depends_on_allAppropriatelyCoveredByOtherNonMiscellaneous :
+    (fair_award_power_revoke false false = false) ∧
+      fair_award_power_revoke false true = true := by constructor <;> rfl
+theorem fair_award_power_revoke_rejecting_assignment :
+    fair_award_power_revoke false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection 165(2) permits a specified earlier day only for a section 160 determination and exceptional circumstances justified to the FWC.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 6 — General provisions relating to modern award powers / section 165 When variation determinations come into operation, other than determinations setting, varying or revoking modern award minimum wages.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: f503ae78f445bc663764e5c17d9b04668b2094294882e2bf68a14c6e47226c7c. -/
+def fair_award_power_earlier_allowed (section160 exceptionalCircumstances : Bool) : Bool :=
+  (section160 && exceptionalCircumstances)
+theorem fair_award_power_earlier_allowed_satisfying_assignment :
+    fair_award_power_earlier_allowed true true = true := rfl
+theorem fair_award_power_earlier_allowed_depends_on_section160 :
+    (fair_award_power_earlier_allowed false true = false) ∧
+      fair_award_power_earlier_allowed true true = true := by constructor <;> rfl
+theorem fair_award_power_earlier_allowed_depends_on_exceptionalCircumstances :
+    (fair_award_power_earlier_allowed true false = false) ∧
+      fair_award_power_earlier_allowed true true = true := by constructor <;> rfl
+theorem fair_award_power_earlier_allowed_rejecting_assignment :
+    fair_award_power_earlier_allowed false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection 165(2) prohibits specifying a day before making unless both conditions hold. This tests the date restriction only.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 6 — General provisions relating to modern award powers / section 165 When variation determinations come into operation, other than determinations setting, varying or revoking modern award minimum wages.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: f503ae78f445bc663764e5c17d9b04668b2094294882e2bf68a14c6e47226c7c. -/
+def fair_award_power_nonwage_specified_day (specifiedBeforeMade section160 exceptionalCircumstances : Bool) : Bool :=
+  ((!specifiedBeforeMade) || (section160 && exceptionalCircumstances))
+theorem fair_award_power_nonwage_specified_day_satisfying_assignment :
+    fair_award_power_nonwage_specified_day false false false = true := rfl
+theorem fair_award_power_nonwage_specified_day_depends_on_specifiedBeforeMade :
+    (fair_award_power_nonwage_specified_day false false false = true) ∧
+      fair_award_power_nonwage_specified_day true false false = false := by constructor <;> rfl
+theorem fair_award_power_nonwage_specified_day_depends_on_section160 :
+    (fair_award_power_nonwage_specified_day true false true = false) ∧
+      fair_award_power_nonwage_specified_day true true true = true := by constructor <;> rfl
+theorem fair_award_power_nonwage_specified_day_depends_on_exceptionalCircumstances :
+    (fair_award_power_nonwage_specified_day true true false = false) ∧
+      fair_award_power_nonwage_specified_day true true true = true := by constructor <;> rfl
+theorem fair_award_power_nonwage_specified_day_rejecting_assignment :
+    fair_award_power_nonwage_specified_day true false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection 165(3) ties effect for an employee to the start of the first full pay period on or after operation. Firstness is supplied.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 6 — General provisions relating to modern award powers / section 165 When variation determinations come into operation, other than determinations setting, varying or revoking modern award minimum wages.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: f503ae78f445bc663764e5c17d9b04668b2094294882e2bf68a14c6e47226c7c. -/
+def fair_award_power_nonwage_pay_period (fullPeriod startsOnOrAfterOperation : Bool) : Bool :=
+  (fullPeriod && startsOnOrAfterOperation)
+theorem fair_award_power_nonwage_pay_period_satisfying_assignment :
+    fair_award_power_nonwage_pay_period true true = true := rfl
+theorem fair_award_power_nonwage_pay_period_depends_on_fullPeriod :
+    (fair_award_power_nonwage_pay_period false true = false) ∧
+      fair_award_power_nonwage_pay_period true true = true := by constructor <;> rfl
+theorem fair_award_power_nonwage_pay_period_depends_on_startsOnOrAfterOperation :
+    (fair_award_power_nonwage_pay_period true false = false) ∧
+      fair_award_power_nonwage_pay_period true true = true := by constructor <;> rfl
+theorem fair_award_power_nonwage_pay_period_rejecting_assignment :
+    fair_award_power_nonwage_pay_period false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection 166(2) permits another specified day if the FWC is satisfied it is appropriate.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 6 — General provisions relating to modern award powers / section 166 When variation determinations setting, varying or revoking modern award minimum wages come into operation.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: af231105dd2168c50f3f7099b191e3360b77f6136374ec115c934f70da21905b. -/
+def fair_award_power_other_day (specified appropriate : Bool) : Bool :=
+  (specified && appropriate)
+theorem fair_award_power_other_day_satisfying_assignment :
+    fair_award_power_other_day true true = true := rfl
+theorem fair_award_power_other_day_depends_on_specified :
+    (fair_award_power_other_day false true = false) ∧
+      fair_award_power_other_day true true = true := by constructor <;> rfl
+theorem fair_award_power_other_day_depends_on_appropriate :
+    (fair_award_power_other_day true false = false) ∧
+      fair_award_power_other_day true true = true := by constructor <;> rfl
+theorem fair_award_power_other_day_rejecting_assignment :
+    fair_award_power_other_day false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection 166(3) restricts an earlier specified day to section 160 determinations with exceptional circumstances.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 6 — General provisions relating to modern award powers / section 166 When variation determinations setting, varying or revoking modern award minimum wages come into operation.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: af231105dd2168c50f3f7099b191e3360b77f6136374ec115c934f70da21905b. -/
+def fair_award_power_wage_specified_day (specifiedBeforeMade section160 exceptionalCircumstances : Bool) : Bool :=
+  ((!specifiedBeforeMade) || (section160 && exceptionalCircumstances))
+theorem fair_award_power_wage_specified_day_satisfying_assignment :
+    fair_award_power_wage_specified_day false false false = true := rfl
+theorem fair_award_power_wage_specified_day_depends_on_specifiedBeforeMade :
+    (fair_award_power_wage_specified_day false false false = true) ∧
+      fair_award_power_wage_specified_day true false false = false := by constructor <;> rfl
+theorem fair_award_power_wage_specified_day_depends_on_section160 :
+    (fair_award_power_wage_specified_day true false true = false) ∧
+      fair_award_power_wage_specified_day true true true = true := by constructor <;> rfl
+theorem fair_award_power_wage_specified_day_depends_on_exceptionalCircumstances :
+    (fair_award_power_wage_specified_day true true false = false) ∧
+      fair_award_power_wage_specified_day true true true = true := by constructor <;> rfl
+theorem fair_award_power_wage_specified_day_rejecting_assignment :
+    fair_award_power_wage_specified_day true false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection 166(4) permits staged changes if specified and the FWC is satisfied it is appropriate.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 6 — General provisions relating to modern award powers / section 166 When variation determinations setting, varying or revoking modern award minimum wages come into operation.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: af231105dd2168c50f3f7099b191e3360b77f6136374ec115c934f70da21905b. -/
+def fair_award_power_stages (stagesSpecified appropriate : Bool) : Bool :=
+  (stagesSpecified && appropriate)
+theorem fair_award_power_stages_satisfying_assignment :
+    fair_award_power_stages true true = true := rfl
+theorem fair_award_power_stages_depends_on_stagesSpecified :
+    (fair_award_power_stages false true = false) ∧
+      fair_award_power_stages true true = true := by constructor <;> rfl
+theorem fair_award_power_stages_depends_on_appropriate :
+    (fair_award_power_stages true false = false) ∧
+      fair_award_power_stages true true = true := by constructor <;> rfl
+theorem fair_award_power_stages_rejecting_assignment :
+    fair_award_power_stages false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection 166(5) uses the first full pay period on or after operation or the specified stage day. Firstness is supplied.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 6 — General provisions relating to modern award powers / section 166 When variation determinations setting, varying or revoking modern award minimum wages come into operation.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: af231105dd2168c50f3f7099b191e3360b77f6136374ec115c934f70da21905b. -/
+def fair_award_power_wage_pay_period (fullPeriod startsOnOrAfterRelevantDay : Bool) : Bool :=
+  (fullPeriod && startsOnOrAfterRelevantDay)
+theorem fair_award_power_wage_pay_period_satisfying_assignment :
+    fair_award_power_wage_pay_period true true = true := rfl
+theorem fair_award_power_wage_pay_period_depends_on_fullPeriod :
+    (fair_award_power_wage_pay_period false true = false) ∧
+      fair_award_power_wage_pay_period true true = true := by constructor <;> rfl
+theorem fair_award_power_wage_pay_period_depends_on_startsOnOrAfterRelevantDay :
+    (fair_award_power_wage_pay_period true false = false) ∧
+      fair_award_power_wage_pay_period true true = true := by constructor <;> rfl
+theorem fair_award_power_wage_pay_period_rejecting_assignment :
+    fair_award_power_wage_pay_period false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection 167(1) applies to retrospective variations under subsection 165(2) or 166(3).
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 6 — General provisions relating to modern award powers / section 167 Special rules relating to retrospective variations of awards.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 9d6dec872bd2e884538347f9e26f4753d1200a7535159c1b8e4c472a19ad7524. -/
+def fair_award_power_retrospective (variesAward earlierOperation under165or166 : Bool) : Bool :=
+  (variesAward && earlierOperation && under165or166)
+theorem fair_award_power_retrospective_satisfying_assignment :
+    fair_award_power_retrospective true true true = true := rfl
+theorem fair_award_power_retrospective_depends_on_variesAward :
+    (fair_award_power_retrospective false true true = false) ∧
+      fair_award_power_retrospective true true true = true := by constructor <;> rfl
+theorem fair_award_power_retrospective_depends_on_earlierOperation :
+    (fair_award_power_retrospective true false true = false) ∧
+      fair_award_power_retrospective true true true = true := by constructor <;> rfl
+theorem fair_award_power_retrospective_depends_on_under165or166 :
+    (fair_award_power_retrospective true true false = false) ∧
+      fair_award_power_retrospective true true true = true := by constructor <;> rfl
+theorem fair_award_power_retrospective_rejecting_assignment :
+    fair_award_power_retrospective false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection 167(2) preserves validity of prior FWC approval of an agreement or variation despite the retrospective effect.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 6 — General provisions relating to modern award powers / section 167 Special rules relating to retrospective variations of awards.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 9d6dec872bd2e884538347f9e26f4753d1200a7535159c1b8e4c472a19ad7524. -/
+def fair_award_power_approval_preserved (retrospective priorApproval : Bool) : Bool :=
+  (retrospective && priorApproval)
+theorem fair_award_power_approval_preserved_satisfying_assignment :
+    fair_award_power_approval_preserved true true = true := rfl
+theorem fair_award_power_approval_preserved_depends_on_retrospective :
+    (fair_award_power_approval_preserved false true = false) ∧
+      fair_award_power_approval_preserved true true = true := by constructor <;> rfl
+theorem fair_award_power_approval_preserved_depends_on_priorApproval :
+    (fair_award_power_approval_preserved true false = false) ∧
+      fair_award_power_approval_preserved true true = true := by constructor <;> rfl
+theorem fair_award_power_approval_preserved_rejecting_assignment :
+    fair_award_power_approval_preserved false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection 167(3) bars a pecuniary penalty on the specified contravention ground for prior conduct that would not contravene but for retrospective effect.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 6 — General provisions relating to modern award powers / section 167 Special rules relating to retrospective variations of awards.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 9d6dec872bd2e884538347f9e26f4753d1200a7535159c1b8e4c472a19ad7524. -/
+def fair_award_power_penalty_bar (retrospective conductBeforeMade noContraventionButForRetrospectivity : Bool) : Bool :=
+  (retrospective && conductBeforeMade && noContraventionButForRetrospectivity)
+theorem fair_award_power_penalty_bar_satisfying_assignment :
+    fair_award_power_penalty_bar true true true = true := rfl
+theorem fair_award_power_penalty_bar_depends_on_retrospective :
+    (fair_award_power_penalty_bar false true true = false) ∧
+      fair_award_power_penalty_bar true true true = true := by constructor <;> rfl
+theorem fair_award_power_penalty_bar_depends_on_conductBeforeMade :
+    (fair_award_power_penalty_bar true false true = false) ∧
+      fair_award_power_penalty_bar true true true = true := by constructor <;> rfl
+theorem fair_award_power_penalty_bar_depends_on_noContraventionButForRetrospectivity :
+    (fair_award_power_penalty_bar true true false = false) ∧
+      fair_award_power_penalty_bar true true true = true := by constructor <;> rfl
+theorem fair_award_power_penalty_bar_rejecting_assignment :
+    fair_award_power_penalty_bar false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Section 168 requires publication of the varied award as soon as practicable when the FWC varies it under the specified Parts.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 6 — General provisions relating to modern award powers / section 168 Varied modern award must be published.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 546dd5a6c2738c86ae15fa46eca89b5988f0f9af6c86e1e168b69a8214b26797. -/
+def fair_award_power_publication (fwcVariesUnderPartOrMinimumWages : Bool) : Bool :=
+  fwcVariesUnderPartOrMinimumWages
+theorem fair_award_power_publication_satisfying_assignment :
+    fair_award_power_publication true = true := rfl
+theorem fair_award_power_publication_depends_on_fwcVariesUnderPartOrMinimumWages :
+    (fair_award_power_publication false = false) ∧
+      fair_award_power_publication true = true := by constructor <;> rfl
+theorem fair_award_power_publication_rejecting_assignment :
+    fair_award_power_publication false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection 168(2) allows the FWC website or another means the FWC considers appropriate.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 6 — General provisions relating to modern award powers / section 168 Varied modern award must be published.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 546dd5a6c2738c86ae15fa46eca89b5988f0f9af6c86e1e168b69a8214b26797. -/
+def fair_award_power_publication_means (fwcWebsite otherAppropriateMeans : Bool) : Bool :=
+  (fwcWebsite || otherAppropriateMeans)
+theorem fair_award_power_publication_means_satisfying_assignment :
+    fair_award_power_publication_means false true = true := rfl
+theorem fair_award_power_publication_means_depends_on_fwcWebsite :
+    (fair_award_power_publication_means false false = false) ∧
+      fair_award_power_publication_means true false = true := by constructor <;> rfl
+theorem fair_award_power_publication_means_depends_on_otherAppropriateMeans :
+    (fair_award_power_publication_means false false = false) ∧
+      fair_award_power_publication_means false true = true := by constructor <;> rfl
+theorem fair_award_power_publication_means_rejecting_assignment :
+    fair_award_power_publication_means false false = false := rfl
+
 def fair_work_act_section_340_protection_truth_table : List Bool :=
   (booleanAssignments 6).map (fun inputs =>
     match inputs with
@@ -26470,5 +27256,485 @@ theorem fair_award_term_long_service_input_assignments_are_distinct : (booleanAs
 theorem fair_award_term_long_service_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
 theorem fair_award_term_long_service_truth_table_true_count : booleanTrueCount fair_award_term_long_service_truth_table = 1 := by decide
 theorem fair_award_term_long_service_truth_table_false_count : booleanFalseCount fair_award_term_long_service_truth_table = 1 := by decide
+
+def fair_award_power_ordinary_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [make, revoke, vary, wageVariation, defaultFundVariation, objectiveNecessary] =>
+        fair_award_power_ordinary make revoke vary wageVariation defaultFundVariation objectiveNecessary
+    | _ => false)
+theorem fair_award_power_ordinary_truth_table_row_count : fair_award_power_ordinary_truth_table.length = 64 := by simp [fair_award_power_ordinary_truth_table, booleanAssignments_length]
+theorem fair_award_power_ordinary_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem fair_award_power_ordinary_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem fair_award_power_ordinary_truth_table_true_count : booleanTrueCount fair_award_power_ordinary_truth_table = 25 := by decide
+theorem fair_award_power_ordinary_truth_table_false_count : booleanFalseCount fair_award_power_ordinary_truth_table = 39 := by decide
+
+def fair_award_power_wages_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [wageVariation, workValueJustified, outsideAnnualReviewNecessary] =>
+        fair_award_power_wages wageVariation workValueJustified outsideAnnualReviewNecessary
+    | _ => false)
+theorem fair_award_power_wages_truth_table_row_count : fair_award_power_wages_truth_table.length = 8 := by simp [fair_award_power_wages_truth_table, booleanAssignments_length]
+theorem fair_award_power_wages_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fair_award_power_wages_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fair_award_power_wages_truth_table_true_count : booleanTrueCount fair_award_power_wages_truth_table = 1 := by decide
+theorem fair_award_power_wages_truth_table_false_count : booleanFalseCount fair_award_power_wages_truth_table = 7 := by decide
+
+def fair_award_power_work_value_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [nature, skillOrResponsibility, conditions] =>
+        fair_award_power_work_value nature skillOrResponsibility conditions
+    | _ => false)
+theorem fair_award_power_work_value_truth_table_row_count : fair_award_power_work_value_truth_table.length = 8 := by simp [fair_award_power_work_value_truth_table, booleanAssignments_length]
+theorem fair_award_power_work_value_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fair_award_power_work_value_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fair_award_power_work_value_truth_table_true_count : booleanTrueCount fair_award_power_work_value_truth_table = 7 := by decide
+theorem fair_award_power_work_value_truth_table_false_count : booleanFalseCount fair_award_power_work_value_truth_table = 1 := by decide
+
+def fair_award_power_work_value_process_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [freeOfGenderAssumptions, historicalGenderUndervaluationConsidered] =>
+        fair_award_power_work_value_process freeOfGenderAssumptions historicalGenderUndervaluationConsidered
+    | _ => false)
+theorem fair_award_power_work_value_process_truth_table_row_count : fair_award_power_work_value_process_truth_table.length = 4 := by simp [fair_award_power_work_value_process_truth_table, booleanAssignments_length]
+theorem fair_award_power_work_value_process_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fair_award_power_work_value_process_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fair_award_power_work_value_process_truth_table_true_count : booleanTrueCount fair_award_power_work_value_process_truth_table = 1 := by decide
+theorem fair_award_power_work_value_process_truth_table_false_count : booleanFalseCount fair_award_power_work_value_process_truth_table = 3 := by decide
+
+def fair_award_power_initiative_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [ownInitiative, validApplication] =>
+        fair_award_power_initiative ownInitiative validApplication
+    | _ => false)
+theorem fair_award_power_initiative_truth_table_row_count : fair_award_power_initiative_truth_table.length = 4 := by simp [fair_award_power_initiative_truth_table, booleanAssignments_length]
+theorem fair_award_power_initiative_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fair_award_power_initiative_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fair_award_power_initiative_truth_table_true_count : booleanTrueCount fair_award_power_initiative_truth_table = 3 := by decide
+theorem fair_award_power_initiative_truth_table_false_count : booleanFalseCount fair_award_power_initiative_truth_table = 1 := by decide
+
+def fair_award_power_terms_application_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [directStanding, representativeStanding] =>
+        fair_award_power_terms_application directStanding representativeStanding
+    | _ => false)
+theorem fair_award_power_terms_application_truth_table_row_count : fair_award_power_terms_application_truth_table.length = 4 := by simp [fair_award_power_terms_application_truth_table, booleanAssignments_length]
+theorem fair_award_power_terms_application_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fair_award_power_terms_application_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fair_award_power_terms_application_truth_table_true_count : booleanTrueCount fair_award_power_terms_application_truth_table = 3 := by decide
+theorem fair_award_power_terms_application_truth_table_false_count : booleanFalseCount fair_award_power_terms_application_truth_table = 1 := by decide
+
+def fair_award_power_outworker_application_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [directStanding, representativeStanding] =>
+        fair_award_power_outworker_application directStanding representativeStanding
+    | _ => false)
+theorem fair_award_power_outworker_application_truth_table_row_count : fair_award_power_outworker_application_truth_table.length = 4 := by simp [fair_award_power_outworker_application_truth_table, booleanAssignments_length]
+theorem fair_award_power_outworker_application_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fair_award_power_outworker_application_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fair_award_power_outworker_application_truth_table_true_count : booleanTrueCount fair_award_power_outworker_application_truth_table = 3 := by decide
+theorem fair_award_power_outworker_application_truth_table_false_count : booleanFalseCount fair_award_power_outworker_application_truth_table = 1 := by decide
+
+def fair_award_power_increase_application_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [directStanding, representativeStanding] =>
+        fair_award_power_increase_application directStanding representativeStanding
+    | _ => false)
+theorem fair_award_power_increase_application_truth_table_row_count : fair_award_power_increase_application_truth_table.length = 4 := by simp [fair_award_power_increase_application_truth_table, booleanAssignments_length]
+theorem fair_award_power_increase_application_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fair_award_power_increase_application_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fair_award_power_increase_application_truth_table_true_count : booleanTrueCount fair_award_power_increase_application_truth_table = 3 := by decide
+theorem fair_award_power_increase_application_truth_table_false_count : booleanFalseCount fair_award_power_increase_application_truth_table = 1 := by decide
+
+def fair_award_power_increase_outworker_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [directStanding, representativeStanding] =>
+        fair_award_power_increase_outworker directStanding representativeStanding
+    | _ => false)
+theorem fair_award_power_increase_outworker_truth_table_row_count : fair_award_power_increase_outworker_truth_table.length = 4 := by simp [fair_award_power_increase_outworker_truth_table, booleanAssignments_length]
+theorem fair_award_power_increase_outworker_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fair_award_power_increase_outworker_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fair_award_power_increase_outworker_truth_table_true_count : booleanTrueCount fair_award_power_increase_outworker_truth_table = 3 := by decide
+theorem fair_award_power_increase_outworker_truth_table_false_count : booleanFalseCount fair_award_power_increase_outworker_truth_table = 1 := by decide
+
+def fair_award_power_reduce_application_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [directStanding, representativeStanding] =>
+        fair_award_power_reduce_application directStanding representativeStanding
+    | _ => false)
+theorem fair_award_power_reduce_application_truth_table_row_count : fair_award_power_reduce_application_truth_table.length = 4 := by simp [fair_award_power_reduce_application_truth_table, booleanAssignments_length]
+theorem fair_award_power_reduce_application_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fair_award_power_reduce_application_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fair_award_power_reduce_application_truth_table_true_count : booleanTrueCount fair_award_power_reduce_application_truth_table = 3 := by decide
+theorem fair_award_power_reduce_application_truth_table_false_count : booleanFalseCount fair_award_power_reduce_application_truth_table = 1 := by decide
+
+def fair_award_power_reduce_outworker_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [directStanding, representativeStanding] =>
+        fair_award_power_reduce_outworker directStanding representativeStanding
+    | _ => false)
+theorem fair_award_power_reduce_outworker_truth_table_row_count : fair_award_power_reduce_outworker_truth_table.length = 4 := by simp [fair_award_power_reduce_outworker_truth_table, booleanAssignments_length]
+theorem fair_award_power_reduce_outworker_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fair_award_power_reduce_outworker_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fair_award_power_reduce_outworker_truth_table_true_count : booleanTrueCount fair_award_power_reduce_outworker_truth_table = 3 := by decide
+theorem fair_award_power_reduce_outworker_truth_table_false_count : booleanFalseCount fair_award_power_reduce_outworker_truth_table = 1 := by decide
+
+def fair_award_power_make_application_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [directStanding, representativeStanding] =>
+        fair_award_power_make_application directStanding representativeStanding
+    | _ => false)
+theorem fair_award_power_make_application_truth_table_row_count : fair_award_power_make_application_truth_table.length = 4 := by simp [fair_award_power_make_application_truth_table, booleanAssignments_length]
+theorem fair_award_power_make_application_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fair_award_power_make_application_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fair_award_power_make_application_truth_table_true_count : booleanTrueCount fair_award_power_make_application_truth_table = 3 := by decide
+theorem fair_award_power_make_application_truth_table_false_count : booleanFalseCount fair_award_power_make_application_truth_table = 1 := by decide
+
+def fair_award_power_revoke_application_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [directStanding, representativeStanding] =>
+        fair_award_power_revoke_application directStanding representativeStanding
+    | _ => false)
+theorem fair_award_power_revoke_application_truth_table_row_count : fair_award_power_revoke_application_truth_table.length = 4 := by simp [fair_award_power_revoke_application_truth_table, booleanAssignments_length]
+theorem fair_award_power_revoke_application_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fair_award_power_revoke_application_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fair_award_power_revoke_application_truth_table_true_count : booleanTrueCount fair_award_power_revoke_application_truth_table = 3 := by decide
+theorem fair_award_power_revoke_application_truth_table_false_count : booleanFalseCount fair_award_power_revoke_application_truth_table = 1 := by decide
+
+def fair_award_power_related_applications_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [related, eachStanding] =>
+        fair_award_power_related_applications related eachStanding
+    | _ => false)
+theorem fair_award_power_related_applications_truth_table_row_count : fair_award_power_related_applications_truth_table.length = 4 := by simp [fair_award_power_related_applications_truth_table, booleanAssignments_length]
+theorem fair_award_power_related_applications_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fair_award_power_related_applications_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fair_award_power_related_applications_truth_table_true_count : booleanTrueCount fair_award_power_related_applications_truth_table = 1 := by decide
+theorem fair_award_power_related_applications_truth_table_false_count : booleanFalseCount fair_award_power_related_applications_truth_table = 3 := by decide
+
+def fair_award_power_omit_name_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [registrationCancelled, ceasedToExist] =>
+        fair_award_power_omit_name registrationCancelled ceasedToExist
+    | _ => false)
+theorem fair_award_power_omit_name_truth_table_row_count : fair_award_power_omit_name_truth_table.length = 4 := by simp [fair_award_power_omit_name_truth_table, booleanAssignments_length]
+theorem fair_award_power_omit_name_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fair_award_power_omit_name_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fair_award_power_omit_name_truth_table_true_count : booleanTrueCount fair_award_power_omit_name_truth_table = 3 := by decide
+theorem fair_award_power_omit_name_truth_table_false_count : booleanFalseCount fair_award_power_omit_name_truth_table = 1 := by decide
+
+def fair_award_power_transfer_name_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [namedEmployerAward, oldEmployer, transferOfBusiness] =>
+        fair_award_power_transfer_name namedEmployerAward oldEmployer transferOfBusiness
+    | _ => false)
+theorem fair_award_power_transfer_name_truth_table_row_count : fair_award_power_transfer_name_truth_table.length = 8 := by simp [fair_award_power_transfer_name_truth_table, booleanAssignments_length]
+theorem fair_award_power_transfer_name_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fair_award_power_transfer_name_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fair_award_power_transfer_name_truth_table_true_count : booleanTrueCount fair_award_power_transfer_name_truth_table = 1 := by decide
+theorem fair_award_power_transfer_name_truth_table_false_count : booleanFalseCount fair_award_power_transfer_name_truth_table = 7 := by decide
+
+def fair_award_power_name_initiative_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [nameChange, omission, transfer, ownInitiative] =>
+        fair_award_power_name_initiative nameChange omission transfer ownInitiative
+    | _ => false)
+theorem fair_award_power_name_initiative_truth_table_row_count : fair_award_power_name_initiative_truth_table.length = 16 := by simp [fair_award_power_name_initiative_truth_table, booleanAssignments_length]
+theorem fair_award_power_name_initiative_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem fair_award_power_name_initiative_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem fair_award_power_name_initiative_truth_table_true_count : booleanTrueCount fair_award_power_name_initiative_truth_table = 7 := by decide
+theorem fair_award_power_name_initiative_truth_table_false_count : booleanFalseCount fair_award_power_name_initiative_truth_table = 9 := by decide
+
+def fair_award_power_name_application_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [nameChangeOrOmission, referredEntityApplies] =>
+        fair_award_power_name_application nameChangeOrOmission referredEntityApplies
+    | _ => false)
+theorem fair_award_power_name_application_truth_table_row_count : fair_award_power_name_application_truth_table.length = 4 := by simp [fair_award_power_name_application_truth_table, booleanAssignments_length]
+theorem fair_award_power_name_application_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fair_award_power_name_application_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fair_award_power_name_application_truth_table_true_count : booleanTrueCount fair_award_power_name_application_truth_table = 1 := by decide
+theorem fair_award_power_name_application_truth_table_false_count : booleanFalseCount fair_award_power_name_application_truth_table = 3 := by decide
+
+def fair_award_power_transfer_application_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [transferCase, oldOrNewEmployer, transferringCoveredEmployee, entitledOrganisation] =>
+        fair_award_power_transfer_application transferCase oldOrNewEmployer transferringCoveredEmployee entitledOrganisation
+    | _ => false)
+theorem fair_award_power_transfer_application_truth_table_row_count : fair_award_power_transfer_application_truth_table.length = 16 := by simp [fair_award_power_transfer_application_truth_table, booleanAssignments_length]
+theorem fair_award_power_transfer_application_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem fair_award_power_transfer_application_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem fair_award_power_transfer_application_truth_table_true_count : booleanTrueCount fair_award_power_transfer_application_truth_table = 7 := by decide
+theorem fair_award_power_transfer_application_truth_table_false_count : booleanFalseCount fair_award_power_transfer_application_truth_table = 9 := by decide
+
+def fair_award_power_correction_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [ambiguity, uncertainty, error] =>
+        fair_award_power_correction ambiguity uncertainty error
+    | _ => false)
+theorem fair_award_power_correction_truth_table_row_count : fair_award_power_correction_truth_table.length = 8 := by simp [fair_award_power_correction_truth_table, booleanAssignments_length]
+theorem fair_award_power_correction_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fair_award_power_correction_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fair_award_power_correction_truth_table_true_count : booleanTrueCount fair_award_power_correction_truth_table = 7 := by decide
+theorem fair_award_power_correction_truth_table_false_count : booleanFalseCount fair_award_power_correction_truth_table = 1 := by decide
+
+def fair_award_power_correction_application_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [ownInitiative, coveredApplicant, entitledOrganisation, outworkerTerms, entitledOutworkerOrganisation] =>
+        fair_award_power_correction_application ownInitiative coveredApplicant entitledOrganisation outworkerTerms entitledOutworkerOrganisation
+    | _ => false)
+theorem fair_award_power_correction_application_truth_table_row_count : fair_award_power_correction_application_truth_table.length = 32 := by simp [fair_award_power_correction_application_truth_table, booleanAssignments_length]
+theorem fair_award_power_correction_application_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem fair_award_power_correction_application_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem fair_award_power_correction_application_truth_table_true_count : booleanTrueCount fair_award_power_correction_application_truth_table = 29 := by decide
+theorem fair_award_power_correction_application_truth_table_false_count : booleanFalseCount fair_award_power_correction_application_truth_table = 3 := by decide
+
+def fair_award_power_referral_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [section46PWReferral] =>
+        fair_award_power_referral section46PWReferral
+    | _ => false)
+theorem fair_award_power_referral_truth_table_row_count : fair_award_power_referral_truth_table.length = 2 := by simp [fair_award_power_referral_truth_table, booleanAssignments_length]
+theorem fair_award_power_referral_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fair_award_power_referral_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fair_award_power_referral_truth_table_true_count : booleanTrueCount fair_award_power_referral_truth_table = 1 := by decide
+theorem fair_award_power_referral_truth_table_false_count : booleanFalseCount fair_award_power_referral_truth_table = 1 := by decide
+
+def fair_award_power_commissioner_submission_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [ageReferral, disabilityReferral, sexReferral, correspondingCommissioner] =>
+        fair_award_power_commissioner_submission ageReferral disabilityReferral sexReferral correspondingCommissioner
+    | _ => false)
+theorem fair_award_power_commissioner_submission_truth_table_row_count : fair_award_power_commissioner_submission_truth_table.length = 16 := by simp [fair_award_power_commissioner_submission_truth_table, booleanAssignments_length]
+theorem fair_award_power_commissioner_submission_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem fair_award_power_commissioner_submission_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem fair_award_power_commissioner_submission_truth_table_true_count : booleanTrueCount fair_award_power_commissioner_submission_truth_table = 7 := by decide
+theorem fair_award_power_commissioner_submission_truth_table_false_count : booleanFalseCount fair_award_power_commissioner_submission_truth_table = 9 := by decide
+
+def fair_award_power_mandatory_variation_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [reviewed, fwcConsidersOtherwiseUnlawful] =>
+        fair_award_power_mandatory_variation reviewed fwcConsidersOtherwiseUnlawful
+    | _ => false)
+theorem fair_award_power_mandatory_variation_truth_table_row_count : fair_award_power_mandatory_variation_truth_table.length = 4 := by simp [fair_award_power_mandatory_variation_truth_table, booleanAssignments_length]
+theorem fair_award_power_mandatory_variation_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fair_award_power_mandatory_variation_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fair_award_power_mandatory_variation_truth_table_true_count : booleanTrueCount fair_award_power_mandatory_variation_truth_table = 1 := by decide
+theorem fair_award_power_mandatory_variation_truth_table_false_count : booleanFalseCount fair_award_power_mandatory_variation_truth_table = 3 := by decide
+
+def fair_award_power_reduce_coverage_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [stopCoverage, appropriateOtherAward, notMiscellaneous] =>
+        fair_award_power_reduce_coverage stopCoverage appropriateOtherAward notMiscellaneous
+    | _ => false)
+theorem fair_award_power_reduce_coverage_truth_table_row_count : fair_award_power_reduce_coverage_truth_table.length = 8 := by simp [fair_award_power_reduce_coverage_truth_table, booleanAssignments_length]
+theorem fair_award_power_reduce_coverage_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fair_award_power_reduce_coverage_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fair_award_power_reduce_coverage_truth_table_true_count : booleanTrueCount fair_award_power_reduce_coverage_truth_table = 3 := by decide
+theorem fair_award_power_reduce_coverage_truth_table_false_count : booleanFalseCount fair_award_power_reduce_coverage_truth_table = 5 := by decide
+
+def fair_award_power_make_coverage_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [makeAward, coversEmployersOrEmployees, consideredExistingVariation] =>
+        fair_award_power_make_coverage makeAward coversEmployersOrEmployees consideredExistingVariation
+    | _ => false)
+theorem fair_award_power_make_coverage_truth_table_row_count : fair_award_power_make_coverage_truth_table.length = 8 := by simp [fair_award_power_make_coverage_truth_table, booleanAssignments_length]
+theorem fair_award_power_make_coverage_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fair_award_power_make_coverage_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fair_award_power_make_coverage_truth_table_true_count : booleanTrueCount fair_award_power_make_coverage_truth_table = 1 := by decide
+theorem fair_award_power_make_coverage_truth_table_false_count : booleanFalseCount fair_award_power_make_coverage_truth_table = 7 := by decide
+
+def fair_award_power_organisation_coverage_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [makeOrVary, organisationBecomesCovered, entitledToRepresent] =>
+        fair_award_power_organisation_coverage makeOrVary organisationBecomesCovered entitledToRepresent
+    | _ => false)
+theorem fair_award_power_organisation_coverage_truth_table_row_count : fair_award_power_organisation_coverage_truth_table.length = 8 := by simp [fair_award_power_organisation_coverage_truth_table, booleanAssignments_length]
+theorem fair_award_power_organisation_coverage_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fair_award_power_organisation_coverage_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fair_award_power_organisation_coverage_truth_table_true_count : booleanTrueCount fair_award_power_organisation_coverage_truth_table = 1 := by decide
+theorem fair_award_power_organisation_coverage_truth_table_false_count : booleanFalseCount fair_award_power_organisation_coverage_truth_table = 7 := by decide
+
+def fair_award_power_revoke_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [obsoleteOrIncapable, allAppropriatelyCoveredByOtherNonMiscellaneous] =>
+        fair_award_power_revoke obsoleteOrIncapable allAppropriatelyCoveredByOtherNonMiscellaneous
+    | _ => false)
+theorem fair_award_power_revoke_truth_table_row_count : fair_award_power_revoke_truth_table.length = 4 := by simp [fair_award_power_revoke_truth_table, booleanAssignments_length]
+theorem fair_award_power_revoke_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fair_award_power_revoke_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fair_award_power_revoke_truth_table_true_count : booleanTrueCount fair_award_power_revoke_truth_table = 3 := by decide
+theorem fair_award_power_revoke_truth_table_false_count : booleanFalseCount fair_award_power_revoke_truth_table = 1 := by decide
+
+def fair_award_power_earlier_allowed_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [section160, exceptionalCircumstances] =>
+        fair_award_power_earlier_allowed section160 exceptionalCircumstances
+    | _ => false)
+theorem fair_award_power_earlier_allowed_truth_table_row_count : fair_award_power_earlier_allowed_truth_table.length = 4 := by simp [fair_award_power_earlier_allowed_truth_table, booleanAssignments_length]
+theorem fair_award_power_earlier_allowed_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fair_award_power_earlier_allowed_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fair_award_power_earlier_allowed_truth_table_true_count : booleanTrueCount fair_award_power_earlier_allowed_truth_table = 1 := by decide
+theorem fair_award_power_earlier_allowed_truth_table_false_count : booleanFalseCount fair_award_power_earlier_allowed_truth_table = 3 := by decide
+
+def fair_award_power_nonwage_specified_day_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [specifiedBeforeMade, section160, exceptionalCircumstances] =>
+        fair_award_power_nonwage_specified_day specifiedBeforeMade section160 exceptionalCircumstances
+    | _ => false)
+theorem fair_award_power_nonwage_specified_day_truth_table_row_count : fair_award_power_nonwage_specified_day_truth_table.length = 8 := by simp [fair_award_power_nonwage_specified_day_truth_table, booleanAssignments_length]
+theorem fair_award_power_nonwage_specified_day_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fair_award_power_nonwage_specified_day_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fair_award_power_nonwage_specified_day_truth_table_true_count : booleanTrueCount fair_award_power_nonwage_specified_day_truth_table = 5 := by decide
+theorem fair_award_power_nonwage_specified_day_truth_table_false_count : booleanFalseCount fair_award_power_nonwage_specified_day_truth_table = 3 := by decide
+
+def fair_award_power_nonwage_pay_period_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [fullPeriod, startsOnOrAfterOperation] =>
+        fair_award_power_nonwage_pay_period fullPeriod startsOnOrAfterOperation
+    | _ => false)
+theorem fair_award_power_nonwage_pay_period_truth_table_row_count : fair_award_power_nonwage_pay_period_truth_table.length = 4 := by simp [fair_award_power_nonwage_pay_period_truth_table, booleanAssignments_length]
+theorem fair_award_power_nonwage_pay_period_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fair_award_power_nonwage_pay_period_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fair_award_power_nonwage_pay_period_truth_table_true_count : booleanTrueCount fair_award_power_nonwage_pay_period_truth_table = 1 := by decide
+theorem fair_award_power_nonwage_pay_period_truth_table_false_count : booleanFalseCount fair_award_power_nonwage_pay_period_truth_table = 3 := by decide
+
+def fair_award_power_other_day_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [specified, appropriate] =>
+        fair_award_power_other_day specified appropriate
+    | _ => false)
+theorem fair_award_power_other_day_truth_table_row_count : fair_award_power_other_day_truth_table.length = 4 := by simp [fair_award_power_other_day_truth_table, booleanAssignments_length]
+theorem fair_award_power_other_day_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fair_award_power_other_day_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fair_award_power_other_day_truth_table_true_count : booleanTrueCount fair_award_power_other_day_truth_table = 1 := by decide
+theorem fair_award_power_other_day_truth_table_false_count : booleanFalseCount fair_award_power_other_day_truth_table = 3 := by decide
+
+def fair_award_power_wage_specified_day_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [specifiedBeforeMade, section160, exceptionalCircumstances] =>
+        fair_award_power_wage_specified_day specifiedBeforeMade section160 exceptionalCircumstances
+    | _ => false)
+theorem fair_award_power_wage_specified_day_truth_table_row_count : fair_award_power_wage_specified_day_truth_table.length = 8 := by simp [fair_award_power_wage_specified_day_truth_table, booleanAssignments_length]
+theorem fair_award_power_wage_specified_day_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fair_award_power_wage_specified_day_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fair_award_power_wage_specified_day_truth_table_true_count : booleanTrueCount fair_award_power_wage_specified_day_truth_table = 5 := by decide
+theorem fair_award_power_wage_specified_day_truth_table_false_count : booleanFalseCount fair_award_power_wage_specified_day_truth_table = 3 := by decide
+
+def fair_award_power_stages_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [stagesSpecified, appropriate] =>
+        fair_award_power_stages stagesSpecified appropriate
+    | _ => false)
+theorem fair_award_power_stages_truth_table_row_count : fair_award_power_stages_truth_table.length = 4 := by simp [fair_award_power_stages_truth_table, booleanAssignments_length]
+theorem fair_award_power_stages_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fair_award_power_stages_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fair_award_power_stages_truth_table_true_count : booleanTrueCount fair_award_power_stages_truth_table = 1 := by decide
+theorem fair_award_power_stages_truth_table_false_count : booleanFalseCount fair_award_power_stages_truth_table = 3 := by decide
+
+def fair_award_power_wage_pay_period_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [fullPeriod, startsOnOrAfterRelevantDay] =>
+        fair_award_power_wage_pay_period fullPeriod startsOnOrAfterRelevantDay
+    | _ => false)
+theorem fair_award_power_wage_pay_period_truth_table_row_count : fair_award_power_wage_pay_period_truth_table.length = 4 := by simp [fair_award_power_wage_pay_period_truth_table, booleanAssignments_length]
+theorem fair_award_power_wage_pay_period_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fair_award_power_wage_pay_period_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fair_award_power_wage_pay_period_truth_table_true_count : booleanTrueCount fair_award_power_wage_pay_period_truth_table = 1 := by decide
+theorem fair_award_power_wage_pay_period_truth_table_false_count : booleanFalseCount fair_award_power_wage_pay_period_truth_table = 3 := by decide
+
+def fair_award_power_retrospective_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [variesAward, earlierOperation, under165or166] =>
+        fair_award_power_retrospective variesAward earlierOperation under165or166
+    | _ => false)
+theorem fair_award_power_retrospective_truth_table_row_count : fair_award_power_retrospective_truth_table.length = 8 := by simp [fair_award_power_retrospective_truth_table, booleanAssignments_length]
+theorem fair_award_power_retrospective_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fair_award_power_retrospective_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fair_award_power_retrospective_truth_table_true_count : booleanTrueCount fair_award_power_retrospective_truth_table = 1 := by decide
+theorem fair_award_power_retrospective_truth_table_false_count : booleanFalseCount fair_award_power_retrospective_truth_table = 7 := by decide
+
+def fair_award_power_approval_preserved_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [retrospective, priorApproval] =>
+        fair_award_power_approval_preserved retrospective priorApproval
+    | _ => false)
+theorem fair_award_power_approval_preserved_truth_table_row_count : fair_award_power_approval_preserved_truth_table.length = 4 := by simp [fair_award_power_approval_preserved_truth_table, booleanAssignments_length]
+theorem fair_award_power_approval_preserved_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fair_award_power_approval_preserved_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fair_award_power_approval_preserved_truth_table_true_count : booleanTrueCount fair_award_power_approval_preserved_truth_table = 1 := by decide
+theorem fair_award_power_approval_preserved_truth_table_false_count : booleanFalseCount fair_award_power_approval_preserved_truth_table = 3 := by decide
+
+def fair_award_power_penalty_bar_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [retrospective, conductBeforeMade, noContraventionButForRetrospectivity] =>
+        fair_award_power_penalty_bar retrospective conductBeforeMade noContraventionButForRetrospectivity
+    | _ => false)
+theorem fair_award_power_penalty_bar_truth_table_row_count : fair_award_power_penalty_bar_truth_table.length = 8 := by simp [fair_award_power_penalty_bar_truth_table, booleanAssignments_length]
+theorem fair_award_power_penalty_bar_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fair_award_power_penalty_bar_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fair_award_power_penalty_bar_truth_table_true_count : booleanTrueCount fair_award_power_penalty_bar_truth_table = 1 := by decide
+theorem fair_award_power_penalty_bar_truth_table_false_count : booleanFalseCount fair_award_power_penalty_bar_truth_table = 7 := by decide
+
+def fair_award_power_publication_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [fwcVariesUnderPartOrMinimumWages] =>
+        fair_award_power_publication fwcVariesUnderPartOrMinimumWages
+    | _ => false)
+theorem fair_award_power_publication_truth_table_row_count : fair_award_power_publication_truth_table.length = 2 := by simp [fair_award_power_publication_truth_table, booleanAssignments_length]
+theorem fair_award_power_publication_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fair_award_power_publication_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fair_award_power_publication_truth_table_true_count : booleanTrueCount fair_award_power_publication_truth_table = 1 := by decide
+theorem fair_award_power_publication_truth_table_false_count : booleanFalseCount fair_award_power_publication_truth_table = 1 := by decide
+
+def fair_award_power_publication_means_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [fwcWebsite, otherAppropriateMeans] =>
+        fair_award_power_publication_means fwcWebsite otherAppropriateMeans
+    | _ => false)
+theorem fair_award_power_publication_means_truth_table_row_count : fair_award_power_publication_means_truth_table.length = 4 := by simp [fair_award_power_publication_means_truth_table, booleanAssignments_length]
+theorem fair_award_power_publication_means_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fair_award_power_publication_means_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fair_award_power_publication_means_truth_table_true_count : booleanTrueCount fair_award_power_publication_means_truth_table = 3 := by decide
+theorem fair_award_power_publication_means_truth_table_false_count : booleanFalseCount fair_award_power_publication_means_truth_table = 1 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

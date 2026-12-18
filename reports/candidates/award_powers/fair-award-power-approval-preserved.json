@@ -1,0 +1,90 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T12:32:32.760506+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "167",
+  "provision_key": "v3:c6efbd84319c7cf6858ec804d66237d583e5e2d5bcd3cf503ab7dad67e49429a",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 6 — General provisions relating to modern award powers / section 167 Special rules relating to retrospective variations of awards",
+  "extractor_version": 5,
+  "provision_sha256": "9d6dec872bd2e884538347f9e26f4753d1200a7535159c1b8e4c472a19ad7524",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 1404,
+    "sha256": "9d6dec872bd2e884538347f9e26f4753d1200a7535159c1b8e4c472a19ad7524"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose this gate for review. Subsection 167(2) preserves validity of prior FWC approval of an agreement or variation despite the retrospective effect. Name the rule fair_award_power_approval_preserved.",
+  "usage": {
+    "elapsed_ms": 1486.93,
+    "prompt_sha256": "be817214a5ae1b5cc5614c69f1a725627c7a450bfe33393d7d9c2bc5042d06a9",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 697,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 117,
+    "load_duration_ns": 127188454,
+    "input_vocabulary": [
+      "retrospective",
+      "prior_approval"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1486.93,
+        "prompt_sha256": "be817214a5ae1b5cc5614c69f1a725627c7a450bfe33393d7d9c2bc5042d06a9",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 697,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 117,
+        "load_duration_ns": 127188454,
+        "input_vocabulary": [
+          "retrospective",
+          "prior_approval"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "fair_award_power_approval_preserved",
+    "meaning": "true means the validity of prior FWC approval of an enterprise agreement or variation is preserved despite the retrospective effect of a determination",
+    "inputs": [
+      "prior_approval"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "prior_approval",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L5",
+    "limitations": [
+      "retrospective",
+      "prior_approval"
+    ]
+  },
+  "formula": {
+    "var": "prior_approval"
+  },
+  "evidence_span": {
+    "start": 377,
+    "end": 605,
+    "sha256": "7965caccc5d0e62aae7d43b535c15ecb0fccd62c0f390dee16f589d9ba3f9a69"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

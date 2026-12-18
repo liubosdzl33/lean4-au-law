@@ -1,0 +1,102 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T12:30:08.211098+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "158",
+  "provision_key": "v3:123145d4e70604b013ab490841a8a75bbcdd764ea784c9f94e0a1e98616b2baf",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 5 — Exercising modern award powers / Subdivision A — Exercise of powers if necessary to achieve modern awards objective / section 158 Applications to vary, revoke or make modern award",
+  "extractor_version": 5,
+  "provision_sha256": "3eb7d7c7b5616aec8fab1d274252f74b7119f7e8beaceabbddff59de1beaaae7",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 3600,
+    "sha256": "3eb7d7c7b5616aec8fab1d274252f74b7119f7e8beaceabbddff59de1beaaae7"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose this gate for review. Table item 6 covers reducing outworker-entity coverage and the entity that would cease to be covered, or an entitled outworker representative. Name the rule fair_award_power_reduce_outworker.",
+  "usage": {
+    "elapsed_ms": 2604.26,
+    "prompt_sha256": "090600c528689c713892fa2e14a1daa2c6fe6d51743f6c322ced148ab5014aec",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 1300,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 205,
+    "load_duration_ns": 133101710,
+    "input_vocabulary": [
+      "direct_standing",
+      "representative_standing"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2604.26,
+        "prompt_sha256": "090600c528689c713892fa2e14a1daa2c6fe6d51743f6c322ced148ab5014aec",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 1300,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 205,
+        "load_duration_ns": 133101710,
+        "input_vocabulary": [
+          "direct_standing",
+          "representative_standing"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "fair_award_power_reduce_outworker",
+    "meaning": "true means the application is made by an outworker entity that would stop being covered by the outworker terms, or an organisation that is entitled to represent the industrial interests of one or more outworkers who would stop being outworkers to whom the outworker terms relate.",
+    "inputs": [
+      "direct_standing",
+      "representative_standing"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "direct_standing",
+          "value": true
+        },
+        {
+          "input": "representative_standing",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L31, L32",
+    "limitations": [
+      "The specific conditions of the outworker terms are not modeled.",
+      "The legal interpretation of 'outworker terms' and 'covered' is not explicitly defined in the inputs."
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "direct_standing"
+      },
+      {
+        "var": "representative_standing"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 2365,
+    "end": 2614,
+    "sha256": "54c50668451901f98fec7012e1f5636eedef39154f1eb2d51025c23d465d5d28"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

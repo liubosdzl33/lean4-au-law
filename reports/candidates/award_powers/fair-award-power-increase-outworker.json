@@ -1,0 +1,103 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T12:29:54.503701+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "158",
+  "provision_key": "v3:123145d4e70604b013ab490841a8a75bbcdd764ea784c9f94e0a1e98616b2baf",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 5 — Exercising modern award powers / Subdivision A — Exercise of powers if necessary to achieve modern awards objective / section 158 Applications to vary, revoke or make modern award",
+  "extractor_version": 5,
+  "provision_sha256": "3eb7d7c7b5616aec8fab1d274252f74b7119f7e8beaceabbddff59de1beaaae7",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 3600,
+    "sha256": "3eb7d7c7b5616aec8fab1d274252f74b7119f7e8beaceabbddff59de1beaaae7"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose this gate for review. Table item 4 covers increasing outworker-entity coverage and the entity that would become covered, or an entitled outworker representative. Name the rule fair_award_power_increase_outworker.",
+  "usage": {
+    "elapsed_ms": 2512.96,
+    "prompt_sha256": "4aa3aed55a0209d2fdccced8e9820e7b7d8ed1b74e398bc15319af7225b8ae2a",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 1298,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 210,
+    "load_duration_ns": 130092525,
+    "input_vocabulary": [
+      "direct_standing",
+      "representative_standing"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2512.96,
+        "prompt_sha256": "4aa3aed55a0209d2fdccced8e9820e7b7d8ed1b74e398bc15319af7225b8ae2a",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 1298,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 210,
+        "load_duration_ns": 130092525,
+        "input_vocabulary": [
+          "direct_standing",
+          "representative_standing"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "fair_award_power_increase_outworker",
+    "meaning": "true means the application is made by an outworker entity that would become covered by the outworker terms, or an organisation that is entitled to represent the industrial interests of one or more outworkers who would become outworkers to whom the outworker terms relate.",
+    "inputs": [
+      "direct_standing",
+      "representative_standing"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "direct_standing",
+          "value": true
+        },
+        {
+          "input": "representative_standing",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L22, L23, L24",
+    "limitations": [
+      "The specific type of coverage terms being increased is not modeled.",
+      "The exact nature of the outworker terms is not modeled.",
+      "The process of making the application is not modeled."
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "direct_standing"
+      },
+      {
+        "var": "representative_standing"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 1415,
+    "end": 1803,
+    "sha256": "857e31e3ae1c1287f00460c80ebe8ab3352c684ad8ab5eda2925586b82a031ee"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

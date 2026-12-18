@@ -1,0 +1,118 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "163",
+  "provision_key": "v3:7652dd17bfddce7872aa968ecdcb3e86440fff7b569e43d498e7e173d5fee548",
+  "provision_sha256": "19c2b8c6c19834a5ec3ce6f1e5a3c5fa5ba44cdf944f31605ff546b5bda82596",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "163": {
+      "start": 0,
+      "end": 1162,
+      "sha256": "19c2b8c6c19834a5ec3ce6f1e5a3c5fa5ba44cdf944f31605ff546b5bda82596"
+    }
+  },
+  "rules": [
+    {
+      "id": "fair_award_power_reduce_coverage",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "stopCoverage",
+        "appropriateOtherAward",
+        "notMiscellaneous"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "stopCoverage"
+          },
+          {
+            "not": {
+              "and": [
+                {
+                  "var": "appropriateOtherAward"
+                },
+                {
+                  "var": "notMiscellaneous"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "review_note": "Subsection 163(1) bars a variation stopping coverage unless the FWC is satisfied of appropriate replacement coverage by another non-miscellaneous award. True indicates the bar.",
+      "passage_ids": [
+        "163"
+      ]
+    },
+    {
+      "id": "fair_award_power_make_coverage",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "makeAward",
+        "coversEmployersOrEmployees",
+        "consideredExistingVariation"
+      ],
+      "formula": {
+        "and": [
+          {
+            "and": [
+              {
+                "var": "makeAward"
+              },
+              {
+                "var": "coversEmployersOrEmployees"
+              }
+            ]
+          },
+          {
+            "not": {
+              "var": "consideredExistingVariation"
+            }
+          }
+        ]
+      },
+      "review_note": "Subsection 163(2) bars making an award covering employers or employees unless an existing-award variation was considered.",
+      "passage_ids": [
+        "163"
+      ]
+    },
+    {
+      "id": "fair_award_power_organisation_coverage",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "makeOrVary",
+        "organisationBecomesCovered",
+        "entitledToRepresent"
+      ],
+      "formula": {
+        "and": [
+          {
+            "and": [
+              {
+                "var": "makeOrVary"
+              },
+              {
+                "var": "organisationBecomesCovered"
+              }
+            ]
+          },
+          {
+            "not": {
+              "var": "entitledToRepresent"
+            }
+          }
+        ]
+      },
+      "review_note": "Subsection 163(3) bars newly covering an organisation unless it is entitled to represent industrial interests of covered or prospectively covered employers or employees.",
+      "passage_ids": [
+        "163"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T12:31:48.211418+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "165",
+  "provision_key": "v3:0a6d7304052663ad59d3d9b1acc90f62041cd30c227e96ad3395a9c581815eb8",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 6 — General provisions relating to modern award powers / section 165 When variation determinations come into operation, other than determinations setting, varying or revoking modern award minimum wages",
+  "extractor_version": 5,
+  "provision_sha256": "f503ae78f445bc663764e5c17d9b04668b2094294882e2bf68a14c6e47226c7c",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 1237,
+    "sha256": "f503ae78f445bc663764e5c17d9b04668b2094294882e2bf68a14c6e47226c7c"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose this gate for review. Subsection 165(2) permits a specified earlier day only for a section 160 determination and exceptional circumstances justified to the FWC. Name the rule fair_award_power_earlier_allowed.",
+  "usage": {
+    "elapsed_ms": 2362.13,
+    "prompt_sha256": "f8585c25c70d87687fc7869445b04f6f6c10078c2fce211ac804a6cb5383fb68",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 659,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 164,
+    "load_duration_ns": 131586700,
+    "input_vocabulary": [
+      "section160",
+      "exceptional_circumstances"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2362.13,
+        "prompt_sha256": "f8585c25c70d87687fc7869445b04f6f6c10078c2fce211ac804a6cb5383fb68",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 659,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 164,
+        "load_duration_ns": 131586700,
+        "input_vocabulary": [
+          "section160",
+          "exceptional_circumstances"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "fair_award_power_earlier_allowed",
+    "meaning": "the specified day may be earlier than the day the determination is made",
+    "inputs": [
+      "section160",
+      "exceptional_circumstances"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "section160",
+          "value": true
+        },
+        {
+          "input": "exceptional_circumstances",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L7, L8",
+    "limitations": [
+      "does not model the nature of the determination",
+      "does not model the FWC's satisfaction process",
+      "does not model the type of variation allowed under section 160"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "section160"
+      },
+      {
+        "var": "exceptional_circumstances"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 748,
+    "end": 975,
+    "sha256": "2b05ac1db44aa136710e28de3105d27b32712f221a2554e1473ca6103649813f"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

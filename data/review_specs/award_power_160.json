@@ -1,0 +1,89 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "160",
+  "provision_key": "v3:857ff9432ed896800a98b96e0a796198505ef4197252f5ec026553153bce96ec",
+  "provision_sha256": "effc321e4c8a22c8f0b63eeefca597c9ed800010045927bdb68c3c89959ab999",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "160": {
+      "start": 0,
+      "end": 763,
+      "sha256": "effc321e4c8a22c8f0b63eeefca597c9ed800010045927bdb68c3c89959ab999"
+    }
+  },
+  "rules": [
+    {
+      "id": "fair_award_power_correction",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "ambiguity",
+        "uncertainty",
+        "error"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "ambiguity"
+          },
+          {
+            "var": "uncertainty"
+          },
+          {
+            "var": "error"
+          }
+        ]
+      },
+      "review_note": "Subsection 160(1) permits a determination removing ambiguity or uncertainty or correcting an error.",
+      "passage_ids": [
+        "160"
+      ]
+    },
+    {
+      "id": "fair_award_power_correction_application",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "ownInitiative",
+        "coveredApplicant",
+        "entitledOrganisation",
+        "outworkerTerms",
+        "entitledOutworkerOrganisation"
+      ],
+      "formula": {
+        "or": [
+          {
+            "or": [
+              {
+                "var": "ownInitiative"
+              },
+              {
+                "var": "coveredApplicant"
+              },
+              {
+                "var": "entitledOrganisation"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "outworkerTerms"
+              },
+              {
+                "var": "entitledOutworkerOrganisation"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Subsection 160(2) permits own initiative, a covered applicant, an entitled organisation or, for outworker terms, an entitled outworker organisation.",
+      "passage_ids": [
+        "160"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,2108 @@
+{
+  "method": "Exhaustive Boolean comparison under supplied bindings and domain.",
+  "limits": "Agreement does not establish source fidelity. No drafts are approved.",
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/award_powers/fair-award-power-ordinary.json",
+      "candidate_sha256": "dea1258ea0bc7e9ff15bf6c65b5cc18bea1b52bb93e49b8896c2104c5bd635ef",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:ade20ace0d22b3ee745662a3f3ea27a8e90c05d7003abfe17b0007a5791cc0b5",
+      "reviewed_rule": "fair_award_power_ordinary",
+      "reviewed_formula_sha256": "e354bfa9530848302a4681a925a756ebb3c4c796ea757bff5b14c7a264bc109f",
+      "assumptions": "Input names denote the same supplied findings in both encodings. The prompt describes the reviewed gate. Legal meaning still requires review.",
+      "assignments": 64,
+      "differences": 3,
+      "counterexamples": [
+        {
+          "assignment": {
+            "default_fund_variation": false,
+            "make_award": false,
+            "objective_necessary": true,
+            "revoke": false,
+            "vary_award": true,
+            "wage_variation": true
+          },
+          "candidate_inputs": {
+            "make_award": false,
+            "revoke": false,
+            "vary_award": true,
+            "objective_necessary": true
+          },
+          "reviewed_inputs": {
+            "make": false,
+            "revoke": false,
+            "vary": true,
+            "wageVariation": true,
+            "defaultFundVariation": false,
+            "objectiveNecessary": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "default_fund_variation": true,
+            "make_award": false,
+            "objective_necessary": true,
+            "revoke": false,
+            "vary_award": true,
+            "wage_variation": false
+          },
+          "candidate_inputs": {
+            "make_award": false,
+            "revoke": false,
+            "vary_award": true,
+            "objective_necessary": true
+          },
+          "reviewed_inputs": {
+            "make": false,
+            "revoke": false,
+            "vary": true,
+            "wageVariation": false,
+            "defaultFundVariation": true,
+            "objectiveNecessary": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "default_fund_variation": true,
+            "make_award": false,
+            "objective_necessary": true,
+            "revoke": false,
+            "vary_award": true,
+            "wage_variation": true
+          },
+          "candidate_inputs": {
+            "make_award": false,
+            "revoke": false,
+            "vary_award": true,
+            "objective_necessary": true
+          },
+          "reviewed_inputs": {
+            "make": false,
+            "revoke": false,
+            "vary": true,
+            "wageVariation": true,
+            "defaultFundVariation": true,
+            "objectiveNecessary": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/award_powers/fair-award-power-wages.json",
+      "candidate_sha256": "6dfa7ee3460d9a7d0bfd6ff91f22339f401087445075ea84cdad14fa9919c5af",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:ade20ace0d22b3ee745662a3f3ea27a8e90c05d7003abfe17b0007a5791cc0b5",
+      "reviewed_rule": "fair_award_power_wages",
+      "reviewed_formula_sha256": "9bdcf4de56a9144dbda8e5cc204d51113e4b5273e915a898d7a021fff05ab74e",
+      "assumptions": "Input names denote the same supplied findings in both encodings. The prompt describes the reviewed gate. Legal meaning still requires review.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/award_powers/fair-award-power-work-value.json",
+      "candidate_sha256": "0fe571ef88fbb0e84e369c19ff3f8bfcbd337298ebb1fd7112c849abee935710",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:ade20ace0d22b3ee745662a3f3ea27a8e90c05d7003abfe17b0007a5791cc0b5",
+      "reviewed_rule": "fair_award_power_work_value",
+      "reviewed_formula_sha256": "3d86fbe60cfa491ee475a995e4146daae06dd2df94a331686030393b70fdbed6",
+      "assumptions": "Input names denote the same supplied findings in both encodings. The prompt describes the reviewed gate. Legal meaning still requires review.",
+      "assignments": 8,
+      "differences": 6,
+      "counterexamples": [
+        {
+          "assignment": {
+            "conditions": false,
+            "nature": false,
+            "skill_or_responsibility": true
+          },
+          "candidate_inputs": {
+            "nature": false,
+            "skill_or_responsibility": true,
+            "conditions": false
+          },
+          "reviewed_inputs": {
+            "nature": false,
+            "skillOrResponsibility": true,
+            "conditions": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "conditions": false,
+            "nature": true,
+            "skill_or_responsibility": false
+          },
+          "candidate_inputs": {
+            "nature": true,
+            "skill_or_responsibility": false,
+            "conditions": false
+          },
+          "reviewed_inputs": {
+            "nature": true,
+            "skillOrResponsibility": false,
+            "conditions": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "conditions": false,
+            "nature": true,
+            "skill_or_responsibility": true
+          },
+          "candidate_inputs": {
+            "nature": true,
+            "skill_or_responsibility": true,
+            "conditions": false
+          },
+          "reviewed_inputs": {
+            "nature": true,
+            "skillOrResponsibility": true,
+            "conditions": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "conditions": true,
+            "nature": false,
+            "skill_or_responsibility": false
+          },
+          "candidate_inputs": {
+            "nature": false,
+            "skill_or_responsibility": false,
+            "conditions": true
+          },
+          "reviewed_inputs": {
+            "nature": false,
+            "skillOrResponsibility": false,
+            "conditions": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "conditions": true,
+            "nature": false,
+            "skill_or_responsibility": true
+          },
+          "candidate_inputs": {
+            "nature": false,
+            "skill_or_responsibility": true,
+            "conditions": true
+          },
+          "reviewed_inputs": {
+            "nature": false,
+            "skillOrResponsibility": true,
+            "conditions": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "conditions": true,
+            "nature": true,
+            "skill_or_responsibility": false
+          },
+          "candidate_inputs": {
+            "nature": true,
+            "skill_or_responsibility": false,
+            "conditions": true
+          },
+          "reviewed_inputs": {
+            "nature": true,
+            "skillOrResponsibility": false,
+            "conditions": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/award_powers/fair-award-power-work-value-process.json",
+      "candidate_sha256": "a70f74b88660dcb7cf9225038d42553f3472261f0bff3d4babb3924aa0ee05b0",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:ade20ace0d22b3ee745662a3f3ea27a8e90c05d7003abfe17b0007a5791cc0b5",
+      "reviewed_rule": "fair_award_power_work_value_process",
+      "reviewed_formula_sha256": "920ebadf379a7143f8bda64e3a35f318ba51a367886cd80bb6d46bc70a6fa85b",
+      "assumptions": "Input names denote the same supplied findings in both encodings. The prompt describes the reviewed gate. Legal meaning still requires review.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/award_powers/fair-award-power-initiative.json",
+      "candidate_sha256": "c0a84bd2e28a4f000d828b42495b4cbb93abb3544874ddced7d4552f607415e6",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:ade20ace0d22b3ee745662a3f3ea27a8e90c05d7003abfe17b0007a5791cc0b5",
+      "reviewed_rule": "fair_award_power_initiative",
+      "reviewed_formula_sha256": "20a69111fa7e76bea4bd39b73b7702fd9411c269d7d1dd08d4a785c5feb379cc",
+      "assumptions": "Input names denote the same supplied findings in both encodings. The prompt describes the reviewed gate. Legal meaning still requires review.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/award_powers/fair-award-power-terms-application.json",
+      "candidate_sha256": "03742bdf95cf2f9bb4208e1e5fd7e63a8b657ba9c4f104bf3de25e16a6a00076",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:123145d4e70604b013ab490841a8a75bbcdd764ea784c9f94e0a1e98616b2baf",
+      "reviewed_rule": "fair_award_power_terms_application",
+      "reviewed_formula_sha256": "03af6d92c7c165b19766a9ddddb53b3c8fbd931d26326d29aa2c52088d9136f8",
+      "assumptions": "Input names denote the same supplied findings in both encodings. The prompt describes the reviewed gate. Legal meaning still requires review.",
+      "assignments": 4,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "assignment": {
+            "direct_standing": false,
+            "representative_standing": true
+          },
+          "candidate_inputs": {
+            "direct_standing": false,
+            "representative_standing": true
+          },
+          "reviewed_inputs": {
+            "directStanding": false,
+            "representativeStanding": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "direct_standing": true,
+            "representative_standing": false
+          },
+          "candidate_inputs": {
+            "direct_standing": true,
+            "representative_standing": false
+          },
+          "reviewed_inputs": {
+            "directStanding": true,
+            "representativeStanding": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/award_powers/fair-award-power-outworker-application.json",
+      "candidate_sha256": "18d4739a04f07cca198a7c6833e37519d4cb8dfdc545f393d5110dc80f06889d",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:123145d4e70604b013ab490841a8a75bbcdd764ea784c9f94e0a1e98616b2baf",
+      "reviewed_rule": "fair_award_power_outworker_application",
+      "reviewed_formula_sha256": "03af6d92c7c165b19766a9ddddb53b3c8fbd931d26326d29aa2c52088d9136f8",
+      "assumptions": "Input names denote the same supplied findings in both encodings. The prompt describes the reviewed gate. Legal meaning still requires review.",
+      "assignments": 4,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "assignment": {
+            "direct_standing": false,
+            "representative_standing": true
+          },
+          "candidate_inputs": {
+            "direct_standing": false,
+            "representative_standing": true
+          },
+          "reviewed_inputs": {
+            "directStanding": false,
+            "representativeStanding": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "direct_standing": true,
+            "representative_standing": false
+          },
+          "candidate_inputs": {
+            "direct_standing": true,
+            "representative_standing": false
+          },
+          "reviewed_inputs": {
+            "directStanding": true,
+            "representativeStanding": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/award_powers/fair-award-power-increase-application.json",
+      "candidate_sha256": "3f62ff2eb75e06ad7cd70c9653a1b5014469e525240df09dc4b5d2a9888e813a",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:123145d4e70604b013ab490841a8a75bbcdd764ea784c9f94e0a1e98616b2baf",
+      "reviewed_rule": "fair_award_power_increase_application",
+      "reviewed_formula_sha256": "03af6d92c7c165b19766a9ddddb53b3c8fbd931d26326d29aa2c52088d9136f8",
+      "assumptions": "Input names denote the same supplied findings in both encodings. The prompt describes the reviewed gate. Legal meaning still requires review.",
+      "assignments": 4,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "assignment": {
+            "direct_standing": false,
+            "representative_standing": true
+          },
+          "candidate_inputs": {
+            "direct_standing": false,
+            "representative_standing": true
+          },
+          "reviewed_inputs": {
+            "directStanding": false,
+            "representativeStanding": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "direct_standing": true,
+            "representative_standing": false
+          },
+          "candidate_inputs": {
+            "direct_standing": true,
+            "representative_standing": false
+          },
+          "reviewed_inputs": {
+            "directStanding": true,
+            "representativeStanding": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/award_powers/fair-award-power-increase-outworker.json",
+      "candidate_sha256": "0c9d1d492b9c8cd0e5c18b58b9900b576ff9d6ecdd0b2ea1528dec6ceb266238",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:123145d4e70604b013ab490841a8a75bbcdd764ea784c9f94e0a1e98616b2baf",
+      "reviewed_rule": "fair_award_power_increase_outworker",
+      "reviewed_formula_sha256": "03af6d92c7c165b19766a9ddddb53b3c8fbd931d26326d29aa2c52088d9136f8",
+      "assumptions": "Input names denote the same supplied findings in both encodings. The prompt describes the reviewed gate. Legal meaning still requires review.",
+      "assignments": 4,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "assignment": {
+            "direct_standing": false,
+            "representative_standing": true
+          },
+          "candidate_inputs": {
+            "direct_standing": false,
+            "representative_standing": true
+          },
+          "reviewed_inputs": {
+            "directStanding": false,
+            "representativeStanding": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "direct_standing": true,
+            "representative_standing": false
+          },
+          "candidate_inputs": {
+            "direct_standing": true,
+            "representative_standing": false
+          },
+          "reviewed_inputs": {
+            "directStanding": true,
+            "representativeStanding": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/award_powers/fair-award-power-reduce-application.json",
+      "candidate_sha256": "bd92e0e06ea5fc16720e780e607feef18e3d812e3bebab398709cde4ae286393",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:123145d4e70604b013ab490841a8a75bbcdd764ea784c9f94e0a1e98616b2baf",
+      "reviewed_rule": "fair_award_power_reduce_application",
+      "reviewed_formula_sha256": "03af6d92c7c165b19766a9ddddb53b3c8fbd931d26326d29aa2c52088d9136f8",
+      "assumptions": "Input names denote the same supplied findings in both encodings. The prompt describes the reviewed gate. Legal meaning still requires review.",
+      "assignments": 4,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "assignment": {
+            "direct_standing": false,
+            "representative_standing": true
+          },
+          "candidate_inputs": {
+            "direct_standing": false,
+            "representative_standing": true
+          },
+          "reviewed_inputs": {
+            "directStanding": false,
+            "representativeStanding": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "direct_standing": true,
+            "representative_standing": false
+          },
+          "candidate_inputs": {
+            "direct_standing": true,
+            "representative_standing": false
+          },
+          "reviewed_inputs": {
+            "directStanding": true,
+            "representativeStanding": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/award_powers/fair-award-power-reduce-outworker.json",
+      "candidate_sha256": "cce38fb6de5bd08df6125d6304b840ae97d813e863749567064700b85f424b6b",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:123145d4e70604b013ab490841a8a75bbcdd764ea784c9f94e0a1e98616b2baf",
+      "reviewed_rule": "fair_award_power_reduce_outworker",
+      "reviewed_formula_sha256": "03af6d92c7c165b19766a9ddddb53b3c8fbd931d26326d29aa2c52088d9136f8",
+      "assumptions": "Input names denote the same supplied findings in both encodings. The prompt describes the reviewed gate. Legal meaning still requires review.",
+      "assignments": 4,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "assignment": {
+            "direct_standing": false,
+            "representative_standing": true
+          },
+          "candidate_inputs": {
+            "direct_standing": false,
+            "representative_standing": true
+          },
+          "reviewed_inputs": {
+            "directStanding": false,
+            "representativeStanding": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "direct_standing": true,
+            "representative_standing": false
+          },
+          "candidate_inputs": {
+            "direct_standing": true,
+            "representative_standing": false
+          },
+          "reviewed_inputs": {
+            "directStanding": true,
+            "representativeStanding": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/award_powers/fair-award-power-make-application.json",
+      "candidate_sha256": "26759032605103f9bea99936a2804d707da08af6a02b2743070561089c2ba6d6",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:123145d4e70604b013ab490841a8a75bbcdd764ea784c9f94e0a1e98616b2baf",
+      "reviewed_rule": "fair_award_power_make_application",
+      "reviewed_formula_sha256": "03af6d92c7c165b19766a9ddddb53b3c8fbd931d26326d29aa2c52088d9136f8",
+      "assumptions": "Input names denote the same supplied findings in both encodings. The prompt describes the reviewed gate. Legal meaning still requires review.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/award_powers/fair-award-power-revoke-application.json",
+      "candidate_sha256": "77792fe477cd81a30c9c7dbdbbb7c2cc9e09ebdfcd4709401e8264d4311c8bbc",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:123145d4e70604b013ab490841a8a75bbcdd764ea784c9f94e0a1e98616b2baf",
+      "reviewed_rule": "fair_award_power_revoke_application",
+      "reviewed_formula_sha256": "03af6d92c7c165b19766a9ddddb53b3c8fbd931d26326d29aa2c52088d9136f8",
+      "assumptions": "Input names denote the same supplied findings in both encodings. The prompt describes the reviewed gate. Legal meaning still requires review.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/award_powers/fair-award-power-related-applications.json",
+      "candidate_sha256": "1fa8b42c3dff07c314331bd425a58de588b0c648d5dc0224ac44644b076b4537",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:123145d4e70604b013ab490841a8a75bbcdd764ea784c9f94e0a1e98616b2baf",
+      "reviewed_rule": "fair_award_power_related_applications",
+      "reviewed_formula_sha256": "926a303ee9e27e579e2f96ab6a217cd6199894e649058b0bd915b2b1a7a38125",
+      "assumptions": "Input names denote the same supplied findings in both encodings. The prompt describes the reviewed gate. Legal meaning still requires review.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/award_powers/fair-award-power-omit-name.json",
+      "candidate_sha256": "114231169810d84cd5ca528e947e6bb6af3ec7fc5c21e2f61addceb44b88e77c",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:94eeb73783f3bae47e33fa56cb1316f7ee47cfcaad12e38f95c06858b8e91cc2",
+      "reviewed_rule": "fair_award_power_omit_name",
+      "reviewed_formula_sha256": "fdb34aa788f7fe28f6132ff95ad855fe76a9b72a80e1c564d55dbeae10b59fc6",
+      "assumptions": "Input names denote the same supplied findings in both encodings. The prompt describes the reviewed gate. Legal meaning still requires review.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/award_powers/fair-award-power-transfer-name.json",
+      "candidate_sha256": "3ce63c525182932a1044bddc565eda1d03f824394f547c43f0813832f86d6e96",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:94eeb73783f3bae47e33fa56cb1316f7ee47cfcaad12e38f95c06858b8e91cc2",
+      "reviewed_rule": "fair_award_power_transfer_name",
+      "reviewed_formula_sha256": "f9a44684cbf4b8a8ff4806c5abf56a790a34f56cbaa715b379809607ad9299a3",
+      "assumptions": "Input names denote the same supplied findings in both encodings. The prompt describes the reviewed gate. Legal meaning still requires review.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/award_powers/fair-award-power-name-initiative.json",
+      "candidate_sha256": "4e838796cc542c821570c3d2a171fa44c9b9b702dafb844ac199e48c49cebbb6",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:94eeb73783f3bae47e33fa56cb1316f7ee47cfcaad12e38f95c06858b8e91cc2",
+      "reviewed_rule": "fair_award_power_name_initiative",
+      "reviewed_formula_sha256": "2d8daf190a6d17474bdb0e656c5ac1d4d2ba27784030b20eb122892f92084119",
+      "assumptions": "Input names denote the same supplied findings in both encodings. The prompt describes the reviewed gate. Legal meaning still requires review.",
+      "assignments": 16,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "assignment": {
+            "name_change": false,
+            "omission": false,
+            "own_initiative": true,
+            "transfer": false
+          },
+          "candidate_inputs": {
+            "own_initiative": true
+          },
+          "reviewed_inputs": {
+            "nameChange": false,
+            "omission": false,
+            "transfer": false,
+            "ownInitiative": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/award_powers/fair-award-power-name-application.json",
+      "candidate_sha256": "904214779441a5b85b856afa73b65db0567a2520062277d45752a2ab24ccad79",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:94eeb73783f3bae47e33fa56cb1316f7ee47cfcaad12e38f95c06858b8e91cc2",
+      "reviewed_rule": "fair_award_power_name_application",
+      "reviewed_formula_sha256": "51cfa9d97d5909fd07826572f6055f5e8dd4c22e2f883b18de233f5d0cf8c924",
+      "assumptions": "Input names denote the same supplied findings in both encodings. The prompt describes the reviewed gate. Legal meaning still requires review.",
+      "assignments": 4,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "assignment": {
+            "name_change_or_omission": false,
+            "referred_entity_applies": true
+          },
+          "candidate_inputs": {
+            "referred_entity_applies": true
+          },
+          "reviewed_inputs": {
+            "nameChangeOrOmission": false,
+            "referredEntityApplies": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/award_powers/fair-award-power-transfer-application.json",
+      "candidate_sha256": "94f433593fba56bd7979fb0309e9f76614bcfd5b41bef638af28e869c9add6e4",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:94eeb73783f3bae47e33fa56cb1316f7ee47cfcaad12e38f95c06858b8e91cc2",
+      "reviewed_rule": "fair_award_power_transfer_application",
+      "reviewed_formula_sha256": "d898d30f3705be8e422c55ce81e1a239684d41ec6db82bab647fdf85f522a04e",
+      "assumptions": "Input names denote the same supplied findings in both encodings. The prompt describes the reviewed gate. Legal meaning still requires review.",
+      "assignments": 16,
+      "differences": 6,
+      "counterexamples": [
+        {
+          "assignment": {
+            "entitled_organisation": false,
+            "old_or_new_employer": false,
+            "transfer_case": true,
+            "transferring_covered_employee": true
+          },
+          "candidate_inputs": {
+            "transfer_case": true,
+            "old_or_new_employer": false,
+            "transferring_covered_employee": true,
+            "entitled_organisation": false
+          },
+          "reviewed_inputs": {
+            "transferCase": true,
+            "oldOrNewEmployer": false,
+            "transferringCoveredEmployee": true,
+            "entitledOrganisation": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "entitled_organisation": false,
+            "old_or_new_employer": true,
+            "transfer_case": true,
+            "transferring_covered_employee": false
+          },
+          "candidate_inputs": {
+            "transfer_case": true,
+            "old_or_new_employer": true,
+            "transferring_covered_employee": false,
+            "entitled_organisation": false
+          },
+          "reviewed_inputs": {
+            "transferCase": true,
+            "oldOrNewEmployer": true,
+            "transferringCoveredEmployee": false,
+            "entitledOrganisation": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "entitled_organisation": false,
+            "old_or_new_employer": true,
+            "transfer_case": true,
+            "transferring_covered_employee": true
+          },
+          "candidate_inputs": {
+            "transfer_case": true,
+            "old_or_new_employer": true,
+            "transferring_covered_employee": true,
+            "entitled_organisation": false
+          },
+          "reviewed_inputs": {
+            "transferCase": true,
+            "oldOrNewEmployer": true,
+            "transferringCoveredEmployee": true,
+            "entitledOrganisation": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "entitled_organisation": true,
+            "old_or_new_employer": false,
+            "transfer_case": true,
+            "transferring_covered_employee": false
+          },
+          "candidate_inputs": {
+            "transfer_case": true,
+            "old_or_new_employer": false,
+            "transferring_covered_employee": false,
+            "entitled_organisation": true
+          },
+          "reviewed_inputs": {
+            "transferCase": true,
+            "oldOrNewEmployer": false,
+            "transferringCoveredEmployee": false,
+            "entitledOrganisation": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "entitled_organisation": true,
+            "old_or_new_employer": false,
+            "transfer_case": true,
+            "transferring_covered_employee": true
+          },
+          "candidate_inputs": {
+            "transfer_case": true,
+            "old_or_new_employer": false,
+            "transferring_covered_employee": true,
+            "entitled_organisation": true
+          },
+          "reviewed_inputs": {
+            "transferCase": true,
+            "oldOrNewEmployer": false,
+            "transferringCoveredEmployee": true,
+            "entitledOrganisation": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "entitled_organisation": true,
+            "old_or_new_employer": true,
+            "transfer_case": true,
+            "transferring_covered_employee": false
+          },
+          "candidate_inputs": {
+            "transfer_case": true,
+            "old_or_new_employer": true,
+            "transferring_covered_employee": false,
+            "entitled_organisation": true
+          },
+          "reviewed_inputs": {
+            "transferCase": true,
+            "oldOrNewEmployer": true,
+            "transferringCoveredEmployee": false,
+            "entitledOrganisation": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/award_powers/fair-award-power-correction.json",
+      "candidate_sha256": "8ff64ca918384c1e374cf563baa7c43666b9a5bcabdfced85a432ce0b731f5f4",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:857ff9432ed896800a98b96e0a796198505ef4197252f5ec026553153bce96ec",
+      "reviewed_rule": "fair_award_power_correction",
+      "reviewed_formula_sha256": "8f602d86b9981000000abf28398a6e10051a3463315b3816bd45d558b5fed5ca",
+      "assumptions": "Input names denote the same supplied findings in both encodings. The prompt describes the reviewed gate. Legal meaning still requires review.",
+      "assignments": 8,
+      "differences": 6,
+      "counterexamples": [
+        {
+          "assignment": {
+            "ambiguity": false,
+            "error": false,
+            "uncertainty": true
+          },
+          "candidate_inputs": {
+            "ambiguity": false,
+            "uncertainty": true,
+            "error": false
+          },
+          "reviewed_inputs": {
+            "ambiguity": false,
+            "uncertainty": true,
+            "error": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "ambiguity": false,
+            "error": true,
+            "uncertainty": false
+          },
+          "candidate_inputs": {
+            "ambiguity": false,
+            "uncertainty": false,
+            "error": true
+          },
+          "reviewed_inputs": {
+            "ambiguity": false,
+            "uncertainty": false,
+            "error": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "ambiguity": false,
+            "error": true,
+            "uncertainty": true
+          },
+          "candidate_inputs": {
+            "ambiguity": false,
+            "uncertainty": true,
+            "error": true
+          },
+          "reviewed_inputs": {
+            "ambiguity": false,
+            "uncertainty": true,
+            "error": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "ambiguity": true,
+            "error": false,
+            "uncertainty": false
+          },
+          "candidate_inputs": {
+            "ambiguity": true,
+            "uncertainty": false,
+            "error": false
+          },
+          "reviewed_inputs": {
+            "ambiguity": true,
+            "uncertainty": false,
+            "error": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "ambiguity": true,
+            "error": false,
+            "uncertainty": true
+          },
+          "candidate_inputs": {
+            "ambiguity": true,
+            "uncertainty": true,
+            "error": false
+          },
+          "reviewed_inputs": {
+            "ambiguity": true,
+            "uncertainty": true,
+            "error": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "ambiguity": true,
+            "error": true,
+            "uncertainty": false
+          },
+          "candidate_inputs": {
+            "ambiguity": true,
+            "uncertainty": false,
+            "error": true
+          },
+          "reviewed_inputs": {
+            "ambiguity": true,
+            "uncertainty": false,
+            "error": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/award_powers/fair-award-power-correction-application.json",
+      "candidate_sha256": "4094369cd98621504fafc7f9629f560c4584ba889acef72905be16d5b4608509",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:857ff9432ed896800a98b96e0a796198505ef4197252f5ec026553153bce96ec",
+      "reviewed_rule": "fair_award_power_correction_application",
+      "reviewed_formula_sha256": "c529b00eb8a66b4d55134c6c74cdf45d4e644e56bc8d335135f374413728e463",
+      "assumptions": "Input names denote the same supplied findings in both encodings. The prompt describes the reviewed gate. Legal meaning still requires review.",
+      "assignments": 32,
+      "differences": 18,
+      "counterexamples": [
+        {
+          "assignment": {
+            "covered_applicant": false,
+            "entitled_organisation": false,
+            "entitled_outworker_organisation": false,
+            "outworker_terms": false,
+            "own_initiative": true
+          },
+          "candidate_inputs": {
+            "own_initiative": true,
+            "covered_applicant": false,
+            "entitled_organisation": false,
+            "outworker_terms": false,
+            "entitled_outworker_organisation": false
+          },
+          "reviewed_inputs": {
+            "ownInitiative": true,
+            "coveredApplicant": false,
+            "entitledOrganisation": false,
+            "outworkerTerms": false,
+            "entitledOutworkerOrganisation": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "covered_applicant": false,
+            "entitled_organisation": false,
+            "entitled_outworker_organisation": false,
+            "outworker_terms": true,
+            "own_initiative": true
+          },
+          "candidate_inputs": {
+            "own_initiative": true,
+            "covered_applicant": false,
+            "entitled_organisation": false,
+            "outworker_terms": true,
+            "entitled_outworker_organisation": false
+          },
+          "reviewed_inputs": {
+            "ownInitiative": true,
+            "coveredApplicant": false,
+            "entitledOrganisation": false,
+            "outworkerTerms": true,
+            "entitledOutworkerOrganisation": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "covered_applicant": false,
+            "entitled_organisation": false,
+            "entitled_outworker_organisation": true,
+            "outworker_terms": false,
+            "own_initiative": true
+          },
+          "candidate_inputs": {
+            "own_initiative": true,
+            "covered_applicant": false,
+            "entitled_organisation": false,
+            "outworker_terms": false,
+            "entitled_outworker_organisation": true
+          },
+          "reviewed_inputs": {
+            "ownInitiative": true,
+            "coveredApplicant": false,
+            "entitledOrganisation": false,
+            "outworkerTerms": false,
+            "entitledOutworkerOrganisation": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "covered_applicant": false,
+            "entitled_organisation": true,
+            "entitled_outworker_organisation": false,
+            "outworker_terms": false,
+            "own_initiative": false
+          },
+          "candidate_inputs": {
+            "own_initiative": false,
+            "covered_applicant": false,
+            "entitled_organisation": true,
+            "outworker_terms": false,
+            "entitled_outworker_organisation": false
+          },
+          "reviewed_inputs": {
+            "ownInitiative": false,
+            "coveredApplicant": false,
+            "entitledOrganisation": true,
+            "outworkerTerms": false,
+            "entitledOutworkerOrganisation": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "covered_applicant": false,
+            "entitled_organisation": true,
+            "entitled_outworker_organisation": false,
+            "outworker_terms": false,
+            "own_initiative": true
+          },
+          "candidate_inputs": {
+            "own_initiative": true,
+            "covered_applicant": false,
+            "entitled_organisation": true,
+            "outworker_terms": false,
+            "entitled_outworker_organisation": false
+          },
+          "reviewed_inputs": {
+            "ownInitiative": true,
+            "coveredApplicant": false,
+            "entitledOrganisation": true,
+            "outworkerTerms": false,
+            "entitledOutworkerOrganisation": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "covered_applicant": false,
+            "entitled_organisation": true,
+            "entitled_outworker_organisation": false,
+            "outworker_terms": true,
+            "own_initiative": false
+          },
+          "candidate_inputs": {
+            "own_initiative": false,
+            "covered_applicant": false,
+            "entitled_organisation": true,
+            "outworker_terms": true,
+            "entitled_outworker_organisation": false
+          },
+          "reviewed_inputs": {
+            "ownInitiative": false,
+            "coveredApplicant": false,
+            "entitledOrganisation": true,
+            "outworkerTerms": true,
+            "entitledOutworkerOrganisation": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "covered_applicant": false,
+            "entitled_organisation": true,
+            "entitled_outworker_organisation": false,
+            "outworker_terms": true,
+            "own_initiative": true
+          },
+          "candidate_inputs": {
+            "own_initiative": true,
+            "covered_applicant": false,
+            "entitled_organisation": true,
+            "outworker_terms": true,
+            "entitled_outworker_organisation": false
+          },
+          "reviewed_inputs": {
+            "ownInitiative": true,
+            "coveredApplicant": false,
+            "entitledOrganisation": true,
+            "outworkerTerms": true,
+            "entitledOutworkerOrganisation": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "covered_applicant": false,
+            "entitled_organisation": true,
+            "entitled_outworker_organisation": true,
+            "outworker_terms": false,
+            "own_initiative": false
+          },
+          "candidate_inputs": {
+            "own_initiative": false,
+            "covered_applicant": false,
+            "entitled_organisation": true,
+            "outworker_terms": false,
+            "entitled_outworker_organisation": true
+          },
+          "reviewed_inputs": {
+            "ownInitiative": false,
+            "coveredApplicant": false,
+            "entitledOrganisation": true,
+            "outworkerTerms": false,
+            "entitledOutworkerOrganisation": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "covered_applicant": false,
+            "entitled_organisation": true,
+            "entitled_outworker_organisation": true,
+            "outworker_terms": false,
+            "own_initiative": true
+          },
+          "candidate_inputs": {
+            "own_initiative": true,
+            "covered_applicant": false,
+            "entitled_organisation": true,
+            "outworker_terms": false,
+            "entitled_outworker_organisation": true
+          },
+          "reviewed_inputs": {
+            "ownInitiative": true,
+            "coveredApplicant": false,
+            "entitledOrganisation": true,
+            "outworkerTerms": false,
+            "entitledOutworkerOrganisation": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "covered_applicant": true,
+            "entitled_organisation": false,
+            "entitled_outworker_organisation": false,
+            "outworker_terms": false,
+            "own_initiative": false
+          },
+          "candidate_inputs": {
+            "own_initiative": false,
+            "covered_applicant": true,
+            "entitled_organisation": false,
+            "outworker_terms": false,
+            "entitled_outworker_organisation": false
+          },
+          "reviewed_inputs": {
+            "ownInitiative": false,
+            "coveredApplicant": true,
+            "entitledOrganisation": false,
+            "outworkerTerms": false,
+            "entitledOutworkerOrganisation": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "covered_applicant": true,
+            "entitled_organisation": false,
+            "entitled_outworker_organisation": false,
+            "outworker_terms": false,
+            "own_initiative": true
+          },
+          "candidate_inputs": {
+            "own_initiative": true,
+            "covered_applicant": true,
+            "entitled_organisation": false,
+            "outworker_terms": false,
+            "entitled_outworker_organisation": false
+          },
+          "reviewed_inputs": {
+            "ownInitiative": true,
+            "coveredApplicant": true,
+            "entitledOrganisation": false,
+            "outworkerTerms": false,
+            "entitledOutworkerOrganisation": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "covered_applicant": true,
+            "entitled_organisation": false,
+            "entitled_outworker_organisation": false,
+            "outworker_terms": true,
+            "own_initiative": false
+          },
+          "candidate_inputs": {
+            "own_initiative": false,
+            "covered_applicant": true,
+            "entitled_organisation": false,
+            "outworker_terms": true,
+            "entitled_outworker_organisation": false
+          },
+          "reviewed_inputs": {
+            "ownInitiative": false,
+            "coveredApplicant": true,
+            "entitledOrganisation": false,
+            "outworkerTerms": true,
+            "entitledOutworkerOrganisation": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "covered_applicant": true,
+            "entitled_organisation": false,
+            "entitled_outworker_organisation": false,
+            "outworker_terms": true,
+            "own_initiative": true
+          },
+          "candidate_inputs": {
+            "own_initiative": true,
+            "covered_applicant": true,
+            "entitled_organisation": false,
+            "outworker_terms": true,
+            "entitled_outworker_organisation": false
+          },
+          "reviewed_inputs": {
+            "ownInitiative": true,
+            "coveredApplicant": true,
+            "entitledOrganisation": false,
+            "outworkerTerms": true,
+            "entitledOutworkerOrganisation": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "covered_applicant": true,
+            "entitled_organisation": false,
+            "entitled_outworker_organisation": true,
+            "outworker_terms": false,
+            "own_initiative": false
+          },
+          "candidate_inputs": {
+            "own_initiative": false,
+            "covered_applicant": true,
+            "entitled_organisation": false,
+            "outworker_terms": false,
+            "entitled_outworker_organisation": true
+          },
+          "reviewed_inputs": {
+            "ownInitiative": false,
+            "coveredApplicant": true,
+            "entitledOrganisation": false,
+            "outworkerTerms": false,
+            "entitledOutworkerOrganisation": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "covered_applicant": true,
+            "entitled_organisation": false,
+            "entitled_outworker_organisation": true,
+            "outworker_terms": false,
+            "own_initiative": true
+          },
+          "candidate_inputs": {
+            "own_initiative": true,
+            "covered_applicant": true,
+            "entitled_organisation": false,
+            "outworker_terms": false,
+            "entitled_outworker_organisation": true
+          },
+          "reviewed_inputs": {
+            "ownInitiative": true,
+            "coveredApplicant": true,
+            "entitledOrganisation": false,
+            "outworkerTerms": false,
+            "entitledOutworkerOrganisation": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "covered_applicant": true,
+            "entitled_organisation": true,
+            "entitled_outworker_organisation": false,
+            "outworker_terms": false,
+            "own_initiative": false
+          },
+          "candidate_inputs": {
+            "own_initiative": false,
+            "covered_applicant": true,
+            "entitled_organisation": true,
+            "outworker_terms": false,
+            "entitled_outworker_organisation": false
+          },
+          "reviewed_inputs": {
+            "ownInitiative": false,
+            "coveredApplicant": true,
+            "entitledOrganisation": true,
+            "outworkerTerms": false,
+            "entitledOutworkerOrganisation": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "covered_applicant": true,
+            "entitled_organisation": true,
+            "entitled_outworker_organisation": false,
+            "outworker_terms": true,
+            "own_initiative": false
+          },
+          "candidate_inputs": {
+            "own_initiative": false,
+            "covered_applicant": true,
+            "entitled_organisation": true,
+            "outworker_terms": true,
+            "entitled_outworker_organisation": false
+          },
+          "reviewed_inputs": {
+            "ownInitiative": false,
+            "coveredApplicant": true,
+            "entitledOrganisation": true,
+            "outworkerTerms": true,
+            "entitledOutworkerOrganisation": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "covered_applicant": true,
+            "entitled_organisation": true,
+            "entitled_outworker_organisation": true,
+            "outworker_terms": false,
+            "own_initiative": false
+          },
+          "candidate_inputs": {
+            "own_initiative": false,
+            "covered_applicant": true,
+            "entitled_organisation": true,
+            "outworker_terms": false,
+            "entitled_outworker_organisation": true
+          },
+          "reviewed_inputs": {
+            "ownInitiative": false,
+            "coveredApplicant": true,
+            "entitledOrganisation": true,
+            "outworkerTerms": false,
+            "entitledOutworkerOrganisation": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/award_powers/fair-award-power-referral.json",
+      "candidate_sha256": "a8cf78558a2aec8787ca8b90d849e4053dbb98dba3d1d847f56efc0f941141f8",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:1de7bd27d900f86247c2037e10096fe4a0d35b6005a38c0839e4e9000ac3a494",
+      "reviewed_rule": "fair_award_power_referral",
+      "reviewed_formula_sha256": "cefdc9bfe25e4b1e3a7027f9259129f4d39a83ff52f315de9ed66fd486996252",
+      "assumptions": "Input names denote the same supplied findings in both encodings. The prompt describes the reviewed gate. Legal meaning still requires review.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/award_powers/fair-award-power-commissioner-submission.json",
+      "candidate_sha256": "e3257e56b7b148178e5ca09c8eba4d61fc407a46baa8c5b6862c71d74d062791",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:1de7bd27d900f86247c2037e10096fe4a0d35b6005a38c0839e4e9000ac3a494",
+      "reviewed_rule": "fair_award_power_commissioner_submission",
+      "reviewed_formula_sha256": "1705e1f698297ad419c0b68ea4bc177673b2ca2e0549e698b6209c7fe3d6a90f",
+      "assumptions": "Input names denote the same supplied findings in both encodings. The prompt describes the reviewed gate. Legal meaning still requires review.",
+      "assignments": 16,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/award_powers/fair-award-power-mandatory-variation.json",
+      "candidate_sha256": "1dabfc987c85dfff7b59f03e2c1320d6c1769da0737c7dbe93a022ca91d156fd",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:1de7bd27d900f86247c2037e10096fe4a0d35b6005a38c0839e4e9000ac3a494",
+      "reviewed_rule": "fair_award_power_mandatory_variation",
+      "reviewed_formula_sha256": "3f64df7824e1002f9a6c274a4c05ae7befb60018cc2254e7085916671f18057e",
+      "assumptions": "Input names denote the same supplied findings in both encodings. The prompt describes the reviewed gate. Legal meaning still requires review.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/award_powers/fair-award-power-reduce-coverage.json",
+      "candidate_sha256": "86c5938f7742dabafb7407948bdb5e9de20a6aa261cc0f03374a49a5c34d6bbf",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:7652dd17bfddce7872aa968ecdcb3e86440fff7b569e43d498e7e173d5fee548",
+      "reviewed_rule": "fair_award_power_reduce_coverage",
+      "reviewed_formula_sha256": "91bde759c2eb664aee908dc5eec98299158763eb2fdaf5ca0e4aec4c27c8e0d6",
+      "assumptions": "Input names denote the same supplied findings in both encodings. The prompt describes the reviewed gate. Legal meaning still requires review.",
+      "assignments": 8,
+      "differences": 4,
+      "counterexamples": [
+        {
+          "assignment": {
+            "appropriate_other_award": false,
+            "not_miscellaneous": false,
+            "stop_coverage": true
+          },
+          "candidate_inputs": {
+            "stop_coverage": true,
+            "appropriate_other_award": false,
+            "not_miscellaneous": false
+          },
+          "reviewed_inputs": {
+            "stopCoverage": true,
+            "appropriateOtherAward": false,
+            "notMiscellaneous": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "appropriate_other_award": false,
+            "not_miscellaneous": true,
+            "stop_coverage": true
+          },
+          "candidate_inputs": {
+            "stop_coverage": true,
+            "appropriate_other_award": false,
+            "not_miscellaneous": true
+          },
+          "reviewed_inputs": {
+            "stopCoverage": true,
+            "appropriateOtherAward": false,
+            "notMiscellaneous": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "appropriate_other_award": true,
+            "not_miscellaneous": false,
+            "stop_coverage": true
+          },
+          "candidate_inputs": {
+            "stop_coverage": true,
+            "appropriate_other_award": true,
+            "not_miscellaneous": false
+          },
+          "reviewed_inputs": {
+            "stopCoverage": true,
+            "appropriateOtherAward": true,
+            "notMiscellaneous": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "appropriate_other_award": true,
+            "not_miscellaneous": true,
+            "stop_coverage": true
+          },
+          "candidate_inputs": {
+            "stop_coverage": true,
+            "appropriate_other_award": true,
+            "not_miscellaneous": true
+          },
+          "reviewed_inputs": {
+            "stopCoverage": true,
+            "appropriateOtherAward": true,
+            "notMiscellaneous": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/award_powers/fair-award-power-make-coverage.json",
+      "candidate_sha256": "d6e21051e23b7457651c53a379b2c042d9dd354d3f2a0c2b168097ed0d34f4dd",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:7652dd17bfddce7872aa968ecdcb3e86440fff7b569e43d498e7e173d5fee548",
+      "reviewed_rule": "fair_award_power_make_coverage",
+      "reviewed_formula_sha256": "0562f8400bed40508bef0bd6148f73e5dd91d61f0953c971877f6fbd9590e4ed",
+      "assumptions": "Input names denote the same supplied findings in both encodings. The prompt describes the reviewed gate. Legal meaning still requires review.",
+      "assignments": 8,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "assignment": {
+            "considered_existing_variation": false,
+            "covers_employers_or_employees": true,
+            "make_award": true
+          },
+          "candidate_inputs": {
+            "make_award": true,
+            "covers_employers_or_employees": true,
+            "considered_existing_variation": false
+          },
+          "reviewed_inputs": {
+            "makeAward": true,
+            "coversEmployersOrEmployees": true,
+            "consideredExistingVariation": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "considered_existing_variation": true,
+            "covers_employers_or_employees": true,
+            "make_award": true
+          },
+          "candidate_inputs": {
+            "make_award": true,
+            "covers_employers_or_employees": true,
+            "considered_existing_variation": true
+          },
+          "reviewed_inputs": {
+            "makeAward": true,
+            "coversEmployersOrEmployees": true,
+            "consideredExistingVariation": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/award_powers/fair-award-power-organisation-coverage.json",
+      "candidate_sha256": "bd067677dedcc7d4f3b27b197c3dda0844740a3d3f746e5a553c64a46001b684",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:7652dd17bfddce7872aa968ecdcb3e86440fff7b569e43d498e7e173d5fee548",
+      "reviewed_rule": "fair_award_power_organisation_coverage",
+      "reviewed_formula_sha256": "e27362b244cdfb7282c882ff006ac9e5270cdeeb21b59dbd428ab86600300c2a",
+      "assumptions": "Input names denote the same supplied findings in both encodings. The prompt describes the reviewed gate. Legal meaning still requires review.",
+      "assignments": 8,
+      "differences": 3,
+      "counterexamples": [
+        {
+          "assignment": {
+            "entitled_to_represent": false,
+            "make_or_vary": true,
+            "organisation_becomes_covered": true
+          },
+          "candidate_inputs": {
+            "organisation_becomes_covered": true,
+            "entitled_to_represent": false
+          },
+          "reviewed_inputs": {
+            "makeOrVary": true,
+            "organisationBecomesCovered": true,
+            "entitledToRepresent": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "entitled_to_represent": true,
+            "make_or_vary": false,
+            "organisation_becomes_covered": true
+          },
+          "candidate_inputs": {
+            "organisation_becomes_covered": true,
+            "entitled_to_represent": true
+          },
+          "reviewed_inputs": {
+            "makeOrVary": false,
+            "organisationBecomesCovered": true,
+            "entitledToRepresent": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "entitled_to_represent": true,
+            "make_or_vary": true,
+            "organisation_becomes_covered": true
+          },
+          "candidate_inputs": {
+            "organisation_becomes_covered": true,
+            "entitled_to_represent": true
+          },
+          "reviewed_inputs": {
+            "makeOrVary": true,
+            "organisationBecomesCovered": true,
+            "entitledToRepresent": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/award_powers/fair-award-power-revoke.json",
+      "candidate_sha256": "3ce761ea6f93c8108d7bc0d7d53d8d1e491cad5a057b0d8d0b692c241e2c946f",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:a368d0e4e89a4102ebda41c2ef2747911e3dcd1da90b409279156ef69fc104fa",
+      "reviewed_rule": "fair_award_power_revoke",
+      "reviewed_formula_sha256": "717911ad3f9e89c47afa5e82f58941488604e76f9e46da878223a35a4730a255",
+      "assumptions": "Input names denote the same supplied findings in both encodings. The prompt describes the reviewed gate. Legal meaning still requires review.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/award_powers/fair-award-power-earlier-allowed.json",
+      "candidate_sha256": "94ee6c8a4c180b6c204f9f398c4b1c01acc7e2b594b3483b9737ca85a3d1d932",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:0a6d7304052663ad59d3d9b1acc90f62041cd30c227e96ad3395a9c581815eb8",
+      "reviewed_rule": "fair_award_power_earlier_allowed",
+      "reviewed_formula_sha256": "e2f7c215d0cf2333a7ec18b51ff4324ccddbbeed1026472e2594a2aa25ef54f2",
+      "assumptions": "Input names denote the same supplied findings in both encodings. The prompt describes the reviewed gate. Legal meaning still requires review.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/award_powers/fair-award-power-nonwage-specified-day.json",
+      "candidate_sha256": "65bbac33040764c5bd9f3ca263d57794d965a85c8dfc26d61534ec43468c4528",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:0a6d7304052663ad59d3d9b1acc90f62041cd30c227e96ad3395a9c581815eb8",
+      "reviewed_rule": "fair_award_power_nonwage_specified_day",
+      "reviewed_formula_sha256": "2645b8c01ee539262c060de35cd06c9db30bd47c6581779cf5daf6d8566ebd90",
+      "assumptions": "Input names denote the same supplied findings in both encodings. The prompt describes the reviewed gate. Legal meaning still requires review.",
+      "assignments": 8,
+      "differences": 4,
+      "counterexamples": [
+        {
+          "assignment": {
+            "exceptional_circumstances": false,
+            "section160": false,
+            "specified_before_made": false
+          },
+          "candidate_inputs": {
+            "specified_before_made": false,
+            "section160": false,
+            "exceptional_circumstances": false
+          },
+          "reviewed_inputs": {
+            "specifiedBeforeMade": false,
+            "section160": false,
+            "exceptionalCircumstances": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "exceptional_circumstances": false,
+            "section160": true,
+            "specified_before_made": false
+          },
+          "candidate_inputs": {
+            "specified_before_made": false,
+            "section160": true,
+            "exceptional_circumstances": false
+          },
+          "reviewed_inputs": {
+            "specifiedBeforeMade": false,
+            "section160": true,
+            "exceptionalCircumstances": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "exceptional_circumstances": true,
+            "section160": false,
+            "specified_before_made": false
+          },
+          "candidate_inputs": {
+            "specified_before_made": false,
+            "section160": false,
+            "exceptional_circumstances": true
+          },
+          "reviewed_inputs": {
+            "specifiedBeforeMade": false,
+            "section160": false,
+            "exceptionalCircumstances": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "exceptional_circumstances": true,
+            "section160": true,
+            "specified_before_made": true
+          },
+          "candidate_inputs": {
+            "specified_before_made": true,
+            "section160": true,
+            "exceptional_circumstances": true
+          },
+          "reviewed_inputs": {
+            "specifiedBeforeMade": true,
+            "section160": true,
+            "exceptionalCircumstances": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/award_powers/fair-award-power-nonwage-pay-period.json",
+      "candidate_sha256": "7b8cd1f4d67d61abc638d4b9ab8189930bdb00e7f01fb2acda4c29acf39d93d5",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:0a6d7304052663ad59d3d9b1acc90f62041cd30c227e96ad3395a9c581815eb8",
+      "reviewed_rule": "fair_award_power_nonwage_pay_period",
+      "reviewed_formula_sha256": "ff82a14cfb56f733ff283a48f81572dcdac20ee3b8630a6cc94fe48a5dd078e6",
+      "assumptions": "Input names denote the same supplied findings in both encodings. The prompt describes the reviewed gate. Legal meaning still requires review.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/award_powers/fair-award-power-other-day.json",
+      "candidate_sha256": "7a00dee42c225b644619dcd196ec9a5f5da7180a0cd309ae8bbeea7baa8c0ed6",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:4ab51bfabf6037fa5699695a53257b1b750c69a6b03a217ba83f74aa55fb0b58",
+      "reviewed_rule": "fair_award_power_other_day",
+      "reviewed_formula_sha256": "75d8c5facb557c4628f796c5660601894f9a0d81d4d2c759edf1b726bdcdfb5c",
+      "assumptions": "Input names denote the same supplied findings in both encodings. The prompt describes the reviewed gate. Legal meaning still requires review.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/award_powers/fair-award-power-wage-specified-day.json",
+      "candidate_sha256": "f7a2286c680c8b22849113bdce31bded2034bd95fe55efc0e5f14a68338fa7ca",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:4ab51bfabf6037fa5699695a53257b1b750c69a6b03a217ba83f74aa55fb0b58",
+      "reviewed_rule": "fair_award_power_wage_specified_day",
+      "reviewed_formula_sha256": "2645b8c01ee539262c060de35cd06c9db30bd47c6581779cf5daf6d8566ebd90",
+      "assumptions": "Input names denote the same supplied findings in both encodings. The prompt describes the reviewed gate. Legal meaning still requires review.",
+      "assignments": 8,
+      "differences": 3,
+      "counterexamples": [
+        {
+          "assignment": {
+            "exceptional_circumstances": false,
+            "section160": true,
+            "specified_before_made": false
+          },
+          "candidate_inputs": {
+            "specified_before_made": false,
+            "section160": true,
+            "exceptional_circumstances": false
+          },
+          "reviewed_inputs": {
+            "specifiedBeforeMade": false,
+            "section160": true,
+            "exceptionalCircumstances": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "exceptional_circumstances": true,
+            "section160": false,
+            "specified_before_made": false
+          },
+          "candidate_inputs": {
+            "specified_before_made": false,
+            "section160": false,
+            "exceptional_circumstances": true
+          },
+          "reviewed_inputs": {
+            "specifiedBeforeMade": false,
+            "section160": false,
+            "exceptionalCircumstances": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "exceptional_circumstances": true,
+            "section160": true,
+            "specified_before_made": false
+          },
+          "candidate_inputs": {
+            "specified_before_made": false,
+            "section160": true,
+            "exceptional_circumstances": true
+          },
+          "reviewed_inputs": {
+            "specifiedBeforeMade": false,
+            "section160": true,
+            "exceptionalCircumstances": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/award_powers/fair-award-power-stages.json",
+      "candidate_sha256": "75a6fc67931a5427391cade27ea80ddbadb2ab2d135b5dd48a93aada293989e8",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:4ab51bfabf6037fa5699695a53257b1b750c69a6b03a217ba83f74aa55fb0b58",
+      "reviewed_rule": "fair_award_power_stages",
+      "reviewed_formula_sha256": "50363258e7d4d1841d1c05ef6d250ab0b909245152b7014906d5f92507339b15",
+      "assumptions": "Input names denote the same supplied findings in both encodings. The prompt describes the reviewed gate. Legal meaning still requires review.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/award_powers/fair-award-power-wage-pay-period.json",
+      "candidate_sha256": "59942b45b833af39bb6b276fb610efaa403af8238b0b5548e80d82ed14d86fb2",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:4ab51bfabf6037fa5699695a53257b1b750c69a6b03a217ba83f74aa55fb0b58",
+      "reviewed_rule": "fair_award_power_wage_pay_period",
+      "reviewed_formula_sha256": "4d4e0c76929b5302f080eb211f09e5ce4d1e9083dd340fdcc705850a3ea8b340",
+      "assumptions": "Input names denote the same supplied findings in both encodings. The prompt describes the reviewed gate. Legal meaning still requires review.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/award_powers/fair-award-power-retrospective.json",
+      "candidate_sha256": "76ec680013e2913f347e89883e71369dd8167e91aefdf8ceadd4c136b0a57297",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:c6efbd84319c7cf6858ec804d66237d583e5e2d5bcd3cf503ab7dad67e49429a",
+      "reviewed_rule": "fair_award_power_retrospective",
+      "reviewed_formula_sha256": "499c46148f34385c6ca3e17a2447bb40368b1d98bb5194782b42cbc5ea45a346",
+      "assumptions": "Input names denote the same supplied findings in both encodings. The prompt describes the reviewed gate. Legal meaning still requires review.",
+      "assignments": 8,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "assignment": {
+            "earlier_operation": true,
+            "under165or166": false,
+            "varies_award": true
+          },
+          "candidate_inputs": {
+            "earlier_operation": true,
+            "varies_award": true
+          },
+          "reviewed_inputs": {
+            "variesAward": true,
+            "earlierOperation": true,
+            "under165or166": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/award_powers/fair-award-power-approval-preserved.json",
+      "candidate_sha256": "3962ba3bbc12aa9f2c99ebdd7e6ce0b32c5e7e8579d69c434ab3c07726aa6ce0",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:c6efbd84319c7cf6858ec804d66237d583e5e2d5bcd3cf503ab7dad67e49429a",
+      "reviewed_rule": "fair_award_power_approval_preserved",
+      "reviewed_formula_sha256": "e1027c2652afdf7b41b62b4709147595e3be583410afb5944b2a98aa16ec5680",
+      "assumptions": "Input names denote the same supplied findings in both encodings. The prompt describes the reviewed gate. Legal meaning still requires review.",
+      "assignments": 4,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "assignment": {
+            "prior_approval": true,
+            "retrospective": false
+          },
+          "candidate_inputs": {
+            "prior_approval": true
+          },
+          "reviewed_inputs": {
+            "retrospective": false,
+            "priorApproval": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/award_powers/fair-award-power-penalty-bar.json",
+      "candidate_sha256": "57b09fada43e14b3ac0e1d309ed4657772c65282e2cd827a519105b4a3ad041e",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:c6efbd84319c7cf6858ec804d66237d583e5e2d5bcd3cf503ab7dad67e49429a",
+      "reviewed_rule": "fair_award_power_penalty_bar",
+      "reviewed_formula_sha256": "d97c3176371653843983c758c8d1706c9d4e89f02efb574c5f75d857138af8cc",
+      "assumptions": "Input names denote the same supplied findings in both encodings. The prompt describes the reviewed gate. Legal meaning still requires review.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/award_powers/fair-award-power-publication.json",
+      "candidate_sha256": "71097c39329fcb38aae54cc383940cc9e0cff598c4dded08c8f9b10071b39f11",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:8fe065f2f858f59274b4f1b694b9ad74974281cad09e6691590c731e2b9e2644",
+      "reviewed_rule": "fair_award_power_publication",
+      "reviewed_formula_sha256": "f953ff38e37f1156160b8e3ea31c7b164759d0cfb27d58fac571ab35a0d36ae9",
+      "assumptions": "Input names denote the same supplied findings in both encodings. The prompt describes the reviewed gate. Legal meaning still requires review.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/award_powers/fair-award-power-publication-means.json",
+      "candidate_sha256": "0b656b05c7e949a651ae846f66e8dd9e4e815611efbf4e98decf45275dfbad98",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:8fe065f2f858f59274b4f1b694b9ad74974281cad09e6691590c731e2b9e2644",
+      "reviewed_rule": "fair_award_power_publication_means",
+      "reviewed_formula_sha256": "d49e675c31c0f4de93d7847a6d023657d267f8fbfbd8c4a44d26ac9aa0d5d490",
+      "assumptions": "Input names denote the same supplied findings in both encodings. The prompt describes the reviewed gate. Legal meaning still requires review.",
+      "assignments": 4,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "assignment": {
+            "fwc_website": false,
+            "other_appropriate_means": true
+          },
+          "candidate_inputs": {
+            "fwc_website": false,
+            "other_appropriate_means": true
+          },
+          "reviewed_inputs": {
+            "fwcWebsite": false,
+            "otherAppropriateMeans": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "fwc_website": true,
+            "other_appropriate_means": false
+          },
+          "candidate_inputs": {
+            "fwc_website": true,
+            "other_appropriate_means": false
+          },
+          "reviewed_inputs": {
+            "fwcWebsite": true,
+            "otherAppropriateMeans": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    }
+  ],
+  "bindings_sha256": "7c599d155fd1029983d0dc9a70b1af8b90a0e7ebd579e9c49eb0b86b9071e458"
+}

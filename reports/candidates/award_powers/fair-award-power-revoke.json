@@ -1,0 +1,106 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T12:31:39.631673+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "164",
+  "provision_key": "v3:a368d0e4e89a4102ebda41c2ef2747911e3dcd1da90b409279156ef69fc104fa",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 6 — General provisions relating to modern award powers / section 164 Special criteria for revoking modern awards",
+  "extractor_version": 5,
+  "provision_sha256": "d80ee9bd8f6aec99ab9ba347224fa353c2ee3ef46462f0d6894068bd3144b233",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 428,
+    "sha256": "d80ee9bd8f6aec99ab9ba347224fa353c2ee3ef46462f0d6894068bd3144b233"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose this gate for review. Section 164 requires FWC satisfaction that the award is obsolete or incapable of operating, or all employees have or will have appropriate coverage by another non-miscellaneous award at revocation. Name the rule fair_award_power_revoke.",
+  "usage": {
+    "elapsed_ms": 3137.64,
+    "prompt_sha256": "fce0657ae367bb47db40404a71620605a666b716e70394f56abef77f720fc3e8",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 466,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 191,
+    "load_duration_ns": 134286840,
+    "input_vocabulary": [
+      "obsolete_or_incapable",
+      "replacement_coverage"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 3137.64,
+        "prompt_sha256": "fce0657ae367bb47db40404a71620605a666b716e70394f56abef77f720fc3e8",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 466,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 191,
+        "load_duration_ns": 134286840,
+        "input_vocabulary": [
+          "obsolete_or_incapable",
+          "replacement_coverage"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "fair_award_power_revoke",
+    "meaning": "true means the FWC may revoke the award",
+    "inputs": [
+      "obsolete_or_incapable",
+      "replacement_coverage"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "obsolete_or_incapable",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "replacement_coverage",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L3, L4",
+    "limitations": [
+      "does not model the requirement that the replacement award must be appropriate",
+      "does not model the requirement that the replacement award must be a non-miscellaneous award",
+      "does not model the requirement that the FWC must be satisfied",
+      "does not model the requirement that revocation must come into operation"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "var": "obsolete_or_incapable"
+      },
+      {
+        "var": "replacement_coverage"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 144,
+    "end": 428,
+    "sha256": "f0498b88b27145037521e08a681017472cc0e07ea384e003889ae3cea5de7eea"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 3,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

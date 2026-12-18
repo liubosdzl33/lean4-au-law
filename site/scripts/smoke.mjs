@@ -116,6 +116,11 @@ try {
   await page.getByRole('dialog').getByRole('link', { name: /Modern-award terms/ }).first().click();
   await page.getByRole('heading', { name: 'Modern-award terms', exact: true }).waitFor();
   await page.getByRole('heading', { name: 'Understand the boundaries' }).waitFor();
+  await page.getByRole('button', { name: 'Search documentation' }).click();
+  await page.getByRole('textbox', { name: 'Search project documentation' }).fill('Modern-award powers');
+  await page.getByRole('dialog').getByRole('link', { name: /Modern-award powers/ }).first().click();
+  await page.getByRole('heading', { name: 'Modern-award powers', exact: true }).waitFor();
+  await page.getByRole('heading', { name: 'Understand the boundaries' }).waitFor();
   await page.getByRole('button', { name: 'Use dark theme' }).click();
   assert.equal(await page.locator('html').getAttribute('data-theme'), 'dark');
   await page.getByRole('button', { name: 'Use light theme' }).click();

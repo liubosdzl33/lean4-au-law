@@ -1,0 +1,113 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T12:31:20.703011+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "163",
+  "provision_key": "v3:7652dd17bfddce7872aa968ecdcb3e86440fff7b569e43d498e7e173d5fee548",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 6 — General provisions relating to modern award powers / section 163 Special criteria relating to changing coverage of modern awards",
+  "extractor_version": 5,
+  "provision_sha256": "19c2b8c6c19834a5ec3ce6f1e5a3c5fa5ba44cdf944f31605ff546b5bda82596",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 1162,
+    "sha256": "19c2b8c6c19834a5ec3ce6f1e5a3c5fa5ba44cdf944f31605ff546b5bda82596"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose this gate for review. Subsection 163(1) bars a variation stopping coverage unless the FWC is satisfied of appropriate replacement coverage by another non-miscellaneous award. True indicates the bar. Name the rule fair_award_power_reduce_coverage.",
+  "usage": {
+    "elapsed_ms": 2184.68,
+    "prompt_sha256": "060bdad2f50bd4174d0200046fcaa97962c276af8713fad643cf4e826c23f0c7",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 614,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 184,
+    "load_duration_ns": 136048887,
+    "input_vocabulary": [
+      "stop_coverage",
+      "appropriate_other_award",
+      "not_miscellaneous"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2184.68,
+        "prompt_sha256": "060bdad2f50bd4174d0200046fcaa97962c276af8713fad643cf4e826c23f0c7",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 614,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 184,
+        "load_duration_ns": 136048887,
+        "input_vocabulary": [
+          "stop_coverage",
+          "appropriate_other_award",
+          "not_miscellaneous"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "fair_award_power_reduce_coverage",
+    "meaning": "True indicates the bar on reducing coverage under subsection 163(1) of the Fair Work Act 2009.",
+    "inputs": [
+      "stop_coverage",
+      "appropriate_other_award",
+      "not_miscellaneous"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "stop_coverage",
+          "value": true
+        },
+        {
+          "input": "appropriate_other_award",
+          "value": true
+        },
+        {
+          "input": "not_miscellaneous",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L3",
+    "limitations": [
+      "Does not model the FWC's satisfaction process",
+      "Does not model the requirement for an appropriate replacement award",
+      "Does not model the exclusions or specifics of the miscellaneous award"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "stop_coverage"
+      },
+      {
+        "var": "appropriate_other_award"
+      },
+      {
+        "var": "not_miscellaneous"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 105,
+    "end": 404,
+    "sha256": "723a910f8939bb9236db1f0b0b49cf42866328299738c3c8ac59c2458db32d8e"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

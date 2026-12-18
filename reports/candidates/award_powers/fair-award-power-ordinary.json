@@ -1,0 +1,158 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T12:28:46.047141+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "157",
+  "provision_key": "v3:ade20ace0d22b3ee745662a3f3ea27a8e90c05d7003abfe17b0007a5791cc0b5",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 5 — Exercising modern award powers / Subdivision A — Exercise of powers if necessary to achieve modern awards objective / section 157 FWC may vary etc. modern awards if necessary to achieve modern awards objective",
+  "extractor_version": 5,
+  "provision_sha256": "e82f43c83edcb770f39d6f4d8bfc8e37eaf4f0825f07a929e5da2ade2b7e0d46",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 2212,
+    "sha256": "e82f43c83edcb770f39d6f4d8bfc8e37eaf4f0825f07a929e5da2ade2b7e0d46"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose this gate for review. Subsection 157(1) permits making, revoking or varying an award where necessary for the modern awards objective. The variation route excludes minimum wages and default fund terms. Other statutory criteria still apply. Name the rule fair_award_power_ordinary.",
+  "usage": {
+    "elapsed_ms": 2786.78,
+    "prompt_sha256": "ea1434c9870ca315f7b58a8c244c33bee42877bdd9df8a4cec64f35ba31a815c",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 998,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 243,
+    "load_duration_ns": 134750552,
+    "input_vocabulary": [
+      "make_award",
+      "revoke",
+      "vary_award",
+      "wage_variation",
+      "default_fund_variation",
+      "objective_necessary"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2786.78,
+        "prompt_sha256": "ea1434c9870ca315f7b58a8c244c33bee42877bdd9df8a4cec64f35ba31a815c",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 998,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 243,
+        "load_duration_ns": 134750552,
+        "input_vocabulary": [
+          "make_award",
+          "revoke",
+          "vary_award",
+          "wage_variation",
+          "default_fund_variation",
+          "objective_necessary"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "fair_award_power_ordinary",
+    "meaning": "the FWC may make, revoke or vary a modern award if necessary to achieve the modern awards objective",
+    "inputs": [
+      "make_award",
+      "revoke",
+      "vary_award",
+      "objective_necessary"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "make_award",
+          "value": true
+        },
+        {
+          "input": "objective_necessary",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "revoke",
+          "value": true
+        },
+        {
+          "input": "objective_necessary",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "vary_award",
+          "value": true
+        },
+        {
+          "input": "objective_necessary",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3",
+    "limitations": [
+      "variation excludes minimum wages and default fund terms",
+      "special criteria apply for changing coverage or revoking awards",
+      "minimum wages objective applies when setting minimum wages",
+      "road transport objective applies for relevant variations"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "make_award"
+          },
+          {
+            "var": "objective_necessary"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "revoke"
+          },
+          {
+            "var": "objective_necessary"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "vary_award"
+          },
+          {
+            "var": "objective_necessary"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 0,
+    "end": 247,
+    "sha256": "424dad53b04c7238d5acd049e323a07b2ba563681ec686e17360a085ab6489fa"
+  },
+  "truth_table_rows": 16,
+  "true_rows": 7,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

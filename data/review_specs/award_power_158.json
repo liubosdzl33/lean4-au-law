@@ -1,0 +1,226 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "158",
+  "provision_key": "v3:123145d4e70604b013ab490841a8a75bbcdd764ea784c9f94e0a1e98616b2baf",
+  "provision_sha256": "3eb7d7c7b5616aec8fab1d274252f74b7119f7e8beaceabbddff59de1beaaae7",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "158": {
+      "start": 0,
+      "end": 3600,
+      "sha256": "3eb7d7c7b5616aec8fab1d274252f74b7119f7e8beaceabbddff59de1beaaae7"
+    }
+  },
+  "rules": [
+    {
+      "id": "fair_award_power_terms_application",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "directStanding",
+        "representativeStanding"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "directStanding"
+          },
+          {
+            "var": "representativeStanding"
+          }
+        ]
+      },
+      "review_note": "Table item 1 covers non-outworker, non-coverage terms and covered employers, employees or organisations, or an entitled representative organisation.",
+      "passage_ids": [
+        "158"
+      ]
+    },
+    {
+      "id": "fair_award_power_outworker_application",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "directStanding",
+        "representativeStanding"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "directStanding"
+          },
+          {
+            "var": "representativeStanding"
+          }
+        ]
+      },
+      "review_note": "Table item 2 covers outworker terms and an employer, employee or outworker entity covered or to be covered, or an entitled outworker representative.",
+      "passage_ids": [
+        "158"
+      ]
+    },
+    {
+      "id": "fair_award_power_increase_application",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "directStanding",
+        "representativeStanding"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "directStanding"
+          },
+          {
+            "var": "representativeStanding"
+          }
+        ]
+      },
+      "review_note": "Table item 3 covers increasing ordinary coverage and a person or organisation that would become covered, or an entitled representative organisation.",
+      "passage_ids": [
+        "158"
+      ]
+    },
+    {
+      "id": "fair_award_power_increase_outworker",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "directStanding",
+        "representativeStanding"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "directStanding"
+          },
+          {
+            "var": "representativeStanding"
+          }
+        ]
+      },
+      "review_note": "Table item 4 covers increasing outworker-entity coverage and the entity that would become covered, or an entitled outworker representative.",
+      "passage_ids": [
+        "158"
+      ]
+    },
+    {
+      "id": "fair_award_power_reduce_application",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "directStanding",
+        "representativeStanding"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "directStanding"
+          },
+          {
+            "var": "representativeStanding"
+          }
+        ]
+      },
+      "review_note": "Table item 5 covers reducing ordinary coverage and a person or organisation that would cease to be covered, or an entitled representative organisation.",
+      "passage_ids": [
+        "158"
+      ]
+    },
+    {
+      "id": "fair_award_power_reduce_outworker",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "directStanding",
+        "representativeStanding"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "directStanding"
+          },
+          {
+            "var": "representativeStanding"
+          }
+        ]
+      },
+      "review_note": "Table item 6 covers reducing outworker-entity coverage and the entity that would cease to be covered, or an entitled outworker representative.",
+      "passage_ids": [
+        "158"
+      ]
+    },
+    {
+      "id": "fair_award_power_make_application",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "directStanding",
+        "representativeStanding"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "directStanding"
+          },
+          {
+            "var": "representativeStanding"
+          }
+        ]
+      },
+      "review_note": "Table item 7 covers making an award and an employer or employee that would be covered, or an entitled representative organisation.",
+      "passage_ids": [
+        "158"
+      ]
+    },
+    {
+      "id": "fair_award_power_revoke_application",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "directStanding",
+        "representativeStanding"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "directStanding"
+          },
+          {
+            "var": "representativeStanding"
+          }
+        ]
+      },
+      "review_note": "Table item 8 covers revocation and a covered employer, employee or organisation, or an entitled representative organisation.",
+      "passage_ids": [
+        "158"
+      ]
+    },
+    {
+      "id": "fair_award_power_related_applications",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "related",
+        "eachStanding"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "related"
+          },
+          {
+            "var": "eachStanding"
+          }
+        ]
+      },
+      "review_note": "Subsection 158(2) permits simultaneous applications for related things subject to standing for each.",
+      "passage_ids": [
+        "158"
+      ]
+    }
+  ]
+}

@@ -131,5 +131,12 @@
     "source_pins": "data/evidence_credibility_source.json",
     "model_path": "LeanAuLaw/Commonwealth/EvidenceCredibility.lean",
     "label": "Evidence credibility"
+  },
+  {
+    "source_key": "goods-and-services-tax-act-1999",
+    "version_id": "C2026C00081",
+    "source_pins": "data/gst_tax_documents_source.json",
+    "model_path": "LeanAuLaw/Commonwealth/GstTaxDocuments.lean",
+    "label": "GST tax documents"
   }
 ]

@@ -1,0 +1,200 @@
+{
+  "config": {
+    "source_key": "goods-and-services-tax-act-1999",
+    "version_id": "C2026C00081",
+    "source_sha256": "a7e144d6139becf287ec49b86dbc9f7d07eb2de69a72b1e7ab3ad07deca52cb5",
+    "model": "qwen3:8b",
+    "jobs": {
+      "29-70(1A)": {
+        "task": "Assume the ordinary invoice and Commissioner treatment routes do not apply. Determine whether the recipient may treat the document as a tax invoice under subsection (1A).",
+        "inputs": [
+          "otherwise_complies",
+          "missing_info_from_given_documents",
+          "recipient_treats"
+        ]
+      },
+      "29-80(1)": {
+        "task": "Determine whether subsection 29-80(1) removes the specified invoice requirements for this acquisition.",
+        "inputs": [
+          "creditable_acquisition",
+          "relates_taxable_supply",
+          "within_value_limit"
+        ]
+      }
+    }
+  },
+  "drafts": {
+    "29-70(1A)": {
+      "binding": {
+        "section": "29-70",
+        "focus": "1A",
+        "start": 1520,
+        "end": 2043,
+        "sha256": "6bf5159c373695b3d678185d0ebeef901f7373f1e67b0cb706f0f9c6b12fbb06"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2178.06,
+            "prompt_sha256": "0486a71a3b7d58e6aaa45dc93ccd650df5a3b7f27567ec23d87e30525999cb05",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 499,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 199,
+            "load_duration_ns": 131199394,
+            "input_vocabulary": [
+              "otherwise_complies",
+              "missing_info_from_given_documents",
+              "recipient_treats"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "may_treat_as_tax_invoice",
+        "meaning": "true means the recipient may treat the document as a tax invoice under subsection (1A) based on the conditions stated",
+        "inputs": [
+          "otherwise_complies",
+          "missing_info_from_given_documents",
+          "recipient_treats"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "otherwise_complies",
+              "value": true
+            },
+            {
+              "input": "missing_info_from_given_documents",
+              "value": true
+            },
+            {
+              "input": "recipient_treats",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "the conditions in subsection (1) and other relevant sections are not fully modeled",
+          "the note about sections 48-57 and 54-50 affecting requirements is not explicitly incorporated into the gate logic"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "otherwise_complies"
+          },
+          {
+            "var": "missing_info_from_given_documents"
+          },
+          {
+            "var": "recipient_treats"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 384,
+        "sha256": "e498b23bbee126e11bde84267d6d42a6ee77bfcf25b5519121ec5f6d8377e0cc",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_may_treat_as_tax_invoice (arg_otherwise_complies arg_missing_info_from_given_documents arg_recipient_treats : Bool) : Bool :=\n  (arg_otherwise_complies && arg_missing_info_from_given_documents && arg_recipient_treats)\ntheorem candidate_may_treat_as_tax_invoice_has_true_case : candidate_may_treat_as_tax_invoice true true true = true := by decide\ntheorem candidate_may_treat_as_tax_invoice_has_false_case : candidate_may_treat_as_tax_invoice false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "29-80(1)": {
+      "binding": {
+        "section": "29-80",
+        "focus": "1",
+        "start": 82,
+        "end": 294,
+        "sha256": "4944c65f7d9ecabeb6ff26ed1e660bb8e3e99df918f8104812958b3b09785c99"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3251.81,
+            "prompt_sha256": "9da8b8a4fbae770f928baf4990c44b5383894723a77aa1d6724ac3b5c5829c2e",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 428,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 190,
+            "load_duration_ns": 137198792,
+            "input_vocabulary": [
+              "creditable_acquisition",
+              "relates_taxable_supply",
+              "within_value_limit"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "removes_invoice_requirements",
+        "meaning": "true means the subsection 29-80(1) removes the specified invoice requirements for this acquisition",
+        "inputs": [
+          "creditable_acquisition",
+          "relates_taxable_supply",
+          "within_value_limit"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "creditable_acquisition",
+              "value": true
+            },
+            {
+              "input": "relates_taxable_supply",
+              "value": true
+            },
+            {
+              "input": "within_value_limit",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "Does not model the exact regulatory amount or its potential variation",
+          "Does not model the interaction with other subsections or sections",
+          "Does not model the definition of 'taxable supply' or 'creditable acquisition'"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "creditable_acquisition"
+          },
+          {
+            "var": "relates_taxable_supply"
+          },
+          {
+            "var": "within_value_limit"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 211,
+        "sha256": "612a06e73b71373d4d8a811096a3b842767cef1d6c5f40577510e72756a862ae",
+        "truth_table_rows": 8,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_removes_invoice_requirements (arg_creditable_acquisition arg_relates_taxable_supply arg_within_value_limit : Bool) : Bool :=\n  (arg_creditable_acquisition && arg_relates_taxable_supply && arg_within_value_limit)\ntheorem candidate_removes_invoice_requirements_has_true_case : candidate_removes_invoice_requirements true true true = true := by decide\ntheorem candidate_removes_invoice_requirements_has_false_case : candidate_removes_invoice_requirements false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

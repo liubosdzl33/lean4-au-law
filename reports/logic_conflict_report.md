@@ -5657,3 +5657,8 @@ relationship between the notice routes, court directions and prosecution use.
 
 The [credibility review](evidence_credibility_conflicts.md) checks leave
 exceptions alongside the remaining witness and non-witness restrictions.
+
+## GST tax documents
+
+The [document interaction review](gst_tax_documents_conflicts.md) checks
+thresholds, attribution exceptions and adjustment-note deadlines.

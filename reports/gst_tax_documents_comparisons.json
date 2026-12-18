@@ -1,0 +1,36 @@
+{
+  "drafts_sha256": "b92af7f8bd996933a18fe18d7aa4cb62ec7478b8fffb1b3b826700c3f0be6c2e",
+  "model_sha256": "733028c62864b5e94e273fde00eee904a5a4b1b4cc80d8369318c9317d434c56",
+  "checks_sha256": "aa0de196580888960b9c2fe81f8c0bd2d410f2bd65a015e4c8cbc10170d4058e",
+  "comparisons": [
+    {
+      "section": "29-70(1A)",
+      "status": "compared",
+      "cases": 4,
+      "disagreements": 0,
+      "witnesses": [],
+      "usage": {
+        "attempts": 1,
+        "prompt_tokens": 494,
+        "generated_tokens": 172,
+        "elapsed_ms": 2047.11,
+        "attempts_without_usage": 0
+      }
+    },
+    {
+      "section": "29-80(1)",
+      "status": "compared",
+      "cases": 8,
+      "disagreements": 0,
+      "witnesses": [],
+      "usage": {
+        "attempts": 1,
+        "prompt_tokens": 428,
+        "generated_tokens": 190,
+        "elapsed_ms": 2171.26,
+        "attempts_without_usage": 0
+      }
+    }
+  ],
+  "limits": "Section 29-70(1A) assumes no ordinary or Commissioner treatment. Section 29-80(1) uses the statutory value threshold. Drafts remain unreviewed."
+}

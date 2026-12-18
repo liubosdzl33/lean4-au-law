@@ -1,5 +1,8 @@
 # GST tax periods and attribution
 
+The [tax-document model](GST_TAX_DOCUMENTS.md) supplies selected invoice,
+adjustment-note and low-value exceptions to these attribution gates.
+
 The [Lean model](../LeanAuLaw/Commonwealth/GstPeriodsAttribution.lean) covers
 selected rules in Divisions 27 and 29 of the
 [official GST Act compilation C2026C00081](https://www.legislation.gov.au/C2004A00446/2026-01-01/2026-01-01/text/original/epub/OEBPS/document_1/document_1.html).

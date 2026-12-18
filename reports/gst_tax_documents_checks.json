@@ -1,0 +1,7 @@
+{
+  "pins_sha256": "34f2d725e1defb26c8b55efe768a8cd2ee9d11f8f8f60f47f9c27cf90aae3f56",
+  "model_sha256": "733028c62864b5e94e273fde00eee904a5a4b1b4cc80d8369318c9317d434c56",
+  "checks_sha256": "7f0a7fc482c1b9bf63ac6e245ec0626d670e4670e48c47e4cdfadb75ff00054e",
+  "cases": 1242,
+  "limits": "Finite examples use supplied document and statutory findings."
+}

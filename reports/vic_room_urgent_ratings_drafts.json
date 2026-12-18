@@ -1,0 +1,268 @@
+{
+  "config": {
+    "source_key": "vic-residential-tenancies-rooming-house-standards-regulations-2023",
+    "version_id": "002",
+    "source_sha256": "fc6fe0ea2c8bb1dcfcafcc84e93d0cd1ac968eca4fe4350042fe2b8809926f8f",
+    "model": "qwen3:8b",
+    "jobs": {
+      "30A": "Which water and heating efficiency rating systems are prescribed and from when?",
+      "30B": "What water and heater ratings are prescribed, including exceptions and commencement dates?"
+    }
+  },
+  "drafts": {
+    "30A": {
+      "binding": {
+        "section": "30A",
+        "text_sha256": "6fa88a26231e18ac0fd3b7ed1de306854d732a1849a0cc72cd37938a853d7229"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3726.65,
+            "prompt_sha256": "01ccc50e75dc53654bf0d37b871b06857dbf90677151071468df908649b34f7e",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 666,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 271,
+            "load_duration_ns": 131717871
+          },
+          "error": "formula must reference every declared input; unused inputs: ['gems_air_conditioner_rating_system_paragraph_a']"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 3621.33,
+            "prompt_sha256": "4bf6404debfb90234bd22f9723d8aee174f4f7c63498bdbdd39ab57b2fdf760d",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 695,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 271,
+            "load_duration_ns": 128977957
+          }
+        }
+      ],
+      "candidate": {
+        "name": "water_heating_efficiency_rating_systems",
+        "meaning": "true means the systems for rating water and heating efficiency are prescribed as per the regulation",
+        "inputs": [
+          "wels_scheme_water_efficiency",
+          "gems_air_conditioner_rating_system_paragraph_b",
+          "date_1_december_2024",
+          "date_1_december_2030"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "wels_scheme_water_efficiency",
+              "value": true
+            },
+            {
+              "input": "date_1_december_2024",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "gems_air_conditioner_rating_system_paragraph_b",
+              "value": true
+            },
+            {
+              "input": "date_1_december_2030",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "the regulation does not specify the exact criteria for the GEMS air conditioner rating system beyond its reference",
+          "the regulation does not define what constitutes an 'efficient' appliance or fixture",
+          "the regulation does not specify how the WELS scheme is applied in the context of rooming houses"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "wels_scheme_water_efficiency"
+              },
+              {
+                "var": "date_1_december_2024"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "gems_air_conditioner_rating_system_paragraph_b"
+              },
+              {
+                "var": "date_1_december_2030"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 230,
+        "sha256": "27911456a409edaa4e8ff6ea174285853bda9372735333fded4d633b5565057d",
+        "truth_table_rows": 16,
+        "true_rows": 7,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_water_heating_efficiency_rating_systems (arg_wels_scheme_water_efficiency arg_gems_air_conditioner_rating_system_paragraph_b arg_date_1_december_2024 arg_date_1_december_2030 : Bool) : Bool :=\n  ((arg_wels_scheme_water_efficiency && arg_date_1_december_2024) || (arg_gems_air_conditioner_rating_system_paragraph_b && arg_date_1_december_2030))\ntheorem candidate_water_heating_efficiency_rating_systems_has_true_case : candidate_water_heating_efficiency_rating_systems false true false true = true := by decide\ntheorem candidate_water_heating_efficiency_rating_systems_has_false_case : candidate_water_heating_efficiency_rating_systems false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "30B": {
+      "binding": {
+        "section": "30B",
+        "text_sha256": "d696b5e997cb84504d90b240026b80774e480391303ead3d551844d80381543f"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 13953.92,
+            "prompt_sha256": "ec759ebca86d78d2766f5a14fa0cea07902b63d4a9ed07e87439b7aa5d47b74e",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 2733,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 900,
+            "load_duration_ns": 129170546
+          },
+          "error": "candidate fields do not match the schema"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 4435.52,
+            "prompt_sha256": "b17ce6ac771159f24539c72a6733a16e0f711b7157b36b0674f03302ae3b2169",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 2750,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 360,
+            "load_duration_ns": 132960589
+          }
+        }
+      ],
+      "candidate": {
+        "name": "water_heater_ratings_prescribed",
+        "meaning": "true means the prescribed water and heater ratings are in effect according to the regulation, including exceptions and commencement dates.",
+        "inputs": [
+          "heater_replacement_under_warranty",
+          "installation_cost_unreasonable",
+          "owners_corporation_rules_prohibit",
+          "compliance_with_other_act_prohibitive",
+          "registered_place_permit_refused",
+          "non_ducted_air_conditioner_installed",
+          "ductless_heater_installed",
+          "ductless_heater_installed_after_2030"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "heater_replacement_under_warranty",
+              "value": true
+            },
+            {
+              "input": "installation_cost_unreasonable",
+              "value": true
+            },
+            {
+              "input": "owners_corporation_rules_prohibit",
+              "value": true
+            },
+            {
+              "input": "compliance_with_other_act_prohibitive",
+              "value": true
+            },
+            {
+              "input": "registered_place_permit_refused",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "non_ducted_air_conditioner_installed",
+              "value": true
+            },
+            {
+              "input": "ductless_heater_installed",
+              "value": true
+            },
+            {
+              "input": "ductless_heater_installed_after_2030",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "Does not model the exact efficiency rating thresholds (e.g., 3 star, 2 star).",
+          "Does not model the specific climate zones or building classes.",
+          "Does not model the exact commencement dates for different ratings."
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "heater_replacement_under_warranty"
+              },
+              {
+                "var": "installation_cost_unreasonable"
+              },
+              {
+                "var": "owners_corporation_rules_prohibit"
+              },
+              {
+                "var": "compliance_with_other_act_prohibitive"
+              },
+              {
+                "var": "registered_place_permit_refused"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "non_ducted_air_conditioner_installed"
+              },
+              {
+                "var": "ductless_heater_installed"
+              },
+              {
+                "var": "ductless_heater_installed_after_2030"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 106,
+        "sha256": "55bcfc2040023fd9ba373b802a69e775884e3a5a98c6839d9ceced885cd2751c",
+        "truth_table_rows": 256,
+        "true_rows": 39,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_water_heater_ratings_prescribed (arg_heater_replacement_under_warranty arg_installation_cost_unreasonable arg_owners_corporation_rules_prohibit arg_compliance_with_other_act_prohibitive arg_registered_place_permit_refused arg_non_ducted_air_conditioner_installed arg_ductless_heater_installed arg_ductless_heater_installed_after_2030 : Bool) : Bool :=\n  ((arg_heater_replacement_under_warranty && arg_installation_cost_unreasonable && arg_owners_corporation_rules_prohibit && arg_compliance_with_other_act_prohibitive && arg_registered_place_permit_refused) || (arg_non_ducted_air_conditioner_installed && arg_ductless_heater_installed && arg_ductless_heater_installed_after_2030))\ntheorem candidate_water_heater_ratings_prescribed_has_true_case : candidate_water_heater_ratings_prescribed false false false false false true true true = true := by decide\ntheorem candidate_water_heater_ratings_prescribed_has_false_case : candidate_water_heater_ratings_prescribed false false false false false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

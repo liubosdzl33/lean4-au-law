@@ -1,0 +1,13 @@
+{
+  "model_sha256": "4fc50b6dec65d2656e7185f730e62aded80b4406d98ea2f082732020bceb55a6",
+  "pins_sha256": "45a40c76299455485207494b8957172c78993daefa7232899f19cc779a1cdb6e",
+  "scenarios": {
+    "ratingSystem": 12,
+    "heaterRequirement": 96,
+    "heaterRatingCompliant": 96,
+    "waterRatingCompliant": 56,
+    "listedUnreasonable": 32
+  },
+  "assignments": 292,
+  "limits": "Classification, climate ratings, highest effective rating and unreasonableness are supplied findings. No technical inspection is performed."
+}

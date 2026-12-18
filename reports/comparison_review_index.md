@@ -2,7 +2,7 @@
 
 This index links recorded comparisons that contain disagreements. Open each report for the assumptions and counterexamples. It does not establish that statutes conflict.
 
-Across 151 reports, 1268 rows provide numeric counts. 117 reports record disagreements. 20 rows are explicitly unbound. 245 rows lack supported counts and 0 reports use an unsupported container.
+Across 152 reports, 1269 rows provide numeric counts. 118 reports record disagreements. 21 rows are explicitly unbound. 246 rows lack supported counts and 0 reports use an unsupported container.
 
 Counts may overlap and include hypothetical assignments. Each report uses its own scope and assumptions. The [machine-readable index](comparison_review_index.json) records input hashes and all report entries.
 
@@ -118,6 +118,7 @@ Counts may overlap and include hypothetical assignments. Each report uses its ow
 | [vic_room_envelope_comparisons.json](vic_room_envelope_comparisons.json) | 2 | 4 |
 | [vic_room_exemptions_comparisons.json](vic_room_exemptions_comparisons.json) | 1 | 2 |
 | [vic_room_standards_comparisons.json](vic_room_standards_comparisons.json) | 3 | 16 |
+| [vic_room_urgent_ratings_comparisons.json](vic_room_urgent_ratings_comparisons.json) | 1 | 3 |
 | [vic_rooming_entry_comparisons.json](vic_rooming_entry_comparisons.json) | 2 | 3 |
 | [vic_rooming_information_comparisons.json](vic_rooming_information_comparisons.json) | 1 | 2 |
 | [vic_rooming_operator_comparisons.json](vic_rooming_operator_comparisons.json) | 1 | 2 |

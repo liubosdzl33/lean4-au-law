@@ -956,3 +956,33 @@ python3 tools/check_victoria_room_exemptions.py --check --verify-lean
 python3 -m tools.draft_vic_room_exemptions --check
 python3 -m tools.compare_vic_room_exemptions_drafts --check --verify-lean
 ```
+
+## Rooming-house urgent-repair ratings
+
+[RoomingHouseUrgentRatings](../LeanAuLaw/Victoria/RoomingHouseUrgentRatings.lean)
+screens regulations 30A–30B of authorised version 002 of the
+[Rooming House Standards Regulations](https://www.legislation.vic.gov.au/in-force/statutory-rules/residential-tenancies-rooming-house-standards-regulations-2023/002).
+The [source pins](../data/vic_room_urgent_ratings_boundaries.json) bind both
+regulations to the publisher's PDF.
+
+The screen distinguishes water ratings, non-ducted heating and electric
+ducted heating. It includes the December 2024 and December 2030 dates,
+the plumbing fallback and the 3.2 ducted heating threshold. The caller
+supplies appliance classification, climate-zone findings, the highest
+effective water rating and whether installation is unreasonable. The
+listed grounds for unreasonableness are non-exhaustive.
+
+The [finite checks](../reports/vic_room_urgent_ratings_checks.json) cover
+292 assignments. Two [local Qwen3 8B drafts](../reports/vic_room_urgent_ratings_drafts.json)
+used 6,844 prompt tokens and 1,802 generated tokens across four attempts.
+The [comparison](../reports/vic_room_urgent_ratings_comparisons.json) found
+three disagreements in nine rating-system cases. Regulation 30B remains
+unbound because its draft omits the rating thresholds and fallback.
+
+```sh
+lake build LeanAuLaw.Victoria.RoomingHouseUrgentRatings
+python3 -m tools.verify_victoria_rooming_urgent_ratings --download
+python3 tools/check_victoria_room_urgent_ratings.py --check --verify-lean
+python3 -m tools.draft_vic_room_urgent_ratings --check
+python3 -m tools.compare_vic_room_urgent_ratings_drafts --check --verify-lean
+```

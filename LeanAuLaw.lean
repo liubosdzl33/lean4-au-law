@@ -708,3 +708,5 @@ import LeanAuLaw.Victoria.RoomingHouseBuilding
 import LeanAuLaw.Victoria.RoomingHouseEnvelope
 
 import LeanAuLaw.Victoria.RoomingHouseExemptions
+
+import LeanAuLaw.Victoria.RoomingHouseUrgentRatings

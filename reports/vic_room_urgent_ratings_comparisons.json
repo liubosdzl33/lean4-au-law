@@ -1,0 +1,40 @@
+{
+  "draft_sha256": "31dac6ca1192a422fa383d5f5ec2952da53cb843f1dfa022e0f8938100301d23",
+  "model_sha256": "4fc50b6dec65d2656e7185f730e62aded80b4406d98ea2f082732020bceb55a6",
+  "pins_sha256": "45a40c76299455485207494b8957172c78993daefa7232899f19cc779a1cdb6e",
+  "limits": "Finite comparisons under supplied assumptions do not establish legal fidelity.",
+  "comparisons": [
+    {
+      "section": "30A",
+      "status": "compared",
+      "assignments": 9,
+      "differences": 3,
+      "examples": [
+        {
+          "date": 20241201,
+          "system": "gemsNonDucted",
+          "draft": false,
+          "reference": true
+        },
+        {
+          "date": 20301130,
+          "system": "gemsNonDucted",
+          "draft": false,
+          "reference": true
+        },
+        {
+          "date": 20301201,
+          "system": "gemsNonDucted",
+          "draft": false,
+          "reference": true
+        }
+      ],
+      "assumptions": "One rating system at a time, after the amendment commenced. Paragraph (b) of the GEMS definition denotes the ducted system."
+    },
+    {
+      "section": "30B",
+      "status": "unbound",
+      "reason": "The draft combines installation and commencement dates and omits rating thresholds, water fallback and distinct heater classes."
+    }
+  ]
+}

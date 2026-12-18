@@ -4,6 +4,7 @@ import { asset, comparison, docById, docHref, docs, gap, matrix, repo, searchDoc
 import example from './generated-walkthrough.json';
 import './vendor/law-firm-bootstrap.css';
 import './vendor/law-firm-layout.css';
+import './vendor/law-firm-manual.css';
 import './style.css';
 const LawsPage = lazy(() => import('./LawsPage'));
 const MarkdownDoc = lazy(() => import('./MarkdownDoc'));
@@ -311,23 +312,59 @@ const docsSections = [
   ['evidence-guide', 'Source and proof'], ['maintainer-guide', 'Contributing'],
 ] as const;
 function DocsIntro({ section }: { section: string | null }) {
-  return <>
+  const [active, setActive] = useState(section || '');
+  const selected = useRef(section);
+  useEffect(() => {
+    selected.current = section;
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const sections = docsSections.map(([id]) => document.getElementById(id));
+      let current = '';
+      const readingEdge = window.innerWidth > 720 ? 190 : 100;
+      for (let i = 0; i < sections.length; i++) {
+        if (sections[i] && sections[i]!.getBoundingClientRect().top <= readingEdge) current = docsSections[i][0];
+      }
+      if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2 && window.scrollY > 0) {
+        current = docsSections[docsSections.length - 1][0];
+      }
+      setActive(selected.current || current);
+    };
+    const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
+    const resumeTracking = () => { selected.current = null; schedule(); };
+    schedule();
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    window.addEventListener('wheel', resumeTracking, { passive: true });
+    window.addEventListener('touchstart', resumeTracking, { passive: true });
+    window.addEventListener('keydown', resumeTracking);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+      window.removeEventListener('wheel', resumeTracking);
+      window.removeEventListener('touchstart', resumeTracking);
+      window.removeEventListener('keydown', resumeTracking);
+    };
+  }, [section]);
+  return <div className="diataxis-manual">
     <div className="breadcrumbs"><a href="#/">Portal</a><span>/</span> Documentation</div>
     <div className="eyebrow"><span className="pixel-dot"/> READER GUIDE</div>
     <h1>Documentation</h1>
     <p className="doc-lead">Explore the project by task. The guides follow <a className="text-link" href="https://diataxis.fr/">Diátaxis</a>, which separates learning, practical instructions, reference and explanation.</p>
     <nav className="docs-section-index" aria-label="Documentation sections">
       <span className="overline">ON THIS PAGE</span>
-      {docsSections.map(([id, label]) => <a key={id} href={'#/docs?section=' + id} aria-current={section === id ? 'location' : undefined}>{label}</a>)}
+      {docsSections.map(([id, label]) => <a key={id} href={'#/docs?section=' + id} aria-current={active === id ? 'location' : undefined}>{label}</a>)}
     </nav>
-    <section id="first-steps" className="docs-start-panel">
+    <div className="block-holder">
+    <section id="first-steps" className="block docs-start-panel">
       <div><span className="overline">NEW TO THE PROJECT?</span>
         <h2>Follow a provision into Lean</h2>
         <p>See an official source, try a small rule and inspect its Lean definition. The example covers one selected provision.</p>
       </div>
       <a className="button primary" href="#/learn">Start the tutorial <Icon name="arrow" size={18}/></a>
     </section>
-    <section id="guide-paths">
+    <section id="guide-paths" className="block">
       <div className="docs-path-heading"><h2>Choose a guide</h2><p>Diátaxis organises the material by what you want to do.</p></div>
       <div className="docs-intro-grid">{guidePaths.map(path => <section className="docs-intro-card" key={path.title}>
         <span className="card-icon"><Icon name={path.icon}/></span>
@@ -337,17 +374,22 @@ function DocsIntro({ section }: { section: string | null }) {
       </section>)}</div>
       <p className="docs-intro-note">Use the documentation index to browse all project guides and reports.</p>
     </section>
-    <section id="evidence-guide" className="docs-detail-block">
+    <section id="evidence-guide" className="block docs-detail-block">
       <div className="overline">READING THE EVIDENCE</div>
       <h2>From source to proof</h2>
       <p>Open a law record to find its official compilation and available Lean files. Read the review notes for the interpretation and assumptions, then inspect the definition and its checked theorems.</p>
+      <ol className="manual-evidence-trail" aria-label="Example evidence trail">
+        <li><span>01</span><div><strong>Official text</strong><a href={example.source.url}>Evidence Act compilation</a></div></li>
+        <li><span>02</span><div><strong>Interpretation</strong><a href={repo + '/blob/main/data/review_specs/evidence_64.json'}>Section 64 review notes</a></div></li>
+        <li><span>03</span><div><strong>Checked model</strong><a href={sourceHref(example.source.key, example.source.version_id, 'model', example.definitionLine)}>Lean definition</a></div></li>
+      </ol>
       <p>Some records contain only source structure. A checked theorem describes the encoded model and does not establish that the model captures every legal condition.</p>
       <div className="docs-detail-links">
         <a className="text-link" href="#/laws">Browse law records <Icon name="arrow" size={16}/></a>
         <a className="text-link" href={docHref('portal_explanation')}>Read the explanation <Icon name="arrow" size={16}/></a>
       </div>
     </section>
-    <section id="maintainer-guide" className="docs-detail-block">
+    <section id="maintainer-guide" className="block docs-detail-block">
       <div className="overline">FOR CONTRIBUTORS</div>
       <h2>Build and contribute</h2>
       <p>Use the how-to guides to run the project checks, build this portal and propose a source-linked rule for review.</p>
@@ -356,7 +398,8 @@ function DocsIntro({ section }: { section: string | null }) {
         <a className="text-link" href={docHref('contributing')}>Contribution guide <Icon name="arrow" size={16}/></a>
       </div>
     </section>
-  </>;
+    </div>
+  </div>;
 }
 function GuidePage({ slug }: { slug: string }) {
   const path = guidePaths.find(item => item.slug === slug);

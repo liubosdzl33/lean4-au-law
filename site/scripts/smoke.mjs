@@ -157,6 +157,10 @@ try {
   await page.goto(base + '#/docs');
   await page.getByRole('heading', { name: 'Documentation', exact: true }).waitFor();
   const docsSections = page.getByRole('navigation', { name: 'Documentation sections' });
+  const evidenceTrail = page.getByRole('list', { name: 'Example evidence trail' });
+  assert.equal(await evidenceTrail.getByRole('listitem').count(), 3);
+  assert.match(await evidenceTrail.getByRole('link', { name: 'Evidence Act compilation' }).getAttribute('href'), /legislation\.gov\.au/);
+  assert.match(await evidenceTrail.getByRole('link', { name: 'Lean definition' }).getAttribute('href'), /#\/source\/evidence-act-1995/);
   await docsSections.getByRole('link', { name: 'Source and proof' }).click();
   assert.match(page.url(), /#\/docs\?section=evidence-guide$/);
   await docsSections.locator('a[aria-current="location"]').getByText('Source and proof').waitFor();

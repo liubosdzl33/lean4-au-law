@@ -1,0 +1,90 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "12GYA",
+  "provision_key": "v3:66649632f4dcb3a95ae7b56bba8102065d42f4121d584978fb0682fe571e29df",
+  "provision_sha256": "023f1a892b660b9d70fe12c9f4be06387ceec5dee0e7596705d5323f6cf244f6",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "12GYA": {
+      "start": 0,
+      "end": 406,
+      "sha256": "023f1a892b660b9d70fe12c9f4be06387ceec5dee0e7596705d5323f6cf244f6"
+    },
+    "12GYA(1)": {
+      "start": 66,
+      "end": 282,
+      "sha256": "181d08955cfd689bcf7b0d2446fba74319ed77874ff404c045a510b6bd2be19c"
+    },
+    "12GYA(2)": {
+      "start": 283,
+      "end": 406,
+      "sha256": "6409ddbf931f178a0a9066fd6950cc5659316a2364d2be6a313e99a16ddd4fca"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_12gya_apply",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "noticeGiven",
+        "written",
+        "within21Days"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "noticeGiven"
+          },
+          {
+            "var": "written"
+          },
+          {
+            "var": "within21Days"
+          }
+        ]
+      },
+      "review_note": "A recipient may apply in writing within 21 days after the notice was given.",
+      "passage_ids": [
+        "12GYA(1)"
+      ]
+    },
+    {
+      "id": "asic_12gya_days",
+      "kind": "reviewed_natural_constant",
+      "subsection": "1",
+      "value": 21,
+      "unit": "days",
+      "review_note": "The application window is 21 days after the notice was given.",
+      "passage_ids": [
+        "12GYA(1)"
+      ]
+    },
+    {
+      "id": "asic_12gya_extend",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "writtenNotice",
+        "givenToPerson"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "writtenNotice"
+          },
+          {
+            "var": "givenToPerson"
+          }
+        ]
+      },
+      "review_note": "ASIC may extend the compliance period by written notice given to the person.",
+      "passage_ids": [
+        "12GYA(2)"
+      ]
+    }
+  ]
+}

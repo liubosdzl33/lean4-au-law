@@ -1,0 +1,102 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "12GYB",
+  "provision_key": "v3:47dbdaa0fcb6f07ffa3c7ea37f1935de2a56d1928054ca7a8c0af05ec835e338",
+  "provision_sha256": "a090f49207b09bf1f95a367c0cfbc7006478fe951e84e8a6d855cd2dd184229a",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "12GYB": {
+      "start": 0,
+      "end": 744,
+      "sha256": "a090f49207b09bf1f95a367c0cfbc7006478fe951e84e8a6d855cd2dd184229a"
+    },
+    "12GYB(1)": {
+      "start": 45,
+      "end": 181,
+      "sha256": "925ec9b1ae571191e7f6f8e7ee9d18d28b2fa40ebfe151e23221bb606ac598df"
+    },
+    "12GYB(2)": {
+      "start": 182,
+      "end": 428,
+      "sha256": "9f673cd9e5febe3fb9344ba7c941a92b7b9561a8acaa45857e49c9afb0e49cff"
+    },
+    "12GYB(3)": {
+      "start": 429,
+      "end": 744,
+      "sha256": "712c54104cb73052f6dd3aff5111af6e44b893d0fcbcb7828b43d27e9c8ef6be"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_12gyb_duty",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "noticeGiven"
+      ],
+      "formula": {
+        "var": "noticeGiven"
+      },
+      "review_note": "A recipient must comply within the compliance period subject to subsection (3).",
+      "passage_ids": [
+        "12GYB(1)"
+      ]
+    },
+    {
+      "id": "asic_12gyb_days",
+      "kind": "reviewed_natural_constant",
+      "subsection": "2",
+      "value": 21,
+      "unit": "days",
+      "review_note": "The ordinary compliance period is 21 days specified in the notice.",
+      "passage_ids": [
+        "12GYB(2)"
+      ]
+    },
+    {
+      "id": "asic_12gyb_extended",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "extendedUnder12GYA"
+      ],
+      "formula": {
+        "var": "extendedUnder12GYA"
+      },
+      "review_note": "An extension under 12GYA replaces the ordinary period with the period as extended.",
+      "passage_ids": [
+        "12GYB(2)"
+      ]
+    },
+    {
+      "id": "asic_12gyb_privilege",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "individual",
+        "particularInformationOrDocument",
+        "mightIncriminateOrExposeToPenalty"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "individual"
+          },
+          {
+            "var": "particularInformationOrDocument"
+          },
+          {
+            "var": "mightIncriminateOrExposeToPenalty"
+          }
+        ]
+      },
+      "review_note": "An individual may refuse or fail to provide particular information or a document on the specified incrimination or penalty ground.",
+      "passage_ids": [
+        "12GYB(3)"
+      ]
+    }
+  ]
+}

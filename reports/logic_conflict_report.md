@@ -5070,3 +5070,12 @@ exclude withdrawn notices from the payment discharge and require the
 specified conditions for instalment and withdrawal refunds. The ordinary
 and repeated-failure screens can coincide on supplied facts. These checks
 do not establish that a particular notice is valid.
+## ASIC substantiation notices
+
+The [substantiation model](../docs/ASIC_SUBSTANTIATION_NOTICES.md) adds
+sections 12GY–12GYC. The [interaction checks](rule_conflict_checks.json)
+exclude a prescribed provider in the specified circumstances, distinguish
+the particular-material privilege from the general compliance duty, and
+screen the knowledge and accompanying-statement exceptions. An application
+and an extension can coincide, but only an operative extension changes the
+deadline. The checks use supplied legal findings.

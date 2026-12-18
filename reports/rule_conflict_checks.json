@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "99b1ebf86fc49767b0a1ba2bc6811283407ee7a330bd9484f3e3a857d7c282d6",
+  "scenarios_sha256": "65ae8a667ac5d1d34b2c17cf412a05c8f03e63f3eabccdfc87a65d3d67342380",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -19003,6 +19003,140 @@
           "source_key": "australian-securities-and-investments-commission-act-2001",
           "provision": "12GXF",
           "sha256": "5dc82c2ce7efacae448a9ee4627538b28b3265ad0551170f270734b6942ab488"
+        }
+      ]
+    },
+    {
+      "id": "asic-12gy-provider",
+      "interpretation": "The prescribed-provider exclusion prevents the notice route for that claim.",
+      "expect": "disjoint",
+      "assignments": 32,
+      "enabled": 1,
+      "barred": 16,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_12gy_notice",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "12GY",
+          "sha256": "aed5ee9051e77f554192ef2e5d47a5a04d99d29ef6d71a22bc42472f17ebf44b"
+        }
+      ]
+    },
+    {
+      "id": "asic-12gyc-knowledge",
+      "interpretation": "Information the person could not have known was false or misleading is excepted.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_12gyc_information",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "12GYC",
+          "sha256": "5766d13a5eede8ee5383e3c5f090b46289cc2df82d9e05fb4386c1b47aa127e8"
+        },
+        {
+          "id": "asic_12gyc_unknown",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "12GYC",
+          "sha256": "15b03d8c4330bc1680a78493c57ec53c3e70ed506ae6ed7035f7a0f57e1cd3c8"
+        }
+      ]
+    },
+    {
+      "id": "asic-12gyc-document",
+      "interpretation": "The specified accompanying statement excepts production of the document.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_12gyc_document",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "12GYC",
+          "sha256": "a9a4cbf04b485078bd9383c1b33f2feab77ed6d34c7368953c9094e781e2f824"
+        },
+        {
+          "id": "asic_12gyc_statement",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "12GYC",
+          "sha256": "eaeafce64ea2f857aff5ea19f743f0e227ecf86c46f23acd7c2fa7251b437c93"
+        }
+      ]
+    },
+    {
+      "id": "asic-12gyb-privilege",
+      "interpretation": "The general compliance duty and the particular-material privilege can coincide.",
+      "expect": "overlap",
+      "assignments": 16,
+      "enabled": 8,
+      "barred": 2,
+      "overlap": 1,
+      "witnesses": [
+        {
+          "given": true,
+          "individual": true,
+          "particular": true,
+          "risk": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_12gyb_duty",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "12GYB",
+          "sha256": "2ba14a2533ffbed49c112303ea3a3bd8ee515790036147afcc45cdf43cee2824"
+        },
+        {
+          "id": "asic_12gyb_privilege",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "12GYB",
+          "sha256": "fd21d979a8c9f7ae1d287bffd5915c4cd3eb82a42c83a936a6370f5819e95421"
+        }
+      ]
+    },
+    {
+      "id": "asic-12gya-request-extension",
+      "interpretation": "A timely application and written extension may coincide, but application alone does not extend time.",
+      "expect": "overlap",
+      "assignments": 32,
+      "enabled": 4,
+      "barred": 8,
+      "overlap": 1,
+      "witnesses": [
+        {
+          "notice": true,
+          "written": true,
+          "timely": true,
+          "asicWritten": true,
+          "givenToPerson": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_12gya_apply",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "12GYA",
+          "sha256": "5848ed26685051483c1d4a2e2953746f94d3035f0bcce501c09aad8e710c056f"
+        },
+        {
+          "id": "asic_12gya_extend",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "12GYA",
+          "sha256": "796b72e80cd6d7487fdd8048a67ddb0c44b3d2235bafebe73291c45406104cf1"
         }
       ]
     }

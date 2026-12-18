@@ -40193,6 +40193,115 @@
               "sha256": "c17c4cf5bf5df54ebf9a202f67b2178d728ecd79802438d54411699ceeb4ee0e"
             }
           }
+        },
+        "12GY": {
+          "provision_key": "v3:b260ccffd34e979f027929de0c3ebba576ca5590bc63055596119bbee264dc2d",
+          "text_sha256": "a5fea7096ca87075fbe259b0658cda3b88b7697e30db99597b617f305a652c7a",
+          "passages": {
+            "12GY": {
+              "start": 0,
+              "end": 2289,
+              "sha256": "a5fea7096ca87075fbe259b0658cda3b88b7697e30db99597b617f305a652c7a"
+            },
+            "12GY(1)": {
+              "start": 54,
+              "end": 252,
+              "sha256": "3faf39a66acc6d42ef855f4a5d35e11932666aaddcf75617f48a692c6387f809"
+            },
+            "12GY(2)": {
+              "start": 253,
+              "end": 1027,
+              "sha256": "6aed64397e45732c078f3a4f8411100c71773020bfae5181565a3aaf4fd70f47"
+            },
+            "12GY(3)": {
+              "start": 1028,
+              "end": 1352,
+              "sha256": "5a52ab171ce1d477a243c2a163acb3e659b38802f22edd1d824bce22e071b7df"
+            },
+            "12GY(4)": {
+              "start": 1353,
+              "end": 1542,
+              "sha256": "f3d5689b4dec3d564eb81e815995d7c875db4ff36fd3f7f3a7d916129df745c2"
+            },
+            "12GY(5)": {
+              "start": 1543,
+              "end": 1635,
+              "sha256": "6196cd067fd3f000f5162de653efef89eec62856cb48e5e3529d8c4b8615ba5d"
+            },
+            "12GY(6)": {
+              "start": 1636,
+              "end": 2289,
+              "sha256": "c22aaff23a3806db43de3676d3e767accf051dcb5792f69f3830f6684d11ad5d"
+            }
+          }
+        },
+        "12GYA": {
+          "provision_key": "v3:66649632f4dcb3a95ae7b56bba8102065d42f4121d584978fb0682fe571e29df",
+          "text_sha256": "023f1a892b660b9d70fe12c9f4be06387ceec5dee0e7596705d5323f6cf244f6",
+          "passages": {
+            "12GYA": {
+              "start": 0,
+              "end": 406,
+              "sha256": "023f1a892b660b9d70fe12c9f4be06387ceec5dee0e7596705d5323f6cf244f6"
+            },
+            "12GYA(1)": {
+              "start": 66,
+              "end": 282,
+              "sha256": "181d08955cfd689bcf7b0d2446fba74319ed77874ff404c045a510b6bd2be19c"
+            },
+            "12GYA(2)": {
+              "start": 283,
+              "end": 406,
+              "sha256": "6409ddbf931f178a0a9066fd6950cc5659316a2364d2be6a313e99a16ddd4fca"
+            }
+          }
+        },
+        "12GYB": {
+          "provision_key": "v3:47dbdaa0fcb6f07ffa3c7ea37f1935de2a56d1928054ca7a8c0af05ec835e338",
+          "text_sha256": "a090f49207b09bf1f95a367c0cfbc7006478fe951e84e8a6d855cd2dd184229a",
+          "passages": {
+            "12GYB": {
+              "start": 0,
+              "end": 744,
+              "sha256": "a090f49207b09bf1f95a367c0cfbc7006478fe951e84e8a6d855cd2dd184229a"
+            },
+            "12GYB(1)": {
+              "start": 45,
+              "end": 181,
+              "sha256": "925ec9b1ae571191e7f6f8e7ee9d18d28b2fa40ebfe151e23221bb606ac598df"
+            },
+            "12GYB(2)": {
+              "start": 182,
+              "end": 428,
+              "sha256": "9f673cd9e5febe3fb9344ba7c941a92b7b9561a8acaa45857e49c9afb0e49cff"
+            },
+            "12GYB(3)": {
+              "start": 429,
+              "end": 744,
+              "sha256": "712c54104cb73052f6dd3aff5111af6e44b893d0fcbcb7828b43d27e9c8ef6be"
+            }
+          }
+        },
+        "12GYC": {
+          "provision_key": "v3:318053bf9a2b1b1619cc22cc01702e104ee594216ef6d7f0223c89817acfb986",
+          "text_sha256": "58241d1cc62582339ceef5ef83cf1e7e4135bb0a11fdfcb61933a0e0f093871f",
+          "passages": {
+            "12GYC": {
+              "start": 0,
+              "end": 568,
+              "sha256": "58241d1cc62582339ceef5ef83cf1e7e4135bb0a11fdfcb61933a0e0f093871f"
+            },
+            "12GYC(1)": {
+              "start": 43,
+              "end": 262,
+              "sha256": "390ccc22bbead73b677e51f18d75bb7d6c9ad3047c2d3eb89d29f63e720c5e44"
+            },
+            "12GYC(2)": {
+              "start": 263,
+              "end": 568,
+              "sha256": "5c435c5c41661a51956490109dc6b4539c84f55f7883a7105137ca684f2f1858"
+            }
+          }
         }
       },
       "rule_passages": {
@@ -41073,6 +41182,66 @@
         ],
         "asic_12gxh_discretion": [
           "12GXH"
+        ],
+        "asic_12gy_scope": [
+          "12GY(1)"
+        ],
+        "asic_12gy_provider_exception": [
+          "12GY(6)"
+        ],
+        "asic_12gy_notice": [
+          "12GY(2)"
+        ],
+        "asic_12gy_support": [
+          "12GY(2)"
+        ],
+        "asic_12gy_supply": [
+          "12GY(2)"
+        ],
+        "asic_12gy_specified": [
+          "12GY(3)"
+        ],
+        "asic_12gy_content": [
+          "12GY(4)"
+        ],
+        "asic_12gy_multiple": [
+          "12GY(5)"
+        ],
+        "asic_12gy_days": [
+          "12GY(2)"
+        ],
+        "asic_12gya_apply": [
+          "12GYA(1)"
+        ],
+        "asic_12gya_days": [
+          "12GYA(1)"
+        ],
+        "asic_12gya_extend": [
+          "12GYA(2)"
+        ],
+        "asic_12gyb_duty": [
+          "12GYB(1)"
+        ],
+        "asic_12gyb_days": [
+          "12GYB(2)"
+        ],
+        "asic_12gyb_extended": [
+          "12GYB(2)"
+        ],
+        "asic_12gyb_privilege": [
+          "12GYB(3)"
+        ],
+        "asic_12gyc_information": [
+          "12GYC(1)"
+        ],
+        "asic_12gyc_document": [
+          "12GYC(1)"
+        ],
+        "asic_12gyc_unknown": [
+          "12GYC(2)"
+        ],
+        "asic_12gyc_statement": [
+          "12GYC(2)"
         ]
       }
     }

@@ -5701,6 +5701,354 @@ theorem asic_12gxh_discretion_depends_on_courtFoundContravention :
 theorem asic_12gxh_discretion_rejecting_assignment :
     asic_12gxh_discretion false = false := rfl
 
+/- Reviewed on 2026-12-18. The claim or representation must promote or apparently be intended to promote a supply or possible supply of financial services by any person.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GC — Substantiation notices / section 12GY ASIC may require claims to be substantiated etc. / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: a5fea7096ca87075fbe259b0658cda3b88b7697e30db99597b617f305a652c7a. -/
+def asic_12gy_scope (claimOrRepresentation promotesOrApparentlyIntended financialServices supplyOrPossible : Bool) : Bool :=
+  (claimOrRepresentation && promotesOrApparentlyIntended && financialServices && supplyOrPossible)
+theorem asic_12gy_scope_satisfying_assignment :
+    asic_12gy_scope true true true true = true := rfl
+theorem asic_12gy_scope_depends_on_claimOrRepresentation :
+    (asic_12gy_scope false true true true = false) ∧
+      asic_12gy_scope true true true true = true := by constructor <;> rfl
+theorem asic_12gy_scope_depends_on_promotesOrApparentlyIntended :
+    (asic_12gy_scope true false true true = false) ∧
+      asic_12gy_scope true true true true = true := by constructor <;> rfl
+theorem asic_12gy_scope_depends_on_financialServices :
+    (asic_12gy_scope true true false true = false) ∧
+      asic_12gy_scope true true true true = true := by constructor <;> rfl
+theorem asic_12gy_scope_depends_on_supplyOrPossible :
+    (asic_12gy_scope true true true false = false) ∧
+      asic_12gy_scope true true true true = true := by constructor <;> rfl
+theorem asic_12gy_scope_rejecting_assignment :
+    asic_12gy_scope false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The exclusion applies claim by claim to a prescribed information provider publishing for another in its information business, with no commercial relationship beyond the specified publishing or financial services purposes.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GC — Substantiation notices / section 12GY ASIC may require claims to be substantiated etc. / subsection (6).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: a5fea7096ca87075fbe259b0658cda3b88b7697e30db99597b617f305a652c7a. -/
+def asic_12gy_provider_exception (prescribedProvider publishedForAnother inInformationBusiness noOtherCommercialRelationship : Bool) : Bool :=
+  (prescribedProvider && publishedForAnother && inInformationBusiness && noOtherCommercialRelationship)
+theorem asic_12gy_provider_exception_satisfying_assignment :
+    asic_12gy_provider_exception true true true true = true := rfl
+theorem asic_12gy_provider_exception_depends_on_prescribedProvider :
+    (asic_12gy_provider_exception false true true true = false) ∧
+      asic_12gy_provider_exception true true true true = true := by constructor <;> rfl
+theorem asic_12gy_provider_exception_depends_on_publishedForAnother :
+    (asic_12gy_provider_exception true false true true = false) ∧
+      asic_12gy_provider_exception true true true true = true := by constructor <;> rfl
+theorem asic_12gy_provider_exception_depends_on_inInformationBusiness :
+    (asic_12gy_provider_exception true true false true = false) ∧
+      asic_12gy_provider_exception true true true true = true := by constructor <;> rfl
+theorem asic_12gy_provider_exception_depends_on_noOtherCommercialRelationship :
+    (asic_12gy_provider_exception true true true false = false) ∧
+      asic_12gy_provider_exception true true true true = true := by constructor <;> rfl
+theorem asic_12gy_provider_exception_rejecting_assignment :
+    asic_12gy_provider_exception false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. ASIC may give the maker a written notice requiring one or more of the specified things.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GC — Substantiation notices / section 12GY ASIC may require claims to be substantiated etc. / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: a5fea7096ca87075fbe259b0658cda3b88b7697e30db99597b617f305a652c7a. -/
+def asic_12gy_notice (scope providerExcluded maker written oneOrMoreRequirements : Bool) : Bool :=
+  (scope && (!providerExcluded) && maker && written && oneOrMoreRequirements)
+theorem asic_12gy_notice_satisfying_assignment :
+    asic_12gy_notice true false true true true = true := rfl
+theorem asic_12gy_notice_depends_on_scope :
+    (asic_12gy_notice false false true true true = false) ∧
+      asic_12gy_notice true false true true true = true := by constructor <;> rfl
+theorem asic_12gy_notice_depends_on_providerExcluded :
+    (asic_12gy_notice true false true true true = true) ∧
+      asic_12gy_notice true true true true true = false := by constructor <;> rfl
+theorem asic_12gy_notice_depends_on_maker :
+    (asic_12gy_notice true false false true true = false) ∧
+      asic_12gy_notice true false true true true = true := by constructor <;> rfl
+theorem asic_12gy_notice_depends_on_written :
+    (asic_12gy_notice true false true false true = false) ∧
+      asic_12gy_notice true false true true true = true := by constructor <;> rfl
+theorem asic_12gy_notice_depends_on_oneOrMoreRequirements :
+    (asic_12gy_notice true false true true false = false) ∧
+      asic_12gy_notice true false true true true = true := by constructor <;> rfl
+theorem asic_12gy_notice_rejecting_assignment :
+    asic_12gy_notice false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Paragraph (2)(a) concerns information or documents capable of substantiating or supporting the claim.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GC — Substantiation notices / section 12GY ASIC may require claims to be substantiated etc. / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: a5fea7096ca87075fbe259b0658cda3b88b7697e30db99597b617f305a652c7a. -/
+def asic_12gy_support (couldSubstantiateOrSupport : Bool) : Bool :=
+  couldSubstantiateOrSupport
+theorem asic_12gy_support_satisfying_assignment :
+    asic_12gy_support true = true := rfl
+theorem asic_12gy_support_depends_on_couldSubstantiateOrSupport :
+    (asic_12gy_support false = false) ∧
+      asic_12gy_support true = true := by constructor <;> rfl
+theorem asic_12gy_support_rejecting_assignment :
+    asic_12gy_support false = false := rfl
+
+/- Reviewed on 2026-12-18. Paragraph (2)(b) concerns quantities and period of ability to supply, whether or not the claim relates to them.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GC — Substantiation notices / section 12GY ASIC may require claims to be substantiated etc. / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: a5fea7096ca87075fbe259b0658cda3b88b7697e30db99597b617f305a652c7a. -/
+def asic_12gy_supply (couldSubstantiateQuantitiesAndPeriod : Bool) : Bool :=
+  couldSubstantiateQuantitiesAndPeriod
+theorem asic_12gy_supply_satisfying_assignment :
+    asic_12gy_supply true = true := rfl
+theorem asic_12gy_supply_depends_on_couldSubstantiateQuantitiesAndPeriod :
+    (asic_12gy_supply false = false) ∧
+      asic_12gy_supply true = true := by constructor <;> rfl
+theorem asic_12gy_supply_rejecting_assignment :
+    asic_12gy_supply false = false := rfl
+
+/- Reviewed on 2026-12-18. A specified kind must be one ASIC is satisfied is relevant to substantiating the claim or supply quantities or period.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GC — Substantiation notices / section 12GY ASIC may require claims to be substantiated etc. / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: a5fea7096ca87075fbe259b0658cda3b88b7697e30db99597b617f305a652c7a. -/
+def asic_12gy_specified (asicSatisfiedRelevantToClaim asicSatisfiedRelevantToSupply : Bool) : Bool :=
+  (asicSatisfiedRelevantToClaim || asicSatisfiedRelevantToSupply)
+theorem asic_12gy_specified_satisfying_assignment :
+    asic_12gy_specified false true = true := rfl
+theorem asic_12gy_specified_depends_on_asicSatisfiedRelevantToClaim :
+    (asic_12gy_specified false false = false) ∧
+      asic_12gy_specified true false = true := by constructor <;> rfl
+theorem asic_12gy_specified_depends_on_asicSatisfiedRelevantToSupply :
+    (asic_12gy_specified false false = false) ∧
+      asic_12gy_specified false true = true := by constructor <;> rfl
+theorem asic_12gy_specified_rejecting_assignment :
+    asic_12gy_specified false false = false := rfl
+
+/- Reviewed on 2026-12-18. The notice names the recipient, specifies the claim or representation and explains sections 12GYA–12GYC.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GC — Substantiation notices / section 12GY ASIC may require claims to be substantiated etc. / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: a5fea7096ca87075fbe259b0658cda3b88b7697e30db99597b617f305a652c7a. -/
+def asic_12gy_content (recipientName claimSpecified effectsExplained : Bool) : Bool :=
+  (recipientName && claimSpecified && effectsExplained)
+theorem asic_12gy_content_satisfying_assignment :
+    asic_12gy_content true true true = true := rfl
+theorem asic_12gy_content_depends_on_recipientName :
+    (asic_12gy_content false true true = false) ∧
+      asic_12gy_content true true true = true := by constructor <;> rfl
+theorem asic_12gy_content_depends_on_claimSpecified :
+    (asic_12gy_content true false true = false) ∧
+      asic_12gy_content true true true = true := by constructor <;> rfl
+theorem asic_12gy_content_depends_on_effectsExplained :
+    (asic_12gy_content true true false = false) ∧
+      asic_12gy_content true true true = true := by constructor <;> rfl
+theorem asic_12gy_content_rejecting_assignment :
+    asic_12gy_content false false false = false := rfl
+
+/- Reviewed on 2026-12-18. A notice may relate to more than one claim made by the person.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GC — Substantiation notices / section 12GY ASIC may require claims to be substantiated etc. / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: a5fea7096ca87075fbe259b0658cda3b88b7697e30db99597b617f305a652c7a. -/
+def asic_12gy_multiple (claimsMadeBySamePerson : Bool) : Bool :=
+  claimsMadeBySamePerson
+theorem asic_12gy_multiple_satisfying_assignment :
+    asic_12gy_multiple true = true := rfl
+theorem asic_12gy_multiple_depends_on_claimsMadeBySamePerson :
+    (asic_12gy_multiple false = false) ∧
+      asic_12gy_multiple true = true := by constructor <;> rfl
+theorem asic_12gy_multiple_rejecting_assignment :
+    asic_12gy_multiple false = false := rfl
+
+/- Reviewed on 2026-12-18. The notice requires compliance within 21 days after it is given.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GC — Substantiation notices / section 12GY ASIC may require claims to be substantiated etc. / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: a5fea7096ca87075fbe259b0658cda3b88b7697e30db99597b617f305a652c7a. -/
+/-- The source amount is expressed in days. -/
+def asic_12gy_days : Nat := 21
+theorem asic_12gy_days_equals_21 : asic_12gy_days = 21 := rfl
+
+/- Reviewed on 2026-12-18. A recipient may apply in writing within 21 days after the notice was given.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GC — Substantiation notices / section 12GYA Extending periods for complying with substantiation notices / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 023f1a892b660b9d70fe12c9f4be06387ceec5dee0e7596705d5323f6cf244f6. -/
+def asic_12gya_apply (noticeGiven written within21Days : Bool) : Bool :=
+  (noticeGiven && written && within21Days)
+theorem asic_12gya_apply_satisfying_assignment :
+    asic_12gya_apply true true true = true := rfl
+theorem asic_12gya_apply_depends_on_noticeGiven :
+    (asic_12gya_apply false true true = false) ∧
+      asic_12gya_apply true true true = true := by constructor <;> rfl
+theorem asic_12gya_apply_depends_on_written :
+    (asic_12gya_apply true false true = false) ∧
+      asic_12gya_apply true true true = true := by constructor <;> rfl
+theorem asic_12gya_apply_depends_on_within21Days :
+    (asic_12gya_apply true true false = false) ∧
+      asic_12gya_apply true true true = true := by constructor <;> rfl
+theorem asic_12gya_apply_rejecting_assignment :
+    asic_12gya_apply false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The application window is 21 days after the notice was given.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GC — Substantiation notices / section 12GYA Extending periods for complying with substantiation notices / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 023f1a892b660b9d70fe12c9f4be06387ceec5dee0e7596705d5323f6cf244f6. -/
+/-- The source amount is expressed in days. -/
+def asic_12gya_days : Nat := 21
+theorem asic_12gya_days_equals_21 : asic_12gya_days = 21 := rfl
+
+/- Reviewed on 2026-12-18. ASIC may extend the compliance period by written notice given to the person.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GC — Substantiation notices / section 12GYA Extending periods for complying with substantiation notices / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 023f1a892b660b9d70fe12c9f4be06387ceec5dee0e7596705d5323f6cf244f6. -/
+def asic_12gya_extend (writtenNotice givenToPerson : Bool) : Bool :=
+  (writtenNotice && givenToPerson)
+theorem asic_12gya_extend_satisfying_assignment :
+    asic_12gya_extend true true = true := rfl
+theorem asic_12gya_extend_depends_on_writtenNotice :
+    (asic_12gya_extend false true = false) ∧
+      asic_12gya_extend true true = true := by constructor <;> rfl
+theorem asic_12gya_extend_depends_on_givenToPerson :
+    (asic_12gya_extend true false = false) ∧
+      asic_12gya_extend true true = true := by constructor <;> rfl
+theorem asic_12gya_extend_rejecting_assignment :
+    asic_12gya_extend false false = false := rfl
+
+/- Reviewed on 2026-12-18. A recipient must comply within the compliance period subject to subsection (3).
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GC — Substantiation notices / section 12GYB Compliance with substantiation notices / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: a090f49207b09bf1f95a367c0cfbc7006478fe951e84e8a6d855cd2dd184229a. -/
+def asic_12gyb_duty (noticeGiven : Bool) : Bool :=
+  noticeGiven
+theorem asic_12gyb_duty_satisfying_assignment :
+    asic_12gyb_duty true = true := rfl
+theorem asic_12gyb_duty_depends_on_noticeGiven :
+    (asic_12gyb_duty false = false) ∧
+      asic_12gyb_duty true = true := by constructor <;> rfl
+theorem asic_12gyb_duty_rejecting_assignment :
+    asic_12gyb_duty false = false := rfl
+
+/- Reviewed on 2026-12-18. The ordinary compliance period is 21 days specified in the notice.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GC — Substantiation notices / section 12GYB Compliance with substantiation notices / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: a090f49207b09bf1f95a367c0cfbc7006478fe951e84e8a6d855cd2dd184229a. -/
+/-- The source amount is expressed in days. -/
+def asic_12gyb_days : Nat := 21
+theorem asic_12gyb_days_equals_21 : asic_12gyb_days = 21 := rfl
+
+/- Reviewed on 2026-12-18. An extension under 12GYA replaces the ordinary period with the period as extended.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GC — Substantiation notices / section 12GYB Compliance with substantiation notices / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: a090f49207b09bf1f95a367c0cfbc7006478fe951e84e8a6d855cd2dd184229a. -/
+def asic_12gyb_extended (extendedUnder12GYA : Bool) : Bool :=
+  extendedUnder12GYA
+theorem asic_12gyb_extended_satisfying_assignment :
+    asic_12gyb_extended true = true := rfl
+theorem asic_12gyb_extended_depends_on_extendedUnder12GYA :
+    (asic_12gyb_extended false = false) ∧
+      asic_12gyb_extended true = true := by constructor <;> rfl
+theorem asic_12gyb_extended_rejecting_assignment :
+    asic_12gyb_extended false = false := rfl
+
+/- Reviewed on 2026-12-18. An individual may refuse or fail to provide particular information or a document on the specified incrimination or penalty ground.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GC — Substantiation notices / section 12GYB Compliance with substantiation notices / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: a090f49207b09bf1f95a367c0cfbc7006478fe951e84e8a6d855cd2dd184229a. -/
+def asic_12gyb_privilege (individual particularInformationOrDocument mightIncriminateOrExposeToPenalty : Bool) : Bool :=
+  (individual && particularInformationOrDocument && mightIncriminateOrExposeToPenalty)
+theorem asic_12gyb_privilege_satisfying_assignment :
+    asic_12gyb_privilege true true true = true := rfl
+theorem asic_12gyb_privilege_depends_on_individual :
+    (asic_12gyb_privilege false true true = false) ∧
+      asic_12gyb_privilege true true true = true := by constructor <;> rfl
+theorem asic_12gyb_privilege_depends_on_particularInformationOrDocument :
+    (asic_12gyb_privilege true false true = false) ∧
+      asic_12gyb_privilege true true true = true := by constructor <;> rfl
+theorem asic_12gyb_privilege_depends_on_mightIncriminateOrExposeToPenalty :
+    (asic_12gyb_privilege true true false = false) ∧
+      asic_12gyb_privilege true true true = true := by constructor <;> rfl
+theorem asic_12gyb_privilege_rejecting_assignment :
+    asic_12gyb_privilege false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Giving false or misleading information in compliance or purported compliance is prohibited subject to subsection (2)(a).
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GC — Substantiation notices / section 12GYC False or misleading information etc. / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 58241d1cc62582339ceef5ef83cf1e7e4135bb0a11fdfcb61933a0e0f093871f. -/
+def asic_12gyc_information (complianceOrPurported falseOrMisleadingInformation couldNotHaveKnown : Bool) : Bool :=
+  (complianceOrPurported && falseOrMisleadingInformation && (!couldNotHaveKnown))
+theorem asic_12gyc_information_satisfying_assignment :
+    asic_12gyc_information true true false = true := rfl
+theorem asic_12gyc_information_depends_on_complianceOrPurported :
+    (asic_12gyc_information false true false = false) ∧
+      asic_12gyc_information true true false = true := by constructor <;> rfl
+theorem asic_12gyc_information_depends_on_falseOrMisleadingInformation :
+    (asic_12gyc_information true false false = false) ∧
+      asic_12gyc_information true true false = true := by constructor <;> rfl
+theorem asic_12gyc_information_depends_on_couldNotHaveKnown :
+    (asic_12gyc_information true true false = true) ∧
+      asic_12gyc_information true true true = false := by constructor <;> rfl
+theorem asic_12gyc_information_rejecting_assignment :
+    asic_12gyc_information false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Producing a document containing false or misleading information is prohibited subject to the accompanying-statement exception.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GC — Substantiation notices / section 12GYC False or misleading information etc. / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 58241d1cc62582339ceef5ef83cf1e7e4135bb0a11fdfcb61933a0e0f093871f. -/
+def asic_12gyc_document (complianceOrPurported documentContainsFalseOrMisleading accompaniedByStatement : Bool) : Bool :=
+  (complianceOrPurported && documentContainsFalseOrMisleading && (!accompaniedByStatement))
+theorem asic_12gyc_document_satisfying_assignment :
+    asic_12gyc_document true true false = true := rfl
+theorem asic_12gyc_document_depends_on_complianceOrPurported :
+    (asic_12gyc_document false true false = false) ∧
+      asic_12gyc_document true true false = true := by constructor <;> rfl
+theorem asic_12gyc_document_depends_on_documentContainsFalseOrMisleading :
+    (asic_12gyc_document true false false = false) ∧
+      asic_12gyc_document true true false = true := by constructor <;> rfl
+theorem asic_12gyc_document_depends_on_accompaniedByStatement :
+    (asic_12gyc_document true true false = true) ∧
+      asic_12gyc_document true true true = false := by constructor <;> rfl
+theorem asic_12gyc_document_rejecting_assignment :
+    asic_12gyc_document false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The section does not apply to information the person could not have known was false or misleading.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GC — Substantiation notices / section 12GYC False or misleading information etc. / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 58241d1cc62582339ceef5ef83cf1e7e4135bb0a11fdfcb61933a0e0f093871f. -/
+def asic_12gyc_unknown (informationCouldNotHaveKnown : Bool) : Bool :=
+  informationCouldNotHaveKnown
+theorem asic_12gyc_unknown_satisfying_assignment :
+    asic_12gyc_unknown true = true := rfl
+theorem asic_12gyc_unknown_depends_on_informationCouldNotHaveKnown :
+    (asic_12gyc_unknown false = false) ∧
+      asic_12gyc_unknown true = true := by constructor <;> rfl
+theorem asic_12gyc_unknown_rejecting_assignment :
+    asic_12gyc_unknown false = false := rfl
+
+/- Reviewed on 2026-12-18. The section does not apply to production of a document accompanied by the person’s statement that the information is false or misleading.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GC — Substantiation notices / section 12GYC False or misleading information etc. / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 58241d1cc62582339ceef5ef83cf1e7e4135bb0a11fdfcb61933a0e0f093871f. -/
+def asic_12gyc_statement (documentAccompaniedByStatementOfFalsityOrMisleading : Bool) : Bool :=
+  documentAccompaniedByStatementOfFalsityOrMisleading
+theorem asic_12gyc_statement_satisfying_assignment :
+    asic_12gyc_statement true = true := rfl
+theorem asic_12gyc_statement_depends_on_documentAccompaniedByStatementOfFalsityOrMisleading :
+    (asic_12gyc_statement false = false) ∧
+      asic_12gyc_statement true = true := by constructor <;> rfl
+theorem asic_12gyc_statement_rejecting_assignment :
+    asic_12gyc_statement false = false := rfl
+
 def asic_12da_base_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
     match inputs with
@@ -8856,5 +9204,209 @@ theorem asic_12gxh_discretion_input_assignments_are_distinct : (booleanAssignmen
 theorem asic_12gxh_discretion_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
 theorem asic_12gxh_discretion_truth_table_true_count : booleanTrueCount asic_12gxh_discretion_truth_table = 1 := by decide
 theorem asic_12gxh_discretion_truth_table_false_count : booleanFalseCount asic_12gxh_discretion_truth_table = 1 := by decide
+
+def asic_12gy_scope_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [claimOrRepresentation, promotesOrApparentlyIntended, financialServices, supplyOrPossible] =>
+        asic_12gy_scope claimOrRepresentation promotesOrApparentlyIntended financialServices supplyOrPossible
+    | _ => false)
+theorem asic_12gy_scope_truth_table_row_count : asic_12gy_scope_truth_table.length = 16 := by simp [asic_12gy_scope_truth_table, booleanAssignments_length]
+theorem asic_12gy_scope_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem asic_12gy_scope_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem asic_12gy_scope_truth_table_true_count : booleanTrueCount asic_12gy_scope_truth_table = 1 := by decide
+theorem asic_12gy_scope_truth_table_false_count : booleanFalseCount asic_12gy_scope_truth_table = 15 := by decide
+
+def asic_12gy_provider_exception_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [prescribedProvider, publishedForAnother, inInformationBusiness, noOtherCommercialRelationship] =>
+        asic_12gy_provider_exception prescribedProvider publishedForAnother inInformationBusiness noOtherCommercialRelationship
+    | _ => false)
+theorem asic_12gy_provider_exception_truth_table_row_count : asic_12gy_provider_exception_truth_table.length = 16 := by simp [asic_12gy_provider_exception_truth_table, booleanAssignments_length]
+theorem asic_12gy_provider_exception_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem asic_12gy_provider_exception_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem asic_12gy_provider_exception_truth_table_true_count : booleanTrueCount asic_12gy_provider_exception_truth_table = 1 := by decide
+theorem asic_12gy_provider_exception_truth_table_false_count : booleanFalseCount asic_12gy_provider_exception_truth_table = 15 := by decide
+
+def asic_12gy_notice_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [scope, providerExcluded, maker, written, oneOrMoreRequirements] =>
+        asic_12gy_notice scope providerExcluded maker written oneOrMoreRequirements
+    | _ => false)
+theorem asic_12gy_notice_truth_table_row_count : asic_12gy_notice_truth_table.length = 32 := by simp [asic_12gy_notice_truth_table, booleanAssignments_length]
+theorem asic_12gy_notice_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem asic_12gy_notice_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem asic_12gy_notice_truth_table_true_count : booleanTrueCount asic_12gy_notice_truth_table = 1 := by decide
+theorem asic_12gy_notice_truth_table_false_count : booleanFalseCount asic_12gy_notice_truth_table = 31 := by decide
+
+def asic_12gy_support_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [couldSubstantiateOrSupport] =>
+        asic_12gy_support couldSubstantiateOrSupport
+    | _ => false)
+theorem asic_12gy_support_truth_table_row_count : asic_12gy_support_truth_table.length = 2 := by simp [asic_12gy_support_truth_table, booleanAssignments_length]
+theorem asic_12gy_support_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem asic_12gy_support_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem asic_12gy_support_truth_table_true_count : booleanTrueCount asic_12gy_support_truth_table = 1 := by decide
+theorem asic_12gy_support_truth_table_false_count : booleanFalseCount asic_12gy_support_truth_table = 1 := by decide
+
+def asic_12gy_supply_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [couldSubstantiateQuantitiesAndPeriod] =>
+        asic_12gy_supply couldSubstantiateQuantitiesAndPeriod
+    | _ => false)
+theorem asic_12gy_supply_truth_table_row_count : asic_12gy_supply_truth_table.length = 2 := by simp [asic_12gy_supply_truth_table, booleanAssignments_length]
+theorem asic_12gy_supply_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem asic_12gy_supply_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem asic_12gy_supply_truth_table_true_count : booleanTrueCount asic_12gy_supply_truth_table = 1 := by decide
+theorem asic_12gy_supply_truth_table_false_count : booleanFalseCount asic_12gy_supply_truth_table = 1 := by decide
+
+def asic_12gy_specified_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [asicSatisfiedRelevantToClaim, asicSatisfiedRelevantToSupply] =>
+        asic_12gy_specified asicSatisfiedRelevantToClaim asicSatisfiedRelevantToSupply
+    | _ => false)
+theorem asic_12gy_specified_truth_table_row_count : asic_12gy_specified_truth_table.length = 4 := by simp [asic_12gy_specified_truth_table, booleanAssignments_length]
+theorem asic_12gy_specified_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_12gy_specified_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_12gy_specified_truth_table_true_count : booleanTrueCount asic_12gy_specified_truth_table = 3 := by decide
+theorem asic_12gy_specified_truth_table_false_count : booleanFalseCount asic_12gy_specified_truth_table = 1 := by decide
+
+def asic_12gy_content_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [recipientName, claimSpecified, effectsExplained] =>
+        asic_12gy_content recipientName claimSpecified effectsExplained
+    | _ => false)
+theorem asic_12gy_content_truth_table_row_count : asic_12gy_content_truth_table.length = 8 := by simp [asic_12gy_content_truth_table, booleanAssignments_length]
+theorem asic_12gy_content_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_12gy_content_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_12gy_content_truth_table_true_count : booleanTrueCount asic_12gy_content_truth_table = 1 := by decide
+theorem asic_12gy_content_truth_table_false_count : booleanFalseCount asic_12gy_content_truth_table = 7 := by decide
+
+def asic_12gy_multiple_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [claimsMadeBySamePerson] =>
+        asic_12gy_multiple claimsMadeBySamePerson
+    | _ => false)
+theorem asic_12gy_multiple_truth_table_row_count : asic_12gy_multiple_truth_table.length = 2 := by simp [asic_12gy_multiple_truth_table, booleanAssignments_length]
+theorem asic_12gy_multiple_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem asic_12gy_multiple_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem asic_12gy_multiple_truth_table_true_count : booleanTrueCount asic_12gy_multiple_truth_table = 1 := by decide
+theorem asic_12gy_multiple_truth_table_false_count : booleanFalseCount asic_12gy_multiple_truth_table = 1 := by decide
+
+def asic_12gya_apply_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [noticeGiven, written, within21Days] =>
+        asic_12gya_apply noticeGiven written within21Days
+    | _ => false)
+theorem asic_12gya_apply_truth_table_row_count : asic_12gya_apply_truth_table.length = 8 := by simp [asic_12gya_apply_truth_table, booleanAssignments_length]
+theorem asic_12gya_apply_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_12gya_apply_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_12gya_apply_truth_table_true_count : booleanTrueCount asic_12gya_apply_truth_table = 1 := by decide
+theorem asic_12gya_apply_truth_table_false_count : booleanFalseCount asic_12gya_apply_truth_table = 7 := by decide
+
+def asic_12gya_extend_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [writtenNotice, givenToPerson] =>
+        asic_12gya_extend writtenNotice givenToPerson
+    | _ => false)
+theorem asic_12gya_extend_truth_table_row_count : asic_12gya_extend_truth_table.length = 4 := by simp [asic_12gya_extend_truth_table, booleanAssignments_length]
+theorem asic_12gya_extend_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_12gya_extend_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_12gya_extend_truth_table_true_count : booleanTrueCount asic_12gya_extend_truth_table = 1 := by decide
+theorem asic_12gya_extend_truth_table_false_count : booleanFalseCount asic_12gya_extend_truth_table = 3 := by decide
+
+def asic_12gyb_duty_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [noticeGiven] =>
+        asic_12gyb_duty noticeGiven
+    | _ => false)
+theorem asic_12gyb_duty_truth_table_row_count : asic_12gyb_duty_truth_table.length = 2 := by simp [asic_12gyb_duty_truth_table, booleanAssignments_length]
+theorem asic_12gyb_duty_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem asic_12gyb_duty_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem asic_12gyb_duty_truth_table_true_count : booleanTrueCount asic_12gyb_duty_truth_table = 1 := by decide
+theorem asic_12gyb_duty_truth_table_false_count : booleanFalseCount asic_12gyb_duty_truth_table = 1 := by decide
+
+def asic_12gyb_extended_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [extendedUnder12GYA] =>
+        asic_12gyb_extended extendedUnder12GYA
+    | _ => false)
+theorem asic_12gyb_extended_truth_table_row_count : asic_12gyb_extended_truth_table.length = 2 := by simp [asic_12gyb_extended_truth_table, booleanAssignments_length]
+theorem asic_12gyb_extended_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem asic_12gyb_extended_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem asic_12gyb_extended_truth_table_true_count : booleanTrueCount asic_12gyb_extended_truth_table = 1 := by decide
+theorem asic_12gyb_extended_truth_table_false_count : booleanFalseCount asic_12gyb_extended_truth_table = 1 := by decide
+
+def asic_12gyb_privilege_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [individual, particularInformationOrDocument, mightIncriminateOrExposeToPenalty] =>
+        asic_12gyb_privilege individual particularInformationOrDocument mightIncriminateOrExposeToPenalty
+    | _ => false)
+theorem asic_12gyb_privilege_truth_table_row_count : asic_12gyb_privilege_truth_table.length = 8 := by simp [asic_12gyb_privilege_truth_table, booleanAssignments_length]
+theorem asic_12gyb_privilege_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_12gyb_privilege_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_12gyb_privilege_truth_table_true_count : booleanTrueCount asic_12gyb_privilege_truth_table = 1 := by decide
+theorem asic_12gyb_privilege_truth_table_false_count : booleanFalseCount asic_12gyb_privilege_truth_table = 7 := by decide
+
+def asic_12gyc_information_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [complianceOrPurported, falseOrMisleadingInformation, couldNotHaveKnown] =>
+        asic_12gyc_information complianceOrPurported falseOrMisleadingInformation couldNotHaveKnown
+    | _ => false)
+theorem asic_12gyc_information_truth_table_row_count : asic_12gyc_information_truth_table.length = 8 := by simp [asic_12gyc_information_truth_table, booleanAssignments_length]
+theorem asic_12gyc_information_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_12gyc_information_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_12gyc_information_truth_table_true_count : booleanTrueCount asic_12gyc_information_truth_table = 1 := by decide
+theorem asic_12gyc_information_truth_table_false_count : booleanFalseCount asic_12gyc_information_truth_table = 7 := by decide
+
+def asic_12gyc_document_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [complianceOrPurported, documentContainsFalseOrMisleading, accompaniedByStatement] =>
+        asic_12gyc_document complianceOrPurported documentContainsFalseOrMisleading accompaniedByStatement
+    | _ => false)
+theorem asic_12gyc_document_truth_table_row_count : asic_12gyc_document_truth_table.length = 8 := by simp [asic_12gyc_document_truth_table, booleanAssignments_length]
+theorem asic_12gyc_document_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_12gyc_document_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_12gyc_document_truth_table_true_count : booleanTrueCount asic_12gyc_document_truth_table = 1 := by decide
+theorem asic_12gyc_document_truth_table_false_count : booleanFalseCount asic_12gyc_document_truth_table = 7 := by decide
+
+def asic_12gyc_unknown_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [informationCouldNotHaveKnown] =>
+        asic_12gyc_unknown informationCouldNotHaveKnown
+    | _ => false)
+theorem asic_12gyc_unknown_truth_table_row_count : asic_12gyc_unknown_truth_table.length = 2 := by simp [asic_12gyc_unknown_truth_table, booleanAssignments_length]
+theorem asic_12gyc_unknown_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem asic_12gyc_unknown_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem asic_12gyc_unknown_truth_table_true_count : booleanTrueCount asic_12gyc_unknown_truth_table = 1 := by decide
+theorem asic_12gyc_unknown_truth_table_false_count : booleanFalseCount asic_12gyc_unknown_truth_table = 1 := by decide
+
+def asic_12gyc_statement_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [documentAccompaniedByStatementOfFalsityOrMisleading] =>
+        asic_12gyc_statement documentAccompaniedByStatementOfFalsityOrMisleading
+    | _ => false)
+theorem asic_12gyc_statement_truth_table_row_count : asic_12gyc_statement_truth_table.length = 2 := by simp [asic_12gyc_statement_truth_table, booleanAssignments_length]
+theorem asic_12gyc_statement_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem asic_12gyc_statement_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem asic_12gyc_statement_truth_table_true_count : booleanTrueCount asic_12gyc_statement_truth_table = 1 := by decide
+theorem asic_12gyc_statement_truth_table_false_count : booleanFalseCount asic_12gyc_statement_truth_table = 1 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

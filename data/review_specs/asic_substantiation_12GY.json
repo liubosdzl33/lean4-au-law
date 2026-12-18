@@ -1,0 +1,254 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "12GY",
+  "provision_key": "v3:b260ccffd34e979f027929de0c3ebba576ca5590bc63055596119bbee264dc2d",
+  "provision_sha256": "a5fea7096ca87075fbe259b0658cda3b88b7697e30db99597b617f305a652c7a",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "12GY": {
+      "start": 0,
+      "end": 2289,
+      "sha256": "a5fea7096ca87075fbe259b0658cda3b88b7697e30db99597b617f305a652c7a"
+    },
+    "12GY(1)": {
+      "start": 54,
+      "end": 252,
+      "sha256": "3faf39a66acc6d42ef855f4a5d35e11932666aaddcf75617f48a692c6387f809"
+    },
+    "12GY(2)": {
+      "start": 253,
+      "end": 1027,
+      "sha256": "6aed64397e45732c078f3a4f8411100c71773020bfae5181565a3aaf4fd70f47"
+    },
+    "12GY(3)": {
+      "start": 1028,
+      "end": 1352,
+      "sha256": "5a52ab171ce1d477a243c2a163acb3e659b38802f22edd1d824bce22e071b7df"
+    },
+    "12GY(4)": {
+      "start": 1353,
+      "end": 1542,
+      "sha256": "f3d5689b4dec3d564eb81e815995d7c875db4ff36fd3f7f3a7d916129df745c2"
+    },
+    "12GY(5)": {
+      "start": 1543,
+      "end": 1635,
+      "sha256": "6196cd067fd3f000f5162de653efef89eec62856cb48e5e3529d8c4b8615ba5d"
+    },
+    "12GY(6)": {
+      "start": 1636,
+      "end": 2289,
+      "sha256": "c22aaff23a3806db43de3676d3e767accf051dcb5792f69f3830f6684d11ad5d"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_12gy_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "claimOrRepresentation",
+        "promotesOrApparentlyIntended",
+        "financialServices",
+        "supplyOrPossible"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "claimOrRepresentation"
+          },
+          {
+            "var": "promotesOrApparentlyIntended"
+          },
+          {
+            "var": "financialServices"
+          },
+          {
+            "var": "supplyOrPossible"
+          }
+        ]
+      },
+      "review_note": "The claim or representation must promote or apparently be intended to promote a supply or possible supply of financial services by any person.",
+      "passage_ids": [
+        "12GY(1)"
+      ]
+    },
+    {
+      "id": "asic_12gy_provider_exception",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "6",
+      "boolean_inputs": [
+        "prescribedProvider",
+        "publishedForAnother",
+        "inInformationBusiness",
+        "noOtherCommercialRelationship"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "prescribedProvider"
+          },
+          {
+            "var": "publishedForAnother"
+          },
+          {
+            "var": "inInformationBusiness"
+          },
+          {
+            "var": "noOtherCommercialRelationship"
+          }
+        ]
+      },
+      "review_note": "The exclusion applies claim by claim to a prescribed information provider publishing for another in its information business, with no commercial relationship beyond the specified publishing or financial services purposes.",
+      "passage_ids": [
+        "12GY(6)"
+      ]
+    },
+    {
+      "id": "asic_12gy_notice",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "scope",
+        "providerExcluded",
+        "maker",
+        "written",
+        "oneOrMoreRequirements"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "scope"
+          },
+          {
+            "not": {
+              "var": "providerExcluded"
+            }
+          },
+          {
+            "var": "maker"
+          },
+          {
+            "var": "written"
+          },
+          {
+            "var": "oneOrMoreRequirements"
+          }
+        ]
+      },
+      "review_note": "ASIC may give the maker a written notice requiring one or more of the specified things.",
+      "passage_ids": [
+        "12GY(2)"
+      ]
+    },
+    {
+      "id": "asic_12gy_support",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "couldSubstantiateOrSupport"
+      ],
+      "formula": {
+        "var": "couldSubstantiateOrSupport"
+      },
+      "review_note": "Paragraph (2)(a) concerns information or documents capable of substantiating or supporting the claim.",
+      "passage_ids": [
+        "12GY(2)"
+      ]
+    },
+    {
+      "id": "asic_12gy_supply",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "couldSubstantiateQuantitiesAndPeriod"
+      ],
+      "formula": {
+        "var": "couldSubstantiateQuantitiesAndPeriod"
+      },
+      "review_note": "Paragraph (2)(b) concerns quantities and period of ability to supply, whether or not the claim relates to them.",
+      "passage_ids": [
+        "12GY(2)"
+      ]
+    },
+    {
+      "id": "asic_12gy_specified",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "asicSatisfiedRelevantToClaim",
+        "asicSatisfiedRelevantToSupply"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "asicSatisfiedRelevantToClaim"
+          },
+          {
+            "var": "asicSatisfiedRelevantToSupply"
+          }
+        ]
+      },
+      "review_note": "A specified kind must be one ASIC is satisfied is relevant to substantiating the claim or supply quantities or period.",
+      "passage_ids": [
+        "12GY(3)"
+      ]
+    },
+    {
+      "id": "asic_12gy_content",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "recipientName",
+        "claimSpecified",
+        "effectsExplained"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "recipientName"
+          },
+          {
+            "var": "claimSpecified"
+          },
+          {
+            "var": "effectsExplained"
+          }
+        ]
+      },
+      "review_note": "The notice names the recipient, specifies the claim or representation and explains sections 12GYA–12GYC.",
+      "passage_ids": [
+        "12GY(4)"
+      ]
+    },
+    {
+      "id": "asic_12gy_multiple",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "claimsMadeBySamePerson"
+      ],
+      "formula": {
+        "var": "claimsMadeBySamePerson"
+      },
+      "review_note": "A notice may relate to more than one claim made by the person.",
+      "passage_ids": [
+        "12GY(5)"
+      ]
+    },
+    {
+      "id": "asic_12gy_days",
+      "kind": "reviewed_natural_constant",
+      "subsection": "2",
+      "value": 21,
+      "unit": "days",
+      "review_note": "The notice requires compliance within 21 days after it is given.",
+      "passage_ids": [
+        "12GY(2)"
+      ]
+    }
+  ]
+}

@@ -31809,6 +31809,193 @@
       },
       "expect": "disjoint",
       "interpretation": "The withdrawal refund requires withdrawal."
+    },
+    {
+      "id": "asic-12gy-provider",
+      "variables": [
+        "scope",
+        "excluded",
+        "maker",
+        "written",
+        "requests"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_12gy_notice",
+          "inputs": {
+            "scope": {
+              "var": "scope"
+            },
+            "providerExcluded": {
+              "var": "excluded"
+            },
+            "maker": {
+              "var": "maker"
+            },
+            "written": {
+              "var": "written"
+            },
+            "oneOrMoreRequirements": {
+              "var": "requests"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "excluded"
+      },
+      "expect": "disjoint",
+      "interpretation": "The prescribed-provider exclusion prevents the notice route for that claim."
+    },
+    {
+      "id": "asic-12gyc-knowledge",
+      "variables": [
+        "compliance",
+        "falseInfo",
+        "unknown"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_12gyc_information",
+          "inputs": {
+            "complianceOrPurported": {
+              "var": "compliance"
+            },
+            "falseOrMisleadingInformation": {
+              "var": "falseInfo"
+            },
+            "couldNotHaveKnown": {
+              "var": "unknown"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "asic_12gyc_unknown",
+          "inputs": {
+            "informationCouldNotHaveKnown": {
+              "var": "unknown"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Information the person could not have known was false or misleading is excepted."
+    },
+    {
+      "id": "asic-12gyc-document",
+      "variables": [
+        "compliance",
+        "falseDoc",
+        "statement"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_12gyc_document",
+          "inputs": {
+            "complianceOrPurported": {
+              "var": "compliance"
+            },
+            "documentContainsFalseOrMisleading": {
+              "var": "falseDoc"
+            },
+            "accompaniedByStatement": {
+              "var": "statement"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "asic_12gyc_statement",
+          "inputs": {
+            "documentAccompaniedByStatementOfFalsityOrMisleading": {
+              "var": "statement"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The specified accompanying statement excepts production of the document."
+    },
+    {
+      "id": "asic-12gyb-privilege",
+      "variables": [
+        "given",
+        "individual",
+        "particular",
+        "risk"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_12gyb_duty",
+          "inputs": {
+            "noticeGiven": {
+              "var": "given"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "asic_12gyb_privilege",
+          "inputs": {
+            "individual": {
+              "var": "individual"
+            },
+            "particularInformationOrDocument": {
+              "var": "particular"
+            },
+            "mightIncriminateOrExposeToPenalty": {
+              "var": "risk"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "The general compliance duty and the particular-material privilege can coincide."
+    },
+    {
+      "id": "asic-12gya-request-extension",
+      "variables": [
+        "notice",
+        "written",
+        "timely",
+        "asicWritten",
+        "givenToPerson"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_12gya_apply",
+          "inputs": {
+            "noticeGiven": {
+              "var": "notice"
+            },
+            "written": {
+              "var": "written"
+            },
+            "within21Days": {
+              "var": "timely"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "asic_12gya_extend",
+          "inputs": {
+            "writtenNotice": {
+              "var": "asicWritten"
+            },
+            "givenToPerson": {
+              "var": "givenToPerson"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "A timely application and written extension may coincide, but application alone does not extend time."
     }
   ]
 }

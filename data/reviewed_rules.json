@@ -167456,6 +167456,488 @@
       "excerpt_sha256": "c17c4cf5bf5df54ebf9a202f67b2178d728ecd79802438d54411699ceeb4ee0e",
       "reviewed_on": "2026-12-18",
       "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GB — Infringement notices / section 12GXH Effect of this Subdivision"
+    },
+    {
+      "id": "asic_12gy_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The claim or representation must promote or apparently be intended to promote a supply or possible supply of financial services by any person.",
+      "boolean_inputs": [
+        "claimOrRepresentation",
+        "promotesOrApparentlyIntended",
+        "financialServices",
+        "supplyOrPossible"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "claimOrRepresentation"
+          },
+          {
+            "var": "promotesOrApparentlyIntended"
+          },
+          {
+            "var": "financialServices"
+          },
+          {
+            "var": "supplyOrPossible"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GY",
+      "provision_key": "v3:b260ccffd34e979f027929de0c3ebba576ca5590bc63055596119bbee264dc2d",
+      "extractor_version": 5,
+      "excerpt_sha256": "a5fea7096ca87075fbe259b0658cda3b88b7697e30db99597b617f305a652c7a",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GC — Substantiation notices / section 12GY ASIC may require claims to be substantiated etc. / subsection (1)"
+    },
+    {
+      "id": "asic_12gy_provider_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The exclusion applies claim by claim to a prescribed information provider publishing for another in its information business, with no commercial relationship beyond the specified publishing or financial services purposes.",
+      "boolean_inputs": [
+        "prescribedProvider",
+        "publishedForAnother",
+        "inInformationBusiness",
+        "noOtherCommercialRelationship"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "prescribedProvider"
+          },
+          {
+            "var": "publishedForAnother"
+          },
+          {
+            "var": "inInformationBusiness"
+          },
+          {
+            "var": "noOtherCommercialRelationship"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GY",
+      "provision_key": "v3:b260ccffd34e979f027929de0c3ebba576ca5590bc63055596119bbee264dc2d",
+      "extractor_version": 5,
+      "excerpt_sha256": "a5fea7096ca87075fbe259b0658cda3b88b7697e30db99597b617f305a652c7a",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GC — Substantiation notices / section 12GY ASIC may require claims to be substantiated etc. / subsection (6)"
+    },
+    {
+      "id": "asic_12gy_notice",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "ASIC may give the maker a written notice requiring one or more of the specified things.",
+      "boolean_inputs": [
+        "scope",
+        "providerExcluded",
+        "maker",
+        "written",
+        "oneOrMoreRequirements"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "scope"
+          },
+          {
+            "not": {
+              "var": "providerExcluded"
+            }
+          },
+          {
+            "var": "maker"
+          },
+          {
+            "var": "written"
+          },
+          {
+            "var": "oneOrMoreRequirements"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GY",
+      "provision_key": "v3:b260ccffd34e979f027929de0c3ebba576ca5590bc63055596119bbee264dc2d",
+      "extractor_version": 5,
+      "excerpt_sha256": "a5fea7096ca87075fbe259b0658cda3b88b7697e30db99597b617f305a652c7a",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GC — Substantiation notices / section 12GY ASIC may require claims to be substantiated etc. / subsection (2)"
+    },
+    {
+      "id": "asic_12gy_support",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph (2)(a) concerns information or documents capable of substantiating or supporting the claim.",
+      "boolean_inputs": [
+        "couldSubstantiateOrSupport"
+      ],
+      "formula": {
+        "var": "couldSubstantiateOrSupport"
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GY",
+      "provision_key": "v3:b260ccffd34e979f027929de0c3ebba576ca5590bc63055596119bbee264dc2d",
+      "extractor_version": 5,
+      "excerpt_sha256": "a5fea7096ca87075fbe259b0658cda3b88b7697e30db99597b617f305a652c7a",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GC — Substantiation notices / section 12GY ASIC may require claims to be substantiated etc. / subsection (2)"
+    },
+    {
+      "id": "asic_12gy_supply",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph (2)(b) concerns quantities and period of ability to supply, whether or not the claim relates to them.",
+      "boolean_inputs": [
+        "couldSubstantiateQuantitiesAndPeriod"
+      ],
+      "formula": {
+        "var": "couldSubstantiateQuantitiesAndPeriod"
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GY",
+      "provision_key": "v3:b260ccffd34e979f027929de0c3ebba576ca5590bc63055596119bbee264dc2d",
+      "extractor_version": 5,
+      "excerpt_sha256": "a5fea7096ca87075fbe259b0658cda3b88b7697e30db99597b617f305a652c7a",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GC — Substantiation notices / section 12GY ASIC may require claims to be substantiated etc. / subsection (2)"
+    },
+    {
+      "id": "asic_12gy_specified",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A specified kind must be one ASIC is satisfied is relevant to substantiating the claim or supply quantities or period.",
+      "boolean_inputs": [
+        "asicSatisfiedRelevantToClaim",
+        "asicSatisfiedRelevantToSupply"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "asicSatisfiedRelevantToClaim"
+          },
+          {
+            "var": "asicSatisfiedRelevantToSupply"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GY",
+      "provision_key": "v3:b260ccffd34e979f027929de0c3ebba576ca5590bc63055596119bbee264dc2d",
+      "extractor_version": 5,
+      "excerpt_sha256": "a5fea7096ca87075fbe259b0658cda3b88b7697e30db99597b617f305a652c7a",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GC — Substantiation notices / section 12GY ASIC may require claims to be substantiated etc. / subsection (3)"
+    },
+    {
+      "id": "asic_12gy_content",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The notice names the recipient, specifies the claim or representation and explains sections 12GYA–12GYC.",
+      "boolean_inputs": [
+        "recipientName",
+        "claimSpecified",
+        "effectsExplained"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "recipientName"
+          },
+          {
+            "var": "claimSpecified"
+          },
+          {
+            "var": "effectsExplained"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GY",
+      "provision_key": "v3:b260ccffd34e979f027929de0c3ebba576ca5590bc63055596119bbee264dc2d",
+      "extractor_version": 5,
+      "excerpt_sha256": "a5fea7096ca87075fbe259b0658cda3b88b7697e30db99597b617f305a652c7a",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GC — Substantiation notices / section 12GY ASIC may require claims to be substantiated etc. / subsection (4)"
+    },
+    {
+      "id": "asic_12gy_multiple",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A notice may relate to more than one claim made by the person.",
+      "boolean_inputs": [
+        "claimsMadeBySamePerson"
+      ],
+      "formula": {
+        "var": "claimsMadeBySamePerson"
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GY",
+      "provision_key": "v3:b260ccffd34e979f027929de0c3ebba576ca5590bc63055596119bbee264dc2d",
+      "extractor_version": 5,
+      "excerpt_sha256": "a5fea7096ca87075fbe259b0658cda3b88b7697e30db99597b617f305a652c7a",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GC — Substantiation notices / section 12GY ASIC may require claims to be substantiated etc. / subsection (5)"
+    },
+    {
+      "id": "asic_12gy_days",
+      "kind": "reviewed_natural_constant",
+      "review_note": "The notice requires compliance within 21 days after it is given.",
+      "unit": "days",
+      "value": 21,
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GY",
+      "provision_key": "v3:b260ccffd34e979f027929de0c3ebba576ca5590bc63055596119bbee264dc2d",
+      "extractor_version": 5,
+      "excerpt_sha256": "a5fea7096ca87075fbe259b0658cda3b88b7697e30db99597b617f305a652c7a",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GC — Substantiation notices / section 12GY ASIC may require claims to be substantiated etc. / subsection (2)"
+    },
+    {
+      "id": "asic_12gya_apply",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A recipient may apply in writing within 21 days after the notice was given.",
+      "boolean_inputs": [
+        "noticeGiven",
+        "written",
+        "within21Days"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "noticeGiven"
+          },
+          {
+            "var": "written"
+          },
+          {
+            "var": "within21Days"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GYA",
+      "provision_key": "v3:66649632f4dcb3a95ae7b56bba8102065d42f4121d584978fb0682fe571e29df",
+      "extractor_version": 5,
+      "excerpt_sha256": "023f1a892b660b9d70fe12c9f4be06387ceec5dee0e7596705d5323f6cf244f6",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GC — Substantiation notices / section 12GYA Extending periods for complying with substantiation notices / subsection (1)"
+    },
+    {
+      "id": "asic_12gya_days",
+      "kind": "reviewed_natural_constant",
+      "review_note": "The application window is 21 days after the notice was given.",
+      "unit": "days",
+      "value": 21,
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GYA",
+      "provision_key": "v3:66649632f4dcb3a95ae7b56bba8102065d42f4121d584978fb0682fe571e29df",
+      "extractor_version": 5,
+      "excerpt_sha256": "023f1a892b660b9d70fe12c9f4be06387ceec5dee0e7596705d5323f6cf244f6",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GC — Substantiation notices / section 12GYA Extending periods for complying with substantiation notices / subsection (1)"
+    },
+    {
+      "id": "asic_12gya_extend",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "ASIC may extend the compliance period by written notice given to the person.",
+      "boolean_inputs": [
+        "writtenNotice",
+        "givenToPerson"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "writtenNotice"
+          },
+          {
+            "var": "givenToPerson"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GYA",
+      "provision_key": "v3:66649632f4dcb3a95ae7b56bba8102065d42f4121d584978fb0682fe571e29df",
+      "extractor_version": 5,
+      "excerpt_sha256": "023f1a892b660b9d70fe12c9f4be06387ceec5dee0e7596705d5323f6cf244f6",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GC — Substantiation notices / section 12GYA Extending periods for complying with substantiation notices / subsection (2)"
+    },
+    {
+      "id": "asic_12gyb_duty",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A recipient must comply within the compliance period subject to subsection (3).",
+      "boolean_inputs": [
+        "noticeGiven"
+      ],
+      "formula": {
+        "var": "noticeGiven"
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GYB",
+      "provision_key": "v3:47dbdaa0fcb6f07ffa3c7ea37f1935de2a56d1928054ca7a8c0af05ec835e338",
+      "extractor_version": 5,
+      "excerpt_sha256": "a090f49207b09bf1f95a367c0cfbc7006478fe951e84e8a6d855cd2dd184229a",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GC — Substantiation notices / section 12GYB Compliance with substantiation notices / subsection (1)"
+    },
+    {
+      "id": "asic_12gyb_days",
+      "kind": "reviewed_natural_constant",
+      "review_note": "The ordinary compliance period is 21 days specified in the notice.",
+      "unit": "days",
+      "value": 21,
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GYB",
+      "provision_key": "v3:47dbdaa0fcb6f07ffa3c7ea37f1935de2a56d1928054ca7a8c0af05ec835e338",
+      "extractor_version": 5,
+      "excerpt_sha256": "a090f49207b09bf1f95a367c0cfbc7006478fe951e84e8a6d855cd2dd184229a",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GC — Substantiation notices / section 12GYB Compliance with substantiation notices / subsection (2)"
+    },
+    {
+      "id": "asic_12gyb_extended",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An extension under 12GYA replaces the ordinary period with the period as extended.",
+      "boolean_inputs": [
+        "extendedUnder12GYA"
+      ],
+      "formula": {
+        "var": "extendedUnder12GYA"
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GYB",
+      "provision_key": "v3:47dbdaa0fcb6f07ffa3c7ea37f1935de2a56d1928054ca7a8c0af05ec835e338",
+      "extractor_version": 5,
+      "excerpt_sha256": "a090f49207b09bf1f95a367c0cfbc7006478fe951e84e8a6d855cd2dd184229a",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GC — Substantiation notices / section 12GYB Compliance with substantiation notices / subsection (2)"
+    },
+    {
+      "id": "asic_12gyb_privilege",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An individual may refuse or fail to provide particular information or a document on the specified incrimination or penalty ground.",
+      "boolean_inputs": [
+        "individual",
+        "particularInformationOrDocument",
+        "mightIncriminateOrExposeToPenalty"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "individual"
+          },
+          {
+            "var": "particularInformationOrDocument"
+          },
+          {
+            "var": "mightIncriminateOrExposeToPenalty"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GYB",
+      "provision_key": "v3:47dbdaa0fcb6f07ffa3c7ea37f1935de2a56d1928054ca7a8c0af05ec835e338",
+      "extractor_version": 5,
+      "excerpt_sha256": "a090f49207b09bf1f95a367c0cfbc7006478fe951e84e8a6d855cd2dd184229a",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GC — Substantiation notices / section 12GYB Compliance with substantiation notices / subsection (3)"
+    },
+    {
+      "id": "asic_12gyc_information",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Giving false or misleading information in compliance or purported compliance is prohibited subject to subsection (2)(a).",
+      "boolean_inputs": [
+        "complianceOrPurported",
+        "falseOrMisleadingInformation",
+        "couldNotHaveKnown"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "complianceOrPurported"
+          },
+          {
+            "var": "falseOrMisleadingInformation"
+          },
+          {
+            "not": {
+              "var": "couldNotHaveKnown"
+            }
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GYC",
+      "provision_key": "v3:318053bf9a2b1b1619cc22cc01702e104ee594216ef6d7f0223c89817acfb986",
+      "extractor_version": 5,
+      "excerpt_sha256": "58241d1cc62582339ceef5ef83cf1e7e4135bb0a11fdfcb61933a0e0f093871f",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GC — Substantiation notices / section 12GYC False or misleading information etc. / subsection (1)"
+    },
+    {
+      "id": "asic_12gyc_document",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Producing a document containing false or misleading information is prohibited subject to the accompanying-statement exception.",
+      "boolean_inputs": [
+        "complianceOrPurported",
+        "documentContainsFalseOrMisleading",
+        "accompaniedByStatement"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "complianceOrPurported"
+          },
+          {
+            "var": "documentContainsFalseOrMisleading"
+          },
+          {
+            "not": {
+              "var": "accompaniedByStatement"
+            }
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GYC",
+      "provision_key": "v3:318053bf9a2b1b1619cc22cc01702e104ee594216ef6d7f0223c89817acfb986",
+      "extractor_version": 5,
+      "excerpt_sha256": "58241d1cc62582339ceef5ef83cf1e7e4135bb0a11fdfcb61933a0e0f093871f",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GC — Substantiation notices / section 12GYC False or misleading information etc. / subsection (1)"
+    },
+    {
+      "id": "asic_12gyc_unknown",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The section does not apply to information the person could not have known was false or misleading.",
+      "boolean_inputs": [
+        "informationCouldNotHaveKnown"
+      ],
+      "formula": {
+        "var": "informationCouldNotHaveKnown"
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GYC",
+      "provision_key": "v3:318053bf9a2b1b1619cc22cc01702e104ee594216ef6d7f0223c89817acfb986",
+      "extractor_version": 5,
+      "excerpt_sha256": "58241d1cc62582339ceef5ef83cf1e7e4135bb0a11fdfcb61933a0e0f093871f",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GC — Substantiation notices / section 12GYC False or misleading information etc. / subsection (2)"
+    },
+    {
+      "id": "asic_12gyc_statement",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The section does not apply to production of a document accompanied by the person’s statement that the information is false or misleading.",
+      "boolean_inputs": [
+        "documentAccompaniedByStatementOfFalsityOrMisleading"
+      ],
+      "formula": {
+        "var": "documentAccompaniedByStatementOfFalsityOrMisleading"
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GYC",
+      "provision_key": "v3:318053bf9a2b1b1619cc22cc01702e104ee594216ef6d7f0223c89817acfb986",
+      "extractor_version": 5,
+      "excerpt_sha256": "58241d1cc62582339ceef5ef83cf1e7e4135bb0a11fdfcb61933a0e0f093871f",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GC — Substantiation notices / section 12GYC False or misleading information etc. / subsection (2)"
     }
   ]
 }

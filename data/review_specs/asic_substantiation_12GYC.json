@@ -1,0 +1,117 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "12GYC",
+  "provision_key": "v3:318053bf9a2b1b1619cc22cc01702e104ee594216ef6d7f0223c89817acfb986",
+  "provision_sha256": "58241d1cc62582339ceef5ef83cf1e7e4135bb0a11fdfcb61933a0e0f093871f",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "12GYC": {
+      "start": 0,
+      "end": 568,
+      "sha256": "58241d1cc62582339ceef5ef83cf1e7e4135bb0a11fdfcb61933a0e0f093871f"
+    },
+    "12GYC(1)": {
+      "start": 43,
+      "end": 262,
+      "sha256": "390ccc22bbead73b677e51f18d75bb7d6c9ad3047c2d3eb89d29f63e720c5e44"
+    },
+    "12GYC(2)": {
+      "start": 263,
+      "end": 568,
+      "sha256": "5c435c5c41661a51956490109dc6b4539c84f55f7883a7105137ca684f2f1858"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_12gyc_information",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "complianceOrPurported",
+        "falseOrMisleadingInformation",
+        "couldNotHaveKnown"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "complianceOrPurported"
+          },
+          {
+            "var": "falseOrMisleadingInformation"
+          },
+          {
+            "not": {
+              "var": "couldNotHaveKnown"
+            }
+          }
+        ]
+      },
+      "review_note": "Giving false or misleading information in compliance or purported compliance is prohibited subject to subsection (2)(a).",
+      "passage_ids": [
+        "12GYC(1)"
+      ]
+    },
+    {
+      "id": "asic_12gyc_document",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "complianceOrPurported",
+        "documentContainsFalseOrMisleading",
+        "accompaniedByStatement"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "complianceOrPurported"
+          },
+          {
+            "var": "documentContainsFalseOrMisleading"
+          },
+          {
+            "not": {
+              "var": "accompaniedByStatement"
+            }
+          }
+        ]
+      },
+      "review_note": "Producing a document containing false or misleading information is prohibited subject to the accompanying-statement exception.",
+      "passage_ids": [
+        "12GYC(1)"
+      ]
+    },
+    {
+      "id": "asic_12gyc_unknown",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "informationCouldNotHaveKnown"
+      ],
+      "formula": {
+        "var": "informationCouldNotHaveKnown"
+      },
+      "review_note": "The section does not apply to information the person could not have known was false or misleading.",
+      "passage_ids": [
+        "12GYC(2)"
+      ]
+    },
+    {
+      "id": "asic_12gyc_statement",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "documentAccompaniedByStatementOfFalsityOrMisleading"
+      ],
+      "formula": {
+        "var": "documentAccompaniedByStatementOfFalsityOrMisleading"
+      },
+      "review_note": "The section does not apply to production of a document accompanied by the person’s statement that the information is false or misleading.",
+      "passage_ids": [
+        "12GYC(2)"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "model_sha256": "22a7bb4cbd1fed014e9046cc3b6d80f86dad99c97c2e338ca86e663777a6f312",
+  "spec_sha256": {
+    "12GY": "4c5926e3f2cad0095c4857a63a2c5ef01278374c7526383ecc733252fcc77d53",
+    "12GYA": "872a9f81670194e93f0952a5b6d3353a62ee2b209dc1ecb0f39ec44ede52374d",
+    "12GYB": "3a459ef61713f5251ee9e84c6c9c45eab0dfea0cb4c1406a018830d783ca877c",
+    "12GYC": "6dd25069815a7a666c778a043c584b4fea6549bb0728595440a2a44dacb6b6e4"
+  },
+  "draft_sha256": "b0853426e0ff4e981b707308a9c4d98baf29aa3b301e88aeaf7f2641eca53edf",
+  "checks": [
+    {
+      "scenario": "scope",
+      "assignments": 16
+    },
+    {
+      "scenario": "provider-exclusion",
+      "assignments": 16
+    },
+    {
+      "scenario": "claim-covered",
+      "assignments": 16
+    },
+    {
+      "scenario": "privilege",
+      "assignments": 8
+    },
+    {
+      "scenario": "must-provide",
+      "assignments": 8
+    },
+    {
+      "scenario": "information",
+      "assignments": 8
+    },
+    {
+      "scenario": "document",
+      "assignments": 8
+    },
+    {
+      "scenario": "extension",
+      "assignments": 4
+    },
+    {
+      "scenario": "supply-request",
+      "assignments": 4
+    },
+    {
+      "scenario": "specified-request",
+      "assignments": 4
+    },
+    {
+      "scenario": "notice",
+      "assignments": 5
+    },
+    {
+      "scenario": "contents",
+      "assignments": 8
+    },
+    {
+      "scenario": "application-window",
+      "assignments": 4
+    },
+    {
+      "scenario": "compliance-window",
+      "assignments": 4
+    }
+  ],
+  "draft_review": [
+    {
+      "provision": "12GY",
+      "note": "The draft turns ASIC's discretion into a mandate and misstates the provider exclusion. It omits the supply and specified-kind routes."
+    },
+    {
+      "provision": "12GYA",
+      "note": "The draft identifies the written application window and discretionary written extension."
+    },
+    {
+      "provision": "12GYB",
+      "note": "The draft identifies the period and privilege. The exception applies to an individual and particular material. Enforcement consequences are outside this section."
+    },
+    {
+      "provision": "12GYC",
+      "note": "The draft captures both exceptions. The knowledge exception requires that the person could not have known, and document production is a separate limb."
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 2212,
+    "generated_tokens": 643,
+    "load_duration_ns": 530289653,
+    "total_duration_ns": 7148341310
+  },
+  "limits": "Relevance, prescribed status, knowledge, privilege and operative extensions are supplied."
+}

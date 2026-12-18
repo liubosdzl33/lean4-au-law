@@ -1,0 +1,46 @@
+{
+  "source_key": "commonwealth-of-australia-constitution-act",
+  "version_id": "C2013Q00005",
+  "source_sha256": "3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b",
+  "provision": "10",
+  "provision_key": "v3:d36106c47a1ff1a04a9041eceffa4dbc0c8c98a704f4ea511269ffd7ebf73dad",
+  "provision_sha256": "2c9a869b2558790718d1dd30bbf3006cc7e94fab5a189de4a733253b79a19c1a",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "10": {
+      "start": 0,
+      "end": 318,
+      "sha256": "2c9a869b2558790718d1dd30bbf3006cc7e94fab5a189de4a733253b79a19c1a"
+    }
+  },
+  "rules": [
+    {
+      "id": "constitution_10_state_elections",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "notOtherwiseProvided",
+        "subjectToConstitution",
+        "practicable"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "notOtherwiseProvided"
+          },
+          {
+            "var": "subjectToConstitution"
+          },
+          {
+            "var": "practicable"
+          }
+        ]
+      },
+      "review_note": "Until Parliament otherwise provides, State laws for elections to the more numerous House apply as nearly as practicable to Senate elections in that State.",
+      "passage_ids": [
+        "10"
+      ]
+    }
+  ]
+}

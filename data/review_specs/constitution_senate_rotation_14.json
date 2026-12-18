@@ -1,0 +1,42 @@
+{
+  "source_key": "commonwealth-of-australia-constitution-act",
+  "version_id": "C2013Q00005",
+  "source_sha256": "3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b",
+  "provision": "14",
+  "provision_key": "v3:20ae13d1508bdb2c326c1ee11035087c43636b306ad5e11aaded1cc2973488a3",
+  "provision_sha256": "f0315b71eae73273812d600eb8ac7c3629f8d020dee5b7f22a468c01bcee796d",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "14": {
+      "start": 0,
+      "end": 285,
+      "sha256": "f0315b71eae73273812d600eb8ac7c3629f8d020dee5b7f22a468c01bcee796d"
+    }
+  },
+  "rules": [
+    {
+      "id": "constitution_14_rotation",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "numberChanged",
+        "necessaryForRotation"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "numberChanged"
+          },
+          {
+            "var": "necessaryForRotation"
+          }
+        ]
+      },
+      "review_note": "When a State’s number of senators changes, Parliament may provide for vacating places as it deems necessary to maintain rotation.",
+      "passage_ids": [
+        "14"
+      ]
+    }
+  ]
+}

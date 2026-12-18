@@ -38399,6 +38399,207 @@
       },
       "expect": "disjoint",
       "interpretation": "Delegation requires a member or staff recipient."
+    },
+    {
+      "id": "constitution-state-election-limit",
+      "variables": [
+        "otherwise",
+        "subject",
+        "practicable"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "constitution_10_state_elections",
+          "inputs": {
+            "notOtherwiseProvided": {
+              "var": "otherwise"
+            },
+            "subjectToConstitution": {
+              "var": "subject"
+            },
+            "practicable": {
+              "var": "practicable"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "subject"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "State election laws operate subject to the Constitution."
+    },
+    {
+      "id": "constitution-state-election-parliament",
+      "variables": [
+        "otherwise",
+        "subject",
+        "practicable"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "constitution_10_state_elections",
+          "inputs": {
+            "notOtherwiseProvided": {
+              "var": "otherwise"
+            },
+            "subjectToConstitution": {
+              "var": "subject"
+            },
+            "practicable": {
+              "var": "practicable"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "otherwise"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The default rule applies until Parliament otherwise provides."
+    },
+    {
+      "id": "constitution-dissolution-writ",
+      "variables": [
+        "dissolution",
+        "proclaimed",
+        "timely"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "constitution_12_writ_deadline",
+          "inputs": {
+            "dissolution": {
+              "var": "dissolution"
+            },
+            "proclaimed": {
+              "var": "proclaimed"
+            },
+            "withinTenDays": {
+              "var": "timely"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "timely"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The dissolution writ must issue within ten days of proclamation."
+    },
+    {
+      "id": "constitution-class-balance",
+      "variables": [
+        "classes",
+        "balanced"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "constitution_13_balance",
+          "inputs": {
+            "twoClasses": {
+              "var": "classes"
+            },
+            "nearlyEqualPracticable": {
+              "var": "balanced"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "balanced"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The two classes must be as nearly equal as practicable."
+    },
+    {
+      "id": "constitution-election-window",
+      "variables": [
+        "before",
+        "within"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "constitution_13_election_window",
+          "inputs": {
+            "beforeVacancy": {
+              "var": "before"
+            },
+            "withinOneYear": {
+              "var": "within"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "before"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The election must precede the vacancy."
+    },
+    {
+      "id": "constitution-election-one-year",
+      "variables": [
+        "before",
+        "within"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "constitution_13_election_window",
+          "inputs": {
+            "beforeVacancy": {
+              "var": "before"
+            },
+            "withinOneYear": {
+              "var": "within"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "within"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The election must be within one year before the vacancy."
+    },
+    {
+      "id": "constitution-rotation-change",
+      "variables": [
+        "changed",
+        "necessary"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "constitution_14_rotation",
+          "inputs": {
+            "numberChanged": {
+              "var": "changed"
+            },
+            "necessaryForRotation": {
+              "var": "necessary"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "changed"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The adjustment power requires a change in State representation."
     }
   ]
 }

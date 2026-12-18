@@ -1,0 +1,86 @@
+{
+  "model_sha256": "ec9992d89cb1fdaca346c08b728cbf09143cf9c019f419961ee414707baa79eb",
+  "spec_sha256": {
+    "10": "2959b2294fc721fceb11edc2bbdf6cc056164bebb6c7b71427f40a84f81a9d1d",
+    "11": "2d25163937b1a9759343dc9627879290d6595b41e4337d2eb6a12d64f2a27229",
+    "12": "35226cf5122fec675611ce2380d2d25b3c85035930bd5f34b82557c3fc2a82ff",
+    "13": "368f11433b2fed88e5fec2cda3fbabee2a7a82207aab115bc6912134ea940de7",
+    "14": "330a6cb92cb43fb339082e34b425586fddf20817b3259da03e506cce8d104407"
+  },
+  "draft_sha256": "06b3d8b42626af66dd97f21acd080f5f61a277465ee73c2ac61544a90deda1ad",
+  "checks": [
+    {
+      "scenario": "proceed11",
+      "assignments": 2
+    },
+    {
+      "scenario": "governor12",
+      "assignments": 2
+    },
+    {
+      "scenario": "stateLaw10",
+      "assignments": 8
+    },
+    {
+      "scenario": "division13",
+      "assignments": 8
+    },
+    {
+      "scenario": "writ12",
+      "assignments": 32
+    },
+    {
+      "scenario": "balance13",
+      "assignments": 4
+    },
+    {
+      "scenario": "window13",
+      "assignments": 4
+    },
+    {
+      "scenario": "rotation14",
+      "assignments": 4
+    },
+    {
+      "scenario": "classCounts13",
+      "assignments": 250
+    },
+    {
+      "scenario": "start13",
+      "assignments": 18
+    },
+    {
+      "scenario": "anniversary13",
+      "assignments": 3
+    }
+  ],
+  "draft_review": [
+    {
+      "provision": "10",
+      "note": "State election laws apply as nearly as practicable, subject to the Constitution and until Parliament otherwise provides."
+    },
+    {
+      "provision": "11",
+      "note": "The Senate may proceed despite a State failing to provide representation."
+    },
+    {
+      "provision": "12",
+      "note": "The Governor may cause writs to issue. Dissolution creates a separate ten-day requirement from proclamation."
+    },
+    {
+      "provision": "13",
+      "note": "The draft omits class balance, the first versus later terms and the precise July service-start rule."
+    },
+    {
+      "provision": "14",
+      "note": "The power concerns vacating places as Parliament deems necessary to maintain regularity when numbers change."
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 1920,
+    "generated_tokens": 786,
+    "load_duration_ns": 660915846,
+    "total_duration_ns": 8506951537
+  },
+  "limits": "Practicability and legally counted periods are supplied. Service starts use the election day's position relative to 1 July. Finite checks do not establish legal correctness."
+}

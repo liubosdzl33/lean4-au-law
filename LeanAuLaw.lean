@@ -540,3 +540,4 @@ import LeanAuLaw.Commonwealth.ASICMemberConditions
 import LeanAuLaw.Commonwealth.ASICActingAndStaff
 import LeanAuLaw.Commonwealth.ASICInterestsAndStaff
 import LeanAuLaw.Commonwealth.ASICConfidentiality
+import LeanAuLaw.Commonwealth.ConstitutionSenateRotation

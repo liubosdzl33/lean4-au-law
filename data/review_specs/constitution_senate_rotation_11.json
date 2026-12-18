@@ -1,0 +1,34 @@
+{
+  "source_key": "commonwealth-of-australia-constitution-act",
+  "version_id": "C2013Q00005",
+  "source_sha256": "3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b",
+  "provision": "11",
+  "provision_key": "v3:bcf61aa8d013235953e7c40467330fe11278594596f5842b48c300f4dea46725",
+  "provision_sha256": "72759b400d9ff8b9d20576ad7336c212763cdb36bc716f7a533ae4c7236a5836",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "11": {
+      "start": 0,
+      "end": 173,
+      "sha256": "72759b400d9ff8b9d20576ad7336c212763cdb36bc716f7a533ae4c7236a5836"
+    }
+  },
+  "rules": [
+    {
+      "id": "constitution_11_proceed",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "stateFailedRepresentation"
+      ],
+      "formula": {
+        "var": "stateFailedRepresentation"
+      },
+      "review_note": "The Senate may proceed with business despite a State failing to provide representation.",
+      "passage_ids": [
+        "11"
+      ]
+    }
+  ]
+}

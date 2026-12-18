@@ -36163,6 +36163,61 @@
               "sha256": "f5add35b8bbf7c04ea732a1584542350b073b650784eb0d89ac8e49b5b25daaf"
             }
           }
+        },
+        "10": {
+          "provision_key": "v3:d36106c47a1ff1a04a9041eceffa4dbc0c8c98a704f4ea511269ffd7ebf73dad",
+          "text_sha256": "2c9a869b2558790718d1dd30bbf3006cc7e94fab5a189de4a733253b79a19c1a",
+          "passages": {
+            "10": {
+              "start": 0,
+              "end": 318,
+              "sha256": "2c9a869b2558790718d1dd30bbf3006cc7e94fab5a189de4a733253b79a19c1a"
+            }
+          }
+        },
+        "11": {
+          "provision_key": "v3:bcf61aa8d013235953e7c40467330fe11278594596f5842b48c300f4dea46725",
+          "text_sha256": "72759b400d9ff8b9d20576ad7336c212763cdb36bc716f7a533ae4c7236a5836",
+          "passages": {
+            "11": {
+              "start": 0,
+              "end": 173,
+              "sha256": "72759b400d9ff8b9d20576ad7336c212763cdb36bc716f7a533ae4c7236a5836"
+            }
+          }
+        },
+        "12": {
+          "provision_key": "v3:3e79e11e8a33aaf94f8bee9550483b1700b1c7d8fb847d9b0b0704ff975ac007",
+          "text_sha256": "0dd3a1114c27973283c0f6aaed960f2e56cb280973ad8fbf0e3d5a5e3d2bd46b",
+          "passages": {
+            "12": {
+              "start": 0,
+              "end": 241,
+              "sha256": "0dd3a1114c27973283c0f6aaed960f2e56cb280973ad8fbf0e3d5a5e3d2bd46b"
+            }
+          }
+        },
+        "13": {
+          "provision_key": "v3:0e563d1acf162914eb2a5556c2c70757b70083ff0f17898e15255e39b82d9b59",
+          "text_sha256": "c598a8d28cd43c41f9b21b3dc7cffc275fddacd84ca58083e6f83e2bd8eef354",
+          "passages": {
+            "13": {
+              "start": 0,
+              "end": 1078,
+              "sha256": "c598a8d28cd43c41f9b21b3dc7cffc275fddacd84ca58083e6f83e2bd8eef354"
+            }
+          }
+        },
+        "14": {
+          "provision_key": "v3:20ae13d1508bdb2c326c1ee11035087c43636b306ad5e11aaded1cc2973488a3",
+          "text_sha256": "f0315b71eae73273812d600eb8ac7c3629f8d020dee5b7f22a468c01bcee796d",
+          "passages": {
+            "14": {
+              "start": 0,
+              "end": 285,
+              "sha256": "f0315b71eae73273812d600eb8ac7c3629f8d020dee5b7f22a468c01bcee796d"
+            }
+          }
         }
       },
       "rule_passages": {
@@ -36279,6 +36334,51 @@
         ],
         "constitution_other_venue": [
           "80"
+        ],
+        "constitution_10_state_elections": [
+          "10"
+        ],
+        "constitution_11_proceed": [
+          "11"
+        ],
+        "constitution_12_writ_power": [
+          "12"
+        ],
+        "constitution_12_writ_deadline": [
+          "12"
+        ],
+        "constitution_12_writ_days": [
+          "12"
+        ],
+        "constitution_13_classes": [
+          "13"
+        ],
+        "constitution_13_balance": [
+          "13"
+        ],
+        "constitution_13_election_window": [
+          "13"
+        ],
+        "constitution_13_preceding": [
+          "13"
+        ],
+        "constitution_13_first_years": [
+          "13"
+        ],
+        "constitution_13_regular_years": [
+          "13"
+        ],
+        "constitution_13_window_years": [
+          "13"
+        ],
+        "constitution_13_service_month": [
+          "13"
+        ],
+        "constitution_13_service_day": [
+          "13"
+        ],
+        "constitution_14_rotation": [
+          "14"
         ]
       }
     },

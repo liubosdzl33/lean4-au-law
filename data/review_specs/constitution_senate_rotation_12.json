@@ -1,0 +1,72 @@
+{
+  "source_key": "commonwealth-of-australia-constitution-act",
+  "version_id": "C2013Q00005",
+  "source_sha256": "3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b",
+  "provision": "12",
+  "provision_key": "v3:3e79e11e8a33aaf94f8bee9550483b1700b1c7d8fb847d9b0b0704ff975ac007",
+  "provision_sha256": "0dd3a1114c27973283c0f6aaed960f2e56cb280973ad8fbf0e3d5a5e3d2bd46b",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "12": {
+      "start": 0,
+      "end": 241,
+      "sha256": "0dd3a1114c27973283c0f6aaed960f2e56cb280973ad8fbf0e3d5a5e3d2bd46b"
+    }
+  },
+  "rules": [
+    {
+      "id": "constitution_12_writ_power",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "stateGovernor"
+      ],
+      "formula": {
+        "var": "stateGovernor"
+      },
+      "review_note": "A State Governor may cause writs for Senate elections in that State.",
+      "passage_ids": [
+        "12"
+      ]
+    },
+    {
+      "id": "constitution_12_writ_deadline",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "dissolution",
+        "proclaimed",
+        "withinTenDays"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "dissolution"
+          },
+          {
+            "var": "proclaimed"
+          },
+          {
+            "var": "withinTenDays"
+          }
+        ]
+      },
+      "review_note": "On dissolution the writs must issue within ten days from the proclamation.",
+      "passage_ids": [
+        "12"
+      ]
+    },
+    {
+      "id": "constitution_12_writ_days",
+      "kind": "reviewed_natural_constant",
+      "subsection": null,
+      "value": 10,
+      "unit": "days",
+      "review_note": "The dissolution writ deadline is ten days from proclamation.",
+      "passage_ids": [
+        "12"
+      ]
+    }
+  ]
+}

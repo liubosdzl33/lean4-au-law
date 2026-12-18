@@ -1,0 +1,174 @@
+{
+  "source_key": "commonwealth-of-australia-constitution-act",
+  "version_id": "C2013Q00005",
+  "source_sha256": "3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b",
+  "provision": "13",
+  "provision_key": "v3:0e563d1acf162914eb2a5556c2c70757b70083ff0f17898e15255e39b82d9b59",
+  "provision_sha256": "c598a8d28cd43c41f9b21b3dc7cffc275fddacd84ca58083e6f83e2bd8eef354",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "13": {
+      "start": 0,
+      "end": 1078,
+      "sha256": "c598a8d28cd43c41f9b21b3dc7cffc275fddacd84ca58083e6f83e2bd8eef354"
+    }
+  },
+  "rules": [
+    {
+      "id": "constitution_13_classes",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "firstMeeting",
+        "firstAfterDissolution",
+        "asSoonAsMayBe"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "var": "firstMeeting"
+              },
+              {
+                "var": "firstAfterDissolution"
+              }
+            ]
+          },
+          {
+            "var": "asSoonAsMayBe"
+          }
+        ]
+      },
+      "review_note": "After the first Senate meeting and the first meeting following dissolution, senators for each State are divided into two classes.",
+      "passage_ids": [
+        "13"
+      ]
+    },
+    {
+      "id": "constitution_13_balance",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "twoClasses",
+        "nearlyEqualPracticable"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "twoClasses"
+          },
+          {
+            "var": "nearlyEqualPracticable"
+          }
+        ]
+      },
+      "review_note": "The classes must be as nearly equal in number as practicable.",
+      "passage_ids": [
+        "13"
+      ]
+    },
+    {
+      "id": "constitution_13_election_window",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "beforeVacancy",
+        "withinOneYear"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "beforeVacancy"
+          },
+          {
+            "var": "withinOneYear"
+          }
+        ]
+      },
+      "review_note": "The election to fill a vacant place is made within one year before the place becomes vacant.",
+      "passage_ids": [
+        "13"
+      ]
+    },
+    {
+      "id": "constitution_13_preceding",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "firstElection",
+        "nextAfterDissolution"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "firstElection"
+          },
+          {
+            "var": "nextAfterDissolution"
+          }
+        ]
+      },
+      "review_note": "For the first election or the election next after dissolution, service begins on the preceding first of July.",
+      "passage_ids": [
+        "13"
+      ]
+    },
+    {
+      "id": "constitution_13_first_years",
+      "kind": "reviewed_natural_constant",
+      "subsection": null,
+      "value": 3,
+      "unit": "years",
+      "review_note": "First-class places initially become vacant three years from commencement of service.",
+      "passage_ids": [
+        "13"
+      ]
+    },
+    {
+      "id": "constitution_13_regular_years",
+      "kind": "reviewed_natural_constant",
+      "subsection": null,
+      "value": 6,
+      "unit": "years",
+      "review_note": "Second-class places initially, and all places afterwards, become vacant six years from commencement of service.",
+      "passage_ids": [
+        "13"
+      ]
+    },
+    {
+      "id": "constitution_13_window_years",
+      "kind": "reviewed_natural_constant",
+      "subsection": null,
+      "value": 1,
+      "unit": "years",
+      "review_note": "The election is within one year before the vacancy.",
+      "passage_ids": [
+        "13"
+      ]
+    },
+    {
+      "id": "constitution_13_service_month",
+      "kind": "reviewed_natural_constant",
+      "subsection": null,
+      "value": 7,
+      "unit": "month",
+      "review_note": "Service begins on the first day of July as specified.",
+      "passage_ids": [
+        "13"
+      ]
+    },
+    {
+      "id": "constitution_13_service_day",
+      "kind": "reviewed_natural_constant",
+      "subsection": null,
+      "value": 1,
+      "unit": "day",
+      "review_note": "Service begins on the first day of July as specified.",
+      "passage_ids": [
+        "13"
+      ]
+    }
+  ]
+}

@@ -5275,3 +5275,10 @@ The [interaction checks](rule_conflict_checks.json) screen awareness, protected
 information, audit notice, corporate restrictions and the authorised-disclosure
 exception. The audit and FAR overlaps represent separate restrictions on
 otherwise applicable routes. These checks cover configured interactions only.
+
+## Constitution Senate rotation
+
+The [Senate rotation model](../docs/CONSTITUTION_SENATE_ROTATION.md) adds
+sections 10–14. The [interaction checks](rule_conflict_checks.json) screen
+State-law limits, writ timing, class balance, election windows and rotation
+changes. These checks cover configured interactions only.

@@ -183181,6 +183181,324 @@
       "excerpt_sha256": "cbc650ccc9c6fb671f05a6ba7f2957f366d70fb668914396ee521c63bc6d61e5",
       "reviewed_on": "2026-12-18",
       "locator": "Part 7 — Preventing conflicts of interest and misuse of information / Division 2 — Confidentiality / section 127 Confidentiality / subsection (7)"
+    },
+    {
+      "id": "constitution_10_state_elections",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Until Parliament otherwise provides, State laws for elections to the more numerous House apply as nearly as practicable to Senate elections in that State.",
+      "boolean_inputs": [
+        "notOtherwiseProvided",
+        "subjectToConstitution",
+        "practicable"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "notOtherwiseProvided"
+          },
+          {
+            "var": "subjectToConstitution"
+          },
+          {
+            "var": "practicable"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "10",
+      "provision_key": "v3:d36106c47a1ff1a04a9041eceffa4dbc0c8c98a704f4ea511269ffd7ebf73dad",
+      "extractor_version": 5,
+      "excerpt_sha256": "2c9a869b2558790718d1dd30bbf3006cc7e94fab5a189de4a733253b79a19c1a",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part II. — The Senate. / section 10 Application of State laws."
+    },
+    {
+      "id": "constitution_11_proceed",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Senate may proceed with business despite a State failing to provide representation.",
+      "boolean_inputs": [
+        "stateFailedRepresentation"
+      ],
+      "formula": {
+        "var": "stateFailedRepresentation"
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "11",
+      "provision_key": "v3:bcf61aa8d013235953e7c40467330fe11278594596f5842b48c300f4dea46725",
+      "extractor_version": 5,
+      "excerpt_sha256": "72759b400d9ff8b9d20576ad7336c212763cdb36bc716f7a533ae4c7236a5836",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part II. — The Senate. / section 11 Failure to choose senators."
+    },
+    {
+      "id": "constitution_12_writ_power",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A State Governor may cause writs for Senate elections in that State.",
+      "boolean_inputs": [
+        "stateGovernor"
+      ],
+      "formula": {
+        "var": "stateGovernor"
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "12",
+      "provision_key": "v3:3e79e11e8a33aaf94f8bee9550483b1700b1c7d8fb847d9b0b0704ff975ac007",
+      "extractor_version": 5,
+      "excerpt_sha256": "0dd3a1114c27973283c0f6aaed960f2e56cb280973ad8fbf0e3d5a5e3d2bd46b",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part II. — The Senate. / section 12 Issue of writs."
+    },
+    {
+      "id": "constitution_12_writ_deadline",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "On dissolution the writs must issue within ten days from the proclamation.",
+      "boolean_inputs": [
+        "dissolution",
+        "proclaimed",
+        "withinTenDays"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "dissolution"
+          },
+          {
+            "var": "proclaimed"
+          },
+          {
+            "var": "withinTenDays"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "12",
+      "provision_key": "v3:3e79e11e8a33aaf94f8bee9550483b1700b1c7d8fb847d9b0b0704ff975ac007",
+      "extractor_version": 5,
+      "excerpt_sha256": "0dd3a1114c27973283c0f6aaed960f2e56cb280973ad8fbf0e3d5a5e3d2bd46b",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part II. — The Senate. / section 12 Issue of writs."
+    },
+    {
+      "id": "constitution_12_writ_days",
+      "kind": "reviewed_natural_constant",
+      "review_note": "The dissolution writ deadline is ten days from proclamation.",
+      "unit": "days",
+      "value": 10,
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "12",
+      "provision_key": "v3:3e79e11e8a33aaf94f8bee9550483b1700b1c7d8fb847d9b0b0704ff975ac007",
+      "extractor_version": 5,
+      "excerpt_sha256": "0dd3a1114c27973283c0f6aaed960f2e56cb280973ad8fbf0e3d5a5e3d2bd46b",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part II. — The Senate. / section 12 Issue of writs."
+    },
+    {
+      "id": "constitution_13_classes",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "After the first Senate meeting and the first meeting following dissolution, senators for each State are divided into two classes.",
+      "boolean_inputs": [
+        "firstMeeting",
+        "firstAfterDissolution",
+        "asSoonAsMayBe"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "var": "firstMeeting"
+              },
+              {
+                "var": "firstAfterDissolution"
+              }
+            ]
+          },
+          {
+            "var": "asSoonAsMayBe"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "13",
+      "provision_key": "v3:0e563d1acf162914eb2a5556c2c70757b70083ff0f17898e15255e39b82d9b59",
+      "extractor_version": 5,
+      "excerpt_sha256": "c598a8d28cd43c41f9b21b3dc7cffc275fddacd84ca58083e6f83e2bd8eef354",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part II. — The Senate. / section 13 Rotation of senators."
+    },
+    {
+      "id": "constitution_13_balance",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The classes must be as nearly equal in number as practicable.",
+      "boolean_inputs": [
+        "twoClasses",
+        "nearlyEqualPracticable"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "twoClasses"
+          },
+          {
+            "var": "nearlyEqualPracticable"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "13",
+      "provision_key": "v3:0e563d1acf162914eb2a5556c2c70757b70083ff0f17898e15255e39b82d9b59",
+      "extractor_version": 5,
+      "excerpt_sha256": "c598a8d28cd43c41f9b21b3dc7cffc275fddacd84ca58083e6f83e2bd8eef354",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part II. — The Senate. / section 13 Rotation of senators."
+    },
+    {
+      "id": "constitution_13_election_window",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The election to fill a vacant place is made within one year before the place becomes vacant.",
+      "boolean_inputs": [
+        "beforeVacancy",
+        "withinOneYear"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "beforeVacancy"
+          },
+          {
+            "var": "withinOneYear"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "13",
+      "provision_key": "v3:0e563d1acf162914eb2a5556c2c70757b70083ff0f17898e15255e39b82d9b59",
+      "extractor_version": 5,
+      "excerpt_sha256": "c598a8d28cd43c41f9b21b3dc7cffc275fddacd84ca58083e6f83e2bd8eef354",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part II. — The Senate. / section 13 Rotation of senators."
+    },
+    {
+      "id": "constitution_13_preceding",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For the first election or the election next after dissolution, service begins on the preceding first of July.",
+      "boolean_inputs": [
+        "firstElection",
+        "nextAfterDissolution"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "firstElection"
+          },
+          {
+            "var": "nextAfterDissolution"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "13",
+      "provision_key": "v3:0e563d1acf162914eb2a5556c2c70757b70083ff0f17898e15255e39b82d9b59",
+      "extractor_version": 5,
+      "excerpt_sha256": "c598a8d28cd43c41f9b21b3dc7cffc275fddacd84ca58083e6f83e2bd8eef354",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part II. — The Senate. / section 13 Rotation of senators."
+    },
+    {
+      "id": "constitution_13_first_years",
+      "kind": "reviewed_natural_constant",
+      "review_note": "First-class places initially become vacant three years from commencement of service.",
+      "unit": "years",
+      "value": 3,
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "13",
+      "provision_key": "v3:0e563d1acf162914eb2a5556c2c70757b70083ff0f17898e15255e39b82d9b59",
+      "extractor_version": 5,
+      "excerpt_sha256": "c598a8d28cd43c41f9b21b3dc7cffc275fddacd84ca58083e6f83e2bd8eef354",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part II. — The Senate. / section 13 Rotation of senators."
+    },
+    {
+      "id": "constitution_13_regular_years",
+      "kind": "reviewed_natural_constant",
+      "review_note": "Second-class places initially, and all places afterwards, become vacant six years from commencement of service.",
+      "unit": "years",
+      "value": 6,
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "13",
+      "provision_key": "v3:0e563d1acf162914eb2a5556c2c70757b70083ff0f17898e15255e39b82d9b59",
+      "extractor_version": 5,
+      "excerpt_sha256": "c598a8d28cd43c41f9b21b3dc7cffc275fddacd84ca58083e6f83e2bd8eef354",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part II. — The Senate. / section 13 Rotation of senators."
+    },
+    {
+      "id": "constitution_13_window_years",
+      "kind": "reviewed_natural_constant",
+      "review_note": "The election is within one year before the vacancy.",
+      "unit": "years",
+      "value": 1,
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "13",
+      "provision_key": "v3:0e563d1acf162914eb2a5556c2c70757b70083ff0f17898e15255e39b82d9b59",
+      "extractor_version": 5,
+      "excerpt_sha256": "c598a8d28cd43c41f9b21b3dc7cffc275fddacd84ca58083e6f83e2bd8eef354",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part II. — The Senate. / section 13 Rotation of senators."
+    },
+    {
+      "id": "constitution_13_service_month",
+      "kind": "reviewed_natural_constant",
+      "review_note": "Service begins on the first day of July as specified.",
+      "unit": "month",
+      "value": 7,
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "13",
+      "provision_key": "v3:0e563d1acf162914eb2a5556c2c70757b70083ff0f17898e15255e39b82d9b59",
+      "extractor_version": 5,
+      "excerpt_sha256": "c598a8d28cd43c41f9b21b3dc7cffc275fddacd84ca58083e6f83e2bd8eef354",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part II. — The Senate. / section 13 Rotation of senators."
+    },
+    {
+      "id": "constitution_13_service_day",
+      "kind": "reviewed_natural_constant",
+      "review_note": "Service begins on the first day of July as specified.",
+      "unit": "day",
+      "value": 1,
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "13",
+      "provision_key": "v3:0e563d1acf162914eb2a5556c2c70757b70083ff0f17898e15255e39b82d9b59",
+      "extractor_version": 5,
+      "excerpt_sha256": "c598a8d28cd43c41f9b21b3dc7cffc275fddacd84ca58083e6f83e2bd8eef354",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part II. — The Senate. / section 13 Rotation of senators."
+    },
+    {
+      "id": "constitution_14_rotation",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "When a State’s number of senators changes, Parliament may provide for vacating places as it deems necessary to maintain rotation.",
+      "boolean_inputs": [
+        "numberChanged",
+        "necessaryForRotation"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "numberChanged"
+          },
+          {
+            "var": "necessaryForRotation"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "14",
+      "provision_key": "v3:20ae13d1508bdb2c326c1ee11035087c43636b306ad5e11aaded1cc2973488a3",
+      "extractor_version": 5,
+      "excerpt_sha256": "f0315b71eae73273812d600eb8ac7c3629f8d020dee5b7f22a468c01bcee796d",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part II. — The Senate. / section 14 Further provision for rotation."
     }
   ]
 }

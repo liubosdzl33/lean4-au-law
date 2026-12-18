@@ -658,6 +658,225 @@ theorem constitution_other_venue_depends_on_parliament_prescribed_place :
 theorem constitution_other_venue_rejecting_assignment :
     constitution_other_venue false false false = false := rfl
 
+/- Reviewed on 2026-12-18. Until Parliament otherwise provides, State laws for elections to the more numerous House apply as nearly as practicable to Senate elections in that State.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part II. — The Senate. / section 10 Application of State laws..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 2c9a869b2558790718d1dd30bbf3006cc7e94fab5a189de4a733253b79a19c1a. -/
+def constitution_10_state_elections (notOtherwiseProvided subjectToConstitution practicable : Bool) : Bool :=
+  (notOtherwiseProvided && subjectToConstitution && practicable)
+theorem constitution_10_state_elections_satisfying_assignment :
+    constitution_10_state_elections true true true = true := rfl
+theorem constitution_10_state_elections_depends_on_notOtherwiseProvided :
+    (constitution_10_state_elections false true true = false) ∧
+      constitution_10_state_elections true true true = true := by constructor <;> rfl
+theorem constitution_10_state_elections_depends_on_subjectToConstitution :
+    (constitution_10_state_elections true false true = false) ∧
+      constitution_10_state_elections true true true = true := by constructor <;> rfl
+theorem constitution_10_state_elections_depends_on_practicable :
+    (constitution_10_state_elections true true false = false) ∧
+      constitution_10_state_elections true true true = true := by constructor <;> rfl
+theorem constitution_10_state_elections_rejecting_assignment :
+    constitution_10_state_elections false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The Senate may proceed with business despite a State failing to provide representation.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part II. — The Senate. / section 11 Failure to choose senators..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 72759b400d9ff8b9d20576ad7336c212763cdb36bc716f7a533ae4c7236a5836. -/
+def constitution_11_proceed (stateFailedRepresentation : Bool) : Bool :=
+  stateFailedRepresentation
+theorem constitution_11_proceed_satisfying_assignment :
+    constitution_11_proceed true = true := rfl
+theorem constitution_11_proceed_depends_on_stateFailedRepresentation :
+    (constitution_11_proceed false = false) ∧
+      constitution_11_proceed true = true := by constructor <;> rfl
+theorem constitution_11_proceed_rejecting_assignment :
+    constitution_11_proceed false = false := rfl
+
+/- Reviewed on 2026-12-18. A State Governor may cause writs for Senate elections in that State.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part II. — The Senate. / section 12 Issue of writs..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 0dd3a1114c27973283c0f6aaed960f2e56cb280973ad8fbf0e3d5a5e3d2bd46b. -/
+def constitution_12_writ_power (stateGovernor : Bool) : Bool :=
+  stateGovernor
+theorem constitution_12_writ_power_satisfying_assignment :
+    constitution_12_writ_power true = true := rfl
+theorem constitution_12_writ_power_depends_on_stateGovernor :
+    (constitution_12_writ_power false = false) ∧
+      constitution_12_writ_power true = true := by constructor <;> rfl
+theorem constitution_12_writ_power_rejecting_assignment :
+    constitution_12_writ_power false = false := rfl
+
+/- Reviewed on 2026-12-18. On dissolution the writs must issue within ten days from the proclamation.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part II. — The Senate. / section 12 Issue of writs..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 0dd3a1114c27973283c0f6aaed960f2e56cb280973ad8fbf0e3d5a5e3d2bd46b. -/
+def constitution_12_writ_deadline (dissolution proclaimed withinTenDays : Bool) : Bool :=
+  (dissolution && proclaimed && withinTenDays)
+theorem constitution_12_writ_deadline_satisfying_assignment :
+    constitution_12_writ_deadline true true true = true := rfl
+theorem constitution_12_writ_deadline_depends_on_dissolution :
+    (constitution_12_writ_deadline false true true = false) ∧
+      constitution_12_writ_deadline true true true = true := by constructor <;> rfl
+theorem constitution_12_writ_deadline_depends_on_proclaimed :
+    (constitution_12_writ_deadline true false true = false) ∧
+      constitution_12_writ_deadline true true true = true := by constructor <;> rfl
+theorem constitution_12_writ_deadline_depends_on_withinTenDays :
+    (constitution_12_writ_deadline true true false = false) ∧
+      constitution_12_writ_deadline true true true = true := by constructor <;> rfl
+theorem constitution_12_writ_deadline_rejecting_assignment :
+    constitution_12_writ_deadline false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The dissolution writ deadline is ten days from proclamation.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part II. — The Senate. / section 12 Issue of writs..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 0dd3a1114c27973283c0f6aaed960f2e56cb280973ad8fbf0e3d5a5e3d2bd46b. -/
+/-- The source amount is expressed in days. -/
+def constitution_12_writ_days : Nat := 10
+theorem constitution_12_writ_days_equals_10 : constitution_12_writ_days = 10 := rfl
+
+/- Reviewed on 2026-12-18. After the first Senate meeting and the first meeting following dissolution, senators for each State are divided into two classes.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part II. — The Senate. / section 13 Rotation of senators..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: c598a8d28cd43c41f9b21b3dc7cffc275fddacd84ca58083e6f83e2bd8eef354. -/
+def constitution_13_classes (firstMeeting firstAfterDissolution asSoonAsMayBe : Bool) : Bool :=
+  ((firstMeeting || firstAfterDissolution) && asSoonAsMayBe)
+theorem constitution_13_classes_satisfying_assignment :
+    constitution_13_classes false true true = true := rfl
+theorem constitution_13_classes_depends_on_firstMeeting :
+    (constitution_13_classes false false true = false) ∧
+      constitution_13_classes true false true = true := by constructor <;> rfl
+theorem constitution_13_classes_depends_on_firstAfterDissolution :
+    (constitution_13_classes false false true = false) ∧
+      constitution_13_classes false true true = true := by constructor <;> rfl
+theorem constitution_13_classes_depends_on_asSoonAsMayBe :
+    (constitution_13_classes false true false = false) ∧
+      constitution_13_classes false true true = true := by constructor <;> rfl
+theorem constitution_13_classes_rejecting_assignment :
+    constitution_13_classes false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The classes must be as nearly equal in number as practicable.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part II. — The Senate. / section 13 Rotation of senators..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: c598a8d28cd43c41f9b21b3dc7cffc275fddacd84ca58083e6f83e2bd8eef354. -/
+def constitution_13_balance (twoClasses nearlyEqualPracticable : Bool) : Bool :=
+  (twoClasses && nearlyEqualPracticable)
+theorem constitution_13_balance_satisfying_assignment :
+    constitution_13_balance true true = true := rfl
+theorem constitution_13_balance_depends_on_twoClasses :
+    (constitution_13_balance false true = false) ∧
+      constitution_13_balance true true = true := by constructor <;> rfl
+theorem constitution_13_balance_depends_on_nearlyEqualPracticable :
+    (constitution_13_balance true false = false) ∧
+      constitution_13_balance true true = true := by constructor <;> rfl
+theorem constitution_13_balance_rejecting_assignment :
+    constitution_13_balance false false = false := rfl
+
+/- Reviewed on 2026-12-18. The election to fill a vacant place is made within one year before the place becomes vacant.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part II. — The Senate. / section 13 Rotation of senators..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: c598a8d28cd43c41f9b21b3dc7cffc275fddacd84ca58083e6f83e2bd8eef354. -/
+def constitution_13_election_window (beforeVacancy withinOneYear : Bool) : Bool :=
+  (beforeVacancy && withinOneYear)
+theorem constitution_13_election_window_satisfying_assignment :
+    constitution_13_election_window true true = true := rfl
+theorem constitution_13_election_window_depends_on_beforeVacancy :
+    (constitution_13_election_window false true = false) ∧
+      constitution_13_election_window true true = true := by constructor <;> rfl
+theorem constitution_13_election_window_depends_on_withinOneYear :
+    (constitution_13_election_window true false = false) ∧
+      constitution_13_election_window true true = true := by constructor <;> rfl
+theorem constitution_13_election_window_rejecting_assignment :
+    constitution_13_election_window false false = false := rfl
+
+/- Reviewed on 2026-12-18. For the first election or the election next after dissolution, service begins on the preceding first of July.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part II. — The Senate. / section 13 Rotation of senators..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: c598a8d28cd43c41f9b21b3dc7cffc275fddacd84ca58083e6f83e2bd8eef354. -/
+def constitution_13_preceding (firstElection nextAfterDissolution : Bool) : Bool :=
+  (firstElection || nextAfterDissolution)
+theorem constitution_13_preceding_satisfying_assignment :
+    constitution_13_preceding false true = true := rfl
+theorem constitution_13_preceding_depends_on_firstElection :
+    (constitution_13_preceding false false = false) ∧
+      constitution_13_preceding true false = true := by constructor <;> rfl
+theorem constitution_13_preceding_depends_on_nextAfterDissolution :
+    (constitution_13_preceding false false = false) ∧
+      constitution_13_preceding false true = true := by constructor <;> rfl
+theorem constitution_13_preceding_rejecting_assignment :
+    constitution_13_preceding false false = false := rfl
+
+/- Reviewed on 2026-12-18. First-class places initially become vacant three years from commencement of service.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part II. — The Senate. / section 13 Rotation of senators..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: c598a8d28cd43c41f9b21b3dc7cffc275fddacd84ca58083e6f83e2bd8eef354. -/
+/-- The source amount is expressed in years. -/
+def constitution_13_first_years : Nat := 3
+theorem constitution_13_first_years_equals_3 : constitution_13_first_years = 3 := rfl
+
+/- Reviewed on 2026-12-18. Second-class places initially, and all places afterwards, become vacant six years from commencement of service.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part II. — The Senate. / section 13 Rotation of senators..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: c598a8d28cd43c41f9b21b3dc7cffc275fddacd84ca58083e6f83e2bd8eef354. -/
+/-- The source amount is expressed in years. -/
+def constitution_13_regular_years : Nat := 6
+theorem constitution_13_regular_years_equals_6 : constitution_13_regular_years = 6 := rfl
+
+/- Reviewed on 2026-12-18. The election is within one year before the vacancy.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part II. — The Senate. / section 13 Rotation of senators..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: c598a8d28cd43c41f9b21b3dc7cffc275fddacd84ca58083e6f83e2bd8eef354. -/
+/-- The source amount is expressed in years. -/
+def constitution_13_window_years : Nat := 1
+theorem constitution_13_window_years_equals_1 : constitution_13_window_years = 1 := rfl
+
+/- Reviewed on 2026-12-18. Service begins on the first day of July as specified.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part II. — The Senate. / section 13 Rotation of senators..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: c598a8d28cd43c41f9b21b3dc7cffc275fddacd84ca58083e6f83e2bd8eef354. -/
+/-- The source amount is expressed in month. -/
+def constitution_13_service_month : Nat := 7
+theorem constitution_13_service_month_equals_7 : constitution_13_service_month = 7 := rfl
+
+/- Reviewed on 2026-12-18. Service begins on the first day of July as specified.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part II. — The Senate. / section 13 Rotation of senators..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: c598a8d28cd43c41f9b21b3dc7cffc275fddacd84ca58083e6f83e2bd8eef354. -/
+/-- The source amount is expressed in day. -/
+def constitution_13_service_day : Nat := 1
+theorem constitution_13_service_day_equals_1 : constitution_13_service_day = 1 := rfl
+
+/- Reviewed on 2026-12-18. When a State’s number of senators changes, Parliament may provide for vacating places as it deems necessary to maintain rotation.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part II. — The Senate. / section 14 Further provision for rotation..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: f0315b71eae73273812d600eb8ac7c3629f8d020dee5b7f22a468c01bcee796d. -/
+def constitution_14_rotation (numberChanged necessaryForRotation : Bool) : Bool :=
+  (numberChanged && necessaryForRotation)
+theorem constitution_14_rotation_satisfying_assignment :
+    constitution_14_rotation true true = true := rfl
+theorem constitution_14_rotation_depends_on_numberChanged :
+    (constitution_14_rotation false true = false) ∧
+      constitution_14_rotation true true = true := by constructor <;> rfl
+theorem constitution_14_rotation_depends_on_necessaryForRotation :
+    (constitution_14_rotation true false = false) ∧
+      constitution_14_rotation true true = true := by constructor <;> rfl
+theorem constitution_14_rotation_rejecting_assignment :
+    constitution_14_rotation false false = false := rfl
+
 def constitution_legislative_power_truth_table : List Bool :=
   (booleanAssignments 1).map (fun inputs =>
     match inputs with
@@ -1029,5 +1248,113 @@ theorem constitution_other_venue_input_assignments_are_distinct : (booleanAssign
 theorem constitution_other_venue_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
 theorem constitution_other_venue_truth_table_true_count : booleanTrueCount constitution_other_venue_truth_table = 1 := by decide
 theorem constitution_other_venue_truth_table_false_count : booleanFalseCount constitution_other_venue_truth_table = 7 := by decide
+
+def constitution_10_state_elections_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [notOtherwiseProvided, subjectToConstitution, practicable] =>
+        constitution_10_state_elections notOtherwiseProvided subjectToConstitution practicable
+    | _ => false)
+theorem constitution_10_state_elections_truth_table_row_count : constitution_10_state_elections_truth_table.length = 8 := by simp [constitution_10_state_elections_truth_table, booleanAssignments_length]
+theorem constitution_10_state_elections_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem constitution_10_state_elections_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem constitution_10_state_elections_truth_table_true_count : booleanTrueCount constitution_10_state_elections_truth_table = 1 := by decide
+theorem constitution_10_state_elections_truth_table_false_count : booleanFalseCount constitution_10_state_elections_truth_table = 7 := by decide
+
+def constitution_11_proceed_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [stateFailedRepresentation] =>
+        constitution_11_proceed stateFailedRepresentation
+    | _ => false)
+theorem constitution_11_proceed_truth_table_row_count : constitution_11_proceed_truth_table.length = 2 := by simp [constitution_11_proceed_truth_table, booleanAssignments_length]
+theorem constitution_11_proceed_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem constitution_11_proceed_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem constitution_11_proceed_truth_table_true_count : booleanTrueCount constitution_11_proceed_truth_table = 1 := by decide
+theorem constitution_11_proceed_truth_table_false_count : booleanFalseCount constitution_11_proceed_truth_table = 1 := by decide
+
+def constitution_12_writ_power_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [stateGovernor] =>
+        constitution_12_writ_power stateGovernor
+    | _ => false)
+theorem constitution_12_writ_power_truth_table_row_count : constitution_12_writ_power_truth_table.length = 2 := by simp [constitution_12_writ_power_truth_table, booleanAssignments_length]
+theorem constitution_12_writ_power_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem constitution_12_writ_power_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem constitution_12_writ_power_truth_table_true_count : booleanTrueCount constitution_12_writ_power_truth_table = 1 := by decide
+theorem constitution_12_writ_power_truth_table_false_count : booleanFalseCount constitution_12_writ_power_truth_table = 1 := by decide
+
+def constitution_12_writ_deadline_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [dissolution, proclaimed, withinTenDays] =>
+        constitution_12_writ_deadline dissolution proclaimed withinTenDays
+    | _ => false)
+theorem constitution_12_writ_deadline_truth_table_row_count : constitution_12_writ_deadline_truth_table.length = 8 := by simp [constitution_12_writ_deadline_truth_table, booleanAssignments_length]
+theorem constitution_12_writ_deadline_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem constitution_12_writ_deadline_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem constitution_12_writ_deadline_truth_table_true_count : booleanTrueCount constitution_12_writ_deadline_truth_table = 1 := by decide
+theorem constitution_12_writ_deadline_truth_table_false_count : booleanFalseCount constitution_12_writ_deadline_truth_table = 7 := by decide
+
+def constitution_13_classes_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [firstMeeting, firstAfterDissolution, asSoonAsMayBe] =>
+        constitution_13_classes firstMeeting firstAfterDissolution asSoonAsMayBe
+    | _ => false)
+theorem constitution_13_classes_truth_table_row_count : constitution_13_classes_truth_table.length = 8 := by simp [constitution_13_classes_truth_table, booleanAssignments_length]
+theorem constitution_13_classes_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem constitution_13_classes_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem constitution_13_classes_truth_table_true_count : booleanTrueCount constitution_13_classes_truth_table = 3 := by decide
+theorem constitution_13_classes_truth_table_false_count : booleanFalseCount constitution_13_classes_truth_table = 5 := by decide
+
+def constitution_13_balance_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [twoClasses, nearlyEqualPracticable] =>
+        constitution_13_balance twoClasses nearlyEqualPracticable
+    | _ => false)
+theorem constitution_13_balance_truth_table_row_count : constitution_13_balance_truth_table.length = 4 := by simp [constitution_13_balance_truth_table, booleanAssignments_length]
+theorem constitution_13_balance_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem constitution_13_balance_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem constitution_13_balance_truth_table_true_count : booleanTrueCount constitution_13_balance_truth_table = 1 := by decide
+theorem constitution_13_balance_truth_table_false_count : booleanFalseCount constitution_13_balance_truth_table = 3 := by decide
+
+def constitution_13_election_window_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [beforeVacancy, withinOneYear] =>
+        constitution_13_election_window beforeVacancy withinOneYear
+    | _ => false)
+theorem constitution_13_election_window_truth_table_row_count : constitution_13_election_window_truth_table.length = 4 := by simp [constitution_13_election_window_truth_table, booleanAssignments_length]
+theorem constitution_13_election_window_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem constitution_13_election_window_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem constitution_13_election_window_truth_table_true_count : booleanTrueCount constitution_13_election_window_truth_table = 1 := by decide
+theorem constitution_13_election_window_truth_table_false_count : booleanFalseCount constitution_13_election_window_truth_table = 3 := by decide
+
+def constitution_13_preceding_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [firstElection, nextAfterDissolution] =>
+        constitution_13_preceding firstElection nextAfterDissolution
+    | _ => false)
+theorem constitution_13_preceding_truth_table_row_count : constitution_13_preceding_truth_table.length = 4 := by simp [constitution_13_preceding_truth_table, booleanAssignments_length]
+theorem constitution_13_preceding_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem constitution_13_preceding_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem constitution_13_preceding_truth_table_true_count : booleanTrueCount constitution_13_preceding_truth_table = 3 := by decide
+theorem constitution_13_preceding_truth_table_false_count : booleanFalseCount constitution_13_preceding_truth_table = 1 := by decide
+
+def constitution_14_rotation_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [numberChanged, necessaryForRotation] =>
+        constitution_14_rotation numberChanged necessaryForRotation
+    | _ => false)
+theorem constitution_14_rotation_truth_table_row_count : constitution_14_rotation_truth_table.length = 4 := by simp [constitution_14_rotation_truth_table, booleanAssignments_length]
+theorem constitution_14_rotation_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem constitution_14_rotation_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem constitution_14_rotation_truth_table_true_count : booleanTrueCount constitution_14_rotation_truth_table = 1 := by decide
+theorem constitution_14_rotation_truth_table_false_count : booleanFalseCount constitution_14_rotation_truth_table = 3 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

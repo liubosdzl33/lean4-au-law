@@ -51,8 +51,9 @@ The [52-record summary](segment_retry_batch_52.json) and
 32 records and add 20 attempts at previously failed segments. Seventeen of
 the additional segments produced unreviewed proposals and three failed.
 The 26 additional inference attempts used 19,675 prompt tokens and
-7,872 generated tokens. The full batch leaves 503 baseline failures
-unattempted. These counts do not measure legal correctness.
+7,872 generated tokens. The checkpoint contained 575 failed segments at this
+run, compared with 555 in the earlier snapshot. The extended batch leaves
+523 unattempted. These counts do not measure legal correctness.
 
 The snapshot was checked against the pinned source and its 45 successful
 proposals recompiled in Lean. Rechecking baseline record hashes also requires

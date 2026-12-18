@@ -1,0 +1,82 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T07:17:15.169396+00:00",
+  "source": {
+    "key": "freedom-of-information-act-1982",
+    "title": "Freedom of Information Act 1982",
+    "version_id": "C2026C00433",
+    "url": "https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub",
+    "sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e"
+  },
+  "provision": "26A",
+  "provision_key": "v3:56f7d5590a05614e665c9473e054d9689a3e8d2b469efff6e065050c6f279aac",
+  "locator": "Part III — Access to documents / section 26A Consultation—documents affecting Commonwealth ‑ State relations etc.",
+  "extractor_version": 5,
+  "provision_sha256": "2333242fd4f62f292f66bdf3e7dadc8f3e59c5641059e5344b6dc6ca4c2ff072",
+  "focus": "2",
+  "focus_span": {
+    "start": 1021,
+    "end": 1245,
+    "sha256": "9610892dcabb1f82f3d1407de2761f1839a9b8bfd1bae5d3ee2e46c5e936f730"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When must Commonwealth State consultation precede a decision to grant access?",
+  "usage": {
+    "elapsed_ms": 1177.44,
+    "prompt_sha256": "e8f905758b088f1327c21e90526f763b283bb4ef0939c2e40bc2e5cdf9befe13",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 328,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 96,
+    "load_duration_ns": 130916010
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1177.44,
+        "prompt_sha256": "e8f905758b088f1327c21e90526f763b283bb4ef0939c2e40bc2e5cdf9befe13",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 328,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 96,
+        "load_duration_ns": 130916010
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "consultation_precedes_access",
+    "meaning": "true means consultation has taken place between the Commonwealth and the State in accordance with the arrangements",
+    "inputs": [
+      "consultation_occurred"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "consultation_occurred",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the specific arrangements for consultation are not modeled",
+      "the definition of 'consultation' is not fully specified"
+    ]
+  },
+  "formula": {
+    "var": "consultation_occurred"
+  },
+  "evidence_span": {
+    "start": 1021,
+    "end": 1220,
+    "sha256": "17c23da085372851fddf8591d93fb3fd7ac83e626b830ab9c448f653d089a659"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

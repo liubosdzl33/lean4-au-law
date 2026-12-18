@@ -1,0 +1,120 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T07:18:07.522298+00:00",
+  "source": {
+    "key": "freedom-of-information-act-1982",
+    "title": "Freedom of Information Act 1982",
+    "version_id": "C2026C00433",
+    "url": "https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub",
+    "sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e"
+  },
+  "provision": "27A",
+  "provision_key": "v3:9b641b2238fcf1d23b3ae8a69a625b6756b7e02bf7a51574583b3f79089f28c6",
+  "locator": "Part III — Access to documents / section 27A Consultation—documents affecting personal privacy",
+  "extractor_version": 5,
+  "provision_sha256": "ed54161d05868b2527492d0dbcd223cebc66a98e7c26ec6fa67c0194bdb8d970",
+  "focus": "6",
+  "focus_span": {
+    "start": 2350,
+    "end": 3095,
+    "sha256": "5a590a72989a03800477b1fa90c1962719c4fab2108c37e08816f41938519cb1"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When may access be given after a privacy submission, taking account of subsection 27A(7)?",
+  "usage": {
+    "elapsed_ms": 2856.69,
+    "prompt_sha256": "e1efad8ac1da6b0d5a086fde7280cfd7b467a71c1bc20967ae341562469b2182",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 451,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 208,
+    "load_duration_ns": 131036432
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2856.69,
+        "prompt_sha256": "e1efad8ac1da6b0d5a086fde7280cfd7b467a71c1bc20967ae341562469b2182",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 451,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 208,
+        "load_duration_ns": 131036432
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "access_given_after_privacy_submission",
+    "meaning": "true means the decision to give access to the document still stands or is confirmed after all review or appeal opportunities have expired",
+    "inputs": [
+      "review_opportunities_expired",
+      "decision_stands",
+      "decision_confirmed"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "review_opportunities_expired",
+          "value": true
+        },
+        {
+          "input": "decision_stands",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "review_opportunities_expired",
+          "value": true
+        },
+        {
+          "input": "decision_confirmed",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the specific exemptions or privacy submission process",
+      "does not model the internal review, Information Commissioner, or Tribunal processes",
+      "does not model the conditions under which notice and stay of decision apply"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "review_opportunities_expired"
+          },
+          {
+            "var": "decision_stands"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "review_opportunities_expired"
+          },
+          {
+            "var": "decision_confirmed"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 2350,
+    "end": 2649,
+    "sha256": "5260b582fe9605dd07471641b42852622a06ebe3b9d794244bdd6fcdef93e4c6"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 3,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

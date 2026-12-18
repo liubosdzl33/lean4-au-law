@@ -1,0 +1,253 @@
+{
+  "source_key": "freedom-of-information-act-1982",
+  "version_id": "C2026C00433",
+  "source_sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e",
+  "provision": "27A",
+  "provision_key": "v3:9b641b2238fcf1d23b3ae8a69a625b6756b7e02bf7a51574583b3f79089f28c6",
+  "provision_sha256": "ed54161d05868b2527492d0dbcd223cebc66a98e7c26ec6fa67c0194bdb8d970",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "27A": {
+      "start": 0,
+      "end": 3545,
+      "sha256": "ed54161d05868b2527492d0dbcd223cebc66a98e7c26ec6fa67c0194bdb8d970"
+    }
+  },
+  "rules": [
+    {
+      "id": "foi_privacy_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "request",
+        "personalInformation",
+        "mightReasonablyContend",
+        "conditional47F",
+        "publicInterestAgainst"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "request"
+          },
+          {
+            "var": "personalInformation"
+          },
+          {
+            "var": "mightReasonablyContend"
+          },
+          {
+            "var": "conditional47F"
+          },
+          {
+            "var": "publicInterestAgainst"
+          }
+        ]
+      },
+      "review_note": "Subsection 27A(1) requires a request for personal information, including a deceased person, and a reasonably possible section 47F and public-interest contention by the person or representative.",
+      "passage_ids": [
+        "27A"
+      ]
+    },
+    {
+      "id": "foi_privacy_factors_complete",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "extentWellKnownConsidered",
+        "associationConsidered",
+        "publicAvailabilityConsidered",
+        "otherRelevantConsidered"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "extentWellKnownConsidered"
+          },
+          {
+            "var": "associationConsidered"
+          },
+          {
+            "var": "publicAvailabilityConsidered"
+          },
+          {
+            "var": "otherRelevantConsidered"
+          }
+        ]
+      },
+      "review_note": "Subsection 27A(2) requires regard to how well known information is, association, public availability and other relevant matters.",
+      "passage_ids": [
+        "27A"
+      ]
+    },
+    {
+      "id": "foi_privacy_submission_gate",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "sectionApplies",
+        "reasonablyPracticable",
+        "opportunityGiven",
+        "submissionsConsidered"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "sectionApplies"
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "reasonablyPracticable"
+                }
+              },
+              {
+                "and": [
+                  {
+                    "var": "opportunityGiven"
+                  },
+                  {
+                    "var": "submissionsConsidered"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Subsections 27A(3) and (4) condition a grant decision on reasonable opportunity and regard to submissions where reasonably practicable.",
+      "passage_ids": [
+        "27A"
+      ]
+    },
+    {
+      "id": "foi_privacy_notice_required",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "sectionApplies",
+        "grantDecision",
+        "supportingSubmission"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "sectionApplies"
+          },
+          {
+            "var": "grantDecision"
+          },
+          {
+            "var": "supportingSubmission"
+          }
+        ]
+      },
+      "review_note": "Subsections 27A(5) and (7) require written notice to the person concerned and applicant on a grant when a supporting submission was made.",
+      "passage_ids": [
+        "27A"
+      ]
+    },
+    {
+      "id": "foi_privacy_stay_applies",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "sectionApplies",
+        "grantDecision",
+        "supportingSubmission"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "sectionApplies"
+          },
+          {
+            "var": "grantDecision"
+          },
+          {
+            "var": "supportingSubmission"
+          }
+        ]
+      },
+      "review_note": "Subsections 27A(6) and (7) stay access after a grant where a supporting submission was made.",
+      "passage_ids": [
+        "27A"
+      ]
+    },
+    {
+      "id": "foi_privacy_stay_clearance",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "stayApplies",
+        "reviewEnded",
+        "decisionStandsOrConfirmed"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "stayApplies"
+          },
+          {
+            "var": "reviewEnded"
+          },
+          {
+            "var": "decisionStandsOrConfirmed"
+          }
+        ]
+      },
+      "review_note": "Subsection 27A(6) requires all review and appeal opportunities to have run out and the grant to stand or be confirmed.",
+      "passage_ids": [
+        "27A"
+      ]
+    },
+    {
+      "id": "foi_privacy_scoped_copy",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "sectionApplies",
+        "editedCopy"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "sectionApplies"
+          },
+          {
+            "var": "editedCopy"
+          }
+        ]
+      },
+      "review_note": "Subsection 27A(8)(a) applies to edited copies.",
+      "passage_ids": [
+        "27A"
+      ]
+    },
+    {
+      "id": "foi_privacy_information_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "sectionApplies",
+        "personalInformation"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "sectionApplies"
+          },
+          {
+            "var": "personalInformation"
+          }
+        ]
+      },
+      "review_note": "Subsection 27A(8)(b) applies to the extent of personal information.",
+      "passage_ids": [
+        "27A"
+      ]
+    }
+  ]
+}

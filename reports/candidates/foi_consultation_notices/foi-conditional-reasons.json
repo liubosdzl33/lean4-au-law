@@ -1,0 +1,103 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T07:16:50.538426+00:00",
+  "source": {
+    "key": "freedom-of-information-act-1982",
+    "title": "Freedom of Information Act 1982",
+    "version_id": "C2026C00433",
+    "url": "https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub",
+    "sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e"
+  },
+  "provision": "26",
+  "provision_key": "v3:ed6827a487dfb1fc0f8eddf7c5e8108c912148a6a7505443da72a81867eb9d07",
+  "locator": "Part III — Access to documents / section 26 Reasons and other particulars of decisions to be given",
+  "extractor_version": 5,
+  "provision_sha256": "8133021a7e43ef68369fe3620eb5db522d4fd41ca262411dc5e7a1bf8745d86f",
+  "focus": "1",
+  "focus_span": {
+    "start": 58,
+    "end": 1460,
+    "sha256": "e71566d69a71cc04324edc6a54ea32a37f9e4d47af68a3e6f1423a33052d291e"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When must reasons include public interest factors under paragraph 26(1)(aa)?",
+  "usage": {
+    "elapsed_ms": 2070.4,
+    "prompt_sha256": "ecb51720bf2e0509ade8da84621a818e644e64652bc02b2c2041052a7117b82b",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 611,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 183,
+    "load_duration_ns": 132450156
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2070.4,
+        "prompt_sha256": "ecb51720bf2e0509ade8da84621a818e644e64652bc02b2c2041052a7117b82b",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 611,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 183,
+        "load_duration_ns": 132450156
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "must_include_public_interest_factors",
+    "meaning": "true means the reasons must include public interest factors when a decision is made to refuse access to a conditionally exempt document",
+    "inputs": [
+      "is_refusal_to_access",
+      "is_conditionally_exempt",
+      "is_decision_to_refuse"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "is_refusal_to_access",
+          "value": true
+        },
+        {
+          "input": "is_conditionally_exempt",
+          "value": true
+        },
+        {
+          "input": "is_decision_to_refuse",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L3",
+    "limitations": [
+      "does not model the specific public interest factors considered",
+      "does not model the process for determining public interest",
+      "does not model the threshold for conditional exemption"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "is_refusal_to_access"
+      },
+      {
+        "var": "is_conditionally_exempt"
+      },
+      {
+        "var": "is_decision_to_refuse"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 525,
+    "end": 715,
+    "sha256": "b230d06cefcb17261a701343d37632b712aff8d14fdc0b354bfc4aaf9e65c4d6"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

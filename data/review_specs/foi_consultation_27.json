@@ -1,0 +1,288 @@
+{
+  "source_key": "freedom-of-information-act-1982",
+  "version_id": "C2026C00433",
+  "source_sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e",
+  "provision": "27",
+  "provision_key": "v3:585cdd9c68be543d0995237ba5d5e21c35240fdf5ad30162c8335ea169e6bcd6",
+  "provision_sha256": "fdc82ac1f98567feefb9a23ae41d134e4ebb267a0fd15c80d8da2cd9b5cbf59c",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "27": {
+      "start": 0,
+      "end": 4043,
+      "sha256": "fdc82ac1f98567feefb9a23ae41d134e4ebb267a0fd15c80d8da2cd9b5cbf59c"
+    }
+  },
+  "rules": [
+    {
+      "id": "foi_business_information",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "personalBusinessProfessional",
+        "organisationBusinessCommercialFinancial"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "personalBusinessProfessional"
+          },
+          {
+            "var": "organisationBusinessCommercialFinancial"
+          }
+        ]
+      },
+      "review_note": "Subsection 27(2) identifies business or professional affairs of a person and business, commercial or financial affairs of an organisation or undertaking.",
+      "passage_ids": [
+        "27"
+      ]
+    },
+    {
+      "id": "foi_business_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "request",
+        "businessInformation",
+        "mightReasonablyContend",
+        "tradeSecretContention",
+        "conditional47GContention",
+        "publicInterestAgainst"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "request"
+          },
+          {
+            "var": "businessInformation"
+          },
+          {
+            "var": "mightReasonablyContend"
+          },
+          {
+            "or": [
+              {
+                "var": "tradeSecretContention"
+              },
+              {
+                "and": [
+                  {
+                    "var": "conditional47GContention"
+                  },
+                  {
+                    "var": "publicInterestAgainst"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Subsection 27(1) concerns a reasonably possible contention of section 47 exemption or section 47G conditional exemption with contrary public interest.",
+      "passage_ids": [
+        "27"
+      ]
+    },
+    {
+      "id": "foi_business_factors_complete",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "extentWellKnownConsidered",
+        "associationConsidered",
+        "publicAvailabilityConsidered",
+        "otherRelevantConsidered"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "extentWellKnownConsidered"
+          },
+          {
+            "var": "associationConsidered"
+          },
+          {
+            "var": "publicAvailabilityConsidered"
+          },
+          {
+            "var": "otherRelevantConsidered"
+          }
+        ]
+      },
+      "review_note": "Subsection 27(3) requires regard to how well known the information is, association, public availability and other matters considered relevant.",
+      "passage_ids": [
+        "27"
+      ]
+    },
+    {
+      "id": "foi_business_submission_gate",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "sectionApplies",
+        "reasonablyPracticable",
+        "opportunityGiven",
+        "submissionsConsidered"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "sectionApplies"
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "reasonablyPracticable"
+                }
+              },
+              {
+                "and": [
+                  {
+                    "var": "opportunityGiven"
+                  },
+                  {
+                    "var": "submissionsConsidered"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Subsections 27(4) and (5) condition a grant decision on reasonable opportunity and regard to submissions where reasonably practicable.",
+      "passage_ids": [
+        "27"
+      ]
+    },
+    {
+      "id": "foi_business_notice_required",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "sectionApplies",
+        "grantDecision",
+        "supportingSubmission"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "sectionApplies"
+          },
+          {
+            "var": "grantDecision"
+          },
+          {
+            "var": "supportingSubmission"
+          }
+        ]
+      },
+      "review_note": "Subsections 27(6) and (8) require written notice to the person or organisation and applicant on a grant decision when a supporting submission was made.",
+      "passage_ids": [
+        "27"
+      ]
+    },
+    {
+      "id": "foi_business_stay_applies",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "sectionApplies",
+        "grantDecision",
+        "supportingSubmission"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "sectionApplies"
+          },
+          {
+            "var": "grantDecision"
+          },
+          {
+            "var": "supportingSubmission"
+          }
+        ]
+      },
+      "review_note": "Subsections 27(7) and (8) stay access after a grant where a supporting submission was made.",
+      "passage_ids": [
+        "27"
+      ]
+    },
+    {
+      "id": "foi_business_stay_clearance",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "stayApplies",
+        "reviewEnded",
+        "decisionStandsOrConfirmed"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "stayApplies"
+          },
+          {
+            "var": "reviewEnded"
+          },
+          {
+            "var": "decisionStandsOrConfirmed"
+          }
+        ]
+      },
+      "review_note": "Subsection 27(7) requires all review and appeal opportunities to have run out and the grant to stand or be confirmed.",
+      "passage_ids": [
+        "27"
+      ]
+    },
+    {
+      "id": "foi_business_scoped_copy",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "sectionApplies",
+        "editedCopy"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "sectionApplies"
+          },
+          {
+            "var": "editedCopy"
+          }
+        ]
+      },
+      "review_note": "Subsection 27(9)(a) applies to edited copies.",
+      "passage_ids": [
+        "27"
+      ]
+    },
+    {
+      "id": "foi_business_information_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "sectionApplies",
+        "businessInformation"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "sectionApplies"
+          },
+          {
+            "var": "businessInformation"
+          }
+        ]
+      },
+      "review_note": "Subsection 27(9)(b) applies to the extent of business information.",
+      "passage_ids": [
+        "27"
+      ]
+    }
+  ]
+}

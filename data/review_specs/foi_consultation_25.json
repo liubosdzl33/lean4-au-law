@@ -1,0 +1,107 @@
+{
+  "source_key": "freedom-of-information-act-1982",
+  "version_id": "C2026C00433",
+  "source_sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e",
+  "provision": "25",
+  "provision_key": "v3:eed938beb4abe2881ba939583ff67491f992db30c3deced12daca375095604b6",
+  "provision_sha256": "3bc108a301caf9246dbce217530f00d931f5dbc7c76599d4d194e079ea3fb093",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "25": {
+      "start": 0,
+      "end": 1720,
+      "sha256": "3bc108a301caf9246dbce217530f00d931f5dbc7c76599d4d194e079ea3fb093"
+    }
+  },
+  "rules": [
+    {
+      "id": "foi_existence_exemption",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "section33",
+        "subsection37One",
+        "subsection45AOne",
+        "extent45ATwoOrThree"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "section33"
+          },
+          {
+            "var": "subsection37One"
+          },
+          {
+            "var": "subsection45AOne"
+          },
+          {
+            "var": "extent45ATwoOrThree"
+          }
+        ]
+      },
+      "review_note": "Subsection 25(1) removes a requirement to disclose existence or non-existence where the hypothetical agency document would be exempt on the listed grounds, to the extent specified in 45A(2) or (3).",
+      "passage_ids": [
+        "25"
+      ]
+    },
+    {
+      "id": "foi_ncnd_notice_power",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "requestRelatesToQualifyingKind"
+      ],
+      "formula": {
+        "var": "requestRelatesToQualifyingKind"
+      },
+      "review_note": "Subsection 25(2) permits written neither-confirm-nor-deny notice for a request relating to a document of the kind in (1), including a hypothetical document.",
+      "passage_ids": [
+        "25"
+      ]
+    },
+    {
+      "id": "foi_ncnd_notice_complete",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "written",
+        "neitherConfirmsNorDenies",
+        "hypotheticalExemptionSpecified"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "written"
+          },
+          {
+            "var": "neitherConfirmsNorDenies"
+          },
+          {
+            "var": "hypotheticalExemptionSpecified"
+          }
+        ]
+      },
+      "review_note": "Subsection 25(2) requires written notice of non-confirmation and the applicable hypothetical exemption.",
+      "passage_ids": [
+        "25"
+      ]
+    },
+    {
+      "id": "foi_ncnd_review_refusal",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "noticeUnderTwo"
+      ],
+      "formula": {
+        "var": "noticeUnderTwo"
+      },
+      "review_note": "Subsection 25(3) applies section 26 and treats the decision as a refusal for Part VI purposes.",
+      "passage_ids": [
+        "25"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "jobs": [
+    {
+      "name": "foi-existence-exemption",
+      "source_key": "freedom-of-information-act-1982",
+      "provision_key": "v3:eed938beb4abe2881ba939583ff67491f992db30c3deced12daca375095604b6",
+      "focus": "1",
+      "task": "When is an agency or Minister not required to disclose existence or non-existence under subsection 25(1)?"
+    },
+    {
+      "name": "foi-neither-confirm-nor-deny",
+      "source_key": "freedom-of-information-act-1982",
+      "provision_key": "v3:eed938beb4abe2881ba939583ff67491f992db30c3deced12daca375095604b6",
+      "focus": "2",
+      "task": "When may an agency or Minister give a neither-confirm-nor-deny notice under subsection 25(2)?"
+    },
+    {
+      "name": "foi-ncnd-review",
+      "source_key": "freedom-of-information-act-1982",
+      "provision_key": "v3:eed938beb4abe2881ba939583ff67491f992db30c3deced12daca375095604b6",
+      "focus": "3",
+      "task": "When is a subsection 25(2) notice treated as a refusal for Part VI review?"
+    },
+    {
+      "name": "foi-decision-notice",
+      "source_key": "freedom-of-information-act-1982",
+      "provision_key": "v3:ed6827a487dfb1fc0f8eddf7c5e8108c912148a6a7505443da72a81867eb9d07",
+      "focus": "1",
+      "task": "When must a decision maker give written notice under subsection 26(1)?"
+    },
+    {
+      "name": "foi-conditional-reasons",
+      "source_key": "freedom-of-information-act-1982",
+      "provision_key": "v3:ed6827a487dfb1fc0f8eddf7c5e8108c912148a6a7505443da72a81867eb9d07",
+      "focus": "1",
+      "task": "When must reasons include public interest factors under paragraph 26(1)(aa)?"
+    },
+    {
+      "name": "foi-notice-omission",
+      "source_key": "freedom-of-information-act-1982",
+      "provision_key": "v3:ed6827a487dfb1fc0f8eddf7c5e8108c912148a6a7505443da72a81867eb9d07",
+      "focus": "2",
+      "task": "When may material be omitted from a section 26 notice under subsection 26(2)?"
+    },
+    {
+      "name": "foi-state-scope",
+      "source_key": "freedom-of-information-act-1982",
+      "provision_key": "v3:56f7d5590a05614e665c9473e054d9689a3e8d2b469efff6e065050c6f279aac",
+      "focus": "1",
+      "task": "When does section 26A apply to State-originated documents or information?"
+    },
+    {
+      "name": "foi-state-consult",
+      "source_key": "freedom-of-information-act-1982",
+      "provision_key": "v3:56f7d5590a05614e665c9473e054d9689a3e8d2b469efff6e065050c6f279aac",
+      "focus": "2",
+      "task": "When must Commonwealth State consultation precede a decision to grant access?"
+    },
+    {
+      "name": "foi-state-release",
+      "source_key": "freedom-of-information-act-1982",
+      "provision_key": "v3:56f7d5590a05614e665c9473e054d9689a3e8d2b469efff6e065050c6f279aac",
+      "focus": "4",
+      "task": "When may access be given after a State consultation under subsection 26A(4)?"
+    },
+    {
+      "name": "foi-business-scope",
+      "source_key": "freedom-of-information-act-1982",
+      "provision_key": "v3:585cdd9c68be543d0995237ba5d5e21c35240fdf5ad30162c8335ea169e6bcd6",
+      "focus": "1",
+      "task": "When does section 27 apply to a request for business information?"
+    },
+    {
+      "name": "foi-business-submissions",
+      "source_key": "freedom-of-information-act-1982",
+      "provision_key": "v3:585cdd9c68be543d0995237ba5d5e21c35240fdf5ad30162c8335ea169e6bcd6",
+      "focus": "4",
+      "task": "When is an opportunity for business submissions required before deciding to give access, subject to subsection 27(5)?"
+    },
+    {
+      "name": "foi-business-stay",
+      "source_key": "freedom-of-information-act-1982",
+      "provision_key": "v3:585cdd9c68be543d0995237ba5d5e21c35240fdf5ad30162c8335ea169e6bcd6",
+      "focus": "7",
+      "task": "When may access be given after a business submission, taking account of subsection 27(8)?"
+    },
+    {
+      "name": "foi-privacy-scope",
+      "source_key": "freedom-of-information-act-1982",
+      "provision_key": "v3:9b641b2238fcf1d23b3ae8a69a625b6756b7e02bf7a51574583b3f79089f28c6",
+      "focus": "1",
+      "task": "When does section 27A apply to a request for personal information?"
+    },
+    {
+      "name": "foi-privacy-submissions",
+      "source_key": "freedom-of-information-act-1982",
+      "provision_key": "v3:9b641b2238fcf1d23b3ae8a69a625b6756b7e02bf7a51574583b3f79089f28c6",
+      "focus": "3",
+      "task": "When must an opportunity for privacy submissions be given before deciding to give access, subject to subsection 27A(4)?"
+    },
+    {
+      "name": "foi-privacy-stay",
+      "source_key": "freedom-of-information-act-1982",
+      "provision_key": "v3:9b641b2238fcf1d23b3ae8a69a625b6756b7e02bf7a51574583b3f79089f28c6",
+      "focus": "6",
+      "task": "When may access be given after a privacy submission, taking account of subsection 27A(7)?"
+    }
+  ]
+}

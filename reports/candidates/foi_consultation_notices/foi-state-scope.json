@@ -1,0 +1,157 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T07:17:11.362561+00:00",
+  "source": {
+    "key": "freedom-of-information-act-1982",
+    "title": "Freedom of Information Act 1982",
+    "version_id": "C2026C00433",
+    "url": "https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub",
+    "sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e"
+  },
+  "provision": "26A",
+  "provision_key": "v3:56f7d5590a05614e665c9473e054d9689a3e8d2b469efff6e065050c6f279aac",
+  "locator": "Part III — Access to documents / section 26A Consultation—documents affecting Commonwealth ‑ State relations etc.",
+  "extractor_version": 5,
+  "provision_sha256": "2333242fd4f62f292f66bdf3e7dadc8f3e59c5641059e5344b6dc6ca4c2ff072",
+  "focus": "1",
+  "focus_span": {
+    "start": 79,
+    "end": 1021,
+    "sha256": "f1d7c4e8c9cd92c24331975d6df9fb0bdf423f7a36f5be5db5ce68542891ff20"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When does section 26A apply to State-originated documents or information?",
+  "usage": {
+    "elapsed_ms": 3458.35,
+    "prompt_sha256": "ce9eb73b609ef1f0ce05eb681a3230c594947cc1df18b7bcd7c20c543745dfc5",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 820,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 267,
+    "load_duration_ns": 128843203
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 3456.46,
+        "prompt_sha256": "8ec502d63e43b5f7c5827074fa143fc0f1b308f28bf837db101269a2d79b691c",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 530,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 272,
+        "load_duration_ns": 128655606
+      },
+      "validation_error": "evidence must be supplied line IDs"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 3458.35,
+        "prompt_sha256": "ce9eb73b609ef1f0ce05eb681a3230c594947cc1df18b7bcd7c20c543745dfc5",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 820,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 267,
+        "load_duration_ns": 128843203
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "section_26a_applies",
+    "meaning": "true means section 26A applies when the conditions in subsection 1 are met",
+    "inputs": [
+      "arrangements_entered",
+      "request_made",
+      "document_originated_state",
+      "state_originated_info",
+      "state_wishes_contend",
+      "document_conditionally_exempt",
+      "access_contra_public_interest"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "arrangements_entered",
+          "value": true
+        },
+        {
+          "input": "request_made",
+          "value": true
+        },
+        {
+          "input": "document_originated_state",
+          "value": true
+        },
+        {
+          "input": "state_originated_info",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "state_wishes_contend",
+          "value": true
+        },
+        {
+          "input": "document_conditionally_exempt",
+          "value": true
+        },
+        {
+          "input": "access_contra_public_interest",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3, L4, L5, L6, L7, L8",
+    "limitations": [
+      "the note in L9 indicates that the default is to grant access unless public interest overrides",
+      "the legal interpretation of 'reasonably wish to contend' is not modeled",
+      "the determination of 'public interest' is not modeled"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "arrangements_entered"
+          },
+          {
+            "var": "request_made"
+          },
+          {
+            "var": "document_originated_state"
+          },
+          {
+            "var": "state_originated_info"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "state_wishes_contend"
+          },
+          {
+            "var": "document_conditionally_exempt"
+          },
+          {
+            "var": "access_contra_public_interest"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 79,
+    "end": 856,
+    "sha256": "7a3d8f06542826aa380bc3dcefa930db793c1d41431179b491d2106d2024eaee"
+  },
+  "truth_table_rows": 128,
+  "true_rows": 23,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

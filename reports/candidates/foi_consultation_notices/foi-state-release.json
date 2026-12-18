@@ -1,0 +1,129 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T07:17:19.851030+00:00",
+  "source": {
+    "key": "freedom-of-information-act-1982",
+    "title": "Freedom of Information Act 1982",
+    "version_id": "C2026C00433",
+    "url": "https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub",
+    "sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e"
+  },
+  "provision": "26A",
+  "provision_key": "v3:56f7d5590a05614e665c9473e054d9689a3e8d2b469efff6e065050c6f279aac",
+  "locator": "Part III — Access to documents / section 26A Consultation—documents affecting Commonwealth ‑ State relations etc.",
+  "extractor_version": 5,
+  "provision_sha256": "2333242fd4f62f292f66bdf3e7dadc8f3e59c5641059e5344b6dc6ca4c2ff072",
+  "focus": "4",
+  "focus_span": {
+    "start": 1568,
+    "end": 2237,
+    "sha256": "2a106d1816e674dd6de0dbbc483b9cd114fe17c83caeb102614901987f5b49e6"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When may access be given after a State consultation under subsection 26A(4)?",
+  "usage": {
+    "elapsed_ms": 2651.17,
+    "prompt_sha256": "f49eee2394d2ede260084ac6de3c2a502f9f303cf024fc5eaa2c9171cdd3b4b5",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 440,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 212,
+    "load_duration_ns": 129305967
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2651.17,
+        "prompt_sha256": "f49eee2394d2ede260084ac6de3c2a502f9f303cf024fc5eaa2c9171cdd3b4b5",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 440,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 212,
+        "load_duration_ns": 129305967
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "access_given_after_state_consultation",
+    "meaning": "true means the applicant has been granted access to the document after the State consultation process has concluded and the decision to grant access remains valid.",
+    "inputs": [
+      "state_review_exhausted",
+      "decision_stands",
+      "internal_review_complete",
+      "information_commissioner_review_complete",
+      "tribunal_review_complete"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "state_review_exhausted",
+          "value": true
+        },
+        {
+          "input": "decision_stands",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "internal_review_complete",
+          "value": true
+        },
+        {
+          "input": "information_commissioner_review_complete",
+          "value": true
+        },
+        {
+          "input": "tribunal_review_complete",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3",
+    "limitations": [
+      "the text does not specify the exact timeline for review processes",
+      "does not model the interaction between State consultation and the review processes",
+      "does not model the conditions under which the State consultation occurs"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "state_review_exhausted"
+          },
+          {
+            "var": "decision_stands"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "internal_review_complete"
+          },
+          {
+            "var": "information_commissioner_review_complete"
+          },
+          {
+            "var": "tribunal_review_complete"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 1568,
+    "end": 2187,
+    "sha256": "cec3557f52868907e46019f192a903c34409e5acd28cb2084075935ae54dfecf"
+  },
+  "truth_table_rows": 32,
+  "true_rows": 11,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

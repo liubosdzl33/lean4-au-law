@@ -19,7 +19,7 @@
   },
   "usage_sha256": "ced439be42f38aa9cb121fe2a70e6b8f61238714c9e6a3f6d28ff5df89ff1e09",
   "model_sha256": "67bd4c86d25435160bf127d768f6d106e8facd4d3aee314d3f0ed999901465e6",
-  "generated_sha256": "84e444834124c4b2ee7a03c22f2e9af0ccd41d90afb2e6cfe9448d631fac95ba",
+  "generated_sha256": "f96d3749814252f7e7d71b2df7e1c89783e1d20391a6607ec255fefe16c5b109",
   "reference_cases": {
     "foi_notification_steps_compliant": 16,
     "foi_guidelines_consideration_trigger": 4,

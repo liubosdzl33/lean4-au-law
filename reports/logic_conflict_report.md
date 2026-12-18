@@ -11,9 +11,15 @@ Australian legislation.
 
 
 The [configured interaction audit](rule_conflict_checks.json) passes all
-1,072 checks. Of these, 166 have expected overlapping routes or effects.
+1,081 checks. Of these, 169 have expected overlapping routes or effects.
 Overlap may indicate a statutory override or distinct effects. It does not
 establish a contradiction. This audit does not cover every Australian law.
+
+## FOI notices and third-party consultation
+
+The [consultation model](../docs/FOI_CONSULTATION_NOTICES.md) adds nine checks
+for consultation, notice and review stays. A business and a privacy stay
+can apply to the same grant decision. Each stay must be cleared separately.
 
 ## FOI access procedure
 

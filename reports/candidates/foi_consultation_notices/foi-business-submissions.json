@@ -1,0 +1,106 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T07:17:39.721136+00:00",
+  "source": {
+    "key": "freedom-of-information-act-1982",
+    "title": "Freedom of Information Act 1982",
+    "version_id": "C2026C00433",
+    "url": "https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub",
+    "sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e"
+  },
+  "provision": "27",
+  "provision_key": "v3:585cdd9c68be543d0995237ba5d5e21c35240fdf5ad30162c8335ea169e6bcd6",
+  "locator": "Part III — Access to documents / section 27 Consultation—business documents",
+  "extractor_version": 5,
+  "provision_sha256": "fdc82ac1f98567feefb9a23ae41d134e4ebb267a0fd15c80d8da2cd9b5cbf59c",
+  "focus": "4",
+  "focus_span": {
+    "start": 1832,
+    "end": 2123,
+    "sha256": "3d2f3afa71bb71ed42c5d4aa67f9beed73fbcc93d2157d915bd557606b6d335e"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When is an opportunity for business submissions required before deciding to give access, subject to subsection 27(5)?",
+  "usage": {
+    "elapsed_ms": 1852.48,
+    "prompt_sha256": "019a39ddedaf7ca8b25c3b053942e69f336255738d83e3e99c125d6c5ca0d72c",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 514,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 146,
+    "load_duration_ns": 127209821
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1735.63,
+        "prompt_sha256": "bf081d8518d0f734890452a57e2cc6c9fe682d1beb03a6c810e96d38e80cc241",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 352,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 138,
+        "load_duration_ns": 127524312
+      },
+      "validation_error": "unknown or repeated input, or non-Boolean literal"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 1852.48,
+        "prompt_sha256": "019a39ddedaf7ca8b25c3b053942e69f336255738d83e3e99c125d6c5ca0d72c",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 514,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 146,
+        "load_duration_ns": 127209821
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "opportunity_for_submissions_required",
+    "meaning": "true means the agency or Minister must provide a reasonable opportunity for the person or organisation concerned to make submissions in support of the exemption contention",
+    "inputs": [
+      "reasonably_opportunity_given",
+      "exemption_contention_exists"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "reasonably_opportunity_given",
+          "value": true
+        },
+        {
+          "input": "exemption_contention_exists",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2",
+    "limitations": [
+      "the requirement does not apply if subsection 27(5) applies",
+      "the requirement is subject to the discretion of the agency or Minister under subsection 27(5)"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "reasonably_opportunity_given"
+      },
+      {
+        "var": "exemption_contention_exists"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 1914,
+    "end": 2052,
+    "sha256": "6fe737662df035aba584511ce761af3b6a491276e247d138a6b9205436adfee6"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

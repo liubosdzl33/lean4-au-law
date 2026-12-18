@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "f5e3a397fd800515f7e4ba9bc43f0d479c9bccf8a9cc6f14a0bc06407e22e579",
+  "scenarios_sha256": "c506a17c0b7753684f7b0aa0843996ffba9aac5f6f65bda9aebe8dd070107b4e",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -26043,6 +26043,217 @@
           "source_key": "freedom-of-information-act-1982",
           "provision": "24AA",
           "sha256": "7a3d9f29a1c9724439a45f9e68b791e239f17429df0e1f4a44922933d400428f"
+        }
+      ]
+    },
+    {
+      "id": "foi-state-grant-before-consultation",
+      "interpretation": "A decision to grant within section 26A requires consultation in accordance with the arrangements.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "foi_state_grant_consult_gate",
+          "source_key": "freedom-of-information-act-1982",
+          "provision": "26A",
+          "sha256": "b7047e6e312f9d3d1c017f6f42a1cb26bcac53ae338f85dac5aeb7a0bcec4158"
+        }
+      ]
+    },
+    {
+      "id": "foi-state-release-before-review-end",
+      "interpretation": "Section 26A(4) requires review and appeal opportunities to have run out.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "foi_state_release_clearance",
+          "source_key": "freedom-of-information-act-1982",
+          "provision": "26A",
+          "sha256": "1848b6ebbde31a7eae0a6ae2ffbf12b507281c1e1c47e9bed3ea57acc0d10dab"
+        }
+      ]
+    },
+    {
+      "id": "foi-business-grant-without-opportunity",
+      "interpretation": "A grant passes this consultation gate without an opportunity only when giving one is not reasonably practicable.",
+      "expect": "overlap",
+      "assignments": 16,
+      "enabled": 5,
+      "barred": 8,
+      "overlap": 2,
+      "witnesses": [
+        {
+          "scope": true,
+          "practicable": false,
+          "opportunity": false,
+          "considered": false
+        },
+        {
+          "scope": true,
+          "practicable": false,
+          "opportunity": false,
+          "considered": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "foi_business_submission_gate",
+          "source_key": "freedom-of-information-act-1982",
+          "provision": "27",
+          "sha256": "58a2d8933db5bbe7fec14cc72d26968aba2e5681941f399ab5854512c394fed7"
+        }
+      ]
+    },
+    {
+      "id": "foi-business-notice-without-submission",
+      "interpretation": "The notice obligation under this provision requires a supporting submission.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "foi_business_notice_required",
+          "source_key": "freedom-of-information-act-1982",
+          "provision": "27",
+          "sha256": "7f22e1bb7570cddd8f68eef7c8724caaf3c73bfe42e1f3446b3eadda5a9a4814"
+        }
+      ]
+    },
+    {
+      "id": "foi-business-stay-clearance-before-review-end",
+      "interpretation": "The statutory stay cannot clear before review and appeal opportunities run out.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "foi_business_stay_clearance",
+          "source_key": "freedom-of-information-act-1982",
+          "provision": "27",
+          "sha256": "1f4203be0a7f6a305250a58f6a3e3d7d7ac7871f6195027a229eb1f102ac519b"
+        }
+      ]
+    },
+    {
+      "id": "foi-privacy-grant-without-opportunity",
+      "interpretation": "A grant passes this consultation gate without an opportunity only when giving one is not reasonably practicable.",
+      "expect": "overlap",
+      "assignments": 16,
+      "enabled": 5,
+      "barred": 8,
+      "overlap": 2,
+      "witnesses": [
+        {
+          "scope": true,
+          "practicable": false,
+          "opportunity": false,
+          "considered": false
+        },
+        {
+          "scope": true,
+          "practicable": false,
+          "opportunity": false,
+          "considered": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "foi_privacy_submission_gate",
+          "source_key": "freedom-of-information-act-1982",
+          "provision": "27A",
+          "sha256": "14c37dc0e96f3e97feccf4104ae9ec8d85a2c04d674dd6594dd8b51830062ce2"
+        }
+      ]
+    },
+    {
+      "id": "foi-privacy-notice-without-submission",
+      "interpretation": "The notice obligation under this provision requires a supporting submission.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "foi_privacy_notice_required",
+          "source_key": "freedom-of-information-act-1982",
+          "provision": "27A",
+          "sha256": "18634c9d5cf9e0dd0c756e59bab02cd1543ae7d2a656ee28d64f4a1bbe417bc5"
+        }
+      ]
+    },
+    {
+      "id": "foi-privacy-stay-clearance-before-review-end",
+      "interpretation": "The statutory stay cannot clear before review and appeal opportunities run out.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "foi_privacy_stay_clearance",
+          "source_key": "freedom-of-information-act-1982",
+          "provision": "27A",
+          "sha256": "3e2b5fc063b092ca442076b8a3af0a71b3abfe41d4b0fd1b5c2ff08b8487de32"
+        }
+      ]
+    },
+    {
+      "id": "foi-business-and-privacy-stays",
+      "interpretation": "A document may contain both business and personal information. Separate supporting submissions can create both stays.",
+      "expect": "overlap",
+      "assignments": 32,
+      "enabled": 4,
+      "barred": 4,
+      "overlap": 1,
+      "witnesses": [
+        {
+          "business": true,
+          "privacy": true,
+          "grant": true,
+          "businessSubmission": true,
+          "privacySubmission": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "foi_business_stay_applies",
+          "source_key": "freedom-of-information-act-1982",
+          "provision": "27",
+          "sha256": "59d6052a3912accb25386ccf3fe559d764969c4d771eef598825c2481ed10c51"
+        },
+        {
+          "id": "foi_privacy_stay_applies",
+          "source_key": "freedom-of-information-act-1982",
+          "provision": "27A",
+          "sha256": "853f4f8f892094da06a19c51babaa5f8ea35333d593c2452613f4a6bdc8135e0"
         }
       ]
     }

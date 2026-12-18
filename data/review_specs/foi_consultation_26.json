@@ -1,0 +1,148 @@
+{
+  "source_key": "freedom-of-information-act-1982",
+  "version_id": "C2026C00433",
+  "source_sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e",
+  "provision": "26",
+  "provision_key": "v3:ed6827a487dfb1fc0f8eddf7c5e8108c912148a6a7505443da72a81867eb9d07",
+  "provision_sha256": "8133021a7e43ef68369fe3620eb5db522d4fd41ca262411dc5e7a1bf8745d86f",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "26": {
+      "start": 0,
+      "end": 1787,
+      "sha256": "8133021a7e43ef68369fe3620eb5db522d4fd41ca262411dc5e7a1bf8745d86f"
+    }
+  },
+  "rules": [
+    {
+      "id": "foi_decision_notice_required",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "refusal",
+        "deferral"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "refusal"
+          },
+          {
+            "var": "deferral"
+          }
+        ]
+      },
+      "review_note": "Subsection 26(1) requires written notice for a decision relating to refusal or deferral, including the decision treated as refusal under 25(3).",
+      "passage_ids": [
+        "26"
+      ]
+    },
+    {
+      "id": "foi_notice_findings_required",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "noticeRequired"
+      ],
+      "formula": {
+        "var": "noticeRequired"
+      },
+      "review_note": "Paragraph 26(1)(a) requires material factual findings, references to supporting material and reasons.",
+      "passage_ids": [
+        "26"
+      ]
+    },
+    {
+      "id": "foi_notice_public_interest_required",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "noticeRequired",
+        "refusalConditionalExemption"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "noticeRequired"
+          },
+          {
+            "var": "refusalConditionalExemption"
+          }
+        ]
+      },
+      "review_note": "Paragraph 26(1)(aa) requires the public interest factors considered when refusing access to a conditionally exempt document.",
+      "passage_ids": [
+        "26"
+      ]
+    },
+    {
+      "id": "foi_notice_identity_required",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "noticeRequired",
+        "agencyDocument"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "noticeRequired"
+          },
+          {
+            "var": "agencyDocument"
+          }
+        ]
+      },
+      "review_note": "Paragraph 26(1)(b) requires the decision maker’s name and designation for an agency document.",
+      "passage_ids": [
+        "26"
+      ]
+    },
+    {
+      "id": "foi_notice_review_information",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "noticeRequired"
+      ],
+      "formula": {
+        "var": "noticeRequired"
+      },
+      "review_note": "Paragraph 26(1)(c) requires appropriate information about review and complaint rights and procedures, including applicable internal and IC review particulars.",
+      "passage_ids": [
+        "26"
+      ]
+    },
+    {
+      "id": "foi_notice_omission_permitted",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "inclusionWouldMakeExempt"
+      ],
+      "formula": {
+        "var": "inclusionWouldMakeExempt"
+      },
+      "review_note": "Subsection 26(2) permits omission of matter whose inclusion would make an agency document exempt.",
+      "passage_ids": [
+        "26"
+      ]
+    },
+    {
+      "id": "foi_adjr_section13_excluded",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "decisionUnderOne"
+      ],
+      "formula": {
+        "var": "decisionUnderOne"
+      },
+      "review_note": "Subsection 26(1A) excludes section 13 of the Administrative Decisions (Judicial Review) Act 1977 for the specified decisions.",
+      "passage_ids": [
+        "26"
+      ]
+    }
+  ]
+}

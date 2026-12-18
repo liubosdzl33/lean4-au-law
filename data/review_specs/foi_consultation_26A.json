@@ -1,0 +1,181 @@
+{
+  "source_key": "freedom-of-information-act-1982",
+  "version_id": "C2026C00433",
+  "source_sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e",
+  "provision": "26A",
+  "provision_key": "v3:56f7d5590a05614e665c9473e054d9689a3e8d2b469efff6e065050c6f279aac",
+  "provision_sha256": "2333242fd4f62f292f66bdf3e7dadc8f3e59c5641059e5344b6dc6ca4c2ff072",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "26A": {
+      "start": 0,
+      "end": 2496,
+      "sha256": "2333242fd4f62f292f66bdf3e7dadc8f3e59c5641059e5344b6dc6ca4c2ff072"
+    }
+  },
+  "rules": [
+    {
+      "id": "foi_state_consult_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "arrangements",
+        "requestToAgencyOrMinister",
+        "stateOriginDocument",
+        "stateOriginInformation",
+        "stateMayReasonablyContend"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "arrangements"
+          },
+          {
+            "var": "requestToAgencyOrMinister"
+          },
+          {
+            "or": [
+              {
+                "var": "stateOriginDocument"
+              },
+              {
+                "var": "stateOriginInformation"
+              }
+            ]
+          },
+          {
+            "var": "stateMayReasonablyContend"
+          }
+        ]
+      },
+      "review_note": "Subsection 26A(1) requires consultation arrangements, a qualifying request and a reasonable possible State contention of section 47B conditional exemption and contrary public interest.",
+      "passage_ids": [
+        "26A"
+      ]
+    },
+    {
+      "id": "foi_state_grant_consult_gate",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "sectionApplies",
+        "consultationInAccordance"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "sectionApplies"
+          },
+          {
+            "var": "consultationInAccordance"
+          }
+        ]
+      },
+      "review_note": "Subsection 26A(2) bars a decision to grant within scope until consultation in accordance with the arrangements. This gate records consultation completion.",
+      "passage_ids": [
+        "26A"
+      ]
+    },
+    {
+      "id": "foi_state_notice_required",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "sectionApplies",
+        "consulted",
+        "grantDecision"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "sectionApplies"
+          },
+          {
+            "var": "consulted"
+          },
+          {
+            "var": "grantDecision"
+          }
+        ]
+      },
+      "review_note": "Subsection 26A(3) requires written notice to both State and applicant after a grant decision following consultation.",
+      "passage_ids": [
+        "26A"
+      ]
+    },
+    {
+      "id": "foi_state_release_clearance",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "sectionApplies",
+        "reviewEnded",
+        "decisionStandsOrConfirmed"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "sectionApplies"
+          },
+          {
+            "var": "reviewEnded"
+          },
+          {
+            "var": "decisionStandsOrConfirmed"
+          }
+        ]
+      },
+      "review_note": "Subsection 26A(4) requires review and appeal opportunities to have run out and the grant to stand or be confirmed. This is the stay clearance only.",
+      "passage_ids": [
+        "26A"
+      ]
+    },
+    {
+      "id": "foi_state_edited_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "sectionApplies",
+        "editedCopy"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "sectionApplies"
+          },
+          {
+            "var": "editedCopy"
+          }
+        ]
+      },
+      "review_note": "Subsection 26A(5)(a) applies the section to edited copies.",
+      "passage_ids": [
+        "26A"
+      ]
+    },
+    {
+      "id": "foi_state_information_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "sectionApplies",
+        "containsStateInformation"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "sectionApplies"
+          },
+          {
+            "var": "containsStateInformation"
+          }
+        ]
+      },
+      "review_note": "Subsection 26A(5)(b) applies to the extent of State-originated information.",
+      "passage_ids": [
+        "26A"
+      ]
+    }
+  ]
+}

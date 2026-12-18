@@ -1,0 +1,135 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T07:16:25.417023+00:00",
+  "source": {
+    "key": "freedom-of-information-act-1982",
+    "title": "Freedom of Information Act 1982",
+    "version_id": "C2026C00433",
+    "url": "https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub",
+    "sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e"
+  },
+  "provision": "25",
+  "provision_key": "v3:eed938beb4abe2881ba939583ff67491f992db30c3deced12daca375095604b6",
+  "locator": "Part III — Access to documents / section 25 Information as to existence of certain documents",
+  "extractor_version": 5,
+  "provision_sha256": "3bc108a301caf9246dbce217530f00d931f5dbc7c76599d4d194e079ea3fb093",
+  "focus": "2",
+  "focus_span": {
+    "start": 520,
+    "end": 1137,
+    "sha256": "729da52d9f2b9939e1b9d19d69b49f6604aeb8a6ecdc482abea02688e4514c35"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When may an agency or Minister give a neither-confirm-nor-deny notice under subsection 25(2)?",
+  "usage": {
+    "elapsed_ms": 3983.61,
+    "prompt_sha256": "0133dcaf30e43ece8e882cdd8228dfa45aa6ef0d817d5d887665d56e7ae67537",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 449,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 296,
+    "load_duration_ns": 131015286
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 3983.61,
+        "prompt_sha256": "0133dcaf30e43ece8e882cdd8228dfa45aa6ef0d817d5d887665d56e7ae67537",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 449,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 296,
+        "load_duration_ns": 131015286
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "neither_confirm_nor_deny",
+    "meaning": "true means the agency or Minister may give a neither-confirm-nor-deny notice",
+    "inputs": [
+      "request_relates_to_exempt_kind",
+      "document_exists_or_would_exist",
+      "exempt_by_33_or_37_1_or_45a_1",
+      "exempt_to_extent_45a_2_or_3"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "request_relates_to_exempt_kind",
+          "value": true
+        },
+        {
+          "input": "document_exists_or_would_exist",
+          "value": true
+        },
+        {
+          "input": "exempt_by_33_or_37_1_or_45a_1",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "request_relates_to_exempt_kind",
+          "value": true
+        },
+        {
+          "input": "document_exists_or_would_exist",
+          "value": true
+        },
+        {
+          "input": "exempt_to_extent_45a_2_or_3",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3",
+    "limitations": [
+      "does not model the specific content of the document",
+      "does not model the process of determining exemption",
+      "does not model the legal justification for the notice"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "request_relates_to_exempt_kind"
+          },
+          {
+            "var": "document_exists_or_would_exist"
+          },
+          {
+            "var": "exempt_by_33_or_37_1_or_45a_1"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "request_relates_to_exempt_kind"
+          },
+          {
+            "var": "document_exists_or_would_exist"
+          },
+          {
+            "var": "exempt_to_extent_45a_2_or_3"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 520,
+    "end": 1136,
+    "sha256": "7bfb244334d3ca4637f6d13597999d8f01a3664e9fb057cb8301bc5843bd41b3"
+  },
+  "truth_table_rows": 16,
+  "true_rows": 3,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

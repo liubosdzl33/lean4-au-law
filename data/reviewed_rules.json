@@ -194909,6 +194909,990 @@
       "excerpt_sha256": "475519eeb7e08927cfdd25066d5c71d542c857839ba0a717f23c48b6e79c394a",
       "reviewed_on": "2026-12-18",
       "locator": "Part III — Access to documents / section 24AB What is a request consultation process ?"
+    },
+    {
+      "id": "foi_existence_exemption",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 25(1) removes a requirement to disclose existence or non-existence where the hypothetical agency document would be exempt on the listed grounds, to the extent specified in 45A(2) or (3).",
+      "boolean_inputs": [
+        "section33",
+        "subsection37One",
+        "subsection45AOne",
+        "extent45ATwoOrThree"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "section33"
+          },
+          {
+            "var": "subsection37One"
+          },
+          {
+            "var": "subsection45AOne"
+          },
+          {
+            "var": "extent45ATwoOrThree"
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "25",
+      "provision_key": "v3:eed938beb4abe2881ba939583ff67491f992db30c3deced12daca375095604b6",
+      "extractor_version": 5,
+      "excerpt_sha256": "3bc108a301caf9246dbce217530f00d931f5dbc7c76599d4d194e079ea3fb093",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part III — Access to documents / section 25 Information as to existence of certain documents"
+    },
+    {
+      "id": "foi_ncnd_notice_power",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 25(2) permits written neither-confirm-nor-deny notice for a request relating to a document of the kind in (1), including a hypothetical document.",
+      "boolean_inputs": [
+        "requestRelatesToQualifyingKind"
+      ],
+      "formula": {
+        "var": "requestRelatesToQualifyingKind"
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "25",
+      "provision_key": "v3:eed938beb4abe2881ba939583ff67491f992db30c3deced12daca375095604b6",
+      "extractor_version": 5,
+      "excerpt_sha256": "3bc108a301caf9246dbce217530f00d931f5dbc7c76599d4d194e079ea3fb093",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part III — Access to documents / section 25 Information as to existence of certain documents"
+    },
+    {
+      "id": "foi_ncnd_notice_complete",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 25(2) requires written notice of non-confirmation and the applicable hypothetical exemption.",
+      "boolean_inputs": [
+        "written",
+        "neitherConfirmsNorDenies",
+        "hypotheticalExemptionSpecified"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "written"
+          },
+          {
+            "var": "neitherConfirmsNorDenies"
+          },
+          {
+            "var": "hypotheticalExemptionSpecified"
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "25",
+      "provision_key": "v3:eed938beb4abe2881ba939583ff67491f992db30c3deced12daca375095604b6",
+      "extractor_version": 5,
+      "excerpt_sha256": "3bc108a301caf9246dbce217530f00d931f5dbc7c76599d4d194e079ea3fb093",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part III — Access to documents / section 25 Information as to existence of certain documents"
+    },
+    {
+      "id": "foi_ncnd_review_refusal",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 25(3) applies section 26 and treats the decision as a refusal for Part VI purposes.",
+      "boolean_inputs": [
+        "noticeUnderTwo"
+      ],
+      "formula": {
+        "var": "noticeUnderTwo"
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "25",
+      "provision_key": "v3:eed938beb4abe2881ba939583ff67491f992db30c3deced12daca375095604b6",
+      "extractor_version": 5,
+      "excerpt_sha256": "3bc108a301caf9246dbce217530f00d931f5dbc7c76599d4d194e079ea3fb093",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part III — Access to documents / section 25 Information as to existence of certain documents"
+    },
+    {
+      "id": "foi_decision_notice_required",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 26(1) requires written notice for a decision relating to refusal or deferral, including the decision treated as refusal under 25(3).",
+      "boolean_inputs": [
+        "refusal",
+        "deferral"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "refusal"
+          },
+          {
+            "var": "deferral"
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "26",
+      "provision_key": "v3:ed6827a487dfb1fc0f8eddf7c5e8108c912148a6a7505443da72a81867eb9d07",
+      "extractor_version": 5,
+      "excerpt_sha256": "8133021a7e43ef68369fe3620eb5db522d4fd41ca262411dc5e7a1bf8745d86f",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part III — Access to documents / section 26 Reasons and other particulars of decisions to be given"
+    },
+    {
+      "id": "foi_notice_findings_required",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph 26(1)(a) requires material factual findings, references to supporting material and reasons.",
+      "boolean_inputs": [
+        "noticeRequired"
+      ],
+      "formula": {
+        "var": "noticeRequired"
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "26",
+      "provision_key": "v3:ed6827a487dfb1fc0f8eddf7c5e8108c912148a6a7505443da72a81867eb9d07",
+      "extractor_version": 5,
+      "excerpt_sha256": "8133021a7e43ef68369fe3620eb5db522d4fd41ca262411dc5e7a1bf8745d86f",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part III — Access to documents / section 26 Reasons and other particulars of decisions to be given"
+    },
+    {
+      "id": "foi_notice_public_interest_required",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph 26(1)(aa) requires the public interest factors considered when refusing access to a conditionally exempt document.",
+      "boolean_inputs": [
+        "noticeRequired",
+        "refusalConditionalExemption"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "noticeRequired"
+          },
+          {
+            "var": "refusalConditionalExemption"
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "26",
+      "provision_key": "v3:ed6827a487dfb1fc0f8eddf7c5e8108c912148a6a7505443da72a81867eb9d07",
+      "extractor_version": 5,
+      "excerpt_sha256": "8133021a7e43ef68369fe3620eb5db522d4fd41ca262411dc5e7a1bf8745d86f",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part III — Access to documents / section 26 Reasons and other particulars of decisions to be given"
+    },
+    {
+      "id": "foi_notice_identity_required",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph 26(1)(b) requires the decision maker’s name and designation for an agency document.",
+      "boolean_inputs": [
+        "noticeRequired",
+        "agencyDocument"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "noticeRequired"
+          },
+          {
+            "var": "agencyDocument"
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "26",
+      "provision_key": "v3:ed6827a487dfb1fc0f8eddf7c5e8108c912148a6a7505443da72a81867eb9d07",
+      "extractor_version": 5,
+      "excerpt_sha256": "8133021a7e43ef68369fe3620eb5db522d4fd41ca262411dc5e7a1bf8745d86f",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part III — Access to documents / section 26 Reasons and other particulars of decisions to be given"
+    },
+    {
+      "id": "foi_notice_review_information",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph 26(1)(c) requires appropriate information about review and complaint rights and procedures, including applicable internal and IC review particulars.",
+      "boolean_inputs": [
+        "noticeRequired"
+      ],
+      "formula": {
+        "var": "noticeRequired"
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "26",
+      "provision_key": "v3:ed6827a487dfb1fc0f8eddf7c5e8108c912148a6a7505443da72a81867eb9d07",
+      "extractor_version": 5,
+      "excerpt_sha256": "8133021a7e43ef68369fe3620eb5db522d4fd41ca262411dc5e7a1bf8745d86f",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part III — Access to documents / section 26 Reasons and other particulars of decisions to be given"
+    },
+    {
+      "id": "foi_notice_omission_permitted",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 26(2) permits omission of matter whose inclusion would make an agency document exempt.",
+      "boolean_inputs": [
+        "inclusionWouldMakeExempt"
+      ],
+      "formula": {
+        "var": "inclusionWouldMakeExempt"
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "26",
+      "provision_key": "v3:ed6827a487dfb1fc0f8eddf7c5e8108c912148a6a7505443da72a81867eb9d07",
+      "extractor_version": 5,
+      "excerpt_sha256": "8133021a7e43ef68369fe3620eb5db522d4fd41ca262411dc5e7a1bf8745d86f",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part III — Access to documents / section 26 Reasons and other particulars of decisions to be given"
+    },
+    {
+      "id": "foi_adjr_section13_excluded",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 26(1A) excludes section 13 of the Administrative Decisions (Judicial Review) Act 1977 for the specified decisions.",
+      "boolean_inputs": [
+        "decisionUnderOne"
+      ],
+      "formula": {
+        "var": "decisionUnderOne"
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "26",
+      "provision_key": "v3:ed6827a487dfb1fc0f8eddf7c5e8108c912148a6a7505443da72a81867eb9d07",
+      "extractor_version": 5,
+      "excerpt_sha256": "8133021a7e43ef68369fe3620eb5db522d4fd41ca262411dc5e7a1bf8745d86f",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part III — Access to documents / section 26 Reasons and other particulars of decisions to be given"
+    },
+    {
+      "id": "foi_state_consult_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 26A(1) requires consultation arrangements, a qualifying request and a reasonable possible State contention of section 47B conditional exemption and contrary public interest.",
+      "boolean_inputs": [
+        "arrangements",
+        "requestToAgencyOrMinister",
+        "stateOriginDocument",
+        "stateOriginInformation",
+        "stateMayReasonablyContend"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "arrangements"
+          },
+          {
+            "var": "requestToAgencyOrMinister"
+          },
+          {
+            "or": [
+              {
+                "var": "stateOriginDocument"
+              },
+              {
+                "var": "stateOriginInformation"
+              }
+            ]
+          },
+          {
+            "var": "stateMayReasonablyContend"
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "26A",
+      "provision_key": "v3:56f7d5590a05614e665c9473e054d9689a3e8d2b469efff6e065050c6f279aac",
+      "extractor_version": 5,
+      "excerpt_sha256": "2333242fd4f62f292f66bdf3e7dadc8f3e59c5641059e5344b6dc6ca4c2ff072",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part III — Access to documents / section 26A Consultation—documents affecting Commonwealth ‑ State relations etc."
+    },
+    {
+      "id": "foi_state_grant_consult_gate",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 26A(2) bars a decision to grant within scope until consultation in accordance with the arrangements. This gate records consultation completion.",
+      "boolean_inputs": [
+        "sectionApplies",
+        "consultationInAccordance"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "sectionApplies"
+          },
+          {
+            "var": "consultationInAccordance"
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "26A",
+      "provision_key": "v3:56f7d5590a05614e665c9473e054d9689a3e8d2b469efff6e065050c6f279aac",
+      "extractor_version": 5,
+      "excerpt_sha256": "2333242fd4f62f292f66bdf3e7dadc8f3e59c5641059e5344b6dc6ca4c2ff072",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part III — Access to documents / section 26A Consultation—documents affecting Commonwealth ‑ State relations etc."
+    },
+    {
+      "id": "foi_state_notice_required",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 26A(3) requires written notice to both State and applicant after a grant decision following consultation.",
+      "boolean_inputs": [
+        "sectionApplies",
+        "consulted",
+        "grantDecision"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "sectionApplies"
+          },
+          {
+            "var": "consulted"
+          },
+          {
+            "var": "grantDecision"
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "26A",
+      "provision_key": "v3:56f7d5590a05614e665c9473e054d9689a3e8d2b469efff6e065050c6f279aac",
+      "extractor_version": 5,
+      "excerpt_sha256": "2333242fd4f62f292f66bdf3e7dadc8f3e59c5641059e5344b6dc6ca4c2ff072",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part III — Access to documents / section 26A Consultation—documents affecting Commonwealth ‑ State relations etc."
+    },
+    {
+      "id": "foi_state_release_clearance",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 26A(4) requires review and appeal opportunities to have run out and the grant to stand or be confirmed. This is the stay clearance only.",
+      "boolean_inputs": [
+        "sectionApplies",
+        "reviewEnded",
+        "decisionStandsOrConfirmed"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "sectionApplies"
+          },
+          {
+            "var": "reviewEnded"
+          },
+          {
+            "var": "decisionStandsOrConfirmed"
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "26A",
+      "provision_key": "v3:56f7d5590a05614e665c9473e054d9689a3e8d2b469efff6e065050c6f279aac",
+      "extractor_version": 5,
+      "excerpt_sha256": "2333242fd4f62f292f66bdf3e7dadc8f3e59c5641059e5344b6dc6ca4c2ff072",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part III — Access to documents / section 26A Consultation—documents affecting Commonwealth ‑ State relations etc."
+    },
+    {
+      "id": "foi_state_edited_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 26A(5)(a) applies the section to edited copies.",
+      "boolean_inputs": [
+        "sectionApplies",
+        "editedCopy"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "sectionApplies"
+          },
+          {
+            "var": "editedCopy"
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "26A",
+      "provision_key": "v3:56f7d5590a05614e665c9473e054d9689a3e8d2b469efff6e065050c6f279aac",
+      "extractor_version": 5,
+      "excerpt_sha256": "2333242fd4f62f292f66bdf3e7dadc8f3e59c5641059e5344b6dc6ca4c2ff072",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part III — Access to documents / section 26A Consultation—documents affecting Commonwealth ‑ State relations etc."
+    },
+    {
+      "id": "foi_state_information_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 26A(5)(b) applies to the extent of State-originated information.",
+      "boolean_inputs": [
+        "sectionApplies",
+        "containsStateInformation"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "sectionApplies"
+          },
+          {
+            "var": "containsStateInformation"
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "26A",
+      "provision_key": "v3:56f7d5590a05614e665c9473e054d9689a3e8d2b469efff6e065050c6f279aac",
+      "extractor_version": 5,
+      "excerpt_sha256": "2333242fd4f62f292f66bdf3e7dadc8f3e59c5641059e5344b6dc6ca4c2ff072",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part III — Access to documents / section 26A Consultation—documents affecting Commonwealth ‑ State relations etc."
+    },
+    {
+      "id": "foi_business_information",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 27(2) identifies business or professional affairs of a person and business, commercial or financial affairs of an organisation or undertaking.",
+      "boolean_inputs": [
+        "personalBusinessProfessional",
+        "organisationBusinessCommercialFinancial"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "personalBusinessProfessional"
+          },
+          {
+            "var": "organisationBusinessCommercialFinancial"
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "27",
+      "provision_key": "v3:585cdd9c68be543d0995237ba5d5e21c35240fdf5ad30162c8335ea169e6bcd6",
+      "extractor_version": 5,
+      "excerpt_sha256": "fdc82ac1f98567feefb9a23ae41d134e4ebb267a0fd15c80d8da2cd9b5cbf59c",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part III — Access to documents / section 27 Consultation—business documents"
+    },
+    {
+      "id": "foi_business_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 27(1) concerns a reasonably possible contention of section 47 exemption or section 47G conditional exemption with contrary public interest.",
+      "boolean_inputs": [
+        "request",
+        "businessInformation",
+        "mightReasonablyContend",
+        "tradeSecretContention",
+        "conditional47GContention",
+        "publicInterestAgainst"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "request"
+          },
+          {
+            "var": "businessInformation"
+          },
+          {
+            "var": "mightReasonablyContend"
+          },
+          {
+            "or": [
+              {
+                "var": "tradeSecretContention"
+              },
+              {
+                "and": [
+                  {
+                    "var": "conditional47GContention"
+                  },
+                  {
+                    "var": "publicInterestAgainst"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "27",
+      "provision_key": "v3:585cdd9c68be543d0995237ba5d5e21c35240fdf5ad30162c8335ea169e6bcd6",
+      "extractor_version": 5,
+      "excerpt_sha256": "fdc82ac1f98567feefb9a23ae41d134e4ebb267a0fd15c80d8da2cd9b5cbf59c",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part III — Access to documents / section 27 Consultation—business documents"
+    },
+    {
+      "id": "foi_business_factors_complete",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 27(3) requires regard to how well known the information is, association, public availability and other matters considered relevant.",
+      "boolean_inputs": [
+        "extentWellKnownConsidered",
+        "associationConsidered",
+        "publicAvailabilityConsidered",
+        "otherRelevantConsidered"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "extentWellKnownConsidered"
+          },
+          {
+            "var": "associationConsidered"
+          },
+          {
+            "var": "publicAvailabilityConsidered"
+          },
+          {
+            "var": "otherRelevantConsidered"
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "27",
+      "provision_key": "v3:585cdd9c68be543d0995237ba5d5e21c35240fdf5ad30162c8335ea169e6bcd6",
+      "extractor_version": 5,
+      "excerpt_sha256": "fdc82ac1f98567feefb9a23ae41d134e4ebb267a0fd15c80d8da2cd9b5cbf59c",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part III — Access to documents / section 27 Consultation—business documents"
+    },
+    {
+      "id": "foi_business_submission_gate",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsections 27(4) and (5) condition a grant decision on reasonable opportunity and regard to submissions where reasonably practicable.",
+      "boolean_inputs": [
+        "sectionApplies",
+        "reasonablyPracticable",
+        "opportunityGiven",
+        "submissionsConsidered"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "sectionApplies"
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "reasonablyPracticable"
+                }
+              },
+              {
+                "and": [
+                  {
+                    "var": "opportunityGiven"
+                  },
+                  {
+                    "var": "submissionsConsidered"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "27",
+      "provision_key": "v3:585cdd9c68be543d0995237ba5d5e21c35240fdf5ad30162c8335ea169e6bcd6",
+      "extractor_version": 5,
+      "excerpt_sha256": "fdc82ac1f98567feefb9a23ae41d134e4ebb267a0fd15c80d8da2cd9b5cbf59c",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part III — Access to documents / section 27 Consultation—business documents"
+    },
+    {
+      "id": "foi_business_notice_required",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsections 27(6) and (8) require written notice to the person or organisation and applicant on a grant decision when a supporting submission was made.",
+      "boolean_inputs": [
+        "sectionApplies",
+        "grantDecision",
+        "supportingSubmission"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "sectionApplies"
+          },
+          {
+            "var": "grantDecision"
+          },
+          {
+            "var": "supportingSubmission"
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "27",
+      "provision_key": "v3:585cdd9c68be543d0995237ba5d5e21c35240fdf5ad30162c8335ea169e6bcd6",
+      "extractor_version": 5,
+      "excerpt_sha256": "fdc82ac1f98567feefb9a23ae41d134e4ebb267a0fd15c80d8da2cd9b5cbf59c",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part III — Access to documents / section 27 Consultation—business documents"
+    },
+    {
+      "id": "foi_business_stay_applies",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsections 27(7) and (8) stay access after a grant where a supporting submission was made.",
+      "boolean_inputs": [
+        "sectionApplies",
+        "grantDecision",
+        "supportingSubmission"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "sectionApplies"
+          },
+          {
+            "var": "grantDecision"
+          },
+          {
+            "var": "supportingSubmission"
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "27",
+      "provision_key": "v3:585cdd9c68be543d0995237ba5d5e21c35240fdf5ad30162c8335ea169e6bcd6",
+      "extractor_version": 5,
+      "excerpt_sha256": "fdc82ac1f98567feefb9a23ae41d134e4ebb267a0fd15c80d8da2cd9b5cbf59c",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part III — Access to documents / section 27 Consultation—business documents"
+    },
+    {
+      "id": "foi_business_stay_clearance",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 27(7) requires all review and appeal opportunities to have run out and the grant to stand or be confirmed.",
+      "boolean_inputs": [
+        "stayApplies",
+        "reviewEnded",
+        "decisionStandsOrConfirmed"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "stayApplies"
+          },
+          {
+            "var": "reviewEnded"
+          },
+          {
+            "var": "decisionStandsOrConfirmed"
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "27",
+      "provision_key": "v3:585cdd9c68be543d0995237ba5d5e21c35240fdf5ad30162c8335ea169e6bcd6",
+      "extractor_version": 5,
+      "excerpt_sha256": "fdc82ac1f98567feefb9a23ae41d134e4ebb267a0fd15c80d8da2cd9b5cbf59c",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part III — Access to documents / section 27 Consultation—business documents"
+    },
+    {
+      "id": "foi_business_scoped_copy",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 27(9)(a) applies to edited copies.",
+      "boolean_inputs": [
+        "sectionApplies",
+        "editedCopy"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "sectionApplies"
+          },
+          {
+            "var": "editedCopy"
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "27",
+      "provision_key": "v3:585cdd9c68be543d0995237ba5d5e21c35240fdf5ad30162c8335ea169e6bcd6",
+      "extractor_version": 5,
+      "excerpt_sha256": "fdc82ac1f98567feefb9a23ae41d134e4ebb267a0fd15c80d8da2cd9b5cbf59c",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part III — Access to documents / section 27 Consultation—business documents"
+    },
+    {
+      "id": "foi_business_information_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 27(9)(b) applies to the extent of business information.",
+      "boolean_inputs": [
+        "sectionApplies",
+        "businessInformation"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "sectionApplies"
+          },
+          {
+            "var": "businessInformation"
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "27",
+      "provision_key": "v3:585cdd9c68be543d0995237ba5d5e21c35240fdf5ad30162c8335ea169e6bcd6",
+      "extractor_version": 5,
+      "excerpt_sha256": "fdc82ac1f98567feefb9a23ae41d134e4ebb267a0fd15c80d8da2cd9b5cbf59c",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part III — Access to documents / section 27 Consultation—business documents"
+    },
+    {
+      "id": "foi_privacy_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 27A(1) requires a request for personal information, including a deceased person, and a reasonably possible section 47F and public-interest contention by the person or representative.",
+      "boolean_inputs": [
+        "request",
+        "personalInformation",
+        "mightReasonablyContend",
+        "conditional47F",
+        "publicInterestAgainst"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "request"
+          },
+          {
+            "var": "personalInformation"
+          },
+          {
+            "var": "mightReasonablyContend"
+          },
+          {
+            "var": "conditional47F"
+          },
+          {
+            "var": "publicInterestAgainst"
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "27A",
+      "provision_key": "v3:9b641b2238fcf1d23b3ae8a69a625b6756b7e02bf7a51574583b3f79089f28c6",
+      "extractor_version": 5,
+      "excerpt_sha256": "ed54161d05868b2527492d0dbcd223cebc66a98e7c26ec6fa67c0194bdb8d970",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part III — Access to documents / section 27A Consultation—documents affecting personal privacy"
+    },
+    {
+      "id": "foi_privacy_factors_complete",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 27A(2) requires regard to how well known information is, association, public availability and other relevant matters.",
+      "boolean_inputs": [
+        "extentWellKnownConsidered",
+        "associationConsidered",
+        "publicAvailabilityConsidered",
+        "otherRelevantConsidered"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "extentWellKnownConsidered"
+          },
+          {
+            "var": "associationConsidered"
+          },
+          {
+            "var": "publicAvailabilityConsidered"
+          },
+          {
+            "var": "otherRelevantConsidered"
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "27A",
+      "provision_key": "v3:9b641b2238fcf1d23b3ae8a69a625b6756b7e02bf7a51574583b3f79089f28c6",
+      "extractor_version": 5,
+      "excerpt_sha256": "ed54161d05868b2527492d0dbcd223cebc66a98e7c26ec6fa67c0194bdb8d970",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part III — Access to documents / section 27A Consultation—documents affecting personal privacy"
+    },
+    {
+      "id": "foi_privacy_submission_gate",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsections 27A(3) and (4) condition a grant decision on reasonable opportunity and regard to submissions where reasonably practicable.",
+      "boolean_inputs": [
+        "sectionApplies",
+        "reasonablyPracticable",
+        "opportunityGiven",
+        "submissionsConsidered"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "sectionApplies"
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "reasonablyPracticable"
+                }
+              },
+              {
+                "and": [
+                  {
+                    "var": "opportunityGiven"
+                  },
+                  {
+                    "var": "submissionsConsidered"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "27A",
+      "provision_key": "v3:9b641b2238fcf1d23b3ae8a69a625b6756b7e02bf7a51574583b3f79089f28c6",
+      "extractor_version": 5,
+      "excerpt_sha256": "ed54161d05868b2527492d0dbcd223cebc66a98e7c26ec6fa67c0194bdb8d970",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part III — Access to documents / section 27A Consultation—documents affecting personal privacy"
+    },
+    {
+      "id": "foi_privacy_notice_required",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsections 27A(5) and (7) require written notice to the person concerned and applicant on a grant when a supporting submission was made.",
+      "boolean_inputs": [
+        "sectionApplies",
+        "grantDecision",
+        "supportingSubmission"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "sectionApplies"
+          },
+          {
+            "var": "grantDecision"
+          },
+          {
+            "var": "supportingSubmission"
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "27A",
+      "provision_key": "v3:9b641b2238fcf1d23b3ae8a69a625b6756b7e02bf7a51574583b3f79089f28c6",
+      "extractor_version": 5,
+      "excerpt_sha256": "ed54161d05868b2527492d0dbcd223cebc66a98e7c26ec6fa67c0194bdb8d970",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part III — Access to documents / section 27A Consultation—documents affecting personal privacy"
+    },
+    {
+      "id": "foi_privacy_stay_applies",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsections 27A(6) and (7) stay access after a grant where a supporting submission was made.",
+      "boolean_inputs": [
+        "sectionApplies",
+        "grantDecision",
+        "supportingSubmission"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "sectionApplies"
+          },
+          {
+            "var": "grantDecision"
+          },
+          {
+            "var": "supportingSubmission"
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "27A",
+      "provision_key": "v3:9b641b2238fcf1d23b3ae8a69a625b6756b7e02bf7a51574583b3f79089f28c6",
+      "extractor_version": 5,
+      "excerpt_sha256": "ed54161d05868b2527492d0dbcd223cebc66a98e7c26ec6fa67c0194bdb8d970",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part III — Access to documents / section 27A Consultation—documents affecting personal privacy"
+    },
+    {
+      "id": "foi_privacy_stay_clearance",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 27A(6) requires all review and appeal opportunities to have run out and the grant to stand or be confirmed.",
+      "boolean_inputs": [
+        "stayApplies",
+        "reviewEnded",
+        "decisionStandsOrConfirmed"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "stayApplies"
+          },
+          {
+            "var": "reviewEnded"
+          },
+          {
+            "var": "decisionStandsOrConfirmed"
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "27A",
+      "provision_key": "v3:9b641b2238fcf1d23b3ae8a69a625b6756b7e02bf7a51574583b3f79089f28c6",
+      "extractor_version": 5,
+      "excerpt_sha256": "ed54161d05868b2527492d0dbcd223cebc66a98e7c26ec6fa67c0194bdb8d970",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part III — Access to documents / section 27A Consultation—documents affecting personal privacy"
+    },
+    {
+      "id": "foi_privacy_scoped_copy",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 27A(8)(a) applies to edited copies.",
+      "boolean_inputs": [
+        "sectionApplies",
+        "editedCopy"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "sectionApplies"
+          },
+          {
+            "var": "editedCopy"
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "27A",
+      "provision_key": "v3:9b641b2238fcf1d23b3ae8a69a625b6756b7e02bf7a51574583b3f79089f28c6",
+      "extractor_version": 5,
+      "excerpt_sha256": "ed54161d05868b2527492d0dbcd223cebc66a98e7c26ec6fa67c0194bdb8d970",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part III — Access to documents / section 27A Consultation—documents affecting personal privacy"
+    },
+    {
+      "id": "foi_privacy_information_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 27A(8)(b) applies to the extent of personal information.",
+      "boolean_inputs": [
+        "sectionApplies",
+        "personalInformation"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "sectionApplies"
+          },
+          {
+            "var": "personalInformation"
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "27A",
+      "provision_key": "v3:9b641b2238fcf1d23b3ae8a69a625b6756b7e02bf7a51574583b3f79089f28c6",
+      "extractor_version": 5,
+      "excerpt_sha256": "ed54161d05868b2527492d0dbcd223cebc66a98e7c26ec6fa67c0194bdb8d970",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part III — Access to documents / section 27A Consultation—documents affecting personal privacy"
     }
   ]
 }

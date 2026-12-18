@@ -6,8 +6,8 @@ hashes and matches section text hashes and labels. For version 5 rules it also
 requires the provision key.
 
 The current manifest contains 25 Commonwealth sources and 25,386 extracted
-heading candidates. **1,640** have at least one matching rule and **23,746**
-have none. All **6,119** ledger rules match a heading. These counts describe
+heading candidates. **1,645** have at least one matching rule and **23,741**
+have none. All **6,153** ledger rules match a heading. These counts describe
 the parser and the ledger. A heading with a rule can still contain many
 unmodeled conditions. The figures do not measure the proportion of Australian
 law verified in Lean.
@@ -137,3 +137,11 @@ for seven headings. Its 514 finite cases and six configured interactions
 cover selected access forms, deferment, edited copies and consultation.
 Six of twelve mapped local drafts differ from the reviewed encodings.
 The remaining four drafts have no mapped comparison.
+
+## FOI notices and consultation
+
+The [consultation model](FOI_CONSULTATION_NOTICES.md) adds 34 source-bound
+rules for five headings. Its 336 finite cases and nine configured interactions
+cover notices, State consultation, business and privacy review stays.
+Seven of 14 mapped draft encodings differ under the stated assumptions.
+One draft has no mapped comparison.

@@ -1,0 +1,578 @@
+{
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/foi_consultation_notices/foi-existence-exemption.json",
+      "reviewed_rule": "foi_existence_exemption",
+      "variables": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "candidate_bindings": {
+        "exempt_by_33_or_37_1_or_45a_1": {
+          "or": [
+            {
+              "var": "a"
+            },
+            {
+              "var": "b"
+            },
+            {
+              "var": "c"
+            }
+          ]
+        },
+        "exempt_to_extent_in_45a_2_or_3": {
+          "var": "d"
+        }
+      },
+      "reviewed_bindings": {
+        "section33": {
+          "var": "a"
+        },
+        "subsection37One": {
+          "var": "b"
+        },
+        "subsection45AOne": {
+          "var": "c"
+        },
+        "extent45ATwoOrThree": {
+          "var": "d"
+        }
+      },
+      "assumptions": "Each input represents hypothetical exemption of the existence information on the corresponding ground."
+    },
+    {
+      "candidate": "reports/candidates/foi_consultation_notices/foi-neither-confirm-nor-deny.json",
+      "reviewed_rule": "foi_ncnd_notice_power",
+      "variables": [
+        "requested",
+        "a",
+        "b",
+        "c",
+        "d",
+        "qualifies"
+      ],
+      "candidate_bindings": {
+        "request_relates_to_exempt_kind": {
+          "var": "requested"
+        },
+        "document_exists_or_would_exist": true,
+        "exempt_by_33_or_37_1_or_45a_1": {
+          "or": [
+            {
+              "var": "a"
+            },
+            {
+              "var": "b"
+            },
+            {
+              "var": "c"
+            }
+          ]
+        },
+        "exempt_to_extent_45a_2_or_3": {
+          "var": "d"
+        }
+      },
+      "reviewed_bindings": {
+        "requestRelatesToQualifyingKind": {
+          "and": [
+            {
+              "var": "requested"
+            },
+            {
+              "var": "qualifies"
+            }
+          ]
+        }
+      },
+      "assumptions": "The qualifying-kind input must include the request and hypothetical exemption. See the binding for qualifies.",
+      "domain": {
+        "or": [
+          {
+            "not": {
+              "var": "qualifies"
+            }
+          },
+          {
+            "or": [
+              {
+                "var": "a"
+              },
+              {
+                "var": "b"
+              },
+              {
+                "var": "c"
+              },
+              {
+                "var": "d"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "candidate": "reports/candidates/foi_consultation_notices/foi-ncnd-review.json",
+      "reviewed_rule": "foi_ncnd_review_refusal",
+      "variables": [
+        "notice",
+        "section",
+        "decision",
+        "a",
+        "b"
+      ],
+      "candidate_bindings": {
+        "notice_given": {
+          "var": "notice"
+        },
+        "section_26_applies": {
+          "var": "section"
+        },
+        "decision_taken": {
+          "var": "decision"
+        },
+        "document_exempt_33_37_45a1": {
+          "var": "a"
+        },
+        "document_exempt_45a2_3": {
+          "var": "b"
+        }
+      },
+      "reviewed_bindings": {
+        "noticeUnderTwo": {
+          "var": "notice"
+        }
+      },
+      "assumptions": "Notice means a valid subsection 25(2) notice. Other inputs do not change the Part VI effect."
+    },
+    {
+      "candidate": "reports/candidates/foi_consultation_notices/foi-decision-notice.json",
+      "reviewed_rule": "foi_decision_notice_required",
+      "variables": [
+        "made",
+        "refusal",
+        "deferral"
+      ],
+      "candidate_bindings": {
+        "decision_made": {
+          "var": "made"
+        },
+        "refusal_or_deferred": {
+          "or": [
+            {
+              "var": "refusal"
+            },
+            {
+              "var": "deferral"
+            }
+          ]
+        }
+      },
+      "reviewed_bindings": {
+        "refusal": {
+          "var": "refusal"
+        },
+        "deferral": {
+          "var": "deferral"
+        }
+      },
+      "assumptions": "Assume the refusal or deferral decision has been made.",
+      "domain": {
+        "or": [
+          {
+            "not": {
+              "or": [
+                {
+                  "var": "refusal"
+                },
+                {
+                  "var": "deferral"
+                }
+              ]
+            }
+          },
+          {
+            "var": "made"
+          }
+        ]
+      }
+    },
+    {
+      "candidate": "reports/candidates/foi_consultation_notices/foi-conditional-reasons.json",
+      "reviewed_rule": "foi_notice_public_interest_required",
+      "variables": [
+        "refusal",
+        "conditional"
+      ],
+      "candidate_bindings": {
+        "is_refusal_to_access": {
+          "var": "refusal"
+        },
+        "is_conditionally_exempt": {
+          "var": "conditional"
+        },
+        "is_decision_to_refuse": {
+          "var": "refusal"
+        }
+      },
+      "reviewed_bindings": {
+        "noticeRequired": {
+          "var": "refusal"
+        },
+        "refusalConditionalExemption": {
+          "and": [
+            {
+              "var": "refusal"
+            },
+            {
+              "var": "conditional"
+            }
+          ]
+        }
+      },
+      "assumptions": "A refusal of access is a decision requiring notice. Conditional refers to conditional exemption."
+    },
+    {
+      "candidate": "reports/candidates/foi_consultation_notices/foi-notice-omission.json",
+      "reviewed_rule": "foi_notice_omission_permitted",
+      "variables": [
+        "exempt"
+      ],
+      "candidate_bindings": {
+        "matter_included_would_make_document_exempt": {
+          "var": "exempt"
+        }
+      },
+      "reviewed_bindings": {
+        "inclusionWouldMakeExempt": {
+          "var": "exempt"
+        }
+      },
+      "assumptions": "The hypothetical document is an agency document."
+    },
+    {
+      "candidate": "reports/candidates/foi_consultation_notices/foi-state-scope.json",
+      "reviewed_rule": "foi_state_consult_scope",
+      "variables": [
+        "arrangements",
+        "request",
+        "document",
+        "information",
+        "contend",
+        "conditional",
+        "interest"
+      ],
+      "candidate_bindings": {
+        "arrangements_entered": {
+          "var": "arrangements"
+        },
+        "request_made": {
+          "var": "request"
+        },
+        "document_originated_state": {
+          "var": "document"
+        },
+        "state_originated_info": {
+          "var": "information"
+        },
+        "state_wishes_contend": {
+          "var": "contend"
+        },
+        "document_conditionally_exempt": {
+          "var": "conditional"
+        },
+        "access_contra_public_interest": {
+          "var": "interest"
+        }
+      },
+      "reviewed_bindings": {
+        "arrangements": {
+          "var": "arrangements"
+        },
+        "requestToAgencyOrMinister": {
+          "var": "request"
+        },
+        "stateOriginDocument": {
+          "var": "document"
+        },
+        "stateOriginInformation": {
+          "var": "information"
+        },
+        "stateMayReasonablyContend": {
+          "and": [
+            {
+              "var": "contend"
+            },
+            {
+              "var": "conditional"
+            },
+            {
+              "var": "interest"
+            }
+          ]
+        }
+      },
+      "assumptions": "Contention means the State might reasonably wish to contend the specified section 47B and public interest grounds."
+    },
+    {
+      "candidate": "reports/candidates/foi_consultation_notices/foi-state-consult.json",
+      "reviewed_rule": "foi_state_grant_consult_gate",
+      "variables": [
+        "consulted"
+      ],
+      "candidate_bindings": {
+        "consultation_occurred": {
+          "var": "consulted"
+        }
+      },
+      "reviewed_bindings": {
+        "sectionApplies": true,
+        "consultationInAccordance": {
+          "var": "consulted"
+        }
+      },
+      "assumptions": "Assume section 26A applies and consultation occurred in accordance with the arrangements if the draft input is true."
+    },
+    {
+      "candidate": "reports/candidates/foi_consultation_notices/foi-state-release.json",
+      "reviewed_rule": "foi_state_release_clearance",
+      "variables": [
+        "ended",
+        "stands",
+        "internal",
+        "commissioner",
+        "tribunal"
+      ],
+      "candidate_bindings": {
+        "state_review_exhausted": {
+          "var": "ended"
+        },
+        "decision_stands": {
+          "var": "stands"
+        },
+        "internal_review_complete": {
+          "var": "internal"
+        },
+        "information_commissioner_review_complete": {
+          "var": "commissioner"
+        },
+        "tribunal_review_complete": {
+          "var": "tribunal"
+        }
+      },
+      "reviewed_bindings": {
+        "sectionApplies": true,
+        "reviewEnded": {
+          "var": "ended"
+        },
+        "decisionStandsOrConfirmed": {
+          "var": "stands"
+        }
+      },
+      "assumptions": "Assume a grant decision, and stands includes confirmation. Separate review-completion inputs are supplied independently."
+    },
+    {
+      "candidate": "reports/candidates/foi_consultation_notices/foi-business-scope.json",
+      "reviewed_rule": "foi_business_scope",
+      "variables": [
+        "request",
+        "info",
+        "contend",
+        "trade",
+        "conditional",
+        "interest"
+      ],
+      "candidate_bindings": {
+        "request_made_to_agency": {
+          "var": "request"
+        },
+        "document_contains_business_information": {
+          "var": "info"
+        },
+        "person_might_reasonably_wish_to_contention": {
+          "var": "contend"
+        },
+        "document_exempt_under_47": {
+          "var": "trade"
+        },
+        "document_conditionally_exempt_under_47g": {
+          "var": "conditional"
+        },
+        "access_to_document_contra_public_interest": {
+          "var": "interest"
+        }
+      },
+      "reviewed_bindings": {
+        "request": {
+          "var": "request"
+        },
+        "businessInformation": {
+          "var": "info"
+        },
+        "mightReasonablyContend": {
+          "var": "contend"
+        },
+        "tradeSecretContention": {
+          "var": "trade"
+        },
+        "conditional47GContention": {
+          "var": "conditional"
+        },
+        "publicInterestAgainst": {
+          "var": "interest"
+        }
+      },
+      "assumptions": "The request includes agency and Minister requests; exemption flags denote the grounds of the proposed contention."
+    },
+    {
+      "candidate": "reports/candidates/foi_consultation_notices/foi-business-submissions.json",
+      "reviewed_rule": "foi_business_submission_gate",
+      "variables": [
+        "practicable",
+        "opportunity",
+        "considered"
+      ],
+      "candidate_bindings": {
+        "reasonably_opportunity_given": {
+          "var": "opportunity"
+        },
+        "exemption_contention_exists": true
+      },
+      "reviewed_bindings": {
+        "sectionApplies": true,
+        "reasonablyPracticable": {
+          "var": "practicable"
+        },
+        "opportunityGiven": {
+          "var": "opportunity"
+        },
+        "submissionsConsidered": {
+          "var": "considered"
+        }
+      },
+      "assumptions": "Section 27 applies. The draft contention input is assumed true. Considered is true when all submissions made have been considered."
+    },
+    {
+      "candidate": "reports/candidates/foi_consultation_notices/foi-business-stay.json",
+      "reviewed_rule": "foi_business_stay_clearance",
+      "variables": [
+        "ended",
+        "stands",
+        "submission"
+      ],
+      "candidate_bindings": {
+        "review_expired": {
+          "var": "ended"
+        },
+        "decision_stands": {
+          "var": "stands"
+        },
+        "exemption_submission_made": {
+          "var": "submission"
+        }
+      },
+      "reviewed_bindings": {
+        "stayApplies": {
+          "var": "submission"
+        },
+        "reviewEnded": {
+          "var": "ended"
+        },
+        "decisionStandsOrConfirmed": {
+          "var": "stands"
+        }
+      },
+      "assumptions": "Section 27 applies and a grant was decided. This compares the draft with clearance of an active stay only.",
+      "domain": {
+        "var": "submission"
+      }
+    },
+    {
+      "candidate": "reports/candidates/foi_consultation_notices/foi-privacy-scope.json",
+      "reviewed_rule": "foi_privacy_scope",
+      "variables": [
+        "request",
+        "info",
+        "contend",
+        "conditional",
+        "interest"
+      ],
+      "candidate_bindings": {
+        "request_made_to_agency": {
+          "var": "request"
+        },
+        "document_contains_personal_info": {
+          "var": "info"
+        },
+        "person_concerned_might_wish_to_contention": {
+          "var": "contend"
+        },
+        "document_conditionally_exempt_47f": {
+          "var": "conditional"
+        },
+        "access_contradicts_public_interest_11a": {
+          "var": "interest"
+        }
+      },
+      "reviewed_bindings": {
+        "request": {
+          "var": "request"
+        },
+        "personalInformation": {
+          "var": "info"
+        },
+        "mightReasonablyContend": {
+          "var": "contend"
+        },
+        "conditional47F": {
+          "var": "conditional"
+        },
+        "publicInterestAgainst": {
+          "var": "interest"
+        }
+      },
+      "assumptions": "The request includes agency and Minister requests, and contention denotes the person or representative\u2019s reasonable contention."
+    },
+    {
+      "candidate": "reports/candidates/foi_consultation_notices/foi-privacy-stay.json",
+      "reviewed_rule": "foi_privacy_stay_clearance",
+      "variables": [
+        "ended",
+        "stands",
+        "confirmed"
+      ],
+      "candidate_bindings": {
+        "review_opportunities_expired": {
+          "var": "ended"
+        },
+        "decision_stands": {
+          "var": "stands"
+        },
+        "decision_confirmed": {
+          "var": "confirmed"
+        }
+      },
+      "reviewed_bindings": {
+        "stayApplies": true,
+        "reviewEnded": {
+          "var": "ended"
+        },
+        "decisionStandsOrConfirmed": {
+          "or": [
+            {
+              "var": "stands"
+            },
+            {
+              "var": "confirmed"
+            }
+          ]
+        }
+      },
+      "assumptions": "Assume a grant and an active section 27A stay following a supporting submission."
+    }
+  ]
+}

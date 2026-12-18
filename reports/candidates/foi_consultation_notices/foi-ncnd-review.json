@@ -1,0 +1,151 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T07:16:42.234160+00:00",
+  "source": {
+    "key": "freedom-of-information-act-1982",
+    "title": "Freedom of Information Act 1982",
+    "version_id": "C2026C00433",
+    "url": "https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub",
+    "sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e"
+  },
+  "provision": "25",
+  "provision_key": "v3:eed938beb4abe2881ba939583ff67491f992db30c3deced12daca375095604b6",
+  "locator": "Part III — Access to documents / section 25 Information as to existence of certain documents",
+  "extractor_version": 5,
+  "provision_sha256": "3bc108a301caf9246dbce217530f00d931f5dbc7c76599d4d194e079ea3fb093",
+  "focus": "3",
+  "focus_span": {
+    "start": 1137,
+    "end": 1720,
+    "sha256": "662203fae52905bfba24fd1279383d37934e9037b4f348f728c8294379acf40c"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When is a subsection 25(2) notice treated as a refusal for Part VI review?",
+  "usage": {
+    "elapsed_ms": 4128.6,
+    "prompt_sha256": "b7b9c1746428170e91892f1525d7a2069746e7f231c5025967aaf601d8674ed3",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 453,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 336,
+    "load_duration_ns": 137093643
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 4128.6,
+        "prompt_sha256": "b7b9c1746428170e91892f1525d7a2069746e7f231c5025967aaf601d8674ed3",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 453,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 336,
+        "load_duration_ns": 137093643
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "notice_treated_as_refusal",
+    "meaning": "true means the notice is treated as a refusal for Part VI review",
+    "inputs": [
+      "notice_given",
+      "section_26_applies",
+      "decision_taken",
+      "document_exempt_33_37_45a1",
+      "document_exempt_45a2_3"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "notice_given",
+          "value": true
+        },
+        {
+          "input": "section_26_applies",
+          "value": true
+        },
+        {
+          "input": "decision_taken",
+          "value": true
+        },
+        {
+          "input": "document_exempt_33_37_45a1",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "notice_given",
+          "value": true
+        },
+        {
+          "input": "section_26_applies",
+          "value": true
+        },
+        {
+          "input": "decision_taken",
+          "value": true
+        },
+        {
+          "input": "document_exempt_45a2_3",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L3, L4, L5",
+    "limitations": [
+      "does not model the content of the request referred to in subsection (2)",
+      "does not model the application of section 26",
+      "does not model the legal effect of section 33 or subsection 37(1) or 45A(1)",
+      "does not model the legal effect of subsection 45A(2) or (3)"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "notice_given"
+          },
+          {
+            "var": "section_26_applies"
+          },
+          {
+            "var": "decision_taken"
+          },
+          {
+            "var": "document_exempt_33_37_45a1"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "notice_given"
+          },
+          {
+            "var": "section_26_applies"
+          },
+          {
+            "var": "decision_taken"
+          },
+          {
+            "var": "document_exempt_45a2_3"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 1310,
+    "end": 1720,
+    "sha256": "9af823d3d094e301e16e9cf0e0798fc1c884094701fe4a9f2f727ec82e1dc8d1"
+  },
+  "truth_table_rows": 32,
+  "true_rows": 3,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

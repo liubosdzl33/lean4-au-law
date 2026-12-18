@@ -49109,6 +49109,61 @@
               "sha256": "475519eeb7e08927cfdd25066d5c71d542c857839ba0a717f23c48b6e79c394a"
             }
           }
+        },
+        "25": {
+          "provision_key": "v3:eed938beb4abe2881ba939583ff67491f992db30c3deced12daca375095604b6",
+          "text_sha256": "3bc108a301caf9246dbce217530f00d931f5dbc7c76599d4d194e079ea3fb093",
+          "passages": {
+            "25": {
+              "start": 0,
+              "end": 1720,
+              "sha256": "3bc108a301caf9246dbce217530f00d931f5dbc7c76599d4d194e079ea3fb093"
+            }
+          }
+        },
+        "26": {
+          "provision_key": "v3:ed6827a487dfb1fc0f8eddf7c5e8108c912148a6a7505443da72a81867eb9d07",
+          "text_sha256": "8133021a7e43ef68369fe3620eb5db522d4fd41ca262411dc5e7a1bf8745d86f",
+          "passages": {
+            "26": {
+              "start": 0,
+              "end": 1787,
+              "sha256": "8133021a7e43ef68369fe3620eb5db522d4fd41ca262411dc5e7a1bf8745d86f"
+            }
+          }
+        },
+        "26A": {
+          "provision_key": "v3:56f7d5590a05614e665c9473e054d9689a3e8d2b469efff6e065050c6f279aac",
+          "text_sha256": "2333242fd4f62f292f66bdf3e7dadc8f3e59c5641059e5344b6dc6ca4c2ff072",
+          "passages": {
+            "26A": {
+              "start": 0,
+              "end": 2496,
+              "sha256": "2333242fd4f62f292f66bdf3e7dadc8f3e59c5641059e5344b6dc6ca4c2ff072"
+            }
+          }
+        },
+        "27": {
+          "provision_key": "v3:585cdd9c68be543d0995237ba5d5e21c35240fdf5ad30162c8335ea169e6bcd6",
+          "text_sha256": "fdc82ac1f98567feefb9a23ae41d134e4ebb267a0fd15c80d8da2cd9b5cbf59c",
+          "passages": {
+            "27": {
+              "start": 0,
+              "end": 4043,
+              "sha256": "fdc82ac1f98567feefb9a23ae41d134e4ebb267a0fd15c80d8da2cd9b5cbf59c"
+            }
+          }
+        },
+        "27A": {
+          "provision_key": "v3:9b641b2238fcf1d23b3ae8a69a625b6756b7e02bf7a51574583b3f79089f28c6",
+          "text_sha256": "ed54161d05868b2527492d0dbcd223cebc66a98e7c26ec6fa67c0194bdb8d970",
+          "passages": {
+            "27A": {
+              "start": 0,
+              "end": 3545,
+              "sha256": "ed54161d05868b2527492d0dbcd223cebc66a98e7c26ec6fa67c0194bdb8d970"
+            }
+          }
         }
       },
       "rule_passages": {
@@ -49321,6 +49376,108 @@
         ],
         "foi_consult_period_excluded": [
           "24AB"
+        ],
+        "foi_existence_exemption": [
+          "25"
+        ],
+        "foi_ncnd_notice_power": [
+          "25"
+        ],
+        "foi_ncnd_notice_complete": [
+          "25"
+        ],
+        "foi_ncnd_review_refusal": [
+          "25"
+        ],
+        "foi_decision_notice_required": [
+          "26"
+        ],
+        "foi_notice_findings_required": [
+          "26"
+        ],
+        "foi_notice_public_interest_required": [
+          "26"
+        ],
+        "foi_notice_identity_required": [
+          "26"
+        ],
+        "foi_notice_review_information": [
+          "26"
+        ],
+        "foi_notice_omission_permitted": [
+          "26"
+        ],
+        "foi_adjr_section13_excluded": [
+          "26"
+        ],
+        "foi_state_consult_scope": [
+          "26A"
+        ],
+        "foi_state_grant_consult_gate": [
+          "26A"
+        ],
+        "foi_state_notice_required": [
+          "26A"
+        ],
+        "foi_state_release_clearance": [
+          "26A"
+        ],
+        "foi_state_edited_scope": [
+          "26A"
+        ],
+        "foi_state_information_scope": [
+          "26A"
+        ],
+        "foi_business_information": [
+          "27"
+        ],
+        "foi_business_scope": [
+          "27"
+        ],
+        "foi_business_factors_complete": [
+          "27"
+        ],
+        "foi_business_submission_gate": [
+          "27"
+        ],
+        "foi_business_notice_required": [
+          "27"
+        ],
+        "foi_business_stay_applies": [
+          "27"
+        ],
+        "foi_business_stay_clearance": [
+          "27"
+        ],
+        "foi_business_scoped_copy": [
+          "27"
+        ],
+        "foi_business_information_scope": [
+          "27"
+        ],
+        "foi_privacy_scope": [
+          "27A"
+        ],
+        "foi_privacy_factors_complete": [
+          "27A"
+        ],
+        "foi_privacy_submission_gate": [
+          "27A"
+        ],
+        "foi_privacy_notice_required": [
+          "27A"
+        ],
+        "foi_privacy_stay_applies": [
+          "27A"
+        ],
+        "foi_privacy_stay_clearance": [
+          "27A"
+        ],
+        "foi_privacy_scoped_copy": [
+          "27A"
+        ],
+        "foi_privacy_information_scope": [
+          "27A"
         ]
       }
     }

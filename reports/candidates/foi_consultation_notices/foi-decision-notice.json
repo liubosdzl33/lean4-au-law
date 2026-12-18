@@ -1,0 +1,117 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T07:16:46.279773+00:00",
+  "source": {
+    "key": "freedom-of-information-act-1982",
+    "title": "Freedom of Information Act 1982",
+    "version_id": "C2026C00433",
+    "url": "https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub",
+    "sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e"
+  },
+  "provision": "26",
+  "provision_key": "v3:ed6827a487dfb1fc0f8eddf7c5e8108c912148a6a7505443da72a81867eb9d07",
+  "locator": "Part III — Access to documents / section 26 Reasons and other particulars of decisions to be given",
+  "extractor_version": 5,
+  "provision_sha256": "8133021a7e43ef68369fe3620eb5db522d4fd41ca262411dc5e7a1bf8745d86f",
+  "focus": "1",
+  "focus_span": {
+    "start": 58,
+    "end": 1460,
+    "sha256": "e71566d69a71cc04324edc6a54ea32a37f9e4d47af68a3e6f1423a33052d291e"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When must a decision maker give written notice under subsection 26(1)?",
+  "usage": {
+    "elapsed_ms": 1725.81,
+    "prompt_sha256": "f4c51ec82df73b71478c23c2f5dcbd0fa4a1776db5d410c5bdf42e837b95a9a4",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 610,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 148,
+    "load_duration_ns": 128130579
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1725.81,
+        "prompt_sha256": "f4c51ec82df73b71478c23c2f5dcbd0fa4a1776db5d410c5bdf42e837b95a9a4",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 610,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 148,
+        "load_duration_ns": 128130579
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "notice_given",
+    "meaning": "true means the decision maker must give written notice as required by subsection 26(1)",
+    "inputs": [
+      "decision_made",
+      "refusal_or_deferred"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "decision_made",
+          "value": true
+        },
+        {
+          "input": "refusal_or_deferred",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "decision_made",
+          "value": true
+        },
+        {
+          "input": "refusal_or_deferred",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the notice must include specific content as outlined in subsection 26(1)(a) to (c)"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "decision_made"
+          },
+          {
+            "var": "refusal_or_deferred"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "decision_made"
+          },
+          {
+            "var": "refusal_or_deferred"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 58,
+    "end": 360,
+    "sha256": "27bc267fd0fe9d31b9f819656ced4b03eb6900d83219884f0bc91a41077abe89"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

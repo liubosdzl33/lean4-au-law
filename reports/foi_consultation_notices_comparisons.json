@@ -1,0 +1,1735 @@
+{
+  "method": "Exhaustive Boolean comparison under supplied bindings and domain.",
+  "limits": "Agreement does not establish source fidelity. No drafts are approved.",
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/foi_consultation_notices/foi-existence-exemption.json",
+      "candidate_sha256": "fe4519a6c039b6231c6f59211eb942b0ea3aeb323b1463223c0969066ca10a27",
+      "source_key": "freedom-of-information-act-1982",
+      "version_id": "C2026C00433",
+      "source_sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e",
+      "provision_key": "v3:eed938beb4abe2881ba939583ff67491f992db30c3deced12daca375095604b6",
+      "reviewed_rule": "foi_existence_exemption",
+      "reviewed_formula_sha256": "b21c5213e6008dfad464ad063c2de7d71821f622771cd27d997594f17b0ca8ff",
+      "assumptions": "Each input represents hypothetical exemption of the existence information on the corresponding ground.",
+      "assignments": 16,
+      "differences": 8,
+      "counterexamples": [
+        {
+          "assignment": {
+            "a": false,
+            "b": false,
+            "c": false,
+            "d": true
+          },
+          "candidate_inputs": {
+            "exempt_by_33_or_37_1_or_45a_1": false,
+            "exempt_to_extent_in_45a_2_or_3": true
+          },
+          "reviewed_inputs": {
+            "section33": false,
+            "subsection37One": false,
+            "subsection45AOne": false,
+            "extent45ATwoOrThree": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "a": false,
+            "b": false,
+            "c": true,
+            "d": false
+          },
+          "candidate_inputs": {
+            "exempt_by_33_or_37_1_or_45a_1": true,
+            "exempt_to_extent_in_45a_2_or_3": false
+          },
+          "reviewed_inputs": {
+            "section33": false,
+            "subsection37One": false,
+            "subsection45AOne": true,
+            "extent45ATwoOrThree": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "a": false,
+            "b": true,
+            "c": false,
+            "d": false
+          },
+          "candidate_inputs": {
+            "exempt_by_33_or_37_1_or_45a_1": true,
+            "exempt_to_extent_in_45a_2_or_3": false
+          },
+          "reviewed_inputs": {
+            "section33": false,
+            "subsection37One": true,
+            "subsection45AOne": false,
+            "extent45ATwoOrThree": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "a": false,
+            "b": true,
+            "c": true,
+            "d": false
+          },
+          "candidate_inputs": {
+            "exempt_by_33_or_37_1_or_45a_1": true,
+            "exempt_to_extent_in_45a_2_or_3": false
+          },
+          "reviewed_inputs": {
+            "section33": false,
+            "subsection37One": true,
+            "subsection45AOne": true,
+            "extent45ATwoOrThree": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "a": true,
+            "b": false,
+            "c": false,
+            "d": false
+          },
+          "candidate_inputs": {
+            "exempt_by_33_or_37_1_or_45a_1": true,
+            "exempt_to_extent_in_45a_2_or_3": false
+          },
+          "reviewed_inputs": {
+            "section33": true,
+            "subsection37One": false,
+            "subsection45AOne": false,
+            "extent45ATwoOrThree": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "a": true,
+            "b": false,
+            "c": true,
+            "d": false
+          },
+          "candidate_inputs": {
+            "exempt_by_33_or_37_1_or_45a_1": true,
+            "exempt_to_extent_in_45a_2_or_3": false
+          },
+          "reviewed_inputs": {
+            "section33": true,
+            "subsection37One": false,
+            "subsection45AOne": true,
+            "extent45ATwoOrThree": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "a": true,
+            "b": true,
+            "c": false,
+            "d": false
+          },
+          "candidate_inputs": {
+            "exempt_by_33_or_37_1_or_45a_1": true,
+            "exempt_to_extent_in_45a_2_or_3": false
+          },
+          "reviewed_inputs": {
+            "section33": true,
+            "subsection37One": true,
+            "subsection45AOne": false,
+            "extent45ATwoOrThree": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "a": true,
+            "b": true,
+            "c": true,
+            "d": false
+          },
+          "candidate_inputs": {
+            "exempt_by_33_or_37_1_or_45a_1": true,
+            "exempt_to_extent_in_45a_2_or_3": false
+          },
+          "reviewed_inputs": {
+            "section33": true,
+            "subsection37One": true,
+            "subsection45AOne": true,
+            "extent45ATwoOrThree": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/foi_consultation_notices/foi-neither-confirm-nor-deny.json",
+      "candidate_sha256": "079f89901b494862a41520d0108904e208f882fff9c8821c5a9e84f18a650355",
+      "source_key": "freedom-of-information-act-1982",
+      "version_id": "C2026C00433",
+      "source_sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e",
+      "provision_key": "v3:eed938beb4abe2881ba939583ff67491f992db30c3deced12daca375095604b6",
+      "reviewed_rule": "foi_ncnd_notice_power",
+      "reviewed_formula_sha256": "e50ef13518145ec1df7011bed0666955468ea8616cadd8ddb4d1c3293884787e",
+      "assumptions": "The qualifying-kind input must include the request and hypothetical exemption. See the binding for qualifies.",
+      "assignments": 62,
+      "differences": 15,
+      "counterexamples": [
+        {
+          "assignment": {
+            "requested": true,
+            "a": false,
+            "b": false,
+            "c": false,
+            "d": true,
+            "qualifies": false
+          },
+          "candidate_inputs": {
+            "request_relates_to_exempt_kind": true,
+            "document_exists_or_would_exist": true,
+            "exempt_by_33_or_37_1_or_45a_1": false,
+            "exempt_to_extent_45a_2_or_3": true
+          },
+          "reviewed_inputs": {
+            "requestRelatesToQualifyingKind": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "requested": true,
+            "a": false,
+            "b": false,
+            "c": true,
+            "d": false,
+            "qualifies": false
+          },
+          "candidate_inputs": {
+            "request_relates_to_exempt_kind": true,
+            "document_exists_or_would_exist": true,
+            "exempt_by_33_or_37_1_or_45a_1": true,
+            "exempt_to_extent_45a_2_or_3": false
+          },
+          "reviewed_inputs": {
+            "requestRelatesToQualifyingKind": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "requested": true,
+            "a": false,
+            "b": false,
+            "c": true,
+            "d": true,
+            "qualifies": false
+          },
+          "candidate_inputs": {
+            "request_relates_to_exempt_kind": true,
+            "document_exists_or_would_exist": true,
+            "exempt_by_33_or_37_1_or_45a_1": true,
+            "exempt_to_extent_45a_2_or_3": true
+          },
+          "reviewed_inputs": {
+            "requestRelatesToQualifyingKind": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "requested": true,
+            "a": false,
+            "b": true,
+            "c": false,
+            "d": false,
+            "qualifies": false
+          },
+          "candidate_inputs": {
+            "request_relates_to_exempt_kind": true,
+            "document_exists_or_would_exist": true,
+            "exempt_by_33_or_37_1_or_45a_1": true,
+            "exempt_to_extent_45a_2_or_3": false
+          },
+          "reviewed_inputs": {
+            "requestRelatesToQualifyingKind": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "requested": true,
+            "a": false,
+            "b": true,
+            "c": false,
+            "d": true,
+            "qualifies": false
+          },
+          "candidate_inputs": {
+            "request_relates_to_exempt_kind": true,
+            "document_exists_or_would_exist": true,
+            "exempt_by_33_or_37_1_or_45a_1": true,
+            "exempt_to_extent_45a_2_or_3": true
+          },
+          "reviewed_inputs": {
+            "requestRelatesToQualifyingKind": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "requested": true,
+            "a": false,
+            "b": true,
+            "c": true,
+            "d": false,
+            "qualifies": false
+          },
+          "candidate_inputs": {
+            "request_relates_to_exempt_kind": true,
+            "document_exists_or_would_exist": true,
+            "exempt_by_33_or_37_1_or_45a_1": true,
+            "exempt_to_extent_45a_2_or_3": false
+          },
+          "reviewed_inputs": {
+            "requestRelatesToQualifyingKind": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "requested": true,
+            "a": false,
+            "b": true,
+            "c": true,
+            "d": true,
+            "qualifies": false
+          },
+          "candidate_inputs": {
+            "request_relates_to_exempt_kind": true,
+            "document_exists_or_would_exist": true,
+            "exempt_by_33_or_37_1_or_45a_1": true,
+            "exempt_to_extent_45a_2_or_3": true
+          },
+          "reviewed_inputs": {
+            "requestRelatesToQualifyingKind": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "requested": true,
+            "a": true,
+            "b": false,
+            "c": false,
+            "d": false,
+            "qualifies": false
+          },
+          "candidate_inputs": {
+            "request_relates_to_exempt_kind": true,
+            "document_exists_or_would_exist": true,
+            "exempt_by_33_or_37_1_or_45a_1": true,
+            "exempt_to_extent_45a_2_or_3": false
+          },
+          "reviewed_inputs": {
+            "requestRelatesToQualifyingKind": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "requested": true,
+            "a": true,
+            "b": false,
+            "c": false,
+            "d": true,
+            "qualifies": false
+          },
+          "candidate_inputs": {
+            "request_relates_to_exempt_kind": true,
+            "document_exists_or_would_exist": true,
+            "exempt_by_33_or_37_1_or_45a_1": true,
+            "exempt_to_extent_45a_2_or_3": true
+          },
+          "reviewed_inputs": {
+            "requestRelatesToQualifyingKind": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "requested": true,
+            "a": true,
+            "b": false,
+            "c": true,
+            "d": false,
+            "qualifies": false
+          },
+          "candidate_inputs": {
+            "request_relates_to_exempt_kind": true,
+            "document_exists_or_would_exist": true,
+            "exempt_by_33_or_37_1_or_45a_1": true,
+            "exempt_to_extent_45a_2_or_3": false
+          },
+          "reviewed_inputs": {
+            "requestRelatesToQualifyingKind": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "requested": true,
+            "a": true,
+            "b": false,
+            "c": true,
+            "d": true,
+            "qualifies": false
+          },
+          "candidate_inputs": {
+            "request_relates_to_exempt_kind": true,
+            "document_exists_or_would_exist": true,
+            "exempt_by_33_or_37_1_or_45a_1": true,
+            "exempt_to_extent_45a_2_or_3": true
+          },
+          "reviewed_inputs": {
+            "requestRelatesToQualifyingKind": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "requested": true,
+            "a": true,
+            "b": true,
+            "c": false,
+            "d": false,
+            "qualifies": false
+          },
+          "candidate_inputs": {
+            "request_relates_to_exempt_kind": true,
+            "document_exists_or_would_exist": true,
+            "exempt_by_33_or_37_1_or_45a_1": true,
+            "exempt_to_extent_45a_2_or_3": false
+          },
+          "reviewed_inputs": {
+            "requestRelatesToQualifyingKind": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "requested": true,
+            "a": true,
+            "b": true,
+            "c": false,
+            "d": true,
+            "qualifies": false
+          },
+          "candidate_inputs": {
+            "request_relates_to_exempt_kind": true,
+            "document_exists_or_would_exist": true,
+            "exempt_by_33_or_37_1_or_45a_1": true,
+            "exempt_to_extent_45a_2_or_3": true
+          },
+          "reviewed_inputs": {
+            "requestRelatesToQualifyingKind": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "requested": true,
+            "a": true,
+            "b": true,
+            "c": true,
+            "d": false,
+            "qualifies": false
+          },
+          "candidate_inputs": {
+            "request_relates_to_exempt_kind": true,
+            "document_exists_or_would_exist": true,
+            "exempt_by_33_or_37_1_or_45a_1": true,
+            "exempt_to_extent_45a_2_or_3": false
+          },
+          "reviewed_inputs": {
+            "requestRelatesToQualifyingKind": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "requested": true,
+            "a": true,
+            "b": true,
+            "c": true,
+            "d": true,
+            "qualifies": false
+          },
+          "candidate_inputs": {
+            "request_relates_to_exempt_kind": true,
+            "document_exists_or_would_exist": true,
+            "exempt_by_33_or_37_1_or_45a_1": true,
+            "exempt_to_extent_45a_2_or_3": true
+          },
+          "reviewed_inputs": {
+            "requestRelatesToQualifyingKind": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/foi_consultation_notices/foi-ncnd-review.json",
+      "candidate_sha256": "1f1a594869851b9ddc74e9df7ba3f822f52316c3573dd3486b1949932e032ff8",
+      "source_key": "freedom-of-information-act-1982",
+      "version_id": "C2026C00433",
+      "source_sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e",
+      "provision_key": "v3:eed938beb4abe2881ba939583ff67491f992db30c3deced12daca375095604b6",
+      "reviewed_rule": "foi_ncnd_review_refusal",
+      "reviewed_formula_sha256": "c9d224879d319f88f276ba6197d063ef9c08f8dd3cd15ae81091b58e73ce3611",
+      "assumptions": "Notice means a valid subsection 25(2) notice. Other inputs do not change the Part VI effect.",
+      "assignments": 32,
+      "differences": 13,
+      "counterexamples": [
+        {
+          "assignment": {
+            "notice": true,
+            "section": false,
+            "decision": false,
+            "a": false,
+            "b": false
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "section_26_applies": false,
+            "decision_taken": false,
+            "document_exempt_33_37_45a1": false,
+            "document_exempt_45a2_3": false
+          },
+          "reviewed_inputs": {
+            "noticeUnderTwo": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "notice": true,
+            "section": false,
+            "decision": false,
+            "a": false,
+            "b": true
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "section_26_applies": false,
+            "decision_taken": false,
+            "document_exempt_33_37_45a1": false,
+            "document_exempt_45a2_3": true
+          },
+          "reviewed_inputs": {
+            "noticeUnderTwo": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "notice": true,
+            "section": false,
+            "decision": false,
+            "a": true,
+            "b": false
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "section_26_applies": false,
+            "decision_taken": false,
+            "document_exempt_33_37_45a1": true,
+            "document_exempt_45a2_3": false
+          },
+          "reviewed_inputs": {
+            "noticeUnderTwo": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "notice": true,
+            "section": false,
+            "decision": false,
+            "a": true,
+            "b": true
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "section_26_applies": false,
+            "decision_taken": false,
+            "document_exempt_33_37_45a1": true,
+            "document_exempt_45a2_3": true
+          },
+          "reviewed_inputs": {
+            "noticeUnderTwo": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "notice": true,
+            "section": false,
+            "decision": true,
+            "a": false,
+            "b": false
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "section_26_applies": false,
+            "decision_taken": true,
+            "document_exempt_33_37_45a1": false,
+            "document_exempt_45a2_3": false
+          },
+          "reviewed_inputs": {
+            "noticeUnderTwo": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "notice": true,
+            "section": false,
+            "decision": true,
+            "a": false,
+            "b": true
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "section_26_applies": false,
+            "decision_taken": true,
+            "document_exempt_33_37_45a1": false,
+            "document_exempt_45a2_3": true
+          },
+          "reviewed_inputs": {
+            "noticeUnderTwo": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "notice": true,
+            "section": false,
+            "decision": true,
+            "a": true,
+            "b": false
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "section_26_applies": false,
+            "decision_taken": true,
+            "document_exempt_33_37_45a1": true,
+            "document_exempt_45a2_3": false
+          },
+          "reviewed_inputs": {
+            "noticeUnderTwo": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "notice": true,
+            "section": false,
+            "decision": true,
+            "a": true,
+            "b": true
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "section_26_applies": false,
+            "decision_taken": true,
+            "document_exempt_33_37_45a1": true,
+            "document_exempt_45a2_3": true
+          },
+          "reviewed_inputs": {
+            "noticeUnderTwo": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "notice": true,
+            "section": true,
+            "decision": false,
+            "a": false,
+            "b": false
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "section_26_applies": true,
+            "decision_taken": false,
+            "document_exempt_33_37_45a1": false,
+            "document_exempt_45a2_3": false
+          },
+          "reviewed_inputs": {
+            "noticeUnderTwo": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "notice": true,
+            "section": true,
+            "decision": false,
+            "a": false,
+            "b": true
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "section_26_applies": true,
+            "decision_taken": false,
+            "document_exempt_33_37_45a1": false,
+            "document_exempt_45a2_3": true
+          },
+          "reviewed_inputs": {
+            "noticeUnderTwo": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "notice": true,
+            "section": true,
+            "decision": false,
+            "a": true,
+            "b": false
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "section_26_applies": true,
+            "decision_taken": false,
+            "document_exempt_33_37_45a1": true,
+            "document_exempt_45a2_3": false
+          },
+          "reviewed_inputs": {
+            "noticeUnderTwo": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "notice": true,
+            "section": true,
+            "decision": false,
+            "a": true,
+            "b": true
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "section_26_applies": true,
+            "decision_taken": false,
+            "document_exempt_33_37_45a1": true,
+            "document_exempt_45a2_3": true
+          },
+          "reviewed_inputs": {
+            "noticeUnderTwo": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "notice": true,
+            "section": true,
+            "decision": true,
+            "a": false,
+            "b": false
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "section_26_applies": true,
+            "decision_taken": true,
+            "document_exempt_33_37_45a1": false,
+            "document_exempt_45a2_3": false
+          },
+          "reviewed_inputs": {
+            "noticeUnderTwo": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/foi_consultation_notices/foi-decision-notice.json",
+      "candidate_sha256": "bebd254139afa93af752f1b834fda1292470c632aac5b4b8bdbfeae039562d78",
+      "source_key": "freedom-of-information-act-1982",
+      "version_id": "C2026C00433",
+      "source_sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e",
+      "provision_key": "v3:ed6827a487dfb1fc0f8eddf7c5e8108c912148a6a7505443da72a81867eb9d07",
+      "reviewed_rule": "foi_decision_notice_required",
+      "reviewed_formula_sha256": "d37ddcbf6f424c901945c6c75353178c3bba8f836b0894316ecc4e5a233a7d97",
+      "assumptions": "Assume the refusal or deferral decision has been made.",
+      "assignments": 5,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/foi_consultation_notices/foi-conditional-reasons.json",
+      "candidate_sha256": "1bc3e54d8d0b05391102f05214ff05cebe8245328fbf1bf01b30ec1031ec9f3e",
+      "source_key": "freedom-of-information-act-1982",
+      "version_id": "C2026C00433",
+      "source_sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e",
+      "provision_key": "v3:ed6827a487dfb1fc0f8eddf7c5e8108c912148a6a7505443da72a81867eb9d07",
+      "reviewed_rule": "foi_notice_public_interest_required",
+      "reviewed_formula_sha256": "becaf02767ef539a2b9fb627b004c97e099005a815a9f500e17c8502dbefd896",
+      "assumptions": "A refusal of access is a decision requiring notice. Conditional refers to conditional exemption.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/foi_consultation_notices/foi-notice-omission.json",
+      "candidate_sha256": "5cffb7fce1b2b43743f696079162d84ad9d986f27a34e631e5db0d667c52ff33",
+      "source_key": "freedom-of-information-act-1982",
+      "version_id": "C2026C00433",
+      "source_sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e",
+      "provision_key": "v3:ed6827a487dfb1fc0f8eddf7c5e8108c912148a6a7505443da72a81867eb9d07",
+      "reviewed_rule": "foi_notice_omission_permitted",
+      "reviewed_formula_sha256": "06e5a494bb3ed214faabf44ff222876e3f0be99bf52d1556752d0c9f50aec883",
+      "assumptions": "The hypothetical document is an agency document.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/foi_consultation_notices/foi-state-scope.json",
+      "candidate_sha256": "c8e9df1dcbade12bcce9b704eac0edad11184dced1b56c2327dc467f9debf59c",
+      "source_key": "freedom-of-information-act-1982",
+      "version_id": "C2026C00433",
+      "source_sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e",
+      "provision_key": "v3:56f7d5590a05614e665c9473e054d9689a3e8d2b469efff6e065050c6f279aac",
+      "reviewed_rule": "foi_state_consult_scope",
+      "reviewed_formula_sha256": "e1f1ee4a174ad50b922b4b22698c0de1d555db247d5e6564a5809e11630ee715",
+      "assumptions": "Contention means the State might reasonably wish to contend the specified section 47B and public interest grounds.",
+      "assignments": 128,
+      "differences": 20,
+      "counterexamples": [
+        {
+          "assignment": {
+            "arrangements": false,
+            "request": false,
+            "document": false,
+            "information": false,
+            "contend": true,
+            "conditional": true,
+            "interest": true
+          },
+          "candidate_inputs": {
+            "arrangements_entered": false,
+            "request_made": false,
+            "document_originated_state": false,
+            "state_originated_info": false,
+            "state_wishes_contend": true,
+            "document_conditionally_exempt": true,
+            "access_contra_public_interest": true
+          },
+          "reviewed_inputs": {
+            "arrangements": false,
+            "requestToAgencyOrMinister": false,
+            "stateOriginDocument": false,
+            "stateOriginInformation": false,
+            "stateMayReasonablyContend": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "arrangements": false,
+            "request": false,
+            "document": false,
+            "information": true,
+            "contend": true,
+            "conditional": true,
+            "interest": true
+          },
+          "candidate_inputs": {
+            "arrangements_entered": false,
+            "request_made": false,
+            "document_originated_state": false,
+            "state_originated_info": true,
+            "state_wishes_contend": true,
+            "document_conditionally_exempt": true,
+            "access_contra_public_interest": true
+          },
+          "reviewed_inputs": {
+            "arrangements": false,
+            "requestToAgencyOrMinister": false,
+            "stateOriginDocument": false,
+            "stateOriginInformation": true,
+            "stateMayReasonablyContend": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "arrangements": false,
+            "request": false,
+            "document": true,
+            "information": false,
+            "contend": true,
+            "conditional": true,
+            "interest": true
+          },
+          "candidate_inputs": {
+            "arrangements_entered": false,
+            "request_made": false,
+            "document_originated_state": true,
+            "state_originated_info": false,
+            "state_wishes_contend": true,
+            "document_conditionally_exempt": true,
+            "access_contra_public_interest": true
+          },
+          "reviewed_inputs": {
+            "arrangements": false,
+            "requestToAgencyOrMinister": false,
+            "stateOriginDocument": true,
+            "stateOriginInformation": false,
+            "stateMayReasonablyContend": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "arrangements": false,
+            "request": false,
+            "document": true,
+            "information": true,
+            "contend": true,
+            "conditional": true,
+            "interest": true
+          },
+          "candidate_inputs": {
+            "arrangements_entered": false,
+            "request_made": false,
+            "document_originated_state": true,
+            "state_originated_info": true,
+            "state_wishes_contend": true,
+            "document_conditionally_exempt": true,
+            "access_contra_public_interest": true
+          },
+          "reviewed_inputs": {
+            "arrangements": false,
+            "requestToAgencyOrMinister": false,
+            "stateOriginDocument": true,
+            "stateOriginInformation": true,
+            "stateMayReasonablyContend": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "arrangements": false,
+            "request": true,
+            "document": false,
+            "information": false,
+            "contend": true,
+            "conditional": true,
+            "interest": true
+          },
+          "candidate_inputs": {
+            "arrangements_entered": false,
+            "request_made": true,
+            "document_originated_state": false,
+            "state_originated_info": false,
+            "state_wishes_contend": true,
+            "document_conditionally_exempt": true,
+            "access_contra_public_interest": true
+          },
+          "reviewed_inputs": {
+            "arrangements": false,
+            "requestToAgencyOrMinister": true,
+            "stateOriginDocument": false,
+            "stateOriginInformation": false,
+            "stateMayReasonablyContend": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "arrangements": false,
+            "request": true,
+            "document": false,
+            "information": true,
+            "contend": true,
+            "conditional": true,
+            "interest": true
+          },
+          "candidate_inputs": {
+            "arrangements_entered": false,
+            "request_made": true,
+            "document_originated_state": false,
+            "state_originated_info": true,
+            "state_wishes_contend": true,
+            "document_conditionally_exempt": true,
+            "access_contra_public_interest": true
+          },
+          "reviewed_inputs": {
+            "arrangements": false,
+            "requestToAgencyOrMinister": true,
+            "stateOriginDocument": false,
+            "stateOriginInformation": true,
+            "stateMayReasonablyContend": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "arrangements": false,
+            "request": true,
+            "document": true,
+            "information": false,
+            "contend": true,
+            "conditional": true,
+            "interest": true
+          },
+          "candidate_inputs": {
+            "arrangements_entered": false,
+            "request_made": true,
+            "document_originated_state": true,
+            "state_originated_info": false,
+            "state_wishes_contend": true,
+            "document_conditionally_exempt": true,
+            "access_contra_public_interest": true
+          },
+          "reviewed_inputs": {
+            "arrangements": false,
+            "requestToAgencyOrMinister": true,
+            "stateOriginDocument": true,
+            "stateOriginInformation": false,
+            "stateMayReasonablyContend": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "arrangements": false,
+            "request": true,
+            "document": true,
+            "information": true,
+            "contend": true,
+            "conditional": true,
+            "interest": true
+          },
+          "candidate_inputs": {
+            "arrangements_entered": false,
+            "request_made": true,
+            "document_originated_state": true,
+            "state_originated_info": true,
+            "state_wishes_contend": true,
+            "document_conditionally_exempt": true,
+            "access_contra_public_interest": true
+          },
+          "reviewed_inputs": {
+            "arrangements": false,
+            "requestToAgencyOrMinister": true,
+            "stateOriginDocument": true,
+            "stateOriginInformation": true,
+            "stateMayReasonablyContend": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "arrangements": true,
+            "request": false,
+            "document": false,
+            "information": false,
+            "contend": true,
+            "conditional": true,
+            "interest": true
+          },
+          "candidate_inputs": {
+            "arrangements_entered": true,
+            "request_made": false,
+            "document_originated_state": false,
+            "state_originated_info": false,
+            "state_wishes_contend": true,
+            "document_conditionally_exempt": true,
+            "access_contra_public_interest": true
+          },
+          "reviewed_inputs": {
+            "arrangements": true,
+            "requestToAgencyOrMinister": false,
+            "stateOriginDocument": false,
+            "stateOriginInformation": false,
+            "stateMayReasonablyContend": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "arrangements": true,
+            "request": false,
+            "document": false,
+            "information": true,
+            "contend": true,
+            "conditional": true,
+            "interest": true
+          },
+          "candidate_inputs": {
+            "arrangements_entered": true,
+            "request_made": false,
+            "document_originated_state": false,
+            "state_originated_info": true,
+            "state_wishes_contend": true,
+            "document_conditionally_exempt": true,
+            "access_contra_public_interest": true
+          },
+          "reviewed_inputs": {
+            "arrangements": true,
+            "requestToAgencyOrMinister": false,
+            "stateOriginDocument": false,
+            "stateOriginInformation": true,
+            "stateMayReasonablyContend": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "arrangements": true,
+            "request": false,
+            "document": true,
+            "information": false,
+            "contend": true,
+            "conditional": true,
+            "interest": true
+          },
+          "candidate_inputs": {
+            "arrangements_entered": true,
+            "request_made": false,
+            "document_originated_state": true,
+            "state_originated_info": false,
+            "state_wishes_contend": true,
+            "document_conditionally_exempt": true,
+            "access_contra_public_interest": true
+          },
+          "reviewed_inputs": {
+            "arrangements": true,
+            "requestToAgencyOrMinister": false,
+            "stateOriginDocument": true,
+            "stateOriginInformation": false,
+            "stateMayReasonablyContend": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "arrangements": true,
+            "request": false,
+            "document": true,
+            "information": true,
+            "contend": true,
+            "conditional": true,
+            "interest": true
+          },
+          "candidate_inputs": {
+            "arrangements_entered": true,
+            "request_made": false,
+            "document_originated_state": true,
+            "state_originated_info": true,
+            "state_wishes_contend": true,
+            "document_conditionally_exempt": true,
+            "access_contra_public_interest": true
+          },
+          "reviewed_inputs": {
+            "arrangements": true,
+            "requestToAgencyOrMinister": false,
+            "stateOriginDocument": true,
+            "stateOriginInformation": true,
+            "stateMayReasonablyContend": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "arrangements": true,
+            "request": true,
+            "document": false,
+            "information": false,
+            "contend": true,
+            "conditional": true,
+            "interest": true
+          },
+          "candidate_inputs": {
+            "arrangements_entered": true,
+            "request_made": true,
+            "document_originated_state": false,
+            "state_originated_info": false,
+            "state_wishes_contend": true,
+            "document_conditionally_exempt": true,
+            "access_contra_public_interest": true
+          },
+          "reviewed_inputs": {
+            "arrangements": true,
+            "requestToAgencyOrMinister": true,
+            "stateOriginDocument": false,
+            "stateOriginInformation": false,
+            "stateMayReasonablyContend": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "arrangements": true,
+            "request": true,
+            "document": true,
+            "information": true,
+            "contend": false,
+            "conditional": false,
+            "interest": false
+          },
+          "candidate_inputs": {
+            "arrangements_entered": true,
+            "request_made": true,
+            "document_originated_state": true,
+            "state_originated_info": true,
+            "state_wishes_contend": false,
+            "document_conditionally_exempt": false,
+            "access_contra_public_interest": false
+          },
+          "reviewed_inputs": {
+            "arrangements": true,
+            "requestToAgencyOrMinister": true,
+            "stateOriginDocument": true,
+            "stateOriginInformation": true,
+            "stateMayReasonablyContend": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "arrangements": true,
+            "request": true,
+            "document": true,
+            "information": true,
+            "contend": false,
+            "conditional": false,
+            "interest": true
+          },
+          "candidate_inputs": {
+            "arrangements_entered": true,
+            "request_made": true,
+            "document_originated_state": true,
+            "state_originated_info": true,
+            "state_wishes_contend": false,
+            "document_conditionally_exempt": false,
+            "access_contra_public_interest": true
+          },
+          "reviewed_inputs": {
+            "arrangements": true,
+            "requestToAgencyOrMinister": true,
+            "stateOriginDocument": true,
+            "stateOriginInformation": true,
+            "stateMayReasonablyContend": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "arrangements": true,
+            "request": true,
+            "document": true,
+            "information": true,
+            "contend": false,
+            "conditional": true,
+            "interest": false
+          },
+          "candidate_inputs": {
+            "arrangements_entered": true,
+            "request_made": true,
+            "document_originated_state": true,
+            "state_originated_info": true,
+            "state_wishes_contend": false,
+            "document_conditionally_exempt": true,
+            "access_contra_public_interest": false
+          },
+          "reviewed_inputs": {
+            "arrangements": true,
+            "requestToAgencyOrMinister": true,
+            "stateOriginDocument": true,
+            "stateOriginInformation": true,
+            "stateMayReasonablyContend": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "arrangements": true,
+            "request": true,
+            "document": true,
+            "information": true,
+            "contend": false,
+            "conditional": true,
+            "interest": true
+          },
+          "candidate_inputs": {
+            "arrangements_entered": true,
+            "request_made": true,
+            "document_originated_state": true,
+            "state_originated_info": true,
+            "state_wishes_contend": false,
+            "document_conditionally_exempt": true,
+            "access_contra_public_interest": true
+          },
+          "reviewed_inputs": {
+            "arrangements": true,
+            "requestToAgencyOrMinister": true,
+            "stateOriginDocument": true,
+            "stateOriginInformation": true,
+            "stateMayReasonablyContend": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "arrangements": true,
+            "request": true,
+            "document": true,
+            "information": true,
+            "contend": true,
+            "conditional": false,
+            "interest": false
+          },
+          "candidate_inputs": {
+            "arrangements_entered": true,
+            "request_made": true,
+            "document_originated_state": true,
+            "state_originated_info": true,
+            "state_wishes_contend": true,
+            "document_conditionally_exempt": false,
+            "access_contra_public_interest": false
+          },
+          "reviewed_inputs": {
+            "arrangements": true,
+            "requestToAgencyOrMinister": true,
+            "stateOriginDocument": true,
+            "stateOriginInformation": true,
+            "stateMayReasonablyContend": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "arrangements": true,
+            "request": true,
+            "document": true,
+            "information": true,
+            "contend": true,
+            "conditional": false,
+            "interest": true
+          },
+          "candidate_inputs": {
+            "arrangements_entered": true,
+            "request_made": true,
+            "document_originated_state": true,
+            "state_originated_info": true,
+            "state_wishes_contend": true,
+            "document_conditionally_exempt": false,
+            "access_contra_public_interest": true
+          },
+          "reviewed_inputs": {
+            "arrangements": true,
+            "requestToAgencyOrMinister": true,
+            "stateOriginDocument": true,
+            "stateOriginInformation": true,
+            "stateMayReasonablyContend": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "arrangements": true,
+            "request": true,
+            "document": true,
+            "information": true,
+            "contend": true,
+            "conditional": true,
+            "interest": false
+          },
+          "candidate_inputs": {
+            "arrangements_entered": true,
+            "request_made": true,
+            "document_originated_state": true,
+            "state_originated_info": true,
+            "state_wishes_contend": true,
+            "document_conditionally_exempt": true,
+            "access_contra_public_interest": false
+          },
+          "reviewed_inputs": {
+            "arrangements": true,
+            "requestToAgencyOrMinister": true,
+            "stateOriginDocument": true,
+            "stateOriginInformation": true,
+            "stateMayReasonablyContend": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/foi_consultation_notices/foi-state-consult.json",
+      "candidate_sha256": "e549e720c962177606878471ffb58e1dea361849382dcb7b12c46f331b922d08",
+      "source_key": "freedom-of-information-act-1982",
+      "version_id": "C2026C00433",
+      "source_sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e",
+      "provision_key": "v3:56f7d5590a05614e665c9473e054d9689a3e8d2b469efff6e065050c6f279aac",
+      "reviewed_rule": "foi_state_grant_consult_gate",
+      "reviewed_formula_sha256": "ac624734e5bb64daf03b89f6af68d2d17aa84364b7a03ca70625c975f7af0728",
+      "assumptions": "Assume section 26A applies and consultation occurred in accordance with the arrangements if the draft input is true.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/foi_consultation_notices/foi-state-release.json",
+      "candidate_sha256": "f89a6d96cc3b8bd84e3bc300c672236e4842c0d2d1464b4b9daccfe904acc97a",
+      "source_key": "freedom-of-information-act-1982",
+      "version_id": "C2026C00433",
+      "source_sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e",
+      "provision_key": "v3:56f7d5590a05614e665c9473e054d9689a3e8d2b469efff6e065050c6f279aac",
+      "reviewed_rule": "foi_state_release_clearance",
+      "reviewed_formula_sha256": "ea89ba787ad1f58f6ed54360100a48a482273730a5fc07d4c1983e9738e7f2e2",
+      "assumptions": "Assume a grant decision, and stands includes confirmation. Separate review-completion inputs are supplied independently.",
+      "assignments": 32,
+      "differences": 3,
+      "counterexamples": [
+        {
+          "assignment": {
+            "ended": false,
+            "stands": false,
+            "internal": true,
+            "commissioner": true,
+            "tribunal": true
+          },
+          "candidate_inputs": {
+            "state_review_exhausted": false,
+            "decision_stands": false,
+            "internal_review_complete": true,
+            "information_commissioner_review_complete": true,
+            "tribunal_review_complete": true
+          },
+          "reviewed_inputs": {
+            "sectionApplies": true,
+            "reviewEnded": false,
+            "decisionStandsOrConfirmed": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "ended": false,
+            "stands": true,
+            "internal": true,
+            "commissioner": true,
+            "tribunal": true
+          },
+          "candidate_inputs": {
+            "state_review_exhausted": false,
+            "decision_stands": true,
+            "internal_review_complete": true,
+            "information_commissioner_review_complete": true,
+            "tribunal_review_complete": true
+          },
+          "reviewed_inputs": {
+            "sectionApplies": true,
+            "reviewEnded": false,
+            "decisionStandsOrConfirmed": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "ended": true,
+            "stands": false,
+            "internal": true,
+            "commissioner": true,
+            "tribunal": true
+          },
+          "candidate_inputs": {
+            "state_review_exhausted": true,
+            "decision_stands": false,
+            "internal_review_complete": true,
+            "information_commissioner_review_complete": true,
+            "tribunal_review_complete": true
+          },
+          "reviewed_inputs": {
+            "sectionApplies": true,
+            "reviewEnded": true,
+            "decisionStandsOrConfirmed": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/foi_consultation_notices/foi-business-scope.json",
+      "candidate_sha256": "94f4a4e3b7ed19aae964dcaf826aa549e532c63d947b3183d4c23f3e82cdea27",
+      "source_key": "freedom-of-information-act-1982",
+      "version_id": "C2026C00433",
+      "source_sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e",
+      "provision_key": "v3:585cdd9c68be543d0995237ba5d5e21c35240fdf5ad30162c8335ea169e6bcd6",
+      "reviewed_rule": "foi_business_scope",
+      "reviewed_formula_sha256": "8b73635f1c67f29eef4ca2412dfe0896137cef0c1c3c6421716d1e945722fe40",
+      "assumptions": "The request includes agency and Minister requests; exemption flags denote the grounds of the proposed contention.",
+      "assignments": 64,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/foi_consultation_notices/foi-business-submissions.json",
+      "candidate_sha256": "26fa754e0bf02417b0a04c5a7f41da7df689be3f034bedb2a7c26a19fab20dfe",
+      "source_key": "freedom-of-information-act-1982",
+      "version_id": "C2026C00433",
+      "source_sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e",
+      "provision_key": "v3:585cdd9c68be543d0995237ba5d5e21c35240fdf5ad30162c8335ea169e6bcd6",
+      "reviewed_rule": "foi_business_submission_gate",
+      "reviewed_formula_sha256": "8f80edd1c41c1ba8039c966569af3dc67cf907fa3f3274d5cf547adbe5b818be",
+      "assumptions": "Section 27 applies. The draft contention input is assumed true. Considered is true when all submissions made have been considered.",
+      "assignments": 8,
+      "differences": 3,
+      "counterexamples": [
+        {
+          "assignment": {
+            "practicable": false,
+            "opportunity": false,
+            "considered": false
+          },
+          "candidate_inputs": {
+            "reasonably_opportunity_given": false,
+            "exemption_contention_exists": true
+          },
+          "reviewed_inputs": {
+            "sectionApplies": true,
+            "reasonablyPracticable": false,
+            "opportunityGiven": false,
+            "submissionsConsidered": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "practicable": false,
+            "opportunity": false,
+            "considered": true
+          },
+          "candidate_inputs": {
+            "reasonably_opportunity_given": false,
+            "exemption_contention_exists": true
+          },
+          "reviewed_inputs": {
+            "sectionApplies": true,
+            "reasonablyPracticable": false,
+            "opportunityGiven": false,
+            "submissionsConsidered": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "practicable": true,
+            "opportunity": true,
+            "considered": false
+          },
+          "candidate_inputs": {
+            "reasonably_opportunity_given": true,
+            "exemption_contention_exists": true
+          },
+          "reviewed_inputs": {
+            "sectionApplies": true,
+            "reasonablyPracticable": true,
+            "opportunityGiven": true,
+            "submissionsConsidered": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/foi_consultation_notices/foi-business-stay.json",
+      "candidate_sha256": "3e91d40cc675b2ae3e28bf9100b79e6c23c69defa3e9d1525641e10c407c9d43",
+      "source_key": "freedom-of-information-act-1982",
+      "version_id": "C2026C00433",
+      "source_sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e",
+      "provision_key": "v3:585cdd9c68be543d0995237ba5d5e21c35240fdf5ad30162c8335ea169e6bcd6",
+      "reviewed_rule": "foi_business_stay_clearance",
+      "reviewed_formula_sha256": "79fe6ec88168d77992d7cff261c6066534c0b6bccb03e4dea862a105811b205e",
+      "assumptions": "Section 27 applies and a grant was decided. This compares the draft with clearance of an active stay only.",
+      "assignments": 4,
+      "differences": 3,
+      "counterexamples": [
+        {
+          "assignment": {
+            "ended": false,
+            "stands": false,
+            "submission": true
+          },
+          "candidate_inputs": {
+            "review_expired": false,
+            "decision_stands": false,
+            "exemption_submission_made": true
+          },
+          "reviewed_inputs": {
+            "stayApplies": true,
+            "reviewEnded": false,
+            "decisionStandsOrConfirmed": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "ended": false,
+            "stands": true,
+            "submission": true
+          },
+          "candidate_inputs": {
+            "review_expired": false,
+            "decision_stands": true,
+            "exemption_submission_made": true
+          },
+          "reviewed_inputs": {
+            "stayApplies": true,
+            "reviewEnded": false,
+            "decisionStandsOrConfirmed": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "ended": true,
+            "stands": false,
+            "submission": true
+          },
+          "candidate_inputs": {
+            "review_expired": true,
+            "decision_stands": false,
+            "exemption_submission_made": true
+          },
+          "reviewed_inputs": {
+            "stayApplies": true,
+            "reviewEnded": true,
+            "decisionStandsOrConfirmed": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/foi_consultation_notices/foi-privacy-scope.json",
+      "candidate_sha256": "79fadf394c81f7ab3e2ad70f5337564f7cb4eb998082db30cd84d80feb306577",
+      "source_key": "freedom-of-information-act-1982",
+      "version_id": "C2026C00433",
+      "source_sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e",
+      "provision_key": "v3:9b641b2238fcf1d23b3ae8a69a625b6756b7e02bf7a51574583b3f79089f28c6",
+      "reviewed_rule": "foi_privacy_scope",
+      "reviewed_formula_sha256": "74a36ca40999b035b962a34904d9815c97e22b4110587ba00379864d68c553c2",
+      "assumptions": "The request includes agency and Minister requests, and contention denotes the person or representative’s reasonable contention.",
+      "assignments": 32,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/foi_consultation_notices/foi-privacy-stay.json",
+      "candidate_sha256": "f15fa0a3617ab1f45e725c0f7241197e675cc370e5d69089deacbc4bd883b0e1",
+      "source_key": "freedom-of-information-act-1982",
+      "version_id": "C2026C00433",
+      "source_sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e",
+      "provision_key": "v3:9b641b2238fcf1d23b3ae8a69a625b6756b7e02bf7a51574583b3f79089f28c6",
+      "reviewed_rule": "foi_privacy_stay_clearance",
+      "reviewed_formula_sha256": "79fe6ec88168d77992d7cff261c6066534c0b6bccb03e4dea862a105811b205e",
+      "assumptions": "Assume a grant and an active section 27A stay following a supporting submission.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    }
+  ],
+  "bindings_sha256": "ed7586692447b56c5240516bbf8f1cf8a2f3c6409e043ff7e3107ece99fad96a"
+}

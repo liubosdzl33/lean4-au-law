@@ -567,3 +567,5 @@ import LeanAuLaw.Commonwealth.FreedomOfInformationTiming
 import LeanAuLaw.Commonwealth.FreedomOfInformationProcessing
 
 import LeanAuLaw.Commonwealth.FreedomOfInformationProcedure
+
+import LeanAuLaw.Commonwealth.FreedomOfInformationConsultation

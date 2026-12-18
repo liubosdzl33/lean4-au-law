@@ -43471,6 +43471,302 @@
       },
       "expect": "overlap",
       "interpretation": "A practical reason can exist while a prohibited consideration is present. The latter must still be disregarded."
+    },
+    {
+      "id": "foi-state-grant-before-consultation",
+      "variables": [
+        "scope",
+        "consulted"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "foi_state_grant_consult_gate",
+          "inputs": {
+            "sectionApplies": {
+              "var": "scope"
+            },
+            "consultationInAccordance": {
+              "var": "consulted"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "consulted"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "A decision to grant within section 26A requires consultation in accordance with the arrangements."
+    },
+    {
+      "id": "foi-state-release-before-review-end",
+      "variables": [
+        "scope",
+        "ended",
+        "stands"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "foi_state_release_clearance",
+          "inputs": {
+            "sectionApplies": {
+              "var": "scope"
+            },
+            "reviewEnded": {
+              "var": "ended"
+            },
+            "decisionStandsOrConfirmed": {
+              "var": "stands"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "ended"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Section 26A(4) requires review and appeal opportunities to have run out."
+    },
+    {
+      "id": "foi-business-grant-without-opportunity",
+      "variables": [
+        "scope",
+        "practicable",
+        "opportunity",
+        "considered"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "foi_business_submission_gate",
+          "inputs": {
+            "sectionApplies": {
+              "var": "scope"
+            },
+            "reasonablyPracticable": {
+              "var": "practicable"
+            },
+            "opportunityGiven": {
+              "var": "opportunity"
+            },
+            "submissionsConsidered": {
+              "var": "considered"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "opportunity"
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "A grant passes this consultation gate without an opportunity only when giving one is not reasonably practicable."
+    },
+    {
+      "id": "foi-business-notice-without-submission",
+      "variables": [
+        "scope",
+        "grant",
+        "submitted"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "foi_business_notice_required",
+          "inputs": {
+            "sectionApplies": {
+              "var": "scope"
+            },
+            "grantDecision": {
+              "var": "grant"
+            },
+            "supportingSubmission": {
+              "var": "submitted"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "submitted"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The notice obligation under this provision requires a supporting submission."
+    },
+    {
+      "id": "foi-business-stay-clearance-before-review-end",
+      "variables": [
+        "stay",
+        "ended",
+        "stands"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "foi_business_stay_clearance",
+          "inputs": {
+            "stayApplies": {
+              "var": "stay"
+            },
+            "reviewEnded": {
+              "var": "ended"
+            },
+            "decisionStandsOrConfirmed": {
+              "var": "stands"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "ended"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The statutory stay cannot clear before review and appeal opportunities run out."
+    },
+    {
+      "id": "foi-privacy-grant-without-opportunity",
+      "variables": [
+        "scope",
+        "practicable",
+        "opportunity",
+        "considered"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "foi_privacy_submission_gate",
+          "inputs": {
+            "sectionApplies": {
+              "var": "scope"
+            },
+            "reasonablyPracticable": {
+              "var": "practicable"
+            },
+            "opportunityGiven": {
+              "var": "opportunity"
+            },
+            "submissionsConsidered": {
+              "var": "considered"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "opportunity"
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "A grant passes this consultation gate without an opportunity only when giving one is not reasonably practicable."
+    },
+    {
+      "id": "foi-privacy-notice-without-submission",
+      "variables": [
+        "scope",
+        "grant",
+        "submitted"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "foi_privacy_notice_required",
+          "inputs": {
+            "sectionApplies": {
+              "var": "scope"
+            },
+            "grantDecision": {
+              "var": "grant"
+            },
+            "supportingSubmission": {
+              "var": "submitted"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "submitted"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The notice obligation under this provision requires a supporting submission."
+    },
+    {
+      "id": "foi-privacy-stay-clearance-before-review-end",
+      "variables": [
+        "stay",
+        "ended",
+        "stands"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "foi_privacy_stay_clearance",
+          "inputs": {
+            "stayApplies": {
+              "var": "stay"
+            },
+            "reviewEnded": {
+              "var": "ended"
+            },
+            "decisionStandsOrConfirmed": {
+              "var": "stands"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "ended"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The statutory stay cannot clear before review and appeal opportunities run out."
+    },
+    {
+      "id": "foi-business-and-privacy-stays",
+      "variables": [
+        "business",
+        "privacy",
+        "grant",
+        "businessSubmission",
+        "privacySubmission"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "foi_business_stay_applies",
+          "inputs": {
+            "sectionApplies": {
+              "var": "business"
+            },
+            "grantDecision": {
+              "var": "grant"
+            },
+            "supportingSubmission": {
+              "var": "businessSubmission"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "foi_privacy_stay_applies",
+          "inputs": {
+            "sectionApplies": {
+              "var": "privacy"
+            },
+            "grantDecision": {
+              "var": "grant"
+            },
+            "supportingSubmission": {
+              "var": "privacySubmission"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "A document may contain both business and personal information. Separate supporting submissions can create both stays."
     }
   ]
 }

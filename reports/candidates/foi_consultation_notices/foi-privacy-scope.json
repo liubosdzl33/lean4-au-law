@@ -1,0 +1,119 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T07:17:53.447697+00:00",
+  "source": {
+    "key": "freedom-of-information-act-1982",
+    "title": "Freedom of Information Act 1982",
+    "version_id": "C2026C00433",
+    "url": "https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub",
+    "sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e"
+  },
+  "provision": "27A",
+  "provision_key": "v3:9b641b2238fcf1d23b3ae8a69a625b6756b7e02bf7a51574583b3f79089f28c6",
+  "locator": "Part III — Access to documents / section 27A Consultation—documents affecting personal privacy",
+  "extractor_version": 5,
+  "provision_sha256": "ed54161d05868b2527492d0dbcd223cebc66a98e7c26ec6fa67c0194bdb8d970",
+  "focus": "1",
+  "focus_span": {
+    "start": 60,
+    "end": 778,
+    "sha256": "7adea97634bf1c006d94c941da47040c9dbbb603bbb29473bb84e760631e82f9"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When does section 27A apply to a request for personal information?",
+  "usage": {
+    "elapsed_ms": 2989.49,
+    "prompt_sha256": "a7552be74f83c0e1f557d296bbc91e59faad30aeeb14be667e25c0a50f7f9428",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 456,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 279,
+    "load_duration_ns": 131726320
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2989.49,
+        "prompt_sha256": "a7552be74f83c0e1f557d296bbc91e59faad30aeeb14be667e25c0a50f7f9428",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 456,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 279,
+        "load_duration_ns": 131726320
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "section_27a_applies",
+    "meaning": "true means the conditions in subsection 1 of section 27A are satisfied",
+    "inputs": [
+      "request_made_to_agency",
+      "document_contains_personal_info",
+      "person_concerned_might_wish_to_contention",
+      "document_conditionally_exempt_47f",
+      "access_contradicts_public_interest_11a"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "request_made_to_agency",
+          "value": true
+        },
+        {
+          "input": "document_contains_personal_info",
+          "value": true
+        },
+        {
+          "input": "person_concerned_might_wish_to_contention",
+          "value": true
+        },
+        {
+          "input": "document_conditionally_exempt_47f",
+          "value": true
+        },
+        {
+          "input": "access_contradicts_public_interest_11a",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3, L4, L5, L6",
+    "limitations": [
+      "the reasonableness of the person's contention is not modeled",
+      "the determination of public interest is not modeled",
+      "the legal interpretation of 'might reasonably wish' is not modeled"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "request_made_to_agency"
+      },
+      {
+        "var": "document_contains_personal_info"
+      },
+      {
+        "var": "person_concerned_might_wish_to_contention"
+      },
+      {
+        "var": "document_conditionally_exempt_47f"
+      },
+      {
+        "var": "access_contradicts_public_interest_11a"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 60,
+    "end": 777,
+    "sha256": "9e5a371cb01761508d7e01001e8c63042bd5047513e29e0d5c34e7f0ec484eeb"
+  },
+  "truth_table_rows": 32,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

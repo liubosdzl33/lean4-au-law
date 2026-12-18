@@ -1384,6 +1384,687 @@ theorem foi_consult_period_excluded_depends_on_revisedOrNoRevisionUnderSix :
 theorem foi_consult_period_excluded_rejecting_assignment :
     foi_consult_period_excluded false false = false := rfl
 
+/- Reviewed on 2026-12-18. Subsection 25(1) removes a requirement to disclose existence or non-existence where the hypothetical agency document would be exempt on the listed grounds, to the extent specified in 45A(2) or (3).
+   Source: Freedom of Information Act 1982, C2026C00433, Part III — Access to documents / section 25 Information as to existence of certain documents.
+   Source URL: https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub
+   Source SHA-256: 0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e
+   Extracted provision SHA-256: 3bc108a301caf9246dbce217530f00d931f5dbc7c76599d4d194e079ea3fb093. -/
+def foi_existence_exemption (section33 subsection37One subsection45AOne extent45ATwoOrThree : Bool) : Bool :=
+  (section33 || subsection37One || subsection45AOne || extent45ATwoOrThree)
+theorem foi_existence_exemption_satisfying_assignment :
+    foi_existence_exemption false false false true = true := rfl
+theorem foi_existence_exemption_depends_on_section33 :
+    (foi_existence_exemption false false false false = false) ∧
+      foi_existence_exemption true false false false = true := by constructor <;> rfl
+theorem foi_existence_exemption_depends_on_subsection37One :
+    (foi_existence_exemption false false false false = false) ∧
+      foi_existence_exemption false true false false = true := by constructor <;> rfl
+theorem foi_existence_exemption_depends_on_subsection45AOne :
+    (foi_existence_exemption false false false false = false) ∧
+      foi_existence_exemption false false true false = true := by constructor <;> rfl
+theorem foi_existence_exemption_depends_on_extent45ATwoOrThree :
+    (foi_existence_exemption false false false false = false) ∧
+      foi_existence_exemption false false false true = true := by constructor <;> rfl
+theorem foi_existence_exemption_rejecting_assignment :
+    foi_existence_exemption false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection 25(2) permits written neither-confirm-nor-deny notice for a request relating to a document of the kind in (1), including a hypothetical document.
+   Source: Freedom of Information Act 1982, C2026C00433, Part III — Access to documents / section 25 Information as to existence of certain documents.
+   Source URL: https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub
+   Source SHA-256: 0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e
+   Extracted provision SHA-256: 3bc108a301caf9246dbce217530f00d931f5dbc7c76599d4d194e079ea3fb093. -/
+def foi_ncnd_notice_power (requestRelatesToQualifyingKind : Bool) : Bool :=
+  requestRelatesToQualifyingKind
+theorem foi_ncnd_notice_power_satisfying_assignment :
+    foi_ncnd_notice_power true = true := rfl
+theorem foi_ncnd_notice_power_depends_on_requestRelatesToQualifyingKind :
+    (foi_ncnd_notice_power false = false) ∧
+      foi_ncnd_notice_power true = true := by constructor <;> rfl
+theorem foi_ncnd_notice_power_rejecting_assignment :
+    foi_ncnd_notice_power false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection 25(2) requires written notice of non-confirmation and the applicable hypothetical exemption.
+   Source: Freedom of Information Act 1982, C2026C00433, Part III — Access to documents / section 25 Information as to existence of certain documents.
+   Source URL: https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub
+   Source SHA-256: 0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e
+   Extracted provision SHA-256: 3bc108a301caf9246dbce217530f00d931f5dbc7c76599d4d194e079ea3fb093. -/
+def foi_ncnd_notice_complete (written neitherConfirmsNorDenies hypotheticalExemptionSpecified : Bool) : Bool :=
+  (written && neitherConfirmsNorDenies && hypotheticalExemptionSpecified)
+theorem foi_ncnd_notice_complete_satisfying_assignment :
+    foi_ncnd_notice_complete true true true = true := rfl
+theorem foi_ncnd_notice_complete_depends_on_written :
+    (foi_ncnd_notice_complete false true true = false) ∧
+      foi_ncnd_notice_complete true true true = true := by constructor <;> rfl
+theorem foi_ncnd_notice_complete_depends_on_neitherConfirmsNorDenies :
+    (foi_ncnd_notice_complete true false true = false) ∧
+      foi_ncnd_notice_complete true true true = true := by constructor <;> rfl
+theorem foi_ncnd_notice_complete_depends_on_hypotheticalExemptionSpecified :
+    (foi_ncnd_notice_complete true true false = false) ∧
+      foi_ncnd_notice_complete true true true = true := by constructor <;> rfl
+theorem foi_ncnd_notice_complete_rejecting_assignment :
+    foi_ncnd_notice_complete false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection 25(3) applies section 26 and treats the decision as a refusal for Part VI purposes.
+   Source: Freedom of Information Act 1982, C2026C00433, Part III — Access to documents / section 25 Information as to existence of certain documents.
+   Source URL: https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub
+   Source SHA-256: 0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e
+   Extracted provision SHA-256: 3bc108a301caf9246dbce217530f00d931f5dbc7c76599d4d194e079ea3fb093. -/
+def foi_ncnd_review_refusal (noticeUnderTwo : Bool) : Bool :=
+  noticeUnderTwo
+theorem foi_ncnd_review_refusal_satisfying_assignment :
+    foi_ncnd_review_refusal true = true := rfl
+theorem foi_ncnd_review_refusal_depends_on_noticeUnderTwo :
+    (foi_ncnd_review_refusal false = false) ∧
+      foi_ncnd_review_refusal true = true := by constructor <;> rfl
+theorem foi_ncnd_review_refusal_rejecting_assignment :
+    foi_ncnd_review_refusal false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection 26(1) requires written notice for a decision relating to refusal or deferral, including the decision treated as refusal under 25(3).
+   Source: Freedom of Information Act 1982, C2026C00433, Part III — Access to documents / section 26 Reasons and other particulars of decisions to be given.
+   Source URL: https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub
+   Source SHA-256: 0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e
+   Extracted provision SHA-256: 8133021a7e43ef68369fe3620eb5db522d4fd41ca262411dc5e7a1bf8745d86f. -/
+def foi_decision_notice_required (refusal deferral : Bool) : Bool :=
+  (refusal || deferral)
+theorem foi_decision_notice_required_satisfying_assignment :
+    foi_decision_notice_required false true = true := rfl
+theorem foi_decision_notice_required_depends_on_refusal :
+    (foi_decision_notice_required false false = false) ∧
+      foi_decision_notice_required true false = true := by constructor <;> rfl
+theorem foi_decision_notice_required_depends_on_deferral :
+    (foi_decision_notice_required false false = false) ∧
+      foi_decision_notice_required false true = true := by constructor <;> rfl
+theorem foi_decision_notice_required_rejecting_assignment :
+    foi_decision_notice_required false false = false := rfl
+
+/- Reviewed on 2026-12-18. Paragraph 26(1)(a) requires material factual findings, references to supporting material and reasons.
+   Source: Freedom of Information Act 1982, C2026C00433, Part III — Access to documents / section 26 Reasons and other particulars of decisions to be given.
+   Source URL: https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub
+   Source SHA-256: 0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e
+   Extracted provision SHA-256: 8133021a7e43ef68369fe3620eb5db522d4fd41ca262411dc5e7a1bf8745d86f. -/
+def foi_notice_findings_required (noticeRequired : Bool) : Bool :=
+  noticeRequired
+theorem foi_notice_findings_required_satisfying_assignment :
+    foi_notice_findings_required true = true := rfl
+theorem foi_notice_findings_required_depends_on_noticeRequired :
+    (foi_notice_findings_required false = false) ∧
+      foi_notice_findings_required true = true := by constructor <;> rfl
+theorem foi_notice_findings_required_rejecting_assignment :
+    foi_notice_findings_required false = false := rfl
+
+/- Reviewed on 2026-12-18. Paragraph 26(1)(aa) requires the public interest factors considered when refusing access to a conditionally exempt document.
+   Source: Freedom of Information Act 1982, C2026C00433, Part III — Access to documents / section 26 Reasons and other particulars of decisions to be given.
+   Source URL: https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub
+   Source SHA-256: 0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e
+   Extracted provision SHA-256: 8133021a7e43ef68369fe3620eb5db522d4fd41ca262411dc5e7a1bf8745d86f. -/
+def foi_notice_public_interest_required (noticeRequired refusalConditionalExemption : Bool) : Bool :=
+  (noticeRequired && refusalConditionalExemption)
+theorem foi_notice_public_interest_required_satisfying_assignment :
+    foi_notice_public_interest_required true true = true := rfl
+theorem foi_notice_public_interest_required_depends_on_noticeRequired :
+    (foi_notice_public_interest_required false true = false) ∧
+      foi_notice_public_interest_required true true = true := by constructor <;> rfl
+theorem foi_notice_public_interest_required_depends_on_refusalConditionalExemption :
+    (foi_notice_public_interest_required true false = false) ∧
+      foi_notice_public_interest_required true true = true := by constructor <;> rfl
+theorem foi_notice_public_interest_required_rejecting_assignment :
+    foi_notice_public_interest_required false false = false := rfl
+
+/- Reviewed on 2026-12-18. Paragraph 26(1)(b) requires the decision maker’s name and designation for an agency document.
+   Source: Freedom of Information Act 1982, C2026C00433, Part III — Access to documents / section 26 Reasons and other particulars of decisions to be given.
+   Source URL: https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub
+   Source SHA-256: 0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e
+   Extracted provision SHA-256: 8133021a7e43ef68369fe3620eb5db522d4fd41ca262411dc5e7a1bf8745d86f. -/
+def foi_notice_identity_required (noticeRequired agencyDocument : Bool) : Bool :=
+  (noticeRequired && agencyDocument)
+theorem foi_notice_identity_required_satisfying_assignment :
+    foi_notice_identity_required true true = true := rfl
+theorem foi_notice_identity_required_depends_on_noticeRequired :
+    (foi_notice_identity_required false true = false) ∧
+      foi_notice_identity_required true true = true := by constructor <;> rfl
+theorem foi_notice_identity_required_depends_on_agencyDocument :
+    (foi_notice_identity_required true false = false) ∧
+      foi_notice_identity_required true true = true := by constructor <;> rfl
+theorem foi_notice_identity_required_rejecting_assignment :
+    foi_notice_identity_required false false = false := rfl
+
+/- Reviewed on 2026-12-18. Paragraph 26(1)(c) requires appropriate information about review and complaint rights and procedures, including applicable internal and IC review particulars.
+   Source: Freedom of Information Act 1982, C2026C00433, Part III — Access to documents / section 26 Reasons and other particulars of decisions to be given.
+   Source URL: https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub
+   Source SHA-256: 0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e
+   Extracted provision SHA-256: 8133021a7e43ef68369fe3620eb5db522d4fd41ca262411dc5e7a1bf8745d86f. -/
+def foi_notice_review_information (noticeRequired : Bool) : Bool :=
+  noticeRequired
+theorem foi_notice_review_information_satisfying_assignment :
+    foi_notice_review_information true = true := rfl
+theorem foi_notice_review_information_depends_on_noticeRequired :
+    (foi_notice_review_information false = false) ∧
+      foi_notice_review_information true = true := by constructor <;> rfl
+theorem foi_notice_review_information_rejecting_assignment :
+    foi_notice_review_information false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection 26(2) permits omission of matter whose inclusion would make an agency document exempt.
+   Source: Freedom of Information Act 1982, C2026C00433, Part III — Access to documents / section 26 Reasons and other particulars of decisions to be given.
+   Source URL: https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub
+   Source SHA-256: 0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e
+   Extracted provision SHA-256: 8133021a7e43ef68369fe3620eb5db522d4fd41ca262411dc5e7a1bf8745d86f. -/
+def foi_notice_omission_permitted (inclusionWouldMakeExempt : Bool) : Bool :=
+  inclusionWouldMakeExempt
+theorem foi_notice_omission_permitted_satisfying_assignment :
+    foi_notice_omission_permitted true = true := rfl
+theorem foi_notice_omission_permitted_depends_on_inclusionWouldMakeExempt :
+    (foi_notice_omission_permitted false = false) ∧
+      foi_notice_omission_permitted true = true := by constructor <;> rfl
+theorem foi_notice_omission_permitted_rejecting_assignment :
+    foi_notice_omission_permitted false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection 26(1A) excludes section 13 of the Administrative Decisions (Judicial Review) Act 1977 for the specified decisions.
+   Source: Freedom of Information Act 1982, C2026C00433, Part III — Access to documents / section 26 Reasons and other particulars of decisions to be given.
+   Source URL: https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub
+   Source SHA-256: 0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e
+   Extracted provision SHA-256: 8133021a7e43ef68369fe3620eb5db522d4fd41ca262411dc5e7a1bf8745d86f. -/
+def foi_adjr_section13_excluded (decisionUnderOne : Bool) : Bool :=
+  decisionUnderOne
+theorem foi_adjr_section13_excluded_satisfying_assignment :
+    foi_adjr_section13_excluded true = true := rfl
+theorem foi_adjr_section13_excluded_depends_on_decisionUnderOne :
+    (foi_adjr_section13_excluded false = false) ∧
+      foi_adjr_section13_excluded true = true := by constructor <;> rfl
+theorem foi_adjr_section13_excluded_rejecting_assignment :
+    foi_adjr_section13_excluded false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection 26A(1) requires consultation arrangements, a qualifying request and a reasonable possible State contention of section 47B conditional exemption and contrary public interest.
+   Source: Freedom of Information Act 1982, C2026C00433, Part III — Access to documents / section 26A Consultation—documents affecting Commonwealth ‑ State relations etc..
+   Source URL: https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub
+   Source SHA-256: 0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e
+   Extracted provision SHA-256: 2333242fd4f62f292f66bdf3e7dadc8f3e59c5641059e5344b6dc6ca4c2ff072. -/
+def foi_state_consult_scope (arrangements requestToAgencyOrMinister stateOriginDocument stateOriginInformation stateMayReasonablyContend : Bool) : Bool :=
+  (arrangements && requestToAgencyOrMinister && (stateOriginDocument || stateOriginInformation) && stateMayReasonablyContend)
+theorem foi_state_consult_scope_satisfying_assignment :
+    foi_state_consult_scope true true false true true = true := rfl
+theorem foi_state_consult_scope_depends_on_arrangements :
+    (foi_state_consult_scope false true false true true = false) ∧
+      foi_state_consult_scope true true false true true = true := by constructor <;> rfl
+theorem foi_state_consult_scope_depends_on_requestToAgencyOrMinister :
+    (foi_state_consult_scope true false false true true = false) ∧
+      foi_state_consult_scope true true false true true = true := by constructor <;> rfl
+theorem foi_state_consult_scope_depends_on_stateOriginDocument :
+    (foi_state_consult_scope true true false false true = false) ∧
+      foi_state_consult_scope true true true false true = true := by constructor <;> rfl
+theorem foi_state_consult_scope_depends_on_stateOriginInformation :
+    (foi_state_consult_scope true true false false true = false) ∧
+      foi_state_consult_scope true true false true true = true := by constructor <;> rfl
+theorem foi_state_consult_scope_depends_on_stateMayReasonablyContend :
+    (foi_state_consult_scope true true false true false = false) ∧
+      foi_state_consult_scope true true false true true = true := by constructor <;> rfl
+theorem foi_state_consult_scope_rejecting_assignment :
+    foi_state_consult_scope false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection 26A(2) bars a decision to grant within scope until consultation in accordance with the arrangements. This gate records consultation completion.
+   Source: Freedom of Information Act 1982, C2026C00433, Part III — Access to documents / section 26A Consultation—documents affecting Commonwealth ‑ State relations etc..
+   Source URL: https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub
+   Source SHA-256: 0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e
+   Extracted provision SHA-256: 2333242fd4f62f292f66bdf3e7dadc8f3e59c5641059e5344b6dc6ca4c2ff072. -/
+def foi_state_grant_consult_gate (sectionApplies consultationInAccordance : Bool) : Bool :=
+  (sectionApplies && consultationInAccordance)
+theorem foi_state_grant_consult_gate_satisfying_assignment :
+    foi_state_grant_consult_gate true true = true := rfl
+theorem foi_state_grant_consult_gate_depends_on_sectionApplies :
+    (foi_state_grant_consult_gate false true = false) ∧
+      foi_state_grant_consult_gate true true = true := by constructor <;> rfl
+theorem foi_state_grant_consult_gate_depends_on_consultationInAccordance :
+    (foi_state_grant_consult_gate true false = false) ∧
+      foi_state_grant_consult_gate true true = true := by constructor <;> rfl
+theorem foi_state_grant_consult_gate_rejecting_assignment :
+    foi_state_grant_consult_gate false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection 26A(3) requires written notice to both State and applicant after a grant decision following consultation.
+   Source: Freedom of Information Act 1982, C2026C00433, Part III — Access to documents / section 26A Consultation—documents affecting Commonwealth ‑ State relations etc..
+   Source URL: https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub
+   Source SHA-256: 0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e
+   Extracted provision SHA-256: 2333242fd4f62f292f66bdf3e7dadc8f3e59c5641059e5344b6dc6ca4c2ff072. -/
+def foi_state_notice_required (sectionApplies consulted grantDecision : Bool) : Bool :=
+  (sectionApplies && consulted && grantDecision)
+theorem foi_state_notice_required_satisfying_assignment :
+    foi_state_notice_required true true true = true := rfl
+theorem foi_state_notice_required_depends_on_sectionApplies :
+    (foi_state_notice_required false true true = false) ∧
+      foi_state_notice_required true true true = true := by constructor <;> rfl
+theorem foi_state_notice_required_depends_on_consulted :
+    (foi_state_notice_required true false true = false) ∧
+      foi_state_notice_required true true true = true := by constructor <;> rfl
+theorem foi_state_notice_required_depends_on_grantDecision :
+    (foi_state_notice_required true true false = false) ∧
+      foi_state_notice_required true true true = true := by constructor <;> rfl
+theorem foi_state_notice_required_rejecting_assignment :
+    foi_state_notice_required false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection 26A(4) requires review and appeal opportunities to have run out and the grant to stand or be confirmed. This is the stay clearance only.
+   Source: Freedom of Information Act 1982, C2026C00433, Part III — Access to documents / section 26A Consultation—documents affecting Commonwealth ‑ State relations etc..
+   Source URL: https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub
+   Source SHA-256: 0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e
+   Extracted provision SHA-256: 2333242fd4f62f292f66bdf3e7dadc8f3e59c5641059e5344b6dc6ca4c2ff072. -/
+def foi_state_release_clearance (sectionApplies reviewEnded decisionStandsOrConfirmed : Bool) : Bool :=
+  (sectionApplies && reviewEnded && decisionStandsOrConfirmed)
+theorem foi_state_release_clearance_satisfying_assignment :
+    foi_state_release_clearance true true true = true := rfl
+theorem foi_state_release_clearance_depends_on_sectionApplies :
+    (foi_state_release_clearance false true true = false) ∧
+      foi_state_release_clearance true true true = true := by constructor <;> rfl
+theorem foi_state_release_clearance_depends_on_reviewEnded :
+    (foi_state_release_clearance true false true = false) ∧
+      foi_state_release_clearance true true true = true := by constructor <;> rfl
+theorem foi_state_release_clearance_depends_on_decisionStandsOrConfirmed :
+    (foi_state_release_clearance true true false = false) ∧
+      foi_state_release_clearance true true true = true := by constructor <;> rfl
+theorem foi_state_release_clearance_rejecting_assignment :
+    foi_state_release_clearance false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection 26A(5)(a) applies the section to edited copies.
+   Source: Freedom of Information Act 1982, C2026C00433, Part III — Access to documents / section 26A Consultation—documents affecting Commonwealth ‑ State relations etc..
+   Source URL: https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub
+   Source SHA-256: 0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e
+   Extracted provision SHA-256: 2333242fd4f62f292f66bdf3e7dadc8f3e59c5641059e5344b6dc6ca4c2ff072. -/
+def foi_state_edited_scope (sectionApplies editedCopy : Bool) : Bool :=
+  (sectionApplies && editedCopy)
+theorem foi_state_edited_scope_satisfying_assignment :
+    foi_state_edited_scope true true = true := rfl
+theorem foi_state_edited_scope_depends_on_sectionApplies :
+    (foi_state_edited_scope false true = false) ∧
+      foi_state_edited_scope true true = true := by constructor <;> rfl
+theorem foi_state_edited_scope_depends_on_editedCopy :
+    (foi_state_edited_scope true false = false) ∧
+      foi_state_edited_scope true true = true := by constructor <;> rfl
+theorem foi_state_edited_scope_rejecting_assignment :
+    foi_state_edited_scope false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection 26A(5)(b) applies to the extent of State-originated information.
+   Source: Freedom of Information Act 1982, C2026C00433, Part III — Access to documents / section 26A Consultation—documents affecting Commonwealth ‑ State relations etc..
+   Source URL: https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub
+   Source SHA-256: 0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e
+   Extracted provision SHA-256: 2333242fd4f62f292f66bdf3e7dadc8f3e59c5641059e5344b6dc6ca4c2ff072. -/
+def foi_state_information_scope (sectionApplies containsStateInformation : Bool) : Bool :=
+  (sectionApplies && containsStateInformation)
+theorem foi_state_information_scope_satisfying_assignment :
+    foi_state_information_scope true true = true := rfl
+theorem foi_state_information_scope_depends_on_sectionApplies :
+    (foi_state_information_scope false true = false) ∧
+      foi_state_information_scope true true = true := by constructor <;> rfl
+theorem foi_state_information_scope_depends_on_containsStateInformation :
+    (foi_state_information_scope true false = false) ∧
+      foi_state_information_scope true true = true := by constructor <;> rfl
+theorem foi_state_information_scope_rejecting_assignment :
+    foi_state_information_scope false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection 27(2) identifies business or professional affairs of a person and business, commercial or financial affairs of an organisation or undertaking.
+   Source: Freedom of Information Act 1982, C2026C00433, Part III — Access to documents / section 27 Consultation—business documents.
+   Source URL: https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub
+   Source SHA-256: 0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e
+   Extracted provision SHA-256: fdc82ac1f98567feefb9a23ae41d134e4ebb267a0fd15c80d8da2cd9b5cbf59c. -/
+def foi_business_information (personalBusinessProfessional organisationBusinessCommercialFinancial : Bool) : Bool :=
+  (personalBusinessProfessional || organisationBusinessCommercialFinancial)
+theorem foi_business_information_satisfying_assignment :
+    foi_business_information false true = true := rfl
+theorem foi_business_information_depends_on_personalBusinessProfessional :
+    (foi_business_information false false = false) ∧
+      foi_business_information true false = true := by constructor <;> rfl
+theorem foi_business_information_depends_on_organisationBusinessCommercialFinancial :
+    (foi_business_information false false = false) ∧
+      foi_business_information false true = true := by constructor <;> rfl
+theorem foi_business_information_rejecting_assignment :
+    foi_business_information false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection 27(1) concerns a reasonably possible contention of section 47 exemption or section 47G conditional exemption with contrary public interest.
+   Source: Freedom of Information Act 1982, C2026C00433, Part III — Access to documents / section 27 Consultation—business documents.
+   Source URL: https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub
+   Source SHA-256: 0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e
+   Extracted provision SHA-256: fdc82ac1f98567feefb9a23ae41d134e4ebb267a0fd15c80d8da2cd9b5cbf59c. -/
+def foi_business_scope (request businessInformation mightReasonablyContend tradeSecretContention conditional47GContention publicInterestAgainst : Bool) : Bool :=
+  (request && businessInformation && mightReasonablyContend && (tradeSecretContention || (conditional47GContention && publicInterestAgainst)))
+theorem foi_business_scope_satisfying_assignment :
+    foi_business_scope true true true false true true = true := rfl
+theorem foi_business_scope_depends_on_request :
+    (foi_business_scope false true true false true true = false) ∧
+      foi_business_scope true true true false true true = true := by constructor <;> rfl
+theorem foi_business_scope_depends_on_businessInformation :
+    (foi_business_scope true false true false true true = false) ∧
+      foi_business_scope true true true false true true = true := by constructor <;> rfl
+theorem foi_business_scope_depends_on_mightReasonablyContend :
+    (foi_business_scope true true false false true true = false) ∧
+      foi_business_scope true true true false true true = true := by constructor <;> rfl
+theorem foi_business_scope_depends_on_tradeSecretContention :
+    (foi_business_scope true true true false false false = false) ∧
+      foi_business_scope true true true true false false = true := by constructor <;> rfl
+theorem foi_business_scope_depends_on_conditional47GContention :
+    (foi_business_scope true true true false false true = false) ∧
+      foi_business_scope true true true false true true = true := by constructor <;> rfl
+theorem foi_business_scope_depends_on_publicInterestAgainst :
+    (foi_business_scope true true true false true false = false) ∧
+      foi_business_scope true true true false true true = true := by constructor <;> rfl
+theorem foi_business_scope_rejecting_assignment :
+    foi_business_scope false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection 27(3) requires regard to how well known the information is, association, public availability and other matters considered relevant.
+   Source: Freedom of Information Act 1982, C2026C00433, Part III — Access to documents / section 27 Consultation—business documents.
+   Source URL: https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub
+   Source SHA-256: 0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e
+   Extracted provision SHA-256: fdc82ac1f98567feefb9a23ae41d134e4ebb267a0fd15c80d8da2cd9b5cbf59c. -/
+def foi_business_factors_complete (extentWellKnownConsidered associationConsidered publicAvailabilityConsidered otherRelevantConsidered : Bool) : Bool :=
+  (extentWellKnownConsidered && associationConsidered && publicAvailabilityConsidered && otherRelevantConsidered)
+theorem foi_business_factors_complete_satisfying_assignment :
+    foi_business_factors_complete true true true true = true := rfl
+theorem foi_business_factors_complete_depends_on_extentWellKnownConsidered :
+    (foi_business_factors_complete false true true true = false) ∧
+      foi_business_factors_complete true true true true = true := by constructor <;> rfl
+theorem foi_business_factors_complete_depends_on_associationConsidered :
+    (foi_business_factors_complete true false true true = false) ∧
+      foi_business_factors_complete true true true true = true := by constructor <;> rfl
+theorem foi_business_factors_complete_depends_on_publicAvailabilityConsidered :
+    (foi_business_factors_complete true true false true = false) ∧
+      foi_business_factors_complete true true true true = true := by constructor <;> rfl
+theorem foi_business_factors_complete_depends_on_otherRelevantConsidered :
+    (foi_business_factors_complete true true true false = false) ∧
+      foi_business_factors_complete true true true true = true := by constructor <;> rfl
+theorem foi_business_factors_complete_rejecting_assignment :
+    foi_business_factors_complete false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsections 27(4) and (5) condition a grant decision on reasonable opportunity and regard to submissions where reasonably practicable.
+   Source: Freedom of Information Act 1982, C2026C00433, Part III — Access to documents / section 27 Consultation—business documents.
+   Source URL: https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub
+   Source SHA-256: 0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e
+   Extracted provision SHA-256: fdc82ac1f98567feefb9a23ae41d134e4ebb267a0fd15c80d8da2cd9b5cbf59c. -/
+def foi_business_submission_gate (sectionApplies reasonablyPracticable opportunityGiven submissionsConsidered : Bool) : Bool :=
+  (sectionApplies && ((!reasonablyPracticable) || (opportunityGiven && submissionsConsidered)))
+theorem foi_business_submission_gate_satisfying_assignment :
+    foi_business_submission_gate true false false false = true := rfl
+theorem foi_business_submission_gate_depends_on_sectionApplies :
+    (foi_business_submission_gate false false false false = false) ∧
+      foi_business_submission_gate true false false false = true := by constructor <;> rfl
+theorem foi_business_submission_gate_depends_on_reasonablyPracticable :
+    (foi_business_submission_gate true false false false = true) ∧
+      foi_business_submission_gate true true false false = false := by constructor <;> rfl
+theorem foi_business_submission_gate_depends_on_opportunityGiven :
+    (foi_business_submission_gate true true false true = false) ∧
+      foi_business_submission_gate true true true true = true := by constructor <;> rfl
+theorem foi_business_submission_gate_depends_on_submissionsConsidered :
+    (foi_business_submission_gate true true true false = false) ∧
+      foi_business_submission_gate true true true true = true := by constructor <;> rfl
+theorem foi_business_submission_gate_rejecting_assignment :
+    foi_business_submission_gate false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsections 27(6) and (8) require written notice to the person or organisation and applicant on a grant decision when a supporting submission was made.
+   Source: Freedom of Information Act 1982, C2026C00433, Part III — Access to documents / section 27 Consultation—business documents.
+   Source URL: https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub
+   Source SHA-256: 0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e
+   Extracted provision SHA-256: fdc82ac1f98567feefb9a23ae41d134e4ebb267a0fd15c80d8da2cd9b5cbf59c. -/
+def foi_business_notice_required (sectionApplies grantDecision supportingSubmission : Bool) : Bool :=
+  (sectionApplies && grantDecision && supportingSubmission)
+theorem foi_business_notice_required_satisfying_assignment :
+    foi_business_notice_required true true true = true := rfl
+theorem foi_business_notice_required_depends_on_sectionApplies :
+    (foi_business_notice_required false true true = false) ∧
+      foi_business_notice_required true true true = true := by constructor <;> rfl
+theorem foi_business_notice_required_depends_on_grantDecision :
+    (foi_business_notice_required true false true = false) ∧
+      foi_business_notice_required true true true = true := by constructor <;> rfl
+theorem foi_business_notice_required_depends_on_supportingSubmission :
+    (foi_business_notice_required true true false = false) ∧
+      foi_business_notice_required true true true = true := by constructor <;> rfl
+theorem foi_business_notice_required_rejecting_assignment :
+    foi_business_notice_required false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsections 27(7) and (8) stay access after a grant where a supporting submission was made.
+   Source: Freedom of Information Act 1982, C2026C00433, Part III — Access to documents / section 27 Consultation—business documents.
+   Source URL: https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub
+   Source SHA-256: 0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e
+   Extracted provision SHA-256: fdc82ac1f98567feefb9a23ae41d134e4ebb267a0fd15c80d8da2cd9b5cbf59c. -/
+def foi_business_stay_applies (sectionApplies grantDecision supportingSubmission : Bool) : Bool :=
+  (sectionApplies && grantDecision && supportingSubmission)
+theorem foi_business_stay_applies_satisfying_assignment :
+    foi_business_stay_applies true true true = true := rfl
+theorem foi_business_stay_applies_depends_on_sectionApplies :
+    (foi_business_stay_applies false true true = false) ∧
+      foi_business_stay_applies true true true = true := by constructor <;> rfl
+theorem foi_business_stay_applies_depends_on_grantDecision :
+    (foi_business_stay_applies true false true = false) ∧
+      foi_business_stay_applies true true true = true := by constructor <;> rfl
+theorem foi_business_stay_applies_depends_on_supportingSubmission :
+    (foi_business_stay_applies true true false = false) ∧
+      foi_business_stay_applies true true true = true := by constructor <;> rfl
+theorem foi_business_stay_applies_rejecting_assignment :
+    foi_business_stay_applies false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection 27(7) requires all review and appeal opportunities to have run out and the grant to stand or be confirmed.
+   Source: Freedom of Information Act 1982, C2026C00433, Part III — Access to documents / section 27 Consultation—business documents.
+   Source URL: https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub
+   Source SHA-256: 0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e
+   Extracted provision SHA-256: fdc82ac1f98567feefb9a23ae41d134e4ebb267a0fd15c80d8da2cd9b5cbf59c. -/
+def foi_business_stay_clearance (stayApplies reviewEnded decisionStandsOrConfirmed : Bool) : Bool :=
+  (stayApplies && reviewEnded && decisionStandsOrConfirmed)
+theorem foi_business_stay_clearance_satisfying_assignment :
+    foi_business_stay_clearance true true true = true := rfl
+theorem foi_business_stay_clearance_depends_on_stayApplies :
+    (foi_business_stay_clearance false true true = false) ∧
+      foi_business_stay_clearance true true true = true := by constructor <;> rfl
+theorem foi_business_stay_clearance_depends_on_reviewEnded :
+    (foi_business_stay_clearance true false true = false) ∧
+      foi_business_stay_clearance true true true = true := by constructor <;> rfl
+theorem foi_business_stay_clearance_depends_on_decisionStandsOrConfirmed :
+    (foi_business_stay_clearance true true false = false) ∧
+      foi_business_stay_clearance true true true = true := by constructor <;> rfl
+theorem foi_business_stay_clearance_rejecting_assignment :
+    foi_business_stay_clearance false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection 27(9)(a) applies to edited copies.
+   Source: Freedom of Information Act 1982, C2026C00433, Part III — Access to documents / section 27 Consultation—business documents.
+   Source URL: https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub
+   Source SHA-256: 0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e
+   Extracted provision SHA-256: fdc82ac1f98567feefb9a23ae41d134e4ebb267a0fd15c80d8da2cd9b5cbf59c. -/
+def foi_business_scoped_copy (sectionApplies editedCopy : Bool) : Bool :=
+  (sectionApplies && editedCopy)
+theorem foi_business_scoped_copy_satisfying_assignment :
+    foi_business_scoped_copy true true = true := rfl
+theorem foi_business_scoped_copy_depends_on_sectionApplies :
+    (foi_business_scoped_copy false true = false) ∧
+      foi_business_scoped_copy true true = true := by constructor <;> rfl
+theorem foi_business_scoped_copy_depends_on_editedCopy :
+    (foi_business_scoped_copy true false = false) ∧
+      foi_business_scoped_copy true true = true := by constructor <;> rfl
+theorem foi_business_scoped_copy_rejecting_assignment :
+    foi_business_scoped_copy false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection 27(9)(b) applies to the extent of business information.
+   Source: Freedom of Information Act 1982, C2026C00433, Part III — Access to documents / section 27 Consultation—business documents.
+   Source URL: https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub
+   Source SHA-256: 0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e
+   Extracted provision SHA-256: fdc82ac1f98567feefb9a23ae41d134e4ebb267a0fd15c80d8da2cd9b5cbf59c. -/
+def foi_business_information_scope (sectionApplies businessInformation : Bool) : Bool :=
+  (sectionApplies && businessInformation)
+theorem foi_business_information_scope_satisfying_assignment :
+    foi_business_information_scope true true = true := rfl
+theorem foi_business_information_scope_depends_on_sectionApplies :
+    (foi_business_information_scope false true = false) ∧
+      foi_business_information_scope true true = true := by constructor <;> rfl
+theorem foi_business_information_scope_depends_on_businessInformation :
+    (foi_business_information_scope true false = false) ∧
+      foi_business_information_scope true true = true := by constructor <;> rfl
+theorem foi_business_information_scope_rejecting_assignment :
+    foi_business_information_scope false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection 27A(1) requires a request for personal information, including a deceased person, and a reasonably possible section 47F and public-interest contention by the person or representative.
+   Source: Freedom of Information Act 1982, C2026C00433, Part III — Access to documents / section 27A Consultation—documents affecting personal privacy.
+   Source URL: https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub
+   Source SHA-256: 0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e
+   Extracted provision SHA-256: ed54161d05868b2527492d0dbcd223cebc66a98e7c26ec6fa67c0194bdb8d970. -/
+def foi_privacy_scope (request personalInformation mightReasonablyContend conditional47F publicInterestAgainst : Bool) : Bool :=
+  (request && personalInformation && mightReasonablyContend && conditional47F && publicInterestAgainst)
+theorem foi_privacy_scope_satisfying_assignment :
+    foi_privacy_scope true true true true true = true := rfl
+theorem foi_privacy_scope_depends_on_request :
+    (foi_privacy_scope false true true true true = false) ∧
+      foi_privacy_scope true true true true true = true := by constructor <;> rfl
+theorem foi_privacy_scope_depends_on_personalInformation :
+    (foi_privacy_scope true false true true true = false) ∧
+      foi_privacy_scope true true true true true = true := by constructor <;> rfl
+theorem foi_privacy_scope_depends_on_mightReasonablyContend :
+    (foi_privacy_scope true true false true true = false) ∧
+      foi_privacy_scope true true true true true = true := by constructor <;> rfl
+theorem foi_privacy_scope_depends_on_conditional47F :
+    (foi_privacy_scope true true true false true = false) ∧
+      foi_privacy_scope true true true true true = true := by constructor <;> rfl
+theorem foi_privacy_scope_depends_on_publicInterestAgainst :
+    (foi_privacy_scope true true true true false = false) ∧
+      foi_privacy_scope true true true true true = true := by constructor <;> rfl
+theorem foi_privacy_scope_rejecting_assignment :
+    foi_privacy_scope false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection 27A(2) requires regard to how well known information is, association, public availability and other relevant matters.
+   Source: Freedom of Information Act 1982, C2026C00433, Part III — Access to documents / section 27A Consultation—documents affecting personal privacy.
+   Source URL: https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub
+   Source SHA-256: 0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e
+   Extracted provision SHA-256: ed54161d05868b2527492d0dbcd223cebc66a98e7c26ec6fa67c0194bdb8d970. -/
+def foi_privacy_factors_complete (extentWellKnownConsidered associationConsidered publicAvailabilityConsidered otherRelevantConsidered : Bool) : Bool :=
+  (extentWellKnownConsidered && associationConsidered && publicAvailabilityConsidered && otherRelevantConsidered)
+theorem foi_privacy_factors_complete_satisfying_assignment :
+    foi_privacy_factors_complete true true true true = true := rfl
+theorem foi_privacy_factors_complete_depends_on_extentWellKnownConsidered :
+    (foi_privacy_factors_complete false true true true = false) ∧
+      foi_privacy_factors_complete true true true true = true := by constructor <;> rfl
+theorem foi_privacy_factors_complete_depends_on_associationConsidered :
+    (foi_privacy_factors_complete true false true true = false) ∧
+      foi_privacy_factors_complete true true true true = true := by constructor <;> rfl
+theorem foi_privacy_factors_complete_depends_on_publicAvailabilityConsidered :
+    (foi_privacy_factors_complete true true false true = false) ∧
+      foi_privacy_factors_complete true true true true = true := by constructor <;> rfl
+theorem foi_privacy_factors_complete_depends_on_otherRelevantConsidered :
+    (foi_privacy_factors_complete true true true false = false) ∧
+      foi_privacy_factors_complete true true true true = true := by constructor <;> rfl
+theorem foi_privacy_factors_complete_rejecting_assignment :
+    foi_privacy_factors_complete false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsections 27A(3) and (4) condition a grant decision on reasonable opportunity and regard to submissions where reasonably practicable.
+   Source: Freedom of Information Act 1982, C2026C00433, Part III — Access to documents / section 27A Consultation—documents affecting personal privacy.
+   Source URL: https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub
+   Source SHA-256: 0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e
+   Extracted provision SHA-256: ed54161d05868b2527492d0dbcd223cebc66a98e7c26ec6fa67c0194bdb8d970. -/
+def foi_privacy_submission_gate (sectionApplies reasonablyPracticable opportunityGiven submissionsConsidered : Bool) : Bool :=
+  (sectionApplies && ((!reasonablyPracticable) || (opportunityGiven && submissionsConsidered)))
+theorem foi_privacy_submission_gate_satisfying_assignment :
+    foi_privacy_submission_gate true false false false = true := rfl
+theorem foi_privacy_submission_gate_depends_on_sectionApplies :
+    (foi_privacy_submission_gate false false false false = false) ∧
+      foi_privacy_submission_gate true false false false = true := by constructor <;> rfl
+theorem foi_privacy_submission_gate_depends_on_reasonablyPracticable :
+    (foi_privacy_submission_gate true false false false = true) ∧
+      foi_privacy_submission_gate true true false false = false := by constructor <;> rfl
+theorem foi_privacy_submission_gate_depends_on_opportunityGiven :
+    (foi_privacy_submission_gate true true false true = false) ∧
+      foi_privacy_submission_gate true true true true = true := by constructor <;> rfl
+theorem foi_privacy_submission_gate_depends_on_submissionsConsidered :
+    (foi_privacy_submission_gate true true true false = false) ∧
+      foi_privacy_submission_gate true true true true = true := by constructor <;> rfl
+theorem foi_privacy_submission_gate_rejecting_assignment :
+    foi_privacy_submission_gate false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsections 27A(5) and (7) require written notice to the person concerned and applicant on a grant when a supporting submission was made.
+   Source: Freedom of Information Act 1982, C2026C00433, Part III — Access to documents / section 27A Consultation—documents affecting personal privacy.
+   Source URL: https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub
+   Source SHA-256: 0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e
+   Extracted provision SHA-256: ed54161d05868b2527492d0dbcd223cebc66a98e7c26ec6fa67c0194bdb8d970. -/
+def foi_privacy_notice_required (sectionApplies grantDecision supportingSubmission : Bool) : Bool :=
+  (sectionApplies && grantDecision && supportingSubmission)
+theorem foi_privacy_notice_required_satisfying_assignment :
+    foi_privacy_notice_required true true true = true := rfl
+theorem foi_privacy_notice_required_depends_on_sectionApplies :
+    (foi_privacy_notice_required false true true = false) ∧
+      foi_privacy_notice_required true true true = true := by constructor <;> rfl
+theorem foi_privacy_notice_required_depends_on_grantDecision :
+    (foi_privacy_notice_required true false true = false) ∧
+      foi_privacy_notice_required true true true = true := by constructor <;> rfl
+theorem foi_privacy_notice_required_depends_on_supportingSubmission :
+    (foi_privacy_notice_required true true false = false) ∧
+      foi_privacy_notice_required true true true = true := by constructor <;> rfl
+theorem foi_privacy_notice_required_rejecting_assignment :
+    foi_privacy_notice_required false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsections 27A(6) and (7) stay access after a grant where a supporting submission was made.
+   Source: Freedom of Information Act 1982, C2026C00433, Part III — Access to documents / section 27A Consultation—documents affecting personal privacy.
+   Source URL: https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub
+   Source SHA-256: 0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e
+   Extracted provision SHA-256: ed54161d05868b2527492d0dbcd223cebc66a98e7c26ec6fa67c0194bdb8d970. -/
+def foi_privacy_stay_applies (sectionApplies grantDecision supportingSubmission : Bool) : Bool :=
+  (sectionApplies && grantDecision && supportingSubmission)
+theorem foi_privacy_stay_applies_satisfying_assignment :
+    foi_privacy_stay_applies true true true = true := rfl
+theorem foi_privacy_stay_applies_depends_on_sectionApplies :
+    (foi_privacy_stay_applies false true true = false) ∧
+      foi_privacy_stay_applies true true true = true := by constructor <;> rfl
+theorem foi_privacy_stay_applies_depends_on_grantDecision :
+    (foi_privacy_stay_applies true false true = false) ∧
+      foi_privacy_stay_applies true true true = true := by constructor <;> rfl
+theorem foi_privacy_stay_applies_depends_on_supportingSubmission :
+    (foi_privacy_stay_applies true true false = false) ∧
+      foi_privacy_stay_applies true true true = true := by constructor <;> rfl
+theorem foi_privacy_stay_applies_rejecting_assignment :
+    foi_privacy_stay_applies false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection 27A(6) requires all review and appeal opportunities to have run out and the grant to stand or be confirmed.
+   Source: Freedom of Information Act 1982, C2026C00433, Part III — Access to documents / section 27A Consultation—documents affecting personal privacy.
+   Source URL: https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub
+   Source SHA-256: 0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e
+   Extracted provision SHA-256: ed54161d05868b2527492d0dbcd223cebc66a98e7c26ec6fa67c0194bdb8d970. -/
+def foi_privacy_stay_clearance (stayApplies reviewEnded decisionStandsOrConfirmed : Bool) : Bool :=
+  (stayApplies && reviewEnded && decisionStandsOrConfirmed)
+theorem foi_privacy_stay_clearance_satisfying_assignment :
+    foi_privacy_stay_clearance true true true = true := rfl
+theorem foi_privacy_stay_clearance_depends_on_stayApplies :
+    (foi_privacy_stay_clearance false true true = false) ∧
+      foi_privacy_stay_clearance true true true = true := by constructor <;> rfl
+theorem foi_privacy_stay_clearance_depends_on_reviewEnded :
+    (foi_privacy_stay_clearance true false true = false) ∧
+      foi_privacy_stay_clearance true true true = true := by constructor <;> rfl
+theorem foi_privacy_stay_clearance_depends_on_decisionStandsOrConfirmed :
+    (foi_privacy_stay_clearance true true false = false) ∧
+      foi_privacy_stay_clearance true true true = true := by constructor <;> rfl
+theorem foi_privacy_stay_clearance_rejecting_assignment :
+    foi_privacy_stay_clearance false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection 27A(8)(a) applies to edited copies.
+   Source: Freedom of Information Act 1982, C2026C00433, Part III — Access to documents / section 27A Consultation—documents affecting personal privacy.
+   Source URL: https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub
+   Source SHA-256: 0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e
+   Extracted provision SHA-256: ed54161d05868b2527492d0dbcd223cebc66a98e7c26ec6fa67c0194bdb8d970. -/
+def foi_privacy_scoped_copy (sectionApplies editedCopy : Bool) : Bool :=
+  (sectionApplies && editedCopy)
+theorem foi_privacy_scoped_copy_satisfying_assignment :
+    foi_privacy_scoped_copy true true = true := rfl
+theorem foi_privacy_scoped_copy_depends_on_sectionApplies :
+    (foi_privacy_scoped_copy false true = false) ∧
+      foi_privacy_scoped_copy true true = true := by constructor <;> rfl
+theorem foi_privacy_scoped_copy_depends_on_editedCopy :
+    (foi_privacy_scoped_copy true false = false) ∧
+      foi_privacy_scoped_copy true true = true := by constructor <;> rfl
+theorem foi_privacy_scoped_copy_rejecting_assignment :
+    foi_privacy_scoped_copy false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection 27A(8)(b) applies to the extent of personal information.
+   Source: Freedom of Information Act 1982, C2026C00433, Part III — Access to documents / section 27A Consultation—documents affecting personal privacy.
+   Source URL: https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub
+   Source SHA-256: 0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e
+   Extracted provision SHA-256: ed54161d05868b2527492d0dbcd223cebc66a98e7c26ec6fa67c0194bdb8d970. -/
+def foi_privacy_information_scope (sectionApplies personalInformation : Bool) : Bool :=
+  (sectionApplies && personalInformation)
+theorem foi_privacy_information_scope_satisfying_assignment :
+    foi_privacy_information_scope true true = true := rfl
+theorem foi_privacy_information_scope_depends_on_sectionApplies :
+    (foi_privacy_information_scope false true = false) ∧
+      foi_privacy_information_scope true true = true := by constructor <;> rfl
+theorem foi_privacy_information_scope_depends_on_personalInformation :
+    (foi_privacy_information_scope true false = false) ∧
+      foi_privacy_information_scope true true = true := by constructor <;> rfl
+theorem foi_privacy_information_scope_rejecting_assignment :
+    foi_privacy_information_scope false false = false := rfl
+
 def foi_document_access_right_truth_table : List Bool :=
   (booleanAssignments 4).map (fun inputs =>
     match inputs with
@@ -2151,5 +2832,413 @@ theorem foi_consult_period_excluded_input_assignments_are_distinct : (booleanAss
 theorem foi_consult_period_excluded_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
 theorem foi_consult_period_excluded_truth_table_true_count : booleanTrueCount foi_consult_period_excluded_truth_table = 1 := by decide
 theorem foi_consult_period_excluded_truth_table_false_count : booleanFalseCount foi_consult_period_excluded_truth_table = 3 := by decide
+
+def foi_existence_exemption_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [section33, subsection37One, subsection45AOne, extent45ATwoOrThree] =>
+        foi_existence_exemption section33 subsection37One subsection45AOne extent45ATwoOrThree
+    | _ => false)
+theorem foi_existence_exemption_truth_table_row_count : foi_existence_exemption_truth_table.length = 16 := by simp [foi_existence_exemption_truth_table, booleanAssignments_length]
+theorem foi_existence_exemption_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem foi_existence_exemption_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem foi_existence_exemption_truth_table_true_count : booleanTrueCount foi_existence_exemption_truth_table = 15 := by decide
+theorem foi_existence_exemption_truth_table_false_count : booleanFalseCount foi_existence_exemption_truth_table = 1 := by decide
+
+def foi_ncnd_notice_power_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [requestRelatesToQualifyingKind] =>
+        foi_ncnd_notice_power requestRelatesToQualifyingKind
+    | _ => false)
+theorem foi_ncnd_notice_power_truth_table_row_count : foi_ncnd_notice_power_truth_table.length = 2 := by simp [foi_ncnd_notice_power_truth_table, booleanAssignments_length]
+theorem foi_ncnd_notice_power_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem foi_ncnd_notice_power_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem foi_ncnd_notice_power_truth_table_true_count : booleanTrueCount foi_ncnd_notice_power_truth_table = 1 := by decide
+theorem foi_ncnd_notice_power_truth_table_false_count : booleanFalseCount foi_ncnd_notice_power_truth_table = 1 := by decide
+
+def foi_ncnd_notice_complete_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [written, neitherConfirmsNorDenies, hypotheticalExemptionSpecified] =>
+        foi_ncnd_notice_complete written neitherConfirmsNorDenies hypotheticalExemptionSpecified
+    | _ => false)
+theorem foi_ncnd_notice_complete_truth_table_row_count : foi_ncnd_notice_complete_truth_table.length = 8 := by simp [foi_ncnd_notice_complete_truth_table, booleanAssignments_length]
+theorem foi_ncnd_notice_complete_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem foi_ncnd_notice_complete_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem foi_ncnd_notice_complete_truth_table_true_count : booleanTrueCount foi_ncnd_notice_complete_truth_table = 1 := by decide
+theorem foi_ncnd_notice_complete_truth_table_false_count : booleanFalseCount foi_ncnd_notice_complete_truth_table = 7 := by decide
+
+def foi_ncnd_review_refusal_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [noticeUnderTwo] =>
+        foi_ncnd_review_refusal noticeUnderTwo
+    | _ => false)
+theorem foi_ncnd_review_refusal_truth_table_row_count : foi_ncnd_review_refusal_truth_table.length = 2 := by simp [foi_ncnd_review_refusal_truth_table, booleanAssignments_length]
+theorem foi_ncnd_review_refusal_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem foi_ncnd_review_refusal_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem foi_ncnd_review_refusal_truth_table_true_count : booleanTrueCount foi_ncnd_review_refusal_truth_table = 1 := by decide
+theorem foi_ncnd_review_refusal_truth_table_false_count : booleanFalseCount foi_ncnd_review_refusal_truth_table = 1 := by decide
+
+def foi_decision_notice_required_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [refusal, deferral] =>
+        foi_decision_notice_required refusal deferral
+    | _ => false)
+theorem foi_decision_notice_required_truth_table_row_count : foi_decision_notice_required_truth_table.length = 4 := by simp [foi_decision_notice_required_truth_table, booleanAssignments_length]
+theorem foi_decision_notice_required_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem foi_decision_notice_required_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem foi_decision_notice_required_truth_table_true_count : booleanTrueCount foi_decision_notice_required_truth_table = 3 := by decide
+theorem foi_decision_notice_required_truth_table_false_count : booleanFalseCount foi_decision_notice_required_truth_table = 1 := by decide
+
+def foi_notice_findings_required_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [noticeRequired] =>
+        foi_notice_findings_required noticeRequired
+    | _ => false)
+theorem foi_notice_findings_required_truth_table_row_count : foi_notice_findings_required_truth_table.length = 2 := by simp [foi_notice_findings_required_truth_table, booleanAssignments_length]
+theorem foi_notice_findings_required_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem foi_notice_findings_required_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem foi_notice_findings_required_truth_table_true_count : booleanTrueCount foi_notice_findings_required_truth_table = 1 := by decide
+theorem foi_notice_findings_required_truth_table_false_count : booleanFalseCount foi_notice_findings_required_truth_table = 1 := by decide
+
+def foi_notice_public_interest_required_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [noticeRequired, refusalConditionalExemption] =>
+        foi_notice_public_interest_required noticeRequired refusalConditionalExemption
+    | _ => false)
+theorem foi_notice_public_interest_required_truth_table_row_count : foi_notice_public_interest_required_truth_table.length = 4 := by simp [foi_notice_public_interest_required_truth_table, booleanAssignments_length]
+theorem foi_notice_public_interest_required_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem foi_notice_public_interest_required_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem foi_notice_public_interest_required_truth_table_true_count : booleanTrueCount foi_notice_public_interest_required_truth_table = 1 := by decide
+theorem foi_notice_public_interest_required_truth_table_false_count : booleanFalseCount foi_notice_public_interest_required_truth_table = 3 := by decide
+
+def foi_notice_identity_required_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [noticeRequired, agencyDocument] =>
+        foi_notice_identity_required noticeRequired agencyDocument
+    | _ => false)
+theorem foi_notice_identity_required_truth_table_row_count : foi_notice_identity_required_truth_table.length = 4 := by simp [foi_notice_identity_required_truth_table, booleanAssignments_length]
+theorem foi_notice_identity_required_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem foi_notice_identity_required_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem foi_notice_identity_required_truth_table_true_count : booleanTrueCount foi_notice_identity_required_truth_table = 1 := by decide
+theorem foi_notice_identity_required_truth_table_false_count : booleanFalseCount foi_notice_identity_required_truth_table = 3 := by decide
+
+def foi_notice_review_information_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [noticeRequired] =>
+        foi_notice_review_information noticeRequired
+    | _ => false)
+theorem foi_notice_review_information_truth_table_row_count : foi_notice_review_information_truth_table.length = 2 := by simp [foi_notice_review_information_truth_table, booleanAssignments_length]
+theorem foi_notice_review_information_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem foi_notice_review_information_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem foi_notice_review_information_truth_table_true_count : booleanTrueCount foi_notice_review_information_truth_table = 1 := by decide
+theorem foi_notice_review_information_truth_table_false_count : booleanFalseCount foi_notice_review_information_truth_table = 1 := by decide
+
+def foi_notice_omission_permitted_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [inclusionWouldMakeExempt] =>
+        foi_notice_omission_permitted inclusionWouldMakeExempt
+    | _ => false)
+theorem foi_notice_omission_permitted_truth_table_row_count : foi_notice_omission_permitted_truth_table.length = 2 := by simp [foi_notice_omission_permitted_truth_table, booleanAssignments_length]
+theorem foi_notice_omission_permitted_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem foi_notice_omission_permitted_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem foi_notice_omission_permitted_truth_table_true_count : booleanTrueCount foi_notice_omission_permitted_truth_table = 1 := by decide
+theorem foi_notice_omission_permitted_truth_table_false_count : booleanFalseCount foi_notice_omission_permitted_truth_table = 1 := by decide
+
+def foi_adjr_section13_excluded_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [decisionUnderOne] =>
+        foi_adjr_section13_excluded decisionUnderOne
+    | _ => false)
+theorem foi_adjr_section13_excluded_truth_table_row_count : foi_adjr_section13_excluded_truth_table.length = 2 := by simp [foi_adjr_section13_excluded_truth_table, booleanAssignments_length]
+theorem foi_adjr_section13_excluded_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem foi_adjr_section13_excluded_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem foi_adjr_section13_excluded_truth_table_true_count : booleanTrueCount foi_adjr_section13_excluded_truth_table = 1 := by decide
+theorem foi_adjr_section13_excluded_truth_table_false_count : booleanFalseCount foi_adjr_section13_excluded_truth_table = 1 := by decide
+
+def foi_state_consult_scope_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [arrangements, requestToAgencyOrMinister, stateOriginDocument, stateOriginInformation, stateMayReasonablyContend] =>
+        foi_state_consult_scope arrangements requestToAgencyOrMinister stateOriginDocument stateOriginInformation stateMayReasonablyContend
+    | _ => false)
+theorem foi_state_consult_scope_truth_table_row_count : foi_state_consult_scope_truth_table.length = 32 := by simp [foi_state_consult_scope_truth_table, booleanAssignments_length]
+theorem foi_state_consult_scope_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem foi_state_consult_scope_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem foi_state_consult_scope_truth_table_true_count : booleanTrueCount foi_state_consult_scope_truth_table = 3 := by decide
+theorem foi_state_consult_scope_truth_table_false_count : booleanFalseCount foi_state_consult_scope_truth_table = 29 := by decide
+
+def foi_state_grant_consult_gate_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [sectionApplies, consultationInAccordance] =>
+        foi_state_grant_consult_gate sectionApplies consultationInAccordance
+    | _ => false)
+theorem foi_state_grant_consult_gate_truth_table_row_count : foi_state_grant_consult_gate_truth_table.length = 4 := by simp [foi_state_grant_consult_gate_truth_table, booleanAssignments_length]
+theorem foi_state_grant_consult_gate_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem foi_state_grant_consult_gate_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem foi_state_grant_consult_gate_truth_table_true_count : booleanTrueCount foi_state_grant_consult_gate_truth_table = 1 := by decide
+theorem foi_state_grant_consult_gate_truth_table_false_count : booleanFalseCount foi_state_grant_consult_gate_truth_table = 3 := by decide
+
+def foi_state_notice_required_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [sectionApplies, consulted, grantDecision] =>
+        foi_state_notice_required sectionApplies consulted grantDecision
+    | _ => false)
+theorem foi_state_notice_required_truth_table_row_count : foi_state_notice_required_truth_table.length = 8 := by simp [foi_state_notice_required_truth_table, booleanAssignments_length]
+theorem foi_state_notice_required_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem foi_state_notice_required_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem foi_state_notice_required_truth_table_true_count : booleanTrueCount foi_state_notice_required_truth_table = 1 := by decide
+theorem foi_state_notice_required_truth_table_false_count : booleanFalseCount foi_state_notice_required_truth_table = 7 := by decide
+
+def foi_state_release_clearance_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [sectionApplies, reviewEnded, decisionStandsOrConfirmed] =>
+        foi_state_release_clearance sectionApplies reviewEnded decisionStandsOrConfirmed
+    | _ => false)
+theorem foi_state_release_clearance_truth_table_row_count : foi_state_release_clearance_truth_table.length = 8 := by simp [foi_state_release_clearance_truth_table, booleanAssignments_length]
+theorem foi_state_release_clearance_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem foi_state_release_clearance_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem foi_state_release_clearance_truth_table_true_count : booleanTrueCount foi_state_release_clearance_truth_table = 1 := by decide
+theorem foi_state_release_clearance_truth_table_false_count : booleanFalseCount foi_state_release_clearance_truth_table = 7 := by decide
+
+def foi_state_edited_scope_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [sectionApplies, editedCopy] =>
+        foi_state_edited_scope sectionApplies editedCopy
+    | _ => false)
+theorem foi_state_edited_scope_truth_table_row_count : foi_state_edited_scope_truth_table.length = 4 := by simp [foi_state_edited_scope_truth_table, booleanAssignments_length]
+theorem foi_state_edited_scope_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem foi_state_edited_scope_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem foi_state_edited_scope_truth_table_true_count : booleanTrueCount foi_state_edited_scope_truth_table = 1 := by decide
+theorem foi_state_edited_scope_truth_table_false_count : booleanFalseCount foi_state_edited_scope_truth_table = 3 := by decide
+
+def foi_state_information_scope_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [sectionApplies, containsStateInformation] =>
+        foi_state_information_scope sectionApplies containsStateInformation
+    | _ => false)
+theorem foi_state_information_scope_truth_table_row_count : foi_state_information_scope_truth_table.length = 4 := by simp [foi_state_information_scope_truth_table, booleanAssignments_length]
+theorem foi_state_information_scope_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem foi_state_information_scope_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem foi_state_information_scope_truth_table_true_count : booleanTrueCount foi_state_information_scope_truth_table = 1 := by decide
+theorem foi_state_information_scope_truth_table_false_count : booleanFalseCount foi_state_information_scope_truth_table = 3 := by decide
+
+def foi_business_information_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [personalBusinessProfessional, organisationBusinessCommercialFinancial] =>
+        foi_business_information personalBusinessProfessional organisationBusinessCommercialFinancial
+    | _ => false)
+theorem foi_business_information_truth_table_row_count : foi_business_information_truth_table.length = 4 := by simp [foi_business_information_truth_table, booleanAssignments_length]
+theorem foi_business_information_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem foi_business_information_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem foi_business_information_truth_table_true_count : booleanTrueCount foi_business_information_truth_table = 3 := by decide
+theorem foi_business_information_truth_table_false_count : booleanFalseCount foi_business_information_truth_table = 1 := by decide
+
+def foi_business_scope_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [request, businessInformation, mightReasonablyContend, tradeSecretContention, conditional47GContention, publicInterestAgainst] =>
+        foi_business_scope request businessInformation mightReasonablyContend tradeSecretContention conditional47GContention publicInterestAgainst
+    | _ => false)
+theorem foi_business_scope_truth_table_row_count : foi_business_scope_truth_table.length = 64 := by simp [foi_business_scope_truth_table, booleanAssignments_length]
+theorem foi_business_scope_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem foi_business_scope_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem foi_business_scope_truth_table_true_count : booleanTrueCount foi_business_scope_truth_table = 5 := by decide
+theorem foi_business_scope_truth_table_false_count : booleanFalseCount foi_business_scope_truth_table = 59 := by decide
+
+def foi_business_factors_complete_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [extentWellKnownConsidered, associationConsidered, publicAvailabilityConsidered, otherRelevantConsidered] =>
+        foi_business_factors_complete extentWellKnownConsidered associationConsidered publicAvailabilityConsidered otherRelevantConsidered
+    | _ => false)
+theorem foi_business_factors_complete_truth_table_row_count : foi_business_factors_complete_truth_table.length = 16 := by simp [foi_business_factors_complete_truth_table, booleanAssignments_length]
+theorem foi_business_factors_complete_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem foi_business_factors_complete_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem foi_business_factors_complete_truth_table_true_count : booleanTrueCount foi_business_factors_complete_truth_table = 1 := by decide
+theorem foi_business_factors_complete_truth_table_false_count : booleanFalseCount foi_business_factors_complete_truth_table = 15 := by decide
+
+def foi_business_submission_gate_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [sectionApplies, reasonablyPracticable, opportunityGiven, submissionsConsidered] =>
+        foi_business_submission_gate sectionApplies reasonablyPracticable opportunityGiven submissionsConsidered
+    | _ => false)
+theorem foi_business_submission_gate_truth_table_row_count : foi_business_submission_gate_truth_table.length = 16 := by simp [foi_business_submission_gate_truth_table, booleanAssignments_length]
+theorem foi_business_submission_gate_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem foi_business_submission_gate_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem foi_business_submission_gate_truth_table_true_count : booleanTrueCount foi_business_submission_gate_truth_table = 5 := by decide
+theorem foi_business_submission_gate_truth_table_false_count : booleanFalseCount foi_business_submission_gate_truth_table = 11 := by decide
+
+def foi_business_notice_required_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [sectionApplies, grantDecision, supportingSubmission] =>
+        foi_business_notice_required sectionApplies grantDecision supportingSubmission
+    | _ => false)
+theorem foi_business_notice_required_truth_table_row_count : foi_business_notice_required_truth_table.length = 8 := by simp [foi_business_notice_required_truth_table, booleanAssignments_length]
+theorem foi_business_notice_required_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem foi_business_notice_required_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem foi_business_notice_required_truth_table_true_count : booleanTrueCount foi_business_notice_required_truth_table = 1 := by decide
+theorem foi_business_notice_required_truth_table_false_count : booleanFalseCount foi_business_notice_required_truth_table = 7 := by decide
+
+def foi_business_stay_applies_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [sectionApplies, grantDecision, supportingSubmission] =>
+        foi_business_stay_applies sectionApplies grantDecision supportingSubmission
+    | _ => false)
+theorem foi_business_stay_applies_truth_table_row_count : foi_business_stay_applies_truth_table.length = 8 := by simp [foi_business_stay_applies_truth_table, booleanAssignments_length]
+theorem foi_business_stay_applies_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem foi_business_stay_applies_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem foi_business_stay_applies_truth_table_true_count : booleanTrueCount foi_business_stay_applies_truth_table = 1 := by decide
+theorem foi_business_stay_applies_truth_table_false_count : booleanFalseCount foi_business_stay_applies_truth_table = 7 := by decide
+
+def foi_business_stay_clearance_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [stayApplies, reviewEnded, decisionStandsOrConfirmed] =>
+        foi_business_stay_clearance stayApplies reviewEnded decisionStandsOrConfirmed
+    | _ => false)
+theorem foi_business_stay_clearance_truth_table_row_count : foi_business_stay_clearance_truth_table.length = 8 := by simp [foi_business_stay_clearance_truth_table, booleanAssignments_length]
+theorem foi_business_stay_clearance_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem foi_business_stay_clearance_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem foi_business_stay_clearance_truth_table_true_count : booleanTrueCount foi_business_stay_clearance_truth_table = 1 := by decide
+theorem foi_business_stay_clearance_truth_table_false_count : booleanFalseCount foi_business_stay_clearance_truth_table = 7 := by decide
+
+def foi_business_scoped_copy_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [sectionApplies, editedCopy] =>
+        foi_business_scoped_copy sectionApplies editedCopy
+    | _ => false)
+theorem foi_business_scoped_copy_truth_table_row_count : foi_business_scoped_copy_truth_table.length = 4 := by simp [foi_business_scoped_copy_truth_table, booleanAssignments_length]
+theorem foi_business_scoped_copy_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem foi_business_scoped_copy_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem foi_business_scoped_copy_truth_table_true_count : booleanTrueCount foi_business_scoped_copy_truth_table = 1 := by decide
+theorem foi_business_scoped_copy_truth_table_false_count : booleanFalseCount foi_business_scoped_copy_truth_table = 3 := by decide
+
+def foi_business_information_scope_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [sectionApplies, businessInformation] =>
+        foi_business_information_scope sectionApplies businessInformation
+    | _ => false)
+theorem foi_business_information_scope_truth_table_row_count : foi_business_information_scope_truth_table.length = 4 := by simp [foi_business_information_scope_truth_table, booleanAssignments_length]
+theorem foi_business_information_scope_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem foi_business_information_scope_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem foi_business_information_scope_truth_table_true_count : booleanTrueCount foi_business_information_scope_truth_table = 1 := by decide
+theorem foi_business_information_scope_truth_table_false_count : booleanFalseCount foi_business_information_scope_truth_table = 3 := by decide
+
+def foi_privacy_scope_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [request, personalInformation, mightReasonablyContend, conditional47F, publicInterestAgainst] =>
+        foi_privacy_scope request personalInformation mightReasonablyContend conditional47F publicInterestAgainst
+    | _ => false)
+theorem foi_privacy_scope_truth_table_row_count : foi_privacy_scope_truth_table.length = 32 := by simp [foi_privacy_scope_truth_table, booleanAssignments_length]
+theorem foi_privacy_scope_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem foi_privacy_scope_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem foi_privacy_scope_truth_table_true_count : booleanTrueCount foi_privacy_scope_truth_table = 1 := by decide
+theorem foi_privacy_scope_truth_table_false_count : booleanFalseCount foi_privacy_scope_truth_table = 31 := by decide
+
+def foi_privacy_factors_complete_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [extentWellKnownConsidered, associationConsidered, publicAvailabilityConsidered, otherRelevantConsidered] =>
+        foi_privacy_factors_complete extentWellKnownConsidered associationConsidered publicAvailabilityConsidered otherRelevantConsidered
+    | _ => false)
+theorem foi_privacy_factors_complete_truth_table_row_count : foi_privacy_factors_complete_truth_table.length = 16 := by simp [foi_privacy_factors_complete_truth_table, booleanAssignments_length]
+theorem foi_privacy_factors_complete_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem foi_privacy_factors_complete_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem foi_privacy_factors_complete_truth_table_true_count : booleanTrueCount foi_privacy_factors_complete_truth_table = 1 := by decide
+theorem foi_privacy_factors_complete_truth_table_false_count : booleanFalseCount foi_privacy_factors_complete_truth_table = 15 := by decide
+
+def foi_privacy_submission_gate_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [sectionApplies, reasonablyPracticable, opportunityGiven, submissionsConsidered] =>
+        foi_privacy_submission_gate sectionApplies reasonablyPracticable opportunityGiven submissionsConsidered
+    | _ => false)
+theorem foi_privacy_submission_gate_truth_table_row_count : foi_privacy_submission_gate_truth_table.length = 16 := by simp [foi_privacy_submission_gate_truth_table, booleanAssignments_length]
+theorem foi_privacy_submission_gate_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem foi_privacy_submission_gate_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem foi_privacy_submission_gate_truth_table_true_count : booleanTrueCount foi_privacy_submission_gate_truth_table = 5 := by decide
+theorem foi_privacy_submission_gate_truth_table_false_count : booleanFalseCount foi_privacy_submission_gate_truth_table = 11 := by decide
+
+def foi_privacy_notice_required_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [sectionApplies, grantDecision, supportingSubmission] =>
+        foi_privacy_notice_required sectionApplies grantDecision supportingSubmission
+    | _ => false)
+theorem foi_privacy_notice_required_truth_table_row_count : foi_privacy_notice_required_truth_table.length = 8 := by simp [foi_privacy_notice_required_truth_table, booleanAssignments_length]
+theorem foi_privacy_notice_required_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem foi_privacy_notice_required_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem foi_privacy_notice_required_truth_table_true_count : booleanTrueCount foi_privacy_notice_required_truth_table = 1 := by decide
+theorem foi_privacy_notice_required_truth_table_false_count : booleanFalseCount foi_privacy_notice_required_truth_table = 7 := by decide
+
+def foi_privacy_stay_applies_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [sectionApplies, grantDecision, supportingSubmission] =>
+        foi_privacy_stay_applies sectionApplies grantDecision supportingSubmission
+    | _ => false)
+theorem foi_privacy_stay_applies_truth_table_row_count : foi_privacy_stay_applies_truth_table.length = 8 := by simp [foi_privacy_stay_applies_truth_table, booleanAssignments_length]
+theorem foi_privacy_stay_applies_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem foi_privacy_stay_applies_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem foi_privacy_stay_applies_truth_table_true_count : booleanTrueCount foi_privacy_stay_applies_truth_table = 1 := by decide
+theorem foi_privacy_stay_applies_truth_table_false_count : booleanFalseCount foi_privacy_stay_applies_truth_table = 7 := by decide
+
+def foi_privacy_stay_clearance_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [stayApplies, reviewEnded, decisionStandsOrConfirmed] =>
+        foi_privacy_stay_clearance stayApplies reviewEnded decisionStandsOrConfirmed
+    | _ => false)
+theorem foi_privacy_stay_clearance_truth_table_row_count : foi_privacy_stay_clearance_truth_table.length = 8 := by simp [foi_privacy_stay_clearance_truth_table, booleanAssignments_length]
+theorem foi_privacy_stay_clearance_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem foi_privacy_stay_clearance_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem foi_privacy_stay_clearance_truth_table_true_count : booleanTrueCount foi_privacy_stay_clearance_truth_table = 1 := by decide
+theorem foi_privacy_stay_clearance_truth_table_false_count : booleanFalseCount foi_privacy_stay_clearance_truth_table = 7 := by decide
+
+def foi_privacy_scoped_copy_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [sectionApplies, editedCopy] =>
+        foi_privacy_scoped_copy sectionApplies editedCopy
+    | _ => false)
+theorem foi_privacy_scoped_copy_truth_table_row_count : foi_privacy_scoped_copy_truth_table.length = 4 := by simp [foi_privacy_scoped_copy_truth_table, booleanAssignments_length]
+theorem foi_privacy_scoped_copy_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem foi_privacy_scoped_copy_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem foi_privacy_scoped_copy_truth_table_true_count : booleanTrueCount foi_privacy_scoped_copy_truth_table = 1 := by decide
+theorem foi_privacy_scoped_copy_truth_table_false_count : booleanFalseCount foi_privacy_scoped_copy_truth_table = 3 := by decide
+
+def foi_privacy_information_scope_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [sectionApplies, personalInformation] =>
+        foi_privacy_information_scope sectionApplies personalInformation
+    | _ => false)
+theorem foi_privacy_information_scope_truth_table_row_count : foi_privacy_information_scope_truth_table.length = 4 := by simp [foi_privacy_information_scope_truth_table, booleanAssignments_length]
+theorem foi_privacy_information_scope_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem foi_privacy_information_scope_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem foi_privacy_information_scope_truth_table_true_count : booleanTrueCount foi_privacy_information_scope_truth_table = 1 := by decide
+theorem foi_privacy_information_scope_truth_table_false_count : booleanFalseCount foi_privacy_information_scope_truth_table = 3 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

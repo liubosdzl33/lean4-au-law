@@ -174799,6 +174799,386 @@
       "excerpt_sha256": "fb5765dbcd5371f4a881961fa0467884efc26bde5fa6eb381e69bf95be18cd67",
       "reviewed_on": "2026-12-18",
       "locator": "Part 3 — Investigations and information ‑ gathering / Division 5A — Audit deficiency notifications and reports / section 50E Consultation before publication / subsection (1)"
+    },
+    {
+      "id": "asic_51_hearing",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "ASIC may hold hearings for corporations-legislation functions and powers, subject to the stated exclusions.",
+      "boolean_inputs": [
+        "corporationsFunction",
+        "excludedProvision",
+        "division1Function",
+        "section657COrG"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "corporationsFunction"
+          },
+          {
+            "not": {
+              "var": "excludedProvision"
+            }
+          },
+          {
+            "not": {
+              "var": "division1Function"
+            }
+          },
+          {
+            "not": {
+              "var": "section657COrG"
+            }
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "51",
+      "provision_key": "v3:3ae827811f2f85af853f9b7ac756b2a8b4950e3ec44f137d2d55323d194cb98a",
+      "extractor_version": 5,
+      "excerpt_sha256": "e1a2bbbea7b7af95fd436709a24a81e5bcc0e126b6bae82fa505876c5f38e5c0",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 6 — Hearings / section 51 Power to hold hearings"
+    },
+    {
+      "id": "asic_52_direction",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The general public or private direction is subject to sections 53 and 54.",
+      "boolean_inputs": [
+        "subject53",
+        "subject54"
+      ],
+      "formula": {
+        "and": [
+          {
+            "not": {
+              "var": "subject53"
+            }
+          },
+          {
+            "not": {
+              "var": "subject54"
+            }
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "52",
+      "provision_key": "v3:3ca9b04eaa4022d90861a2d8fcfba531189bd01ce6d9871d905d5bc687954ec2",
+      "extractor_version": 5,
+      "excerpt_sha256": "dcbc8b70a91fd4be519f00daa093ef3444b96992ca7085e6e0f838e149f88c94",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 6 — Hearings / section 52 General discretion to hold hearing in public or private / subsection (1)"
+    },
+    {
+      "id": "asic_52_consider",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "ASIC must have regard to each specified matter when exercising the discretion.",
+      "boolean_inputs": [
+        "confidentialOrOffenceConsidered",
+        "reputationConsidered",
+        "publicInterestConsidered",
+        "otherRelevantConsidered"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "confidentialOrOffenceConsidered"
+          },
+          {
+            "var": "reputationConsidered"
+          },
+          {
+            "var": "publicInterestConsidered"
+          },
+          {
+            "var": "otherRelevantConsidered"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "52",
+      "provision_key": "v3:3ca9b04eaa4022d90861a2d8fcfba531189bd01ce6d9871d905d5bc687954ec2",
+      "extractor_version": 5,
+      "excerpt_sha256": "dcbc8b70a91fd4be519f00daa093ef3444b96992ca7085e6e0f838e149f88c94",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 6 — Hearings / section 52 General discretion to hold hearing in public or private / subsection (2)"
+    },
+    {
+      "id": "asic_53_public",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A requested public hearing or part is required where the opportunity to appear is statutory, subject to section 54 and subsection (2).",
+      "boolean_inputs": [
+        "requiredOpportunity",
+        "request",
+        "subject54"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "requiredOpportunity"
+          },
+          {
+            "var": "request"
+          },
+          {
+            "not": {
+              "var": "subject54"
+            }
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "53",
+      "provision_key": "v3:6e12a679e1b67b3620a2f85e91c019e7367f5a655085f22e0f44d1621c7df6de",
+      "extractor_version": 5,
+      "excerpt_sha256": "903115b21229a9e57030bec9f496b31f85d1cb27545e7868ce3770735764e0a8",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 6 — Hearings / section 53 Request by person appearing at hearing that it take place in public / subsection (1)"
+    },
+    {
+      "id": "asic_53_private",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Despite subsection (1), ASIC may direct privacy if satisfied it is desirable having regard to section 52(2).",
+      "boolean_inputs": [
+        "publicRequest",
+        "satisfiedDesirable",
+        "considered52"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "publicRequest"
+          },
+          {
+            "var": "satisfiedDesirable"
+          },
+          {
+            "var": "considered52"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "53",
+      "provision_key": "v3:6e12a679e1b67b3620a2f85e91c019e7367f5a655085f22e0f44d1621c7df6de",
+      "extractor_version": 5,
+      "excerpt_sha256": "903115b21229a9e57030bec9f496b31f85d1cb27545e7868ce3770735764e0a8",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 6 — Hearings / section 53 Request by person appearing at hearing that it take place in public / subsection (2)"
+    },
+    {
+      "id": "asic_54_private",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A hearing must be private when required by corporations legislation other than the excluded provisions and section 54 itself.",
+      "boolean_inputs": [
+        "corporationsRequires",
+        "excludedProvision",
+        "thisSection"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "corporationsRequires"
+          },
+          {
+            "not": {
+              "var": "excludedProvision"
+            }
+          },
+          {
+            "not": {
+              "var": "thisSection"
+            }
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "54",
+      "provision_key": "v3:e966bb9fce45191f9bff463759c8ac6e65243da19756e82e02c3ef3b94cb3090",
+      "extractor_version": 5,
+      "excerpt_sha256": "fc0a33b1b6adf9bceb0063129736ee916e793f9e4f865853c9364afc576c533c",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 6 — Hearings / section 54 Certain hearings to take place in private"
+    },
+    {
+      "id": "asic_55_direction",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "ASIC may restrict publication of evidence or matters in lodged documents at a public or private hearing if satisfied it is desirable.",
+      "boolean_inputs": [
+        "hearing",
+        "desirable"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "hearing"
+          },
+          {
+            "var": "desirable"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "55",
+      "provision_key": "v3:8d8596b905b8b060f04b69af4dee0980366f28b51d8fa2d54ad3d61593afa8c3",
+      "extractor_version": 5,
+      "excerpt_sha256": "8a86726d8f0b152f96730a690feb1e7cd9920161e9d4cd4cd000435de67bd64e",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 6 — Hearings / section 55 ASIC may restrict publication of certain material / subsection (1)"
+    },
+    {
+      "id": "asic_55_consider",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "ASIC must consider the specified confidentiality, offence, reputation, public-interest and other relevant matters.",
+      "boolean_inputs": [
+        "confidentialOrOffenceConsidered",
+        "reputationConsidered",
+        "publicInterestConsidered",
+        "otherRelevantConsidered"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "confidentialOrOffenceConsidered"
+          },
+          {
+            "var": "reputationConsidered"
+          },
+          {
+            "var": "publicInterestConsidered"
+          },
+          {
+            "var": "otherRelevantConsidered"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "55",
+      "provision_key": "v3:8d8596b905b8b060f04b69af4dee0980366f28b51d8fa2d54ad3d61593afa8c3",
+      "extractor_version": 5,
+      "excerpt_sha256": "8a86726d8f0b152f96730a690feb1e7cd9920161e9d4cd4cd000435de67bd64e",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 6 — Hearings / section 55 ASIC may restrict publication of certain material / subsection (2)"
+    },
+    {
+      "id": "asic_56_direction",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "ASIC may direct who may be present at a private hearing.",
+      "boolean_inputs": [
+        "hearingPrivate"
+      ],
+      "formula": {
+        "var": "hearingPrivate"
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "56",
+      "provision_key": "v3:745d78008572477fd897f6637aeb93c67fb5edb5254481115fd7a30107aa89a3",
+      "extractor_version": 5,
+      "excerpt_sha256": "404d74fd2306c33406f00c487abe12b9b57bffb8c3f7285232d6f81addf88850",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 6 — Hearings / section 56 Who may be present when hearing takes place in private / subsection (1)"
+    },
+    {
+      "id": "asic_56_protected",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A direction cannot prevent statutory appearance recipients or their specified section 59 representatives from attending.",
+      "boolean_inputs": [
+        "statutoryOpportunity",
+        "representative59",
+        "representsStatutory",
+        "representsDirected"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "statutoryOpportunity"
+          },
+          {
+            "and": [
+              {
+                "var": "representative59"
+              },
+              {
+                "or": [
+                  {
+                    "var": "representsStatutory"
+                  },
+                  {
+                    "var": "representsDirected"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "56",
+      "provision_key": "v3:745d78008572477fd897f6637aeb93c67fb5edb5254481115fd7a30107aa89a3",
+      "extractor_version": 5,
+      "excerpt_sha256": "404d74fd2306c33406f00c487abe12b9b57bffb8c3f7285232d6f81addf88850",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 6 — Hearings / section 56 Who may be present when hearing takes place in private / subsection (2)"
+    },
+    {
+      "id": "asic_56_present",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Where ASIC directs privacy, attendance requires membership, approved staff status, a direction or subsection (2) entitlement.",
+      "boolean_inputs": [
+        "privateDirection",
+        "member",
+        "approvedStaff",
+        "directed",
+        "protectedPerson"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "privateDirection"
+          },
+          {
+            "or": [
+              {
+                "var": "member"
+              },
+              {
+                "var": "approvedStaff"
+              },
+              {
+                "var": "directed"
+              },
+              {
+                "var": "protectedPerson"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "56",
+      "provision_key": "v3:745d78008572477fd897f6637aeb93c67fb5edb5254481115fd7a30107aa89a3",
+      "extractor_version": 5,
+      "excerpt_sha256": "404d74fd2306c33406f00c487abe12b9b57bffb8c3f7285232d6f81addf88850",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 6 — Hearings / section 56 Who may be present when hearing takes place in private / subsection (3)"
+    },
+    {
+      "id": "asic_56_strict",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (3) is an offence of strict liability.",
+      "boolean_inputs": [
+        "offenceUnder3"
+      ],
+      "formula": {
+        "var": "offenceUnder3"
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "56",
+      "provision_key": "v3:745d78008572477fd897f6637aeb93c67fb5edb5254481115fd7a30107aa89a3",
+      "extractor_version": 5,
+      "excerpt_sha256": "404d74fd2306c33406f00c487abe12b9b57bffb8c3f7285232d6f81addf88850",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 6 — Hearings / section 56 Who may be present when hearing takes place in private / subsection (4)"
     }
   ]
 }

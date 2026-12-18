@@ -5156,3 +5156,10 @@ The [audit-deficiency model](../docs/ASIC_AUDIT_DEFICIENCIES.md) adds sections
 50A–50E. The [interaction checks](rule_conflict_checks.json) screen reasonable
 weakness, the six-month period, consideration of submissions, consultation
 and separate publication of comments. These checks cover configured interactions.
+
+## ASIC hearings
+
+The [hearing model](../docs/ASIC_HEARINGS.md) adds sections 51–56. The
+[interaction checks](rule_conflict_checks.json) screen exclusions, public
+requests, mandatory privacy, consideration and attendance protection.
+These checks cover configured interactions only.

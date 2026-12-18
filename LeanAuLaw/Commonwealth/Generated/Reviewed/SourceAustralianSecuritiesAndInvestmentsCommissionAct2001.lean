@@ -10816,6 +10816,258 @@ theorem asic_50b_months_equals_6 : asic_50b_months = 6 := rfl
 def asic_50e_days : Nat := 21
 theorem asic_50e_days_equals_21 : asic_50e_days = 21 := rfl
 
+/- Reviewed on 2026-12-18. ASIC may hold hearings for corporations-legislation functions and powers, subject to the stated exclusions.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 6 — Hearings / section 51 Power to hold hearings.
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: e1a2bbbea7b7af95fd436709a24a81e5bcc0e126b6bae82fa505876c5f38e5c0. -/
+def asic_51_hearing (corporationsFunction excludedProvision division1Function section657COrG : Bool) : Bool :=
+  (corporationsFunction && (!excludedProvision) && (!division1Function) && (!section657COrG))
+theorem asic_51_hearing_satisfying_assignment :
+    asic_51_hearing true false false false = true := rfl
+theorem asic_51_hearing_depends_on_corporationsFunction :
+    (asic_51_hearing false false false false = false) ∧
+      asic_51_hearing true false false false = true := by constructor <;> rfl
+theorem asic_51_hearing_depends_on_excludedProvision :
+    (asic_51_hearing true false false false = true) ∧
+      asic_51_hearing true true false false = false := by constructor <;> rfl
+theorem asic_51_hearing_depends_on_division1Function :
+    (asic_51_hearing true false false false = true) ∧
+      asic_51_hearing true false true false = false := by constructor <;> rfl
+theorem asic_51_hearing_depends_on_section657COrG :
+    (asic_51_hearing true false false false = true) ∧
+      asic_51_hearing true false false true = false := by constructor <;> rfl
+theorem asic_51_hearing_rejecting_assignment :
+    asic_51_hearing false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The general public or private direction is subject to sections 53 and 54.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 6 — Hearings / section 52 General discretion to hold hearing in public or private / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: dcbc8b70a91fd4be519f00daa093ef3444b96992ca7085e6e0f838e149f88c94. -/
+def asic_52_direction (subject53 subject54 : Bool) : Bool :=
+  ((!subject53) && (!subject54))
+theorem asic_52_direction_satisfying_assignment :
+    asic_52_direction false false = true := rfl
+theorem asic_52_direction_depends_on_subject53 :
+    (asic_52_direction false false = true) ∧
+      asic_52_direction true false = false := by constructor <;> rfl
+theorem asic_52_direction_depends_on_subject54 :
+    (asic_52_direction false false = true) ∧
+      asic_52_direction false true = false := by constructor <;> rfl
+theorem asic_52_direction_rejecting_assignment :
+    asic_52_direction false true = false := rfl
+
+/- Reviewed on 2026-12-18. ASIC must have regard to each specified matter when exercising the discretion.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 6 — Hearings / section 52 General discretion to hold hearing in public or private / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: dcbc8b70a91fd4be519f00daa093ef3444b96992ca7085e6e0f838e149f88c94. -/
+def asic_52_consider (confidentialOrOffenceConsidered reputationConsidered publicInterestConsidered otherRelevantConsidered : Bool) : Bool :=
+  (confidentialOrOffenceConsidered && reputationConsidered && publicInterestConsidered && otherRelevantConsidered)
+theorem asic_52_consider_satisfying_assignment :
+    asic_52_consider true true true true = true := rfl
+theorem asic_52_consider_depends_on_confidentialOrOffenceConsidered :
+    (asic_52_consider false true true true = false) ∧
+      asic_52_consider true true true true = true := by constructor <;> rfl
+theorem asic_52_consider_depends_on_reputationConsidered :
+    (asic_52_consider true false true true = false) ∧
+      asic_52_consider true true true true = true := by constructor <;> rfl
+theorem asic_52_consider_depends_on_publicInterestConsidered :
+    (asic_52_consider true true false true = false) ∧
+      asic_52_consider true true true true = true := by constructor <;> rfl
+theorem asic_52_consider_depends_on_otherRelevantConsidered :
+    (asic_52_consider true true true false = false) ∧
+      asic_52_consider true true true true = true := by constructor <;> rfl
+theorem asic_52_consider_rejecting_assignment :
+    asic_52_consider false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. A requested public hearing or part is required where the opportunity to appear is statutory, subject to section 54 and subsection (2).
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 6 — Hearings / section 53 Request by person appearing at hearing that it take place in public / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 903115b21229a9e57030bec9f496b31f85d1cb27545e7868ce3770735764e0a8. -/
+def asic_53_public (requiredOpportunity request subject54 : Bool) : Bool :=
+  (requiredOpportunity && request && (!subject54))
+theorem asic_53_public_satisfying_assignment :
+    asic_53_public true true false = true := rfl
+theorem asic_53_public_depends_on_requiredOpportunity :
+    (asic_53_public false true false = false) ∧
+      asic_53_public true true false = true := by constructor <;> rfl
+theorem asic_53_public_depends_on_request :
+    (asic_53_public true false false = false) ∧
+      asic_53_public true true false = true := by constructor <;> rfl
+theorem asic_53_public_depends_on_subject54 :
+    (asic_53_public true true false = true) ∧
+      asic_53_public true true true = false := by constructor <;> rfl
+theorem asic_53_public_rejecting_assignment :
+    asic_53_public false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Despite subsection (1), ASIC may direct privacy if satisfied it is desirable having regard to section 52(2).
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 6 — Hearings / section 53 Request by person appearing at hearing that it take place in public / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 903115b21229a9e57030bec9f496b31f85d1cb27545e7868ce3770735764e0a8. -/
+def asic_53_private (publicRequest satisfiedDesirable considered52 : Bool) : Bool :=
+  (publicRequest && satisfiedDesirable && considered52)
+theorem asic_53_private_satisfying_assignment :
+    asic_53_private true true true = true := rfl
+theorem asic_53_private_depends_on_publicRequest :
+    (asic_53_private false true true = false) ∧
+      asic_53_private true true true = true := by constructor <;> rfl
+theorem asic_53_private_depends_on_satisfiedDesirable :
+    (asic_53_private true false true = false) ∧
+      asic_53_private true true true = true := by constructor <;> rfl
+theorem asic_53_private_depends_on_considered52 :
+    (asic_53_private true true false = false) ∧
+      asic_53_private true true true = true := by constructor <;> rfl
+theorem asic_53_private_rejecting_assignment :
+    asic_53_private false false false = false := rfl
+
+/- Reviewed on 2026-12-18. A hearing must be private when required by corporations legislation other than the excluded provisions and section 54 itself.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 6 — Hearings / section 54 Certain hearings to take place in private.
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: fc0a33b1b6adf9bceb0063129736ee916e793f9e4f865853c9364afc576c533c. -/
+def asic_54_private (corporationsRequires excludedProvision thisSection : Bool) : Bool :=
+  (corporationsRequires && (!excludedProvision) && (!thisSection))
+theorem asic_54_private_satisfying_assignment :
+    asic_54_private true false false = true := rfl
+theorem asic_54_private_depends_on_corporationsRequires :
+    (asic_54_private false false false = false) ∧
+      asic_54_private true false false = true := by constructor <;> rfl
+theorem asic_54_private_depends_on_excludedProvision :
+    (asic_54_private true false false = true) ∧
+      asic_54_private true true false = false := by constructor <;> rfl
+theorem asic_54_private_depends_on_thisSection :
+    (asic_54_private true false false = true) ∧
+      asic_54_private true false true = false := by constructor <;> rfl
+theorem asic_54_private_rejecting_assignment :
+    asic_54_private false false false = false := rfl
+
+/- Reviewed on 2026-12-18. ASIC may restrict publication of evidence or matters in lodged documents at a public or private hearing if satisfied it is desirable.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 6 — Hearings / section 55 ASIC may restrict publication of certain material / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 8a86726d8f0b152f96730a690feb1e7cd9920161e9d4cd4cd000435de67bd64e. -/
+def asic_55_direction (hearing desirable : Bool) : Bool :=
+  (hearing && desirable)
+theorem asic_55_direction_satisfying_assignment :
+    asic_55_direction true true = true := rfl
+theorem asic_55_direction_depends_on_hearing :
+    (asic_55_direction false true = false) ∧
+      asic_55_direction true true = true := by constructor <;> rfl
+theorem asic_55_direction_depends_on_desirable :
+    (asic_55_direction true false = false) ∧
+      asic_55_direction true true = true := by constructor <;> rfl
+theorem asic_55_direction_rejecting_assignment :
+    asic_55_direction false false = false := rfl
+
+/- Reviewed on 2026-12-18. ASIC must consider the specified confidentiality, offence, reputation, public-interest and other relevant matters.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 6 — Hearings / section 55 ASIC may restrict publication of certain material / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 8a86726d8f0b152f96730a690feb1e7cd9920161e9d4cd4cd000435de67bd64e. -/
+def asic_55_consider (confidentialOrOffenceConsidered reputationConsidered publicInterestConsidered otherRelevantConsidered : Bool) : Bool :=
+  (confidentialOrOffenceConsidered && reputationConsidered && publicInterestConsidered && otherRelevantConsidered)
+theorem asic_55_consider_satisfying_assignment :
+    asic_55_consider true true true true = true := rfl
+theorem asic_55_consider_depends_on_confidentialOrOffenceConsidered :
+    (asic_55_consider false true true true = false) ∧
+      asic_55_consider true true true true = true := by constructor <;> rfl
+theorem asic_55_consider_depends_on_reputationConsidered :
+    (asic_55_consider true false true true = false) ∧
+      asic_55_consider true true true true = true := by constructor <;> rfl
+theorem asic_55_consider_depends_on_publicInterestConsidered :
+    (asic_55_consider true true false true = false) ∧
+      asic_55_consider true true true true = true := by constructor <;> rfl
+theorem asic_55_consider_depends_on_otherRelevantConsidered :
+    (asic_55_consider true true true false = false) ∧
+      asic_55_consider true true true true = true := by constructor <;> rfl
+theorem asic_55_consider_rejecting_assignment :
+    asic_55_consider false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. ASIC may direct who may be present at a private hearing.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 6 — Hearings / section 56 Who may be present when hearing takes place in private / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 404d74fd2306c33406f00c487abe12b9b57bffb8c3f7285232d6f81addf88850. -/
+def asic_56_direction (hearingPrivate : Bool) : Bool :=
+  hearingPrivate
+theorem asic_56_direction_satisfying_assignment :
+    asic_56_direction true = true := rfl
+theorem asic_56_direction_depends_on_hearingPrivate :
+    (asic_56_direction false = false) ∧
+      asic_56_direction true = true := by constructor <;> rfl
+theorem asic_56_direction_rejecting_assignment :
+    asic_56_direction false = false := rfl
+
+/- Reviewed on 2026-12-18. A direction cannot prevent statutory appearance recipients or their specified section 59 representatives from attending.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 6 — Hearings / section 56 Who may be present when hearing takes place in private / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 404d74fd2306c33406f00c487abe12b9b57bffb8c3f7285232d6f81addf88850. -/
+def asic_56_protected (statutoryOpportunity representative59 representsStatutory representsDirected : Bool) : Bool :=
+  (statutoryOpportunity || (representative59 && (representsStatutory || representsDirected)))
+theorem asic_56_protected_satisfying_assignment :
+    asic_56_protected false true false true = true := rfl
+theorem asic_56_protected_depends_on_statutoryOpportunity :
+    (asic_56_protected false false false false = false) ∧
+      asic_56_protected true false false false = true := by constructor <;> rfl
+theorem asic_56_protected_depends_on_representative59 :
+    (asic_56_protected false false false true = false) ∧
+      asic_56_protected false true false true = true := by constructor <;> rfl
+theorem asic_56_protected_depends_on_representsStatutory :
+    (asic_56_protected false true false false = false) ∧
+      asic_56_protected false true true false = true := by constructor <;> rfl
+theorem asic_56_protected_depends_on_representsDirected :
+    (asic_56_protected false true false false = false) ∧
+      asic_56_protected false true false true = true := by constructor <;> rfl
+theorem asic_56_protected_rejecting_assignment :
+    asic_56_protected false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Where ASIC directs privacy, attendance requires membership, approved staff status, a direction or subsection (2) entitlement.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 6 — Hearings / section 56 Who may be present when hearing takes place in private / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 404d74fd2306c33406f00c487abe12b9b57bffb8c3f7285232d6f81addf88850. -/
+def asic_56_present (privateDirection member approvedStaff directed protectedPerson : Bool) : Bool :=
+  (privateDirection && (member || approvedStaff || directed || protectedPerson))
+theorem asic_56_present_satisfying_assignment :
+    asic_56_present true false false false true = true := rfl
+theorem asic_56_present_depends_on_privateDirection :
+    (asic_56_present false false false false true = false) ∧
+      asic_56_present true false false false true = true := by constructor <;> rfl
+theorem asic_56_present_depends_on_member :
+    (asic_56_present true false false false false = false) ∧
+      asic_56_present true true false false false = true := by constructor <;> rfl
+theorem asic_56_present_depends_on_approvedStaff :
+    (asic_56_present true false false false false = false) ∧
+      asic_56_present true false true false false = true := by constructor <;> rfl
+theorem asic_56_present_depends_on_directed :
+    (asic_56_present true false false false false = false) ∧
+      asic_56_present true false false true false = true := by constructor <;> rfl
+theorem asic_56_present_depends_on_protectedPerson :
+    (asic_56_present true false false false false = false) ∧
+      asic_56_present true false false false true = true := by constructor <;> rfl
+theorem asic_56_present_rejecting_assignment :
+    asic_56_present false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection (3) is an offence of strict liability.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 6 — Hearings / section 56 Who may be present when hearing takes place in private / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 404d74fd2306c33406f00c487abe12b9b57bffb8c3f7285232d6f81addf88850. -/
+def asic_56_strict (offenceUnder3 : Bool) : Bool :=
+  offenceUnder3
+theorem asic_56_strict_satisfying_assignment :
+    asic_56_strict true = true := rfl
+theorem asic_56_strict_depends_on_offenceUnder3 :
+    (asic_56_strict false = false) ∧
+      asic_56_strict true = true := by constructor <;> rfl
+theorem asic_56_strict_rejecting_assignment :
+    asic_56_strict false = false := rfl
+
 def asic_12da_base_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
     match inputs with
@@ -16923,5 +17175,149 @@ theorem asic_50e_include_input_assignments_are_distinct : (booleanAssignments 2)
 theorem asic_50e_include_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
 theorem asic_50e_include_truth_table_true_count : booleanTrueCount asic_50e_include_truth_table = 3 := by decide
 theorem asic_50e_include_truth_table_false_count : booleanFalseCount asic_50e_include_truth_table = 1 := by decide
+
+def asic_51_hearing_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [corporationsFunction, excludedProvision, division1Function, section657COrG] =>
+        asic_51_hearing corporationsFunction excludedProvision division1Function section657COrG
+    | _ => false)
+theorem asic_51_hearing_truth_table_row_count : asic_51_hearing_truth_table.length = 16 := by simp [asic_51_hearing_truth_table, booleanAssignments_length]
+theorem asic_51_hearing_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem asic_51_hearing_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem asic_51_hearing_truth_table_true_count : booleanTrueCount asic_51_hearing_truth_table = 1 := by decide
+theorem asic_51_hearing_truth_table_false_count : booleanFalseCount asic_51_hearing_truth_table = 15 := by decide
+
+def asic_52_direction_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [subject53, subject54] =>
+        asic_52_direction subject53 subject54
+    | _ => false)
+theorem asic_52_direction_truth_table_row_count : asic_52_direction_truth_table.length = 4 := by simp [asic_52_direction_truth_table, booleanAssignments_length]
+theorem asic_52_direction_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_52_direction_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_52_direction_truth_table_true_count : booleanTrueCount asic_52_direction_truth_table = 1 := by decide
+theorem asic_52_direction_truth_table_false_count : booleanFalseCount asic_52_direction_truth_table = 3 := by decide
+
+def asic_52_consider_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [confidentialOrOffenceConsidered, reputationConsidered, publicInterestConsidered, otherRelevantConsidered] =>
+        asic_52_consider confidentialOrOffenceConsidered reputationConsidered publicInterestConsidered otherRelevantConsidered
+    | _ => false)
+theorem asic_52_consider_truth_table_row_count : asic_52_consider_truth_table.length = 16 := by simp [asic_52_consider_truth_table, booleanAssignments_length]
+theorem asic_52_consider_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem asic_52_consider_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem asic_52_consider_truth_table_true_count : booleanTrueCount asic_52_consider_truth_table = 1 := by decide
+theorem asic_52_consider_truth_table_false_count : booleanFalseCount asic_52_consider_truth_table = 15 := by decide
+
+def asic_53_public_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [requiredOpportunity, request, subject54] =>
+        asic_53_public requiredOpportunity request subject54
+    | _ => false)
+theorem asic_53_public_truth_table_row_count : asic_53_public_truth_table.length = 8 := by simp [asic_53_public_truth_table, booleanAssignments_length]
+theorem asic_53_public_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_53_public_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_53_public_truth_table_true_count : booleanTrueCount asic_53_public_truth_table = 1 := by decide
+theorem asic_53_public_truth_table_false_count : booleanFalseCount asic_53_public_truth_table = 7 := by decide
+
+def asic_53_private_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [publicRequest, satisfiedDesirable, considered52] =>
+        asic_53_private publicRequest satisfiedDesirable considered52
+    | _ => false)
+theorem asic_53_private_truth_table_row_count : asic_53_private_truth_table.length = 8 := by simp [asic_53_private_truth_table, booleanAssignments_length]
+theorem asic_53_private_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_53_private_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_53_private_truth_table_true_count : booleanTrueCount asic_53_private_truth_table = 1 := by decide
+theorem asic_53_private_truth_table_false_count : booleanFalseCount asic_53_private_truth_table = 7 := by decide
+
+def asic_54_private_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [corporationsRequires, excludedProvision, thisSection] =>
+        asic_54_private corporationsRequires excludedProvision thisSection
+    | _ => false)
+theorem asic_54_private_truth_table_row_count : asic_54_private_truth_table.length = 8 := by simp [asic_54_private_truth_table, booleanAssignments_length]
+theorem asic_54_private_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_54_private_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_54_private_truth_table_true_count : booleanTrueCount asic_54_private_truth_table = 1 := by decide
+theorem asic_54_private_truth_table_false_count : booleanFalseCount asic_54_private_truth_table = 7 := by decide
+
+def asic_55_direction_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [hearing, desirable] =>
+        asic_55_direction hearing desirable
+    | _ => false)
+theorem asic_55_direction_truth_table_row_count : asic_55_direction_truth_table.length = 4 := by simp [asic_55_direction_truth_table, booleanAssignments_length]
+theorem asic_55_direction_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_55_direction_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_55_direction_truth_table_true_count : booleanTrueCount asic_55_direction_truth_table = 1 := by decide
+theorem asic_55_direction_truth_table_false_count : booleanFalseCount asic_55_direction_truth_table = 3 := by decide
+
+def asic_55_consider_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [confidentialOrOffenceConsidered, reputationConsidered, publicInterestConsidered, otherRelevantConsidered] =>
+        asic_55_consider confidentialOrOffenceConsidered reputationConsidered publicInterestConsidered otherRelevantConsidered
+    | _ => false)
+theorem asic_55_consider_truth_table_row_count : asic_55_consider_truth_table.length = 16 := by simp [asic_55_consider_truth_table, booleanAssignments_length]
+theorem asic_55_consider_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem asic_55_consider_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem asic_55_consider_truth_table_true_count : booleanTrueCount asic_55_consider_truth_table = 1 := by decide
+theorem asic_55_consider_truth_table_false_count : booleanFalseCount asic_55_consider_truth_table = 15 := by decide
+
+def asic_56_direction_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [hearingPrivate] =>
+        asic_56_direction hearingPrivate
+    | _ => false)
+theorem asic_56_direction_truth_table_row_count : asic_56_direction_truth_table.length = 2 := by simp [asic_56_direction_truth_table, booleanAssignments_length]
+theorem asic_56_direction_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem asic_56_direction_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem asic_56_direction_truth_table_true_count : booleanTrueCount asic_56_direction_truth_table = 1 := by decide
+theorem asic_56_direction_truth_table_false_count : booleanFalseCount asic_56_direction_truth_table = 1 := by decide
+
+def asic_56_protected_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [statutoryOpportunity, representative59, representsStatutory, representsDirected] =>
+        asic_56_protected statutoryOpportunity representative59 representsStatutory representsDirected
+    | _ => false)
+theorem asic_56_protected_truth_table_row_count : asic_56_protected_truth_table.length = 16 := by simp [asic_56_protected_truth_table, booleanAssignments_length]
+theorem asic_56_protected_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem asic_56_protected_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem asic_56_protected_truth_table_true_count : booleanTrueCount asic_56_protected_truth_table = 11 := by decide
+theorem asic_56_protected_truth_table_false_count : booleanFalseCount asic_56_protected_truth_table = 5 := by decide
+
+def asic_56_present_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [privateDirection, member, approvedStaff, directed, protectedPerson] =>
+        asic_56_present privateDirection member approvedStaff directed protectedPerson
+    | _ => false)
+theorem asic_56_present_truth_table_row_count : asic_56_present_truth_table.length = 32 := by simp [asic_56_present_truth_table, booleanAssignments_length]
+theorem asic_56_present_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem asic_56_present_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem asic_56_present_truth_table_true_count : booleanTrueCount asic_56_present_truth_table = 15 := by decide
+theorem asic_56_present_truth_table_false_count : booleanFalseCount asic_56_present_truth_table = 17 := by decide
+
+def asic_56_strict_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [offenceUnder3] =>
+        asic_56_strict offenceUnder3
+    | _ => false)
+theorem asic_56_strict_truth_table_row_count : asic_56_strict_truth_table.length = 2 := by simp [asic_56_strict_truth_table, booleanAssignments_length]
+theorem asic_56_strict_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem asic_56_strict_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem asic_56_strict_truth_table_true_count : booleanTrueCount asic_56_strict_truth_table = 1 := by decide
+theorem asic_56_strict_truth_table_false_count : booleanFalseCount asic_56_strict_truth_table = 1 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

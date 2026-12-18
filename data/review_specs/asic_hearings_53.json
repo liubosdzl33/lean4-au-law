@@ -1,0 +1,85 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "53",
+  "provision_key": "v3:6e12a679e1b67b3620a2f85e91c019e7367f5a655085f22e0f44d1621c7df6de",
+  "provision_sha256": "903115b21229a9e57030bec9f496b31f85d1cb27545e7868ce3770735764e0a8",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "53": {
+      "start": 0,
+      "end": 638,
+      "sha256": "903115b21229a9e57030bec9f496b31f85d1cb27545e7868ce3770735764e0a8"
+    },
+    "53(1)": {
+      "start": 71,
+      "end": 381,
+      "sha256": "d47ac812c0d0b5ac1972478095138f3123a4802f978f06cdf0f466c40e1db6c0"
+    },
+    "53(2)": {
+      "start": 382,
+      "end": 638,
+      "sha256": "e283eefd7fc91d2a66f01b6039eecefa7a959c861684131093449c84120b2c24"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_53_public",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "requiredOpportunity",
+        "request",
+        "subject54"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "requiredOpportunity"
+          },
+          {
+            "var": "request"
+          },
+          {
+            "not": {
+              "var": "subject54"
+            }
+          }
+        ]
+      },
+      "review_note": "A requested public hearing or part is required where the opportunity to appear is statutory, subject to section 54 and subsection (2).",
+      "passage_ids": [
+        "53(1)"
+      ]
+    },
+    {
+      "id": "asic_53_private",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "publicRequest",
+        "satisfiedDesirable",
+        "considered52"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "publicRequest"
+          },
+          {
+            "var": "satisfiedDesirable"
+          },
+          {
+            "var": "considered52"
+          }
+        ]
+      },
+      "review_note": "Despite subsection (1), ASIC may direct privacy if satisfied it is desirable having regard to section 52(2).",
+      "passage_ids": [
+        "53(2)"
+      ]
+    }
+  ]
+}

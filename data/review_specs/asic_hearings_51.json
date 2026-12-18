@@ -1,0 +1,56 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "51",
+  "provision_key": "v3:3ae827811f2f85af853f9b7ac756b2a8b4950e3ec44f137d2d55323d194cb98a",
+  "provision_sha256": "e1a2bbbea7b7af95fd436709a24a81e5bcc0e126b6bae82fa505876c5f38e5c0",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "51": {
+      "start": 0,
+      "end": 330,
+      "sha256": "e1a2bbbea7b7af95fd436709a24a81e5bcc0e126b6bae82fa505876c5f38e5c0"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_51_hearing",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "corporationsFunction",
+        "excludedProvision",
+        "division1Function",
+        "section657COrG"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "corporationsFunction"
+          },
+          {
+            "not": {
+              "var": "excludedProvision"
+            }
+          },
+          {
+            "not": {
+              "var": "division1Function"
+            }
+          },
+          {
+            "not": {
+              "var": "section657COrG"
+            }
+          }
+        ]
+      },
+      "review_note": "ASIC may hold hearings for corporations-legislation functions and powers, subject to the stated exclusions.",
+      "passage_ids": [
+        "51"
+      ]
+    }
+  ]
+}

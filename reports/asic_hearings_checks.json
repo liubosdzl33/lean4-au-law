@@ -1,0 +1,83 @@
+{
+  "model_sha256": "1e17078ee93ded9b9bc7049438570139712205c1a470e3ea03527817c9f1d01c",
+  "spec_sha256": {
+    "51": "6ea03927fe3e085ce9afad2e2ed6a02ec426d24d0db9cb776100f71b70f43ac9",
+    "52": "4e780c92c51331be7632a1451d5f9aefa131bc7c1515b2522bbb48c9172a7ba8",
+    "53": "4826c55665f6dfdc946529ab2852b52a1001329014e217762ab3bcd1837cc21d",
+    "54": "a7289e10198d69227b3ac250c461a1544948c333fbe0f42f36e19cdbc2af4981",
+    "55": "f2481648dc0d6058767ff942a666d54846377fde4337678934e858d8b10c6ee0",
+    "56": "815cefcf8f90d94a04f3480d858409a2981fe53c31af15be8050291645982fb3"
+  },
+  "draft_sha256": "6410daed830e1a7e999148786d1a2084f56f1b2b760ed31ca24da33c075b5c5b",
+  "checks": [
+    {
+      "scenario": "power",
+      "assignments": 16
+    },
+    {
+      "scenario": "consider52",
+      "assignments": 16
+    },
+    {
+      "scenario": "consider55",
+      "assignments": 16
+    },
+    {
+      "scenario": "mandatory-private",
+      "assignments": 8
+    },
+    {
+      "scenario": "public-request",
+      "assignments": 8
+    },
+    {
+      "scenario": "mode",
+      "assignments": 64
+    },
+    {
+      "scenario": "protected",
+      "assignments": 256
+    },
+    {
+      "scenario": "presence",
+      "assignments": 256
+    },
+    {
+      "scenario": "publication",
+      "assignments": 16
+    }
+  ],
+  "draft_review": [
+    {
+      "provision": "51",
+      "note": "The draft omits the Division 1 and sections 657C/657G exclusions."
+    },
+    {
+      "provision": "52",
+      "note": "The draft identifies the factors. The model records consideration independently of their weight."
+    },
+    {
+      "provision": "53",
+      "note": "The draft generalises the public rule. It requires a statutory opportunity and a request, subject to section 54."
+    },
+    {
+      "provision": "54",
+      "note": "The draft omits that section 54 itself is excluded from the source of the requirement."
+    },
+    {
+      "provision": "55",
+      "note": "The draft omits the limit to evidence before ASIC and matters in lodged documents."
+    },
+    {
+      "provision": "56",
+      "note": "The draft omits subsection (2) entitlements and section 59 representatives of directed attendees."
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 2741,
+    "generated_tokens": 959,
+    "load_duration_ns": 797386978,
+    "total_duration_ns": 12371027669
+  },
+  "limits": "Legal findings, consideration and discretionary directions are supplied. These examples do not establish legal correctness."
+}

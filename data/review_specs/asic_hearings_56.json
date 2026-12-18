@@ -1,0 +1,147 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "56",
+  "provision_key": "v3:745d78008572477fd897f6637aeb93c67fb5edb5254481115fd7a30107aa89a3",
+  "provision_sha256": "404d74fd2306c33406f00c487abe12b9b57bffb8c3f7285232d6f81addf88850",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "56": {
+      "start": 0,
+      "end": 1054,
+      "sha256": "404d74fd2306c33406f00c487abe12b9b57bffb8c3f7285232d6f81addf88850"
+    },
+    "56(1)": {
+      "start": 58,
+      "end": 162,
+      "sha256": "199328bef78b869fc051dead3e9ae61ca5cba983393a955527cc2d64a4722a71"
+    },
+    "56(2)": {
+      "start": 163,
+      "end": 613,
+      "sha256": "74d7e7615d1f179f70176cb8fc31b3e8eb22612d9458c780e667d011cd6d1dc3"
+    },
+    "56(3)": {
+      "start": 614,
+      "end": 932,
+      "sha256": "370c8004680f6b15b4003f85cc4aa5b14719cac0c8a77dc2f7bfe428ec82687e"
+    },
+    "56(4)": {
+      "start": 933,
+      "end": 1054,
+      "sha256": "070e58099881c37a14a048071b05fd887a9011f6e94cf928b12296dc14d0c50d"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_56_direction",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "hearingPrivate"
+      ],
+      "formula": {
+        "var": "hearingPrivate"
+      },
+      "review_note": "ASIC may direct who may be present at a private hearing.",
+      "passage_ids": [
+        "56(1)"
+      ]
+    },
+    {
+      "id": "asic_56_protected",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "statutoryOpportunity",
+        "representative59",
+        "representsStatutory",
+        "representsDirected"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "statutoryOpportunity"
+          },
+          {
+            "and": [
+              {
+                "var": "representative59"
+              },
+              {
+                "or": [
+                  {
+                    "var": "representsStatutory"
+                  },
+                  {
+                    "var": "representsDirected"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "A direction cannot prevent statutory appearance recipients or their specified section 59 representatives from attending.",
+      "passage_ids": [
+        "56(2)"
+      ]
+    },
+    {
+      "id": "asic_56_present",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "privateDirection",
+        "member",
+        "approvedStaff",
+        "directed",
+        "protectedPerson"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "privateDirection"
+          },
+          {
+            "or": [
+              {
+                "var": "member"
+              },
+              {
+                "var": "approvedStaff"
+              },
+              {
+                "var": "directed"
+              },
+              {
+                "var": "protectedPerson"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Where ASIC directs privacy, attendance requires membership, approved staff status, a direction or subsection (2) entitlement.",
+      "passage_ids": [
+        "56(3)"
+      ]
+    },
+    {
+      "id": "asic_56_strict",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "offenceUnder3"
+      ],
+      "formula": {
+        "var": "offenceUnder3"
+      },
+      "review_note": "Subsection (3) is an offence of strict liability.",
+      "passage_ids": [
+        "56(4)"
+      ]
+    }
+  ]
+}

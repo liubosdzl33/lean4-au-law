@@ -1,0 +1,87 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "52",
+  "provision_key": "v3:3ca9b04eaa4022d90861a2d8fcfba531189bd01ce6d9871d905d5bc687954ec2",
+  "provision_sha256": "dcbc8b70a91fd4be519f00daa093ef3444b96992ca7085e6e0f838e149f88c94",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "52": {
+      "start": 0,
+      "end": 699,
+      "sha256": "dcbc8b70a91fd4be519f00daa093ef3444b96992ca7085e6e0f838e149f88c94"
+    },
+    "52(1)": {
+      "start": 59,
+      "end": 171,
+      "sha256": "1b3c9d57f21c8ba8a5acf465f0996a67c9366b10b3d68c113c3fc38f731c561c"
+    },
+    "52(2)": {
+      "start": 172,
+      "end": 699,
+      "sha256": "7c601d9e656cd81703a707641d0a4a4c1c520f081548446774bf2ab23b630e49"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_52_direction",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "subject53",
+        "subject54"
+      ],
+      "formula": {
+        "and": [
+          {
+            "not": {
+              "var": "subject53"
+            }
+          },
+          {
+            "not": {
+              "var": "subject54"
+            }
+          }
+        ]
+      },
+      "review_note": "The general public or private direction is subject to sections 53 and 54.",
+      "passage_ids": [
+        "52(1)"
+      ]
+    },
+    {
+      "id": "asic_52_consider",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "confidentialOrOffenceConsidered",
+        "reputationConsidered",
+        "publicInterestConsidered",
+        "otherRelevantConsidered"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "confidentialOrOffenceConsidered"
+          },
+          {
+            "var": "reputationConsidered"
+          },
+          {
+            "var": "publicInterestConsidered"
+          },
+          {
+            "var": "otherRelevantConsidered"
+          }
+        ]
+      },
+      "review_note": "ASIC must have regard to each specified matter when exercising the discretion.",
+      "passage_ids": [
+        "52(2)"
+      ]
+    }
+  ]
+}

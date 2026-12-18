@@ -1,0 +1,83 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "55",
+  "provision_key": "v3:8d8596b905b8b060f04b69af4dee0980366f28b51d8fa2d54ad3d61593afa8c3",
+  "provision_sha256": "8a86726d8f0b152f96730a690feb1e7cd9920161e9d4cd4cd000435de67bd64e",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "55": {
+      "start": 0,
+      "end": 949,
+      "sha256": "8a86726d8f0b152f96730a690feb1e7cd9920161e9d4cd4cd000435de67bd64e"
+    },
+    "55(1)": {
+      "start": 53,
+      "end": 320,
+      "sha256": "c5e02336c986324c647a6c97748cab8927ffbeab2fef911bee2a92e6aa46e346"
+    },
+    "55(2)": {
+      "start": 321,
+      "end": 949,
+      "sha256": "e93ba42e2c749d09ac9268cccd9815c28a8169c2de8b3039e0f35a89f75b4a53"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_55_direction",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "hearing",
+        "desirable"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "hearing"
+          },
+          {
+            "var": "desirable"
+          }
+        ]
+      },
+      "review_note": "ASIC may restrict publication of evidence or matters in lodged documents at a public or private hearing if satisfied it is desirable.",
+      "passage_ids": [
+        "55(1)"
+      ]
+    },
+    {
+      "id": "asic_55_consider",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "confidentialOrOffenceConsidered",
+        "reputationConsidered",
+        "publicInterestConsidered",
+        "otherRelevantConsidered"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "confidentialOrOffenceConsidered"
+          },
+          {
+            "var": "reputationConsidered"
+          },
+          {
+            "var": "publicInterestConsidered"
+          },
+          {
+            "var": "otherRelevantConsidered"
+          }
+        ]
+      },
+      "review_note": "ASIC must consider the specified confidentiality, offence, reputation, public-interest and other relevant matters.",
+      "passage_ids": [
+        "55(2)"
+      ]
+    }
+  ]
+}

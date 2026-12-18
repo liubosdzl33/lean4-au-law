@@ -34121,6 +34121,232 @@
       },
       "expect": "disjoint",
       "interpretation": "Responsive comments must appear in a separate part of the published report."
+    },
+    {
+      "id": "asic-51-exclusions",
+      "variables": [
+        "function",
+        "excluded",
+        "division",
+        "section"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_51_hearing",
+          "inputs": {
+            "corporationsFunction": {
+              "var": "function"
+            },
+            "excludedProvision": {
+              "var": "excluded"
+            },
+            "division1Function": {
+              "var": "division"
+            },
+            "section657COrG": {
+              "var": "section"
+            }
+          }
+        }
+      },
+      "barred": {
+        "or": [
+          {
+            "var": "excluded"
+          },
+          {
+            "var": "division"
+          },
+          {
+            "var": "section"
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "The hearing power excludes the specified functions and provisions."
+    },
+    {
+      "id": "asic-53-request",
+      "variables": [
+        "opportunity",
+        "request",
+        "private"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_53_public",
+          "inputs": {
+            "requiredOpportunity": {
+              "var": "opportunity"
+            },
+            "request": {
+              "var": "request"
+            },
+            "subject54": {
+              "var": "private"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "private"
+      },
+      "expect": "disjoint",
+      "interpretation": "The requested-public rule is subject to section 54."
+    },
+    {
+      "id": "asic-54-excluded",
+      "variables": [
+        "required",
+        "excluded",
+        "this"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_54_private",
+          "inputs": {
+            "corporationsRequires": {
+              "var": "required"
+            },
+            "excludedProvision": {
+              "var": "excluded"
+            },
+            "thisSection": {
+              "var": "this"
+            }
+          }
+        }
+      },
+      "barred": {
+        "or": [
+          {
+            "var": "excluded"
+          },
+          {
+            "var": "this"
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "The mandatory-private rule excludes the specified sources."
+    },
+    {
+      "id": "asic-55-consider",
+      "variables": [
+        "confidential",
+        "reputation",
+        "interest",
+        "other"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_55_consider",
+          "inputs": {
+            "confidentialOrOffenceConsidered": {
+              "var": "confidential"
+            },
+            "reputationConsidered": {
+              "var": "reputation"
+            },
+            "publicInterestConsidered": {
+              "var": "interest"
+            },
+            "otherRelevantConsidered": {
+              "var": "other"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "interest"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The public-interest matter must be considered."
+    },
+    {
+      "id": "asic-56-protected",
+      "variables": [
+        "statutory",
+        "representative",
+        "representsStatutory",
+        "representsDirected"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_56_protected",
+          "inputs": {
+            "statutoryOpportunity": {
+              "var": "statutory"
+            },
+            "representative59": {
+              "var": "representative"
+            },
+            "representsStatutory": {
+              "var": "representsStatutory"
+            },
+            "representsDirected": {
+              "var": "representsDirected"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "not": {
+              "var": "statutory"
+            }
+          },
+          {
+            "not": {
+              "var": "representative"
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "Section 56(2) protects statutory attendees and specified representatives."
+    },
+    {
+      "id": "asic-56-private",
+      "variables": [
+        "private",
+        "member",
+        "staff",
+        "directed",
+        "protected"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_56_present",
+          "inputs": {
+            "privateDirection": {
+              "var": "private"
+            },
+            "member": {
+              "var": "member"
+            },
+            "approvedStaff": {
+              "var": "staff"
+            },
+            "directed": {
+              "var": "directed"
+            },
+            "protectedPerson": {
+              "var": "protected"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "private"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Subsection 56(3) applies where ASIC directs a private hearing."
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "16b43b5c46b7c53cb0b9f47b4282b6739687793fddf081f098dc7519a3597722",
+  "scenarios_sha256": "f2876b5b1d2e116d3b9223f3a946942e19079d2bcf44a5ee075b162d08dca117",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -20431,6 +20431,120 @@
           "source_key": "australian-securities-and-investments-commission-act-2001",
           "provision": "50E",
           "sha256": "90a636573669fb761ed989bee30cd5025749925201ce1e36830abb1673120650"
+        }
+      ]
+    },
+    {
+      "id": "asic-51-exclusions",
+      "interpretation": "The hearing power excludes the specified functions and provisions.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 1,
+      "barred": 14,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_51_hearing",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "51",
+          "sha256": "7fe91136e4932d9cf6c9327f4b5eb980aacdd449d39d29e474dc738f10e78e99"
+        }
+      ]
+    },
+    {
+      "id": "asic-53-request",
+      "interpretation": "The requested-public rule is subject to section 54.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_53_public",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "53",
+          "sha256": "0fb1720f2735625dc2eb916f979c6f04a1515fc38e25c5146debef35e21a601b"
+        }
+      ]
+    },
+    {
+      "id": "asic-54-excluded",
+      "interpretation": "The mandatory-private rule excludes the specified sources.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 6,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_54_private",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "54",
+          "sha256": "8d776ff6ab9429d2277042c421e07cfc44ad621fcf360b5c3b02f6ec39e25826"
+        }
+      ]
+    },
+    {
+      "id": "asic-55-consider",
+      "interpretation": "The public-interest matter must be considered.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 1,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_55_consider",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "55",
+          "sha256": "bdf0f035fd7923ca6bb898c2592e2f53e589b8393de7bf990aff18b114c3f0c8"
+        }
+      ]
+    },
+    {
+      "id": "asic-56-protected",
+      "interpretation": "Section 56(2) protects statutory attendees and specified representatives.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 11,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_56_protected",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "56",
+          "sha256": "2b1264a810465617a1c7c72b52b077e23cb9ee52101624989a8b581a4686a828"
+        }
+      ]
+    },
+    {
+      "id": "asic-56-private",
+      "interpretation": "Subsection 56(3) applies where ASIC directs a private hearing.",
+      "expect": "disjoint",
+      "assignments": 32,
+      "enabled": 15,
+      "barred": 16,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_56_present",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "56",
+          "sha256": "481517941ce39f498dd82af34d7c735ba98ac9aec945616a3d5602d72cb103a2"
         }
       ]
     }

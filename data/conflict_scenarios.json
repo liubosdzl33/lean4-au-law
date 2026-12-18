@@ -47280,6 +47280,363 @@
       },
       "expect": "overlap",
       "interpretation": "The supplied mental-state findings are not assumed mutually exclusive."
+    },
+    {
+      "id": "corp-oppression-subject-required",
+      "variables": [
+        "subject",
+        "contrary",
+        "oppressive",
+        "prejudice",
+        "discrimination"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "corp_oppression_grounds",
+          "inputs": {
+            "coveredSubject": {
+              "var": "subject"
+            },
+            "contraryToMembersWhole": {
+              "var": "contrary"
+            },
+            "oppressive": {
+              "var": "oppressive"
+            },
+            "unfairlyPrejudicial": {
+              "var": "prejudice"
+            },
+            "unfairlyDiscriminatory": {
+              "var": "discrimination"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "subject"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Section 232 requires a qualifying subject."
+    },
+    {
+      "id": "corp-oppression-alternative-grounds",
+      "variables": [
+        "subject",
+        "contrary",
+        "oppressive",
+        "prejudice",
+        "discrimination"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "corp_oppression_grounds",
+          "inputs": {
+            "coveredSubject": {
+              "var": "subject"
+            },
+            "contraryToMembersWhole": {
+              "var": "contrary"
+            },
+            "oppressive": {
+              "var": "oppressive"
+            },
+            "unfairlyPrejudicial": {
+              "var": "prejudice"
+            },
+            "unfairlyDiscriminatory": {
+              "var": "discrimination"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "var": "subject"
+          },
+          {
+            "not": {
+              "var": "contrary"
+            }
+          },
+          {
+            "var": "oppressive"
+          }
+        ]
+      },
+      "expect": "overlap",
+      "interpretation": "Oppression can supply a ground without contrariety to members as a whole."
+    },
+    {
+      "id": "corp-oppression-former-connection",
+      "variables": [
+        "member",
+        "removed",
+        "ceased",
+        "relates",
+        "transmitted",
+        "asic",
+        "investigated"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "corp_oppression_standing",
+          "inputs": {
+            "member": {
+              "var": "member"
+            },
+            "removedBySelectiveReduction": {
+              "var": "removed"
+            },
+            "ceasedMember": {
+              "var": "ceased"
+            },
+            "relatesToCessation": {
+              "var": "relates"
+            },
+            "transmittedShare": {
+              "var": "transmitted"
+            },
+            "asicApproves": {
+              "var": "asic"
+            },
+            "afterRelevantInvestigation": {
+              "var": "investigated"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "var": "ceased"
+          },
+          {
+            "not": {
+              "var": "relates"
+            }
+          },
+          {
+            "not": {
+              "var": "member"
+            }
+          },
+          {
+            "not": {
+              "var": "removed"
+            }
+          },
+          {
+            "not": {
+              "var": "transmitted"
+            }
+          },
+          {
+            "not": {
+              "var": "asic"
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "The former-member route requires a cessation-related application, with all other standing routes excluded."
+    },
+    {
+      "id": "corp-oppression-capacity",
+      "variables": [
+        "member",
+        "other"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "corp_oppression_member_capacity",
+          "inputs": {
+            "member": {
+              "var": "member"
+            },
+            "otherCapacityOrOtherMember": {
+              "var": "other"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "rule": {
+            "id": "corp_oppression_member_capacity",
+            "inputs": {
+              "member": {
+                "var": "member"
+              },
+              "otherCapacityOrOtherMember": {
+                "var": "other"
+              }
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The specific member-capacity route and its negation cannot coexist."
+    },
+    {
+      "id": "corp-oppression-constitution-leave",
+      "variables": [
+        "order",
+        "change",
+        "authorises",
+        "leave"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "corp_oppression_constitution_restriction",
+          "inputs": {
+            "orderChangesConstitution": {
+              "var": "order"
+            },
+            "inconsistentChange": {
+              "var": "change"
+            },
+            "orderAuthorises": {
+              "var": "authorises"
+            },
+            "courtLeave": {
+              "var": "leave"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "leave"
+      },
+      "expect": "disjoint",
+      "interpretation": "Court leave removes the section 233(3) restriction."
+    },
+    {
+      "id": "corp-oppression-constitution-authority",
+      "variables": [
+        "order",
+        "change",
+        "authorises",
+        "leave"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "corp_oppression_constitution_restriction",
+          "inputs": {
+            "orderChangesConstitution": {
+              "var": "order"
+            },
+            "inconsistentChange": {
+              "var": "change"
+            },
+            "orderAuthorises": {
+              "var": "authorises"
+            },
+            "courtLeave": {
+              "var": "leave"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "authorises"
+      },
+      "expect": "disjoint",
+      "interpretation": "An order authorising the change removes the restriction."
+    },
+    {
+      "id": "corp-oppression-timely-late",
+      "variables": [
+        "order",
+        "lodged",
+        "within",
+        "passed"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "corp_oppression_timely_lodgement",
+          "inputs": {
+            "orderUnder233": {
+              "var": "order"
+            },
+            "lodgedCopy": {
+              "var": "lodged"
+            },
+            "within14DaysAfterOrder": {
+              "var": "within"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "corp_oppression_late_lodgement",
+          "inputs": {
+            "orderUnder233": {
+              "var": "order"
+            },
+            "deadlinePassed": {
+              "var": "passed"
+            },
+            "lodgedCopy": {
+              "var": "lodged"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Timely lodgement and failure to lodge after the deadline require opposite findings about lodgement."
+    },
+    {
+      "id": "corp-oppression-ground-power",
+      "variables": [
+        "subject",
+        "contrary",
+        "oppressive",
+        "prejudice",
+        "discrimination",
+        "relation",
+        "appropriate"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "corp_oppression_grounds",
+          "inputs": {
+            "coveredSubject": {
+              "var": "subject"
+            },
+            "contraryToMembersWhole": {
+              "var": "contrary"
+            },
+            "oppressive": {
+              "var": "oppressive"
+            },
+            "unfairlyPrejudicial": {
+              "var": "prejudice"
+            },
+            "unfairlyDiscriminatory": {
+              "var": "discrimination"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "corp_oppression_power",
+          "inputs": {
+            "inRelationToCompany": {
+              "var": "relation"
+            },
+            "courtConsidersAppropriate": {
+              "var": "appropriate"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "A section 232 ground and a finding that an order is appropriate in relation to the company may coexist."
     }
   ]
 }

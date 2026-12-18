@@ -1,0 +1,64 @@
+{
+  "updated_at_utc": "2026-12-18T10:10:02.756371+00:00",
+  "jobs_sha256": "4d4188601bf89ca0f4646f6c7444fe2ef43ffc28eb09b8020bc343185fb5c4c3",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "corp-oppression-232-grounds",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 444, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 411, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: inputs must be distinct short lowercase identifiers\n",
+      "failure_report": "reports/candidates/corporate_oppression/corp-oppression-232-grounds.corporate_oppression_checkpoint.4d4188601bf8.failure.json",
+      "failure_report_sha256": "386829869398b94a0d9ed5697ba5e289e9e20afa9bf5ae7e9cf3a740408e7458"
+    },
+    {
+      "name": "corp-oppression-232-member",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "cd71f27d3f1e3e412371513af0d6c89be0dc54d91fbcfe3ec162e371f1400a3e"
+    },
+    {
+      "name": "corp-oppression-233-power",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "8193c306f952b8aa08fb18503c4c6da8f7c801b3273fce4135502e3245ab325a"
+    },
+    {
+      "name": "corp-oppression-233-purchase",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "d742cbf3920ff4219278298311831a16c1b2f5ad8097fe9c2ee71ea8eee283be"
+    },
+    {
+      "name": "corp-oppression-233-proceedings",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "42f6b84070d46d4d5c95fc6c1734f99badad7bb9f55ec58f9bfa20d4eab04928"
+    },
+    {
+      "name": "corp-oppression-233-winding",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "7afdc919828599c1e6faa6f3d714414ecaaf7ca6932d06dcd6c888de52430c8c"
+    },
+    {
+      "name": "corp-oppression-233-constitution",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "fae0102ca2974380aa348a765f2cee928d500351486b2a50bb5440506ff344fe"
+    },
+    {
+      "name": "corp-oppression-234-standing",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "8ba342cd03c9edda7d071d961744722e751b4bc7e325c851e18b1884b8e26240"
+    },
+    {
+      "name": "corp-oppression-234-asic",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "292a707ba6230a662ff8618892d4b720fdbfe5cd5a2e92dba289d515878933f8"
+    },
+    {
+      "name": "corp-oppression-235-lodgement",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "6bb4620f33f3dae68579d1e3b540eb9dd5858a1d192cbe45e6d5c91917c1bf78"
+    },
+    {
+      "name": "corp-oppression-235-liability",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "a265efbfbfa21f2724fbc622f3c7d917ef0fe1156ec58d7f478a5506cc38a8f8"
+    }
+  ]
+}

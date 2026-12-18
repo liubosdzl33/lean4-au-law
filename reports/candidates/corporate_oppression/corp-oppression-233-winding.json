@@ -1,0 +1,103 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T10:09:17.742975+00:00",
+  "source": {
+    "key": "corporations-act-2001",
+    "title": "Corporations Act 2001",
+    "version_id": "C2026C00545",
+    "url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10"
+  },
+  "provision": "233",
+  "provision_key": "v3:2f0daed64b3cb0f48467ccd9847e9a71172dc16129759e4697b72231271f456b",
+  "locator": "Chapter 2F — Members’ rights and remedies / Part 2F.1 — Oppressive conduct of affairs / section 233 Orders the Court can make",
+  "extractor_version": 5,
+  "provision_sha256": "53983651120831b21c5d6866a959842a7530efaef6482919bf24b6ad8b6ac999",
+  "focus": "2",
+  "focus_span": {
+    "start": 1275,
+    "end": 1541,
+    "sha256": "94be549b69e006c2ffbc5066d5164a0d114c4da036ececf5398c4157e89942a5"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "What follows when a winding-up order is made under this section? Name the rule corp_oppression_233_winding.",
+  "usage": {
+    "elapsed_ms": 2381.81,
+    "prompt_sha256": "b9cadf2a131f04ebe5606487c3cb00e0323e0a304406ee22f0b72bf2a09292df",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 381,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 228,
+    "load_duration_ns": 137175786
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2381.81,
+        "prompt_sha256": "b9cadf2a131f04ebe5606487c3cb00e0323e0a304406ee22f0b72bf2a09292df",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 381,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 228,
+        "load_duration_ns": 137175786
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "corp_oppression_233_winding",
+    "meaning": "true means a winding-up order is made under section 233 and the provisions of the Act relating to winding up apply as if made under section 461 with necessary changes",
+    "inputs": [
+      "order_made_under_233",
+      "provisions_apply_as_461",
+      "changes_necessary"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "order_made_under_233",
+          "value": true
+        },
+        {
+          "input": "provisions_apply_as_461",
+          "value": true
+        },
+        {
+          "input": "changes_necessary",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3",
+    "limitations": [
+      "the specific nature of the changes required is not modeled",
+      "the conditions under which the order is made are not fully captured",
+      "the application of provisions from section 461 is not detailed"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "order_made_under_233"
+      },
+      {
+        "var": "provisions_apply_as_461"
+      },
+      {
+        "var": "changes_necessary"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 1275,
+    "end": 1512,
+    "sha256": "9f6c05cc7e6654343122037a1f9eb4466accf22064f586eb0cb1e0f5e552f8cb"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

@@ -1,0 +1,83 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T10:08:53.755934+00:00",
+  "source": {
+    "key": "corporations-act-2001",
+    "title": "Corporations Act 2001",
+    "version_id": "C2026C00545",
+    "url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10"
+  },
+  "provision": "233",
+  "provision_key": "v3:2f0daed64b3cb0f48467ccd9847e9a71172dc16129759e4697b72231271f456b",
+  "locator": "Chapter 2F — Members’ rights and remedies / Part 2F.1 — Oppressive conduct of affairs / section 233 Orders the Court can make",
+  "extractor_version": 5,
+  "provision_sha256": "53983651120831b21c5d6866a959842a7530efaef6482919bf24b6ad8b6ac999",
+  "focus": "1",
+  "focus_span": {
+    "start": 30,
+    "end": 1275,
+    "sha256": "fcfd0eafa830138e0a01e71ffa4894b5215b9a89fe42e172d06604cfd3dec020"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "What determines the Court’s power to make an order under subsection (1)? Name the rule corp_oppression_233_power.",
+  "usage": {
+    "elapsed_ms": 1921.81,
+    "prompt_sha256": "5e58341bf7b645e513e53f8b4bbb34590917bf045fc632460a8cdf461e7caee5",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 633,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 162,
+    "load_duration_ns": 136308915
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1921.81,
+        "prompt_sha256": "5e58341bf7b645e513e53f8b4bbb34590917bf045fc632460a8cdf461e7caee5",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 633,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 162,
+        "load_duration_ns": 136308915
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "corp_oppression_233_power",
+    "meaning": "the court's power to make an order under subsection (1) is determined by whether the court considers the order appropriate in relation to the company",
+    "inputs": [
+      "court_considers_appropriate"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "court_considers_appropriate",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the specific types of orders listed in subsection (1) are not modeled",
+      "the note about CCIV companies is not modeled",
+      "the conditions under which the court considers an order appropriate are not modeled"
+    ]
+  },
+  "formula": {
+    "var": "court_considers_appropriate"
+  },
+  "evidence_span": {
+    "start": 30,
+    "end": 159,
+    "sha256": "51833173e337a15c132c6307ff5f8ce55a13d49a4645104df086afd2ff7bdc2d"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

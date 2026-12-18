@@ -1,0 +1,107 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "235",
+  "provision_key": "v3:690fcb5cb23705f5d7ee23de3d728fb0d31b18e47d8ce02244d343b010d002bb",
+  "provision_sha256": "0a1088b0ffa083a7e0a1d4717823847e8291fdc14ab4c5f1f235b34442819d26",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "235": {
+      "start": 0,
+      "end": 314,
+      "sha256": "0a1088b0ffa083a7e0a1d4717823847e8291fdc14ab4c5f1f235b34442819d26"
+    },
+    "235(1)": {
+      "start": 42,
+      "end": 173,
+      "sha256": "ebe77a0ac6b33f7f860d2696c391a9caf3b2e5c45e9f53778c3545869e747f21"
+    },
+    "235(2)": {
+      "start": 173,
+      "end": 314,
+      "sha256": "c345867a3c17f8110300469dd62ce17bd56fa47c5974fac7cc545d7f876efc38"
+    }
+  },
+  "rules": [
+    {
+      "id": "corp_oppression_timely_lodgement",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "orderUnder233",
+        "lodgedCopy",
+        "within14DaysAfterOrder"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "orderUnder233"
+          },
+          {
+            "var": "lodgedCopy"
+          },
+          {
+            "var": "within14DaysAfterOrder"
+          }
+        ]
+      },
+      "review_note": "Timely compliance requires the applicant to lodge a copy with ASIC within 14 days after an order under section 233 is made. The timing finding is supplied.",
+      "passage_ids": [
+        "235",
+        "235(1)"
+      ]
+    },
+    {
+      "id": "corp_oppression_late_lodgement",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "orderUnder233",
+        "deadlinePassed",
+        "lodgedCopy"
+      ],
+      "formula": {
+        "and": [
+          {
+            "and": [
+              {
+                "var": "orderUnder233"
+              },
+              {
+                "var": "deadlinePassed"
+              }
+            ]
+          },
+          {
+            "not": {
+              "var": "lodgedCopy"
+            }
+          }
+        ]
+      },
+      "review_note": "A missing copy after the deadline indicates failure of the selected lodgement requirement.",
+      "passage_ids": [
+        "235",
+        "235(1)"
+      ]
+    },
+    {
+      "id": "corp_oppression_strict_liability",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "offenceBasedOnSubsection1"
+      ],
+      "formula": {
+        "var": "offenceBasedOnSubsection1"
+      },
+      "review_note": "An offence based on subsection (1) is one of strict liability. This does not establish all offence elements or defences.",
+      "passage_ids": [
+        "235",
+        "235(2)"
+      ]
+    }
+  ]
+}

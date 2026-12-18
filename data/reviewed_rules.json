@@ -203127,6 +203127,656 @@
       "excerpt_sha256": "24ab7a3578c5e2cc2ce746554403d5bc80f0dfa506f1940ed2b95799c15bdccc",
       "reviewed_on": "2026-12-18",
       "locator": "Chapter 6CA — Continuous disclosure / section 677 Material effect on price or value / subsection (2)"
+    },
+    {
+      "id": "corp_oppression_subject",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The conduct of affairs, actual or proposed acts or omissions by or on behalf of the company, or member resolutions or proposed resolutions can be assessed.",
+      "boolean_inputs": [
+        "affairs",
+        "actualOrProposedActOrOmission",
+        "resolutionOrProposedResolution"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "affairs"
+          },
+          {
+            "var": "actualOrProposedActOrOmission"
+          },
+          {
+            "var": "resolutionOrProposedResolution"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "232",
+      "provision_key": "v3:8cf9414dae970bfc7da46077ebe048457c65374db697bacca3c20c274c4ecaa7",
+      "extractor_version": 5,
+      "excerpt_sha256": "9f491773e830393f47d2bda32546cd456b11aefdf1bb132159cbfad0a23422bf",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2F — Members’ rights and remedies / Part 2F.1 — Oppressive conduct of affairs / section 232 Grounds for Court order"
+    },
+    {
+      "id": "corp_oppression_grounds",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Either paragraph (d) or (e) supplies a ground. Oppression, unfair prejudice and unfair discrimination can concern members in any capacity. The evaluative findings are supplied.",
+      "boolean_inputs": [
+        "coveredSubject",
+        "contraryToMembersWhole",
+        "oppressive",
+        "unfairlyPrejudicial",
+        "unfairlyDiscriminatory"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "coveredSubject"
+          },
+          {
+            "or": [
+              {
+                "var": "contraryToMembersWhole"
+              },
+              {
+                "var": "oppressive"
+              },
+              {
+                "var": "unfairlyPrejudicial"
+              },
+              {
+                "var": "unfairlyDiscriminatory"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "232",
+      "provision_key": "v3:8cf9414dae970bfc7da46077ebe048457c65374db697bacca3c20c274c4ecaa7",
+      "extractor_version": 5,
+      "excerpt_sha256": "9f491773e830393f47d2bda32546cd456b11aefdf1bb132159cbfad0a23422bf",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2F — Members’ rights and remedies / Part 2F.1 — Oppressive conduct of affairs / section 232 Grounds for Court order"
+    },
+    {
+      "id": "corp_oppression_transmitted_member",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For this Part, a person receiving a share by will or operation of law is taken to be a member.",
+      "boolean_inputs": [
+        "shareTransmittedByWill",
+        "shareTransmittedByLaw"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "shareTransmittedByWill"
+          },
+          {
+            "var": "shareTransmittedByLaw"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "232",
+      "provision_key": "v3:8cf9414dae970bfc7da46077ebe048457c65374db697bacca3c20c274c4ecaa7",
+      "extractor_version": 5,
+      "excerpt_sha256": "9f491773e830393f47d2bda32546cd456b11aefdf1bb132159cbfad0a23422bf",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2F — Members’ rights and remedies / Part 2F.1 — Oppressive conduct of affairs / section 232 Grounds for Court order"
+    },
+    {
+      "id": "corp_oppression_power",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Court may make any order under this section it considers appropriate in relation to the company, subject to the grounds in section 232. The listed orders are illustrative.",
+      "boolean_inputs": [
+        "inRelationToCompany",
+        "courtConsidersAppropriate"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "inRelationToCompany"
+          },
+          {
+            "var": "courtConsidersAppropriate"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "233",
+      "provision_key": "v3:2f0daed64b3cb0f48467ccd9847e9a71172dc16129759e4697b72231271f456b",
+      "extractor_version": 5,
+      "excerpt_sha256": "53983651120831b21c5d6866a959842a7530efaef6482919bf24b6ad8b6ac999",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2F — Members’ rights and remedies / Part 2F.1 — Oppressive conduct of affairs / section 233 Orders the Court can make / subsection (1)"
+    },
+    {
+      "id": "corp_oppression_order_winding_up",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph (1)(a) includes winding up the company among the orders the Court may consider appropriate. This is a power, not a duty. The finding of appropriateness is supplied for that order.",
+      "boolean_inputs": [
+        "groundsMet",
+        "inRelationToCompany",
+        "courtConsidersAppropriate"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "groundsMet"
+          },
+          {
+            "var": "inRelationToCompany"
+          },
+          {
+            "var": "courtConsidersAppropriate"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "233",
+      "provision_key": "v3:2f0daed64b3cb0f48467ccd9847e9a71172dc16129759e4697b72231271f456b",
+      "extractor_version": 5,
+      "excerpt_sha256": "53983651120831b21c5d6866a959842a7530efaef6482919bf24b6ad8b6ac999",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2F — Members’ rights and remedies / Part 2F.1 — Oppressive conduct of affairs / section 233 Orders the Court can make / subsection (1)"
+    },
+    {
+      "id": "corp_oppression_order_constitution",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph (1)(b) includes modifying or repealing the constitution among the orders the Court may consider appropriate. This is a power, not a duty. The finding of appropriateness is supplied for that order.",
+      "boolean_inputs": [
+        "groundsMet",
+        "inRelationToCompany",
+        "courtConsidersAppropriate"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "groundsMet"
+          },
+          {
+            "var": "inRelationToCompany"
+          },
+          {
+            "var": "courtConsidersAppropriate"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "233",
+      "provision_key": "v3:2f0daed64b3cb0f48467ccd9847e9a71172dc16129759e4697b72231271f456b",
+      "extractor_version": 5,
+      "excerpt_sha256": "53983651120831b21c5d6866a959842a7530efaef6482919bf24b6ad8b6ac999",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2F — Members’ rights and remedies / Part 2F.1 — Oppressive conduct of affairs / section 233 Orders the Court can make / subsection (1)"
+    },
+    {
+      "id": "corp_oppression_order_regulation",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph (1)(c) includes regulating future conduct of company affairs among the orders the Court may consider appropriate. This is a power, not a duty. The finding of appropriateness is supplied for that order.",
+      "boolean_inputs": [
+        "groundsMet",
+        "inRelationToCompany",
+        "courtConsidersAppropriate"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "groundsMet"
+          },
+          {
+            "var": "inRelationToCompany"
+          },
+          {
+            "var": "courtConsidersAppropriate"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "233",
+      "provision_key": "v3:2f0daed64b3cb0f48467ccd9847e9a71172dc16129759e4697b72231271f456b",
+      "extractor_version": 5,
+      "excerpt_sha256": "53983651120831b21c5d6866a959842a7530efaef6482919bf24b6ad8b6ac999",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2F — Members’ rights and remedies / Part 2F.1 — Oppressive conduct of affairs / section 233 Orders the Court can make / subsection (1)"
+    },
+    {
+      "id": "corp_oppression_order_share_purchase",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph (1)(d) includes purchase of shares by a member or transmitted-share holder among the orders the Court may consider appropriate. This is a power, not a duty. The finding of appropriateness is supplied for that order.",
+      "boolean_inputs": [
+        "groundsMet",
+        "inRelationToCompany",
+        "courtConsidersAppropriate"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "groundsMet"
+          },
+          {
+            "var": "inRelationToCompany"
+          },
+          {
+            "var": "courtConsidersAppropriate"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "233",
+      "provision_key": "v3:2f0daed64b3cb0f48467ccd9847e9a71172dc16129759e4697b72231271f456b",
+      "extractor_version": 5,
+      "excerpt_sha256": "53983651120831b21c5d6866a959842a7530efaef6482919bf24b6ad8b6ac999",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2F — Members’ rights and remedies / Part 2F.1 — Oppressive conduct of affairs / section 233 Orders the Court can make / subsection (1)"
+    },
+    {
+      "id": "corp_oppression_order_capital_reduction",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph (1)(e) includes purchase of shares with an appropriate capital reduction among the orders the Court may consider appropriate. This is a power, not a duty. The finding of appropriateness is supplied for that order.",
+      "boolean_inputs": [
+        "groundsMet",
+        "inRelationToCompany",
+        "courtConsidersAppropriate"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "groundsMet"
+          },
+          {
+            "var": "inRelationToCompany"
+          },
+          {
+            "var": "courtConsidersAppropriate"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "233",
+      "provision_key": "v3:2f0daed64b3cb0f48467ccd9847e9a71172dc16129759e4697b72231271f456b",
+      "extractor_version": 5,
+      "excerpt_sha256": "53983651120831b21c5d6866a959842a7530efaef6482919bf24b6ad8b6ac999",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2F — Members’ rights and remedies / Part 2F.1 — Oppressive conduct of affairs / section 233 Orders the Court can make / subsection (1)"
+    },
+    {
+      "id": "corp_oppression_order_company_proceedings",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph (1)(f) includes specified proceedings by the company among the orders the Court may consider appropriate. This is a power, not a duty. The finding of appropriateness is supplied for that order.",
+      "boolean_inputs": [
+        "groundsMet",
+        "inRelationToCompany",
+        "courtConsidersAppropriate"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "groundsMet"
+          },
+          {
+            "var": "inRelationToCompany"
+          },
+          {
+            "var": "courtConsidersAppropriate"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "233",
+      "provision_key": "v3:2f0daed64b3cb0f48467ccd9847e9a71172dc16129759e4697b72231271f456b",
+      "extractor_version": 5,
+      "excerpt_sha256": "53983651120831b21c5d6866a959842a7530efaef6482919bf24b6ad8b6ac999",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2F — Members’ rights and remedies / Part 2F.1 — Oppressive conduct of affairs / section 233 Orders the Court can make / subsection (1)"
+    },
+    {
+      "id": "corp_oppression_order_member_proceedings",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph (1)(g) includes authorising a member or transmitted-share holder to conduct specified proceedings for the company among the orders the Court may consider appropriate. This is a power, not a duty. The finding of appropriateness is supplied for that order.",
+      "boolean_inputs": [
+        "groundsMet",
+        "inRelationToCompany",
+        "courtConsidersAppropriate"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "groundsMet"
+          },
+          {
+            "var": "inRelationToCompany"
+          },
+          {
+            "var": "courtConsidersAppropriate"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "233",
+      "provision_key": "v3:2f0daed64b3cb0f48467ccd9847e9a71172dc16129759e4697b72231271f456b",
+      "extractor_version": 5,
+      "excerpt_sha256": "53983651120831b21c5d6866a959842a7530efaef6482919bf24b6ad8b6ac999",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2F — Members’ rights and remedies / Part 2F.1 — Oppressive conduct of affairs / section 233 Orders the Court can make / subsection (1)"
+    },
+    {
+      "id": "corp_oppression_order_receiver",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph (1)(h) includes appointing a receiver or receiver and manager among the orders the Court may consider appropriate. This is a power, not a duty. The finding of appropriateness is supplied for that order.",
+      "boolean_inputs": [
+        "groundsMet",
+        "inRelationToCompany",
+        "courtConsidersAppropriate"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "groundsMet"
+          },
+          {
+            "var": "inRelationToCompany"
+          },
+          {
+            "var": "courtConsidersAppropriate"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "233",
+      "provision_key": "v3:2f0daed64b3cb0f48467ccd9847e9a71172dc16129759e4697b72231271f456b",
+      "extractor_version": 5,
+      "excerpt_sha256": "53983651120831b21c5d6866a959842a7530efaef6482919bf24b6ad8b6ac999",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2F — Members’ rights and remedies / Part 2F.1 — Oppressive conduct of affairs / section 233 Orders the Court can make / subsection (1)"
+    },
+    {
+      "id": "corp_oppression_order_restraint",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph (1)(i) includes restraining specified conduct or an act among the orders the Court may consider appropriate. This is a power, not a duty. The finding of appropriateness is supplied for that order.",
+      "boolean_inputs": [
+        "groundsMet",
+        "inRelationToCompany",
+        "courtConsidersAppropriate"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "groundsMet"
+          },
+          {
+            "var": "inRelationToCompany"
+          },
+          {
+            "var": "courtConsidersAppropriate"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "233",
+      "provision_key": "v3:2f0daed64b3cb0f48467ccd9847e9a71172dc16129759e4697b72231271f456b",
+      "extractor_version": 5,
+      "excerpt_sha256": "53983651120831b21c5d6866a959842a7530efaef6482919bf24b6ad8b6ac999",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2F — Members’ rights and remedies / Part 2F.1 — Oppressive conduct of affairs / section 233 Orders the Court can make / subsection (1)"
+    },
+    {
+      "id": "corp_oppression_order_require_act",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph (1)(j) includes requiring a specified act among the orders the Court may consider appropriate. This is a power, not a duty. The finding of appropriateness is supplied for that order.",
+      "boolean_inputs": [
+        "groundsMet",
+        "inRelationToCompany",
+        "courtConsidersAppropriate"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "groundsMet"
+          },
+          {
+            "var": "inRelationToCompany"
+          },
+          {
+            "var": "courtConsidersAppropriate"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "233",
+      "provision_key": "v3:2f0daed64b3cb0f48467ccd9847e9a71172dc16129759e4697b72231271f456b",
+      "extractor_version": 5,
+      "excerpt_sha256": "53983651120831b21c5d6866a959842a7530efaef6482919bf24b6ad8b6ac999",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2F — Members’ rights and remedies / Part 2F.1 — Oppressive conduct of affairs / section 233 Orders the Court can make / subsection (1)"
+    },
+    {
+      "id": "corp_oppression_winding_effect",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A winding-up order under this section attracts the winding-up provisions as if made under section 461, with necessary changes.",
+      "boolean_inputs": [
+        "windingOrder"
+      ],
+      "formula": {
+        "var": "windingOrder"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "233",
+      "provision_key": "v3:2f0daed64b3cb0f48467ccd9847e9a71172dc16129759e4697b72231271f456b",
+      "extractor_version": 5,
+      "excerpt_sha256": "53983651120831b21c5d6866a959842a7530efaef6482919bf24b6ad8b6ac999",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2F — Members’ rights and remedies / Part 2F.1 — Oppressive conduct of affairs / section 233 Orders the Court can make / subsection (2)"
+    },
+    {
+      "id": "corp_oppression_constitution_restriction",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A change or repeal inconsistent with the order is beyond the section 136 power unless the order permits it or the Court first grants leave.",
+      "boolean_inputs": [
+        "orderChangesConstitution",
+        "inconsistentChange",
+        "orderAuthorises",
+        "courtLeave"
+      ],
+      "formula": {
+        "and": [
+          {
+            "and": [
+              {
+                "var": "orderChangesConstitution"
+              },
+              {
+                "var": "inconsistentChange"
+              }
+            ]
+          },
+          {
+            "not": {
+              "or": [
+                {
+                  "var": "orderAuthorises"
+                },
+                {
+                  "var": "courtLeave"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "233",
+      "provision_key": "v3:2f0daed64b3cb0f48467ccd9847e9a71172dc16129759e4697b72231271f456b",
+      "extractor_version": 5,
+      "excerpt_sha256": "53983651120831b21c5d6866a959842a7530efaef6482919bf24b6ad8b6ac999",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2F — Members’ rights and remedies / Part 2F.1 — Oppressive conduct of affairs / section 233 Orders the Court can make / subsection (3)"
+    },
+    {
+      "id": "corp_oppression_standing",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An applicant may be a member, a person removed by selective reduction, a former member for cessation-related circumstances, a transmitted-share holder, or a person ASIC thinks appropriate having regard to relevant investigations.",
+      "boolean_inputs": [
+        "member",
+        "removedBySelectiveReduction",
+        "ceasedMember",
+        "relatesToCessation",
+        "transmittedShare",
+        "asicApproves",
+        "afterRelevantInvestigation"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "member"
+          },
+          {
+            "var": "removedBySelectiveReduction"
+          },
+          {
+            "and": [
+              {
+                "var": "ceasedMember"
+              },
+              {
+                "var": "relatesToCessation"
+              }
+            ]
+          },
+          {
+            "var": "transmittedShare"
+          },
+          {
+            "and": [
+              {
+                "var": "asicApproves"
+              },
+              {
+                "var": "afterRelevantInvestigation"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "234",
+      "provision_key": "v3:d9555e26f267f8b32338ad3d0cbc8175599363c745c1afbfa256ccbcd2fe28b2",
+      "extractor_version": 5,
+      "excerpt_sha256": "5398dead99989b1f83ff44161630e73651c3cdc011e79ed23571d66763d369fd",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2F — Members’ rights and remedies / Part 2F.1 — Oppressive conduct of affairs / section 234 Who can apply for order"
+    },
+    {
+      "id": "corp_oppression_member_capacity",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph (a) expressly includes a member whose application concerns an act or omission against another capacity of that member or another member in their capacity as member. Ordinary membership also confers standing.",
+      "boolean_inputs": [
+        "member",
+        "otherCapacityOrOtherMember"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "member"
+          },
+          {
+            "var": "otherCapacityOrOtherMember"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "234",
+      "provision_key": "v3:d9555e26f267f8b32338ad3d0cbc8175599363c745c1afbfa256ccbcd2fe28b2",
+      "extractor_version": 5,
+      "excerpt_sha256": "5398dead99989b1f83ff44161630e73651c3cdc011e79ed23571d66763d369fd",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2F — Members’ rights and remedies / Part 2F.1 — Oppressive conduct of affairs / section 234 Who can apply for order"
+    },
+    {
+      "id": "corp_oppression_timely_lodgement",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Timely compliance requires the applicant to lodge a copy with ASIC within 14 days after an order under section 233 is made. The timing finding is supplied.",
+      "boolean_inputs": [
+        "orderUnder233",
+        "lodgedCopy",
+        "within14DaysAfterOrder"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "orderUnder233"
+          },
+          {
+            "var": "lodgedCopy"
+          },
+          {
+            "var": "within14DaysAfterOrder"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "235",
+      "provision_key": "v3:690fcb5cb23705f5d7ee23de3d728fb0d31b18e47d8ce02244d343b010d002bb",
+      "extractor_version": 5,
+      "excerpt_sha256": "0a1088b0ffa083a7e0a1d4717823847e8291fdc14ab4c5f1f235b34442819d26",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2F — Members’ rights and remedies / Part 2F.1 — Oppressive conduct of affairs / section 235 Requirement for person to lodge order / subsection (1)"
+    },
+    {
+      "id": "corp_oppression_late_lodgement",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A missing copy after the deadline indicates failure of the selected lodgement requirement.",
+      "boolean_inputs": [
+        "orderUnder233",
+        "deadlinePassed",
+        "lodgedCopy"
+      ],
+      "formula": {
+        "and": [
+          {
+            "and": [
+              {
+                "var": "orderUnder233"
+              },
+              {
+                "var": "deadlinePassed"
+              }
+            ]
+          },
+          {
+            "not": {
+              "var": "lodgedCopy"
+            }
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "235",
+      "provision_key": "v3:690fcb5cb23705f5d7ee23de3d728fb0d31b18e47d8ce02244d343b010d002bb",
+      "extractor_version": 5,
+      "excerpt_sha256": "0a1088b0ffa083a7e0a1d4717823847e8291fdc14ab4c5f1f235b34442819d26",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2F — Members’ rights and remedies / Part 2F.1 — Oppressive conduct of affairs / section 235 Requirement for person to lodge order / subsection (1)"
+    },
+    {
+      "id": "corp_oppression_strict_liability",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An offence based on subsection (1) is one of strict liability. This does not establish all offence elements or defences.",
+      "boolean_inputs": [
+        "offenceBasedOnSubsection1"
+      ],
+      "formula": {
+        "var": "offenceBasedOnSubsection1"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "235",
+      "provision_key": "v3:690fcb5cb23705f5d7ee23de3d728fb0d31b18e47d8ce02244d343b010d002bb",
+      "extractor_version": 5,
+      "excerpt_sha256": "0a1088b0ffa083a7e0a1d4717823847e8291fdc14ab4c5f1f235b34442819d26",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2F — Members’ rights and remedies / Part 2F.1 — Oppressive conduct of affairs / section 235 Requirement for person to lodge order / subsection (2)"
     }
   ]
 }

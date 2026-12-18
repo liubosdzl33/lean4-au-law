@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "e44b8cc07afe96126ddfd80b01a4bb44c5728cfa5f55f3e0063b794bd467b195",
+  "scenarios_sha256": "8d10727ff480a48eec712c16892c51220256d662eb9eef5400e2a7c8a16ba1e1",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -28531,6 +28531,245 @@
           "source_key": "corporations-act-2001",
           "provision": "677",
           "sha256": "13c3088e4481513e05e9ebc201dbd715b21d67d8ebffbb2a4f071ac43195fc7d"
+        }
+      ]
+    },
+    {
+      "id": "corp-oppression-subject-required",
+      "interpretation": "Section 232 requires a qualifying subject.",
+      "expect": "disjoint",
+      "assignments": 32,
+      "enabled": 15,
+      "barred": 16,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "corp_oppression_grounds",
+          "source_key": "corporations-act-2001",
+          "provision": "232",
+          "sha256": "fdfe997dae600753ccb6f81db50a1987b0c0b8dbd65cf458e73e9d75b5a891e1"
+        }
+      ]
+    },
+    {
+      "id": "corp-oppression-alternative-grounds",
+      "interpretation": "Oppression can supply a ground without contrariety to members as a whole.",
+      "expect": "overlap",
+      "assignments": 32,
+      "enabled": 15,
+      "barred": 4,
+      "overlap": 4,
+      "witnesses": [
+        {
+          "subject": true,
+          "contrary": false,
+          "oppressive": true,
+          "prejudice": false,
+          "discrimination": false
+        },
+        {
+          "subject": true,
+          "contrary": false,
+          "oppressive": true,
+          "prejudice": false,
+          "discrimination": true
+        },
+        {
+          "subject": true,
+          "contrary": false,
+          "oppressive": true,
+          "prejudice": true,
+          "discrimination": false
+        },
+        {
+          "subject": true,
+          "contrary": false,
+          "oppressive": true,
+          "prejudice": true,
+          "discrimination": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "corp_oppression_grounds",
+          "source_key": "corporations-act-2001",
+          "provision": "232",
+          "sha256": "fdfe997dae600753ccb6f81db50a1987b0c0b8dbd65cf458e73e9d75b5a891e1"
+        }
+      ]
+    },
+    {
+      "id": "corp-oppression-former-connection",
+      "interpretation": "The former-member route requires a cessation-related application, with all other standing routes excluded.",
+      "expect": "disjoint",
+      "assignments": 128,
+      "enabled": 119,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "corp_oppression_standing",
+          "source_key": "corporations-act-2001",
+          "provision": "234",
+          "sha256": "3cd42a5474b0c1e0f77832612f96182450ff6aa7a5b3635f5c61a744f5b0cc03"
+        }
+      ]
+    },
+    {
+      "id": "corp-oppression-capacity",
+      "interpretation": "The specific member-capacity route and its negation cannot coexist.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 3,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "corp_oppression_member_capacity",
+          "source_key": "corporations-act-2001",
+          "provision": "234",
+          "sha256": "e0d2b2b6378225a7c4bd86330ef447e8f41b617602b9ac670335061ed0de1df4"
+        }
+      ]
+    },
+    {
+      "id": "corp-oppression-constitution-leave",
+      "interpretation": "Court leave removes the section 233(3) restriction.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 1,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "corp_oppression_constitution_restriction",
+          "source_key": "corporations-act-2001",
+          "provision": "233",
+          "sha256": "91b411be9d68482fdbdb7b6dad25f02301be674cbd7f638edc877935c1a0cf4d"
+        }
+      ]
+    },
+    {
+      "id": "corp-oppression-constitution-authority",
+      "interpretation": "An order authorising the change removes the restriction.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 1,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "corp_oppression_constitution_restriction",
+          "source_key": "corporations-act-2001",
+          "provision": "233",
+          "sha256": "91b411be9d68482fdbdb7b6dad25f02301be674cbd7f638edc877935c1a0cf4d"
+        }
+      ]
+    },
+    {
+      "id": "corp-oppression-timely-late",
+      "interpretation": "Timely lodgement and failure to lodge after the deadline require opposite findings about lodgement.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 2,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "corp_oppression_late_lodgement",
+          "source_key": "corporations-act-2001",
+          "provision": "235",
+          "sha256": "aa4b2295440ac7ad25342e39d0040cbc1169b2b1ddede4b05b1af4fb141c5080"
+        },
+        {
+          "id": "corp_oppression_timely_lodgement",
+          "source_key": "corporations-act-2001",
+          "provision": "235",
+          "sha256": "43ed53f020742a5e441851909be35bb5fd576b967eeb6f4201905af995886288"
+        }
+      ]
+    },
+    {
+      "id": "corp-oppression-ground-power",
+      "interpretation": "A section 232 ground and a finding that an order is appropriate in relation to the company may coexist.",
+      "expect": "overlap",
+      "assignments": 128,
+      "enabled": 60,
+      "barred": 32,
+      "overlap": 15,
+      "witnesses": [
+        {
+          "subject": true,
+          "contrary": false,
+          "oppressive": false,
+          "prejudice": false,
+          "discrimination": true,
+          "relation": true,
+          "appropriate": true
+        },
+        {
+          "subject": true,
+          "contrary": false,
+          "oppressive": false,
+          "prejudice": true,
+          "discrimination": false,
+          "relation": true,
+          "appropriate": true
+        },
+        {
+          "subject": true,
+          "contrary": false,
+          "oppressive": false,
+          "prejudice": true,
+          "discrimination": true,
+          "relation": true,
+          "appropriate": true
+        },
+        {
+          "subject": true,
+          "contrary": false,
+          "oppressive": true,
+          "prejudice": false,
+          "discrimination": false,
+          "relation": true,
+          "appropriate": true
+        },
+        {
+          "subject": true,
+          "contrary": false,
+          "oppressive": true,
+          "prejudice": false,
+          "discrimination": true,
+          "relation": true,
+          "appropriate": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "corp_oppression_grounds",
+          "source_key": "corporations-act-2001",
+          "provision": "232",
+          "sha256": "fdfe997dae600753ccb6f81db50a1987b0c0b8dbd65cf458e73e9d75b5a891e1"
+        },
+        {
+          "id": "corp_oppression_power",
+          "source_key": "corporations-act-2001",
+          "provision": "233",
+          "sha256": "400f161e2533dcebf282179383f12e992998b311519f6924c9bf165417c6d350"
         }
       ]
     }

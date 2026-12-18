@@ -1,0 +1,119 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T10:09:30.671781+00:00",
+  "source": {
+    "key": "corporations-act-2001",
+    "title": "Corporations Act 2001",
+    "version_id": "C2026C00545",
+    "url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10"
+  },
+  "provision": "234",
+  "provision_key": "v3:d9555e26f267f8b32338ad3d0cbc8175599363c745c1afbfa256ccbcd2fe28b2",
+  "locator": "Chapter 2F — Members’ rights and remedies / Part 2F.1 — Oppressive conduct of affairs / section 234 Who can apply for order",
+  "extractor_version": 5,
+  "provision_sha256": "5398dead99989b1f83ff44161630e73651c3cdc011e79ed23571d66763d369fd",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 1077,
+    "sha256": "5398dead99989b1f83ff44161630e73651c3cdc011e79ed23571d66763d369fd"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When may a former member apply for an order? Name the rule corp_oppression_234_standing.",
+  "usage": {
+    "elapsed_ms": 2556.91,
+    "prompt_sha256": "b9b70fb56b323c5b3ba20c7d790325696a0294c68b47b66f5919ca186d0f7235",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 607,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 241,
+    "load_duration_ns": 126502900
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2556.91,
+        "prompt_sha256": "b9b70fb56b323c5b3ba20c7d790325696a0294c68b47b66f5919ca186d0f7235",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 607,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 241,
+        "load_duration_ns": 126502900
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "corp_oppression_234_standing",
+    "meaning": "true means the applicant meets the criteria for standing under section 234",
+    "inputs": [
+      "member_of_company",
+      "removed_from_register",
+      "ceased_member",
+      "share_transmitted",
+      "asic_appropriate"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "member_of_company",
+          "value": true
+        },
+        {
+          "input": "removed_from_register",
+          "value": true
+        },
+        {
+          "input": "ceased_member",
+          "value": true
+        },
+        {
+          "input": "share_transmitted",
+          "value": true
+        },
+        {
+          "input": "asic_appropriate",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2, L3, L6, L7, L8, L9, L10, L11",
+    "limitations": [
+      "does not model the specific act or omission referenced in L3",
+      "does not model the selective reduction referenced in L13",
+      "does not model the court's discretion in winding up under L12"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "member_of_company"
+      },
+      {
+        "var": "removed_from_register"
+      },
+      {
+        "var": "ceased_member"
+      },
+      {
+        "var": "share_transmitted"
+      },
+      {
+        "var": "asic_appropriate"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 28,
+    "end": 865,
+    "sha256": "94a080f08d7da2ae601548019d73a60cbfcd01954c086fd6bca2e5a2e7e10344"
+  },
+  "truth_table_rows": 32,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

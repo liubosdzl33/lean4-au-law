@@ -1,0 +1,287 @@
+{
+  "batches": [
+    {
+      "checkpoint": "reports/corporate_oppression_checkpoint.json",
+      "sha256": "85f8a27f4dbc27afa0cda97cc35277365db9d5d9a1936851d5cadf8db98a0a4c",
+      "model": "qwen3:8b",
+      "rows": [
+        {
+          "name": "corp-oppression-232-grounds",
+          "status": "failed",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 5777.95,
+                "prompt_sha256": "02b420dd9b26be81201959c59cf1065cd90dd219ae29f5260cd3311b13f7b5e3",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 558,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 441,
+                "load_duration_ns": 133131095
+              },
+              "validation_error": "inputs must be distinct short lowercase identifiers"
+            },
+            {
+              "usage": {
+                "elapsed_ms": 5872.62,
+                "prompt_sha256": "f4f7997fe322d803c22fa507fb8e760c614e72cd3ffa660afed9c735dd35d268",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 959,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 439,
+                "load_duration_ns": 132453222
+              },
+              "validation_error": "inputs must be distinct short lowercase identifiers"
+            },
+            {
+              "usage": {
+                "elapsed_ms": 5768.3,
+                "prompt_sha256": "f4f7997fe322d803c22fa507fb8e760c614e72cd3ffa660afed9c735dd35d268",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 959,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 439,
+                "load_duration_ns": 140093115
+              },
+              "validation_error": "inputs must be distinct short lowercase identifiers"
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "corp-oppression-232-member",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2005.87,
+                "prompt_sha256": "554a8722500834a18227191a58a825eac65f2151d3c7c154d8b499048771d77e",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 554,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 178,
+                "load_duration_ns": 133424959
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "corp-oppression-233-power",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1921.81,
+                "prompt_sha256": "5e58341bf7b645e513e53f8b4bbb34590917bf045fc632460a8cdf461e7caee5",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 633,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 162,
+                "load_duration_ns": 136308915
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "corp-oppression-233-purchase",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2541.47,
+                "prompt_sha256": "30ba7624c62f626d7dcd4398c3d96df7a1fe083a6cfd62b511158c52651f6c38",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 629,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 237,
+                "load_duration_ns": 128932414
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "corp-oppression-233-proceedings",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2333.65,
+                "prompt_sha256": "f271db00158fc6380270404d05bd228854bc5eb67169d0e1f943f14fd31bb74c",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 635,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 202,
+                "load_duration_ns": 134338634
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "corp-oppression-233-winding",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2381.81,
+                "prompt_sha256": "b9cadf2a131f04ebe5606487c3cb00e0323e0a304406ee22f0b72bf2a09292df",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 381,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 228,
+                "load_duration_ns": 137175786
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "corp-oppression-233-constitution",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2169.23,
+                "prompt_sha256": "366cb83df43e964a49ac9b289c423c50c8af6b58c337692ab29fa6d4fb712fae",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 448,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 206,
+                "load_duration_ns": 129017593
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "corp-oppression-234-standing",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2556.91,
+                "prompt_sha256": "b9b70fb56b323c5b3ba20c7d790325696a0294c68b47b66f5919ca186d0f7235",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 607,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 241,
+                "load_duration_ns": 126502900
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "corp-oppression-234-asic",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 3416.75,
+                "prompt_sha256": "2a182dab7c6288fcbddf31f8683fd97729cb9f67647682f976626170fd90db93",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 606,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 281,
+                "load_duration_ns": 135651808
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "corp-oppression-235-lodgement",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2161.92,
+                "prompt_sha256": "b03a39600d64fc14da4c60062301a2ecf023ae39a061929309a9df4cceaae48c",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 345,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 200,
+                "load_duration_ns": 136302828
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "corp-oppression-235-liability",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1521.8,
+                "prompt_sha256": "fe40ca64d17f7cbf83307a16e8db156843db9f72d59ce4c3ed7c638cb6e86edb",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 346,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 133,
+                "load_duration_ns": 140006407
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        }
+      ]
+    },
+    {
+      "checkpoint": "reports/corporate_oppression_retry_checkpoint.json",
+      "sha256": "dcbb35bd64c466a1e2525340a9b3905d3ab8c06abb3ea342fab64ea4dbc26cb3",
+      "model": "qwen3:8b",
+      "rows": [
+        {
+          "name": "corp-oppression-232-contrary",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 3049.1,
+                "prompt_sha256": "4fa0165988d90f169acb0964f0b206797fe39d5a1b8a4f45607cf11e52a4f5c2",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 570,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 235,
+                "load_duration_ns": 132310766
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        }
+      ]
+    }
+  ],
+  "attempt_count": 14,
+  "usage": {
+    "prompt_tokens": {
+      "sum": 8230,
+      "missing": 0
+    },
+    "generated_tokens": {
+      "sum": 3622,
+      "missing": 0
+    },
+    "elapsed_ms": {
+      "sum": 43479.19,
+      "missing": 0
+    }
+  },
+  "unmeasured_failed_jobs": 0,
+  "limits": "Counts cover recorded attempts in these checkpoints. Reused drafts add no new usage. Network failures may lack telemetry."
+}

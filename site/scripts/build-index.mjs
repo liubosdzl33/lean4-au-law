@@ -6,6 +6,7 @@ const site = dirname(dirname(fileURLToPath(import.meta.url)));
 const root = dirname(site);
 const content = join(site, 'public/content');
 const curated = {
+  'docs/CORPORATE_OPPRESSION.md': ['Legal models', 'Shareholder oppression', 'Selected court orders, standing and ASIC lodgement screens.'],
   'docs/CORPORATIONS_CONTINUOUS_DISCLOSURE.md': ['Legal models', 'Corporate continuous disclosure', 'Selected market notification, ASIC lodgement, availability and materiality screens.'],
   'docs/FAMILY_PROPERTY.md': ['Legal models', 'Family property and variation', 'Selected property, companion-animal and variation screens.'],
   'docs/PORTAL_TUTORIAL.md': ['Start here', 'Portal tutorial', 'Trace one official provision through a browser example and a Lean definition.'],

@@ -1,0 +1,11 @@
+{
+  "jobs": [
+    {
+      "name": "corp-oppression-232-contrary",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:8cf9414dae970bfc7da46077ebe048457c65374db697bacca3c20c274c4ecaa7",
+      "focus": "",
+      "task": "For a subject already covered by section 232, identify the single finding in paragraph (d) that supplies a ground. Name the rule corp_oppression_232_contrary."
+    }
+  ]
+}

@@ -1,0 +1,120 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T10:09:22.966758+00:00",
+  "source": {
+    "key": "corporations-act-2001",
+    "title": "Corporations Act 2001",
+    "version_id": "C2026C00545",
+    "url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10"
+  },
+  "provision": "233",
+  "provision_key": "v3:2f0daed64b3cb0f48467ccd9847e9a71172dc16129759e4697b72231271f456b",
+  "locator": "Chapter 2F — Members’ rights and remedies / Part 2F.1 — Oppressive conduct of affairs / section 233 Orders the Court can make",
+  "extractor_version": 5,
+  "provision_sha256": "53983651120831b21c5d6866a959842a7530efaef6482919bf24b6ad8b6ac999",
+  "focus": "3",
+  "focus_span": {
+    "start": 1541,
+    "end": 2102,
+    "sha256": "0e6200f805e1d989bdcedf26ab435c422eb749fdbcf75f7b48f881f2172aa258"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When may the company change its constitution inconsistently with the order? Name the rule corp_oppression_233_constitution.",
+  "usage": {
+    "elapsed_ms": 2169.23,
+    "prompt_sha256": "366cb83df43e964a49ac9b289c423c50c8af6b58c337692ab29fa6d4fb712fae",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 448,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 206,
+    "load_duration_ns": 129017593
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2169.23,
+        "prompt_sha256": "366cb83df43e964a49ac9b289c423c50c8af6b58c337692ab29fa6d4fb712fae",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 448,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 206,
+        "load_duration_ns": 129017593
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "corp_oppression_233_constitution",
+    "meaning": "true means the company may change its constitution inconsistently with the order",
+    "inputs": [
+      "order_modifies_constitution",
+      "order_states_power",
+      "court_leave_obtained"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "order_modifies_constitution",
+          "value": true
+        },
+        {
+          "input": "order_states_power",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "order_modifies_constitution",
+          "value": true
+        },
+        {
+          "input": "court_leave_obtained",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3",
+    "limitations": [
+      "does not model the effect of being a CCIV entity",
+      "does not model the exact nature of the constitution change",
+      "does not model the legal consequences of inconsistency"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "order_modifies_constitution"
+          },
+          {
+            "var": "order_states_power"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "order_modifies_constitution"
+          },
+          {
+            "var": "court_leave_obtained"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 1541,
+    "end": 2003,
+    "sha256": "be9a63da02a440faf4e408775b62e8b7c9c4076bfac168bc52f719d06f00ff85"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 3,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

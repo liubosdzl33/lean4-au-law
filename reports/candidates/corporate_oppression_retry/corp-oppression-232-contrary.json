@@ -1,0 +1,112 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T10:10:20.536125+00:00",
+  "source": {
+    "key": "corporations-act-2001",
+    "title": "Corporations Act 2001",
+    "version_id": "C2026C00545",
+    "url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10"
+  },
+  "provision": "232",
+  "provision_key": "v3:8cf9414dae970bfc7da46077ebe048457c65374db697bacca3c20c274c4ecaa7",
+  "locator": "Chapter 2F — Members’ rights and remedies / Part 2F.1 — Oppressive conduct of affairs / section 232 Grounds for Court order",
+  "extractor_version": 5,
+  "provision_sha256": "9f491773e830393f47d2bda32546cd456b11aefdf1bb132159cbfad0a23422bf",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 826,
+    "sha256": "9f491773e830393f47d2bda32546cd456b11aefdf1bb132159cbfad0a23422bf"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "For a subject already covered by section 232, identify the single finding in paragraph (d) that supplies a ground. Name the rule corp_oppression_232_contrary.",
+  "usage": {
+    "elapsed_ms": 3049.1,
+    "prompt_sha256": "4fa0165988d90f169acb0964f0b206797fe39d5a1b8a4f45607cf11e52a4f5c2",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 570,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 235,
+    "load_duration_ns": 132310766
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 3049.1,
+        "prompt_sha256": "4fa0165988d90f169acb0964f0b206797fe39d5a1b8a4f45607cf11e52a4f5c2",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 570,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 235,
+        "load_duration_ns": 132310766
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "corp_oppression_232_contrary",
+    "meaning": "true means the conduct is contrary to the interests of the members as a whole",
+    "inputs": [
+      "conduct_of_affairs",
+      "actual_or_proposed_act_omission",
+      "resolution_or_proposed_resolution",
+      "contrary_to_interests"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "conduct_of_affairs",
+          "value": true
+        },
+        {
+          "input": "actual_or_proposed_act_omission",
+          "value": true
+        },
+        {
+          "input": "resolution_or_proposed_resolution",
+          "value": true
+        },
+        {
+          "input": "contrary_to_interests",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L7",
+    "limitations": [
+      "does not model the definition of 'members as a whole'",
+      "does not model the legal standards for determining 'contrary to interests'",
+      "does not model the interaction with other subsections such as (e)",
+      "does not model the effect of notes and other provisions"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "conduct_of_affairs"
+      },
+      {
+        "var": "actual_or_proposed_act_omission"
+      },
+      {
+        "var": "resolution_or_proposed_resolution"
+      },
+      {
+        "var": "contrary_to_interests"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 298,
+    "end": 357,
+    "sha256": "1c7e3606a52da25a3871302a2611cbea82ca7e074dd1086f5e058c9851253c21"
+  },
+  "truth_table_rows": 16,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

@@ -6,8 +6,8 @@ hashes and matches section text hashes and labels. For version 5 rules it also
 requires the provision key.
 
 The current manifest contains 25 Commonwealth sources and 25,386 extracted
-heading candidates. **1,695** have at least one matching rule and **23,691**
-have none. All **6,392** ledger rules match a heading. These counts describe
+heading candidates. **1,699** have at least one matching rule and **23,687**
+have none. All **6,413** ledger rules match a heading. These counts describe
 the parser and the ledger. A heading with a rule can still contain many
 unmodeled conditions. The figures do not measure the proportion of Australian
 law verified in Lean.
@@ -188,3 +188,10 @@ The [continuous-disclosure increment](CORPORATIONS_CONTINUOUS_DISCLOSURE.md)
 adds 32 rules across six headings. Its version comparison checks the selected
 text against the later registered compilation. The 16 configured interactions
 cover notification, lodgement, materiality and defences.
+
+
+## Corporate oppression
+
+The [oppression model](CORPORATE_OPPRESSION.md) adds 21 source-linked rules
+across sections 232–235. Its 904 finite cases and eight configured interactions
+cover grounds, standing, selected orders and lodgement.

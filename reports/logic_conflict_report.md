@@ -11,7 +11,7 @@ Australian legislation.
 
 
 The [configured interaction audit](rule_conflict_checks.json) passes all
-1,162 checks. Of these, 189 have expected overlapping routes or effects.
+1,170 checks. Of these, 191 have expected overlapping routes or effects.
 Overlap may indicate a statutory override or distinct effects. It does not
 establish a contradiction. This audit does not cover every Australian law.
 
@@ -5475,3 +5475,11 @@ urgent relief, order specification, de facto thresholds and geography.
 Four checks expect overlap between distinct effects or parallel jurisdictional
 routes. No configured check failed its expected result. These findings do not
 resolve unmodeled interactions or establish that the legislation is conflict-free.
+
+
+## Corporate oppression
+
+The [oppression model](../docs/CORPORATE_OPPRESSION.md) adds eight configured
+checks. They cover alternative grounds, standing, constitutional changes and
+timely lodgement. Two scenarios permit overlap between independent findings.
+These checks do not determine judicial discretion.

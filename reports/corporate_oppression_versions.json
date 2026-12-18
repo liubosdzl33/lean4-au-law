@@ -1,0 +1,41 @@
+{
+  "older": {
+    "key": "corporations-act-2001",
+    "version_id": "C2026C00545",
+    "sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+    "url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub"
+  },
+  "newer": {
+    "key": "corporations-act-2001",
+    "version_id": "C2026C00553",
+    "sha256": "9f03c718e610ef2062e50e0c0a82d3b3503d50eeeb656e21874abb5c80ef6942",
+    "url": "https://www.legislation.gov.au/C2004A00818/2026-12-04/2026-12-04/text/original/epub"
+  },
+  "provisions": [
+    {
+      "provision": "232",
+      "older_text_sha256": "9f491773e830393f47d2bda32546cd456b11aefdf1bb132159cbfad0a23422bf",
+      "newer_text_sha256": "9f491773e830393f47d2bda32546cd456b11aefdf1bb132159cbfad0a23422bf",
+      "identical_extracted_text": true
+    },
+    {
+      "provision": "233",
+      "older_text_sha256": "53983651120831b21c5d6866a959842a7530efaef6482919bf24b6ad8b6ac999",
+      "newer_text_sha256": "53983651120831b21c5d6866a959842a7530efaef6482919bf24b6ad8b6ac999",
+      "identical_extracted_text": true
+    },
+    {
+      "provision": "234",
+      "older_text_sha256": "5398dead99989b1f83ff44161630e73651c3cdc011e79ed23571d66763d369fd",
+      "newer_text_sha256": "5398dead99989b1f83ff44161630e73651c3cdc011e79ed23571d66763d369fd",
+      "identical_extracted_text": true
+    },
+    {
+      "provision": "235",
+      "older_text_sha256": "0a1088b0ffa083a7e0a1d4717823847e8291fdc14ab4c5f1f235b34442819d26",
+      "newer_text_sha256": "0a1088b0ffa083a7e0a1d4717823847e8291fdc14ab4c5f1f235b34442819d26",
+      "identical_extracted_text": true
+    }
+  ],
+  "limits": "Exact normalized extraction comparison only. Unchanged text does not establish unchanged definitions, commencement or legal effect."
+}

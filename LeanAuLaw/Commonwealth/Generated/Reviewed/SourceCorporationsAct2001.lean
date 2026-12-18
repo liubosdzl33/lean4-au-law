@@ -12183,6 +12183,447 @@ theorem corp_disclosure_materiality_negligence_depends_on_negligentAboutInfluenc
 theorem corp_disclosure_materiality_negligence_rejecting_assignment :
     corp_disclosure_materiality_negligence false = false := rfl
 
+/- Reviewed on 2026-12-18. The conduct of affairs, actual or proposed acts or omissions by or on behalf of the company, or member resolutions or proposed resolutions can be assessed.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2F — Members’ rights and remedies / Part 2F.1 — Oppressive conduct of affairs / section 232 Grounds for Court order.
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 9f491773e830393f47d2bda32546cd456b11aefdf1bb132159cbfad0a23422bf. -/
+def corp_oppression_subject (affairs actualOrProposedActOrOmission resolutionOrProposedResolution : Bool) : Bool :=
+  (affairs || actualOrProposedActOrOmission || resolutionOrProposedResolution)
+theorem corp_oppression_subject_satisfying_assignment :
+    corp_oppression_subject false false true = true := rfl
+theorem corp_oppression_subject_depends_on_affairs :
+    (corp_oppression_subject false false false = false) ∧
+      corp_oppression_subject true false false = true := by constructor <;> rfl
+theorem corp_oppression_subject_depends_on_actualOrProposedActOrOmission :
+    (corp_oppression_subject false false false = false) ∧
+      corp_oppression_subject false true false = true := by constructor <;> rfl
+theorem corp_oppression_subject_depends_on_resolutionOrProposedResolution :
+    (corp_oppression_subject false false false = false) ∧
+      corp_oppression_subject false false true = true := by constructor <;> rfl
+theorem corp_oppression_subject_rejecting_assignment :
+    corp_oppression_subject false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Either paragraph (d) or (e) supplies a ground. Oppression, unfair prejudice and unfair discrimination can concern members in any capacity. The evaluative findings are supplied.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2F — Members’ rights and remedies / Part 2F.1 — Oppressive conduct of affairs / section 232 Grounds for Court order.
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 9f491773e830393f47d2bda32546cd456b11aefdf1bb132159cbfad0a23422bf. -/
+def corp_oppression_grounds (coveredSubject contraryToMembersWhole oppressive unfairlyPrejudicial unfairlyDiscriminatory : Bool) : Bool :=
+  (coveredSubject && (contraryToMembersWhole || oppressive || unfairlyPrejudicial || unfairlyDiscriminatory))
+theorem corp_oppression_grounds_satisfying_assignment :
+    corp_oppression_grounds true false false false true = true := rfl
+theorem corp_oppression_grounds_depends_on_coveredSubject :
+    (corp_oppression_grounds false false false false true = false) ∧
+      corp_oppression_grounds true false false false true = true := by constructor <;> rfl
+theorem corp_oppression_grounds_depends_on_contraryToMembersWhole :
+    (corp_oppression_grounds true false false false false = false) ∧
+      corp_oppression_grounds true true false false false = true := by constructor <;> rfl
+theorem corp_oppression_grounds_depends_on_oppressive :
+    (corp_oppression_grounds true false false false false = false) ∧
+      corp_oppression_grounds true false true false false = true := by constructor <;> rfl
+theorem corp_oppression_grounds_depends_on_unfairlyPrejudicial :
+    (corp_oppression_grounds true false false false false = false) ∧
+      corp_oppression_grounds true false false true false = true := by constructor <;> rfl
+theorem corp_oppression_grounds_depends_on_unfairlyDiscriminatory :
+    (corp_oppression_grounds true false false false false = false) ∧
+      corp_oppression_grounds true false false false true = true := by constructor <;> rfl
+theorem corp_oppression_grounds_rejecting_assignment :
+    corp_oppression_grounds false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. For this Part, a person receiving a share by will or operation of law is taken to be a member.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2F — Members’ rights and remedies / Part 2F.1 — Oppressive conduct of affairs / section 232 Grounds for Court order.
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 9f491773e830393f47d2bda32546cd456b11aefdf1bb132159cbfad0a23422bf. -/
+def corp_oppression_transmitted_member (shareTransmittedByWill shareTransmittedByLaw : Bool) : Bool :=
+  (shareTransmittedByWill || shareTransmittedByLaw)
+theorem corp_oppression_transmitted_member_satisfying_assignment :
+    corp_oppression_transmitted_member false true = true := rfl
+theorem corp_oppression_transmitted_member_depends_on_shareTransmittedByWill :
+    (corp_oppression_transmitted_member false false = false) ∧
+      corp_oppression_transmitted_member true false = true := by constructor <;> rfl
+theorem corp_oppression_transmitted_member_depends_on_shareTransmittedByLaw :
+    (corp_oppression_transmitted_member false false = false) ∧
+      corp_oppression_transmitted_member false true = true := by constructor <;> rfl
+theorem corp_oppression_transmitted_member_rejecting_assignment :
+    corp_oppression_transmitted_member false false = false := rfl
+
+/- Reviewed on 2026-12-18. The Court may make any order under this section it considers appropriate in relation to the company, subject to the grounds in section 232. The listed orders are illustrative.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2F — Members’ rights and remedies / Part 2F.1 — Oppressive conduct of affairs / section 233 Orders the Court can make / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 53983651120831b21c5d6866a959842a7530efaef6482919bf24b6ad8b6ac999. -/
+def corp_oppression_power (inRelationToCompany courtConsidersAppropriate : Bool) : Bool :=
+  (inRelationToCompany && courtConsidersAppropriate)
+theorem corp_oppression_power_satisfying_assignment :
+    corp_oppression_power true true = true := rfl
+theorem corp_oppression_power_depends_on_inRelationToCompany :
+    (corp_oppression_power false true = false) ∧
+      corp_oppression_power true true = true := by constructor <;> rfl
+theorem corp_oppression_power_depends_on_courtConsidersAppropriate :
+    (corp_oppression_power true false = false) ∧
+      corp_oppression_power true true = true := by constructor <;> rfl
+theorem corp_oppression_power_rejecting_assignment :
+    corp_oppression_power false false = false := rfl
+
+/- Reviewed on 2026-12-18. Paragraph (1)(a) includes winding up the company among the orders the Court may consider appropriate. This is a power, not a duty. The finding of appropriateness is supplied for that order.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2F — Members’ rights and remedies / Part 2F.1 — Oppressive conduct of affairs / section 233 Orders the Court can make / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 53983651120831b21c5d6866a959842a7530efaef6482919bf24b6ad8b6ac999. -/
+def corp_oppression_order_winding_up (groundsMet inRelationToCompany courtConsidersAppropriate : Bool) : Bool :=
+  (groundsMet && inRelationToCompany && courtConsidersAppropriate)
+theorem corp_oppression_order_winding_up_satisfying_assignment :
+    corp_oppression_order_winding_up true true true = true := rfl
+theorem corp_oppression_order_winding_up_depends_on_groundsMet :
+    (corp_oppression_order_winding_up false true true = false) ∧
+      corp_oppression_order_winding_up true true true = true := by constructor <;> rfl
+theorem corp_oppression_order_winding_up_depends_on_inRelationToCompany :
+    (corp_oppression_order_winding_up true false true = false) ∧
+      corp_oppression_order_winding_up true true true = true := by constructor <;> rfl
+theorem corp_oppression_order_winding_up_depends_on_courtConsidersAppropriate :
+    (corp_oppression_order_winding_up true true false = false) ∧
+      corp_oppression_order_winding_up true true true = true := by constructor <;> rfl
+theorem corp_oppression_order_winding_up_rejecting_assignment :
+    corp_oppression_order_winding_up false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Paragraph (1)(b) includes modifying or repealing the constitution among the orders the Court may consider appropriate. This is a power, not a duty. The finding of appropriateness is supplied for that order.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2F — Members’ rights and remedies / Part 2F.1 — Oppressive conduct of affairs / section 233 Orders the Court can make / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 53983651120831b21c5d6866a959842a7530efaef6482919bf24b6ad8b6ac999. -/
+def corp_oppression_order_constitution (groundsMet inRelationToCompany courtConsidersAppropriate : Bool) : Bool :=
+  (groundsMet && inRelationToCompany && courtConsidersAppropriate)
+theorem corp_oppression_order_constitution_satisfying_assignment :
+    corp_oppression_order_constitution true true true = true := rfl
+theorem corp_oppression_order_constitution_depends_on_groundsMet :
+    (corp_oppression_order_constitution false true true = false) ∧
+      corp_oppression_order_constitution true true true = true := by constructor <;> rfl
+theorem corp_oppression_order_constitution_depends_on_inRelationToCompany :
+    (corp_oppression_order_constitution true false true = false) ∧
+      corp_oppression_order_constitution true true true = true := by constructor <;> rfl
+theorem corp_oppression_order_constitution_depends_on_courtConsidersAppropriate :
+    (corp_oppression_order_constitution true true false = false) ∧
+      corp_oppression_order_constitution true true true = true := by constructor <;> rfl
+theorem corp_oppression_order_constitution_rejecting_assignment :
+    corp_oppression_order_constitution false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Paragraph (1)(c) includes regulating future conduct of company affairs among the orders the Court may consider appropriate. This is a power, not a duty. The finding of appropriateness is supplied for that order.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2F — Members’ rights and remedies / Part 2F.1 — Oppressive conduct of affairs / section 233 Orders the Court can make / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 53983651120831b21c5d6866a959842a7530efaef6482919bf24b6ad8b6ac999. -/
+def corp_oppression_order_regulation (groundsMet inRelationToCompany courtConsidersAppropriate : Bool) : Bool :=
+  (groundsMet && inRelationToCompany && courtConsidersAppropriate)
+theorem corp_oppression_order_regulation_satisfying_assignment :
+    corp_oppression_order_regulation true true true = true := rfl
+theorem corp_oppression_order_regulation_depends_on_groundsMet :
+    (corp_oppression_order_regulation false true true = false) ∧
+      corp_oppression_order_regulation true true true = true := by constructor <;> rfl
+theorem corp_oppression_order_regulation_depends_on_inRelationToCompany :
+    (corp_oppression_order_regulation true false true = false) ∧
+      corp_oppression_order_regulation true true true = true := by constructor <;> rfl
+theorem corp_oppression_order_regulation_depends_on_courtConsidersAppropriate :
+    (corp_oppression_order_regulation true true false = false) ∧
+      corp_oppression_order_regulation true true true = true := by constructor <;> rfl
+theorem corp_oppression_order_regulation_rejecting_assignment :
+    corp_oppression_order_regulation false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Paragraph (1)(d) includes purchase of shares by a member or transmitted-share holder among the orders the Court may consider appropriate. This is a power, not a duty. The finding of appropriateness is supplied for that order.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2F — Members’ rights and remedies / Part 2F.1 — Oppressive conduct of affairs / section 233 Orders the Court can make / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 53983651120831b21c5d6866a959842a7530efaef6482919bf24b6ad8b6ac999. -/
+def corp_oppression_order_share_purchase (groundsMet inRelationToCompany courtConsidersAppropriate : Bool) : Bool :=
+  (groundsMet && inRelationToCompany && courtConsidersAppropriate)
+theorem corp_oppression_order_share_purchase_satisfying_assignment :
+    corp_oppression_order_share_purchase true true true = true := rfl
+theorem corp_oppression_order_share_purchase_depends_on_groundsMet :
+    (corp_oppression_order_share_purchase false true true = false) ∧
+      corp_oppression_order_share_purchase true true true = true := by constructor <;> rfl
+theorem corp_oppression_order_share_purchase_depends_on_inRelationToCompany :
+    (corp_oppression_order_share_purchase true false true = false) ∧
+      corp_oppression_order_share_purchase true true true = true := by constructor <;> rfl
+theorem corp_oppression_order_share_purchase_depends_on_courtConsidersAppropriate :
+    (corp_oppression_order_share_purchase true true false = false) ∧
+      corp_oppression_order_share_purchase true true true = true := by constructor <;> rfl
+theorem corp_oppression_order_share_purchase_rejecting_assignment :
+    corp_oppression_order_share_purchase false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Paragraph (1)(e) includes purchase of shares with an appropriate capital reduction among the orders the Court may consider appropriate. This is a power, not a duty. The finding of appropriateness is supplied for that order.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2F — Members’ rights and remedies / Part 2F.1 — Oppressive conduct of affairs / section 233 Orders the Court can make / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 53983651120831b21c5d6866a959842a7530efaef6482919bf24b6ad8b6ac999. -/
+def corp_oppression_order_capital_reduction (groundsMet inRelationToCompany courtConsidersAppropriate : Bool) : Bool :=
+  (groundsMet && inRelationToCompany && courtConsidersAppropriate)
+theorem corp_oppression_order_capital_reduction_satisfying_assignment :
+    corp_oppression_order_capital_reduction true true true = true := rfl
+theorem corp_oppression_order_capital_reduction_depends_on_groundsMet :
+    (corp_oppression_order_capital_reduction false true true = false) ∧
+      corp_oppression_order_capital_reduction true true true = true := by constructor <;> rfl
+theorem corp_oppression_order_capital_reduction_depends_on_inRelationToCompany :
+    (corp_oppression_order_capital_reduction true false true = false) ∧
+      corp_oppression_order_capital_reduction true true true = true := by constructor <;> rfl
+theorem corp_oppression_order_capital_reduction_depends_on_courtConsidersAppropriate :
+    (corp_oppression_order_capital_reduction true true false = false) ∧
+      corp_oppression_order_capital_reduction true true true = true := by constructor <;> rfl
+theorem corp_oppression_order_capital_reduction_rejecting_assignment :
+    corp_oppression_order_capital_reduction false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Paragraph (1)(f) includes specified proceedings by the company among the orders the Court may consider appropriate. This is a power, not a duty. The finding of appropriateness is supplied for that order.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2F — Members’ rights and remedies / Part 2F.1 — Oppressive conduct of affairs / section 233 Orders the Court can make / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 53983651120831b21c5d6866a959842a7530efaef6482919bf24b6ad8b6ac999. -/
+def corp_oppression_order_company_proceedings (groundsMet inRelationToCompany courtConsidersAppropriate : Bool) : Bool :=
+  (groundsMet && inRelationToCompany && courtConsidersAppropriate)
+theorem corp_oppression_order_company_proceedings_satisfying_assignment :
+    corp_oppression_order_company_proceedings true true true = true := rfl
+theorem corp_oppression_order_company_proceedings_depends_on_groundsMet :
+    (corp_oppression_order_company_proceedings false true true = false) ∧
+      corp_oppression_order_company_proceedings true true true = true := by constructor <;> rfl
+theorem corp_oppression_order_company_proceedings_depends_on_inRelationToCompany :
+    (corp_oppression_order_company_proceedings true false true = false) ∧
+      corp_oppression_order_company_proceedings true true true = true := by constructor <;> rfl
+theorem corp_oppression_order_company_proceedings_depends_on_courtConsidersAppropriate :
+    (corp_oppression_order_company_proceedings true true false = false) ∧
+      corp_oppression_order_company_proceedings true true true = true := by constructor <;> rfl
+theorem corp_oppression_order_company_proceedings_rejecting_assignment :
+    corp_oppression_order_company_proceedings false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Paragraph (1)(g) includes authorising a member or transmitted-share holder to conduct specified proceedings for the company among the orders the Court may consider appropriate. This is a power, not a duty. The finding of appropriateness is supplied for that order.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2F — Members’ rights and remedies / Part 2F.1 — Oppressive conduct of affairs / section 233 Orders the Court can make / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 53983651120831b21c5d6866a959842a7530efaef6482919bf24b6ad8b6ac999. -/
+def corp_oppression_order_member_proceedings (groundsMet inRelationToCompany courtConsidersAppropriate : Bool) : Bool :=
+  (groundsMet && inRelationToCompany && courtConsidersAppropriate)
+theorem corp_oppression_order_member_proceedings_satisfying_assignment :
+    corp_oppression_order_member_proceedings true true true = true := rfl
+theorem corp_oppression_order_member_proceedings_depends_on_groundsMet :
+    (corp_oppression_order_member_proceedings false true true = false) ∧
+      corp_oppression_order_member_proceedings true true true = true := by constructor <;> rfl
+theorem corp_oppression_order_member_proceedings_depends_on_inRelationToCompany :
+    (corp_oppression_order_member_proceedings true false true = false) ∧
+      corp_oppression_order_member_proceedings true true true = true := by constructor <;> rfl
+theorem corp_oppression_order_member_proceedings_depends_on_courtConsidersAppropriate :
+    (corp_oppression_order_member_proceedings true true false = false) ∧
+      corp_oppression_order_member_proceedings true true true = true := by constructor <;> rfl
+theorem corp_oppression_order_member_proceedings_rejecting_assignment :
+    corp_oppression_order_member_proceedings false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Paragraph (1)(h) includes appointing a receiver or receiver and manager among the orders the Court may consider appropriate. This is a power, not a duty. The finding of appropriateness is supplied for that order.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2F — Members’ rights and remedies / Part 2F.1 — Oppressive conduct of affairs / section 233 Orders the Court can make / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 53983651120831b21c5d6866a959842a7530efaef6482919bf24b6ad8b6ac999. -/
+def corp_oppression_order_receiver (groundsMet inRelationToCompany courtConsidersAppropriate : Bool) : Bool :=
+  (groundsMet && inRelationToCompany && courtConsidersAppropriate)
+theorem corp_oppression_order_receiver_satisfying_assignment :
+    corp_oppression_order_receiver true true true = true := rfl
+theorem corp_oppression_order_receiver_depends_on_groundsMet :
+    (corp_oppression_order_receiver false true true = false) ∧
+      corp_oppression_order_receiver true true true = true := by constructor <;> rfl
+theorem corp_oppression_order_receiver_depends_on_inRelationToCompany :
+    (corp_oppression_order_receiver true false true = false) ∧
+      corp_oppression_order_receiver true true true = true := by constructor <;> rfl
+theorem corp_oppression_order_receiver_depends_on_courtConsidersAppropriate :
+    (corp_oppression_order_receiver true true false = false) ∧
+      corp_oppression_order_receiver true true true = true := by constructor <;> rfl
+theorem corp_oppression_order_receiver_rejecting_assignment :
+    corp_oppression_order_receiver false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Paragraph (1)(i) includes restraining specified conduct or an act among the orders the Court may consider appropriate. This is a power, not a duty. The finding of appropriateness is supplied for that order.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2F — Members’ rights and remedies / Part 2F.1 — Oppressive conduct of affairs / section 233 Orders the Court can make / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 53983651120831b21c5d6866a959842a7530efaef6482919bf24b6ad8b6ac999. -/
+def corp_oppression_order_restraint (groundsMet inRelationToCompany courtConsidersAppropriate : Bool) : Bool :=
+  (groundsMet && inRelationToCompany && courtConsidersAppropriate)
+theorem corp_oppression_order_restraint_satisfying_assignment :
+    corp_oppression_order_restraint true true true = true := rfl
+theorem corp_oppression_order_restraint_depends_on_groundsMet :
+    (corp_oppression_order_restraint false true true = false) ∧
+      corp_oppression_order_restraint true true true = true := by constructor <;> rfl
+theorem corp_oppression_order_restraint_depends_on_inRelationToCompany :
+    (corp_oppression_order_restraint true false true = false) ∧
+      corp_oppression_order_restraint true true true = true := by constructor <;> rfl
+theorem corp_oppression_order_restraint_depends_on_courtConsidersAppropriate :
+    (corp_oppression_order_restraint true true false = false) ∧
+      corp_oppression_order_restraint true true true = true := by constructor <;> rfl
+theorem corp_oppression_order_restraint_rejecting_assignment :
+    corp_oppression_order_restraint false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Paragraph (1)(j) includes requiring a specified act among the orders the Court may consider appropriate. This is a power, not a duty. The finding of appropriateness is supplied for that order.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2F — Members’ rights and remedies / Part 2F.1 — Oppressive conduct of affairs / section 233 Orders the Court can make / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 53983651120831b21c5d6866a959842a7530efaef6482919bf24b6ad8b6ac999. -/
+def corp_oppression_order_require_act (groundsMet inRelationToCompany courtConsidersAppropriate : Bool) : Bool :=
+  (groundsMet && inRelationToCompany && courtConsidersAppropriate)
+theorem corp_oppression_order_require_act_satisfying_assignment :
+    corp_oppression_order_require_act true true true = true := rfl
+theorem corp_oppression_order_require_act_depends_on_groundsMet :
+    (corp_oppression_order_require_act false true true = false) ∧
+      corp_oppression_order_require_act true true true = true := by constructor <;> rfl
+theorem corp_oppression_order_require_act_depends_on_inRelationToCompany :
+    (corp_oppression_order_require_act true false true = false) ∧
+      corp_oppression_order_require_act true true true = true := by constructor <;> rfl
+theorem corp_oppression_order_require_act_depends_on_courtConsidersAppropriate :
+    (corp_oppression_order_require_act true true false = false) ∧
+      corp_oppression_order_require_act true true true = true := by constructor <;> rfl
+theorem corp_oppression_order_require_act_rejecting_assignment :
+    corp_oppression_order_require_act false false false = false := rfl
+
+/- Reviewed on 2026-12-18. A winding-up order under this section attracts the winding-up provisions as if made under section 461, with necessary changes.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2F — Members’ rights and remedies / Part 2F.1 — Oppressive conduct of affairs / section 233 Orders the Court can make / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 53983651120831b21c5d6866a959842a7530efaef6482919bf24b6ad8b6ac999. -/
+def corp_oppression_winding_effect (windingOrder : Bool) : Bool :=
+  windingOrder
+theorem corp_oppression_winding_effect_satisfying_assignment :
+    corp_oppression_winding_effect true = true := rfl
+theorem corp_oppression_winding_effect_depends_on_windingOrder :
+    (corp_oppression_winding_effect false = false) ∧
+      corp_oppression_winding_effect true = true := by constructor <;> rfl
+theorem corp_oppression_winding_effect_rejecting_assignment :
+    corp_oppression_winding_effect false = false := rfl
+
+/- Reviewed on 2026-12-18. A change or repeal inconsistent with the order is beyond the section 136 power unless the order permits it or the Court first grants leave.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2F — Members’ rights and remedies / Part 2F.1 — Oppressive conduct of affairs / section 233 Orders the Court can make / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 53983651120831b21c5d6866a959842a7530efaef6482919bf24b6ad8b6ac999. -/
+def corp_oppression_constitution_restriction (orderChangesConstitution inconsistentChange orderAuthorises courtLeave : Bool) : Bool :=
+  ((orderChangesConstitution && inconsistentChange) && (!(orderAuthorises || courtLeave)))
+theorem corp_oppression_constitution_restriction_satisfying_assignment :
+    corp_oppression_constitution_restriction true true false false = true := rfl
+theorem corp_oppression_constitution_restriction_depends_on_orderChangesConstitution :
+    (corp_oppression_constitution_restriction false true false false = false) ∧
+      corp_oppression_constitution_restriction true true false false = true := by constructor <;> rfl
+theorem corp_oppression_constitution_restriction_depends_on_inconsistentChange :
+    (corp_oppression_constitution_restriction true false false false = false) ∧
+      corp_oppression_constitution_restriction true true false false = true := by constructor <;> rfl
+theorem corp_oppression_constitution_restriction_depends_on_orderAuthorises :
+    (corp_oppression_constitution_restriction true true false false = true) ∧
+      corp_oppression_constitution_restriction true true true false = false := by constructor <;> rfl
+theorem corp_oppression_constitution_restriction_depends_on_courtLeave :
+    (corp_oppression_constitution_restriction true true false false = true) ∧
+      corp_oppression_constitution_restriction true true false true = false := by constructor <;> rfl
+theorem corp_oppression_constitution_restriction_rejecting_assignment :
+    corp_oppression_constitution_restriction false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. An applicant may be a member, a person removed by selective reduction, a former member for cessation-related circumstances, a transmitted-share holder, or a person ASIC thinks appropriate having regard to relevant investigations.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2F — Members’ rights and remedies / Part 2F.1 — Oppressive conduct of affairs / section 234 Who can apply for order.
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 5398dead99989b1f83ff44161630e73651c3cdc011e79ed23571d66763d369fd. -/
+def corp_oppression_standing (member removedBySelectiveReduction ceasedMember relatesToCessation transmittedShare asicApproves afterRelevantInvestigation : Bool) : Bool :=
+  (member || removedBySelectiveReduction || (ceasedMember && relatesToCessation) || transmittedShare || (asicApproves && afterRelevantInvestigation))
+theorem corp_oppression_standing_satisfying_assignment :
+    corp_oppression_standing false false false false false true true = true := rfl
+theorem corp_oppression_standing_depends_on_member :
+    (corp_oppression_standing false false false false false false false = false) ∧
+      corp_oppression_standing true false false false false false false = true := by constructor <;> rfl
+theorem corp_oppression_standing_depends_on_removedBySelectiveReduction :
+    (corp_oppression_standing false false false false false false false = false) ∧
+      corp_oppression_standing false true false false false false false = true := by constructor <;> rfl
+theorem corp_oppression_standing_depends_on_ceasedMember :
+    (corp_oppression_standing false false false true false false false = false) ∧
+      corp_oppression_standing false false true true false false false = true := by constructor <;> rfl
+theorem corp_oppression_standing_depends_on_relatesToCessation :
+    (corp_oppression_standing false false true false false false false = false) ∧
+      corp_oppression_standing false false true true false false false = true := by constructor <;> rfl
+theorem corp_oppression_standing_depends_on_transmittedShare :
+    (corp_oppression_standing false false false false false false false = false) ∧
+      corp_oppression_standing false false false false true false false = true := by constructor <;> rfl
+theorem corp_oppression_standing_depends_on_asicApproves :
+    (corp_oppression_standing false false false false false false true = false) ∧
+      corp_oppression_standing false false false false false true true = true := by constructor <;> rfl
+theorem corp_oppression_standing_depends_on_afterRelevantInvestigation :
+    (corp_oppression_standing false false false false false true false = false) ∧
+      corp_oppression_standing false false false false false true true = true := by constructor <;> rfl
+theorem corp_oppression_standing_rejecting_assignment :
+    corp_oppression_standing false false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Paragraph (a) expressly includes a member whose application concerns an act or omission against another capacity of that member or another member in their capacity as member. Ordinary membership also confers standing.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2F — Members’ rights and remedies / Part 2F.1 — Oppressive conduct of affairs / section 234 Who can apply for order.
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 5398dead99989b1f83ff44161630e73651c3cdc011e79ed23571d66763d369fd. -/
+def corp_oppression_member_capacity (member otherCapacityOrOtherMember : Bool) : Bool :=
+  (member && otherCapacityOrOtherMember)
+theorem corp_oppression_member_capacity_satisfying_assignment :
+    corp_oppression_member_capacity true true = true := rfl
+theorem corp_oppression_member_capacity_depends_on_member :
+    (corp_oppression_member_capacity false true = false) ∧
+      corp_oppression_member_capacity true true = true := by constructor <;> rfl
+theorem corp_oppression_member_capacity_depends_on_otherCapacityOrOtherMember :
+    (corp_oppression_member_capacity true false = false) ∧
+      corp_oppression_member_capacity true true = true := by constructor <;> rfl
+theorem corp_oppression_member_capacity_rejecting_assignment :
+    corp_oppression_member_capacity false false = false := rfl
+
+/- Reviewed on 2026-12-18. Timely compliance requires the applicant to lodge a copy with ASIC within 14 days after an order under section 233 is made. The timing finding is supplied.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2F — Members’ rights and remedies / Part 2F.1 — Oppressive conduct of affairs / section 235 Requirement for person to lodge order / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 0a1088b0ffa083a7e0a1d4717823847e8291fdc14ab4c5f1f235b34442819d26. -/
+def corp_oppression_timely_lodgement (orderUnder233 lodgedCopy within14DaysAfterOrder : Bool) : Bool :=
+  (orderUnder233 && lodgedCopy && within14DaysAfterOrder)
+theorem corp_oppression_timely_lodgement_satisfying_assignment :
+    corp_oppression_timely_lodgement true true true = true := rfl
+theorem corp_oppression_timely_lodgement_depends_on_orderUnder233 :
+    (corp_oppression_timely_lodgement false true true = false) ∧
+      corp_oppression_timely_lodgement true true true = true := by constructor <;> rfl
+theorem corp_oppression_timely_lodgement_depends_on_lodgedCopy :
+    (corp_oppression_timely_lodgement true false true = false) ∧
+      corp_oppression_timely_lodgement true true true = true := by constructor <;> rfl
+theorem corp_oppression_timely_lodgement_depends_on_within14DaysAfterOrder :
+    (corp_oppression_timely_lodgement true true false = false) ∧
+      corp_oppression_timely_lodgement true true true = true := by constructor <;> rfl
+theorem corp_oppression_timely_lodgement_rejecting_assignment :
+    corp_oppression_timely_lodgement false false false = false := rfl
+
+/- Reviewed on 2026-12-18. A missing copy after the deadline indicates failure of the selected lodgement requirement.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2F — Members’ rights and remedies / Part 2F.1 — Oppressive conduct of affairs / section 235 Requirement for person to lodge order / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 0a1088b0ffa083a7e0a1d4717823847e8291fdc14ab4c5f1f235b34442819d26. -/
+def corp_oppression_late_lodgement (orderUnder233 deadlinePassed lodgedCopy : Bool) : Bool :=
+  ((orderUnder233 && deadlinePassed) && (!lodgedCopy))
+theorem corp_oppression_late_lodgement_satisfying_assignment :
+    corp_oppression_late_lodgement true true false = true := rfl
+theorem corp_oppression_late_lodgement_depends_on_orderUnder233 :
+    (corp_oppression_late_lodgement false true false = false) ∧
+      corp_oppression_late_lodgement true true false = true := by constructor <;> rfl
+theorem corp_oppression_late_lodgement_depends_on_deadlinePassed :
+    (corp_oppression_late_lodgement true false false = false) ∧
+      corp_oppression_late_lodgement true true false = true := by constructor <;> rfl
+theorem corp_oppression_late_lodgement_depends_on_lodgedCopy :
+    (corp_oppression_late_lodgement true true false = true) ∧
+      corp_oppression_late_lodgement true true true = false := by constructor <;> rfl
+theorem corp_oppression_late_lodgement_rejecting_assignment :
+    corp_oppression_late_lodgement false false false = false := rfl
+
+/- Reviewed on 2026-12-18. An offence based on subsection (1) is one of strict liability. This does not establish all offence elements or defences.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2F — Members’ rights and remedies / Part 2F.1 — Oppressive conduct of affairs / section 235 Requirement for person to lodge order / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 0a1088b0ffa083a7e0a1d4717823847e8291fdc14ab4c5f1f235b34442819d26. -/
+def corp_oppression_strict_liability (offenceBasedOnSubsection1 : Bool) : Bool :=
+  offenceBasedOnSubsection1
+theorem corp_oppression_strict_liability_satisfying_assignment :
+    corp_oppression_strict_liability true = true := rfl
+theorem corp_oppression_strict_liability_depends_on_offenceBasedOnSubsection1 :
+    (corp_oppression_strict_liability false = false) ∧
+      corp_oppression_strict_liability true = true := by constructor <;> rfl
+theorem corp_oppression_strict_liability_rejecting_assignment :
+    corp_oppression_strict_liability false = false := rfl
+
 def corporations_act_2001_section_1041h_scope_truth_table : List Bool :=
   (booleanAssignments 5).map (fun inputs =>
     match inputs with
@@ -19790,5 +20231,257 @@ theorem corp_disclosure_materiality_negligence_input_assignments_are_distinct : 
 theorem corp_disclosure_materiality_negligence_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
 theorem corp_disclosure_materiality_negligence_truth_table_true_count : booleanTrueCount corp_disclosure_materiality_negligence_truth_table = 1 := by decide
 theorem corp_disclosure_materiality_negligence_truth_table_false_count : booleanFalseCount corp_disclosure_materiality_negligence_truth_table = 1 := by decide
+
+def corp_oppression_subject_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [affairs, actualOrProposedActOrOmission, resolutionOrProposedResolution] =>
+        corp_oppression_subject affairs actualOrProposedActOrOmission resolutionOrProposedResolution
+    | _ => false)
+theorem corp_oppression_subject_truth_table_row_count : corp_oppression_subject_truth_table.length = 8 := by simp [corp_oppression_subject_truth_table, booleanAssignments_length]
+theorem corp_oppression_subject_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corp_oppression_subject_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corp_oppression_subject_truth_table_true_count : booleanTrueCount corp_oppression_subject_truth_table = 7 := by decide
+theorem corp_oppression_subject_truth_table_false_count : booleanFalseCount corp_oppression_subject_truth_table = 1 := by decide
+
+def corp_oppression_grounds_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [coveredSubject, contraryToMembersWhole, oppressive, unfairlyPrejudicial, unfairlyDiscriminatory] =>
+        corp_oppression_grounds coveredSubject contraryToMembersWhole oppressive unfairlyPrejudicial unfairlyDiscriminatory
+    | _ => false)
+theorem corp_oppression_grounds_truth_table_row_count : corp_oppression_grounds_truth_table.length = 32 := by simp [corp_oppression_grounds_truth_table, booleanAssignments_length]
+theorem corp_oppression_grounds_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem corp_oppression_grounds_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem corp_oppression_grounds_truth_table_true_count : booleanTrueCount corp_oppression_grounds_truth_table = 15 := by decide
+theorem corp_oppression_grounds_truth_table_false_count : booleanFalseCount corp_oppression_grounds_truth_table = 17 := by decide
+
+def corp_oppression_transmitted_member_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [shareTransmittedByWill, shareTransmittedByLaw] =>
+        corp_oppression_transmitted_member shareTransmittedByWill shareTransmittedByLaw
+    | _ => false)
+theorem corp_oppression_transmitted_member_truth_table_row_count : corp_oppression_transmitted_member_truth_table.length = 4 := by simp [corp_oppression_transmitted_member_truth_table, booleanAssignments_length]
+theorem corp_oppression_transmitted_member_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_oppression_transmitted_member_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_oppression_transmitted_member_truth_table_true_count : booleanTrueCount corp_oppression_transmitted_member_truth_table = 3 := by decide
+theorem corp_oppression_transmitted_member_truth_table_false_count : booleanFalseCount corp_oppression_transmitted_member_truth_table = 1 := by decide
+
+def corp_oppression_power_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [inRelationToCompany, courtConsidersAppropriate] =>
+        corp_oppression_power inRelationToCompany courtConsidersAppropriate
+    | _ => false)
+theorem corp_oppression_power_truth_table_row_count : corp_oppression_power_truth_table.length = 4 := by simp [corp_oppression_power_truth_table, booleanAssignments_length]
+theorem corp_oppression_power_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_oppression_power_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_oppression_power_truth_table_true_count : booleanTrueCount corp_oppression_power_truth_table = 1 := by decide
+theorem corp_oppression_power_truth_table_false_count : booleanFalseCount corp_oppression_power_truth_table = 3 := by decide
+
+def corp_oppression_order_winding_up_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [groundsMet, inRelationToCompany, courtConsidersAppropriate] =>
+        corp_oppression_order_winding_up groundsMet inRelationToCompany courtConsidersAppropriate
+    | _ => false)
+theorem corp_oppression_order_winding_up_truth_table_row_count : corp_oppression_order_winding_up_truth_table.length = 8 := by simp [corp_oppression_order_winding_up_truth_table, booleanAssignments_length]
+theorem corp_oppression_order_winding_up_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corp_oppression_order_winding_up_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corp_oppression_order_winding_up_truth_table_true_count : booleanTrueCount corp_oppression_order_winding_up_truth_table = 1 := by decide
+theorem corp_oppression_order_winding_up_truth_table_false_count : booleanFalseCount corp_oppression_order_winding_up_truth_table = 7 := by decide
+
+def corp_oppression_order_constitution_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [groundsMet, inRelationToCompany, courtConsidersAppropriate] =>
+        corp_oppression_order_constitution groundsMet inRelationToCompany courtConsidersAppropriate
+    | _ => false)
+theorem corp_oppression_order_constitution_truth_table_row_count : corp_oppression_order_constitution_truth_table.length = 8 := by simp [corp_oppression_order_constitution_truth_table, booleanAssignments_length]
+theorem corp_oppression_order_constitution_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corp_oppression_order_constitution_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corp_oppression_order_constitution_truth_table_true_count : booleanTrueCount corp_oppression_order_constitution_truth_table = 1 := by decide
+theorem corp_oppression_order_constitution_truth_table_false_count : booleanFalseCount corp_oppression_order_constitution_truth_table = 7 := by decide
+
+def corp_oppression_order_regulation_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [groundsMet, inRelationToCompany, courtConsidersAppropriate] =>
+        corp_oppression_order_regulation groundsMet inRelationToCompany courtConsidersAppropriate
+    | _ => false)
+theorem corp_oppression_order_regulation_truth_table_row_count : corp_oppression_order_regulation_truth_table.length = 8 := by simp [corp_oppression_order_regulation_truth_table, booleanAssignments_length]
+theorem corp_oppression_order_regulation_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corp_oppression_order_regulation_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corp_oppression_order_regulation_truth_table_true_count : booleanTrueCount corp_oppression_order_regulation_truth_table = 1 := by decide
+theorem corp_oppression_order_regulation_truth_table_false_count : booleanFalseCount corp_oppression_order_regulation_truth_table = 7 := by decide
+
+def corp_oppression_order_share_purchase_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [groundsMet, inRelationToCompany, courtConsidersAppropriate] =>
+        corp_oppression_order_share_purchase groundsMet inRelationToCompany courtConsidersAppropriate
+    | _ => false)
+theorem corp_oppression_order_share_purchase_truth_table_row_count : corp_oppression_order_share_purchase_truth_table.length = 8 := by simp [corp_oppression_order_share_purchase_truth_table, booleanAssignments_length]
+theorem corp_oppression_order_share_purchase_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corp_oppression_order_share_purchase_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corp_oppression_order_share_purchase_truth_table_true_count : booleanTrueCount corp_oppression_order_share_purchase_truth_table = 1 := by decide
+theorem corp_oppression_order_share_purchase_truth_table_false_count : booleanFalseCount corp_oppression_order_share_purchase_truth_table = 7 := by decide
+
+def corp_oppression_order_capital_reduction_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [groundsMet, inRelationToCompany, courtConsidersAppropriate] =>
+        corp_oppression_order_capital_reduction groundsMet inRelationToCompany courtConsidersAppropriate
+    | _ => false)
+theorem corp_oppression_order_capital_reduction_truth_table_row_count : corp_oppression_order_capital_reduction_truth_table.length = 8 := by simp [corp_oppression_order_capital_reduction_truth_table, booleanAssignments_length]
+theorem corp_oppression_order_capital_reduction_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corp_oppression_order_capital_reduction_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corp_oppression_order_capital_reduction_truth_table_true_count : booleanTrueCount corp_oppression_order_capital_reduction_truth_table = 1 := by decide
+theorem corp_oppression_order_capital_reduction_truth_table_false_count : booleanFalseCount corp_oppression_order_capital_reduction_truth_table = 7 := by decide
+
+def corp_oppression_order_company_proceedings_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [groundsMet, inRelationToCompany, courtConsidersAppropriate] =>
+        corp_oppression_order_company_proceedings groundsMet inRelationToCompany courtConsidersAppropriate
+    | _ => false)
+theorem corp_oppression_order_company_proceedings_truth_table_row_count : corp_oppression_order_company_proceedings_truth_table.length = 8 := by simp [corp_oppression_order_company_proceedings_truth_table, booleanAssignments_length]
+theorem corp_oppression_order_company_proceedings_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corp_oppression_order_company_proceedings_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corp_oppression_order_company_proceedings_truth_table_true_count : booleanTrueCount corp_oppression_order_company_proceedings_truth_table = 1 := by decide
+theorem corp_oppression_order_company_proceedings_truth_table_false_count : booleanFalseCount corp_oppression_order_company_proceedings_truth_table = 7 := by decide
+
+def corp_oppression_order_member_proceedings_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [groundsMet, inRelationToCompany, courtConsidersAppropriate] =>
+        corp_oppression_order_member_proceedings groundsMet inRelationToCompany courtConsidersAppropriate
+    | _ => false)
+theorem corp_oppression_order_member_proceedings_truth_table_row_count : corp_oppression_order_member_proceedings_truth_table.length = 8 := by simp [corp_oppression_order_member_proceedings_truth_table, booleanAssignments_length]
+theorem corp_oppression_order_member_proceedings_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corp_oppression_order_member_proceedings_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corp_oppression_order_member_proceedings_truth_table_true_count : booleanTrueCount corp_oppression_order_member_proceedings_truth_table = 1 := by decide
+theorem corp_oppression_order_member_proceedings_truth_table_false_count : booleanFalseCount corp_oppression_order_member_proceedings_truth_table = 7 := by decide
+
+def corp_oppression_order_receiver_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [groundsMet, inRelationToCompany, courtConsidersAppropriate] =>
+        corp_oppression_order_receiver groundsMet inRelationToCompany courtConsidersAppropriate
+    | _ => false)
+theorem corp_oppression_order_receiver_truth_table_row_count : corp_oppression_order_receiver_truth_table.length = 8 := by simp [corp_oppression_order_receiver_truth_table, booleanAssignments_length]
+theorem corp_oppression_order_receiver_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corp_oppression_order_receiver_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corp_oppression_order_receiver_truth_table_true_count : booleanTrueCount corp_oppression_order_receiver_truth_table = 1 := by decide
+theorem corp_oppression_order_receiver_truth_table_false_count : booleanFalseCount corp_oppression_order_receiver_truth_table = 7 := by decide
+
+def corp_oppression_order_restraint_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [groundsMet, inRelationToCompany, courtConsidersAppropriate] =>
+        corp_oppression_order_restraint groundsMet inRelationToCompany courtConsidersAppropriate
+    | _ => false)
+theorem corp_oppression_order_restraint_truth_table_row_count : corp_oppression_order_restraint_truth_table.length = 8 := by simp [corp_oppression_order_restraint_truth_table, booleanAssignments_length]
+theorem corp_oppression_order_restraint_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corp_oppression_order_restraint_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corp_oppression_order_restraint_truth_table_true_count : booleanTrueCount corp_oppression_order_restraint_truth_table = 1 := by decide
+theorem corp_oppression_order_restraint_truth_table_false_count : booleanFalseCount corp_oppression_order_restraint_truth_table = 7 := by decide
+
+def corp_oppression_order_require_act_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [groundsMet, inRelationToCompany, courtConsidersAppropriate] =>
+        corp_oppression_order_require_act groundsMet inRelationToCompany courtConsidersAppropriate
+    | _ => false)
+theorem corp_oppression_order_require_act_truth_table_row_count : corp_oppression_order_require_act_truth_table.length = 8 := by simp [corp_oppression_order_require_act_truth_table, booleanAssignments_length]
+theorem corp_oppression_order_require_act_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corp_oppression_order_require_act_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corp_oppression_order_require_act_truth_table_true_count : booleanTrueCount corp_oppression_order_require_act_truth_table = 1 := by decide
+theorem corp_oppression_order_require_act_truth_table_false_count : booleanFalseCount corp_oppression_order_require_act_truth_table = 7 := by decide
+
+def corp_oppression_winding_effect_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [windingOrder] =>
+        corp_oppression_winding_effect windingOrder
+    | _ => false)
+theorem corp_oppression_winding_effect_truth_table_row_count : corp_oppression_winding_effect_truth_table.length = 2 := by simp [corp_oppression_winding_effect_truth_table, booleanAssignments_length]
+theorem corp_oppression_winding_effect_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_oppression_winding_effect_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_oppression_winding_effect_truth_table_true_count : booleanTrueCount corp_oppression_winding_effect_truth_table = 1 := by decide
+theorem corp_oppression_winding_effect_truth_table_false_count : booleanFalseCount corp_oppression_winding_effect_truth_table = 1 := by decide
+
+def corp_oppression_constitution_restriction_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [orderChangesConstitution, inconsistentChange, orderAuthorises, courtLeave] =>
+        corp_oppression_constitution_restriction orderChangesConstitution inconsistentChange orderAuthorises courtLeave
+    | _ => false)
+theorem corp_oppression_constitution_restriction_truth_table_row_count : corp_oppression_constitution_restriction_truth_table.length = 16 := by simp [corp_oppression_constitution_restriction_truth_table, booleanAssignments_length]
+theorem corp_oppression_constitution_restriction_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem corp_oppression_constitution_restriction_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem corp_oppression_constitution_restriction_truth_table_true_count : booleanTrueCount corp_oppression_constitution_restriction_truth_table = 1 := by decide
+theorem corp_oppression_constitution_restriction_truth_table_false_count : booleanFalseCount corp_oppression_constitution_restriction_truth_table = 15 := by decide
+
+def corp_oppression_standing_truth_table : List Bool :=
+  (booleanAssignments 7).map (fun inputs =>
+    match inputs with
+    | [member, removedBySelectiveReduction, ceasedMember, relatesToCessation, transmittedShare, asicApproves, afterRelevantInvestigation] =>
+        corp_oppression_standing member removedBySelectiveReduction ceasedMember relatesToCessation transmittedShare asicApproves afterRelevantInvestigation
+    | _ => false)
+theorem corp_oppression_standing_truth_table_row_count : corp_oppression_standing_truth_table.length = 128 := by simp [corp_oppression_standing_truth_table, booleanAssignments_length]
+theorem corp_oppression_standing_input_assignments_are_distinct : (booleanAssignments 7).Nodup := booleanAssignments_nodup 7
+theorem corp_oppression_standing_input_rows_have_expected_width : (booleanAssignments 7).all (fun row => row.length == 7) = true := booleanAssignments_width_all 7
+theorem corp_oppression_standing_truth_table_true_count : booleanTrueCount corp_oppression_standing_truth_table = 119 := by decide
+theorem corp_oppression_standing_truth_table_false_count : booleanFalseCount corp_oppression_standing_truth_table = 9 := by decide
+
+def corp_oppression_member_capacity_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [member, otherCapacityOrOtherMember] =>
+        corp_oppression_member_capacity member otherCapacityOrOtherMember
+    | _ => false)
+theorem corp_oppression_member_capacity_truth_table_row_count : corp_oppression_member_capacity_truth_table.length = 4 := by simp [corp_oppression_member_capacity_truth_table, booleanAssignments_length]
+theorem corp_oppression_member_capacity_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_oppression_member_capacity_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_oppression_member_capacity_truth_table_true_count : booleanTrueCount corp_oppression_member_capacity_truth_table = 1 := by decide
+theorem corp_oppression_member_capacity_truth_table_false_count : booleanFalseCount corp_oppression_member_capacity_truth_table = 3 := by decide
+
+def corp_oppression_timely_lodgement_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [orderUnder233, lodgedCopy, within14DaysAfterOrder] =>
+        corp_oppression_timely_lodgement orderUnder233 lodgedCopy within14DaysAfterOrder
+    | _ => false)
+theorem corp_oppression_timely_lodgement_truth_table_row_count : corp_oppression_timely_lodgement_truth_table.length = 8 := by simp [corp_oppression_timely_lodgement_truth_table, booleanAssignments_length]
+theorem corp_oppression_timely_lodgement_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corp_oppression_timely_lodgement_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corp_oppression_timely_lodgement_truth_table_true_count : booleanTrueCount corp_oppression_timely_lodgement_truth_table = 1 := by decide
+theorem corp_oppression_timely_lodgement_truth_table_false_count : booleanFalseCount corp_oppression_timely_lodgement_truth_table = 7 := by decide
+
+def corp_oppression_late_lodgement_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [orderUnder233, deadlinePassed, lodgedCopy] =>
+        corp_oppression_late_lodgement orderUnder233 deadlinePassed lodgedCopy
+    | _ => false)
+theorem corp_oppression_late_lodgement_truth_table_row_count : corp_oppression_late_lodgement_truth_table.length = 8 := by simp [corp_oppression_late_lodgement_truth_table, booleanAssignments_length]
+theorem corp_oppression_late_lodgement_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corp_oppression_late_lodgement_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corp_oppression_late_lodgement_truth_table_true_count : booleanTrueCount corp_oppression_late_lodgement_truth_table = 1 := by decide
+theorem corp_oppression_late_lodgement_truth_table_false_count : booleanFalseCount corp_oppression_late_lodgement_truth_table = 7 := by decide
+
+def corp_oppression_strict_liability_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [offenceBasedOnSubsection1] =>
+        corp_oppression_strict_liability offenceBasedOnSubsection1
+    | _ => false)
+theorem corp_oppression_strict_liability_truth_table_row_count : corp_oppression_strict_liability_truth_table.length = 2 := by simp [corp_oppression_strict_liability_truth_table, booleanAssignments_length]
+theorem corp_oppression_strict_liability_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_oppression_strict_liability_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_oppression_strict_liability_truth_table_true_count : booleanTrueCount corp_oppression_strict_liability_truth_table = 1 := by decide
+theorem corp_oppression_strict_liability_truth_table_false_count : booleanFalseCount corp_oppression_strict_liability_truth_table = 1 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

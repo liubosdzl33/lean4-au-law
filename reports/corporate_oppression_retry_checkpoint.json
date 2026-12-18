@@ -1,0 +1,12 @@
+{
+  "updated_at_utc": "2026-12-18T10:10:20.552054+00:00",
+  "jobs_sha256": "0dbae50c1343b70ec58a4901275f6e618054d3dffe397b850377061c2e2cfaa3",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "corp-oppression-232-contrary",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "da31fe7ec1c878c0acc9840201ac5208cce09799e1b3f2a7b77efa781fe86bca"
+    }
+  ]
+}

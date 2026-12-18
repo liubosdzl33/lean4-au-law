@@ -1,0 +1,104 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T10:09:57.682847+00:00",
+  "source": {
+    "key": "corporations-act-2001",
+    "title": "Corporations Act 2001",
+    "version_id": "C2026C00545",
+    "url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10"
+  },
+  "provision": "235",
+  "provision_key": "v3:690fcb5cb23705f5d7ee23de3d728fb0d31b18e47d8ce02244d343b010d002bb",
+  "locator": "Chapter 2F — Members’ rights and remedies / Part 2F.1 — Oppressive conduct of affairs / section 235 Requirement for person to lodge order",
+  "extractor_version": 5,
+  "provision_sha256": "0a1088b0ffa083a7e0a1d4717823847e8291fdc14ab4c5f1f235b34442819d26",
+  "focus": "1",
+  "focus_span": {
+    "start": 42,
+    "end": 173,
+    "sha256": "ebe77a0ac6b33f7f860d2696c391a9caf3b2e5c45e9f53778c3545869e747f21"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "What must the applicant do after an order and by when? Name the rule corp_oppression_235_lodgement.",
+  "usage": {
+    "elapsed_ms": 2161.92,
+    "prompt_sha256": "b03a39600d64fc14da4c60062301a2ecf023ae39a061929309a9df4cceaae48c",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 345,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 200,
+    "load_duration_ns": 136302828
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2161.92,
+        "prompt_sha256": "b03a39600d64fc14da4c60062301a2ecf023ae39a061929309a9df4cceaae48c",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 345,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 200,
+        "load_duration_ns": 136302828
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "corp_oppression_235_lodgement",
+    "meaning": "the applicant must lodge a copy of the order with ASIC within 14 days after it is made",
+    "inputs": [
+      "order_made",
+      "copy_lodged_with_asic",
+      "time_within_14_days"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "order_made",
+          "value": true
+        },
+        {
+          "input": "copy_lodged_with_asic",
+          "value": true
+        },
+        {
+          "input": "time_within_14_days",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the content of the order",
+      "does not model the identity of the applicant",
+      "does not model the exact deadline calculation",
+      "does not model the consequences of non-compliance"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "order_made"
+      },
+      {
+        "var": "copy_lodged_with_asic"
+      },
+      {
+        "var": "time_within_14_days"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 42,
+    "end": 172,
+    "sha256": "b93fc7b90822ad905eac64c12411372ac461ae1d75ce58e2fcd9847f89fea55e"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

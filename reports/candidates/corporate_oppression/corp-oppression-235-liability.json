@@ -1,0 +1,82 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T10:10:02.741964+00:00",
+  "source": {
+    "key": "corporations-act-2001",
+    "title": "Corporations Act 2001",
+    "version_id": "C2026C00545",
+    "url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10"
+  },
+  "provision": "235",
+  "provision_key": "v3:690fcb5cb23705f5d7ee23de3d728fb0d31b18e47d8ce02244d343b010d002bb",
+  "locator": "Chapter 2F — Members’ rights and remedies / Part 2F.1 — Oppressive conduct of affairs / section 235 Requirement for person to lodge order",
+  "extractor_version": 5,
+  "provision_sha256": "0a1088b0ffa083a7e0a1d4717823847e8291fdc14ab4c5f1f235b34442819d26",
+  "focus": "2",
+  "focus_span": {
+    "start": 173,
+    "end": 314,
+    "sha256": "c345867a3c17f8110300469dd62ce17bd56fa47c5974fac7cc545d7f876efc38"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "What liability applies to an offence based on subsection (1)? Name the rule corp_oppression_235_liability.",
+  "usage": {
+    "elapsed_ms": 1521.8,
+    "prompt_sha256": "fe40ca64d17f7cbf83307a16e8db156843db9f72d59ce4c3ed7c638cb6e86edb",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 346,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 133,
+    "load_duration_ns": 140006407
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1521.8,
+        "prompt_sha256": "fe40ca64d17f7cbf83307a16e8db156843db9f72d59ce4c3ed7c638cb6e86edb",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 346,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 133,
+        "load_duration_ns": 140006407
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "corp_oppression_235_liability",
+    "meaning": "true means the offence is strictly liable regardless of fault or intention",
+    "inputs": [
+      "strict_liability_applies"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "strict_liability_applies",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the definition of 'offence based on subsection (1)' is not modeled",
+      "the reference to section 6.1 of the Criminal Code is not modeled"
+    ]
+  },
+  "formula": {
+    "var": "strict_liability_applies"
+  },
+  "evidence_span": {
+    "start": 173,
+    "end": 246,
+    "sha256": "0597de23df02cd037156a31595bd8f203e3d281f2b148c5ca94a4942d528440d"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

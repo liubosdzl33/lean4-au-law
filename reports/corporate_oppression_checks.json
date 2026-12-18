@@ -1,0 +1,38 @@
+{
+  "specs_sha256": {
+    "corporate_oppression_232.json": "6f381e19d9db70da7b3659172d99ddbda0257fbf1475ac8e752e2f04923e94d0",
+    "corporate_oppression_233.json": "65cd54fc63fe5ae9d6ffeb6a6fca805bab5182c3f75f44d1019fdf331477193e",
+    "corporate_oppression_234.json": "93e3208b56ff01556199cca7cde58b3e8de735deaaa3ee7d70d921b887df47c7",
+    "corporate_oppression_235.json": "49d2bf1508256cb002d19e1ddde1c48b2462ea3f9e7b58ae6b6f371e7d58edc6"
+  },
+  "cases": {
+    "subject": 8,
+    "grounds": 32,
+    "transmitted_member": 4,
+    "power": 4,
+    "order_winding_up": 8,
+    "order_constitution": 8,
+    "order_regulation": 8,
+    "order_share_purchase": 8,
+    "order_capital_reduction": 8,
+    "order_company_proceedings": 8,
+    "order_member_proceedings": 8,
+    "order_receiver": 8,
+    "order_restraint": 8,
+    "order_require_act": 8,
+    "winding_effect": 2,
+    "constitution_restriction": 16,
+    "standing": 128,
+    "member_capacity": 4,
+    "timely_lodgement": 8,
+    "late_lodgement": 8,
+    "strict_liability": 2,
+    "composed_ground": 128,
+    "composed_standing": 128,
+    "order_power": 352
+  },
+  "generated_sha256": "a9a822e745db9e30b6e044dddccb7a617eb6df1ca84e2859e4f086fdf4fd50fc",
+  "composition_sha256": "a758c592748de2a322797d513e1a87f9ae5497d46721c308d1d77ca324d6ae21",
+  "version_comparison_sha256": "6e4255f02f2f9626729de487dca3ca99b9f6250c62edd73c3bcd5837a1fcf3ee",
+  "limits": "Exhaustive Boolean checks of selected rules and compositions. Legal findings and judicial discretion are supplied."
+}

@@ -1,0 +1,277 @@
+{
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/corporate_oppression/corp-oppression-232-member.json",
+      "reviewed_rule": "corp_oppression_transmitted_member",
+      "variables": [
+        "law",
+        "will"
+      ],
+      "candidate_bindings": {
+        "share_transmitted_by_will": {
+          "var": "will"
+        },
+        "share_transmitted_by_operation_of_law": {
+          "var": "law"
+        }
+      },
+      "reviewed_bindings": {
+        "shareTransmittedByWill": {
+          "var": "will"
+        },
+        "shareTransmittedByLaw": {
+          "var": "law"
+        }
+      },
+      "assumptions": "The flags refer to transmission of a share by will or operation of law. Either route suffices."
+    },
+    {
+      "candidate": "reports/candidates/corporate_oppression_retry/corp-oppression-232-contrary.json",
+      "reviewed_rule": "corp_oppression_grounds",
+      "variables": [
+        "act",
+        "affairs",
+        "contrary",
+        "resolution"
+      ],
+      "candidate_bindings": {
+        "conduct_of_affairs": {
+          "var": "affairs"
+        },
+        "actual_or_proposed_act_omission": {
+          "var": "act"
+        },
+        "resolution_or_proposed_resolution": {
+          "var": "resolution"
+        },
+        "contrary_to_interests": {
+          "var": "contrary"
+        }
+      },
+      "reviewed_bindings": {
+        "coveredSubject": {
+          "or": [
+            {
+              "var": "affairs"
+            },
+            {
+              "var": "act"
+            },
+            {
+              "var": "resolution"
+            }
+          ]
+        },
+        "contraryToMembersWhole": {
+          "var": "contrary"
+        },
+        "oppressive": false,
+        "unfairlyPrejudicial": false,
+        "unfairlyDiscriminatory": false
+      },
+      "assumptions": "Restrict the ground to contrariety to members as a whole. Each subject is a separate alternative."
+    },
+    {
+      "candidate": "reports/candidates/corporate_oppression/corp-oppression-233-power.json",
+      "reviewed_rule": "corp_oppression_power",
+      "variables": [
+        "appropriate"
+      ],
+      "candidate_bindings": {
+        "court_considers_appropriate": {
+          "var": "appropriate"
+        }
+      },
+      "reviewed_bindings": {
+        "inRelationToCompany": true,
+        "courtConsidersAppropriate": {
+          "var": "appropriate"
+        }
+      },
+      "assumptions": "Assume the proposed order relates to the company. Section 232 grounds are assessed separately."
+    },
+    {
+      "candidate": "reports/candidates/corporate_oppression/corp-oppression-233-winding.json",
+      "reviewed_rule": "corp_oppression_winding_effect",
+      "variables": [
+        "order"
+      ],
+      "candidate_bindings": {
+        "order_made_under_233": {
+          "var": "order"
+        },
+        "provisions_apply_as_461": true,
+        "changes_necessary": true
+      },
+      "reviewed_bindings": {
+        "windingOrder": {
+          "var": "order"
+        }
+      },
+      "assumptions": "Assume the statutory consequence applies with necessary changes whenever the order is made. The consequence is not an additional condition."
+    },
+    {
+      "candidate": "reports/candidates/corporate_oppression/corp-oppression-234-standing.json",
+      "reviewed_rule": "corp_oppression_standing",
+      "variables": [
+        "asic",
+        "ceased",
+        "member",
+        "removed",
+        "transmitted"
+      ],
+      "candidate_bindings": {
+        "member_of_company": {
+          "var": "member"
+        },
+        "removed_from_register": {
+          "var": "removed"
+        },
+        "ceased_member": {
+          "var": "ceased"
+        },
+        "share_transmitted": {
+          "var": "transmitted"
+        },
+        "asic_appropriate": {
+          "var": "asic"
+        }
+      },
+      "reviewed_bindings": {
+        "member": {
+          "var": "member"
+        },
+        "removedBySelectiveReduction": {
+          "var": "removed"
+        },
+        "ceasedMember": {
+          "var": "ceased"
+        },
+        "relatesToCessation": true,
+        "transmittedShare": {
+          "var": "transmitted"
+        },
+        "asicApproves": {
+          "var": "asic"
+        },
+        "afterRelevantInvestigation": true
+      },
+      "assumptions": "Assume cessation-related circumstances and relevant ASIC investigations. Each standing route is independently sufficient."
+    },
+    {
+      "candidate": "reports/candidates/corporate_oppression/corp-oppression-234-asic.json",
+      "reviewed_rule": "corp_oppression_standing",
+      "variables": [
+        "asic",
+        "ceased",
+        "investigated",
+        "member",
+        "related",
+        "removed",
+        "transmitted"
+      ],
+      "candidate_bindings": {
+        "asic_identified": {
+          "var": "asic"
+        },
+        "investigation_conducted": {
+          "var": "investigated"
+        },
+        "company_affairs_related": {
+          "var": "related"
+        },
+        "share_transmitted": {
+          "var": "transmitted"
+        },
+        "ceased_member": {
+          "var": "ceased"
+        },
+        "removed_member": {
+          "var": "removed"
+        },
+        "member_capacity": {
+          "var": "member"
+        }
+      },
+      "reviewed_bindings": {
+        "member": {
+          "var": "member"
+        },
+        "removedBySelectiveReduction": {
+          "var": "removed"
+        },
+        "ceasedMember": {
+          "var": "ceased"
+        },
+        "relatesToCessation": true,
+        "transmittedShare": {
+          "var": "transmitted"
+        },
+        "asicApproves": {
+          "var": "asic"
+        },
+        "afterRelevantInvestigation": {
+          "and": [
+            {
+              "var": "investigated"
+            },
+            {
+              "var": "related"
+            }
+          ]
+        }
+      },
+      "assumptions": "Assume the former-member application concerns cessation. ASIC identification must concern an appropriate person having regard to relevant investigations."
+    },
+    {
+      "candidate": "reports/candidates/corporate_oppression/corp-oppression-235-lodgement.json",
+      "reviewed_rule": "corp_oppression_timely_lodgement",
+      "variables": [
+        "copy",
+        "order",
+        "time"
+      ],
+      "candidate_bindings": {
+        "order_made": {
+          "var": "order"
+        },
+        "copy_lodged_with_asic": {
+          "var": "copy"
+        },
+        "time_within_14_days": {
+          "var": "time"
+        }
+      },
+      "reviewed_bindings": {
+        "orderUnder233": {
+          "var": "order"
+        },
+        "lodgedCopy": {
+          "var": "copy"
+        },
+        "within14DaysAfterOrder": {
+          "var": "time"
+        }
+      },
+      "assumptions": "The order is under section 233 and the applicant lodges with ASIC. The time flag means within 14 days after the order."
+    },
+    {
+      "candidate": "reports/candidates/corporate_oppression/corp-oppression-235-liability.json",
+      "reviewed_rule": "corp_oppression_strict_liability",
+      "variables": [
+        "offence"
+      ],
+      "candidate_bindings": {
+        "strict_liability_applies": {
+          "var": "offence"
+        }
+      },
+      "reviewed_bindings": {
+        "offenceBasedOnSubsection1": {
+          "var": "offence"
+        }
+      },
+      "assumptions": "The offence is based on subsection 235(1). No other offence elements are determined."
+    }
+  ]
+}

@@ -1,0 +1,396 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "233",
+  "provision_key": "v3:2f0daed64b3cb0f48467ccd9847e9a71172dc16129759e4697b72231271f456b",
+  "provision_sha256": "53983651120831b21c5d6866a959842a7530efaef6482919bf24b6ad8b6ac999",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "233": {
+      "start": 0,
+      "end": 2102,
+      "sha256": "53983651120831b21c5d6866a959842a7530efaef6482919bf24b6ad8b6ac999"
+    },
+    "233(1)": {
+      "start": 30,
+      "end": 1275,
+      "sha256": "fcfd0eafa830138e0a01e71ffa4894b5215b9a89fe42e172d06604cfd3dec020"
+    },
+    "233(2)": {
+      "start": 1275,
+      "end": 1541,
+      "sha256": "94be549b69e006c2ffbc5066d5164a0d114c4da036ececf5398c4157e89942a5"
+    },
+    "233(3)": {
+      "start": 1541,
+      "end": 2102,
+      "sha256": "0e6200f805e1d989bdcedf26ab435c422eb749fdbcf75f7b48f881f2172aa258"
+    }
+  },
+  "rules": [
+    {
+      "id": "corp_oppression_power",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "inRelationToCompany",
+        "courtConsidersAppropriate"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "inRelationToCompany"
+          },
+          {
+            "var": "courtConsidersAppropriate"
+          }
+        ]
+      },
+      "review_note": "The Court may make any order under this section it considers appropriate in relation to the company, subject to the grounds in section 232. The listed orders are illustrative.",
+      "passage_ids": [
+        "233",
+        "233(1)"
+      ]
+    },
+    {
+      "id": "corp_oppression_order_winding_up",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "groundsMet",
+        "inRelationToCompany",
+        "courtConsidersAppropriate"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "groundsMet"
+          },
+          {
+            "var": "inRelationToCompany"
+          },
+          {
+            "var": "courtConsidersAppropriate"
+          }
+        ]
+      },
+      "review_note": "Paragraph (1)(a) includes winding up the company among the orders the Court may consider appropriate. This is a power, not a duty. The finding of appropriateness is supplied for that order.",
+      "passage_ids": [
+        "233",
+        "233(1)"
+      ]
+    },
+    {
+      "id": "corp_oppression_order_constitution",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "groundsMet",
+        "inRelationToCompany",
+        "courtConsidersAppropriate"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "groundsMet"
+          },
+          {
+            "var": "inRelationToCompany"
+          },
+          {
+            "var": "courtConsidersAppropriate"
+          }
+        ]
+      },
+      "review_note": "Paragraph (1)(b) includes modifying or repealing the constitution among the orders the Court may consider appropriate. This is a power, not a duty. The finding of appropriateness is supplied for that order.",
+      "passage_ids": [
+        "233",
+        "233(1)"
+      ]
+    },
+    {
+      "id": "corp_oppression_order_regulation",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "groundsMet",
+        "inRelationToCompany",
+        "courtConsidersAppropriate"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "groundsMet"
+          },
+          {
+            "var": "inRelationToCompany"
+          },
+          {
+            "var": "courtConsidersAppropriate"
+          }
+        ]
+      },
+      "review_note": "Paragraph (1)(c) includes regulating future conduct of company affairs among the orders the Court may consider appropriate. This is a power, not a duty. The finding of appropriateness is supplied for that order.",
+      "passage_ids": [
+        "233",
+        "233(1)"
+      ]
+    },
+    {
+      "id": "corp_oppression_order_share_purchase",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "groundsMet",
+        "inRelationToCompany",
+        "courtConsidersAppropriate"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "groundsMet"
+          },
+          {
+            "var": "inRelationToCompany"
+          },
+          {
+            "var": "courtConsidersAppropriate"
+          }
+        ]
+      },
+      "review_note": "Paragraph (1)(d) includes purchase of shares by a member or transmitted-share holder among the orders the Court may consider appropriate. This is a power, not a duty. The finding of appropriateness is supplied for that order.",
+      "passage_ids": [
+        "233",
+        "233(1)"
+      ]
+    },
+    {
+      "id": "corp_oppression_order_capital_reduction",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "groundsMet",
+        "inRelationToCompany",
+        "courtConsidersAppropriate"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "groundsMet"
+          },
+          {
+            "var": "inRelationToCompany"
+          },
+          {
+            "var": "courtConsidersAppropriate"
+          }
+        ]
+      },
+      "review_note": "Paragraph (1)(e) includes purchase of shares with an appropriate capital reduction among the orders the Court may consider appropriate. This is a power, not a duty. The finding of appropriateness is supplied for that order.",
+      "passage_ids": [
+        "233",
+        "233(1)"
+      ]
+    },
+    {
+      "id": "corp_oppression_order_company_proceedings",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "groundsMet",
+        "inRelationToCompany",
+        "courtConsidersAppropriate"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "groundsMet"
+          },
+          {
+            "var": "inRelationToCompany"
+          },
+          {
+            "var": "courtConsidersAppropriate"
+          }
+        ]
+      },
+      "review_note": "Paragraph (1)(f) includes specified proceedings by the company among the orders the Court may consider appropriate. This is a power, not a duty. The finding of appropriateness is supplied for that order.",
+      "passage_ids": [
+        "233",
+        "233(1)"
+      ]
+    },
+    {
+      "id": "corp_oppression_order_member_proceedings",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "groundsMet",
+        "inRelationToCompany",
+        "courtConsidersAppropriate"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "groundsMet"
+          },
+          {
+            "var": "inRelationToCompany"
+          },
+          {
+            "var": "courtConsidersAppropriate"
+          }
+        ]
+      },
+      "review_note": "Paragraph (1)(g) includes authorising a member or transmitted-share holder to conduct specified proceedings for the company among the orders the Court may consider appropriate. This is a power, not a duty. The finding of appropriateness is supplied for that order.",
+      "passage_ids": [
+        "233",
+        "233(1)"
+      ]
+    },
+    {
+      "id": "corp_oppression_order_receiver",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "groundsMet",
+        "inRelationToCompany",
+        "courtConsidersAppropriate"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "groundsMet"
+          },
+          {
+            "var": "inRelationToCompany"
+          },
+          {
+            "var": "courtConsidersAppropriate"
+          }
+        ]
+      },
+      "review_note": "Paragraph (1)(h) includes appointing a receiver or receiver and manager among the orders the Court may consider appropriate. This is a power, not a duty. The finding of appropriateness is supplied for that order.",
+      "passage_ids": [
+        "233",
+        "233(1)"
+      ]
+    },
+    {
+      "id": "corp_oppression_order_restraint",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "groundsMet",
+        "inRelationToCompany",
+        "courtConsidersAppropriate"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "groundsMet"
+          },
+          {
+            "var": "inRelationToCompany"
+          },
+          {
+            "var": "courtConsidersAppropriate"
+          }
+        ]
+      },
+      "review_note": "Paragraph (1)(i) includes restraining specified conduct or an act among the orders the Court may consider appropriate. This is a power, not a duty. The finding of appropriateness is supplied for that order.",
+      "passage_ids": [
+        "233",
+        "233(1)"
+      ]
+    },
+    {
+      "id": "corp_oppression_order_require_act",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "groundsMet",
+        "inRelationToCompany",
+        "courtConsidersAppropriate"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "groundsMet"
+          },
+          {
+            "var": "inRelationToCompany"
+          },
+          {
+            "var": "courtConsidersAppropriate"
+          }
+        ]
+      },
+      "review_note": "Paragraph (1)(j) includes requiring a specified act among the orders the Court may consider appropriate. This is a power, not a duty. The finding of appropriateness is supplied for that order.",
+      "passage_ids": [
+        "233",
+        "233(1)"
+      ]
+    },
+    {
+      "id": "corp_oppression_winding_effect",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "windingOrder"
+      ],
+      "formula": {
+        "var": "windingOrder"
+      },
+      "review_note": "A winding-up order under this section attracts the winding-up provisions as if made under section 461, with necessary changes.",
+      "passage_ids": [
+        "233",
+        "233(2)"
+      ]
+    },
+    {
+      "id": "corp_oppression_constitution_restriction",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "orderChangesConstitution",
+        "inconsistentChange",
+        "orderAuthorises",
+        "courtLeave"
+      ],
+      "formula": {
+        "and": [
+          {
+            "and": [
+              {
+                "var": "orderChangesConstitution"
+              },
+              {
+                "var": "inconsistentChange"
+              }
+            ]
+          },
+          {
+            "not": {
+              "or": [
+                {
+                  "var": "orderAuthorises"
+                },
+                {
+                  "var": "courtLeave"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "review_note": "A change or repeal inconsistent with the order is beyond the section 136 power unless the order permits it or the Court first grants leave.",
+      "passage_ids": [
+        "233",
+        "233(3)"
+      ]
+    }
+  ]
+}

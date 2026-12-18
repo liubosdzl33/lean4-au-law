@@ -1,0 +1,81 @@
+{
+  "jobs": [
+    {
+      "name": "corp-oppression-232-grounds",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:8cf9414dae970bfc7da46077ebe048457c65374db697bacca3c20c274c4ecaa7",
+      "focus": "",
+      "task": "When may the Court make an order under section 232? Name the rule corp_oppression_232_grounds."
+    },
+    {
+      "name": "corp-oppression-232-member",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:8cf9414dae970bfc7da46077ebe048457c65374db697bacca3c20c274c4ecaa7",
+      "focus": "",
+      "task": "Who is taken to be a member for this Part? Name the rule corp_oppression_232_member."
+    },
+    {
+      "name": "corp-oppression-233-power",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:2f0daed64b3cb0f48467ccd9847e9a71172dc16129759e4697b72231271f456b",
+      "focus": "1",
+      "task": "What determines the Court’s power to make an order under subsection (1)? Name the rule corp_oppression_233_power."
+    },
+    {
+      "name": "corp-oppression-233-purchase",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:2f0daed64b3cb0f48467ccd9847e9a71172dc16129759e4697b72231271f456b",
+      "focus": "1",
+      "task": "Who may purchase shares under paragraph (1)(d)? Name the rule corp_oppression_233_purchase."
+    },
+    {
+      "name": "corp-oppression-233-proceedings",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:2f0daed64b3cb0f48467ccd9847e9a71172dc16129759e4697b72231271f456b",
+      "focus": "1",
+      "task": "Who may be authorised under paragraph (1)(g) to conduct proceedings? Name the rule corp_oppression_233_proceedings."
+    },
+    {
+      "name": "corp-oppression-233-winding",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:2f0daed64b3cb0f48467ccd9847e9a71172dc16129759e4697b72231271f456b",
+      "focus": "2",
+      "task": "What follows when a winding-up order is made under this section? Name the rule corp_oppression_233_winding."
+    },
+    {
+      "name": "corp-oppression-233-constitution",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:2f0daed64b3cb0f48467ccd9847e9a71172dc16129759e4697b72231271f456b",
+      "focus": "3",
+      "task": "When may the company change its constitution inconsistently with the order? Name the rule corp_oppression_233_constitution."
+    },
+    {
+      "name": "corp-oppression-234-standing",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:d9555e26f267f8b32338ad3d0cbc8175599363c745c1afbfa256ccbcd2fe28b2",
+      "focus": "",
+      "task": "When may a former member apply for an order? Name the rule corp_oppression_234_standing."
+    },
+    {
+      "name": "corp-oppression-234-asic",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:d9555e26f267f8b32338ad3d0cbc8175599363c745c1afbfa256ccbcd2fe28b2",
+      "focus": "",
+      "task": "When may a person identified by ASIC apply? Name the rule corp_oppression_234_asic."
+    },
+    {
+      "name": "corp-oppression-235-lodgement",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:690fcb5cb23705f5d7ee23de3d728fb0d31b18e47d8ce02244d343b010d002bb",
+      "focus": "1",
+      "task": "What must the applicant do after an order and by when? Name the rule corp_oppression_235_lodgement."
+    },
+    {
+      "name": "corp-oppression-235-liability",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:690fcb5cb23705f5d7ee23de3d728fb0d31b18e47d8ce02244d343b010d002bb",
+      "focus": "2",
+      "task": "What liability applies to an offence based on subsection (1)? Name the rule corp_oppression_235_liability."
+    }
+  ]
+}

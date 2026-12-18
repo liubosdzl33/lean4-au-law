@@ -5916,6 +5916,75 @@
               "sha256": "69011bb7cb98dbd232d4006390a6e5d218e3f341a6a4bab8ebe27fdcd1c2052d"
             }
           }
+        },
+        "232": {
+          "provision_key": "v3:8cf9414dae970bfc7da46077ebe048457c65374db697bacca3c20c274c4ecaa7",
+          "text_sha256": "9f491773e830393f47d2bda32546cd456b11aefdf1bb132159cbfad0a23422bf",
+          "passages": {
+            "232": {
+              "start": 0,
+              "end": 826,
+              "sha256": "9f491773e830393f47d2bda32546cd456b11aefdf1bb132159cbfad0a23422bf"
+            }
+          }
+        },
+        "233": {
+          "provision_key": "v3:2f0daed64b3cb0f48467ccd9847e9a71172dc16129759e4697b72231271f456b",
+          "text_sha256": "53983651120831b21c5d6866a959842a7530efaef6482919bf24b6ad8b6ac999",
+          "passages": {
+            "233": {
+              "start": 0,
+              "end": 2102,
+              "sha256": "53983651120831b21c5d6866a959842a7530efaef6482919bf24b6ad8b6ac999"
+            },
+            "233(1)": {
+              "start": 30,
+              "end": 1275,
+              "sha256": "fcfd0eafa830138e0a01e71ffa4894b5215b9a89fe42e172d06604cfd3dec020"
+            },
+            "233(2)": {
+              "start": 1275,
+              "end": 1541,
+              "sha256": "94be549b69e006c2ffbc5066d5164a0d114c4da036ececf5398c4157e89942a5"
+            },
+            "233(3)": {
+              "start": 1541,
+              "end": 2102,
+              "sha256": "0e6200f805e1d989bdcedf26ab435c422eb749fdbcf75f7b48f881f2172aa258"
+            }
+          }
+        },
+        "234": {
+          "provision_key": "v3:d9555e26f267f8b32338ad3d0cbc8175599363c745c1afbfa256ccbcd2fe28b2",
+          "text_sha256": "5398dead99989b1f83ff44161630e73651c3cdc011e79ed23571d66763d369fd",
+          "passages": {
+            "234": {
+              "start": 0,
+              "end": 1077,
+              "sha256": "5398dead99989b1f83ff44161630e73651c3cdc011e79ed23571d66763d369fd"
+            }
+          }
+        },
+        "235": {
+          "provision_key": "v3:690fcb5cb23705f5d7ee23de3d728fb0d31b18e47d8ce02244d343b010d002bb",
+          "text_sha256": "0a1088b0ffa083a7e0a1d4717823847e8291fdc14ab4c5f1f235b34442819d26",
+          "passages": {
+            "235": {
+              "start": 0,
+              "end": 314,
+              "sha256": "0a1088b0ffa083a7e0a1d4717823847e8291fdc14ab4c5f1f235b34442819d26"
+            },
+            "235(1)": {
+              "start": 42,
+              "end": 173,
+              "sha256": "ebe77a0ac6b33f7f860d2696c391a9caf3b2e5c45e9f53778c3545869e747f21"
+            },
+            "235(2)": {
+              "start": 173,
+              "end": 314,
+              "sha256": "c345867a3c17f8110300469dd62ce17bd56fa47c5974fac7cc545d7f876efc38"
+            }
+          }
         }
       },
       "rule_passages": {
@@ -7850,6 +7919,85 @@
         "corp_disclosure_materiality_negligence": [
           "677",
           "677(2)"
+        ],
+        "corp_oppression_subject": [
+          "232"
+        ],
+        "corp_oppression_grounds": [
+          "232"
+        ],
+        "corp_oppression_transmitted_member": [
+          "232"
+        ],
+        "corp_oppression_power": [
+          "233",
+          "233(1)"
+        ],
+        "corp_oppression_order_winding_up": [
+          "233",
+          "233(1)"
+        ],
+        "corp_oppression_order_constitution": [
+          "233",
+          "233(1)"
+        ],
+        "corp_oppression_order_regulation": [
+          "233",
+          "233(1)"
+        ],
+        "corp_oppression_order_share_purchase": [
+          "233",
+          "233(1)"
+        ],
+        "corp_oppression_order_capital_reduction": [
+          "233",
+          "233(1)"
+        ],
+        "corp_oppression_order_company_proceedings": [
+          "233",
+          "233(1)"
+        ],
+        "corp_oppression_order_member_proceedings": [
+          "233",
+          "233(1)"
+        ],
+        "corp_oppression_order_receiver": [
+          "233",
+          "233(1)"
+        ],
+        "corp_oppression_order_restraint": [
+          "233",
+          "233(1)"
+        ],
+        "corp_oppression_order_require_act": [
+          "233",
+          "233(1)"
+        ],
+        "corp_oppression_winding_effect": [
+          "233",
+          "233(2)"
+        ],
+        "corp_oppression_constitution_restriction": [
+          "233",
+          "233(3)"
+        ],
+        "corp_oppression_standing": [
+          "234"
+        ],
+        "corp_oppression_member_capacity": [
+          "234"
+        ],
+        "corp_oppression_timely_lodgement": [
+          "235",
+          "235(1)"
+        ],
+        "corp_oppression_late_lodgement": [
+          "235",
+          "235(1)"
+        ],
+        "corp_oppression_strict_liability": [
+          "235",
+          "235(2)"
         ]
       }
     },

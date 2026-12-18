@@ -21,6 +21,13 @@ jobs:
           test: false
           lint: false
           use-mathlib-cache: false
+      - name: Check corporate oppression
+        run: |
+          python3 tools/check_review_spec_links.py data/review_specs/corporate_oppression_*.json
+          python3 tools/check_corporate_oppression.py --check --verify-lean
+          python3 tools/compare_draft_bindings.py --bindings data/draft_bindings/corporate_oppression.json --output reports/corporate_oppression_comparisons.json --check
+          python3 tools/audit_draft_usage.py --batch reports/corporate_oppression_checkpoint.json,reports/candidates/corporate_oppression --batch reports/corporate_oppression_retry_checkpoint.json,reports/candidates/corporate_oppression_retry --output reports/corporate_oppression_usage.json --check
+          for candidate in reports/candidates/corporate_oppression/*.lean reports/candidates/corporate_oppression_retry/*.lean; do lake env lean "$candidate"; done
       - name: Check corporate continuous disclosure
         run: |
           python3 tools/check_review_spec_links.py data/review_specs/corporations_continuous_disclosure_*.json

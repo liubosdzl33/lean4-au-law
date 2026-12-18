@@ -1,0 +1,103 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T10:09:07.763235+00:00",
+  "source": {
+    "key": "corporations-act-2001",
+    "title": "Corporations Act 2001",
+    "version_id": "C2026C00545",
+    "url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10"
+  },
+  "provision": "233",
+  "provision_key": "v3:2f0daed64b3cb0f48467ccd9847e9a71172dc16129759e4697b72231271f456b",
+  "locator": "Chapter 2F — Members’ rights and remedies / Part 2F.1 — Oppressive conduct of affairs / section 233 Orders the Court can make",
+  "extractor_version": 5,
+  "provision_sha256": "53983651120831b21c5d6866a959842a7530efaef6482919bf24b6ad8b6ac999",
+  "focus": "1",
+  "focus_span": {
+    "start": 30,
+    "end": 1275,
+    "sha256": "fcfd0eafa830138e0a01e71ffa4894b5215b9a89fe42e172d06604cfd3dec020"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Who may be authorised under paragraph (1)(g) to conduct proceedings? Name the rule corp_oppression_233_proceedings.",
+  "usage": {
+    "elapsed_ms": 2333.65,
+    "prompt_sha256": "f271db00158fc6380270404d05bd228854bc5eb67169d0e1f943f14fd31bb74c",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 635,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 202,
+    "load_duration_ns": 134338634
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2333.65,
+        "prompt_sha256": "f271db00158fc6380270404d05bd228854bc5eb67169d0e1f943f14fd31bb74c",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 635,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 202,
+        "load_duration_ns": 134338634
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "corp_oppression_233_proceedings",
+    "meaning": "true means the member or person is authorised to act in the name and on behalf of the company",
+    "inputs": [
+      "member_or_person",
+      "share_transmitted_by_will_or_operation_of_law",
+      "specified_proceedings"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "member_or_person",
+          "value": true
+        },
+        {
+          "input": "share_transmitted_by_will_or_operation_of_law",
+          "value": true
+        },
+        {
+          "input": "specified_proceedings",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L8",
+    "limitations": [
+      "does not model the requirement for the proceedings to be in the company's interest",
+      "does not model the requirement for the court's approval",
+      "does not model the definition of 'specified proceedings'"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "member_or_person"
+      },
+      {
+        "var": "share_transmitted_by_will_or_operation_of_law"
+      },
+      {
+        "var": "specified_proceedings"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 657,
+    "end": 889,
+    "sha256": "2ee9f420a0f97a12c2d1319681c13d3c0f6641654d367b4596335e7f27cb9de5"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

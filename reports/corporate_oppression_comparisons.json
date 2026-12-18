@@ -1,0 +1,1461 @@
+{
+  "method": "Exhaustive Boolean comparison under supplied bindings and domain.",
+  "limits": "Agreement does not establish source fidelity. No drafts are approved.",
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/corporate_oppression/corp-oppression-232-member.json",
+      "candidate_sha256": "cd71f27d3f1e3e412371513af0d6c89be0dc54d91fbcfe3ec162e371f1400a3e",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "provision_key": "v3:8cf9414dae970bfc7da46077ebe048457c65374db697bacca3c20c274c4ecaa7",
+      "reviewed_rule": "corp_oppression_transmitted_member",
+      "reviewed_formula_sha256": "b95fc34391c70a8c2215005e9495b6d23019518b5bee7e86e2508c621c529eaf",
+      "assumptions": "The flags refer to transmission of a share by will or operation of law. Either route suffices.",
+      "assignments": 4,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "assignment": {
+            "law": false,
+            "will": true
+          },
+          "candidate_inputs": {
+            "share_transmitted_by_will": true,
+            "share_transmitted_by_operation_of_law": false
+          },
+          "reviewed_inputs": {
+            "shareTransmittedByWill": true,
+            "shareTransmittedByLaw": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "law": true,
+            "will": false
+          },
+          "candidate_inputs": {
+            "share_transmitted_by_will": false,
+            "share_transmitted_by_operation_of_law": true
+          },
+          "reviewed_inputs": {
+            "shareTransmittedByWill": false,
+            "shareTransmittedByLaw": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/corporate_oppression_retry/corp-oppression-232-contrary.json",
+      "candidate_sha256": "da31fe7ec1c878c0acc9840201ac5208cce09799e1b3f2a7b77efa781fe86bca",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "provision_key": "v3:8cf9414dae970bfc7da46077ebe048457c65374db697bacca3c20c274c4ecaa7",
+      "reviewed_rule": "corp_oppression_grounds",
+      "reviewed_formula_sha256": "8d1495eeb98d72f486ed9f759c67819bd954446d56f279297e81b1e2a676654d",
+      "assumptions": "Restrict the ground to contrariety to members as a whole. Each subject is a separate alternative.",
+      "assignments": 16,
+      "differences": 6,
+      "counterexamples": [
+        {
+          "assignment": {
+            "act": false,
+            "affairs": false,
+            "contrary": true,
+            "resolution": true
+          },
+          "candidate_inputs": {
+            "conduct_of_affairs": false,
+            "actual_or_proposed_act_omission": false,
+            "resolution_or_proposed_resolution": true,
+            "contrary_to_interests": true
+          },
+          "reviewed_inputs": {
+            "coveredSubject": true,
+            "contraryToMembersWhole": true,
+            "oppressive": false,
+            "unfairlyPrejudicial": false,
+            "unfairlyDiscriminatory": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "act": false,
+            "affairs": true,
+            "contrary": true,
+            "resolution": false
+          },
+          "candidate_inputs": {
+            "conduct_of_affairs": true,
+            "actual_or_proposed_act_omission": false,
+            "resolution_or_proposed_resolution": false,
+            "contrary_to_interests": true
+          },
+          "reviewed_inputs": {
+            "coveredSubject": true,
+            "contraryToMembersWhole": true,
+            "oppressive": false,
+            "unfairlyPrejudicial": false,
+            "unfairlyDiscriminatory": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "act": false,
+            "affairs": true,
+            "contrary": true,
+            "resolution": true
+          },
+          "candidate_inputs": {
+            "conduct_of_affairs": true,
+            "actual_or_proposed_act_omission": false,
+            "resolution_or_proposed_resolution": true,
+            "contrary_to_interests": true
+          },
+          "reviewed_inputs": {
+            "coveredSubject": true,
+            "contraryToMembersWhole": true,
+            "oppressive": false,
+            "unfairlyPrejudicial": false,
+            "unfairlyDiscriminatory": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "act": true,
+            "affairs": false,
+            "contrary": true,
+            "resolution": false
+          },
+          "candidate_inputs": {
+            "conduct_of_affairs": false,
+            "actual_or_proposed_act_omission": true,
+            "resolution_or_proposed_resolution": false,
+            "contrary_to_interests": true
+          },
+          "reviewed_inputs": {
+            "coveredSubject": true,
+            "contraryToMembersWhole": true,
+            "oppressive": false,
+            "unfairlyPrejudicial": false,
+            "unfairlyDiscriminatory": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "act": true,
+            "affairs": false,
+            "contrary": true,
+            "resolution": true
+          },
+          "candidate_inputs": {
+            "conduct_of_affairs": false,
+            "actual_or_proposed_act_omission": true,
+            "resolution_or_proposed_resolution": true,
+            "contrary_to_interests": true
+          },
+          "reviewed_inputs": {
+            "coveredSubject": true,
+            "contraryToMembersWhole": true,
+            "oppressive": false,
+            "unfairlyPrejudicial": false,
+            "unfairlyDiscriminatory": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "act": true,
+            "affairs": true,
+            "contrary": true,
+            "resolution": false
+          },
+          "candidate_inputs": {
+            "conduct_of_affairs": true,
+            "actual_or_proposed_act_omission": true,
+            "resolution_or_proposed_resolution": false,
+            "contrary_to_interests": true
+          },
+          "reviewed_inputs": {
+            "coveredSubject": true,
+            "contraryToMembersWhole": true,
+            "oppressive": false,
+            "unfairlyPrejudicial": false,
+            "unfairlyDiscriminatory": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/corporate_oppression/corp-oppression-233-power.json",
+      "candidate_sha256": "8193c306f952b8aa08fb18503c4c6da8f7c801b3273fce4135502e3245ab325a",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "provision_key": "v3:2f0daed64b3cb0f48467ccd9847e9a71172dc16129759e4697b72231271f456b",
+      "reviewed_rule": "corp_oppression_power",
+      "reviewed_formula_sha256": "dd516f7b66d0c83af8783bc0482183e923ae85192653664cf7fc4fc872fe4647",
+      "assumptions": "Assume the proposed order relates to the company. Section 232 grounds are assessed separately.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/corporate_oppression/corp-oppression-233-winding.json",
+      "candidate_sha256": "7afdc919828599c1e6faa6f3d714414ecaaf7ca6932d06dcd6c888de52430c8c",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "provision_key": "v3:2f0daed64b3cb0f48467ccd9847e9a71172dc16129759e4697b72231271f456b",
+      "reviewed_rule": "corp_oppression_winding_effect",
+      "reviewed_formula_sha256": "8fd6b30fdf5f47725dc5211611f2685db13e86003e368cc2a643d3411db29c2b",
+      "assumptions": "Assume the statutory consequence applies with necessary changes whenever the order is made. The consequence is not an additional condition.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/corporate_oppression/corp-oppression-234-standing.json",
+      "candidate_sha256": "8ba342cd03c9edda7d071d961744722e751b4bc7e325c851e18b1884b8e26240",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "provision_key": "v3:d9555e26f267f8b32338ad3d0cbc8175599363c745c1afbfa256ccbcd2fe28b2",
+      "reviewed_rule": "corp_oppression_standing",
+      "reviewed_formula_sha256": "749d6f1796076cd8d14f0a7e23281c80e7a1d8bbdaa2c5b453442e3540059914",
+      "assumptions": "Assume cessation-related circumstances and relevant ASIC investigations. Each standing route is independently sufficient.",
+      "assignments": 32,
+      "differences": 30,
+      "counterexamples": [
+        {
+          "assignment": {
+            "asic": false,
+            "ceased": false,
+            "member": false,
+            "removed": false,
+            "transmitted": true
+          },
+          "candidate_inputs": {
+            "member_of_company": false,
+            "removed_from_register": false,
+            "ceased_member": false,
+            "share_transmitted": true,
+            "asic_appropriate": false
+          },
+          "reviewed_inputs": {
+            "member": false,
+            "removedBySelectiveReduction": false,
+            "ceasedMember": false,
+            "relatesToCessation": true,
+            "transmittedShare": true,
+            "asicApproves": false,
+            "afterRelevantInvestigation": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "asic": false,
+            "ceased": false,
+            "member": false,
+            "removed": true,
+            "transmitted": false
+          },
+          "candidate_inputs": {
+            "member_of_company": false,
+            "removed_from_register": true,
+            "ceased_member": false,
+            "share_transmitted": false,
+            "asic_appropriate": false
+          },
+          "reviewed_inputs": {
+            "member": false,
+            "removedBySelectiveReduction": true,
+            "ceasedMember": false,
+            "relatesToCessation": true,
+            "transmittedShare": false,
+            "asicApproves": false,
+            "afterRelevantInvestigation": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "asic": false,
+            "ceased": false,
+            "member": false,
+            "removed": true,
+            "transmitted": true
+          },
+          "candidate_inputs": {
+            "member_of_company": false,
+            "removed_from_register": true,
+            "ceased_member": false,
+            "share_transmitted": true,
+            "asic_appropriate": false
+          },
+          "reviewed_inputs": {
+            "member": false,
+            "removedBySelectiveReduction": true,
+            "ceasedMember": false,
+            "relatesToCessation": true,
+            "transmittedShare": true,
+            "asicApproves": false,
+            "afterRelevantInvestigation": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "asic": false,
+            "ceased": false,
+            "member": true,
+            "removed": false,
+            "transmitted": false
+          },
+          "candidate_inputs": {
+            "member_of_company": true,
+            "removed_from_register": false,
+            "ceased_member": false,
+            "share_transmitted": false,
+            "asic_appropriate": false
+          },
+          "reviewed_inputs": {
+            "member": true,
+            "removedBySelectiveReduction": false,
+            "ceasedMember": false,
+            "relatesToCessation": true,
+            "transmittedShare": false,
+            "asicApproves": false,
+            "afterRelevantInvestigation": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "asic": false,
+            "ceased": false,
+            "member": true,
+            "removed": false,
+            "transmitted": true
+          },
+          "candidate_inputs": {
+            "member_of_company": true,
+            "removed_from_register": false,
+            "ceased_member": false,
+            "share_transmitted": true,
+            "asic_appropriate": false
+          },
+          "reviewed_inputs": {
+            "member": true,
+            "removedBySelectiveReduction": false,
+            "ceasedMember": false,
+            "relatesToCessation": true,
+            "transmittedShare": true,
+            "asicApproves": false,
+            "afterRelevantInvestigation": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "asic": false,
+            "ceased": false,
+            "member": true,
+            "removed": true,
+            "transmitted": false
+          },
+          "candidate_inputs": {
+            "member_of_company": true,
+            "removed_from_register": true,
+            "ceased_member": false,
+            "share_transmitted": false,
+            "asic_appropriate": false
+          },
+          "reviewed_inputs": {
+            "member": true,
+            "removedBySelectiveReduction": true,
+            "ceasedMember": false,
+            "relatesToCessation": true,
+            "transmittedShare": false,
+            "asicApproves": false,
+            "afterRelevantInvestigation": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "asic": false,
+            "ceased": false,
+            "member": true,
+            "removed": true,
+            "transmitted": true
+          },
+          "candidate_inputs": {
+            "member_of_company": true,
+            "removed_from_register": true,
+            "ceased_member": false,
+            "share_transmitted": true,
+            "asic_appropriate": false
+          },
+          "reviewed_inputs": {
+            "member": true,
+            "removedBySelectiveReduction": true,
+            "ceasedMember": false,
+            "relatesToCessation": true,
+            "transmittedShare": true,
+            "asicApproves": false,
+            "afterRelevantInvestigation": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "asic": false,
+            "ceased": true,
+            "member": false,
+            "removed": false,
+            "transmitted": false
+          },
+          "candidate_inputs": {
+            "member_of_company": false,
+            "removed_from_register": false,
+            "ceased_member": true,
+            "share_transmitted": false,
+            "asic_appropriate": false
+          },
+          "reviewed_inputs": {
+            "member": false,
+            "removedBySelectiveReduction": false,
+            "ceasedMember": true,
+            "relatesToCessation": true,
+            "transmittedShare": false,
+            "asicApproves": false,
+            "afterRelevantInvestigation": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "asic": false,
+            "ceased": true,
+            "member": false,
+            "removed": false,
+            "transmitted": true
+          },
+          "candidate_inputs": {
+            "member_of_company": false,
+            "removed_from_register": false,
+            "ceased_member": true,
+            "share_transmitted": true,
+            "asic_appropriate": false
+          },
+          "reviewed_inputs": {
+            "member": false,
+            "removedBySelectiveReduction": false,
+            "ceasedMember": true,
+            "relatesToCessation": true,
+            "transmittedShare": true,
+            "asicApproves": false,
+            "afterRelevantInvestigation": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "asic": false,
+            "ceased": true,
+            "member": false,
+            "removed": true,
+            "transmitted": false
+          },
+          "candidate_inputs": {
+            "member_of_company": false,
+            "removed_from_register": true,
+            "ceased_member": true,
+            "share_transmitted": false,
+            "asic_appropriate": false
+          },
+          "reviewed_inputs": {
+            "member": false,
+            "removedBySelectiveReduction": true,
+            "ceasedMember": true,
+            "relatesToCessation": true,
+            "transmittedShare": false,
+            "asicApproves": false,
+            "afterRelevantInvestigation": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "asic": false,
+            "ceased": true,
+            "member": false,
+            "removed": true,
+            "transmitted": true
+          },
+          "candidate_inputs": {
+            "member_of_company": false,
+            "removed_from_register": true,
+            "ceased_member": true,
+            "share_transmitted": true,
+            "asic_appropriate": false
+          },
+          "reviewed_inputs": {
+            "member": false,
+            "removedBySelectiveReduction": true,
+            "ceasedMember": true,
+            "relatesToCessation": true,
+            "transmittedShare": true,
+            "asicApproves": false,
+            "afterRelevantInvestigation": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "asic": false,
+            "ceased": true,
+            "member": true,
+            "removed": false,
+            "transmitted": false
+          },
+          "candidate_inputs": {
+            "member_of_company": true,
+            "removed_from_register": false,
+            "ceased_member": true,
+            "share_transmitted": false,
+            "asic_appropriate": false
+          },
+          "reviewed_inputs": {
+            "member": true,
+            "removedBySelectiveReduction": false,
+            "ceasedMember": true,
+            "relatesToCessation": true,
+            "transmittedShare": false,
+            "asicApproves": false,
+            "afterRelevantInvestigation": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "asic": false,
+            "ceased": true,
+            "member": true,
+            "removed": false,
+            "transmitted": true
+          },
+          "candidate_inputs": {
+            "member_of_company": true,
+            "removed_from_register": false,
+            "ceased_member": true,
+            "share_transmitted": true,
+            "asic_appropriate": false
+          },
+          "reviewed_inputs": {
+            "member": true,
+            "removedBySelectiveReduction": false,
+            "ceasedMember": true,
+            "relatesToCessation": true,
+            "transmittedShare": true,
+            "asicApproves": false,
+            "afterRelevantInvestigation": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "asic": false,
+            "ceased": true,
+            "member": true,
+            "removed": true,
+            "transmitted": false
+          },
+          "candidate_inputs": {
+            "member_of_company": true,
+            "removed_from_register": true,
+            "ceased_member": true,
+            "share_transmitted": false,
+            "asic_appropriate": false
+          },
+          "reviewed_inputs": {
+            "member": true,
+            "removedBySelectiveReduction": true,
+            "ceasedMember": true,
+            "relatesToCessation": true,
+            "transmittedShare": false,
+            "asicApproves": false,
+            "afterRelevantInvestigation": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "asic": false,
+            "ceased": true,
+            "member": true,
+            "removed": true,
+            "transmitted": true
+          },
+          "candidate_inputs": {
+            "member_of_company": true,
+            "removed_from_register": true,
+            "ceased_member": true,
+            "share_transmitted": true,
+            "asic_appropriate": false
+          },
+          "reviewed_inputs": {
+            "member": true,
+            "removedBySelectiveReduction": true,
+            "ceasedMember": true,
+            "relatesToCessation": true,
+            "transmittedShare": true,
+            "asicApproves": false,
+            "afterRelevantInvestigation": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "asic": true,
+            "ceased": false,
+            "member": false,
+            "removed": false,
+            "transmitted": false
+          },
+          "candidate_inputs": {
+            "member_of_company": false,
+            "removed_from_register": false,
+            "ceased_member": false,
+            "share_transmitted": false,
+            "asic_appropriate": true
+          },
+          "reviewed_inputs": {
+            "member": false,
+            "removedBySelectiveReduction": false,
+            "ceasedMember": false,
+            "relatesToCessation": true,
+            "transmittedShare": false,
+            "asicApproves": true,
+            "afterRelevantInvestigation": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "asic": true,
+            "ceased": false,
+            "member": false,
+            "removed": false,
+            "transmitted": true
+          },
+          "candidate_inputs": {
+            "member_of_company": false,
+            "removed_from_register": false,
+            "ceased_member": false,
+            "share_transmitted": true,
+            "asic_appropriate": true
+          },
+          "reviewed_inputs": {
+            "member": false,
+            "removedBySelectiveReduction": false,
+            "ceasedMember": false,
+            "relatesToCessation": true,
+            "transmittedShare": true,
+            "asicApproves": true,
+            "afterRelevantInvestigation": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "asic": true,
+            "ceased": false,
+            "member": false,
+            "removed": true,
+            "transmitted": false
+          },
+          "candidate_inputs": {
+            "member_of_company": false,
+            "removed_from_register": true,
+            "ceased_member": false,
+            "share_transmitted": false,
+            "asic_appropriate": true
+          },
+          "reviewed_inputs": {
+            "member": false,
+            "removedBySelectiveReduction": true,
+            "ceasedMember": false,
+            "relatesToCessation": true,
+            "transmittedShare": false,
+            "asicApproves": true,
+            "afterRelevantInvestigation": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "asic": true,
+            "ceased": false,
+            "member": false,
+            "removed": true,
+            "transmitted": true
+          },
+          "candidate_inputs": {
+            "member_of_company": false,
+            "removed_from_register": true,
+            "ceased_member": false,
+            "share_transmitted": true,
+            "asic_appropriate": true
+          },
+          "reviewed_inputs": {
+            "member": false,
+            "removedBySelectiveReduction": true,
+            "ceasedMember": false,
+            "relatesToCessation": true,
+            "transmittedShare": true,
+            "asicApproves": true,
+            "afterRelevantInvestigation": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "asic": true,
+            "ceased": false,
+            "member": true,
+            "removed": false,
+            "transmitted": false
+          },
+          "candidate_inputs": {
+            "member_of_company": true,
+            "removed_from_register": false,
+            "ceased_member": false,
+            "share_transmitted": false,
+            "asic_appropriate": true
+          },
+          "reviewed_inputs": {
+            "member": true,
+            "removedBySelectiveReduction": false,
+            "ceasedMember": false,
+            "relatesToCessation": true,
+            "transmittedShare": false,
+            "asicApproves": true,
+            "afterRelevantInvestigation": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": true
+    },
+    {
+      "candidate": "reports/candidates/corporate_oppression/corp-oppression-234-asic.json",
+      "candidate_sha256": "292a707ba6230a662ff8618892d4b720fdbfe5cd5a2e92dba289d515878933f8",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "provision_key": "v3:d9555e26f267f8b32338ad3d0cbc8175599363c745c1afbfa256ccbcd2fe28b2",
+      "reviewed_rule": "corp_oppression_standing",
+      "reviewed_formula_sha256": "749d6f1796076cd8d14f0a7e23281c80e7a1d8bbdaa2c5b453442e3540059914",
+      "assumptions": "Assume the former-member application concerns cessation. ASIC identification must concern an appropriate person having regard to relevant investigations.",
+      "assignments": 128,
+      "differences": 98,
+      "counterexamples": [
+        {
+          "assignment": {
+            "asic": false,
+            "ceased": false,
+            "investigated": false,
+            "member": false,
+            "related": false,
+            "removed": false,
+            "transmitted": true
+          },
+          "candidate_inputs": {
+            "asic_identified": false,
+            "investigation_conducted": false,
+            "company_affairs_related": false,
+            "share_transmitted": true,
+            "ceased_member": false,
+            "removed_member": false,
+            "member_capacity": false
+          },
+          "reviewed_inputs": {
+            "member": false,
+            "removedBySelectiveReduction": false,
+            "ceasedMember": false,
+            "relatesToCessation": true,
+            "transmittedShare": true,
+            "asicApproves": false,
+            "afterRelevantInvestigation": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "asic": false,
+            "ceased": false,
+            "investigated": false,
+            "member": false,
+            "related": false,
+            "removed": true,
+            "transmitted": false
+          },
+          "candidate_inputs": {
+            "asic_identified": false,
+            "investigation_conducted": false,
+            "company_affairs_related": false,
+            "share_transmitted": false,
+            "ceased_member": false,
+            "removed_member": true,
+            "member_capacity": false
+          },
+          "reviewed_inputs": {
+            "member": false,
+            "removedBySelectiveReduction": true,
+            "ceasedMember": false,
+            "relatesToCessation": true,
+            "transmittedShare": false,
+            "asicApproves": false,
+            "afterRelevantInvestigation": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "asic": false,
+            "ceased": false,
+            "investigated": false,
+            "member": false,
+            "related": false,
+            "removed": true,
+            "transmitted": true
+          },
+          "candidate_inputs": {
+            "asic_identified": false,
+            "investigation_conducted": false,
+            "company_affairs_related": false,
+            "share_transmitted": true,
+            "ceased_member": false,
+            "removed_member": true,
+            "member_capacity": false
+          },
+          "reviewed_inputs": {
+            "member": false,
+            "removedBySelectiveReduction": true,
+            "ceasedMember": false,
+            "relatesToCessation": true,
+            "transmittedShare": true,
+            "asicApproves": false,
+            "afterRelevantInvestigation": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "asic": false,
+            "ceased": false,
+            "investigated": false,
+            "member": false,
+            "related": true,
+            "removed": false,
+            "transmitted": true
+          },
+          "candidate_inputs": {
+            "asic_identified": false,
+            "investigation_conducted": false,
+            "company_affairs_related": true,
+            "share_transmitted": true,
+            "ceased_member": false,
+            "removed_member": false,
+            "member_capacity": false
+          },
+          "reviewed_inputs": {
+            "member": false,
+            "removedBySelectiveReduction": false,
+            "ceasedMember": false,
+            "relatesToCessation": true,
+            "transmittedShare": true,
+            "asicApproves": false,
+            "afterRelevantInvestigation": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "asic": false,
+            "ceased": false,
+            "investigated": false,
+            "member": false,
+            "related": true,
+            "removed": true,
+            "transmitted": false
+          },
+          "candidate_inputs": {
+            "asic_identified": false,
+            "investigation_conducted": false,
+            "company_affairs_related": true,
+            "share_transmitted": false,
+            "ceased_member": false,
+            "removed_member": true,
+            "member_capacity": false
+          },
+          "reviewed_inputs": {
+            "member": false,
+            "removedBySelectiveReduction": true,
+            "ceasedMember": false,
+            "relatesToCessation": true,
+            "transmittedShare": false,
+            "asicApproves": false,
+            "afterRelevantInvestigation": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "asic": false,
+            "ceased": false,
+            "investigated": false,
+            "member": false,
+            "related": true,
+            "removed": true,
+            "transmitted": true
+          },
+          "candidate_inputs": {
+            "asic_identified": false,
+            "investigation_conducted": false,
+            "company_affairs_related": true,
+            "share_transmitted": true,
+            "ceased_member": false,
+            "removed_member": true,
+            "member_capacity": false
+          },
+          "reviewed_inputs": {
+            "member": false,
+            "removedBySelectiveReduction": true,
+            "ceasedMember": false,
+            "relatesToCessation": true,
+            "transmittedShare": true,
+            "asicApproves": false,
+            "afterRelevantInvestigation": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "asic": false,
+            "ceased": false,
+            "investigated": false,
+            "member": true,
+            "related": false,
+            "removed": false,
+            "transmitted": false
+          },
+          "candidate_inputs": {
+            "asic_identified": false,
+            "investigation_conducted": false,
+            "company_affairs_related": false,
+            "share_transmitted": false,
+            "ceased_member": false,
+            "removed_member": false,
+            "member_capacity": true
+          },
+          "reviewed_inputs": {
+            "member": true,
+            "removedBySelectiveReduction": false,
+            "ceasedMember": false,
+            "relatesToCessation": true,
+            "transmittedShare": false,
+            "asicApproves": false,
+            "afterRelevantInvestigation": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "asic": false,
+            "ceased": false,
+            "investigated": false,
+            "member": true,
+            "related": false,
+            "removed": false,
+            "transmitted": true
+          },
+          "candidate_inputs": {
+            "asic_identified": false,
+            "investigation_conducted": false,
+            "company_affairs_related": false,
+            "share_transmitted": true,
+            "ceased_member": false,
+            "removed_member": false,
+            "member_capacity": true
+          },
+          "reviewed_inputs": {
+            "member": true,
+            "removedBySelectiveReduction": false,
+            "ceasedMember": false,
+            "relatesToCessation": true,
+            "transmittedShare": true,
+            "asicApproves": false,
+            "afterRelevantInvestigation": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "asic": false,
+            "ceased": false,
+            "investigated": false,
+            "member": true,
+            "related": false,
+            "removed": true,
+            "transmitted": false
+          },
+          "candidate_inputs": {
+            "asic_identified": false,
+            "investigation_conducted": false,
+            "company_affairs_related": false,
+            "share_transmitted": false,
+            "ceased_member": false,
+            "removed_member": true,
+            "member_capacity": true
+          },
+          "reviewed_inputs": {
+            "member": true,
+            "removedBySelectiveReduction": true,
+            "ceasedMember": false,
+            "relatesToCessation": true,
+            "transmittedShare": false,
+            "asicApproves": false,
+            "afterRelevantInvestigation": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "asic": false,
+            "ceased": false,
+            "investigated": false,
+            "member": true,
+            "related": false,
+            "removed": true,
+            "transmitted": true
+          },
+          "candidate_inputs": {
+            "asic_identified": false,
+            "investigation_conducted": false,
+            "company_affairs_related": false,
+            "share_transmitted": true,
+            "ceased_member": false,
+            "removed_member": true,
+            "member_capacity": true
+          },
+          "reviewed_inputs": {
+            "member": true,
+            "removedBySelectiveReduction": true,
+            "ceasedMember": false,
+            "relatesToCessation": true,
+            "transmittedShare": true,
+            "asicApproves": false,
+            "afterRelevantInvestigation": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "asic": false,
+            "ceased": false,
+            "investigated": false,
+            "member": true,
+            "related": true,
+            "removed": false,
+            "transmitted": false
+          },
+          "candidate_inputs": {
+            "asic_identified": false,
+            "investigation_conducted": false,
+            "company_affairs_related": true,
+            "share_transmitted": false,
+            "ceased_member": false,
+            "removed_member": false,
+            "member_capacity": true
+          },
+          "reviewed_inputs": {
+            "member": true,
+            "removedBySelectiveReduction": false,
+            "ceasedMember": false,
+            "relatesToCessation": true,
+            "transmittedShare": false,
+            "asicApproves": false,
+            "afterRelevantInvestigation": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "asic": false,
+            "ceased": false,
+            "investigated": false,
+            "member": true,
+            "related": true,
+            "removed": false,
+            "transmitted": true
+          },
+          "candidate_inputs": {
+            "asic_identified": false,
+            "investigation_conducted": false,
+            "company_affairs_related": true,
+            "share_transmitted": true,
+            "ceased_member": false,
+            "removed_member": false,
+            "member_capacity": true
+          },
+          "reviewed_inputs": {
+            "member": true,
+            "removedBySelectiveReduction": false,
+            "ceasedMember": false,
+            "relatesToCessation": true,
+            "transmittedShare": true,
+            "asicApproves": false,
+            "afterRelevantInvestigation": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "asic": false,
+            "ceased": false,
+            "investigated": false,
+            "member": true,
+            "related": true,
+            "removed": true,
+            "transmitted": false
+          },
+          "candidate_inputs": {
+            "asic_identified": false,
+            "investigation_conducted": false,
+            "company_affairs_related": true,
+            "share_transmitted": false,
+            "ceased_member": false,
+            "removed_member": true,
+            "member_capacity": true
+          },
+          "reviewed_inputs": {
+            "member": true,
+            "removedBySelectiveReduction": true,
+            "ceasedMember": false,
+            "relatesToCessation": true,
+            "transmittedShare": false,
+            "asicApproves": false,
+            "afterRelevantInvestigation": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "asic": false,
+            "ceased": false,
+            "investigated": false,
+            "member": true,
+            "related": true,
+            "removed": true,
+            "transmitted": true
+          },
+          "candidate_inputs": {
+            "asic_identified": false,
+            "investigation_conducted": false,
+            "company_affairs_related": true,
+            "share_transmitted": true,
+            "ceased_member": false,
+            "removed_member": true,
+            "member_capacity": true
+          },
+          "reviewed_inputs": {
+            "member": true,
+            "removedBySelectiveReduction": true,
+            "ceasedMember": false,
+            "relatesToCessation": true,
+            "transmittedShare": true,
+            "asicApproves": false,
+            "afterRelevantInvestigation": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "asic": false,
+            "ceased": false,
+            "investigated": true,
+            "member": false,
+            "related": false,
+            "removed": false,
+            "transmitted": true
+          },
+          "candidate_inputs": {
+            "asic_identified": false,
+            "investigation_conducted": true,
+            "company_affairs_related": false,
+            "share_transmitted": true,
+            "ceased_member": false,
+            "removed_member": false,
+            "member_capacity": false
+          },
+          "reviewed_inputs": {
+            "member": false,
+            "removedBySelectiveReduction": false,
+            "ceasedMember": false,
+            "relatesToCessation": true,
+            "transmittedShare": true,
+            "asicApproves": false,
+            "afterRelevantInvestigation": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "asic": false,
+            "ceased": false,
+            "investigated": true,
+            "member": false,
+            "related": false,
+            "removed": true,
+            "transmitted": false
+          },
+          "candidate_inputs": {
+            "asic_identified": false,
+            "investigation_conducted": true,
+            "company_affairs_related": false,
+            "share_transmitted": false,
+            "ceased_member": false,
+            "removed_member": true,
+            "member_capacity": false
+          },
+          "reviewed_inputs": {
+            "member": false,
+            "removedBySelectiveReduction": true,
+            "ceasedMember": false,
+            "relatesToCessation": true,
+            "transmittedShare": false,
+            "asicApproves": false,
+            "afterRelevantInvestigation": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "asic": false,
+            "ceased": false,
+            "investigated": true,
+            "member": false,
+            "related": false,
+            "removed": true,
+            "transmitted": true
+          },
+          "candidate_inputs": {
+            "asic_identified": false,
+            "investigation_conducted": true,
+            "company_affairs_related": false,
+            "share_transmitted": true,
+            "ceased_member": false,
+            "removed_member": true,
+            "member_capacity": false
+          },
+          "reviewed_inputs": {
+            "member": false,
+            "removedBySelectiveReduction": true,
+            "ceasedMember": false,
+            "relatesToCessation": true,
+            "transmittedShare": true,
+            "asicApproves": false,
+            "afterRelevantInvestigation": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "asic": false,
+            "ceased": false,
+            "investigated": true,
+            "member": false,
+            "related": true,
+            "removed": false,
+            "transmitted": true
+          },
+          "candidate_inputs": {
+            "asic_identified": false,
+            "investigation_conducted": true,
+            "company_affairs_related": true,
+            "share_transmitted": true,
+            "ceased_member": false,
+            "removed_member": false,
+            "member_capacity": false
+          },
+          "reviewed_inputs": {
+            "member": false,
+            "removedBySelectiveReduction": false,
+            "ceasedMember": false,
+            "relatesToCessation": true,
+            "transmittedShare": true,
+            "asicApproves": false,
+            "afterRelevantInvestigation": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "asic": false,
+            "ceased": false,
+            "investigated": true,
+            "member": false,
+            "related": true,
+            "removed": true,
+            "transmitted": false
+          },
+          "candidate_inputs": {
+            "asic_identified": false,
+            "investigation_conducted": true,
+            "company_affairs_related": true,
+            "share_transmitted": false,
+            "ceased_member": false,
+            "removed_member": true,
+            "member_capacity": false
+          },
+          "reviewed_inputs": {
+            "member": false,
+            "removedBySelectiveReduction": true,
+            "ceasedMember": false,
+            "relatesToCessation": true,
+            "transmittedShare": false,
+            "asicApproves": false,
+            "afterRelevantInvestigation": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "asic": false,
+            "ceased": false,
+            "investigated": true,
+            "member": false,
+            "related": true,
+            "removed": true,
+            "transmitted": true
+          },
+          "candidate_inputs": {
+            "asic_identified": false,
+            "investigation_conducted": true,
+            "company_affairs_related": true,
+            "share_transmitted": true,
+            "ceased_member": false,
+            "removed_member": true,
+            "member_capacity": false
+          },
+          "reviewed_inputs": {
+            "member": false,
+            "removedBySelectiveReduction": true,
+            "ceasedMember": false,
+            "relatesToCessation": true,
+            "transmittedShare": true,
+            "asicApproves": false,
+            "afterRelevantInvestigation": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": true
+    },
+    {
+      "candidate": "reports/candidates/corporate_oppression/corp-oppression-235-lodgement.json",
+      "candidate_sha256": "6bb4620f33f3dae68579d1e3b540eb9dd5858a1d192cbe45e6d5c91917c1bf78",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "provision_key": "v3:690fcb5cb23705f5d7ee23de3d728fb0d31b18e47d8ce02244d343b010d002bb",
+      "reviewed_rule": "corp_oppression_timely_lodgement",
+      "reviewed_formula_sha256": "16b667c75c73ef0be752eeae927ffd6f7d1653c67d2152e1b0f4129d7728b49e",
+      "assumptions": "The order is under section 233 and the applicant lodges with ASIC. The time flag means within 14 days after the order.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/corporate_oppression/corp-oppression-235-liability.json",
+      "candidate_sha256": "a265efbfbfa21f2724fbc622f3c7d917ef0fe1156ec58d7f478a5506cc38a8f8",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "provision_key": "v3:690fcb5cb23705f5d7ee23de3d728fb0d31b18e47d8ce02244d343b010d002bb",
+      "reviewed_rule": "corp_oppression_strict_liability",
+      "reviewed_formula_sha256": "0bd04cfffa87ae1fef00da09ff30b12bb0f1269fe443518a5096d7e3d0244972",
+      "assumptions": "The offence is based on subsection 235(1). No other offence elements are determined.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    }
+  ],
+  "bindings_sha256": "c657f5e40cb7913fdc7fe94b40281f61f654d809f3bb696d69942bff1bc704e1"
+}

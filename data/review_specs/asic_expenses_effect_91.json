@@ -1,0 +1,208 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "91",
+  "provision_key": "v3:8a88b2260518631f0cb924f23019e832715aceaf134bf286198773b29b1c33ba",
+  "provision_sha256": "0eade70d3be11674318ba537cd5cec6bf1493a30f86e7e5afdcd05afc756d9d2",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "91": {
+      "start": 0,
+      "end": 1812,
+      "sha256": "0eade70d3be11674318ba537cd5cec6bf1493a30f86e7e5afdcd05afc756d9d2"
+    },
+    "91(1)": {
+      "start": 41,
+      "end": 1145,
+      "sha256": "b4b876896233c0f059aa950fef12e808ff2fdec8468e592662148abfa9f082f1"
+    },
+    "91(2)": {
+      "start": 1146,
+      "end": 1270,
+      "sha256": "97c555cf33d1b36073974e2ed39013f8fb64fd75af52dc4e393c04c10429ac4b"
+    },
+    "91(3)": {
+      "start": 1271,
+      "end": 1390,
+      "sha256": "fdf68f3b88bab7d966d49118b755815d65c881261a7c65bad2f50f824cc683b0"
+    },
+    "91(3A)": {
+      "start": 1391,
+      "end": 1513,
+      "sha256": "ae6cd4667f0029cfb2e3448e2dcdc297ed2b0586f432c00c01b919d7c6d5f2ca"
+    },
+    "91(4)": {
+      "start": 1514,
+      "end": 1707,
+      "sha256": "712c141a5a1975f16525645632078141e6ee571fcad41fdcaa0ee023854cbe77"
+    },
+    "91(5)": {
+      "start": 1708,
+      "end": 1812,
+      "sha256": "30c2055a667015c7a6b2ffd60a19d12b2248b373c2d3e35732618ed6b9661484"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_91_recover_order",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "resultOfDivision1",
+        "convictionLaw",
+        "judgmentJurisdiction",
+        "convictionDivision2",
+        "judgmentDivision2"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "resultOfDivision1"
+          },
+          {
+            "or": [
+              {
+                "var": "convictionLaw"
+              },
+              {
+                "var": "judgmentJurisdiction"
+              },
+              {
+                "var": "convictionDivision2"
+              },
+              {
+                "var": "judgmentDivision2"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "ASIC may make a recovery order for a qualifying outcome in a prosecution or proceeding begun as a result of a Division 1 investigation.",
+      "passage_ids": [
+        "91(1)"
+      ]
+    },
+    {
+      "id": "asic_91_form",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "written",
+        "specifiesWhen",
+        "specifiesHow"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "written"
+          },
+          {
+            "var": "specifiesWhen"
+          },
+          {
+            "var": "specifiesHow"
+          }
+        ]
+      },
+      "review_note": "An order must be in writing and specify when and how payment or reimbursement is made.",
+      "passage_ids": [
+        "91(2)"
+      ]
+    },
+    {
+      "id": "asic_91_noncompliance",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "applicableOrder",
+        "complies"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "applicableOrder"
+          },
+          {
+            "not": {
+              "var": "complies"
+            }
+          }
+        ]
+      },
+      "review_note": "An applicable order must be complied with. This identifies noncompliance, subject to other applicable law.",
+      "passage_ids": [
+        "91(3)"
+      ]
+    },
+    {
+      "id": "asic_91_penalty",
+      "kind": "reviewed_natural_constant",
+      "subsection": "3",
+      "value": 120,
+      "unit": "penalty_units",
+      "review_note": "The penalty for subsection 3 is 120 penalty units.",
+      "passage_ids": [
+        "91(3)"
+      ]
+    },
+    {
+      "id": "asic_91_strict",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3A",
+      "boolean_inputs": [
+        "subsection3Offence"
+      ],
+      "formula": {
+        "var": "subsection3Offence"
+      },
+      "review_note": "The offence in subsection 3 is one of strict liability.",
+      "passage_ids": [
+        "91(3A)"
+      ]
+    },
+    {
+      "id": "asic_91_debt",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "orderUnderSection",
+        "unpaid",
+        "competentCourt"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "orderUnderSection"
+          },
+          {
+            "var": "unpaid"
+          },
+          {
+            "var": "competentCourt"
+          }
+        ]
+      },
+      "review_note": "ASIC may recover the unpaid amount as a debt in a court of competent jurisdiction.",
+      "passage_ids": [
+        "91(4)"
+      ]
+    },
+    {
+      "id": "asic_91_recommendation",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "division1Report"
+      ],
+      "formula": {
+        "var": "division1Report"
+      },
+      "review_note": "A Division 1 report may include recommendations about orders under this section.",
+      "passage_ids": [
+        "91(5)"
+      ]
+    }
+  ]
+}

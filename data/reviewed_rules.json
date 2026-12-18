@@ -178975,6 +178975,424 @@
       "excerpt_sha256": "fff6cc2d8d6b088ea090cb22ca8c2f19c0bd8b66b0a34d087c06bcc81048c43a",
       "reviewed_on": "2026-12-18",
       "locator": "Part 3 — Investigations and information ‑ gathering / Division 10 — Miscellaneous / section 88 Application of Crimes Act and Evidence Act / subsection (2)"
+    },
+    {
+      "id": "asic_89_examination",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A person appearing for examination pursuant to section 19 is entitled to prescribed allowances and expenses, if any.",
+      "boolean_inputs": [
+        "required19",
+        "appeared"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "required19"
+          },
+          {
+            "var": "appeared"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "89",
+      "provision_key": "v3:c41276ad8c993ec3b09c64be003143b03965c201a86a6eacf8373fc8b51980ec",
+      "extractor_version": 5,
+      "excerpt_sha256": "efdfe242421ea4ee962d54208846ef039dc31743bd727c75930f9fca321dc8a1",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 10 — Miscellaneous / section 89 Allowances and expenses / subsection (1)"
+    },
+    {
+      "id": "asic_89_hearing",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A person appearing at a hearing pursuant to a section 58 summons is entitled to prescribed allowances and expenses, if any.",
+      "boolean_inputs": [
+        "summons58",
+        "appeared"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "summons58"
+          },
+          {
+            "var": "appeared"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "89",
+      "provision_key": "v3:c41276ad8c993ec3b09c64be003143b03965c201a86a6eacf8373fc8b51980ec",
+      "extractor_version": 5,
+      "excerpt_sha256": "efdfe242421ea4ee962d54208846ef039dc31743bd727c75930f9fca321dc8a1",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 10 — Miscellaneous / section 89 Allowances and expenses / subsection (2)"
+    },
+    {
+      "id": "asic_89_request_payer",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The other person pays when the summons was issued at that person’s request.",
+      "boolean_inputs": [
+        "qualifying",
+        "requestedByOther"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "qualifying"
+          },
+          {
+            "var": "requestedByOther"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "89",
+      "provision_key": "v3:c41276ad8c993ec3b09c64be003143b03965c201a86a6eacf8373fc8b51980ec",
+      "extractor_version": 5,
+      "excerpt_sha256": "efdfe242421ea4ee962d54208846ef039dc31743bd727c75930f9fca321dc8a1",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 10 — Miscellaneous / section 89 Allowances and expenses / subsection (2)"
+    },
+    {
+      "id": "asic_89_asic_payer",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "ASIC pays otherwise.",
+      "boolean_inputs": [
+        "qualifying",
+        "requestedByOther"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "qualifying"
+          },
+          {
+            "not": {
+              "var": "requestedByOther"
+            }
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "89",
+      "provision_key": "v3:c41276ad8c993ec3b09c64be003143b03965c201a86a6eacf8373fc8b51980ec",
+      "extractor_version": 5,
+      "excerpt_sha256": "efdfe242421ea4ee962d54208846ef039dc31743bd727c75930f9fca321dc8a1",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 10 — Miscellaneous / section 89 Allowances and expenses / subsection (2)"
+    },
+    {
+      "id": "asic_89_discretion",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "ASIC may pay an amount it thinks reasonable for costs and expenses incurred in complying with a Part requirement.",
+      "boolean_inputs": [
+        "requirementUnderPart",
+        "costsIncurred",
+        "asicThinksReasonable"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "requirementUnderPart"
+          },
+          {
+            "var": "costsIncurred"
+          },
+          {
+            "var": "asicThinksReasonable"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "89",
+      "provision_key": "v3:c41276ad8c993ec3b09c64be003143b03965c201a86a6eacf8373fc8b51980ec",
+      "extractor_version": 5,
+      "excerpt_sha256": "efdfe242421ea4ee962d54208846ef039dc31743bd727c75930f9fca321dc8a1",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 10 — Miscellaneous / section 89 Allowances and expenses / subsection (3)"
+    },
+    {
+      "id": "asic_90_expenses",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "ASIC must pay investigation expenses subject to section 91.",
+      "boolean_inputs": [
+        "division1",
+        "subject91Permits"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "division1"
+          },
+          {
+            "var": "subject91Permits"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "90",
+      "provision_key": "v3:1b5cc9a2009e93d8ab1059ea365f7273c8d3c626742d526345f7b70838cdbd24",
+      "extractor_version": 5,
+      "excerpt_sha256": "43e8f46093aad22452380c925bbe1c024c8ade4c497cb09bfce0869360cfadbe",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 10 — Miscellaneous / section 90 Expenses of investigation under Division 1"
+    },
+    {
+      "id": "asic_91_recover_order",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "ASIC may make a recovery order for a qualifying outcome in a prosecution or proceeding begun as a result of a Division 1 investigation.",
+      "boolean_inputs": [
+        "resultOfDivision1",
+        "convictionLaw",
+        "judgmentJurisdiction",
+        "convictionDivision2",
+        "judgmentDivision2"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "resultOfDivision1"
+          },
+          {
+            "or": [
+              {
+                "var": "convictionLaw"
+              },
+              {
+                "var": "judgmentJurisdiction"
+              },
+              {
+                "var": "convictionDivision2"
+              },
+              {
+                "var": "judgmentDivision2"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "91",
+      "provision_key": "v3:8a88b2260518631f0cb924f23019e832715aceaf134bf286198773b29b1c33ba",
+      "extractor_version": 5,
+      "excerpt_sha256": "0eade70d3be11674318ba537cd5cec6bf1493a30f86e7e5afdcd05afc756d9d2",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 10 — Miscellaneous / section 91 Recovery of expenses of investigation / subsection (1)"
+    },
+    {
+      "id": "asic_91_form",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An order must be in writing and specify when and how payment or reimbursement is made.",
+      "boolean_inputs": [
+        "written",
+        "specifiesWhen",
+        "specifiesHow"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "written"
+          },
+          {
+            "var": "specifiesWhen"
+          },
+          {
+            "var": "specifiesHow"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "91",
+      "provision_key": "v3:8a88b2260518631f0cb924f23019e832715aceaf134bf286198773b29b1c33ba",
+      "extractor_version": 5,
+      "excerpt_sha256": "0eade70d3be11674318ba537cd5cec6bf1493a30f86e7e5afdcd05afc756d9d2",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 10 — Miscellaneous / section 91 Recovery of expenses of investigation / subsection (2)"
+    },
+    {
+      "id": "asic_91_noncompliance",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An applicable order must be complied with. This identifies noncompliance, subject to other applicable law.",
+      "boolean_inputs": [
+        "applicableOrder",
+        "complies"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "applicableOrder"
+          },
+          {
+            "not": {
+              "var": "complies"
+            }
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "91",
+      "provision_key": "v3:8a88b2260518631f0cb924f23019e832715aceaf134bf286198773b29b1c33ba",
+      "extractor_version": 5,
+      "excerpt_sha256": "0eade70d3be11674318ba537cd5cec6bf1493a30f86e7e5afdcd05afc756d9d2",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 10 — Miscellaneous / section 91 Recovery of expenses of investigation / subsection (3)"
+    },
+    {
+      "id": "asic_91_penalty",
+      "kind": "reviewed_natural_constant",
+      "review_note": "The penalty for subsection 3 is 120 penalty units.",
+      "unit": "penalty_units",
+      "value": 120,
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "91",
+      "provision_key": "v3:8a88b2260518631f0cb924f23019e832715aceaf134bf286198773b29b1c33ba",
+      "extractor_version": 5,
+      "excerpt_sha256": "0eade70d3be11674318ba537cd5cec6bf1493a30f86e7e5afdcd05afc756d9d2",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 10 — Miscellaneous / section 91 Recovery of expenses of investigation / subsection (3)"
+    },
+    {
+      "id": "asic_91_strict",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The offence in subsection 3 is one of strict liability.",
+      "boolean_inputs": [
+        "subsection3Offence"
+      ],
+      "formula": {
+        "var": "subsection3Offence"
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "91",
+      "provision_key": "v3:8a88b2260518631f0cb924f23019e832715aceaf134bf286198773b29b1c33ba",
+      "extractor_version": 5,
+      "excerpt_sha256": "0eade70d3be11674318ba537cd5cec6bf1493a30f86e7e5afdcd05afc756d9d2",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 10 — Miscellaneous / section 91 Recovery of expenses of investigation / subsection (3A)"
+    },
+    {
+      "id": "asic_91_debt",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "ASIC may recover the unpaid amount as a debt in a court of competent jurisdiction.",
+      "boolean_inputs": [
+        "orderUnderSection",
+        "unpaid",
+        "competentCourt"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "orderUnderSection"
+          },
+          {
+            "var": "unpaid"
+          },
+          {
+            "var": "competentCourt"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "91",
+      "provision_key": "v3:8a88b2260518631f0cb924f23019e832715aceaf134bf286198773b29b1c33ba",
+      "extractor_version": 5,
+      "excerpt_sha256": "0eade70d3be11674318ba537cd5cec6bf1493a30f86e7e5afdcd05afc756d9d2",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 10 — Miscellaneous / section 91 Recovery of expenses of investigation / subsection (4)"
+    },
+    {
+      "id": "asic_91_recommendation",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A Division 1 report may include recommendations about orders under this section.",
+      "boolean_inputs": [
+        "division1Report"
+      ],
+      "formula": {
+        "var": "division1Report"
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "91",
+      "provision_key": "v3:8a88b2260518631f0cb924f23019e832715aceaf134bf286198773b29b1c33ba",
+      "extractor_version": 5,
+      "excerpt_sha256": "0eade70d3be11674318ba537cd5cec6bf1493a30f86e7e5afdcd05afc756d9d2",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 10 — Miscellaneous / section 91 Recovery of expenses of investigation / subsection (5)"
+    },
+    {
+      "id": "asic_92_protection",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Compliance or proposed compliance alone does not create liability to proceedings or liability.",
+      "boolean_inputs": [
+        "partRequirementOrPurported",
+        "compliedOrProposed",
+        "solelyBecause"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "partRequirementOrPurported"
+          },
+          {
+            "var": "compliedOrProposed"
+          },
+          {
+            "var": "solelyBecause"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "92",
+      "provision_key": "v3:11f626a6d494b16de17440cde2c2d85eed7d8a98cbce1215b7a59884652ca079",
+      "extractor_version": 5,
+      "excerpt_sha256": "a04f277f28b0b94a0da1cdee8ddf9c23840a03e8de02e314237e2daab09580e0",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 10 — Miscellaneous / section 92 Compliance with Part"
+    },
+    {
+      "id": "asic_93_generality",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Except as expressly provided, nothing in the Part limits the generality of anything else in the Part.",
+      "boolean_inputs": [
+        "expressProvision"
+      ],
+      "formula": {
+        "not": {
+          "var": "expressProvision"
+        }
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "93",
+      "provision_key": "v3:780fc088640bcbf6adb9f369d1956f9ff91dd278aa55507f84ebf7c6a1e9f841",
+      "extractor_version": 5,
+      "excerpt_sha256": "8fe027e864995e540380a0e5ebe55bee8c724a810bd41061ce576befb7421743",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 10 — Miscellaneous / section 93 Effect of Part / subsection (1)"
+    },
+    {
+      "id": "asic_93_additional",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Part functions and powers are additional to, and do not derogate from, those conferred by Commonwealth, State or Territory law.",
+      "boolean_inputs": [
+        "partFunctionOrPower",
+        "otherLaw"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "partFunctionOrPower"
+          },
+          {
+            "var": "otherLaw"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "93",
+      "provision_key": "v3:780fc088640bcbf6adb9f369d1956f9ff91dd278aa55507f84ebf7c6a1e9f841",
+      "extractor_version": 5,
+      "excerpt_sha256": "8fe027e864995e540380a0e5ebe55bee8c724a810bd41061ce576befb7421743",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 10 — Miscellaneous / section 93 Effect of Part / subsection (2)"
     }
   ]
 }

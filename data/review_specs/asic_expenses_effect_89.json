@@ -1,0 +1,155 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "89",
+  "provision_key": "v3:c41276ad8c993ec3b09c64be003143b03965c201a86a6eacf8373fc8b51980ec",
+  "provision_sha256": "efdfe242421ea4ee962d54208846ef039dc31743bd727c75930f9fca321dc8a1",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "89": {
+      "start": 0,
+      "end": 620,
+      "sha256": "efdfe242421ea4ee962d54208846ef039dc31743bd727c75930f9fca321dc8a1"
+    },
+    "89(1)": {
+      "start": 27,
+      "end": 181,
+      "sha256": "ceb9586e6b95b1e6fb2c1519574848b5a4da24e62b32cb86e26712451e8d406c"
+    },
+    "89(2)": {
+      "start": 182,
+      "end": 446,
+      "sha256": "a97fffdf05027625d52e9926e503a7acc0f359b15642df25d734678229c392dc"
+    },
+    "89(3)": {
+      "start": 447,
+      "end": 620,
+      "sha256": "5cc5846d76a25a911a0c80c7d4a6af9d2f019f65cf33a48a8ff24a3ae17c9455"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_89_examination",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "required19",
+        "appeared"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "required19"
+          },
+          {
+            "var": "appeared"
+          }
+        ]
+      },
+      "review_note": "A person appearing for examination pursuant to section 19 is entitled to prescribed allowances and expenses, if any.",
+      "passage_ids": [
+        "89(1)"
+      ]
+    },
+    {
+      "id": "asic_89_hearing",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "summons58",
+        "appeared"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "summons58"
+          },
+          {
+            "var": "appeared"
+          }
+        ]
+      },
+      "review_note": "A person appearing at a hearing pursuant to a section 58 summons is entitled to prescribed allowances and expenses, if any.",
+      "passage_ids": [
+        "89(2)"
+      ]
+    },
+    {
+      "id": "asic_89_request_payer",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "qualifying",
+        "requestedByOther"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "qualifying"
+          },
+          {
+            "var": "requestedByOther"
+          }
+        ]
+      },
+      "review_note": "The other person pays when the summons was issued at that person’s request.",
+      "passage_ids": [
+        "89(2)"
+      ]
+    },
+    {
+      "id": "asic_89_asic_payer",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "qualifying",
+        "requestedByOther"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "qualifying"
+          },
+          {
+            "not": {
+              "var": "requestedByOther"
+            }
+          }
+        ]
+      },
+      "review_note": "ASIC pays otherwise.",
+      "passage_ids": [
+        "89(2)"
+      ]
+    },
+    {
+      "id": "asic_89_discretion",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "requirementUnderPart",
+        "costsIncurred",
+        "asicThinksReasonable"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "requirementUnderPart"
+          },
+          {
+            "var": "costsIncurred"
+          },
+          {
+            "var": "asicThinksReasonable"
+          }
+        ]
+      },
+      "review_note": "ASIC may pay an amount it thinks reasonable for costs and expenses incurred in complying with a Part requirement.",
+      "passage_ids": [
+        "89(3)"
+      ]
+    }
+  ]
+}

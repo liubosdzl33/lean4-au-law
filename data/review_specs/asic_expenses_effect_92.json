@@ -1,0 +1,46 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "92",
+  "provision_key": "v3:11f626a6d494b16de17440cde2c2d85eed7d8a98cbce1215b7a59884652ca079",
+  "provision_sha256": "a04f277f28b0b94a0da1cdee8ddf9c23840a03e8de02e314237e2daab09580e0",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "92": {
+      "start": 0,
+      "end": 233,
+      "sha256": "a04f277f28b0b94a0da1cdee8ddf9c23840a03e8de02e314237e2daab09580e0"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_92_protection",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "partRequirementOrPurported",
+        "compliedOrProposed",
+        "solelyBecause"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "partRequirementOrPurported"
+          },
+          {
+            "var": "compliedOrProposed"
+          },
+          {
+            "var": "solelyBecause"
+          }
+        ]
+      },
+      "review_note": "Compliance or proposed compliance alone does not create liability to proceedings or liability.",
+      "passage_ids": [
+        "92"
+      ]
+    }
+  ]
+}

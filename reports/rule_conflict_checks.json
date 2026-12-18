@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "f8a9213ddfbb449c0f1989a937b8cdfa8fcdc788dc6f0398de727975e5545158",
+  "scenarios_sha256": "3e70fe7685d32ab7e57ebe489ce61206f7d0e6f71f2983e7699ee3ff365a0946",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -21554,6 +21554,164 @@
           "source_key": "australian-securities-and-investments-commission-act-2001",
           "provision": "88",
           "sha256": "ff69fba9ef5f0cb3a6bbb2f1a84022bb2776a7d9c94b9a142206eb7c85804a41"
+        }
+      ]
+    },
+    {
+      "id": "asic-allowance-payers",
+      "interpretation": "The hearing payer routes are mutually exclusive.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 1,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_89_asic_payer",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "89",
+          "sha256": "3a53f58cebe9519aba32513da1678e06fede24fbd6d737b84f6e37005492d7fc"
+        },
+        {
+          "id": "asic_89_request_payer",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "89",
+          "sha256": "c355b692b7823786bfada5a5eeaca0691685a4dc643a2f4cad51e3be03a5b0db"
+        }
+      ]
+    },
+    {
+      "id": "asic-allowance-entitlement",
+      "interpretation": "Examination entitlement requires appearance.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_89_examination",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "89",
+          "sha256": "f73c370b4a7ae0c6656c743e598f2bf33468a3e3deda97e1f952a142309a7614"
+        }
+      ]
+    },
+    {
+      "id": "asic-expense-discretion",
+      "interpretation": "Discretionary compliance payment requires an amount ASIC thinks reasonable.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_89_discretion",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "89",
+          "sha256": "b2e855771c4572b6af307edb987f0ad7546009097b05c0f19456ca9b94f9a297"
+        }
+      ]
+    },
+    {
+      "id": "asic-recovery-investigation",
+      "interpretation": "Recovery requires the prosecution or proceeding to result from a Division 1 investigation.",
+      "expect": "disjoint",
+      "assignments": 32,
+      "enabled": 15,
+      "barred": 16,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_91_recover_order",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "91",
+          "sha256": "33c1663df73cd35a09d3028ecb059c1af398f6f313fad254e5469b47b87a80d3"
+        }
+      ]
+    },
+    {
+      "id": "asic-recovery-form",
+      "interpretation": "An order must specify how payment or reimbursement is made.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_91_form",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "91",
+          "sha256": "f50894c7548632d550af919a4a1a1eb06310ceb6e283913230981dba9113fe75"
+        }
+      ]
+    },
+    {
+      "id": "asic-recovery-debt",
+      "interpretation": "The debt recovery route requires an unpaid amount.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_91_debt",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "91",
+          "sha256": "a1396a78948cd0b712f8be19e85b1cc666bb19d0423b18a4d09ed13ea11911a0"
+        }
+      ]
+    },
+    {
+      "id": "asic-compliance-sole-reason",
+      "interpretation": "The protection concerns liability merely because of compliance or proposed compliance.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_92_protection",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "92",
+          "sha256": "816b85f89726a750cefe01b74ac87c08422af9ebdda1bdecee70a386910500a1"
+        }
+      ]
+    },
+    {
+      "id": "asic-generality-exception",
+      "interpretation": "An applicable express limitation overrides the generality rule.",
+      "expect": "disjoint",
+      "assignments": 2,
+      "enabled": 1,
+      "barred": 1,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_93_generality",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "93",
+          "sha256": "48d25415ac7094dd9efa6f26a3db6cfbc0182ff1113f60b5a61511ec58928651"
         }
       ]
     }

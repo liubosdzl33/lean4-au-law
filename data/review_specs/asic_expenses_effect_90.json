@@ -1,0 +1,42 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "90",
+  "provision_key": "v3:1b5cc9a2009e93d8ab1059ea365f7273c8d3c626742d526345f7b70838cdbd24",
+  "provision_sha256": "43e8f46093aad22452380c925bbe1c024c8ade4c497cb09bfce0869360cfadbe",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "90": {
+      "start": 0,
+      "end": 116,
+      "sha256": "43e8f46093aad22452380c925bbe1c024c8ade4c497cb09bfce0869360cfadbe"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_90_expenses",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "division1",
+        "subject91Permits"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "division1"
+          },
+          {
+            "var": "subject91Permits"
+          }
+        ]
+      },
+      "review_note": "ASIC must pay investigation expenses subject to section 91.",
+      "passage_ids": [
+        "90"
+      ]
+    }
+  ]
+}

@@ -5213,3 +5213,10 @@ The [authority model](../docs/ASIC_AUTHORITY_AND_SERVICE.md) adds sections
 84–88. The [interaction checks](rule_conflict_checks.json) screen corporate
 roles, evidence requests, Division 6 exclusion, reasonable belief, production
 timing and examination scope. These checks cover configured interactions only.
+
+## ASIC expenses and effect
+
+The [expenses model](../docs/ASIC_EXPENSES_AND_EFFECT.md) adds sections
+89–93. The [interaction checks](rule_conflict_checks.json) screen payer
+selection, investigation outcomes, order form, unpaid debt, compliance
+protection and express limitations. These checks cover configured interactions only.

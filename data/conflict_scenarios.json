@@ -36121,6 +36121,252 @@
       },
       "expect": "disjoint",
       "interpretation": "Section 88(2) applies the listed provisions to examinations."
+    },
+    {
+      "id": "asic-allowance-payers",
+      "variables": [
+        "qualifying",
+        "requester"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_89_request_payer",
+          "inputs": {
+            "qualifying": {
+              "var": "qualifying"
+            },
+            "requestedByOther": {
+              "var": "requester"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "asic_89_asic_payer",
+          "inputs": {
+            "qualifying": {
+              "var": "qualifying"
+            },
+            "requestedByOther": {
+              "var": "requester"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The hearing payer routes are mutually exclusive."
+    },
+    {
+      "id": "asic-allowance-entitlement",
+      "variables": [
+        "required",
+        "appeared"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_89_examination",
+          "inputs": {
+            "required19": {
+              "var": "required"
+            },
+            "appeared": {
+              "var": "appeared"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "appeared"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Examination entitlement requires appearance."
+    },
+    {
+      "id": "asic-expense-discretion",
+      "variables": [
+        "requirement",
+        "incurred",
+        "reasonable"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_89_discretion",
+          "inputs": {
+            "requirementUnderPart": {
+              "var": "requirement"
+            },
+            "costsIncurred": {
+              "var": "incurred"
+            },
+            "asicThinksReasonable": {
+              "var": "reasonable"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "reasonable"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Discretionary compliance payment requires an amount ASIC thinks reasonable."
+    },
+    {
+      "id": "asic-recovery-investigation",
+      "variables": [
+        "result",
+        "conviction",
+        "judgment",
+        "divconv",
+        "divjudg"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_91_recover_order",
+          "inputs": {
+            "resultOfDivision1": {
+              "var": "result"
+            },
+            "convictionLaw": {
+              "var": "conviction"
+            },
+            "judgmentJurisdiction": {
+              "var": "judgment"
+            },
+            "convictionDivision2": {
+              "var": "divconv"
+            },
+            "judgmentDivision2": {
+              "var": "divjudg"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "result"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Recovery requires the prosecution or proceeding to result from a Division 1 investigation."
+    },
+    {
+      "id": "asic-recovery-form",
+      "variables": [
+        "written",
+        "when",
+        "how"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_91_form",
+          "inputs": {
+            "written": {
+              "var": "written"
+            },
+            "specifiesWhen": {
+              "var": "when"
+            },
+            "specifiesHow": {
+              "var": "how"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "how"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "An order must specify how payment or reimbursement is made."
+    },
+    {
+      "id": "asic-recovery-debt",
+      "variables": [
+        "order",
+        "unpaid",
+        "court"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_91_debt",
+          "inputs": {
+            "orderUnderSection": {
+              "var": "order"
+            },
+            "unpaid": {
+              "var": "unpaid"
+            },
+            "competentCourt": {
+              "var": "court"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "unpaid"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The debt recovery route requires an unpaid amount."
+    },
+    {
+      "id": "asic-compliance-sole-reason",
+      "variables": [
+        "requirement",
+        "complied",
+        "solely"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_92_protection",
+          "inputs": {
+            "partRequirementOrPurported": {
+              "var": "requirement"
+            },
+            "compliedOrProposed": {
+              "var": "complied"
+            },
+            "solelyBecause": {
+              "var": "solely"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "solely"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The protection concerns liability merely because of compliance or proposed compliance."
+    },
+    {
+      "id": "asic-generality-exception",
+      "variables": [
+        "express"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_93_generality",
+          "inputs": {
+            "expressProvision": {
+              "var": "express"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "express"
+      },
+      "expect": "disjoint",
+      "interpretation": "An applicable express limitation overrides the generality rule."
     }
   ]
 }

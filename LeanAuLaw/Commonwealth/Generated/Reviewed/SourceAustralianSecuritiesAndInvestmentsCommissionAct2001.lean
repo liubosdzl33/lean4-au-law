@@ -13603,6 +13603,297 @@ theorem asic_88_evidence_depends_on_listedProvision :
 theorem asic_88_evidence_rejecting_assignment :
     asic_88_evidence false false = false := rfl
 
+/- Reviewed on 2026-12-18. A person appearing for examination pursuant to section 19 is entitled to prescribed allowances and expenses, if any.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 10 — Miscellaneous / section 89 Allowances and expenses / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: efdfe242421ea4ee962d54208846ef039dc31743bd727c75930f9fca321dc8a1. -/
+def asic_89_examination (required19 appeared : Bool) : Bool :=
+  (required19 && appeared)
+theorem asic_89_examination_satisfying_assignment :
+    asic_89_examination true true = true := rfl
+theorem asic_89_examination_depends_on_required19 :
+    (asic_89_examination false true = false) ∧
+      asic_89_examination true true = true := by constructor <;> rfl
+theorem asic_89_examination_depends_on_appeared :
+    (asic_89_examination true false = false) ∧
+      asic_89_examination true true = true := by constructor <;> rfl
+theorem asic_89_examination_rejecting_assignment :
+    asic_89_examination false false = false := rfl
+
+/- Reviewed on 2026-12-18. A person appearing at a hearing pursuant to a section 58 summons is entitled to prescribed allowances and expenses, if any.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 10 — Miscellaneous / section 89 Allowances and expenses / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: efdfe242421ea4ee962d54208846ef039dc31743bd727c75930f9fca321dc8a1. -/
+def asic_89_hearing (summons58 appeared : Bool) : Bool :=
+  (summons58 && appeared)
+theorem asic_89_hearing_satisfying_assignment :
+    asic_89_hearing true true = true := rfl
+theorem asic_89_hearing_depends_on_summons58 :
+    (asic_89_hearing false true = false) ∧
+      asic_89_hearing true true = true := by constructor <;> rfl
+theorem asic_89_hearing_depends_on_appeared :
+    (asic_89_hearing true false = false) ∧
+      asic_89_hearing true true = true := by constructor <;> rfl
+theorem asic_89_hearing_rejecting_assignment :
+    asic_89_hearing false false = false := rfl
+
+/- Reviewed on 2026-12-18. The other person pays when the summons was issued at that person’s request.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 10 — Miscellaneous / section 89 Allowances and expenses / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: efdfe242421ea4ee962d54208846ef039dc31743bd727c75930f9fca321dc8a1. -/
+def asic_89_request_payer (qualifying requestedByOther : Bool) : Bool :=
+  (qualifying && requestedByOther)
+theorem asic_89_request_payer_satisfying_assignment :
+    asic_89_request_payer true true = true := rfl
+theorem asic_89_request_payer_depends_on_qualifying :
+    (asic_89_request_payer false true = false) ∧
+      asic_89_request_payer true true = true := by constructor <;> rfl
+theorem asic_89_request_payer_depends_on_requestedByOther :
+    (asic_89_request_payer true false = false) ∧
+      asic_89_request_payer true true = true := by constructor <;> rfl
+theorem asic_89_request_payer_rejecting_assignment :
+    asic_89_request_payer false false = false := rfl
+
+/- Reviewed on 2026-12-18. ASIC pays otherwise.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 10 — Miscellaneous / section 89 Allowances and expenses / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: efdfe242421ea4ee962d54208846ef039dc31743bd727c75930f9fca321dc8a1. -/
+def asic_89_asic_payer (qualifying requestedByOther : Bool) : Bool :=
+  (qualifying && (!requestedByOther))
+theorem asic_89_asic_payer_satisfying_assignment :
+    asic_89_asic_payer true false = true := rfl
+theorem asic_89_asic_payer_depends_on_qualifying :
+    (asic_89_asic_payer false false = false) ∧
+      asic_89_asic_payer true false = true := by constructor <;> rfl
+theorem asic_89_asic_payer_depends_on_requestedByOther :
+    (asic_89_asic_payer true false = true) ∧
+      asic_89_asic_payer true true = false := by constructor <;> rfl
+theorem asic_89_asic_payer_rejecting_assignment :
+    asic_89_asic_payer false false = false := rfl
+
+/- Reviewed on 2026-12-18. ASIC may pay an amount it thinks reasonable for costs and expenses incurred in complying with a Part requirement.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 10 — Miscellaneous / section 89 Allowances and expenses / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: efdfe242421ea4ee962d54208846ef039dc31743bd727c75930f9fca321dc8a1. -/
+def asic_89_discretion (requirementUnderPart costsIncurred asicThinksReasonable : Bool) : Bool :=
+  (requirementUnderPart && costsIncurred && asicThinksReasonable)
+theorem asic_89_discretion_satisfying_assignment :
+    asic_89_discretion true true true = true := rfl
+theorem asic_89_discretion_depends_on_requirementUnderPart :
+    (asic_89_discretion false true true = false) ∧
+      asic_89_discretion true true true = true := by constructor <;> rfl
+theorem asic_89_discretion_depends_on_costsIncurred :
+    (asic_89_discretion true false true = false) ∧
+      asic_89_discretion true true true = true := by constructor <;> rfl
+theorem asic_89_discretion_depends_on_asicThinksReasonable :
+    (asic_89_discretion true true false = false) ∧
+      asic_89_discretion true true true = true := by constructor <;> rfl
+theorem asic_89_discretion_rejecting_assignment :
+    asic_89_discretion false false false = false := rfl
+
+/- Reviewed on 2026-12-18. ASIC must pay investigation expenses subject to section 91.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 10 — Miscellaneous / section 90 Expenses of investigation under Division 1.
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 43e8f46093aad22452380c925bbe1c024c8ade4c497cb09bfce0869360cfadbe. -/
+def asic_90_expenses (division1 subject91Permits : Bool) : Bool :=
+  (division1 && subject91Permits)
+theorem asic_90_expenses_satisfying_assignment :
+    asic_90_expenses true true = true := rfl
+theorem asic_90_expenses_depends_on_division1 :
+    (asic_90_expenses false true = false) ∧
+      asic_90_expenses true true = true := by constructor <;> rfl
+theorem asic_90_expenses_depends_on_subject91Permits :
+    (asic_90_expenses true false = false) ∧
+      asic_90_expenses true true = true := by constructor <;> rfl
+theorem asic_90_expenses_rejecting_assignment :
+    asic_90_expenses false false = false := rfl
+
+/- Reviewed on 2026-12-18. ASIC may make a recovery order for a qualifying outcome in a prosecution or proceeding begun as a result of a Division 1 investigation.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 10 — Miscellaneous / section 91 Recovery of expenses of investigation / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 0eade70d3be11674318ba537cd5cec6bf1493a30f86e7e5afdcd05afc756d9d2. -/
+def asic_91_recover_order (resultOfDivision1 convictionLaw judgmentJurisdiction convictionDivision2 judgmentDivision2 : Bool) : Bool :=
+  (resultOfDivision1 && (convictionLaw || judgmentJurisdiction || convictionDivision2 || judgmentDivision2))
+theorem asic_91_recover_order_satisfying_assignment :
+    asic_91_recover_order true false false false true = true := rfl
+theorem asic_91_recover_order_depends_on_resultOfDivision1 :
+    (asic_91_recover_order false false false false true = false) ∧
+      asic_91_recover_order true false false false true = true := by constructor <;> rfl
+theorem asic_91_recover_order_depends_on_convictionLaw :
+    (asic_91_recover_order true false false false false = false) ∧
+      asic_91_recover_order true true false false false = true := by constructor <;> rfl
+theorem asic_91_recover_order_depends_on_judgmentJurisdiction :
+    (asic_91_recover_order true false false false false = false) ∧
+      asic_91_recover_order true false true false false = true := by constructor <;> rfl
+theorem asic_91_recover_order_depends_on_convictionDivision2 :
+    (asic_91_recover_order true false false false false = false) ∧
+      asic_91_recover_order true false false true false = true := by constructor <;> rfl
+theorem asic_91_recover_order_depends_on_judgmentDivision2 :
+    (asic_91_recover_order true false false false false = false) ∧
+      asic_91_recover_order true false false false true = true := by constructor <;> rfl
+theorem asic_91_recover_order_rejecting_assignment :
+    asic_91_recover_order false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. An order must be in writing and specify when and how payment or reimbursement is made.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 10 — Miscellaneous / section 91 Recovery of expenses of investigation / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 0eade70d3be11674318ba537cd5cec6bf1493a30f86e7e5afdcd05afc756d9d2. -/
+def asic_91_form (written specifiesWhen specifiesHow : Bool) : Bool :=
+  (written && specifiesWhen && specifiesHow)
+theorem asic_91_form_satisfying_assignment :
+    asic_91_form true true true = true := rfl
+theorem asic_91_form_depends_on_written :
+    (asic_91_form false true true = false) ∧
+      asic_91_form true true true = true := by constructor <;> rfl
+theorem asic_91_form_depends_on_specifiesWhen :
+    (asic_91_form true false true = false) ∧
+      asic_91_form true true true = true := by constructor <;> rfl
+theorem asic_91_form_depends_on_specifiesHow :
+    (asic_91_form true true false = false) ∧
+      asic_91_form true true true = true := by constructor <;> rfl
+theorem asic_91_form_rejecting_assignment :
+    asic_91_form false false false = false := rfl
+
+/- Reviewed on 2026-12-18. An applicable order must be complied with. This identifies noncompliance, subject to other applicable law.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 10 — Miscellaneous / section 91 Recovery of expenses of investigation / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 0eade70d3be11674318ba537cd5cec6bf1493a30f86e7e5afdcd05afc756d9d2. -/
+def asic_91_noncompliance (applicableOrder complies : Bool) : Bool :=
+  (applicableOrder && (!complies))
+theorem asic_91_noncompliance_satisfying_assignment :
+    asic_91_noncompliance true false = true := rfl
+theorem asic_91_noncompliance_depends_on_applicableOrder :
+    (asic_91_noncompliance false false = false) ∧
+      asic_91_noncompliance true false = true := by constructor <;> rfl
+theorem asic_91_noncompliance_depends_on_complies :
+    (asic_91_noncompliance true false = true) ∧
+      asic_91_noncompliance true true = false := by constructor <;> rfl
+theorem asic_91_noncompliance_rejecting_assignment :
+    asic_91_noncompliance false false = false := rfl
+
+/- Reviewed on 2026-12-18. The penalty for subsection 3 is 120 penalty units.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 10 — Miscellaneous / section 91 Recovery of expenses of investigation / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 0eade70d3be11674318ba537cd5cec6bf1493a30f86e7e5afdcd05afc756d9d2. -/
+/-- The source amount is expressed in penalty_units. -/
+def asic_91_penalty : Nat := 120
+theorem asic_91_penalty_equals_120 : asic_91_penalty = 120 := rfl
+
+/- Reviewed on 2026-12-18. The offence in subsection 3 is one of strict liability.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 10 — Miscellaneous / section 91 Recovery of expenses of investigation / subsection (3A).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 0eade70d3be11674318ba537cd5cec6bf1493a30f86e7e5afdcd05afc756d9d2. -/
+def asic_91_strict (subsection3Offence : Bool) : Bool :=
+  subsection3Offence
+theorem asic_91_strict_satisfying_assignment :
+    asic_91_strict true = true := rfl
+theorem asic_91_strict_depends_on_subsection3Offence :
+    (asic_91_strict false = false) ∧
+      asic_91_strict true = true := by constructor <;> rfl
+theorem asic_91_strict_rejecting_assignment :
+    asic_91_strict false = false := rfl
+
+/- Reviewed on 2026-12-18. ASIC may recover the unpaid amount as a debt in a court of competent jurisdiction.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 10 — Miscellaneous / section 91 Recovery of expenses of investigation / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 0eade70d3be11674318ba537cd5cec6bf1493a30f86e7e5afdcd05afc756d9d2. -/
+def asic_91_debt (orderUnderSection unpaid competentCourt : Bool) : Bool :=
+  (orderUnderSection && unpaid && competentCourt)
+theorem asic_91_debt_satisfying_assignment :
+    asic_91_debt true true true = true := rfl
+theorem asic_91_debt_depends_on_orderUnderSection :
+    (asic_91_debt false true true = false) ∧
+      asic_91_debt true true true = true := by constructor <;> rfl
+theorem asic_91_debt_depends_on_unpaid :
+    (asic_91_debt true false true = false) ∧
+      asic_91_debt true true true = true := by constructor <;> rfl
+theorem asic_91_debt_depends_on_competentCourt :
+    (asic_91_debt true true false = false) ∧
+      asic_91_debt true true true = true := by constructor <;> rfl
+theorem asic_91_debt_rejecting_assignment :
+    asic_91_debt false false false = false := rfl
+
+/- Reviewed on 2026-12-18. A Division 1 report may include recommendations about orders under this section.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 10 — Miscellaneous / section 91 Recovery of expenses of investigation / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 0eade70d3be11674318ba537cd5cec6bf1493a30f86e7e5afdcd05afc756d9d2. -/
+def asic_91_recommendation (division1Report : Bool) : Bool :=
+  division1Report
+theorem asic_91_recommendation_satisfying_assignment :
+    asic_91_recommendation true = true := rfl
+theorem asic_91_recommendation_depends_on_division1Report :
+    (asic_91_recommendation false = false) ∧
+      asic_91_recommendation true = true := by constructor <;> rfl
+theorem asic_91_recommendation_rejecting_assignment :
+    asic_91_recommendation false = false := rfl
+
+/- Reviewed on 2026-12-18. Compliance or proposed compliance alone does not create liability to proceedings or liability.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 10 — Miscellaneous / section 92 Compliance with Part.
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: a04f277f28b0b94a0da1cdee8ddf9c23840a03e8de02e314237e2daab09580e0. -/
+def asic_92_protection (partRequirementOrPurported compliedOrProposed solelyBecause : Bool) : Bool :=
+  (partRequirementOrPurported && compliedOrProposed && solelyBecause)
+theorem asic_92_protection_satisfying_assignment :
+    asic_92_protection true true true = true := rfl
+theorem asic_92_protection_depends_on_partRequirementOrPurported :
+    (asic_92_protection false true true = false) ∧
+      asic_92_protection true true true = true := by constructor <;> rfl
+theorem asic_92_protection_depends_on_compliedOrProposed :
+    (asic_92_protection true false true = false) ∧
+      asic_92_protection true true true = true := by constructor <;> rfl
+theorem asic_92_protection_depends_on_solelyBecause :
+    (asic_92_protection true true false = false) ∧
+      asic_92_protection true true true = true := by constructor <;> rfl
+theorem asic_92_protection_rejecting_assignment :
+    asic_92_protection false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Except as expressly provided, nothing in the Part limits the generality of anything else in the Part.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 10 — Miscellaneous / section 93 Effect of Part / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 8fe027e864995e540380a0e5ebe55bee8c724a810bd41061ce576befb7421743. -/
+def asic_93_generality (expressProvision : Bool) : Bool :=
+  (!expressProvision)
+theorem asic_93_generality_satisfying_assignment :
+    asic_93_generality false = true := rfl
+theorem asic_93_generality_depends_on_expressProvision :
+    (asic_93_generality false = true) ∧
+      asic_93_generality true = false := by constructor <;> rfl
+theorem asic_93_generality_rejecting_assignment :
+    asic_93_generality true = false := rfl
+
+/- Reviewed on 2026-12-18. Part functions and powers are additional to, and do not derogate from, those conferred by Commonwealth, State or Territory law.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 10 — Miscellaneous / section 93 Effect of Part / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 8fe027e864995e540380a0e5ebe55bee8c724a810bd41061ce576befb7421743. -/
+def asic_93_additional (partFunctionOrPower otherLaw : Bool) : Bool :=
+  (partFunctionOrPower && otherLaw)
+theorem asic_93_additional_satisfying_assignment :
+    asic_93_additional true true = true := rfl
+theorem asic_93_additional_depends_on_partFunctionOrPower :
+    (asic_93_additional false true = false) ∧
+      asic_93_additional true true = true := by constructor <;> rfl
+theorem asic_93_additional_depends_on_otherLaw :
+    (asic_93_additional true false = false) ∧
+      asic_93_additional true true = true := by constructor <;> rfl
+theorem asic_93_additional_rejecting_assignment :
+    asic_93_additional false false = false := rfl
+
 def asic_12da_base_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
     match inputs with
@@ -21222,5 +21513,185 @@ theorem asic_88_evidence_input_assignments_are_distinct : (booleanAssignments 2)
 theorem asic_88_evidence_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
 theorem asic_88_evidence_truth_table_true_count : booleanTrueCount asic_88_evidence_truth_table = 1 := by decide
 theorem asic_88_evidence_truth_table_false_count : booleanFalseCount asic_88_evidence_truth_table = 3 := by decide
+
+def asic_89_examination_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [required19, appeared] =>
+        asic_89_examination required19 appeared
+    | _ => false)
+theorem asic_89_examination_truth_table_row_count : asic_89_examination_truth_table.length = 4 := by simp [asic_89_examination_truth_table, booleanAssignments_length]
+theorem asic_89_examination_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_89_examination_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_89_examination_truth_table_true_count : booleanTrueCount asic_89_examination_truth_table = 1 := by decide
+theorem asic_89_examination_truth_table_false_count : booleanFalseCount asic_89_examination_truth_table = 3 := by decide
+
+def asic_89_hearing_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [summons58, appeared] =>
+        asic_89_hearing summons58 appeared
+    | _ => false)
+theorem asic_89_hearing_truth_table_row_count : asic_89_hearing_truth_table.length = 4 := by simp [asic_89_hearing_truth_table, booleanAssignments_length]
+theorem asic_89_hearing_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_89_hearing_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_89_hearing_truth_table_true_count : booleanTrueCount asic_89_hearing_truth_table = 1 := by decide
+theorem asic_89_hearing_truth_table_false_count : booleanFalseCount asic_89_hearing_truth_table = 3 := by decide
+
+def asic_89_request_payer_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [qualifying, requestedByOther] =>
+        asic_89_request_payer qualifying requestedByOther
+    | _ => false)
+theorem asic_89_request_payer_truth_table_row_count : asic_89_request_payer_truth_table.length = 4 := by simp [asic_89_request_payer_truth_table, booleanAssignments_length]
+theorem asic_89_request_payer_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_89_request_payer_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_89_request_payer_truth_table_true_count : booleanTrueCount asic_89_request_payer_truth_table = 1 := by decide
+theorem asic_89_request_payer_truth_table_false_count : booleanFalseCount asic_89_request_payer_truth_table = 3 := by decide
+
+def asic_89_asic_payer_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [qualifying, requestedByOther] =>
+        asic_89_asic_payer qualifying requestedByOther
+    | _ => false)
+theorem asic_89_asic_payer_truth_table_row_count : asic_89_asic_payer_truth_table.length = 4 := by simp [asic_89_asic_payer_truth_table, booleanAssignments_length]
+theorem asic_89_asic_payer_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_89_asic_payer_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_89_asic_payer_truth_table_true_count : booleanTrueCount asic_89_asic_payer_truth_table = 1 := by decide
+theorem asic_89_asic_payer_truth_table_false_count : booleanFalseCount asic_89_asic_payer_truth_table = 3 := by decide
+
+def asic_89_discretion_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [requirementUnderPart, costsIncurred, asicThinksReasonable] =>
+        asic_89_discretion requirementUnderPart costsIncurred asicThinksReasonable
+    | _ => false)
+theorem asic_89_discretion_truth_table_row_count : asic_89_discretion_truth_table.length = 8 := by simp [asic_89_discretion_truth_table, booleanAssignments_length]
+theorem asic_89_discretion_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_89_discretion_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_89_discretion_truth_table_true_count : booleanTrueCount asic_89_discretion_truth_table = 1 := by decide
+theorem asic_89_discretion_truth_table_false_count : booleanFalseCount asic_89_discretion_truth_table = 7 := by decide
+
+def asic_90_expenses_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [division1, subject91Permits] =>
+        asic_90_expenses division1 subject91Permits
+    | _ => false)
+theorem asic_90_expenses_truth_table_row_count : asic_90_expenses_truth_table.length = 4 := by simp [asic_90_expenses_truth_table, booleanAssignments_length]
+theorem asic_90_expenses_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_90_expenses_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_90_expenses_truth_table_true_count : booleanTrueCount asic_90_expenses_truth_table = 1 := by decide
+theorem asic_90_expenses_truth_table_false_count : booleanFalseCount asic_90_expenses_truth_table = 3 := by decide
+
+def asic_91_recover_order_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [resultOfDivision1, convictionLaw, judgmentJurisdiction, convictionDivision2, judgmentDivision2] =>
+        asic_91_recover_order resultOfDivision1 convictionLaw judgmentJurisdiction convictionDivision2 judgmentDivision2
+    | _ => false)
+theorem asic_91_recover_order_truth_table_row_count : asic_91_recover_order_truth_table.length = 32 := by simp [asic_91_recover_order_truth_table, booleanAssignments_length]
+theorem asic_91_recover_order_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem asic_91_recover_order_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem asic_91_recover_order_truth_table_true_count : booleanTrueCount asic_91_recover_order_truth_table = 15 := by decide
+theorem asic_91_recover_order_truth_table_false_count : booleanFalseCount asic_91_recover_order_truth_table = 17 := by decide
+
+def asic_91_form_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [written, specifiesWhen, specifiesHow] =>
+        asic_91_form written specifiesWhen specifiesHow
+    | _ => false)
+theorem asic_91_form_truth_table_row_count : asic_91_form_truth_table.length = 8 := by simp [asic_91_form_truth_table, booleanAssignments_length]
+theorem asic_91_form_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_91_form_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_91_form_truth_table_true_count : booleanTrueCount asic_91_form_truth_table = 1 := by decide
+theorem asic_91_form_truth_table_false_count : booleanFalseCount asic_91_form_truth_table = 7 := by decide
+
+def asic_91_noncompliance_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [applicableOrder, complies] =>
+        asic_91_noncompliance applicableOrder complies
+    | _ => false)
+theorem asic_91_noncompliance_truth_table_row_count : asic_91_noncompliance_truth_table.length = 4 := by simp [asic_91_noncompliance_truth_table, booleanAssignments_length]
+theorem asic_91_noncompliance_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_91_noncompliance_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_91_noncompliance_truth_table_true_count : booleanTrueCount asic_91_noncompliance_truth_table = 1 := by decide
+theorem asic_91_noncompliance_truth_table_false_count : booleanFalseCount asic_91_noncompliance_truth_table = 3 := by decide
+
+def asic_91_strict_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [subsection3Offence] =>
+        asic_91_strict subsection3Offence
+    | _ => false)
+theorem asic_91_strict_truth_table_row_count : asic_91_strict_truth_table.length = 2 := by simp [asic_91_strict_truth_table, booleanAssignments_length]
+theorem asic_91_strict_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem asic_91_strict_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem asic_91_strict_truth_table_true_count : booleanTrueCount asic_91_strict_truth_table = 1 := by decide
+theorem asic_91_strict_truth_table_false_count : booleanFalseCount asic_91_strict_truth_table = 1 := by decide
+
+def asic_91_debt_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [orderUnderSection, unpaid, competentCourt] =>
+        asic_91_debt orderUnderSection unpaid competentCourt
+    | _ => false)
+theorem asic_91_debt_truth_table_row_count : asic_91_debt_truth_table.length = 8 := by simp [asic_91_debt_truth_table, booleanAssignments_length]
+theorem asic_91_debt_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_91_debt_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_91_debt_truth_table_true_count : booleanTrueCount asic_91_debt_truth_table = 1 := by decide
+theorem asic_91_debt_truth_table_false_count : booleanFalseCount asic_91_debt_truth_table = 7 := by decide
+
+def asic_91_recommendation_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [division1Report] =>
+        asic_91_recommendation division1Report
+    | _ => false)
+theorem asic_91_recommendation_truth_table_row_count : asic_91_recommendation_truth_table.length = 2 := by simp [asic_91_recommendation_truth_table, booleanAssignments_length]
+theorem asic_91_recommendation_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem asic_91_recommendation_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem asic_91_recommendation_truth_table_true_count : booleanTrueCount asic_91_recommendation_truth_table = 1 := by decide
+theorem asic_91_recommendation_truth_table_false_count : booleanFalseCount asic_91_recommendation_truth_table = 1 := by decide
+
+def asic_92_protection_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [partRequirementOrPurported, compliedOrProposed, solelyBecause] =>
+        asic_92_protection partRequirementOrPurported compliedOrProposed solelyBecause
+    | _ => false)
+theorem asic_92_protection_truth_table_row_count : asic_92_protection_truth_table.length = 8 := by simp [asic_92_protection_truth_table, booleanAssignments_length]
+theorem asic_92_protection_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_92_protection_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_92_protection_truth_table_true_count : booleanTrueCount asic_92_protection_truth_table = 1 := by decide
+theorem asic_92_protection_truth_table_false_count : booleanFalseCount asic_92_protection_truth_table = 7 := by decide
+
+def asic_93_generality_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [expressProvision] =>
+        asic_93_generality expressProvision
+    | _ => false)
+theorem asic_93_generality_truth_table_row_count : asic_93_generality_truth_table.length = 2 := by simp [asic_93_generality_truth_table, booleanAssignments_length]
+theorem asic_93_generality_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem asic_93_generality_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem asic_93_generality_truth_table_true_count : booleanTrueCount asic_93_generality_truth_table = 1 := by decide
+theorem asic_93_generality_truth_table_false_count : booleanFalseCount asic_93_generality_truth_table = 1 := by decide
+
+def asic_93_additional_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [partFunctionOrPower, otherLaw] =>
+        asic_93_additional partFunctionOrPower otherLaw
+    | _ => false)
+theorem asic_93_additional_truth_table_row_count : asic_93_additional_truth_table.length = 4 := by simp [asic_93_additional_truth_table, booleanAssignments_length]
+theorem asic_93_additional_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_93_additional_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_93_additional_truth_table_true_count : booleanTrueCount asic_93_additional_truth_table = 1 := by decide
+theorem asic_93_additional_truth_table_false_count : booleanFalseCount asic_93_additional_truth_table = 3 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

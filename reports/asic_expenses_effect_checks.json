@@ -1,0 +1,106 @@
+{
+  "model_sha256": "5792d94203ba8c7f0efab2608ab93da135382041fc319f1f24c236d4159aaa26",
+  "spec_sha256": {
+    "89": "e7361a961570a3e2805bb1c45d4fd30c81cc3a025d92a22c3f7d47223425df1d",
+    "90": "909308c5f8e20f8cc3a8a6a7a73107492c71eb6c5c749d918a718f40f4ed9d66",
+    "91": "13a5e4554e1c564e84c9ce8848066c9a089f6fc5d6840799d8fbfd8d75dd2bda",
+    "92": "8759fd5b04c3a83ba288114ca3d89d1f161148c0f3567214ebaf091a84c59ad1",
+    "93": "05057beb3ad56679a1a1c69b2d57a3d0bd65ef081d7c9a9b6e13c9df2096bdce"
+  },
+  "draft_sha256": "9011a9c750831f0db6cac61e9e207715095fe527061395928de1f63a71d0a628",
+  "checks": [
+    {
+      "scenario": "exam89",
+      "assignments": 8
+    },
+    {
+      "scenario": "hearing89",
+      "assignments": 8
+    },
+    {
+      "scenario": "payer89",
+      "assignments": 8
+    },
+    {
+      "scenario": "discretion89",
+      "assignments": 8
+    },
+    {
+      "scenario": "protection92",
+      "assignments": 8
+    },
+    {
+      "scenario": "form91",
+      "assignments": 8
+    },
+    {
+      "scenario": "expense90",
+      "assignments": 4
+    },
+    {
+      "scenario": "noncompliance91",
+      "assignments": 4
+    },
+    {
+      "scenario": "additional93",
+      "assignments": 4
+    },
+    {
+      "scenario": "trigger91",
+      "assignments": 10
+    },
+    {
+      "scenario": "order91",
+      "assignments": 80
+    },
+    {
+      "scenario": "debt91",
+      "assignments": 20
+    },
+    {
+      "scenario": "strict91",
+      "assignments": 2
+    },
+    {
+      "scenario": "recommend91",
+      "assignments": 2
+    },
+    {
+      "scenario": "generality93",
+      "assignments": 2
+    },
+    {
+      "scenario": "penalty91",
+      "assignments": 1
+    }
+  ],
+  "draft_review": [
+    {
+      "provision": "89",
+      "note": "The draft merges prescribed entitlements with discretionary compliance costs and omits the hearing payer distinction."
+    },
+    {
+      "provision": "90",
+      "note": "The duty concerns Division 1 investigations and is subject to section 91."
+    },
+    {
+      "provision": "91",
+      "note": "The draft omits the broader qualifying outcomes, order forms, written terms, penalty, debt recovery and report recommendations."
+    },
+    {
+      "provision": "92",
+      "note": "The protection also covers purported requirements and proposed compliance. It applies only to liability arising merely from compliance."
+    },
+    {
+      "provision": "93",
+      "note": "The generality rule is subject to express provision. Additional powers include those under Commonwealth, State and Territory law."
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 2231,
+    "generated_tokens": 786,
+    "load_duration_ns": 680766834,
+    "total_duration_ns": 8614347089
+  },
+  "limits": "Qualifying outcomes, amounts and section 91 conditions are supplied. Finite checks do not establish legal correctness."
+}

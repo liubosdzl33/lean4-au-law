@@ -1,0 +1,80 @@
+{
+  "model_sha256": "af7faccfeb98441bf59955aac3c20ba1b9ea6c52efd580195fee2b29320cf375",
+  "scope_pins_sha256": "748efc0e866bdaef574037b163f8c198e7521af99f536d5eb9f8bb31a754b51f",
+  "scope": "Selected sections 136–142A. Authority, grounds, timing, consent and reasonable excuse are supplied.",
+  "limits": "Finite checks cover encoded routes and powers. They do not determine liability or establish legal fidelity.",
+  "checks": [
+    {
+      "scenario": "groundA",
+      "assignments": 256
+    },
+    {
+      "scenario": "groundB",
+      "assignments": 256
+    },
+    {
+      "scenario": "groundC",
+      "assignments": 256
+    },
+    {
+      "scenario": "groundD",
+      "assignments": 256
+    },
+    {
+      "scenario": "groundE",
+      "assignments": 256
+    },
+    {
+      "scenario": "notice24Purpose",
+      "assignments": 256
+    },
+    {
+      "scenario": "noticeForm",
+      "assignments": 32
+    },
+    {
+      "scenario": "mannerCompliant",
+      "assignments": 8
+    },
+    {
+      "scenario": "compensationApplicationPermitted",
+      "assignments": 8
+    },
+    {
+      "scenario": "compensationOrderPermitted",
+      "assignments": 4
+    },
+    {
+      "scenario": "restraintApplicationPermitted",
+      "assignments": 8
+    },
+    {
+      "scenario": "restraintOrderPermitted",
+      "assignments": 4
+    },
+    {
+      "scenario": "prohibitedEntry",
+      "assignments": 16
+    },
+    {
+      "scenario": "dutyToPermit",
+      "assignments": 2
+    },
+    {
+      "scenario": "entryPermitted",
+      "assignments": 128
+    },
+    {
+      "scenario": "noticedEntry24",
+      "assignments": 64
+    },
+    {
+      "scenario": "noticedEntry48",
+      "assignments": 64
+    },
+    {
+      "scenario": "restraintBlocksPurpose",
+      "assignments": 16
+    }
+  ]
+}

@@ -214,6 +214,14 @@ HEADINGS = {
     "134": "Payment of rent into Rent Special Account",
     "135": "Repair provisions not applicable to certain damage",
     "136": "Access to room",
+    "137": "Grounds for entry of a room",
+    "138": "Manner of entry",
+    "139": "What must be in a notice of entry?",
+    "140": "Resident has duty to permit entry",
+    "141": "What if damage is caused during entry?",
+    "142": "What if a person exercising right of entry fails to",
+    "142A": "Offence relating to entering room occupied by",
+    "142B": "Standards for rooming houses etc.",
 }
 PAIRS = [(str(n), str(n + 1)) for n in range(39, 51)] + [
     ("51", "51A"), ("51A", "52"), ("52", "53"), ("53", "53A"),
@@ -269,6 +277,8 @@ PAIRS = [(str(n), str(n + 1)) for n in range(39, 51)] + [
     ("124", "125"), ("125", "126"), ("126", "127"), ("127", "128"), ("128", "129"),
     ("129", "130"), ("130", "131"), ("131", "131A"), ("131A", "132"),
     ("132", "133"), ("133", "134"), ("134", "135"), ("135", "136"),
+    ("136", "137"), ("137", "138"), ("138", "139"), ("139", "140"),
+    ("140", "141"), ("141", "142"), ("142", "142A"), ("142A", "142B"),
 ]
 
 

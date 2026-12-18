@@ -1,0 +1,672 @@
+{
+  "config": {
+    "source_key": "vic-residential-tenancies-act-1997",
+    "version_id": "115",
+    "source_sha256": "a49d3c1204601c438e3e5866319b6ad95304bc20dc19790e314d8c8ede8c4d63",
+    "model": "qwen3:8b",
+    "jobs": {
+      "136": "When may an operator or agent enter under section 136? Focus on the consent route.",
+      "137": "When is inspection a ground for entry under section 137(e)?",
+      "138": "When does section 138 permit staying beyond the necessary time?",
+      "139": "When may a notice of entry be delivered personally under section 139?",
+      "140": "When must a resident permit entry under section 140?",
+      "141": "When may a resident apply for compensation under section 141(1)?",
+      "142": "When may a resident apply for a restraint order under section 142(1)?",
+      "142A": "When does section 142A prohibit entry? Include reasonable excuse."
+    }
+  },
+  "drafts": {
+    "136": {
+      "binding": {
+        "section": "136",
+        "text_sha256": "0b0f953892e2c86eab18270dc025dd71a80d14875f1906c220c51225c0ae05eb"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2780.54,
+            "prompt_sha256": "b4080d247341c63157e250348310f0c75f11b501ca45cdd8ec9bfcedab1ac709",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 954,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 193,
+            "load_duration_ns": 129163556
+          },
+          "error": "formula must reference every declared input; unused inputs: ['notice_given']"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 3661.32,
+            "prompt_sha256": "1fbac7fccf41ddef010f90bfc327bd10377649e00f483b59f48d2a047f84a233",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 977,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 215,
+            "load_duration_ns": 127668054
+          },
+          "error": "input does not affect the predicate: notice_given"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2090.07,
+            "prompt_sha256": "83de9db316f8769c4cdbf08820e9f7dae7692e05329875eafb4a0978fd8a4065",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 973,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 166,
+            "load_duration_ns": 125720936
+          }
+        }
+      ],
+      "candidate": {
+        "name": "can_enter_with_consent",
+        "meaning": "true means the resident, or each resident of a shared room, agrees at the time entry is sought",
+        "inputs": [
+          "resident_agrees"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "resident_agrees",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L9, L10",
+        "limitations": [
+          "does not model the requirement for written notice in other subsections",
+          "does not model the distinction between shared and single rooms",
+          "does not model the requirement for notice under subsections (d) and (e)",
+          "does not model the time restrictions for entry under subsections (d) and (e)"
+        ]
+      },
+      "formula": {
+        "var": "resident_agrees"
+      },
+      "evidence": {
+        "start": 544,
+        "end": 695,
+        "sha256": "35d675750a6baf52b4f306fa122e07ef4096bfab0953de63f2ed224dcc6b5e2b",
+        "truth_table_rows": 2,
+        "true_rows": 1,
+        "line_ids": [
+          "L9",
+          "L10"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_can_enter_with_consent (arg_resident_agrees : Bool) : Bool :=\n  arg_resident_agrees\ntheorem candidate_can_enter_with_consent_has_true_case : candidate_can_enter_with_consent true = true := by decide\ntheorem candidate_can_enter_with_consent_has_false_case : candidate_can_enter_with_consent false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "137": {
+      "binding": {
+        "section": "137",
+        "text_sha256": "a3ec6f4dea8b7ce2c2c6fd44b3db8976e8ae971ffb87fa0dbe261ae3ad03c58a"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2458.25,
+            "prompt_sha256": "feff787c69cf7845f2b02b92113e728b86c644f9de6c14b1f3c306cf73ee4ffb",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 691,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 205,
+            "load_duration_ns": 134197199
+          }
+        }
+      ],
+      "candidate": {
+        "name": "inspection_ground_for_entry",
+        "meaning": "true means inspection is a ground for entry under section 137(e) of the Residential Tenancies Act 1997",
+        "inputs": [
+          "inspection_required",
+          "entry_for_inspection_not_made_in_last_4_weeks"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "inspection_required",
+              "value": true
+            },
+            {
+              "input": "entry_for_inspection_not_made_in_last_4_weeks",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L23, L24, L25",
+        "limitations": [
+          "does not model the definition of 'inspection' or 'rooming house operator'",
+          "does not model the legal threshold for 'reasonable grounds' in subsection (d)",
+          "does not model the requirement for 'entry for that purpose' in subsection (e)"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "inspection_required"
+          },
+          {
+            "var": "entry_for_inspection_not_made_in_last_4_weeks"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 1321,
+        "end": 1537,
+        "sha256": "08fe1ae71b3d143d12baa5e2633f60f97a2935ff78eaed6f40a1153be1daefdc",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L23",
+          "L24",
+          "L25"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_inspection_ground_for_entry (arg_inspection_required arg_entry_for_inspection_not_made_in_last_4_weeks : Bool) : Bool :=\n  (arg_inspection_required && arg_entry_for_inspection_not_made_in_last_4_weeks)\ntheorem candidate_inspection_ground_for_entry_has_true_case : candidate_inspection_ground_for_entry true true = true := by decide\ntheorem candidate_inspection_ground_for_entry_has_false_case : candidate_inspection_ground_for_entry false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "138": {
+      "binding": {
+        "section": "138",
+        "text_sha256": "fa152627decf31b5a9f91f4d1ea0fe10c7e3c096b49fff12e4cc1562998e8427"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1940.32,
+            "prompt_sha256": "f137f2e7f776a8edb96a8ce3968e5c37d4b7db374e856ab05e033a47e59bbb85",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 358,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 135,
+            "load_duration_ns": 130473156
+          }
+        }
+      ],
+      "candidate": {
+        "name": "permit_staying_beyond_necessary_time",
+        "meaning": "true means the person is allowed to stay beyond the necessary time",
+        "inputs": [
+          "resident_consent_given"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "resident_consent_given",
+              "value": false
+            }
+          ]
+        ],
+        "evidence": "L6, L7",
+        "limitations": [
+          "the necessity of the stay is not modeled",
+          "reasonableness of manner is not modeled",
+          "the purpose of the entry is not modeled"
+        ]
+      },
+      "formula": {
+        "not": {
+          "var": "resident_consent_given"
+        }
+      },
+      "evidence": {
+        "start": 276,
+        "end": 417,
+        "sha256": "755bb639388dd0303fa912c5a289f120aae0f2b0886ba6297f834405fb10e0d0",
+        "truth_table_rows": 2,
+        "true_rows": 1,
+        "line_ids": [
+          "L6",
+          "L7"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_permit_staying_beyond_necessary_time (arg_resident_consent_given : Bool) : Bool :=\n  (!arg_resident_consent_given)\ntheorem candidate_permit_staying_beyond_necessary_time_has_true_case : candidate_permit_staying_beyond_necessary_time false = true := by decide\ntheorem candidate_permit_staying_beyond_necessary_time_has_false_case : candidate_permit_staying_beyond_necessary_time true = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "139": {
+      "binding": {
+        "section": "139",
+        "text_sha256": "91f6317a9bbe86b96f5a658fe0d1e7872971da992166331c50135988c371e747"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2485.3,
+            "prompt_sha256": "9657035810b7df6c64265701e4cedff827b81bff415aab7f2793abff7b0ea36f",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 522,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 191,
+            "load_duration_ns": 129216198
+          },
+          "error": "formula must reference every declared input; unused inputs: ['notice_given_by_post']"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2426.87,
+            "prompt_sha256": "78a5b102b685456d2ff82c30725021f4e71cd6e3208f709e9724b0f35a029670",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 547,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 173,
+            "load_duration_ns": 129940389
+          }
+        }
+      ],
+      "candidate": {
+        "name": "notice_delivered_personally",
+        "meaning": "true means the notice was delivered personally to the resident between 8 a.m. and 6 p.m.",
+        "inputs": [
+          "notice_in_writing",
+          "reason_stated",
+          "notice_delivered_personally",
+          "delivery_time_valid"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "notice_in_writing",
+              "value": true
+            },
+            {
+              "input": "reason_stated",
+              "value": true
+            },
+            {
+              "input": "notice_delivered_personally",
+              "value": true
+            },
+            {
+              "input": "delivery_time_valid",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "notice_given_by_post"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "notice_in_writing"
+          },
+          {
+            "var": "reason_stated"
+          },
+          {
+            "var": "notice_delivered_personally"
+          },
+          {
+            "var": "delivery_time_valid"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 147,
+        "sha256": "a8daca5e0f6fcbca1c8eb46780db8f9d11c4602684117b3364f228344b1b38d6",
+        "truth_table_rows": 16,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_notice_delivered_personally (arg_notice_in_writing arg_reason_stated arg_notice_delivered_personally arg_delivery_time_valid : Bool) : Bool :=\n  (arg_notice_in_writing && arg_reason_stated && arg_notice_delivered_personally && arg_delivery_time_valid)\ntheorem candidate_notice_delivered_personally_has_true_case : candidate_notice_delivered_personally true true true true = true := by decide\ntheorem candidate_notice_delivered_personally_has_false_case : candidate_notice_delivered_personally false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "140": {
+      "binding": {
+        "section": "140",
+        "text_sha256": "7622b8805800f6ec1365b90e57e07cf4b62b9c57387c5e77409e8acae4611375"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2362.49,
+            "prompt_sha256": "9ef8cd9a600dae87cae1e456c90fcd299199e9d694c04c6dd3a4ecc5e921d20d",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 413,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 177,
+            "load_duration_ns": 127156099
+          }
+        }
+      ],
+      "candidate": {
+        "name": "resident_permit_entry",
+        "meaning": "true means the resident must permit entry as required by section 140",
+        "inputs": [
+          "duty_provision",
+          "right_of_entry",
+          "entry_allowed"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "duty_provision",
+              "value": true
+            },
+            {
+              "input": "right_of_entry",
+              "value": true
+            },
+            {
+              "input": "entry_allowed",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "does not model the specific conditions of the right of entry",
+          "does not model the legal consequences of non-compliance",
+          "does not model the timing or notice requirements for entry"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "duty_provision"
+          },
+          {
+            "var": "right_of_entry"
+          },
+          {
+            "var": "entry_allowed"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 150,
+        "sha256": "a99ff2455edfeab951970a63896013545b063f0b19d7d7201f79387f68e037bc",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_resident_permit_entry (arg_duty_provision arg_right_of_entry arg_entry_allowed : Bool) : Bool :=\n  (arg_duty_provision && arg_right_of_entry && arg_entry_allowed)\ntheorem candidate_resident_permit_entry_has_true_case : candidate_resident_permit_entry true true true = true := by decide\ntheorem candidate_resident_permit_entry_has_false_case : candidate_resident_permit_entry false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "141": {
+      "binding": {
+        "section": "141",
+        "text_sha256": "b413422a51133fe7f46a66bab65453546725259393f41ffb429c4c9445968573"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2668.36,
+            "prompt_sha256": "c2c3676064d2f1bf06ded6017546885ddccd07643b46d0215f66618a1baa03c5",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 585,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 205,
+            "load_duration_ns": 129875888
+          }
+        }
+      ],
+      "candidate": {
+        "name": "can_apply_for_compensation",
+        "meaning": "true means the resident may apply for compensation under section 141(1) as per the conditions stated",
+        "inputs": [
+          "notice_given",
+          "damage_occurred",
+          "entry_under_section_136",
+          "goods_in_room"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "notice_given",
+              "value": true
+            },
+            {
+              "input": "damage_occurred",
+              "value": true
+            },
+            {
+              "input": "entry_under_section_136",
+              "value": true
+            },
+            {
+              "input": "goods_in_room",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "the exact nature of the damage is not modeled",
+          "the intent behind the damage is not modeled",
+          "the identity of the person causing damage is not modeled"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "notice_given"
+          },
+          {
+            "var": "damage_occurred"
+          },
+          {
+            "var": "entry_under_section_136"
+          },
+          {
+            "var": "goods_in_room"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 217,
+        "sha256": "06cf1ce192873700493a4feeb4e70fb2b4c8232628f1d251030568568ab69d66",
+        "truth_table_rows": 16,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_can_apply_for_compensation (arg_notice_given arg_damage_occurred arg_entry_under_section_136 arg_goods_in_room : Bool) : Bool :=\n  (arg_notice_given && arg_damage_occurred && arg_entry_under_section_136 && arg_goods_in_room)\ntheorem candidate_can_apply_for_compensation_has_true_case : candidate_can_apply_for_compensation true true true true = true := by decide\ntheorem candidate_can_apply_for_compensation_has_false_case : candidate_can_apply_for_compensation false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "142": {
+      "binding": {
+        "section": "142",
+        "text_sha256": "4216d3be730cf98113be63d7690e6b88c7d08db488d57f82013cb3658b141a07"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2484.67,
+            "prompt_sha256": "95cb8459988c1ed1dce7a23e646fa67c94916d55494d5fe81773384d85755992",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 642,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 189,
+            "load_duration_ns": 128940146
+          }
+        }
+      ],
+      "candidate": {
+        "name": "may_apply_for_restraint_order",
+        "meaning": "true means the resident may apply for a restraint order",
+        "inputs": [
+          "right_of_entry_exercised",
+          "compliance_failed",
+          "resident_has_right_to_apply"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "right_of_entry_exercised",
+              "value": true
+            },
+            {
+              "input": "compliance_failed",
+              "value": true
+            },
+            {
+              "input": "resident_has_right_to_apply",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L3, L4, L5",
+        "limitations": [
+          "does not model the Tribunal's discretion under subsection (2)",
+          "does not model the specific period or conditions of the restraint",
+          "does not model the exceptions under section 137(c) or (d)"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "right_of_entry_exercised"
+          },
+          {
+            "var": "compliance_failed"
+          },
+          {
+            "var": "resident_has_right_to_apply"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 101,
+        "end": 262,
+        "sha256": "0aebb54b15414130ece0e7031f4f163fbf1e0c8fb3163b050491c2eaec2203ed",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L3",
+          "L4",
+          "L5"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_may_apply_for_restraint_order (arg_right_of_entry_exercised arg_compliance_failed arg_resident_has_right_to_apply : Bool) : Bool :=\n  (arg_right_of_entry_exercised && arg_compliance_failed && arg_resident_has_right_to_apply)\ntheorem candidate_may_apply_for_restraint_order_has_true_case : candidate_may_apply_for_restraint_order true true true = true := by decide\ntheorem candidate_may_apply_for_restraint_order_has_false_case : candidate_may_apply_for_restraint_order false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "142A": {
+      "binding": {
+        "section": "142A",
+        "text_sha256": "9b60f2f84a54d3adeaa3b8d2501417e615782f15520e0eefd8d57f584b521cfc"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2324.53,
+            "prompt_sha256": "2065c5118547cff40c9bda0fdb98c48f3d9cf4bf2e2c78085b98f6f17c1170b9",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 598,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 173,
+            "load_duration_ns": 129068298
+          }
+        }
+      ],
+      "candidate": {
+        "name": "prohibit_entry",
+        "meaning": "true means entry is prohibited by the Act",
+        "inputs": [
+          "reasonable_excuse",
+          "room_occupied_by_resident",
+          "entry_without_authorization"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "reasonable_excuse",
+              "value": false
+            },
+            {
+              "input": "room_occupied_by_resident",
+              "value": true
+            },
+            {
+              "input": "entry_without_authorization",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L9, L10",
+        "limitations": [
+          "does not model the definition of 'reasonable excuse'",
+          "does not model the definition of 'room occupied by a resident'",
+          "does not model the definition of 'entry without authorization'"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "not": {
+              "var": "reasonable_excuse"
+            }
+          },
+          {
+            "var": "room_occupied_by_resident"
+          },
+          {
+            "var": "entry_without_authorization"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 298,
+        "end": 450,
+        "sha256": "9bf124d1827eb80db5db5dd391ba197d6883cfc896619d2261b0bcb07aa10c0f",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L9",
+          "L10"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_prohibit_entry (arg_reasonable_excuse arg_room_occupied_by_resident arg_entry_without_authorization : Bool) : Bool :=\n  ((!arg_reasonable_excuse) && arg_room_occupied_by_resident && arg_entry_without_authorization)\ntheorem candidate_prohibit_entry_has_true_case : candidate_prohibit_entry false true true = true := by decide\ntheorem candidate_prohibit_entry_has_false_case : candidate_prohibit_entry false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

@@ -737,3 +737,39 @@ python3 tools/check_victoria_rooming_repairs.py --check --verify-lean
 python3 -m tools.compare_vic_rooming_repairs_drafts --check --verify-lean
 python3 -m tools.draft_victoria --source rooming-repairs --check
 ```
+
+## Rooming-house entry
+
+[RoomingHouseEntry](../LeanAuLaw/Victoria/RoomingHouseEntry.lean) models selected
+rules in sections 136–142A of authorised version 115. The
+[source pins](../data/vic_rooming_entry_source.json) bind the sections to the
+official PDF in the [Victorian source manifest](../data/manifest_victoria.json).
+
+The model distinguishes consent at the time of entry, emergencies, services
+and the notice routes. It separates the 24-hour grounds from the 48-hour
+inspection route and records the notice form and delivery rules. The caller
+supplies findings about authority, reasonable grounds, time windows and
+reasonable excuse. The entry model does not decide whether an actual entry
+was lawful.
+
+Sections 141 and 142 distinguish applications from discretionary orders.
+A restraint under section 142 preserves the section 137(c) and (d) purposes.
+Section 142A is represented as a screen for the stated prohibition and does
+not determine criminal liability.
+
+The [finite checks](../reports/vic_rooming_entry_checks.json) cover 1,890
+assignments across the encoded routes and remedies. The
+[draft comparisons](../reports/vic_rooming_entry_comparisons.json) cover 52
+assignments across seven sections and record their assumptions. Section 142A remains
+unbound because the draft does not express the Division's compliance test.
+The [draft record](../reports/vic_rooming_entry_drafts.json) contains
+eight unreviewed Qwen3 8B proposals from 11 attempts, using 7,260 prompt tokens
+and 2,022 generated tokens. Compilation and finite comparisons do not
+establish legal fidelity.
+
+```sh
+lake build LeanAuLaw.Victoria.RoomingHouseEntry
+python3 tools/check_victoria_rooming_entry.py --check --verify-lean
+python3 -m tools.compare_vic_rooming_entry_drafts --check --verify-lean
+python3 -m tools.draft_victoria --source rooming-entry --check
+```

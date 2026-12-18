@@ -817,6 +817,11 @@ jobs:
           python3 tools/check_victoria_rooming_operator.py --check --verify-lean
           python3 tools/check_victoria_rooming_information.py --check --verify-lean
           python3 tools/check_victoria_rooming_repairs.py --check --verify-lean
+          python3 tools/check_victoria_rooming_entry.py --check --verify-lean
+      - name: Check Victorian rooming entry draft comparisons
+        run: |
+          python3 -m tools.compare_vic_rooming_entry_drafts --check --verify-lean
+          python3 -m tools.draft_victoria --source rooming-entry --check
       - name: Check Victorian rooming repair draft comparisons
         run: |
           python3 -m tools.compare_vic_rooming_repairs_drafts --check --verify-lean

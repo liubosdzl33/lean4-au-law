@@ -187,5 +187,12 @@
     "source_pins": "data/vic_rooming_repairs_source.json",
     "model_path": "LeanAuLaw/Victoria/RoomingHouseRepairs.lean",
     "label": "Rooming-house repairs"
+  },
+  {
+    "source_key": "vic-residential-tenancies-act-1997",
+    "version_id": "115",
+    "source_pins": "data/vic_rooming_entry_source.json",
+    "model_path": "LeanAuLaw/Victoria/RoomingHouseEntry.lean",
+    "label": "Rooming-house entry"
   }
 ]

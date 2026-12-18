@@ -1,0 +1,17 @@
+{
+  "source_key": "vic-residential-tenancies-act-1997",
+  "version_id": "115",
+  "source_sha256": "a49d3c1204601c438e3e5866319b6ad95304bc20dc19790e314d8c8ede8c4d63",
+  "extractor": "pdftotext-layout-whitespace-v1",
+  "model_path": "LeanAuLaw/Victoria/RoomingHouseEntry.lean",
+  "section_sha256": {
+    "136": "a7de1d654a90cefc07346aa19e5c9a4113e5782732fd2f2c969ea157059e9f07",
+    "137": "491c6a03d0489515f29a098073062e5bbd72ec9fb65dce4753df4bfd4aa57aab",
+    "138": "a4c140071e0a40031f2c957a104d12b122f252afd9ac2b3245b4d627411e1a7c",
+    "139": "9549925f9c52d7bb40d37de23c1846a01523c2f33ee814a8c16755d68ec06d18",
+    "140": "b7738e4e05048bf7eee1f3ec44bf281cdd70e663b1f4c5f7ef25893ae78d96a5",
+    "141": "499025ca508f26b793b5af2abd9cba67ca0dbe6842acaa9f5ec7c4d30e18d77c",
+    "142": "daf5130140a7f639e9a3e0092363914deda79e46cb9c44cfb257318f0ecf0e4f",
+    "142A": "8831304f8580323ab8dabe9ffafb338d6d9835ca31ce91db4c1b814bdf256c37"
+  }
+}

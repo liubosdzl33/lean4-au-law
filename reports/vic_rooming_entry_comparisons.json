@@ -1,0 +1,95 @@
+{
+  "draft_sha256": "3cf19d3486cb73db1d7ccd595624f1129b821d7069ad87f4ac116d8b62287949",
+  "model_sha256": "af7faccfeb98441bf59955aac3c20ba1b9ea6c52efd580195fee2b29320cf375",
+  "scope_pins_sha256": "748efc0e866bdaef574037b163f8c198e7521af99f536d5eb9f8bb31a754b51f",
+  "limits": "Finite comparisons use supplied findings. Drafts remain unreviewed and do not establish legal fidelity.",
+  "comparisons": [
+    {
+      "section": "136",
+      "status": "compared",
+      "assignments": 2,
+      "differences": 0,
+      "examples": [],
+      "assumptions": "Assume a single resident, agreement when entry is sought, and an authorised actor. Compare the consent route only."
+    },
+    {
+      "section": "137",
+      "status": "compared",
+      "assignments": 4,
+      "differences": 0,
+      "examples": [],
+      "assumptions": "Assume the interval finding concerns entry for the inspection purpose."
+    },
+    {
+      "section": "138",
+      "status": "compared",
+      "assignments": 2,
+      "differences": 2,
+      "examples": [
+        {
+          "findings": {
+            "consent": false
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "consent": true
+          },
+          "draft": false,
+          "reference": true
+        }
+      ],
+      "assumptions": "Assume reasonable manner and a stay beyond the necessary duration."
+    },
+    {
+      "section": "139",
+      "status": "compared",
+      "assignments": 16,
+      "differences": 0,
+      "examples": [],
+      "assumptions": "Compare personal delivery only. The time finding refers to the 8 a.m. to 6 p.m. window."
+    },
+    {
+      "section": "140",
+      "status": "compared",
+      "assignments": 4,
+      "differences": 0,
+      "examples": [],
+      "assumptions": "Assume section 140 applies to the resident. Entry allowed means compliance with the Division."
+    },
+    {
+      "section": "141",
+      "status": "compared",
+      "assignments": 16,
+      "differences": 1,
+      "examples": [
+        {
+          "findings": {
+            "notice": false,
+            "damage": true,
+            "entry": true,
+            "goods": true
+          },
+          "draft": false,
+          "reference": true
+        }
+      ],
+      "assumptions": "Assume a resident applicant and damage to goods rather than loss. The section does not require prior notice of damage."
+    },
+    {
+      "section": "142",
+      "status": "compared",
+      "assignments": 8,
+      "differences": 0,
+      "examples": [],
+      "assumptions": "Assume the operator or agent exercised the right. This compares application eligibility only."
+    },
+    {
+      "section": "142A",
+      "status": "unbound",
+      "reason": "The draft's entry without authorisation does not identify compliance with the Division or the operator or agent."
+    }
+  ]
+}

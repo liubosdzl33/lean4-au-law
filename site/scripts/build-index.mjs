@@ -7,6 +7,8 @@ const root = dirname(site);
 const content = join(site, 'public/content');
 const leanSources = join(site, 'public/lean-source');
 const curated = {
+  'docs/CONSTITUTION_NEW_STATES.md': ['Legal models', 'Constitution new States and territories', 'Explore sections 121–126 and their source-linked screens.'],
+  'reports/constitution_new_states_conflicts.md': ['Methods & evidence', 'Constitution new States interactions', 'Review consent, seat and deputy conditions.'],
   'docs/ENVIRONMENTAL_REFERRAL_REFORM.md': ['Legal models', 'Environmental referral reform', 'Trace the August compilation and later reform amendments.'],
   'reports/corporate_uncontactable_conflicts.md': ['Methods & evidence', 'Uncontactable member interactions', 'Inspect relief conditions and deemed timing.'],
   'docs/CORPORATE_UNCONTACTABLE.md': ['Legal models', 'Uncontactable members', 'Explore corporate document relief and scope.'],

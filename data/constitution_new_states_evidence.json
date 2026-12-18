@@ -1,0 +1,41 @@
+{
+  "sections": {
+    "121": {
+      "provision_key": "v3:64d8de678fb3e583a27afcef4686b0d64db921aa3fbbd9c60045b7ef586040b1",
+      "locator": "Chapter VI. — New States. / section 121 New States may be admitted or established.",
+      "text": "121. New States may be admitted or established.\nThe Parliament may admit to the Commonwealth or establish new States, and may upon such admission or establishment make or impose such terms and conditions, including the extent of representation in either House of the Parliament, as it thinks fit.",
+      "text_sha256": "9f40926493dc60a84bc2999e8f4fb754c26df58e193a109924e4cd4ece0c75ac"
+    },
+    "122": {
+      "provision_key": "v3:6833f768110c36ab9fba3f4f51a862644f6a7bfd2dbcf9e5a2b37586c8ff9e92",
+      "locator": "Chapter VI. — New States. / section 122 Government of territories.",
+      "text": "122. Government of territories.\nThe Parliament may make laws for the government of any territory surrendered by any State to and accepted by the Commonwealth, or of any territory placed by the Queen under the authority of and accepted by the Commonwealth, or otherwise acquired by the Commonwealth, and may allow the representation of such territory in either House of the Parliament to the extent and on the terms which it thinks fit.",
+      "text_sha256": "1c9b7f09654220dab78d8564b6e7ca877b1b578f505584df9872f1417c9ea622"
+    },
+    "123": {
+      "provision_key": "v3:9839519456c702a6661351e755f0789f817f0817cb079fe49a501ae3fd3ba1ec",
+      "locator": "Chapter VI. — New States. / section 123 Alteration of limits of States.",
+      "text": "123. Alteration of limits of States.\nThe Parliament of the Commonwealth may, with the consent of the Parliament of a State, and the approval of the majority of the electors of the State voting upon the question, increase, diminish, or otherwise alter the limits of the State, upon such terms and conditions as may be agreed on, and may, with the like consent, make provision respecting the effect and operation of any increase or diminution or alteration of territory in relation to any State affected.",
+      "text_sha256": "3488ef696479d5b5c794768a4c43244dbcc138077654d69b3fe0a13356677a0b"
+    },
+    "124": {
+      "provision_key": "v3:7071d633d9c1dd74424a64d4ede8f526fa2295abe2b5e9184f2bea1a67b1a332",
+      "locator": "Chapter VI. — New States. / section 124 Formation of new States.",
+      "text": "124. Formation of new States.\nA new State may be formed by separation of territory from a State, but only with the consent of the Parliament thereof, and a new State may be formed by the union of two or more States or parts of States, but only with the consent of the Parliaments of the States affected.",
+      "text_sha256": "2edb8619247ebdb3c27a489636fa49d52236cfc3a42fdcaa8c21ad8bde838f0e"
+    },
+    "125": {
+      "provision_key": "v3:31c4ae14d174411f330cf845b5da838c3079974467b407d8cf54c01358239a33",
+      "locator": "Chapter VII. — Miscellaneous. / section 125 Seat of Government.",
+      "text": "125. Seat of Government.\nThe seat of Government of the Commonwealth shall be determined by the Parliament, and shall be within territory which shall have been granted to or acquired by the Commonwealth, and shall be vested in and belong to the Commonwealth, and shall be in the State of New South Wales, and be distant not less than one hundred miles from Sydney.\nSuch territory shall contain an area of not less than one hundred square miles, and such portion thereof as shall consist of Crown lands shall be granted to the Commonwealth without any payment therefor.\nThe Parliament shall sit at Melbourne until it meet at the seat of Government.",
+      "text_sha256": "fafac3a8ae7da51ddb191112187e47ec44037dc3fa9e6a1d104263843b70e475"
+    },
+    "126": {
+      "provision_key": "v3:3518371e0c5f8c6f052380f8555309d7da3e8fa4089e871d59d12acb55371aa7",
+      "locator": "Chapter VII. — Miscellaneous. / section 126 Power to Her Majesty to authorise Governor-General to appoint deputies.",
+      "text": "126. Power to Her Majesty to authorise Governor-General to appoint deputies.\nThe Queen may authorize the Governor-General to appoint any person, or any persons jointly or severally, to be his deputy or deputies within any part of the Commonwealth, and in that capacity to exercise during the pleasure of the Governor-General such powers and functions of the Governor-General as he thinks fit to assign to such deputy or deputies, subject to any limitations expressed or directions given by the Queen; but the appointment of such deputy or deputies shall not affect the exercise by the Governor-General himself of any power or function.",
+      "text_sha256": "3740f2aea448546f1aaaf6b7633ad95e705b71144a8dec985442f5bd777b8231"
+    }
+  },
+  "section127_repeal_endnote": "s 127 ................... rep No. 55, 1967 Chapter VIII s 128 .................."
+}

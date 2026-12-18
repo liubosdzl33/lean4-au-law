@@ -41,6 +41,8 @@ When Parliament otherwise provides, the default returns `none`.
   sections 101–110 and 105A, including debt agreements and inconsistency.
 - The [federation model](CONSTITUTION_FEDERATION.md) covers selected effects
   of sections 111–120, including State relations and constitutional limits.
+- The [new States and territories model](CONSTITUTION_NEW_STATES.md) covers
+  selected requirements in sections 121–126.
 - Section 128 models ordinary and alternative submission conditions and
   referendum majorities. The state list must include all States. National
   votes include eligible Territory electors. Affected-state requirements and

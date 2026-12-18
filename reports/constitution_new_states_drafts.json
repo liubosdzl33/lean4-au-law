@@ -1,0 +1,179 @@
+{
+  "config": {
+    "source_key": "commonwealth-of-australia-constitution-act",
+    "version_id": "C2013Q00005",
+    "source_sha256": "3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b",
+    "model": "qwen3:8b",
+    "jobs": {
+      "123": {
+        "task": "Assume the Commonwealth Parliament acts to alter a State's limits. Determine whether the State consent and voting requirements are met.",
+        "inputs": [
+          "parliament_consents",
+          "elector_majority"
+        ]
+      },
+      "126": {
+        "task": "Assume all other appointment requirements hold. Determine whether the Governor-General may appoint a deputy under section 126, considering sovereign authority and its limits.",
+        "inputs": [
+          "sovereign_authority",
+          "within_sovereign_limits"
+        ]
+      }
+    }
+  },
+  "drafts": {
+    "123": {
+      "binding": {
+        "section": "123",
+        "focus": "",
+        "start": 0,
+        "end": 502,
+        "sha256": "3488ef696479d5b5c794768a4c43244dbcc138077654d69b3fe0a13356677a0b"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1937.08,
+            "prompt_sha256": "035d06b3ba83cb2c910e826a11027930eda2e6348c94e71d0f0b28993a7581c3",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 408,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 166,
+            "load_duration_ns": 131863531,
+            "input_vocabulary": [
+              "parliament_consents",
+              "elector_majority"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "state_limit_alteration",
+        "meaning": "true means the Commonwealth Parliament acts to alter a State's limits, and the State consent and voting requirements are met.",
+        "inputs": [
+          "parliament_consents",
+          "elector_majority"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "parliament_consents",
+              "value": true
+            },
+            {
+              "input": "elector_majority",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L2",
+        "limitations": [
+          "the terms and conditions of the alteration are not modeled",
+          "the nature of the alteration (increase, diminution, or otherwise) is not modeled",
+          "the specific State affected is not modeled"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "parliament_consents"
+          },
+          {
+            "var": "elector_majority"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 37,
+        "end": 502,
+        "sha256": "34d6660a2248c5ab04a2869e542665c92f0ffeb31d3bc6ad4233b77cd8bc2e69",
+        "truth_table_rows": 4,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_state_limit_alteration (arg_parliament_consents arg_elector_majority : Bool) : Bool :=\n  (arg_parliament_consents && arg_elector_majority)\ntheorem candidate_state_limit_alteration_has_true_case : candidate_state_limit_alteration true true = true := by decide\ntheorem candidate_state_limit_alteration_has_false_case : candidate_state_limit_alteration false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "126": {
+      "binding": {
+        "section": "126",
+        "focus": "",
+        "start": 0,
+        "end": 635,
+        "sha256": "3740f2aea448546f1aaaf6b7633ad95e705b71144a8dec985442f5bd777b8231"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1937.04,
+            "prompt_sha256": "c189b79f54d63f5d872e83aa96fe4a670899a07249265f91095082a6e1545122",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 438,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 150,
+            "load_duration_ns": 132454170,
+            "input_vocabulary": [
+              "sovereign_authority",
+              "within_sovereign_limits"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "may_appoint_deputy",
+        "meaning": "true means the Governor-General is authorized by the Queen to appoint a deputy under section 126",
+        "inputs": [
+          "sovereign_authority",
+          "within_sovereign_limits"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "sovereign_authority",
+              "value": true
+            },
+            {
+              "input": "within_sovereign_limits",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2",
+        "limitations": [
+          "the appointment does not affect the Governor-General's own powers",
+          "the Queen may impose limitations or directions"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "sovereign_authority"
+          },
+          {
+            "var": "within_sovereign_limits"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 635,
+        "sha256": "3740f2aea448546f1aaaf6b7633ad95e705b71144a8dec985442f5bd777b8231",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_may_appoint_deputy (arg_sovereign_authority arg_within_sovereign_limits : Bool) : Bool :=\n  (arg_sovereign_authority && arg_within_sovereign_limits)\ntheorem candidate_may_appoint_deputy_has_true_case : candidate_may_appoint_deputy true true = true := by decide\ntheorem candidate_may_appoint_deputy_has_false_case : candidate_may_appoint_deputy false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

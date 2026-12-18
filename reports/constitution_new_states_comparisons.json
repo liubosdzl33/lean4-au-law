@@ -1,0 +1,36 @@
+{
+  "drafts_sha256": "c559c079f6daa3402f59e1152ececf40d19e394022e0d49b3a816d4c4d2a437d",
+  "model_sha256": "b3814cbcf6a680a04edd9d2fff1ef7c5465dfb9b343f7a2e6428c5c7f83c9b1f",
+  "checks_sha256": "f883ed658f06e93c2081fa825f2819d7952a0c2b90a8fe89483ecbdf59904ed2",
+  "comparisons": [
+    {
+      "section": "123",
+      "status": "compared",
+      "cases": 4,
+      "disagreements": 0,
+      "witnesses": [],
+      "usage": {
+        "attempts": 1,
+        "prompt_tokens": 408,
+        "generated_tokens": 166,
+        "elapsed_ms": 1937.08,
+        "attempts_without_usage": 0
+      }
+    },
+    {
+      "section": "126",
+      "status": "compared",
+      "cases": 4,
+      "disagreements": 0,
+      "witnesses": [],
+      "usage": {
+        "attempts": 1,
+        "prompt_tokens": 438,
+        "generated_tokens": 150,
+        "elapsed_ms": 1937.04,
+        "attempts_without_usage": 0
+      }
+    }
+  ],
+  "limits": "Section 123 assumes Commonwealth action and valid voting counts. Section 126 assumes other appointment conditions. Drafts remain unreviewed."
+}

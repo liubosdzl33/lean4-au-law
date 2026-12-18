@@ -103,5 +103,12 @@
     "source_pins": "data/corporate_uncontactable_source.json",
     "model_path": "LeanAuLaw/Commonwealth/CorporateUncontactable.lean",
     "label": "Uncontactable corporate members"
+  },
+  {
+    "source_key": "commonwealth-of-australia-constitution-act",
+    "version_id": "C2013Q00005",
+    "source_pins": "data/constitution_new_states_source.json",
+    "model_path": "LeanAuLaw/Commonwealth/ConstitutionNewStates.lean",
+    "label": "Constitution new States and territories"
   }
 ]

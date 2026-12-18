@@ -5636,3 +5636,9 @@ duties. It also records counterexamples to a local notice draft.
 The [uncontactable-member report](corporate_uncontactable_conflicts.md)
 flags differing deemed times under sections 110H and 110JA for further
 interpretation when both are assumed applicable.
+
+## Constitution new States and territories
+
+The [interaction review](constitution_new_states_conflicts.md) examines
+consent, seat requirements and deputies, including the possible overlap
+between sections 123 and 124.

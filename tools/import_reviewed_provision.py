@@ -62,8 +62,13 @@ def validate_passage(label: str, span: dict, provision: str, text: str, *, app_c
     elif app_label:
         if not re.match(re.escape(label) + r"\s", text[start:end]):
             raise ValueError(f"APP passage does not match source: {label}")
-    elif not text[start:end].startswith("(" + label.rsplit("(", 1)[1]):
-        raise ValueError(f"passage does not match source: {label}")
+    else:
+        component = label.rsplit("(", 1)[1][:-1]
+        marker = f"({component})"
+        roman_marker = f"({component}.)" if re.fullmatch(r"[ivx]+A?", component) else None
+        if not (text[start:end].startswith(marker)
+                or (roman_marker and text[start:end].startswith(roman_marker))):
+            raise ValueError(f"passage does not match source: {label}")
 
 
 def prepare(spec: dict, ledger: dict, evidence: dict, manifest: dict, manifest_name: str,

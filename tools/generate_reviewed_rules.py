@@ -1643,6 +1643,21 @@ def write_reviewed_shards(directory: Path, files: dict[str, str]) -> None:
         temporary.replace(path)
 
 
+def matches_reviewed_locator(provision: dict, locator: str) -> bool:
+    """Accept numeric subsections and source-present dotted Roman clauses."""
+    base = provision.get("locator", "")
+    if locator == base:
+        return True
+    prefix = base + " / subsection "
+    if not locator.startswith(prefix):
+        return False
+    suffix = locator.removeprefix(prefix)
+    if re.fullmatch(r"\([0-9]+[A-Za-z]*\)", suffix):
+        return True
+    roman = re.fullmatch(r"\(([ivx]+A?)\)", suffix)
+    return bool(roman and re.search(r"(?m)^\(" + re.escape(roman[1]) + r"\.\)", provision.get("text", "")))
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--manifest", type=Path, default=DEFAULT_RULE_MANIFEST)
@@ -1728,13 +1743,7 @@ def main() -> int:
             if rule["kind"] in {
                 "reviewed_boolean_formula", "reviewed_natural_constant", "reviewed_penalty_tier",
                 "reviewed_enumerated_nat_map", "reviewed_taxable_income", "reviewed_tax_loss",
-            } and provision.get("locator") != rule["locator"] and not (
-                rule["locator"].startswith(provision.get("locator", "") + " / subsection ")
-                and re.fullmatch(
-                    r"\([0-9]+[A-Za-z]*\)",
-                    rule["locator"].removeprefix(provision.get("locator", "") + " / subsection "),
-                )
-            ):
+            } and not matches_reviewed_locator(provision, rule["locator"]):
                 raise ValueError(
                     f"{rule['id']}: locator does not match the extracted provision or a subsection within it; "
                     f"expected {provision.get('locator')!r}"

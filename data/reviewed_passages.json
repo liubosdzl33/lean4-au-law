@@ -36581,6 +36581,217 @@
               "sha256": "f98b4b8c92a0f4c4c73c1d0521040a9b73108a4c7b81e7b99d1289d652295f45"
             }
           }
+        },
+        "51": {
+          "provision_key": "v3:e38cf03c07e833f63b818385074382821bc8045be70b40020659648eb277517f",
+          "text_sha256": "aa6fdbc31c5c9416fd524706a943b782212aeffa254311296bf56aa932f82929",
+          "passages": {
+            "51": {
+              "start": 0,
+              "end": 4212,
+              "sha256": "aa6fdbc31c5c9416fd524706a943b782212aeffa254311296bf56aa932f82929"
+            },
+            "51(i)": {
+              "start": 198,
+              "end": 265,
+              "sha256": "ae415728505cfbfab3e85ed1799b7c3aaaccf91243d2343f2be7e2ad3a70ba8c"
+            },
+            "51(ii)": {
+              "start": 266,
+              "end": 346,
+              "sha256": "2024fdf8474b9ece0df274737c31ccf92f6c1d517e420163dab09570ce42fec2"
+            },
+            "51(iii)": {
+              "start": 347,
+              "end": 472,
+              "sha256": "5b33fe3f22e53aa57f145072a419c9665228323d986a58e64e14d59030c4945a"
+            },
+            "51(iv)": {
+              "start": 473,
+              "end": 536,
+              "sha256": "a0f32a83ab6ec65efb1e5f644de2956774cc6d958beeb6c73bd18bb144f201ad"
+            },
+            "51(v)": {
+              "start": 537,
+              "end": 599,
+              "sha256": "d10f4cfe7a6ad22b62c0bcdf6f671dccf814d1f9b849241d6f22ae5af7be88aa"
+            },
+            "51(vi)": {
+              "start": 600,
+              "end": 767,
+              "sha256": "927ed7a75191654135f0978b38ce5dac47efa441bb95dca58ed298ce555887e7"
+            },
+            "51(vii)": {
+              "start": 768,
+              "end": 818,
+              "sha256": "c8efb94b9920d4c8aab7ff516d0a6a55487b4898a55086b1958fccb0d42e42eb"
+            },
+            "51(viii)": {
+              "start": 819,
+              "end": 872,
+              "sha256": "f79c8f5ab7bdf4b9f996e224598fab0357bed907c11208f0e33126365a829877"
+            },
+            "51(ix)": {
+              "start": 873,
+              "end": 890,
+              "sha256": "73f4b35a2a4d7993898e8df6ecede816a13ececb4d4a3e0b7acd4f532151f9ec"
+            },
+            "51(x)": {
+              "start": 891,
+              "end": 953,
+              "sha256": "d33b8b72f3aaccfc39d154ca6849d8e06afbab86240b47256acc8ccbe2c1eaee"
+            },
+            "51(xi)": {
+              "start": 954,
+              "end": 982,
+              "sha256": "bc8751a90f1d396139521085e8b51faed9420fe60defd1e43d799d4ca9a314da"
+            },
+            "51(xii)": {
+              "start": 983,
+              "end": 1026,
+              "sha256": "09741b39e8b0b2b4820f5c9a4c2c59472f92e8de19808830566c648e9d8b890d"
+            },
+            "51(xiii)": {
+              "start": 1027,
+              "end": 1198,
+              "sha256": "cfe292cb229bea2b2df6777592599d6963dbd0bd994ffb22ebf6f1a1a8c46a49"
+            },
+            "51(xiv)": {
+              "start": 1199,
+              "end": 1317,
+              "sha256": "4391bb5bca1ff1604bd6cf9c11f6bafb4cbc7c129e3864320a44b17588ebb184"
+            },
+            "51(xv)": {
+              "start": 1318,
+              "end": 1345,
+              "sha256": "6a46144e99229871afba08d9c2ff5f2720460a43179a89e0d0d0047bcbf8484c"
+            },
+            "51(xvi)": {
+              "start": 1346,
+              "end": 1392,
+              "sha256": "5937312b91ead22089db91f8cd79d1f45a844d24b590b14c93a01e60e0e7364e"
+            },
+            "51(xvii)": {
+              "start": 1393,
+              "end": 1427,
+              "sha256": "950b1f3fcacf4196f279619f8b3c4f0f88e125d0a06793c58c41d2b7264c8e9f"
+            },
+            "51(xviii)": {
+              "start": 1428,
+              "end": 1500,
+              "sha256": "524e10e33d38836337aa726ee0b8b86c26db8828a43d95a9cc51b97d69d32a23"
+            },
+            "51(xix)": {
+              "start": 1501,
+              "end": 1534,
+              "sha256": "1c0022323e44d78256078ef54c24cbd6acd499bcb4da4c1cf2300e8b15747f0d"
+            },
+            "51(xx)": {
+              "start": 1535,
+              "end": 1646,
+              "sha256": "d9a42ef6d1d64fd012e919ef52996f9b303f476ec6347a1f2ce7154d0ef26b43"
+            },
+            "51(xxi)": {
+              "start": 1647,
+              "end": 1663,
+              "sha256": "fbfcd25df1f9da984cdcd9764afceba032fbe46410a29e5853ea3e5c97fcad3d"
+            },
+            "51(xxii)": {
+              "start": 1664,
+              "end": 1790,
+              "sha256": "174f8fc76f08923bd804d8e35360787e0596178f56b32a1377958630f633f114"
+            },
+            "51(xxiii)": {
+              "start": 1791,
+              "end": 1829,
+              "sha256": "53ae17afbc5c71d73b9eebe7316a17af14f9db850c837e8f7c4f8ef1a39073b7"
+            },
+            "51(xxiiiA)": {
+              "start": 1830,
+              "end": 2108,
+              "sha256": "54197a0ecd0da0628b6bf266c0689ab54a99a6b83550a98391dbe1d7cbe42687"
+            },
+            "51(xxiv)": {
+              "start": 2109,
+              "end": 2251,
+              "sha256": "de47eb6842f1b33cb61b08863d23be3983211a619173994b4c53e7adefee9938"
+            },
+            "51(xxv)": {
+              "start": 2252,
+              "end": 2388,
+              "sha256": "0e13bb3185b0d5ea677943f1ff6365423870bb2676fd52098547e909c02d3c99"
+            },
+            "51(xxvi)": {
+              "start": 2389,
+              "end": 2473,
+              "sha256": "d87a5eb7693ebcd078ab37ed242d2aa22038eadc697e1d8addf1895da8a5a795"
+            },
+            "51(xxvii)": {
+              "start": 2474,
+              "end": 2510,
+              "sha256": "a663170a5e275cad680f66d56c93f61ac34f3c066b4d96174dbf4024c1e8d1ee"
+            },
+            "51(xxviii)": {
+              "start": 2511,
+              "end": 2545,
+              "sha256": "8739fec4e138b8db9ed8ecc7a567a00aa24828c9d084e8d542c35825a413a248"
+            },
+            "51(xxix)": {
+              "start": 2546,
+              "end": 2571,
+              "sha256": "0b978a3a2fed0714954e4f5ebdb03b0159fb4463afc0ad152d54490a627bb7f5"
+            },
+            "51(xxx)": {
+              "start": 2572,
+              "end": 2645,
+              "sha256": "3ccf4ede4606bf9fabb75e5aca81fb122dbf47fb44d80b8670afba7d8b1d9573"
+            },
+            "51(xxxi)": {
+              "start": 2646,
+              "end": 2795,
+              "sha256": "3e318770e68365a2d33a9039ce91c1aa935b1b3fbedafb140ed099d2f99bb6f4"
+            },
+            "51(xxxii)": {
+              "start": 2796,
+              "end": 2911,
+              "sha256": "afd4fd5dd33b65930673a446a52fe190aa6dee2644cd39c5a298673117242c42"
+            },
+            "51(xxxiii)": {
+              "start": 2912,
+              "end": 3054,
+              "sha256": "c6003561b1c2309a28947e4a34e82a376d8692b9f95c89ad49a4a0a08f9e34f9"
+            },
+            "51(xxxiv)": {
+              "start": 3055,
+              "end": 3143,
+              "sha256": "225badae112032b5091e06b8bfe9dc0137aca321a82c8064aebd779ad946e4f5"
+            },
+            "51(xxxv)": {
+              "start": 3144,
+              "end": 3283,
+              "sha256": "25c2bb14346e62acade59086621bebc5fc8e3a24f87558f637b647a227f5e1c2"
+            },
+            "51(xxxvi)": {
+              "start": 3284,
+              "end": 3395,
+              "sha256": "c2a2125200dbaa44d2fc51638865ed6ab0a7ca5cb1471806c12c576a82c67d7a"
+            },
+            "51(xxxvii)": {
+              "start": 3396,
+              "end": 3645,
+              "sha256": "3cf9a1cccd6f0146cb850df5fe3c1760126ca771d21e84f5c2b01b777bd1dfb9"
+            },
+            "51(xxxviii)": {
+              "start": 3646,
+              "end": 3955,
+              "sha256": "f8aee2a7b657a109f891e3fb8dcb266c75dc2c2941bc5ad24a4d01eb70748fc7"
+            },
+            "51(xxxix)": {
+              "start": 3956,
+              "end": 4212,
+              "sha256": "afb749aed01df341742be37be0a6bf91ab4ba60495228fc65ad5aea483cd2388"
+            }
+          }
         }
       },
       "rule_passages": {
@@ -37060,6 +37271,126 @@
         ],
         "constitution_50_business": [
           "50"
+        ],
+        "constitution_51_i": [
+          "51(i)"
+        ],
+        "constitution_51_ii": [
+          "51(ii)"
+        ],
+        "constitution_51_iii": [
+          "51(iii)"
+        ],
+        "constitution_51_iv": [
+          "51(iv)"
+        ],
+        "constitution_51_v": [
+          "51(v)"
+        ],
+        "constitution_51_vi": [
+          "51(vi)"
+        ],
+        "constitution_51_vii": [
+          "51(vii)"
+        ],
+        "constitution_51_viii": [
+          "51(viii)"
+        ],
+        "constitution_51_ix": [
+          "51(ix)"
+        ],
+        "constitution_51_x": [
+          "51(x)"
+        ],
+        "constitution_51_xi": [
+          "51(xi)"
+        ],
+        "constitution_51_xii": [
+          "51(xii)"
+        ],
+        "constitution_51_xiii": [
+          "51(xiii)"
+        ],
+        "constitution_51_xiv": [
+          "51(xiv)"
+        ],
+        "constitution_51_xv": [
+          "51(xv)"
+        ],
+        "constitution_51_xvi": [
+          "51(xvi)"
+        ],
+        "constitution_51_xvii": [
+          "51(xvii)"
+        ],
+        "constitution_51_xviii": [
+          "51(xviii)"
+        ],
+        "constitution_51_xix": [
+          "51(xix)"
+        ],
+        "constitution_51_xx": [
+          "51(xx)"
+        ],
+        "constitution_51_xxi": [
+          "51(xxi)"
+        ],
+        "constitution_51_xxii": [
+          "51(xxii)"
+        ],
+        "constitution_51_xxiii": [
+          "51(xxiii)"
+        ],
+        "constitution_51_xxiiia": [
+          "51(xxiiiA)"
+        ],
+        "constitution_51_xxiv": [
+          "51(xxiv)"
+        ],
+        "constitution_51_xxv": [
+          "51(xxv)"
+        ],
+        "constitution_51_xxvi": [
+          "51(xxvi)"
+        ],
+        "constitution_51_xxvii": [
+          "51(xxvii)"
+        ],
+        "constitution_51_xxviii": [
+          "51(xxviii)"
+        ],
+        "constitution_51_xxix": [
+          "51(xxix)"
+        ],
+        "constitution_51_xxx": [
+          "51(xxx)"
+        ],
+        "constitution_51_xxxi": [
+          "51(xxxi)"
+        ],
+        "constitution_51_xxxii": [
+          "51(xxxii)"
+        ],
+        "constitution_51_xxxiii": [
+          "51(xxxiii)"
+        ],
+        "constitution_51_xxxiv": [
+          "51(xxxiv)"
+        ],
+        "constitution_51_xxxv": [
+          "51(xxxv)"
+        ],
+        "constitution_51_xxxvi": [
+          "51(xxxvi)"
+        ],
+        "constitution_51_xxxvii": [
+          "51(xxxvii)"
+        ],
+        "constitution_51_xxxviii": [
+          "51(xxxviii)"
+        ],
+        "constitution_51_xxxix": [
+          "51(xxxix)"
         ]
       }
     },

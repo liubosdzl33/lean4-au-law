@@ -186003,6 +186003,1076 @@
       "excerpt_sha256": "f98b4b8c92a0f4c4c73c1d0521040a9b73108a4c7b81e7b99d1289d652295f45",
       "reviewed_on": "2026-12-18",
       "locator": "Chapter I. — The Parliament. / Part IV. — Both Houses of the Parliament. / section 50 Rules and orders."
+    },
+    {
+      "id": "constitution_51_i",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Trade and commerce with other countries or among States.",
+      "boolean_inputs": [
+        "tradeOtherCountries",
+        "tradeAmongStates"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "tradeOtherCountries"
+          },
+          {
+            "var": "tradeAmongStates"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "51",
+      "provision_key": "v3:e38cf03c07e833f63b818385074382821bc8045be70b40020659648eb277517f",
+      "extractor_version": 5,
+      "excerpt_sha256": "aa6fdbc31c5c9416fd524706a943b782212aeffa254311296bf56aa932f82929",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part V. — Powers of the Parliament. / section 51 Legislative powers of the Parliament. / subsection (i)"
+    },
+    {
+      "id": "constitution_51_ii",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Taxation without discrimination between States or parts of States.",
+      "boolean_inputs": [
+        "taxation",
+        "noStateDiscrimination"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "taxation"
+          },
+          {
+            "var": "noStateDiscrimination"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "51",
+      "provision_key": "v3:e38cf03c07e833f63b818385074382821bc8045be70b40020659648eb277517f",
+      "extractor_version": 5,
+      "excerpt_sha256": "aa6fdbc31c5c9416fd524706a943b782212aeffa254311296bf56aa932f82929",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part V. — Powers of the Parliament. / section 51 Legislative powers of the Parliament. / subsection (ii)"
+    },
+    {
+      "id": "constitution_51_iii",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Bounties on production or export of goods must be uniform throughout the Commonwealth.",
+      "boolean_inputs": [
+        "productionOrExportBounty",
+        "uniformThroughout"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "productionOrExportBounty"
+          },
+          {
+            "var": "uniformThroughout"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "51",
+      "provision_key": "v3:e38cf03c07e833f63b818385074382821bc8045be70b40020659648eb277517f",
+      "extractor_version": 5,
+      "excerpt_sha256": "aa6fdbc31c5c9416fd524706a943b782212aeffa254311296bf56aa932f82929",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part V. — Powers of the Parliament. / section 51 Legislative powers of the Parliament. / subsection (iii)"
+    },
+    {
+      "id": "constitution_51_iv",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Borrowing on the public credit of the Commonwealth.",
+      "boolean_inputs": [
+        "borrowingOnCommonwealthCredit"
+      ],
+      "formula": {
+        "var": "borrowingOnCommonwealthCredit"
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "51",
+      "provision_key": "v3:e38cf03c07e833f63b818385074382821bc8045be70b40020659648eb277517f",
+      "extractor_version": 5,
+      "excerpt_sha256": "aa6fdbc31c5c9416fd524706a943b782212aeffa254311296bf56aa932f82929",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part V. — Powers of the Parliament. / section 51 Legislative powers of the Parliament. / subsection (iv)"
+    },
+    {
+      "id": "constitution_51_v",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Postal, telegraphic, telephonic and other like services.",
+      "boolean_inputs": [
+        "postal",
+        "telegraphic",
+        "telephonic",
+        "otherLikeService"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "postal"
+          },
+          {
+            "var": "telegraphic"
+          },
+          {
+            "var": "telephonic"
+          },
+          {
+            "var": "otherLikeService"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "51",
+      "provision_key": "v3:e38cf03c07e833f63b818385074382821bc8045be70b40020659648eb277517f",
+      "extractor_version": 5,
+      "excerpt_sha256": "aa6fdbc31c5c9416fd524706a943b782212aeffa254311296bf56aa932f82929",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part V. — Powers of the Parliament. / section 51 Legislative powers of the Parliament. / subsection (v)"
+    },
+    {
+      "id": "constitution_51_vi",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The defence and Commonwealth-law control subjects stated in paragraph vi.",
+      "boolean_inputs": [
+        "defenceCommonwealthOrStates",
+        "controlForcesToMaintainCommonwealthLaws"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "defenceCommonwealthOrStates"
+          },
+          {
+            "var": "controlForcesToMaintainCommonwealthLaws"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "51",
+      "provision_key": "v3:e38cf03c07e833f63b818385074382821bc8045be70b40020659648eb277517f",
+      "extractor_version": 5,
+      "excerpt_sha256": "aa6fdbc31c5c9416fd524706a943b782212aeffa254311296bf56aa932f82929",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part V. — Powers of the Parliament. / section 51 Legislative powers of the Parliament. / subsection (vi)"
+    },
+    {
+      "id": "constitution_51_vii",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Lighthouses, lightships, beacons and buoys.",
+      "boolean_inputs": [
+        "lighthouse",
+        "lightship",
+        "beacon",
+        "buoy"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "lighthouse"
+          },
+          {
+            "var": "lightship"
+          },
+          {
+            "var": "beacon"
+          },
+          {
+            "var": "buoy"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "51",
+      "provision_key": "v3:e38cf03c07e833f63b818385074382821bc8045be70b40020659648eb277517f",
+      "extractor_version": 5,
+      "excerpt_sha256": "aa6fdbc31c5c9416fd524706a943b782212aeffa254311296bf56aa932f82929",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part V. — Powers of the Parliament. / section 51 Legislative powers of the Parliament. / subsection (vii)"
+    },
+    {
+      "id": "constitution_51_viii",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Astronomical and meteorological observations.",
+      "boolean_inputs": [
+        "astronomicalObservation",
+        "meteorologicalObservation"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "astronomicalObservation"
+          },
+          {
+            "var": "meteorologicalObservation"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "51",
+      "provision_key": "v3:e38cf03c07e833f63b818385074382821bc8045be70b40020659648eb277517f",
+      "extractor_version": 5,
+      "excerpt_sha256": "aa6fdbc31c5c9416fd524706a943b782212aeffa254311296bf56aa932f82929",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part V. — Powers of the Parliament. / section 51 Legislative powers of the Parliament. / subsection (viii)"
+    },
+    {
+      "id": "constitution_51_ix",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Quarantine.",
+      "boolean_inputs": [
+        "quarantine"
+      ],
+      "formula": {
+        "var": "quarantine"
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "51",
+      "provision_key": "v3:e38cf03c07e833f63b818385074382821bc8045be70b40020659648eb277517f",
+      "extractor_version": 5,
+      "excerpt_sha256": "aa6fdbc31c5c9416fd524706a943b782212aeffa254311296bf56aa932f82929",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part V. — Powers of the Parliament. / section 51 Legislative powers of the Parliament. / subsection (ix)"
+    },
+    {
+      "id": "constitution_51_x",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Fisheries in Australian waters beyond territorial limits.",
+      "boolean_inputs": [
+        "fisheriesAustralianWaters",
+        "beyondTerritorialLimits"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "fisheriesAustralianWaters"
+          },
+          {
+            "var": "beyondTerritorialLimits"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "51",
+      "provision_key": "v3:e38cf03c07e833f63b818385074382821bc8045be70b40020659648eb277517f",
+      "extractor_version": 5,
+      "excerpt_sha256": "aa6fdbc31c5c9416fd524706a943b782212aeffa254311296bf56aa932f82929",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part V. — Powers of the Parliament. / section 51 Legislative powers of the Parliament. / subsection (x)"
+    },
+    {
+      "id": "constitution_51_xi",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Census and statistics.",
+      "boolean_inputs": [
+        "census",
+        "statistics"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "census"
+          },
+          {
+            "var": "statistics"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "51",
+      "provision_key": "v3:e38cf03c07e833f63b818385074382821bc8045be70b40020659648eb277517f",
+      "extractor_version": 5,
+      "excerpt_sha256": "aa6fdbc31c5c9416fd524706a943b782212aeffa254311296bf56aa932f82929",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part V. — Powers of the Parliament. / section 51 Legislative powers of the Parliament. / subsection (xi)"
+    },
+    {
+      "id": "constitution_51_xii",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Currency, coinage and legal tender.",
+      "boolean_inputs": [
+        "currency",
+        "coinage",
+        "legalTender"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "currency"
+          },
+          {
+            "var": "coinage"
+          },
+          {
+            "var": "legalTender"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "51",
+      "provision_key": "v3:e38cf03c07e833f63b818385074382821bc8045be70b40020659648eb277517f",
+      "extractor_version": 5,
+      "excerpt_sha256": "aa6fdbc31c5c9416fd524706a943b782212aeffa254311296bf56aa932f82929",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part V. — Powers of the Parliament. / section 51 Legislative powers of the Parliament. / subsection (xii)"
+    },
+    {
+      "id": "constitution_51_xiii",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Banking other than State banking, interstate-extending State banking, incorporation of banks and issue of paper money.",
+      "boolean_inputs": [
+        "nonStateBanking",
+        "stateBanking",
+        "extendsBeyondState",
+        "incorporationOfBanks",
+        "issuePaperMoney"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "nonStateBanking"
+          },
+          {
+            "and": [
+              {
+                "var": "stateBanking"
+              },
+              {
+                "var": "extendsBeyondState"
+              }
+            ]
+          },
+          {
+            "var": "incorporationOfBanks"
+          },
+          {
+            "var": "issuePaperMoney"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "51",
+      "provision_key": "v3:e38cf03c07e833f63b818385074382821bc8045be70b40020659648eb277517f",
+      "extractor_version": 5,
+      "excerpt_sha256": "aa6fdbc31c5c9416fd524706a943b782212aeffa254311296bf56aa932f82929",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part V. — Powers of the Parliament. / section 51 Legislative powers of the Parliament. / subsection (xiii)"
+    },
+    {
+      "id": "constitution_51_xiv",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Insurance other than State insurance, and State insurance extending beyond the State.",
+      "boolean_inputs": [
+        "nonStateInsurance",
+        "stateInsurance",
+        "extendsBeyondState"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "nonStateInsurance"
+          },
+          {
+            "and": [
+              {
+                "var": "stateInsurance"
+              },
+              {
+                "var": "extendsBeyondState"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "51",
+      "provision_key": "v3:e38cf03c07e833f63b818385074382821bc8045be70b40020659648eb277517f",
+      "extractor_version": 5,
+      "excerpt_sha256": "aa6fdbc31c5c9416fd524706a943b782212aeffa254311296bf56aa932f82929",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part V. — Powers of the Parliament. / section 51 Legislative powers of the Parliament. / subsection (xiv)"
+    },
+    {
+      "id": "constitution_51_xv",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Weights and measures.",
+      "boolean_inputs": [
+        "weights",
+        "measures"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "weights"
+          },
+          {
+            "var": "measures"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "51",
+      "provision_key": "v3:e38cf03c07e833f63b818385074382821bc8045be70b40020659648eb277517f",
+      "extractor_version": 5,
+      "excerpt_sha256": "aa6fdbc31c5c9416fd524706a943b782212aeffa254311296bf56aa932f82929",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part V. — Powers of the Parliament. / section 51 Legislative powers of the Parliament. / subsection (xv)"
+    },
+    {
+      "id": "constitution_51_xvi",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Bills of exchange and promissory notes.",
+      "boolean_inputs": [
+        "billsOfExchange",
+        "promissoryNotes"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "billsOfExchange"
+          },
+          {
+            "var": "promissoryNotes"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "51",
+      "provision_key": "v3:e38cf03c07e833f63b818385074382821bc8045be70b40020659648eb277517f",
+      "extractor_version": 5,
+      "excerpt_sha256": "aa6fdbc31c5c9416fd524706a943b782212aeffa254311296bf56aa932f82929",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part V. — Powers of the Parliament. / section 51 Legislative powers of the Parliament. / subsection (xvi)"
+    },
+    {
+      "id": "constitution_51_xvii",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Bankruptcy and insolvency.",
+      "boolean_inputs": [
+        "bankruptcy",
+        "insolvency"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "bankruptcy"
+          },
+          {
+            "var": "insolvency"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "51",
+      "provision_key": "v3:e38cf03c07e833f63b818385074382821bc8045be70b40020659648eb277517f",
+      "extractor_version": 5,
+      "excerpt_sha256": "aa6fdbc31c5c9416fd524706a943b782212aeffa254311296bf56aa932f82929",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part V. — Powers of the Parliament. / section 51 Legislative powers of the Parliament. / subsection (xvii)"
+    },
+    {
+      "id": "constitution_51_xviii",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Copyrights, patents of inventions and designs, and trade marks.",
+      "boolean_inputs": [
+        "copyright",
+        "patentsInventionsOrDesigns",
+        "tradeMarks"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "copyright"
+          },
+          {
+            "var": "patentsInventionsOrDesigns"
+          },
+          {
+            "var": "tradeMarks"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "51",
+      "provision_key": "v3:e38cf03c07e833f63b818385074382821bc8045be70b40020659648eb277517f",
+      "extractor_version": 5,
+      "excerpt_sha256": "aa6fdbc31c5c9416fd524706a943b782212aeffa254311296bf56aa932f82929",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part V. — Powers of the Parliament. / section 51 Legislative powers of the Parliament. / subsection (xviii)"
+    },
+    {
+      "id": "constitution_51_xix",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Naturalization and aliens.",
+      "boolean_inputs": [
+        "naturalization",
+        "aliens"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "naturalization"
+          },
+          {
+            "var": "aliens"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "51",
+      "provision_key": "v3:e38cf03c07e833f63b818385074382821bc8045be70b40020659648eb277517f",
+      "extractor_version": 5,
+      "excerpt_sha256": "aa6fdbc31c5c9416fd524706a943b782212aeffa254311296bf56aa932f82929",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part V. — Powers of the Parliament. / section 51 Legislative powers of the Parliament. / subsection (xix)"
+    },
+    {
+      "id": "constitution_51_xx",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Foreign corporations and trading or financial corporations formed within the Commonwealth.",
+      "boolean_inputs": [
+        "foreignCorporation",
+        "tradingCorporation",
+        "financialCorporation",
+        "formedWithinCommonwealth"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "foreignCorporation"
+          },
+          {
+            "and": [
+              {
+                "or": [
+                  {
+                    "var": "tradingCorporation"
+                  },
+                  {
+                    "var": "financialCorporation"
+                  }
+                ]
+              },
+              {
+                "var": "formedWithinCommonwealth"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "51",
+      "provision_key": "v3:e38cf03c07e833f63b818385074382821bc8045be70b40020659648eb277517f",
+      "extractor_version": 5,
+      "excerpt_sha256": "aa6fdbc31c5c9416fd524706a943b782212aeffa254311296bf56aa932f82929",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part V. — Powers of the Parliament. / section 51 Legislative powers of the Parliament. / subsection (xx)"
+    },
+    {
+      "id": "constitution_51_xxi",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Marriage.",
+      "boolean_inputs": [
+        "marriage"
+      ],
+      "formula": {
+        "var": "marriage"
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "51",
+      "provision_key": "v3:e38cf03c07e833f63b818385074382821bc8045be70b40020659648eb277517f",
+      "extractor_version": 5,
+      "excerpt_sha256": "aa6fdbc31c5c9416fd524706a943b782212aeffa254311296bf56aa932f82929",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part V. — Powers of the Parliament. / section 51 Legislative powers of the Parliament. / subsection (xxi)"
+    },
+    {
+      "id": "constitution_51_xxii",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Divorce and matrimonial causes and, in relation thereto, parental rights and custody or guardianship of infants.",
+      "boolean_inputs": [
+        "divorceOrMatrimonialCause",
+        "relatedParentalOrInfantMatter"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "divorceOrMatrimonialCause"
+          },
+          {
+            "var": "relatedParentalOrInfantMatter"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "51",
+      "provision_key": "v3:e38cf03c07e833f63b818385074382821bc8045be70b40020659648eb277517f",
+      "extractor_version": 5,
+      "excerpt_sha256": "aa6fdbc31c5c9416fd524706a943b782212aeffa254311296bf56aa932f82929",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part V. — Powers of the Parliament. / section 51 Legislative powers of the Parliament. / subsection (xxii)"
+    },
+    {
+      "id": "constitution_51_xxiii",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Invalid and old-age pensions.",
+      "boolean_inputs": [
+        "invalidPension",
+        "oldAgePension"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "invalidPension"
+          },
+          {
+            "var": "oldAgePension"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "51",
+      "provision_key": "v3:e38cf03c07e833f63b818385074382821bc8045be70b40020659648eb277517f",
+      "extractor_version": 5,
+      "excerpt_sha256": "aa6fdbc31c5c9416fd524706a943b782212aeffa254311296bf56aa932f82929",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part V. — Powers of the Parliament. / section 51 Legislative powers of the Parliament. / subsection (xxiii)"
+    },
+    {
+      "id": "constitution_51_xxiiia",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Listed allowances, pensions and benefits, and medical or dental services subject to the civil-conscription limit. The legal classification of other listed benefits is supplied.",
+      "boolean_inputs": [
+        "otherListedBenefit",
+        "medicalOrDentalServices",
+        "civilConscription"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "otherListedBenefit"
+          },
+          {
+            "and": [
+              {
+                "var": "medicalOrDentalServices"
+              },
+              {
+                "not": {
+                  "var": "civilConscription"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "51",
+      "provision_key": "v3:e38cf03c07e833f63b818385074382821bc8045be70b40020659648eb277517f",
+      "extractor_version": 5,
+      "excerpt_sha256": "aa6fdbc31c5c9416fd524706a943b782212aeffa254311296bf56aa932f82929",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part V. — Powers of the Parliament. / section 51 Legislative powers of the Parliament. / subsection (xxiiiA)"
+    },
+    {
+      "id": "constitution_51_xxiv",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Service and execution throughout the Commonwealth of State civil or criminal process and judgments.",
+      "boolean_inputs": [
+        "stateCourtProcessOrJudgment",
+        "throughoutCommonwealth"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "stateCourtProcessOrJudgment"
+          },
+          {
+            "var": "throughoutCommonwealth"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "51",
+      "provision_key": "v3:e38cf03c07e833f63b818385074382821bc8045be70b40020659648eb277517f",
+      "extractor_version": 5,
+      "excerpt_sha256": "aa6fdbc31c5c9416fd524706a943b782212aeffa254311296bf56aa932f82929",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part V. — Powers of the Parliament. / section 51 Legislative powers of the Parliament. / subsection (xxiv)"
+    },
+    {
+      "id": "constitution_51_xxv",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Recognition throughout the Commonwealth of State laws, public Acts and records, and judicial proceedings.",
+      "boolean_inputs": [
+        "stateLawActRecordOrProceeding",
+        "throughoutCommonwealth"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "stateLawActRecordOrProceeding"
+          },
+          {
+            "var": "throughoutCommonwealth"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "51",
+      "provision_key": "v3:e38cf03c07e833f63b818385074382821bc8045be70b40020659648eb277517f",
+      "extractor_version": 5,
+      "excerpt_sha256": "aa6fdbc31c5c9416fd524706a943b782212aeffa254311296bf56aa932f82929",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part V. — Powers of the Parliament. / section 51 Legislative powers of the Parliament. / subsection (xxv)"
+    },
+    {
+      "id": "constitution_51_xxvi",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The paragraph refers to people of any race for whom special laws are deemed necessary. The legal classification is supplied.",
+      "boolean_inputs": [
+        "specialLawForRaceDeemedNecessary"
+      ],
+      "formula": {
+        "var": "specialLawForRaceDeemedNecessary"
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "51",
+      "provision_key": "v3:e38cf03c07e833f63b818385074382821bc8045be70b40020659648eb277517f",
+      "extractor_version": 5,
+      "excerpt_sha256": "aa6fdbc31c5c9416fd524706a943b782212aeffa254311296bf56aa932f82929",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part V. — Powers of the Parliament. / section 51 Legislative powers of the Parliament. / subsection (xxvi)"
+    },
+    {
+      "id": "constitution_51_xxvii",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Immigration and emigration.",
+      "boolean_inputs": [
+        "immigration",
+        "emigration"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "immigration"
+          },
+          {
+            "var": "emigration"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "51",
+      "provision_key": "v3:e38cf03c07e833f63b818385074382821bc8045be70b40020659648eb277517f",
+      "extractor_version": 5,
+      "excerpt_sha256": "aa6fdbc31c5c9416fd524706a943b782212aeffa254311296bf56aa932f82929",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part V. — Powers of the Parliament. / section 51 Legislative powers of the Parliament. / subsection (xxvii)"
+    },
+    {
+      "id": "constitution_51_xxviii",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Influx of criminals.",
+      "boolean_inputs": [
+        "influxOfCriminals"
+      ],
+      "formula": {
+        "var": "influxOfCriminals"
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "51",
+      "provision_key": "v3:e38cf03c07e833f63b818385074382821bc8045be70b40020659648eb277517f",
+      "extractor_version": 5,
+      "excerpt_sha256": "aa6fdbc31c5c9416fd524706a943b782212aeffa254311296bf56aa932f82929",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part V. — Powers of the Parliament. / section 51 Legislative powers of the Parliament. / subsection (xxviii)"
+    },
+    {
+      "id": "constitution_51_xxix",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "External affairs.",
+      "boolean_inputs": [
+        "externalAffairs"
+      ],
+      "formula": {
+        "var": "externalAffairs"
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "51",
+      "provision_key": "v3:e38cf03c07e833f63b818385074382821bc8045be70b40020659648eb277517f",
+      "extractor_version": 5,
+      "excerpt_sha256": "aa6fdbc31c5c9416fd524706a943b782212aeffa254311296bf56aa932f82929",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part V. — Powers of the Parliament. / section 51 Legislative powers of the Parliament. / subsection (xxix)"
+    },
+    {
+      "id": "constitution_51_xxx",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Commonwealth relations with the islands of the Pacific.",
+      "boolean_inputs": [
+        "relationsWithPacificIslands"
+      ],
+      "formula": {
+        "var": "relationsWithPacificIslands"
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "51",
+      "provision_key": "v3:e38cf03c07e833f63b818385074382821bc8045be70b40020659648eb277517f",
+      "extractor_version": 5,
+      "excerpt_sha256": "aa6fdbc31c5c9416fd524706a943b782212aeffa254311296bf56aa932f82929",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part V. — Powers of the Parliament. / section 51 Legislative powers of the Parliament. / subsection (xxx)"
+    },
+    {
+      "id": "constitution_51_xxxi",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Acquisition of property on just terms from a State or person for a purpose within Commonwealth legislative power.",
+      "boolean_inputs": [
+        "acquisitionOfProperty",
+        "fromStateOrPerson",
+        "justTerms",
+        "purposeWithinPower"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "acquisitionOfProperty"
+          },
+          {
+            "var": "fromStateOrPerson"
+          },
+          {
+            "var": "justTerms"
+          },
+          {
+            "var": "purposeWithinPower"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "51",
+      "provision_key": "v3:e38cf03c07e833f63b818385074382821bc8045be70b40020659648eb277517f",
+      "extractor_version": 5,
+      "excerpt_sha256": "aa6fdbc31c5c9416fd524706a943b782212aeffa254311296bf56aa932f82929",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part V. — Powers of the Parliament. / section 51 Legislative powers of the Parliament. / subsection (xxxi)"
+    },
+    {
+      "id": "constitution_51_xxxii",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Control of railways with respect to transport for the naval and military purposes of the Commonwealth.",
+      "boolean_inputs": [
+        "railwayControl",
+        "transportForCommonwealthDefencePurposes"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "railwayControl"
+          },
+          {
+            "var": "transportForCommonwealthDefencePurposes"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "51",
+      "provision_key": "v3:e38cf03c07e833f63b818385074382821bc8045be70b40020659648eb277517f",
+      "extractor_version": 5,
+      "excerpt_sha256": "aa6fdbc31c5c9416fd524706a943b782212aeffa254311296bf56aa932f82929",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part V. — Powers of the Parliament. / section 51 Legislative powers of the Parliament. / subsection (xxxii)"
+    },
+    {
+      "id": "constitution_51_xxxiii",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Acquisition of State railways with State consent on terms arranged between the Commonwealth and State.",
+      "boolean_inputs": [
+        "stateRailwayAcquisition",
+        "stateConsent",
+        "termsArranged"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "stateRailwayAcquisition"
+          },
+          {
+            "var": "stateConsent"
+          },
+          {
+            "var": "termsArranged"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "51",
+      "provision_key": "v3:e38cf03c07e833f63b818385074382821bc8045be70b40020659648eb277517f",
+      "extractor_version": 5,
+      "excerpt_sha256": "aa6fdbc31c5c9416fd524706a943b782212aeffa254311296bf56aa932f82929",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part V. — Powers of the Parliament. / section 51 Legislative powers of the Parliament. / subsection (xxxiii)"
+    },
+    {
+      "id": "constitution_51_xxxiv",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Railway construction or extension in a State with its consent.",
+      "boolean_inputs": [
+        "railwayConstructionOrExtensionInState",
+        "stateConsent"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "railwayConstructionOrExtensionInState"
+          },
+          {
+            "var": "stateConsent"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "51",
+      "provision_key": "v3:e38cf03c07e833f63b818385074382821bc8045be70b40020659648eb277517f",
+      "extractor_version": 5,
+      "excerpt_sha256": "aa6fdbc31c5c9416fd524706a943b782212aeffa254311296bf56aa932f82929",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part V. — Powers of the Parliament. / section 51 Legislative powers of the Parliament. / subsection (xxxiv)"
+    },
+    {
+      "id": "constitution_51_xxxv",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Conciliation and arbitration for prevention or settlement of industrial disputes extending beyond one State.",
+      "boolean_inputs": [
+        "conciliationOrArbitration",
+        "preventOrSettleIndustrialDispute",
+        "extendsBeyondOneState"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "conciliationOrArbitration"
+          },
+          {
+            "var": "preventOrSettleIndustrialDispute"
+          },
+          {
+            "var": "extendsBeyondOneState"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "51",
+      "provision_key": "v3:e38cf03c07e833f63b818385074382821bc8045be70b40020659648eb277517f",
+      "extractor_version": 5,
+      "excerpt_sha256": "aa6fdbc31c5c9416fd524706a943b782212aeffa254311296bf56aa932f82929",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part V. — Powers of the Parliament. / section 51 Legislative powers of the Parliament. / subsection (xxxv)"
+    },
+    {
+      "id": "constitution_51_xxxvi",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Matters for which the Constitution provides until Parliament otherwise provides.",
+      "boolean_inputs": [
+        "constitutionalTemporaryMatter"
+      ],
+      "formula": {
+        "var": "constitutionalTemporaryMatter"
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "51",
+      "provision_key": "v3:e38cf03c07e833f63b818385074382821bc8045be70b40020659648eb277517f",
+      "extractor_version": 5,
+      "excerpt_sha256": "aa6fdbc31c5c9416fd524706a943b782212aeffa254311296bf56aa932f82929",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part V. — Powers of the Parliament. / section 51 Legislative powers of the Parliament. / subsection (xxxvi)"
+    },
+    {
+      "id": "constitution_51_xxxvii",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Referred matters extend only to referring States or States subsequently adopting the law.",
+      "boolean_inputs": [
+        "stateParliamentReferredMatter",
+        "stateAdoptedLaw"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "stateParliamentReferredMatter"
+          },
+          {
+            "var": "stateAdoptedLaw"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "51",
+      "provision_key": "v3:e38cf03c07e833f63b818385074382821bc8045be70b40020659648eb277517f",
+      "extractor_version": 5,
+      "excerpt_sha256": "aa6fdbc31c5c9416fd524706a943b782212aeffa254311296bf56aa932f82929",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part V. — Powers of the Parliament. / section 51 Legislative powers of the Parliament. / subsection (xxxvii)"
+    },
+    {
+      "id": "constitution_51_xxxviii",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Exercise within the Commonwealth at request or concurrence of all directly concerned State Parliaments of the specified former powers.",
+      "boolean_inputs": [
+        "withinCommonwealth",
+        "allConcernedStatesRequestOrConcur",
+        "formerlyUKOrFederalCouncilPower"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "withinCommonwealth"
+          },
+          {
+            "var": "allConcernedStatesRequestOrConcur"
+          },
+          {
+            "var": "formerlyUKOrFederalCouncilPower"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "51",
+      "provision_key": "v3:e38cf03c07e833f63b818385074382821bc8045be70b40020659648eb277517f",
+      "extractor_version": 5,
+      "excerpt_sha256": "aa6fdbc31c5c9416fd524706a943b782212aeffa254311296bf56aa932f82929",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part V. — Powers of the Parliament. / section 51 Legislative powers of the Parliament. / subsection (xxxviii)"
+    },
+    {
+      "id": "constitution_51_xxxix",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Matters incidental to execution of powers vested by the Constitution in the specified institutions or officers.",
+      "boolean_inputs": [
+        "incidentalToExecution",
+        "powerVestedInListedInstitution"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "incidentalToExecution"
+          },
+          {
+            "var": "powerVestedInListedInstitution"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "51",
+      "provision_key": "v3:e38cf03c07e833f63b818385074382821bc8045be70b40020659648eb277517f",
+      "extractor_version": 5,
+      "excerpt_sha256": "aa6fdbc31c5c9416fd524706a943b782212aeffa254311296bf56aa932f82929",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part V. — Powers of the Parliament. / section 51 Legislative powers of the Parliament. / subsection (xxxix)"
     }
   ]
 }

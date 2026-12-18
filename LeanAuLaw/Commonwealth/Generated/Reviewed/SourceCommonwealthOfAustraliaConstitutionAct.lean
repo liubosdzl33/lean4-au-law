@@ -2590,6 +2590,756 @@ theorem constitution_50_business_depends_on_separatelyOrJointly :
 theorem constitution_50_business_rejecting_assignment :
     constitution_50_business false false = false := rfl
 
+/- Reviewed on 2026-12-18. Trade and commerce with other countries or among States.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part V. — Powers of the Parliament. / section 51 Legislative powers of the Parliament. / subsection (i).
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: aa6fdbc31c5c9416fd524706a943b782212aeffa254311296bf56aa932f82929. -/
+def constitution_51_i (tradeOtherCountries tradeAmongStates : Bool) : Bool :=
+  (tradeOtherCountries || tradeAmongStates)
+theorem constitution_51_i_satisfying_assignment :
+    constitution_51_i false true = true := rfl
+theorem constitution_51_i_depends_on_tradeOtherCountries :
+    (constitution_51_i false false = false) ∧
+      constitution_51_i true false = true := by constructor <;> rfl
+theorem constitution_51_i_depends_on_tradeAmongStates :
+    (constitution_51_i false false = false) ∧
+      constitution_51_i false true = true := by constructor <;> rfl
+theorem constitution_51_i_rejecting_assignment :
+    constitution_51_i false false = false := rfl
+
+/- Reviewed on 2026-12-18. Taxation without discrimination between States or parts of States.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part V. — Powers of the Parliament. / section 51 Legislative powers of the Parliament. / subsection (ii).
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: aa6fdbc31c5c9416fd524706a943b782212aeffa254311296bf56aa932f82929. -/
+def constitution_51_ii (taxation noStateDiscrimination : Bool) : Bool :=
+  (taxation && noStateDiscrimination)
+theorem constitution_51_ii_satisfying_assignment :
+    constitution_51_ii true true = true := rfl
+theorem constitution_51_ii_depends_on_taxation :
+    (constitution_51_ii false true = false) ∧
+      constitution_51_ii true true = true := by constructor <;> rfl
+theorem constitution_51_ii_depends_on_noStateDiscrimination :
+    (constitution_51_ii true false = false) ∧
+      constitution_51_ii true true = true := by constructor <;> rfl
+theorem constitution_51_ii_rejecting_assignment :
+    constitution_51_ii false false = false := rfl
+
+/- Reviewed on 2026-12-18. Bounties on production or export of goods must be uniform throughout the Commonwealth.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part V. — Powers of the Parliament. / section 51 Legislative powers of the Parliament. / subsection (iii).
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: aa6fdbc31c5c9416fd524706a943b782212aeffa254311296bf56aa932f82929. -/
+def constitution_51_iii (productionOrExportBounty uniformThroughout : Bool) : Bool :=
+  (productionOrExportBounty && uniformThroughout)
+theorem constitution_51_iii_satisfying_assignment :
+    constitution_51_iii true true = true := rfl
+theorem constitution_51_iii_depends_on_productionOrExportBounty :
+    (constitution_51_iii false true = false) ∧
+      constitution_51_iii true true = true := by constructor <;> rfl
+theorem constitution_51_iii_depends_on_uniformThroughout :
+    (constitution_51_iii true false = false) ∧
+      constitution_51_iii true true = true := by constructor <;> rfl
+theorem constitution_51_iii_rejecting_assignment :
+    constitution_51_iii false false = false := rfl
+
+/- Reviewed on 2026-12-18. Borrowing on the public credit of the Commonwealth.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part V. — Powers of the Parliament. / section 51 Legislative powers of the Parliament. / subsection (iv).
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: aa6fdbc31c5c9416fd524706a943b782212aeffa254311296bf56aa932f82929. -/
+def constitution_51_iv (borrowingOnCommonwealthCredit : Bool) : Bool :=
+  borrowingOnCommonwealthCredit
+theorem constitution_51_iv_satisfying_assignment :
+    constitution_51_iv true = true := rfl
+theorem constitution_51_iv_depends_on_borrowingOnCommonwealthCredit :
+    (constitution_51_iv false = false) ∧
+      constitution_51_iv true = true := by constructor <;> rfl
+theorem constitution_51_iv_rejecting_assignment :
+    constitution_51_iv false = false := rfl
+
+/- Reviewed on 2026-12-18. Postal, telegraphic, telephonic and other like services.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part V. — Powers of the Parliament. / section 51 Legislative powers of the Parliament. / subsection (v).
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: aa6fdbc31c5c9416fd524706a943b782212aeffa254311296bf56aa932f82929. -/
+def constitution_51_v (postal telegraphic telephonic otherLikeService : Bool) : Bool :=
+  (postal || telegraphic || telephonic || otherLikeService)
+theorem constitution_51_v_satisfying_assignment :
+    constitution_51_v false false false true = true := rfl
+theorem constitution_51_v_depends_on_postal :
+    (constitution_51_v false false false false = false) ∧
+      constitution_51_v true false false false = true := by constructor <;> rfl
+theorem constitution_51_v_depends_on_telegraphic :
+    (constitution_51_v false false false false = false) ∧
+      constitution_51_v false true false false = true := by constructor <;> rfl
+theorem constitution_51_v_depends_on_telephonic :
+    (constitution_51_v false false false false = false) ∧
+      constitution_51_v false false true false = true := by constructor <;> rfl
+theorem constitution_51_v_depends_on_otherLikeService :
+    (constitution_51_v false false false false = false) ∧
+      constitution_51_v false false false true = true := by constructor <;> rfl
+theorem constitution_51_v_rejecting_assignment :
+    constitution_51_v false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The defence and Commonwealth-law control subjects stated in paragraph vi.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part V. — Powers of the Parliament. / section 51 Legislative powers of the Parliament. / subsection (vi).
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: aa6fdbc31c5c9416fd524706a943b782212aeffa254311296bf56aa932f82929. -/
+def constitution_51_vi (defenceCommonwealthOrStates controlForcesToMaintainCommonwealthLaws : Bool) : Bool :=
+  (defenceCommonwealthOrStates || controlForcesToMaintainCommonwealthLaws)
+theorem constitution_51_vi_satisfying_assignment :
+    constitution_51_vi false true = true := rfl
+theorem constitution_51_vi_depends_on_defenceCommonwealthOrStates :
+    (constitution_51_vi false false = false) ∧
+      constitution_51_vi true false = true := by constructor <;> rfl
+theorem constitution_51_vi_depends_on_controlForcesToMaintainCommonwealthLaws :
+    (constitution_51_vi false false = false) ∧
+      constitution_51_vi false true = true := by constructor <;> rfl
+theorem constitution_51_vi_rejecting_assignment :
+    constitution_51_vi false false = false := rfl
+
+/- Reviewed on 2026-12-18. Lighthouses, lightships, beacons and buoys.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part V. — Powers of the Parliament. / section 51 Legislative powers of the Parliament. / subsection (vii).
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: aa6fdbc31c5c9416fd524706a943b782212aeffa254311296bf56aa932f82929. -/
+def constitution_51_vii (lighthouse lightship beacon buoy : Bool) : Bool :=
+  (lighthouse || lightship || beacon || buoy)
+theorem constitution_51_vii_satisfying_assignment :
+    constitution_51_vii false false false true = true := rfl
+theorem constitution_51_vii_depends_on_lighthouse :
+    (constitution_51_vii false false false false = false) ∧
+      constitution_51_vii true false false false = true := by constructor <;> rfl
+theorem constitution_51_vii_depends_on_lightship :
+    (constitution_51_vii false false false false = false) ∧
+      constitution_51_vii false true false false = true := by constructor <;> rfl
+theorem constitution_51_vii_depends_on_beacon :
+    (constitution_51_vii false false false false = false) ∧
+      constitution_51_vii false false true false = true := by constructor <;> rfl
+theorem constitution_51_vii_depends_on_buoy :
+    (constitution_51_vii false false false false = false) ∧
+      constitution_51_vii false false false true = true := by constructor <;> rfl
+theorem constitution_51_vii_rejecting_assignment :
+    constitution_51_vii false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Astronomical and meteorological observations.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part V. — Powers of the Parliament. / section 51 Legislative powers of the Parliament. / subsection (viii).
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: aa6fdbc31c5c9416fd524706a943b782212aeffa254311296bf56aa932f82929. -/
+def constitution_51_viii (astronomicalObservation meteorologicalObservation : Bool) : Bool :=
+  (astronomicalObservation || meteorologicalObservation)
+theorem constitution_51_viii_satisfying_assignment :
+    constitution_51_viii false true = true := rfl
+theorem constitution_51_viii_depends_on_astronomicalObservation :
+    (constitution_51_viii false false = false) ∧
+      constitution_51_viii true false = true := by constructor <;> rfl
+theorem constitution_51_viii_depends_on_meteorologicalObservation :
+    (constitution_51_viii false false = false) ∧
+      constitution_51_viii false true = true := by constructor <;> rfl
+theorem constitution_51_viii_rejecting_assignment :
+    constitution_51_viii false false = false := rfl
+
+/- Reviewed on 2026-12-18. Quarantine.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part V. — Powers of the Parliament. / section 51 Legislative powers of the Parliament. / subsection (ix).
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: aa6fdbc31c5c9416fd524706a943b782212aeffa254311296bf56aa932f82929. -/
+def constitution_51_ix (quarantine : Bool) : Bool :=
+  quarantine
+theorem constitution_51_ix_satisfying_assignment :
+    constitution_51_ix true = true := rfl
+theorem constitution_51_ix_depends_on_quarantine :
+    (constitution_51_ix false = false) ∧
+      constitution_51_ix true = true := by constructor <;> rfl
+theorem constitution_51_ix_rejecting_assignment :
+    constitution_51_ix false = false := rfl
+
+/- Reviewed on 2026-12-18. Fisheries in Australian waters beyond territorial limits.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part V. — Powers of the Parliament. / section 51 Legislative powers of the Parliament. / subsection (x).
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: aa6fdbc31c5c9416fd524706a943b782212aeffa254311296bf56aa932f82929. -/
+def constitution_51_x (fisheriesAustralianWaters beyondTerritorialLimits : Bool) : Bool :=
+  (fisheriesAustralianWaters && beyondTerritorialLimits)
+theorem constitution_51_x_satisfying_assignment :
+    constitution_51_x true true = true := rfl
+theorem constitution_51_x_depends_on_fisheriesAustralianWaters :
+    (constitution_51_x false true = false) ∧
+      constitution_51_x true true = true := by constructor <;> rfl
+theorem constitution_51_x_depends_on_beyondTerritorialLimits :
+    (constitution_51_x true false = false) ∧
+      constitution_51_x true true = true := by constructor <;> rfl
+theorem constitution_51_x_rejecting_assignment :
+    constitution_51_x false false = false := rfl
+
+/- Reviewed on 2026-12-18. Census and statistics.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part V. — Powers of the Parliament. / section 51 Legislative powers of the Parliament. / subsection (xi).
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: aa6fdbc31c5c9416fd524706a943b782212aeffa254311296bf56aa932f82929. -/
+def constitution_51_xi (census statistics : Bool) : Bool :=
+  (census || statistics)
+theorem constitution_51_xi_satisfying_assignment :
+    constitution_51_xi false true = true := rfl
+theorem constitution_51_xi_depends_on_census :
+    (constitution_51_xi false false = false) ∧
+      constitution_51_xi true false = true := by constructor <;> rfl
+theorem constitution_51_xi_depends_on_statistics :
+    (constitution_51_xi false false = false) ∧
+      constitution_51_xi false true = true := by constructor <;> rfl
+theorem constitution_51_xi_rejecting_assignment :
+    constitution_51_xi false false = false := rfl
+
+/- Reviewed on 2026-12-18. Currency, coinage and legal tender.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part V. — Powers of the Parliament. / section 51 Legislative powers of the Parliament. / subsection (xii).
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: aa6fdbc31c5c9416fd524706a943b782212aeffa254311296bf56aa932f82929. -/
+def constitution_51_xii (currency coinage legalTender : Bool) : Bool :=
+  (currency || coinage || legalTender)
+theorem constitution_51_xii_satisfying_assignment :
+    constitution_51_xii false false true = true := rfl
+theorem constitution_51_xii_depends_on_currency :
+    (constitution_51_xii false false false = false) ∧
+      constitution_51_xii true false false = true := by constructor <;> rfl
+theorem constitution_51_xii_depends_on_coinage :
+    (constitution_51_xii false false false = false) ∧
+      constitution_51_xii false true false = true := by constructor <;> rfl
+theorem constitution_51_xii_depends_on_legalTender :
+    (constitution_51_xii false false false = false) ∧
+      constitution_51_xii false false true = true := by constructor <;> rfl
+theorem constitution_51_xii_rejecting_assignment :
+    constitution_51_xii false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Banking other than State banking, interstate-extending State banking, incorporation of banks and issue of paper money.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part V. — Powers of the Parliament. / section 51 Legislative powers of the Parliament. / subsection (xiii).
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: aa6fdbc31c5c9416fd524706a943b782212aeffa254311296bf56aa932f82929. -/
+def constitution_51_xiii (nonStateBanking stateBanking extendsBeyondState incorporationOfBanks issuePaperMoney : Bool) : Bool :=
+  (nonStateBanking || (stateBanking && extendsBeyondState) || incorporationOfBanks || issuePaperMoney)
+theorem constitution_51_xiii_satisfying_assignment :
+    constitution_51_xiii false false false false true = true := rfl
+theorem constitution_51_xiii_depends_on_nonStateBanking :
+    (constitution_51_xiii false false false false false = false) ∧
+      constitution_51_xiii true false false false false = true := by constructor <;> rfl
+theorem constitution_51_xiii_depends_on_stateBanking :
+    (constitution_51_xiii false false true false false = false) ∧
+      constitution_51_xiii false true true false false = true := by constructor <;> rfl
+theorem constitution_51_xiii_depends_on_extendsBeyondState :
+    (constitution_51_xiii false true false false false = false) ∧
+      constitution_51_xiii false true true false false = true := by constructor <;> rfl
+theorem constitution_51_xiii_depends_on_incorporationOfBanks :
+    (constitution_51_xiii false false false false false = false) ∧
+      constitution_51_xiii false false false true false = true := by constructor <;> rfl
+theorem constitution_51_xiii_depends_on_issuePaperMoney :
+    (constitution_51_xiii false false false false false = false) ∧
+      constitution_51_xiii false false false false true = true := by constructor <;> rfl
+theorem constitution_51_xiii_rejecting_assignment :
+    constitution_51_xiii false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Insurance other than State insurance, and State insurance extending beyond the State.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part V. — Powers of the Parliament. / section 51 Legislative powers of the Parliament. / subsection (xiv).
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: aa6fdbc31c5c9416fd524706a943b782212aeffa254311296bf56aa932f82929. -/
+def constitution_51_xiv (nonStateInsurance stateInsurance extendsBeyondState : Bool) : Bool :=
+  (nonStateInsurance || (stateInsurance && extendsBeyondState))
+theorem constitution_51_xiv_satisfying_assignment :
+    constitution_51_xiv false true true = true := rfl
+theorem constitution_51_xiv_depends_on_nonStateInsurance :
+    (constitution_51_xiv false false false = false) ∧
+      constitution_51_xiv true false false = true := by constructor <;> rfl
+theorem constitution_51_xiv_depends_on_stateInsurance :
+    (constitution_51_xiv false false true = false) ∧
+      constitution_51_xiv false true true = true := by constructor <;> rfl
+theorem constitution_51_xiv_depends_on_extendsBeyondState :
+    (constitution_51_xiv false true false = false) ∧
+      constitution_51_xiv false true true = true := by constructor <;> rfl
+theorem constitution_51_xiv_rejecting_assignment :
+    constitution_51_xiv false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Weights and measures.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part V. — Powers of the Parliament. / section 51 Legislative powers of the Parliament. / subsection (xv).
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: aa6fdbc31c5c9416fd524706a943b782212aeffa254311296bf56aa932f82929. -/
+def constitution_51_xv (weights measures : Bool) : Bool :=
+  (weights || measures)
+theorem constitution_51_xv_satisfying_assignment :
+    constitution_51_xv false true = true := rfl
+theorem constitution_51_xv_depends_on_weights :
+    (constitution_51_xv false false = false) ∧
+      constitution_51_xv true false = true := by constructor <;> rfl
+theorem constitution_51_xv_depends_on_measures :
+    (constitution_51_xv false false = false) ∧
+      constitution_51_xv false true = true := by constructor <;> rfl
+theorem constitution_51_xv_rejecting_assignment :
+    constitution_51_xv false false = false := rfl
+
+/- Reviewed on 2026-12-18. Bills of exchange and promissory notes.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part V. — Powers of the Parliament. / section 51 Legislative powers of the Parliament. / subsection (xvi).
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: aa6fdbc31c5c9416fd524706a943b782212aeffa254311296bf56aa932f82929. -/
+def constitution_51_xvi (billsOfExchange promissoryNotes : Bool) : Bool :=
+  (billsOfExchange || promissoryNotes)
+theorem constitution_51_xvi_satisfying_assignment :
+    constitution_51_xvi false true = true := rfl
+theorem constitution_51_xvi_depends_on_billsOfExchange :
+    (constitution_51_xvi false false = false) ∧
+      constitution_51_xvi true false = true := by constructor <;> rfl
+theorem constitution_51_xvi_depends_on_promissoryNotes :
+    (constitution_51_xvi false false = false) ∧
+      constitution_51_xvi false true = true := by constructor <;> rfl
+theorem constitution_51_xvi_rejecting_assignment :
+    constitution_51_xvi false false = false := rfl
+
+/- Reviewed on 2026-12-18. Bankruptcy and insolvency.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part V. — Powers of the Parliament. / section 51 Legislative powers of the Parliament. / subsection (xvii).
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: aa6fdbc31c5c9416fd524706a943b782212aeffa254311296bf56aa932f82929. -/
+def constitution_51_xvii (bankruptcy insolvency : Bool) : Bool :=
+  (bankruptcy || insolvency)
+theorem constitution_51_xvii_satisfying_assignment :
+    constitution_51_xvii false true = true := rfl
+theorem constitution_51_xvii_depends_on_bankruptcy :
+    (constitution_51_xvii false false = false) ∧
+      constitution_51_xvii true false = true := by constructor <;> rfl
+theorem constitution_51_xvii_depends_on_insolvency :
+    (constitution_51_xvii false false = false) ∧
+      constitution_51_xvii false true = true := by constructor <;> rfl
+theorem constitution_51_xvii_rejecting_assignment :
+    constitution_51_xvii false false = false := rfl
+
+/- Reviewed on 2026-12-18. Copyrights, patents of inventions and designs, and trade marks.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part V. — Powers of the Parliament. / section 51 Legislative powers of the Parliament. / subsection (xviii).
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: aa6fdbc31c5c9416fd524706a943b782212aeffa254311296bf56aa932f82929. -/
+def constitution_51_xviii (copyright patentsInventionsOrDesigns tradeMarks : Bool) : Bool :=
+  (copyright || patentsInventionsOrDesigns || tradeMarks)
+theorem constitution_51_xviii_satisfying_assignment :
+    constitution_51_xviii false false true = true := rfl
+theorem constitution_51_xviii_depends_on_copyright :
+    (constitution_51_xviii false false false = false) ∧
+      constitution_51_xviii true false false = true := by constructor <;> rfl
+theorem constitution_51_xviii_depends_on_patentsInventionsOrDesigns :
+    (constitution_51_xviii false false false = false) ∧
+      constitution_51_xviii false true false = true := by constructor <;> rfl
+theorem constitution_51_xviii_depends_on_tradeMarks :
+    (constitution_51_xviii false false false = false) ∧
+      constitution_51_xviii false false true = true := by constructor <;> rfl
+theorem constitution_51_xviii_rejecting_assignment :
+    constitution_51_xviii false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Naturalization and aliens.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part V. — Powers of the Parliament. / section 51 Legislative powers of the Parliament. / subsection (xix).
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: aa6fdbc31c5c9416fd524706a943b782212aeffa254311296bf56aa932f82929. -/
+def constitution_51_xix (naturalization aliens : Bool) : Bool :=
+  (naturalization || aliens)
+theorem constitution_51_xix_satisfying_assignment :
+    constitution_51_xix false true = true := rfl
+theorem constitution_51_xix_depends_on_naturalization :
+    (constitution_51_xix false false = false) ∧
+      constitution_51_xix true false = true := by constructor <;> rfl
+theorem constitution_51_xix_depends_on_aliens :
+    (constitution_51_xix false false = false) ∧
+      constitution_51_xix false true = true := by constructor <;> rfl
+theorem constitution_51_xix_rejecting_assignment :
+    constitution_51_xix false false = false := rfl
+
+/- Reviewed on 2026-12-18. Foreign corporations and trading or financial corporations formed within the Commonwealth.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part V. — Powers of the Parliament. / section 51 Legislative powers of the Parliament. / subsection (xx).
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: aa6fdbc31c5c9416fd524706a943b782212aeffa254311296bf56aa932f82929. -/
+def constitution_51_xx (foreignCorporation tradingCorporation financialCorporation formedWithinCommonwealth : Bool) : Bool :=
+  (foreignCorporation || ((tradingCorporation || financialCorporation) && formedWithinCommonwealth))
+theorem constitution_51_xx_satisfying_assignment :
+    constitution_51_xx false false true true = true := rfl
+theorem constitution_51_xx_depends_on_foreignCorporation :
+    (constitution_51_xx false false false false = false) ∧
+      constitution_51_xx true false false false = true := by constructor <;> rfl
+theorem constitution_51_xx_depends_on_tradingCorporation :
+    (constitution_51_xx false false false true = false) ∧
+      constitution_51_xx false true false true = true := by constructor <;> rfl
+theorem constitution_51_xx_depends_on_financialCorporation :
+    (constitution_51_xx false false false true = false) ∧
+      constitution_51_xx false false true true = true := by constructor <;> rfl
+theorem constitution_51_xx_depends_on_formedWithinCommonwealth :
+    (constitution_51_xx false false true false = false) ∧
+      constitution_51_xx false false true true = true := by constructor <;> rfl
+theorem constitution_51_xx_rejecting_assignment :
+    constitution_51_xx false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Marriage.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part V. — Powers of the Parliament. / section 51 Legislative powers of the Parliament. / subsection (xxi).
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: aa6fdbc31c5c9416fd524706a943b782212aeffa254311296bf56aa932f82929. -/
+def constitution_51_xxi (marriage : Bool) : Bool :=
+  marriage
+theorem constitution_51_xxi_satisfying_assignment :
+    constitution_51_xxi true = true := rfl
+theorem constitution_51_xxi_depends_on_marriage :
+    (constitution_51_xxi false = false) ∧
+      constitution_51_xxi true = true := by constructor <;> rfl
+theorem constitution_51_xxi_rejecting_assignment :
+    constitution_51_xxi false = false := rfl
+
+/- Reviewed on 2026-12-18. Divorce and matrimonial causes and, in relation thereto, parental rights and custody or guardianship of infants.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part V. — Powers of the Parliament. / section 51 Legislative powers of the Parliament. / subsection (xxii).
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: aa6fdbc31c5c9416fd524706a943b782212aeffa254311296bf56aa932f82929. -/
+def constitution_51_xxii (divorceOrMatrimonialCause relatedParentalOrInfantMatter : Bool) : Bool :=
+  (divorceOrMatrimonialCause || relatedParentalOrInfantMatter)
+theorem constitution_51_xxii_satisfying_assignment :
+    constitution_51_xxii false true = true := rfl
+theorem constitution_51_xxii_depends_on_divorceOrMatrimonialCause :
+    (constitution_51_xxii false false = false) ∧
+      constitution_51_xxii true false = true := by constructor <;> rfl
+theorem constitution_51_xxii_depends_on_relatedParentalOrInfantMatter :
+    (constitution_51_xxii false false = false) ∧
+      constitution_51_xxii false true = true := by constructor <;> rfl
+theorem constitution_51_xxii_rejecting_assignment :
+    constitution_51_xxii false false = false := rfl
+
+/- Reviewed on 2026-12-18. Invalid and old-age pensions.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part V. — Powers of the Parliament. / section 51 Legislative powers of the Parliament. / subsection (xxiii).
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: aa6fdbc31c5c9416fd524706a943b782212aeffa254311296bf56aa932f82929. -/
+def constitution_51_xxiii (invalidPension oldAgePension : Bool) : Bool :=
+  (invalidPension || oldAgePension)
+theorem constitution_51_xxiii_satisfying_assignment :
+    constitution_51_xxiii false true = true := rfl
+theorem constitution_51_xxiii_depends_on_invalidPension :
+    (constitution_51_xxiii false false = false) ∧
+      constitution_51_xxiii true false = true := by constructor <;> rfl
+theorem constitution_51_xxiii_depends_on_oldAgePension :
+    (constitution_51_xxiii false false = false) ∧
+      constitution_51_xxiii false true = true := by constructor <;> rfl
+theorem constitution_51_xxiii_rejecting_assignment :
+    constitution_51_xxiii false false = false := rfl
+
+/- Reviewed on 2026-12-18. Listed allowances, pensions and benefits, and medical or dental services subject to the civil-conscription limit. The legal classification of other listed benefits is supplied.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part V. — Powers of the Parliament. / section 51 Legislative powers of the Parliament. / subsection (xxiiiA).
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: aa6fdbc31c5c9416fd524706a943b782212aeffa254311296bf56aa932f82929. -/
+def constitution_51_xxiiia (otherListedBenefit medicalOrDentalServices civilConscription : Bool) : Bool :=
+  (otherListedBenefit || (medicalOrDentalServices && (!civilConscription)))
+theorem constitution_51_xxiiia_satisfying_assignment :
+    constitution_51_xxiiia false true false = true := rfl
+theorem constitution_51_xxiiia_depends_on_otherListedBenefit :
+    (constitution_51_xxiiia false false false = false) ∧
+      constitution_51_xxiiia true false false = true := by constructor <;> rfl
+theorem constitution_51_xxiiia_depends_on_medicalOrDentalServices :
+    (constitution_51_xxiiia false false false = false) ∧
+      constitution_51_xxiiia false true false = true := by constructor <;> rfl
+theorem constitution_51_xxiiia_depends_on_civilConscription :
+    (constitution_51_xxiiia false true false = true) ∧
+      constitution_51_xxiiia false true true = false := by constructor <;> rfl
+theorem constitution_51_xxiiia_rejecting_assignment :
+    constitution_51_xxiiia false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Service and execution throughout the Commonwealth of State civil or criminal process and judgments.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part V. — Powers of the Parliament. / section 51 Legislative powers of the Parliament. / subsection (xxiv).
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: aa6fdbc31c5c9416fd524706a943b782212aeffa254311296bf56aa932f82929. -/
+def constitution_51_xxiv (stateCourtProcessOrJudgment throughoutCommonwealth : Bool) : Bool :=
+  (stateCourtProcessOrJudgment && throughoutCommonwealth)
+theorem constitution_51_xxiv_satisfying_assignment :
+    constitution_51_xxiv true true = true := rfl
+theorem constitution_51_xxiv_depends_on_stateCourtProcessOrJudgment :
+    (constitution_51_xxiv false true = false) ∧
+      constitution_51_xxiv true true = true := by constructor <;> rfl
+theorem constitution_51_xxiv_depends_on_throughoutCommonwealth :
+    (constitution_51_xxiv true false = false) ∧
+      constitution_51_xxiv true true = true := by constructor <;> rfl
+theorem constitution_51_xxiv_rejecting_assignment :
+    constitution_51_xxiv false false = false := rfl
+
+/- Reviewed on 2026-12-18. Recognition throughout the Commonwealth of State laws, public Acts and records, and judicial proceedings.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part V. — Powers of the Parliament. / section 51 Legislative powers of the Parliament. / subsection (xxv).
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: aa6fdbc31c5c9416fd524706a943b782212aeffa254311296bf56aa932f82929. -/
+def constitution_51_xxv (stateLawActRecordOrProceeding throughoutCommonwealth : Bool) : Bool :=
+  (stateLawActRecordOrProceeding && throughoutCommonwealth)
+theorem constitution_51_xxv_satisfying_assignment :
+    constitution_51_xxv true true = true := rfl
+theorem constitution_51_xxv_depends_on_stateLawActRecordOrProceeding :
+    (constitution_51_xxv false true = false) ∧
+      constitution_51_xxv true true = true := by constructor <;> rfl
+theorem constitution_51_xxv_depends_on_throughoutCommonwealth :
+    (constitution_51_xxv true false = false) ∧
+      constitution_51_xxv true true = true := by constructor <;> rfl
+theorem constitution_51_xxv_rejecting_assignment :
+    constitution_51_xxv false false = false := rfl
+
+/- Reviewed on 2026-12-18. The paragraph refers to people of any race for whom special laws are deemed necessary. The legal classification is supplied.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part V. — Powers of the Parliament. / section 51 Legislative powers of the Parliament. / subsection (xxvi).
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: aa6fdbc31c5c9416fd524706a943b782212aeffa254311296bf56aa932f82929. -/
+def constitution_51_xxvi (specialLawForRaceDeemedNecessary : Bool) : Bool :=
+  specialLawForRaceDeemedNecessary
+theorem constitution_51_xxvi_satisfying_assignment :
+    constitution_51_xxvi true = true := rfl
+theorem constitution_51_xxvi_depends_on_specialLawForRaceDeemedNecessary :
+    (constitution_51_xxvi false = false) ∧
+      constitution_51_xxvi true = true := by constructor <;> rfl
+theorem constitution_51_xxvi_rejecting_assignment :
+    constitution_51_xxvi false = false := rfl
+
+/- Reviewed on 2026-12-18. Immigration and emigration.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part V. — Powers of the Parliament. / section 51 Legislative powers of the Parliament. / subsection (xxvii).
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: aa6fdbc31c5c9416fd524706a943b782212aeffa254311296bf56aa932f82929. -/
+def constitution_51_xxvii (immigration emigration : Bool) : Bool :=
+  (immigration || emigration)
+theorem constitution_51_xxvii_satisfying_assignment :
+    constitution_51_xxvii false true = true := rfl
+theorem constitution_51_xxvii_depends_on_immigration :
+    (constitution_51_xxvii false false = false) ∧
+      constitution_51_xxvii true false = true := by constructor <;> rfl
+theorem constitution_51_xxvii_depends_on_emigration :
+    (constitution_51_xxvii false false = false) ∧
+      constitution_51_xxvii false true = true := by constructor <;> rfl
+theorem constitution_51_xxvii_rejecting_assignment :
+    constitution_51_xxvii false false = false := rfl
+
+/- Reviewed on 2026-12-18. Influx of criminals.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part V. — Powers of the Parliament. / section 51 Legislative powers of the Parliament. / subsection (xxviii).
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: aa6fdbc31c5c9416fd524706a943b782212aeffa254311296bf56aa932f82929. -/
+def constitution_51_xxviii (influxOfCriminals : Bool) : Bool :=
+  influxOfCriminals
+theorem constitution_51_xxviii_satisfying_assignment :
+    constitution_51_xxviii true = true := rfl
+theorem constitution_51_xxviii_depends_on_influxOfCriminals :
+    (constitution_51_xxviii false = false) ∧
+      constitution_51_xxviii true = true := by constructor <;> rfl
+theorem constitution_51_xxviii_rejecting_assignment :
+    constitution_51_xxviii false = false := rfl
+
+/- Reviewed on 2026-12-18. External affairs.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part V. — Powers of the Parliament. / section 51 Legislative powers of the Parliament. / subsection (xxix).
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: aa6fdbc31c5c9416fd524706a943b782212aeffa254311296bf56aa932f82929. -/
+def constitution_51_xxix (externalAffairs : Bool) : Bool :=
+  externalAffairs
+theorem constitution_51_xxix_satisfying_assignment :
+    constitution_51_xxix true = true := rfl
+theorem constitution_51_xxix_depends_on_externalAffairs :
+    (constitution_51_xxix false = false) ∧
+      constitution_51_xxix true = true := by constructor <;> rfl
+theorem constitution_51_xxix_rejecting_assignment :
+    constitution_51_xxix false = false := rfl
+
+/- Reviewed on 2026-12-18. Commonwealth relations with the islands of the Pacific.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part V. — Powers of the Parliament. / section 51 Legislative powers of the Parliament. / subsection (xxx).
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: aa6fdbc31c5c9416fd524706a943b782212aeffa254311296bf56aa932f82929. -/
+def constitution_51_xxx (relationsWithPacificIslands : Bool) : Bool :=
+  relationsWithPacificIslands
+theorem constitution_51_xxx_satisfying_assignment :
+    constitution_51_xxx true = true := rfl
+theorem constitution_51_xxx_depends_on_relationsWithPacificIslands :
+    (constitution_51_xxx false = false) ∧
+      constitution_51_xxx true = true := by constructor <;> rfl
+theorem constitution_51_xxx_rejecting_assignment :
+    constitution_51_xxx false = false := rfl
+
+/- Reviewed on 2026-12-18. Acquisition of property on just terms from a State or person for a purpose within Commonwealth legislative power.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part V. — Powers of the Parliament. / section 51 Legislative powers of the Parliament. / subsection (xxxi).
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: aa6fdbc31c5c9416fd524706a943b782212aeffa254311296bf56aa932f82929. -/
+def constitution_51_xxxi (acquisitionOfProperty fromStateOrPerson justTerms purposeWithinPower : Bool) : Bool :=
+  (acquisitionOfProperty && fromStateOrPerson && justTerms && purposeWithinPower)
+theorem constitution_51_xxxi_satisfying_assignment :
+    constitution_51_xxxi true true true true = true := rfl
+theorem constitution_51_xxxi_depends_on_acquisitionOfProperty :
+    (constitution_51_xxxi false true true true = false) ∧
+      constitution_51_xxxi true true true true = true := by constructor <;> rfl
+theorem constitution_51_xxxi_depends_on_fromStateOrPerson :
+    (constitution_51_xxxi true false true true = false) ∧
+      constitution_51_xxxi true true true true = true := by constructor <;> rfl
+theorem constitution_51_xxxi_depends_on_justTerms :
+    (constitution_51_xxxi true true false true = false) ∧
+      constitution_51_xxxi true true true true = true := by constructor <;> rfl
+theorem constitution_51_xxxi_depends_on_purposeWithinPower :
+    (constitution_51_xxxi true true true false = false) ∧
+      constitution_51_xxxi true true true true = true := by constructor <;> rfl
+theorem constitution_51_xxxi_rejecting_assignment :
+    constitution_51_xxxi false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Control of railways with respect to transport for the naval and military purposes of the Commonwealth.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part V. — Powers of the Parliament. / section 51 Legislative powers of the Parliament. / subsection (xxxii).
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: aa6fdbc31c5c9416fd524706a943b782212aeffa254311296bf56aa932f82929. -/
+def constitution_51_xxxii (railwayControl transportForCommonwealthDefencePurposes : Bool) : Bool :=
+  (railwayControl && transportForCommonwealthDefencePurposes)
+theorem constitution_51_xxxii_satisfying_assignment :
+    constitution_51_xxxii true true = true := rfl
+theorem constitution_51_xxxii_depends_on_railwayControl :
+    (constitution_51_xxxii false true = false) ∧
+      constitution_51_xxxii true true = true := by constructor <;> rfl
+theorem constitution_51_xxxii_depends_on_transportForCommonwealthDefencePurposes :
+    (constitution_51_xxxii true false = false) ∧
+      constitution_51_xxxii true true = true := by constructor <;> rfl
+theorem constitution_51_xxxii_rejecting_assignment :
+    constitution_51_xxxii false false = false := rfl
+
+/- Reviewed on 2026-12-18. Acquisition of State railways with State consent on terms arranged between the Commonwealth and State.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part V. — Powers of the Parliament. / section 51 Legislative powers of the Parliament. / subsection (xxxiii).
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: aa6fdbc31c5c9416fd524706a943b782212aeffa254311296bf56aa932f82929. -/
+def constitution_51_xxxiii (stateRailwayAcquisition stateConsent termsArranged : Bool) : Bool :=
+  (stateRailwayAcquisition && stateConsent && termsArranged)
+theorem constitution_51_xxxiii_satisfying_assignment :
+    constitution_51_xxxiii true true true = true := rfl
+theorem constitution_51_xxxiii_depends_on_stateRailwayAcquisition :
+    (constitution_51_xxxiii false true true = false) ∧
+      constitution_51_xxxiii true true true = true := by constructor <;> rfl
+theorem constitution_51_xxxiii_depends_on_stateConsent :
+    (constitution_51_xxxiii true false true = false) ∧
+      constitution_51_xxxiii true true true = true := by constructor <;> rfl
+theorem constitution_51_xxxiii_depends_on_termsArranged :
+    (constitution_51_xxxiii true true false = false) ∧
+      constitution_51_xxxiii true true true = true := by constructor <;> rfl
+theorem constitution_51_xxxiii_rejecting_assignment :
+    constitution_51_xxxiii false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Railway construction or extension in a State with its consent.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part V. — Powers of the Parliament. / section 51 Legislative powers of the Parliament. / subsection (xxxiv).
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: aa6fdbc31c5c9416fd524706a943b782212aeffa254311296bf56aa932f82929. -/
+def constitution_51_xxxiv (railwayConstructionOrExtensionInState stateConsent : Bool) : Bool :=
+  (railwayConstructionOrExtensionInState && stateConsent)
+theorem constitution_51_xxxiv_satisfying_assignment :
+    constitution_51_xxxiv true true = true := rfl
+theorem constitution_51_xxxiv_depends_on_railwayConstructionOrExtensionInState :
+    (constitution_51_xxxiv false true = false) ∧
+      constitution_51_xxxiv true true = true := by constructor <;> rfl
+theorem constitution_51_xxxiv_depends_on_stateConsent :
+    (constitution_51_xxxiv true false = false) ∧
+      constitution_51_xxxiv true true = true := by constructor <;> rfl
+theorem constitution_51_xxxiv_rejecting_assignment :
+    constitution_51_xxxiv false false = false := rfl
+
+/- Reviewed on 2026-12-18. Conciliation and arbitration for prevention or settlement of industrial disputes extending beyond one State.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part V. — Powers of the Parliament. / section 51 Legislative powers of the Parliament. / subsection (xxxv).
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: aa6fdbc31c5c9416fd524706a943b782212aeffa254311296bf56aa932f82929. -/
+def constitution_51_xxxv (conciliationOrArbitration preventOrSettleIndustrialDispute extendsBeyondOneState : Bool) : Bool :=
+  (conciliationOrArbitration && preventOrSettleIndustrialDispute && extendsBeyondOneState)
+theorem constitution_51_xxxv_satisfying_assignment :
+    constitution_51_xxxv true true true = true := rfl
+theorem constitution_51_xxxv_depends_on_conciliationOrArbitration :
+    (constitution_51_xxxv false true true = false) ∧
+      constitution_51_xxxv true true true = true := by constructor <;> rfl
+theorem constitution_51_xxxv_depends_on_preventOrSettleIndustrialDispute :
+    (constitution_51_xxxv true false true = false) ∧
+      constitution_51_xxxv true true true = true := by constructor <;> rfl
+theorem constitution_51_xxxv_depends_on_extendsBeyondOneState :
+    (constitution_51_xxxv true true false = false) ∧
+      constitution_51_xxxv true true true = true := by constructor <;> rfl
+theorem constitution_51_xxxv_rejecting_assignment :
+    constitution_51_xxxv false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Matters for which the Constitution provides until Parliament otherwise provides.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part V. — Powers of the Parliament. / section 51 Legislative powers of the Parliament. / subsection (xxxvi).
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: aa6fdbc31c5c9416fd524706a943b782212aeffa254311296bf56aa932f82929. -/
+def constitution_51_xxxvi (constitutionalTemporaryMatter : Bool) : Bool :=
+  constitutionalTemporaryMatter
+theorem constitution_51_xxxvi_satisfying_assignment :
+    constitution_51_xxxvi true = true := rfl
+theorem constitution_51_xxxvi_depends_on_constitutionalTemporaryMatter :
+    (constitution_51_xxxvi false = false) ∧
+      constitution_51_xxxvi true = true := by constructor <;> rfl
+theorem constitution_51_xxxvi_rejecting_assignment :
+    constitution_51_xxxvi false = false := rfl
+
+/- Reviewed on 2026-12-18. Referred matters extend only to referring States or States subsequently adopting the law.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part V. — Powers of the Parliament. / section 51 Legislative powers of the Parliament. / subsection (xxxvii).
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: aa6fdbc31c5c9416fd524706a943b782212aeffa254311296bf56aa932f82929. -/
+def constitution_51_xxxvii (stateParliamentReferredMatter stateAdoptedLaw : Bool) : Bool :=
+  (stateParliamentReferredMatter || stateAdoptedLaw)
+theorem constitution_51_xxxvii_satisfying_assignment :
+    constitution_51_xxxvii false true = true := rfl
+theorem constitution_51_xxxvii_depends_on_stateParliamentReferredMatter :
+    (constitution_51_xxxvii false false = false) ∧
+      constitution_51_xxxvii true false = true := by constructor <;> rfl
+theorem constitution_51_xxxvii_depends_on_stateAdoptedLaw :
+    (constitution_51_xxxvii false false = false) ∧
+      constitution_51_xxxvii false true = true := by constructor <;> rfl
+theorem constitution_51_xxxvii_rejecting_assignment :
+    constitution_51_xxxvii false false = false := rfl
+
+/- Reviewed on 2026-12-18. Exercise within the Commonwealth at request or concurrence of all directly concerned State Parliaments of the specified former powers.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part V. — Powers of the Parliament. / section 51 Legislative powers of the Parliament. / subsection (xxxviii).
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: aa6fdbc31c5c9416fd524706a943b782212aeffa254311296bf56aa932f82929. -/
+def constitution_51_xxxviii (withinCommonwealth allConcernedStatesRequestOrConcur formerlyUKOrFederalCouncilPower : Bool) : Bool :=
+  (withinCommonwealth && allConcernedStatesRequestOrConcur && formerlyUKOrFederalCouncilPower)
+theorem constitution_51_xxxviii_satisfying_assignment :
+    constitution_51_xxxviii true true true = true := rfl
+theorem constitution_51_xxxviii_depends_on_withinCommonwealth :
+    (constitution_51_xxxviii false true true = false) ∧
+      constitution_51_xxxviii true true true = true := by constructor <;> rfl
+theorem constitution_51_xxxviii_depends_on_allConcernedStatesRequestOrConcur :
+    (constitution_51_xxxviii true false true = false) ∧
+      constitution_51_xxxviii true true true = true := by constructor <;> rfl
+theorem constitution_51_xxxviii_depends_on_formerlyUKOrFederalCouncilPower :
+    (constitution_51_xxxviii true true false = false) ∧
+      constitution_51_xxxviii true true true = true := by constructor <;> rfl
+theorem constitution_51_xxxviii_rejecting_assignment :
+    constitution_51_xxxviii false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Matters incidental to execution of powers vested by the Constitution in the specified institutions or officers.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part V. — Powers of the Parliament. / section 51 Legislative powers of the Parliament. / subsection (xxxix).
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: aa6fdbc31c5c9416fd524706a943b782212aeffa254311296bf56aa932f82929. -/
+def constitution_51_xxxix (incidentalToExecution powerVestedInListedInstitution : Bool) : Bool :=
+  (incidentalToExecution && powerVestedInListedInstitution)
+theorem constitution_51_xxxix_satisfying_assignment :
+    constitution_51_xxxix true true = true := rfl
+theorem constitution_51_xxxix_depends_on_incidentalToExecution :
+    (constitution_51_xxxix false true = false) ∧
+      constitution_51_xxxix true true = true := by constructor <;> rfl
+theorem constitution_51_xxxix_depends_on_powerVestedInListedInstitution :
+    (constitution_51_xxxix true false = false) ∧
+      constitution_51_xxxix true true = true := by constructor <;> rfl
+theorem constitution_51_xxxix_rejecting_assignment :
+    constitution_51_xxxix false false = false := rfl
+
 def constitution_legislative_power_truth_table : List Bool :=
   (booleanAssignments 1).map (fun inputs =>
     match inputs with
@@ -3993,5 +4743,485 @@ theorem constitution_50_business_input_assignments_are_distinct : (booleanAssign
 theorem constitution_50_business_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
 theorem constitution_50_business_truth_table_true_count : booleanTrueCount constitution_50_business_truth_table = 1 := by decide
 theorem constitution_50_business_truth_table_false_count : booleanFalseCount constitution_50_business_truth_table = 3 := by decide
+
+def constitution_51_i_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [tradeOtherCountries, tradeAmongStates] =>
+        constitution_51_i tradeOtherCountries tradeAmongStates
+    | _ => false)
+theorem constitution_51_i_truth_table_row_count : constitution_51_i_truth_table.length = 4 := by simp [constitution_51_i_truth_table, booleanAssignments_length]
+theorem constitution_51_i_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem constitution_51_i_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem constitution_51_i_truth_table_true_count : booleanTrueCount constitution_51_i_truth_table = 3 := by decide
+theorem constitution_51_i_truth_table_false_count : booleanFalseCount constitution_51_i_truth_table = 1 := by decide
+
+def constitution_51_ii_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [taxation, noStateDiscrimination] =>
+        constitution_51_ii taxation noStateDiscrimination
+    | _ => false)
+theorem constitution_51_ii_truth_table_row_count : constitution_51_ii_truth_table.length = 4 := by simp [constitution_51_ii_truth_table, booleanAssignments_length]
+theorem constitution_51_ii_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem constitution_51_ii_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem constitution_51_ii_truth_table_true_count : booleanTrueCount constitution_51_ii_truth_table = 1 := by decide
+theorem constitution_51_ii_truth_table_false_count : booleanFalseCount constitution_51_ii_truth_table = 3 := by decide
+
+def constitution_51_iii_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [productionOrExportBounty, uniformThroughout] =>
+        constitution_51_iii productionOrExportBounty uniformThroughout
+    | _ => false)
+theorem constitution_51_iii_truth_table_row_count : constitution_51_iii_truth_table.length = 4 := by simp [constitution_51_iii_truth_table, booleanAssignments_length]
+theorem constitution_51_iii_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem constitution_51_iii_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem constitution_51_iii_truth_table_true_count : booleanTrueCount constitution_51_iii_truth_table = 1 := by decide
+theorem constitution_51_iii_truth_table_false_count : booleanFalseCount constitution_51_iii_truth_table = 3 := by decide
+
+def constitution_51_iv_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [borrowingOnCommonwealthCredit] =>
+        constitution_51_iv borrowingOnCommonwealthCredit
+    | _ => false)
+theorem constitution_51_iv_truth_table_row_count : constitution_51_iv_truth_table.length = 2 := by simp [constitution_51_iv_truth_table, booleanAssignments_length]
+theorem constitution_51_iv_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem constitution_51_iv_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem constitution_51_iv_truth_table_true_count : booleanTrueCount constitution_51_iv_truth_table = 1 := by decide
+theorem constitution_51_iv_truth_table_false_count : booleanFalseCount constitution_51_iv_truth_table = 1 := by decide
+
+def constitution_51_v_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [postal, telegraphic, telephonic, otherLikeService] =>
+        constitution_51_v postal telegraphic telephonic otherLikeService
+    | _ => false)
+theorem constitution_51_v_truth_table_row_count : constitution_51_v_truth_table.length = 16 := by simp [constitution_51_v_truth_table, booleanAssignments_length]
+theorem constitution_51_v_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem constitution_51_v_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem constitution_51_v_truth_table_true_count : booleanTrueCount constitution_51_v_truth_table = 15 := by decide
+theorem constitution_51_v_truth_table_false_count : booleanFalseCount constitution_51_v_truth_table = 1 := by decide
+
+def constitution_51_vi_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [defenceCommonwealthOrStates, controlForcesToMaintainCommonwealthLaws] =>
+        constitution_51_vi defenceCommonwealthOrStates controlForcesToMaintainCommonwealthLaws
+    | _ => false)
+theorem constitution_51_vi_truth_table_row_count : constitution_51_vi_truth_table.length = 4 := by simp [constitution_51_vi_truth_table, booleanAssignments_length]
+theorem constitution_51_vi_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem constitution_51_vi_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem constitution_51_vi_truth_table_true_count : booleanTrueCount constitution_51_vi_truth_table = 3 := by decide
+theorem constitution_51_vi_truth_table_false_count : booleanFalseCount constitution_51_vi_truth_table = 1 := by decide
+
+def constitution_51_vii_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [lighthouse, lightship, beacon, buoy] =>
+        constitution_51_vii lighthouse lightship beacon buoy
+    | _ => false)
+theorem constitution_51_vii_truth_table_row_count : constitution_51_vii_truth_table.length = 16 := by simp [constitution_51_vii_truth_table, booleanAssignments_length]
+theorem constitution_51_vii_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem constitution_51_vii_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem constitution_51_vii_truth_table_true_count : booleanTrueCount constitution_51_vii_truth_table = 15 := by decide
+theorem constitution_51_vii_truth_table_false_count : booleanFalseCount constitution_51_vii_truth_table = 1 := by decide
+
+def constitution_51_viii_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [astronomicalObservation, meteorologicalObservation] =>
+        constitution_51_viii astronomicalObservation meteorologicalObservation
+    | _ => false)
+theorem constitution_51_viii_truth_table_row_count : constitution_51_viii_truth_table.length = 4 := by simp [constitution_51_viii_truth_table, booleanAssignments_length]
+theorem constitution_51_viii_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem constitution_51_viii_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem constitution_51_viii_truth_table_true_count : booleanTrueCount constitution_51_viii_truth_table = 3 := by decide
+theorem constitution_51_viii_truth_table_false_count : booleanFalseCount constitution_51_viii_truth_table = 1 := by decide
+
+def constitution_51_ix_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [quarantine] =>
+        constitution_51_ix quarantine
+    | _ => false)
+theorem constitution_51_ix_truth_table_row_count : constitution_51_ix_truth_table.length = 2 := by simp [constitution_51_ix_truth_table, booleanAssignments_length]
+theorem constitution_51_ix_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem constitution_51_ix_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem constitution_51_ix_truth_table_true_count : booleanTrueCount constitution_51_ix_truth_table = 1 := by decide
+theorem constitution_51_ix_truth_table_false_count : booleanFalseCount constitution_51_ix_truth_table = 1 := by decide
+
+def constitution_51_x_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [fisheriesAustralianWaters, beyondTerritorialLimits] =>
+        constitution_51_x fisheriesAustralianWaters beyondTerritorialLimits
+    | _ => false)
+theorem constitution_51_x_truth_table_row_count : constitution_51_x_truth_table.length = 4 := by simp [constitution_51_x_truth_table, booleanAssignments_length]
+theorem constitution_51_x_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem constitution_51_x_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem constitution_51_x_truth_table_true_count : booleanTrueCount constitution_51_x_truth_table = 1 := by decide
+theorem constitution_51_x_truth_table_false_count : booleanFalseCount constitution_51_x_truth_table = 3 := by decide
+
+def constitution_51_xi_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [census, statistics] =>
+        constitution_51_xi census statistics
+    | _ => false)
+theorem constitution_51_xi_truth_table_row_count : constitution_51_xi_truth_table.length = 4 := by simp [constitution_51_xi_truth_table, booleanAssignments_length]
+theorem constitution_51_xi_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem constitution_51_xi_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem constitution_51_xi_truth_table_true_count : booleanTrueCount constitution_51_xi_truth_table = 3 := by decide
+theorem constitution_51_xi_truth_table_false_count : booleanFalseCount constitution_51_xi_truth_table = 1 := by decide
+
+def constitution_51_xii_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [currency, coinage, legalTender] =>
+        constitution_51_xii currency coinage legalTender
+    | _ => false)
+theorem constitution_51_xii_truth_table_row_count : constitution_51_xii_truth_table.length = 8 := by simp [constitution_51_xii_truth_table, booleanAssignments_length]
+theorem constitution_51_xii_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem constitution_51_xii_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem constitution_51_xii_truth_table_true_count : booleanTrueCount constitution_51_xii_truth_table = 7 := by decide
+theorem constitution_51_xii_truth_table_false_count : booleanFalseCount constitution_51_xii_truth_table = 1 := by decide
+
+def constitution_51_xiii_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [nonStateBanking, stateBanking, extendsBeyondState, incorporationOfBanks, issuePaperMoney] =>
+        constitution_51_xiii nonStateBanking stateBanking extendsBeyondState incorporationOfBanks issuePaperMoney
+    | _ => false)
+theorem constitution_51_xiii_truth_table_row_count : constitution_51_xiii_truth_table.length = 32 := by simp [constitution_51_xiii_truth_table, booleanAssignments_length]
+theorem constitution_51_xiii_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem constitution_51_xiii_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem constitution_51_xiii_truth_table_true_count : booleanTrueCount constitution_51_xiii_truth_table = 29 := by decide
+theorem constitution_51_xiii_truth_table_false_count : booleanFalseCount constitution_51_xiii_truth_table = 3 := by decide
+
+def constitution_51_xiv_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [nonStateInsurance, stateInsurance, extendsBeyondState] =>
+        constitution_51_xiv nonStateInsurance stateInsurance extendsBeyondState
+    | _ => false)
+theorem constitution_51_xiv_truth_table_row_count : constitution_51_xiv_truth_table.length = 8 := by simp [constitution_51_xiv_truth_table, booleanAssignments_length]
+theorem constitution_51_xiv_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem constitution_51_xiv_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem constitution_51_xiv_truth_table_true_count : booleanTrueCount constitution_51_xiv_truth_table = 5 := by decide
+theorem constitution_51_xiv_truth_table_false_count : booleanFalseCount constitution_51_xiv_truth_table = 3 := by decide
+
+def constitution_51_xv_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [weights, measures] =>
+        constitution_51_xv weights measures
+    | _ => false)
+theorem constitution_51_xv_truth_table_row_count : constitution_51_xv_truth_table.length = 4 := by simp [constitution_51_xv_truth_table, booleanAssignments_length]
+theorem constitution_51_xv_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem constitution_51_xv_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem constitution_51_xv_truth_table_true_count : booleanTrueCount constitution_51_xv_truth_table = 3 := by decide
+theorem constitution_51_xv_truth_table_false_count : booleanFalseCount constitution_51_xv_truth_table = 1 := by decide
+
+def constitution_51_xvi_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [billsOfExchange, promissoryNotes] =>
+        constitution_51_xvi billsOfExchange promissoryNotes
+    | _ => false)
+theorem constitution_51_xvi_truth_table_row_count : constitution_51_xvi_truth_table.length = 4 := by simp [constitution_51_xvi_truth_table, booleanAssignments_length]
+theorem constitution_51_xvi_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem constitution_51_xvi_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem constitution_51_xvi_truth_table_true_count : booleanTrueCount constitution_51_xvi_truth_table = 3 := by decide
+theorem constitution_51_xvi_truth_table_false_count : booleanFalseCount constitution_51_xvi_truth_table = 1 := by decide
+
+def constitution_51_xvii_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [bankruptcy, insolvency] =>
+        constitution_51_xvii bankruptcy insolvency
+    | _ => false)
+theorem constitution_51_xvii_truth_table_row_count : constitution_51_xvii_truth_table.length = 4 := by simp [constitution_51_xvii_truth_table, booleanAssignments_length]
+theorem constitution_51_xvii_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem constitution_51_xvii_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem constitution_51_xvii_truth_table_true_count : booleanTrueCount constitution_51_xvii_truth_table = 3 := by decide
+theorem constitution_51_xvii_truth_table_false_count : booleanFalseCount constitution_51_xvii_truth_table = 1 := by decide
+
+def constitution_51_xviii_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [copyright, patentsInventionsOrDesigns, tradeMarks] =>
+        constitution_51_xviii copyright patentsInventionsOrDesigns tradeMarks
+    | _ => false)
+theorem constitution_51_xviii_truth_table_row_count : constitution_51_xviii_truth_table.length = 8 := by simp [constitution_51_xviii_truth_table, booleanAssignments_length]
+theorem constitution_51_xviii_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem constitution_51_xviii_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem constitution_51_xviii_truth_table_true_count : booleanTrueCount constitution_51_xviii_truth_table = 7 := by decide
+theorem constitution_51_xviii_truth_table_false_count : booleanFalseCount constitution_51_xviii_truth_table = 1 := by decide
+
+def constitution_51_xix_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [naturalization, aliens] =>
+        constitution_51_xix naturalization aliens
+    | _ => false)
+theorem constitution_51_xix_truth_table_row_count : constitution_51_xix_truth_table.length = 4 := by simp [constitution_51_xix_truth_table, booleanAssignments_length]
+theorem constitution_51_xix_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem constitution_51_xix_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem constitution_51_xix_truth_table_true_count : booleanTrueCount constitution_51_xix_truth_table = 3 := by decide
+theorem constitution_51_xix_truth_table_false_count : booleanFalseCount constitution_51_xix_truth_table = 1 := by decide
+
+def constitution_51_xx_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [foreignCorporation, tradingCorporation, financialCorporation, formedWithinCommonwealth] =>
+        constitution_51_xx foreignCorporation tradingCorporation financialCorporation formedWithinCommonwealth
+    | _ => false)
+theorem constitution_51_xx_truth_table_row_count : constitution_51_xx_truth_table.length = 16 := by simp [constitution_51_xx_truth_table, booleanAssignments_length]
+theorem constitution_51_xx_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem constitution_51_xx_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem constitution_51_xx_truth_table_true_count : booleanTrueCount constitution_51_xx_truth_table = 11 := by decide
+theorem constitution_51_xx_truth_table_false_count : booleanFalseCount constitution_51_xx_truth_table = 5 := by decide
+
+def constitution_51_xxi_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [marriage] =>
+        constitution_51_xxi marriage
+    | _ => false)
+theorem constitution_51_xxi_truth_table_row_count : constitution_51_xxi_truth_table.length = 2 := by simp [constitution_51_xxi_truth_table, booleanAssignments_length]
+theorem constitution_51_xxi_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem constitution_51_xxi_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem constitution_51_xxi_truth_table_true_count : booleanTrueCount constitution_51_xxi_truth_table = 1 := by decide
+theorem constitution_51_xxi_truth_table_false_count : booleanFalseCount constitution_51_xxi_truth_table = 1 := by decide
+
+def constitution_51_xxii_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [divorceOrMatrimonialCause, relatedParentalOrInfantMatter] =>
+        constitution_51_xxii divorceOrMatrimonialCause relatedParentalOrInfantMatter
+    | _ => false)
+theorem constitution_51_xxii_truth_table_row_count : constitution_51_xxii_truth_table.length = 4 := by simp [constitution_51_xxii_truth_table, booleanAssignments_length]
+theorem constitution_51_xxii_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem constitution_51_xxii_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem constitution_51_xxii_truth_table_true_count : booleanTrueCount constitution_51_xxii_truth_table = 3 := by decide
+theorem constitution_51_xxii_truth_table_false_count : booleanFalseCount constitution_51_xxii_truth_table = 1 := by decide
+
+def constitution_51_xxiii_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [invalidPension, oldAgePension] =>
+        constitution_51_xxiii invalidPension oldAgePension
+    | _ => false)
+theorem constitution_51_xxiii_truth_table_row_count : constitution_51_xxiii_truth_table.length = 4 := by simp [constitution_51_xxiii_truth_table, booleanAssignments_length]
+theorem constitution_51_xxiii_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem constitution_51_xxiii_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem constitution_51_xxiii_truth_table_true_count : booleanTrueCount constitution_51_xxiii_truth_table = 3 := by decide
+theorem constitution_51_xxiii_truth_table_false_count : booleanFalseCount constitution_51_xxiii_truth_table = 1 := by decide
+
+def constitution_51_xxiiia_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [otherListedBenefit, medicalOrDentalServices, civilConscription] =>
+        constitution_51_xxiiia otherListedBenefit medicalOrDentalServices civilConscription
+    | _ => false)
+theorem constitution_51_xxiiia_truth_table_row_count : constitution_51_xxiiia_truth_table.length = 8 := by simp [constitution_51_xxiiia_truth_table, booleanAssignments_length]
+theorem constitution_51_xxiiia_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem constitution_51_xxiiia_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem constitution_51_xxiiia_truth_table_true_count : booleanTrueCount constitution_51_xxiiia_truth_table = 5 := by decide
+theorem constitution_51_xxiiia_truth_table_false_count : booleanFalseCount constitution_51_xxiiia_truth_table = 3 := by decide
+
+def constitution_51_xxiv_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [stateCourtProcessOrJudgment, throughoutCommonwealth] =>
+        constitution_51_xxiv stateCourtProcessOrJudgment throughoutCommonwealth
+    | _ => false)
+theorem constitution_51_xxiv_truth_table_row_count : constitution_51_xxiv_truth_table.length = 4 := by simp [constitution_51_xxiv_truth_table, booleanAssignments_length]
+theorem constitution_51_xxiv_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem constitution_51_xxiv_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem constitution_51_xxiv_truth_table_true_count : booleanTrueCount constitution_51_xxiv_truth_table = 1 := by decide
+theorem constitution_51_xxiv_truth_table_false_count : booleanFalseCount constitution_51_xxiv_truth_table = 3 := by decide
+
+def constitution_51_xxv_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [stateLawActRecordOrProceeding, throughoutCommonwealth] =>
+        constitution_51_xxv stateLawActRecordOrProceeding throughoutCommonwealth
+    | _ => false)
+theorem constitution_51_xxv_truth_table_row_count : constitution_51_xxv_truth_table.length = 4 := by simp [constitution_51_xxv_truth_table, booleanAssignments_length]
+theorem constitution_51_xxv_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem constitution_51_xxv_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem constitution_51_xxv_truth_table_true_count : booleanTrueCount constitution_51_xxv_truth_table = 1 := by decide
+theorem constitution_51_xxv_truth_table_false_count : booleanFalseCount constitution_51_xxv_truth_table = 3 := by decide
+
+def constitution_51_xxvi_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [specialLawForRaceDeemedNecessary] =>
+        constitution_51_xxvi specialLawForRaceDeemedNecessary
+    | _ => false)
+theorem constitution_51_xxvi_truth_table_row_count : constitution_51_xxvi_truth_table.length = 2 := by simp [constitution_51_xxvi_truth_table, booleanAssignments_length]
+theorem constitution_51_xxvi_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem constitution_51_xxvi_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem constitution_51_xxvi_truth_table_true_count : booleanTrueCount constitution_51_xxvi_truth_table = 1 := by decide
+theorem constitution_51_xxvi_truth_table_false_count : booleanFalseCount constitution_51_xxvi_truth_table = 1 := by decide
+
+def constitution_51_xxvii_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [immigration, emigration] =>
+        constitution_51_xxvii immigration emigration
+    | _ => false)
+theorem constitution_51_xxvii_truth_table_row_count : constitution_51_xxvii_truth_table.length = 4 := by simp [constitution_51_xxvii_truth_table, booleanAssignments_length]
+theorem constitution_51_xxvii_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem constitution_51_xxvii_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem constitution_51_xxvii_truth_table_true_count : booleanTrueCount constitution_51_xxvii_truth_table = 3 := by decide
+theorem constitution_51_xxvii_truth_table_false_count : booleanFalseCount constitution_51_xxvii_truth_table = 1 := by decide
+
+def constitution_51_xxviii_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [influxOfCriminals] =>
+        constitution_51_xxviii influxOfCriminals
+    | _ => false)
+theorem constitution_51_xxviii_truth_table_row_count : constitution_51_xxviii_truth_table.length = 2 := by simp [constitution_51_xxviii_truth_table, booleanAssignments_length]
+theorem constitution_51_xxviii_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem constitution_51_xxviii_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem constitution_51_xxviii_truth_table_true_count : booleanTrueCount constitution_51_xxviii_truth_table = 1 := by decide
+theorem constitution_51_xxviii_truth_table_false_count : booleanFalseCount constitution_51_xxviii_truth_table = 1 := by decide
+
+def constitution_51_xxix_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [externalAffairs] =>
+        constitution_51_xxix externalAffairs
+    | _ => false)
+theorem constitution_51_xxix_truth_table_row_count : constitution_51_xxix_truth_table.length = 2 := by simp [constitution_51_xxix_truth_table, booleanAssignments_length]
+theorem constitution_51_xxix_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem constitution_51_xxix_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem constitution_51_xxix_truth_table_true_count : booleanTrueCount constitution_51_xxix_truth_table = 1 := by decide
+theorem constitution_51_xxix_truth_table_false_count : booleanFalseCount constitution_51_xxix_truth_table = 1 := by decide
+
+def constitution_51_xxx_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [relationsWithPacificIslands] =>
+        constitution_51_xxx relationsWithPacificIslands
+    | _ => false)
+theorem constitution_51_xxx_truth_table_row_count : constitution_51_xxx_truth_table.length = 2 := by simp [constitution_51_xxx_truth_table, booleanAssignments_length]
+theorem constitution_51_xxx_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem constitution_51_xxx_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem constitution_51_xxx_truth_table_true_count : booleanTrueCount constitution_51_xxx_truth_table = 1 := by decide
+theorem constitution_51_xxx_truth_table_false_count : booleanFalseCount constitution_51_xxx_truth_table = 1 := by decide
+
+def constitution_51_xxxi_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [acquisitionOfProperty, fromStateOrPerson, justTerms, purposeWithinPower] =>
+        constitution_51_xxxi acquisitionOfProperty fromStateOrPerson justTerms purposeWithinPower
+    | _ => false)
+theorem constitution_51_xxxi_truth_table_row_count : constitution_51_xxxi_truth_table.length = 16 := by simp [constitution_51_xxxi_truth_table, booleanAssignments_length]
+theorem constitution_51_xxxi_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem constitution_51_xxxi_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem constitution_51_xxxi_truth_table_true_count : booleanTrueCount constitution_51_xxxi_truth_table = 1 := by decide
+theorem constitution_51_xxxi_truth_table_false_count : booleanFalseCount constitution_51_xxxi_truth_table = 15 := by decide
+
+def constitution_51_xxxii_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [railwayControl, transportForCommonwealthDefencePurposes] =>
+        constitution_51_xxxii railwayControl transportForCommonwealthDefencePurposes
+    | _ => false)
+theorem constitution_51_xxxii_truth_table_row_count : constitution_51_xxxii_truth_table.length = 4 := by simp [constitution_51_xxxii_truth_table, booleanAssignments_length]
+theorem constitution_51_xxxii_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem constitution_51_xxxii_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem constitution_51_xxxii_truth_table_true_count : booleanTrueCount constitution_51_xxxii_truth_table = 1 := by decide
+theorem constitution_51_xxxii_truth_table_false_count : booleanFalseCount constitution_51_xxxii_truth_table = 3 := by decide
+
+def constitution_51_xxxiii_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [stateRailwayAcquisition, stateConsent, termsArranged] =>
+        constitution_51_xxxiii stateRailwayAcquisition stateConsent termsArranged
+    | _ => false)
+theorem constitution_51_xxxiii_truth_table_row_count : constitution_51_xxxiii_truth_table.length = 8 := by simp [constitution_51_xxxiii_truth_table, booleanAssignments_length]
+theorem constitution_51_xxxiii_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem constitution_51_xxxiii_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem constitution_51_xxxiii_truth_table_true_count : booleanTrueCount constitution_51_xxxiii_truth_table = 1 := by decide
+theorem constitution_51_xxxiii_truth_table_false_count : booleanFalseCount constitution_51_xxxiii_truth_table = 7 := by decide
+
+def constitution_51_xxxiv_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [railwayConstructionOrExtensionInState, stateConsent] =>
+        constitution_51_xxxiv railwayConstructionOrExtensionInState stateConsent
+    | _ => false)
+theorem constitution_51_xxxiv_truth_table_row_count : constitution_51_xxxiv_truth_table.length = 4 := by simp [constitution_51_xxxiv_truth_table, booleanAssignments_length]
+theorem constitution_51_xxxiv_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem constitution_51_xxxiv_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem constitution_51_xxxiv_truth_table_true_count : booleanTrueCount constitution_51_xxxiv_truth_table = 1 := by decide
+theorem constitution_51_xxxiv_truth_table_false_count : booleanFalseCount constitution_51_xxxiv_truth_table = 3 := by decide
+
+def constitution_51_xxxv_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [conciliationOrArbitration, preventOrSettleIndustrialDispute, extendsBeyondOneState] =>
+        constitution_51_xxxv conciliationOrArbitration preventOrSettleIndustrialDispute extendsBeyondOneState
+    | _ => false)
+theorem constitution_51_xxxv_truth_table_row_count : constitution_51_xxxv_truth_table.length = 8 := by simp [constitution_51_xxxv_truth_table, booleanAssignments_length]
+theorem constitution_51_xxxv_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem constitution_51_xxxv_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem constitution_51_xxxv_truth_table_true_count : booleanTrueCount constitution_51_xxxv_truth_table = 1 := by decide
+theorem constitution_51_xxxv_truth_table_false_count : booleanFalseCount constitution_51_xxxv_truth_table = 7 := by decide
+
+def constitution_51_xxxvi_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [constitutionalTemporaryMatter] =>
+        constitution_51_xxxvi constitutionalTemporaryMatter
+    | _ => false)
+theorem constitution_51_xxxvi_truth_table_row_count : constitution_51_xxxvi_truth_table.length = 2 := by simp [constitution_51_xxxvi_truth_table, booleanAssignments_length]
+theorem constitution_51_xxxvi_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem constitution_51_xxxvi_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem constitution_51_xxxvi_truth_table_true_count : booleanTrueCount constitution_51_xxxvi_truth_table = 1 := by decide
+theorem constitution_51_xxxvi_truth_table_false_count : booleanFalseCount constitution_51_xxxvi_truth_table = 1 := by decide
+
+def constitution_51_xxxvii_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [stateParliamentReferredMatter, stateAdoptedLaw] =>
+        constitution_51_xxxvii stateParliamentReferredMatter stateAdoptedLaw
+    | _ => false)
+theorem constitution_51_xxxvii_truth_table_row_count : constitution_51_xxxvii_truth_table.length = 4 := by simp [constitution_51_xxxvii_truth_table, booleanAssignments_length]
+theorem constitution_51_xxxvii_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem constitution_51_xxxvii_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem constitution_51_xxxvii_truth_table_true_count : booleanTrueCount constitution_51_xxxvii_truth_table = 3 := by decide
+theorem constitution_51_xxxvii_truth_table_false_count : booleanFalseCount constitution_51_xxxvii_truth_table = 1 := by decide
+
+def constitution_51_xxxviii_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [withinCommonwealth, allConcernedStatesRequestOrConcur, formerlyUKOrFederalCouncilPower] =>
+        constitution_51_xxxviii withinCommonwealth allConcernedStatesRequestOrConcur formerlyUKOrFederalCouncilPower
+    | _ => false)
+theorem constitution_51_xxxviii_truth_table_row_count : constitution_51_xxxviii_truth_table.length = 8 := by simp [constitution_51_xxxviii_truth_table, booleanAssignments_length]
+theorem constitution_51_xxxviii_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem constitution_51_xxxviii_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem constitution_51_xxxviii_truth_table_true_count : booleanTrueCount constitution_51_xxxviii_truth_table = 1 := by decide
+theorem constitution_51_xxxviii_truth_table_false_count : booleanFalseCount constitution_51_xxxviii_truth_table = 7 := by decide
+
+def constitution_51_xxxix_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [incidentalToExecution, powerVestedInListedInstitution] =>
+        constitution_51_xxxix incidentalToExecution powerVestedInListedInstitution
+    | _ => false)
+theorem constitution_51_xxxix_truth_table_row_count : constitution_51_xxxix_truth_table.length = 4 := by simp [constitution_51_xxxix_truth_table, booleanAssignments_length]
+theorem constitution_51_xxxix_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem constitution_51_xxxix_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem constitution_51_xxxix_truth_table_true_count : booleanTrueCount constitution_51_xxxix_truth_table = 1 := by decide
+theorem constitution_51_xxxix_truth_table_false_count : booleanFalseCount constitution_51_xxxix_truth_table = 3 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

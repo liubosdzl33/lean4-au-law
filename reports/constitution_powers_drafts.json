@@ -1,0 +1,108 @@
+{
+  "created_at_utc": "2026-12-18T04:08:45.812712+00:00",
+  "source_checked_at": "2026-12-15",
+  "source_transport": "verified-local-cache",
+  "source_license": "CC BY 4.0, except the Commonwealth Coat of Arms and material otherwise identified as third-party content",
+  "source_attribution": "Sourced from the Federal Register of Legislation at 2026-12-15. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au.",
+  "source": {
+    "key": "commonwealth-of-australia-constitution-act",
+    "title": "Commonwealth of Australia Constitution Act",
+    "version_id": "C2013Q00005",
+    "version_date": "1977-07-29",
+    "status": "inForce",
+    "status_as_at": "2026-12-15",
+    "format": "epub",
+    "url": "https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub",
+    "sha256": "3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b"
+  },
+  "extraction": {
+    "segmenter_version": 5,
+    "candidate_provisions": 137,
+    "identity_scheme": "epub-spine-path-heading-ancestry-label-occurrence;pdf-source-line-label-source-hash",
+    "pdf_page_section_markers_stop_prior_provision_blocks": true,
+    "pdf_wrapped_toc_leaders_excluded": true,
+    "pdf_endnotes_stop_prior_provision_blocks": true,
+    "epub_endnotes_stop_prior_provision_blocks": true,
+    "source_text_saved": false
+  },
+  "model": "qwen3:8b",
+  "settings": {
+    "temperature": 0,
+    "context_tokens": 8192,
+    "excerpt_char_limit": 16000,
+    "prompt_version": "statute-excerpt-json-v1",
+    "keep_alive": "-1"
+  },
+  "proposal_runs": [
+    {
+      "provision": "51",
+      "title": "Legislative powers of the Parliament.",
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "version_id": "C2013Q00005",
+      "source_url": "https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub",
+      "source_sha256": "3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b",
+      "excerpt_sha256": "aa6fdbc31c5c9416fd524706a943b782212aeffa254311296bf56aa932f82929",
+      "excerpt_chars": 4212,
+      "source_section_chars": 4212,
+      "excerpt_truncated": false,
+      "extraction_location": "OEBPS/document_1/document_1.html",
+      "provision_key": "v3:e38cf03c07e833f63b818385074382821bc8045be70b40020659648eb277517f",
+      "locator": "Chapter I. — The Parliament. / Part V. — Powers of the Parliament. / section 51 Legislative powers of the Parliament.",
+      "identity_quality": "epub-spine-path-and-heading-ancestry",
+      "source_transport": "verified-local-cache",
+      "attempt_number": 1,
+      "elapsed_ms": 2305.84,
+      "load_duration_ns": 131986638,
+      "total_duration_ns": 2305003224,
+      "prompt_tokens": 1169,
+      "prompt_cached_tokens": null,
+      "prompt_eval_duration_ns": 327328000,
+      "generated_tokens": 191,
+      "eval_duration_ns": 1786231000,
+      "done_reason": "stop",
+      "response_json_valid": true,
+      "response": "{\n  \"citation\": [\"Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part V. — Powers of the Parliament. / section 51 Legislative powers of the Parliament.\"],\n  \"conditions\": [\"Subject to this Constitution\", \"so as not to discriminate between States or parts of States\"],\n  \"consequence\": [\"Power to make laws for the peace, order, and good government of the Commonwealth\"],\n  \"exceptions_or_limits\": [\"so that such bounties shall be uniform throughout the Commonwealth\", \"but so as not to authorize any form of civil conscription\"],\n  \"unresolved_terms\": [\"'peace, order, and good government'\"],\n  \"lean_model_sketch\": \"Section 51 outlines the legislative powers of the Commonwealth Parliament, granting it authority to legislate on specified matters, subject to constitutional constraints and limitations.\"\n}",
+      "response_attempts": [
+        {
+          "prompt_variant": "primary",
+          "elapsed_ms": 2305.84,
+          "prompt_tokens": 1169,
+          "prompt_cached_tokens": null,
+          "prompt_eval_duration_ns": 327328000,
+          "generated_tokens": 191,
+          "eval_duration_ns": 1786231000,
+          "load_duration_ns": 131986638,
+          "total_duration_ns": 2305003224,
+          "done_reason": "stop",
+          "response_json_valid": true,
+          "response": "{\n  \"citation\": [\"Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part V. — Powers of the Parliament. / section 51 Legislative powers of the Parliament.\"],\n  \"conditions\": [\"Subject to this Constitution\", \"so as not to discriminate between States or parts of States\"],\n  \"consequence\": [\"Power to make laws for the peace, order, and good government of the Commonwealth\"],\n  \"exceptions_or_limits\": [\"so that such bounties shall be uniform throughout the Commonwealth\", \"but so as not to authorize any form of civil conscription\"],\n  \"unresolved_terms\": [\"'peace, order, and good government'\"],\n  \"lean_model_sketch\": \"Section 51 outlines the legislative powers of the Commonwealth Parliament, granting it authority to legislate on specified matters, subject to constitutional constraints and limitations.\"\n}"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "selected_provisions": 1,
+    "candidate_provisions_total": 137,
+    "completed_provisions": 1,
+    "proposal_attempts": 1,
+    "valid_json_responses": 1,
+    "invalid_json_responses": 0,
+    "token_counted_runs": 1,
+    "timing_counted_runs": 1,
+    "prompt_tokens_total": 1169,
+    "prompt_cache_counted_runs": 0,
+    "prompt_cached_tokens_total": 0,
+    "prompt_cache_hit_ratio": null,
+    "generated_tokens_total": 191,
+    "prompt_eval_duration_ns_total": 327328000,
+    "eval_duration_ns_total": 1786231000,
+    "model_elapsed_ms_total": 2305.84,
+    "wall_elapsed_ms": 4458.32,
+    "wall_elapsed_ms_total": 4458.32
+  },
+  "limitations": [
+    "A proposal is not a machine-checked legal interpretation.",
+    "The PDF and EPUB segmenters produce heading candidates; this run does not prove complete section coverage.",
+    "The saved report contains no source excerpt text."
+  ]
+}

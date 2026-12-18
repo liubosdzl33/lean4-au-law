@@ -1,5 +1,6 @@
 import unittest
 
+from tools.generate_reviewed_rules import matches_reviewed_locator
 from tools.import_reviewed_provision import digest, rules_requiring_links, validate_passage
 
 
@@ -30,6 +31,23 @@ class ReviewedPassageTests(unittest.TestCase):
                 validate_passage(label, span, "67", text)
         with self.assertRaises(ValueError):
             validate_passage("67(1A)", {**span, "sha256": "0" * 64}, "67", text)
+
+    def test_roman_locator_requires_source_marker(self):
+        provision = {"locator": "section 51", "text": "51 Powers\n(ii.) Taxation.\n(xxiiiA.) Benefits."}
+        self.assertTrue(matches_reviewed_locator(provision, "section 51 / subsection (ii)"))
+        self.assertTrue(matches_reviewed_locator(provision, "section 51 / subsection (xxiiiA)"))
+        self.assertFalse(matches_reviewed_locator(provision, "section 51 / subsection (i)"))
+        self.assertFalse(matches_reviewed_locator(provision, "other / subsection (ii)"))
+        self.assertTrue(matches_reviewed_locator(provision, "section 51 / subsection (2A)"))
+
+    def test_dotted_roman_clause_labels(self):
+        text = "51 Powers\n(ii.) Taxation.\n(xxiiiA.) Benefits."
+        for label, marker in (("51(ii)", "(ii.)"), ("51(xxiiiA)", "(xxiiiA.)")):
+            start = text.index(marker)
+            span = self.span(text, start, len(text))
+            validate_passage(label, span, "51", text)
+            with self.assertRaises(ValueError):
+                validate_passage("51(i)", span, "51", text)
 
 
 class AppPassageTests(unittest.TestCase):

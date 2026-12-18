@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "98f02028506fdabc83a7a0c19925eacab1b13fbc2905c7b9332d3b2330f300be",
+  "scenarios_sha256": "b067d4094412c37537c61715d1c8e1717b5b1390cbd97a5d9bd65961d9e67606",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -23908,6 +23908,245 @@
           "source_key": "commonwealth-of-australia-constitution-act",
           "provision": "48",
           "sha256": "fb1f4093349d951320bfe5d60957133b2ae49d53282bb86266e543667445d644"
+        }
+      ]
+    },
+    {
+      "id": "constitution-tax-state-discrimination",
+      "interpretation": "The taxation head excludes discrimination between States or parts of States.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "constitution_51_ii",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "51",
+          "sha256": "15855d3d29331d3630c10082b2b5c8548ad23d5130dd18f7fffcf0f2544977c4"
+        }
+      ]
+    },
+    {
+      "id": "constitution-bounty-uniformity",
+      "interpretation": "Production or export bounties must be uniform throughout the Commonwealth.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "constitution_51_iii",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "51",
+          "sha256": "ff84b7fc23f31faac76ec97fbafd0e28b5f130398b8133a0eedc2c70c61d5b05"
+        }
+      ]
+    },
+    {
+      "id": "constitution-state-banking-limit",
+      "interpretation": "State banking alone must extend beyond the State for this route.",
+      "expect": "disjoint",
+      "assignments": 32,
+      "enabled": 29,
+      "barred": 1,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "constitution_51_xiii",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "51",
+          "sha256": "5c04a8da785c37eefede4cfce0a377f5ad5b6c65b7dbd32843193966528669b9"
+        }
+      ]
+    },
+    {
+      "id": "constitution-state-insurance-limit",
+      "interpretation": "State insurance requires extension beyond the State.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 5,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "constitution_51_xiv",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "51",
+          "sha256": "d2516958164e32fd9fbfced374d8d187beadfb31a52fc37a27b5370c4293c1c9"
+        }
+      ]
+    },
+    {
+      "id": "constitution-corporation-formation",
+      "interpretation": "The domestic trading or financial corporation route requires formation within the Commonwealth.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 11,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "constitution_51_xx",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "51",
+          "sha256": "b9066a49f755b1de8ccfdd73e061c8aaa25190bcfed66d3ac493e84c48facb5e"
+        }
+      ]
+    },
+    {
+      "id": "constitution-medical-conscription",
+      "interpretation": "The medical and dental route cannot authorise civil conscription.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 5,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "constitution_51_xxiiia",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "51",
+          "sha256": "cf427573b51a915ec185b963807501455b67b26525b0e28a8a52bc2687e7cf89"
+        }
+      ]
+    },
+    {
+      "id": "constitution-benefit-independent",
+      "interpretation": "A separate listed benefit is not removed by the medical civil-conscription limit.",
+      "expect": "overlap",
+      "assignments": 8,
+      "enabled": 5,
+      "barred": 2,
+      "overlap": 2,
+      "witnesses": [
+        {
+          "other": true,
+          "medical": false,
+          "conscription": true
+        },
+        {
+          "other": true,
+          "medical": true,
+          "conscription": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "constitution_51_xxiiia",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "51",
+          "sha256": "cf427573b51a915ec185b963807501455b67b26525b0e28a8a52bc2687e7cf89"
+        }
+      ]
+    },
+    {
+      "id": "constitution-just-terms",
+      "interpretation": "The acquisition route requires just terms.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 1,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "constitution_51_xxxi",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "51",
+          "sha256": "b166c58ed7996b3c0df7d564f86e4484ba0ea2a9fb5c06041490945c66250691"
+        }
+      ]
+    },
+    {
+      "id": "constitution-railway-consent",
+      "interpretation": "Acquisition of State railways requires State consent.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "constitution_51_xxxiii",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "51",
+          "sha256": "92c0a22a806a8d1bce96bd71ef433282cb7167225d1f5c144a38d0fbb2e27431"
+        }
+      ]
+    },
+    {
+      "id": "constitution-industrial-dispute",
+      "interpretation": "The industrial dispute must extend beyond the limits of one State.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "constitution_51_xxxv",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "51",
+          "sha256": "4248f5cd30cb39d70b0b1c5de858734a7dcf42001c99402a55f9defe77d9867e"
+        }
+      ]
+    },
+    {
+      "id": "constitution-referral-state",
+      "interpretation": "The State must have referred the matter or adopted the law.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 3,
+      "barred": 1,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "constitution_51_xxxvii",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "51",
+          "sha256": "30fd882ebec830c3b6b2dfc4718fab57549b35cbee4144530172a1fbefd0b308"
+        }
+      ]
+    },
+    {
+      "id": "constitution-former-power-concurrence",
+      "interpretation": "All directly concerned States must request or concur.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "constitution_51_xxxviii",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "51",
+          "sha256": "f925110978d837ede3368fb88f2ac1efd523426693ff5f0fb658f5211fb695ba"
         }
       ]
     }

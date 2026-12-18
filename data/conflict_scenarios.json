@@ -40051,6 +40051,443 @@
       },
       "expect": "disjoint",
       "interpretation": "The historical allowance starts when the seat is taken."
+    },
+    {
+      "id": "constitution-tax-state-discrimination",
+      "variables": [
+        "tax",
+        "noDiscrimination"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "constitution_51_ii",
+          "inputs": {
+            "taxation": {
+              "var": "tax"
+            },
+            "noStateDiscrimination": {
+              "var": "noDiscrimination"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "noDiscrimination"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The taxation head excludes discrimination between States or parts of States."
+    },
+    {
+      "id": "constitution-bounty-uniformity",
+      "variables": [
+        "bounty",
+        "uniform"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "constitution_51_iii",
+          "inputs": {
+            "productionOrExportBounty": {
+              "var": "bounty"
+            },
+            "uniformThroughout": {
+              "var": "uniform"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "uniform"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Production or export bounties must be uniform throughout the Commonwealth."
+    },
+    {
+      "id": "constitution-state-banking-limit",
+      "variables": [
+        "nonState",
+        "state",
+        "extends",
+        "incorporation",
+        "paper"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "constitution_51_xiii",
+          "inputs": {
+            "nonStateBanking": {
+              "var": "nonState"
+            },
+            "stateBanking": {
+              "var": "state"
+            },
+            "extendsBeyondState": {
+              "var": "extends"
+            },
+            "incorporationOfBanks": {
+              "var": "incorporation"
+            },
+            "issuePaperMoney": {
+              "var": "paper"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "var": "state"
+          },
+          {
+            "not": {
+              "var": "extends"
+            }
+          },
+          {
+            "not": {
+              "var": "nonState"
+            }
+          },
+          {
+            "not": {
+              "var": "incorporation"
+            }
+          },
+          {
+            "not": {
+              "var": "paper"
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "State banking alone must extend beyond the State for this route."
+    },
+    {
+      "id": "constitution-state-insurance-limit",
+      "variables": [
+        "nonState",
+        "state",
+        "extends"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "constitution_51_xiv",
+          "inputs": {
+            "nonStateInsurance": {
+              "var": "nonState"
+            },
+            "stateInsurance": {
+              "var": "state"
+            },
+            "extendsBeyondState": {
+              "var": "extends"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "not": {
+              "var": "nonState"
+            }
+          },
+          {
+            "not": {
+              "var": "extends"
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "State insurance requires extension beyond the State."
+    },
+    {
+      "id": "constitution-corporation-formation",
+      "variables": [
+        "foreign",
+        "trading",
+        "financial",
+        "formed"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "constitution_51_xx",
+          "inputs": {
+            "foreignCorporation": {
+              "var": "foreign"
+            },
+            "tradingCorporation": {
+              "var": "trading"
+            },
+            "financialCorporation": {
+              "var": "financial"
+            },
+            "formedWithinCommonwealth": {
+              "var": "formed"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "not": {
+              "var": "foreign"
+            }
+          },
+          {
+            "not": {
+              "var": "formed"
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "The domestic trading or financial corporation route requires formation within the Commonwealth."
+    },
+    {
+      "id": "constitution-medical-conscription",
+      "variables": [
+        "other",
+        "medical",
+        "conscription"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "constitution_51_xxiiia",
+          "inputs": {
+            "otherListedBenefit": {
+              "var": "other"
+            },
+            "medicalOrDentalServices": {
+              "var": "medical"
+            },
+            "civilConscription": {
+              "var": "conscription"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "not": {
+              "var": "other"
+            }
+          },
+          {
+            "var": "conscription"
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "The medical and dental route cannot authorise civil conscription."
+    },
+    {
+      "id": "constitution-benefit-independent",
+      "variables": [
+        "other",
+        "medical",
+        "conscription"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "constitution_51_xxiiia",
+          "inputs": {
+            "otherListedBenefit": {
+              "var": "other"
+            },
+            "medicalOrDentalServices": {
+              "var": "medical"
+            },
+            "civilConscription": {
+              "var": "conscription"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "var": "other"
+          },
+          {
+            "var": "conscription"
+          }
+        ]
+      },
+      "expect": "overlap",
+      "interpretation": "A separate listed benefit is not removed by the medical civil-conscription limit."
+    },
+    {
+      "id": "constitution-just-terms",
+      "variables": [
+        "acquisition",
+        "source",
+        "just",
+        "purpose"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "constitution_51_xxxi",
+          "inputs": {
+            "acquisitionOfProperty": {
+              "var": "acquisition"
+            },
+            "fromStateOrPerson": {
+              "var": "source"
+            },
+            "justTerms": {
+              "var": "just"
+            },
+            "purposeWithinPower": {
+              "var": "purpose"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "just"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The acquisition route requires just terms."
+    },
+    {
+      "id": "constitution-railway-consent",
+      "variables": [
+        "rail",
+        "consent",
+        "terms"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "constitution_51_xxxiii",
+          "inputs": {
+            "stateRailwayAcquisition": {
+              "var": "rail"
+            },
+            "stateConsent": {
+              "var": "consent"
+            },
+            "termsArranged": {
+              "var": "terms"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "consent"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Acquisition of State railways requires State consent."
+    },
+    {
+      "id": "constitution-industrial-dispute",
+      "variables": [
+        "process",
+        "dispute",
+        "extends"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "constitution_51_xxxv",
+          "inputs": {
+            "conciliationOrArbitration": {
+              "var": "process"
+            },
+            "preventOrSettleIndustrialDispute": {
+              "var": "dispute"
+            },
+            "extendsBeyondOneState": {
+              "var": "extends"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "extends"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The industrial dispute must extend beyond the limits of one State."
+    },
+    {
+      "id": "constitution-referral-state",
+      "variables": [
+        "referred",
+        "adopted"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "constitution_51_xxxvii",
+          "inputs": {
+            "stateParliamentReferredMatter": {
+              "var": "referred"
+            },
+            "stateAdoptedLaw": {
+              "var": "adopted"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "not": {
+              "var": "referred"
+            }
+          },
+          {
+            "not": {
+              "var": "adopted"
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "The State must have referred the matter or adopted the law."
+    },
+    {
+      "id": "constitution-former-power-concurrence",
+      "variables": [
+        "within",
+        "all",
+        "former"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "constitution_51_xxxviii",
+          "inputs": {
+            "withinCommonwealth": {
+              "var": "within"
+            },
+            "allConcernedStatesRequestOrConcur": {
+              "var": "all"
+            },
+            "formerlyUKOrFederalCouncilPower": {
+              "var": "former"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "all"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "All directly concerned States must request or concur."
     }
   ]
 }

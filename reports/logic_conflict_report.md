@@ -5314,3 +5314,12 @@ The [interaction checks](rule_conflict_checks.json) screen voting protection,
 oath subscription, disqualification grounds and exceptions, vacancy, fees,
 historical liability, determination and allowance. These checks cover
 configured interactions only.
+
+## Constitution legislative powers
+
+The [section 51 model](../docs/CONSTITUTION_POWERS.md) represents the 40 listed
+heads. The [interaction checks](rule_conflict_checks.json) screen express limits
+on taxation, bounties, State banking and insurance, corporations, medical
+services, property, railways, industrial disputes and State referrals. A
+separate listed benefit can coexist with the medical civil-conscription limit.
+These checks cover configured interactions only.

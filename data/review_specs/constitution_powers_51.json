@@ -1,0 +1,1169 @@
+{
+  "source_key": "commonwealth-of-australia-constitution-act",
+  "version_id": "C2013Q00005",
+  "source_sha256": "3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b",
+  "provision": "51",
+  "provision_key": "v3:e38cf03c07e833f63b818385074382821bc8045be70b40020659648eb277517f",
+  "provision_sha256": "aa6fdbc31c5c9416fd524706a943b782212aeffa254311296bf56aa932f82929",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "51": {
+      "start": 0,
+      "end": 4212,
+      "sha256": "aa6fdbc31c5c9416fd524706a943b782212aeffa254311296bf56aa932f82929"
+    },
+    "51(i)": {
+      "start": 198,
+      "end": 265,
+      "sha256": "ae415728505cfbfab3e85ed1799b7c3aaaccf91243d2343f2be7e2ad3a70ba8c"
+    },
+    "51(ii)": {
+      "start": 266,
+      "end": 346,
+      "sha256": "2024fdf8474b9ece0df274737c31ccf92f6c1d517e420163dab09570ce42fec2"
+    },
+    "51(iii)": {
+      "start": 347,
+      "end": 472,
+      "sha256": "5b33fe3f22e53aa57f145072a419c9665228323d986a58e64e14d59030c4945a"
+    },
+    "51(iv)": {
+      "start": 473,
+      "end": 536,
+      "sha256": "a0f32a83ab6ec65efb1e5f644de2956774cc6d958beeb6c73bd18bb144f201ad"
+    },
+    "51(v)": {
+      "start": 537,
+      "end": 599,
+      "sha256": "d10f4cfe7a6ad22b62c0bcdf6f671dccf814d1f9b849241d6f22ae5af7be88aa"
+    },
+    "51(vi)": {
+      "start": 600,
+      "end": 767,
+      "sha256": "927ed7a75191654135f0978b38ce5dac47efa441bb95dca58ed298ce555887e7"
+    },
+    "51(vii)": {
+      "start": 768,
+      "end": 818,
+      "sha256": "c8efb94b9920d4c8aab7ff516d0a6a55487b4898a55086b1958fccb0d42e42eb"
+    },
+    "51(viii)": {
+      "start": 819,
+      "end": 872,
+      "sha256": "f79c8f5ab7bdf4b9f996e224598fab0357bed907c11208f0e33126365a829877"
+    },
+    "51(ix)": {
+      "start": 873,
+      "end": 890,
+      "sha256": "73f4b35a2a4d7993898e8df6ecede816a13ececb4d4a3e0b7acd4f532151f9ec"
+    },
+    "51(x)": {
+      "start": 891,
+      "end": 953,
+      "sha256": "d33b8b72f3aaccfc39d154ca6849d8e06afbab86240b47256acc8ccbe2c1eaee"
+    },
+    "51(xi)": {
+      "start": 954,
+      "end": 982,
+      "sha256": "bc8751a90f1d396139521085e8b51faed9420fe60defd1e43d799d4ca9a314da"
+    },
+    "51(xii)": {
+      "start": 983,
+      "end": 1026,
+      "sha256": "09741b39e8b0b2b4820f5c9a4c2c59472f92e8de19808830566c648e9d8b890d"
+    },
+    "51(xiii)": {
+      "start": 1027,
+      "end": 1198,
+      "sha256": "cfe292cb229bea2b2df6777592599d6963dbd0bd994ffb22ebf6f1a1a8c46a49"
+    },
+    "51(xiv)": {
+      "start": 1199,
+      "end": 1317,
+      "sha256": "4391bb5bca1ff1604bd6cf9c11f6bafb4cbc7c129e3864320a44b17588ebb184"
+    },
+    "51(xv)": {
+      "start": 1318,
+      "end": 1345,
+      "sha256": "6a46144e99229871afba08d9c2ff5f2720460a43179a89e0d0d0047bcbf8484c"
+    },
+    "51(xvi)": {
+      "start": 1346,
+      "end": 1392,
+      "sha256": "5937312b91ead22089db91f8cd79d1f45a844d24b590b14c93a01e60e0e7364e"
+    },
+    "51(xvii)": {
+      "start": 1393,
+      "end": 1427,
+      "sha256": "950b1f3fcacf4196f279619f8b3c4f0f88e125d0a06793c58c41d2b7264c8e9f"
+    },
+    "51(xviii)": {
+      "start": 1428,
+      "end": 1500,
+      "sha256": "524e10e33d38836337aa726ee0b8b86c26db8828a43d95a9cc51b97d69d32a23"
+    },
+    "51(xix)": {
+      "start": 1501,
+      "end": 1534,
+      "sha256": "1c0022323e44d78256078ef54c24cbd6acd499bcb4da4c1cf2300e8b15747f0d"
+    },
+    "51(xx)": {
+      "start": 1535,
+      "end": 1646,
+      "sha256": "d9a42ef6d1d64fd012e919ef52996f9b303f476ec6347a1f2ce7154d0ef26b43"
+    },
+    "51(xxi)": {
+      "start": 1647,
+      "end": 1663,
+      "sha256": "fbfcd25df1f9da984cdcd9764afceba032fbe46410a29e5853ea3e5c97fcad3d"
+    },
+    "51(xxii)": {
+      "start": 1664,
+      "end": 1790,
+      "sha256": "174f8fc76f08923bd804d8e35360787e0596178f56b32a1377958630f633f114"
+    },
+    "51(xxiii)": {
+      "start": 1791,
+      "end": 1829,
+      "sha256": "53ae17afbc5c71d73b9eebe7316a17af14f9db850c837e8f7c4f8ef1a39073b7"
+    },
+    "51(xxiiiA)": {
+      "start": 1830,
+      "end": 2108,
+      "sha256": "54197a0ecd0da0628b6bf266c0689ab54a99a6b83550a98391dbe1d7cbe42687"
+    },
+    "51(xxiv)": {
+      "start": 2109,
+      "end": 2251,
+      "sha256": "de47eb6842f1b33cb61b08863d23be3983211a619173994b4c53e7adefee9938"
+    },
+    "51(xxv)": {
+      "start": 2252,
+      "end": 2388,
+      "sha256": "0e13bb3185b0d5ea677943f1ff6365423870bb2676fd52098547e909c02d3c99"
+    },
+    "51(xxvi)": {
+      "start": 2389,
+      "end": 2473,
+      "sha256": "d87a5eb7693ebcd078ab37ed242d2aa22038eadc697e1d8addf1895da8a5a795"
+    },
+    "51(xxvii)": {
+      "start": 2474,
+      "end": 2510,
+      "sha256": "a663170a5e275cad680f66d56c93f61ac34f3c066b4d96174dbf4024c1e8d1ee"
+    },
+    "51(xxviii)": {
+      "start": 2511,
+      "end": 2545,
+      "sha256": "8739fec4e138b8db9ed8ecc7a567a00aa24828c9d084e8d542c35825a413a248"
+    },
+    "51(xxix)": {
+      "start": 2546,
+      "end": 2571,
+      "sha256": "0b978a3a2fed0714954e4f5ebdb03b0159fb4463afc0ad152d54490a627bb7f5"
+    },
+    "51(xxx)": {
+      "start": 2572,
+      "end": 2645,
+      "sha256": "3ccf4ede4606bf9fabb75e5aca81fb122dbf47fb44d80b8670afba7d8b1d9573"
+    },
+    "51(xxxi)": {
+      "start": 2646,
+      "end": 2795,
+      "sha256": "3e318770e68365a2d33a9039ce91c1aa935b1b3fbedafb140ed099d2f99bb6f4"
+    },
+    "51(xxxii)": {
+      "start": 2796,
+      "end": 2911,
+      "sha256": "afd4fd5dd33b65930673a446a52fe190aa6dee2644cd39c5a298673117242c42"
+    },
+    "51(xxxiii)": {
+      "start": 2912,
+      "end": 3054,
+      "sha256": "c6003561b1c2309a28947e4a34e82a376d8692b9f95c89ad49a4a0a08f9e34f9"
+    },
+    "51(xxxiv)": {
+      "start": 3055,
+      "end": 3143,
+      "sha256": "225badae112032b5091e06b8bfe9dc0137aca321a82c8064aebd779ad946e4f5"
+    },
+    "51(xxxv)": {
+      "start": 3144,
+      "end": 3283,
+      "sha256": "25c2bb14346e62acade59086621bebc5fc8e3a24f87558f637b647a227f5e1c2"
+    },
+    "51(xxxvi)": {
+      "start": 3284,
+      "end": 3395,
+      "sha256": "c2a2125200dbaa44d2fc51638865ed6ab0a7ca5cb1471806c12c576a82c67d7a"
+    },
+    "51(xxxvii)": {
+      "start": 3396,
+      "end": 3645,
+      "sha256": "3cf9a1cccd6f0146cb850df5fe3c1760126ca771d21e84f5c2b01b777bd1dfb9"
+    },
+    "51(xxxviii)": {
+      "start": 3646,
+      "end": 3955,
+      "sha256": "f8aee2a7b657a109f891e3fb8dcb266c75dc2c2941bc5ad24a4d01eb70748fc7"
+    },
+    "51(xxxix)": {
+      "start": 3956,
+      "end": 4212,
+      "sha256": "afb749aed01df341742be37be0a6bf91ab4ba60495228fc65ad5aea483cd2388"
+    }
+  },
+  "rules": [
+    {
+      "id": "constitution_51_i",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "i",
+      "boolean_inputs": [
+        "tradeOtherCountries",
+        "tradeAmongStates"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "tradeOtherCountries"
+          },
+          {
+            "var": "tradeAmongStates"
+          }
+        ]
+      },
+      "review_note": "Trade and commerce with other countries or among States.",
+      "passage_ids": [
+        "51(i)"
+      ]
+    },
+    {
+      "id": "constitution_51_ii",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "ii",
+      "boolean_inputs": [
+        "taxation",
+        "noStateDiscrimination"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "taxation"
+          },
+          {
+            "var": "noStateDiscrimination"
+          }
+        ]
+      },
+      "review_note": "Taxation without discrimination between States or parts of States.",
+      "passage_ids": [
+        "51(ii)"
+      ]
+    },
+    {
+      "id": "constitution_51_iii",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "iii",
+      "boolean_inputs": [
+        "productionOrExportBounty",
+        "uniformThroughout"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "productionOrExportBounty"
+          },
+          {
+            "var": "uniformThroughout"
+          }
+        ]
+      },
+      "review_note": "Bounties on production or export of goods must be uniform throughout the Commonwealth.",
+      "passage_ids": [
+        "51(iii)"
+      ]
+    },
+    {
+      "id": "constitution_51_iv",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "iv",
+      "boolean_inputs": [
+        "borrowingOnCommonwealthCredit"
+      ],
+      "formula": {
+        "var": "borrowingOnCommonwealthCredit"
+      },
+      "review_note": "Borrowing on the public credit of the Commonwealth.",
+      "passage_ids": [
+        "51(iv)"
+      ]
+    },
+    {
+      "id": "constitution_51_v",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "v",
+      "boolean_inputs": [
+        "postal",
+        "telegraphic",
+        "telephonic",
+        "otherLikeService"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "postal"
+          },
+          {
+            "var": "telegraphic"
+          },
+          {
+            "var": "telephonic"
+          },
+          {
+            "var": "otherLikeService"
+          }
+        ]
+      },
+      "review_note": "Postal, telegraphic, telephonic and other like services.",
+      "passage_ids": [
+        "51(v)"
+      ]
+    },
+    {
+      "id": "constitution_51_vi",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "vi",
+      "boolean_inputs": [
+        "defenceCommonwealthOrStates",
+        "controlForcesToMaintainCommonwealthLaws"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "defenceCommonwealthOrStates"
+          },
+          {
+            "var": "controlForcesToMaintainCommonwealthLaws"
+          }
+        ]
+      },
+      "review_note": "The defence and Commonwealth-law control subjects stated in paragraph vi.",
+      "passage_ids": [
+        "51(vi)"
+      ]
+    },
+    {
+      "id": "constitution_51_vii",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "vii",
+      "boolean_inputs": [
+        "lighthouse",
+        "lightship",
+        "beacon",
+        "buoy"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "lighthouse"
+          },
+          {
+            "var": "lightship"
+          },
+          {
+            "var": "beacon"
+          },
+          {
+            "var": "buoy"
+          }
+        ]
+      },
+      "review_note": "Lighthouses, lightships, beacons and buoys.",
+      "passage_ids": [
+        "51(vii)"
+      ]
+    },
+    {
+      "id": "constitution_51_viii",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "viii",
+      "boolean_inputs": [
+        "astronomicalObservation",
+        "meteorologicalObservation"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "astronomicalObservation"
+          },
+          {
+            "var": "meteorologicalObservation"
+          }
+        ]
+      },
+      "review_note": "Astronomical and meteorological observations.",
+      "passage_ids": [
+        "51(viii)"
+      ]
+    },
+    {
+      "id": "constitution_51_ix",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "ix",
+      "boolean_inputs": [
+        "quarantine"
+      ],
+      "formula": {
+        "var": "quarantine"
+      },
+      "review_note": "Quarantine.",
+      "passage_ids": [
+        "51(ix)"
+      ]
+    },
+    {
+      "id": "constitution_51_x",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "x",
+      "boolean_inputs": [
+        "fisheriesAustralianWaters",
+        "beyondTerritorialLimits"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "fisheriesAustralianWaters"
+          },
+          {
+            "var": "beyondTerritorialLimits"
+          }
+        ]
+      },
+      "review_note": "Fisheries in Australian waters beyond territorial limits.",
+      "passage_ids": [
+        "51(x)"
+      ]
+    },
+    {
+      "id": "constitution_51_xi",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "xi",
+      "boolean_inputs": [
+        "census",
+        "statistics"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "census"
+          },
+          {
+            "var": "statistics"
+          }
+        ]
+      },
+      "review_note": "Census and statistics.",
+      "passage_ids": [
+        "51(xi)"
+      ]
+    },
+    {
+      "id": "constitution_51_xii",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "xii",
+      "boolean_inputs": [
+        "currency",
+        "coinage",
+        "legalTender"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "currency"
+          },
+          {
+            "var": "coinage"
+          },
+          {
+            "var": "legalTender"
+          }
+        ]
+      },
+      "review_note": "Currency, coinage and legal tender.",
+      "passage_ids": [
+        "51(xii)"
+      ]
+    },
+    {
+      "id": "constitution_51_xiii",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "xiii",
+      "boolean_inputs": [
+        "nonStateBanking",
+        "stateBanking",
+        "extendsBeyondState",
+        "incorporationOfBanks",
+        "issuePaperMoney"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "nonStateBanking"
+          },
+          {
+            "and": [
+              {
+                "var": "stateBanking"
+              },
+              {
+                "var": "extendsBeyondState"
+              }
+            ]
+          },
+          {
+            "var": "incorporationOfBanks"
+          },
+          {
+            "var": "issuePaperMoney"
+          }
+        ]
+      },
+      "review_note": "Banking other than State banking, interstate-extending State banking, incorporation of banks and issue of paper money.",
+      "passage_ids": [
+        "51(xiii)"
+      ]
+    },
+    {
+      "id": "constitution_51_xiv",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "xiv",
+      "boolean_inputs": [
+        "nonStateInsurance",
+        "stateInsurance",
+        "extendsBeyondState"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "nonStateInsurance"
+          },
+          {
+            "and": [
+              {
+                "var": "stateInsurance"
+              },
+              {
+                "var": "extendsBeyondState"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Insurance other than State insurance, and State insurance extending beyond the State.",
+      "passage_ids": [
+        "51(xiv)"
+      ]
+    },
+    {
+      "id": "constitution_51_xv",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "xv",
+      "boolean_inputs": [
+        "weights",
+        "measures"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "weights"
+          },
+          {
+            "var": "measures"
+          }
+        ]
+      },
+      "review_note": "Weights and measures.",
+      "passage_ids": [
+        "51(xv)"
+      ]
+    },
+    {
+      "id": "constitution_51_xvi",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "xvi",
+      "boolean_inputs": [
+        "billsOfExchange",
+        "promissoryNotes"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "billsOfExchange"
+          },
+          {
+            "var": "promissoryNotes"
+          }
+        ]
+      },
+      "review_note": "Bills of exchange and promissory notes.",
+      "passage_ids": [
+        "51(xvi)"
+      ]
+    },
+    {
+      "id": "constitution_51_xvii",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "xvii",
+      "boolean_inputs": [
+        "bankruptcy",
+        "insolvency"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "bankruptcy"
+          },
+          {
+            "var": "insolvency"
+          }
+        ]
+      },
+      "review_note": "Bankruptcy and insolvency.",
+      "passage_ids": [
+        "51(xvii)"
+      ]
+    },
+    {
+      "id": "constitution_51_xviii",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "xviii",
+      "boolean_inputs": [
+        "copyright",
+        "patentsInventionsOrDesigns",
+        "tradeMarks"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "copyright"
+          },
+          {
+            "var": "patentsInventionsOrDesigns"
+          },
+          {
+            "var": "tradeMarks"
+          }
+        ]
+      },
+      "review_note": "Copyrights, patents of inventions and designs, and trade marks.",
+      "passage_ids": [
+        "51(xviii)"
+      ]
+    },
+    {
+      "id": "constitution_51_xix",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "xix",
+      "boolean_inputs": [
+        "naturalization",
+        "aliens"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "naturalization"
+          },
+          {
+            "var": "aliens"
+          }
+        ]
+      },
+      "review_note": "Naturalization and aliens.",
+      "passage_ids": [
+        "51(xix)"
+      ]
+    },
+    {
+      "id": "constitution_51_xx",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "xx",
+      "boolean_inputs": [
+        "foreignCorporation",
+        "tradingCorporation",
+        "financialCorporation",
+        "formedWithinCommonwealth"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "foreignCorporation"
+          },
+          {
+            "and": [
+              {
+                "or": [
+                  {
+                    "var": "tradingCorporation"
+                  },
+                  {
+                    "var": "financialCorporation"
+                  }
+                ]
+              },
+              {
+                "var": "formedWithinCommonwealth"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Foreign corporations and trading or financial corporations formed within the Commonwealth.",
+      "passage_ids": [
+        "51(xx)"
+      ]
+    },
+    {
+      "id": "constitution_51_xxi",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "xxi",
+      "boolean_inputs": [
+        "marriage"
+      ],
+      "formula": {
+        "var": "marriage"
+      },
+      "review_note": "Marriage.",
+      "passage_ids": [
+        "51(xxi)"
+      ]
+    },
+    {
+      "id": "constitution_51_xxii",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "xxii",
+      "boolean_inputs": [
+        "divorceOrMatrimonialCause",
+        "relatedParentalOrInfantMatter"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "divorceOrMatrimonialCause"
+          },
+          {
+            "var": "relatedParentalOrInfantMatter"
+          }
+        ]
+      },
+      "review_note": "Divorce and matrimonial causes and, in relation thereto, parental rights and custody or guardianship of infants.",
+      "passage_ids": [
+        "51(xxii)"
+      ]
+    },
+    {
+      "id": "constitution_51_xxiii",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "xxiii",
+      "boolean_inputs": [
+        "invalidPension",
+        "oldAgePension"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "invalidPension"
+          },
+          {
+            "var": "oldAgePension"
+          }
+        ]
+      },
+      "review_note": "Invalid and old-age pensions.",
+      "passage_ids": [
+        "51(xxiii)"
+      ]
+    },
+    {
+      "id": "constitution_51_xxiiia",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "xxiiiA",
+      "boolean_inputs": [
+        "otherListedBenefit",
+        "medicalOrDentalServices",
+        "civilConscription"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "otherListedBenefit"
+          },
+          {
+            "and": [
+              {
+                "var": "medicalOrDentalServices"
+              },
+              {
+                "not": {
+                  "var": "civilConscription"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Listed allowances, pensions and benefits, and medical or dental services subject to the civil-conscription limit. The legal classification of other listed benefits is supplied.",
+      "passage_ids": [
+        "51(xxiiiA)"
+      ]
+    },
+    {
+      "id": "constitution_51_xxiv",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "xxiv",
+      "boolean_inputs": [
+        "stateCourtProcessOrJudgment",
+        "throughoutCommonwealth"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "stateCourtProcessOrJudgment"
+          },
+          {
+            "var": "throughoutCommonwealth"
+          }
+        ]
+      },
+      "review_note": "Service and execution throughout the Commonwealth of State civil or criminal process and judgments.",
+      "passage_ids": [
+        "51(xxiv)"
+      ]
+    },
+    {
+      "id": "constitution_51_xxv",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "xxv",
+      "boolean_inputs": [
+        "stateLawActRecordOrProceeding",
+        "throughoutCommonwealth"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "stateLawActRecordOrProceeding"
+          },
+          {
+            "var": "throughoutCommonwealth"
+          }
+        ]
+      },
+      "review_note": "Recognition throughout the Commonwealth of State laws, public Acts and records, and judicial proceedings.",
+      "passage_ids": [
+        "51(xxv)"
+      ]
+    },
+    {
+      "id": "constitution_51_xxvi",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "xxvi",
+      "boolean_inputs": [
+        "specialLawForRaceDeemedNecessary"
+      ],
+      "formula": {
+        "var": "specialLawForRaceDeemedNecessary"
+      },
+      "review_note": "The paragraph refers to people of any race for whom special laws are deemed necessary. The legal classification is supplied.",
+      "passage_ids": [
+        "51(xxvi)"
+      ]
+    },
+    {
+      "id": "constitution_51_xxvii",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "xxvii",
+      "boolean_inputs": [
+        "immigration",
+        "emigration"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "immigration"
+          },
+          {
+            "var": "emigration"
+          }
+        ]
+      },
+      "review_note": "Immigration and emigration.",
+      "passage_ids": [
+        "51(xxvii)"
+      ]
+    },
+    {
+      "id": "constitution_51_xxviii",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "xxviii",
+      "boolean_inputs": [
+        "influxOfCriminals"
+      ],
+      "formula": {
+        "var": "influxOfCriminals"
+      },
+      "review_note": "Influx of criminals.",
+      "passage_ids": [
+        "51(xxviii)"
+      ]
+    },
+    {
+      "id": "constitution_51_xxix",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "xxix",
+      "boolean_inputs": [
+        "externalAffairs"
+      ],
+      "formula": {
+        "var": "externalAffairs"
+      },
+      "review_note": "External affairs.",
+      "passage_ids": [
+        "51(xxix)"
+      ]
+    },
+    {
+      "id": "constitution_51_xxx",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "xxx",
+      "boolean_inputs": [
+        "relationsWithPacificIslands"
+      ],
+      "formula": {
+        "var": "relationsWithPacificIslands"
+      },
+      "review_note": "Commonwealth relations with the islands of the Pacific.",
+      "passage_ids": [
+        "51(xxx)"
+      ]
+    },
+    {
+      "id": "constitution_51_xxxi",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "xxxi",
+      "boolean_inputs": [
+        "acquisitionOfProperty",
+        "fromStateOrPerson",
+        "justTerms",
+        "purposeWithinPower"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "acquisitionOfProperty"
+          },
+          {
+            "var": "fromStateOrPerson"
+          },
+          {
+            "var": "justTerms"
+          },
+          {
+            "var": "purposeWithinPower"
+          }
+        ]
+      },
+      "review_note": "Acquisition of property on just terms from a State or person for a purpose within Commonwealth legislative power.",
+      "passage_ids": [
+        "51(xxxi)"
+      ]
+    },
+    {
+      "id": "constitution_51_xxxii",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "xxxii",
+      "boolean_inputs": [
+        "railwayControl",
+        "transportForCommonwealthDefencePurposes"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "railwayControl"
+          },
+          {
+            "var": "transportForCommonwealthDefencePurposes"
+          }
+        ]
+      },
+      "review_note": "Control of railways with respect to transport for the naval and military purposes of the Commonwealth.",
+      "passage_ids": [
+        "51(xxxii)"
+      ]
+    },
+    {
+      "id": "constitution_51_xxxiii",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "xxxiii",
+      "boolean_inputs": [
+        "stateRailwayAcquisition",
+        "stateConsent",
+        "termsArranged"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "stateRailwayAcquisition"
+          },
+          {
+            "var": "stateConsent"
+          },
+          {
+            "var": "termsArranged"
+          }
+        ]
+      },
+      "review_note": "Acquisition of State railways with State consent on terms arranged between the Commonwealth and State.",
+      "passage_ids": [
+        "51(xxxiii)"
+      ]
+    },
+    {
+      "id": "constitution_51_xxxiv",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "xxxiv",
+      "boolean_inputs": [
+        "railwayConstructionOrExtensionInState",
+        "stateConsent"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "railwayConstructionOrExtensionInState"
+          },
+          {
+            "var": "stateConsent"
+          }
+        ]
+      },
+      "review_note": "Railway construction or extension in a State with its consent.",
+      "passage_ids": [
+        "51(xxxiv)"
+      ]
+    },
+    {
+      "id": "constitution_51_xxxv",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "xxxv",
+      "boolean_inputs": [
+        "conciliationOrArbitration",
+        "preventOrSettleIndustrialDispute",
+        "extendsBeyondOneState"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "conciliationOrArbitration"
+          },
+          {
+            "var": "preventOrSettleIndustrialDispute"
+          },
+          {
+            "var": "extendsBeyondOneState"
+          }
+        ]
+      },
+      "review_note": "Conciliation and arbitration for prevention or settlement of industrial disputes extending beyond one State.",
+      "passage_ids": [
+        "51(xxxv)"
+      ]
+    },
+    {
+      "id": "constitution_51_xxxvi",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "xxxvi",
+      "boolean_inputs": [
+        "constitutionalTemporaryMatter"
+      ],
+      "formula": {
+        "var": "constitutionalTemporaryMatter"
+      },
+      "review_note": "Matters for which the Constitution provides until Parliament otherwise provides.",
+      "passage_ids": [
+        "51(xxxvi)"
+      ]
+    },
+    {
+      "id": "constitution_51_xxxvii",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "xxxvii",
+      "boolean_inputs": [
+        "stateParliamentReferredMatter",
+        "stateAdoptedLaw"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "stateParliamentReferredMatter"
+          },
+          {
+            "var": "stateAdoptedLaw"
+          }
+        ]
+      },
+      "review_note": "Referred matters extend only to referring States or States subsequently adopting the law.",
+      "passage_ids": [
+        "51(xxxvii)"
+      ]
+    },
+    {
+      "id": "constitution_51_xxxviii",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "xxxviii",
+      "boolean_inputs": [
+        "withinCommonwealth",
+        "allConcernedStatesRequestOrConcur",
+        "formerlyUKOrFederalCouncilPower"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "withinCommonwealth"
+          },
+          {
+            "var": "allConcernedStatesRequestOrConcur"
+          },
+          {
+            "var": "formerlyUKOrFederalCouncilPower"
+          }
+        ]
+      },
+      "review_note": "Exercise within the Commonwealth at request or concurrence of all directly concerned State Parliaments of the specified former powers.",
+      "passage_ids": [
+        "51(xxxviii)"
+      ]
+    },
+    {
+      "id": "constitution_51_xxxix",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "xxxix",
+      "boolean_inputs": [
+        "incidentalToExecution",
+        "powerVestedInListedInstitution"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "incidentalToExecution"
+          },
+          {
+            "var": "powerVestedInListedInstitution"
+          }
+        ]
+      },
+      "review_note": "Matters incidental to execution of powers vested by the Constitution in the specified institutions or officers.",
+      "passage_ids": [
+        "51(xxxix)"
+      ]
+    }
+  ]
+}

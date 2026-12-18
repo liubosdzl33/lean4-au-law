@@ -1,0 +1,116 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "53",
+  "provision_key": "v3:58882f7fc206d1d450e6b826f5e3a658d2b61edaa4bb47432d45b0c3220b3e09",
+  "provision_sha256": "3b4ab513de2335fc863236f3c76cde66bd98608cd253e497bad04a4242980d55",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "53": {
+      "start": 0,
+      "end": 1869,
+      "sha256": "3b4ab513de2335fc863236f3c76cde66bd98608cd253e497bad04a4242980d55"
+    },
+    "53(2)": {
+      "start": 281,
+      "end": 695,
+      "sha256": "fd40b17f3bc23406a4b8cac5c7008a8669729be20edd335c0539ca1b78bbab68"
+    },
+    "53(4)": {
+      "start": 1047,
+      "end": 1471,
+      "sha256": "97b143c28bc7f7ca4c7194534e8c885ac472a60ab58a1e086d4cf70361e69c3b"
+    }
+  },
+  "rules": [
+    {
+      "id": "fair_instrument_agreement_org_coverage",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "greenfields",
+        "organisationMade",
+        "fwcNotedCoverage"
+      ],
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "greenfields"
+              },
+              {
+                "var": "organisationMade"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "not": {
+                  "var": "greenfields"
+                }
+              },
+              {
+                "var": "fwcNotedCoverage"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "For an employee organisation, greenfields coverage depends on its making the agreement; otherwise the FWC must have noted coverage in its approval decision. Subsections (3)–(5) may override.",
+      "passage_ids": [
+        "53",
+        "53(2)"
+      ]
+    },
+    {
+      "id": "fair_instrument_agreement_coverage",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "expressEmployeeOrEmployer",
+        "organisationBase",
+        "statutoryOrOrderCoverage",
+        "exclusion",
+        "ceased"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "var": "expressEmployeeOrEmployer"
+              },
+              {
+                "var": "organisationBase"
+              },
+              {
+                "var": "statutoryOrOrderCoverage"
+              }
+            ]
+          },
+          {
+            "not": {
+              "or": [
+                {
+                  "var": "exclusion"
+                },
+                {
+                  "var": "ceased"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "review_note": "Subsections (1)–(3) provide coverage routes. Subsection (4) overrides for applicable statutory or order non-coverage, and subsection (5) removes coverage after cessation. Organisation base is the subsection (2) result.",
+      "passage_ids": [
+        "53",
+        "53(4)"
+      ]
+    }
+  ]
+}

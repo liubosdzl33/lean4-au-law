@@ -1,0 +1,46 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "50",
+  "provision_key": "v3:a9d25fdbe3d91db50b6f31081f95d9826f6d5cae46ff80e79a175ba5286a230a",
+  "provision_sha256": "3aefab19d27fc27cd08f685041ec231d81fd8f6ffecb1638ddeacebc796ebf3a",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "50": {
+      "start": 0,
+      "end": 307,
+      "sha256": "3aefab19d27fc27cd08f685041ec231d81fd8f6ffecb1638ddeacebc796ebf3a"
+    }
+  },
+  "rules": [
+    {
+      "id": "fair_instrument_agreement_contravention",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "person",
+        "contravenesTerm",
+        "agreementApplies"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "person"
+          },
+          {
+            "var": "contravenesTerm"
+          },
+          {
+            "var": "agreementApplies"
+          }
+        ]
+      },
+      "review_note": "A person contravenes the prohibition on contravening an enterprise agreement term only if the agreement applies under section 51.",
+      "passage_ids": [
+        "50"
+      ]
+    }
+  ]
+}

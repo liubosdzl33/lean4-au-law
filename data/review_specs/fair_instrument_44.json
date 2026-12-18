@@ -1,0 +1,42 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "44",
+  "provision_key": "v3:1dd8df886b2ebc8d160d70aec6bb96bc38462a3fdcd941635a4ef6089105fbba",
+  "provision_sha256": "842fd61e0d09c1a3fdda4976049733d3567cea01dc9796956d62e77f17487a36",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "44": {
+      "start": 0,
+      "end": 196,
+      "sha256": "842fd61e0d09c1a3fdda4976049733d3567cea01dc9796956d62e77f17487a36"
+    }
+  },
+  "rules": [
+    {
+      "id": "fair_instrument_nes_contravention",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "employer",
+        "contravenesNES"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "employer"
+          },
+          {
+            "var": "contravenesNES"
+          }
+        ]
+      },
+      "review_note": "An employer must not contravene a provision of the National Employment Standards.",
+      "passage_ids": [
+        "44"
+      ]
+    }
+  ]
+}

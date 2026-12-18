@@ -1,0 +1,79 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "49",
+  "provision_key": "v3:68f81835b2ab8ff8940fba879e7cb60850a1f2975965c9856111ca5835bb5731",
+  "provision_sha256": "ba58a8c33443ca20be20724f81d902c80f04ba4e112d6e1650d471cebfe15db8",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "49": {
+      "start": 0,
+      "end": 1380,
+      "sha256": "ba58a8c33443ca20be20724f81d902c80f04ba4e112d6e1650d471cebfe15db8"
+    },
+    "49(7)": {
+      "start": 1318,
+      "end": 1380,
+      "sha256": "c61a02292389553495073eb2a16705d8cd7804726cc0ffb90c434d60d1f9a70f"
+    },
+    "49(6)": {
+      "start": 1023,
+      "end": 1318,
+      "sha256": "9c131db94ef7667fac00e75ad43616ae6d6875036d77046cd8b19ab81c921505"
+    }
+  },
+  "rules": [
+    {
+      "id": "fair_instrument_award_operation",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "7",
+      "boolean_inputs": [
+        "commenced",
+        "revoked"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "commenced"
+          },
+          {
+            "not": {
+              "var": "revoked"
+            }
+          }
+        ]
+      },
+      "review_note": "A modern award continues in operation until revoked. Commencement and revocation at the relevant time are supplied under subsections (1)–(5).",
+      "passage_ids": [
+        "49",
+        "49(7)"
+      ]
+    },
+    {
+      "id": "fair_instrument_award_effective",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "6",
+      "boolean_inputs": [
+        "operationCommenced",
+        "firstFullPayPeriodStarted"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "operationCommenced"
+          },
+          {
+            "var": "firstFullPayPeriodStarted"
+          }
+        ]
+      },
+      "review_note": "An award or revocation determination does not take effect for an employee until the first full pay period starting on or after its operation date. The supplied pay-period finding includes that date constraint.",
+      "passage_ids": [
+        "49",
+        "49(6)"
+      ]
+    }
+  ]
+}

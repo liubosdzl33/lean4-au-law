@@ -1,0 +1,89 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T12:05:28.662636+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "56",
+  "provision_key": "v3:8af31118992b201ce91847d5733d132f31ec38998d8d3aad3eff13c4e253288d",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 1 — Core provisions for this Chapter / Division 3 — Interaction between the National Employment Standards, modern awards and enterprise agreements / Subdivision A — Interaction between the National Employment Standards and a modern award or an enterprise agreement / section 56 Terms of a modern award or enterprise agreement contravening section 55 have no effect",
+  "extractor_version": 5,
+  "provision_sha256": "a8ccb004e41cc4269f1111098b818949a6bdb87a5b83d4710a432e8a5d691e34",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 198,
+    "sha256": "a8ccb004e41cc4269f1111098b818949a6bdb87a5b83d4710a432e8a5d691e34"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose this gate for review. A modern award or enterprise agreement term has no effect to the extent it contravenes section 55. Name the rule fair_instrument_term_ineffective.",
+  "usage": {
+    "elapsed_ms": 1893.13,
+    "prompt_sha256": "9e33796ce74b9a4842cf1864f901ec02ffa1ee82509dd0126a303b52a585633a",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 432,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 161,
+    "load_duration_ns": 138172848,
+    "input_vocabulary": [
+      "contravenes_section55"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1893.13,
+        "prompt_sha256": "9e33796ce74b9a4842cf1864f901ec02ffa1ee82509dd0126a303b52a585633a",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 432,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 161,
+        "load_duration_ns": 138172848,
+        "input_vocabulary": [
+          "contravenes_section55"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "fair_instrument_term_ineffective",
+    "meaning": "true means the term is ineffective if it contravenes section 55",
+    "inputs": [
+      "contravenes_section55"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "contravenes_section55",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2",
+    "limitations": [
+      "does not model the specific content of section 55",
+      "does not model the definition of 'contravenes' in relation to section 55",
+      "does not model the effect of the term being ineffective beyond non-enforceability"
+    ]
+  },
+  "formula": {
+    "var": "contravenes_section55"
+  },
+  "evidence_span": {
+    "start": 0,
+    "end": 198,
+    "sha256": "a8ccb004e41cc4269f1111098b818949a6bdb87a5b83d4710a432e8a5d691e34"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

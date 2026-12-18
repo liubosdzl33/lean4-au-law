@@ -1,0 +1,113 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T12:06:04.343114+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "58",
+  "provision_key": "v3:7e2df5b939b5eff1703c32fdb1865c07c1995d47d58ba96bd27ab239c10b0023",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 1 — Core provisions for this Chapter / Division 3 — Interaction between the National Employment Standards, modern awards and enterprise agreements / Subdivision C — Interaction between one or more enterprise agreements / section 58 Only one enterprise agreement can apply to an employee",
+  "extractor_version": 5,
+  "provision_sha256": "3e6a7718b963f9459ce2dad397a6ed0c9062828e13bd6773baa76bc755efa060",
+  "focus": "4",
+  "focus_span": {
+    "start": 1764,
+    "end": 2241,
+    "sha256": "8d84c9f95a4c961eac229b740af5db6609a4b8e831be0b7da5bb6add838d7a9e"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose this gate for review. A single-enterprise agreement coming into operation for the same employment ends application of the single interest employer agreement permanently. Name the rule fair_instrument_single_replaces_interest.",
+  "usage": {
+    "elapsed_ms": 2414.95,
+    "prompt_sha256": "a92574db47dce2b4041e90bdb74896600e3d5242f1e3575de113d2d3a542a7e8",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 477,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 204,
+    "load_duration_ns": 137023761,
+    "input_vocabulary": [
+      "interest_applies",
+      "single_covers_same_employment",
+      "single_operates"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2414.95,
+        "prompt_sha256": "a92574db47dce2b4041e90bdb74896600e3d5242f1e3575de113d2d3a542a7e8",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 477,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 204,
+        "load_duration_ns": 137023761,
+        "input_vocabulary": [
+          "interest_applies",
+          "single_covers_same_employment",
+          "single_operates"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "fair_instrument_single_replaces_interest",
+    "meaning": "true means the single-enterprise agreement replaces the single-interest employer agreement permanently for the same employment",
+    "inputs": [
+      "interest_applies",
+      "single_covers_same_employment",
+      "single_operates"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "interest_applies",
+          "value": true
+        },
+        {
+          "input": "single_covers_same_employment",
+          "value": true
+        },
+        {
+          "input": "single_operates",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3",
+    "limitations": [
+      "Does not model the timing of when the single-enterprise agreement comes into operation",
+      "Does not model the specific conditions under which the single-enterprise agreement is supported bargaining agreement",
+      "Does not model the legal effect of the replacement on other obligations or rights"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "interest_applies"
+      },
+      {
+        "var": "single_covers_same_employment"
+      },
+      {
+        "var": "single_operates"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 1764,
+    "end": 1995,
+    "sha256": "1e64f556009555e0cd7d3c7b4551d8c60ac72405474c936fe77cac533206a580"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

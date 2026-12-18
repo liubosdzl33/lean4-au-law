@@ -1,0 +1,149 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T12:03:11.852713+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "47",
+  "provision_key": "v3:fe04eeb91a6419ac473a131ede5a80c4410a1aa133b2d5bc88c06216eed05985",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 1 — Core provisions for this Chapter / Division 2 — Core provisions for this Chapter / Subdivision C — Terms and conditions of employment provided by a modern award / section 47 When a modern award applies to an employer, employee, organisation or outworker entity",
+  "extractor_version": 5,
+  "provision_sha256": "28d9771628698dfc48de8d39da207fad9ed6d0d784f57588ec672181a8b3fef0",
+  "focus": "1",
+  "focus_span": {
+    "start": 177,
+    "end": 1036,
+    "sha256": "b7f550afdf276b5e46d8abb7b6e785b97699d15044d6ff7c0363d9b42dddbe33"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose this gate for review. An award applies when it covers the person, is in operation and no other provision excludes application. Subsection (2) excludes the high-income employee and associated employer or organisation relation. The last input supplies that applicable exclusion. Name the rule fair_instrument_award_application.",
+  "usage": {
+    "elapsed_ms": 3427.87,
+    "prompt_sha256": "ec5e8b31561201d8a83b654852ab5d1d6002ad79f8e8a2782e2d1051fa500300",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 605,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 239,
+    "load_duration_ns": 136713592,
+    "input_vocabulary": [
+      "covered",
+      "in_operation",
+      "other_exclusion",
+      "high_income_exclusion"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 3427.87,
+        "prompt_sha256": "ec5e8b31561201d8a83b654852ab5d1d6002ad79f8e8a2782e2d1051fa500300",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 605,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 239,
+        "load_duration_ns": 136713592,
+        "input_vocabulary": [
+          "covered",
+          "in_operation",
+          "other_exclusion",
+          "high_income_exclusion"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "fair_instrument_award_application",
+    "meaning": "award applies when it covers the person, is in operation and no other provision excludes application",
+    "inputs": [
+      "covered",
+      "in_operation",
+      "other_exclusion",
+      "high_income_exclusion"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "covered",
+          "value": true
+        },
+        {
+          "input": "in_operation",
+          "value": true
+        },
+        {
+          "input": "other_exclusion",
+          "value": false
+        }
+      ],
+      [
+        {
+          "input": "covered",
+          "value": true
+        },
+        {
+          "input": "in_operation",
+          "value": true
+        },
+        {
+          "input": "high_income_exclusion",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3",
+    "limitations": [
+      "exclusion based on high income is not explicitly defined in the source",
+      "no details on what constitutes 'other provision' or 'no other provision excludes application'",
+      "no definition of 'covers' or 'in operation' in the source text"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "covered"
+          },
+          {
+            "var": "in_operation"
+          },
+          {
+            "not": {
+              "var": "other_exclusion"
+            }
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "covered"
+          },
+          {
+            "var": "in_operation"
+          },
+          {
+            "var": "high_income_exclusion"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 177,
+    "end": 398,
+    "sha256": "31159c0ab2733213f2da507eaccbf31a885408982b13f9a2a2c0fa27b8853ca8"
+  },
+  "truth_table_rows": 16,
+  "true_rows": 3,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

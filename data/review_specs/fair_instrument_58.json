@@ -1,0 +1,159 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "58",
+  "provision_key": "v3:7e2df5b939b5eff1703c32fdb1865c07c1995d47d58ba96bd27ab239c10b0023",
+  "provision_sha256": "3e6a7718b963f9459ce2dad397a6ed0c9062828e13bd6773baa76bc755efa060",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "58": {
+      "start": 0,
+      "end": 2626,
+      "sha256": "3e6a7718b963f9459ce2dad397a6ed0c9062828e13bd6773baa76bc755efa060"
+    },
+    "58(2)": {
+      "start": 293,
+      "end": 1291,
+      "sha256": "b3c2ea9248e8b7be2e2df8e585258dd5c20b81551f8374cbab7d3b124b16d7e1"
+    },
+    "58(3)": {
+      "start": 1291,
+      "end": 1764,
+      "sha256": "d08ba2a06400777475c9ffd9cd9d7294bb1f4ea20300709584281d13f0ebed7f"
+    },
+    "58(4)": {
+      "start": 582,
+      "end": 1291,
+      "sha256": "15e70c9ac1747d63d2ba591864206698bf340e4cfa635a6d3ffc1b342508d4a8"
+    },
+    "58(5)": {
+      "start": 590,
+      "end": 1291,
+      "sha256": "fb0581a5d2415960190d16692b38acd0a13dbbeebceaf67464b60aca4a7d89bc"
+    }
+  },
+  "rules": [
+    {
+      "id": "fair_instrument_general_deferral",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "earlierApplies",
+        "laterCoversSameEmployment",
+        "laterOperates",
+        "noSpecialRule",
+        "earlierNotExpired"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "earlierApplies"
+          },
+          {
+            "var": "laterCoversSameEmployment"
+          },
+          {
+            "var": "laterOperates"
+          },
+          {
+            "var": "noSpecialRule"
+          },
+          {
+            "var": "earlierNotExpired"
+          }
+        ]
+      },
+      "review_note": "Under the general rule, the later agreement cannot apply before the earlier nominal expiry when the earlier applies and the later covers the same employment and comes into operation, subject to subsections (3)–(5).",
+      "passage_ids": [
+        "58",
+        "58(2)"
+      ]
+    },
+    {
+      "id": "fair_instrument_supported_replaces_single",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "singleApplies",
+        "supportedCoversSameEmployment",
+        "supportedOperates"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "singleApplies"
+          },
+          {
+            "var": "supportedCoversSameEmployment"
+          },
+          {
+            "var": "supportedOperates"
+          }
+        ]
+      },
+      "review_note": "A supported bargaining agreement coming into operation for the same employment ends application of the single-enterprise agreement permanently.",
+      "passage_ids": [
+        "58",
+        "58(3)"
+      ]
+    },
+    {
+      "id": "fair_instrument_single_replaces_interest",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "interestApplies",
+        "singleCoversSameEmployment",
+        "singleOperates"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "interestApplies"
+          },
+          {
+            "var": "singleCoversSameEmployment"
+          },
+          {
+            "var": "singleOperates"
+          }
+        ]
+      },
+      "review_note": "A single-enterprise agreement coming into operation for the same employment ends application of the single interest employer agreement permanently.",
+      "passage_ids": [
+        "58",
+        "58(4)"
+      ]
+    },
+    {
+      "id": "fair_instrument_single_replaces_supported",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "supportedApplies",
+        "singleCoversSameEmployment",
+        "singleOperates"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "supportedApplies"
+          },
+          {
+            "var": "singleCoversSameEmployment"
+          },
+          {
+            "var": "singleOperates"
+          }
+        ]
+      },
+      "review_note": "A single-enterprise agreement coming into operation for the same employment ends application of the supported bargaining agreement permanently.",
+      "passage_ids": [
+        "58",
+        "58(5)"
+      ]
+    }
+  ]
+}

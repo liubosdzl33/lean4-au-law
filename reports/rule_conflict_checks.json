@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "61e3ee0c8b1172fb76048ddda4a3abe0f4341abd028559d948677df6e1f9ffbb",
+  "scenarios_sha256": "ae1407eefa1f5863a1b7b7d76191656d7380ae65cf0d62c1a381df538a3dfd8a",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -30902,6 +30902,120 @@
           "source_key": "income-tax-assessment-act-1997",
           "provision": "15-55",
           "sha256": "4b76de2f70f40ae9ff72963d9a251feebfc47e0953f10f82bb1778242f4ae387"
+        }
+      ]
+    },
+    {
+      "id": "fair-instrument-high-income",
+      "interpretation": "The high-income exclusion bars general award application despite coverage and operation.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 1,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "fair_instrument_award_application",
+          "source_key": "fair-work-act-2009",
+          "provision": "47",
+          "sha256": "b91505cd3592b44164d493d02327d4816617091d306aa322b0e854b98f9fb8eb"
+        }
+      ]
+    },
+    {
+      "id": "fair-instrument-coverage-override",
+      "interpretation": "An overriding non-coverage finding defeats express or ordered award coverage.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 3,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "fair_instrument_award_coverage",
+          "source_key": "fair-work-act-2009",
+          "provision": "48",
+          "sha256": "40f19c16d3d26439723631dc39d639363527c4b1ad6950a59846069179dc0024"
+        }
+      ]
+    },
+    {
+      "id": "fair-instrument-agreement-exclusion",
+      "interpretation": "An applicable statutory exclusion defeats agreement application.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "fair_instrument_agreement_application",
+          "source_key": "fair-work-act-2009",
+          "provision": "52",
+          "sha256": "0ed8b69824b4f624f663c344889d279b92b19d3eb2f25b2dcea3300cdb175f40"
+        }
+      ]
+    },
+    {
+      "id": "fair-instrument-outworker-survival",
+      "interpretation": "General award displacement can coexist with designated outworker terms applying under section 57A. The section 57A trigger is supplied.",
+      "expect": "overlap",
+      "assignments": 16,
+      "enabled": 4,
+      "barred": 2,
+      "overlap": 1,
+      "witnesses": [
+        {
+          "agreement": true,
+          "same": true,
+          "section": true,
+          "covered": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "fair_instrument_award_displaced",
+          "source_key": "fair-work-act-2009",
+          "provision": "57",
+          "sha256": "e06de09d9fa529a840d7997c25cbc08391afa1408b30746706af306ef709125b"
+        },
+        {
+          "id": "fair_instrument_outworker_employee",
+          "source_key": "fair-work-act-2009",
+          "provision": "57A",
+          "sha256": "09e03cb5c4c52ad9c39239529673020793f7670a570bffd9cbc6b6a7ce52f5ea"
+        }
+      ]
+    },
+    {
+      "id": "fair-instrument-special-priority",
+      "interpretation": "The general deferral rule is subject to the supported bargaining replacement rule.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 0,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "fair_instrument_general_deferral",
+          "source_key": "fair-work-act-2009",
+          "provision": "58",
+          "sha256": "e88c23b8c2240cdabe50a1e63f0522ea4db199b98ce1c57816be490e6b42c26c"
+        },
+        {
+          "id": "fair_instrument_supported_replaces_single",
+          "source_key": "fair-work-act-2009",
+          "provision": "58",
+          "sha256": "282fc3d7a4931155d3e38f3e9daa2206a41a90c99ed5f54e3b25ec3addbd4bdc"
         }
       ]
     }

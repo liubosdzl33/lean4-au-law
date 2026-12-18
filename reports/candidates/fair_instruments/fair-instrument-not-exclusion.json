@@ -1,0 +1,88 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T12:05:24.426590+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "55",
+  "provision_key": "v3:bc486da8ab2555bfd2e9500d435568755121b624195ff320f5a2a9194d6546a7",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 1 — Core provisions for this Chapter / Division 3 — Interaction between the National Employment Standards, modern awards and enterprise agreements / Subdivision A — Interaction between the National Employment Standards and a modern award or an enterprise agreement / section 55 Interaction between the National Employment Standards and a modern award or enterprise agreement",
+  "extractor_version": 5,
+  "provision_sha256": "7d3988c6176ab1d7242ef41c64a304f018d799cc8e35d2a6220b6cdcd7d85a60",
+  "focus": "7",
+  "focus_span": {
+    "start": 4136,
+    "end": 4632,
+    "sha256": "f26f1a8f6b58e4afe1c47cd85a56e5ae374515bde7d2100a495f6b46f1d5f60e"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose this gate for review. To the extent a term is permitted by subsection (4) or (5), it does not contravene subsection (1). Name the rule fair_instrument_not_exclusion.",
+  "usage": {
+    "elapsed_ms": 2098.73,
+    "prompt_sha256": "7acb7f8abdc671bb847b9d619dd2dd62643ddb67dab510dc9c50bce55ffcae94",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 500,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 167,
+    "load_duration_ns": 140285041,
+    "input_vocabulary": [
+      "permitted_under4_or5"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2098.73,
+        "prompt_sha256": "7acb7f8abdc671bb847b9d619dd2dd62643ddb67dab510dc9c50bce55ffcae94",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 500,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 167,
+        "load_duration_ns": 140285041,
+        "input_vocabulary": [
+          "permitted_under4_or5"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "fair_instrument_not_exclusion",
+    "meaning": "true means the term is permitted under subsection (4) or (5) and therefore does not contravene subsection (1)",
+    "inputs": [
+      "permitted_under4_or5"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "permitted_under4_or5",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the rule does not address terms that are not permitted under subsection (4) or (5)",
+      "the rule does not address the consequences of contravention under subsection (1) or other sections such as 56 and 186"
+    ]
+  },
+  "formula": {
+    "var": "permitted_under4_or5"
+  },
+  "evidence_span": {
+    "start": 4136,
+    "end": 4291,
+    "sha256": "3a6da428c633b2d04fea99552d4c305cf35cee7e60a4946c82c452c6a504e291"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

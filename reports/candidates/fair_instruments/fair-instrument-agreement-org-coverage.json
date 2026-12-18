@@ -1,0 +1,107 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T12:04:08.456318+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "53",
+  "provision_key": "v3:58882f7fc206d1d450e6b826f5e3a658d2b61edaa4bb47432d45b0c3220b3e09",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 1 — Core provisions for this Chapter / Division 2 — Core provisions for this Chapter / Subdivision D — Terms and conditions of employment provided by an enterprise agreement / section 53 When an enterprise agreement covers an employer, employee or employee organisation",
+  "extractor_version": 5,
+  "provision_sha256": "3b4ab513de2335fc863236f3c76cde66bd98608cd253e497bad04a4242980d55",
+  "focus": "2",
+  "focus_span": {
+    "start": 281,
+    "end": 695,
+    "sha256": "fd40b17f3bc23406a4b8cac5c7008a8669729be20edd335c0539ca1b78bbab68"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose this gate for review. For an employee organisation, greenfields coverage depends on its making the agreement; otherwise the FWC must have noted coverage in its approval decision. Subsections (3)–(5) may override. Name the rule fair_instrument_agreement_org_coverage.",
+  "usage": {
+    "elapsed_ms": 1998.76,
+    "prompt_sha256": "09b95b775a3dbb69e06b192827f7140797b3ce4b88c88e89a5f13441aad22e7a",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 487,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 187,
+    "load_duration_ns": 132974528,
+    "input_vocabulary": [
+      "greenfields",
+      "organisation_made",
+      "fwc_noted_coverage"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1998.76,
+        "prompt_sha256": "09b95b775a3dbb69e06b192827f7140797b3ce4b88c88e89a5f13441aad22e7a",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 487,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 187,
+        "load_duration_ns": 132974528,
+        "input_vocabulary": [
+          "greenfields",
+          "organisation_made",
+          "fwc_noted_coverage"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "fair_instrument_agreement_org_coverage",
+    "meaning": "greenfields coverage is true if the organisation made the agreement",
+    "inputs": [
+      "organisation_made",
+      "fwc_noted_coverage"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "organisation_made",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "fwc_noted_coverage",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3",
+    "limitations": [
+      "subsections (3)–(5) may override the conditions",
+      "the text does not specify how to handle conflicting conditions from subsections (3)–(5)",
+      "the exact mechanism for 'greenfields agreement' is not modeled"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "var": "organisation_made"
+      },
+      {
+        "var": "fwc_noted_coverage"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 281,
+    "end": 620,
+    "sha256": "8d47c8643faca190543efae06c005c14885a2506c3183079403795a072a203f0"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 3,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

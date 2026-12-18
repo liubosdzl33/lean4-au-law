@@ -1,0 +1,109 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "54",
+  "provision_key": "v3:49539615dffcd4a5d4e3e4b72f9f1c24533cefdc5393a9fadc62c176d6a25890",
+  "provision_sha256": "4089961af4dec2f45cb5387ceb250f034415fc900c75f0b83b39a7d64549a150",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "54": {
+      "start": 0,
+      "end": 728,
+      "sha256": "4089961af4dec2f45cb5387ceb250f034415fc900c75f0b83b39a7d64549a150"
+    },
+    "54(1)": {
+      "start": 48,
+      "end": 223,
+      "sha256": "98820a5ff74329ae17de1269814d4761898c03450d35a5b35786747941568e60"
+    },
+    "54(2)": {
+      "start": 223,
+      "end": 649,
+      "sha256": "8d17bc6d7110b5c8bc2c3f9f448f7b2e4babe66de09d7854fee9b50ba18134ec"
+    }
+  },
+  "rules": [
+    {
+      "id": "fair_instrument_agreement_start",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "approved",
+        "sevenDaysElapsed",
+        "laterDaySpecified",
+        "laterDayReached"
+      ],
+      "formula": {
+        "and": [
+          {
+            "and": [
+              {
+                "var": "approved"
+              },
+              {
+                "var": "sevenDaysElapsed"
+              }
+            ]
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "laterDaySpecified"
+                }
+              },
+              {
+                "var": "laterDayReached"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "An approved agreement starts seven days after approval or on a later specified day. The day comparisons are supplied.",
+      "passage_ids": [
+        "54",
+        "54(1)"
+      ]
+    },
+    {
+      "id": "fair_instrument_agreement_operation",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "started",
+        "terminationOperative",
+        "noEmployeesApplies",
+        "previouslyCeased"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "started"
+          },
+          {
+            "not": {
+              "or": [
+                {
+                  "var": "terminationOperative"
+                },
+                {
+                  "var": "noEmployeesApplies"
+                },
+                {
+                  "var": "previouslyCeased"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "review_note": "An agreement ceases at the earlier operative termination under section 224 or 227 or the first time section 58 or subsection 278(1A) leaves no employee to whom it applies. A ceased agreement cannot operate again.",
+      "passage_ids": [
+        "54",
+        "54(2)"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,382 @@
+{
+  "jobs": [
+    {
+      "name": "fair-instrument-nes-contravention",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:1dd8df886b2ebc8d160d70aec6bb96bc38462a3fdcd941635a4ef6089105fbba",
+      "focus": "",
+      "task": "Propose this gate for review. An employer must not contravene a provision of the National Employment Standards. Name the rule fair_instrument_nes_contravention.",
+      "input_vocabulary": [
+        "employer",
+        "contravenes_n_e_s"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "fair-instrument-award-contravention",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:cd4aded92d41c3f439bba9526cd47a20f70959d94cc34b8ca1f76ec885b0d98e",
+      "focus": "",
+      "task": "Propose this gate for review. A person contravenes the prohibition on contravening a modern award term only if the award applies to that person under section 46. Name the rule fair_instrument_award_contravention.",
+      "input_vocabulary": [
+        "person",
+        "contravenes_term",
+        "award_applies"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "fair-instrument-award-obligation",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:c7db5cc846f6cd007eaf77e1e91217203c2209019574f9a52a3597209f1900b2",
+      "focus": "1",
+      "task": "Propose this gate for review. An award cannot impose obligations or be contravened by a person unless it applies to that person. Application alone does not establish a contravention. Name the rule fair_instrument_award_obligation.",
+      "input_vocabulary": [
+        "award_applies"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "fair-instrument-award-entitlement",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:c7db5cc846f6cd007eaf77e1e91217203c2209019574f9a52a3597209f1900b2",
+      "focus": "2",
+      "task": "Propose this gate for review. An award cannot give an entitlement to a person unless it applies to that person. Section 46(2) does not remove outworker enforcement noted in the Act. Name the rule fair_instrument_award_entitlement.",
+      "input_vocabulary": [
+        "award_applies"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "fair-instrument-award-application",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:fe04eeb91a6419ac473a131ede5a80c4410a1aa133b2d5bc88c06216eed05985",
+      "focus": "1",
+      "task": "Propose this gate for review. An award applies when it covers the person, is in operation and no other provision excludes application. Subsection (2) excludes the high-income employee and associated employer or organisation relation. The last input supplies that applicable exclusion. Name the rule fair_instrument_award_application.",
+      "input_vocabulary": [
+        "covered",
+        "in_operation",
+        "other_exclusion",
+        "high_income_exclusion"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "fair-instrument-award-coverage",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:175c9cfceee24ab96288aee5b65f7bf452d93723f4c75204603b468242147177",
+      "focus": "1",
+      "task": "Propose this gate for review. Express coverage or coverage by the Act, Registered Organisations Act, FWC order or court order is subject to overriding non-coverage under subsection (3) and cessation under subsection (4). Name the rule fair_instrument_award_coverage.",
+      "input_vocabulary": [
+        "express_coverage",
+        "statutory_or_order_coverage",
+        "exclusion",
+        "ceased"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "fair-instrument-award-operation",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:68f81835b2ab8ff8940fba879e7cb60850a1f2975965c9856111ca5835bb5731",
+      "focus": "7",
+      "task": "Propose this gate for review. A modern award continues in operation until revoked. Commencement and revocation at the relevant time are supplied under subsections (1)\u2013(5). Name the rule fair_instrument_award_operation.",
+      "input_vocabulary": [
+        "commenced",
+        "revoked"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "fair-instrument-award-effective",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:68f81835b2ab8ff8940fba879e7cb60850a1f2975965c9856111ca5835bb5731",
+      "focus": "6",
+      "task": "Propose this gate for review. An award or revocation determination does not take effect for an employee until the first full pay period starting on or after its operation date. The supplied pay-period finding includes that date constraint. Name the rule fair_instrument_award_effective.",
+      "input_vocabulary": [
+        "operation_commenced",
+        "first_full_pay_period_started"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "fair-instrument-agreement-contravention",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:a9d25fdbe3d91db50b6f31081f95d9826f6d5cae46ff80e79a175ba5286a230a",
+      "focus": "",
+      "task": "Propose this gate for review. A person contravenes the prohibition on contravening an enterprise agreement term only if the agreement applies under section 51. Name the rule fair_instrument_agreement_contravention.",
+      "input_vocabulary": [
+        "person",
+        "contravenes_term",
+        "agreement_applies"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "fair-instrument-agreement-obligation",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:8f7f604eb63ab6d6aadbc42545051e5fcaf29f6a36cf1b268c3c236f5d53d0b6",
+      "focus": "1",
+      "task": "Propose this gate for review. An agreement cannot impose obligations or be contravened by a person unless it applies to the person. Name the rule fair_instrument_agreement_obligation.",
+      "input_vocabulary": [
+        "agreement_applies"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "fair-instrument-agreement-entitlement",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:8f7f604eb63ab6d6aadbc42545051e5fcaf29f6a36cf1b268c3c236f5d53d0b6",
+      "focus": "2",
+      "task": "Propose this gate for review. An agreement cannot give a person an entitlement unless it applies to the person. Name the rule fair_instrument_agreement_entitlement.",
+      "input_vocabulary": [
+        "agreement_applies"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "fair-instrument-agreement-application",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:8c5e9f066b44f2101c3d40f5835661c21f5bce3aebab8ac20da4570d073cea2b",
+      "focus": "1",
+      "task": "Propose this gate for review. An agreement applies if in operation and covering the person, unless another provision of the Act excludes application. For employees the reference concerns particular employment. Name the rule fair_instrument_agreement_application.",
+      "input_vocabulary": [
+        "in_operation",
+        "covered",
+        "other_exclusion"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "fair-instrument-agreement-org-coverage",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:58882f7fc206d1d450e6b826f5e3a658d2b61edaa4bb47432d45b0c3220b3e09",
+      "focus": "2",
+      "task": "Propose this gate for review. For an employee organisation, greenfields coverage depends on its making the agreement; otherwise the FWC must have noted coverage in its approval decision. Subsections (3)\u2013(5) may override. Name the rule fair_instrument_agreement_org_coverage.",
+      "input_vocabulary": [
+        "greenfields",
+        "organisation_made",
+        "fwc_noted_coverage"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "fair-instrument-agreement-coverage",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:58882f7fc206d1d450e6b826f5e3a658d2b61edaa4bb47432d45b0c3220b3e09",
+      "focus": "4",
+      "task": "Propose this gate for review. Subsections (1)\u2013(3) provide coverage routes. Subsection (4) overrides for applicable statutory or order non-coverage, and subsection (5) removes coverage after cessation. Organisation base is the subsection (2) result. Name the rule fair_instrument_agreement_coverage.",
+      "input_vocabulary": [
+        "express_employee_or_employer",
+        "organisation_base",
+        "statutory_or_order_coverage",
+        "exclusion",
+        "ceased"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "fair-instrument-agreement-start",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:49539615dffcd4a5d4e3e4b72f9f1c24533cefdc5393a9fadc62c176d6a25890",
+      "focus": "1",
+      "task": "Propose this gate for review. An approved agreement starts seven days after approval or on a later specified day. The day comparisons are supplied. Name the rule fair_instrument_agreement_start.",
+      "input_vocabulary": [
+        "approved",
+        "seven_days_elapsed",
+        "later_day_specified",
+        "later_day_reached"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "fair-instrument-agreement-operation",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:49539615dffcd4a5d4e3e4b72f9f1c24533cefdc5393a9fadc62c176d6a25890",
+      "focus": "2",
+      "task": "Propose this gate for review. An agreement ceases at the earlier operative termination under section 224 or 227 or the first time section 58 or subsection 278(1A) leaves no employee to whom it applies. A ceased agreement cannot operate again. Name the rule fair_instrument_agreement_operation.",
+      "input_vocabulary": [
+        "started",
+        "termination_operative",
+        "no_employees_applies",
+        "previously_ceased"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "fair-instrument-express-terms",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:bc486da8ab2555bfd2e9500d435568755121b624195ff320f5a2a9194d6546a7",
+      "focus": "2",
+      "task": "Propose this gate for review. Subsection (2) permits terms expressly authorised by Part 2-2 or regulations for section 127. The permission finding accounts for applicable prohibitions. Name the rule fair_instrument_express_terms.",
+      "input_vocabulary": [
+        "part22_express_permission",
+        "regulation127_permission"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "fair-instrument-ancillary-terms",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:bc486da8ab2555bfd2e9500d435568755121b624195ff320f5a2a9194d6546a7",
+      "focus": "4",
+      "task": "Propose this gate for review. Ancillary or incidental and supplementary terms are permitted only to the extent not detrimental to an employee in any respect compared with the NES. Name the rule fair_instrument_ancillary_terms.",
+      "input_vocabulary": [
+        "ancillary",
+        "supplementary",
+        "no_detriment"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "fair-instrument-same-effect-agreement",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:bc486da8ab2555bfd2e9500d435568755121b624195ff320f5a2a9194d6546a7",
+      "focus": "5",
+      "task": "Propose this gate for review. An enterprise agreement may include terms with the same or substantially the same effect as NES provisions. Name the rule fair_instrument_same_effect_agreement.",
+      "input_vocabulary": [
+        "enterprise_agreement",
+        "same_or_substantially_same"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "fair-instrument-parallel-entitlement",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:bc486da8ab2555bfd2e9500d435568755121b624195ff320f5a2a9194d6546a7",
+      "focus": "6",
+      "task": "Propose this gate for review. For terms permitted under subsection (4) or (5) as applicable, the same NES entitlement operates in parallel without double benefit and NES provisions remain minimum standards. Name the rule fair_instrument_parallel_entitlement.",
+      "input_vocabulary": [
+        "permitted_term",
+        "same_entitlement"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "fair-instrument-not-exclusion",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:bc486da8ab2555bfd2e9500d435568755121b624195ff320f5a2a9194d6546a7",
+      "focus": "7",
+      "task": "Propose this gate for review. To the extent a term is permitted by subsection (4) or (5), it does not contravene subsection (1). Name the rule fair_instrument_not_exclusion.",
+      "input_vocabulary": [
+        "permitted_under4_or5"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "fair-instrument-term-ineffective",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:8af31118992b201ce91847d5733d132f31ec38998d8d3aad3eff13c4e253288d",
+      "focus": "",
+      "task": "Propose this gate for review. A modern award or enterprise agreement term has no effect to the extent it contravenes section 55. Name the rule fair_instrument_term_ineffective.",
+      "input_vocabulary": [
+        "contravenes_section55"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "fair-instrument-award-displaced",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:b93bbf147841b1bcd4ae45635be1e0c240da633a7bbf1a930b9f720482943560",
+      "focus": "1",
+      "task": "Propose this gate for review. An award does not apply to the employee for particular employment at a time when an enterprise agreement applies to that employee for that employment. Section 57A preserves designated outworker terms. Name the rule fair_instrument_award_displaced.",
+      "input_vocabulary": [
+        "agreement_applies",
+        "same_employment"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "fair-instrument-related-displacement",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:b93bbf147841b1bcd4ae45635be1e0c240da633a7bbf1a930b9f720482943560",
+      "focus": "2",
+      "task": "Propose this gate for review. Where subsection (1) displaces the award, it also does not apply to the employer or employee organisation in relation to that employee. Name the rule fair_instrument_related_displacement.",
+      "input_vocabulary": [
+        "employee_displaced_under57",
+        "employer_or_organisation_related"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "fair-instrument-outworker-trigger",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:b72a410c19700852f617446350b004bff74eaa13afddee760bebef41750783a6",
+      "focus": "1",
+      "task": "Propose this gate for review. Section 57A applies where an agreement applies to the employer, an award covers the employer and it includes designated outworker terms. Name the rule fair_instrument_outworker_trigger.",
+      "input_vocabulary": [
+        "agreement_applies_to_employer",
+        "award_covers_employer",
+        "designated_terms"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "fair-instrument-outworker-employee",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:b72a410c19700852f617446350b004bff74eaa13afddee760bebef41750783a6",
+      "focus": "2",
+      "task": "Propose this gate for review. When subsection (1) applies, designated terms apply to employees both covered by the award and subject to the agreement. Subsection (2) also applies them to the employer and covered employee organisations. Name the rule fair_instrument_outworker_employee.",
+      "input_vocabulary": [
+        "section_applies",
+        "agreement_applies_to_employee",
+        "award_covers_employee"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "fair-instrument-general-deferral",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:7e2df5b939b5eff1703c32fdb1865c07c1995d47d58ba96bd27ab239c10b0023",
+      "focus": "2",
+      "task": "Propose this gate for review. Under the general rule, the later agreement cannot apply before the earlier nominal expiry when the earlier applies and the later covers the same employment and comes into operation, subject to subsections (3)\u2013(5). Name the rule fair_instrument_general_deferral.",
+      "input_vocabulary": [
+        "earlier_applies",
+        "later_covers_same_employment",
+        "later_operates",
+        "no_special_rule",
+        "earlier_not_expired"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "fair-instrument-supported-replaces-single",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:7e2df5b939b5eff1703c32fdb1865c07c1995d47d58ba96bd27ab239c10b0023",
+      "focus": "3",
+      "task": "Propose this gate for review. A supported bargaining agreement coming into operation for the same employment ends application of the single-enterprise agreement permanently. Name the rule fair_instrument_supported_replaces_single.",
+      "input_vocabulary": [
+        "single_applies",
+        "supported_covers_same_employment",
+        "supported_operates"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "fair-instrument-single-replaces-interest",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:7e2df5b939b5eff1703c32fdb1865c07c1995d47d58ba96bd27ab239c10b0023",
+      "focus": "4",
+      "task": "Propose this gate for review. A single-enterprise agreement coming into operation for the same employment ends application of the single interest employer agreement permanently. Name the rule fair_instrument_single_replaces_interest.",
+      "input_vocabulary": [
+        "interest_applies",
+        "single_covers_same_employment",
+        "single_operates"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "fair-instrument-single-replaces-supported",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:7e2df5b939b5eff1703c32fdb1865c07c1995d47d58ba96bd27ab239c10b0023",
+      "focus": "5",
+      "task": "Propose this gate for review. A single-enterprise agreement coming into operation for the same employment ends application of the supported bargaining agreement permanently. Name the rule fair_instrument_single_replaces_supported.",
+      "input_vocabulary": [
+        "supported_applies",
+        "single_covers_same_employment",
+        "single_operates"
+      ],
+      "constrain_evidence": true
+    }
+  ]
+}

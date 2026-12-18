@@ -1,0 +1,95 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T12:03:17.584910+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "48",
+  "provision_key": "v3:175c9cfceee24ab96288aee5b65f7bf452d93723f4c75204603b468242147177",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 1 — Core provisions for this Chapter / Division 2 — Core provisions for this Chapter / Subdivision C — Terms and conditions of employment provided by a modern award / section 48 When a modern award covers an employer, employee, organisation or outworker entity",
+  "extractor_version": 5,
+  "provision_sha256": "8f5340b652f4a796ea1bdfe564ff01c37afbbd1e7be47f4af5d8f515d7f0276f",
+  "focus": "1",
+  "focus_span": {
+    "start": 169,
+    "end": 556,
+    "sha256": "166e1ba37c1a9fd88a428a46650e346925f4f3f93aabd535e9f265a963f84cda"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose this gate for review. Express coverage or coverage by the Act, Registered Organisations Act, FWC order or court order is subject to overriding non-coverage under subsection (3) and cessation under subsection (4). Name the rule fair_instrument_award_coverage.",
+  "usage": {
+    "elapsed_ms": 1396.04,
+    "prompt_sha256": "7e744c6a34fd547b32671bb1446a11153b2427db7184dd18eacc9689f226640b",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 479,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 117,
+    "load_duration_ns": 133608056,
+    "input_vocabulary": [
+      "express_coverage",
+      "statutory_or_order_coverage",
+      "exclusion",
+      "ceased"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1396.04,
+        "prompt_sha256": "7e744c6a34fd547b32671bb1446a11153b2427db7184dd18eacc9689f226640b",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 479,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 117,
+        "load_duration_ns": 133608056,
+        "input_vocabulary": [
+          "express_coverage",
+          "statutory_or_order_coverage",
+          "exclusion",
+          "ceased"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "fair_instrument_award_coverage",
+    "meaning": "true means the modern award is expressed to cover the employee, employer, organisation or outworker entity",
+    "inputs": [
+      "express_coverage"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "express_coverage",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "statutory_or_order_coverage",
+      "exclusion",
+      "ceased"
+    ]
+  },
+  "formula": {
+    "var": "express_coverage"
+  },
+  "evidence_span": {
+    "start": 169,
+    "end": 343,
+    "sha256": "237015ea39cd823b098ed964d9a34d2585f01b13b7f53d84e48f30424d8c80e5"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

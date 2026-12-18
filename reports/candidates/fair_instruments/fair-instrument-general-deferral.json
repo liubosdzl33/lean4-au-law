@@ -1,0 +1,133 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T12:05:50.672582+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "58",
+  "provision_key": "v3:7e2df5b939b5eff1703c32fdb1865c07c1995d47d58ba96bd27ab239c10b0023",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 1 — Core provisions for this Chapter / Division 3 — Interaction between the National Employment Standards, modern awards and enterprise agreements / Subdivision C — Interaction between one or more enterprise agreements / section 58 Only one enterprise agreement can apply to an employee",
+  "extractor_version": 5,
+  "provision_sha256": "3e6a7718b963f9459ce2dad397a6ed0c9062828e13bd6773baa76bc755efa060",
+  "focus": "2",
+  "focus_span": {
+    "start": 293,
+    "end": 1291,
+    "sha256": "b3c2ea9248e8b7be2e2df8e585258dd5c20b81551f8374cbab7d3b124b16d7e1"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose this gate for review. Under the general rule, the later agreement cannot apply before the earlier nominal expiry when the earlier applies and the later covers the same employment and comes into operation, subject to subsections (3)–(5). Name the rule fair_instrument_general_deferral.",
+  "usage": {
+    "elapsed_ms": 2760.07,
+    "prompt_sha256": "1b16338fcd43781c0adc600ee04530e733e1812359070d0b55ec28708a7ec954",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 636,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 228,
+    "load_duration_ns": 140125448,
+    "input_vocabulary": [
+      "earlier_applies",
+      "later_covers_same_employment",
+      "later_operates",
+      "no_special_rule",
+      "earlier_not_expired"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2760.07,
+        "prompt_sha256": "1b16338fcd43781c0adc600ee04530e733e1812359070d0b55ec28708a7ec954",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 636,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 228,
+        "load_duration_ns": 140125448,
+        "input_vocabulary": [
+          "earlier_applies",
+          "later_covers_same_employment",
+          "later_operates",
+          "no_special_rule",
+          "earlier_not_expired"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "fair_instrument_general_deferral",
+    "meaning": "the later agreement cannot apply before the earlier nominal expiry",
+    "inputs": [
+      "earlier_applies",
+      "later_covers_same_employment",
+      "later_operates",
+      "no_special_rule",
+      "earlier_not_expired"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "earlier_applies",
+          "value": true
+        },
+        {
+          "input": "later_covers_same_employment",
+          "value": true
+        },
+        {
+          "input": "later_operates",
+          "value": true
+        },
+        {
+          "input": "no_special_rule",
+          "value": true
+        },
+        {
+          "input": "earlier_not_expired",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3",
+    "limitations": [
+      "excludes special rules such as supported bargaining agreements",
+      "does not model the exact timing of expiry or operation",
+      "does not model the effect of subsections (3)–(5)"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "earlier_applies"
+      },
+      {
+        "var": "later_covers_same_employment"
+      },
+      {
+        "var": "later_operates"
+      },
+      {
+        "var": "no_special_rule"
+      },
+      {
+        "var": "earlier_not_expired"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 293,
+    "end": 560,
+    "sha256": "f5bd87a26378a3187264bdf19686b83d6f9373706c590882f8ba583f4aef457b"
+  },
+  "truth_table_rows": 32,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

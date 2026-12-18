@@ -209238,6 +209238,905 @@
       "excerpt_sha256": "10d05e7fb32550d33032a76e8bbef7cd194d1d98cbdea5be63084847c68dc96e",
       "reviewed_on": "2026-12-18",
       "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 1 — Assessable income / Division 15 — Some items of assessable income / Operative provisions / section 15-70 Reimbursed car expenses"
+    },
+    {
+      "id": "fair_instrument_nes_contravention",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An employer must not contravene a provision of the National Employment Standards.",
+      "boolean_inputs": [
+        "employer",
+        "contravenesNES"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "employer"
+          },
+          {
+            "var": "contravenesNES"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "44",
+      "provision_key": "v3:1dd8df886b2ebc8d160d70aec6bb96bc38462a3fdcd941635a4ef6089105fbba",
+      "extractor_version": 5,
+      "excerpt_sha256": "842fd61e0d09c1a3fdda4976049733d3567cea01dc9796956d62e77f17487a36",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 1 — Core provisions for this Chapter / Division 2 — Core provisions for this Chapter / Subdivision B — Terms and conditions of employment provided by the National Employment Standards / section 44 Contravening the National Employment Standards"
+    },
+    {
+      "id": "fair_instrument_award_contravention",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A person contravenes the prohibition on contravening a modern award term only if the award applies to that person under section 46.",
+      "boolean_inputs": [
+        "person",
+        "contravenesTerm",
+        "awardApplies"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "person"
+          },
+          {
+            "var": "contravenesTerm"
+          },
+          {
+            "var": "awardApplies"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "45",
+      "provision_key": "v3:cd4aded92d41c3f439bba9526cd47a20f70959d94cc34b8ca1f76ec885b0d98e",
+      "extractor_version": 5,
+      "excerpt_sha256": "afba3299dc92705d2dcd89048e656cc3da2a44a4281f8d1ece1abada2288a546",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 1 — Core provisions for this Chapter / Division 2 — Core provisions for this Chapter / Subdivision C — Terms and conditions of employment provided by a modern award / section 45 Contravening a modern award"
+    },
+    {
+      "id": "fair_instrument_award_obligation",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An award cannot impose obligations or be contravened by a person unless it applies to that person. Application alone does not establish a contravention.",
+      "boolean_inputs": [
+        "awardApplies"
+      ],
+      "formula": {
+        "var": "awardApplies"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "46",
+      "provision_key": "v3:c7db5cc846f6cd007eaf77e1e91217203c2209019574f9a52a3597209f1900b2",
+      "extractor_version": 5,
+      "excerpt_sha256": "6cdd7f16690bb2c195fb6956dbe036bf300cd6ddd454c79859e03c117fcedc36",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 1 — Core provisions for this Chapter / Division 2 — Core provisions for this Chapter / Subdivision C — Terms and conditions of employment provided by a modern award / section 46 The significance of a modern award applying to a person / subsection (1)"
+    },
+    {
+      "id": "fair_instrument_award_entitlement",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An award cannot give an entitlement to a person unless it applies to that person. Section 46(2) does not remove outworker enforcement noted in the Act.",
+      "boolean_inputs": [
+        "awardApplies"
+      ],
+      "formula": {
+        "var": "awardApplies"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "46",
+      "provision_key": "v3:c7db5cc846f6cd007eaf77e1e91217203c2209019574f9a52a3597209f1900b2",
+      "extractor_version": 5,
+      "excerpt_sha256": "6cdd7f16690bb2c195fb6956dbe036bf300cd6ddd454c79859e03c117fcedc36",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 1 — Core provisions for this Chapter / Division 2 — Core provisions for this Chapter / Subdivision C — Terms and conditions of employment provided by a modern award / section 46 The significance of a modern award applying to a person / subsection (2)"
+    },
+    {
+      "id": "fair_instrument_award_application",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An award applies when it covers the person, is in operation and no other provision excludes application. Subsection (2) excludes the high-income employee and associated employer or organisation relation. The last input supplies that applicable exclusion.",
+      "boolean_inputs": [
+        "covered",
+        "inOperation",
+        "otherExclusion",
+        "highIncomeExclusion"
+      ],
+      "formula": {
+        "and": [
+          {
+            "and": [
+              {
+                "var": "covered"
+              },
+              {
+                "var": "inOperation"
+              }
+            ]
+          },
+          {
+            "not": {
+              "or": [
+                {
+                  "var": "otherExclusion"
+                },
+                {
+                  "var": "highIncomeExclusion"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "47",
+      "provision_key": "v3:fe04eeb91a6419ac473a131ede5a80c4410a1aa133b2d5bc88c06216eed05985",
+      "extractor_version": 5,
+      "excerpt_sha256": "28d9771628698dfc48de8d39da207fad9ed6d0d784f57588ec672181a8b3fef0",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 1 — Core provisions for this Chapter / Division 2 — Core provisions for this Chapter / Subdivision C — Terms and conditions of employment provided by a modern award / section 47 When a modern award applies to an employer, employee, organisation or outworker entity / subsection (1)"
+    },
+    {
+      "id": "fair_instrument_award_coverage",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Express coverage or coverage by the Act, Registered Organisations Act, FWC order or court order is subject to overriding non-coverage under subsection (3) and cessation under subsection (4).",
+      "boolean_inputs": [
+        "expressCoverage",
+        "statutoryOrOrderCoverage",
+        "exclusion",
+        "ceased"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "var": "expressCoverage"
+              },
+              {
+                "var": "statutoryOrOrderCoverage"
+              }
+            ]
+          },
+          {
+            "not": {
+              "or": [
+                {
+                  "var": "exclusion"
+                },
+                {
+                  "var": "ceased"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "48",
+      "provision_key": "v3:175c9cfceee24ab96288aee5b65f7bf452d93723f4c75204603b468242147177",
+      "extractor_version": 5,
+      "excerpt_sha256": "8f5340b652f4a796ea1bdfe564ff01c37afbbd1e7be47f4af5d8f515d7f0276f",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 1 — Core provisions for this Chapter / Division 2 — Core provisions for this Chapter / Subdivision C — Terms and conditions of employment provided by a modern award / section 48 When a modern award covers an employer, employee, organisation or outworker entity / subsection (1)"
+    },
+    {
+      "id": "fair_instrument_award_operation",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A modern award continues in operation until revoked. Commencement and revocation at the relevant time are supplied under subsections (1)–(5).",
+      "boolean_inputs": [
+        "commenced",
+        "revoked"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "commenced"
+          },
+          {
+            "not": {
+              "var": "revoked"
+            }
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "49",
+      "provision_key": "v3:68f81835b2ab8ff8940fba879e7cb60850a1f2975965c9856111ca5835bb5731",
+      "extractor_version": 5,
+      "excerpt_sha256": "ba58a8c33443ca20be20724f81d902c80f04ba4e112d6e1650d471cebfe15db8",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 1 — Core provisions for this Chapter / Division 2 — Core provisions for this Chapter / Subdivision C — Terms and conditions of employment provided by a modern award / section 49 When a modern award is in operation / subsection (7)"
+    },
+    {
+      "id": "fair_instrument_award_effective",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An award or revocation determination does not take effect for an employee until the first full pay period starting on or after its operation date. The supplied pay-period finding includes that date constraint.",
+      "boolean_inputs": [
+        "operationCommenced",
+        "firstFullPayPeriodStarted"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "operationCommenced"
+          },
+          {
+            "var": "firstFullPayPeriodStarted"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "49",
+      "provision_key": "v3:68f81835b2ab8ff8940fba879e7cb60850a1f2975965c9856111ca5835bb5731",
+      "extractor_version": 5,
+      "excerpt_sha256": "ba58a8c33443ca20be20724f81d902c80f04ba4e112d6e1650d471cebfe15db8",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 1 — Core provisions for this Chapter / Division 2 — Core provisions for this Chapter / Subdivision C — Terms and conditions of employment provided by a modern award / section 49 When a modern award is in operation / subsection (6)"
+    },
+    {
+      "id": "fair_instrument_agreement_contravention",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A person contravenes the prohibition on contravening an enterprise agreement term only if the agreement applies under section 51.",
+      "boolean_inputs": [
+        "person",
+        "contravenesTerm",
+        "agreementApplies"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "person"
+          },
+          {
+            "var": "contravenesTerm"
+          },
+          {
+            "var": "agreementApplies"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "50",
+      "provision_key": "v3:a9d25fdbe3d91db50b6f31081f95d9826f6d5cae46ff80e79a175ba5286a230a",
+      "extractor_version": 5,
+      "excerpt_sha256": "3aefab19d27fc27cd08f685041ec231d81fd8f6ffecb1638ddeacebc796ebf3a",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 1 — Core provisions for this Chapter / Division 2 — Core provisions for this Chapter / Subdivision D — Terms and conditions of employment provided by an enterprise agreement / section 50 Contravening an enterprise agreement"
+    },
+    {
+      "id": "fair_instrument_agreement_obligation",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An agreement cannot impose obligations or be contravened by a person unless it applies to the person.",
+      "boolean_inputs": [
+        "agreementApplies"
+      ],
+      "formula": {
+        "var": "agreementApplies"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "51",
+      "provision_key": "v3:8f7f604eb63ab6d6aadbc42545051e5fcaf29f6a36cf1b268c3c236f5d53d0b6",
+      "extractor_version": 5,
+      "excerpt_sha256": "5a3fcc8ca5f6ab72294ca002f2c2d337daa59524e355bc7a5ab54ae3cf5550f3",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 1 — Core provisions for this Chapter / Division 2 — Core provisions for this Chapter / Subdivision D — Terms and conditions of employment provided by an enterprise agreement / section 51 The significance of an enterprise agreement applying to a person / subsection (1)"
+    },
+    {
+      "id": "fair_instrument_agreement_entitlement",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An agreement cannot give a person an entitlement unless it applies to the person.",
+      "boolean_inputs": [
+        "agreementApplies"
+      ],
+      "formula": {
+        "var": "agreementApplies"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "51",
+      "provision_key": "v3:8f7f604eb63ab6d6aadbc42545051e5fcaf29f6a36cf1b268c3c236f5d53d0b6",
+      "extractor_version": 5,
+      "excerpt_sha256": "5a3fcc8ca5f6ab72294ca002f2c2d337daa59524e355bc7a5ab54ae3cf5550f3",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 1 — Core provisions for this Chapter / Division 2 — Core provisions for this Chapter / Subdivision D — Terms and conditions of employment provided by an enterprise agreement / section 51 The significance of an enterprise agreement applying to a person / subsection (2)"
+    },
+    {
+      "id": "fair_instrument_agreement_application",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An agreement applies if in operation and covering the person, unless another provision of the Act excludes application. For employees the reference concerns particular employment.",
+      "boolean_inputs": [
+        "inOperation",
+        "covered",
+        "otherExclusion"
+      ],
+      "formula": {
+        "and": [
+          {
+            "and": [
+              {
+                "var": "inOperation"
+              },
+              {
+                "var": "covered"
+              }
+            ]
+          },
+          {
+            "not": {
+              "var": "otherExclusion"
+            }
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "52",
+      "provision_key": "v3:8c5e9f066b44f2101c3d40f5835661c21f5bce3aebab8ac20da4570d073cea2b",
+      "extractor_version": 5,
+      "excerpt_sha256": "264e83fa47f52f0861ffacb10c3b5acabe23c8b39754643f42d0ad975c25322d",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 1 — Core provisions for this Chapter / Division 2 — Core provisions for this Chapter / Subdivision D — Terms and conditions of employment provided by an enterprise agreement / section 52 When an enterprise agreement applies to an employer, employee or employee organisation / subsection (1)"
+    },
+    {
+      "id": "fair_instrument_agreement_org_coverage",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For an employee organisation, greenfields coverage depends on its making the agreement; otherwise the FWC must have noted coverage in its approval decision. Subsections (3)–(5) may override.",
+      "boolean_inputs": [
+        "greenfields",
+        "organisationMade",
+        "fwcNotedCoverage"
+      ],
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "greenfields"
+              },
+              {
+                "var": "organisationMade"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "not": {
+                  "var": "greenfields"
+                }
+              },
+              {
+                "var": "fwcNotedCoverage"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "53",
+      "provision_key": "v3:58882f7fc206d1d450e6b826f5e3a658d2b61edaa4bb47432d45b0c3220b3e09",
+      "extractor_version": 5,
+      "excerpt_sha256": "3b4ab513de2335fc863236f3c76cde66bd98608cd253e497bad04a4242980d55",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 1 — Core provisions for this Chapter / Division 2 — Core provisions for this Chapter / Subdivision D — Terms and conditions of employment provided by an enterprise agreement / section 53 When an enterprise agreement covers an employer, employee or employee organisation / subsection (2)"
+    },
+    {
+      "id": "fair_instrument_agreement_coverage",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsections (1)–(3) provide coverage routes. Subsection (4) overrides for applicable statutory or order non-coverage, and subsection (5) removes coverage after cessation. Organisation base is the subsection (2) result.",
+      "boolean_inputs": [
+        "expressEmployeeOrEmployer",
+        "organisationBase",
+        "statutoryOrOrderCoverage",
+        "exclusion",
+        "ceased"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "var": "expressEmployeeOrEmployer"
+              },
+              {
+                "var": "organisationBase"
+              },
+              {
+                "var": "statutoryOrOrderCoverage"
+              }
+            ]
+          },
+          {
+            "not": {
+              "or": [
+                {
+                  "var": "exclusion"
+                },
+                {
+                  "var": "ceased"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "53",
+      "provision_key": "v3:58882f7fc206d1d450e6b826f5e3a658d2b61edaa4bb47432d45b0c3220b3e09",
+      "extractor_version": 5,
+      "excerpt_sha256": "3b4ab513de2335fc863236f3c76cde66bd98608cd253e497bad04a4242980d55",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 1 — Core provisions for this Chapter / Division 2 — Core provisions for this Chapter / Subdivision D — Terms and conditions of employment provided by an enterprise agreement / section 53 When an enterprise agreement covers an employer, employee or employee organisation / subsection (4)"
+    },
+    {
+      "id": "fair_instrument_agreement_start",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An approved agreement starts seven days after approval or on a later specified day. The day comparisons are supplied.",
+      "boolean_inputs": [
+        "approved",
+        "sevenDaysElapsed",
+        "laterDaySpecified",
+        "laterDayReached"
+      ],
+      "formula": {
+        "and": [
+          {
+            "and": [
+              {
+                "var": "approved"
+              },
+              {
+                "var": "sevenDaysElapsed"
+              }
+            ]
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "laterDaySpecified"
+                }
+              },
+              {
+                "var": "laterDayReached"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "54",
+      "provision_key": "v3:49539615dffcd4a5d4e3e4b72f9f1c24533cefdc5393a9fadc62c176d6a25890",
+      "extractor_version": 5,
+      "excerpt_sha256": "4089961af4dec2f45cb5387ceb250f034415fc900c75f0b83b39a7d64549a150",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 1 — Core provisions for this Chapter / Division 2 — Core provisions for this Chapter / Subdivision D — Terms and conditions of employment provided by an enterprise agreement / section 54 When an enterprise agreement is in operation / subsection (1)"
+    },
+    {
+      "id": "fair_instrument_agreement_operation",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An agreement ceases at the earlier operative termination under section 224 or 227 or the first time section 58 or subsection 278(1A) leaves no employee to whom it applies. A ceased agreement cannot operate again.",
+      "boolean_inputs": [
+        "started",
+        "terminationOperative",
+        "noEmployeesApplies",
+        "previouslyCeased"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "started"
+          },
+          {
+            "not": {
+              "or": [
+                {
+                  "var": "terminationOperative"
+                },
+                {
+                  "var": "noEmployeesApplies"
+                },
+                {
+                  "var": "previouslyCeased"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "54",
+      "provision_key": "v3:49539615dffcd4a5d4e3e4b72f9f1c24533cefdc5393a9fadc62c176d6a25890",
+      "extractor_version": 5,
+      "excerpt_sha256": "4089961af4dec2f45cb5387ceb250f034415fc900c75f0b83b39a7d64549a150",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 1 — Core provisions for this Chapter / Division 2 — Core provisions for this Chapter / Subdivision D — Terms and conditions of employment provided by an enterprise agreement / section 54 When an enterprise agreement is in operation / subsection (2)"
+    },
+    {
+      "id": "fair_instrument_express_terms",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (2) permits terms expressly authorised by Part 2-2 or regulations for section 127. The permission finding accounts for applicable prohibitions.",
+      "boolean_inputs": [
+        "part22ExpressPermission",
+        "regulation127Permission"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "part22ExpressPermission"
+          },
+          {
+            "var": "regulation127Permission"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "55",
+      "provision_key": "v3:bc486da8ab2555bfd2e9500d435568755121b624195ff320f5a2a9194d6546a7",
+      "extractor_version": 5,
+      "excerpt_sha256": "7d3988c6176ab1d7242ef41c64a304f018d799cc8e35d2a6220b6cdcd7d85a60",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 1 — Core provisions for this Chapter / Division 3 — Interaction between the National Employment Standards, modern awards and enterprise agreements / Subdivision A — Interaction between the National Employment Standards and a modern award or an enterprise agreement / section 55 Interaction between the National Employment Standards and a modern award or enterprise agreement / subsection (2)"
+    },
+    {
+      "id": "fair_instrument_ancillary_terms",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Ancillary or incidental and supplementary terms are permitted only to the extent not detrimental to an employee in any respect compared with the NES.",
+      "boolean_inputs": [
+        "ancillary",
+        "supplementary",
+        "noDetriment"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "var": "ancillary"
+              },
+              {
+                "var": "supplementary"
+              }
+            ]
+          },
+          {
+            "var": "noDetriment"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "55",
+      "provision_key": "v3:bc486da8ab2555bfd2e9500d435568755121b624195ff320f5a2a9194d6546a7",
+      "extractor_version": 5,
+      "excerpt_sha256": "7d3988c6176ab1d7242ef41c64a304f018d799cc8e35d2a6220b6cdcd7d85a60",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 1 — Core provisions for this Chapter / Division 3 — Interaction between the National Employment Standards, modern awards and enterprise agreements / Subdivision A — Interaction between the National Employment Standards and a modern award or an enterprise agreement / section 55 Interaction between the National Employment Standards and a modern award or enterprise agreement / subsection (4)"
+    },
+    {
+      "id": "fair_instrument_same_effect_agreement",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An enterprise agreement may include terms with the same or substantially the same effect as NES provisions.",
+      "boolean_inputs": [
+        "enterpriseAgreement",
+        "sameOrSubstantiallySame"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "enterpriseAgreement"
+          },
+          {
+            "var": "sameOrSubstantiallySame"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "55",
+      "provision_key": "v3:bc486da8ab2555bfd2e9500d435568755121b624195ff320f5a2a9194d6546a7",
+      "extractor_version": 5,
+      "excerpt_sha256": "7d3988c6176ab1d7242ef41c64a304f018d799cc8e35d2a6220b6cdcd7d85a60",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 1 — Core provisions for this Chapter / Division 3 — Interaction between the National Employment Standards, modern awards and enterprise agreements / Subdivision A — Interaction between the National Employment Standards and a modern award or an enterprise agreement / section 55 Interaction between the National Employment Standards and a modern award or enterprise agreement / subsection (5)"
+    },
+    {
+      "id": "fair_instrument_parallel_entitlement",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For terms permitted under subsection (4) or (5) as applicable, the same NES entitlement operates in parallel without double benefit and NES provisions remain minimum standards.",
+      "boolean_inputs": [
+        "permittedTerm",
+        "sameEntitlement"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "permittedTerm"
+          },
+          {
+            "var": "sameEntitlement"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "55",
+      "provision_key": "v3:bc486da8ab2555bfd2e9500d435568755121b624195ff320f5a2a9194d6546a7",
+      "extractor_version": 5,
+      "excerpt_sha256": "7d3988c6176ab1d7242ef41c64a304f018d799cc8e35d2a6220b6cdcd7d85a60",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 1 — Core provisions for this Chapter / Division 3 — Interaction between the National Employment Standards, modern awards and enterprise agreements / Subdivision A — Interaction between the National Employment Standards and a modern award or an enterprise agreement / section 55 Interaction between the National Employment Standards and a modern award or enterprise agreement / subsection (6)"
+    },
+    {
+      "id": "fair_instrument_not_exclusion",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "To the extent a term is permitted by subsection (4) or (5), it does not contravene subsection (1).",
+      "boolean_inputs": [
+        "permittedUnder4Or5"
+      ],
+      "formula": {
+        "var": "permittedUnder4Or5"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "55",
+      "provision_key": "v3:bc486da8ab2555bfd2e9500d435568755121b624195ff320f5a2a9194d6546a7",
+      "extractor_version": 5,
+      "excerpt_sha256": "7d3988c6176ab1d7242ef41c64a304f018d799cc8e35d2a6220b6cdcd7d85a60",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 1 — Core provisions for this Chapter / Division 3 — Interaction between the National Employment Standards, modern awards and enterprise agreements / Subdivision A — Interaction between the National Employment Standards and a modern award or an enterprise agreement / section 55 Interaction between the National Employment Standards and a modern award or enterprise agreement / subsection (7)"
+    },
+    {
+      "id": "fair_instrument_term_ineffective",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A modern award or enterprise agreement term has no effect to the extent it contravenes section 55.",
+      "boolean_inputs": [
+        "contravenesSection55"
+      ],
+      "formula": {
+        "var": "contravenesSection55"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "56",
+      "provision_key": "v3:8af31118992b201ce91847d5733d132f31ec38998d8d3aad3eff13c4e253288d",
+      "extractor_version": 5,
+      "excerpt_sha256": "a8ccb004e41cc4269f1111098b818949a6bdb87a5b83d4710a432e8a5d691e34",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 1 — Core provisions for this Chapter / Division 3 — Interaction between the National Employment Standards, modern awards and enterprise agreements / Subdivision A — Interaction between the National Employment Standards and a modern award or an enterprise agreement / section 56 Terms of a modern award or enterprise agreement contravening section 55 have no effect"
+    },
+    {
+      "id": "fair_instrument_award_displaced",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An award does not apply to the employee for particular employment at a time when an enterprise agreement applies to that employee for that employment. Section 57A preserves designated outworker terms.",
+      "boolean_inputs": [
+        "agreementApplies",
+        "sameEmployment"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "agreementApplies"
+          },
+          {
+            "var": "sameEmployment"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "57",
+      "provision_key": "v3:b93bbf147841b1bcd4ae45635be1e0c240da633a7bbf1a930b9f720482943560",
+      "extractor_version": 5,
+      "excerpt_sha256": "801771551ef635cad942745a02d1b87617a01706cf86f3e305f6e41b39e25415",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 1 — Core provisions for this Chapter / Division 3 — Interaction between the National Employment Standards, modern awards and enterprise agreements / Subdivision B — Interaction between modern awards and enterprise agreements / section 57 Interaction between modern awards and enterprise agreements / subsection (1)"
+    },
+    {
+      "id": "fair_instrument_related_displacement",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Where subsection (1) displaces the award, it also does not apply to the employer or employee organisation in relation to that employee.",
+      "boolean_inputs": [
+        "employeeDisplacedUnder57",
+        "employerOrOrganisationRelated"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "employeeDisplacedUnder57"
+          },
+          {
+            "var": "employerOrOrganisationRelated"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "57",
+      "provision_key": "v3:b93bbf147841b1bcd4ae45635be1e0c240da633a7bbf1a930b9f720482943560",
+      "extractor_version": 5,
+      "excerpt_sha256": "801771551ef635cad942745a02d1b87617a01706cf86f3e305f6e41b39e25415",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 1 — Core provisions for this Chapter / Division 3 — Interaction between the National Employment Standards, modern awards and enterprise agreements / Subdivision B — Interaction between modern awards and enterprise agreements / section 57 Interaction between modern awards and enterprise agreements / subsection (2)"
+    },
+    {
+      "id": "fair_instrument_outworker_trigger",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 57A applies where an agreement applies to the employer, an award covers the employer and it includes designated outworker terms.",
+      "boolean_inputs": [
+        "agreementAppliesToEmployer",
+        "awardCoversEmployer",
+        "designatedTerms"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "agreementAppliesToEmployer"
+          },
+          {
+            "var": "awardCoversEmployer"
+          },
+          {
+            "var": "designatedTerms"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "57A",
+      "provision_key": "v3:b72a410c19700852f617446350b004bff74eaa13afddee760bebef41750783a6",
+      "extractor_version": 5,
+      "excerpt_sha256": "6465ddad405194a5b1e5d2c8e5bdf33ee1472f4c8cd6e2be0c091d54f957161b",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 1 — Core provisions for this Chapter / Division 3 — Interaction between the National Employment Standards, modern awards and enterprise agreements / Subdivision B — Interaction between modern awards and enterprise agreements / section 57A Designated outworker terms of a modern award continue to apply / subsection (1)"
+    },
+    {
+      "id": "fair_instrument_outworker_employee",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "When subsection (1) applies, designated terms apply to employees both covered by the award and subject to the agreement. Subsection (2) also applies them to the employer and covered employee organisations.",
+      "boolean_inputs": [
+        "sectionApplies",
+        "agreementAppliesToEmployee",
+        "awardCoversEmployee"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "sectionApplies"
+          },
+          {
+            "var": "agreementAppliesToEmployee"
+          },
+          {
+            "var": "awardCoversEmployee"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "57A",
+      "provision_key": "v3:b72a410c19700852f617446350b004bff74eaa13afddee760bebef41750783a6",
+      "extractor_version": 5,
+      "excerpt_sha256": "6465ddad405194a5b1e5d2c8e5bdf33ee1472f4c8cd6e2be0c091d54f957161b",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 1 — Core provisions for this Chapter / Division 3 — Interaction between the National Employment Standards, modern awards and enterprise agreements / Subdivision B — Interaction between modern awards and enterprise agreements / section 57A Designated outworker terms of a modern award continue to apply / subsection (2)"
+    },
+    {
+      "id": "fair_instrument_general_deferral",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Under the general rule, the later agreement cannot apply before the earlier nominal expiry when the earlier applies and the later covers the same employment and comes into operation, subject to subsections (3)–(5).",
+      "boolean_inputs": [
+        "earlierApplies",
+        "laterCoversSameEmployment",
+        "laterOperates",
+        "noSpecialRule",
+        "earlierNotExpired"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "earlierApplies"
+          },
+          {
+            "var": "laterCoversSameEmployment"
+          },
+          {
+            "var": "laterOperates"
+          },
+          {
+            "var": "noSpecialRule"
+          },
+          {
+            "var": "earlierNotExpired"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "58",
+      "provision_key": "v3:7e2df5b939b5eff1703c32fdb1865c07c1995d47d58ba96bd27ab239c10b0023",
+      "extractor_version": 5,
+      "excerpt_sha256": "3e6a7718b963f9459ce2dad397a6ed0c9062828e13bd6773baa76bc755efa060",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 1 — Core provisions for this Chapter / Division 3 — Interaction between the National Employment Standards, modern awards and enterprise agreements / Subdivision C — Interaction between one or more enterprise agreements / section 58 Only one enterprise agreement can apply to an employee / subsection (2)"
+    },
+    {
+      "id": "fair_instrument_supported_replaces_single",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A supported bargaining agreement coming into operation for the same employment ends application of the single-enterprise agreement permanently.",
+      "boolean_inputs": [
+        "singleApplies",
+        "supportedCoversSameEmployment",
+        "supportedOperates"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "singleApplies"
+          },
+          {
+            "var": "supportedCoversSameEmployment"
+          },
+          {
+            "var": "supportedOperates"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "58",
+      "provision_key": "v3:7e2df5b939b5eff1703c32fdb1865c07c1995d47d58ba96bd27ab239c10b0023",
+      "extractor_version": 5,
+      "excerpt_sha256": "3e6a7718b963f9459ce2dad397a6ed0c9062828e13bd6773baa76bc755efa060",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 1 — Core provisions for this Chapter / Division 3 — Interaction between the National Employment Standards, modern awards and enterprise agreements / Subdivision C — Interaction between one or more enterprise agreements / section 58 Only one enterprise agreement can apply to an employee / subsection (3)"
+    },
+    {
+      "id": "fair_instrument_single_replaces_interest",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A single-enterprise agreement coming into operation for the same employment ends application of the single interest employer agreement permanently.",
+      "boolean_inputs": [
+        "interestApplies",
+        "singleCoversSameEmployment",
+        "singleOperates"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "interestApplies"
+          },
+          {
+            "var": "singleCoversSameEmployment"
+          },
+          {
+            "var": "singleOperates"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "58",
+      "provision_key": "v3:7e2df5b939b5eff1703c32fdb1865c07c1995d47d58ba96bd27ab239c10b0023",
+      "extractor_version": 5,
+      "excerpt_sha256": "3e6a7718b963f9459ce2dad397a6ed0c9062828e13bd6773baa76bc755efa060",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 1 — Core provisions for this Chapter / Division 3 — Interaction between the National Employment Standards, modern awards and enterprise agreements / Subdivision C — Interaction between one or more enterprise agreements / section 58 Only one enterprise agreement can apply to an employee / subsection (4)"
+    },
+    {
+      "id": "fair_instrument_single_replaces_supported",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A single-enterprise agreement coming into operation for the same employment ends application of the supported bargaining agreement permanently.",
+      "boolean_inputs": [
+        "supportedApplies",
+        "singleCoversSameEmployment",
+        "singleOperates"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "supportedApplies"
+          },
+          {
+            "var": "singleCoversSameEmployment"
+          },
+          {
+            "var": "singleOperates"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "58",
+      "provision_key": "v3:7e2df5b939b5eff1703c32fdb1865c07c1995d47d58ba96bd27ab239c10b0023",
+      "extractor_version": 5,
+      "excerpt_sha256": "3e6a7718b963f9459ce2dad397a6ed0c9062828e13bd6773baa76bc755efa060",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 1 — Core provisions for this Chapter / Division 3 — Interaction between the National Employment Standards, modern awards and enterprise agreements / Subdivision C — Interaction between one or more enterprise agreements / section 58 Only one enterprise agreement can apply to an employee / subsection (5)"
     }
   ]
 }

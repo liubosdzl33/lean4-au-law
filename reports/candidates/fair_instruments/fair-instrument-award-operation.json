@@ -1,0 +1,91 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T12:03:29.799410+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "49",
+  "provision_key": "v3:68f81835b2ab8ff8940fba879e7cb60850a1f2975965c9856111ca5835bb5731",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 1 — Core provisions for this Chapter / Division 2 — Core provisions for this Chapter / Subdivision C — Terms and conditions of employment provided by a modern award / section 49 When a modern award is in operation",
+  "extractor_version": 5,
+  "provision_sha256": "ba58a8c33443ca20be20724f81d902c80f04ba4e112d6e1650d471cebfe15db8",
+  "focus": "7",
+  "focus_span": {
+    "start": 1318,
+    "end": 1380,
+    "sha256": "c61a02292389553495073eb2a16705d8cd7804726cc0ffb90c434d60d1f9a70f"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose this gate for review. A modern award continues in operation until revoked. Commencement and revocation at the relevant time are supplied under subsections (1)–(5). Name the rule fair_instrument_award_operation.",
+  "usage": {
+    "elapsed_ms": 1339.34,
+    "prompt_sha256": "c5c4bdc8970ac1fc254177da882f47af4febe23248ad1ead23ea245dd4853f25",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 379,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 110,
+    "load_duration_ns": 131744608,
+    "input_vocabulary": [
+      "commenced",
+      "revoked"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1339.34,
+        "prompt_sha256": "c5c4bdc8970ac1fc254177da882f47af4febe23248ad1ead23ea245dd4853f25",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 379,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 110,
+        "load_duration_ns": 131744608,
+        "input_vocabulary": [
+          "commenced",
+          "revoked"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "fair_instrument_award_operation",
+    "meaning": "true means the modern award remains in operation",
+    "inputs": [
+      "revoked"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "revoked",
+          "value": false
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "commenced is not modeled as it does not affect the operation of the award under this subsection"
+    ]
+  },
+  "formula": {
+    "not": {
+      "var": "revoked"
+    }
+  },
+  "evidence_span": {
+    "start": 1318,
+    "end": 1380,
+    "sha256": "c61a02292389553495073eb2a16705d8cd7804726cc0ffb90c434d60d1f9a70f"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

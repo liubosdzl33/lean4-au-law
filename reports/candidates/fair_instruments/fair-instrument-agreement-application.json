@@ -1,0 +1,115 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T12:04:01.614673+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "52",
+  "provision_key": "v3:8c5e9f066b44f2101c3d40f5835661c21f5bce3aebab8ac20da4570d073cea2b",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 1 — Core provisions for this Chapter / Division 2 — Core provisions for this Chapter / Subdivision D — Terms and conditions of employment provided by an enterprise agreement / section 52 When an enterprise agreement applies to an employer, employee or employee organisation",
+  "extractor_version": 5,
+  "provision_sha256": "264e83fa47f52f0861ffacb10c3b5acabe23c8b39754643f42d0ad975c25322d",
+  "focus": "1",
+  "focus_span": {
+    "start": 168,
+    "end": 585,
+    "sha256": "666101c85a253f6819d9bec573c3b09f1df115b844290fade132fc7d075d85be"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose this gate for review. An agreement applies if in operation and covering the person, unless another provision of the Act excludes application. For employees the reference concerns particular employment. Name the rule fair_instrument_agreement_application.",
+  "usage": {
+    "elapsed_ms": 1940.27,
+    "prompt_sha256": "40a81abe22f8e3d9cc40642c69cde5a0dc16b10f22c31cea90c48b5d4300d954",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 469,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 175,
+    "load_duration_ns": 134040614,
+    "input_vocabulary": [
+      "in_operation",
+      "covered",
+      "other_exclusion"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1940.27,
+        "prompt_sha256": "40a81abe22f8e3d9cc40642c69cde5a0dc16b10f22c31cea90c48b5d4300d954",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 469,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 175,
+        "load_duration_ns": 134040614,
+        "input_vocabulary": [
+          "in_operation",
+          "covered",
+          "other_exclusion"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "fair_instrument_agreement_application",
+    "meaning": "true means the agreement applies to the employee, employer or organisation",
+    "inputs": [
+      "in_operation",
+      "covered",
+      "other_exclusion"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "in_operation",
+          "value": true
+        },
+        {
+          "input": "covered",
+          "value": true
+        },
+        {
+          "input": "other_exclusion",
+          "value": false
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3",
+    "limitations": [
+      "the reference to 'particular employment' is not modeled",
+      "the effect of 'other provision of the Act' is not fully captured",
+      "the interaction with other sections of the Act is not modeled"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "in_operation"
+      },
+      {
+        "var": "covered"
+      },
+      {
+        "not": {
+          "var": "other_exclusion"
+        }
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 168,
+    "end": 365,
+    "sha256": "5a6d770f3246065b7c4e9812cd3e99069f71115e4f2a5894fecd374324ade7a2"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

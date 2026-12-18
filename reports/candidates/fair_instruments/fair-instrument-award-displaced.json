@@ -1,0 +1,103 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T12:05:32.581968+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "57",
+  "provision_key": "v3:b93bbf147841b1bcd4ae45635be1e0c240da633a7bbf1a930b9f720482943560",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 1 — Core provisions for this Chapter / Division 3 — Interaction between the National Employment Standards, modern awards and enterprise agreements / Subdivision B — Interaction between modern awards and enterprise agreements / section 57 Interaction between modern awards and enterprise agreements",
+  "extractor_version": 5,
+  "provision_sha256": "801771551ef635cad942745a02d1b87617a01706cf86f3e305f6e41b39e25415",
+  "focus": "1",
+  "focus_span": {
+    "start": 63,
+    "end": 244,
+    "sha256": "86da5ca036815f13510f93a093bb548ecd67c0fea9efda8ddd24d91be6417c6b"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose this gate for review. An award does not apply to the employee for particular employment at a time when an enterprise agreement applies to that employee for that employment. Section 57A preserves designated outworker terms. Name the rule fair_instrument_award_displaced.",
+  "usage": {
+    "elapsed_ms": 2016.17,
+    "prompt_sha256": "07345e0673bad607f306c1a5ded8764bb22bd6640b977b7138764b2d6ce3f0ae",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 414,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 191,
+    "load_duration_ns": 136265880,
+    "input_vocabulary": [
+      "agreement_applies",
+      "same_employment"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2016.17,
+        "prompt_sha256": "07345e0673bad607f306c1a5ded8764bb22bd6640b977b7138764b2d6ce3f0ae",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 414,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 191,
+        "load_duration_ns": 136265880,
+        "input_vocabulary": [
+          "agreement_applies",
+          "same_employment"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "fair_instrument_award_displaced",
+    "meaning": "true means the modern award does not apply to the employee for particular employment at a time when an enterprise agreement applies to that employee for that employment",
+    "inputs": [
+      "agreement_applies",
+      "same_employment"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "agreement_applies",
+          "value": true
+        },
+        {
+          "input": "same_employment",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the specific terms of the enterprise agreement or modern award",
+      "does not model the temporal relationship between the application of the agreement and the employment",
+      "does not model the designation of outworker terms under section 57A"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "agreement_applies"
+      },
+      {
+        "var": "same_employment"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 63,
+    "end": 243,
+    "sha256": "caa42f566fcccfc1f64d12a41756a3af8f07fb7812dbb0f7de5badf2a30fff27"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

@@ -1,0 +1,104 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T12:03:40.251724+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "50",
+  "provision_key": "v3:a9d25fdbe3d91db50b6f31081f95d9826f6d5cae46ff80e79a175ba5286a230a",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 1 — Core provisions for this Chapter / Division 2 — Core provisions for this Chapter / Subdivision D — Terms and conditions of employment provided by an enterprise agreement / section 50 Contravening an enterprise agreement",
+  "extractor_version": 5,
+  "provision_sha256": "3aefab19d27fc27cd08f685041ec231d81fd8f6ffecb1638ddeacebc796ebf3a",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 307,
+    "sha256": "3aefab19d27fc27cd08f685041ec231d81fd8f6ffecb1638ddeacebc796ebf3a"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose this gate for review. A person contravenes the prohibition on contravening an enterprise agreement term only if the agreement applies under section 51. Name the rule fair_instrument_agreement_contravention.",
+  "usage": {
+    "elapsed_ms": 2008.17,
+    "prompt_sha256": "e94bb405b62673086018f844093e7fd65c1294d0e9763a86a481fef268527f70",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 455,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 186,
+    "load_duration_ns": 133018218,
+    "input_vocabulary": [
+      "person",
+      "contravenes_term",
+      "agreement_applies"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2008.17,
+        "prompt_sha256": "e94bb405b62673086018f844093e7fd65c1294d0e9763a86a481fef268527f70",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 455,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 186,
+        "load_duration_ns": 133018218,
+        "input_vocabulary": [
+          "person",
+          "contravenes_term",
+          "agreement_applies"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "fair_instrument_agreement_contravention",
+    "meaning": "A person contravenes the prohibition on contravening an enterprise agreement term only if the agreement applies under section 51.",
+    "inputs": [
+      "contravenes_term",
+      "agreement_applies"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "contravenes_term",
+          "value": true
+        },
+        {
+          "input": "agreement_applies",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L4",
+    "limitations": [
+      "The source does not specify what constitutes 'contravenes_term' or 'agreement_applies' beyond the legal definitions provided.",
+      "The source does not provide explicit criteria for determining whether an agreement applies to a person."
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "contravenes_term"
+      },
+      {
+        "var": "agreement_applies"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 171,
+    "end": 307,
+    "sha256": "05ec70ba606857a7eef83355a918ce93d4154a0cabe25434df3c03e2ce423a0b"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

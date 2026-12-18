@@ -1,0 +1,89 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T12:03:55.044567+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "51",
+  "provision_key": "v3:8f7f604eb63ab6d6aadbc42545051e5fcaf29f6a36cf1b268c3c236f5d53d0b6",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 1 — Core provisions for this Chapter / Division 2 — Core provisions for this Chapter / Subdivision D — Terms and conditions of employment provided by an enterprise agreement / section 51 The significance of an enterprise agreement applying to a person",
+  "extractor_version": 5,
+  "provision_sha256": "5a3fcc8ca5f6ab72294ca002f2c2d337daa59524e355bc7a5ab54ae3cf5550f3",
+  "focus": "2",
+  "focus_span": {
+    "start": 249,
+    "end": 358,
+    "sha256": "8d592b0e83fff84841c26d0534e09da290bf59f7497411b7f22aaa0054048b75"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose this gate for review. An agreement cannot give a person an entitlement unless it applies to the person. Name the rule fair_instrument_agreement_entitlement.",
+  "usage": {
+    "elapsed_ms": 1478.68,
+    "prompt_sha256": "e6d5bf8f371a579f9bf5f3d69dab86b8851cd018535b9aa417877369b0af3df9",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 374,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 133,
+    "load_duration_ns": 134369159,
+    "input_vocabulary": [
+      "agreement_applies"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1478.68,
+        "prompt_sha256": "e6d5bf8f371a579f9bf5f3d69dab86b8851cd018535b9aa417877369b0af3df9",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 374,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 133,
+        "load_duration_ns": 134369159,
+        "input_vocabulary": [
+          "agreement_applies"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "fair_instrument_agreement_entitlement",
+    "meaning": "true means the agreement gives a person an entitlement",
+    "inputs": [
+      "agreement_applies"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "agreement_applies",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the condition of the agreement being valid or enforceable is not modeled",
+      "the nature of the entitlement is not modeled",
+      "the identity of the person is not modeled"
+    ]
+  },
+  "formula": {
+    "var": "agreement_applies"
+  },
+  "evidence_span": {
+    "start": 249,
+    "end": 358,
+    "sha256": "8d592b0e83fff84841c26d0534e09da290bf59f7497411b7f22aaa0054048b75"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

@@ -1,0 +1,61 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "51",
+  "provision_key": "v3:8f7f604eb63ab6d6aadbc42545051e5fcaf29f6a36cf1b268c3c236f5d53d0b6",
+  "provision_sha256": "5a3fcc8ca5f6ab72294ca002f2c2d337daa59524e355bc7a5ab54ae3cf5550f3",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "51": {
+      "start": 0,
+      "end": 358,
+      "sha256": "5a3fcc8ca5f6ab72294ca002f2c2d337daa59524e355bc7a5ab54ae3cf5550f3"
+    },
+    "51(1)": {
+      "start": 68,
+      "end": 249,
+      "sha256": "691d5a60ea09a5deebcb9f6ffadfaac2bb553ec7f18c5cd04a86b64365057382"
+    },
+    "51(2)": {
+      "start": 249,
+      "end": 358,
+      "sha256": "8d592b0e83fff84841c26d0534e09da290bf59f7497411b7f22aaa0054048b75"
+    }
+  },
+  "rules": [
+    {
+      "id": "fair_instrument_agreement_obligation",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "agreementApplies"
+      ],
+      "formula": {
+        "var": "agreementApplies"
+      },
+      "review_note": "An agreement cannot impose obligations or be contravened by a person unless it applies to the person.",
+      "passage_ids": [
+        "51",
+        "51(1)"
+      ]
+    },
+    {
+      "id": "fair_instrument_agreement_entitlement",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "agreementApplies"
+      ],
+      "formula": {
+        "var": "agreementApplies"
+      },
+      "review_note": "An agreement cannot give a person an entitlement unless it applies to the person.",
+      "passage_ids": [
+        "51",
+        "51(2)"
+      ]
+    }
+  ]
+}

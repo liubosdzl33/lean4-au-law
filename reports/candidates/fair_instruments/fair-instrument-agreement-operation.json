@@ -1,0 +1,108 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T12:04:23.621508+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "54",
+  "provision_key": "v3:49539615dffcd4a5d4e3e4b72f9f1c24533cefdc5393a9fadc62c176d6a25890",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 1 — Core provisions for this Chapter / Division 2 — Core provisions for this Chapter / Subdivision D — Terms and conditions of employment provided by an enterprise agreement / section 54 When an enterprise agreement is in operation",
+  "extractor_version": 5,
+  "provision_sha256": "4089961af4dec2f45cb5387ceb250f034415fc900c75f0b83b39a7d64549a150",
+  "focus": "2",
+  "focus_span": {
+    "start": 223,
+    "end": 649,
+    "sha256": "8d17bc6d7110b5c8bc2c3f9f448f7b2e4babe66de09d7854fee9b50ba18134ec"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose this gate for review. An agreement ceases at the earlier operative termination under section 224 or 227 or the first time section 58 or subsection 278(1A) leaves no employee to whom it applies. A ceased agreement cannot operate again. Name the rule fair_instrument_agreement_operation.",
+  "usage": {
+    "elapsed_ms": 1630.4,
+    "prompt_sha256": "019fe372d20949eee01b591f6da392680b2ab130878a0a5d21955535380a42a4",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 519,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 138,
+    "load_duration_ns": 140997150,
+    "input_vocabulary": [
+      "started",
+      "termination_operative",
+      "no_employees_applies",
+      "previously_ceased"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1630.4,
+        "prompt_sha256": "019fe372d20949eee01b591f6da392680b2ab130878a0a5d21955535380a42a4",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 519,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 138,
+        "load_duration_ns": 140997150,
+        "input_vocabulary": [
+          "started",
+          "termination_operative",
+          "no_employees_applies",
+          "previously_ceased"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "fair_instrument_agreement_operation",
+    "meaning": "true means the agreement ceases to operate",
+    "inputs": [
+      "termination_operative",
+      "no_employees_applies"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "termination_operative",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "no_employees_applies",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2, L3",
+    "limitations": [
+      "started",
+      "previously_ceased"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "var": "termination_operative"
+      },
+      {
+        "var": "no_employees_applies"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 307,
+    "end": 537,
+    "sha256": "4f46f674d461ebff3bc1a6fd041b5e377778fecec131680c24a7abbe03eb408d"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 3,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

@@ -1,0 +1,85 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "57A",
+  "provision_key": "v3:b72a410c19700852f617446350b004bff74eaa13afddee760bebef41750783a6",
+  "provision_sha256": "6465ddad405194a5b1e5d2c8e5bdf33ee1472f4c8cd6e2be0c091d54f957161b",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "57A": {
+      "start": 0,
+      "end": 1148,
+      "sha256": "6465ddad405194a5b1e5d2c8e5bdf33ee1472f4c8cd6e2be0c091d54f957161b"
+    },
+    "57A(1)": {
+      "start": 67,
+      "end": 400,
+      "sha256": "554564e954b72bffa3f2f9cd3f120cb27ee7a9cfd8884a70993d47c9897d9abe"
+    },
+    "57A(2)": {
+      "start": 400,
+      "end": 738,
+      "sha256": "4356f80eed03dbcd183a4a5c434db887d2517ca4247f023b69895f044515cdd0"
+    }
+  },
+  "rules": [
+    {
+      "id": "fair_instrument_outworker_trigger",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "agreementAppliesToEmployer",
+        "awardCoversEmployer",
+        "designatedTerms"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "agreementAppliesToEmployer"
+          },
+          {
+            "var": "awardCoversEmployer"
+          },
+          {
+            "var": "designatedTerms"
+          }
+        ]
+      },
+      "review_note": "Section 57A applies where an agreement applies to the employer, an award covers the employer and it includes designated outworker terms.",
+      "passage_ids": [
+        "57A",
+        "57A(1)"
+      ]
+    },
+    {
+      "id": "fair_instrument_outworker_employee",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "sectionApplies",
+        "agreementAppliesToEmployee",
+        "awardCoversEmployee"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "sectionApplies"
+          },
+          {
+            "var": "agreementAppliesToEmployee"
+          },
+          {
+            "var": "awardCoversEmployee"
+          }
+        ]
+      },
+      "review_note": "When subsection (1) applies, designated terms apply to employees both covered by the award and subject to the agreement. Subsection (2) also applies them to the employer and covered employee organisations.",
+      "passage_ids": [
+        "57A",
+        "57A(2)"
+      ]
+    }
+  ]
+}

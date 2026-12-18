@@ -1,0 +1,103 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T12:02:46.575909+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "44",
+  "provision_key": "v3:1dd8df886b2ebc8d160d70aec6bb96bc38462a3fdcd941635a4ef6089105fbba",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 1 — Core provisions for this Chapter / Division 2 — Core provisions for this Chapter / Subdivision B — Terms and conditions of employment provided by the National Employment Standards / section 44 Contravening the National Employment Standards",
+  "extractor_version": 5,
+  "provision_sha256": "842fd61e0d09c1a3fdda4976049733d3567cea01dc9796956d62e77f17487a36",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 196,
+    "sha256": "842fd61e0d09c1a3fdda4976049733d3567cea01dc9796956d62e77f17487a36"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose this gate for review. An employer must not contravene a provision of the National Employment Standards. Name the rule fair_instrument_nes_contravention.",
+  "usage": {
+    "elapsed_ms": 1787.35,
+    "prompt_sha256": "94a7a38d9234bd1d1d311ecb5331d673d4a8b1172f79ef550f852535881efc9a",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 408,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 160,
+    "load_duration_ns": 132497239,
+    "input_vocabulary": [
+      "employer",
+      "contravenes_n_e_s"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1787.35,
+        "prompt_sha256": "94a7a38d9234bd1d1d311ecb5331d673d4a8b1172f79ef550f852535881efc9a",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 408,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 160,
+        "load_duration_ns": 132497239,
+        "input_vocabulary": [
+          "employer",
+          "contravenes_n_e_s"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "fair_instrument_nes_contravention",
+    "meaning": "true means the employer has contravened a provision of the National Employment Standards",
+    "inputs": [
+      "employer",
+      "contravenes_n_e_s"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "employer",
+          "value": true
+        },
+        {
+          "input": "contravenes_n_e_s",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2",
+    "limitations": [
+      "the nature of the contravention is not modeled",
+      "the consequences of the contravention are not modeled",
+      "the specific provision of the National Employment Standards contravened is not modeled"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "employer"
+      },
+      {
+        "var": "contravenes_n_e_s"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 50,
+    "end": 131,
+    "sha256": "08f0f61e16dc42e73aec6a41f324db808f78c455a82a49f928c7e0bc94564946"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

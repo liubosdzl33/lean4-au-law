@@ -21,6 +21,13 @@ jobs:
           test: false
           lint: false
           use-mathlib-cache: false
+      - name: Check Fair Work instrument interactions
+        run: |
+          python3 tools/check_review_spec_links.py data/review_specs/fair_instrument_*.json
+          python3 tools/check_fair_instruments.py --check --verify-lean
+          python3 tools/compare_draft_bindings.py --bindings data/draft_bindings/fair_instruments.json --output reports/fair_instruments_comparisons.json --check
+          python3 tools/audit_draft_usage.py --batch reports/fair_instruments_checkpoint.json,reports/candidates/fair_instruments --output reports/fair_instruments_usage.json --check
+          for candidate in reports/candidates/fair_instruments/*.lean; do lake env lean "$candidate"; done
       - name: Check forestry and policy benefits
         run: |
           python3 tools/check_review_spec_links.py data/review_specs/tax_benefit_*.json

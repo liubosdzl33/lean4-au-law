@@ -15278,6 +15278,600 @@ theorem fw_casual_66k_status_context_depends_on_contextListed :
 theorem fw_casual_66k_status_context_rejecting_assignment :
     fw_casual_66k_status_context false false false = false := rfl
 
+/- Reviewed on 2026-12-18. An employer must not contravene a provision of the National Employment Standards.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 1 — Core provisions for this Chapter / Division 2 — Core provisions for this Chapter / Subdivision B — Terms and conditions of employment provided by the National Employment Standards / section 44 Contravening the National Employment Standards.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 842fd61e0d09c1a3fdda4976049733d3567cea01dc9796956d62e77f17487a36. -/
+def fair_instrument_nes_contravention (employer contravenesNES : Bool) : Bool :=
+  (employer && contravenesNES)
+theorem fair_instrument_nes_contravention_satisfying_assignment :
+    fair_instrument_nes_contravention true true = true := rfl
+theorem fair_instrument_nes_contravention_depends_on_employer :
+    (fair_instrument_nes_contravention false true = false) ∧
+      fair_instrument_nes_contravention true true = true := by constructor <;> rfl
+theorem fair_instrument_nes_contravention_depends_on_contravenesNES :
+    (fair_instrument_nes_contravention true false = false) ∧
+      fair_instrument_nes_contravention true true = true := by constructor <;> rfl
+theorem fair_instrument_nes_contravention_rejecting_assignment :
+    fair_instrument_nes_contravention false false = false := rfl
+
+/- Reviewed on 2026-12-18. A person contravenes the prohibition on contravening a modern award term only if the award applies to that person under section 46.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 1 — Core provisions for this Chapter / Division 2 — Core provisions for this Chapter / Subdivision C — Terms and conditions of employment provided by a modern award / section 45 Contravening a modern award.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: afba3299dc92705d2dcd89048e656cc3da2a44a4281f8d1ece1abada2288a546. -/
+def fair_instrument_award_contravention (person contravenesTerm awardApplies : Bool) : Bool :=
+  (person && contravenesTerm && awardApplies)
+theorem fair_instrument_award_contravention_satisfying_assignment :
+    fair_instrument_award_contravention true true true = true := rfl
+theorem fair_instrument_award_contravention_depends_on_person :
+    (fair_instrument_award_contravention false true true = false) ∧
+      fair_instrument_award_contravention true true true = true := by constructor <;> rfl
+theorem fair_instrument_award_contravention_depends_on_contravenesTerm :
+    (fair_instrument_award_contravention true false true = false) ∧
+      fair_instrument_award_contravention true true true = true := by constructor <;> rfl
+theorem fair_instrument_award_contravention_depends_on_awardApplies :
+    (fair_instrument_award_contravention true true false = false) ∧
+      fair_instrument_award_contravention true true true = true := by constructor <;> rfl
+theorem fair_instrument_award_contravention_rejecting_assignment :
+    fair_instrument_award_contravention false false false = false := rfl
+
+/- Reviewed on 2026-12-18. An award cannot impose obligations or be contravened by a person unless it applies to that person. Application alone does not establish a contravention.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 1 — Core provisions for this Chapter / Division 2 — Core provisions for this Chapter / Subdivision C — Terms and conditions of employment provided by a modern award / section 46 The significance of a modern award applying to a person / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 6cdd7f16690bb2c195fb6956dbe036bf300cd6ddd454c79859e03c117fcedc36. -/
+def fair_instrument_award_obligation (awardApplies : Bool) : Bool :=
+  awardApplies
+theorem fair_instrument_award_obligation_satisfying_assignment :
+    fair_instrument_award_obligation true = true := rfl
+theorem fair_instrument_award_obligation_depends_on_awardApplies :
+    (fair_instrument_award_obligation false = false) ∧
+      fair_instrument_award_obligation true = true := by constructor <;> rfl
+theorem fair_instrument_award_obligation_rejecting_assignment :
+    fair_instrument_award_obligation false = false := rfl
+
+/- Reviewed on 2026-12-18. An award cannot give an entitlement to a person unless it applies to that person. Section 46(2) does not remove outworker enforcement noted in the Act.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 1 — Core provisions for this Chapter / Division 2 — Core provisions for this Chapter / Subdivision C — Terms and conditions of employment provided by a modern award / section 46 The significance of a modern award applying to a person / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 6cdd7f16690bb2c195fb6956dbe036bf300cd6ddd454c79859e03c117fcedc36. -/
+def fair_instrument_award_entitlement (awardApplies : Bool) : Bool :=
+  awardApplies
+theorem fair_instrument_award_entitlement_satisfying_assignment :
+    fair_instrument_award_entitlement true = true := rfl
+theorem fair_instrument_award_entitlement_depends_on_awardApplies :
+    (fair_instrument_award_entitlement false = false) ∧
+      fair_instrument_award_entitlement true = true := by constructor <;> rfl
+theorem fair_instrument_award_entitlement_rejecting_assignment :
+    fair_instrument_award_entitlement false = false := rfl
+
+/- Reviewed on 2026-12-18. An award applies when it covers the person, is in operation and no other provision excludes application. Subsection (2) excludes the high-income employee and associated employer or organisation relation. The last input supplies that applicable exclusion.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 1 — Core provisions for this Chapter / Division 2 — Core provisions for this Chapter / Subdivision C — Terms and conditions of employment provided by a modern award / section 47 When a modern award applies to an employer, employee, organisation or outworker entity / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 28d9771628698dfc48de8d39da207fad9ed6d0d784f57588ec672181a8b3fef0. -/
+def fair_instrument_award_application (covered inOperation otherExclusion highIncomeExclusion : Bool) : Bool :=
+  ((covered && inOperation) && (!(otherExclusion || highIncomeExclusion)))
+theorem fair_instrument_award_application_satisfying_assignment :
+    fair_instrument_award_application true true false false = true := rfl
+theorem fair_instrument_award_application_depends_on_covered :
+    (fair_instrument_award_application false true false false = false) ∧
+      fair_instrument_award_application true true false false = true := by constructor <;> rfl
+theorem fair_instrument_award_application_depends_on_inOperation :
+    (fair_instrument_award_application true false false false = false) ∧
+      fair_instrument_award_application true true false false = true := by constructor <;> rfl
+theorem fair_instrument_award_application_depends_on_otherExclusion :
+    (fair_instrument_award_application true true false false = true) ∧
+      fair_instrument_award_application true true true false = false := by constructor <;> rfl
+theorem fair_instrument_award_application_depends_on_highIncomeExclusion :
+    (fair_instrument_award_application true true false false = true) ∧
+      fair_instrument_award_application true true false true = false := by constructor <;> rfl
+theorem fair_instrument_award_application_rejecting_assignment :
+    fair_instrument_award_application false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Express coverage or coverage by the Act, Registered Organisations Act, FWC order or court order is subject to overriding non-coverage under subsection (3) and cessation under subsection (4).
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 1 — Core provisions for this Chapter / Division 2 — Core provisions for this Chapter / Subdivision C — Terms and conditions of employment provided by a modern award / section 48 When a modern award covers an employer, employee, organisation or outworker entity / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 8f5340b652f4a796ea1bdfe564ff01c37afbbd1e7be47f4af5d8f515d7f0276f. -/
+def fair_instrument_award_coverage (expressCoverage statutoryOrOrderCoverage exclusion ceased : Bool) : Bool :=
+  ((expressCoverage || statutoryOrOrderCoverage) && (!(exclusion || ceased)))
+theorem fair_instrument_award_coverage_satisfying_assignment :
+    fair_instrument_award_coverage false true false false = true := rfl
+theorem fair_instrument_award_coverage_depends_on_expressCoverage :
+    (fair_instrument_award_coverage false false false false = false) ∧
+      fair_instrument_award_coverage true false false false = true := by constructor <;> rfl
+theorem fair_instrument_award_coverage_depends_on_statutoryOrOrderCoverage :
+    (fair_instrument_award_coverage false false false false = false) ∧
+      fair_instrument_award_coverage false true false false = true := by constructor <;> rfl
+theorem fair_instrument_award_coverage_depends_on_exclusion :
+    (fair_instrument_award_coverage false true false false = true) ∧
+      fair_instrument_award_coverage false true true false = false := by constructor <;> rfl
+theorem fair_instrument_award_coverage_depends_on_ceased :
+    (fair_instrument_award_coverage false true false false = true) ∧
+      fair_instrument_award_coverage false true false true = false := by constructor <;> rfl
+theorem fair_instrument_award_coverage_rejecting_assignment :
+    fair_instrument_award_coverage false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. A modern award continues in operation until revoked. Commencement and revocation at the relevant time are supplied under subsections (1)–(5).
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 1 — Core provisions for this Chapter / Division 2 — Core provisions for this Chapter / Subdivision C — Terms and conditions of employment provided by a modern award / section 49 When a modern award is in operation / subsection (7).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: ba58a8c33443ca20be20724f81d902c80f04ba4e112d6e1650d471cebfe15db8. -/
+def fair_instrument_award_operation (commenced revoked : Bool) : Bool :=
+  (commenced && (!revoked))
+theorem fair_instrument_award_operation_satisfying_assignment :
+    fair_instrument_award_operation true false = true := rfl
+theorem fair_instrument_award_operation_depends_on_commenced :
+    (fair_instrument_award_operation false false = false) ∧
+      fair_instrument_award_operation true false = true := by constructor <;> rfl
+theorem fair_instrument_award_operation_depends_on_revoked :
+    (fair_instrument_award_operation true false = true) ∧
+      fair_instrument_award_operation true true = false := by constructor <;> rfl
+theorem fair_instrument_award_operation_rejecting_assignment :
+    fair_instrument_award_operation false false = false := rfl
+
+/- Reviewed on 2026-12-18. An award or revocation determination does not take effect for an employee until the first full pay period starting on or after its operation date. The supplied pay-period finding includes that date constraint.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 1 — Core provisions for this Chapter / Division 2 — Core provisions for this Chapter / Subdivision C — Terms and conditions of employment provided by a modern award / section 49 When a modern award is in operation / subsection (6).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: ba58a8c33443ca20be20724f81d902c80f04ba4e112d6e1650d471cebfe15db8. -/
+def fair_instrument_award_effective (operationCommenced firstFullPayPeriodStarted : Bool) : Bool :=
+  (operationCommenced && firstFullPayPeriodStarted)
+theorem fair_instrument_award_effective_satisfying_assignment :
+    fair_instrument_award_effective true true = true := rfl
+theorem fair_instrument_award_effective_depends_on_operationCommenced :
+    (fair_instrument_award_effective false true = false) ∧
+      fair_instrument_award_effective true true = true := by constructor <;> rfl
+theorem fair_instrument_award_effective_depends_on_firstFullPayPeriodStarted :
+    (fair_instrument_award_effective true false = false) ∧
+      fair_instrument_award_effective true true = true := by constructor <;> rfl
+theorem fair_instrument_award_effective_rejecting_assignment :
+    fair_instrument_award_effective false false = false := rfl
+
+/- Reviewed on 2026-12-18. A person contravenes the prohibition on contravening an enterprise agreement term only if the agreement applies under section 51.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 1 — Core provisions for this Chapter / Division 2 — Core provisions for this Chapter / Subdivision D — Terms and conditions of employment provided by an enterprise agreement / section 50 Contravening an enterprise agreement.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 3aefab19d27fc27cd08f685041ec231d81fd8f6ffecb1638ddeacebc796ebf3a. -/
+def fair_instrument_agreement_contravention (person contravenesTerm agreementApplies : Bool) : Bool :=
+  (person && contravenesTerm && agreementApplies)
+theorem fair_instrument_agreement_contravention_satisfying_assignment :
+    fair_instrument_agreement_contravention true true true = true := rfl
+theorem fair_instrument_agreement_contravention_depends_on_person :
+    (fair_instrument_agreement_contravention false true true = false) ∧
+      fair_instrument_agreement_contravention true true true = true := by constructor <;> rfl
+theorem fair_instrument_agreement_contravention_depends_on_contravenesTerm :
+    (fair_instrument_agreement_contravention true false true = false) ∧
+      fair_instrument_agreement_contravention true true true = true := by constructor <;> rfl
+theorem fair_instrument_agreement_contravention_depends_on_agreementApplies :
+    (fair_instrument_agreement_contravention true true false = false) ∧
+      fair_instrument_agreement_contravention true true true = true := by constructor <;> rfl
+theorem fair_instrument_agreement_contravention_rejecting_assignment :
+    fair_instrument_agreement_contravention false false false = false := rfl
+
+/- Reviewed on 2026-12-18. An agreement cannot impose obligations or be contravened by a person unless it applies to the person.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 1 — Core provisions for this Chapter / Division 2 — Core provisions for this Chapter / Subdivision D — Terms and conditions of employment provided by an enterprise agreement / section 51 The significance of an enterprise agreement applying to a person / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 5a3fcc8ca5f6ab72294ca002f2c2d337daa59524e355bc7a5ab54ae3cf5550f3. -/
+def fair_instrument_agreement_obligation (agreementApplies : Bool) : Bool :=
+  agreementApplies
+theorem fair_instrument_agreement_obligation_satisfying_assignment :
+    fair_instrument_agreement_obligation true = true := rfl
+theorem fair_instrument_agreement_obligation_depends_on_agreementApplies :
+    (fair_instrument_agreement_obligation false = false) ∧
+      fair_instrument_agreement_obligation true = true := by constructor <;> rfl
+theorem fair_instrument_agreement_obligation_rejecting_assignment :
+    fair_instrument_agreement_obligation false = false := rfl
+
+/- Reviewed on 2026-12-18. An agreement cannot give a person an entitlement unless it applies to the person.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 1 — Core provisions for this Chapter / Division 2 — Core provisions for this Chapter / Subdivision D — Terms and conditions of employment provided by an enterprise agreement / section 51 The significance of an enterprise agreement applying to a person / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 5a3fcc8ca5f6ab72294ca002f2c2d337daa59524e355bc7a5ab54ae3cf5550f3. -/
+def fair_instrument_agreement_entitlement (agreementApplies : Bool) : Bool :=
+  agreementApplies
+theorem fair_instrument_agreement_entitlement_satisfying_assignment :
+    fair_instrument_agreement_entitlement true = true := rfl
+theorem fair_instrument_agreement_entitlement_depends_on_agreementApplies :
+    (fair_instrument_agreement_entitlement false = false) ∧
+      fair_instrument_agreement_entitlement true = true := by constructor <;> rfl
+theorem fair_instrument_agreement_entitlement_rejecting_assignment :
+    fair_instrument_agreement_entitlement false = false := rfl
+
+/- Reviewed on 2026-12-18. An agreement applies if in operation and covering the person, unless another provision of the Act excludes application. For employees the reference concerns particular employment.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 1 — Core provisions for this Chapter / Division 2 — Core provisions for this Chapter / Subdivision D — Terms and conditions of employment provided by an enterprise agreement / section 52 When an enterprise agreement applies to an employer, employee or employee organisation / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 264e83fa47f52f0861ffacb10c3b5acabe23c8b39754643f42d0ad975c25322d. -/
+def fair_instrument_agreement_application (inOperation covered otherExclusion : Bool) : Bool :=
+  ((inOperation && covered) && (!otherExclusion))
+theorem fair_instrument_agreement_application_satisfying_assignment :
+    fair_instrument_agreement_application true true false = true := rfl
+theorem fair_instrument_agreement_application_depends_on_inOperation :
+    (fair_instrument_agreement_application false true false = false) ∧
+      fair_instrument_agreement_application true true false = true := by constructor <;> rfl
+theorem fair_instrument_agreement_application_depends_on_covered :
+    (fair_instrument_agreement_application true false false = false) ∧
+      fair_instrument_agreement_application true true false = true := by constructor <;> rfl
+theorem fair_instrument_agreement_application_depends_on_otherExclusion :
+    (fair_instrument_agreement_application true true false = true) ∧
+      fair_instrument_agreement_application true true true = false := by constructor <;> rfl
+theorem fair_instrument_agreement_application_rejecting_assignment :
+    fair_instrument_agreement_application false false false = false := rfl
+
+/- Reviewed on 2026-12-18. For an employee organisation, greenfields coverage depends on its making the agreement; otherwise the FWC must have noted coverage in its approval decision. Subsections (3)–(5) may override.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 1 — Core provisions for this Chapter / Division 2 — Core provisions for this Chapter / Subdivision D — Terms and conditions of employment provided by an enterprise agreement / section 53 When an enterprise agreement covers an employer, employee or employee organisation / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 3b4ab513de2335fc863236f3c76cde66bd98608cd253e497bad04a4242980d55. -/
+def fair_instrument_agreement_org_coverage (greenfields organisationMade fwcNotedCoverage : Bool) : Bool :=
+  ((greenfields && organisationMade) || ((!greenfields) && fwcNotedCoverage))
+theorem fair_instrument_agreement_org_coverage_satisfying_assignment :
+    fair_instrument_agreement_org_coverage false false true = true := rfl
+theorem fair_instrument_agreement_org_coverage_depends_on_greenfields :
+    (fair_instrument_agreement_org_coverage false false true = true) ∧
+      fair_instrument_agreement_org_coverage true false true = false := by constructor <;> rfl
+theorem fair_instrument_agreement_org_coverage_depends_on_organisationMade :
+    (fair_instrument_agreement_org_coverage true false false = false) ∧
+      fair_instrument_agreement_org_coverage true true false = true := by constructor <;> rfl
+theorem fair_instrument_agreement_org_coverage_depends_on_fwcNotedCoverage :
+    (fair_instrument_agreement_org_coverage false false false = false) ∧
+      fair_instrument_agreement_org_coverage false false true = true := by constructor <;> rfl
+theorem fair_instrument_agreement_org_coverage_rejecting_assignment :
+    fair_instrument_agreement_org_coverage false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsections (1)–(3) provide coverage routes. Subsection (4) overrides for applicable statutory or order non-coverage, and subsection (5) removes coverage after cessation. Organisation base is the subsection (2) result.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 1 — Core provisions for this Chapter / Division 2 — Core provisions for this Chapter / Subdivision D — Terms and conditions of employment provided by an enterprise agreement / section 53 When an enterprise agreement covers an employer, employee or employee organisation / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 3b4ab513de2335fc863236f3c76cde66bd98608cd253e497bad04a4242980d55. -/
+def fair_instrument_agreement_coverage (expressEmployeeOrEmployer organisationBase statutoryOrOrderCoverage exclusion ceased : Bool) : Bool :=
+  ((expressEmployeeOrEmployer || organisationBase || statutoryOrOrderCoverage) && (!(exclusion || ceased)))
+theorem fair_instrument_agreement_coverage_satisfying_assignment :
+    fair_instrument_agreement_coverage false false true false false = true := rfl
+theorem fair_instrument_agreement_coverage_depends_on_expressEmployeeOrEmployer :
+    (fair_instrument_agreement_coverage false false false false false = false) ∧
+      fair_instrument_agreement_coverage true false false false false = true := by constructor <;> rfl
+theorem fair_instrument_agreement_coverage_depends_on_organisationBase :
+    (fair_instrument_agreement_coverage false false false false false = false) ∧
+      fair_instrument_agreement_coverage false true false false false = true := by constructor <;> rfl
+theorem fair_instrument_agreement_coverage_depends_on_statutoryOrOrderCoverage :
+    (fair_instrument_agreement_coverage false false false false false = false) ∧
+      fair_instrument_agreement_coverage false false true false false = true := by constructor <;> rfl
+theorem fair_instrument_agreement_coverage_depends_on_exclusion :
+    (fair_instrument_agreement_coverage false false true false false = true) ∧
+      fair_instrument_agreement_coverage false false true true false = false := by constructor <;> rfl
+theorem fair_instrument_agreement_coverage_depends_on_ceased :
+    (fair_instrument_agreement_coverage false false true false false = true) ∧
+      fair_instrument_agreement_coverage false false true false true = false := by constructor <;> rfl
+theorem fair_instrument_agreement_coverage_rejecting_assignment :
+    fair_instrument_agreement_coverage false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. An approved agreement starts seven days after approval or on a later specified day. The day comparisons are supplied.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 1 — Core provisions for this Chapter / Division 2 — Core provisions for this Chapter / Subdivision D — Terms and conditions of employment provided by an enterprise agreement / section 54 When an enterprise agreement is in operation / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 4089961af4dec2f45cb5387ceb250f034415fc900c75f0b83b39a7d64549a150. -/
+def fair_instrument_agreement_start (approved sevenDaysElapsed laterDaySpecified laterDayReached : Bool) : Bool :=
+  ((approved && sevenDaysElapsed) && ((!laterDaySpecified) || laterDayReached))
+theorem fair_instrument_agreement_start_satisfying_assignment :
+    fair_instrument_agreement_start true true false false = true := rfl
+theorem fair_instrument_agreement_start_depends_on_approved :
+    (fair_instrument_agreement_start false true false false = false) ∧
+      fair_instrument_agreement_start true true false false = true := by constructor <;> rfl
+theorem fair_instrument_agreement_start_depends_on_sevenDaysElapsed :
+    (fair_instrument_agreement_start true false false false = false) ∧
+      fair_instrument_agreement_start true true false false = true := by constructor <;> rfl
+theorem fair_instrument_agreement_start_depends_on_laterDaySpecified :
+    (fair_instrument_agreement_start true true false false = true) ∧
+      fair_instrument_agreement_start true true true false = false := by constructor <;> rfl
+theorem fair_instrument_agreement_start_depends_on_laterDayReached :
+    (fair_instrument_agreement_start true true true false = false) ∧
+      fair_instrument_agreement_start true true true true = true := by constructor <;> rfl
+theorem fair_instrument_agreement_start_rejecting_assignment :
+    fair_instrument_agreement_start false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. An agreement ceases at the earlier operative termination under section 224 or 227 or the first time section 58 or subsection 278(1A) leaves no employee to whom it applies. A ceased agreement cannot operate again.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 1 — Core provisions for this Chapter / Division 2 — Core provisions for this Chapter / Subdivision D — Terms and conditions of employment provided by an enterprise agreement / section 54 When an enterprise agreement is in operation / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 4089961af4dec2f45cb5387ceb250f034415fc900c75f0b83b39a7d64549a150. -/
+def fair_instrument_agreement_operation (started terminationOperative noEmployeesApplies previouslyCeased : Bool) : Bool :=
+  (started && (!(terminationOperative || noEmployeesApplies || previouslyCeased)))
+theorem fair_instrument_agreement_operation_satisfying_assignment :
+    fair_instrument_agreement_operation true false false false = true := rfl
+theorem fair_instrument_agreement_operation_depends_on_started :
+    (fair_instrument_agreement_operation false false false false = false) ∧
+      fair_instrument_agreement_operation true false false false = true := by constructor <;> rfl
+theorem fair_instrument_agreement_operation_depends_on_terminationOperative :
+    (fair_instrument_agreement_operation true false false false = true) ∧
+      fair_instrument_agreement_operation true true false false = false := by constructor <;> rfl
+theorem fair_instrument_agreement_operation_depends_on_noEmployeesApplies :
+    (fair_instrument_agreement_operation true false false false = true) ∧
+      fair_instrument_agreement_operation true false true false = false := by constructor <;> rfl
+theorem fair_instrument_agreement_operation_depends_on_previouslyCeased :
+    (fair_instrument_agreement_operation true false false false = true) ∧
+      fair_instrument_agreement_operation true false false true = false := by constructor <;> rfl
+theorem fair_instrument_agreement_operation_rejecting_assignment :
+    fair_instrument_agreement_operation false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection (2) permits terms expressly authorised by Part 2-2 or regulations for section 127. The permission finding accounts for applicable prohibitions.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 1 — Core provisions for this Chapter / Division 3 — Interaction between the National Employment Standards, modern awards and enterprise agreements / Subdivision A — Interaction between the National Employment Standards and a modern award or an enterprise agreement / section 55 Interaction between the National Employment Standards and a modern award or enterprise agreement / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 7d3988c6176ab1d7242ef41c64a304f018d799cc8e35d2a6220b6cdcd7d85a60. -/
+def fair_instrument_express_terms (part22ExpressPermission regulation127Permission : Bool) : Bool :=
+  (part22ExpressPermission || regulation127Permission)
+theorem fair_instrument_express_terms_satisfying_assignment :
+    fair_instrument_express_terms false true = true := rfl
+theorem fair_instrument_express_terms_depends_on_part22ExpressPermission :
+    (fair_instrument_express_terms false false = false) ∧
+      fair_instrument_express_terms true false = true := by constructor <;> rfl
+theorem fair_instrument_express_terms_depends_on_regulation127Permission :
+    (fair_instrument_express_terms false false = false) ∧
+      fair_instrument_express_terms false true = true := by constructor <;> rfl
+theorem fair_instrument_express_terms_rejecting_assignment :
+    fair_instrument_express_terms false false = false := rfl
+
+/- Reviewed on 2026-12-18. Ancillary or incidental and supplementary terms are permitted only to the extent not detrimental to an employee in any respect compared with the NES.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 1 — Core provisions for this Chapter / Division 3 — Interaction between the National Employment Standards, modern awards and enterprise agreements / Subdivision A — Interaction between the National Employment Standards and a modern award or an enterprise agreement / section 55 Interaction between the National Employment Standards and a modern award or enterprise agreement / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 7d3988c6176ab1d7242ef41c64a304f018d799cc8e35d2a6220b6cdcd7d85a60. -/
+def fair_instrument_ancillary_terms (ancillary supplementary noDetriment : Bool) : Bool :=
+  ((ancillary || supplementary) && noDetriment)
+theorem fair_instrument_ancillary_terms_satisfying_assignment :
+    fair_instrument_ancillary_terms false true true = true := rfl
+theorem fair_instrument_ancillary_terms_depends_on_ancillary :
+    (fair_instrument_ancillary_terms false false true = false) ∧
+      fair_instrument_ancillary_terms true false true = true := by constructor <;> rfl
+theorem fair_instrument_ancillary_terms_depends_on_supplementary :
+    (fair_instrument_ancillary_terms false false true = false) ∧
+      fair_instrument_ancillary_terms false true true = true := by constructor <;> rfl
+theorem fair_instrument_ancillary_terms_depends_on_noDetriment :
+    (fair_instrument_ancillary_terms false true false = false) ∧
+      fair_instrument_ancillary_terms false true true = true := by constructor <;> rfl
+theorem fair_instrument_ancillary_terms_rejecting_assignment :
+    fair_instrument_ancillary_terms false false false = false := rfl
+
+/- Reviewed on 2026-12-18. An enterprise agreement may include terms with the same or substantially the same effect as NES provisions.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 1 — Core provisions for this Chapter / Division 3 — Interaction between the National Employment Standards, modern awards and enterprise agreements / Subdivision A — Interaction between the National Employment Standards and a modern award or an enterprise agreement / section 55 Interaction between the National Employment Standards and a modern award or enterprise agreement / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 7d3988c6176ab1d7242ef41c64a304f018d799cc8e35d2a6220b6cdcd7d85a60. -/
+def fair_instrument_same_effect_agreement (enterpriseAgreement sameOrSubstantiallySame : Bool) : Bool :=
+  (enterpriseAgreement && sameOrSubstantiallySame)
+theorem fair_instrument_same_effect_agreement_satisfying_assignment :
+    fair_instrument_same_effect_agreement true true = true := rfl
+theorem fair_instrument_same_effect_agreement_depends_on_enterpriseAgreement :
+    (fair_instrument_same_effect_agreement false true = false) ∧
+      fair_instrument_same_effect_agreement true true = true := by constructor <;> rfl
+theorem fair_instrument_same_effect_agreement_depends_on_sameOrSubstantiallySame :
+    (fair_instrument_same_effect_agreement true false = false) ∧
+      fair_instrument_same_effect_agreement true true = true := by constructor <;> rfl
+theorem fair_instrument_same_effect_agreement_rejecting_assignment :
+    fair_instrument_same_effect_agreement false false = false := rfl
+
+/- Reviewed on 2026-12-18. For terms permitted under subsection (4) or (5) as applicable, the same NES entitlement operates in parallel without double benefit and NES provisions remain minimum standards.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 1 — Core provisions for this Chapter / Division 3 — Interaction between the National Employment Standards, modern awards and enterprise agreements / Subdivision A — Interaction between the National Employment Standards and a modern award or an enterprise agreement / section 55 Interaction between the National Employment Standards and a modern award or enterprise agreement / subsection (6).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 7d3988c6176ab1d7242ef41c64a304f018d799cc8e35d2a6220b6cdcd7d85a60. -/
+def fair_instrument_parallel_entitlement (permittedTerm sameEntitlement : Bool) : Bool :=
+  (permittedTerm && sameEntitlement)
+theorem fair_instrument_parallel_entitlement_satisfying_assignment :
+    fair_instrument_parallel_entitlement true true = true := rfl
+theorem fair_instrument_parallel_entitlement_depends_on_permittedTerm :
+    (fair_instrument_parallel_entitlement false true = false) ∧
+      fair_instrument_parallel_entitlement true true = true := by constructor <;> rfl
+theorem fair_instrument_parallel_entitlement_depends_on_sameEntitlement :
+    (fair_instrument_parallel_entitlement true false = false) ∧
+      fair_instrument_parallel_entitlement true true = true := by constructor <;> rfl
+theorem fair_instrument_parallel_entitlement_rejecting_assignment :
+    fair_instrument_parallel_entitlement false false = false := rfl
+
+/- Reviewed on 2026-12-18. To the extent a term is permitted by subsection (4) or (5), it does not contravene subsection (1).
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 1 — Core provisions for this Chapter / Division 3 — Interaction between the National Employment Standards, modern awards and enterprise agreements / Subdivision A — Interaction between the National Employment Standards and a modern award or an enterprise agreement / section 55 Interaction between the National Employment Standards and a modern award or enterprise agreement / subsection (7).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 7d3988c6176ab1d7242ef41c64a304f018d799cc8e35d2a6220b6cdcd7d85a60. -/
+def fair_instrument_not_exclusion (permittedUnder4Or5 : Bool) : Bool :=
+  permittedUnder4Or5
+theorem fair_instrument_not_exclusion_satisfying_assignment :
+    fair_instrument_not_exclusion true = true := rfl
+theorem fair_instrument_not_exclusion_depends_on_permittedUnder4Or5 :
+    (fair_instrument_not_exclusion false = false) ∧
+      fair_instrument_not_exclusion true = true := by constructor <;> rfl
+theorem fair_instrument_not_exclusion_rejecting_assignment :
+    fair_instrument_not_exclusion false = false := rfl
+
+/- Reviewed on 2026-12-18. A modern award or enterprise agreement term has no effect to the extent it contravenes section 55.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 1 — Core provisions for this Chapter / Division 3 — Interaction between the National Employment Standards, modern awards and enterprise agreements / Subdivision A — Interaction between the National Employment Standards and a modern award or an enterprise agreement / section 56 Terms of a modern award or enterprise agreement contravening section 55 have no effect.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: a8ccb004e41cc4269f1111098b818949a6bdb87a5b83d4710a432e8a5d691e34. -/
+def fair_instrument_term_ineffective (contravenesSection55 : Bool) : Bool :=
+  contravenesSection55
+theorem fair_instrument_term_ineffective_satisfying_assignment :
+    fair_instrument_term_ineffective true = true := rfl
+theorem fair_instrument_term_ineffective_depends_on_contravenesSection55 :
+    (fair_instrument_term_ineffective false = false) ∧
+      fair_instrument_term_ineffective true = true := by constructor <;> rfl
+theorem fair_instrument_term_ineffective_rejecting_assignment :
+    fair_instrument_term_ineffective false = false := rfl
+
+/- Reviewed on 2026-12-18. An award does not apply to the employee for particular employment at a time when an enterprise agreement applies to that employee for that employment. Section 57A preserves designated outworker terms.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 1 — Core provisions for this Chapter / Division 3 — Interaction between the National Employment Standards, modern awards and enterprise agreements / Subdivision B — Interaction between modern awards and enterprise agreements / section 57 Interaction between modern awards and enterprise agreements / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 801771551ef635cad942745a02d1b87617a01706cf86f3e305f6e41b39e25415. -/
+def fair_instrument_award_displaced (agreementApplies sameEmployment : Bool) : Bool :=
+  (agreementApplies && sameEmployment)
+theorem fair_instrument_award_displaced_satisfying_assignment :
+    fair_instrument_award_displaced true true = true := rfl
+theorem fair_instrument_award_displaced_depends_on_agreementApplies :
+    (fair_instrument_award_displaced false true = false) ∧
+      fair_instrument_award_displaced true true = true := by constructor <;> rfl
+theorem fair_instrument_award_displaced_depends_on_sameEmployment :
+    (fair_instrument_award_displaced true false = false) ∧
+      fair_instrument_award_displaced true true = true := by constructor <;> rfl
+theorem fair_instrument_award_displaced_rejecting_assignment :
+    fair_instrument_award_displaced false false = false := rfl
+
+/- Reviewed on 2026-12-18. Where subsection (1) displaces the award, it also does not apply to the employer or employee organisation in relation to that employee.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 1 — Core provisions for this Chapter / Division 3 — Interaction between the National Employment Standards, modern awards and enterprise agreements / Subdivision B — Interaction between modern awards and enterprise agreements / section 57 Interaction between modern awards and enterprise agreements / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 801771551ef635cad942745a02d1b87617a01706cf86f3e305f6e41b39e25415. -/
+def fair_instrument_related_displacement (employeeDisplacedUnder57 employerOrOrganisationRelated : Bool) : Bool :=
+  (employeeDisplacedUnder57 && employerOrOrganisationRelated)
+theorem fair_instrument_related_displacement_satisfying_assignment :
+    fair_instrument_related_displacement true true = true := rfl
+theorem fair_instrument_related_displacement_depends_on_employeeDisplacedUnder57 :
+    (fair_instrument_related_displacement false true = false) ∧
+      fair_instrument_related_displacement true true = true := by constructor <;> rfl
+theorem fair_instrument_related_displacement_depends_on_employerOrOrganisationRelated :
+    (fair_instrument_related_displacement true false = false) ∧
+      fair_instrument_related_displacement true true = true := by constructor <;> rfl
+theorem fair_instrument_related_displacement_rejecting_assignment :
+    fair_instrument_related_displacement false false = false := rfl
+
+/- Reviewed on 2026-12-18. Section 57A applies where an agreement applies to the employer, an award covers the employer and it includes designated outworker terms.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 1 — Core provisions for this Chapter / Division 3 — Interaction between the National Employment Standards, modern awards and enterprise agreements / Subdivision B — Interaction between modern awards and enterprise agreements / section 57A Designated outworker terms of a modern award continue to apply / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 6465ddad405194a5b1e5d2c8e5bdf33ee1472f4c8cd6e2be0c091d54f957161b. -/
+def fair_instrument_outworker_trigger (agreementAppliesToEmployer awardCoversEmployer designatedTerms : Bool) : Bool :=
+  (agreementAppliesToEmployer && awardCoversEmployer && designatedTerms)
+theorem fair_instrument_outworker_trigger_satisfying_assignment :
+    fair_instrument_outworker_trigger true true true = true := rfl
+theorem fair_instrument_outworker_trigger_depends_on_agreementAppliesToEmployer :
+    (fair_instrument_outworker_trigger false true true = false) ∧
+      fair_instrument_outworker_trigger true true true = true := by constructor <;> rfl
+theorem fair_instrument_outworker_trigger_depends_on_awardCoversEmployer :
+    (fair_instrument_outworker_trigger true false true = false) ∧
+      fair_instrument_outworker_trigger true true true = true := by constructor <;> rfl
+theorem fair_instrument_outworker_trigger_depends_on_designatedTerms :
+    (fair_instrument_outworker_trigger true true false = false) ∧
+      fair_instrument_outworker_trigger true true true = true := by constructor <;> rfl
+theorem fair_instrument_outworker_trigger_rejecting_assignment :
+    fair_instrument_outworker_trigger false false false = false := rfl
+
+/- Reviewed on 2026-12-18. When subsection (1) applies, designated terms apply to employees both covered by the award and subject to the agreement. Subsection (2) also applies them to the employer and covered employee organisations.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 1 — Core provisions for this Chapter / Division 3 — Interaction between the National Employment Standards, modern awards and enterprise agreements / Subdivision B — Interaction between modern awards and enterprise agreements / section 57A Designated outworker terms of a modern award continue to apply / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 6465ddad405194a5b1e5d2c8e5bdf33ee1472f4c8cd6e2be0c091d54f957161b. -/
+def fair_instrument_outworker_employee (sectionApplies agreementAppliesToEmployee awardCoversEmployee : Bool) : Bool :=
+  (sectionApplies && agreementAppliesToEmployee && awardCoversEmployee)
+theorem fair_instrument_outworker_employee_satisfying_assignment :
+    fair_instrument_outworker_employee true true true = true := rfl
+theorem fair_instrument_outworker_employee_depends_on_sectionApplies :
+    (fair_instrument_outworker_employee false true true = false) ∧
+      fair_instrument_outworker_employee true true true = true := by constructor <;> rfl
+theorem fair_instrument_outworker_employee_depends_on_agreementAppliesToEmployee :
+    (fair_instrument_outworker_employee true false true = false) ∧
+      fair_instrument_outworker_employee true true true = true := by constructor <;> rfl
+theorem fair_instrument_outworker_employee_depends_on_awardCoversEmployee :
+    (fair_instrument_outworker_employee true true false = false) ∧
+      fair_instrument_outworker_employee true true true = true := by constructor <;> rfl
+theorem fair_instrument_outworker_employee_rejecting_assignment :
+    fair_instrument_outworker_employee false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Under the general rule, the later agreement cannot apply before the earlier nominal expiry when the earlier applies and the later covers the same employment and comes into operation, subject to subsections (3)–(5).
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 1 — Core provisions for this Chapter / Division 3 — Interaction between the National Employment Standards, modern awards and enterprise agreements / Subdivision C — Interaction between one or more enterprise agreements / section 58 Only one enterprise agreement can apply to an employee / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 3e6a7718b963f9459ce2dad397a6ed0c9062828e13bd6773baa76bc755efa060. -/
+def fair_instrument_general_deferral (earlierApplies laterCoversSameEmployment laterOperates noSpecialRule earlierNotExpired : Bool) : Bool :=
+  (earlierApplies && laterCoversSameEmployment && laterOperates && noSpecialRule && earlierNotExpired)
+theorem fair_instrument_general_deferral_satisfying_assignment :
+    fair_instrument_general_deferral true true true true true = true := rfl
+theorem fair_instrument_general_deferral_depends_on_earlierApplies :
+    (fair_instrument_general_deferral false true true true true = false) ∧
+      fair_instrument_general_deferral true true true true true = true := by constructor <;> rfl
+theorem fair_instrument_general_deferral_depends_on_laterCoversSameEmployment :
+    (fair_instrument_general_deferral true false true true true = false) ∧
+      fair_instrument_general_deferral true true true true true = true := by constructor <;> rfl
+theorem fair_instrument_general_deferral_depends_on_laterOperates :
+    (fair_instrument_general_deferral true true false true true = false) ∧
+      fair_instrument_general_deferral true true true true true = true := by constructor <;> rfl
+theorem fair_instrument_general_deferral_depends_on_noSpecialRule :
+    (fair_instrument_general_deferral true true true false true = false) ∧
+      fair_instrument_general_deferral true true true true true = true := by constructor <;> rfl
+theorem fair_instrument_general_deferral_depends_on_earlierNotExpired :
+    (fair_instrument_general_deferral true true true true false = false) ∧
+      fair_instrument_general_deferral true true true true true = true := by constructor <;> rfl
+theorem fair_instrument_general_deferral_rejecting_assignment :
+    fair_instrument_general_deferral false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. A supported bargaining agreement coming into operation for the same employment ends application of the single-enterprise agreement permanently.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 1 — Core provisions for this Chapter / Division 3 — Interaction between the National Employment Standards, modern awards and enterprise agreements / Subdivision C — Interaction between one or more enterprise agreements / section 58 Only one enterprise agreement can apply to an employee / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 3e6a7718b963f9459ce2dad397a6ed0c9062828e13bd6773baa76bc755efa060. -/
+def fair_instrument_supported_replaces_single (singleApplies supportedCoversSameEmployment supportedOperates : Bool) : Bool :=
+  (singleApplies && supportedCoversSameEmployment && supportedOperates)
+theorem fair_instrument_supported_replaces_single_satisfying_assignment :
+    fair_instrument_supported_replaces_single true true true = true := rfl
+theorem fair_instrument_supported_replaces_single_depends_on_singleApplies :
+    (fair_instrument_supported_replaces_single false true true = false) ∧
+      fair_instrument_supported_replaces_single true true true = true := by constructor <;> rfl
+theorem fair_instrument_supported_replaces_single_depends_on_supportedCoversSameEmployment :
+    (fair_instrument_supported_replaces_single true false true = false) ∧
+      fair_instrument_supported_replaces_single true true true = true := by constructor <;> rfl
+theorem fair_instrument_supported_replaces_single_depends_on_supportedOperates :
+    (fair_instrument_supported_replaces_single true true false = false) ∧
+      fair_instrument_supported_replaces_single true true true = true := by constructor <;> rfl
+theorem fair_instrument_supported_replaces_single_rejecting_assignment :
+    fair_instrument_supported_replaces_single false false false = false := rfl
+
+/- Reviewed on 2026-12-18. A single-enterprise agreement coming into operation for the same employment ends application of the single interest employer agreement permanently.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 1 — Core provisions for this Chapter / Division 3 — Interaction between the National Employment Standards, modern awards and enterprise agreements / Subdivision C — Interaction between one or more enterprise agreements / section 58 Only one enterprise agreement can apply to an employee / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 3e6a7718b963f9459ce2dad397a6ed0c9062828e13bd6773baa76bc755efa060. -/
+def fair_instrument_single_replaces_interest (interestApplies singleCoversSameEmployment singleOperates : Bool) : Bool :=
+  (interestApplies && singleCoversSameEmployment && singleOperates)
+theorem fair_instrument_single_replaces_interest_satisfying_assignment :
+    fair_instrument_single_replaces_interest true true true = true := rfl
+theorem fair_instrument_single_replaces_interest_depends_on_interestApplies :
+    (fair_instrument_single_replaces_interest false true true = false) ∧
+      fair_instrument_single_replaces_interest true true true = true := by constructor <;> rfl
+theorem fair_instrument_single_replaces_interest_depends_on_singleCoversSameEmployment :
+    (fair_instrument_single_replaces_interest true false true = false) ∧
+      fair_instrument_single_replaces_interest true true true = true := by constructor <;> rfl
+theorem fair_instrument_single_replaces_interest_depends_on_singleOperates :
+    (fair_instrument_single_replaces_interest true true false = false) ∧
+      fair_instrument_single_replaces_interest true true true = true := by constructor <;> rfl
+theorem fair_instrument_single_replaces_interest_rejecting_assignment :
+    fair_instrument_single_replaces_interest false false false = false := rfl
+
+/- Reviewed on 2026-12-18. A single-enterprise agreement coming into operation for the same employment ends application of the supported bargaining agreement permanently.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 1 — Core provisions for this Chapter / Division 3 — Interaction between the National Employment Standards, modern awards and enterprise agreements / Subdivision C — Interaction between one or more enterprise agreements / section 58 Only one enterprise agreement can apply to an employee / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 3e6a7718b963f9459ce2dad397a6ed0c9062828e13bd6773baa76bc755efa060. -/
+def fair_instrument_single_replaces_supported (supportedApplies singleCoversSameEmployment singleOperates : Bool) : Bool :=
+  (supportedApplies && singleCoversSameEmployment && singleOperates)
+theorem fair_instrument_single_replaces_supported_satisfying_assignment :
+    fair_instrument_single_replaces_supported true true true = true := rfl
+theorem fair_instrument_single_replaces_supported_depends_on_supportedApplies :
+    (fair_instrument_single_replaces_supported false true true = false) ∧
+      fair_instrument_single_replaces_supported true true true = true := by constructor <;> rfl
+theorem fair_instrument_single_replaces_supported_depends_on_singleCoversSameEmployment :
+    (fair_instrument_single_replaces_supported true false true = false) ∧
+      fair_instrument_single_replaces_supported true true true = true := by constructor <;> rfl
+theorem fair_instrument_single_replaces_supported_depends_on_singleOperates :
+    (fair_instrument_single_replaces_supported true true false = false) ∧
+      fair_instrument_single_replaces_supported true true true = true := by constructor <;> rfl
+theorem fair_instrument_single_replaces_supported_rejecting_assignment :
+    fair_instrument_single_replaces_supported false false false = false := rfl
+
 def fair_work_act_section_340_protection_truth_table : List Bool :=
   (booleanAssignments 6).map (fun inputs =>
     match inputs with
@@ -24049,5 +24643,365 @@ theorem fw_casual_66k_status_context_input_assignments_are_distinct : (booleanAs
 theorem fw_casual_66k_status_context_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
 theorem fw_casual_66k_status_context_truth_table_true_count : booleanTrueCount fw_casual_66k_status_context_truth_table = 1 := by decide
 theorem fw_casual_66k_status_context_truth_table_false_count : booleanFalseCount fw_casual_66k_status_context_truth_table = 7 := by decide
+
+def fair_instrument_nes_contravention_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [employer, contravenesNES] =>
+        fair_instrument_nes_contravention employer contravenesNES
+    | _ => false)
+theorem fair_instrument_nes_contravention_truth_table_row_count : fair_instrument_nes_contravention_truth_table.length = 4 := by simp [fair_instrument_nes_contravention_truth_table, booleanAssignments_length]
+theorem fair_instrument_nes_contravention_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fair_instrument_nes_contravention_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fair_instrument_nes_contravention_truth_table_true_count : booleanTrueCount fair_instrument_nes_contravention_truth_table = 1 := by decide
+theorem fair_instrument_nes_contravention_truth_table_false_count : booleanFalseCount fair_instrument_nes_contravention_truth_table = 3 := by decide
+
+def fair_instrument_award_contravention_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [person, contravenesTerm, awardApplies] =>
+        fair_instrument_award_contravention person contravenesTerm awardApplies
+    | _ => false)
+theorem fair_instrument_award_contravention_truth_table_row_count : fair_instrument_award_contravention_truth_table.length = 8 := by simp [fair_instrument_award_contravention_truth_table, booleanAssignments_length]
+theorem fair_instrument_award_contravention_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fair_instrument_award_contravention_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fair_instrument_award_contravention_truth_table_true_count : booleanTrueCount fair_instrument_award_contravention_truth_table = 1 := by decide
+theorem fair_instrument_award_contravention_truth_table_false_count : booleanFalseCount fair_instrument_award_contravention_truth_table = 7 := by decide
+
+def fair_instrument_award_obligation_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [awardApplies] =>
+        fair_instrument_award_obligation awardApplies
+    | _ => false)
+theorem fair_instrument_award_obligation_truth_table_row_count : fair_instrument_award_obligation_truth_table.length = 2 := by simp [fair_instrument_award_obligation_truth_table, booleanAssignments_length]
+theorem fair_instrument_award_obligation_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fair_instrument_award_obligation_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fair_instrument_award_obligation_truth_table_true_count : booleanTrueCount fair_instrument_award_obligation_truth_table = 1 := by decide
+theorem fair_instrument_award_obligation_truth_table_false_count : booleanFalseCount fair_instrument_award_obligation_truth_table = 1 := by decide
+
+def fair_instrument_award_entitlement_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [awardApplies] =>
+        fair_instrument_award_entitlement awardApplies
+    | _ => false)
+theorem fair_instrument_award_entitlement_truth_table_row_count : fair_instrument_award_entitlement_truth_table.length = 2 := by simp [fair_instrument_award_entitlement_truth_table, booleanAssignments_length]
+theorem fair_instrument_award_entitlement_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fair_instrument_award_entitlement_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fair_instrument_award_entitlement_truth_table_true_count : booleanTrueCount fair_instrument_award_entitlement_truth_table = 1 := by decide
+theorem fair_instrument_award_entitlement_truth_table_false_count : booleanFalseCount fair_instrument_award_entitlement_truth_table = 1 := by decide
+
+def fair_instrument_award_application_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [covered, inOperation, otherExclusion, highIncomeExclusion] =>
+        fair_instrument_award_application covered inOperation otherExclusion highIncomeExclusion
+    | _ => false)
+theorem fair_instrument_award_application_truth_table_row_count : fair_instrument_award_application_truth_table.length = 16 := by simp [fair_instrument_award_application_truth_table, booleanAssignments_length]
+theorem fair_instrument_award_application_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem fair_instrument_award_application_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem fair_instrument_award_application_truth_table_true_count : booleanTrueCount fair_instrument_award_application_truth_table = 1 := by decide
+theorem fair_instrument_award_application_truth_table_false_count : booleanFalseCount fair_instrument_award_application_truth_table = 15 := by decide
+
+def fair_instrument_award_coverage_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [expressCoverage, statutoryOrOrderCoverage, exclusion, ceased] =>
+        fair_instrument_award_coverage expressCoverage statutoryOrOrderCoverage exclusion ceased
+    | _ => false)
+theorem fair_instrument_award_coverage_truth_table_row_count : fair_instrument_award_coverage_truth_table.length = 16 := by simp [fair_instrument_award_coverage_truth_table, booleanAssignments_length]
+theorem fair_instrument_award_coverage_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem fair_instrument_award_coverage_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem fair_instrument_award_coverage_truth_table_true_count : booleanTrueCount fair_instrument_award_coverage_truth_table = 3 := by decide
+theorem fair_instrument_award_coverage_truth_table_false_count : booleanFalseCount fair_instrument_award_coverage_truth_table = 13 := by decide
+
+def fair_instrument_award_operation_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [commenced, revoked] =>
+        fair_instrument_award_operation commenced revoked
+    | _ => false)
+theorem fair_instrument_award_operation_truth_table_row_count : fair_instrument_award_operation_truth_table.length = 4 := by simp [fair_instrument_award_operation_truth_table, booleanAssignments_length]
+theorem fair_instrument_award_operation_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fair_instrument_award_operation_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fair_instrument_award_operation_truth_table_true_count : booleanTrueCount fair_instrument_award_operation_truth_table = 1 := by decide
+theorem fair_instrument_award_operation_truth_table_false_count : booleanFalseCount fair_instrument_award_operation_truth_table = 3 := by decide
+
+def fair_instrument_award_effective_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [operationCommenced, firstFullPayPeriodStarted] =>
+        fair_instrument_award_effective operationCommenced firstFullPayPeriodStarted
+    | _ => false)
+theorem fair_instrument_award_effective_truth_table_row_count : fair_instrument_award_effective_truth_table.length = 4 := by simp [fair_instrument_award_effective_truth_table, booleanAssignments_length]
+theorem fair_instrument_award_effective_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fair_instrument_award_effective_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fair_instrument_award_effective_truth_table_true_count : booleanTrueCount fair_instrument_award_effective_truth_table = 1 := by decide
+theorem fair_instrument_award_effective_truth_table_false_count : booleanFalseCount fair_instrument_award_effective_truth_table = 3 := by decide
+
+def fair_instrument_agreement_contravention_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [person, contravenesTerm, agreementApplies] =>
+        fair_instrument_agreement_contravention person contravenesTerm agreementApplies
+    | _ => false)
+theorem fair_instrument_agreement_contravention_truth_table_row_count : fair_instrument_agreement_contravention_truth_table.length = 8 := by simp [fair_instrument_agreement_contravention_truth_table, booleanAssignments_length]
+theorem fair_instrument_agreement_contravention_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fair_instrument_agreement_contravention_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fair_instrument_agreement_contravention_truth_table_true_count : booleanTrueCount fair_instrument_agreement_contravention_truth_table = 1 := by decide
+theorem fair_instrument_agreement_contravention_truth_table_false_count : booleanFalseCount fair_instrument_agreement_contravention_truth_table = 7 := by decide
+
+def fair_instrument_agreement_obligation_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [agreementApplies] =>
+        fair_instrument_agreement_obligation agreementApplies
+    | _ => false)
+theorem fair_instrument_agreement_obligation_truth_table_row_count : fair_instrument_agreement_obligation_truth_table.length = 2 := by simp [fair_instrument_agreement_obligation_truth_table, booleanAssignments_length]
+theorem fair_instrument_agreement_obligation_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fair_instrument_agreement_obligation_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fair_instrument_agreement_obligation_truth_table_true_count : booleanTrueCount fair_instrument_agreement_obligation_truth_table = 1 := by decide
+theorem fair_instrument_agreement_obligation_truth_table_false_count : booleanFalseCount fair_instrument_agreement_obligation_truth_table = 1 := by decide
+
+def fair_instrument_agreement_entitlement_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [agreementApplies] =>
+        fair_instrument_agreement_entitlement agreementApplies
+    | _ => false)
+theorem fair_instrument_agreement_entitlement_truth_table_row_count : fair_instrument_agreement_entitlement_truth_table.length = 2 := by simp [fair_instrument_agreement_entitlement_truth_table, booleanAssignments_length]
+theorem fair_instrument_agreement_entitlement_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fair_instrument_agreement_entitlement_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fair_instrument_agreement_entitlement_truth_table_true_count : booleanTrueCount fair_instrument_agreement_entitlement_truth_table = 1 := by decide
+theorem fair_instrument_agreement_entitlement_truth_table_false_count : booleanFalseCount fair_instrument_agreement_entitlement_truth_table = 1 := by decide
+
+def fair_instrument_agreement_application_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [inOperation, covered, otherExclusion] =>
+        fair_instrument_agreement_application inOperation covered otherExclusion
+    | _ => false)
+theorem fair_instrument_agreement_application_truth_table_row_count : fair_instrument_agreement_application_truth_table.length = 8 := by simp [fair_instrument_agreement_application_truth_table, booleanAssignments_length]
+theorem fair_instrument_agreement_application_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fair_instrument_agreement_application_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fair_instrument_agreement_application_truth_table_true_count : booleanTrueCount fair_instrument_agreement_application_truth_table = 1 := by decide
+theorem fair_instrument_agreement_application_truth_table_false_count : booleanFalseCount fair_instrument_agreement_application_truth_table = 7 := by decide
+
+def fair_instrument_agreement_org_coverage_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [greenfields, organisationMade, fwcNotedCoverage] =>
+        fair_instrument_agreement_org_coverage greenfields organisationMade fwcNotedCoverage
+    | _ => false)
+theorem fair_instrument_agreement_org_coverage_truth_table_row_count : fair_instrument_agreement_org_coverage_truth_table.length = 8 := by simp [fair_instrument_agreement_org_coverage_truth_table, booleanAssignments_length]
+theorem fair_instrument_agreement_org_coverage_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fair_instrument_agreement_org_coverage_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fair_instrument_agreement_org_coverage_truth_table_true_count : booleanTrueCount fair_instrument_agreement_org_coverage_truth_table = 4 := by decide
+theorem fair_instrument_agreement_org_coverage_truth_table_false_count : booleanFalseCount fair_instrument_agreement_org_coverage_truth_table = 4 := by decide
+
+def fair_instrument_agreement_coverage_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [expressEmployeeOrEmployer, organisationBase, statutoryOrOrderCoverage, exclusion, ceased] =>
+        fair_instrument_agreement_coverage expressEmployeeOrEmployer organisationBase statutoryOrOrderCoverage exclusion ceased
+    | _ => false)
+theorem fair_instrument_agreement_coverage_truth_table_row_count : fair_instrument_agreement_coverage_truth_table.length = 32 := by simp [fair_instrument_agreement_coverage_truth_table, booleanAssignments_length]
+theorem fair_instrument_agreement_coverage_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem fair_instrument_agreement_coverage_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem fair_instrument_agreement_coverage_truth_table_true_count : booleanTrueCount fair_instrument_agreement_coverage_truth_table = 7 := by decide
+theorem fair_instrument_agreement_coverage_truth_table_false_count : booleanFalseCount fair_instrument_agreement_coverage_truth_table = 25 := by decide
+
+def fair_instrument_agreement_start_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [approved, sevenDaysElapsed, laterDaySpecified, laterDayReached] =>
+        fair_instrument_agreement_start approved sevenDaysElapsed laterDaySpecified laterDayReached
+    | _ => false)
+theorem fair_instrument_agreement_start_truth_table_row_count : fair_instrument_agreement_start_truth_table.length = 16 := by simp [fair_instrument_agreement_start_truth_table, booleanAssignments_length]
+theorem fair_instrument_agreement_start_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem fair_instrument_agreement_start_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem fair_instrument_agreement_start_truth_table_true_count : booleanTrueCount fair_instrument_agreement_start_truth_table = 3 := by decide
+theorem fair_instrument_agreement_start_truth_table_false_count : booleanFalseCount fair_instrument_agreement_start_truth_table = 13 := by decide
+
+def fair_instrument_agreement_operation_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [started, terminationOperative, noEmployeesApplies, previouslyCeased] =>
+        fair_instrument_agreement_operation started terminationOperative noEmployeesApplies previouslyCeased
+    | _ => false)
+theorem fair_instrument_agreement_operation_truth_table_row_count : fair_instrument_agreement_operation_truth_table.length = 16 := by simp [fair_instrument_agreement_operation_truth_table, booleanAssignments_length]
+theorem fair_instrument_agreement_operation_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem fair_instrument_agreement_operation_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem fair_instrument_agreement_operation_truth_table_true_count : booleanTrueCount fair_instrument_agreement_operation_truth_table = 1 := by decide
+theorem fair_instrument_agreement_operation_truth_table_false_count : booleanFalseCount fair_instrument_agreement_operation_truth_table = 15 := by decide
+
+def fair_instrument_express_terms_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [part22ExpressPermission, regulation127Permission] =>
+        fair_instrument_express_terms part22ExpressPermission regulation127Permission
+    | _ => false)
+theorem fair_instrument_express_terms_truth_table_row_count : fair_instrument_express_terms_truth_table.length = 4 := by simp [fair_instrument_express_terms_truth_table, booleanAssignments_length]
+theorem fair_instrument_express_terms_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fair_instrument_express_terms_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fair_instrument_express_terms_truth_table_true_count : booleanTrueCount fair_instrument_express_terms_truth_table = 3 := by decide
+theorem fair_instrument_express_terms_truth_table_false_count : booleanFalseCount fair_instrument_express_terms_truth_table = 1 := by decide
+
+def fair_instrument_ancillary_terms_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [ancillary, supplementary, noDetriment] =>
+        fair_instrument_ancillary_terms ancillary supplementary noDetriment
+    | _ => false)
+theorem fair_instrument_ancillary_terms_truth_table_row_count : fair_instrument_ancillary_terms_truth_table.length = 8 := by simp [fair_instrument_ancillary_terms_truth_table, booleanAssignments_length]
+theorem fair_instrument_ancillary_terms_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fair_instrument_ancillary_terms_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fair_instrument_ancillary_terms_truth_table_true_count : booleanTrueCount fair_instrument_ancillary_terms_truth_table = 3 := by decide
+theorem fair_instrument_ancillary_terms_truth_table_false_count : booleanFalseCount fair_instrument_ancillary_terms_truth_table = 5 := by decide
+
+def fair_instrument_same_effect_agreement_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [enterpriseAgreement, sameOrSubstantiallySame] =>
+        fair_instrument_same_effect_agreement enterpriseAgreement sameOrSubstantiallySame
+    | _ => false)
+theorem fair_instrument_same_effect_agreement_truth_table_row_count : fair_instrument_same_effect_agreement_truth_table.length = 4 := by simp [fair_instrument_same_effect_agreement_truth_table, booleanAssignments_length]
+theorem fair_instrument_same_effect_agreement_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fair_instrument_same_effect_agreement_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fair_instrument_same_effect_agreement_truth_table_true_count : booleanTrueCount fair_instrument_same_effect_agreement_truth_table = 1 := by decide
+theorem fair_instrument_same_effect_agreement_truth_table_false_count : booleanFalseCount fair_instrument_same_effect_agreement_truth_table = 3 := by decide
+
+def fair_instrument_parallel_entitlement_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [permittedTerm, sameEntitlement] =>
+        fair_instrument_parallel_entitlement permittedTerm sameEntitlement
+    | _ => false)
+theorem fair_instrument_parallel_entitlement_truth_table_row_count : fair_instrument_parallel_entitlement_truth_table.length = 4 := by simp [fair_instrument_parallel_entitlement_truth_table, booleanAssignments_length]
+theorem fair_instrument_parallel_entitlement_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fair_instrument_parallel_entitlement_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fair_instrument_parallel_entitlement_truth_table_true_count : booleanTrueCount fair_instrument_parallel_entitlement_truth_table = 1 := by decide
+theorem fair_instrument_parallel_entitlement_truth_table_false_count : booleanFalseCount fair_instrument_parallel_entitlement_truth_table = 3 := by decide
+
+def fair_instrument_not_exclusion_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [permittedUnder4Or5] =>
+        fair_instrument_not_exclusion permittedUnder4Or5
+    | _ => false)
+theorem fair_instrument_not_exclusion_truth_table_row_count : fair_instrument_not_exclusion_truth_table.length = 2 := by simp [fair_instrument_not_exclusion_truth_table, booleanAssignments_length]
+theorem fair_instrument_not_exclusion_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fair_instrument_not_exclusion_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fair_instrument_not_exclusion_truth_table_true_count : booleanTrueCount fair_instrument_not_exclusion_truth_table = 1 := by decide
+theorem fair_instrument_not_exclusion_truth_table_false_count : booleanFalseCount fair_instrument_not_exclusion_truth_table = 1 := by decide
+
+def fair_instrument_term_ineffective_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [contravenesSection55] =>
+        fair_instrument_term_ineffective contravenesSection55
+    | _ => false)
+theorem fair_instrument_term_ineffective_truth_table_row_count : fair_instrument_term_ineffective_truth_table.length = 2 := by simp [fair_instrument_term_ineffective_truth_table, booleanAssignments_length]
+theorem fair_instrument_term_ineffective_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fair_instrument_term_ineffective_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fair_instrument_term_ineffective_truth_table_true_count : booleanTrueCount fair_instrument_term_ineffective_truth_table = 1 := by decide
+theorem fair_instrument_term_ineffective_truth_table_false_count : booleanFalseCount fair_instrument_term_ineffective_truth_table = 1 := by decide
+
+def fair_instrument_award_displaced_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [agreementApplies, sameEmployment] =>
+        fair_instrument_award_displaced agreementApplies sameEmployment
+    | _ => false)
+theorem fair_instrument_award_displaced_truth_table_row_count : fair_instrument_award_displaced_truth_table.length = 4 := by simp [fair_instrument_award_displaced_truth_table, booleanAssignments_length]
+theorem fair_instrument_award_displaced_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fair_instrument_award_displaced_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fair_instrument_award_displaced_truth_table_true_count : booleanTrueCount fair_instrument_award_displaced_truth_table = 1 := by decide
+theorem fair_instrument_award_displaced_truth_table_false_count : booleanFalseCount fair_instrument_award_displaced_truth_table = 3 := by decide
+
+def fair_instrument_related_displacement_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [employeeDisplacedUnder57, employerOrOrganisationRelated] =>
+        fair_instrument_related_displacement employeeDisplacedUnder57 employerOrOrganisationRelated
+    | _ => false)
+theorem fair_instrument_related_displacement_truth_table_row_count : fair_instrument_related_displacement_truth_table.length = 4 := by simp [fair_instrument_related_displacement_truth_table, booleanAssignments_length]
+theorem fair_instrument_related_displacement_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fair_instrument_related_displacement_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fair_instrument_related_displacement_truth_table_true_count : booleanTrueCount fair_instrument_related_displacement_truth_table = 1 := by decide
+theorem fair_instrument_related_displacement_truth_table_false_count : booleanFalseCount fair_instrument_related_displacement_truth_table = 3 := by decide
+
+def fair_instrument_outworker_trigger_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [agreementAppliesToEmployer, awardCoversEmployer, designatedTerms] =>
+        fair_instrument_outworker_trigger agreementAppliesToEmployer awardCoversEmployer designatedTerms
+    | _ => false)
+theorem fair_instrument_outworker_trigger_truth_table_row_count : fair_instrument_outworker_trigger_truth_table.length = 8 := by simp [fair_instrument_outworker_trigger_truth_table, booleanAssignments_length]
+theorem fair_instrument_outworker_trigger_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fair_instrument_outworker_trigger_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fair_instrument_outworker_trigger_truth_table_true_count : booleanTrueCount fair_instrument_outworker_trigger_truth_table = 1 := by decide
+theorem fair_instrument_outworker_trigger_truth_table_false_count : booleanFalseCount fair_instrument_outworker_trigger_truth_table = 7 := by decide
+
+def fair_instrument_outworker_employee_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [sectionApplies, agreementAppliesToEmployee, awardCoversEmployee] =>
+        fair_instrument_outworker_employee sectionApplies agreementAppliesToEmployee awardCoversEmployee
+    | _ => false)
+theorem fair_instrument_outworker_employee_truth_table_row_count : fair_instrument_outworker_employee_truth_table.length = 8 := by simp [fair_instrument_outworker_employee_truth_table, booleanAssignments_length]
+theorem fair_instrument_outworker_employee_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fair_instrument_outworker_employee_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fair_instrument_outworker_employee_truth_table_true_count : booleanTrueCount fair_instrument_outworker_employee_truth_table = 1 := by decide
+theorem fair_instrument_outworker_employee_truth_table_false_count : booleanFalseCount fair_instrument_outworker_employee_truth_table = 7 := by decide
+
+def fair_instrument_general_deferral_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [earlierApplies, laterCoversSameEmployment, laterOperates, noSpecialRule, earlierNotExpired] =>
+        fair_instrument_general_deferral earlierApplies laterCoversSameEmployment laterOperates noSpecialRule earlierNotExpired
+    | _ => false)
+theorem fair_instrument_general_deferral_truth_table_row_count : fair_instrument_general_deferral_truth_table.length = 32 := by simp [fair_instrument_general_deferral_truth_table, booleanAssignments_length]
+theorem fair_instrument_general_deferral_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem fair_instrument_general_deferral_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem fair_instrument_general_deferral_truth_table_true_count : booleanTrueCount fair_instrument_general_deferral_truth_table = 1 := by decide
+theorem fair_instrument_general_deferral_truth_table_false_count : booleanFalseCount fair_instrument_general_deferral_truth_table = 31 := by decide
+
+def fair_instrument_supported_replaces_single_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [singleApplies, supportedCoversSameEmployment, supportedOperates] =>
+        fair_instrument_supported_replaces_single singleApplies supportedCoversSameEmployment supportedOperates
+    | _ => false)
+theorem fair_instrument_supported_replaces_single_truth_table_row_count : fair_instrument_supported_replaces_single_truth_table.length = 8 := by simp [fair_instrument_supported_replaces_single_truth_table, booleanAssignments_length]
+theorem fair_instrument_supported_replaces_single_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fair_instrument_supported_replaces_single_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fair_instrument_supported_replaces_single_truth_table_true_count : booleanTrueCount fair_instrument_supported_replaces_single_truth_table = 1 := by decide
+theorem fair_instrument_supported_replaces_single_truth_table_false_count : booleanFalseCount fair_instrument_supported_replaces_single_truth_table = 7 := by decide
+
+def fair_instrument_single_replaces_interest_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [interestApplies, singleCoversSameEmployment, singleOperates] =>
+        fair_instrument_single_replaces_interest interestApplies singleCoversSameEmployment singleOperates
+    | _ => false)
+theorem fair_instrument_single_replaces_interest_truth_table_row_count : fair_instrument_single_replaces_interest_truth_table.length = 8 := by simp [fair_instrument_single_replaces_interest_truth_table, booleanAssignments_length]
+theorem fair_instrument_single_replaces_interest_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fair_instrument_single_replaces_interest_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fair_instrument_single_replaces_interest_truth_table_true_count : booleanTrueCount fair_instrument_single_replaces_interest_truth_table = 1 := by decide
+theorem fair_instrument_single_replaces_interest_truth_table_false_count : booleanFalseCount fair_instrument_single_replaces_interest_truth_table = 7 := by decide
+
+def fair_instrument_single_replaces_supported_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [supportedApplies, singleCoversSameEmployment, singleOperates] =>
+        fair_instrument_single_replaces_supported supportedApplies singleCoversSameEmployment singleOperates
+    | _ => false)
+theorem fair_instrument_single_replaces_supported_truth_table_row_count : fair_instrument_single_replaces_supported_truth_table.length = 8 := by simp [fair_instrument_single_replaces_supported_truth_table, booleanAssignments_length]
+theorem fair_instrument_single_replaces_supported_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fair_instrument_single_replaces_supported_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fair_instrument_single_replaces_supported_truth_table_true_count : booleanTrueCount fair_instrument_single_replaces_supported_truth_table = 1 := by decide
+theorem fair_instrument_single_replaces_supported_truth_table_false_count : booleanFalseCount fair_instrument_single_replaces_supported_truth_table = 7 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

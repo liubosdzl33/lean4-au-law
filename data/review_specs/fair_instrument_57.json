@@ -1,0 +1,77 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "57",
+  "provision_key": "v3:b93bbf147841b1bcd4ae45635be1e0c240da633a7bbf1a930b9f720482943560",
+  "provision_sha256": "801771551ef635cad942745a02d1b87617a01706cf86f3e305f6e41b39e25415",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "57": {
+      "start": 0,
+      "end": 458,
+      "sha256": "801771551ef635cad942745a02d1b87617a01706cf86f3e305f6e41b39e25415"
+    },
+    "57(1)": {
+      "start": 63,
+      "end": 244,
+      "sha256": "86da5ca036815f13510f93a093bb548ecd67c0fea9efda8ddd24d91be6417c6b"
+    },
+    "57(2)": {
+      "start": 244,
+      "end": 458,
+      "sha256": "e8b8d7da3109e2a301134d9967de73fddbdcfddabb4c9deeadaa9f54fcd68463"
+    }
+  },
+  "rules": [
+    {
+      "id": "fair_instrument_award_displaced",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "agreementApplies",
+        "sameEmployment"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "agreementApplies"
+          },
+          {
+            "var": "sameEmployment"
+          }
+        ]
+      },
+      "review_note": "An award does not apply to the employee for particular employment at a time when an enterprise agreement applies to that employee for that employment. Section 57A preserves designated outworker terms.",
+      "passage_ids": [
+        "57",
+        "57(1)"
+      ]
+    },
+    {
+      "id": "fair_instrument_related_displacement",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "employeeDisplacedUnder57",
+        "employerOrOrganisationRelated"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "employeeDisplacedUnder57"
+          },
+          {
+            "var": "employerOrOrganisationRelated"
+          }
+        ]
+      },
+      "review_note": "Where subsection (1) displaces the award, it also does not apply to the employer or employee organisation in relation to that employee.",
+      "passage_ids": [
+        "57",
+        "57(2)"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T12:05:11.138685+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "55",
+  "provision_key": "v3:bc486da8ab2555bfd2e9500d435568755121b624195ff320f5a2a9194d6546a7",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 1 — Core provisions for this Chapter / Division 3 — Interaction between the National Employment Standards, modern awards and enterprise agreements / Subdivision A — Interaction between the National Employment Standards and a modern award or an enterprise agreement / section 55 Interaction between the National Employment Standards and a modern award or enterprise agreement",
+  "extractor_version": 5,
+  "provision_sha256": "7d3988c6176ab1d7242ef41c64a304f018d799cc8e35d2a6220b6cdcd7d85a60",
+  "focus": "5",
+  "focus_span": {
+    "start": 2775,
+    "end": 3124,
+    "sha256": "99c07f6d1ffd28185d6de8b55ef91a90acdd46cdf10a7af1bd0fcdccc07c40d1"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose this gate for review. An enterprise agreement may include terms with the same or substantially the same effect as NES provisions. Name the rule fair_instrument_same_effect_agreement.",
+  "usage": {
+    "elapsed_ms": 1772.86,
+    "prompt_sha256": "0beb5a49b5baef3ab9ea12661643215f1ea97026cd34c603bf340e9d90131b16",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 443,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 159,
+    "load_duration_ns": 135211023,
+    "input_vocabulary": [
+      "enterprise_agreement",
+      "same_or_substantially_same"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1772.86,
+        "prompt_sha256": "0beb5a49b5baef3ab9ea12661643215f1ea97026cd34c603bf340e9d90131b16",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 443,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 159,
+        "load_duration_ns": 135211023,
+        "input_vocabulary": [
+          "enterprise_agreement",
+          "same_or_substantially_same"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "fair_instrument_same_effect_agreement",
+    "meaning": "true means the enterprise agreement includes terms with the same or substantially the same effect as NES provisions",
+    "inputs": [
+      "enterprise_agreement",
+      "same_or_substantially_same"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "enterprise_agreement",
+          "value": true
+        },
+        {
+          "input": "same_or_substantially_same",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the effect of ancillary or supplementary terms",
+      "does not model the specific NES provisions referenced",
+      "does not model the interaction with modern awards"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "enterprise_agreement"
+      },
+      {
+        "var": "same_or_substantially_same"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 2775,
+    "end": 3021,
+    "sha256": "7481969ac3f81299a2110fb947fcbfa51ddf396deb88cd85b964e22cad6a3891"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

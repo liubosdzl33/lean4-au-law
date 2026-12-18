@@ -1,0 +1,102 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T12:04:28.459123+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "55",
+  "provision_key": "v3:bc486da8ab2555bfd2e9500d435568755121b624195ff320f5a2a9194d6546a7",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 1 — Core provisions for this Chapter / Division 3 — Interaction between the National Employment Standards, modern awards and enterprise agreements / Subdivision A — Interaction between the National Employment Standards and a modern award or an enterprise agreement / section 55 Interaction between the National Employment Standards and a modern award or enterprise agreement",
+  "extractor_version": 5,
+  "provision_sha256": "7d3988c6176ab1d7242ef41c64a304f018d799cc8e35d2a6220b6cdcd7d85a60",
+  "focus": "2",
+  "focus_span": {
+    "start": 371,
+    "end": 905,
+    "sha256": "585655d028764ea1690bb922672c62604f1fee65163e2eca24488e8e0f0f5d11"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose this gate for review. Subsection (2) permits terms expressly authorised by Part 2-2 or regulations for section 127. The permission finding accounts for applicable prohibitions. Name the rule fair_instrument_express_terms.",
+  "usage": {
+    "elapsed_ms": 2012.41,
+    "prompt_sha256": "57cab895ad2ee8e0ef262212397f9a8aa9da97dc72319b96e97e218257f39aa6",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 517,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 179,
+    "load_duration_ns": 143883033,
+    "input_vocabulary": [
+      "part22_express_permission",
+      "regulation127_permission"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2012.41,
+        "prompt_sha256": "57cab895ad2ee8e0ef262212397f9a8aa9da97dc72319b96e97e218257f39aa6",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 517,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 179,
+        "load_duration_ns": 143883033,
+        "input_vocabulary": [
+          "part22_express_permission",
+          "regulation127_permission"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "fair_instrument_express_terms",
+    "meaning": "true means the term is expressly permitted by Part 2-2 or regulations for section 127",
+    "inputs": [
+      "part22_express_permission",
+      "regulation127_permission"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "part22_express_permission",
+          "value": true
+        },
+        {
+          "input": "regulation127_permission",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3",
+    "limitations": [
+      "does not model the interaction with prohibitions under regulation127_permission",
+      "does not model the note in L4 about considering prohibitions"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "part22_express_permission"
+      },
+      {
+        "var": "regulation127_permission"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 371,
+    "end": 645,
+    "sha256": "6091165d48395daa12301c5796be6d7ecf1830d3569a0fd814abbe075cf9a9bc"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

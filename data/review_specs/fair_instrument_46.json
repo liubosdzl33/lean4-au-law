@@ -1,0 +1,61 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "46",
+  "provision_key": "v3:c7db5cc846f6cd007eaf77e1e91217203c2209019574f9a52a3597209f1900b2",
+  "provision_sha256": "6cdd7f16690bb2c195fb6956dbe036bf300cd6ddd454c79859e03c117fcedc36",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "46": {
+      "start": 0,
+      "end": 481,
+      "sha256": "6cdd7f16690bb2c195fb6956dbe036bf300cd6ddd454c79859e03c117fcedc36"
+    },
+    "46(1)": {
+      "start": 59,
+      "end": 218,
+      "sha256": "71a8996907eae05cc9322231c48b20e5aae295b62fbe959680487e1f27579e69"
+    },
+    "46(2)": {
+      "start": 218,
+      "end": 481,
+      "sha256": "fe5caedf3fbedbf9bcd114881f9bd85c1973a4a98024d848fe2770932884ec45"
+    }
+  },
+  "rules": [
+    {
+      "id": "fair_instrument_award_obligation",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "awardApplies"
+      ],
+      "formula": {
+        "var": "awardApplies"
+      },
+      "review_note": "An award cannot impose obligations or be contravened by a person unless it applies to that person. Application alone does not establish a contravention.",
+      "passage_ids": [
+        "46",
+        "46(1)"
+      ]
+    },
+    {
+      "id": "fair_instrument_award_entitlement",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "awardApplies"
+      ],
+      "formula": {
+        "var": "awardApplies"
+      },
+      "review_note": "An award cannot give an entitlement to a person unless it applies to that person. Section 46(2) does not remove outworker enforcement noted in the Act.",
+      "passage_ids": [
+        "46",
+        "46(2)"
+      ]
+    }
+  ]
+}

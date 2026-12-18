@@ -1,0 +1,112 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T12:05:41.262417+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "57A",
+  "provision_key": "v3:b72a410c19700852f617446350b004bff74eaa13afddee760bebef41750783a6",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 1 — Core provisions for this Chapter / Division 3 — Interaction between the National Employment Standards, modern awards and enterprise agreements / Subdivision B — Interaction between modern awards and enterprise agreements / section 57A Designated outworker terms of a modern award continue to apply",
+  "extractor_version": 5,
+  "provision_sha256": "6465ddad405194a5b1e5d2c8e5bdf33ee1472f4c8cd6e2be0c091d54f957161b",
+  "focus": "1",
+  "focus_span": {
+    "start": 67,
+    "end": 400,
+    "sha256": "554564e954b72bffa3f2f9cd3f120cb27ee7a9cfd8884a70993d47c9897d9abe"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose this gate for review. Section 57A applies where an agreement applies to the employer, an award covers the employer and it includes designated outworker terms. Name the rule fair_instrument_outworker_trigger.",
+  "usage": {
+    "elapsed_ms": 2789.33,
+    "prompt_sha256": "1d9928f72aa3b6690688a6e9b1217a1342e40f5cb4954b389593978944256a29",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 467,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 185,
+    "load_duration_ns": 133332865,
+    "input_vocabulary": [
+      "agreement_applies_to_employer",
+      "award_covers_employer",
+      "designated_terms"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2789.33,
+        "prompt_sha256": "1d9928f72aa3b6690688a6e9b1217a1342e40f5cb4954b389593978944256a29",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 467,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 185,
+        "load_duration_ns": 133332865,
+        "input_vocabulary": [
+          "agreement_applies_to_employer",
+          "award_covers_employer",
+          "designated_terms"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "fair_instrument_outworker_trigger",
+    "meaning": "true means the designated outworker terms of a modern award continue to apply to the employer.",
+    "inputs": [
+      "agreement_applies_to_employer",
+      "award_covers_employer",
+      "designated_terms"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "agreement_applies_to_employer",
+          "value": true
+        },
+        {
+          "input": "award_covers_employer",
+          "value": true
+        },
+        {
+          "input": "designated_terms",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3",
+    "limitations": [
+      "Does not model the specific capacity of the employer as an outworker entity.",
+      "Does not model the exact nature of the designated outworker terms."
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "agreement_applies_to_employer"
+      },
+      {
+        "var": "award_covers_employer"
+      },
+      {
+        "var": "designated_terms"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 67,
+    "end": 329,
+    "sha256": "f6c32996bfcbbf680370f74c1c8a16bfc09d9bc4bd77f5d5836abf903a0d74d4"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

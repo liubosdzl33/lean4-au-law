@@ -1,0 +1,66 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "47",
+  "provision_key": "v3:fe04eeb91a6419ac473a131ede5a80c4410a1aa133b2d5bc88c06216eed05985",
+  "provision_sha256": "28d9771628698dfc48de8d39da207fad9ed6d0d784f57588ec672181a8b3fef0",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "47": {
+      "start": 0,
+      "end": 1457,
+      "sha256": "28d9771628698dfc48de8d39da207fad9ed6d0d784f57588ec672181a8b3fef0"
+    },
+    "47(1)": {
+      "start": 177,
+      "end": 1036,
+      "sha256": "b7f550afdf276b5e46d8abb7b6e785b97699d15044d6ff7c0363d9b42dddbe33"
+    }
+  },
+  "rules": [
+    {
+      "id": "fair_instrument_award_application",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "covered",
+        "inOperation",
+        "otherExclusion",
+        "highIncomeExclusion"
+      ],
+      "formula": {
+        "and": [
+          {
+            "and": [
+              {
+                "var": "covered"
+              },
+              {
+                "var": "inOperation"
+              }
+            ]
+          },
+          {
+            "not": {
+              "or": [
+                {
+                  "var": "otherExclusion"
+                },
+                {
+                  "var": "highIncomeExclusion"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "review_note": "An award applies when it covers the person, is in operation and no other provision excludes application. Subsection (2) excludes the high-income employee and associated employer or organisation relation. The last input supplies that applicable exclusion.",
+      "passage_ids": [
+        "47",
+        "47(1)"
+      ]
+    }
+  ]
+}

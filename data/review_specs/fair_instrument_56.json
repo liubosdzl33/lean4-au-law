@@ -1,0 +1,34 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "56",
+  "provision_key": "v3:8af31118992b201ce91847d5733d132f31ec38998d8d3aad3eff13c4e253288d",
+  "provision_sha256": "a8ccb004e41cc4269f1111098b818949a6bdb87a5b83d4710a432e8a5d691e34",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "56": {
+      "start": 0,
+      "end": 198,
+      "sha256": "a8ccb004e41cc4269f1111098b818949a6bdb87a5b83d4710a432e8a5d691e34"
+    }
+  },
+  "rules": [
+    {
+      "id": "fair_instrument_term_ineffective",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "contravenesSection55"
+      ],
+      "formula": {
+        "var": "contravenesSection55"
+      },
+      "review_note": "A modern award or enterprise agreement term has no effect to the extent it contravenes section 55.",
+      "passage_ids": [
+        "56"
+      ]
+    }
+  ]
+}

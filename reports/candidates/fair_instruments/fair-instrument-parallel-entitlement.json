@@ -1,0 +1,103 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T12:05:15.970884+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "55",
+  "provision_key": "v3:bc486da8ab2555bfd2e9500d435568755121b624195ff320f5a2a9194d6546a7",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 1 — Core provisions for this Chapter / Division 3 — Interaction between the National Employment Standards, modern awards and enterprise agreements / Subdivision A — Interaction between the National Employment Standards and a modern award or an enterprise agreement / section 55 Interaction between the National Employment Standards and a modern award or enterprise agreement",
+  "extractor_version": 5,
+  "provision_sha256": "7d3988c6176ab1d7242ef41c64a304f018d799cc8e35d2a6220b6cdcd7d85a60",
+  "focus": "6",
+  "focus_span": {
+    "start": 3124,
+    "end": 4136,
+    "sha256": "bd72fa0d2cce2e0d1155812fd01433492b5d028ea0245c65b1e46924b5328567"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose this gate for review. For terms permitted under subsection (4) or (5) as applicable, the same NES entitlement operates in parallel without double benefit and NES provisions remain minimum standards. Name the rule fair_instrument_parallel_entitlement.",
+  "usage": {
+    "elapsed_ms": 1973.87,
+    "prompt_sha256": "9acbe7e5b972afb9ce4b5732adb9fb9d7f80eefb0a4c0e3c37d4a4c860310742",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 609,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 174,
+    "load_duration_ns": 134428901,
+    "input_vocabulary": [
+      "permitted_term",
+      "same_entitlement"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1973.87,
+        "prompt_sha256": "9acbe7e5b972afb9ce4b5732adb9fb9d7f80eefb0a4c0e3c37d4a4c860310742",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 609,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 174,
+        "load_duration_ns": 134428901,
+        "input_vocabulary": [
+          "permitted_term",
+          "same_entitlement"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "fair_instrument_parallel_entitlement",
+    "meaning": "true means the NES entitlement operates in parallel with the award or agreement entitlement without double benefit",
+    "inputs": [
+      "permitted_term",
+      "same_entitlement"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "permitted_term",
+          "value": true
+        },
+        {
+          "input": "same_entitlement",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2",
+    "limitations": [
+      "the interaction between NES entitlement and award/agreement entitlement is not modeled",
+      "the application of NES provisions as minimum standards is not modeled",
+      "the note about 6 weeks of paid annual leave is not modeled"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "permitted_term"
+      },
+      {
+        "var": "same_entitlement"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 3124,
+    "end": 3633,
+    "sha256": "57124102c4f7f275cc8b52e520e51f8e5e3bcc31b52dba8bf8a0c51339dac289"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

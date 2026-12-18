@@ -1,0 +1,88 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T12:03:05.096612+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "46",
+  "provision_key": "v3:c7db5cc846f6cd007eaf77e1e91217203c2209019574f9a52a3597209f1900b2",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 1 — Core provisions for this Chapter / Division 2 — Core provisions for this Chapter / Subdivision C — Terms and conditions of employment provided by a modern award / section 46 The significance of a modern award applying to a person",
+  "extractor_version": 5,
+  "provision_sha256": "6cdd7f16690bb2c195fb6956dbe036bf300cd6ddd454c79859e03c117fcedc36",
+  "focus": "2",
+  "focus_span": {
+    "start": 218,
+    "end": 481,
+    "sha256": "fe5caedf3fbedbf9bcd114881f9bd85c1973a4a98024d848fe2770932884ec45"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose this gate for review. An award cannot give an entitlement to a person unless it applies to that person. Section 46(2) does not remove outworker enforcement noted in the Act. Name the rule fair_instrument_award_entitlement.",
+  "usage": {
+    "elapsed_ms": 1405.44,
+    "prompt_sha256": "4d5d22ae99186c403856ae39ee4d9071da27060bd2a8eb78ffa4a5b96a191d33",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 437,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 120,
+    "load_duration_ns": 126385336,
+    "input_vocabulary": [
+      "award_applies"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1405.44,
+        "prompt_sha256": "4d5d22ae99186c403856ae39ee4d9071da27060bd2a8eb78ffa4a5b96a191d33",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 437,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 120,
+        "load_duration_ns": 126385336,
+        "input_vocabulary": [
+          "award_applies"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "fair_instrument_award_entitlement",
+    "meaning": "true means an award gives a person an entitlement",
+    "inputs": [
+      "award_applies"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "award_applies",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the enforcement of outworker terms is not modeled",
+      "the note in L2 is not modeled as a separate condition"
+    ]
+  },
+  "formula": {
+    "var": "award_applies"
+  },
+  "evidence_span": {
+    "start": 218,
+    "end": 314,
+    "sha256": "564343b246506c1e0f1979601ffe5a51a27ebaf99f15e9aaf6ee36fc1b56a37b"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

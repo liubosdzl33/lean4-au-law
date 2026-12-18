@@ -1,0 +1,133 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T12:04:19.230606+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "54",
+  "provision_key": "v3:49539615dffcd4a5d4e3e4b72f9f1c24533cefdc5393a9fadc62c176d6a25890",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 1 — Core provisions for this Chapter / Division 2 — Core provisions for this Chapter / Subdivision D — Terms and conditions of employment provided by an enterprise agreement / section 54 When an enterprise agreement is in operation",
+  "extractor_version": 5,
+  "provision_sha256": "4089961af4dec2f45cb5387ceb250f034415fc900c75f0b83b39a7d64549a150",
+  "focus": "1",
+  "focus_span": {
+    "start": 48,
+    "end": 223,
+    "sha256": "98820a5ff74329ae17de1269814d4761898c03450d35a5b35786747941568e60"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose this gate for review. An approved agreement starts seven days after approval or on a later specified day. The day comparisons are supplied. Name the rule fair_instrument_agreement_start.",
+  "usage": {
+    "elapsed_ms": 2198.25,
+    "prompt_sha256": "ae9e498353c5baded37ece93f537f0e44fd43f9bebb3f602eb9bc3573050ac8d",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 417,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 190,
+    "load_duration_ns": 130998978,
+    "input_vocabulary": [
+      "approved",
+      "seven_days_elapsed",
+      "later_day_specified",
+      "later_day_reached"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2198.25,
+        "prompt_sha256": "ae9e498353c5baded37ece93f537f0e44fd43f9bebb3f602eb9bc3573050ac8d",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 417,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 190,
+        "load_duration_ns": 130998978,
+        "input_vocabulary": [
+          "approved",
+          "seven_days_elapsed",
+          "later_day_specified",
+          "later_day_reached"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "fair_instrument_agreement_start",
+    "meaning": "true means the agreement starts on the specified day",
+    "inputs": [
+      "approved",
+      "seven_days_elapsed",
+      "later_day_specified",
+      "later_day_reached"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "approved",
+          "value": true
+        },
+        {
+          "input": "seven_days_elapsed",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "later_day_specified",
+          "value": true
+        },
+        {
+          "input": "later_day_reached",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3",
+    "limitations": [
+      "does not model the exact day comparisons provided",
+      "does not model the FWC approval process",
+      "does not model the content of the agreement"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "approved"
+          },
+          {
+            "var": "seven_days_elapsed"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "later_day_specified"
+          },
+          {
+            "var": "later_day_reached"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 48,
+    "end": 222,
+    "sha256": "f09badd17ebabbf4b6895c97bdccd1a3f53129ddf9cbf8ecc5c8645a2c13d4eb"
+  },
+  "truth_table_rows": 16,
+  "true_rows": 7,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

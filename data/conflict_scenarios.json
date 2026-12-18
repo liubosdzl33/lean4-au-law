@@ -50971,6 +50971,205 @@
       },
       "expect": "disjoint",
       "interpretation": "A benefit included under another statutory provision is excluded from the selected funeral route."
+    },
+    {
+      "id": "fair-instrument-high-income",
+      "variables": [
+        "covered",
+        "operating",
+        "other",
+        "highIncome"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "fair_instrument_award_application",
+          "inputs": {
+            "covered": {
+              "var": "covered"
+            },
+            "inOperation": {
+              "var": "operating"
+            },
+            "otherExclusion": {
+              "var": "other"
+            },
+            "highIncomeExclusion": {
+              "var": "highIncome"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "highIncome"
+      },
+      "expect": "disjoint",
+      "interpretation": "The high-income exclusion bars general award application despite coverage and operation."
+    },
+    {
+      "id": "fair-instrument-coverage-override",
+      "variables": [
+        "express",
+        "order",
+        "excluded",
+        "ceased"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "fair_instrument_award_coverage",
+          "inputs": {
+            "expressCoverage": {
+              "var": "express"
+            },
+            "statutoryOrOrderCoverage": {
+              "var": "order"
+            },
+            "exclusion": {
+              "var": "excluded"
+            },
+            "ceased": {
+              "var": "ceased"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "excluded"
+      },
+      "expect": "disjoint",
+      "interpretation": "An overriding non-coverage finding defeats express or ordered award coverage."
+    },
+    {
+      "id": "fair-instrument-agreement-exclusion",
+      "variables": [
+        "operating",
+        "covered",
+        "excluded"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "fair_instrument_agreement_application",
+          "inputs": {
+            "inOperation": {
+              "var": "operating"
+            },
+            "covered": {
+              "var": "covered"
+            },
+            "otherExclusion": {
+              "var": "excluded"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "excluded"
+      },
+      "expect": "disjoint",
+      "interpretation": "An applicable statutory exclusion defeats agreement application."
+    },
+    {
+      "id": "fair-instrument-outworker-survival",
+      "variables": [
+        "agreement",
+        "same",
+        "section",
+        "covered"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "fair_instrument_award_displaced",
+          "inputs": {
+            "agreementApplies": {
+              "var": "agreement"
+            },
+            "sameEmployment": {
+              "var": "same"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "fair_instrument_outworker_employee",
+          "inputs": {
+            "sectionApplies": {
+              "var": "section"
+            },
+            "agreementAppliesToEmployee": {
+              "var": "agreement"
+            },
+            "awardCoversEmployee": {
+              "var": "covered"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "General award displacement can coexist with designated outworker terms applying under section 57A. The section 57A trigger is supplied."
+    },
+    {
+      "id": "fair-instrument-special-priority",
+      "variables": [
+        "single",
+        "covered",
+        "operating",
+        "notExpired"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "fair_instrument_general_deferral",
+          "inputs": {
+            "earlierApplies": {
+              "var": "single"
+            },
+            "laterCoversSameEmployment": {
+              "var": "covered"
+            },
+            "laterOperates": {
+              "var": "operating"
+            },
+            "noSpecialRule": {
+              "not": {
+                "rule": {
+                  "id": "fair_instrument_supported_replaces_single",
+                  "inputs": {
+                    "singleApplies": {
+                      "var": "single"
+                    },
+                    "supportedCoversSameEmployment": {
+                      "var": "covered"
+                    },
+                    "supportedOperates": {
+                      "var": "operating"
+                    }
+                  }
+                }
+              }
+            },
+            "earlierNotExpired": {
+              "var": "notExpired"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "fair_instrument_supported_replaces_single",
+          "inputs": {
+            "singleApplies": {
+              "var": "single"
+            },
+            "supportedCoversSameEmployment": {
+              "var": "covered"
+            },
+            "supportedOperates": {
+              "var": "operating"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The general deferral rule is subject to the supported bargaining replacement rule."
     }
   ]
 }

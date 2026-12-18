@@ -1,0 +1,46 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "45",
+  "provision_key": "v3:cd4aded92d41c3f439bba9526cd47a20f70959d94cc34b8ca1f76ec885b0d98e",
+  "provision_sha256": "afba3299dc92705d2dcd89048e656cc3da2a44a4281f8d1ece1abada2288a546",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "45": {
+      "start": 0,
+      "end": 276,
+      "sha256": "afba3299dc92705d2dcd89048e656cc3da2a44a4281f8d1ece1abada2288a546"
+    }
+  },
+  "rules": [
+    {
+      "id": "fair_instrument_award_contravention",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "person",
+        "contravenesTerm",
+        "awardApplies"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "person"
+          },
+          {
+            "var": "contravenesTerm"
+          },
+          {
+            "var": "awardApplies"
+          }
+        ]
+      },
+      "review_note": "A person contravenes the prohibition on contravening a modern award term only if the award applies to that person under section 46.",
+      "passage_ids": [
+        "45"
+      ]
+    }
+  ]
+}

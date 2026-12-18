@@ -598,3 +598,5 @@ import LeanAuLaw.Commonwealth.CodeConduct
 import LeanAuLaw.Commonwealth.TaxStatutoryReceipts
 
 import LeanAuLaw.Commonwealth.TaxPolicyBenefits
+
+import LeanAuLaw.Commonwealth.FairWorkInstrumentInteraction

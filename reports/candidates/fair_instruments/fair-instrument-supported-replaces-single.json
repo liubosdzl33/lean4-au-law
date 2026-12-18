@@ -1,0 +1,113 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T12:05:59.667560+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "58",
+  "provision_key": "v3:7e2df5b939b5eff1703c32fdb1865c07c1995d47d58ba96bd27ab239c10b0023",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 1 — Core provisions for this Chapter / Division 3 — Interaction between the National Employment Standards, modern awards and enterprise agreements / Subdivision C — Interaction between one or more enterprise agreements / section 58 Only one enterprise agreement can apply to an employee",
+  "extractor_version": 5,
+  "provision_sha256": "3e6a7718b963f9459ce2dad397a6ed0c9062828e13bd6773baa76bc755efa060",
+  "focus": "3",
+  "focus_span": {
+    "start": 1291,
+    "end": 1764,
+    "sha256": "d08ba2a06400777475c9ffd9cd9d7294bb1f4ea20300709584281d13f0ebed7f"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose this gate for review. A supported bargaining agreement coming into operation for the same employment ends application of the single-enterprise agreement permanently. Name the rule fair_instrument_supported_replaces_single.",
+  "usage": {
+    "elapsed_ms": 2180.77,
+    "prompt_sha256": "d58a691c54cc1ad7caf21029c2bdb6588893a79a33c8836fb639d54bc700bb9e",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 475,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 195,
+    "load_duration_ns": 136242860,
+    "input_vocabulary": [
+      "single_applies",
+      "supported_covers_same_employment",
+      "supported_operates"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2180.77,
+        "prompt_sha256": "d58a691c54cc1ad7caf21029c2bdb6588893a79a33c8836fb639d54bc700bb9e",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 475,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 195,
+        "load_duration_ns": 136242860,
+        "input_vocabulary": [
+          "single_applies",
+          "supported_covers_same_employment",
+          "supported_operates"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "fair_instrument_supported_replaces_single",
+    "meaning": "true means the supported bargaining agreement ends the application of the single-enterprise agreement permanently",
+    "inputs": [
+      "single_applies",
+      "supported_covers_same_employment",
+      "supported_operates"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "single_applies",
+          "value": true
+        },
+        {
+          "input": "supported_covers_same_employment",
+          "value": true
+        },
+        {
+          "input": "supported_operates",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3",
+    "limitations": [
+      "Does not model the effect on other agreements or employees not covered",
+      "Does not model the interaction with the special rule in L5",
+      "Does not model the legal consequences beyond the cessation of the single-enterprise agreement"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "single_applies"
+      },
+      {
+        "var": "supported_covers_same_employment"
+      },
+      {
+        "var": "supported_operates"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 1291,
+    "end": 1518,
+    "sha256": "29efe9b9b85a3e4ea1f873ae0a5143f1bee0c43fe8192519c10028855720a2fb"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

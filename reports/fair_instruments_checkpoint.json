@@ -1,0 +1,157 @@
+{
+  "updated_at_utc": "2026-12-18T12:06:09.697653+00:00",
+  "jobs_sha256": "c7f02ddc67139a74d785c884451afa5d133a22bb5b7015bba45d6d0df5cecc13",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "fair-instrument-nes-contravention",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "90d2060d27242b7d60b54609835b175b80cc3c8f9018d12e7d435c08c5607a38"
+    },
+    {
+      "name": "fair-instrument-award-contravention",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "30dcb408dab9561967507af2727723871598bf6eeb203e9d8886d7a84ebec86a"
+    },
+    {
+      "name": "fair-instrument-award-obligation",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "dd5a019e2e866794e1482556637266f069fde3820b2d643e125d7f90b6d56ab2"
+    },
+    {
+      "name": "fair-instrument-award-entitlement",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "f0649a01f48f4d81c79811e4f7774a0a21d4029a9517b76dc953c828e590be08"
+    },
+    {
+      "name": "fair-instrument-award-application",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "fcb1bf55b2d1bb3938a412ac5552048b4afd884fc65a18a48c4167f571cca9f4"
+    },
+    {
+      "name": "fair-instrument-award-coverage",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "ac3edfa5ac91d6f7d380f0347e95b9eb767e4658e487875da3a07767e0d8d4c3"
+    },
+    {
+      "name": "fair-instrument-award-operation",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "4fc66b42587f5c94cb4df120a803b98d3142d9915ee9de6b9d39723137c6a6d5"
+    },
+    {
+      "name": "fair-instrument-award-effective",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "b804c8f06c88ac1c849d3dd5bf57091b9d83ec2a3714f879cae2da2964470dab"
+    },
+    {
+      "name": "fair-instrument-agreement-contravention",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "e5af6ce1e1b482ebeac7cd085a5e68301b4f70e3e00ede6072718424cb0f1c3c"
+    },
+    {
+      "name": "fair-instrument-agreement-obligation",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "75bf3cfe2b1c9109d2138beb4832a54dbb7d53faf465627a82834b0029a71bb1"
+    },
+    {
+      "name": "fair-instrument-agreement-entitlement",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "33f12569479d5d1baa95fa0cbb262ac917845dea46ecba975bd5b86ce818f8c5"
+    },
+    {
+      "name": "fair-instrument-agreement-application",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "a154c3ee0e6c5b04cf40654abdfcb7bbd6a5ff243a3ea2155ce71f0512cebfb7"
+    },
+    {
+      "name": "fair-instrument-agreement-org-coverage",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "c8cb66f0ad78af55d94fcf2e9d12f88e53d98f79754d60713cd4ac8aa7edc14b"
+    },
+    {
+      "name": "fair-instrument-agreement-coverage",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "e087de2294cca3466c794879315d056288a2cc7ff0a24cbe0ed85e8eb5578f16"
+    },
+    {
+      "name": "fair-instrument-agreement-start",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "7b8009a265e9c7cd159d29c40b8ec1c55606d48895aaa5062417ad13caa16b39"
+    },
+    {
+      "name": "fair-instrument-agreement-operation",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "b247277508066174da0a2c3a18fcc8a01d7c5bd9a1cb6880385f9c8b7fbde8dd"
+    },
+    {
+      "name": "fair-instrument-express-terms",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "5549ed0375546ae17aad38dc86b896e07f8fc544b86350ae538f0801ea680b2d"
+    },
+    {
+      "name": "fair-instrument-ancillary-terms",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "83a6bf6aaaea3912745276b04140d46c5916e5edf2e382ceb1cf34f8cf996262"
+    },
+    {
+      "name": "fair-instrument-same-effect-agreement",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "9cdaa800c220efdbe6eaf003b35dfd08508bef6d478490683bb5a9d9c00bd143"
+    },
+    {
+      "name": "fair-instrument-parallel-entitlement",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "62510f2d24578692b21ab3d51c0368642be468f79275e94b5ff5b64b830b58dc"
+    },
+    {
+      "name": "fair-instrument-not-exclusion",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "18128b97755fda0655eb4e2ab5db04b781d20887a3908d3e9d67757114e9efde"
+    },
+    {
+      "name": "fair-instrument-term-ineffective",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "b01c6fe03446a1aa5cbdc55992beba1a29f5f32c8f6053f76283d6c4df54b4c5"
+    },
+    {
+      "name": "fair-instrument-award-displaced",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "9a5f2e03c1ff79425800aee3ecd8384ec9e0be04bb6979f5cf7bebf7bedf0908"
+    },
+    {
+      "name": "fair-instrument-related-displacement",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "2daf579034cd27d8b1cb62a3d3759c1e4cd40e4ef153c8b83b53b60ec68385b3"
+    },
+    {
+      "name": "fair-instrument-outworker-trigger",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "7dce8f45a326f5fe4e6d1d2404724a580027a3422c51f5b433ec7fe8c25d6cb0"
+    },
+    {
+      "name": "fair-instrument-outworker-employee",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "ba0d6f57e1fa2a17a5a9f9e0b3e9853cd107f5e0b1c9bab1a18d58f0256b8351"
+    },
+    {
+      "name": "fair-instrument-general-deferral",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "b4c8af6ab89ee04e2ab7701ae664979e5d347ac5916e0c6fd5e88b5eb06731aa"
+    },
+    {
+      "name": "fair-instrument-supported-replaces-single",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "2925175b259c02dbd200e3a1dac3cd6906a34eb66b2e6f982a8193800e0c3e5b"
+    },
+    {
+      "name": "fair-instrument-single-replaces-interest",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "8c2c8514892901cc6ec72485059e94ad09e921df1963fc06f82211fcef916184"
+    },
+    {
+      "name": "fair-instrument-single-replaces-supported",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "81532628fbe14ee87f2e201bfde055eac342a666f173fb768ae428df1617df0d"
+    }
+  ]
+}

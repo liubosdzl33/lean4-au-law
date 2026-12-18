@@ -1,0 +1,66 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "48",
+  "provision_key": "v3:175c9cfceee24ab96288aee5b65f7bf452d93723f4c75204603b468242147177",
+  "provision_sha256": "8f5340b652f4a796ea1bdfe564ff01c37afbbd1e7be47f4af5d8f515d7f0276f",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "48": {
+      "start": 0,
+      "end": 1697,
+      "sha256": "8f5340b652f4a796ea1bdfe564ff01c37afbbd1e7be47f4af5d8f515d7f0276f"
+    },
+    "48(1)": {
+      "start": 169,
+      "end": 556,
+      "sha256": "166e1ba37c1a9fd88a428a46650e346925f4f3f93aabd535e9f265a963f84cda"
+    }
+  },
+  "rules": [
+    {
+      "id": "fair_instrument_award_coverage",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "expressCoverage",
+        "statutoryOrOrderCoverage",
+        "exclusion",
+        "ceased"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "var": "expressCoverage"
+              },
+              {
+                "var": "statutoryOrOrderCoverage"
+              }
+            ]
+          },
+          {
+            "not": {
+              "or": [
+                {
+                  "var": "exclusion"
+                },
+                {
+                  "var": "ceased"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "review_note": "Express coverage or coverage by the Act, Registered Organisations Act, FWC order or court order is subject to overriding non-coverage under subsection (3) and cessation under subsection (4).",
+      "passage_ids": [
+        "48",
+        "48(1)"
+      ]
+    }
+  ]
+}

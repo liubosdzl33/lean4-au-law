@@ -1,0 +1,58 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "52",
+  "provision_key": "v3:8c5e9f066b44f2101c3d40f5835661c21f5bce3aebab8ac20da4570d073cea2b",
+  "provision_sha256": "264e83fa47f52f0861ffacb10c3b5acabe23c8b39754643f42d0ad975c25322d",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "52": {
+      "start": 0,
+      "end": 758,
+      "sha256": "264e83fa47f52f0861ffacb10c3b5acabe23c8b39754643f42d0ad975c25322d"
+    },
+    "52(1)": {
+      "start": 168,
+      "end": 585,
+      "sha256": "666101c85a253f6819d9bec573c3b09f1df115b844290fade132fc7d075d85be"
+    }
+  },
+  "rules": [
+    {
+      "id": "fair_instrument_agreement_application",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "inOperation",
+        "covered",
+        "otherExclusion"
+      ],
+      "formula": {
+        "and": [
+          {
+            "and": [
+              {
+                "var": "inOperation"
+              },
+              {
+                "var": "covered"
+              }
+            ]
+          },
+          {
+            "not": {
+              "var": "otherExclusion"
+            }
+          }
+        ]
+      },
+      "review_note": "An agreement applies if in operation and covering the person, unless another provision of the Act excludes application. For employees the reference concerns particular employment.",
+      "passage_ids": [
+        "52",
+        "52(1)"
+      ]
+    }
+  ]
+}

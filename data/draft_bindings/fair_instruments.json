@@ -1,0 +1,853 @@
+{
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/fair_instruments/fair-instrument-nes-contravention.json",
+      "reviewed_rule": "fair_instrument_nes_contravention",
+      "variables": [
+        "contravenes_n_e_s",
+        "employer"
+      ],
+      "candidate_bindings": {
+        "employer": {
+          "var": "employer"
+        },
+        "contravenes_n_e_s": {
+          "var": "contravenes_n_e_s"
+        }
+      },
+      "reviewed_bindings": {
+        "employer": {
+          "var": "employer"
+        },
+        "contravenesNES": {
+          "var": "contravenes_n_e_s"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The reviewed gate is described in the prompt; legal meaning still requires review."
+    },
+    {
+      "candidate": "reports/candidates/fair_instruments/fair-instrument-award-contravention.json",
+      "reviewed_rule": "fair_instrument_award_contravention",
+      "variables": [
+        "award_applies",
+        "contravenes_term",
+        "person"
+      ],
+      "candidate_bindings": {
+        "contravenes_term": {
+          "var": "contravenes_term"
+        },
+        "award_applies": {
+          "var": "award_applies"
+        }
+      },
+      "reviewed_bindings": {
+        "person": {
+          "var": "person"
+        },
+        "contravenesTerm": {
+          "var": "contravenes_term"
+        },
+        "awardApplies": {
+          "var": "award_applies"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The reviewed gate is described in the prompt; legal meaning still requires review."
+    },
+    {
+      "candidate": "reports/candidates/fair_instruments/fair-instrument-award-obligation.json",
+      "reviewed_rule": "fair_instrument_award_obligation",
+      "variables": [
+        "award_applies"
+      ],
+      "candidate_bindings": {
+        "award_applies": {
+          "var": "award_applies"
+        }
+      },
+      "reviewed_bindings": {
+        "awardApplies": {
+          "var": "award_applies"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The reviewed gate is described in the prompt; legal meaning still requires review."
+    },
+    {
+      "candidate": "reports/candidates/fair_instruments/fair-instrument-award-entitlement.json",
+      "reviewed_rule": "fair_instrument_award_entitlement",
+      "variables": [
+        "award_applies"
+      ],
+      "candidate_bindings": {
+        "award_applies": {
+          "var": "award_applies"
+        }
+      },
+      "reviewed_bindings": {
+        "awardApplies": {
+          "var": "award_applies"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The reviewed gate is described in the prompt; legal meaning still requires review."
+    },
+    {
+      "candidate": "reports/candidates/fair_instruments/fair-instrument-award-application.json",
+      "reviewed_rule": "fair_instrument_award_application",
+      "variables": [
+        "covered",
+        "high_income_exclusion",
+        "in_operation",
+        "other_exclusion"
+      ],
+      "candidate_bindings": {
+        "covered": {
+          "var": "covered"
+        },
+        "in_operation": {
+          "var": "in_operation"
+        },
+        "other_exclusion": {
+          "var": "other_exclusion"
+        },
+        "high_income_exclusion": {
+          "var": "high_income_exclusion"
+        }
+      },
+      "reviewed_bindings": {
+        "covered": {
+          "var": "covered"
+        },
+        "inOperation": {
+          "var": "in_operation"
+        },
+        "otherExclusion": {
+          "var": "other_exclusion"
+        },
+        "highIncomeExclusion": {
+          "var": "high_income_exclusion"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The reviewed gate is described in the prompt; legal meaning still requires review."
+    },
+    {
+      "candidate": "reports/candidates/fair_instruments/fair-instrument-award-coverage.json",
+      "reviewed_rule": "fair_instrument_award_coverage",
+      "variables": [
+        "ceased",
+        "exclusion",
+        "express_coverage",
+        "statutory_or_order_coverage"
+      ],
+      "candidate_bindings": {
+        "express_coverage": {
+          "var": "express_coverage"
+        }
+      },
+      "reviewed_bindings": {
+        "expressCoverage": {
+          "var": "express_coverage"
+        },
+        "statutoryOrOrderCoverage": {
+          "var": "statutory_or_order_coverage"
+        },
+        "exclusion": {
+          "var": "exclusion"
+        },
+        "ceased": {
+          "var": "ceased"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The reviewed gate is described in the prompt; legal meaning still requires review."
+    },
+    {
+      "candidate": "reports/candidates/fair_instruments/fair-instrument-award-operation.json",
+      "reviewed_rule": "fair_instrument_award_operation",
+      "variables": [
+        "commenced",
+        "revoked"
+      ],
+      "candidate_bindings": {
+        "revoked": {
+          "var": "revoked"
+        }
+      },
+      "reviewed_bindings": {
+        "commenced": {
+          "var": "commenced"
+        },
+        "revoked": {
+          "var": "revoked"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The reviewed gate is described in the prompt; legal meaning still requires review."
+    },
+    {
+      "candidate": "reports/candidates/fair_instruments/fair-instrument-award-effective.json",
+      "reviewed_rule": "fair_instrument_award_effective",
+      "variables": [
+        "first_full_pay_period_started",
+        "operation_commenced"
+      ],
+      "candidate_bindings": {
+        "operation_commenced": {
+          "var": "operation_commenced"
+        },
+        "first_full_pay_period_started": {
+          "var": "first_full_pay_period_started"
+        }
+      },
+      "reviewed_bindings": {
+        "operationCommenced": {
+          "var": "operation_commenced"
+        },
+        "firstFullPayPeriodStarted": {
+          "var": "first_full_pay_period_started"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The reviewed gate is described in the prompt; legal meaning still requires review."
+    },
+    {
+      "candidate": "reports/candidates/fair_instruments/fair-instrument-agreement-contravention.json",
+      "reviewed_rule": "fair_instrument_agreement_contravention",
+      "variables": [
+        "agreement_applies",
+        "contravenes_term",
+        "person"
+      ],
+      "candidate_bindings": {
+        "contravenes_term": {
+          "var": "contravenes_term"
+        },
+        "agreement_applies": {
+          "var": "agreement_applies"
+        }
+      },
+      "reviewed_bindings": {
+        "person": {
+          "var": "person"
+        },
+        "contravenesTerm": {
+          "var": "contravenes_term"
+        },
+        "agreementApplies": {
+          "var": "agreement_applies"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The reviewed gate is described in the prompt; legal meaning still requires review."
+    },
+    {
+      "candidate": "reports/candidates/fair_instruments/fair-instrument-agreement-obligation.json",
+      "reviewed_rule": "fair_instrument_agreement_obligation",
+      "variables": [
+        "agreement_applies"
+      ],
+      "candidate_bindings": {
+        "agreement_applies": {
+          "var": "agreement_applies"
+        }
+      },
+      "reviewed_bindings": {
+        "agreementApplies": {
+          "var": "agreement_applies"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The reviewed gate is described in the prompt; legal meaning still requires review."
+    },
+    {
+      "candidate": "reports/candidates/fair_instruments/fair-instrument-agreement-entitlement.json",
+      "reviewed_rule": "fair_instrument_agreement_entitlement",
+      "variables": [
+        "agreement_applies"
+      ],
+      "candidate_bindings": {
+        "agreement_applies": {
+          "var": "agreement_applies"
+        }
+      },
+      "reviewed_bindings": {
+        "agreementApplies": {
+          "var": "agreement_applies"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The reviewed gate is described in the prompt; legal meaning still requires review."
+    },
+    {
+      "candidate": "reports/candidates/fair_instruments/fair-instrument-agreement-application.json",
+      "reviewed_rule": "fair_instrument_agreement_application",
+      "variables": [
+        "covered",
+        "in_operation",
+        "other_exclusion"
+      ],
+      "candidate_bindings": {
+        "in_operation": {
+          "var": "in_operation"
+        },
+        "covered": {
+          "var": "covered"
+        },
+        "other_exclusion": {
+          "var": "other_exclusion"
+        }
+      },
+      "reviewed_bindings": {
+        "inOperation": {
+          "var": "in_operation"
+        },
+        "covered": {
+          "var": "covered"
+        },
+        "otherExclusion": {
+          "var": "other_exclusion"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The reviewed gate is described in the prompt; legal meaning still requires review."
+    },
+    {
+      "candidate": "reports/candidates/fair_instruments/fair-instrument-agreement-org-coverage.json",
+      "reviewed_rule": "fair_instrument_agreement_org_coverage",
+      "variables": [
+        "fwc_noted_coverage",
+        "greenfields",
+        "organisation_made"
+      ],
+      "candidate_bindings": {
+        "organisation_made": {
+          "var": "organisation_made"
+        },
+        "fwc_noted_coverage": {
+          "var": "fwc_noted_coverage"
+        }
+      },
+      "reviewed_bindings": {
+        "greenfields": {
+          "var": "greenfields"
+        },
+        "organisationMade": {
+          "var": "organisation_made"
+        },
+        "fwcNotedCoverage": {
+          "var": "fwc_noted_coverage"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The reviewed gate is described in the prompt; legal meaning still requires review."
+    },
+    {
+      "candidate": "reports/candidates/fair_instruments/fair-instrument-agreement-coverage.json",
+      "reviewed_rule": "fair_instrument_agreement_coverage",
+      "variables": [
+        "ceased",
+        "exclusion",
+        "express_employee_or_employer",
+        "organisation_base",
+        "statutory_or_order_coverage"
+      ],
+      "candidate_bindings": {
+        "express_employee_or_employer": {
+          "var": "express_employee_or_employer"
+        },
+        "organisation_base": {
+          "var": "organisation_base"
+        },
+        "statutory_or_order_coverage": {
+          "var": "statutory_or_order_coverage"
+        },
+        "exclusion": {
+          "var": "exclusion"
+        },
+        "ceased": {
+          "var": "ceased"
+        }
+      },
+      "reviewed_bindings": {
+        "expressEmployeeOrEmployer": {
+          "var": "express_employee_or_employer"
+        },
+        "organisationBase": {
+          "var": "organisation_base"
+        },
+        "statutoryOrOrderCoverage": {
+          "var": "statutory_or_order_coverage"
+        },
+        "exclusion": {
+          "var": "exclusion"
+        },
+        "ceased": {
+          "var": "ceased"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The reviewed gate is described in the prompt; legal meaning still requires review."
+    },
+    {
+      "candidate": "reports/candidates/fair_instruments/fair-instrument-agreement-start.json",
+      "reviewed_rule": "fair_instrument_agreement_start",
+      "variables": [
+        "approved",
+        "later_day_reached",
+        "later_day_specified",
+        "seven_days_elapsed"
+      ],
+      "candidate_bindings": {
+        "approved": {
+          "var": "approved"
+        },
+        "seven_days_elapsed": {
+          "var": "seven_days_elapsed"
+        },
+        "later_day_specified": {
+          "var": "later_day_specified"
+        },
+        "later_day_reached": {
+          "var": "later_day_reached"
+        }
+      },
+      "reviewed_bindings": {
+        "approved": {
+          "var": "approved"
+        },
+        "sevenDaysElapsed": {
+          "var": "seven_days_elapsed"
+        },
+        "laterDaySpecified": {
+          "var": "later_day_specified"
+        },
+        "laterDayReached": {
+          "var": "later_day_reached"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The reviewed gate is described in the prompt; legal meaning still requires review."
+    },
+    {
+      "candidate": "reports/candidates/fair_instruments/fair-instrument-agreement-operation.json",
+      "reviewed_rule": "fair_instrument_agreement_operation",
+      "variables": [
+        "no_employees_applies",
+        "previously_ceased",
+        "started",
+        "termination_operative"
+      ],
+      "candidate_bindings": {
+        "termination_operative": {
+          "var": "termination_operative"
+        },
+        "no_employees_applies": {
+          "var": "no_employees_applies"
+        }
+      },
+      "reviewed_bindings": {
+        "started": {
+          "var": "started"
+        },
+        "terminationOperative": {
+          "var": "termination_operative"
+        },
+        "noEmployeesApplies": {
+          "var": "no_employees_applies"
+        },
+        "previouslyCeased": {
+          "var": "previously_ceased"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The reviewed gate is described in the prompt; legal meaning still requires review."
+    },
+    {
+      "candidate": "reports/candidates/fair_instruments/fair-instrument-express-terms.json",
+      "reviewed_rule": "fair_instrument_express_terms",
+      "variables": [
+        "part22_express_permission",
+        "regulation127_permission"
+      ],
+      "candidate_bindings": {
+        "part22_express_permission": {
+          "var": "part22_express_permission"
+        },
+        "regulation127_permission": {
+          "var": "regulation127_permission"
+        }
+      },
+      "reviewed_bindings": {
+        "part22ExpressPermission": {
+          "var": "part22_express_permission"
+        },
+        "regulation127Permission": {
+          "var": "regulation127_permission"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The reviewed gate is described in the prompt; legal meaning still requires review."
+    },
+    {
+      "candidate": "reports/candidates/fair_instruments/fair-instrument-ancillary-terms.json",
+      "reviewed_rule": "fair_instrument_ancillary_terms",
+      "variables": [
+        "ancillary",
+        "no_detriment",
+        "supplementary"
+      ],
+      "candidate_bindings": {
+        "ancillary": {
+          "var": "ancillary"
+        },
+        "supplementary": {
+          "var": "supplementary"
+        },
+        "no_detriment": {
+          "var": "no_detriment"
+        }
+      },
+      "reviewed_bindings": {
+        "ancillary": {
+          "var": "ancillary"
+        },
+        "supplementary": {
+          "var": "supplementary"
+        },
+        "noDetriment": {
+          "var": "no_detriment"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The reviewed gate is described in the prompt; legal meaning still requires review."
+    },
+    {
+      "candidate": "reports/candidates/fair_instruments/fair-instrument-same-effect-agreement.json",
+      "reviewed_rule": "fair_instrument_same_effect_agreement",
+      "variables": [
+        "enterprise_agreement",
+        "same_or_substantially_same"
+      ],
+      "candidate_bindings": {
+        "enterprise_agreement": {
+          "var": "enterprise_agreement"
+        },
+        "same_or_substantially_same": {
+          "var": "same_or_substantially_same"
+        }
+      },
+      "reviewed_bindings": {
+        "enterpriseAgreement": {
+          "var": "enterprise_agreement"
+        },
+        "sameOrSubstantiallySame": {
+          "var": "same_or_substantially_same"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The reviewed gate is described in the prompt; legal meaning still requires review."
+    },
+    {
+      "candidate": "reports/candidates/fair_instruments/fair-instrument-parallel-entitlement.json",
+      "reviewed_rule": "fair_instrument_parallel_entitlement",
+      "variables": [
+        "permitted_term",
+        "same_entitlement"
+      ],
+      "candidate_bindings": {
+        "permitted_term": {
+          "var": "permitted_term"
+        },
+        "same_entitlement": {
+          "var": "same_entitlement"
+        }
+      },
+      "reviewed_bindings": {
+        "permittedTerm": {
+          "var": "permitted_term"
+        },
+        "sameEntitlement": {
+          "var": "same_entitlement"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The reviewed gate is described in the prompt; legal meaning still requires review."
+    },
+    {
+      "candidate": "reports/candidates/fair_instruments/fair-instrument-not-exclusion.json",
+      "reviewed_rule": "fair_instrument_not_exclusion",
+      "variables": [
+        "permitted_under4_or5"
+      ],
+      "candidate_bindings": {
+        "permitted_under4_or5": {
+          "var": "permitted_under4_or5"
+        }
+      },
+      "reviewed_bindings": {
+        "permittedUnder4Or5": {
+          "var": "permitted_under4_or5"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The reviewed gate is described in the prompt; legal meaning still requires review."
+    },
+    {
+      "candidate": "reports/candidates/fair_instruments/fair-instrument-term-ineffective.json",
+      "reviewed_rule": "fair_instrument_term_ineffective",
+      "variables": [
+        "contravenes_section55"
+      ],
+      "candidate_bindings": {
+        "contravenes_section55": {
+          "var": "contravenes_section55"
+        }
+      },
+      "reviewed_bindings": {
+        "contravenesSection55": {
+          "var": "contravenes_section55"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The reviewed gate is described in the prompt; legal meaning still requires review."
+    },
+    {
+      "candidate": "reports/candidates/fair_instruments/fair-instrument-award-displaced.json",
+      "reviewed_rule": "fair_instrument_award_displaced",
+      "variables": [
+        "agreement_applies",
+        "same_employment"
+      ],
+      "candidate_bindings": {
+        "agreement_applies": {
+          "var": "agreement_applies"
+        },
+        "same_employment": {
+          "var": "same_employment"
+        }
+      },
+      "reviewed_bindings": {
+        "agreementApplies": {
+          "var": "agreement_applies"
+        },
+        "sameEmployment": {
+          "var": "same_employment"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The reviewed gate is described in the prompt; legal meaning still requires review."
+    },
+    {
+      "candidate": "reports/candidates/fair_instruments/fair-instrument-related-displacement.json",
+      "reviewed_rule": "fair_instrument_related_displacement",
+      "variables": [
+        "employee_displaced_under57",
+        "employer_or_organisation_related"
+      ],
+      "candidate_bindings": {
+        "employee_displaced_under57": {
+          "var": "employee_displaced_under57"
+        },
+        "employer_or_organisation_related": {
+          "var": "employer_or_organisation_related"
+        }
+      },
+      "reviewed_bindings": {
+        "employeeDisplacedUnder57": {
+          "var": "employee_displaced_under57"
+        },
+        "employerOrOrganisationRelated": {
+          "var": "employer_or_organisation_related"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The reviewed gate is described in the prompt; legal meaning still requires review."
+    },
+    {
+      "candidate": "reports/candidates/fair_instruments/fair-instrument-outworker-trigger.json",
+      "reviewed_rule": "fair_instrument_outworker_trigger",
+      "variables": [
+        "agreement_applies_to_employer",
+        "award_covers_employer",
+        "designated_terms"
+      ],
+      "candidate_bindings": {
+        "agreement_applies_to_employer": {
+          "var": "agreement_applies_to_employer"
+        },
+        "award_covers_employer": {
+          "var": "award_covers_employer"
+        },
+        "designated_terms": {
+          "var": "designated_terms"
+        }
+      },
+      "reviewed_bindings": {
+        "agreementAppliesToEmployer": {
+          "var": "agreement_applies_to_employer"
+        },
+        "awardCoversEmployer": {
+          "var": "award_covers_employer"
+        },
+        "designatedTerms": {
+          "var": "designated_terms"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The reviewed gate is described in the prompt; legal meaning still requires review."
+    },
+    {
+      "candidate": "reports/candidates/fair_instruments/fair-instrument-outworker-employee.json",
+      "reviewed_rule": "fair_instrument_outworker_employee",
+      "variables": [
+        "agreement_applies_to_employee",
+        "award_covers_employee",
+        "section_applies"
+      ],
+      "candidate_bindings": {
+        "section_applies": {
+          "var": "section_applies"
+        },
+        "agreement_applies_to_employee": {
+          "var": "agreement_applies_to_employee"
+        },
+        "award_covers_employee": {
+          "var": "award_covers_employee"
+        }
+      },
+      "reviewed_bindings": {
+        "sectionApplies": {
+          "var": "section_applies"
+        },
+        "agreementAppliesToEmployee": {
+          "var": "agreement_applies_to_employee"
+        },
+        "awardCoversEmployee": {
+          "var": "award_covers_employee"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The reviewed gate is described in the prompt; legal meaning still requires review."
+    },
+    {
+      "candidate": "reports/candidates/fair_instruments/fair-instrument-general-deferral.json",
+      "reviewed_rule": "fair_instrument_general_deferral",
+      "variables": [
+        "earlier_applies",
+        "earlier_not_expired",
+        "later_covers_same_employment",
+        "later_operates",
+        "no_special_rule"
+      ],
+      "candidate_bindings": {
+        "earlier_applies": {
+          "var": "earlier_applies"
+        },
+        "later_covers_same_employment": {
+          "var": "later_covers_same_employment"
+        },
+        "later_operates": {
+          "var": "later_operates"
+        },
+        "no_special_rule": {
+          "var": "no_special_rule"
+        },
+        "earlier_not_expired": {
+          "var": "earlier_not_expired"
+        }
+      },
+      "reviewed_bindings": {
+        "earlierApplies": {
+          "var": "earlier_applies"
+        },
+        "laterCoversSameEmployment": {
+          "var": "later_covers_same_employment"
+        },
+        "laterOperates": {
+          "var": "later_operates"
+        },
+        "noSpecialRule": {
+          "var": "no_special_rule"
+        },
+        "earlierNotExpired": {
+          "var": "earlier_not_expired"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The reviewed gate is described in the prompt; legal meaning still requires review."
+    },
+    {
+      "candidate": "reports/candidates/fair_instruments/fair-instrument-supported-replaces-single.json",
+      "reviewed_rule": "fair_instrument_supported_replaces_single",
+      "variables": [
+        "single_applies",
+        "supported_covers_same_employment",
+        "supported_operates"
+      ],
+      "candidate_bindings": {
+        "single_applies": {
+          "var": "single_applies"
+        },
+        "supported_covers_same_employment": {
+          "var": "supported_covers_same_employment"
+        },
+        "supported_operates": {
+          "var": "supported_operates"
+        }
+      },
+      "reviewed_bindings": {
+        "singleApplies": {
+          "var": "single_applies"
+        },
+        "supportedCoversSameEmployment": {
+          "var": "supported_covers_same_employment"
+        },
+        "supportedOperates": {
+          "var": "supported_operates"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The reviewed gate is described in the prompt; legal meaning still requires review."
+    },
+    {
+      "candidate": "reports/candidates/fair_instruments/fair-instrument-single-replaces-interest.json",
+      "reviewed_rule": "fair_instrument_single_replaces_interest",
+      "variables": [
+        "interest_applies",
+        "single_covers_same_employment",
+        "single_operates"
+      ],
+      "candidate_bindings": {
+        "interest_applies": {
+          "var": "interest_applies"
+        },
+        "single_covers_same_employment": {
+          "var": "single_covers_same_employment"
+        },
+        "single_operates": {
+          "var": "single_operates"
+        }
+      },
+      "reviewed_bindings": {
+        "interestApplies": {
+          "var": "interest_applies"
+        },
+        "singleCoversSameEmployment": {
+          "var": "single_covers_same_employment"
+        },
+        "singleOperates": {
+          "var": "single_operates"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The reviewed gate is described in the prompt; legal meaning still requires review."
+    },
+    {
+      "candidate": "reports/candidates/fair_instruments/fair-instrument-single-replaces-supported.json",
+      "reviewed_rule": "fair_instrument_single_replaces_supported",
+      "variables": [
+        "single_covers_same_employment",
+        "single_operates",
+        "supported_applies"
+      ],
+      "candidate_bindings": {
+        "supported_applies": {
+          "var": "supported_applies"
+        },
+        "single_covers_same_employment": {
+          "var": "single_covers_same_employment"
+        },
+        "single_operates": {
+          "var": "single_operates"
+        }
+      },
+      "reviewed_bindings": {
+        "supportedApplies": {
+          "var": "supported_applies"
+        },
+        "singleCoversSameEmployment": {
+          "var": "single_covers_same_employment"
+        },
+        "singleOperates": {
+          "var": "single_operates"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The reviewed gate is described in the prompt; legal meaning still requires review."
+    }
+  ]
+}

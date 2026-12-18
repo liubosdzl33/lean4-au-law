@@ -1,0 +1,89 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T12:03:01.109999+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "46",
+  "provision_key": "v3:c7db5cc846f6cd007eaf77e1e91217203c2209019574f9a52a3597209f1900b2",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 1 — Core provisions for this Chapter / Division 2 — Core provisions for this Chapter / Subdivision C — Terms and conditions of employment provided by a modern award / section 46 The significance of a modern award applying to a person",
+  "extractor_version": 5,
+  "provision_sha256": "6cdd7f16690bb2c195fb6956dbe036bf300cd6ddd454c79859e03c117fcedc36",
+  "focus": "1",
+  "focus_span": {
+    "start": 59,
+    "end": 218,
+    "sha256": "71a8996907eae05cc9322231c48b20e5aae295b62fbe959680487e1f27579e69"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose this gate for review. An award cannot impose obligations or be contravened by a person unless it applies to that person. Application alone does not establish a contravention. Name the rule fair_instrument_award_obligation.",
+  "usage": {
+    "elapsed_ms": 1617.19,
+    "prompt_sha256": "5e75c44aaf06f2a1c45651b4f1b504869f1ab8f5f82b3dde65f72d833e67bacd",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 406,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 146,
+    "load_duration_ns": 128855664,
+    "input_vocabulary": [
+      "award_applies"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1617.19,
+        "prompt_sha256": "5e75c44aaf06f2a1c45651b4f1b504869f1ab8f5f82b3dde65f72d833e67bacd",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 406,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 146,
+        "load_duration_ns": 128855664,
+        "input_vocabulary": [
+          "award_applies"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "fair_instrument_award_obligation",
+    "meaning": "true means an award imposes obligations or is contravened by a person only if it applies to that person",
+    "inputs": [
+      "award_applies"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "award_applies",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "application alone does not establish a contravention",
+      "the nature and content of the obligations are not modeled",
+      "the definition of 'applies to' is not explicitly modeled"
+    ]
+  },
+  "formula": {
+    "var": "award_applies"
+  },
+  "evidence_span": {
+    "start": 59,
+    "end": 217,
+    "sha256": "e6f4b80a9640a8607b266f4483bc3745220bafbc6dc062c323385eb6bc9badf7"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

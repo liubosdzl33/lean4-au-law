@@ -11,9 +11,16 @@ Australian legislation.
 
 
 The [configured interaction audit](rule_conflict_checks.json) passes all
-1,254 checks. Of these, 209 have expected overlapping routes or effects.
+1,259 checks. Of these, 210 have expected overlapping routes or effects.
 Overlap may indicate a statutory override or distinct effects. It does not
 establish a contradiction. This audit does not cover every Australian law.
+
+## Fair Work instrument interactions
+
+Five scenarios check coverage overrides, high-income exclusions, agreement
+priority and designated outworker terms. General award displacement and
+continued designated terms can coexist under section 57A.
+The [instrument guide](../docs/FAIR_WORK_INSTRUMENTS.md) explains the scope.
 
 ## Forestry and policy benefits
 

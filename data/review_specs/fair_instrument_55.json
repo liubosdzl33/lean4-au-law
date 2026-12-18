@@ -1,0 +1,164 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "55",
+  "provision_key": "v3:bc486da8ab2555bfd2e9500d435568755121b624195ff320f5a2a9194d6546a7",
+  "provision_sha256": "7d3988c6176ab1d7242ef41c64a304f018d799cc8e35d2a6220b6cdcd7d85a60",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "55": {
+      "start": 0,
+      "end": 4632,
+      "sha256": "7d3988c6176ab1d7242ef41c64a304f018d799cc8e35d2a6220b6cdcd7d85a60"
+    },
+    "55(2)": {
+      "start": 371,
+      "end": 905,
+      "sha256": "585655d028764ea1690bb922672c62604f1fee65163e2eca24488e8e0f0f5d11"
+    },
+    "55(4)": {
+      "start": 1202,
+      "end": 2775,
+      "sha256": "c92176eb5a6fbd62ffe998bfb98545d9852b8a19c90bb25943575376b8a0d64a"
+    },
+    "55(5)": {
+      "start": 2775,
+      "end": 3124,
+      "sha256": "99c07f6d1ffd28185d6de8b55ef91a90acdd46cdf10a7af1bd0fcdccc07c40d1"
+    },
+    "55(6)": {
+      "start": 3124,
+      "end": 4136,
+      "sha256": "bd72fa0d2cce2e0d1155812fd01433492b5d028ea0245c65b1e46924b5328567"
+    },
+    "55(7)": {
+      "start": 4136,
+      "end": 4632,
+      "sha256": "f26f1a8f6b58e4afe1c47cd85a56e5ae374515bde7d2100a495f6b46f1d5f60e"
+    }
+  },
+  "rules": [
+    {
+      "id": "fair_instrument_express_terms",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "part22ExpressPermission",
+        "regulation127Permission"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "part22ExpressPermission"
+          },
+          {
+            "var": "regulation127Permission"
+          }
+        ]
+      },
+      "review_note": "Subsection (2) permits terms expressly authorised by Part 2-2 or regulations for section 127. The permission finding accounts for applicable prohibitions.",
+      "passage_ids": [
+        "55",
+        "55(2)"
+      ]
+    },
+    {
+      "id": "fair_instrument_ancillary_terms",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "ancillary",
+        "supplementary",
+        "noDetriment"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "var": "ancillary"
+              },
+              {
+                "var": "supplementary"
+              }
+            ]
+          },
+          {
+            "var": "noDetriment"
+          }
+        ]
+      },
+      "review_note": "Ancillary or incidental and supplementary terms are permitted only to the extent not detrimental to an employee in any respect compared with the NES.",
+      "passage_ids": [
+        "55",
+        "55(4)"
+      ]
+    },
+    {
+      "id": "fair_instrument_same_effect_agreement",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "enterpriseAgreement",
+        "sameOrSubstantiallySame"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "enterpriseAgreement"
+          },
+          {
+            "var": "sameOrSubstantiallySame"
+          }
+        ]
+      },
+      "review_note": "An enterprise agreement may include terms with the same or substantially the same effect as NES provisions.",
+      "passage_ids": [
+        "55",
+        "55(5)"
+      ]
+    },
+    {
+      "id": "fair_instrument_parallel_entitlement",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "6",
+      "boolean_inputs": [
+        "permittedTerm",
+        "sameEntitlement"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "permittedTerm"
+          },
+          {
+            "var": "sameEntitlement"
+          }
+        ]
+      },
+      "review_note": "For terms permitted under subsection (4) or (5) as applicable, the same NES entitlement operates in parallel without double benefit and NES provisions remain minimum standards.",
+      "passage_ids": [
+        "55",
+        "55(6)"
+      ]
+    },
+    {
+      "id": "fair_instrument_not_exclusion",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "7",
+      "boolean_inputs": [
+        "permittedUnder4Or5"
+      ],
+      "formula": {
+        "var": "permittedUnder4Or5"
+      },
+      "review_note": "To the extent a term is permitted by subsection (4) or (5), it does not contravene subsection (1).",
+      "passage_ids": [
+        "55",
+        "55(7)"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T12:05:35.966537+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "57",
+  "provision_key": "v3:b93bbf147841b1bcd4ae45635be1e0c240da633a7bbf1a930b9f720482943560",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 1 — Core provisions for this Chapter / Division 3 — Interaction between the National Employment Standards, modern awards and enterprise agreements / Subdivision B — Interaction between modern awards and enterprise agreements / section 57 Interaction between modern awards and enterprise agreements",
+  "extractor_version": 5,
+  "provision_sha256": "801771551ef635cad942745a02d1b87617a01706cf86f3e305f6e41b39e25415",
+  "focus": "2",
+  "focus_span": {
+    "start": 244,
+    "end": 458,
+    "sha256": "e8b8d7da3109e2a301134d9967de73fddbdcfddabb4c9deeadaa9f54fcd68463"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose this gate for review. Where subsection (1) displaces the award, it also does not apply to the employer or employee organisation in relation to that employee. Name the rule fair_instrument_related_displacement.",
+  "usage": {
+    "elapsed_ms": 1746.66,
+    "prompt_sha256": "9b55de181f65c07b7a2d0690199b039a0c6f86fa1825467d87440d197fc136f9",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 418,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 162,
+    "load_duration_ns": 130969649,
+    "input_vocabulary": [
+      "employee_displaced_under57",
+      "employer_or_organisation_related"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1746.66,
+        "prompt_sha256": "9b55de181f65c07b7a2d0690199b039a0c6f86fa1825467d87440d197fc136f9",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 418,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 162,
+        "load_duration_ns": 130969649,
+        "input_vocabulary": [
+          "employee_displaced_under57",
+          "employer_or_organisation_related"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "fair_instrument_related_displacement",
+    "meaning": "true means the modern award does not apply to the employer or employee organisation in relation to the employee",
+    "inputs": [
+      "employee_displaced_under57",
+      "employer_or_organisation_related"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "employee_displaced_under57",
+          "value": true
+        },
+        {
+          "input": "employer_or_organisation_related",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the specific conditions under which subsection (1) displaces the award",
+      "does not model the interaction between the National Employment Standards and enterprise agreements"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "employee_displaced_under57"
+      },
+      {
+        "var": "employer_or_organisation_related"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 244,
+    "end": 458,
+    "sha256": "e8b8d7da3109e2a301134d9967de73fddbdcfddabb4c9deeadaa9f54fcd68463"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

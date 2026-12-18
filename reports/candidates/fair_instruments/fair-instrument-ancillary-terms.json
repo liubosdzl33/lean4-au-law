@@ -1,0 +1,130 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T12:05:07.467885+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "55",
+  "provision_key": "v3:bc486da8ab2555bfd2e9500d435568755121b624195ff320f5a2a9194d6546a7",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 1 — Core provisions for this Chapter / Division 3 — Interaction between the National Employment Standards, modern awards and enterprise agreements / Subdivision A — Interaction between the National Employment Standards and a modern award or an enterprise agreement / section 55 Interaction between the National Employment Standards and a modern award or enterprise agreement",
+  "extractor_version": 5,
+  "provision_sha256": "7d3988c6176ab1d7242ef41c64a304f018d799cc8e35d2a6220b6cdcd7d85a60",
+  "focus": "4",
+  "focus_span": {
+    "start": 1202,
+    "end": 2775,
+    "sha256": "c92176eb5a6fbd62ffe998bfb98545d9852b8a19c90bb25943575376b8a0d64a"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose this gate for review. Ancillary or incidental and supplementary terms are permitted only to the extent not detrimental to an employee in any respect compared with the NES. Name the rule fair_instrument_ancillary_terms.",
+  "usage": {
+    "elapsed_ms": 2682.92,
+    "prompt_sha256": "70c31846e1cf6ad3319aee16fd6eeeb584a16e6b833ef4d3e4b30668050e3ef0",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 762,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 221,
+    "load_duration_ns": 137177042,
+    "input_vocabulary": [
+      "ancillary",
+      "supplementary",
+      "no_detriment"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2682.92,
+        "prompt_sha256": "70c31846e1cf6ad3319aee16fd6eeeb584a16e6b833ef4d3e4b30668050e3ef0",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 762,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 221,
+        "load_duration_ns": 137177042,
+        "input_vocabulary": [
+          "ancillary",
+          "supplementary",
+          "no_detriment"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "fair_instrument_ancillary_terms",
+    "meaning": "true means terms are ancillary or incidental to the operation of an entitlement of an employee under the National Employment Standards and not detrimental to an employee in any respect compared with the NES",
+    "inputs": [
+      "ancillary",
+      "supplementary",
+      "no_detriment"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "ancillary",
+          "value": true
+        },
+        {
+          "input": "no_detriment",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "supplementary",
+          "value": true
+        },
+        {
+          "input": "no_detriment",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L4, L5, L6",
+    "limitations": [
+      "the distinction between ancillary and supplementary terms is not modeled",
+      "the exact nature of 'not detrimental' is not quantified",
+      "the examples provided do not fully capture the scope of permissible terms"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "ancillary"
+          },
+          {
+            "var": "no_detriment"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "supplementary"
+          },
+          {
+            "var": "no_detriment"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 1487,
+    "end": 1902,
+    "sha256": "20640a64b39f20c813a7bb0ee1c8b7c0e13a26d8c8d27508a3f18cee8fc3705e"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 3,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

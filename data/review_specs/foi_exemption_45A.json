@@ -1,0 +1,215 @@
+{
+  "source_key": "freedom-of-information-act-1982",
+  "version_id": "C2026C00433",
+  "source_sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e",
+  "provision": "45A",
+  "provision_key": "v3:3cb362d911a98b6fd3367c3467eb16b068f25df8d87e5fa5700a7957d0da6b9d",
+  "provision_sha256": "29f7a4b4c8dac96150648be102c3ec85f4f1fecb082b6174f0a1678a82fe9538",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "45A": {
+      "start": 0,
+      "end": 2965,
+      "sha256": "29f7a4b4c8dac96150648be102c3ec85f4f1fecb082b6174f0a1678a82fe9538"
+    }
+  },
+  "rules": [
+    {
+      "id": "foi_pbo_confidential_request",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "qualifyingRequest",
+        "confidentialityDirection"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "qualifyingRequest"
+          },
+          {
+            "var": "confidentialityDirection"
+          }
+        ]
+      },
+      "review_note": "Subsection 45A(8) requires a specified Parliamentary Service Act request with the specified confidentiality direction.",
+      "passage_ids": [
+        "45A"
+      ]
+    },
+    {
+      "id": "foi_pbo_origin",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "pboOrigin",
+        "relatesToConfidentialRequest"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "pboOrigin"
+          },
+          {
+            "var": "relatesToConfidentialRequest"
+          }
+        ]
+      },
+      "review_note": "Paragraph 45A(1)(a) requires PBO or Officer origin and response to or other relation to a confidential request.",
+      "passage_ids": [
+        "45A"
+      ]
+    },
+    {
+      "id": "foi_pbo_general",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "originGround",
+        "dominantPurposeGround",
+        "furtherInformationGround",
+        "draftOfQualifying"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "originGround"
+          },
+          {
+            "var": "dominantPurposeGround"
+          },
+          {
+            "var": "furtherInformationGround"
+          },
+          {
+            "var": "draftOfQualifying"
+          }
+        ]
+      },
+      "review_note": "Subsection 45A(1) includes origin, dominant information purpose, response to a further-information request and drafts. Inputs denote the full respective grounds.",
+      "passage_ids": [
+        "45A"
+      ]
+    },
+    {
+      "id": "foi_pbo_copy_extent",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "copyPartOrExtract",
+        "sourceUnderOne"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "copyPartOrExtract"
+          },
+          {
+            "var": "sourceUnderOne"
+          }
+        ]
+      },
+      "review_note": "Subsection 45A(2) applies to the extent of a copy, part or extract of a subsection (1) document.",
+      "passage_ids": [
+        "45A"
+      ]
+    },
+    {
+      "id": "foi_pbo_request_revealed",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "revealsConfidentialRequest",
+        "disclosedByRequestingMember"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "revealsConfidentialRequest"
+          },
+          {
+            "not": {
+              "var": "disclosedByRequestingMember"
+            }
+          }
+        ]
+      },
+      "review_note": "Subsection 45A(3) protects information revealing a confidential request unless the requesting Senator or Member disclosed its existence.",
+      "passage_ids": [
+        "45A"
+      ]
+    },
+    {
+      "id": "foi_pbo_public_information",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "publishedByOfficerUnderSpecifiedProvisions",
+        "publishedByRequestingMember"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "publishedByOfficerUnderSpecifiedProvisions"
+          },
+          {
+            "var": "publishedByRequestingMember"
+          }
+        ]
+      },
+      "review_note": "Subsections 45A(5) and (6) exclude information made public by the Officer under the specified provisions or by the requesting Senator or Member.",
+      "passage_ids": [
+        "45A"
+      ]
+    },
+    {
+      "id": "foi_pbo_factual_exception",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "purelyFactual",
+        "revealsRequest",
+        "disclosedByRequestingMember"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "purelyFactual"
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "revealsRequest"
+                }
+              },
+              {
+                "var": "disclosedByRequestingMember"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Subsection 45A(7) excludes factual material unless disclosure reveals the existence of an undisclosed confidential request.",
+      "passage_ids": [
+        "45A"
+      ]
+    },
+    {
+      "id": "foi_pbo_attachment_only",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "attachmentOnly"
+      ],
+      "formula": {
+        "var": "attachmentOnly"
+      },
+      "review_note": "Subsection 45A(4) prevents exemption solely by attachment. Independent grounds may apply.",
+      "passage_ids": [
+        "45A"
+      ]
+    }
+  ]
+}

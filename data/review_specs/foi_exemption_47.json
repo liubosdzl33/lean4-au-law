@@ -1,0 +1,102 @@
+{
+  "source_key": "freedom-of-information-act-1982",
+  "version_id": "C2026C00433",
+  "source_sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e",
+  "provision": "47",
+  "provision_key": "v3:70d3661b9e8a0ea93a2b1009fc3c24eef97f1e4e3c25b7fea23026af9c5c5c6f",
+  "provision_sha256": "0e7798e07f055334385474bbff738d40e4b62a7d08bfb925a69e8972943061f0",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "47": {
+      "start": 0,
+      "end": 1389,
+      "sha256": "0e7798e07f055334385474bbff738d40e4b62a7d08bfb925a69e8972943061f0"
+    }
+  },
+  "rules": [
+    {
+      "id": "foi_trade_base",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "tradeSecrets",
+        "commercialValue",
+        "valueDestroyedOrDiminished"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "tradeSecrets"
+          },
+          {
+            "and": [
+              {
+                "var": "commercialValue"
+              },
+              {
+                "var": "valueDestroyedOrDiminished"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Subsection 47(1) covers trade secrets or other commercially valuable information whose value would be, or could reasonably be expected to be, destroyed or diminished by disclosure.",
+      "passage_ids": [
+        "47"
+      ]
+    },
+    {
+      "id": "foi_trade_own_exception",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "onlyOwnProfessionalBusiness",
+        "ownUndertakingOnly",
+        "ownOrganisationOnly"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "onlyOwnProfessionalBusiness"
+          },
+          {
+            "var": "ownUndertakingOnly"
+          },
+          {
+            "var": "ownOrganisationOnly"
+          }
+        ]
+      },
+      "review_note": "Subsection 47(2) disapplies the ground by reason only of inclusion of the requester’s own specified affairs or those of an undertaking or organisation represented by the requester. Each flag includes the only-reason condition.",
+      "passage_ids": [
+        "47"
+      ]
+    },
+    {
+      "id": "foi_trade_exempt",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "base",
+        "ownException"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "base"
+          },
+          {
+            "not": {
+              "var": "ownException"
+            }
+          }
+        ]
+      },
+      "review_note": "Subsection 47(2) limits the subsection (1) ground for the specified requests.",
+      "passage_ids": [
+        "47"
+      ]
+    }
+  ]
+}

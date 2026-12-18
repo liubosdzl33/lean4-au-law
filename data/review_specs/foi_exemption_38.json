@@ -1,0 +1,139 @@
+{
+  "source_key": "freedom-of-information-act-1982",
+  "version_id": "C2026C00433",
+  "source_sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e",
+  "provision": "38",
+  "provision_key": "v3:2e297ab25796e8f5473500d1fbd2b1979096514d0f3a88618f6172630bf9679c",
+  "provision_sha256": "fe0c8855ec95d7ed44201e42f36e6229f5088069395f493c3618b339595ff587",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "38": {
+      "start": 0,
+      "end": 1755,
+      "sha256": "fe0c8855ec95d7ed44201e42f36e6229f5088069395f493c3618b339595ff587"
+    }
+  },
+  "rules": [
+    {
+      "id": "foi_secrecy_exempt",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "disclosureProhibited",
+        "schedule3",
+        "expressApplication"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "disclosureProhibited"
+          },
+          {
+            "or": [
+              {
+                "var": "schedule3"
+              },
+              {
+                "var": "expressApplication"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Subsection 38(1) requires a prohibition under an enactment or Norfolk Island law and Schedule 3 listing or express application of section 38, subject to (1A).",
+      "passage_ids": [
+        "38"
+      ]
+    },
+    {
+      "id": "foi_secrecy_access_preserved",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "section38Exempt",
+        "disclosureProhibitedToRequester"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "section38Exempt"
+          },
+          {
+            "not": {
+              "var": "disclosureProhibitedToRequester"
+            }
+          }
+        ]
+      },
+      "review_note": "Subsection 38(1A) preserves access under section 11 or 22 where disclosure to the requester is not prohibited by any relevant law.",
+      "passage_ids": [
+        "38"
+      ]
+    },
+    {
+      "id": "foi_secrecy_personal_exception",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "ownPersonalInformation",
+        "migration503AProhibition",
+        "embryo29AProhibition"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "ownPersonalInformation"
+          },
+          {
+            "not": {
+              "or": [
+                {
+                  "var": "migration503AProhibition"
+                },
+                {
+                  "var": "embryo29AProhibition"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "review_note": "Subsections 38(2), (3) and (3A) exclude the requester’s own personal information except where the specified statutory prohibitions apply.",
+      "passage_ids": [
+        "38"
+      ]
+    },
+    {
+      "id": "foi_secrecy_personal_prohibition",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "ownPersonalInformation",
+        "migration503AProhibition",
+        "embryo29AProhibition"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "ownPersonalInformation"
+          },
+          {
+            "or": [
+              {
+                "var": "migration503AProhibition"
+              },
+              {
+                "var": "embryo29AProhibition"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Subsections 38(3) and (3A) restore section 38 to the extent of the specified prohibitions. Other subsection (1) conditions still apply.",
+      "passage_ids": [
+        "38"
+      ]
+    }
+  ]
+}

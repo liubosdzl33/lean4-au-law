@@ -1,0 +1,129 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T08:01:36.625921+00:00",
+  "source": {
+    "key": "freedom-of-information-act-1982",
+    "title": "Freedom of Information Act 1982",
+    "version_id": "C2026C00433",
+    "url": "https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub",
+    "sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e"
+  },
+  "provision": "45A",
+  "provision_key": "v3:3cb362d911a98b6fd3367c3467eb16b068f25df8d87e5fa5700a7957d0da6b9d",
+  "locator": "Part IV — Exempt documents / Division 2 — Exemptions / section 45A Parliamentary Budget Office documents",
+  "extractor_version": 5,
+  "provision_sha256": "29f7a4b4c8dac96150648be102c3ec85f4f1fecb082b6174f0a1678a82fe9538",
+  "focus": "1",
+  "focus_span": {
+    "start": 56,
+    "end": 854,
+    "sha256": "792139b195a821a318280dd9241df7251a9ca170846c5a5a627afff922b2b7ef"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When does paragraph 45A(1)(a) exempt a document?",
+  "usage": {
+    "elapsed_ms": 3564.9,
+    "prompt_sha256": "5957b2f5a0aaff02f657c83ad5ed6f146aab89176602d242066131ebc34fa34f",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 466,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 292,
+    "load_duration_ns": 128124192
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 3564.9,
+        "prompt_sha256": "5957b2f5a0aaff02f657c83ad5ed6f146aab89176602d242066131ebc34fa34f",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 466,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 292,
+        "load_duration_ns": 128124192
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "exempt_document_45a1",
+    "meaning": "true means the document is exempt under paragraph 45A(1) of the Freedom of Information Act 1982",
+    "inputs": [
+      "originated_from_pbo",
+      "prepared_in_response_to_confidential_request",
+      "created_for_providing_info_to_pbo",
+      "provided_in_response_to_pbo_request",
+      "is_draft_of_exempt_document"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "originated_from_pbo",
+          "value": true
+        },
+        {
+          "input": "prepared_in_response_to_confidential_request",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "created_for_providing_info_to_pbo",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "provided_in_response_to_pbo_request",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "is_draft_of_exempt_document",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3, L4, L5, L6, L7",
+    "limitations": [
+      "the condition of 'confidential request' is not modeled",
+      "the definition of 'dominant purpose' is not modeled",
+      "the definition of 'otherwise relates to' is not modeled"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "originated_from_pbo"
+          },
+          {
+            "var": "prepared_in_response_to_confidential_request"
+          }
+        ]
+      },
+      {
+        "var": "created_for_providing_info_to_pbo"
+      },
+      {
+        "var": "provided_in_response_to_pbo_request"
+      },
+      {
+        "var": "is_draft_of_exempt_document"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 56,
+    "end": 853,
+    "sha256": "b2818b95e554f49cdb52d7f7162a90ef77919083eea3ca6edd55ba62b450204c"
+  },
+  "truth_table_rows": 32,
+  "true_rows": 29,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

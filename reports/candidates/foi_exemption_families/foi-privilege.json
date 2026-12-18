@@ -1,0 +1,96 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T08:01:07.150046+00:00",
+  "source": {
+    "key": "freedom-of-information-act-1982",
+    "title": "Freedom of Information Act 1982",
+    "version_id": "C2026C00433",
+    "url": "https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub",
+    "sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e"
+  },
+  "provision": "42",
+  "provision_key": "v3:40eedbeec0d158326c6b3c13a91480d9d26580852b22aa10c14cfaeb73f8e9c6",
+  "locator": "Part IV — Exempt documents / Division 2 — Exemptions / section 42 Documents subject to legal professional privilege",
+  "extractor_version": 5,
+  "provision_sha256": "5763e0756f61bc79dd80bc0ad1255715cb604676ea45093b16b1683418bdd210",
+  "focus": "2",
+  "focus_span": {
+    "start": 228,
+    "end": 442,
+    "sha256": "c511097eeb48c7fe1cba1e1ab643132a7c273aebb660daa76d983ef63878160e"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When does waiver prevent exemption under subsection 42(2)?",
+  "usage": {
+    "elapsed_ms": 1419.71,
+    "prompt_sha256": "ae4df6ecc03f630de6bf2e350a7c319c5763baf10a49018641e753badf9ad2be",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 327,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 124,
+    "load_duration_ns": 134775903
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1419.71,
+        "prompt_sha256": "ae4df6ecc03f630de6bf2e350a7c319c5763baf10a49018641e753badf9ad2be",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 327,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 124,
+        "load_duration_ns": 134775903
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "waiver_prevents_exemption",
+    "meaning": "true means the waiver of legal professional privilege claim by the entitled person prevents the document from being exempt under subsection 42(2)",
+    "inputs": [
+      "waiver_claimed",
+      "exemption_applies"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "waiver_claimed",
+          "value": true
+        },
+        {
+          "input": "exemption_applies",
+          "value": false
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the legal effect of the waiver is not modeled",
+      "the context of legal proceedings is not modeled"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "waiver_claimed"
+      },
+      {
+        "not": {
+          "var": "exemption_applies"
+        }
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 228,
+    "end": 441,
+    "sha256": "f5b15e9bff34722bc0a0827ed81fc660693ff225e8aaa52214771e16b5606592"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

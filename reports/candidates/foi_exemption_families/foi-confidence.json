@@ -1,0 +1,95 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T08:01:21.036191+00:00",
+  "source": {
+    "key": "freedom-of-information-act-1982",
+    "title": "Freedom of Information Act 1982",
+    "version_id": "C2026C00433",
+    "url": "https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub",
+    "sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e"
+  },
+  "provision": "45",
+  "provision_key": "v3:34df8669ae2291da729799a0e0ffcadb56900aa34634bbb190a417f8cc871f80",
+  "locator": "Part IV — Exempt documents / Division 2 — Exemptions / section 45 Documents containing material obtained in confidence",
+  "extractor_version": 5,
+  "provision_sha256": "2c1c2bfa486f6f1879d75e3cc737c4c5340d3e56a1442d7a3b48eeb75741229d",
+  "focus": "1",
+  "focus_span": {
+    "start": 56,
+    "end": 231,
+    "sha256": "c2769c079f3ed7cc13c99128d22deb75be53063f408d445e5b27f989262acdde"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When does subsection 45(1) exempt a document for breach of confidence?",
+  "usage": {
+    "elapsed_ms": 1496.31,
+    "prompt_sha256": "738761b600958c533fd2fe0be0f001f79672df69bf3dc84491a779b7b4ef9501",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 327,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 127,
+    "load_duration_ns": 127223068
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1496.31,
+        "prompt_sha256": "738761b600958c533fd2fe0be0f001f79672df69bf3dc84491a779b7b4ef9501",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 327,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 127,
+        "load_duration_ns": 127223068
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "exempt_document",
+    "meaning": "true means disclosure would found an action for breach of confidence by a person other than an agency or the Commonwealth",
+    "inputs": [
+      "disclosure_found_action",
+      "person_not_agency_or_commonwealth"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "disclosure_found_action",
+          "value": true
+        },
+        {
+          "input": "person_not_agency_or_commonwealth",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the nature of the confidence relationship",
+      "the public interest test",
+      "the existence of an exception under subsection (2)"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "disclosure_found_action"
+      },
+      {
+        "var": "person_not_agency_or_commonwealth"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 56,
+    "end": 230,
+    "sha256": "b4aca083c440c6aa770ffb645c07264bf6920fd5816ba71624e6e41f7bceb952"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

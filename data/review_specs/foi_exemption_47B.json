@@ -1,0 +1,84 @@
+{
+  "source_key": "freedom-of-information-act-1982",
+  "version_id": "C2026C00433",
+  "source_sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e",
+  "provision": "47B",
+  "provision_key": "v3:d7d8ce8db0960f4b6406d66121f6b8e0a81c915cb8af0e9d6837a65b1a6c7ea5",
+  "provision_sha256": "4ca5230c710aeab3f3c0dac1897860cf61ed79b56c02ca7e1a0cfd40459ce690",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "47B": {
+      "start": 0,
+      "end": 1302,
+      "sha256": "4ca5230c710aeab3f3c0dac1897860cf61ed79b56c02ca7e1a0cfd40459ce690"
+    }
+  },
+  "rules": [
+    {
+      "id": "foi_state_relations_damage",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "commonwealthStateRelationsDamaged"
+      ],
+      "formula": {
+        "var": "commonwealthStateRelationsDamaged"
+      },
+      "review_note": "Paragraph 47B(a) includes actual or reasonably expected damage to Commonwealth–State relations.",
+      "passage_ids": [
+        "47B"
+      ]
+    },
+    {
+      "id": "foi_state_confidence",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "stateToCommonwealth",
+        "norfolkToCommonwealth",
+        "stateToNorfolk"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "stateToCommonwealth"
+          },
+          {
+            "var": "norfolkToCommonwealth"
+          },
+          {
+            "var": "stateToNorfolk"
+          }
+        ]
+      },
+      "review_note": "Paragraphs 47B(b), (d) and (f) cover specified confidential communications and recipients. Each input denotes the complete statutory ground.",
+      "passage_ids": [
+        "47B"
+      ]
+    },
+    {
+      "id": "foi_state_conditionally_exempt",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "damageGround",
+        "confidenceGround"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "damageGround"
+          },
+          {
+            "var": "confidenceGround"
+          }
+        ]
+      },
+      "review_note": "Section 47B creates conditional exemption, subject to the public interest test for access under section 11A.",
+      "passage_ids": [
+        "47B"
+      ]
+    }
+  ]
+}

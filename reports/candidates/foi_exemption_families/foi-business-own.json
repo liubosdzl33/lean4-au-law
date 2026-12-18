@@ -1,0 +1,150 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T08:02:09.299565+00:00",
+  "source": {
+    "key": "freedom-of-information-act-1982",
+    "title": "Freedom of Information Act 1982",
+    "version_id": "C2026C00433",
+    "url": "https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub",
+    "sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e"
+  },
+  "provision": "47",
+  "provision_key": "v3:70d3661b9e8a0ea93a2b1009fc3c24eef97f1e4e3c25b7fea23026af9c5c5c6f",
+  "locator": "Part IV — Exempt documents / Division 2 — Exemptions / section 47 Documents disclosing trade secrets or commercially valuable information",
+  "extractor_version": 5,
+  "provision_sha256": "0e7798e07f055334385474bbff738d40e4b62a7d08bfb925a69e8972943061f0",
+  "focus": "2",
+  "focus_span": {
+    "start": 348,
+    "end": 1118,
+    "sha256": "a54a0ff2c228a019026daeaef1e2bf8b43d2b77ff7b0ad3aa3bc621622a58f40"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When does subsection 47(2) prevent exemption for a requester’s own business information?",
+  "usage": {
+    "elapsed_ms": 4537.67,
+    "prompt_sha256": "ec14fa6c4d843e291b761596c75afa45da56977fa0954229bbd6a3b6aef8b9e8",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 452,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 336,
+    "load_duration_ns": 138587070
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 4537.67,
+        "prompt_sha256": "ec14fa6c4d843e291b761596c75afa45da56977fa0954229bbd6a3b6aef8b9e8",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 452,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 336,
+        "load_duration_ns": 138587070
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "exemption_overridden_for_requester_business_info",
+    "meaning": "true means the exemption under subsection 47(1) is overridden for information about the requester's own business, commercial, or financial affairs",
+    "inputs": [
+      "requester_is_proprietor",
+      "requester_is_organisation",
+      "information_concerns_business_affairs",
+      "information_concerns_commercial_affairs",
+      "information_concerns_financial_affairs"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "requester_is_proprietor",
+          "value": true
+        },
+        {
+          "input": "information_concerns_business_affairs",
+          "value": true
+        },
+        {
+          "input": "information_concerns_commercial_affairs",
+          "value": true
+        },
+        {
+          "input": "information_concerns_financial_affairs",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "requester_is_organisation",
+          "value": true
+        },
+        {
+          "input": "information_concerns_business_affairs",
+          "value": true
+        },
+        {
+          "input": "information_concerns_commercial_affairs",
+          "value": true
+        },
+        {
+          "input": "information_concerns_financial_affairs",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3, L4",
+    "limitations": [
+      "does not model the nature of the information as a trade secret or commercially valuable",
+      "does not model the intent behind the request",
+      "does not model the legal threshold for overriding the exemption"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "requester_is_proprietor"
+          },
+          {
+            "var": "information_concerns_business_affairs"
+          },
+          {
+            "var": "information_concerns_commercial_affairs"
+          },
+          {
+            "var": "information_concerns_financial_affairs"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "requester_is_organisation"
+          },
+          {
+            "var": "information_concerns_business_affairs"
+          },
+          {
+            "var": "information_concerns_commercial_affairs"
+          },
+          {
+            "var": "information_concerns_financial_affairs"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 348,
+    "end": 1117,
+    "sha256": "de89c9e5d06db68c6357490e0184031a298d9014358a2b3a3e309565281bbc50"
+  },
+  "truth_table_rows": 32,
+  "true_rows": 3,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

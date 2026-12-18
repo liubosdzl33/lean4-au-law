@@ -1,0 +1,48 @@
+{
+  "status": "failed_validation",
+  "model": "qwen3:8b",
+  "source_key": "freedom-of-information-act-1982",
+  "source_sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e",
+  "extractor_version": 5,
+  "provision_key": "v3:3cb362d911a98b6fd3367c3467eb16b068f25df8d87e5fa5700a7957d0da6b9d",
+  "focus": "7",
+  "focus_sha256": "0b25cf4146b47b40871032a6486aafe7cd6780a52ed05d96843d7ad9ee550c19",
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2160.18,
+        "prompt_sha256": "93c93809169ba688a7604e1f26659a6074448d1cacc0ff00042dc2a1e030bbbc",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 386,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 200,
+        "load_duration_ns": 127355930
+      },
+      "validation_error": "inputs must be distinct short lowercase identifiers"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 2341.32,
+        "prompt_sha256": "907d24cf1111cb8f692e209c42c783691713223d16fcd02f5b0ea88eb946fa8e",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 605,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 198,
+        "load_duration_ns": 130585879
+      },
+      "validation_error": "inputs must be distinct short lowercase identifiers"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 2953.13,
+        "prompt_sha256": "907d24cf1111cb8f692e209c42c783691713223d16fcd02f5b0ea88eb946fa8e",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 605,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 198,
+        "load_duration_ns": 129757816
+      },
+      "validation_error": "inputs must be distinct short lowercase identifiers"
+    }
+  ]
+}

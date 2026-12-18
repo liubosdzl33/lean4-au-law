@@ -1,0 +1,218 @@
+{
+  "source_key": "freedom-of-information-act-1982",
+  "version_id": "C2026C00433",
+  "source_sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e",
+  "provision": "37",
+  "provision_key": "v3:d9b536b25f70f104061274a8cbafb6e8906edce565222358c85e32553a7f0dfb",
+  "provision_sha256": "2cbb4a396845beacee5fc80497691a00c7938fb394a3c30892f18e167a165959",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "37": {
+      "start": 0,
+      "end": 2004,
+      "sha256": "2cbb4a396845beacee5fc80497691a00c7938fb394a3c30892f18e167a165959"
+    }
+  },
+  "rules": [
+    {
+      "id": "foi_investigation_ground",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "investigationPrejudiced",
+        "enforcementPrejudiced"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "investigationPrejudiced"
+          },
+          {
+            "var": "enforcementPrejudiced"
+          }
+        ]
+      },
+      "review_note": "Paragraph 37(1)(a) covers actual or reasonably expected prejudice to the specified investigation or enforcement and proper administration in a particular instance.",
+      "passage_ids": [
+        "37"
+      ]
+    },
+    {
+      "id": "foi_source_ground",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "sourceExistenceOrIdentityExposed",
+        "enforcementConnection"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "sourceExistenceOrIdentityExposed"
+          },
+          {
+            "var": "enforcementConnection"
+          }
+        ]
+      },
+      "review_note": "Paragraph 37(1)(b) covers disclosure or ascertainment of the existence, non-existence or identity of a confidential source connected to law enforcement or administration.",
+      "passage_ids": [
+        "37"
+      ]
+    },
+    {
+      "id": "foi_safety_ground",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "lifeOrPhysicalSafetyEndangered"
+      ],
+      "formula": {
+        "var": "lifeOrPhysicalSafetyEndangered"
+      },
+      "review_note": "Paragraph 37(1)(c) includes actual or reasonably expected endangerment to life or physical safety.",
+      "passage_ids": [
+        "37"
+      ]
+    },
+    {
+      "id": "foi_protected_source_deemed",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "qualifyingProtectionProgram"
+      ],
+      "formula": {
+        "var": "qualifyingProtectionProgram"
+      },
+      "review_note": "Subsection 37(2A) deems a person receiving or having received protection under a specified police program a confidential source for paragraph (1)(b). Other sources may qualify.",
+      "passage_ids": [
+        "37"
+      ]
+    },
+    {
+      "id": "foi_trial_ground",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "fairTrialPrejudiced",
+        "impartialAdjudicationPrejudiced"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "fairTrialPrejudiced"
+          },
+          {
+            "var": "impartialAdjudicationPrejudiced"
+          }
+        ]
+      },
+      "review_note": "Paragraph 37(2)(a) includes actual or reasonably expected prejudice to a fair trial or impartial adjudication of a particular case.",
+      "passage_ids": [
+        "37"
+      ]
+    },
+    {
+      "id": "foi_methods_ground",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "lawfulMethodsDisclosed",
+        "effectivenessPrejudiced"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "lawfulMethodsDisclosed"
+          },
+          {
+            "var": "effectivenessPrejudiced"
+          }
+        ]
+      },
+      "review_note": "Paragraph 37(2)(b) requires disclosure of lawful methods or procedures and actual or reasonably likely prejudice to their effectiveness.",
+      "passage_ids": [
+        "37"
+      ]
+    },
+    {
+      "id": "foi_public_safety_methods_ground",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "lawfulPublicSafetyMethodsPrejudiced"
+      ],
+      "formula": {
+        "var": "lawfulPublicSafetyMethodsPrejudiced"
+      },
+      "review_note": "Paragraph 37(2)(c) covers actual or reasonably expected prejudice to maintenance or enforcement of lawful public-safety methods.",
+      "passage_ids": [
+        "37"
+      ]
+    },
+    {
+      "id": "foi_enforcement_exempt",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "investigation",
+        "source",
+        "safety",
+        "trial",
+        "methods",
+        "publicSafetyMethods"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "investigation"
+          },
+          {
+            "var": "source"
+          },
+          {
+            "var": "safety"
+          },
+          {
+            "var": "trial"
+          },
+          {
+            "var": "methods"
+          },
+          {
+            "var": "publicSafetyMethods"
+          }
+        ]
+      },
+      "review_note": "Subsections 37(1) and (2) provide alternative exemption grounds. Each input denotes a qualifying ground.",
+      "passage_ids": [
+        "37"
+      ]
+    },
+    {
+      "id": "foi_enforcement_law_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "commonwealthLaw",
+        "stateOrTerritoryLaw"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "commonwealthLaw"
+          },
+          {
+            "var": "stateOrTerritoryLaw"
+          }
+        ]
+      },
+      "review_note": "Subsection 37(3) includes Commonwealth, State and Territory law.",
+      "passage_ids": [
+        "37"
+      ]
+    }
+  ]
+}

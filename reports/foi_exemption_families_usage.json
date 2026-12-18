@@ -1,0 +1,484 @@
+{
+  "batches": [
+    {
+      "checkpoint": "reports/foi_exemption_families_checkpoint.json",
+      "sha256": "c93f6db7e9085723fc0834ecd92e6fd23186e786a485cfcc3c6d32de03bb66d2",
+      "model": "qwen3:8b",
+      "rows": [
+        {
+          "name": "foi-investigation",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 3209.81,
+                "prompt_sha256": "3c575cc07e04235bda37b30d64cdcfbb58b58fb1fdb7641c162f12f2e1dbd0f5",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 444,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 227,
+                "load_duration_ns": 133480253
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false,
+          "artifact_sha256": "636d67b86b55a2620b4b890de030b370853a3e9fbf31c5105824634d7928e58d"
+        },
+        {
+          "name": "foi-source-protection",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 4168.38,
+                "prompt_sha256": "cc09607f806ac2c311188cc77c1fe13e7d6553fa1751dcce4524e40924c57890",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 438,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 331,
+                "load_duration_ns": 135884519
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false,
+          "artifact_sha256": "8bb27640c23bca4844f41837e61cd8a16e8d806d8a62e158114874d947ff8637"
+        },
+        {
+          "name": "foi-secrecy",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 3400.99,
+                "prompt_sha256": "c4747b323dc385b7686357ebb21eb52e698140b6fae64d801e981afaa71c20af",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 411,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 288,
+                "load_duration_ns": 139237121
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false,
+          "artifact_sha256": "924c4f811bd1b122ed0b4161f38f12ba081939e7e473f2885b5a5cc5402fcf67"
+        },
+        {
+          "name": "foi-secrecy-access",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1805.59,
+                "prompt_sha256": "2ef8c3bbf76ba44bad69bf0d5194a0c9d54d542956dc625802a78d8ba30615af",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 369,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 162,
+                "load_duration_ns": 128839373
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false,
+          "artifact_sha256": "223cefc36f08b0f47b1354ea0cd28501dc6007f54ec9b8cfaa8ecfe680b3a34d"
+        },
+        {
+          "name": "foi-privilege",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1419.71,
+                "prompt_sha256": "ae4df6ecc03f630de6bf2e350a7c319c5763baf10a49018641e753badf9ad2be",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 327,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 124,
+                "load_duration_ns": 134775903
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false,
+          "artifact_sha256": "b83f4df4dfed1c4594d3de4e2ea3da908ff9abd85a21e3ac844e5cf7209247f9"
+        },
+        {
+          "name": "foi-operational",
+          "status": "failed",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1735.81,
+                "prompt_sha256": "7bb63385faaea1dc57361bbefc8f1287d390c2ff283443302fadb98e4b035a00",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 372,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 152,
+                "load_duration_ns": 131177708
+              },
+              "validation_error": "input does not affect the predicate: info_causes_exemption"
+            },
+            {
+              "usage": {
+                "elapsed_ms": 2281.04,
+                "prompt_sha256": "6a3cb5f328f1c01017519ce56707bc0adb508c3ddcf36d5ff9f07906aa0a7f89",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 550,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 152,
+                "load_duration_ns": 131401902
+              },
+              "validation_error": "input does not affect the predicate: info_causes_exemption"
+            },
+            {
+              "usage": {
+                "elapsed_ms": 2353.83,
+                "prompt_sha256": "6a3cb5f328f1c01017519ce56707bc0adb508c3ddcf36d5ff9f07906aa0a7f89",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 550,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 152,
+                "load_duration_ns": 127386441
+              },
+              "validation_error": "input does not affect the predicate: info_causes_exemption"
+            }
+          ],
+          "unmeasured": false,
+          "artifact_sha256": "787253104152c3a61087d6c6727a2945d6cb98dced07af96e5d9471773b4f762"
+        },
+        {
+          "name": "foi-confidence",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1496.31,
+                "prompt_sha256": "738761b600958c533fd2fe0be0f001f79672df69bf3dc84491a779b7b4ef9501",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 327,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 127,
+                "load_duration_ns": 127223068
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false,
+          "artifact_sha256": "333f31c83822391f71f42ca31c9932e81ee01559b36310aa73ced445702b2f7f"
+        },
+        {
+          "name": "foi-confidence-exception",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 4185.64,
+                "prompt_sha256": "041c426e16b4a6349467507813ba316191cd0e07c8cf386daec232f8728e6608",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 465,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 331,
+                "load_duration_ns": 129137727
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false,
+          "artifact_sha256": "6b59b9257e13762fee5fb18067ad47e042160d599922c4718b7ef66d11186be2"
+        },
+        {
+          "name": "foi-pbo-purpose",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 3564.9,
+                "prompt_sha256": "5957b2f5a0aaff02f657c83ad5ed6f146aab89176602d242066131ebc34fa34f",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 466,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 292,
+                "load_duration_ns": 128124192
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false,
+          "artifact_sha256": "7236dea29c6d471488f5d24c79826608f62211367e84034b3de7c0d28bd0b969"
+        },
+        {
+          "name": "foi-pbo-factual",
+          "status": "failed",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2160.18,
+                "prompt_sha256": "93c93809169ba688a7604e1f26659a6074448d1cacc0ff00042dc2a1e030bbbc",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 386,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 200,
+                "load_duration_ns": 127355930
+              },
+              "validation_error": "inputs must be distinct short lowercase identifiers"
+            },
+            {
+              "usage": {
+                "elapsed_ms": 2341.32,
+                "prompt_sha256": "907d24cf1111cb8f692e209c42c783691713223d16fcd02f5b0ea88eb946fa8e",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 605,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 198,
+                "load_duration_ns": 130585879
+              },
+              "validation_error": "inputs must be distinct short lowercase identifiers"
+            },
+            {
+              "usage": {
+                "elapsed_ms": 2953.13,
+                "prompt_sha256": "907d24cf1111cb8f692e209c42c783691713223d16fcd02f5b0ea88eb946fa8e",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 605,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 198,
+                "load_duration_ns": 129757816
+              },
+              "validation_error": "inputs must be distinct short lowercase identifiers"
+            }
+          ],
+          "unmeasured": false,
+          "artifact_sha256": "09848b638c10d55c9009ca972291dcb5c7ef8ccab65b9d9e39cc887546b5db09"
+        },
+        {
+          "name": "foi-contempt",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2204.73,
+                "prompt_sha256": "c6167a7ef30afacbd492acbd717dc25e56e445137ff90575ede406358b6dcab5",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 429,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 164,
+                "load_duration_ns": 127981240
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false,
+          "artifact_sha256": "9d0525bdf4ac6ea655af0442b3ea2cf25eaef8cf77962bdf7e0c9f83a7ce665e"
+        },
+        {
+          "name": "foi-trade",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2205.15,
+                "prompt_sha256": "39e2b4254f3f4ce8f557f85138d1f9a095fedb7b5514e67e2ff555f6cdc2e405",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 352,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 194,
+                "load_duration_ns": 130322285
+              },
+              "validation_error": "inputs must be distinct short lowercase identifiers"
+            },
+            {
+              "usage": {
+                "elapsed_ms": 2043.09,
+                "prompt_sha256": "34090d38fb82df384c214f8c3e227f9d80ba8a9ee3c9d534a80d1332d2d679cf",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 541,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 154,
+                "load_duration_ns": 129724396
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false,
+          "artifact_sha256": "bd2c5f123a2d95e06c25dfd0780dd72e76c1648f43b0be992eb1ee14a6c58a6d"
+        },
+        {
+          "name": "foi-business-own",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 4537.67,
+                "prompt_sha256": "ec14fa6c4d843e291b761596c75afa45da56977fa0954229bbd6a3b6aef8b9e8",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 452,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 336,
+                "load_duration_ns": 138587070
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false,
+          "artifact_sha256": "e32219e97e06d077a461b54996fff8279b23f2732af40eb0b3181e32974dbec8"
+        },
+        {
+          "name": "foi-electoral-own",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1366.24,
+                "prompt_sha256": "5c79f10b406041616fda5fc08550d76869b19134ca047687f62d24747c34695d",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 324,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 116,
+                "load_duration_ns": 133132537
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false,
+          "artifact_sha256": "ad6b94d4c480b29fbf7dc72b149f154135ed66edf6eece8aa5d6d640f7e348fb"
+        },
+        {
+          "name": "foi-state-relations",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1987.6,
+                "prompt_sha256": "a4b787486590cd86830d11f99ae016e2b10d86c2a731787bc9e62bfd42a5b3b5",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 571,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 159,
+                "load_duration_ns": 139213860
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false,
+          "artifact_sha256": "df62e25211d07b403036bc1e057825f64d5a31ff9de7936bf01210b5d64661d2"
+        },
+        {
+          "name": "foi-deliberative",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 3485.16,
+                "prompt_sha256": "b33f4ac979788bbbebc6dbd81bd9eabd588387b438e9c3f21d9a5e96622eb24c",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 412,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 281,
+                "load_duration_ns": 273195519
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false,
+          "artifact_sha256": "1ba7d9b38e5b83c406d3fa4482b4da9ec5b3eadeffe71530c9e108c0f8fb5549"
+        },
+        {
+          "name": "foi-deliberative-exception",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2375.57,
+                "prompt_sha256": "0c7e41d47335b07c228e3ac88d9dacb40a0f14f3ba0c5d6b21e55d2968dd6a23",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 452,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 221,
+                "load_duration_ns": 126613108
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false,
+          "artifact_sha256": "9f433134c545313755bcf6795e137648f51bf89c308e45af406f4ecb2ce2d3b5"
+        }
+      ]
+    },
+    {
+      "checkpoint": "reports/foi_exemption_families_retry_checkpoint.json",
+      "sha256": "23fd2157eeee647f1a8661934bc7b6d8044f0c9345f7a09eb4f77d1a51f01d3b",
+      "model": "qwen3:8b",
+      "rows": [
+        {
+          "name": "foi-operational",
+          "status": "reused_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1613.83,
+                "prompt_sha256": "b281084b9c7af96812e5cfe3d1e80ab58993e13ec6541d307ea322143c8597af",
+                "prompt_variant": "boolean-line-enum-v1",
+                "prompt_tokens": 382,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 135,
+                "load_duration_ns": 135092816,
+                "input_vocabulary": [
+                  "privileged",
+                  "operational"
+                ]
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false,
+          "artifact_sha256": "ed046828de8d9a11be6eadffb30b8db766e570eab730a049a3a870fd2371fb04"
+        },
+        {
+          "name": "foi-pbo-factual",
+          "status": "reused_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2430.31,
+                "prompt_sha256": "27884efb9890a6c5ce879c4eecee2f2ffd5d16ff2ec1733707f7ba9b8c148e63",
+                "prompt_variant": "boolean-line-enum-v1",
+                "prompt_tokens": 398,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 195,
+                "load_duration_ns": 128641428,
+                "input_vocabulary": [
+                  "factual",
+                  "reveals",
+                  "disclosed"
+                ]
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false,
+          "artifact_sha256": "e4fd77d7dff827de45d74c119b2a8c072cf515f5fc24a3368628de7067290be2"
+        }
+      ]
+    }
+  ],
+  "attempt_count": 24,
+  "usage": {
+    "prompt_tokens": {
+      "sum": 10628,
+      "missing": 0
+    },
+    "generated_tokens": {
+      "sum": 4889,
+      "missing": 0
+    },
+    "elapsed_ms": {
+      "sum": 61325.99,
+      "missing": 0
+    }
+  },
+  "unmeasured_failed_jobs": 0,
+  "limits": "Counts cover unique recorded artifacts in these checkpoints. Reused drafts retain their original usage without double counting. Network failures may lack telemetry."
+}

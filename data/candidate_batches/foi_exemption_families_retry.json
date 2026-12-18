@@ -1,0 +1,18 @@
+{
+  "jobs": [
+    {
+      "name": "foi-operational",
+      "source_key": "freedom-of-information-act-1982",
+      "provision_key": "v3:40eedbeec0d158326c6b3c13a91480d9d26580852b22aa10c14cfaeb73f8e9c6",
+      "focus": "3",
+      "task": "When does operational information alone not exempt a document under subsection 42(3)?"
+    },
+    {
+      "name": "foi-pbo-factual",
+      "source_key": "freedom-of-information-act-1982",
+      "provision_key": "v3:3cb362d911a98b6fd3367c3467eb16b068f25df8d87e5fa5700a7957d0da6b9d",
+      "focus": "7",
+      "task": "When does subsection 45A(7) exclude purely factual information?"
+    }
+  ]
+}

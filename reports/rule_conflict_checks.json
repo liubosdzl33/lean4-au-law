@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "807a0a52848cdcb7de5759804fd972bb54f77de37d346918a4ac67be2fe5f768",
+  "scenarios_sha256": "e6e3a6d83949b2f9d70a5476f0182a829d08bd5ceda06dff8f830a5f716cf44d",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -26489,6 +26489,272 @@
           "source_key": "freedom-of-information-act-1982",
           "provision": "31",
           "sha256": "6f7101cc0938de274b8618dae06d67cabc0932eafe69d832877d76e451a1ee21"
+        }
+      ]
+    },
+    {
+      "id": "foi-secrecy-personal-exception-versus-prohibition",
+      "interpretation": "The own-information exception and the specified prohibitions in subsections 38(3) and (3A) cannot both apply.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 3,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "foi_secrecy_personal_exception",
+          "source_key": "freedom-of-information-act-1982",
+          "provision": "38",
+          "sha256": "0dc5a76ece910abc25cd65b5682ddb7b6260584fb5bcf47d1a667c40d32ae795"
+        },
+        {
+          "id": "foi_secrecy_personal_prohibition",
+          "source_key": "freedom-of-information-act-1982",
+          "provision": "38",
+          "sha256": "8be0975fa5fd141ca17c0964d58595f26983395ae4eb75914b7e960f668b6bb9"
+        }
+      ]
+    },
+    {
+      "id": "foi-privilege-waived",
+      "interpretation": "Waiver by the entitled person prevents the privilege exemption.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "foi_privilege_exempt",
+          "source_key": "freedom-of-information-act-1982",
+          "provision": "42",
+          "sha256": "e75172d2f99a8c8728f3dd46bfaebc000c4dc7f1588631748bdc28bf5236ad0f"
+        },
+        {
+          "id": "foi_privilege_waiver",
+          "source_key": "freedom-of-information-act-1982",
+          "provision": "42",
+          "sha256": "b75f67665ae34c9ee2b18cf29bb40755596526a895c109e108392831c44bca20"
+        }
+      ]
+    },
+    {
+      "id": "foi-privilege-operational-only",
+      "interpretation": "Operational information alone cannot establish the privilege exemption.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "foi_privilege_exempt",
+          "source_key": "freedom-of-information-act-1982",
+          "provision": "42",
+          "sha256": "e75172d2f99a8c8728f3dd46bfaebc000c4dc7f1588631748bdc28bf5236ad0f"
+        },
+        {
+          "id": "foi_privilege_operational_only",
+          "source_key": "freedom-of-information-act-1982",
+          "provision": "42",
+          "sha256": "10c117b013ca1e33b6ca0bdac6af4da6f786e711ea441ab785a597b855a204b8"
+        }
+      ]
+    },
+    {
+      "id": "foi-confidence-internal-exception",
+      "interpretation": "The internal deliberative exception defeats section 45(1) where its conditions are satisfied.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "foi_confidence_exempt",
+          "source_key": "freedom-of-information-act-1982",
+          "provision": "45",
+          "sha256": "7956f3abc99aca6a13f8dcd0dbe01325494afbe49a9f741bb01c6a9a10741761"
+        }
+      ]
+    },
+    {
+      "id": "foi-pbo-request-disclosed",
+      "interpretation": "Disclosure by the requesting member defeats the subsection 45A(3) ground.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "foi_pbo_request_revealed",
+          "source_key": "freedom-of-information-act-1982",
+          "provision": "45A",
+          "sha256": "cd459f37e6aaeb266c4de9641d395c5c79f4a90c325e72c34dd854842384ec92"
+        }
+      ]
+    },
+    {
+      "id": "foi-trade-own-information",
+      "interpretation": "The specified requester-only exception prevents the section 47 exemption.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "foi_trade_exempt",
+          "source_key": "freedom-of-information-act-1982",
+          "provision": "47",
+          "sha256": "6c175ca170d8cb832999d555d9a165b30e04250c1b53b25fb8a92664fca304ec"
+        }
+      ]
+    },
+    {
+      "id": "foi-elector-own-information",
+      "interpretation": "The elector-specific exception prevents exemption in relation to that elector.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "foi_electoral_exempt",
+          "source_key": "freedom-of-information-act-1982",
+          "provision": "47A",
+          "sha256": "b417c370ce113f0f3c7aa7e6d0426eb54ee3a2c75768bba2f743dc554d84dba2"
+        }
+      ]
+    },
+    {
+      "id": "foi-deliberative-report-exception",
+      "interpretation": "A report within subsection 47C(3) is excluded from that conditional exemption.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "foi_deliberative_conditionally_exempt",
+          "source_key": "freedom-of-information-act-1982",
+          "provision": "47C",
+          "sha256": "56280294bd2ca43b69267b09f726f1a3d9f88fccfb1c5e0bfa639a0291457057"
+        }
+      ]
+    },
+    {
+      "id": "foi-state-conditional-without-public-interest",
+      "interpretation": "A section 47B conditional exemption alone does not remove the access requirement.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 3,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "foi_access_not_required_exemption",
+          "source_key": "freedom-of-information-act-1982",
+          "provision": "11A",
+          "sha256": "28e669a24b36a9537b0fb439cc483f3b3ad95490226fb3daff58851d69deae0c"
+        }
+      ]
+    },
+    {
+      "id": "foi-privilege-and-confidence-overlap",
+      "interpretation": "Privilege and breach-of-confidence grounds can independently apply to the same document.",
+      "expect": "overlap",
+      "assignments": 32,
+      "enabled": 4,
+      "barred": 8,
+      "overlap": 1,
+      "witnesses": [
+        {
+          "privileged": true,
+          "waived": false,
+          "operational": false,
+          "base": true,
+          "exception": false
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "foi_confidence_exempt",
+          "source_key": "freedom-of-information-act-1982",
+          "provision": "45",
+          "sha256": "7956f3abc99aca6a13f8dcd0dbe01325494afbe49a9f741bb01c6a9a10741761"
+        },
+        {
+          "id": "foi_privilege_exempt",
+          "source_key": "freedom-of-information-act-1982",
+          "provision": "42",
+          "sha256": "e75172d2f99a8c8728f3dd46bfaebc000c4dc7f1588631748bdc28bf5236ad0f"
+        }
+      ]
+    },
+    {
+      "id": "foi-state-and-deliberative-overlap",
+      "interpretation": "Sections 47B and 47C can both apply. The public-interest assessment remains separate.",
+      "expect": "overlap",
+      "assignments": 16,
+      "enabled": 12,
+      "barred": 4,
+      "overlap": 3,
+      "witnesses": [
+        {
+          "damage": false,
+          "confidence": true,
+          "matter": true,
+          "exception": false
+        },
+        {
+          "damage": true,
+          "confidence": false,
+          "matter": true,
+          "exception": false
+        },
+        {
+          "damage": true,
+          "confidence": true,
+          "matter": true,
+          "exception": false
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "foi_deliberative_conditionally_exempt",
+          "source_key": "freedom-of-information-act-1982",
+          "provision": "47C",
+          "sha256": "56280294bd2ca43b69267b09f726f1a3d9f88fccfb1c5e0bfa639a0291457057"
+        },
+        {
+          "id": "foi_state_conditionally_exempt",
+          "source_key": "freedom-of-information-act-1982",
+          "provision": "47B",
+          "sha256": "e3a2ba46da8eeb9513df42f4ca7221ba7496f5e750dafb986ed89108ba300aae"
         }
       ]
     }

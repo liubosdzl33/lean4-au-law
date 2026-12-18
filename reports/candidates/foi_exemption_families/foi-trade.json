@@ -1,0 +1,108 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T08:02:00.748339+00:00",
+  "source": {
+    "key": "freedom-of-information-act-1982",
+    "title": "Freedom of Information Act 1982",
+    "version_id": "C2026C00433",
+    "url": "https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub",
+    "sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e"
+  },
+  "provision": "47",
+  "provision_key": "v3:70d3661b9e8a0ea93a2b1009fc3c24eef97f1e4e3c25b7fea23026af9c5c5c6f",
+  "locator": "Part IV — Exempt documents / Division 2 — Exemptions / section 47 Documents disclosing trade secrets or commercially valuable information",
+  "extractor_version": 5,
+  "provision_sha256": "0e7798e07f055334385474bbff738d40e4b62a7d08bfb925a69e8972943061f0",
+  "focus": "1",
+  "focus_span": {
+    "start": 75,
+    "end": 348,
+    "sha256": "2465ae2cf71c6f9b1818a8ff2c8067584ef0b40a8691a0ffcb536bb6df5aa40f"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When does subsection 47(1) exempt commercially valuable information?",
+  "usage": {
+    "elapsed_ms": 2043.09,
+    "prompt_sha256": "34090d38fb82df384c214f8c3e227f9d80ba8a9ee3c9d534a80d1332d2d679cf",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 541,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 154,
+    "load_duration_ns": 129724396
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2205.15,
+        "prompt_sha256": "39e2b4254f3f4ce8f557f85138d1f9a095fedb7b5514e67e2ff555f6cdc2e405",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 352,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 194,
+        "load_duration_ns": 130322285
+      },
+      "validation_error": "inputs must be distinct short lowercase identifiers"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 2043.09,
+        "prompt_sha256": "34090d38fb82df384c214f8c3e227f9d80ba8a9ee3c9d534a80d1332d2d679cf",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 541,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 154,
+        "load_duration_ns": 129724396
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "exempt_under_47_1",
+    "meaning": "true means the document is exempt under subsection 47(1) of the Freedom of Information Act 1982",
+    "inputs": [
+      "trade_secrets_disclosed",
+      "commercial_value_destroyed"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "trade_secrets_disclosed",
+          "value": true
+        },
+        {
+          "input": "commercial_value_destroyed",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3",
+    "limitations": [
+      "commercial_value_not_quantified",
+      "reasonably_expected_to_be_destroyed_or_diminished_not_modelled",
+      "definition_of_trade_secrets_not_modelled",
+      "information_with_commercial_value_not_modelled"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "trade_secrets_disclosed"
+      },
+      {
+        "var": "commercial_value_destroyed"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 75,
+    "end": 347,
+    "sha256": "a93e30f923895a008c2c11cb65fcf89558fcd0843d3898cd2f82e6c2bdf21c74"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

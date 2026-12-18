@@ -1,0 +1,96 @@
+{
+  "updated_at_utc": "2026-12-18T08:02:50.178070+00:00",
+  "jobs_sha256": "e09fad29ab03a73d99de40e62ce0c456892bbe229a230cd38f081e8db71a99be",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "foi-investigation",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "636d67b86b55a2620b4b890de030b370853a3e9fbf31c5105824634d7928e58d"
+    },
+    {
+      "name": "foi-source-protection",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "8bb27640c23bca4844f41837e61cd8a16e8d806d8a62e158114874d947ff8637"
+    },
+    {
+      "name": "foi-secrecy",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "924c4f811bd1b122ed0b4161f38f12ba081939e7e473f2885b5a5cc5402fcf67"
+    },
+    {
+      "name": "foi-secrecy-access",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "223cefc36f08b0f47b1354ea0cd28501dc6007f54ec9b8cfaa8ecfe680b3a34d"
+    },
+    {
+      "name": "foi-privilege",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "b83f4df4dfed1c4594d3de4e2ea3da908ff9abd85a21e3ac844e5cf7209247f9"
+    },
+    {
+      "name": "foi-operational",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 444, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 411, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: input does not affect the predicate: info_causes_exemption\n",
+      "failure_report": "reports/candidates/foi_exemption_families/foi-operational.foi_exemption_families_checkpoint.e09fad29ab03.failure.json",
+      "failure_report_sha256": "787253104152c3a61087d6c6727a2945d6cb98dced07af96e5d9471773b4f762"
+    },
+    {
+      "name": "foi-confidence",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "333f31c83822391f71f42ca31c9932e81ee01559b36310aa73ced445702b2f7f"
+    },
+    {
+      "name": "foi-confidence-exception",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "6b59b9257e13762fee5fb18067ad47e042160d599922c4718b7ef66d11186be2"
+    },
+    {
+      "name": "foi-pbo-purpose",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "7236dea29c6d471488f5d24c79826608f62211367e84034b3de7c0d28bd0b969"
+    },
+    {
+      "name": "foi-pbo-factual",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 444, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 411, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: inputs must be distinct short lowercase identifiers\n",
+      "failure_report": "reports/candidates/foi_exemption_families/foi-pbo-factual.foi_exemption_families_checkpoint.e09fad29ab03.failure.json",
+      "failure_report_sha256": "09848b638c10d55c9009ca972291dcb5c7ef8ccab65b9d9e39cc887546b5db09"
+    },
+    {
+      "name": "foi-contempt",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "9d0525bdf4ac6ea655af0442b3ea2cf25eaef8cf77962bdf7e0c9f83a7ce665e"
+    },
+    {
+      "name": "foi-trade",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "bd2c5f123a2d95e06c25dfd0780dd72e76c1648f43b0be992eb1ee14a6c58a6d"
+    },
+    {
+      "name": "foi-business-own",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "e32219e97e06d077a461b54996fff8279b23f2732af40eb0b3181e32974dbec8"
+    },
+    {
+      "name": "foi-electoral-own",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "ad6b94d4c480b29fbf7dc72b149f154135ed66edf6eece8aa5d6d640f7e348fb"
+    },
+    {
+      "name": "foi-state-relations",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "df62e25211d07b403036bc1e057825f64d5a31ff9de7936bf01210b5d64661d2"
+    },
+    {
+      "name": "foi-deliberative",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "1ba7d9b38e5b83c406d3fa4482b4da9ec5b3eadeffe71530c9e108c0f8fb5549"
+    },
+    {
+      "name": "foi-deliberative-exception",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "9f433134c545313755bcf6795e137648f51bf89c308e45af406f4ecb2ce2d3b5"
+    }
+  ]
+}

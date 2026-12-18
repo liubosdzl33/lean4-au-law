@@ -1,0 +1,141 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T08:00:59.873727+00:00",
+  "source": {
+    "key": "freedom-of-information-act-1982",
+    "title": "Freedom of Information Act 1982",
+    "version_id": "C2026C00433",
+    "url": "https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub",
+    "sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e"
+  },
+  "provision": "38",
+  "provision_key": "v3:2e297ab25796e8f5473500d1fbd2b1979096514d0f3a88618f6172630bf9679c",
+  "locator": "Part IV — Exempt documents / Division 2 — Exemptions / section 38 Documents to which secrecy provisions of enactments apply",
+  "extractor_version": 5,
+  "provision_sha256": "fe0c8855ec95d7ed44201e42f36e6229f5088069395f493c3618b339595ff587",
+  "focus": "1",
+  "focus_span": {
+    "start": 61,
+    "end": 529,
+    "sha256": "279165095e3522970431700b1a05abf12df53006a06ad922e6ac6eefb0807d59"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When does subsection 38(1) exempt a document subject to a secrecy provision?",
+  "usage": {
+    "elapsed_ms": 3400.99,
+    "prompt_sha256": "c4747b323dc385b7686357ebb21eb52e698140b6fae64d801e981afaa71c20af",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 411,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 288,
+    "load_duration_ns": 139237121
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 3400.99,
+        "prompt_sha256": "c4747b323dc385b7686357ebb21eb52e698140b6fae64d801e981afaa71c20af",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 411,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 288,
+        "load_duration_ns": 139237121
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "exempt_under_38_1",
+    "meaning": "true means the document is exempt under subsection 38(1) of the Freedom of Information Act 1982",
+    "inputs": [
+      "prohibition_under_enactment",
+      "schedule_3_provision",
+      "section_38_applied",
+      "other_provision_applied"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "prohibition_under_enactment",
+          "value": true
+        },
+        {
+          "input": "schedule_3_provision",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "prohibition_under_enactment",
+          "value": true
+        },
+        {
+          "input": "section_38_applied",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "prohibition_under_enactment",
+          "value": true
+        },
+        {
+          "input": "other_provision_applied",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3, L4, L5",
+    "limitations": [
+      "does not model the application of subsection (1A) which may override this exemption",
+      "does not model the specific content of Schedule 3",
+      "does not model the legal interpretation of 'provision' or 'enactment'"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "prohibition_under_enactment"
+          },
+          {
+            "var": "schedule_3_provision"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "prohibition_under_enactment"
+          },
+          {
+            "var": "section_38_applied"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "prohibition_under_enactment"
+          },
+          {
+            "var": "other_provision_applied"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 61,
+    "end": 528,
+    "sha256": "64afbe3c6b4bc4e838ad2588051185c45eedfb1d1df57e399bc40cfb29fee283"
+  },
+  "truth_table_rows": 16,
+  "true_rows": 7,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

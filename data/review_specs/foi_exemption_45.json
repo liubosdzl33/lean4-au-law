@@ -1,0 +1,100 @@
+{
+  "source_key": "freedom-of-information-act-1982",
+  "version_id": "C2026C00433",
+  "source_sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e",
+  "provision": "45",
+  "provision_key": "v3:34df8669ae2291da729799a0e0ffcadb56900aa34634bbb190a417f8cc871f80",
+  "provision_sha256": "2c1c2bfa486f6f1879d75e3cc737c4c5340d3e56a1442d7a3b48eeb75741229d",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "45": {
+      "start": 0,
+      "end": 958,
+      "sha256": "2c1c2bfa486f6f1879d75e3cc737c4c5340d3e56a1442d7a3b48eeb75741229d"
+    }
+  },
+  "rules": [
+    {
+      "id": "foi_confidence_base",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "actionWouldLie",
+        "thirdPartyClaimant"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "actionWouldLie"
+          },
+          {
+            "var": "thirdPartyClaimant"
+          }
+        ]
+      },
+      "review_note": "Subsection 45(1) requires disclosure to found a breach-of-confidence action by a person other than an agency or the Commonwealth.",
+      "passage_ids": [
+        "45"
+      ]
+    },
+    {
+      "id": "foi_confidence_internal_exception",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "deliberativeOrButForExceptions",
+        "officiallyPrepared",
+        "agencyAffairs",
+        "externalConfidenceOwed"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "deliberativeOrButForExceptions"
+          },
+          {
+            "var": "officiallyPrepared"
+          },
+          {
+            "var": "agencyAffairs"
+          },
+          {
+            "not": {
+              "var": "externalConfidenceOwed"
+            }
+          }
+        ]
+      },
+      "review_note": "Subsection 45(2) excludes specified internally prepared deliberative documents unless confidence is owed to a person or body outside the listed governmental capacities.",
+      "passage_ids": [
+        "45"
+      ]
+    },
+    {
+      "id": "foi_confidence_exempt",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "base",
+        "exception"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "base"
+          },
+          {
+            "not": {
+              "var": "exception"
+            }
+          }
+        ]
+      },
+      "review_note": "Subsection 45(1) operates subject to the exception in subsection (2).",
+      "passage_ids": [
+        "45"
+      ]
+    }
+  ]
+}

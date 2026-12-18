@@ -1,0 +1,96 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T08:02:18.718132+00:00",
+  "source": {
+    "key": "freedom-of-information-act-1982",
+    "title": "Freedom of Information Act 1982",
+    "version_id": "C2026C00433",
+    "url": "https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub",
+    "sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e"
+  },
+  "provision": "47A",
+  "provision_key": "v3:102b760f2e193bac5c40e76bd6c5091195160a2cbcab70545da3fc4acbdecd04",
+  "locator": "Part IV — Exempt documents / Division 2 — Exemptions / section 47A Electoral rolls and related documents",
+  "extractor_version": 5,
+  "provision_sha256": "571b73bf91149596088ebac8f3d293da0024e35e240741d692d4169611cb1de9",
+  "focus": "3",
+  "focus_span": {
+    "start": 1117,
+    "end": 1249,
+    "sha256": "3127e5877d78dbb2c77fe6b5a73202b809a59c6ce5ee89a67bb43af62810e770"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When does subsection 47A(3) exclude an elector’s own particulars from exemption?",
+  "usage": {
+    "elapsed_ms": 1366.24,
+    "prompt_sha256": "5c79f10b406041616fda5fc08550d76869b19134ca047687f62d24747c34695d",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 324,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 116,
+    "load_duration_ns": 133132537
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1366.24,
+        "prompt_sha256": "5c79f10b406041616fda5fc08550d76869b19134ca047687f62d24747c34695d",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 324,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 116,
+        "load_duration_ns": 133132537
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "excludes_elector_particulars",
+    "meaning": "true means the elector's own particulars are excluded from exemption",
+    "inputs": [
+      "elector_particulars",
+      "exemption_applies"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "elector_particulars",
+          "value": true
+        },
+        {
+          "input": "exemption_applies",
+          "value": false
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the definition of 'elector'",
+      "does not model the definition of 'exempt document'"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "elector_particulars"
+      },
+      {
+        "not": {
+          "var": "exemption_applies"
+        }
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 1117,
+    "end": 1248,
+    "sha256": "de2dda61073a7363bc35bc4719eaf51826cff0fb8cfdc3e9cd191c58ada0a663"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

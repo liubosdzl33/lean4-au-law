@@ -1,0 +1,91 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T08:03:44.014938+00:00",
+  "source": {
+    "key": "freedom-of-information-act-1982",
+    "title": "Freedom of Information Act 1982",
+    "version_id": "C2026C00433",
+    "url": "https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub",
+    "sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e"
+  },
+  "provision": "42",
+  "provision_key": "v3:40eedbeec0d158326c6b3c13a91480d9d26580852b22aa10c14cfaeb73f8e9c6",
+  "locator": "Part IV — Exempt documents / Division 2 — Exemptions / section 42 Documents subject to legal professional privilege",
+  "extractor_version": 5,
+  "provision_sha256": "5763e0756f61bc79dd80bc0ad1255715cb604676ea45093b16b1683418bdd210",
+  "focus": "3",
+  "focus_span": {
+    "start": 442,
+    "end": 773,
+    "sha256": "f7b437e14f650cb33fb3403f113b54a880304822600a53ae1d77ff26e19a30d1"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When does operational information alone not exempt a document under subsection 42(3)?",
+  "usage": {
+    "elapsed_ms": 1613.83,
+    "prompt_sha256": "b281084b9c7af96812e5cfe3d1e80ab58993e13ec6541d307ea322143c8597af",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 382,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 135,
+    "load_duration_ns": 135092816,
+    "input_vocabulary": [
+      "privileged",
+      "operational"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1613.83,
+        "prompt_sha256": "b281084b9c7af96812e5cfe3d1e80ab58993e13ec6541d307ea322143c8597af",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 382,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 135,
+        "load_duration_ns": 135092816,
+        "input_vocabulary": [
+          "privileged",
+          "operational"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "exempt_by_operational_info",
+    "meaning": "true means the document is exempt under subsection (1) solely because of operational information",
+    "inputs": [
+      "operational"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "operational",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L3",
+    "limitations": [
+      "does not model the interaction with other exemptions in subsection (1)",
+      "does not model the requirement that the document would otherwise be exempt under subsection (1)",
+      "does not model the definition of operational information"
+    ]
+  },
+  "formula": {
+    "var": "operational"
+  },
+  "evidence_span": {
+    "start": 661,
+    "end": 721,
+    "sha256": "fb084289832e2f34bb5c36da8eeb229c6c79e9586f5c4b360dc34683bcaee85b"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

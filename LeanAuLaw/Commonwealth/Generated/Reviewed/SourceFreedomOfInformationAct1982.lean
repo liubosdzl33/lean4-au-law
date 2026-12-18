@@ -2722,6 +2722,777 @@ theorem foi_cabinet_factual_excluded_depends_on_existenceOfficiallyDisclosed :
 theorem foi_cabinet_factual_excluded_rejecting_assignment :
     foi_cabinet_factual_excluded false false false false = false := rfl
 
+/- Reviewed on 2026-12-18. Paragraph 37(1)(a) covers actual or reasonably expected prejudice to the specified investigation or enforcement and proper administration in a particular instance.
+   Source: Freedom of Information Act 1982, C2026C00433, Part IV — Exempt documents / Division 2 — Exemptions / section 37 Documents affecting enforcement of law and protection of public safety.
+   Source URL: https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub
+   Source SHA-256: 0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e
+   Extracted provision SHA-256: 2cbb4a396845beacee5fc80497691a00c7938fb394a3c30892f18e167a165959. -/
+def foi_investigation_ground (investigationPrejudiced enforcementPrejudiced : Bool) : Bool :=
+  (investigationPrejudiced || enforcementPrejudiced)
+theorem foi_investigation_ground_satisfying_assignment :
+    foi_investigation_ground false true = true := rfl
+theorem foi_investigation_ground_depends_on_investigationPrejudiced :
+    (foi_investigation_ground false false = false) ∧
+      foi_investigation_ground true false = true := by constructor <;> rfl
+theorem foi_investigation_ground_depends_on_enforcementPrejudiced :
+    (foi_investigation_ground false false = false) ∧
+      foi_investigation_ground false true = true := by constructor <;> rfl
+theorem foi_investigation_ground_rejecting_assignment :
+    foi_investigation_ground false false = false := rfl
+
+/- Reviewed on 2026-12-18. Paragraph 37(1)(b) covers disclosure or ascertainment of the existence, non-existence or identity of a confidential source connected to law enforcement or administration.
+   Source: Freedom of Information Act 1982, C2026C00433, Part IV — Exempt documents / Division 2 — Exemptions / section 37 Documents affecting enforcement of law and protection of public safety.
+   Source URL: https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub
+   Source SHA-256: 0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e
+   Extracted provision SHA-256: 2cbb4a396845beacee5fc80497691a00c7938fb394a3c30892f18e167a165959. -/
+def foi_source_ground (sourceExistenceOrIdentityExposed enforcementConnection : Bool) : Bool :=
+  (sourceExistenceOrIdentityExposed && enforcementConnection)
+theorem foi_source_ground_satisfying_assignment :
+    foi_source_ground true true = true := rfl
+theorem foi_source_ground_depends_on_sourceExistenceOrIdentityExposed :
+    (foi_source_ground false true = false) ∧
+      foi_source_ground true true = true := by constructor <;> rfl
+theorem foi_source_ground_depends_on_enforcementConnection :
+    (foi_source_ground true false = false) ∧
+      foi_source_ground true true = true := by constructor <;> rfl
+theorem foi_source_ground_rejecting_assignment :
+    foi_source_ground false false = false := rfl
+
+/- Reviewed on 2026-12-18. Paragraph 37(1)(c) includes actual or reasonably expected endangerment to life or physical safety.
+   Source: Freedom of Information Act 1982, C2026C00433, Part IV — Exempt documents / Division 2 — Exemptions / section 37 Documents affecting enforcement of law and protection of public safety.
+   Source URL: https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub
+   Source SHA-256: 0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e
+   Extracted provision SHA-256: 2cbb4a396845beacee5fc80497691a00c7938fb394a3c30892f18e167a165959. -/
+def foi_safety_ground (lifeOrPhysicalSafetyEndangered : Bool) : Bool :=
+  lifeOrPhysicalSafetyEndangered
+theorem foi_safety_ground_satisfying_assignment :
+    foi_safety_ground true = true := rfl
+theorem foi_safety_ground_depends_on_lifeOrPhysicalSafetyEndangered :
+    (foi_safety_ground false = false) ∧
+      foi_safety_ground true = true := by constructor <;> rfl
+theorem foi_safety_ground_rejecting_assignment :
+    foi_safety_ground false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection 37(2A) deems a person receiving or having received protection under a specified police program a confidential source for paragraph (1)(b). Other sources may qualify.
+   Source: Freedom of Information Act 1982, C2026C00433, Part IV — Exempt documents / Division 2 — Exemptions / section 37 Documents affecting enforcement of law and protection of public safety.
+   Source URL: https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub
+   Source SHA-256: 0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e
+   Extracted provision SHA-256: 2cbb4a396845beacee5fc80497691a00c7938fb394a3c30892f18e167a165959. -/
+def foi_protected_source_deemed (qualifyingProtectionProgram : Bool) : Bool :=
+  qualifyingProtectionProgram
+theorem foi_protected_source_deemed_satisfying_assignment :
+    foi_protected_source_deemed true = true := rfl
+theorem foi_protected_source_deemed_depends_on_qualifyingProtectionProgram :
+    (foi_protected_source_deemed false = false) ∧
+      foi_protected_source_deemed true = true := by constructor <;> rfl
+theorem foi_protected_source_deemed_rejecting_assignment :
+    foi_protected_source_deemed false = false := rfl
+
+/- Reviewed on 2026-12-18. Paragraph 37(2)(a) includes actual or reasonably expected prejudice to a fair trial or impartial adjudication of a particular case.
+   Source: Freedom of Information Act 1982, C2026C00433, Part IV — Exempt documents / Division 2 — Exemptions / section 37 Documents affecting enforcement of law and protection of public safety.
+   Source URL: https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub
+   Source SHA-256: 0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e
+   Extracted provision SHA-256: 2cbb4a396845beacee5fc80497691a00c7938fb394a3c30892f18e167a165959. -/
+def foi_trial_ground (fairTrialPrejudiced impartialAdjudicationPrejudiced : Bool) : Bool :=
+  (fairTrialPrejudiced || impartialAdjudicationPrejudiced)
+theorem foi_trial_ground_satisfying_assignment :
+    foi_trial_ground false true = true := rfl
+theorem foi_trial_ground_depends_on_fairTrialPrejudiced :
+    (foi_trial_ground false false = false) ∧
+      foi_trial_ground true false = true := by constructor <;> rfl
+theorem foi_trial_ground_depends_on_impartialAdjudicationPrejudiced :
+    (foi_trial_ground false false = false) ∧
+      foi_trial_ground false true = true := by constructor <;> rfl
+theorem foi_trial_ground_rejecting_assignment :
+    foi_trial_ground false false = false := rfl
+
+/- Reviewed on 2026-12-18. Paragraph 37(2)(b) requires disclosure of lawful methods or procedures and actual or reasonably likely prejudice to their effectiveness.
+   Source: Freedom of Information Act 1982, C2026C00433, Part IV — Exempt documents / Division 2 — Exemptions / section 37 Documents affecting enforcement of law and protection of public safety.
+   Source URL: https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub
+   Source SHA-256: 0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e
+   Extracted provision SHA-256: 2cbb4a396845beacee5fc80497691a00c7938fb394a3c30892f18e167a165959. -/
+def foi_methods_ground (lawfulMethodsDisclosed effectivenessPrejudiced : Bool) : Bool :=
+  (lawfulMethodsDisclosed && effectivenessPrejudiced)
+theorem foi_methods_ground_satisfying_assignment :
+    foi_methods_ground true true = true := rfl
+theorem foi_methods_ground_depends_on_lawfulMethodsDisclosed :
+    (foi_methods_ground false true = false) ∧
+      foi_methods_ground true true = true := by constructor <;> rfl
+theorem foi_methods_ground_depends_on_effectivenessPrejudiced :
+    (foi_methods_ground true false = false) ∧
+      foi_methods_ground true true = true := by constructor <;> rfl
+theorem foi_methods_ground_rejecting_assignment :
+    foi_methods_ground false false = false := rfl
+
+/- Reviewed on 2026-12-18. Paragraph 37(2)(c) covers actual or reasonably expected prejudice to maintenance or enforcement of lawful public-safety methods.
+   Source: Freedom of Information Act 1982, C2026C00433, Part IV — Exempt documents / Division 2 — Exemptions / section 37 Documents affecting enforcement of law and protection of public safety.
+   Source URL: https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub
+   Source SHA-256: 0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e
+   Extracted provision SHA-256: 2cbb4a396845beacee5fc80497691a00c7938fb394a3c30892f18e167a165959. -/
+def foi_public_safety_methods_ground (lawfulPublicSafetyMethodsPrejudiced : Bool) : Bool :=
+  lawfulPublicSafetyMethodsPrejudiced
+theorem foi_public_safety_methods_ground_satisfying_assignment :
+    foi_public_safety_methods_ground true = true := rfl
+theorem foi_public_safety_methods_ground_depends_on_lawfulPublicSafetyMethodsPrejudiced :
+    (foi_public_safety_methods_ground false = false) ∧
+      foi_public_safety_methods_ground true = true := by constructor <;> rfl
+theorem foi_public_safety_methods_ground_rejecting_assignment :
+    foi_public_safety_methods_ground false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsections 37(1) and (2) provide alternative exemption grounds. Each input denotes a qualifying ground.
+   Source: Freedom of Information Act 1982, C2026C00433, Part IV — Exempt documents / Division 2 — Exemptions / section 37 Documents affecting enforcement of law and protection of public safety.
+   Source URL: https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub
+   Source SHA-256: 0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e
+   Extracted provision SHA-256: 2cbb4a396845beacee5fc80497691a00c7938fb394a3c30892f18e167a165959. -/
+def foi_enforcement_exempt (investigation source safety trial methods publicSafetyMethods : Bool) : Bool :=
+  (investigation || source || safety || trial || methods || publicSafetyMethods)
+theorem foi_enforcement_exempt_satisfying_assignment :
+    foi_enforcement_exempt false false false false false true = true := rfl
+theorem foi_enforcement_exempt_depends_on_investigation :
+    (foi_enforcement_exempt false false false false false false = false) ∧
+      foi_enforcement_exempt true false false false false false = true := by constructor <;> rfl
+theorem foi_enforcement_exempt_depends_on_source :
+    (foi_enforcement_exempt false false false false false false = false) ∧
+      foi_enforcement_exempt false true false false false false = true := by constructor <;> rfl
+theorem foi_enforcement_exempt_depends_on_safety :
+    (foi_enforcement_exempt false false false false false false = false) ∧
+      foi_enforcement_exempt false false true false false false = true := by constructor <;> rfl
+theorem foi_enforcement_exempt_depends_on_trial :
+    (foi_enforcement_exempt false false false false false false = false) ∧
+      foi_enforcement_exempt false false false true false false = true := by constructor <;> rfl
+theorem foi_enforcement_exempt_depends_on_methods :
+    (foi_enforcement_exempt false false false false false false = false) ∧
+      foi_enforcement_exempt false false false false true false = true := by constructor <;> rfl
+theorem foi_enforcement_exempt_depends_on_publicSafetyMethods :
+    (foi_enforcement_exempt false false false false false false = false) ∧
+      foi_enforcement_exempt false false false false false true = true := by constructor <;> rfl
+theorem foi_enforcement_exempt_rejecting_assignment :
+    foi_enforcement_exempt false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection 37(3) includes Commonwealth, State and Territory law.
+   Source: Freedom of Information Act 1982, C2026C00433, Part IV — Exempt documents / Division 2 — Exemptions / section 37 Documents affecting enforcement of law and protection of public safety.
+   Source URL: https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub
+   Source SHA-256: 0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e
+   Extracted provision SHA-256: 2cbb4a396845beacee5fc80497691a00c7938fb394a3c30892f18e167a165959. -/
+def foi_enforcement_law_scope (commonwealthLaw stateOrTerritoryLaw : Bool) : Bool :=
+  (commonwealthLaw || stateOrTerritoryLaw)
+theorem foi_enforcement_law_scope_satisfying_assignment :
+    foi_enforcement_law_scope false true = true := rfl
+theorem foi_enforcement_law_scope_depends_on_commonwealthLaw :
+    (foi_enforcement_law_scope false false = false) ∧
+      foi_enforcement_law_scope true false = true := by constructor <;> rfl
+theorem foi_enforcement_law_scope_depends_on_stateOrTerritoryLaw :
+    (foi_enforcement_law_scope false false = false) ∧
+      foi_enforcement_law_scope false true = true := by constructor <;> rfl
+theorem foi_enforcement_law_scope_rejecting_assignment :
+    foi_enforcement_law_scope false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection 38(1) requires a prohibition under an enactment or Norfolk Island law and Schedule 3 listing or express application of section 38, subject to (1A).
+   Source: Freedom of Information Act 1982, C2026C00433, Part IV — Exempt documents / Division 2 — Exemptions / section 38 Documents to which secrecy provisions of enactments apply.
+   Source URL: https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub
+   Source SHA-256: 0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e
+   Extracted provision SHA-256: fe0c8855ec95d7ed44201e42f36e6229f5088069395f493c3618b339595ff587. -/
+def foi_secrecy_exempt (disclosureProhibited schedule3 expressApplication : Bool) : Bool :=
+  (disclosureProhibited && (schedule3 || expressApplication))
+theorem foi_secrecy_exempt_satisfying_assignment :
+    foi_secrecy_exempt true false true = true := rfl
+theorem foi_secrecy_exempt_depends_on_disclosureProhibited :
+    (foi_secrecy_exempt false false true = false) ∧
+      foi_secrecy_exempt true false true = true := by constructor <;> rfl
+theorem foi_secrecy_exempt_depends_on_schedule3 :
+    (foi_secrecy_exempt true false false = false) ∧
+      foi_secrecy_exempt true true false = true := by constructor <;> rfl
+theorem foi_secrecy_exempt_depends_on_expressApplication :
+    (foi_secrecy_exempt true false false = false) ∧
+      foi_secrecy_exempt true false true = true := by constructor <;> rfl
+theorem foi_secrecy_exempt_rejecting_assignment :
+    foi_secrecy_exempt false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection 38(1A) preserves access under section 11 or 22 where disclosure to the requester is not prohibited by any relevant law.
+   Source: Freedom of Information Act 1982, C2026C00433, Part IV — Exempt documents / Division 2 — Exemptions / section 38 Documents to which secrecy provisions of enactments apply.
+   Source URL: https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub
+   Source SHA-256: 0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e
+   Extracted provision SHA-256: fe0c8855ec95d7ed44201e42f36e6229f5088069395f493c3618b339595ff587. -/
+def foi_secrecy_access_preserved (section38Exempt disclosureProhibitedToRequester : Bool) : Bool :=
+  (section38Exempt && (!disclosureProhibitedToRequester))
+theorem foi_secrecy_access_preserved_satisfying_assignment :
+    foi_secrecy_access_preserved true false = true := rfl
+theorem foi_secrecy_access_preserved_depends_on_section38Exempt :
+    (foi_secrecy_access_preserved false false = false) ∧
+      foi_secrecy_access_preserved true false = true := by constructor <;> rfl
+theorem foi_secrecy_access_preserved_depends_on_disclosureProhibitedToRequester :
+    (foi_secrecy_access_preserved true false = true) ∧
+      foi_secrecy_access_preserved true true = false := by constructor <;> rfl
+theorem foi_secrecy_access_preserved_rejecting_assignment :
+    foi_secrecy_access_preserved false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsections 38(2), (3) and (3A) exclude the requester’s own personal information except where the specified statutory prohibitions apply.
+   Source: Freedom of Information Act 1982, C2026C00433, Part IV — Exempt documents / Division 2 — Exemptions / section 38 Documents to which secrecy provisions of enactments apply.
+   Source URL: https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub
+   Source SHA-256: 0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e
+   Extracted provision SHA-256: fe0c8855ec95d7ed44201e42f36e6229f5088069395f493c3618b339595ff587. -/
+def foi_secrecy_personal_exception (ownPersonalInformation migration503AProhibition embryo29AProhibition : Bool) : Bool :=
+  (ownPersonalInformation && (!(migration503AProhibition || embryo29AProhibition)))
+theorem foi_secrecy_personal_exception_satisfying_assignment :
+    foi_secrecy_personal_exception true false false = true := rfl
+theorem foi_secrecy_personal_exception_depends_on_ownPersonalInformation :
+    (foi_secrecy_personal_exception false false false = false) ∧
+      foi_secrecy_personal_exception true false false = true := by constructor <;> rfl
+theorem foi_secrecy_personal_exception_depends_on_migration503AProhibition :
+    (foi_secrecy_personal_exception true false false = true) ∧
+      foi_secrecy_personal_exception true true false = false := by constructor <;> rfl
+theorem foi_secrecy_personal_exception_depends_on_embryo29AProhibition :
+    (foi_secrecy_personal_exception true false false = true) ∧
+      foi_secrecy_personal_exception true false true = false := by constructor <;> rfl
+theorem foi_secrecy_personal_exception_rejecting_assignment :
+    foi_secrecy_personal_exception false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsections 38(3) and (3A) restore section 38 to the extent of the specified prohibitions. Other subsection (1) conditions still apply.
+   Source: Freedom of Information Act 1982, C2026C00433, Part IV — Exempt documents / Division 2 — Exemptions / section 38 Documents to which secrecy provisions of enactments apply.
+   Source URL: https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub
+   Source SHA-256: 0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e
+   Extracted provision SHA-256: fe0c8855ec95d7ed44201e42f36e6229f5088069395f493c3618b339595ff587. -/
+def foi_secrecy_personal_prohibition (ownPersonalInformation migration503AProhibition embryo29AProhibition : Bool) : Bool :=
+  (ownPersonalInformation && (migration503AProhibition || embryo29AProhibition))
+theorem foi_secrecy_personal_prohibition_satisfying_assignment :
+    foi_secrecy_personal_prohibition true false true = true := rfl
+theorem foi_secrecy_personal_prohibition_depends_on_ownPersonalInformation :
+    (foi_secrecy_personal_prohibition false false true = false) ∧
+      foi_secrecy_personal_prohibition true false true = true := by constructor <;> rfl
+theorem foi_secrecy_personal_prohibition_depends_on_migration503AProhibition :
+    (foi_secrecy_personal_prohibition true false false = false) ∧
+      foi_secrecy_personal_prohibition true true false = true := by constructor <;> rfl
+theorem foi_secrecy_personal_prohibition_depends_on_embryo29AProhibition :
+    (foi_secrecy_personal_prohibition true false false = false) ∧
+      foi_secrecy_personal_prohibition true false true = true := by constructor <;> rfl
+theorem foi_secrecy_personal_prohibition_rejecting_assignment :
+    foi_secrecy_personal_prohibition false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Section 42 protects legal professional privilege unless waived or based solely on operational information within subsection (3).
+   Source: Freedom of Information Act 1982, C2026C00433, Part IV — Exempt documents / Division 2 — Exemptions / section 42 Documents subject to legal professional privilege.
+   Source URL: https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub
+   Source SHA-256: 0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e
+   Extracted provision SHA-256: 5763e0756f61bc79dd80bc0ad1255715cb604676ea45093b16b1683418bdd210. -/
+def foi_privilege_exempt (privileged waived solelyOperational : Bool) : Bool :=
+  (privileged && (!waived) && (!solelyOperational))
+theorem foi_privilege_exempt_satisfying_assignment :
+    foi_privilege_exempt true false false = true := rfl
+theorem foi_privilege_exempt_depends_on_privileged :
+    (foi_privilege_exempt false false false = false) ∧
+      foi_privilege_exempt true false false = true := by constructor <;> rfl
+theorem foi_privilege_exempt_depends_on_waived :
+    (foi_privilege_exempt true false false = true) ∧
+      foi_privilege_exempt true true false = false := by constructor <;> rfl
+theorem foi_privilege_exempt_depends_on_solelyOperational :
+    (foi_privilege_exempt true false false = true) ∧
+      foi_privilege_exempt true false true = false := by constructor <;> rfl
+theorem foi_privilege_exempt_rejecting_assignment :
+    foi_privilege_exempt false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection 42(2) excludes exemption on this ground if the person entitled to claim privilege waives it.
+   Source: Freedom of Information Act 1982, C2026C00433, Part IV — Exempt documents / Division 2 — Exemptions / section 42 Documents subject to legal professional privilege.
+   Source URL: https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub
+   Source SHA-256: 0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e
+   Extracted provision SHA-256: 5763e0756f61bc79dd80bc0ad1255715cb604676ea45093b16b1683418bdd210. -/
+def foi_privilege_waiver (privileged waiverByEntitledPerson : Bool) : Bool :=
+  (privileged && waiverByEntitledPerson)
+theorem foi_privilege_waiver_satisfying_assignment :
+    foi_privilege_waiver true true = true := rfl
+theorem foi_privilege_waiver_depends_on_privileged :
+    (foi_privilege_waiver false true = false) ∧
+      foi_privilege_waiver true true = true := by constructor <;> rfl
+theorem foi_privilege_waiver_depends_on_waiverByEntitledPerson :
+    (foi_privilege_waiver true false = false) ∧
+      foi_privilege_waiver true true = true := by constructor <;> rfl
+theorem foi_privilege_waiver_rejecting_assignment :
+    foi_privilege_waiver false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection 42(3) prevents exemption solely because the relevant privileged information is operational information of an agency.
+   Source: Freedom of Information Act 1982, C2026C00433, Part IV — Exempt documents / Division 2 — Exemptions / section 42 Documents subject to legal professional privilege.
+   Source URL: https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub
+   Source SHA-256: 0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e
+   Extracted provision SHA-256: 5763e0756f61bc79dd80bc0ad1255715cb604676ea45093b16b1683418bdd210. -/
+def foi_privilege_operational_only (otherwisePrivileged operationalInformationOnlyReason : Bool) : Bool :=
+  (otherwisePrivileged && operationalInformationOnlyReason)
+theorem foi_privilege_operational_only_satisfying_assignment :
+    foi_privilege_operational_only true true = true := rfl
+theorem foi_privilege_operational_only_depends_on_otherwisePrivileged :
+    (foi_privilege_operational_only false true = false) ∧
+      foi_privilege_operational_only true true = true := by constructor <;> rfl
+theorem foi_privilege_operational_only_depends_on_operationalInformationOnlyReason :
+    (foi_privilege_operational_only true false = false) ∧
+      foi_privilege_operational_only true true = true := by constructor <;> rfl
+theorem foi_privilege_operational_only_rejecting_assignment :
+    foi_privilege_operational_only false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection 45(1) requires disclosure to found a breach-of-confidence action by a person other than an agency or the Commonwealth.
+   Source: Freedom of Information Act 1982, C2026C00433, Part IV — Exempt documents / Division 2 — Exemptions / section 45 Documents containing material obtained in confidence.
+   Source URL: https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub
+   Source SHA-256: 0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e
+   Extracted provision SHA-256: 2c1c2bfa486f6f1879d75e3cc737c4c5340d3e56a1442d7a3b48eeb75741229d. -/
+def foi_confidence_base (actionWouldLie thirdPartyClaimant : Bool) : Bool :=
+  (actionWouldLie && thirdPartyClaimant)
+theorem foi_confidence_base_satisfying_assignment :
+    foi_confidence_base true true = true := rfl
+theorem foi_confidence_base_depends_on_actionWouldLie :
+    (foi_confidence_base false true = false) ∧
+      foi_confidence_base true true = true := by constructor <;> rfl
+theorem foi_confidence_base_depends_on_thirdPartyClaimant :
+    (foi_confidence_base true false = false) ∧
+      foi_confidence_base true true = true := by constructor <;> rfl
+theorem foi_confidence_base_rejecting_assignment :
+    foi_confidence_base false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection 45(2) excludes specified internally prepared deliberative documents unless confidence is owed to a person or body outside the listed governmental capacities.
+   Source: Freedom of Information Act 1982, C2026C00433, Part IV — Exempt documents / Division 2 — Exemptions / section 45 Documents containing material obtained in confidence.
+   Source URL: https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub
+   Source SHA-256: 0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e
+   Extracted provision SHA-256: 2c1c2bfa486f6f1879d75e3cc737c4c5340d3e56a1442d7a3b48eeb75741229d. -/
+def foi_confidence_internal_exception (deliberativeOrButForExceptions officiallyPrepared agencyAffairs externalConfidenceOwed : Bool) : Bool :=
+  (deliberativeOrButForExceptions && officiallyPrepared && agencyAffairs && (!externalConfidenceOwed))
+theorem foi_confidence_internal_exception_satisfying_assignment :
+    foi_confidence_internal_exception true true true false = true := rfl
+theorem foi_confidence_internal_exception_depends_on_deliberativeOrButForExceptions :
+    (foi_confidence_internal_exception false true true false = false) ∧
+      foi_confidence_internal_exception true true true false = true := by constructor <;> rfl
+theorem foi_confidence_internal_exception_depends_on_officiallyPrepared :
+    (foi_confidence_internal_exception true false true false = false) ∧
+      foi_confidence_internal_exception true true true false = true := by constructor <;> rfl
+theorem foi_confidence_internal_exception_depends_on_agencyAffairs :
+    (foi_confidence_internal_exception true true false false = false) ∧
+      foi_confidence_internal_exception true true true false = true := by constructor <;> rfl
+theorem foi_confidence_internal_exception_depends_on_externalConfidenceOwed :
+    (foi_confidence_internal_exception true true true false = true) ∧
+      foi_confidence_internal_exception true true true true = false := by constructor <;> rfl
+theorem foi_confidence_internal_exception_rejecting_assignment :
+    foi_confidence_internal_exception false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection 45(1) operates subject to the exception in subsection (2).
+   Source: Freedom of Information Act 1982, C2026C00433, Part IV — Exempt documents / Division 2 — Exemptions / section 45 Documents containing material obtained in confidence.
+   Source URL: https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub
+   Source SHA-256: 0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e
+   Extracted provision SHA-256: 2c1c2bfa486f6f1879d75e3cc737c4c5340d3e56a1442d7a3b48eeb75741229d. -/
+def foi_confidence_exempt (base exception : Bool) : Bool :=
+  (base && (!exception))
+theorem foi_confidence_exempt_satisfying_assignment :
+    foi_confidence_exempt true false = true := rfl
+theorem foi_confidence_exempt_depends_on_base :
+    (foi_confidence_exempt false false = false) ∧
+      foi_confidence_exempt true false = true := by constructor <;> rfl
+theorem foi_confidence_exempt_depends_on_exception :
+    (foi_confidence_exempt true false = true) ∧
+      foi_confidence_exempt true true = false := by constructor <;> rfl
+theorem foi_confidence_exempt_rejecting_assignment :
+    foi_confidence_exempt false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection 45A(8) requires a specified Parliamentary Service Act request with the specified confidentiality direction.
+   Source: Freedom of Information Act 1982, C2026C00433, Part IV — Exempt documents / Division 2 — Exemptions / section 45A Parliamentary Budget Office documents.
+   Source URL: https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub
+   Source SHA-256: 0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e
+   Extracted provision SHA-256: 29f7a4b4c8dac96150648be102c3ec85f4f1fecb082b6174f0a1678a82fe9538. -/
+def foi_pbo_confidential_request (qualifyingRequest confidentialityDirection : Bool) : Bool :=
+  (qualifyingRequest && confidentialityDirection)
+theorem foi_pbo_confidential_request_satisfying_assignment :
+    foi_pbo_confidential_request true true = true := rfl
+theorem foi_pbo_confidential_request_depends_on_qualifyingRequest :
+    (foi_pbo_confidential_request false true = false) ∧
+      foi_pbo_confidential_request true true = true := by constructor <;> rfl
+theorem foi_pbo_confidential_request_depends_on_confidentialityDirection :
+    (foi_pbo_confidential_request true false = false) ∧
+      foi_pbo_confidential_request true true = true := by constructor <;> rfl
+theorem foi_pbo_confidential_request_rejecting_assignment :
+    foi_pbo_confidential_request false false = false := rfl
+
+/- Reviewed on 2026-12-18. Paragraph 45A(1)(a) requires PBO or Officer origin and response to or other relation to a confidential request.
+   Source: Freedom of Information Act 1982, C2026C00433, Part IV — Exempt documents / Division 2 — Exemptions / section 45A Parliamentary Budget Office documents.
+   Source URL: https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub
+   Source SHA-256: 0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e
+   Extracted provision SHA-256: 29f7a4b4c8dac96150648be102c3ec85f4f1fecb082b6174f0a1678a82fe9538. -/
+def foi_pbo_origin (pboOrigin relatesToConfidentialRequest : Bool) : Bool :=
+  (pboOrigin && relatesToConfidentialRequest)
+theorem foi_pbo_origin_satisfying_assignment :
+    foi_pbo_origin true true = true := rfl
+theorem foi_pbo_origin_depends_on_pboOrigin :
+    (foi_pbo_origin false true = false) ∧
+      foi_pbo_origin true true = true := by constructor <;> rfl
+theorem foi_pbo_origin_depends_on_relatesToConfidentialRequest :
+    (foi_pbo_origin true false = false) ∧
+      foi_pbo_origin true true = true := by constructor <;> rfl
+theorem foi_pbo_origin_rejecting_assignment :
+    foi_pbo_origin false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection 45A(1) includes origin, dominant information purpose, response to a further-information request and drafts. Inputs denote the full respective grounds.
+   Source: Freedom of Information Act 1982, C2026C00433, Part IV — Exempt documents / Division 2 — Exemptions / section 45A Parliamentary Budget Office documents.
+   Source URL: https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub
+   Source SHA-256: 0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e
+   Extracted provision SHA-256: 29f7a4b4c8dac96150648be102c3ec85f4f1fecb082b6174f0a1678a82fe9538. -/
+def foi_pbo_general (originGround dominantPurposeGround furtherInformationGround draftOfQualifying : Bool) : Bool :=
+  (originGround || dominantPurposeGround || furtherInformationGround || draftOfQualifying)
+theorem foi_pbo_general_satisfying_assignment :
+    foi_pbo_general false false false true = true := rfl
+theorem foi_pbo_general_depends_on_originGround :
+    (foi_pbo_general false false false false = false) ∧
+      foi_pbo_general true false false false = true := by constructor <;> rfl
+theorem foi_pbo_general_depends_on_dominantPurposeGround :
+    (foi_pbo_general false false false false = false) ∧
+      foi_pbo_general false true false false = true := by constructor <;> rfl
+theorem foi_pbo_general_depends_on_furtherInformationGround :
+    (foi_pbo_general false false false false = false) ∧
+      foi_pbo_general false false true false = true := by constructor <;> rfl
+theorem foi_pbo_general_depends_on_draftOfQualifying :
+    (foi_pbo_general false false false false = false) ∧
+      foi_pbo_general false false false true = true := by constructor <;> rfl
+theorem foi_pbo_general_rejecting_assignment :
+    foi_pbo_general false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection 45A(2) applies to the extent of a copy, part or extract of a subsection (1) document.
+   Source: Freedom of Information Act 1982, C2026C00433, Part IV — Exempt documents / Division 2 — Exemptions / section 45A Parliamentary Budget Office documents.
+   Source URL: https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub
+   Source SHA-256: 0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e
+   Extracted provision SHA-256: 29f7a4b4c8dac96150648be102c3ec85f4f1fecb082b6174f0a1678a82fe9538. -/
+def foi_pbo_copy_extent (copyPartOrExtract sourceUnderOne : Bool) : Bool :=
+  (copyPartOrExtract && sourceUnderOne)
+theorem foi_pbo_copy_extent_satisfying_assignment :
+    foi_pbo_copy_extent true true = true := rfl
+theorem foi_pbo_copy_extent_depends_on_copyPartOrExtract :
+    (foi_pbo_copy_extent false true = false) ∧
+      foi_pbo_copy_extent true true = true := by constructor <;> rfl
+theorem foi_pbo_copy_extent_depends_on_sourceUnderOne :
+    (foi_pbo_copy_extent true false = false) ∧
+      foi_pbo_copy_extent true true = true := by constructor <;> rfl
+theorem foi_pbo_copy_extent_rejecting_assignment :
+    foi_pbo_copy_extent false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection 45A(3) protects information revealing a confidential request unless the requesting Senator or Member disclosed its existence.
+   Source: Freedom of Information Act 1982, C2026C00433, Part IV — Exempt documents / Division 2 — Exemptions / section 45A Parliamentary Budget Office documents.
+   Source URL: https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub
+   Source SHA-256: 0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e
+   Extracted provision SHA-256: 29f7a4b4c8dac96150648be102c3ec85f4f1fecb082b6174f0a1678a82fe9538. -/
+def foi_pbo_request_revealed (revealsConfidentialRequest disclosedByRequestingMember : Bool) : Bool :=
+  (revealsConfidentialRequest && (!disclosedByRequestingMember))
+theorem foi_pbo_request_revealed_satisfying_assignment :
+    foi_pbo_request_revealed true false = true := rfl
+theorem foi_pbo_request_revealed_depends_on_revealsConfidentialRequest :
+    (foi_pbo_request_revealed false false = false) ∧
+      foi_pbo_request_revealed true false = true := by constructor <;> rfl
+theorem foi_pbo_request_revealed_depends_on_disclosedByRequestingMember :
+    (foi_pbo_request_revealed true false = true) ∧
+      foi_pbo_request_revealed true true = false := by constructor <;> rfl
+theorem foi_pbo_request_revealed_rejecting_assignment :
+    foi_pbo_request_revealed false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsections 45A(5) and (6) exclude information made public by the Officer under the specified provisions or by the requesting Senator or Member.
+   Source: Freedom of Information Act 1982, C2026C00433, Part IV — Exempt documents / Division 2 — Exemptions / section 45A Parliamentary Budget Office documents.
+   Source URL: https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub
+   Source SHA-256: 0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e
+   Extracted provision SHA-256: 29f7a4b4c8dac96150648be102c3ec85f4f1fecb082b6174f0a1678a82fe9538. -/
+def foi_pbo_public_information (publishedByOfficerUnderSpecifiedProvisions publishedByRequestingMember : Bool) : Bool :=
+  (publishedByOfficerUnderSpecifiedProvisions || publishedByRequestingMember)
+theorem foi_pbo_public_information_satisfying_assignment :
+    foi_pbo_public_information false true = true := rfl
+theorem foi_pbo_public_information_depends_on_publishedByOfficerUnderSpecifiedProvisions :
+    (foi_pbo_public_information false false = false) ∧
+      foi_pbo_public_information true false = true := by constructor <;> rfl
+theorem foi_pbo_public_information_depends_on_publishedByRequestingMember :
+    (foi_pbo_public_information false false = false) ∧
+      foi_pbo_public_information false true = true := by constructor <;> rfl
+theorem foi_pbo_public_information_rejecting_assignment :
+    foi_pbo_public_information false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection 45A(7) excludes factual material unless disclosure reveals the existence of an undisclosed confidential request.
+   Source: Freedom of Information Act 1982, C2026C00433, Part IV — Exempt documents / Division 2 — Exemptions / section 45A Parliamentary Budget Office documents.
+   Source URL: https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub
+   Source SHA-256: 0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e
+   Extracted provision SHA-256: 29f7a4b4c8dac96150648be102c3ec85f4f1fecb082b6174f0a1678a82fe9538. -/
+def foi_pbo_factual_exception (purelyFactual revealsRequest disclosedByRequestingMember : Bool) : Bool :=
+  (purelyFactual && ((!revealsRequest) || disclosedByRequestingMember))
+theorem foi_pbo_factual_exception_satisfying_assignment :
+    foi_pbo_factual_exception true false false = true := rfl
+theorem foi_pbo_factual_exception_depends_on_purelyFactual :
+    (foi_pbo_factual_exception false false false = false) ∧
+      foi_pbo_factual_exception true false false = true := by constructor <;> rfl
+theorem foi_pbo_factual_exception_depends_on_revealsRequest :
+    (foi_pbo_factual_exception true false false = true) ∧
+      foi_pbo_factual_exception true true false = false := by constructor <;> rfl
+theorem foi_pbo_factual_exception_depends_on_disclosedByRequestingMember :
+    (foi_pbo_factual_exception true true false = false) ∧
+      foi_pbo_factual_exception true true true = true := by constructor <;> rfl
+theorem foi_pbo_factual_exception_rejecting_assignment :
+    foi_pbo_factual_exception false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection 45A(4) prevents exemption solely by attachment. Independent grounds may apply.
+   Source: Freedom of Information Act 1982, C2026C00433, Part IV — Exempt documents / Division 2 — Exemptions / section 45A Parliamentary Budget Office documents.
+   Source URL: https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub
+   Source SHA-256: 0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e
+   Extracted provision SHA-256: 29f7a4b4c8dac96150648be102c3ec85f4f1fecb082b6174f0a1678a82fe9538. -/
+def foi_pbo_attachment_only (attachmentOnly : Bool) : Bool :=
+  attachmentOnly
+theorem foi_pbo_attachment_only_satisfying_assignment :
+    foi_pbo_attachment_only true = true := rfl
+theorem foi_pbo_attachment_only_depends_on_attachmentOnly :
+    (foi_pbo_attachment_only false = false) ∧
+      foi_pbo_attachment_only true = true := by constructor <;> rfl
+theorem foi_pbo_attachment_only_rejecting_assignment :
+    foi_pbo_attachment_only false = false := rfl
+
+/- Reviewed on 2026-12-18. Section 46 covers public disclosure that would, apart from this Act and Crown immunity, be contempt, contrary to a qualifying order or direction, or infringe specified parliamentary privileges.
+   Source: Freedom of Information Act 1982, C2026C00433, Part IV — Exempt documents / Division 2 — Exemptions / section 46 Documents disclosure of which would be contempt of Parliament or contempt of court.
+   Source URL: https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub
+   Source SHA-256: 0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e
+   Extracted provision SHA-256: 362dc36b375e12bab569138ea0f2ff7e2ccdaaae5ef8a9df1e16062c92cf9967. -/
+def foi_contempt_exempt (courtContempt contraryToEvidenceOrder parliamentaryPrivilegeInfringed : Bool) : Bool :=
+  (courtContempt || contraryToEvidenceOrder || parliamentaryPrivilegeInfringed)
+theorem foi_contempt_exempt_satisfying_assignment :
+    foi_contempt_exempt false false true = true := rfl
+theorem foi_contempt_exempt_depends_on_courtContempt :
+    (foi_contempt_exempt false false false = false) ∧
+      foi_contempt_exempt true false false = true := by constructor <;> rfl
+theorem foi_contempt_exempt_depends_on_contraryToEvidenceOrder :
+    (foi_contempt_exempt false false false = false) ∧
+      foi_contempt_exempt false true false = true := by constructor <;> rfl
+theorem foi_contempt_exempt_depends_on_parliamentaryPrivilegeInfringed :
+    (foi_contempt_exempt false false false = false) ∧
+      foi_contempt_exempt false false true = true := by constructor <;> rfl
+theorem foi_contempt_exempt_rejecting_assignment :
+    foi_contempt_exempt false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection 47(1) covers trade secrets or other commercially valuable information whose value would be, or could reasonably be expected to be, destroyed or diminished by disclosure.
+   Source: Freedom of Information Act 1982, C2026C00433, Part IV — Exempt documents / Division 2 — Exemptions / section 47 Documents disclosing trade secrets or commercially valuable information.
+   Source URL: https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub
+   Source SHA-256: 0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e
+   Extracted provision SHA-256: 0e7798e07f055334385474bbff738d40e4b62a7d08bfb925a69e8972943061f0. -/
+def foi_trade_base (tradeSecrets commercialValue valueDestroyedOrDiminished : Bool) : Bool :=
+  (tradeSecrets || (commercialValue && valueDestroyedOrDiminished))
+theorem foi_trade_base_satisfying_assignment :
+    foi_trade_base false true true = true := rfl
+theorem foi_trade_base_depends_on_tradeSecrets :
+    (foi_trade_base false false false = false) ∧
+      foi_trade_base true false false = true := by constructor <;> rfl
+theorem foi_trade_base_depends_on_commercialValue :
+    (foi_trade_base false false true = false) ∧
+      foi_trade_base false true true = true := by constructor <;> rfl
+theorem foi_trade_base_depends_on_valueDestroyedOrDiminished :
+    (foi_trade_base false true false = false) ∧
+      foi_trade_base false true true = true := by constructor <;> rfl
+theorem foi_trade_base_rejecting_assignment :
+    foi_trade_base false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection 47(2) disapplies the ground by reason only of inclusion of the requester’s own specified affairs or those of an undertaking or organisation represented by the requester. Each flag includes the only-reason condition.
+   Source: Freedom of Information Act 1982, C2026C00433, Part IV — Exempt documents / Division 2 — Exemptions / section 47 Documents disclosing trade secrets or commercially valuable information.
+   Source URL: https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub
+   Source SHA-256: 0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e
+   Extracted provision SHA-256: 0e7798e07f055334385474bbff738d40e4b62a7d08bfb925a69e8972943061f0. -/
+def foi_trade_own_exception (onlyOwnProfessionalBusiness ownUndertakingOnly ownOrganisationOnly : Bool) : Bool :=
+  (onlyOwnProfessionalBusiness || ownUndertakingOnly || ownOrganisationOnly)
+theorem foi_trade_own_exception_satisfying_assignment :
+    foi_trade_own_exception false false true = true := rfl
+theorem foi_trade_own_exception_depends_on_onlyOwnProfessionalBusiness :
+    (foi_trade_own_exception false false false = false) ∧
+      foi_trade_own_exception true false false = true := by constructor <;> rfl
+theorem foi_trade_own_exception_depends_on_ownUndertakingOnly :
+    (foi_trade_own_exception false false false = false) ∧
+      foi_trade_own_exception false true false = true := by constructor <;> rfl
+theorem foi_trade_own_exception_depends_on_ownOrganisationOnly :
+    (foi_trade_own_exception false false false = false) ∧
+      foi_trade_own_exception false false true = true := by constructor <;> rfl
+theorem foi_trade_own_exception_rejecting_assignment :
+    foi_trade_own_exception false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection 47(2) limits the subsection (1) ground for the specified requests.
+   Source: Freedom of Information Act 1982, C2026C00433, Part IV — Exempt documents / Division 2 — Exemptions / section 47 Documents disclosing trade secrets or commercially valuable information.
+   Source URL: https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub
+   Source SHA-256: 0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e
+   Extracted provision SHA-256: 0e7798e07f055334385474bbff738d40e4b62a7d08bfb925a69e8972943061f0. -/
+def foi_trade_exempt (base ownException : Bool) : Bool :=
+  (base && (!ownException))
+theorem foi_trade_exempt_satisfying_assignment :
+    foi_trade_exempt true false = true := rfl
+theorem foi_trade_exempt_depends_on_base :
+    (foi_trade_exempt false false = false) ∧
+      foi_trade_exempt true false = true := by constructor <;> rfl
+theorem foi_trade_exempt_depends_on_ownException :
+    (foi_trade_exempt true false = true) ∧
+      foi_trade_exempt true true = false := by constructor <;> rfl
+theorem foi_trade_exempt_rejecting_assignment :
+    foi_trade_exempt false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection 47A(2) lists rolls, reproductions, qualifying single-elector preparation documents and copies, and derived elector particulars. Inputs denote the specified forms.
+   Source: Freedom of Information Act 1982, C2026C00433, Part IV — Exempt documents / Division 2 — Exemptions / section 47A Electoral rolls and related documents.
+   Source URL: https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub
+   Source SHA-256: 0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e
+   Extracted provision SHA-256: 571b73bf91149596088ebac8f3d293da0024e35e240741d692d4169611cb1de9. -/
+def foi_electoral_covered (rollOrReproduction singleElectorPreparation copyOfPreparation derivedElectorParticulars : Bool) : Bool :=
+  (rollOrReproduction || singleElectorPreparation || copyOfPreparation || derivedElectorParticulars)
+theorem foi_electoral_covered_satisfying_assignment :
+    foi_electoral_covered false false false true = true := rfl
+theorem foi_electoral_covered_depends_on_rollOrReproduction :
+    (foi_electoral_covered false false false false = false) ∧
+      foi_electoral_covered true false false false = true := by constructor <;> rfl
+theorem foi_electoral_covered_depends_on_singleElectorPreparation :
+    (foi_electoral_covered false false false false = false) ∧
+      foi_electoral_covered false true false false = true := by constructor <;> rfl
+theorem foi_electoral_covered_depends_on_copyOfPreparation :
+    (foi_electoral_covered false false false false = false) ∧
+      foi_electoral_covered false false true false = true := by constructor <;> rfl
+theorem foi_electoral_covered_depends_on_derivedElectorParticulars :
+    (foi_electoral_covered false false false false = false) ∧
+      foi_electoral_covered false false false true = true := by constructor <;> rfl
+theorem foi_electoral_covered_rejecting_assignment :
+    foi_electoral_covered false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsections 47A(3)–(5) exclude specified records containing only the relevant elector’s particulars in relation to that elector.
+   Source: Freedom of Information Act 1982, C2026C00433, Part IV — Exempt documents / Division 2 — Exemptions / section 47A Electoral rolls and related documents.
+   Source URL: https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub
+   Source SHA-256: 0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e
+   Extracted provision SHA-256: 571b73bf91149596088ebac8f3d293da0024e35e240741d692d4169611cb1de9. -/
+def foi_electoral_own_exception (ownRollPart ownOnlyReproduction ownQualifyingCopy : Bool) : Bool :=
+  (ownRollPart || ownOnlyReproduction || ownQualifyingCopy)
+theorem foi_electoral_own_exception_satisfying_assignment :
+    foi_electoral_own_exception false false true = true := rfl
+theorem foi_electoral_own_exception_depends_on_ownRollPart :
+    (foi_electoral_own_exception false false false = false) ∧
+      foi_electoral_own_exception true false false = true := by constructor <;> rfl
+theorem foi_electoral_own_exception_depends_on_ownOnlyReproduction :
+    (foi_electoral_own_exception false false false = false) ∧
+      foi_electoral_own_exception false true false = true := by constructor <;> rfl
+theorem foi_electoral_own_exception_depends_on_ownQualifyingCopy :
+    (foi_electoral_own_exception false false false = false) ∧
+      foi_electoral_own_exception false false true = true := by constructor <;> rfl
+theorem foi_electoral_own_exception_rejecting_assignment :
+    foi_electoral_own_exception false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection 47A(2) operates subject to the elector-specific exceptions in (3)–(5).
+   Source: Freedom of Information Act 1982, C2026C00433, Part IV — Exempt documents / Division 2 — Exemptions / section 47A Electoral rolls and related documents.
+   Source URL: https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub
+   Source SHA-256: 0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e
+   Extracted provision SHA-256: 571b73bf91149596088ebac8f3d293da0024e35e240741d692d4169611cb1de9. -/
+def foi_electoral_exempt (covered ownException : Bool) : Bool :=
+  (covered && (!ownException))
+theorem foi_electoral_exempt_satisfying_assignment :
+    foi_electoral_exempt true false = true := rfl
+theorem foi_electoral_exempt_depends_on_covered :
+    (foi_electoral_exempt false false = false) ∧
+      foi_electoral_exempt true false = true := by constructor <;> rfl
+theorem foi_electoral_exempt_depends_on_ownException :
+    (foi_electoral_exempt true false = true) ∧
+      foi_electoral_exempt true true = false := by constructor <;> rfl
+theorem foi_electoral_exempt_rejecting_assignment :
+    foi_electoral_exempt false false = false := rfl
+
+/- Reviewed on 2026-12-18. Paragraph 47B(a) includes actual or reasonably expected damage to Commonwealth–State relations.
+   Source: Freedom of Information Act 1982, C2026C00433, Part IV — Exempt documents / Division 3 — Public interest conditional exemptions / section 47B Public interest conditional exemptions—Commonwealth ‑ State relations etc..
+   Source URL: https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub
+   Source SHA-256: 0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e
+   Extracted provision SHA-256: 4ca5230c710aeab3f3c0dac1897860cf61ed79b56c02ca7e1a0cfd40459ce690. -/
+def foi_state_relations_damage (commonwealthStateRelationsDamaged : Bool) : Bool :=
+  commonwealthStateRelationsDamaged
+theorem foi_state_relations_damage_satisfying_assignment :
+    foi_state_relations_damage true = true := rfl
+theorem foi_state_relations_damage_depends_on_commonwealthStateRelationsDamaged :
+    (foi_state_relations_damage false = false) ∧
+      foi_state_relations_damage true = true := by constructor <;> rfl
+theorem foi_state_relations_damage_rejecting_assignment :
+    foi_state_relations_damage false = false := rfl
+
+/- Reviewed on 2026-12-18. Paragraphs 47B(b), (d) and (f) cover specified confidential communications and recipients. Each input denotes the complete statutory ground.
+   Source: Freedom of Information Act 1982, C2026C00433, Part IV — Exempt documents / Division 3 — Public interest conditional exemptions / section 47B Public interest conditional exemptions—Commonwealth ‑ State relations etc..
+   Source URL: https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub
+   Source SHA-256: 0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e
+   Extracted provision SHA-256: 4ca5230c710aeab3f3c0dac1897860cf61ed79b56c02ca7e1a0cfd40459ce690. -/
+def foi_state_confidence (stateToCommonwealth norfolkToCommonwealth stateToNorfolk : Bool) : Bool :=
+  (stateToCommonwealth || norfolkToCommonwealth || stateToNorfolk)
+theorem foi_state_confidence_satisfying_assignment :
+    foi_state_confidence false false true = true := rfl
+theorem foi_state_confidence_depends_on_stateToCommonwealth :
+    (foi_state_confidence false false false = false) ∧
+      foi_state_confidence true false false = true := by constructor <;> rfl
+theorem foi_state_confidence_depends_on_norfolkToCommonwealth :
+    (foi_state_confidence false false false = false) ∧
+      foi_state_confidence false true false = true := by constructor <;> rfl
+theorem foi_state_confidence_depends_on_stateToNorfolk :
+    (foi_state_confidence false false false = false) ∧
+      foi_state_confidence false false true = true := by constructor <;> rfl
+theorem foi_state_confidence_rejecting_assignment :
+    foi_state_confidence false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Section 47B creates conditional exemption, subject to the public interest test for access under section 11A.
+   Source: Freedom of Information Act 1982, C2026C00433, Part IV — Exempt documents / Division 3 — Public interest conditional exemptions / section 47B Public interest conditional exemptions—Commonwealth ‑ State relations etc..
+   Source URL: https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub
+   Source SHA-256: 0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e
+   Extracted provision SHA-256: 4ca5230c710aeab3f3c0dac1897860cf61ed79b56c02ca7e1a0cfd40459ce690. -/
+def foi_state_conditionally_exempt (damageGround confidenceGround : Bool) : Bool :=
+  (damageGround || confidenceGround)
+theorem foi_state_conditionally_exempt_satisfying_assignment :
+    foi_state_conditionally_exempt false true = true := rfl
+theorem foi_state_conditionally_exempt_depends_on_damageGround :
+    (foi_state_conditionally_exempt false false = false) ∧
+      foi_state_conditionally_exempt true false = true := by constructor <;> rfl
+theorem foi_state_conditionally_exempt_depends_on_confidenceGround :
+    (foi_state_conditionally_exempt false false = false) ∧
+      foi_state_conditionally_exempt false true = true := by constructor <;> rfl
+theorem foi_state_conditionally_exempt_rejecting_assignment :
+    foi_state_conditionally_exempt false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsections 47C(1) and (2) concern deliberative matter in the functions of an agency, Minister or Commonwealth Government, excluding operational information and purely factual material.
+   Source: Freedom of Information Act 1982, C2026C00433, Part IV — Exempt documents / Division 3 — Public interest conditional exemptions / section 47C Public interest conditional exemptions—deliberative processes.
+   Source URL: https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub
+   Source SHA-256: 0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e
+   Extracted provision SHA-256: 93c45f9d826782b5e0d2f715d718d95db262043fa651234be0f2f45f0656883e. -/
+def foi_deliberative_matter (deliberativeProcessMatter operationalInformation purelyFactual : Bool) : Bool :=
+  (deliberativeProcessMatter && (!operationalInformation) && (!purelyFactual))
+theorem foi_deliberative_matter_satisfying_assignment :
+    foi_deliberative_matter true false false = true := rfl
+theorem foi_deliberative_matter_depends_on_deliberativeProcessMatter :
+    (foi_deliberative_matter false false false = false) ∧
+      foi_deliberative_matter true false false = true := by constructor <;> rfl
+theorem foi_deliberative_matter_depends_on_operationalInformation :
+    (foi_deliberative_matter true false false = true) ∧
+      foi_deliberative_matter true true false = false := by constructor <;> rfl
+theorem foi_deliberative_matter_depends_on_purelyFactual :
+    (foi_deliberative_matter true false false = true) ∧
+      foi_deliberative_matter true false true = false := by constructor <;> rfl
+theorem foi_deliberative_matter_rejecting_assignment :
+    foi_deliberative_matter false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection 47C(3) excludes specified expert reports, prescribed internal-body reports and records or formal reasons for final decisions.
+   Source: Freedom of Information Act 1982, C2026C00433, Part IV — Exempt documents / Division 3 — Public interest conditional exemptions / section 47C Public interest conditional exemptions—deliberative processes.
+   Source URL: https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub
+   Source SHA-256: 0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e
+   Extracted provision SHA-256: 93c45f9d826782b5e0d2f715d718d95db262043fa651234be0f2f45f0656883e. -/
+def foi_deliberative_report_exception (scientificTechnicalReport prescribedBodyReport finalDecisionReasons : Bool) : Bool :=
+  (scientificTechnicalReport || prescribedBodyReport || finalDecisionReasons)
+theorem foi_deliberative_report_exception_satisfying_assignment :
+    foi_deliberative_report_exception false false true = true := rfl
+theorem foi_deliberative_report_exception_depends_on_scientificTechnicalReport :
+    (foi_deliberative_report_exception false false false = false) ∧
+      foi_deliberative_report_exception true false false = true := by constructor <;> rfl
+theorem foi_deliberative_report_exception_depends_on_prescribedBodyReport :
+    (foi_deliberative_report_exception false false false = false) ∧
+      foi_deliberative_report_exception false true false = true := by constructor <;> rfl
+theorem foi_deliberative_report_exception_depends_on_finalDecisionReasons :
+    (foi_deliberative_report_exception false false false = false) ∧
+      foi_deliberative_report_exception false false true = true := by constructor <;> rfl
+theorem foi_deliberative_report_exception_rejecting_assignment :
+    foi_deliberative_report_exception false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Section 47C creates conditional exemption subject to its exclusions and the section 11A public-interest test.
+   Source: Freedom of Information Act 1982, C2026C00433, Part IV — Exempt documents / Division 3 — Public interest conditional exemptions / section 47C Public interest conditional exemptions—deliberative processes.
+   Source URL: https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub
+   Source SHA-256: 0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e
+   Extracted provision SHA-256: 93c45f9d826782b5e0d2f715d718d95db262043fa651234be0f2f45f0656883e. -/
+def foi_deliberative_conditionally_exempt (deliberativeMatter reportException : Bool) : Bool :=
+  (deliberativeMatter && (!reportException))
+theorem foi_deliberative_conditionally_exempt_satisfying_assignment :
+    foi_deliberative_conditionally_exempt true false = true := rfl
+theorem foi_deliberative_conditionally_exempt_depends_on_deliberativeMatter :
+    (foi_deliberative_conditionally_exempt false false = false) ∧
+      foi_deliberative_conditionally_exempt true false = true := by constructor <;> rfl
+theorem foi_deliberative_conditionally_exempt_depends_on_reportException :
+    (foi_deliberative_conditionally_exempt true false = true) ∧
+      foi_deliberative_conditionally_exempt true true = false := by constructor <;> rfl
+theorem foi_deliberative_conditionally_exempt_rejecting_assignment :
+    foi_deliberative_conditionally_exempt false false = false := rfl
+
 def foi_document_access_right_truth_table : List Bool :=
   (booleanAssignments 4).map (fun inputs =>
     match inputs with
@@ -4281,5 +5052,485 @@ theorem foi_cabinet_factual_excluded_input_assignments_are_distinct : (booleanAs
 theorem foi_cabinet_factual_excluded_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
 theorem foi_cabinet_factual_excluded_truth_table_true_count : booleanTrueCount foi_cabinet_factual_excluded_truth_table = 3 := by decide
 theorem foi_cabinet_factual_excluded_truth_table_false_count : booleanFalseCount foi_cabinet_factual_excluded_truth_table = 13 := by decide
+
+def foi_investigation_ground_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [investigationPrejudiced, enforcementPrejudiced] =>
+        foi_investigation_ground investigationPrejudiced enforcementPrejudiced
+    | _ => false)
+theorem foi_investigation_ground_truth_table_row_count : foi_investigation_ground_truth_table.length = 4 := by simp [foi_investigation_ground_truth_table, booleanAssignments_length]
+theorem foi_investigation_ground_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem foi_investigation_ground_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem foi_investigation_ground_truth_table_true_count : booleanTrueCount foi_investigation_ground_truth_table = 3 := by decide
+theorem foi_investigation_ground_truth_table_false_count : booleanFalseCount foi_investigation_ground_truth_table = 1 := by decide
+
+def foi_source_ground_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [sourceExistenceOrIdentityExposed, enforcementConnection] =>
+        foi_source_ground sourceExistenceOrIdentityExposed enforcementConnection
+    | _ => false)
+theorem foi_source_ground_truth_table_row_count : foi_source_ground_truth_table.length = 4 := by simp [foi_source_ground_truth_table, booleanAssignments_length]
+theorem foi_source_ground_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem foi_source_ground_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem foi_source_ground_truth_table_true_count : booleanTrueCount foi_source_ground_truth_table = 1 := by decide
+theorem foi_source_ground_truth_table_false_count : booleanFalseCount foi_source_ground_truth_table = 3 := by decide
+
+def foi_safety_ground_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [lifeOrPhysicalSafetyEndangered] =>
+        foi_safety_ground lifeOrPhysicalSafetyEndangered
+    | _ => false)
+theorem foi_safety_ground_truth_table_row_count : foi_safety_ground_truth_table.length = 2 := by simp [foi_safety_ground_truth_table, booleanAssignments_length]
+theorem foi_safety_ground_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem foi_safety_ground_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem foi_safety_ground_truth_table_true_count : booleanTrueCount foi_safety_ground_truth_table = 1 := by decide
+theorem foi_safety_ground_truth_table_false_count : booleanFalseCount foi_safety_ground_truth_table = 1 := by decide
+
+def foi_protected_source_deemed_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [qualifyingProtectionProgram] =>
+        foi_protected_source_deemed qualifyingProtectionProgram
+    | _ => false)
+theorem foi_protected_source_deemed_truth_table_row_count : foi_protected_source_deemed_truth_table.length = 2 := by simp [foi_protected_source_deemed_truth_table, booleanAssignments_length]
+theorem foi_protected_source_deemed_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem foi_protected_source_deemed_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem foi_protected_source_deemed_truth_table_true_count : booleanTrueCount foi_protected_source_deemed_truth_table = 1 := by decide
+theorem foi_protected_source_deemed_truth_table_false_count : booleanFalseCount foi_protected_source_deemed_truth_table = 1 := by decide
+
+def foi_trial_ground_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [fairTrialPrejudiced, impartialAdjudicationPrejudiced] =>
+        foi_trial_ground fairTrialPrejudiced impartialAdjudicationPrejudiced
+    | _ => false)
+theorem foi_trial_ground_truth_table_row_count : foi_trial_ground_truth_table.length = 4 := by simp [foi_trial_ground_truth_table, booleanAssignments_length]
+theorem foi_trial_ground_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem foi_trial_ground_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem foi_trial_ground_truth_table_true_count : booleanTrueCount foi_trial_ground_truth_table = 3 := by decide
+theorem foi_trial_ground_truth_table_false_count : booleanFalseCount foi_trial_ground_truth_table = 1 := by decide
+
+def foi_methods_ground_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [lawfulMethodsDisclosed, effectivenessPrejudiced] =>
+        foi_methods_ground lawfulMethodsDisclosed effectivenessPrejudiced
+    | _ => false)
+theorem foi_methods_ground_truth_table_row_count : foi_methods_ground_truth_table.length = 4 := by simp [foi_methods_ground_truth_table, booleanAssignments_length]
+theorem foi_methods_ground_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem foi_methods_ground_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem foi_methods_ground_truth_table_true_count : booleanTrueCount foi_methods_ground_truth_table = 1 := by decide
+theorem foi_methods_ground_truth_table_false_count : booleanFalseCount foi_methods_ground_truth_table = 3 := by decide
+
+def foi_public_safety_methods_ground_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [lawfulPublicSafetyMethodsPrejudiced] =>
+        foi_public_safety_methods_ground lawfulPublicSafetyMethodsPrejudiced
+    | _ => false)
+theorem foi_public_safety_methods_ground_truth_table_row_count : foi_public_safety_methods_ground_truth_table.length = 2 := by simp [foi_public_safety_methods_ground_truth_table, booleanAssignments_length]
+theorem foi_public_safety_methods_ground_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem foi_public_safety_methods_ground_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem foi_public_safety_methods_ground_truth_table_true_count : booleanTrueCount foi_public_safety_methods_ground_truth_table = 1 := by decide
+theorem foi_public_safety_methods_ground_truth_table_false_count : booleanFalseCount foi_public_safety_methods_ground_truth_table = 1 := by decide
+
+def foi_enforcement_exempt_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [investigation, source, safety, trial, methods, publicSafetyMethods] =>
+        foi_enforcement_exempt investigation source safety trial methods publicSafetyMethods
+    | _ => false)
+theorem foi_enforcement_exempt_truth_table_row_count : foi_enforcement_exempt_truth_table.length = 64 := by simp [foi_enforcement_exempt_truth_table, booleanAssignments_length]
+theorem foi_enforcement_exempt_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem foi_enforcement_exempt_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem foi_enforcement_exempt_truth_table_true_count : booleanTrueCount foi_enforcement_exempt_truth_table = 63 := by decide
+theorem foi_enforcement_exempt_truth_table_false_count : booleanFalseCount foi_enforcement_exempt_truth_table = 1 := by decide
+
+def foi_enforcement_law_scope_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [commonwealthLaw, stateOrTerritoryLaw] =>
+        foi_enforcement_law_scope commonwealthLaw stateOrTerritoryLaw
+    | _ => false)
+theorem foi_enforcement_law_scope_truth_table_row_count : foi_enforcement_law_scope_truth_table.length = 4 := by simp [foi_enforcement_law_scope_truth_table, booleanAssignments_length]
+theorem foi_enforcement_law_scope_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem foi_enforcement_law_scope_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem foi_enforcement_law_scope_truth_table_true_count : booleanTrueCount foi_enforcement_law_scope_truth_table = 3 := by decide
+theorem foi_enforcement_law_scope_truth_table_false_count : booleanFalseCount foi_enforcement_law_scope_truth_table = 1 := by decide
+
+def foi_secrecy_exempt_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [disclosureProhibited, schedule3, expressApplication] =>
+        foi_secrecy_exempt disclosureProhibited schedule3 expressApplication
+    | _ => false)
+theorem foi_secrecy_exempt_truth_table_row_count : foi_secrecy_exempt_truth_table.length = 8 := by simp [foi_secrecy_exempt_truth_table, booleanAssignments_length]
+theorem foi_secrecy_exempt_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem foi_secrecy_exempt_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem foi_secrecy_exempt_truth_table_true_count : booleanTrueCount foi_secrecy_exempt_truth_table = 3 := by decide
+theorem foi_secrecy_exempt_truth_table_false_count : booleanFalseCount foi_secrecy_exempt_truth_table = 5 := by decide
+
+def foi_secrecy_access_preserved_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [section38Exempt, disclosureProhibitedToRequester] =>
+        foi_secrecy_access_preserved section38Exempt disclosureProhibitedToRequester
+    | _ => false)
+theorem foi_secrecy_access_preserved_truth_table_row_count : foi_secrecy_access_preserved_truth_table.length = 4 := by simp [foi_secrecy_access_preserved_truth_table, booleanAssignments_length]
+theorem foi_secrecy_access_preserved_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem foi_secrecy_access_preserved_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem foi_secrecy_access_preserved_truth_table_true_count : booleanTrueCount foi_secrecy_access_preserved_truth_table = 1 := by decide
+theorem foi_secrecy_access_preserved_truth_table_false_count : booleanFalseCount foi_secrecy_access_preserved_truth_table = 3 := by decide
+
+def foi_secrecy_personal_exception_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [ownPersonalInformation, migration503AProhibition, embryo29AProhibition] =>
+        foi_secrecy_personal_exception ownPersonalInformation migration503AProhibition embryo29AProhibition
+    | _ => false)
+theorem foi_secrecy_personal_exception_truth_table_row_count : foi_secrecy_personal_exception_truth_table.length = 8 := by simp [foi_secrecy_personal_exception_truth_table, booleanAssignments_length]
+theorem foi_secrecy_personal_exception_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem foi_secrecy_personal_exception_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem foi_secrecy_personal_exception_truth_table_true_count : booleanTrueCount foi_secrecy_personal_exception_truth_table = 1 := by decide
+theorem foi_secrecy_personal_exception_truth_table_false_count : booleanFalseCount foi_secrecy_personal_exception_truth_table = 7 := by decide
+
+def foi_secrecy_personal_prohibition_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [ownPersonalInformation, migration503AProhibition, embryo29AProhibition] =>
+        foi_secrecy_personal_prohibition ownPersonalInformation migration503AProhibition embryo29AProhibition
+    | _ => false)
+theorem foi_secrecy_personal_prohibition_truth_table_row_count : foi_secrecy_personal_prohibition_truth_table.length = 8 := by simp [foi_secrecy_personal_prohibition_truth_table, booleanAssignments_length]
+theorem foi_secrecy_personal_prohibition_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem foi_secrecy_personal_prohibition_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem foi_secrecy_personal_prohibition_truth_table_true_count : booleanTrueCount foi_secrecy_personal_prohibition_truth_table = 3 := by decide
+theorem foi_secrecy_personal_prohibition_truth_table_false_count : booleanFalseCount foi_secrecy_personal_prohibition_truth_table = 5 := by decide
+
+def foi_privilege_exempt_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [privileged, waived, solelyOperational] =>
+        foi_privilege_exempt privileged waived solelyOperational
+    | _ => false)
+theorem foi_privilege_exempt_truth_table_row_count : foi_privilege_exempt_truth_table.length = 8 := by simp [foi_privilege_exempt_truth_table, booleanAssignments_length]
+theorem foi_privilege_exempt_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem foi_privilege_exempt_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem foi_privilege_exempt_truth_table_true_count : booleanTrueCount foi_privilege_exempt_truth_table = 1 := by decide
+theorem foi_privilege_exempt_truth_table_false_count : booleanFalseCount foi_privilege_exempt_truth_table = 7 := by decide
+
+def foi_privilege_waiver_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [privileged, waiverByEntitledPerson] =>
+        foi_privilege_waiver privileged waiverByEntitledPerson
+    | _ => false)
+theorem foi_privilege_waiver_truth_table_row_count : foi_privilege_waiver_truth_table.length = 4 := by simp [foi_privilege_waiver_truth_table, booleanAssignments_length]
+theorem foi_privilege_waiver_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem foi_privilege_waiver_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem foi_privilege_waiver_truth_table_true_count : booleanTrueCount foi_privilege_waiver_truth_table = 1 := by decide
+theorem foi_privilege_waiver_truth_table_false_count : booleanFalseCount foi_privilege_waiver_truth_table = 3 := by decide
+
+def foi_privilege_operational_only_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [otherwisePrivileged, operationalInformationOnlyReason] =>
+        foi_privilege_operational_only otherwisePrivileged operationalInformationOnlyReason
+    | _ => false)
+theorem foi_privilege_operational_only_truth_table_row_count : foi_privilege_operational_only_truth_table.length = 4 := by simp [foi_privilege_operational_only_truth_table, booleanAssignments_length]
+theorem foi_privilege_operational_only_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem foi_privilege_operational_only_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem foi_privilege_operational_only_truth_table_true_count : booleanTrueCount foi_privilege_operational_only_truth_table = 1 := by decide
+theorem foi_privilege_operational_only_truth_table_false_count : booleanFalseCount foi_privilege_operational_only_truth_table = 3 := by decide
+
+def foi_confidence_base_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [actionWouldLie, thirdPartyClaimant] =>
+        foi_confidence_base actionWouldLie thirdPartyClaimant
+    | _ => false)
+theorem foi_confidence_base_truth_table_row_count : foi_confidence_base_truth_table.length = 4 := by simp [foi_confidence_base_truth_table, booleanAssignments_length]
+theorem foi_confidence_base_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem foi_confidence_base_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem foi_confidence_base_truth_table_true_count : booleanTrueCount foi_confidence_base_truth_table = 1 := by decide
+theorem foi_confidence_base_truth_table_false_count : booleanFalseCount foi_confidence_base_truth_table = 3 := by decide
+
+def foi_confidence_internal_exception_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [deliberativeOrButForExceptions, officiallyPrepared, agencyAffairs, externalConfidenceOwed] =>
+        foi_confidence_internal_exception deliberativeOrButForExceptions officiallyPrepared agencyAffairs externalConfidenceOwed
+    | _ => false)
+theorem foi_confidence_internal_exception_truth_table_row_count : foi_confidence_internal_exception_truth_table.length = 16 := by simp [foi_confidence_internal_exception_truth_table, booleanAssignments_length]
+theorem foi_confidence_internal_exception_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem foi_confidence_internal_exception_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem foi_confidence_internal_exception_truth_table_true_count : booleanTrueCount foi_confidence_internal_exception_truth_table = 1 := by decide
+theorem foi_confidence_internal_exception_truth_table_false_count : booleanFalseCount foi_confidence_internal_exception_truth_table = 15 := by decide
+
+def foi_confidence_exempt_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [base, exception] =>
+        foi_confidence_exempt base exception
+    | _ => false)
+theorem foi_confidence_exempt_truth_table_row_count : foi_confidence_exempt_truth_table.length = 4 := by simp [foi_confidence_exempt_truth_table, booleanAssignments_length]
+theorem foi_confidence_exempt_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem foi_confidence_exempt_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem foi_confidence_exempt_truth_table_true_count : booleanTrueCount foi_confidence_exempt_truth_table = 1 := by decide
+theorem foi_confidence_exempt_truth_table_false_count : booleanFalseCount foi_confidence_exempt_truth_table = 3 := by decide
+
+def foi_pbo_confidential_request_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [qualifyingRequest, confidentialityDirection] =>
+        foi_pbo_confidential_request qualifyingRequest confidentialityDirection
+    | _ => false)
+theorem foi_pbo_confidential_request_truth_table_row_count : foi_pbo_confidential_request_truth_table.length = 4 := by simp [foi_pbo_confidential_request_truth_table, booleanAssignments_length]
+theorem foi_pbo_confidential_request_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem foi_pbo_confidential_request_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem foi_pbo_confidential_request_truth_table_true_count : booleanTrueCount foi_pbo_confidential_request_truth_table = 1 := by decide
+theorem foi_pbo_confidential_request_truth_table_false_count : booleanFalseCount foi_pbo_confidential_request_truth_table = 3 := by decide
+
+def foi_pbo_origin_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [pboOrigin, relatesToConfidentialRequest] =>
+        foi_pbo_origin pboOrigin relatesToConfidentialRequest
+    | _ => false)
+theorem foi_pbo_origin_truth_table_row_count : foi_pbo_origin_truth_table.length = 4 := by simp [foi_pbo_origin_truth_table, booleanAssignments_length]
+theorem foi_pbo_origin_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem foi_pbo_origin_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem foi_pbo_origin_truth_table_true_count : booleanTrueCount foi_pbo_origin_truth_table = 1 := by decide
+theorem foi_pbo_origin_truth_table_false_count : booleanFalseCount foi_pbo_origin_truth_table = 3 := by decide
+
+def foi_pbo_general_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [originGround, dominantPurposeGround, furtherInformationGround, draftOfQualifying] =>
+        foi_pbo_general originGround dominantPurposeGround furtherInformationGround draftOfQualifying
+    | _ => false)
+theorem foi_pbo_general_truth_table_row_count : foi_pbo_general_truth_table.length = 16 := by simp [foi_pbo_general_truth_table, booleanAssignments_length]
+theorem foi_pbo_general_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem foi_pbo_general_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem foi_pbo_general_truth_table_true_count : booleanTrueCount foi_pbo_general_truth_table = 15 := by decide
+theorem foi_pbo_general_truth_table_false_count : booleanFalseCount foi_pbo_general_truth_table = 1 := by decide
+
+def foi_pbo_copy_extent_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [copyPartOrExtract, sourceUnderOne] =>
+        foi_pbo_copy_extent copyPartOrExtract sourceUnderOne
+    | _ => false)
+theorem foi_pbo_copy_extent_truth_table_row_count : foi_pbo_copy_extent_truth_table.length = 4 := by simp [foi_pbo_copy_extent_truth_table, booleanAssignments_length]
+theorem foi_pbo_copy_extent_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem foi_pbo_copy_extent_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem foi_pbo_copy_extent_truth_table_true_count : booleanTrueCount foi_pbo_copy_extent_truth_table = 1 := by decide
+theorem foi_pbo_copy_extent_truth_table_false_count : booleanFalseCount foi_pbo_copy_extent_truth_table = 3 := by decide
+
+def foi_pbo_request_revealed_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [revealsConfidentialRequest, disclosedByRequestingMember] =>
+        foi_pbo_request_revealed revealsConfidentialRequest disclosedByRequestingMember
+    | _ => false)
+theorem foi_pbo_request_revealed_truth_table_row_count : foi_pbo_request_revealed_truth_table.length = 4 := by simp [foi_pbo_request_revealed_truth_table, booleanAssignments_length]
+theorem foi_pbo_request_revealed_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem foi_pbo_request_revealed_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem foi_pbo_request_revealed_truth_table_true_count : booleanTrueCount foi_pbo_request_revealed_truth_table = 1 := by decide
+theorem foi_pbo_request_revealed_truth_table_false_count : booleanFalseCount foi_pbo_request_revealed_truth_table = 3 := by decide
+
+def foi_pbo_public_information_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [publishedByOfficerUnderSpecifiedProvisions, publishedByRequestingMember] =>
+        foi_pbo_public_information publishedByOfficerUnderSpecifiedProvisions publishedByRequestingMember
+    | _ => false)
+theorem foi_pbo_public_information_truth_table_row_count : foi_pbo_public_information_truth_table.length = 4 := by simp [foi_pbo_public_information_truth_table, booleanAssignments_length]
+theorem foi_pbo_public_information_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem foi_pbo_public_information_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem foi_pbo_public_information_truth_table_true_count : booleanTrueCount foi_pbo_public_information_truth_table = 3 := by decide
+theorem foi_pbo_public_information_truth_table_false_count : booleanFalseCount foi_pbo_public_information_truth_table = 1 := by decide
+
+def foi_pbo_factual_exception_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [purelyFactual, revealsRequest, disclosedByRequestingMember] =>
+        foi_pbo_factual_exception purelyFactual revealsRequest disclosedByRequestingMember
+    | _ => false)
+theorem foi_pbo_factual_exception_truth_table_row_count : foi_pbo_factual_exception_truth_table.length = 8 := by simp [foi_pbo_factual_exception_truth_table, booleanAssignments_length]
+theorem foi_pbo_factual_exception_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem foi_pbo_factual_exception_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem foi_pbo_factual_exception_truth_table_true_count : booleanTrueCount foi_pbo_factual_exception_truth_table = 3 := by decide
+theorem foi_pbo_factual_exception_truth_table_false_count : booleanFalseCount foi_pbo_factual_exception_truth_table = 5 := by decide
+
+def foi_pbo_attachment_only_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [attachmentOnly] =>
+        foi_pbo_attachment_only attachmentOnly
+    | _ => false)
+theorem foi_pbo_attachment_only_truth_table_row_count : foi_pbo_attachment_only_truth_table.length = 2 := by simp [foi_pbo_attachment_only_truth_table, booleanAssignments_length]
+theorem foi_pbo_attachment_only_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem foi_pbo_attachment_only_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem foi_pbo_attachment_only_truth_table_true_count : booleanTrueCount foi_pbo_attachment_only_truth_table = 1 := by decide
+theorem foi_pbo_attachment_only_truth_table_false_count : booleanFalseCount foi_pbo_attachment_only_truth_table = 1 := by decide
+
+def foi_contempt_exempt_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [courtContempt, contraryToEvidenceOrder, parliamentaryPrivilegeInfringed] =>
+        foi_contempt_exempt courtContempt contraryToEvidenceOrder parliamentaryPrivilegeInfringed
+    | _ => false)
+theorem foi_contempt_exempt_truth_table_row_count : foi_contempt_exempt_truth_table.length = 8 := by simp [foi_contempt_exempt_truth_table, booleanAssignments_length]
+theorem foi_contempt_exempt_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem foi_contempt_exempt_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem foi_contempt_exempt_truth_table_true_count : booleanTrueCount foi_contempt_exempt_truth_table = 7 := by decide
+theorem foi_contempt_exempt_truth_table_false_count : booleanFalseCount foi_contempt_exempt_truth_table = 1 := by decide
+
+def foi_trade_base_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [tradeSecrets, commercialValue, valueDestroyedOrDiminished] =>
+        foi_trade_base tradeSecrets commercialValue valueDestroyedOrDiminished
+    | _ => false)
+theorem foi_trade_base_truth_table_row_count : foi_trade_base_truth_table.length = 8 := by simp [foi_trade_base_truth_table, booleanAssignments_length]
+theorem foi_trade_base_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem foi_trade_base_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem foi_trade_base_truth_table_true_count : booleanTrueCount foi_trade_base_truth_table = 5 := by decide
+theorem foi_trade_base_truth_table_false_count : booleanFalseCount foi_trade_base_truth_table = 3 := by decide
+
+def foi_trade_own_exception_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [onlyOwnProfessionalBusiness, ownUndertakingOnly, ownOrganisationOnly] =>
+        foi_trade_own_exception onlyOwnProfessionalBusiness ownUndertakingOnly ownOrganisationOnly
+    | _ => false)
+theorem foi_trade_own_exception_truth_table_row_count : foi_trade_own_exception_truth_table.length = 8 := by simp [foi_trade_own_exception_truth_table, booleanAssignments_length]
+theorem foi_trade_own_exception_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem foi_trade_own_exception_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem foi_trade_own_exception_truth_table_true_count : booleanTrueCount foi_trade_own_exception_truth_table = 7 := by decide
+theorem foi_trade_own_exception_truth_table_false_count : booleanFalseCount foi_trade_own_exception_truth_table = 1 := by decide
+
+def foi_trade_exempt_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [base, ownException] =>
+        foi_trade_exempt base ownException
+    | _ => false)
+theorem foi_trade_exempt_truth_table_row_count : foi_trade_exempt_truth_table.length = 4 := by simp [foi_trade_exempt_truth_table, booleanAssignments_length]
+theorem foi_trade_exempt_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem foi_trade_exempt_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem foi_trade_exempt_truth_table_true_count : booleanTrueCount foi_trade_exempt_truth_table = 1 := by decide
+theorem foi_trade_exempt_truth_table_false_count : booleanFalseCount foi_trade_exempt_truth_table = 3 := by decide
+
+def foi_electoral_covered_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [rollOrReproduction, singleElectorPreparation, copyOfPreparation, derivedElectorParticulars] =>
+        foi_electoral_covered rollOrReproduction singleElectorPreparation copyOfPreparation derivedElectorParticulars
+    | _ => false)
+theorem foi_electoral_covered_truth_table_row_count : foi_electoral_covered_truth_table.length = 16 := by simp [foi_electoral_covered_truth_table, booleanAssignments_length]
+theorem foi_electoral_covered_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem foi_electoral_covered_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem foi_electoral_covered_truth_table_true_count : booleanTrueCount foi_electoral_covered_truth_table = 15 := by decide
+theorem foi_electoral_covered_truth_table_false_count : booleanFalseCount foi_electoral_covered_truth_table = 1 := by decide
+
+def foi_electoral_own_exception_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [ownRollPart, ownOnlyReproduction, ownQualifyingCopy] =>
+        foi_electoral_own_exception ownRollPart ownOnlyReproduction ownQualifyingCopy
+    | _ => false)
+theorem foi_electoral_own_exception_truth_table_row_count : foi_electoral_own_exception_truth_table.length = 8 := by simp [foi_electoral_own_exception_truth_table, booleanAssignments_length]
+theorem foi_electoral_own_exception_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem foi_electoral_own_exception_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem foi_electoral_own_exception_truth_table_true_count : booleanTrueCount foi_electoral_own_exception_truth_table = 7 := by decide
+theorem foi_electoral_own_exception_truth_table_false_count : booleanFalseCount foi_electoral_own_exception_truth_table = 1 := by decide
+
+def foi_electoral_exempt_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [covered, ownException] =>
+        foi_electoral_exempt covered ownException
+    | _ => false)
+theorem foi_electoral_exempt_truth_table_row_count : foi_electoral_exempt_truth_table.length = 4 := by simp [foi_electoral_exempt_truth_table, booleanAssignments_length]
+theorem foi_electoral_exempt_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem foi_electoral_exempt_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem foi_electoral_exempt_truth_table_true_count : booleanTrueCount foi_electoral_exempt_truth_table = 1 := by decide
+theorem foi_electoral_exempt_truth_table_false_count : booleanFalseCount foi_electoral_exempt_truth_table = 3 := by decide
+
+def foi_state_relations_damage_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [commonwealthStateRelationsDamaged] =>
+        foi_state_relations_damage commonwealthStateRelationsDamaged
+    | _ => false)
+theorem foi_state_relations_damage_truth_table_row_count : foi_state_relations_damage_truth_table.length = 2 := by simp [foi_state_relations_damage_truth_table, booleanAssignments_length]
+theorem foi_state_relations_damage_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem foi_state_relations_damage_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem foi_state_relations_damage_truth_table_true_count : booleanTrueCount foi_state_relations_damage_truth_table = 1 := by decide
+theorem foi_state_relations_damage_truth_table_false_count : booleanFalseCount foi_state_relations_damage_truth_table = 1 := by decide
+
+def foi_state_confidence_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [stateToCommonwealth, norfolkToCommonwealth, stateToNorfolk] =>
+        foi_state_confidence stateToCommonwealth norfolkToCommonwealth stateToNorfolk
+    | _ => false)
+theorem foi_state_confidence_truth_table_row_count : foi_state_confidence_truth_table.length = 8 := by simp [foi_state_confidence_truth_table, booleanAssignments_length]
+theorem foi_state_confidence_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem foi_state_confidence_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem foi_state_confidence_truth_table_true_count : booleanTrueCount foi_state_confidence_truth_table = 7 := by decide
+theorem foi_state_confidence_truth_table_false_count : booleanFalseCount foi_state_confidence_truth_table = 1 := by decide
+
+def foi_state_conditionally_exempt_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [damageGround, confidenceGround] =>
+        foi_state_conditionally_exempt damageGround confidenceGround
+    | _ => false)
+theorem foi_state_conditionally_exempt_truth_table_row_count : foi_state_conditionally_exempt_truth_table.length = 4 := by simp [foi_state_conditionally_exempt_truth_table, booleanAssignments_length]
+theorem foi_state_conditionally_exempt_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem foi_state_conditionally_exempt_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem foi_state_conditionally_exempt_truth_table_true_count : booleanTrueCount foi_state_conditionally_exempt_truth_table = 3 := by decide
+theorem foi_state_conditionally_exempt_truth_table_false_count : booleanFalseCount foi_state_conditionally_exempt_truth_table = 1 := by decide
+
+def foi_deliberative_matter_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [deliberativeProcessMatter, operationalInformation, purelyFactual] =>
+        foi_deliberative_matter deliberativeProcessMatter operationalInformation purelyFactual
+    | _ => false)
+theorem foi_deliberative_matter_truth_table_row_count : foi_deliberative_matter_truth_table.length = 8 := by simp [foi_deliberative_matter_truth_table, booleanAssignments_length]
+theorem foi_deliberative_matter_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem foi_deliberative_matter_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem foi_deliberative_matter_truth_table_true_count : booleanTrueCount foi_deliberative_matter_truth_table = 1 := by decide
+theorem foi_deliberative_matter_truth_table_false_count : booleanFalseCount foi_deliberative_matter_truth_table = 7 := by decide
+
+def foi_deliberative_report_exception_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [scientificTechnicalReport, prescribedBodyReport, finalDecisionReasons] =>
+        foi_deliberative_report_exception scientificTechnicalReport prescribedBodyReport finalDecisionReasons
+    | _ => false)
+theorem foi_deliberative_report_exception_truth_table_row_count : foi_deliberative_report_exception_truth_table.length = 8 := by simp [foi_deliberative_report_exception_truth_table, booleanAssignments_length]
+theorem foi_deliberative_report_exception_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem foi_deliberative_report_exception_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem foi_deliberative_report_exception_truth_table_true_count : booleanTrueCount foi_deliberative_report_exception_truth_table = 7 := by decide
+theorem foi_deliberative_report_exception_truth_table_false_count : booleanFalseCount foi_deliberative_report_exception_truth_table = 1 := by decide
+
+def foi_deliberative_conditionally_exempt_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [deliberativeMatter, reportException] =>
+        foi_deliberative_conditionally_exempt deliberativeMatter reportException
+    | _ => false)
+theorem foi_deliberative_conditionally_exempt_truth_table_row_count : foi_deliberative_conditionally_exempt_truth_table.length = 4 := by simp [foi_deliberative_conditionally_exempt_truth_table, booleanAssignments_length]
+theorem foi_deliberative_conditionally_exempt_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem foi_deliberative_conditionally_exempt_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem foi_deliberative_conditionally_exempt_truth_table_true_count : booleanTrueCount foi_deliberative_conditionally_exempt_truth_table = 1 := by decide
+theorem foi_deliberative_conditionally_exempt_truth_table_false_count : booleanFalseCount foi_deliberative_conditionally_exempt_truth_table = 3 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

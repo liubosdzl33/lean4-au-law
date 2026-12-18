@@ -1,0 +1,7 @@
+-- Unreviewed candidate. This proves properties of the encoded formula only.
+namespace LeanAuLawCandidate
+def candidate_exemption_overridden_for_requester_business_info (arg_requester_is_proprietor arg_requester_is_organisation arg_information_concerns_business_affairs arg_information_concerns_commercial_affairs arg_information_concerns_financial_affairs : Bool) : Bool :=
+  ((arg_requester_is_proprietor && arg_information_concerns_business_affairs && arg_information_concerns_commercial_affairs && arg_information_concerns_financial_affairs) || (arg_requester_is_organisation && arg_information_concerns_business_affairs && arg_information_concerns_commercial_affairs && arg_information_concerns_financial_affairs))
+theorem candidate_exemption_overridden_for_requester_business_info_has_true_case : candidate_exemption_overridden_for_requester_business_info false true true true true = true := by decide
+theorem candidate_exemption_overridden_for_requester_business_info_has_false_case : candidate_exemption_overridden_for_requester_business_info false false false false false = false := by decide
+end LeanAuLawCandidate

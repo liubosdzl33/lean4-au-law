@@ -1,0 +1,46 @@
+{
+  "source_key": "freedom-of-information-act-1982",
+  "version_id": "C2026C00433",
+  "source_sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e",
+  "provision": "46",
+  "provision_key": "v3:e932facf605030591187e4c18a0265912fe355611c05a7c8c69c8809b3834b97",
+  "provision_sha256": "362dc36b375e12bab569138ea0f2ff7e2ccdaaae5ef8a9df1e16062c92cf9967",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "46": {
+      "start": 0,
+      "end": 572,
+      "sha256": "362dc36b375e12bab569138ea0f2ff7e2ccdaaae5ef8a9df1e16062c92cf9967"
+    }
+  },
+  "rules": [
+    {
+      "id": "foi_contempt_exempt",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "courtContempt",
+        "contraryToEvidenceOrder",
+        "parliamentaryPrivilegeInfringed"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "courtContempt"
+          },
+          {
+            "var": "contraryToEvidenceOrder"
+          },
+          {
+            "var": "parliamentaryPrivilegeInfringed"
+          }
+        ]
+      },
+      "review_note": "Section 46 covers public disclosure that would, apart from this Act and Crown immunity, be contempt, contrary to a qualifying order or direction, or infringe specified parliamentary privileges.",
+      "passage_ids": [
+        "46"
+      ]
+    }
+  ]
+}

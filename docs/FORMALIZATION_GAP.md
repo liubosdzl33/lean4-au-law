@@ -6,8 +6,8 @@ hashes and matches section text hashes and labels. For version 5 rules it also
 requires the provision key.
 
 The current manifest contains 25 Commonwealth sources and 25,386 extracted
-heading candidates. **1,650** have at least one matching rule and **23,736**
-have none. All **6,187** ledger rules match a heading. These counts describe
+heading candidates. **1,660** have at least one matching rule and **23,726**
+have none. All **6,227** ledger rules match a heading. These counts describe
 the parser and the ledger. A heading with a rule can still contain many
 unmodeled conditions. The figures do not measure the proportion of Australian
 law verified in Lean.
@@ -152,3 +152,10 @@ The [charge and exemption model](FOI_CHARGES_EXEMPTIONS.md) adds 34 rules
 for five headings. Its 1,346 finite cases and eight configured interactions
 cover charge clocks, independent exemptions and Cabinet exceptions. Eight of
 12 mapped drafts differ under the stated assumptions.
+
+## FOI exemption families
+
+The [exemption models](FOI_EXEMPTION_FAMILIES.md) add 40 rules for ten
+headings. The 294 finite cases and eleven configured interactions distinguish
+absolute exemptions, conditional exemptions and requester-specific exceptions.
+Seven of 13 mapped drafts differ under the stated assumptions.

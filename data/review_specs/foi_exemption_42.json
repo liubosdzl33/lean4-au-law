@@ -1,0 +1,96 @@
+{
+  "source_key": "freedom-of-information-act-1982",
+  "version_id": "C2026C00433",
+  "source_sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e",
+  "provision": "42",
+  "provision_key": "v3:40eedbeec0d158326c6b3c13a91480d9d26580852b22aa10c14cfaeb73f8e9c6",
+  "provision_sha256": "5763e0756f61bc79dd80bc0ad1255715cb604676ea45093b16b1683418bdd210",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "42": {
+      "start": 0,
+      "end": 773,
+      "sha256": "5763e0756f61bc79dd80bc0ad1255715cb604676ea45093b16b1683418bdd210"
+    }
+  },
+  "rules": [
+    {
+      "id": "foi_privilege_exempt",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "privileged",
+        "waived",
+        "solelyOperational"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "privileged"
+          },
+          {
+            "not": {
+              "var": "waived"
+            }
+          },
+          {
+            "not": {
+              "var": "solelyOperational"
+            }
+          }
+        ]
+      },
+      "review_note": "Section 42 protects legal professional privilege unless waived or based solely on operational information within subsection (3).",
+      "passage_ids": [
+        "42"
+      ]
+    },
+    {
+      "id": "foi_privilege_waiver",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "privileged",
+        "waiverByEntitledPerson"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "privileged"
+          },
+          {
+            "var": "waiverByEntitledPerson"
+          }
+        ]
+      },
+      "review_note": "Subsection 42(2) excludes exemption on this ground if the person entitled to claim privilege waives it.",
+      "passage_ids": [
+        "42"
+      ]
+    },
+    {
+      "id": "foi_privilege_operational_only",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "otherwisePrivileged",
+        "operationalInformationOnlyReason"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "otherwisePrivileged"
+          },
+          {
+            "var": "operationalInformationOnlyReason"
+          }
+        ]
+      },
+      "review_note": "Subsection 42(3) prevents exemption solely because the relevant privileged information is operational information of an agency.",
+      "passage_ids": [
+        "42"
+      ]
+    }
+  ]
+}

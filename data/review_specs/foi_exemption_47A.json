@@ -1,0 +1,102 @@
+{
+  "source_key": "freedom-of-information-act-1982",
+  "version_id": "C2026C00433",
+  "source_sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e",
+  "provision": "47A",
+  "provision_key": "v3:102b760f2e193bac5c40e76bd6c5091195160a2cbcab70545da3fc4acbdecd04",
+  "provision_sha256": "571b73bf91149596088ebac8f3d293da0024e35e240741d692d4169611cb1de9",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "47A": {
+      "start": 0,
+      "end": 1740,
+      "sha256": "571b73bf91149596088ebac8f3d293da0024e35e240741d692d4169611cb1de9"
+    }
+  },
+  "rules": [
+    {
+      "id": "foi_electoral_covered",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "rollOrReproduction",
+        "singleElectorPreparation",
+        "copyOfPreparation",
+        "derivedElectorParticulars"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "rollOrReproduction"
+          },
+          {
+            "var": "singleElectorPreparation"
+          },
+          {
+            "var": "copyOfPreparation"
+          },
+          {
+            "var": "derivedElectorParticulars"
+          }
+        ]
+      },
+      "review_note": "Subsection 47A(2) lists rolls, reproductions, qualifying single-elector preparation documents and copies, and derived elector particulars. Inputs denote the specified forms.",
+      "passage_ids": [
+        "47A"
+      ]
+    },
+    {
+      "id": "foi_electoral_own_exception",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "ownRollPart",
+        "ownOnlyReproduction",
+        "ownQualifyingCopy"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "ownRollPart"
+          },
+          {
+            "var": "ownOnlyReproduction"
+          },
+          {
+            "var": "ownQualifyingCopy"
+          }
+        ]
+      },
+      "review_note": "Subsections 47A(3)–(5) exclude specified records containing only the relevant elector’s particulars in relation to that elector.",
+      "passage_ids": [
+        "47A"
+      ]
+    },
+    {
+      "id": "foi_electoral_exempt",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "covered",
+        "ownException"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "covered"
+          },
+          {
+            "not": {
+              "var": "ownException"
+            }
+          }
+        ]
+      },
+      "review_note": "Subsection 47A(2) operates subject to the elector-specific exceptions in (3)–(5).",
+      "passage_ids": [
+        "47A"
+      ]
+    }
+  ]
+}

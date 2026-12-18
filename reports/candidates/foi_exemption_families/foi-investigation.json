@@ -1,0 +1,103 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T08:00:47.923518+00:00",
+  "source": {
+    "key": "freedom-of-information-act-1982",
+    "title": "Freedom of Information Act 1982",
+    "version_id": "C2026C00433",
+    "url": "https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub",
+    "sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e"
+  },
+  "provision": "37",
+  "provision_key": "v3:d9b536b25f70f104061274a8cbafb6e8906edce565222358c85e32553a7f0dfb",
+  "locator": "Part IV — Exempt documents / Division 2 — Exemptions / section 37 Documents affecting enforcement of law and protection of public safety",
+  "extractor_version": 5,
+  "provision_sha256": "2cbb4a396845beacee5fc80497691a00c7938fb394a3c30892f18e167a165959",
+  "focus": "1",
+  "focus_span": {
+    "start": 74,
+    "end": 744,
+    "sha256": "f7e53ae3beb67202584a18a185bb76bd7c7307400b57ed90c436355acf66b3e8"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When does subsection 37(1) exempt a document? Focus on prejudice to an investigation.",
+  "usage": {
+    "elapsed_ms": 3209.81,
+    "prompt_sha256": "3c575cc07e04235bda37b30d64cdcfbb58b58fb1fdb7641c162f12f2e1dbd0f5",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 444,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 227,
+    "load_duration_ns": 133480253
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 3209.81,
+        "prompt_sha256": "3c575cc07e04235bda37b30d64cdcfbb58b58fb1fdb7641c162f12f2e1dbd0f5",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 444,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 227,
+        "load_duration_ns": 133480253
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "exempt_document_prejudice_investigation",
+    "meaning": "true means disclosure would prejudice the conduct of an investigation of a breach, or possible breach, of the law, or a failure, or possible failure, to comply with a law relating to taxation",
+    "inputs": [
+      "prejudice_conduct_investigation",
+      "prejudice_enforcement_law",
+      "prejudice_tax_compliance"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "prejudice_conduct_investigation",
+          "value": true
+        },
+        {
+          "input": "prejudice_enforcement_law",
+          "value": true
+        },
+        {
+          "input": "prejudice_tax_compliance",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2",
+    "limitations": [
+      "does not model the 'reasonable expectation' standard",
+      "does not model the 'particular instance' requirement",
+      "does not model the 'possible breach' or 'possible failure' phrasing"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "prejudice_conduct_investigation"
+      },
+      {
+        "var": "prejudice_enforcement_law"
+      },
+      {
+        "var": "prejudice_tax_compliance"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 74,
+    "end": 445,
+    "sha256": "c86ad20530bfca0df4210cbeca144ab0852a00c2e5207d2a758e6831e5813d93"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

@@ -1,0 +1,102 @@
+{
+  "source_key": "freedom-of-information-act-1982",
+  "version_id": "C2026C00433",
+  "source_sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e",
+  "provision": "47C",
+  "provision_key": "v3:253cab11139122a1143fac0dfa2dd24a01c527150f43440415d236bf93002208",
+  "provision_sha256": "93c45f9d826782b5e0d2f715d718d95db262043fa651234be0f2f45f0656883e",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "47C": {
+      "start": 0,
+      "end": 1458,
+      "sha256": "93c45f9d826782b5e0d2f715d718d95db262043fa651234be0f2f45f0656883e"
+    }
+  },
+  "rules": [
+    {
+      "id": "foi_deliberative_matter",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "deliberativeProcessMatter",
+        "operationalInformation",
+        "purelyFactual"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "deliberativeProcessMatter"
+          },
+          {
+            "not": {
+              "var": "operationalInformation"
+            }
+          },
+          {
+            "not": {
+              "var": "purelyFactual"
+            }
+          }
+        ]
+      },
+      "review_note": "Subsections 47C(1) and (2) concern deliberative matter in the functions of an agency, Minister or Commonwealth Government, excluding operational information and purely factual material.",
+      "passage_ids": [
+        "47C"
+      ]
+    },
+    {
+      "id": "foi_deliberative_report_exception",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "scientificTechnicalReport",
+        "prescribedBodyReport",
+        "finalDecisionReasons"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "scientificTechnicalReport"
+          },
+          {
+            "var": "prescribedBodyReport"
+          },
+          {
+            "var": "finalDecisionReasons"
+          }
+        ]
+      },
+      "review_note": "Subsection 47C(3) excludes specified expert reports, prescribed internal-body reports and records or formal reasons for final decisions.",
+      "passage_ids": [
+        "47C"
+      ]
+    },
+    {
+      "id": "foi_deliberative_conditionally_exempt",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "deliberativeMatter",
+        "reportException"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "deliberativeMatter"
+          },
+          {
+            "not": {
+              "var": "reportException"
+            }
+          }
+        ]
+      },
+      "review_note": "Section 47C creates conditional exemption subject to its exclusions and the section 11A public-interest test.",
+      "passage_ids": [
+        "47C"
+      ]
+    }
+  ]
+}

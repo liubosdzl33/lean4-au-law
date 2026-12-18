@@ -1,0 +1,17 @@
+{
+  "updated_at_utc": "2026-12-18T08:03:58.656641+00:00",
+  "jobs_sha256": "19f0c909c5761c2e9953c75f0fba56052746ada1cf0711925b003333a805ee1a",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "foi-operational",
+      "status": "reused_checked_draft",
+      "candidate_sha256": "ed046828de8d9a11be6eadffb30b8db766e570eab730a049a3a870fd2371fb04"
+    },
+    {
+      "name": "foi-pbo-factual",
+      "status": "reused_checked_draft",
+      "candidate_sha256": "e4fd77d7dff827de45d74c119b2a8c072cf515f5fc24a3368628de7067290be2"
+    }
+  ]
+}

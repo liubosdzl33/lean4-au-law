@@ -1,0 +1,143 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T08:01:27.513303+00:00",
+  "source": {
+    "key": "freedom-of-information-act-1982",
+    "title": "Freedom of Information Act 1982",
+    "version_id": "C2026C00433",
+    "url": "https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub",
+    "sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e"
+  },
+  "provision": "45",
+  "provision_key": "v3:34df8669ae2291da729799a0e0ffcadb56900aa34634bbb190a417f8cc871f80",
+  "locator": "Part IV — Exempt documents / Division 2 — Exemptions / section 45 Documents containing material obtained in confidence",
+  "extractor_version": 5,
+  "provision_sha256": "2c1c2bfa486f6f1879d75e3cc737c4c5340d3e56a1442d7a3b48eeb75741229d",
+  "focus": "2",
+  "focus_span": {
+    "start": 231,
+    "end": 958,
+    "sha256": "5069ddf3406f0dd598a6b77e7d1750804ed7541e4d13f0f8e376a8f61f170271"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When does subsection 45(2) exclude the breach of confidence exemption?",
+  "usage": {
+    "elapsed_ms": 4185.64,
+    "prompt_sha256": "041c426e16b4a6349467507813ba316191cd0e07c8cf386daec232f8728e6608",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 465,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 331,
+    "load_duration_ns": 129137727
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 4185.64,
+        "prompt_sha256": "041c426e16b4a6349467507813ba316191cd0e07c8cf386daec232f8728e6608",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 465,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 331,
+        "load_duration_ns": 129137727
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "exclude_breach_confidence",
+    "meaning": "true means the breach of confidence exemption does not apply",
+    "inputs": [
+      "exempt_by_deliberative_processes",
+      "prepared_by_minister",
+      "prepared_by_minister_staff",
+      "prepared_by_officer_employee",
+      "prepared_by_prescribed_authority",
+      "prepared_by_norfolk_island_authority",
+      "for_affairs_of_agency",
+      "for_affairs_of_department_of_state"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "exempt_by_deliberative_processes",
+          "value": true
+        },
+        {
+          "input": "prepared_by_minister",
+          "value": true
+        },
+        {
+          "input": "prepared_by_minister_staff",
+          "value": true
+        },
+        {
+          "input": "prepared_by_officer_employee",
+          "value": true
+        },
+        {
+          "input": "prepared_by_prescribed_authority",
+          "value": true
+        },
+        {
+          "input": "prepared_by_norfolk_island_authority",
+          "value": true
+        },
+        {
+          "input": "for_affairs_of_agency",
+          "value": true
+        },
+        {
+          "input": "for_affairs_of_department_of_state",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3",
+    "limitations": [
+      "does not model the specific conditions under which disclosure would constitute a breach of confidence",
+      "does not model the exclusions in the list of persons or bodies owed confidence",
+      "does not model the interaction with subsection 47C"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "exempt_by_deliberative_processes"
+      },
+      {
+        "var": "prepared_by_minister"
+      },
+      {
+        "var": "prepared_by_minister_staff"
+      },
+      {
+        "var": "prepared_by_officer_employee"
+      },
+      {
+        "var": "prepared_by_prescribed_authority"
+      },
+      {
+        "var": "prepared_by_norfolk_island_authority"
+      },
+      {
+        "var": "for_affairs_of_agency"
+      },
+      {
+        "var": "for_affairs_of_department_of_state"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 231,
+    "end": 958,
+    "sha256": "5069ddf3406f0dd598a6b77e7d1750804ed7541e4d13f0f8e376a8f61f170271"
+  },
+  "truth_table_rows": 256,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

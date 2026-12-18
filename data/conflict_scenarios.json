@@ -44042,6 +44042,366 @@
       },
       "expect": "overlap",
       "interpretation": "Qualifying payment routes may coincide. The earliest qualifying endpoint controls the interval."
+    },
+    {
+      "id": "foi-secrecy-personal-exception-versus-prohibition",
+      "variables": [
+        "own",
+        "migration",
+        "embryo"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "foi_secrecy_personal_exception",
+          "inputs": {
+            "ownPersonalInformation": {
+              "var": "own"
+            },
+            "migration503AProhibition": {
+              "var": "migration"
+            },
+            "embryo29AProhibition": {
+              "var": "embryo"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "foi_secrecy_personal_prohibition",
+          "inputs": {
+            "ownPersonalInformation": {
+              "var": "own"
+            },
+            "migration503AProhibition": {
+              "var": "migration"
+            },
+            "embryo29AProhibition": {
+              "var": "embryo"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The own-information exception and the specified prohibitions in subsections 38(3) and (3A) cannot both apply."
+    },
+    {
+      "id": "foi-privilege-waived",
+      "variables": [
+        "privileged",
+        "waived",
+        "operational"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "foi_privilege_exempt",
+          "inputs": {
+            "privileged": {
+              "var": "privileged"
+            },
+            "waived": {
+              "var": "waived"
+            },
+            "solelyOperational": {
+              "var": "operational"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "foi_privilege_waiver",
+          "inputs": {
+            "privileged": {
+              "var": "privileged"
+            },
+            "waiverByEntitledPerson": {
+              "var": "waived"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Waiver by the entitled person prevents the privilege exemption."
+    },
+    {
+      "id": "foi-privilege-operational-only",
+      "variables": [
+        "privileged",
+        "waived",
+        "operational"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "foi_privilege_exempt",
+          "inputs": {
+            "privileged": {
+              "var": "privileged"
+            },
+            "waived": {
+              "var": "waived"
+            },
+            "solelyOperational": {
+              "var": "operational"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "foi_privilege_operational_only",
+          "inputs": {
+            "otherwisePrivileged": {
+              "var": "privileged"
+            },
+            "operationalInformationOnlyReason": {
+              "var": "operational"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Operational information alone cannot establish the privilege exemption."
+    },
+    {
+      "id": "foi-confidence-internal-exception",
+      "variables": [
+        "base",
+        "exception"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "foi_confidence_exempt",
+          "inputs": {
+            "base": {
+              "var": "base"
+            },
+            "exception": {
+              "var": "exception"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "exception"
+      },
+      "expect": "disjoint",
+      "interpretation": "The internal deliberative exception defeats section 45(1) where its conditions are satisfied."
+    },
+    {
+      "id": "foi-pbo-request-disclosed",
+      "variables": [
+        "reveals",
+        "disclosed"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "foi_pbo_request_revealed",
+          "inputs": {
+            "revealsConfidentialRequest": {
+              "var": "reveals"
+            },
+            "disclosedByRequestingMember": {
+              "var": "disclosed"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "disclosed"
+      },
+      "expect": "disjoint",
+      "interpretation": "Disclosure by the requesting member defeats the subsection 45A(3) ground."
+    },
+    {
+      "id": "foi-trade-own-information",
+      "variables": [
+        "base",
+        "own"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "foi_trade_exempt",
+          "inputs": {
+            "base": {
+              "var": "base"
+            },
+            "ownException": {
+              "var": "own"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "own"
+      },
+      "expect": "disjoint",
+      "interpretation": "The specified requester-only exception prevents the section 47 exemption."
+    },
+    {
+      "id": "foi-elector-own-information",
+      "variables": [
+        "covered",
+        "own"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "foi_electoral_exempt",
+          "inputs": {
+            "covered": {
+              "var": "covered"
+            },
+            "ownException": {
+              "var": "own"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "own"
+      },
+      "expect": "disjoint",
+      "interpretation": "The elector-specific exception prevents exemption in relation to that elector."
+    },
+    {
+      "id": "foi-deliberative-report-exception",
+      "variables": [
+        "matter",
+        "exception"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "foi_deliberative_conditionally_exempt",
+          "inputs": {
+            "deliberativeMatter": {
+              "var": "matter"
+            },
+            "reportException": {
+              "var": "exception"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "exception"
+      },
+      "expect": "disjoint",
+      "interpretation": "A report within subsection 47C(3) is excluded from that conditional exemption."
+    },
+    {
+      "id": "foi-state-conditional-without-public-interest",
+      "variables": [
+        "damage",
+        "confidence",
+        "contrary"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "foi_access_not_required_exemption",
+          "inputs": {
+            "inScope": true,
+            "nonconditionalExemption": false,
+            "conditionallyExempt": {
+              "or": [
+                {
+                  "var": "damage"
+                },
+                {
+                  "var": "confidence"
+                }
+              ]
+            },
+            "contraryToPublicInterest": {
+              "var": "contrary"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "contrary"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "A section 47B conditional exemption alone does not remove the access requirement."
+    },
+    {
+      "id": "foi-privilege-and-confidence-overlap",
+      "variables": [
+        "privileged",
+        "waived",
+        "operational",
+        "base",
+        "exception"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "foi_privilege_exempt",
+          "inputs": {
+            "privileged": {
+              "var": "privileged"
+            },
+            "waived": {
+              "var": "waived"
+            },
+            "solelyOperational": {
+              "var": "operational"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "foi_confidence_exempt",
+          "inputs": {
+            "base": {
+              "var": "base"
+            },
+            "exception": {
+              "var": "exception"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "Privilege and breach-of-confidence grounds can independently apply to the same document."
+    },
+    {
+      "id": "foi-state-and-deliberative-overlap",
+      "variables": [
+        "damage",
+        "confidence",
+        "matter",
+        "exception"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "foi_state_conditionally_exempt",
+          "inputs": {
+            "damageGround": {
+              "var": "damage"
+            },
+            "confidenceGround": {
+              "var": "confidence"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "foi_deliberative_conditionally_exempt",
+          "inputs": {
+            "deliberativeMatter": {
+              "var": "matter"
+            },
+            "reportException": {
+              "var": "exception"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "Sections 47B and 47C can both apply. The public-interest assessment remains separate."
     }
   ]
 }

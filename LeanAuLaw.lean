@@ -571,3 +571,5 @@ import LeanAuLaw.Commonwealth.FreedomOfInformationProcedure
 import LeanAuLaw.Commonwealth.FreedomOfInformationConsultation
 
 import LeanAuLaw.Commonwealth.FreedomOfInformationCharges
+
+import LeanAuLaw.Commonwealth.FreedomOfInformationExemptions

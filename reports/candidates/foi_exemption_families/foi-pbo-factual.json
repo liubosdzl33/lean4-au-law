@@ -1,0 +1,115 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T08:03:58.076320+00:00",
+  "source": {
+    "key": "freedom-of-information-act-1982",
+    "title": "Freedom of Information Act 1982",
+    "version_id": "C2026C00433",
+    "url": "https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub",
+    "sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e"
+  },
+  "provision": "45A",
+  "provision_key": "v3:3cb362d911a98b6fd3367c3467eb16b068f25df8d87e5fa5700a7957d0da6b9d",
+  "locator": "Part IV — Exempt documents / Division 2 — Exemptions / section 45A Parliamentary Budget Office documents",
+  "extractor_version": 5,
+  "provision_sha256": "29f7a4b4c8dac96150648be102c3ec85f4f1fecb082b6174f0a1678a82fe9538",
+  "focus": "7",
+  "focus_span": {
+    "start": 2203,
+    "end": 2641,
+    "sha256": "0b25cf4146b47b40871032a6486aafe7cd6780a52ed05d96843d7ad9ee550c19"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When does subsection 45A(7) exclude purely factual information?",
+  "usage": {
+    "elapsed_ms": 2430.31,
+    "prompt_sha256": "27884efb9890a6c5ce879c4eecee2f2ffd5d16ff2ec1733707f7ba9b8c148e63",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 398,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 195,
+    "load_duration_ns": 128641428,
+    "input_vocabulary": [
+      "factual",
+      "reveals",
+      "disclosed"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2430.31,
+        "prompt_sha256": "27884efb9890a6c5ce879c4eecee2f2ffd5d16ff2ec1733707f7ba9b8c148e63",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 398,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 195,
+        "load_duration_ns": 128641428,
+        "input_vocabulary": [
+          "factual",
+          "reveals",
+          "disclosed"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "excludes_purely_factual_information",
+    "meaning": "true means the information is purely factual and meets the conditions in subsection 45A(7) to be excluded",
+    "inputs": [
+      "factual",
+      "reveals",
+      "disclosed"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "factual",
+          "value": true
+        },
+        {
+          "input": "reveals",
+          "value": true
+        },
+        {
+          "input": "disclosed",
+          "value": false
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3",
+    "limitations": [
+      "does not model the nature of the confidential request",
+      "does not model the context of the request",
+      "does not model the definition of 'purely factual material'"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "factual"
+      },
+      {
+        "var": "reveals"
+      },
+      {
+        "not": {
+          "var": "disclosed"
+        }
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 2203,
+    "end": 2629,
+    "sha256": "8dcedd802a50403bd164b2671b6abeb63f704c25bf357561459b85ced0ab22c4"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

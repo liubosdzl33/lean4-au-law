@@ -1,0 +1,522 @@
+{
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/foi_exemption_families/foi-investigation.json",
+      "reviewed_rule": "foi_investigation_ground",
+      "variables": [
+        "investigation",
+        "enforcement",
+        "tax"
+      ],
+      "candidate_bindings": {
+        "prejudice_conduct_investigation": {
+          "var": "investigation"
+        },
+        "prejudice_enforcement_law": {
+          "var": "enforcement"
+        },
+        "prejudice_tax_compliance": {
+          "var": "tax"
+        }
+      },
+      "reviewed_bindings": {
+        "investigationPrejudiced": {
+          "or": [
+            {
+              "var": "investigation"
+            },
+            {
+              "var": "tax"
+            }
+          ]
+        },
+        "enforcementPrejudiced": {
+          "var": "enforcement"
+        }
+      },
+      "assumptions": "Each input denotes qualifying actual or reasonably expected prejudice in the specified instance. Tax is an investigation ground."
+    },
+    {
+      "candidate": "reports/candidates/foi_exemption_families/foi-source-protection.json",
+      "reviewed_rule": "foi_protected_source_deemed",
+      "variables": [
+        "received",
+        "afp",
+        "state",
+        "witness",
+        "associated",
+        "other"
+      ],
+      "candidate_bindings": {
+        "protection_received": {
+          "var": "received"
+        },
+        "program_conducted_by_afp": {
+          "var": "afp"
+        },
+        "program_conducted_by_state_territory_police": {
+          "var": "state"
+        },
+        "protection_for_witnesses": {
+          "var": "witness"
+        },
+        "protection_for_associated_people": {
+          "var": "associated"
+        },
+        "protection_for_other_people": {
+          "var": "other"
+        }
+      },
+      "reviewed_bindings": {
+        "qualifyingProtectionProgram": {
+          "and": [
+            {
+              "var": "received"
+            },
+            {
+              "or": [
+                {
+                  "var": "afp"
+                },
+                {
+                  "var": "state"
+                }
+              ]
+            },
+            {
+              "or": [
+                {
+                  "var": "witness"
+                },
+                {
+                  "var": "associated"
+                },
+                {
+                  "var": "other"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "assumptions": "Received includes current or past protection. The program and protected-person categories are alternatives."
+    },
+    {
+      "candidate": "reports/candidates/foi_exemption_families/foi-secrecy.json",
+      "reviewed_rule": "foi_secrecy_exempt",
+      "variables": [
+        "prohibited",
+        "schedule",
+        "applied",
+        "other"
+      ],
+      "candidate_bindings": {
+        "prohibition_under_enactment": {
+          "var": "prohibited"
+        },
+        "schedule_3_provision": {
+          "var": "schedule"
+        },
+        "section_38_applied": {
+          "var": "applied"
+        },
+        "other_provision_applied": {
+          "var": "other"
+        }
+      },
+      "reviewed_bindings": {
+        "disclosureProhibited": {
+          "var": "prohibited"
+        },
+        "schedule3": {
+          "var": "schedule"
+        },
+        "expressApplication": {
+          "or": [
+            {
+              "var": "applied"
+            },
+            {
+              "var": "other"
+            }
+          ]
+        }
+      },
+      "assumptions": "The prohibition is under a qualifying enactment or law. Application of section 38 is express."
+    },
+    {
+      "candidate": "reports/candidates/foi_exemption_families/foi-secrecy-access.json",
+      "reviewed_rule": "foi_secrecy_access_preserved",
+      "variables": [
+        "exempt",
+        "notProhibited"
+      ],
+      "candidate_bindings": {
+        "exemption_applies": {
+          "var": "exempt"
+        },
+        "disclosure_not_prohibited": {
+          "var": "notProhibited"
+        }
+      },
+      "reviewed_bindings": {
+        "section38Exempt": {
+          "var": "exempt"
+        },
+        "disclosureProhibitedToRequester": {
+          "not": {
+            "var": "notProhibited"
+          }
+        }
+      },
+      "assumptions": "The request is under section 11 or 22 and all relevant prohibitions have been considered."
+    },
+    {
+      "candidate": "reports/candidates/foi_exemption_families/foi-operational.json",
+      "reviewed_rule": "foi_privilege_operational_only",
+      "variables": [
+        "operational"
+      ],
+      "candidate_bindings": {
+        "operational": {
+          "var": "operational"
+        }
+      },
+      "reviewed_bindings": {
+        "otherwisePrivileged": true,
+        "operationalInformationOnlyReason": {
+          "var": "operational"
+        }
+      },
+      "assumptions": "The document would otherwise be privileged, and operational means the only reason for the privilege claim is operational information."
+    },
+    {
+      "candidate": "reports/candidates/foi_exemption_families/foi-confidence.json",
+      "reviewed_rule": "foi_confidence_base",
+      "variables": [
+        "action",
+        "claimant"
+      ],
+      "candidate_bindings": {
+        "disclosure_found_action": {
+          "var": "action"
+        },
+        "person_not_agency_or_commonwealth": {
+          "var": "claimant"
+        }
+      },
+      "reviewed_bindings": {
+        "actionWouldLie": {
+          "var": "action"
+        },
+        "thirdPartyClaimant": {
+          "var": "claimant"
+        }
+      },
+      "assumptions": "The action is for breach of confidence."
+    },
+    {
+      "candidate": "reports/candidates/foi_exemption_families/foi-confidence-exception.json",
+      "reviewed_rule": "foi_confidence_internal_exception",
+      "variables": [
+        "deliberative",
+        "minister",
+        "staff",
+        "officer",
+        "prescribed",
+        "norfolk",
+        "agency",
+        "department",
+        "external"
+      ],
+      "candidate_bindings": {
+        "exempt_by_deliberative_processes": {
+          "var": "deliberative"
+        },
+        "prepared_by_minister": {
+          "var": "minister"
+        },
+        "prepared_by_minister_staff": {
+          "var": "staff"
+        },
+        "prepared_by_officer_employee": {
+          "var": "officer"
+        },
+        "prepared_by_prescribed_authority": {
+          "var": "prescribed"
+        },
+        "prepared_by_norfolk_island_authority": {
+          "var": "norfolk"
+        },
+        "for_affairs_of_agency": {
+          "var": "agency"
+        },
+        "for_affairs_of_department_of_state": {
+          "var": "department"
+        }
+      },
+      "reviewed_bindings": {
+        "deliberativeOrButForExceptions": {
+          "var": "deliberative"
+        },
+        "officiallyPrepared": {
+          "or": [
+            {
+              "var": "minister"
+            },
+            {
+              "var": "staff"
+            },
+            {
+              "var": "officer"
+            },
+            {
+              "var": "prescribed"
+            },
+            {
+              "var": "norfolk"
+            }
+          ]
+        },
+        "agencyAffairs": {
+          "or": [
+            {
+              "var": "agency"
+            },
+            {
+              "var": "department"
+            }
+          ]
+        },
+        "externalConfidenceOwed": {
+          "var": "external"
+        }
+      },
+      "assumptions": "Preparation and purpose meet the statutory duties/functions tests. Deliberative includes the but-for exceptions. The draft omits external confidence owed."
+    },
+    {
+      "candidate": "reports/candidates/foi_exemption_families/foi-pbo-purpose.json",
+      "reviewed_rule": "foi_pbo_general",
+      "variables": [
+        "origin",
+        "response",
+        "purpose",
+        "further",
+        "draft"
+      ],
+      "candidate_bindings": {
+        "originated_from_pbo": {
+          "var": "origin"
+        },
+        "prepared_in_response_to_confidential_request": {
+          "var": "response"
+        },
+        "created_for_providing_info_to_pbo": {
+          "var": "purpose"
+        },
+        "provided_in_response_to_pbo_request": {
+          "var": "further"
+        },
+        "is_draft_of_exempt_document": {
+          "var": "draft"
+        }
+      },
+      "reviewed_bindings": {
+        "originGround": {
+          "and": [
+            {
+              "var": "origin"
+            },
+            {
+              "var": "response"
+            }
+          ]
+        },
+        "dominantPurposeGround": {
+          "var": "purpose"
+        },
+        "furtherInformationGround": {
+          "var": "further"
+        },
+        "draftOfQualifying": {
+          "var": "draft"
+        }
+      },
+      "assumptions": "Purpose is the dominant qualifying purpose, further means the specified request for more information, and draft means a draft of a paragraph (a)\u2013(c) document."
+    },
+    {
+      "candidate": "reports/candidates/foi_exemption_families/foi-pbo-factual.json",
+      "reviewed_rule": "foi_pbo_factual_exception",
+      "variables": [
+        "factual",
+        "reveals",
+        "disclosed"
+      ],
+      "candidate_bindings": {
+        "factual": {
+          "var": "factual"
+        },
+        "reveals": {
+          "var": "reveals"
+        },
+        "disclosed": {
+          "var": "disclosed"
+        }
+      },
+      "reviewed_bindings": {
+        "purelyFactual": {
+          "var": "factual"
+        },
+        "revealsRequest": {
+          "var": "reveals"
+        },
+        "disclosedByRequestingMember": {
+          "var": "disclosed"
+        }
+      },
+      "assumptions": "The material is in a document within subsection 45A(1)\u2013(3), and disclosure refers to the confidential request."
+    },
+    {
+      "candidate": "reports/candidates/foi_exemption_families/foi-trade.json",
+      "reviewed_rule": "foi_trade_base",
+      "variables": [
+        "trade",
+        "destroyed"
+      ],
+      "candidate_bindings": {
+        "trade_secrets_disclosed": {
+          "var": "trade"
+        },
+        "commercial_value_destroyed": {
+          "var": "destroyed"
+        }
+      },
+      "reviewed_bindings": {
+        "tradeSecrets": {
+          "var": "trade"
+        },
+        "commercialValue": true,
+        "valueDestroyedOrDiminished": {
+          "var": "destroyed"
+        }
+      },
+      "assumptions": "Non-trade information has commercial value; destroyed includes reasonably expected destruction or diminution."
+    },
+    {
+      "candidate": "reports/candidates/foi_exemption_families/foi-state-relations.json",
+      "reviewed_rule": "foi_state_relations_damage",
+      "variables": [
+        "damage"
+      ],
+      "candidate_bindings": {
+        "damage_to_relations_commonwealth_state": {
+          "var": "damage"
+        }
+      },
+      "reviewed_bindings": {
+        "commonwealthStateRelationsDamaged": {
+          "var": "damage"
+        }
+      },
+      "assumptions": "Damage includes reasonably expected damage within paragraph 47B(a)."
+    },
+    {
+      "candidate": "reports/candidates/foi_exemption_families/foi-deliberative.json",
+      "reviewed_rule": "foi_deliberative_matter",
+      "variables": [
+        "matter",
+        "agency",
+        "minister",
+        "government"
+      ],
+      "candidate_bindings": {
+        "deliberative_matter": {
+          "var": "matter"
+        },
+        "agency_function": {
+          "var": "agency"
+        },
+        "minister_function": {
+          "var": "minister"
+        },
+        "commonwealth_function": {
+          "var": "government"
+        }
+      },
+      "reviewed_bindings": {
+        "deliberativeProcessMatter": {
+          "and": [
+            {
+              "var": "matter"
+            },
+            {
+              "or": [
+                {
+                  "var": "agency"
+                },
+                {
+                  "var": "minister"
+                },
+                {
+                  "var": "government"
+                }
+              ]
+            }
+          ]
+        },
+        "operationalInformation": false,
+        "purelyFactual": false
+      },
+      "assumptions": "The matter is neither operational nor purely factual. The function categories are alternatives."
+    },
+    {
+      "candidate": "reports/candidates/foi_exemption_families/foi-deliberative-exception.json",
+      "reviewed_rule": "foi_deliberative_report_exception",
+      "variables": [
+        "formal",
+        "final",
+        "power",
+        "adjudicative"
+      ],
+      "candidate_bindings": {
+        "is_formal_statement": {
+          "var": "formal"
+        },
+        "is_final_decision": {
+          "var": "final"
+        },
+        "is_exercise_of_power": {
+          "var": "power"
+        },
+        "is_adjudicative_function": {
+          "var": "adjudicative"
+        }
+      },
+      "reviewed_bindings": {
+        "scientificTechnicalReport": false,
+        "prescribedBodyReport": false,
+        "finalDecisionReasons": {
+          "and": [
+            {
+              "var": "formal"
+            },
+            {
+              "var": "final"
+            },
+            {
+              "or": [
+                {
+                  "var": "power"
+                },
+                {
+                  "var": "adjudicative"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "assumptions": "Only formal statements of final reasons are considered. Exercise of power and adjudicative function are alternative routes."
+    }
+  ]
+}

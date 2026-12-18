@@ -196831,6 +196831,1140 @@
       "excerpt_sha256": "2bf5d6858ff5306f6c9d26d213a554befa71b9e49b450871725fe3b49e084083",
       "reviewed_on": "2026-12-18",
       "locator": "Part IV — Exempt documents / Division 2 — Exemptions / section 34 Cabinet documents"
+    },
+    {
+      "id": "foi_investigation_ground",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph 37(1)(a) covers actual or reasonably expected prejudice to the specified investigation or enforcement and proper administration in a particular instance.",
+      "boolean_inputs": [
+        "investigationPrejudiced",
+        "enforcementPrejudiced"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "investigationPrejudiced"
+          },
+          {
+            "var": "enforcementPrejudiced"
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "37",
+      "provision_key": "v3:d9b536b25f70f104061274a8cbafb6e8906edce565222358c85e32553a7f0dfb",
+      "extractor_version": 5,
+      "excerpt_sha256": "2cbb4a396845beacee5fc80497691a00c7938fb394a3c30892f18e167a165959",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part IV — Exempt documents / Division 2 — Exemptions / section 37 Documents affecting enforcement of law and protection of public safety"
+    },
+    {
+      "id": "foi_source_ground",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph 37(1)(b) covers disclosure or ascertainment of the existence, non-existence or identity of a confidential source connected to law enforcement or administration.",
+      "boolean_inputs": [
+        "sourceExistenceOrIdentityExposed",
+        "enforcementConnection"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "sourceExistenceOrIdentityExposed"
+          },
+          {
+            "var": "enforcementConnection"
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "37",
+      "provision_key": "v3:d9b536b25f70f104061274a8cbafb6e8906edce565222358c85e32553a7f0dfb",
+      "extractor_version": 5,
+      "excerpt_sha256": "2cbb4a396845beacee5fc80497691a00c7938fb394a3c30892f18e167a165959",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part IV — Exempt documents / Division 2 — Exemptions / section 37 Documents affecting enforcement of law and protection of public safety"
+    },
+    {
+      "id": "foi_safety_ground",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph 37(1)(c) includes actual or reasonably expected endangerment to life or physical safety.",
+      "boolean_inputs": [
+        "lifeOrPhysicalSafetyEndangered"
+      ],
+      "formula": {
+        "var": "lifeOrPhysicalSafetyEndangered"
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "37",
+      "provision_key": "v3:d9b536b25f70f104061274a8cbafb6e8906edce565222358c85e32553a7f0dfb",
+      "extractor_version": 5,
+      "excerpt_sha256": "2cbb4a396845beacee5fc80497691a00c7938fb394a3c30892f18e167a165959",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part IV — Exempt documents / Division 2 — Exemptions / section 37 Documents affecting enforcement of law and protection of public safety"
+    },
+    {
+      "id": "foi_protected_source_deemed",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 37(2A) deems a person receiving or having received protection under a specified police program a confidential source for paragraph (1)(b). Other sources may qualify.",
+      "boolean_inputs": [
+        "qualifyingProtectionProgram"
+      ],
+      "formula": {
+        "var": "qualifyingProtectionProgram"
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "37",
+      "provision_key": "v3:d9b536b25f70f104061274a8cbafb6e8906edce565222358c85e32553a7f0dfb",
+      "extractor_version": 5,
+      "excerpt_sha256": "2cbb4a396845beacee5fc80497691a00c7938fb394a3c30892f18e167a165959",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part IV — Exempt documents / Division 2 — Exemptions / section 37 Documents affecting enforcement of law and protection of public safety"
+    },
+    {
+      "id": "foi_trial_ground",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph 37(2)(a) includes actual or reasonably expected prejudice to a fair trial or impartial adjudication of a particular case.",
+      "boolean_inputs": [
+        "fairTrialPrejudiced",
+        "impartialAdjudicationPrejudiced"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "fairTrialPrejudiced"
+          },
+          {
+            "var": "impartialAdjudicationPrejudiced"
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "37",
+      "provision_key": "v3:d9b536b25f70f104061274a8cbafb6e8906edce565222358c85e32553a7f0dfb",
+      "extractor_version": 5,
+      "excerpt_sha256": "2cbb4a396845beacee5fc80497691a00c7938fb394a3c30892f18e167a165959",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part IV — Exempt documents / Division 2 — Exemptions / section 37 Documents affecting enforcement of law and protection of public safety"
+    },
+    {
+      "id": "foi_methods_ground",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph 37(2)(b) requires disclosure of lawful methods or procedures and actual or reasonably likely prejudice to their effectiveness.",
+      "boolean_inputs": [
+        "lawfulMethodsDisclosed",
+        "effectivenessPrejudiced"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "lawfulMethodsDisclosed"
+          },
+          {
+            "var": "effectivenessPrejudiced"
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "37",
+      "provision_key": "v3:d9b536b25f70f104061274a8cbafb6e8906edce565222358c85e32553a7f0dfb",
+      "extractor_version": 5,
+      "excerpt_sha256": "2cbb4a396845beacee5fc80497691a00c7938fb394a3c30892f18e167a165959",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part IV — Exempt documents / Division 2 — Exemptions / section 37 Documents affecting enforcement of law and protection of public safety"
+    },
+    {
+      "id": "foi_public_safety_methods_ground",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph 37(2)(c) covers actual or reasonably expected prejudice to maintenance or enforcement of lawful public-safety methods.",
+      "boolean_inputs": [
+        "lawfulPublicSafetyMethodsPrejudiced"
+      ],
+      "formula": {
+        "var": "lawfulPublicSafetyMethodsPrejudiced"
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "37",
+      "provision_key": "v3:d9b536b25f70f104061274a8cbafb6e8906edce565222358c85e32553a7f0dfb",
+      "extractor_version": 5,
+      "excerpt_sha256": "2cbb4a396845beacee5fc80497691a00c7938fb394a3c30892f18e167a165959",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part IV — Exempt documents / Division 2 — Exemptions / section 37 Documents affecting enforcement of law and protection of public safety"
+    },
+    {
+      "id": "foi_enforcement_exempt",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsections 37(1) and (2) provide alternative exemption grounds. Each input denotes a qualifying ground.",
+      "boolean_inputs": [
+        "investigation",
+        "source",
+        "safety",
+        "trial",
+        "methods",
+        "publicSafetyMethods"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "investigation"
+          },
+          {
+            "var": "source"
+          },
+          {
+            "var": "safety"
+          },
+          {
+            "var": "trial"
+          },
+          {
+            "var": "methods"
+          },
+          {
+            "var": "publicSafetyMethods"
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "37",
+      "provision_key": "v3:d9b536b25f70f104061274a8cbafb6e8906edce565222358c85e32553a7f0dfb",
+      "extractor_version": 5,
+      "excerpt_sha256": "2cbb4a396845beacee5fc80497691a00c7938fb394a3c30892f18e167a165959",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part IV — Exempt documents / Division 2 — Exemptions / section 37 Documents affecting enforcement of law and protection of public safety"
+    },
+    {
+      "id": "foi_enforcement_law_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 37(3) includes Commonwealth, State and Territory law.",
+      "boolean_inputs": [
+        "commonwealthLaw",
+        "stateOrTerritoryLaw"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "commonwealthLaw"
+          },
+          {
+            "var": "stateOrTerritoryLaw"
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "37",
+      "provision_key": "v3:d9b536b25f70f104061274a8cbafb6e8906edce565222358c85e32553a7f0dfb",
+      "extractor_version": 5,
+      "excerpt_sha256": "2cbb4a396845beacee5fc80497691a00c7938fb394a3c30892f18e167a165959",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part IV — Exempt documents / Division 2 — Exemptions / section 37 Documents affecting enforcement of law and protection of public safety"
+    },
+    {
+      "id": "foi_secrecy_exempt",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 38(1) requires a prohibition under an enactment or Norfolk Island law and Schedule 3 listing or express application of section 38, subject to (1A).",
+      "boolean_inputs": [
+        "disclosureProhibited",
+        "schedule3",
+        "expressApplication"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "disclosureProhibited"
+          },
+          {
+            "or": [
+              {
+                "var": "schedule3"
+              },
+              {
+                "var": "expressApplication"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "38",
+      "provision_key": "v3:2e297ab25796e8f5473500d1fbd2b1979096514d0f3a88618f6172630bf9679c",
+      "extractor_version": 5,
+      "excerpt_sha256": "fe0c8855ec95d7ed44201e42f36e6229f5088069395f493c3618b339595ff587",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part IV — Exempt documents / Division 2 — Exemptions / section 38 Documents to which secrecy provisions of enactments apply"
+    },
+    {
+      "id": "foi_secrecy_access_preserved",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 38(1A) preserves access under section 11 or 22 where disclosure to the requester is not prohibited by any relevant law.",
+      "boolean_inputs": [
+        "section38Exempt",
+        "disclosureProhibitedToRequester"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "section38Exempt"
+          },
+          {
+            "not": {
+              "var": "disclosureProhibitedToRequester"
+            }
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "38",
+      "provision_key": "v3:2e297ab25796e8f5473500d1fbd2b1979096514d0f3a88618f6172630bf9679c",
+      "extractor_version": 5,
+      "excerpt_sha256": "fe0c8855ec95d7ed44201e42f36e6229f5088069395f493c3618b339595ff587",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part IV — Exempt documents / Division 2 — Exemptions / section 38 Documents to which secrecy provisions of enactments apply"
+    },
+    {
+      "id": "foi_secrecy_personal_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsections 38(2), (3) and (3A) exclude the requester’s own personal information except where the specified statutory prohibitions apply.",
+      "boolean_inputs": [
+        "ownPersonalInformation",
+        "migration503AProhibition",
+        "embryo29AProhibition"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "ownPersonalInformation"
+          },
+          {
+            "not": {
+              "or": [
+                {
+                  "var": "migration503AProhibition"
+                },
+                {
+                  "var": "embryo29AProhibition"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "38",
+      "provision_key": "v3:2e297ab25796e8f5473500d1fbd2b1979096514d0f3a88618f6172630bf9679c",
+      "extractor_version": 5,
+      "excerpt_sha256": "fe0c8855ec95d7ed44201e42f36e6229f5088069395f493c3618b339595ff587",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part IV — Exempt documents / Division 2 — Exemptions / section 38 Documents to which secrecy provisions of enactments apply"
+    },
+    {
+      "id": "foi_secrecy_personal_prohibition",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsections 38(3) and (3A) restore section 38 to the extent of the specified prohibitions. Other subsection (1) conditions still apply.",
+      "boolean_inputs": [
+        "ownPersonalInformation",
+        "migration503AProhibition",
+        "embryo29AProhibition"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "ownPersonalInformation"
+          },
+          {
+            "or": [
+              {
+                "var": "migration503AProhibition"
+              },
+              {
+                "var": "embryo29AProhibition"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "38",
+      "provision_key": "v3:2e297ab25796e8f5473500d1fbd2b1979096514d0f3a88618f6172630bf9679c",
+      "extractor_version": 5,
+      "excerpt_sha256": "fe0c8855ec95d7ed44201e42f36e6229f5088069395f493c3618b339595ff587",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part IV — Exempt documents / Division 2 — Exemptions / section 38 Documents to which secrecy provisions of enactments apply"
+    },
+    {
+      "id": "foi_privilege_exempt",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 42 protects legal professional privilege unless waived or based solely on operational information within subsection (3).",
+      "boolean_inputs": [
+        "privileged",
+        "waived",
+        "solelyOperational"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "privileged"
+          },
+          {
+            "not": {
+              "var": "waived"
+            }
+          },
+          {
+            "not": {
+              "var": "solelyOperational"
+            }
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "42",
+      "provision_key": "v3:40eedbeec0d158326c6b3c13a91480d9d26580852b22aa10c14cfaeb73f8e9c6",
+      "extractor_version": 5,
+      "excerpt_sha256": "5763e0756f61bc79dd80bc0ad1255715cb604676ea45093b16b1683418bdd210",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part IV — Exempt documents / Division 2 — Exemptions / section 42 Documents subject to legal professional privilege"
+    },
+    {
+      "id": "foi_privilege_waiver",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 42(2) excludes exemption on this ground if the person entitled to claim privilege waives it.",
+      "boolean_inputs": [
+        "privileged",
+        "waiverByEntitledPerson"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "privileged"
+          },
+          {
+            "var": "waiverByEntitledPerson"
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "42",
+      "provision_key": "v3:40eedbeec0d158326c6b3c13a91480d9d26580852b22aa10c14cfaeb73f8e9c6",
+      "extractor_version": 5,
+      "excerpt_sha256": "5763e0756f61bc79dd80bc0ad1255715cb604676ea45093b16b1683418bdd210",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part IV — Exempt documents / Division 2 — Exemptions / section 42 Documents subject to legal professional privilege"
+    },
+    {
+      "id": "foi_privilege_operational_only",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 42(3) prevents exemption solely because the relevant privileged information is operational information of an agency.",
+      "boolean_inputs": [
+        "otherwisePrivileged",
+        "operationalInformationOnlyReason"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "otherwisePrivileged"
+          },
+          {
+            "var": "operationalInformationOnlyReason"
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "42",
+      "provision_key": "v3:40eedbeec0d158326c6b3c13a91480d9d26580852b22aa10c14cfaeb73f8e9c6",
+      "extractor_version": 5,
+      "excerpt_sha256": "5763e0756f61bc79dd80bc0ad1255715cb604676ea45093b16b1683418bdd210",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part IV — Exempt documents / Division 2 — Exemptions / section 42 Documents subject to legal professional privilege"
+    },
+    {
+      "id": "foi_confidence_base",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 45(1) requires disclosure to found a breach-of-confidence action by a person other than an agency or the Commonwealth.",
+      "boolean_inputs": [
+        "actionWouldLie",
+        "thirdPartyClaimant"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "actionWouldLie"
+          },
+          {
+            "var": "thirdPartyClaimant"
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "45",
+      "provision_key": "v3:34df8669ae2291da729799a0e0ffcadb56900aa34634bbb190a417f8cc871f80",
+      "extractor_version": 5,
+      "excerpt_sha256": "2c1c2bfa486f6f1879d75e3cc737c4c5340d3e56a1442d7a3b48eeb75741229d",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part IV — Exempt documents / Division 2 — Exemptions / section 45 Documents containing material obtained in confidence"
+    },
+    {
+      "id": "foi_confidence_internal_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 45(2) excludes specified internally prepared deliberative documents unless confidence is owed to a person or body outside the listed governmental capacities.",
+      "boolean_inputs": [
+        "deliberativeOrButForExceptions",
+        "officiallyPrepared",
+        "agencyAffairs",
+        "externalConfidenceOwed"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "deliberativeOrButForExceptions"
+          },
+          {
+            "var": "officiallyPrepared"
+          },
+          {
+            "var": "agencyAffairs"
+          },
+          {
+            "not": {
+              "var": "externalConfidenceOwed"
+            }
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "45",
+      "provision_key": "v3:34df8669ae2291da729799a0e0ffcadb56900aa34634bbb190a417f8cc871f80",
+      "extractor_version": 5,
+      "excerpt_sha256": "2c1c2bfa486f6f1879d75e3cc737c4c5340d3e56a1442d7a3b48eeb75741229d",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part IV — Exempt documents / Division 2 — Exemptions / section 45 Documents containing material obtained in confidence"
+    },
+    {
+      "id": "foi_confidence_exempt",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 45(1) operates subject to the exception in subsection (2).",
+      "boolean_inputs": [
+        "base",
+        "exception"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "base"
+          },
+          {
+            "not": {
+              "var": "exception"
+            }
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "45",
+      "provision_key": "v3:34df8669ae2291da729799a0e0ffcadb56900aa34634bbb190a417f8cc871f80",
+      "extractor_version": 5,
+      "excerpt_sha256": "2c1c2bfa486f6f1879d75e3cc737c4c5340d3e56a1442d7a3b48eeb75741229d",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part IV — Exempt documents / Division 2 — Exemptions / section 45 Documents containing material obtained in confidence"
+    },
+    {
+      "id": "foi_pbo_confidential_request",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 45A(8) requires a specified Parliamentary Service Act request with the specified confidentiality direction.",
+      "boolean_inputs": [
+        "qualifyingRequest",
+        "confidentialityDirection"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "qualifyingRequest"
+          },
+          {
+            "var": "confidentialityDirection"
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "45A",
+      "provision_key": "v3:3cb362d911a98b6fd3367c3467eb16b068f25df8d87e5fa5700a7957d0da6b9d",
+      "extractor_version": 5,
+      "excerpt_sha256": "29f7a4b4c8dac96150648be102c3ec85f4f1fecb082b6174f0a1678a82fe9538",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part IV — Exempt documents / Division 2 — Exemptions / section 45A Parliamentary Budget Office documents"
+    },
+    {
+      "id": "foi_pbo_origin",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph 45A(1)(a) requires PBO or Officer origin and response to or other relation to a confidential request.",
+      "boolean_inputs": [
+        "pboOrigin",
+        "relatesToConfidentialRequest"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "pboOrigin"
+          },
+          {
+            "var": "relatesToConfidentialRequest"
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "45A",
+      "provision_key": "v3:3cb362d911a98b6fd3367c3467eb16b068f25df8d87e5fa5700a7957d0da6b9d",
+      "extractor_version": 5,
+      "excerpt_sha256": "29f7a4b4c8dac96150648be102c3ec85f4f1fecb082b6174f0a1678a82fe9538",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part IV — Exempt documents / Division 2 — Exemptions / section 45A Parliamentary Budget Office documents"
+    },
+    {
+      "id": "foi_pbo_general",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 45A(1) includes origin, dominant information purpose, response to a further-information request and drafts. Inputs denote the full respective grounds.",
+      "boolean_inputs": [
+        "originGround",
+        "dominantPurposeGround",
+        "furtherInformationGround",
+        "draftOfQualifying"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "originGround"
+          },
+          {
+            "var": "dominantPurposeGround"
+          },
+          {
+            "var": "furtherInformationGround"
+          },
+          {
+            "var": "draftOfQualifying"
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "45A",
+      "provision_key": "v3:3cb362d911a98b6fd3367c3467eb16b068f25df8d87e5fa5700a7957d0da6b9d",
+      "extractor_version": 5,
+      "excerpt_sha256": "29f7a4b4c8dac96150648be102c3ec85f4f1fecb082b6174f0a1678a82fe9538",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part IV — Exempt documents / Division 2 — Exemptions / section 45A Parliamentary Budget Office documents"
+    },
+    {
+      "id": "foi_pbo_copy_extent",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 45A(2) applies to the extent of a copy, part or extract of a subsection (1) document.",
+      "boolean_inputs": [
+        "copyPartOrExtract",
+        "sourceUnderOne"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "copyPartOrExtract"
+          },
+          {
+            "var": "sourceUnderOne"
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "45A",
+      "provision_key": "v3:3cb362d911a98b6fd3367c3467eb16b068f25df8d87e5fa5700a7957d0da6b9d",
+      "extractor_version": 5,
+      "excerpt_sha256": "29f7a4b4c8dac96150648be102c3ec85f4f1fecb082b6174f0a1678a82fe9538",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part IV — Exempt documents / Division 2 — Exemptions / section 45A Parliamentary Budget Office documents"
+    },
+    {
+      "id": "foi_pbo_request_revealed",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 45A(3) protects information revealing a confidential request unless the requesting Senator or Member disclosed its existence.",
+      "boolean_inputs": [
+        "revealsConfidentialRequest",
+        "disclosedByRequestingMember"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "revealsConfidentialRequest"
+          },
+          {
+            "not": {
+              "var": "disclosedByRequestingMember"
+            }
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "45A",
+      "provision_key": "v3:3cb362d911a98b6fd3367c3467eb16b068f25df8d87e5fa5700a7957d0da6b9d",
+      "extractor_version": 5,
+      "excerpt_sha256": "29f7a4b4c8dac96150648be102c3ec85f4f1fecb082b6174f0a1678a82fe9538",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part IV — Exempt documents / Division 2 — Exemptions / section 45A Parliamentary Budget Office documents"
+    },
+    {
+      "id": "foi_pbo_public_information",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsections 45A(5) and (6) exclude information made public by the Officer under the specified provisions or by the requesting Senator or Member.",
+      "boolean_inputs": [
+        "publishedByOfficerUnderSpecifiedProvisions",
+        "publishedByRequestingMember"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "publishedByOfficerUnderSpecifiedProvisions"
+          },
+          {
+            "var": "publishedByRequestingMember"
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "45A",
+      "provision_key": "v3:3cb362d911a98b6fd3367c3467eb16b068f25df8d87e5fa5700a7957d0da6b9d",
+      "extractor_version": 5,
+      "excerpt_sha256": "29f7a4b4c8dac96150648be102c3ec85f4f1fecb082b6174f0a1678a82fe9538",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part IV — Exempt documents / Division 2 — Exemptions / section 45A Parliamentary Budget Office documents"
+    },
+    {
+      "id": "foi_pbo_factual_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 45A(7) excludes factual material unless disclosure reveals the existence of an undisclosed confidential request.",
+      "boolean_inputs": [
+        "purelyFactual",
+        "revealsRequest",
+        "disclosedByRequestingMember"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "purelyFactual"
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "revealsRequest"
+                }
+              },
+              {
+                "var": "disclosedByRequestingMember"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "45A",
+      "provision_key": "v3:3cb362d911a98b6fd3367c3467eb16b068f25df8d87e5fa5700a7957d0da6b9d",
+      "extractor_version": 5,
+      "excerpt_sha256": "29f7a4b4c8dac96150648be102c3ec85f4f1fecb082b6174f0a1678a82fe9538",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part IV — Exempt documents / Division 2 — Exemptions / section 45A Parliamentary Budget Office documents"
+    },
+    {
+      "id": "foi_pbo_attachment_only",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 45A(4) prevents exemption solely by attachment. Independent grounds may apply.",
+      "boolean_inputs": [
+        "attachmentOnly"
+      ],
+      "formula": {
+        "var": "attachmentOnly"
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "45A",
+      "provision_key": "v3:3cb362d911a98b6fd3367c3467eb16b068f25df8d87e5fa5700a7957d0da6b9d",
+      "extractor_version": 5,
+      "excerpt_sha256": "29f7a4b4c8dac96150648be102c3ec85f4f1fecb082b6174f0a1678a82fe9538",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part IV — Exempt documents / Division 2 — Exemptions / section 45A Parliamentary Budget Office documents"
+    },
+    {
+      "id": "foi_contempt_exempt",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 46 covers public disclosure that would, apart from this Act and Crown immunity, be contempt, contrary to a qualifying order or direction, or infringe specified parliamentary privileges.",
+      "boolean_inputs": [
+        "courtContempt",
+        "contraryToEvidenceOrder",
+        "parliamentaryPrivilegeInfringed"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "courtContempt"
+          },
+          {
+            "var": "contraryToEvidenceOrder"
+          },
+          {
+            "var": "parliamentaryPrivilegeInfringed"
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "46",
+      "provision_key": "v3:e932facf605030591187e4c18a0265912fe355611c05a7c8c69c8809b3834b97",
+      "extractor_version": 5,
+      "excerpt_sha256": "362dc36b375e12bab569138ea0f2ff7e2ccdaaae5ef8a9df1e16062c92cf9967",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part IV — Exempt documents / Division 2 — Exemptions / section 46 Documents disclosure of which would be contempt of Parliament or contempt of court"
+    },
+    {
+      "id": "foi_trade_base",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 47(1) covers trade secrets or other commercially valuable information whose value would be, or could reasonably be expected to be, destroyed or diminished by disclosure.",
+      "boolean_inputs": [
+        "tradeSecrets",
+        "commercialValue",
+        "valueDestroyedOrDiminished"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "tradeSecrets"
+          },
+          {
+            "and": [
+              {
+                "var": "commercialValue"
+              },
+              {
+                "var": "valueDestroyedOrDiminished"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "47",
+      "provision_key": "v3:70d3661b9e8a0ea93a2b1009fc3c24eef97f1e4e3c25b7fea23026af9c5c5c6f",
+      "extractor_version": 5,
+      "excerpt_sha256": "0e7798e07f055334385474bbff738d40e4b62a7d08bfb925a69e8972943061f0",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part IV — Exempt documents / Division 2 — Exemptions / section 47 Documents disclosing trade secrets or commercially valuable information"
+    },
+    {
+      "id": "foi_trade_own_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 47(2) disapplies the ground by reason only of inclusion of the requester’s own specified affairs or those of an undertaking or organisation represented by the requester. Each flag includes the only-reason condition.",
+      "boolean_inputs": [
+        "onlyOwnProfessionalBusiness",
+        "ownUndertakingOnly",
+        "ownOrganisationOnly"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "onlyOwnProfessionalBusiness"
+          },
+          {
+            "var": "ownUndertakingOnly"
+          },
+          {
+            "var": "ownOrganisationOnly"
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "47",
+      "provision_key": "v3:70d3661b9e8a0ea93a2b1009fc3c24eef97f1e4e3c25b7fea23026af9c5c5c6f",
+      "extractor_version": 5,
+      "excerpt_sha256": "0e7798e07f055334385474bbff738d40e4b62a7d08bfb925a69e8972943061f0",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part IV — Exempt documents / Division 2 — Exemptions / section 47 Documents disclosing trade secrets or commercially valuable information"
+    },
+    {
+      "id": "foi_trade_exempt",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 47(2) limits the subsection (1) ground for the specified requests.",
+      "boolean_inputs": [
+        "base",
+        "ownException"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "base"
+          },
+          {
+            "not": {
+              "var": "ownException"
+            }
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "47",
+      "provision_key": "v3:70d3661b9e8a0ea93a2b1009fc3c24eef97f1e4e3c25b7fea23026af9c5c5c6f",
+      "extractor_version": 5,
+      "excerpt_sha256": "0e7798e07f055334385474bbff738d40e4b62a7d08bfb925a69e8972943061f0",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part IV — Exempt documents / Division 2 — Exemptions / section 47 Documents disclosing trade secrets or commercially valuable information"
+    },
+    {
+      "id": "foi_electoral_covered",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 47A(2) lists rolls, reproductions, qualifying single-elector preparation documents and copies, and derived elector particulars. Inputs denote the specified forms.",
+      "boolean_inputs": [
+        "rollOrReproduction",
+        "singleElectorPreparation",
+        "copyOfPreparation",
+        "derivedElectorParticulars"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "rollOrReproduction"
+          },
+          {
+            "var": "singleElectorPreparation"
+          },
+          {
+            "var": "copyOfPreparation"
+          },
+          {
+            "var": "derivedElectorParticulars"
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "47A",
+      "provision_key": "v3:102b760f2e193bac5c40e76bd6c5091195160a2cbcab70545da3fc4acbdecd04",
+      "extractor_version": 5,
+      "excerpt_sha256": "571b73bf91149596088ebac8f3d293da0024e35e240741d692d4169611cb1de9",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part IV — Exempt documents / Division 2 — Exemptions / section 47A Electoral rolls and related documents"
+    },
+    {
+      "id": "foi_electoral_own_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsections 47A(3)–(5) exclude specified records containing only the relevant elector’s particulars in relation to that elector.",
+      "boolean_inputs": [
+        "ownRollPart",
+        "ownOnlyReproduction",
+        "ownQualifyingCopy"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "ownRollPart"
+          },
+          {
+            "var": "ownOnlyReproduction"
+          },
+          {
+            "var": "ownQualifyingCopy"
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "47A",
+      "provision_key": "v3:102b760f2e193bac5c40e76bd6c5091195160a2cbcab70545da3fc4acbdecd04",
+      "extractor_version": 5,
+      "excerpt_sha256": "571b73bf91149596088ebac8f3d293da0024e35e240741d692d4169611cb1de9",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part IV — Exempt documents / Division 2 — Exemptions / section 47A Electoral rolls and related documents"
+    },
+    {
+      "id": "foi_electoral_exempt",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 47A(2) operates subject to the elector-specific exceptions in (3)–(5).",
+      "boolean_inputs": [
+        "covered",
+        "ownException"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "covered"
+          },
+          {
+            "not": {
+              "var": "ownException"
+            }
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "47A",
+      "provision_key": "v3:102b760f2e193bac5c40e76bd6c5091195160a2cbcab70545da3fc4acbdecd04",
+      "extractor_version": 5,
+      "excerpt_sha256": "571b73bf91149596088ebac8f3d293da0024e35e240741d692d4169611cb1de9",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part IV — Exempt documents / Division 2 — Exemptions / section 47A Electoral rolls and related documents"
+    },
+    {
+      "id": "foi_state_relations_damage",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph 47B(a) includes actual or reasonably expected damage to Commonwealth–State relations.",
+      "boolean_inputs": [
+        "commonwealthStateRelationsDamaged"
+      ],
+      "formula": {
+        "var": "commonwealthStateRelationsDamaged"
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "47B",
+      "provision_key": "v3:d7d8ce8db0960f4b6406d66121f6b8e0a81c915cb8af0e9d6837a65b1a6c7ea5",
+      "extractor_version": 5,
+      "excerpt_sha256": "4ca5230c710aeab3f3c0dac1897860cf61ed79b56c02ca7e1a0cfd40459ce690",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part IV — Exempt documents / Division 3 — Public interest conditional exemptions / section 47B Public interest conditional exemptions—Commonwealth ‑ State relations etc."
+    },
+    {
+      "id": "foi_state_confidence",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraphs 47B(b), (d) and (f) cover specified confidential communications and recipients. Each input denotes the complete statutory ground.",
+      "boolean_inputs": [
+        "stateToCommonwealth",
+        "norfolkToCommonwealth",
+        "stateToNorfolk"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "stateToCommonwealth"
+          },
+          {
+            "var": "norfolkToCommonwealth"
+          },
+          {
+            "var": "stateToNorfolk"
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "47B",
+      "provision_key": "v3:d7d8ce8db0960f4b6406d66121f6b8e0a81c915cb8af0e9d6837a65b1a6c7ea5",
+      "extractor_version": 5,
+      "excerpt_sha256": "4ca5230c710aeab3f3c0dac1897860cf61ed79b56c02ca7e1a0cfd40459ce690",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part IV — Exempt documents / Division 3 — Public interest conditional exemptions / section 47B Public interest conditional exemptions—Commonwealth ‑ State relations etc."
+    },
+    {
+      "id": "foi_state_conditionally_exempt",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 47B creates conditional exemption, subject to the public interest test for access under section 11A.",
+      "boolean_inputs": [
+        "damageGround",
+        "confidenceGround"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "damageGround"
+          },
+          {
+            "var": "confidenceGround"
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "47B",
+      "provision_key": "v3:d7d8ce8db0960f4b6406d66121f6b8e0a81c915cb8af0e9d6837a65b1a6c7ea5",
+      "extractor_version": 5,
+      "excerpt_sha256": "4ca5230c710aeab3f3c0dac1897860cf61ed79b56c02ca7e1a0cfd40459ce690",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part IV — Exempt documents / Division 3 — Public interest conditional exemptions / section 47B Public interest conditional exemptions—Commonwealth ‑ State relations etc."
+    },
+    {
+      "id": "foi_deliberative_matter",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsections 47C(1) and (2) concern deliberative matter in the functions of an agency, Minister or Commonwealth Government, excluding operational information and purely factual material.",
+      "boolean_inputs": [
+        "deliberativeProcessMatter",
+        "operationalInformation",
+        "purelyFactual"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "deliberativeProcessMatter"
+          },
+          {
+            "not": {
+              "var": "operationalInformation"
+            }
+          },
+          {
+            "not": {
+              "var": "purelyFactual"
+            }
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "47C",
+      "provision_key": "v3:253cab11139122a1143fac0dfa2dd24a01c527150f43440415d236bf93002208",
+      "extractor_version": 5,
+      "excerpt_sha256": "93c45f9d826782b5e0d2f715d718d95db262043fa651234be0f2f45f0656883e",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part IV — Exempt documents / Division 3 — Public interest conditional exemptions / section 47C Public interest conditional exemptions—deliberative processes"
+    },
+    {
+      "id": "foi_deliberative_report_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 47C(3) excludes specified expert reports, prescribed internal-body reports and records or formal reasons for final decisions.",
+      "boolean_inputs": [
+        "scientificTechnicalReport",
+        "prescribedBodyReport",
+        "finalDecisionReasons"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "scientificTechnicalReport"
+          },
+          {
+            "var": "prescribedBodyReport"
+          },
+          {
+            "var": "finalDecisionReasons"
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "47C",
+      "provision_key": "v3:253cab11139122a1143fac0dfa2dd24a01c527150f43440415d236bf93002208",
+      "extractor_version": 5,
+      "excerpt_sha256": "93c45f9d826782b5e0d2f715d718d95db262043fa651234be0f2f45f0656883e",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part IV — Exempt documents / Division 3 — Public interest conditional exemptions / section 47C Public interest conditional exemptions—deliberative processes"
+    },
+    {
+      "id": "foi_deliberative_conditionally_exempt",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 47C creates conditional exemption subject to its exclusions and the section 11A public-interest test.",
+      "boolean_inputs": [
+        "deliberativeMatter",
+        "reportException"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "deliberativeMatter"
+          },
+          {
+            "not": {
+              "var": "reportException"
+            }
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "47C",
+      "provision_key": "v3:253cab11139122a1143fac0dfa2dd24a01c527150f43440415d236bf93002208",
+      "extractor_version": 5,
+      "excerpt_sha256": "93c45f9d826782b5e0d2f715d718d95db262043fa651234be0f2f45f0656883e",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part IV — Exempt documents / Division 3 — Public interest conditional exemptions / section 47C Public interest conditional exemptions—deliberative processes"
     }
   ]
 }

@@ -1,0 +1,1591 @@
+{
+  "method": "Exhaustive Boolean comparison under supplied bindings and domain.",
+  "limits": "Agreement does not establish source fidelity. No drafts are approved.",
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/foi_exemption_families/foi-investigation.json",
+      "candidate_sha256": "636d67b86b55a2620b4b890de030b370853a3e9fbf31c5105824634d7928e58d",
+      "source_key": "freedom-of-information-act-1982",
+      "version_id": "C2026C00433",
+      "source_sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e",
+      "provision_key": "v3:d9b536b25f70f104061274a8cbafb6e8906edce565222358c85e32553a7f0dfb",
+      "reviewed_rule": "foi_investigation_ground",
+      "reviewed_formula_sha256": "6cce79123c27081dd86f2705348066044d78c43cbb31eaae4f583e307808e15b",
+      "assumptions": "Each input denotes qualifying actual or reasonably expected prejudice in the specified instance. Tax is an investigation ground.",
+      "assignments": 8,
+      "differences": 6,
+      "counterexamples": [
+        {
+          "assignment": {
+            "investigation": false,
+            "enforcement": false,
+            "tax": true
+          },
+          "candidate_inputs": {
+            "prejudice_conduct_investigation": false,
+            "prejudice_enforcement_law": false,
+            "prejudice_tax_compliance": true
+          },
+          "reviewed_inputs": {
+            "investigationPrejudiced": true,
+            "enforcementPrejudiced": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "investigation": false,
+            "enforcement": true,
+            "tax": false
+          },
+          "candidate_inputs": {
+            "prejudice_conduct_investigation": false,
+            "prejudice_enforcement_law": true,
+            "prejudice_tax_compliance": false
+          },
+          "reviewed_inputs": {
+            "investigationPrejudiced": false,
+            "enforcementPrejudiced": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "investigation": false,
+            "enforcement": true,
+            "tax": true
+          },
+          "candidate_inputs": {
+            "prejudice_conduct_investigation": false,
+            "prejudice_enforcement_law": true,
+            "prejudice_tax_compliance": true
+          },
+          "reviewed_inputs": {
+            "investigationPrejudiced": true,
+            "enforcementPrejudiced": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "investigation": true,
+            "enforcement": false,
+            "tax": false
+          },
+          "candidate_inputs": {
+            "prejudice_conduct_investigation": true,
+            "prejudice_enforcement_law": false,
+            "prejudice_tax_compliance": false
+          },
+          "reviewed_inputs": {
+            "investigationPrejudiced": true,
+            "enforcementPrejudiced": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "investigation": true,
+            "enforcement": false,
+            "tax": true
+          },
+          "candidate_inputs": {
+            "prejudice_conduct_investigation": true,
+            "prejudice_enforcement_law": false,
+            "prejudice_tax_compliance": true
+          },
+          "reviewed_inputs": {
+            "investigationPrejudiced": true,
+            "enforcementPrejudiced": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "investigation": true,
+            "enforcement": true,
+            "tax": false
+          },
+          "candidate_inputs": {
+            "prejudice_conduct_investigation": true,
+            "prejudice_enforcement_law": true,
+            "prejudice_tax_compliance": false
+          },
+          "reviewed_inputs": {
+            "investigationPrejudiced": true,
+            "enforcementPrejudiced": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/foi_exemption_families/foi-source-protection.json",
+      "candidate_sha256": "8bb27640c23bca4844f41837e61cd8a16e8d806d8a62e158114874d947ff8637",
+      "source_key": "freedom-of-information-act-1982",
+      "version_id": "C2026C00433",
+      "source_sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e",
+      "provision_key": "v3:d9b536b25f70f104061274a8cbafb6e8906edce565222358c85e32553a7f0dfb",
+      "reviewed_rule": "foi_protected_source_deemed",
+      "reviewed_formula_sha256": "bc0ef28d04ad39ca523ac7d98b5e0630c7a0086883f673d67f35cb6911be09a3",
+      "assumptions": "Received includes current or past protection. The program and protected-person categories are alternatives.",
+      "assignments": 64,
+      "differences": 20,
+      "counterexamples": [
+        {
+          "assignment": {
+            "received": true,
+            "afp": false,
+            "state": true,
+            "witness": false,
+            "associated": false,
+            "other": true
+          },
+          "candidate_inputs": {
+            "protection_received": true,
+            "program_conducted_by_afp": false,
+            "program_conducted_by_state_territory_police": true,
+            "protection_for_witnesses": false,
+            "protection_for_associated_people": false,
+            "protection_for_other_people": true
+          },
+          "reviewed_inputs": {
+            "qualifyingProtectionProgram": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "received": true,
+            "afp": false,
+            "state": true,
+            "witness": false,
+            "associated": true,
+            "other": false
+          },
+          "candidate_inputs": {
+            "protection_received": true,
+            "program_conducted_by_afp": false,
+            "program_conducted_by_state_territory_police": true,
+            "protection_for_witnesses": false,
+            "protection_for_associated_people": true,
+            "protection_for_other_people": false
+          },
+          "reviewed_inputs": {
+            "qualifyingProtectionProgram": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "received": true,
+            "afp": false,
+            "state": true,
+            "witness": false,
+            "associated": true,
+            "other": true
+          },
+          "candidate_inputs": {
+            "protection_received": true,
+            "program_conducted_by_afp": false,
+            "program_conducted_by_state_territory_police": true,
+            "protection_for_witnesses": false,
+            "protection_for_associated_people": true,
+            "protection_for_other_people": true
+          },
+          "reviewed_inputs": {
+            "qualifyingProtectionProgram": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "received": true,
+            "afp": false,
+            "state": true,
+            "witness": true,
+            "associated": false,
+            "other": false
+          },
+          "candidate_inputs": {
+            "protection_received": true,
+            "program_conducted_by_afp": false,
+            "program_conducted_by_state_territory_police": true,
+            "protection_for_witnesses": true,
+            "protection_for_associated_people": false,
+            "protection_for_other_people": false
+          },
+          "reviewed_inputs": {
+            "qualifyingProtectionProgram": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "received": true,
+            "afp": false,
+            "state": true,
+            "witness": true,
+            "associated": false,
+            "other": true
+          },
+          "candidate_inputs": {
+            "protection_received": true,
+            "program_conducted_by_afp": false,
+            "program_conducted_by_state_territory_police": true,
+            "protection_for_witnesses": true,
+            "protection_for_associated_people": false,
+            "protection_for_other_people": true
+          },
+          "reviewed_inputs": {
+            "qualifyingProtectionProgram": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "received": true,
+            "afp": false,
+            "state": true,
+            "witness": true,
+            "associated": true,
+            "other": false
+          },
+          "candidate_inputs": {
+            "protection_received": true,
+            "program_conducted_by_afp": false,
+            "program_conducted_by_state_territory_police": true,
+            "protection_for_witnesses": true,
+            "protection_for_associated_people": true,
+            "protection_for_other_people": false
+          },
+          "reviewed_inputs": {
+            "qualifyingProtectionProgram": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "received": true,
+            "afp": false,
+            "state": true,
+            "witness": true,
+            "associated": true,
+            "other": true
+          },
+          "candidate_inputs": {
+            "protection_received": true,
+            "program_conducted_by_afp": false,
+            "program_conducted_by_state_territory_police": true,
+            "protection_for_witnesses": true,
+            "protection_for_associated_people": true,
+            "protection_for_other_people": true
+          },
+          "reviewed_inputs": {
+            "qualifyingProtectionProgram": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "received": true,
+            "afp": true,
+            "state": false,
+            "witness": false,
+            "associated": false,
+            "other": true
+          },
+          "candidate_inputs": {
+            "protection_received": true,
+            "program_conducted_by_afp": true,
+            "program_conducted_by_state_territory_police": false,
+            "protection_for_witnesses": false,
+            "protection_for_associated_people": false,
+            "protection_for_other_people": true
+          },
+          "reviewed_inputs": {
+            "qualifyingProtectionProgram": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "received": true,
+            "afp": true,
+            "state": false,
+            "witness": false,
+            "associated": true,
+            "other": false
+          },
+          "candidate_inputs": {
+            "protection_received": true,
+            "program_conducted_by_afp": true,
+            "program_conducted_by_state_territory_police": false,
+            "protection_for_witnesses": false,
+            "protection_for_associated_people": true,
+            "protection_for_other_people": false
+          },
+          "reviewed_inputs": {
+            "qualifyingProtectionProgram": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "received": true,
+            "afp": true,
+            "state": false,
+            "witness": false,
+            "associated": true,
+            "other": true
+          },
+          "candidate_inputs": {
+            "protection_received": true,
+            "program_conducted_by_afp": true,
+            "program_conducted_by_state_territory_police": false,
+            "protection_for_witnesses": false,
+            "protection_for_associated_people": true,
+            "protection_for_other_people": true
+          },
+          "reviewed_inputs": {
+            "qualifyingProtectionProgram": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "received": true,
+            "afp": true,
+            "state": false,
+            "witness": true,
+            "associated": false,
+            "other": false
+          },
+          "candidate_inputs": {
+            "protection_received": true,
+            "program_conducted_by_afp": true,
+            "program_conducted_by_state_territory_police": false,
+            "protection_for_witnesses": true,
+            "protection_for_associated_people": false,
+            "protection_for_other_people": false
+          },
+          "reviewed_inputs": {
+            "qualifyingProtectionProgram": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "received": true,
+            "afp": true,
+            "state": false,
+            "witness": true,
+            "associated": false,
+            "other": true
+          },
+          "candidate_inputs": {
+            "protection_received": true,
+            "program_conducted_by_afp": true,
+            "program_conducted_by_state_territory_police": false,
+            "protection_for_witnesses": true,
+            "protection_for_associated_people": false,
+            "protection_for_other_people": true
+          },
+          "reviewed_inputs": {
+            "qualifyingProtectionProgram": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "received": true,
+            "afp": true,
+            "state": false,
+            "witness": true,
+            "associated": true,
+            "other": false
+          },
+          "candidate_inputs": {
+            "protection_received": true,
+            "program_conducted_by_afp": true,
+            "program_conducted_by_state_territory_police": false,
+            "protection_for_witnesses": true,
+            "protection_for_associated_people": true,
+            "protection_for_other_people": false
+          },
+          "reviewed_inputs": {
+            "qualifyingProtectionProgram": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "received": true,
+            "afp": true,
+            "state": false,
+            "witness": true,
+            "associated": true,
+            "other": true
+          },
+          "candidate_inputs": {
+            "protection_received": true,
+            "program_conducted_by_afp": true,
+            "program_conducted_by_state_territory_police": false,
+            "protection_for_witnesses": true,
+            "protection_for_associated_people": true,
+            "protection_for_other_people": true
+          },
+          "reviewed_inputs": {
+            "qualifyingProtectionProgram": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "received": true,
+            "afp": true,
+            "state": true,
+            "witness": false,
+            "associated": false,
+            "other": true
+          },
+          "candidate_inputs": {
+            "protection_received": true,
+            "program_conducted_by_afp": true,
+            "program_conducted_by_state_territory_police": true,
+            "protection_for_witnesses": false,
+            "protection_for_associated_people": false,
+            "protection_for_other_people": true
+          },
+          "reviewed_inputs": {
+            "qualifyingProtectionProgram": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "received": true,
+            "afp": true,
+            "state": true,
+            "witness": false,
+            "associated": true,
+            "other": false
+          },
+          "candidate_inputs": {
+            "protection_received": true,
+            "program_conducted_by_afp": true,
+            "program_conducted_by_state_territory_police": true,
+            "protection_for_witnesses": false,
+            "protection_for_associated_people": true,
+            "protection_for_other_people": false
+          },
+          "reviewed_inputs": {
+            "qualifyingProtectionProgram": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "received": true,
+            "afp": true,
+            "state": true,
+            "witness": false,
+            "associated": true,
+            "other": true
+          },
+          "candidate_inputs": {
+            "protection_received": true,
+            "program_conducted_by_afp": true,
+            "program_conducted_by_state_territory_police": true,
+            "protection_for_witnesses": false,
+            "protection_for_associated_people": true,
+            "protection_for_other_people": true
+          },
+          "reviewed_inputs": {
+            "qualifyingProtectionProgram": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "received": true,
+            "afp": true,
+            "state": true,
+            "witness": true,
+            "associated": false,
+            "other": false
+          },
+          "candidate_inputs": {
+            "protection_received": true,
+            "program_conducted_by_afp": true,
+            "program_conducted_by_state_territory_police": true,
+            "protection_for_witnesses": true,
+            "protection_for_associated_people": false,
+            "protection_for_other_people": false
+          },
+          "reviewed_inputs": {
+            "qualifyingProtectionProgram": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "received": true,
+            "afp": true,
+            "state": true,
+            "witness": true,
+            "associated": false,
+            "other": true
+          },
+          "candidate_inputs": {
+            "protection_received": true,
+            "program_conducted_by_afp": true,
+            "program_conducted_by_state_territory_police": true,
+            "protection_for_witnesses": true,
+            "protection_for_associated_people": false,
+            "protection_for_other_people": true
+          },
+          "reviewed_inputs": {
+            "qualifyingProtectionProgram": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "received": true,
+            "afp": true,
+            "state": true,
+            "witness": true,
+            "associated": true,
+            "other": false
+          },
+          "candidate_inputs": {
+            "protection_received": true,
+            "program_conducted_by_afp": true,
+            "program_conducted_by_state_territory_police": true,
+            "protection_for_witnesses": true,
+            "protection_for_associated_people": true,
+            "protection_for_other_people": false
+          },
+          "reviewed_inputs": {
+            "qualifyingProtectionProgram": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/foi_exemption_families/foi-secrecy.json",
+      "candidate_sha256": "924c4f811bd1b122ed0b4161f38f12ba081939e7e473f2885b5a5cc5402fcf67",
+      "source_key": "freedom-of-information-act-1982",
+      "version_id": "C2026C00433",
+      "source_sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e",
+      "provision_key": "v3:2e297ab25796e8f5473500d1fbd2b1979096514d0f3a88618f6172630bf9679c",
+      "reviewed_rule": "foi_secrecy_exempt",
+      "reviewed_formula_sha256": "9e9dcd2e1b53fb6a89561795fa3245371f8396415664ded83ccf19bd45550db5",
+      "assumptions": "The prohibition is under a qualifying enactment or law. Application of section 38 is express.",
+      "assignments": 16,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/foi_exemption_families/foi-secrecy-access.json",
+      "candidate_sha256": "223cefc36f08b0f47b1354ea0cd28501dc6007f54ec9b8cfaa8ecfe680b3a34d",
+      "source_key": "freedom-of-information-act-1982",
+      "version_id": "C2026C00433",
+      "source_sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e",
+      "provision_key": "v3:2e297ab25796e8f5473500d1fbd2b1979096514d0f3a88618f6172630bf9679c",
+      "reviewed_rule": "foi_secrecy_access_preserved",
+      "reviewed_formula_sha256": "d1e2b4453df05c56d9fba2ab3bb53ca6bc38708177b14a68485ed2818cae0089",
+      "assumptions": "The request is under section 11 or 22 and all relevant prohibitions have been considered.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/foi_exemption_families/foi-operational.json",
+      "candidate_sha256": "ed046828de8d9a11be6eadffb30b8db766e570eab730a049a3a870fd2371fb04",
+      "source_key": "freedom-of-information-act-1982",
+      "version_id": "C2026C00433",
+      "source_sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e",
+      "provision_key": "v3:40eedbeec0d158326c6b3c13a91480d9d26580852b22aa10c14cfaeb73f8e9c6",
+      "reviewed_rule": "foi_privilege_operational_only",
+      "reviewed_formula_sha256": "4bcb1b576023944b6428057f470aabb4a4bb28f1b844a310caf4837128338d1b",
+      "assumptions": "The document would otherwise be privileged, and operational means the only reason for the privilege claim is operational information.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/foi_exemption_families/foi-confidence.json",
+      "candidate_sha256": "333f31c83822391f71f42ca31c9932e81ee01559b36310aa73ced445702b2f7f",
+      "source_key": "freedom-of-information-act-1982",
+      "version_id": "C2026C00433",
+      "source_sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e",
+      "provision_key": "v3:34df8669ae2291da729799a0e0ffcadb56900aa34634bbb190a417f8cc871f80",
+      "reviewed_rule": "foi_confidence_base",
+      "reviewed_formula_sha256": "fb55dde0d620b9bad2a0a13bceafd564172ec274f5164fc982cd3ea0d5e2cdc6",
+      "assumptions": "The action is for breach of confidence.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/foi_exemption_families/foi-confidence-exception.json",
+      "candidate_sha256": "6b59b9257e13762fee5fb18067ad47e042160d599922c4718b7ef66d11186be2",
+      "source_key": "freedom-of-information-act-1982",
+      "version_id": "C2026C00433",
+      "source_sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e",
+      "provision_key": "v3:34df8669ae2291da729799a0e0ffcadb56900aa34634bbb190a417f8cc871f80",
+      "reviewed_rule": "foi_confidence_internal_exception",
+      "reviewed_formula_sha256": "90377d1cf58f363091bb9fac2492f4fcd7b661a49e4b256104b3e08088327e9f",
+      "assumptions": "Preparation and purpose meet the statutory duties/functions tests. Deliberative includes the but-for exceptions. The draft omits external confidence owed.",
+      "assignments": 512,
+      "differences": 93,
+      "counterexamples": [
+        {
+          "assignment": {
+            "deliberative": true,
+            "minister": false,
+            "staff": false,
+            "officer": false,
+            "prescribed": false,
+            "norfolk": true,
+            "agency": false,
+            "department": true,
+            "external": false
+          },
+          "candidate_inputs": {
+            "exempt_by_deliberative_processes": true,
+            "prepared_by_minister": false,
+            "prepared_by_minister_staff": false,
+            "prepared_by_officer_employee": false,
+            "prepared_by_prescribed_authority": false,
+            "prepared_by_norfolk_island_authority": true,
+            "for_affairs_of_agency": false,
+            "for_affairs_of_department_of_state": true
+          },
+          "reviewed_inputs": {
+            "deliberativeOrButForExceptions": true,
+            "officiallyPrepared": true,
+            "agencyAffairs": true,
+            "externalConfidenceOwed": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "deliberative": true,
+            "minister": false,
+            "staff": false,
+            "officer": false,
+            "prescribed": false,
+            "norfolk": true,
+            "agency": true,
+            "department": false,
+            "external": false
+          },
+          "candidate_inputs": {
+            "exempt_by_deliberative_processes": true,
+            "prepared_by_minister": false,
+            "prepared_by_minister_staff": false,
+            "prepared_by_officer_employee": false,
+            "prepared_by_prescribed_authority": false,
+            "prepared_by_norfolk_island_authority": true,
+            "for_affairs_of_agency": true,
+            "for_affairs_of_department_of_state": false
+          },
+          "reviewed_inputs": {
+            "deliberativeOrButForExceptions": true,
+            "officiallyPrepared": true,
+            "agencyAffairs": true,
+            "externalConfidenceOwed": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "deliberative": true,
+            "minister": false,
+            "staff": false,
+            "officer": false,
+            "prescribed": false,
+            "norfolk": true,
+            "agency": true,
+            "department": true,
+            "external": false
+          },
+          "candidate_inputs": {
+            "exempt_by_deliberative_processes": true,
+            "prepared_by_minister": false,
+            "prepared_by_minister_staff": false,
+            "prepared_by_officer_employee": false,
+            "prepared_by_prescribed_authority": false,
+            "prepared_by_norfolk_island_authority": true,
+            "for_affairs_of_agency": true,
+            "for_affairs_of_department_of_state": true
+          },
+          "reviewed_inputs": {
+            "deliberativeOrButForExceptions": true,
+            "officiallyPrepared": true,
+            "agencyAffairs": true,
+            "externalConfidenceOwed": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "deliberative": true,
+            "minister": false,
+            "staff": false,
+            "officer": false,
+            "prescribed": true,
+            "norfolk": false,
+            "agency": false,
+            "department": true,
+            "external": false
+          },
+          "candidate_inputs": {
+            "exempt_by_deliberative_processes": true,
+            "prepared_by_minister": false,
+            "prepared_by_minister_staff": false,
+            "prepared_by_officer_employee": false,
+            "prepared_by_prescribed_authority": true,
+            "prepared_by_norfolk_island_authority": false,
+            "for_affairs_of_agency": false,
+            "for_affairs_of_department_of_state": true
+          },
+          "reviewed_inputs": {
+            "deliberativeOrButForExceptions": true,
+            "officiallyPrepared": true,
+            "agencyAffairs": true,
+            "externalConfidenceOwed": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "deliberative": true,
+            "minister": false,
+            "staff": false,
+            "officer": false,
+            "prescribed": true,
+            "norfolk": false,
+            "agency": true,
+            "department": false,
+            "external": false
+          },
+          "candidate_inputs": {
+            "exempt_by_deliberative_processes": true,
+            "prepared_by_minister": false,
+            "prepared_by_minister_staff": false,
+            "prepared_by_officer_employee": false,
+            "prepared_by_prescribed_authority": true,
+            "prepared_by_norfolk_island_authority": false,
+            "for_affairs_of_agency": true,
+            "for_affairs_of_department_of_state": false
+          },
+          "reviewed_inputs": {
+            "deliberativeOrButForExceptions": true,
+            "officiallyPrepared": true,
+            "agencyAffairs": true,
+            "externalConfidenceOwed": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "deliberative": true,
+            "minister": false,
+            "staff": false,
+            "officer": false,
+            "prescribed": true,
+            "norfolk": false,
+            "agency": true,
+            "department": true,
+            "external": false
+          },
+          "candidate_inputs": {
+            "exempt_by_deliberative_processes": true,
+            "prepared_by_minister": false,
+            "prepared_by_minister_staff": false,
+            "prepared_by_officer_employee": false,
+            "prepared_by_prescribed_authority": true,
+            "prepared_by_norfolk_island_authority": false,
+            "for_affairs_of_agency": true,
+            "for_affairs_of_department_of_state": true
+          },
+          "reviewed_inputs": {
+            "deliberativeOrButForExceptions": true,
+            "officiallyPrepared": true,
+            "agencyAffairs": true,
+            "externalConfidenceOwed": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "deliberative": true,
+            "minister": false,
+            "staff": false,
+            "officer": false,
+            "prescribed": true,
+            "norfolk": true,
+            "agency": false,
+            "department": true,
+            "external": false
+          },
+          "candidate_inputs": {
+            "exempt_by_deliberative_processes": true,
+            "prepared_by_minister": false,
+            "prepared_by_minister_staff": false,
+            "prepared_by_officer_employee": false,
+            "prepared_by_prescribed_authority": true,
+            "prepared_by_norfolk_island_authority": true,
+            "for_affairs_of_agency": false,
+            "for_affairs_of_department_of_state": true
+          },
+          "reviewed_inputs": {
+            "deliberativeOrButForExceptions": true,
+            "officiallyPrepared": true,
+            "agencyAffairs": true,
+            "externalConfidenceOwed": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "deliberative": true,
+            "minister": false,
+            "staff": false,
+            "officer": false,
+            "prescribed": true,
+            "norfolk": true,
+            "agency": true,
+            "department": false,
+            "external": false
+          },
+          "candidate_inputs": {
+            "exempt_by_deliberative_processes": true,
+            "prepared_by_minister": false,
+            "prepared_by_minister_staff": false,
+            "prepared_by_officer_employee": false,
+            "prepared_by_prescribed_authority": true,
+            "prepared_by_norfolk_island_authority": true,
+            "for_affairs_of_agency": true,
+            "for_affairs_of_department_of_state": false
+          },
+          "reviewed_inputs": {
+            "deliberativeOrButForExceptions": true,
+            "officiallyPrepared": true,
+            "agencyAffairs": true,
+            "externalConfidenceOwed": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "deliberative": true,
+            "minister": false,
+            "staff": false,
+            "officer": false,
+            "prescribed": true,
+            "norfolk": true,
+            "agency": true,
+            "department": true,
+            "external": false
+          },
+          "candidate_inputs": {
+            "exempt_by_deliberative_processes": true,
+            "prepared_by_minister": false,
+            "prepared_by_minister_staff": false,
+            "prepared_by_officer_employee": false,
+            "prepared_by_prescribed_authority": true,
+            "prepared_by_norfolk_island_authority": true,
+            "for_affairs_of_agency": true,
+            "for_affairs_of_department_of_state": true
+          },
+          "reviewed_inputs": {
+            "deliberativeOrButForExceptions": true,
+            "officiallyPrepared": true,
+            "agencyAffairs": true,
+            "externalConfidenceOwed": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "deliberative": true,
+            "minister": false,
+            "staff": false,
+            "officer": true,
+            "prescribed": false,
+            "norfolk": false,
+            "agency": false,
+            "department": true,
+            "external": false
+          },
+          "candidate_inputs": {
+            "exempt_by_deliberative_processes": true,
+            "prepared_by_minister": false,
+            "prepared_by_minister_staff": false,
+            "prepared_by_officer_employee": true,
+            "prepared_by_prescribed_authority": false,
+            "prepared_by_norfolk_island_authority": false,
+            "for_affairs_of_agency": false,
+            "for_affairs_of_department_of_state": true
+          },
+          "reviewed_inputs": {
+            "deliberativeOrButForExceptions": true,
+            "officiallyPrepared": true,
+            "agencyAffairs": true,
+            "externalConfidenceOwed": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "deliberative": true,
+            "minister": false,
+            "staff": false,
+            "officer": true,
+            "prescribed": false,
+            "norfolk": false,
+            "agency": true,
+            "department": false,
+            "external": false
+          },
+          "candidate_inputs": {
+            "exempt_by_deliberative_processes": true,
+            "prepared_by_minister": false,
+            "prepared_by_minister_staff": false,
+            "prepared_by_officer_employee": true,
+            "prepared_by_prescribed_authority": false,
+            "prepared_by_norfolk_island_authority": false,
+            "for_affairs_of_agency": true,
+            "for_affairs_of_department_of_state": false
+          },
+          "reviewed_inputs": {
+            "deliberativeOrButForExceptions": true,
+            "officiallyPrepared": true,
+            "agencyAffairs": true,
+            "externalConfidenceOwed": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "deliberative": true,
+            "minister": false,
+            "staff": false,
+            "officer": true,
+            "prescribed": false,
+            "norfolk": false,
+            "agency": true,
+            "department": true,
+            "external": false
+          },
+          "candidate_inputs": {
+            "exempt_by_deliberative_processes": true,
+            "prepared_by_minister": false,
+            "prepared_by_minister_staff": false,
+            "prepared_by_officer_employee": true,
+            "prepared_by_prescribed_authority": false,
+            "prepared_by_norfolk_island_authority": false,
+            "for_affairs_of_agency": true,
+            "for_affairs_of_department_of_state": true
+          },
+          "reviewed_inputs": {
+            "deliberativeOrButForExceptions": true,
+            "officiallyPrepared": true,
+            "agencyAffairs": true,
+            "externalConfidenceOwed": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "deliberative": true,
+            "minister": false,
+            "staff": false,
+            "officer": true,
+            "prescribed": false,
+            "norfolk": true,
+            "agency": false,
+            "department": true,
+            "external": false
+          },
+          "candidate_inputs": {
+            "exempt_by_deliberative_processes": true,
+            "prepared_by_minister": false,
+            "prepared_by_minister_staff": false,
+            "prepared_by_officer_employee": true,
+            "prepared_by_prescribed_authority": false,
+            "prepared_by_norfolk_island_authority": true,
+            "for_affairs_of_agency": false,
+            "for_affairs_of_department_of_state": true
+          },
+          "reviewed_inputs": {
+            "deliberativeOrButForExceptions": true,
+            "officiallyPrepared": true,
+            "agencyAffairs": true,
+            "externalConfidenceOwed": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "deliberative": true,
+            "minister": false,
+            "staff": false,
+            "officer": true,
+            "prescribed": false,
+            "norfolk": true,
+            "agency": true,
+            "department": false,
+            "external": false
+          },
+          "candidate_inputs": {
+            "exempt_by_deliberative_processes": true,
+            "prepared_by_minister": false,
+            "prepared_by_minister_staff": false,
+            "prepared_by_officer_employee": true,
+            "prepared_by_prescribed_authority": false,
+            "prepared_by_norfolk_island_authority": true,
+            "for_affairs_of_agency": true,
+            "for_affairs_of_department_of_state": false
+          },
+          "reviewed_inputs": {
+            "deliberativeOrButForExceptions": true,
+            "officiallyPrepared": true,
+            "agencyAffairs": true,
+            "externalConfidenceOwed": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "deliberative": true,
+            "minister": false,
+            "staff": false,
+            "officer": true,
+            "prescribed": false,
+            "norfolk": true,
+            "agency": true,
+            "department": true,
+            "external": false
+          },
+          "candidate_inputs": {
+            "exempt_by_deliberative_processes": true,
+            "prepared_by_minister": false,
+            "prepared_by_minister_staff": false,
+            "prepared_by_officer_employee": true,
+            "prepared_by_prescribed_authority": false,
+            "prepared_by_norfolk_island_authority": true,
+            "for_affairs_of_agency": true,
+            "for_affairs_of_department_of_state": true
+          },
+          "reviewed_inputs": {
+            "deliberativeOrButForExceptions": true,
+            "officiallyPrepared": true,
+            "agencyAffairs": true,
+            "externalConfidenceOwed": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "deliberative": true,
+            "minister": false,
+            "staff": false,
+            "officer": true,
+            "prescribed": true,
+            "norfolk": false,
+            "agency": false,
+            "department": true,
+            "external": false
+          },
+          "candidate_inputs": {
+            "exempt_by_deliberative_processes": true,
+            "prepared_by_minister": false,
+            "prepared_by_minister_staff": false,
+            "prepared_by_officer_employee": true,
+            "prepared_by_prescribed_authority": true,
+            "prepared_by_norfolk_island_authority": false,
+            "for_affairs_of_agency": false,
+            "for_affairs_of_department_of_state": true
+          },
+          "reviewed_inputs": {
+            "deliberativeOrButForExceptions": true,
+            "officiallyPrepared": true,
+            "agencyAffairs": true,
+            "externalConfidenceOwed": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "deliberative": true,
+            "minister": false,
+            "staff": false,
+            "officer": true,
+            "prescribed": true,
+            "norfolk": false,
+            "agency": true,
+            "department": false,
+            "external": false
+          },
+          "candidate_inputs": {
+            "exempt_by_deliberative_processes": true,
+            "prepared_by_minister": false,
+            "prepared_by_minister_staff": false,
+            "prepared_by_officer_employee": true,
+            "prepared_by_prescribed_authority": true,
+            "prepared_by_norfolk_island_authority": false,
+            "for_affairs_of_agency": true,
+            "for_affairs_of_department_of_state": false
+          },
+          "reviewed_inputs": {
+            "deliberativeOrButForExceptions": true,
+            "officiallyPrepared": true,
+            "agencyAffairs": true,
+            "externalConfidenceOwed": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "deliberative": true,
+            "minister": false,
+            "staff": false,
+            "officer": true,
+            "prescribed": true,
+            "norfolk": false,
+            "agency": true,
+            "department": true,
+            "external": false
+          },
+          "candidate_inputs": {
+            "exempt_by_deliberative_processes": true,
+            "prepared_by_minister": false,
+            "prepared_by_minister_staff": false,
+            "prepared_by_officer_employee": true,
+            "prepared_by_prescribed_authority": true,
+            "prepared_by_norfolk_island_authority": false,
+            "for_affairs_of_agency": true,
+            "for_affairs_of_department_of_state": true
+          },
+          "reviewed_inputs": {
+            "deliberativeOrButForExceptions": true,
+            "officiallyPrepared": true,
+            "agencyAffairs": true,
+            "externalConfidenceOwed": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "deliberative": true,
+            "minister": false,
+            "staff": false,
+            "officer": true,
+            "prescribed": true,
+            "norfolk": true,
+            "agency": false,
+            "department": true,
+            "external": false
+          },
+          "candidate_inputs": {
+            "exempt_by_deliberative_processes": true,
+            "prepared_by_minister": false,
+            "prepared_by_minister_staff": false,
+            "prepared_by_officer_employee": true,
+            "prepared_by_prescribed_authority": true,
+            "prepared_by_norfolk_island_authority": true,
+            "for_affairs_of_agency": false,
+            "for_affairs_of_department_of_state": true
+          },
+          "reviewed_inputs": {
+            "deliberativeOrButForExceptions": true,
+            "officiallyPrepared": true,
+            "agencyAffairs": true,
+            "externalConfidenceOwed": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "deliberative": true,
+            "minister": false,
+            "staff": false,
+            "officer": true,
+            "prescribed": true,
+            "norfolk": true,
+            "agency": true,
+            "department": false,
+            "external": false
+          },
+          "candidate_inputs": {
+            "exempt_by_deliberative_processes": true,
+            "prepared_by_minister": false,
+            "prepared_by_minister_staff": false,
+            "prepared_by_officer_employee": true,
+            "prepared_by_prescribed_authority": true,
+            "prepared_by_norfolk_island_authority": true,
+            "for_affairs_of_agency": true,
+            "for_affairs_of_department_of_state": false
+          },
+          "reviewed_inputs": {
+            "deliberativeOrButForExceptions": true,
+            "officiallyPrepared": true,
+            "agencyAffairs": true,
+            "externalConfidenceOwed": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": true
+    },
+    {
+      "candidate": "reports/candidates/foi_exemption_families/foi-pbo-purpose.json",
+      "candidate_sha256": "7236dea29c6d471488f5d24c79826608f62211367e84034b3de7c0d28bd0b969",
+      "source_key": "freedom-of-information-act-1982",
+      "version_id": "C2026C00433",
+      "source_sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e",
+      "provision_key": "v3:3cb362d911a98b6fd3367c3467eb16b068f25df8d87e5fa5700a7957d0da6b9d",
+      "reviewed_rule": "foi_pbo_general",
+      "reviewed_formula_sha256": "eadb58d5de7dd226bcc72c90034eec0e52df7b8933ee3f0384517729193796e0",
+      "assumptions": "Purpose is the dominant qualifying purpose, further means the specified request for more information, and draft means a draft of a paragraph (a)–(c) document.",
+      "assignments": 32,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/foi_exemption_families/foi-pbo-factual.json",
+      "candidate_sha256": "e4fd77d7dff827de45d74c119b2a8c072cf515f5fc24a3368628de7067290be2",
+      "source_key": "freedom-of-information-act-1982",
+      "version_id": "C2026C00433",
+      "source_sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e",
+      "provision_key": "v3:3cb362d911a98b6fd3367c3467eb16b068f25df8d87e5fa5700a7957d0da6b9d",
+      "reviewed_rule": "foi_pbo_factual_exception",
+      "reviewed_formula_sha256": "a2bbf4db55a14e7521ec53900f95d6749d23082d4b186d9ab8aa35fbfed5f87e",
+      "assumptions": "The material is in a document within subsection 45A(1)–(3), and disclosure refers to the confidential request.",
+      "assignments": 8,
+      "differences": 4,
+      "counterexamples": [
+        {
+          "assignment": {
+            "factual": true,
+            "reveals": false,
+            "disclosed": false
+          },
+          "candidate_inputs": {
+            "factual": true,
+            "reveals": false,
+            "disclosed": false
+          },
+          "reviewed_inputs": {
+            "purelyFactual": true,
+            "revealsRequest": false,
+            "disclosedByRequestingMember": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "factual": true,
+            "reveals": false,
+            "disclosed": true
+          },
+          "candidate_inputs": {
+            "factual": true,
+            "reveals": false,
+            "disclosed": true
+          },
+          "reviewed_inputs": {
+            "purelyFactual": true,
+            "revealsRequest": false,
+            "disclosedByRequestingMember": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "factual": true,
+            "reveals": true,
+            "disclosed": false
+          },
+          "candidate_inputs": {
+            "factual": true,
+            "reveals": true,
+            "disclosed": false
+          },
+          "reviewed_inputs": {
+            "purelyFactual": true,
+            "revealsRequest": true,
+            "disclosedByRequestingMember": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "factual": true,
+            "reveals": true,
+            "disclosed": true
+          },
+          "candidate_inputs": {
+            "factual": true,
+            "reveals": true,
+            "disclosed": true
+          },
+          "reviewed_inputs": {
+            "purelyFactual": true,
+            "revealsRequest": true,
+            "disclosedByRequestingMember": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/foi_exemption_families/foi-trade.json",
+      "candidate_sha256": "bd2c5f123a2d95e06c25dfd0780dd72e76c1648f43b0be992eb1ee14a6c58a6d",
+      "source_key": "freedom-of-information-act-1982",
+      "version_id": "C2026C00433",
+      "source_sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e",
+      "provision_key": "v3:70d3661b9e8a0ea93a2b1009fc3c24eef97f1e4e3c25b7fea23026af9c5c5c6f",
+      "reviewed_rule": "foi_trade_base",
+      "reviewed_formula_sha256": "e51cf9610f24155306292deb10447f496085804b99aa43dac8a297972daaaa4c",
+      "assumptions": "Non-trade information has commercial value; destroyed includes reasonably expected destruction or diminution.",
+      "assignments": 4,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "assignment": {
+            "trade": false,
+            "destroyed": true
+          },
+          "candidate_inputs": {
+            "trade_secrets_disclosed": false,
+            "commercial_value_destroyed": true
+          },
+          "reviewed_inputs": {
+            "tradeSecrets": false,
+            "commercialValue": true,
+            "valueDestroyedOrDiminished": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "trade": true,
+            "destroyed": false
+          },
+          "candidate_inputs": {
+            "trade_secrets_disclosed": true,
+            "commercial_value_destroyed": false
+          },
+          "reviewed_inputs": {
+            "tradeSecrets": true,
+            "commercialValue": true,
+            "valueDestroyedOrDiminished": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/foi_exemption_families/foi-state-relations.json",
+      "candidate_sha256": "df62e25211d07b403036bc1e057825f64d5a31ff9de7936bf01210b5d64661d2",
+      "source_key": "freedom-of-information-act-1982",
+      "version_id": "C2026C00433",
+      "source_sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e",
+      "provision_key": "v3:d7d8ce8db0960f4b6406d66121f6b8e0a81c915cb8af0e9d6837a65b1a6c7ea5",
+      "reviewed_rule": "foi_state_relations_damage",
+      "reviewed_formula_sha256": "4aa9ff88105b8ce64f5ddb566c07d2a18de18d83a552a9bc31c003e89e4b937a",
+      "assumptions": "Damage includes reasonably expected damage within paragraph 47B(a).",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/foi_exemption_families/foi-deliberative.json",
+      "candidate_sha256": "1ba7d9b38e5b83c406d3fa4482b4da9ec5b3eadeffe71530c9e108c0f8fb5549",
+      "source_key": "freedom-of-information-act-1982",
+      "version_id": "C2026C00433",
+      "source_sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e",
+      "provision_key": "v3:253cab11139122a1143fac0dfa2dd24a01c527150f43440415d236bf93002208",
+      "reviewed_rule": "foi_deliberative_matter",
+      "reviewed_formula_sha256": "0c05de549fccae19c294a6aa822c1df44189afa7f893c39770cb15dda94d0603",
+      "assumptions": "The matter is neither operational nor purely factual. The function categories are alternatives.",
+      "assignments": 16,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "assignment": {
+            "matter": true,
+            "agency": false,
+            "minister": true,
+            "government": false
+          },
+          "candidate_inputs": {
+            "deliberative_matter": true,
+            "agency_function": false,
+            "minister_function": true,
+            "commonwealth_function": false
+          },
+          "reviewed_inputs": {
+            "deliberativeProcessMatter": true,
+            "operationalInformation": false,
+            "purelyFactual": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "matter": true,
+            "agency": true,
+            "minister": false,
+            "government": false
+          },
+          "candidate_inputs": {
+            "deliberative_matter": true,
+            "agency_function": true,
+            "minister_function": false,
+            "commonwealth_function": false
+          },
+          "reviewed_inputs": {
+            "deliberativeProcessMatter": true,
+            "operationalInformation": false,
+            "purelyFactual": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/foi_exemption_families/foi-deliberative-exception.json",
+      "candidate_sha256": "9f433134c545313755bcf6795e137648f51bf89c308e45af406f4ecb2ce2d3b5",
+      "source_key": "freedom-of-information-act-1982",
+      "version_id": "C2026C00433",
+      "source_sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e",
+      "provision_key": "v3:253cab11139122a1143fac0dfa2dd24a01c527150f43440415d236bf93002208",
+      "reviewed_rule": "foi_deliberative_report_exception",
+      "reviewed_formula_sha256": "2a2fda7799ffcc38ae08a3ba5bbd02ad890553515c0ddc6fbb327fdba5b48e51",
+      "assumptions": "Only formal statements of final reasons are considered. Exercise of power and adjudicative function are alternative routes.",
+      "assignments": 16,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "assignment": {
+            "formal": true,
+            "final": true,
+            "power": false,
+            "adjudicative": true
+          },
+          "candidate_inputs": {
+            "is_formal_statement": true,
+            "is_final_decision": true,
+            "is_exercise_of_power": false,
+            "is_adjudicative_function": true
+          },
+          "reviewed_inputs": {
+            "scientificTechnicalReport": false,
+            "prescribedBodyReport": false,
+            "finalDecisionReasons": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "formal": true,
+            "final": true,
+            "power": true,
+            "adjudicative": false
+          },
+          "candidate_inputs": {
+            "is_formal_statement": true,
+            "is_final_decision": true,
+            "is_exercise_of_power": true,
+            "is_adjudicative_function": false
+          },
+          "reviewed_inputs": {
+            "scientificTechnicalReport": false,
+            "prescribedBodyReport": false,
+            "finalDecisionReasons": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    }
+  ],
+  "bindings_sha256": "8ca7d946f888fb59b0417e9c917efcb85d6b21ed1726973e45a38c1ca6e961c3"
+}

@@ -1,0 +1,123 @@
+{
+  "jobs": [
+    {
+      "name": "foi-investigation",
+      "source_key": "freedom-of-information-act-1982",
+      "provision_key": "v3:d9b536b25f70f104061274a8cbafb6e8906edce565222358c85e32553a7f0dfb",
+      "focus": "1",
+      "task": "When does subsection 37(1) exempt a document? Focus on prejudice to an investigation."
+    },
+    {
+      "name": "foi-source-protection",
+      "source_key": "freedom-of-information-act-1982",
+      "provision_key": "v3:d9b536b25f70f104061274a8cbafb6e8906edce565222358c85e32553a7f0dfb",
+      "focus": "2A",
+      "task": "When is a person taken to be a confidential source under subsection 37(2A)?"
+    },
+    {
+      "name": "foi-secrecy",
+      "source_key": "freedom-of-information-act-1982",
+      "provision_key": "v3:2e297ab25796e8f5473500d1fbd2b1979096514d0f3a88618f6172630bf9679c",
+      "focus": "1",
+      "task": "When does subsection 38(1) exempt a document subject to a secrecy provision?"
+    },
+    {
+      "name": "foi-secrecy-access",
+      "source_key": "freedom-of-information-act-1982",
+      "provision_key": "v3:2e297ab25796e8f5473500d1fbd2b1979096514d0f3a88618f6172630bf9679c",
+      "focus": "1A",
+      "task": "When does subsection 38(1A) preserve access despite a secrecy exemption?"
+    },
+    {
+      "name": "foi-privilege",
+      "source_key": "freedom-of-information-act-1982",
+      "provision_key": "v3:40eedbeec0d158326c6b3c13a91480d9d26580852b22aa10c14cfaeb73f8e9c6",
+      "focus": "2",
+      "task": "When does waiver prevent exemption under subsection 42(2)?"
+    },
+    {
+      "name": "foi-operational",
+      "source_key": "freedom-of-information-act-1982",
+      "provision_key": "v3:40eedbeec0d158326c6b3c13a91480d9d26580852b22aa10c14cfaeb73f8e9c6",
+      "focus": "3",
+      "task": "When does operational information alone not exempt a document under subsection 42(3)?"
+    },
+    {
+      "name": "foi-confidence",
+      "source_key": "freedom-of-information-act-1982",
+      "provision_key": "v3:34df8669ae2291da729799a0e0ffcadb56900aa34634bbb190a417f8cc871f80",
+      "focus": "1",
+      "task": "When does subsection 45(1) exempt a document for breach of confidence?"
+    },
+    {
+      "name": "foi-confidence-exception",
+      "source_key": "freedom-of-information-act-1982",
+      "provision_key": "v3:34df8669ae2291da729799a0e0ffcadb56900aa34634bbb190a417f8cc871f80",
+      "focus": "2",
+      "task": "When does subsection 45(2) exclude the breach of confidence exemption?"
+    },
+    {
+      "name": "foi-pbo-purpose",
+      "source_key": "freedom-of-information-act-1982",
+      "provision_key": "v3:3cb362d911a98b6fd3367c3467eb16b068f25df8d87e5fa5700a7957d0da6b9d",
+      "focus": "1",
+      "task": "When does paragraph 45A(1)(a) exempt a document?"
+    },
+    {
+      "name": "foi-pbo-factual",
+      "source_key": "freedom-of-information-act-1982",
+      "provision_key": "v3:3cb362d911a98b6fd3367c3467eb16b068f25df8d87e5fa5700a7957d0da6b9d",
+      "focus": "7",
+      "task": "When does subsection 45A(7) exclude purely factual information?"
+    },
+    {
+      "name": "foi-contempt",
+      "source_key": "freedom-of-information-act-1982",
+      "provision_key": "v3:e932facf605030591187e4c18a0265912fe355611c05a7c8c69c8809b3834b97",
+      "focus": "",
+      "task": "When does section 46 exempt a document on the contempt of court ground?"
+    },
+    {
+      "name": "foi-trade",
+      "source_key": "freedom-of-information-act-1982",
+      "provision_key": "v3:70d3661b9e8a0ea93a2b1009fc3c24eef97f1e4e3c25b7fea23026af9c5c5c6f",
+      "focus": "1",
+      "task": "When does subsection 47(1) exempt commercially valuable information?"
+    },
+    {
+      "name": "foi-business-own",
+      "source_key": "freedom-of-information-act-1982",
+      "provision_key": "v3:70d3661b9e8a0ea93a2b1009fc3c24eef97f1e4e3c25b7fea23026af9c5c5c6f",
+      "focus": "2",
+      "task": "When does subsection 47(2) prevent exemption for a requester\u2019s own business information?"
+    },
+    {
+      "name": "foi-electoral-own",
+      "source_key": "freedom-of-information-act-1982",
+      "provision_key": "v3:102b760f2e193bac5c40e76bd6c5091195160a2cbcab70545da3fc4acbdecd04",
+      "focus": "3",
+      "task": "When does subsection 47A(3) exclude an elector\u2019s own particulars from exemption?"
+    },
+    {
+      "name": "foi-state-relations",
+      "source_key": "freedom-of-information-act-1982",
+      "provision_key": "v3:d7d8ce8db0960f4b6406d66121f6b8e0a81c915cb8af0e9d6837a65b1a6c7ea5",
+      "focus": "",
+      "task": "When is a document conditionally exempt under paragraph 47B(a)?"
+    },
+    {
+      "name": "foi-deliberative",
+      "source_key": "freedom-of-information-act-1982",
+      "provision_key": "v3:253cab11139122a1143fac0dfa2dd24a01c527150f43440415d236bf93002208",
+      "focus": "1",
+      "task": "When is a document conditionally exempt under subsection 47C(1), subject to exceptions?"
+    },
+    {
+      "name": "foi-deliberative-exception",
+      "source_key": "freedom-of-information-act-1982",
+      "provision_key": "v3:253cab11139122a1143fac0dfa2dd24a01c527150f43440415d236bf93002208",
+      "focus": "3",
+      "task": "When does subsection 47C(3) exclude deliberative processes exemption?"
+    }
+  ]
+}

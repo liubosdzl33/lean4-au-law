@@ -1,0 +1,83 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T08:02:23.633427+00:00",
+  "source": {
+    "key": "freedom-of-information-act-1982",
+    "title": "Freedom of Information Act 1982",
+    "version_id": "C2026C00433",
+    "url": "https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub",
+    "sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e"
+  },
+  "provision": "47B",
+  "provision_key": "v3:d7d8ce8db0960f4b6406d66121f6b8e0a81c915cb8af0e9d6837a65b1a6c7ea5",
+  "locator": "Part IV — Exempt documents / Division 3 — Public interest conditional exemptions / section 47B Public interest conditional exemptions—Commonwealth ‑ State relations etc.",
+  "extractor_version": 5,
+  "provision_sha256": "4ca5230c710aeab3f3c0dac1897860cf61ed79b56c02ca7e1a0cfd40459ce690",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 1302,
+    "sha256": "4ca5230c710aeab3f3c0dac1897860cf61ed79b56c02ca7e1a0cfd40459ce690"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When is a document conditionally exempt under paragraph 47B(a)?",
+  "usage": {
+    "elapsed_ms": 1987.6,
+    "prompt_sha256": "a4b787486590cd86830d11f99ae016e2b10d86c2a731787bc9e62bfd42a5b3b5",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 571,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 159,
+    "load_duration_ns": 139213860
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1987.6,
+        "prompt_sha256": "a4b787486590cd86830d11f99ae016e2b10d86c2a731787bc9e62bfd42a5b3b5",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 571,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 159,
+        "load_duration_ns": 139213860
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "conditionally_exempt_47b_a",
+    "meaning": "true means disclosure would cause damage to relations between the Commonwealth and a State",
+    "inputs": [
+      "damage_to_relations_commonwealth_state"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "damage_to_relations_commonwealth_state",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L3",
+    "limitations": [
+      "does not model the 'could reasonably be expected to' phrasing",
+      "does not model the other conditions in 47B(b), (d), and (f)",
+      "does not model the 'public interest' balancing test in section 11A"
+    ]
+  },
+  "formula": {
+    "var": "damage_to_relations_commonwealth_state"
+  },
+  "evidence_span": {
+    "start": 160,
+    "end": 273,
+    "sha256": "6f88efa0ede1c17ddd0927f56f9848029f27faa2e74fcf6ae599826910661cbd"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

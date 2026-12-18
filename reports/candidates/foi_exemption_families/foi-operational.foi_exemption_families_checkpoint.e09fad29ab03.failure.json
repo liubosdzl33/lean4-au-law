@@ -1,0 +1,48 @@
+{
+  "status": "failed_validation",
+  "model": "qwen3:8b",
+  "source_key": "freedom-of-information-act-1982",
+  "source_sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e",
+  "extractor_version": 5,
+  "provision_key": "v3:40eedbeec0d158326c6b3c13a91480d9d26580852b22aa10c14cfaeb73f8e9c6",
+  "focus": "3",
+  "focus_sha256": "f7b437e14f650cb33fb3403f113b54a880304822600a53ae1d77ff26e19a30d1",
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1735.81,
+        "prompt_sha256": "7bb63385faaea1dc57361bbefc8f1287d390c2ff283443302fadb98e4b035a00",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 372,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 152,
+        "load_duration_ns": 131177708
+      },
+      "validation_error": "input does not affect the predicate: info_causes_exemption"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 2281.04,
+        "prompt_sha256": "6a3cb5f328f1c01017519ce56707bc0adb508c3ddcf36d5ff9f07906aa0a7f89",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 550,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 152,
+        "load_duration_ns": 131401902
+      },
+      "validation_error": "input does not affect the predicate: info_causes_exemption"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 2353.83,
+        "prompt_sha256": "6a3cb5f328f1c01017519ce56707bc0adb508c3ddcf36d5ff9f07906aa0a7f89",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 550,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 152,
+        "load_duration_ns": 127386441
+      },
+      "validation_error": "input does not affect the predicate: info_causes_exemption"
+    }
+  ]
+}

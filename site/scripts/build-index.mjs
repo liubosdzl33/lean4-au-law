@@ -6,6 +6,10 @@ const site = dirname(dirname(fileURLToPath(import.meta.url)));
 const root = dirname(site);
 const content = join(site, 'public/content');
 const curated = {
+  'docs/PORTAL_TUTORIAL.md': ['Start here', 'Portal tutorial', 'Trace one official provision through a browser example and a Lean definition.'],
+  'docs/PORTAL_HOW_TO.md': ['Project operations', 'Build and publish the portal', 'Run the static site locally and deploy it with GitHub Actions.'],
+  'docs/PORTAL_REFERENCE.md': ['Methods & evidence', 'Portal routes and data', 'Find the portal routes, data inputs and model status meanings.'],
+  'docs/PORTAL_EXPLANATION.md': ['Methods & evidence', 'How the portal represents law', 'Understand source versions, checked models and the limits of the evidence.'],
   'docs/FAMILY_MAINTENANCE.md': ['Legal models', 'Family maintenance and property', 'Selected spousal and de facto maintenance, jurisdiction and property screens.'],
   'docs/FOI_CONDITIONAL_EXEMPTIONS.md': ['Legal models', 'FOI conditional exemptions', 'Privacy, business, research and economic public-interest gates.'],
   'docs/FOI_EXEMPTION_FAMILIES.md': ['Legal models', 'FOI exemption families', 'Secrecy, privilege, confidence and conditional exemptions.'],

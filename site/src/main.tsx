@@ -47,6 +47,10 @@ function Header({ path, onSearch, theme, onTheme }: { path: string; onSearch: ()
   const [menu, setMenu] = useState(false);
   useEffect(() => setMenu(false), [path]);
   return <header id="header" className="site-header">
+    <div className="header-top"><div className="header-top-inner">
+      <span><span className="header-status-dot"/> Open research project</span>
+      <div><a href={docHref('posters-readme')}>Project posters</a><a href={repo}>Repository <Icon name="external" size={13}/></a></div>
+    </div></div>
     <div className="header-inner">
       <a href="#/" className="brand"><Mark/><span>Lean4 <b>AU Law</b><small>RESEARCH PORTAL</small></span></a>
       <nav id="nav" aria-label="Main navigation" className={menu ? 'main-nav nav-holder open' : 'main-nav nav-holder'}>
@@ -127,6 +131,21 @@ function Home() {
         <a className="text-link" href={docHref('reproduce')}>Reproduce the checks <Icon name="arrow" size={17}/></a>
       </div>
     </section>
+    <section className="reader-paths page-width" aria-labelledby="reader-paths-heading">
+      <div className="section-heading"><div><div className="eyebrow"><span className="pixel-dot"/> DOCUMENTATION</div>
+        <h2 id="reader-paths-heading">Choose a reading path</h2></div>
+        <a className="text-link" href="#/docs">All documentation <Icon name="arrow" size={17}/></a>
+      </div>
+      <p className="reader-intro">The guide follows Diátaxis. Choose the kind of help you need to explore the project.</p>
+      <div className="reader-grid">{[
+        ['Tutorials', 'Learn by following a source-to-Lean example.', '#/learn'],
+        ['How-to guides', 'Build the project or contribute a reviewed rule.', docHref('reproduce')],
+        ['Reference', 'Look up official sources and indexed models.', '#/laws'],
+        ['Explanation', 'Understand coverage, assumptions and conflict checks.', docHref('conflict_checks')],
+      ].map(([label, description, href], i) => <a className="reader-card" href={href} key={label}>
+        <span className="card-index">0{i + 1} / READER GUIDE</span><h3>{label}</h3><p>{description}</p><Icon name="arrow" size={18}/>
+      </a>)}</div>
+    </section>
     <section className="method-section">
       <div className="page-width method">
         <div><div className="eyebrow"><span className="pixel-dot"/> THE METHOD</div><h2>From legislation<br/>to a checked model</h2>
@@ -197,13 +216,13 @@ function SearchDialog({ open, close }: { open: boolean; close: () => void }) {
 function DocsIntro() {
   const paths: { title: string; description: string; icon: IconName; links: [string, string][] }[] = [
     { title: 'Tutorials', description: 'Learn by following a worked example.', icon: 'book',
-      links: [['Try the guided Lean example', 'walkthrough'], ['Read a civil hearsay model', 'civil_hearsay'], ['Explore the visual guides', 'posters-readme']] },
+      links: [['Try the guided Lean example', 'walkthrough'], ['Read the portal tutorial', 'portal_tutorial'], ['Read a civil hearsay model', 'civil_hearsay'], ['Explore the visual guides', 'posters-readme']] },
     { title: 'How-to guides', description: 'Complete a practical task in the repository.', icon: 'terminal',
-      links: [['Reproduce the checks', 'reproduce'], ['Contribute a rule', 'contributing']] },
+      links: [['Build and publish the portal', 'portal_how_to'], ['Reproduce the checks', 'reproduce'], ['Contribute a rule', 'contributing']] },
     { title: 'Reference', description: 'Look up sources, reports and project details.', icon: 'layers',
-      links: [['Sources and attribution', 'sources'], ['Coverage methodology', 'formalization_gap']] },
+      links: [['Portal routes and data', 'portal_reference'], ['Sources and attribution', 'sources'], ['Coverage methodology', 'formalization_gap']] },
     { title: 'Explanation', description: 'Understand the choices behind the project.', icon: 'chart',
-      links: [['Conflict checks', 'conflict_checks'], ['Related projects', 'related_work']] },
+      links: [['How the portal represents law', 'portal_explanation'], ['Conflict checks', 'conflict_checks'], ['Related projects', 'related_work']] },
   ];
   return <>
     <div className="breadcrumbs"><a href="#/">Portal</a><span>/</span> Documentation</div>
@@ -338,7 +357,12 @@ function App() {
   }, [route.path]);
   let page: ReactNode;
   if (route.path === '/') page = <Home/>;
-  else if (route.path === '/laws') page = <Suspense fallback={<div className="page-width feature-page">Loading law index…</div>}><LawsPage/></Suspense>;
+  else if (route.path === '/laws' || route.path.startsWith('/laws/')) {
+    let lawKey: string | undefined;
+    try { lawKey = route.path === '/laws' ? undefined : decodeURIComponent(route.path.slice('/laws/'.length)); }
+    catch { lawKey = 'invalid'; }
+    page = <Suspense fallback={<div className="page-width feature-page">Loading law index…</div>}><LawsPage lawKey={lawKey}/></Suspense>;
+  }
   else if (route.path === '/benchmarks') page = <Benchmarks/>;
   else if (route.path === '/coverage') page = <Coverage/>;
   else if (route.path === '/learn') page = <Suspense fallback={<div className="page-width feature-page">Loading example…</div>}><Walkthrough section={route.section}/></Suspense>;

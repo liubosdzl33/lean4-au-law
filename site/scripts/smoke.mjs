@@ -32,6 +32,9 @@ try {
   await page.goto(base);
   await page.getByRole('heading', { name: 'Australian law, in Lean 4.' }).waitFor();
   await page.getByRole('heading', { name: 'Why formalise legislation?' }).waitFor();
+  await page.getByRole('heading', { name: 'Choose a reading path' }).waitFor();
+  assert.equal(await page.locator('.reader-card').count(), 4);
+  await page.getByRole('link', { name: 'Project posters', exact: true }).first().waitFor();
   await page.getByRole('link', { name: 'Reproduce the checks' }).waitFor();
   await page.locator('.art-frame img').evaluate(img => img.decode());
   await page.getByRole('link', { name: 'Start the guided tutorial' }).click();
@@ -58,6 +61,14 @@ try {
   await page.getByRole('searchbox', { name: 'Search laws' }).fill('Constitution');
   assert.ok(await page.locator('.law-table tbody tr').count() > 0);
   assert.ok(await page.locator('.law-table tbody a[href*="legislation.gov.au"]').count() > 0);
+  await page.locator('.law-table tbody tr').first().getByRole('link').first().click();
+  await page.getByRole('heading', { name: 'Official legislation' }).waitFor();
+  await page.getByRole('heading', { name: 'Lean representation' }).waitFor();
+  assert.match(page.url(), /#\/laws\/.+/);
+  await page.reload();
+  await page.getByRole('heading', { name: 'Official legislation' }).waitFor();
+  await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Law index', exact: true }).click();
+  await page.getByRole('searchbox', { name: 'Search laws' }).fill('Constitution');
   await page.getByRole('button', { name: 'Clear filters' }).click();
   await page.getByLabel('Jurisdiction').selectOption('New South Wales');
   assert.equal(await page.locator('.law-table tbody tr').count(), 1);
@@ -69,6 +80,9 @@ try {
   for (const name of ['Tutorials', 'How-to guides', 'Reference', 'Explanation']) {
     await page.getByRole('heading', { name, exact: true }).waitFor();
   }
+  await page.locator('.doc-article').getByRole('link', { name: 'Build and publish the portal' }).click();
+  await page.getByRole('heading', { name: 'Build and publish the portal' }).waitFor();
+  await page.goto(base + '#/docs');
   await page.getByRole('link', { name: 'Explore the visual guides' }).click();
   await page.getByRole('heading', { name: 'Project posters', exact: true }).waitFor();
   await page.getByRole('button', { name: 'Search documentation' }).click();

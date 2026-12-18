@@ -1,11 +1,11 @@
 import { useMemo, useState } from 'react';
 import laws from '../../data/law_index.json';
-import { repo } from './content';
+import { docHref, repo } from './content';
 
 const jurisdictions = [...new Set(laws.map(law => law.jurisdiction))];
 const statuses = [...new Set(laws.map(law => law.status))];
 
-export default function LawsPage() {
+export default function LawsPage({ lawKey }: { lawKey?: string }) {
   const [query, setQuery] = useState('');
   const [jurisdiction, setJurisdiction] = useState('');
   const [status, setStatus] = useState('');
@@ -17,6 +17,33 @@ export default function LawsPage() {
         terms.every(term => text.includes(term));
     });
   }, [query, jurisdiction, status]);
+  if (lawKey) {
+    const law = laws.find(item => item.key + ':' + item.version === lawKey);
+    if (!law) return <div className="page-width feature-page"><h1>Law version not found</h1><a className="text-link" href="#/laws">Return to the law index</a></div>;
+    return <article className="page-width feature-page law-detail">
+      <div className="breadcrumbs"><a href="#/">Portal</a><span>/</span><a href="#/laws">Law index</a><span>/</span> Source record</div>
+      <div className="eyebrow"><span className="pixel-dot"/> {law.jurisdiction} · SOURCE RECORD</div>
+      <h1>{law.title}</h1>
+      <p className="page-lead">Inspect the recorded official version and the available Lean representation for this entry.</p>
+      <dl className="law-record-meta">
+        <div><dt>Version</dt><dd>{law.version}</dd></div>
+        <div><dt>Recorded date</dt><dd>{law.date || 'Not recorded'}</dd></div>
+        <div><dt>Model status</dt><dd>{law.status}</dd></div>
+      </dl>
+      <div className="record-grid">
+        <section className="data-card"><span className="overline">01 · PRIMARY SOURCE</span><h2>Official legislation</h2>
+          <p>Open the publisher’s recorded version. Check the compilation and source manifest for the version and any pinned hash.</p>
+          <div className="walk-links"><a className="text-link" href={law.official_url} target="_blank" rel="noreferrer">Official version ↗</a>
+            {law.register_url !== law.official_url && <a className="text-link" href={law.register_url} target="_blank" rel="noreferrer">Publisher page ↗</a>}</div>
+        </section>
+        <section className="data-card"><span className="overline">02 · FORMAL MODEL</span><h2>Lean representation</h2>
+          <p>{law.model_path ? 'Inspect the definitions and proofs for the selected provisions in this file.' : 'This version has no indexed Lean model yet.'}</p>
+          {law.model_path && <div className="walk-links"><a className="text-link" href={repo + '/blob/main/' + law.model_path} target="_blank" rel="noreferrer">View Lean source ↗</a></div>}
+        </section>
+      </div>
+      <div className="notice"><p>Models cover selected provisions and supplied assumptions. {law.status.includes('Provisional') && 'The source bytes for this provisional entry remain unverified. '}Read the <a href={repo + '/blob/main/' + law.manifest}>source manifest</a> and <a href={docHref('formalization_gap')}>coverage methodology</a> for context.</p></div>
+    </article>;
+  }
   return <div className="page-width feature-page laws-page">
     <div className="eyebrow"><span className="pixel-dot"/> SOURCE CATALOGUE</div>
     <h1>Law index</h1>
@@ -35,7 +62,7 @@ export default function LawsPage() {
     {filtered.length ? <div className="table-scroll law-table"><table>
       <thead><tr><th scope="col">Law</th><th scope="col">Official version</th><th scope="col">Lean representation</th></tr></thead>
       <tbody>{filtered.map(law => <tr key={law.key + ':' + law.version}>
-        <td><strong>{law.title}</strong><small>{law.jurisdiction} · <a href={repo + "/blob/main/" + law.manifest}>Manifest</a></small></td>
+        <td><strong><a href={'#/laws/' + encodeURIComponent(law.key + ':' + law.version)}>{law.title}</a></strong><small>{law.jurisdiction} · <a href={repo + "/blob/main/" + law.manifest}>Manifest</a></small></td>
         <td><a href={law.official_url} target="_blank" rel="noreferrer">{law.version} <span aria-label="opens in a new tab">↗</span></a></td>
         <td>{law.model_path ? <a href={repo + '/blob/main/' + law.model_path} target="_blank" rel="noreferrer">{law.status} <span aria-label="opens in a new tab">↗</span></a> : <span className="muted">{law.status}</span>}</td>
       </tr>)}</tbody>

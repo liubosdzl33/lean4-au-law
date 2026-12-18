@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "a71a0dc39dd4cbc0161e00e4fa069261f24bd95133dd15fe3da6d696a7d0c951",
+  "scenarios_sha256": "16b43b5c46b7c53cb0b9f47b4282b6739687793fddf081f098dc7519a3597722",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -20317,6 +20317,120 @@
           "source_key": "australian-securities-and-investments-commission-act-2001",
           "provision": "50",
           "sha256": "a338c067d0a84c19290043d15709757503cba349c653e5baa11a05089465270b"
+        }
+      ]
+    },
+    {
+      "id": "asic-50a-reasonable",
+      "interpretation": "The Division requires the reasonable weakness finding.",
+      "expect": "disjoint",
+      "assignments": 256,
+      "enabled": 8,
+      "barred": 128,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_50a_application",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "50A",
+          "sha256": "4861c734151bf11078e06d7574d69f444d816a8debf6b4b231a7ec75068d1b9a"
+        }
+      ]
+    },
+    {
+      "id": "asic-50a-conduct",
+      "interpretation": "The conduct route requires potential detriment to overall audit quality.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 5,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_50a_weakness",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "50A",
+          "sha256": "ec67bd1716908535d3e4166442f7da4e8771e5ffe2f8dc573f58b351347ea748"
+        }
+      ]
+    },
+    {
+      "id": "asic-50c-period",
+      "interpretation": "Preparation is available only after the six-month period.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_50c_prepare",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "50C",
+          "sha256": "083a17808570bd8c0e6ed7e3425e448e35ec3083318def913a0ccfc7d7046d1c"
+        }
+      ]
+    },
+    {
+      "id": "asic-50c-submissions",
+      "interpretation": "Responsive submissions must be considered before preparation.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 3,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_50c_consider",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "50C",
+          "sha256": "0d6cc3c72bdb8d335de67dcdca37bfb0042b9f56ba8a391ef889cd0c228da4e9"
+        }
+      ]
+    },
+    {
+      "id": "asic-50d-consult",
+      "interpretation": "Publication is subject to the consultation requirement.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 1,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_50d_publish",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "50D",
+          "sha256": "ece56843a46e5b2e881a1b1d93b81b7e3112461b8403964e9f31899dd313f239"
+        }
+      ]
+    },
+    {
+      "id": "asic-50e-comments",
+      "interpretation": "Responsive comments must appear in a separate part of the published report.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 3,
+      "barred": 1,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_50e_include",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "50E",
+          "sha256": "90a636573669fb761ed989bee30cd5025749925201ce1e36830abb1673120650"
         }
       ]
     }

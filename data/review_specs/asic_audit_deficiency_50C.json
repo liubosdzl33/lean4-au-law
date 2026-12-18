@@ -1,0 +1,170 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "50C",
+  "provision_key": "v3:c5d048c7e16924d13ca9bd7cdbfdebcaf116d139a10e09286b4eead6a35931c3",
+  "provision_sha256": "9c77f741397c72dbab1ac828103f1565044c1c6259f3fce138eae76836d6ad27",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "50C": {
+      "start": 0,
+      "end": 959,
+      "sha256": "9c77f741397c72dbab1ac828103f1565044c1c6259f3fce138eae76836d6ad27"
+    },
+    "50C(1)": {
+      "start": 28,
+      "end": 258,
+      "sha256": "6add8daeacb3b27ba88c7bfb66c40609272356e0c0ebd1733ef76598ad73dbdb"
+    },
+    "50C(2)": {
+      "start": 259,
+      "end": 656,
+      "sha256": "99ed715adfd9aa0ed021bc18eab6a4610d7bfb3fdb5d07a4c9c4e191e1cec715"
+    },
+    "50C(3)": {
+      "start": 657,
+      "end": 911,
+      "sha256": "bdf0e1d697322f85de25249077b7532d443245c8f9c3c7ba9a83ece1ec6cdc3a"
+    },
+    "50C(4)": {
+      "start": 912,
+      "end": 959,
+      "sha256": "4245cefbb0caadd1feffff30665ebe9a1515754f83a860bdc463bf080c23eec5"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_50c_prepare",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "divisionApplies",
+        "periodEnded",
+        "satisfiedInadequateRemediation"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "divisionApplies"
+          },
+          {
+            "var": "periodEnded"
+          },
+          {
+            "var": "satisfiedInadequateRemediation"
+          }
+        ]
+      },
+      "review_note": "ASIC may prepare a report after the six-month period if satisfied appropriate remedial action has not been taken.",
+      "passage_ids": [
+        "50C(1)"
+      ]
+    },
+    {
+      "id": "asic_50c_contents",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "deficiency",
+        "necessaryAction",
+        "actionTaken",
+        "actionDetails",
+        "noActionStated",
+        "otherMatters"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "deficiency"
+          },
+          {
+            "var": "necessaryAction"
+          },
+          {
+            "var": "otherMatters"
+          },
+          {
+            "or": [
+              {
+                "and": [
+                  {
+                    "var": "actionTaken"
+                  },
+                  {
+                    "var": "actionDetails"
+                  }
+                ]
+              },
+              {
+                "and": [
+                  {
+                    "not": {
+                      "var": "actionTaken"
+                    }
+                  },
+                  {
+                    "var": "noActionStated"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The report states the deficiency and necessary action, and details action taken or states that none was taken.",
+      "passage_ids": [
+        "50C(2)"
+      ]
+    },
+    {
+      "id": "asic_50c_consider",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "submissionsReceived",
+        "submissionsConsidered",
+        "actionConsidered"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "submissionsReceived"
+                }
+              },
+              {
+                "var": "submissionsConsidered"
+              }
+            ]
+          },
+          {
+            "var": "actionConsidered"
+          }
+        ]
+      },
+      "review_note": "Before preparing the report ASIC considers any responsive submissions and whether action was taken.",
+      "passage_ids": [
+        "50C(3)"
+      ]
+    },
+    {
+      "id": "asic_50c_instrument",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "report"
+      ],
+      "formula": {
+        "var": "report"
+      },
+      "review_note": "The report is not a legislative instrument.",
+      "passage_ids": [
+        "50C(4)"
+      ]
+    }
+  ]
+}

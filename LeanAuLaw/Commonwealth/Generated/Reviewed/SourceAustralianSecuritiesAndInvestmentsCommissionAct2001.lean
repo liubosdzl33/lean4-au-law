@@ -10450,6 +10450,372 @@ theorem asic_50_consent_depends_on_writtenConsent :
 theorem asic_50_consent_rejecting_assignment :
     asic_50_consent false false false = false := rfl
 
+/- Reviewed on 2026-12-18. An audit deficiency consists of at least one listed failure.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 5A — Audit deficiency notifications and reports / section 50A Application / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 5775bab6dcb7873adb371ad34300fb46490e6e3d448d599d54aad0e8b680c4b2. -/
+def asic_50a_failure (standards independence code conduct : Bool) : Bool :=
+  (standards || independence || code || conduct)
+theorem asic_50a_failure_satisfying_assignment :
+    asic_50a_failure false false false true = true := rfl
+theorem asic_50a_failure_depends_on_standards :
+    (asic_50a_failure false false false false = false) ∧
+      asic_50a_failure true false false false = true := by constructor <;> rfl
+theorem asic_50a_failure_depends_on_independence :
+    (asic_50a_failure false false false false = false) ∧
+      asic_50a_failure false true false false = true := by constructor <;> rfl
+theorem asic_50a_failure_depends_on_code :
+    (asic_50a_failure false false false false = false) ∧
+      asic_50a_failure false false true false = true := by constructor <;> rfl
+theorem asic_50a_failure_depends_on_conduct :
+    (asic_50a_failure false false false false = false) ∧
+      asic_50a_failure false false false true = true := by constructor <;> rfl
+theorem asic_50a_failure_rejecting_assignment :
+    asic_50a_failure false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. ASIC must reasonably believe the deficiency indicates a significant quality-control weakness or a significant conduct weakness potentially detrimental to overall audit quality.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 5A — Audit deficiency notifications and reports / section 50A Application / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 5775bab6dcb7873adb371ad34300fb46490e6e3d448d599d54aad0e8b680c4b2. -/
+def asic_50a_weakness (reasonableBelief qualityControl auditConduct detrimental : Bool) : Bool :=
+  (reasonableBelief && (qualityControl || (auditConduct && detrimental)))
+theorem asic_50a_weakness_satisfying_assignment :
+    asic_50a_weakness true false true true = true := rfl
+theorem asic_50a_weakness_depends_on_reasonableBelief :
+    (asic_50a_weakness false false true true = false) ∧
+      asic_50a_weakness true false true true = true := by constructor <;> rfl
+theorem asic_50a_weakness_depends_on_qualityControl :
+    (asic_50a_weakness true false false false = false) ∧
+      asic_50a_weakness true true false false = true := by constructor <;> rfl
+theorem asic_50a_weakness_depends_on_auditConduct :
+    (asic_50a_weakness true false false true = false) ∧
+      asic_50a_weakness true false true true = true := by constructor <;> rfl
+theorem asic_50a_weakness_depends_on_detrimental :
+    (asic_50a_weakness true false true false = false) ∧
+      asic_50a_weakness true false true true = true := by constructor <;> rfl
+theorem asic_50a_weakness_rejecting_assignment :
+    asic_50a_weakness false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The Division applies only when all subsection (1) conditions hold.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 5A — Audit deficiency notifications and reports / section 50A Application / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 5775bab6dcb7873adb371ad34300fb46490e6e3d448d599d54aad0e8b680c4b2. -/
+def asic_50a_application (identifiedByAsic australianAuditor identificationCircumstances listedFailure reasonableWeakness : Bool) : Bool :=
+  (identifiedByAsic && australianAuditor && identificationCircumstances && listedFailure && reasonableWeakness)
+theorem asic_50a_application_satisfying_assignment :
+    asic_50a_application true true true true true = true := rfl
+theorem asic_50a_application_depends_on_identifiedByAsic :
+    (asic_50a_application false true true true true = false) ∧
+      asic_50a_application true true true true true = true := by constructor <;> rfl
+theorem asic_50a_application_depends_on_australianAuditor :
+    (asic_50a_application true false true true true = false) ∧
+      asic_50a_application true true true true true = true := by constructor <;> rfl
+theorem asic_50a_application_depends_on_identificationCircumstances :
+    (asic_50a_application true true false true true = false) ∧
+      asic_50a_application true true true true true = true := by constructor <;> rfl
+theorem asic_50a_application_depends_on_listedFailure :
+    (asic_50a_application true true true false true = false) ∧
+      asic_50a_application true true true true true = true := by constructor <;> rfl
+theorem asic_50a_application_depends_on_reasonableWeakness :
+    (asic_50a_application true true true true false = false) ∧
+      asic_50a_application true true true true true = true := by constructor <;> rfl
+theorem asic_50a_application_rejecting_assignment :
+    asic_50a_application false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection (2) specifies the identification circumstances. The investigation must concern a paragraph (c) contravention.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 5A — Audit deficiency notifications and reports / section 50A Application / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 5775bab6dcb7873adb371ad34300fb46490e6e3d448d599d54aad0e8b680c4b2. -/
+def asic_50a_identification (auditPowers compliance auditContravention otherQualifiedLaw investigation : Bool) : Bool :=
+  (auditPowers || compliance || auditContravention || otherQualifiedLaw || investigation)
+theorem asic_50a_identification_satisfying_assignment :
+    asic_50a_identification false false false false true = true := rfl
+theorem asic_50a_identification_depends_on_auditPowers :
+    (asic_50a_identification false false false false false = false) ∧
+      asic_50a_identification true false false false false = true := by constructor <;> rfl
+theorem asic_50a_identification_depends_on_compliance :
+    (asic_50a_identification false false false false false = false) ∧
+      asic_50a_identification false true false false false = true := by constructor <;> rfl
+theorem asic_50a_identification_depends_on_auditContravention :
+    (asic_50a_identification false false false false false = false) ∧
+      asic_50a_identification false false true false false = true := by constructor <;> rfl
+theorem asic_50a_identification_depends_on_otherQualifiedLaw :
+    (asic_50a_identification false false false false false = false) ∧
+      asic_50a_identification false false false true false = true := by constructor <;> rfl
+theorem asic_50a_identification_depends_on_investigation :
+    (asic_50a_identification false false false false false = false) ∧
+      asic_50a_identification false false false false true = true := by constructor <;> rfl
+theorem asic_50a_identification_rejecting_assignment :
+    asic_50a_identification false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. ASIC may notify the Australian auditor in writing of the identified deficiency.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 5A — Audit deficiency notifications and reports / section 50B Notice of audit deficiency / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 3397ddfe4184e0f0e9cebcad5e6a5f6245106211f40989295c9b5df81696c1e2. -/
+def asic_50b_notify (divisionApplies written australianAuditor : Bool) : Bool :=
+  (divisionApplies && written && australianAuditor)
+theorem asic_50b_notify_satisfying_assignment :
+    asic_50b_notify true true true = true := rfl
+theorem asic_50b_notify_depends_on_divisionApplies :
+    (asic_50b_notify false true true = false) ∧
+      asic_50b_notify true true true = true := by constructor <;> rfl
+theorem asic_50b_notify_depends_on_written :
+    (asic_50b_notify true false true = false) ∧
+      asic_50b_notify true true true = true := by constructor <;> rfl
+theorem asic_50b_notify_depends_on_australianAuditor :
+    (asic_50b_notify true true false = false) ∧
+      asic_50b_notify true true true = true := by constructor <;> rfl
+theorem asic_50b_notify_rejecting_assignment :
+    asic_50b_notify false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The notice sets out the required matters and invites written submissions within six months. The other matters are those ASIC thinks fit.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 5A — Audit deficiency notifications and reports / section 50B Notice of audit deficiency / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 3397ddfe4184e0f0e9cebcad5e6a5f6245106211f40989295c9b5df81696c1e2. -/
+def asic_50b_contents (deficiency remedialAction otherMatters invitation writtenSubmissions sixMonths : Bool) : Bool :=
+  (deficiency && remedialAction && otherMatters && invitation && writtenSubmissions && sixMonths)
+theorem asic_50b_contents_satisfying_assignment :
+    asic_50b_contents true true true true true true = true := rfl
+theorem asic_50b_contents_depends_on_deficiency :
+    (asic_50b_contents false true true true true true = false) ∧
+      asic_50b_contents true true true true true true = true := by constructor <;> rfl
+theorem asic_50b_contents_depends_on_remedialAction :
+    (asic_50b_contents true false true true true true = false) ∧
+      asic_50b_contents true true true true true true = true := by constructor <;> rfl
+theorem asic_50b_contents_depends_on_otherMatters :
+    (asic_50b_contents true true false true true true = false) ∧
+      asic_50b_contents true true true true true true = true := by constructor <;> rfl
+theorem asic_50b_contents_depends_on_invitation :
+    (asic_50b_contents true true true false true true = false) ∧
+      asic_50b_contents true true true true true true = true := by constructor <;> rfl
+theorem asic_50b_contents_depends_on_writtenSubmissions :
+    (asic_50b_contents true true true true false true = false) ∧
+      asic_50b_contents true true true true true true = true := by constructor <;> rfl
+theorem asic_50b_contents_depends_on_sixMonths :
+    (asic_50b_contents true true true true true false = false) ∧
+      asic_50b_contents true true true true true true = true := by constructor <;> rfl
+theorem asic_50b_contents_rejecting_assignment :
+    asic_50b_contents false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. ASIC may prepare a report after the six-month period if satisfied appropriate remedial action has not been taken.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 5A — Audit deficiency notifications and reports / section 50C Audit deficiency report / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 9c77f741397c72dbab1ac828103f1565044c1c6259f3fce138eae76836d6ad27. -/
+def asic_50c_prepare (divisionApplies periodEnded satisfiedInadequateRemediation : Bool) : Bool :=
+  (divisionApplies && periodEnded && satisfiedInadequateRemediation)
+theorem asic_50c_prepare_satisfying_assignment :
+    asic_50c_prepare true true true = true := rfl
+theorem asic_50c_prepare_depends_on_divisionApplies :
+    (asic_50c_prepare false true true = false) ∧
+      asic_50c_prepare true true true = true := by constructor <;> rfl
+theorem asic_50c_prepare_depends_on_periodEnded :
+    (asic_50c_prepare true false true = false) ∧
+      asic_50c_prepare true true true = true := by constructor <;> rfl
+theorem asic_50c_prepare_depends_on_satisfiedInadequateRemediation :
+    (asic_50c_prepare true true false = false) ∧
+      asic_50c_prepare true true true = true := by constructor <;> rfl
+theorem asic_50c_prepare_rejecting_assignment :
+    asic_50c_prepare false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The report states the deficiency and necessary action, and details action taken or states that none was taken.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 5A — Audit deficiency notifications and reports / section 50C Audit deficiency report / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 9c77f741397c72dbab1ac828103f1565044c1c6259f3fce138eae76836d6ad27. -/
+def asic_50c_contents (deficiency necessaryAction actionTaken actionDetails noActionStated otherMatters : Bool) : Bool :=
+  (deficiency && necessaryAction && otherMatters && ((actionTaken && actionDetails) || ((!actionTaken) && noActionStated)))
+theorem asic_50c_contents_satisfying_assignment :
+    asic_50c_contents true true false false true true = true := rfl
+theorem asic_50c_contents_depends_on_deficiency :
+    (asic_50c_contents false true false false true true = false) ∧
+      asic_50c_contents true true false false true true = true := by constructor <;> rfl
+theorem asic_50c_contents_depends_on_necessaryAction :
+    (asic_50c_contents true false false false true true = false) ∧
+      asic_50c_contents true true false false true true = true := by constructor <;> rfl
+theorem asic_50c_contents_depends_on_actionTaken :
+    (asic_50c_contents true true false false true true = true) ∧
+      asic_50c_contents true true true false true true = false := by constructor <;> rfl
+theorem asic_50c_contents_depends_on_actionDetails :
+    (asic_50c_contents true true true false false true = false) ∧
+      asic_50c_contents true true true true false true = true := by constructor <;> rfl
+theorem asic_50c_contents_depends_on_noActionStated :
+    (asic_50c_contents true true false false false true = false) ∧
+      asic_50c_contents true true false false true true = true := by constructor <;> rfl
+theorem asic_50c_contents_depends_on_otherMatters :
+    (asic_50c_contents true true false false true false = false) ∧
+      asic_50c_contents true true false false true true = true := by constructor <;> rfl
+theorem asic_50c_contents_rejecting_assignment :
+    asic_50c_contents false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Before preparing the report ASIC considers any responsive submissions and whether action was taken.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 5A — Audit deficiency notifications and reports / section 50C Audit deficiency report / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 9c77f741397c72dbab1ac828103f1565044c1c6259f3fce138eae76836d6ad27. -/
+def asic_50c_consider (submissionsReceived submissionsConsidered actionConsidered : Bool) : Bool :=
+  (((!submissionsReceived) || submissionsConsidered) && actionConsidered)
+theorem asic_50c_consider_satisfying_assignment :
+    asic_50c_consider false false true = true := rfl
+theorem asic_50c_consider_depends_on_submissionsReceived :
+    (asic_50c_consider false false true = true) ∧
+      asic_50c_consider true false true = false := by constructor <;> rfl
+theorem asic_50c_consider_depends_on_submissionsConsidered :
+    (asic_50c_consider true false true = false) ∧
+      asic_50c_consider true true true = true := by constructor <;> rfl
+theorem asic_50c_consider_depends_on_actionConsidered :
+    (asic_50c_consider false false false = false) ∧
+      asic_50c_consider false false true = true := by constructor <;> rfl
+theorem asic_50c_consider_rejecting_assignment :
+    asic_50c_consider false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The report is not a legislative instrument.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 5A — Audit deficiency notifications and reports / section 50C Audit deficiency report / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 9c77f741397c72dbab1ac828103f1565044c1c6259f3fce138eae76836d6ad27. -/
+def asic_50c_instrument (report : Bool) : Bool :=
+  report
+theorem asic_50c_instrument_satisfying_assignment :
+    asic_50c_instrument true = true := rfl
+theorem asic_50c_instrument_depends_on_report :
+    (asic_50c_instrument false = false) ∧
+      asic_50c_instrument true = true := by constructor <;> rfl
+theorem asic_50c_instrument_rejecting_assignment :
+    asic_50c_instrument false = false := rfl
+
+/- Reviewed on 2026-12-18. Publication on the website is discretionary and subject to subsection (2) and section 50E.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 5A — Audit deficiency notifications and reports / section 50D Publication of report / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 41f79f29670ade8c95fa3db696947ea71ffa820d14a41fd902ae2a5390028bf5. -/
+def asic_50d_publish (report appropriate identificationCompliant consultationCompliant : Bool) : Bool :=
+  (report && appropriate && identificationCompliant && consultationCompliant)
+theorem asic_50d_publish_satisfying_assignment :
+    asic_50d_publish true true true true = true := rfl
+theorem asic_50d_publish_depends_on_report :
+    (asic_50d_publish false true true true = false) ∧
+      asic_50d_publish true true true true = true := by constructor <;> rfl
+theorem asic_50d_publish_depends_on_appropriate :
+    (asic_50d_publish true false true true = false) ∧
+      asic_50d_publish true true true true = true := by constructor <;> rfl
+theorem asic_50d_publish_depends_on_identificationCompliant :
+    (asic_50d_publish true true false true = false) ∧
+      asic_50d_publish true true true true = true := by constructor <;> rfl
+theorem asic_50d_publish_depends_on_consultationCompliant :
+    (asic_50d_publish true true true false = false) ∧
+      asic_50d_publish true true true true = true := by constructor <;> rfl
+theorem asic_50d_publish_rejecting_assignment :
+    asic_50d_publish false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. For the specified audit forms the firm, company or sole auditor may be identified, subject to the professional and audited-body restrictions.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 5A — Audit deficiency notifications and reports / section 50D Publication of report / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 41f79f29670ade8c95fa3db696947ea71ffa820d14a41fd902ae2a5390028bf5. -/
+def asic_50d_identify (firmOrCompany soleAuditor auditedBody otherProfessional : Bool) : Bool :=
+  ((firmOrCompany || soleAuditor) && (!(auditedBody || otherProfessional)))
+theorem asic_50d_identify_satisfying_assignment :
+    asic_50d_identify false true false false = true := rfl
+theorem asic_50d_identify_depends_on_firmOrCompany :
+    (asic_50d_identify false false false false = false) ∧
+      asic_50d_identify true false false false = true := by constructor <;> rfl
+theorem asic_50d_identify_depends_on_soleAuditor :
+    (asic_50d_identify false false false false = false) ∧
+      asic_50d_identify false true false false = true := by constructor <;> rfl
+theorem asic_50d_identify_depends_on_auditedBody :
+    (asic_50d_identify false true false false = true) ∧
+      asic_50d_identify false true true false = false := by constructor <;> rfl
+theorem asic_50d_identify_depends_on_otherProfessional :
+    (asic_50d_identify false true false false = true) ∧
+      asic_50d_identify false true false true = false := by constructor <;> rfl
+theorem asic_50d_identify_rejecting_assignment :
+    asic_50d_identify false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Identifying particulars include names and other particulars enabling identification, with business names included where specified.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 5A — Audit deficiency notifications and reports / section 50D Publication of report / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 41f79f29670ade8c95fa3db696947ea71ffa820d14a41fd902ae2a5390028bf5. -/
+def asic_50d_particulars (name businessName enablesIdentification : Bool) : Bool :=
+  (name || businessName || enablesIdentification)
+theorem asic_50d_particulars_satisfying_assignment :
+    asic_50d_particulars false false true = true := rfl
+theorem asic_50d_particulars_depends_on_name :
+    (asic_50d_particulars false false false = false) ∧
+      asic_50d_particulars true false false = true := by constructor <;> rfl
+theorem asic_50d_particulars_depends_on_businessName :
+    (asic_50d_particulars false false false = false) ∧
+      asic_50d_particulars false true false = true := by constructor <;> rfl
+theorem asic_50d_particulars_depends_on_enablesIdentification :
+    (asic_50d_particulars false false false = false) ∧
+      asic_50d_particulars false false true = true := by constructor <;> rfl
+theorem asic_50d_particulars_rejecting_assignment :
+    asic_50d_particulars false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Before publication ASIC gives the auditor a copy and invites comments within 21 days.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 5A — Audit deficiency notifications and reports / section 50E Consultation before publication / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: fb5765dbcd5371f4a881961fa0467884efc26bde5fa6eb381e69bf95be18cd67. -/
+def asic_50e_consult (copyGiven invitation commentsWithin21Days : Bool) : Bool :=
+  (copyGiven && invitation && commentsWithin21Days)
+theorem asic_50e_consult_satisfying_assignment :
+    asic_50e_consult true true true = true := rfl
+theorem asic_50e_consult_depends_on_copyGiven :
+    (asic_50e_consult false true true = false) ∧
+      asic_50e_consult true true true = true := by constructor <;> rfl
+theorem asic_50e_consult_depends_on_invitation :
+    (asic_50e_consult true false true = false) ∧
+      asic_50e_consult true true true = true := by constructor <;> rfl
+theorem asic_50e_consult_depends_on_commentsWithin21Days :
+    (asic_50e_consult true true false = false) ∧
+      asic_50e_consult true true true = true := by constructor <;> rfl
+theorem asic_50e_consult_rejecting_assignment :
+    asic_50e_consult false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The published report includes responsive comments in a separate part.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 5A — Audit deficiency notifications and reports / section 50E Consultation before publication / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: fb5765dbcd5371f4a881961fa0467884efc26bde5fa6eb381e69bf95be18cd67. -/
+def asic_50e_include (commentsReceived includedSeparately : Bool) : Bool :=
+  ((!commentsReceived) || includedSeparately)
+theorem asic_50e_include_satisfying_assignment :
+    asic_50e_include false false = true := rfl
+theorem asic_50e_include_depends_on_commentsReceived :
+    (asic_50e_include false false = true) ∧
+      asic_50e_include true false = false := by constructor <;> rfl
+theorem asic_50e_include_depends_on_includedSeparately :
+    (asic_50e_include true false = false) ∧
+      asic_50e_include true true = true := by constructor <;> rfl
+theorem asic_50e_include_rejecting_assignment :
+    asic_50e_include true false = false := rfl
+
+/- Reviewed on 2026-12-18. The invitation specifies a six-month period for written submissions.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 5A — Audit deficiency notifications and reports / section 50B Notice of audit deficiency / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 3397ddfe4184e0f0e9cebcad5e6a5f6245106211f40989295c9b5df81696c1e2. -/
+/-- The source amount is expressed in months. -/
+def asic_50b_months : Nat := 6
+theorem asic_50b_months_equals_6 : asic_50b_months = 6 := rfl
+
+/- Reviewed on 2026-12-18. The auditor is invited to comment within 21 days.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 5A — Audit deficiency notifications and reports / section 50E Consultation before publication / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: fb5765dbcd5371f4a881961fa0467884efc26bde5fa6eb381e69bf95be18cd67. -/
+/-- The source amount is expressed in days. -/
+def asic_50e_days : Nat := 21
+theorem asic_50e_days_equals_21 : asic_50e_days = 21 := rfl
+
 def asic_12da_base_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
     match inputs with
@@ -16377,5 +16743,185 @@ theorem asic_50_consent_input_assignments_are_distinct : (booleanAssignments 3).
 theorem asic_50_consent_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
 theorem asic_50_consent_truth_table_true_count : booleanTrueCount asic_50_consent_truth_table = 3 := by decide
 theorem asic_50_consent_truth_table_false_count : booleanFalseCount asic_50_consent_truth_table = 5 := by decide
+
+def asic_50a_failure_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [standards, independence, code, conduct] =>
+        asic_50a_failure standards independence code conduct
+    | _ => false)
+theorem asic_50a_failure_truth_table_row_count : asic_50a_failure_truth_table.length = 16 := by simp [asic_50a_failure_truth_table, booleanAssignments_length]
+theorem asic_50a_failure_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem asic_50a_failure_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem asic_50a_failure_truth_table_true_count : booleanTrueCount asic_50a_failure_truth_table = 15 := by decide
+theorem asic_50a_failure_truth_table_false_count : booleanFalseCount asic_50a_failure_truth_table = 1 := by decide
+
+def asic_50a_weakness_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [reasonableBelief, qualityControl, auditConduct, detrimental] =>
+        asic_50a_weakness reasonableBelief qualityControl auditConduct detrimental
+    | _ => false)
+theorem asic_50a_weakness_truth_table_row_count : asic_50a_weakness_truth_table.length = 16 := by simp [asic_50a_weakness_truth_table, booleanAssignments_length]
+theorem asic_50a_weakness_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem asic_50a_weakness_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem asic_50a_weakness_truth_table_true_count : booleanTrueCount asic_50a_weakness_truth_table = 5 := by decide
+theorem asic_50a_weakness_truth_table_false_count : booleanFalseCount asic_50a_weakness_truth_table = 11 := by decide
+
+def asic_50a_application_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [identifiedByAsic, australianAuditor, identificationCircumstances, listedFailure, reasonableWeakness] =>
+        asic_50a_application identifiedByAsic australianAuditor identificationCircumstances listedFailure reasonableWeakness
+    | _ => false)
+theorem asic_50a_application_truth_table_row_count : asic_50a_application_truth_table.length = 32 := by simp [asic_50a_application_truth_table, booleanAssignments_length]
+theorem asic_50a_application_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem asic_50a_application_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem asic_50a_application_truth_table_true_count : booleanTrueCount asic_50a_application_truth_table = 1 := by decide
+theorem asic_50a_application_truth_table_false_count : booleanFalseCount asic_50a_application_truth_table = 31 := by decide
+
+def asic_50a_identification_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [auditPowers, compliance, auditContravention, otherQualifiedLaw, investigation] =>
+        asic_50a_identification auditPowers compliance auditContravention otherQualifiedLaw investigation
+    | _ => false)
+theorem asic_50a_identification_truth_table_row_count : asic_50a_identification_truth_table.length = 32 := by simp [asic_50a_identification_truth_table, booleanAssignments_length]
+theorem asic_50a_identification_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem asic_50a_identification_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem asic_50a_identification_truth_table_true_count : booleanTrueCount asic_50a_identification_truth_table = 31 := by decide
+theorem asic_50a_identification_truth_table_false_count : booleanFalseCount asic_50a_identification_truth_table = 1 := by decide
+
+def asic_50b_notify_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [divisionApplies, written, australianAuditor] =>
+        asic_50b_notify divisionApplies written australianAuditor
+    | _ => false)
+theorem asic_50b_notify_truth_table_row_count : asic_50b_notify_truth_table.length = 8 := by simp [asic_50b_notify_truth_table, booleanAssignments_length]
+theorem asic_50b_notify_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_50b_notify_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_50b_notify_truth_table_true_count : booleanTrueCount asic_50b_notify_truth_table = 1 := by decide
+theorem asic_50b_notify_truth_table_false_count : booleanFalseCount asic_50b_notify_truth_table = 7 := by decide
+
+def asic_50b_contents_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [deficiency, remedialAction, otherMatters, invitation, writtenSubmissions, sixMonths] =>
+        asic_50b_contents deficiency remedialAction otherMatters invitation writtenSubmissions sixMonths
+    | _ => false)
+theorem asic_50b_contents_truth_table_row_count : asic_50b_contents_truth_table.length = 64 := by simp [asic_50b_contents_truth_table, booleanAssignments_length]
+theorem asic_50b_contents_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem asic_50b_contents_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem asic_50b_contents_truth_table_true_count : booleanTrueCount asic_50b_contents_truth_table = 1 := by decide
+theorem asic_50b_contents_truth_table_false_count : booleanFalseCount asic_50b_contents_truth_table = 63 := by decide
+
+def asic_50c_prepare_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [divisionApplies, periodEnded, satisfiedInadequateRemediation] =>
+        asic_50c_prepare divisionApplies periodEnded satisfiedInadequateRemediation
+    | _ => false)
+theorem asic_50c_prepare_truth_table_row_count : asic_50c_prepare_truth_table.length = 8 := by simp [asic_50c_prepare_truth_table, booleanAssignments_length]
+theorem asic_50c_prepare_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_50c_prepare_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_50c_prepare_truth_table_true_count : booleanTrueCount asic_50c_prepare_truth_table = 1 := by decide
+theorem asic_50c_prepare_truth_table_false_count : booleanFalseCount asic_50c_prepare_truth_table = 7 := by decide
+
+def asic_50c_contents_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [deficiency, necessaryAction, actionTaken, actionDetails, noActionStated, otherMatters] =>
+        asic_50c_contents deficiency necessaryAction actionTaken actionDetails noActionStated otherMatters
+    | _ => false)
+theorem asic_50c_contents_truth_table_row_count : asic_50c_contents_truth_table.length = 64 := by simp [asic_50c_contents_truth_table, booleanAssignments_length]
+theorem asic_50c_contents_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem asic_50c_contents_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem asic_50c_contents_truth_table_true_count : booleanTrueCount asic_50c_contents_truth_table = 4 := by decide
+theorem asic_50c_contents_truth_table_false_count : booleanFalseCount asic_50c_contents_truth_table = 60 := by decide
+
+def asic_50c_consider_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [submissionsReceived, submissionsConsidered, actionConsidered] =>
+        asic_50c_consider submissionsReceived submissionsConsidered actionConsidered
+    | _ => false)
+theorem asic_50c_consider_truth_table_row_count : asic_50c_consider_truth_table.length = 8 := by simp [asic_50c_consider_truth_table, booleanAssignments_length]
+theorem asic_50c_consider_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_50c_consider_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_50c_consider_truth_table_true_count : booleanTrueCount asic_50c_consider_truth_table = 3 := by decide
+theorem asic_50c_consider_truth_table_false_count : booleanFalseCount asic_50c_consider_truth_table = 5 := by decide
+
+def asic_50c_instrument_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [report] =>
+        asic_50c_instrument report
+    | _ => false)
+theorem asic_50c_instrument_truth_table_row_count : asic_50c_instrument_truth_table.length = 2 := by simp [asic_50c_instrument_truth_table, booleanAssignments_length]
+theorem asic_50c_instrument_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem asic_50c_instrument_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem asic_50c_instrument_truth_table_true_count : booleanTrueCount asic_50c_instrument_truth_table = 1 := by decide
+theorem asic_50c_instrument_truth_table_false_count : booleanFalseCount asic_50c_instrument_truth_table = 1 := by decide
+
+def asic_50d_publish_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [report, appropriate, identificationCompliant, consultationCompliant] =>
+        asic_50d_publish report appropriate identificationCompliant consultationCompliant
+    | _ => false)
+theorem asic_50d_publish_truth_table_row_count : asic_50d_publish_truth_table.length = 16 := by simp [asic_50d_publish_truth_table, booleanAssignments_length]
+theorem asic_50d_publish_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem asic_50d_publish_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem asic_50d_publish_truth_table_true_count : booleanTrueCount asic_50d_publish_truth_table = 1 := by decide
+theorem asic_50d_publish_truth_table_false_count : booleanFalseCount asic_50d_publish_truth_table = 15 := by decide
+
+def asic_50d_identify_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [firmOrCompany, soleAuditor, auditedBody, otherProfessional] =>
+        asic_50d_identify firmOrCompany soleAuditor auditedBody otherProfessional
+    | _ => false)
+theorem asic_50d_identify_truth_table_row_count : asic_50d_identify_truth_table.length = 16 := by simp [asic_50d_identify_truth_table, booleanAssignments_length]
+theorem asic_50d_identify_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem asic_50d_identify_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem asic_50d_identify_truth_table_true_count : booleanTrueCount asic_50d_identify_truth_table = 3 := by decide
+theorem asic_50d_identify_truth_table_false_count : booleanFalseCount asic_50d_identify_truth_table = 13 := by decide
+
+def asic_50d_particulars_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [name, businessName, enablesIdentification] =>
+        asic_50d_particulars name businessName enablesIdentification
+    | _ => false)
+theorem asic_50d_particulars_truth_table_row_count : asic_50d_particulars_truth_table.length = 8 := by simp [asic_50d_particulars_truth_table, booleanAssignments_length]
+theorem asic_50d_particulars_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_50d_particulars_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_50d_particulars_truth_table_true_count : booleanTrueCount asic_50d_particulars_truth_table = 7 := by decide
+theorem asic_50d_particulars_truth_table_false_count : booleanFalseCount asic_50d_particulars_truth_table = 1 := by decide
+
+def asic_50e_consult_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [copyGiven, invitation, commentsWithin21Days] =>
+        asic_50e_consult copyGiven invitation commentsWithin21Days
+    | _ => false)
+theorem asic_50e_consult_truth_table_row_count : asic_50e_consult_truth_table.length = 8 := by simp [asic_50e_consult_truth_table, booleanAssignments_length]
+theorem asic_50e_consult_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_50e_consult_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_50e_consult_truth_table_true_count : booleanTrueCount asic_50e_consult_truth_table = 1 := by decide
+theorem asic_50e_consult_truth_table_false_count : booleanFalseCount asic_50e_consult_truth_table = 7 := by decide
+
+def asic_50e_include_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [commentsReceived, includedSeparately] =>
+        asic_50e_include commentsReceived includedSeparately
+    | _ => false)
+theorem asic_50e_include_truth_table_row_count : asic_50e_include_truth_table.length = 4 := by simp [asic_50e_include_truth_table, booleanAssignments_length]
+theorem asic_50e_include_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_50e_include_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_50e_include_truth_table_true_count : booleanTrueCount asic_50e_include_truth_table = 3 := by decide
+theorem asic_50e_include_truth_table_false_count : booleanFalseCount asic_50e_include_truth_table = 1 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

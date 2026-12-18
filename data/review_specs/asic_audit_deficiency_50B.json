@@ -1,0 +1,106 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "50B",
+  "provision_key": "v3:4ab5899ac1bbe3d408fea7a9a0405471e76964aa59b525f0f264b80a1710e20f",
+  "provision_sha256": "3397ddfe4184e0f0e9cebcad5e6a5f6245106211f40989295c9b5df81696c1e2",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "50B": {
+      "start": 0,
+      "end": 538,
+      "sha256": "3397ddfe4184e0f0e9cebcad5e6a5f6245106211f40989295c9b5df81696c1e2"
+    },
+    "50B(1)": {
+      "start": 31,
+      "end": 122,
+      "sha256": "c46641f7f1a43e1d6d58f844323ff6f8ebfe176379a61d9bb94e77f202102c2c"
+    },
+    "50B(2)": {
+      "start": 123,
+      "end": 538,
+      "sha256": "7ec6c3016bfcf1139e62bb4c60941549b34dc9190fd4593ddffc31873e6cb0f3"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_50b_notify",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "divisionApplies",
+        "written",
+        "australianAuditor"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "divisionApplies"
+          },
+          {
+            "var": "written"
+          },
+          {
+            "var": "australianAuditor"
+          }
+        ]
+      },
+      "review_note": "ASIC may notify the Australian auditor in writing of the identified deficiency.",
+      "passage_ids": [
+        "50B(1)"
+      ]
+    },
+    {
+      "id": "asic_50b_contents",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "deficiency",
+        "remedialAction",
+        "otherMatters",
+        "invitation",
+        "writtenSubmissions",
+        "sixMonths"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "deficiency"
+          },
+          {
+            "var": "remedialAction"
+          },
+          {
+            "var": "otherMatters"
+          },
+          {
+            "var": "invitation"
+          },
+          {
+            "var": "writtenSubmissions"
+          },
+          {
+            "var": "sixMonths"
+          }
+        ]
+      },
+      "review_note": "The notice sets out the required matters and invites written submissions within six months. The other matters are those ASIC thinks fit.",
+      "passage_ids": [
+        "50B(2)"
+      ]
+    },
+    {
+      "id": "asic_50b_months",
+      "kind": "reviewed_natural_constant",
+      "subsection": "2",
+      "value": 6,
+      "unit": "months",
+      "review_note": "The invitation specifies a six-month period for written submissions.",
+      "passage_ids": [
+        "50B(2)"
+      ]
+    }
+  ]
+}

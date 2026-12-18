@@ -174238,6 +174238,567 @@
       "excerpt_sha256": "ce4e7edb11ffc85bb0609e4b83c0a4f827dadf7e670aba48219de1130ac9428d",
       "reviewed_on": "2026-12-18",
       "locator": "Part 3 — Investigations and information ‑ gathering / Division 5 — Proceedings after an investigation / section 50 ASIC may cause civil proceeding to be begun"
+    },
+    {
+      "id": "asic_50a_failure",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An audit deficiency consists of at least one listed failure.",
+      "boolean_inputs": [
+        "standards",
+        "independence",
+        "code",
+        "conduct"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "standards"
+          },
+          {
+            "var": "independence"
+          },
+          {
+            "var": "code"
+          },
+          {
+            "var": "conduct"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "50A",
+      "provision_key": "v3:caf051abb9b6f3fb9f765951bb9ad629e2bc52b034672b3b7e5a3278661a7746",
+      "extractor_version": 5,
+      "excerpt_sha256": "5775bab6dcb7873adb371ad34300fb46490e6e3d448d599d54aad0e8b680c4b2",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 5A — Audit deficiency notifications and reports / section 50A Application / subsection (1)"
+    },
+    {
+      "id": "asic_50a_weakness",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "ASIC must reasonably believe the deficiency indicates a significant quality-control weakness or a significant conduct weakness potentially detrimental to overall audit quality.",
+      "boolean_inputs": [
+        "reasonableBelief",
+        "qualityControl",
+        "auditConduct",
+        "detrimental"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "reasonableBelief"
+          },
+          {
+            "or": [
+              {
+                "var": "qualityControl"
+              },
+              {
+                "and": [
+                  {
+                    "var": "auditConduct"
+                  },
+                  {
+                    "var": "detrimental"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "50A",
+      "provision_key": "v3:caf051abb9b6f3fb9f765951bb9ad629e2bc52b034672b3b7e5a3278661a7746",
+      "extractor_version": 5,
+      "excerpt_sha256": "5775bab6dcb7873adb371ad34300fb46490e6e3d448d599d54aad0e8b680c4b2",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 5A — Audit deficiency notifications and reports / section 50A Application / subsection (1)"
+    },
+    {
+      "id": "asic_50a_application",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Division applies only when all subsection (1) conditions hold.",
+      "boolean_inputs": [
+        "identifiedByAsic",
+        "australianAuditor",
+        "identificationCircumstances",
+        "listedFailure",
+        "reasonableWeakness"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "identifiedByAsic"
+          },
+          {
+            "var": "australianAuditor"
+          },
+          {
+            "var": "identificationCircumstances"
+          },
+          {
+            "var": "listedFailure"
+          },
+          {
+            "var": "reasonableWeakness"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "50A",
+      "provision_key": "v3:caf051abb9b6f3fb9f765951bb9ad629e2bc52b034672b3b7e5a3278661a7746",
+      "extractor_version": 5,
+      "excerpt_sha256": "5775bab6dcb7873adb371ad34300fb46490e6e3d448d599d54aad0e8b680c4b2",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 5A — Audit deficiency notifications and reports / section 50A Application / subsection (1)"
+    },
+    {
+      "id": "asic_50a_identification",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (2) specifies the identification circumstances. The investigation must concern a paragraph (c) contravention.",
+      "boolean_inputs": [
+        "auditPowers",
+        "compliance",
+        "auditContravention",
+        "otherQualifiedLaw",
+        "investigation"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "auditPowers"
+          },
+          {
+            "var": "compliance"
+          },
+          {
+            "var": "auditContravention"
+          },
+          {
+            "var": "otherQualifiedLaw"
+          },
+          {
+            "var": "investigation"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "50A",
+      "provision_key": "v3:caf051abb9b6f3fb9f765951bb9ad629e2bc52b034672b3b7e5a3278661a7746",
+      "extractor_version": 5,
+      "excerpt_sha256": "5775bab6dcb7873adb371ad34300fb46490e6e3d448d599d54aad0e8b680c4b2",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 5A — Audit deficiency notifications and reports / section 50A Application / subsection (2)"
+    },
+    {
+      "id": "asic_50b_notify",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "ASIC may notify the Australian auditor in writing of the identified deficiency.",
+      "boolean_inputs": [
+        "divisionApplies",
+        "written",
+        "australianAuditor"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "divisionApplies"
+          },
+          {
+            "var": "written"
+          },
+          {
+            "var": "australianAuditor"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "50B",
+      "provision_key": "v3:4ab5899ac1bbe3d408fea7a9a0405471e76964aa59b525f0f264b80a1710e20f",
+      "extractor_version": 5,
+      "excerpt_sha256": "3397ddfe4184e0f0e9cebcad5e6a5f6245106211f40989295c9b5df81696c1e2",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 5A — Audit deficiency notifications and reports / section 50B Notice of audit deficiency / subsection (1)"
+    },
+    {
+      "id": "asic_50b_contents",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The notice sets out the required matters and invites written submissions within six months. The other matters are those ASIC thinks fit.",
+      "boolean_inputs": [
+        "deficiency",
+        "remedialAction",
+        "otherMatters",
+        "invitation",
+        "writtenSubmissions",
+        "sixMonths"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "deficiency"
+          },
+          {
+            "var": "remedialAction"
+          },
+          {
+            "var": "otherMatters"
+          },
+          {
+            "var": "invitation"
+          },
+          {
+            "var": "writtenSubmissions"
+          },
+          {
+            "var": "sixMonths"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "50B",
+      "provision_key": "v3:4ab5899ac1bbe3d408fea7a9a0405471e76964aa59b525f0f264b80a1710e20f",
+      "extractor_version": 5,
+      "excerpt_sha256": "3397ddfe4184e0f0e9cebcad5e6a5f6245106211f40989295c9b5df81696c1e2",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 5A — Audit deficiency notifications and reports / section 50B Notice of audit deficiency / subsection (2)"
+    },
+    {
+      "id": "asic_50c_prepare",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "ASIC may prepare a report after the six-month period if satisfied appropriate remedial action has not been taken.",
+      "boolean_inputs": [
+        "divisionApplies",
+        "periodEnded",
+        "satisfiedInadequateRemediation"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "divisionApplies"
+          },
+          {
+            "var": "periodEnded"
+          },
+          {
+            "var": "satisfiedInadequateRemediation"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "50C",
+      "provision_key": "v3:c5d048c7e16924d13ca9bd7cdbfdebcaf116d139a10e09286b4eead6a35931c3",
+      "extractor_version": 5,
+      "excerpt_sha256": "9c77f741397c72dbab1ac828103f1565044c1c6259f3fce138eae76836d6ad27",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 5A — Audit deficiency notifications and reports / section 50C Audit deficiency report / subsection (1)"
+    },
+    {
+      "id": "asic_50c_contents",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The report states the deficiency and necessary action, and details action taken or states that none was taken.",
+      "boolean_inputs": [
+        "deficiency",
+        "necessaryAction",
+        "actionTaken",
+        "actionDetails",
+        "noActionStated",
+        "otherMatters"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "deficiency"
+          },
+          {
+            "var": "necessaryAction"
+          },
+          {
+            "var": "otherMatters"
+          },
+          {
+            "or": [
+              {
+                "and": [
+                  {
+                    "var": "actionTaken"
+                  },
+                  {
+                    "var": "actionDetails"
+                  }
+                ]
+              },
+              {
+                "and": [
+                  {
+                    "not": {
+                      "var": "actionTaken"
+                    }
+                  },
+                  {
+                    "var": "noActionStated"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "50C",
+      "provision_key": "v3:c5d048c7e16924d13ca9bd7cdbfdebcaf116d139a10e09286b4eead6a35931c3",
+      "extractor_version": 5,
+      "excerpt_sha256": "9c77f741397c72dbab1ac828103f1565044c1c6259f3fce138eae76836d6ad27",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 5A — Audit deficiency notifications and reports / section 50C Audit deficiency report / subsection (2)"
+    },
+    {
+      "id": "asic_50c_consider",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Before preparing the report ASIC considers any responsive submissions and whether action was taken.",
+      "boolean_inputs": [
+        "submissionsReceived",
+        "submissionsConsidered",
+        "actionConsidered"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "submissionsReceived"
+                }
+              },
+              {
+                "var": "submissionsConsidered"
+              }
+            ]
+          },
+          {
+            "var": "actionConsidered"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "50C",
+      "provision_key": "v3:c5d048c7e16924d13ca9bd7cdbfdebcaf116d139a10e09286b4eead6a35931c3",
+      "extractor_version": 5,
+      "excerpt_sha256": "9c77f741397c72dbab1ac828103f1565044c1c6259f3fce138eae76836d6ad27",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 5A — Audit deficiency notifications and reports / section 50C Audit deficiency report / subsection (3)"
+    },
+    {
+      "id": "asic_50c_instrument",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The report is not a legislative instrument.",
+      "boolean_inputs": [
+        "report"
+      ],
+      "formula": {
+        "var": "report"
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "50C",
+      "provision_key": "v3:c5d048c7e16924d13ca9bd7cdbfdebcaf116d139a10e09286b4eead6a35931c3",
+      "extractor_version": 5,
+      "excerpt_sha256": "9c77f741397c72dbab1ac828103f1565044c1c6259f3fce138eae76836d6ad27",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 5A — Audit deficiency notifications and reports / section 50C Audit deficiency report / subsection (4)"
+    },
+    {
+      "id": "asic_50d_publish",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Publication on the website is discretionary and subject to subsection (2) and section 50E.",
+      "boolean_inputs": [
+        "report",
+        "appropriate",
+        "identificationCompliant",
+        "consultationCompliant"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "report"
+          },
+          {
+            "var": "appropriate"
+          },
+          {
+            "var": "identificationCompliant"
+          },
+          {
+            "var": "consultationCompliant"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "50D",
+      "provision_key": "v3:dc7ca334050b8b44ef56fd01379e5feac9ec6b3059a769068d19b1ccd1f3bcc4",
+      "extractor_version": 5,
+      "excerpt_sha256": "41f79f29670ade8c95fa3db696947ea71ffa820d14a41fd902ae2a5390028bf5",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 5A — Audit deficiency notifications and reports / section 50D Publication of report / subsection (1)"
+    },
+    {
+      "id": "asic_50d_identify",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For the specified audit forms the firm, company or sole auditor may be identified, subject to the professional and audited-body restrictions.",
+      "boolean_inputs": [
+        "firmOrCompany",
+        "soleAuditor",
+        "auditedBody",
+        "otherProfessional"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "var": "firmOrCompany"
+              },
+              {
+                "var": "soleAuditor"
+              }
+            ]
+          },
+          {
+            "not": {
+              "or": [
+                {
+                  "var": "auditedBody"
+                },
+                {
+                  "var": "otherProfessional"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "50D",
+      "provision_key": "v3:dc7ca334050b8b44ef56fd01379e5feac9ec6b3059a769068d19b1ccd1f3bcc4",
+      "extractor_version": 5,
+      "excerpt_sha256": "41f79f29670ade8c95fa3db696947ea71ffa820d14a41fd902ae2a5390028bf5",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 5A — Audit deficiency notifications and reports / section 50D Publication of report / subsection (2)"
+    },
+    {
+      "id": "asic_50d_particulars",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Identifying particulars include names and other particulars enabling identification, with business names included where specified.",
+      "boolean_inputs": [
+        "name",
+        "businessName",
+        "enablesIdentification"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "name"
+          },
+          {
+            "var": "businessName"
+          },
+          {
+            "var": "enablesIdentification"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "50D",
+      "provision_key": "v3:dc7ca334050b8b44ef56fd01379e5feac9ec6b3059a769068d19b1ccd1f3bcc4",
+      "extractor_version": 5,
+      "excerpt_sha256": "41f79f29670ade8c95fa3db696947ea71ffa820d14a41fd902ae2a5390028bf5",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 5A — Audit deficiency notifications and reports / section 50D Publication of report / subsection (3)"
+    },
+    {
+      "id": "asic_50e_consult",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Before publication ASIC gives the auditor a copy and invites comments within 21 days.",
+      "boolean_inputs": [
+        "copyGiven",
+        "invitation",
+        "commentsWithin21Days"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "copyGiven"
+          },
+          {
+            "var": "invitation"
+          },
+          {
+            "var": "commentsWithin21Days"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "50E",
+      "provision_key": "v3:51a6fda6c18fc3a3880adea7ac3e9ca838c070ed4a4d4118cf067880f444f448",
+      "extractor_version": 5,
+      "excerpt_sha256": "fb5765dbcd5371f4a881961fa0467884efc26bde5fa6eb381e69bf95be18cd67",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 5A — Audit deficiency notifications and reports / section 50E Consultation before publication / subsection (1)"
+    },
+    {
+      "id": "asic_50e_include",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The published report includes responsive comments in a separate part.",
+      "boolean_inputs": [
+        "commentsReceived",
+        "includedSeparately"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "commentsReceived"
+            }
+          },
+          {
+            "var": "includedSeparately"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "50E",
+      "provision_key": "v3:51a6fda6c18fc3a3880adea7ac3e9ca838c070ed4a4d4118cf067880f444f448",
+      "extractor_version": 5,
+      "excerpt_sha256": "fb5765dbcd5371f4a881961fa0467884efc26bde5fa6eb381e69bf95be18cd67",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 5A — Audit deficiency notifications and reports / section 50E Consultation before publication / subsection (2)"
+    },
+    {
+      "id": "asic_50b_months",
+      "kind": "reviewed_natural_constant",
+      "review_note": "The invitation specifies a six-month period for written submissions.",
+      "unit": "months",
+      "value": 6,
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "50B",
+      "provision_key": "v3:4ab5899ac1bbe3d408fea7a9a0405471e76964aa59b525f0f264b80a1710e20f",
+      "extractor_version": 5,
+      "excerpt_sha256": "3397ddfe4184e0f0e9cebcad5e6a5f6245106211f40989295c9b5df81696c1e2",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 5A — Audit deficiency notifications and reports / section 50B Notice of audit deficiency / subsection (2)"
+    },
+    {
+      "id": "asic_50e_days",
+      "kind": "reviewed_natural_constant",
+      "review_note": "The auditor is invited to comment within 21 days.",
+      "unit": "days",
+      "value": 21,
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "50E",
+      "provision_key": "v3:51a6fda6c18fc3a3880adea7ac3e9ca838c070ed4a4d4118cf067880f444f448",
+      "extractor_version": 5,
+      "excerpt_sha256": "fb5765dbcd5371f4a881961fa0467884efc26bde5fa6eb381e69bf95be18cd67",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 5A — Audit deficiency notifications and reports / section 50E Consultation before publication / subsection (1)"
     }
   ]
 }

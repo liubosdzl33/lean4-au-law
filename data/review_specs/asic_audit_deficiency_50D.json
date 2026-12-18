@@ -1,0 +1,133 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "50D",
+  "provision_key": "v3:dc7ca334050b8b44ef56fd01379e5feac9ec6b3059a769068d19b1ccd1f3bcc4",
+  "provision_sha256": "41f79f29670ade8c95fa3db696947ea71ffa820d14a41fd902ae2a5390028bf5",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "50D": {
+      "start": 0,
+      "end": 1506,
+      "sha256": "41f79f29670ade8c95fa3db696947ea71ffa820d14a41fd902ae2a5390028bf5"
+    },
+    "50D(1)": {
+      "start": 26,
+      "end": 158,
+      "sha256": "efd00f3ac8120e2d334f73bd5d3ce7af68982f499f667da8b063de2e9fa739b9"
+    },
+    "50D(2)": {
+      "start": 159,
+      "end": 911,
+      "sha256": "7a010de235f3c1f5a0d8cec96cc4499557169c77bd4ad085ccd83055fb7fd344"
+    },
+    "50D(3)": {
+      "start": 912,
+      "end": 1506,
+      "sha256": "52741287e5e0df2b6cb6b40d4ffed7dc7ea0bf39019fd4073baa34b9382ec6c9"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_50d_publish",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "report",
+        "appropriate",
+        "identificationCompliant",
+        "consultationCompliant"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "report"
+          },
+          {
+            "var": "appropriate"
+          },
+          {
+            "var": "identificationCompliant"
+          },
+          {
+            "var": "consultationCompliant"
+          }
+        ]
+      },
+      "review_note": "Publication on the website is discretionary and subject to subsection (2) and section 50E.",
+      "passage_ids": [
+        "50D(1)"
+      ]
+    },
+    {
+      "id": "asic_50d_identify",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "firmOrCompany",
+        "soleAuditor",
+        "auditedBody",
+        "otherProfessional"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "var": "firmOrCompany"
+              },
+              {
+                "var": "soleAuditor"
+              }
+            ]
+          },
+          {
+            "not": {
+              "or": [
+                {
+                  "var": "auditedBody"
+                },
+                {
+                  "var": "otherProfessional"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "review_note": "For the specified audit forms the firm, company or sole auditor may be identified, subject to the professional and audited-body restrictions.",
+      "passage_ids": [
+        "50D(2)"
+      ]
+    },
+    {
+      "id": "asic_50d_particulars",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "name",
+        "businessName",
+        "enablesIdentification"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "name"
+          },
+          {
+            "var": "businessName"
+          },
+          {
+            "var": "enablesIdentification"
+          }
+        ]
+      },
+      "review_note": "Identifying particulars include names and other particulars enabling identification, with business names included where specified.",
+      "passage_ids": [
+        "50D(3)"
+      ]
+    }
+  ]
+}

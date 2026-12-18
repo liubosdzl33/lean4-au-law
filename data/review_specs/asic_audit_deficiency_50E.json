@@ -1,0 +1,92 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "50E",
+  "provision_key": "v3:51a6fda6c18fc3a3880adea7ac3e9ca838c070ed4a4d4118cf067880f444f448",
+  "provision_sha256": "fb5765dbcd5371f4a881961fa0467884efc26bde5fa6eb381e69bf95be18cd67",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "50E": {
+      "start": 0,
+      "end": 397,
+      "sha256": "fb5765dbcd5371f4a881961fa0467884efc26bde5fa6eb381e69bf95be18cd67"
+    },
+    "50E(1)": {
+      "start": 36,
+      "end": 270,
+      "sha256": "60b0206b73c5a8edd6d3f64f2e2cce09e6d229b304a73b92012e5e93496c4780"
+    },
+    "50E(2)": {
+      "start": 271,
+      "end": 397,
+      "sha256": "222c2fc03230d85e7297f92a8210e197cbdfb0b970ca1c8e16631d1b05c7c7bc"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_50e_consult",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "copyGiven",
+        "invitation",
+        "commentsWithin21Days"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "copyGiven"
+          },
+          {
+            "var": "invitation"
+          },
+          {
+            "var": "commentsWithin21Days"
+          }
+        ]
+      },
+      "review_note": "Before publication ASIC gives the auditor a copy and invites comments within 21 days.",
+      "passage_ids": [
+        "50E(1)"
+      ]
+    },
+    {
+      "id": "asic_50e_include",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "commentsReceived",
+        "includedSeparately"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "commentsReceived"
+            }
+          },
+          {
+            "var": "includedSeparately"
+          }
+        ]
+      },
+      "review_note": "The published report includes responsive comments in a separate part.",
+      "passage_ids": [
+        "50E(2)"
+      ]
+    },
+    {
+      "id": "asic_50e_days",
+      "kind": "reviewed_natural_constant",
+      "subsection": "1",
+      "value": 21,
+      "unit": "days",
+      "review_note": "The auditor is invited to comment within 21 days.",
+      "passage_ids": [
+        "50E(1)"
+      ]
+    }
+  ]
+}

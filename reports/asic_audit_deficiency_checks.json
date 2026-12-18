@@ -1,0 +1,106 @@
+{
+  "model_sha256": "27debfe062a884be4b69762a51767c87d4da721b72e46b452a0f069a63006aae",
+  "spec_sha256": {
+    "50A": "516f3e7001f78b86bc1bab08a1c56f20950d816f75f1335eb3e18c1922385326",
+    "50B": "92d9ea181bb8ddc4cf769ec69a343f880a5b8139ee8328e1c2bda72958b610bb",
+    "50C": "a4931b7956ebfeed089a9e2004e308aa75c446e49d2a24d0b092bb92b8ae5ae7",
+    "50D": "2f65db6e556c0aba0f5469117a8647973c71162c3ac927b149e48e3d6f10d077",
+    "50E": "f159f4f8f9412d0301dd00ef1bfc90e1930223d21ce9e6c7f5df2c3293293721"
+  },
+  "draft_sha256": "a8271121714556cdb96e7e2f5ecfd4d4f3243450965fa070011ddd689ea0bcec",
+  "checks": [
+    {
+      "scenario": "weakness",
+      "assignments": 16
+    },
+    {
+      "scenario": "application",
+      "assignments": 64
+    },
+    {
+      "scenario": "other-law",
+      "assignments": 32
+    },
+    {
+      "scenario": "investigation",
+      "assignments": 4
+    },
+    {
+      "scenario": "notice",
+      "assignments": 64
+    },
+    {
+      "scenario": "report",
+      "assignments": 64
+    },
+    {
+      "scenario": "consider",
+      "assignments": 8
+    },
+    {
+      "scenario": "consult",
+      "assignments": 8
+    },
+    {
+      "scenario": "identification",
+      "assignments": 15
+    },
+    {
+      "scenario": "publication",
+      "assignments": 192
+    },
+    {
+      "scenario": "comments",
+      "assignments": 4
+    },
+    {
+      "scenario": "period",
+      "assignments": 3
+    },
+    {
+      "scenario": "prepare",
+      "assignments": 3
+    },
+    {
+      "scenario": "prepare-considerations",
+      "assignments": 3
+    },
+    {
+      "scenario": "nominal-deadline",
+      "assignments": 3
+    },
+    {
+      "scenario": "publication-comments",
+      "assignments": 4
+    }
+  ],
+  "draft_review": [
+    {
+      "provision": "50A",
+      "note": "The draft omits the detrimental-to-overall-quality qualification for the audit-conduct route."
+    },
+    {
+      "provision": "50B",
+      "note": "The notice also sets out other matters ASIC thinks fit and invites written submissions."
+    },
+    {
+      "provision": "50C",
+      "note": "The draft incorrectly calls preparation mandatory and omits the consideration of submissions and action."
+    },
+    {
+      "provision": "50D",
+      "note": "The identification permission depends on audit form and is subject to the professional and audited-body limits."
+    },
+    {
+      "provision": "50E",
+      "note": "The invitation specifies 21 days and responsive comments belong in a separate part."
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 2729,
+    "generated_tokens": 756,
+    "load_duration_ns": 665025998,
+    "total_duration_ns": 9243453165
+  },
+  "limits": "Legal findings, audit form and the statutory period end are supplied. These examples do not establish legal correctness."
+}

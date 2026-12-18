@@ -1,0 +1,169 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "50A",
+  "provision_key": "v3:caf051abb9b6f3fb9f765951bb9ad629e2bc52b034672b3b7e5a3278661a7746",
+  "provision_sha256": "5775bab6dcb7873adb371ad34300fb46490e6e3d448d599d54aad0e8b680c4b2",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "50A": {
+      "start": 0,
+      "end": 1976,
+      "sha256": "5775bab6dcb7873adb371ad34300fb46490e6e3d448d599d54aad0e8b680c4b2"
+    },
+    "50A(1)": {
+      "start": 16,
+      "end": 917,
+      "sha256": "fd8565376e389f81adce143fc722b08a0e008ef7b3a2855c79bd7ea1b5b63633"
+    },
+    "50A(2)": {
+      "start": 918,
+      "end": 1976,
+      "sha256": "c2a1fdaa866265cd77fa790af1a49326a71800ab90aaff83260317dae59198a5"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_50a_failure",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "standards",
+        "independence",
+        "code",
+        "conduct"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "standards"
+          },
+          {
+            "var": "independence"
+          },
+          {
+            "var": "code"
+          },
+          {
+            "var": "conduct"
+          }
+        ]
+      },
+      "review_note": "An audit deficiency consists of at least one listed failure.",
+      "passage_ids": [
+        "50A(1)"
+      ]
+    },
+    {
+      "id": "asic_50a_weakness",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "reasonableBelief",
+        "qualityControl",
+        "auditConduct",
+        "detrimental"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "reasonableBelief"
+          },
+          {
+            "or": [
+              {
+                "var": "qualityControl"
+              },
+              {
+                "and": [
+                  {
+                    "var": "auditConduct"
+                  },
+                  {
+                    "var": "detrimental"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "ASIC must reasonably believe the deficiency indicates a significant quality-control weakness or a significant conduct weakness potentially detrimental to overall audit quality.",
+      "passage_ids": [
+        "50A(1)"
+      ]
+    },
+    {
+      "id": "asic_50a_application",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "identifiedByAsic",
+        "australianAuditor",
+        "identificationCircumstances",
+        "listedFailure",
+        "reasonableWeakness"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "identifiedByAsic"
+          },
+          {
+            "var": "australianAuditor"
+          },
+          {
+            "var": "identificationCircumstances"
+          },
+          {
+            "var": "listedFailure"
+          },
+          {
+            "var": "reasonableWeakness"
+          }
+        ]
+      },
+      "review_note": "The Division applies only when all subsection (1) conditions hold.",
+      "passage_ids": [
+        "50A(1)"
+      ]
+    },
+    {
+      "id": "asic_50a_identification",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "auditPowers",
+        "compliance",
+        "auditContravention",
+        "otherQualifiedLaw",
+        "investigation"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "auditPowers"
+          },
+          {
+            "var": "compliance"
+          },
+          {
+            "var": "auditContravention"
+          },
+          {
+            "var": "otherQualifiedLaw"
+          },
+          {
+            "var": "investigation"
+          }
+        ]
+      },
+      "review_note": "Subsection (2) specifies the identification circumstances. The investigation must concern a paragraph (c) contravention.",
+      "passage_ids": [
+        "50A(2)"
+      ]
+    }
+  ]
+}

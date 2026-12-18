@@ -5149,3 +5149,10 @@ The [proceedings model](../docs/ASIC_DISCLOSURE_PROCEEDINGS.md) adds sections
 47–50. The [interaction checks](rule_conflict_checks.json) screen attendance,
 stop directions, prosecution findings, assistance exclusions and written consent.
 These checks cover the configured interactions only.
+
+## ASIC audit deficiencies
+
+The [audit-deficiency model](../docs/ASIC_AUDIT_DEFICIENCIES.md) adds sections
+50A–50E. The [interaction checks](rule_conflict_checks.json) screen reasonable
+weakness, the six-month period, consideration of submissions, consultation
+and separate publication of comments. These checks cover configured interactions.

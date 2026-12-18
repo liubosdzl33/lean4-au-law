@@ -10,6 +10,7 @@ const LawsPage = lazy(() => import('./LawsPage'));
 const MarkdownDoc = lazy(() => import('./MarkdownDoc'));
 const Walkthrough = lazy(() => import('./Walkthrough'));
 const SourcePage = lazy(() => import('./SourcePage'));
+const RecordSpotlight = lazy(() => import('./RecordSpotlight'));
 
 type IconName = 'search' | 'sun' | 'moon' | 'menu' | 'close' | 'book' | 'code' | 'chart' | 'layers' | 'external' | 'arrow' | 'branch' | 'check' | 'terminal';
 const icons: Record<IconName, ReactNode> = {
@@ -138,7 +139,7 @@ function SourceTrail() {
 }
 function Home({ section }: { section: string | null }) {
   useEffect(() => {
-    if (section && ['trail', 'purpose', 'reading-paths', 'method', 'posters'].includes(section)) {
+    if (section && ['record-spotlight', 'trail', 'purpose', 'reading-paths', 'method', 'posters'].includes(section)) {
       const frame = requestAnimationFrame(() => document.getElementById(section)?.scrollIntoView());
       return () => cancelAnimationFrame(frame);
     }
@@ -157,7 +158,7 @@ function Home({ section }: { section: string | null }) {
           <div className="col-sm-6 atlas-copy">
             <div className="eyebrow"><span className="pixel-dot"/> AUSTRALIAN LEGAL RESEARCH</div>
             <h1>Australian law,<br/>in <span>Lean 4.</span></h1>
-            <p className="hero-description">Explore how selected Australian legal provisions become source-linked definitions and machine-checked proofs. Compare the official text, inspect the model and follow the evidence.</p>
+            <p className="hero-description">Lean4 AU Law is an open research project mapping selected Australian legislation into Lean 4. Explore official texts, inspect formal models and follow the evidence behind checked proofs.</p>
             <div className="hero-actions">
               <a className="button primary" href="#/laws">Explore the law index <Icon name="arrow" size={19}/></a>
               <a className="button secondary" href="#/docs"><Icon name="book" size={18}/> Read the guide</a>
@@ -184,10 +185,11 @@ function Home({ section }: { section: string | null }) {
     </section>
     <nav className="home-outline page-width" aria-label="On this overview">
       <span className="overline">ON THIS OVERVIEW</span>
-      {([['trail', 'Source trail'], ['purpose', 'Project purpose'], ['reading-paths', 'Reading paths'],
+      {([['record-spotlight', 'Law preview'], ['trail', 'Source trail'], ['purpose', 'Project purpose'], ['reading-paths', 'Reading paths'],
         ['method', 'Verification method'], ['posters', 'Posters']] as const).map(([id, label]) =>
         <a key={id} href={'#/?section=' + id} aria-current={section === id ? 'location' : undefined}>{label}</a>)}
     </nav>
+    <Suspense fallback={<div className="page-width" role="status">Loading law preview…</div>}><RecordSpotlight/></Suspense>
     <SourceTrail/>
     <section className="container-block explore page-width">
       <div className="main-heading section-heading"><div><div className="eyebrow"><span className="pixel-dot"/> EXPLORE THE PROJECT</div><h2>Start your research</h2></div></div>
@@ -214,7 +216,7 @@ function Home({ section }: { section: string | null }) {
         <h2 id="reader-paths-heading">Choose a reading path</h2></div>
         <a className="text-link" href="#/docs">All documentation <Icon name="arrow" size={17}/></a>
       </div>
-      <p className="reader-intro">The guide follows Diátaxis. Choose the kind of help you need to explore the project.</p>
+      <p className="reader-intro">The guide follows <a href="https://diataxis.fr/">Diátaxis</a>. Choose the kind of help you need to explore the project.</p>
       <div className="reader-grid">{[
         ['Tutorials', 'Learn by following a source-to-Lean example.', '#/guide/tutorials'],
         ['How-to guides', 'Build the project or contribute a reviewed rule.', '#/guide/how-to'],
@@ -308,7 +310,7 @@ const guidePaths: GuidePath[] = [
       links: [['Browse the law index', 'law-index'], ['Portal routes and data', 'portal_reference'], ['Template and design provenance', 'portal_template'], ['Sources and attribution', 'sources'], ['Coverage methodology', 'formalization_gap']] },
     { title: 'Explanation', description: 'Understand the choices behind the project.', icon: 'chart',
       slug: 'explanation', audience: 'Researchers and reviewers', outcome: 'Understand how source versions, interpretations, proofs and conflict checks fit together.',
-      links: [['How the portal represents law', 'portal_explanation'], ['Conflict checks', 'conflict_checks'], ['Related projects', 'related_work']] },
+      links: [['How the portal represents law', 'portal_explanation'], ['Reader guide', 'portal_reader_guide'], ['Conflict checks', 'conflict_checks'], ['Related projects', 'related_work']] },
 ];
 function guideLink(id: string) { return id === 'walkthrough' ? '#/learn' : id === 'law-index' ? '#/laws' : docHref(id); }
 const docsSections = [
@@ -377,6 +379,7 @@ function DocsIntro({ section }: { section: string | null }) {
         <a className="guide-path-link" href={'#/guide/' + path.slug}>Explore this path <Icon name="arrow" size={15}/><span className="sr-only"> for {path.title}</span></a>
       </section>)}</div>
       <p className="docs-intro-note">Use the documentation index to browse all project guides and reports.</p>
+      <p className="docs-intro-note"><a className="text-link" href={docHref('portal_reader_guide')}>Read the portal reader guide <Icon name="arrow" size={16}/></a></p>
     </section>
     <section id="evidence-guide" className="block docs-detail-block">
       <div className="overline">READING THE EVIDENCE</div>

@@ -11,6 +11,10 @@ benchmarks, posters and documentation. Each law version has a shareable source
 record with the official text, manifest and available Lean file. Use **Read model
 in portal** or **Read structure in portal** to search the indexed file and share
 links to individual lines. Files are loaded on demand from the static site.
+The **Open a law record** preview switches between real indexed examples,
+including a source-structure-only entry. Its links open the corresponding
+record, official text or local source reader. The [reader guide](../docs/PORTAL_READER_GUIDE.md)
+introduces the four Diátaxis documentation paths.
 The guided example lets readers explore
 the selected Evidence Act 1995 section 64(2) rule using a browser-local truth
 table generated from the reviewed rule ledger. It does not execute Lean in the

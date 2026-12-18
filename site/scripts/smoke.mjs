@@ -32,6 +32,16 @@ try {
   await page.goto(base);
   await page.getByRole('heading', { name: 'Australian law, in Lean 4.' }).waitFor();
   await page.getByRole('heading', { name: 'Why formalise legislation?' }).waitFor();
+  const spotlight = page.locator('.record-spotlight');
+  await spotlight.getByRole('heading', { name: 'Open a law record' }).waitFor();
+  await spotlight.getByRole('button', { name: 'Biosecurity' }).click();
+  await spotlight.getByText('Source structure only', { exact: true }).waitFor();
+  assert.match(await spotlight.getByRole('link', { name: /Read source structure/ }).getAttribute('href'), /file=structure/);
+  await spotlight.getByRole('button', { name: 'GST' }).click();
+  await spotlight.getByRole('heading', { name: /Goods and Services Tax/ }).waitFor();
+  assert.match(await spotlight.getByRole('link', { name: 'Official text' }).getAttribute('href'), /legislation\.gov\.au/);
+  await spotlight.getByRole('button', { name: 'Evidence' }).click();
+  await spotlight.getByRole('link', { name: /Read Lean model/ }).waitFor();
   await page.getByRole('link', { name: 'Browse law records', exact: true }).waitFor();
   await page.getByText('Legal interpretation still requires review.', { exact: false }).waitFor();
   await page.getByRole('heading', { name: 'Follow one provision' }).waitFor();

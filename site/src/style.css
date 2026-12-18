@@ -725,3 +725,62 @@ button, input, select { font-family: var(--sans); }
 .supplementary-models ul { list-style: none; margin: 14px 0 0; padding: 0; }
 .supplementary-models li { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; padding: 9px 0; border-top: 1px solid var(--line); }
 .supplementary-pins { color: var(--muted); font-size: .85rem; text-decoration: underline; }
+
+/* Catalogue preview follows the template's block layout and uses local data. */
+.record-spotlight {
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+  gap: clamp(24px, 5vw, 72px);
+  align-items: start;
+  padding-block: clamp(36px, 5vw, 68px);
+  border-bottom: 1px solid var(--line);
+  scroll-margin-top: 100px;
+}
+.spotlight-intro h2 { margin-top: 9px; }
+.spotlight-intro p { color: var(--muted); max-width: 470px; margin-top: 12px; }
+.spotlight-options { display: flex; flex-wrap: wrap; gap: 8px; margin: 21px 0 16px; }
+.spotlight-options button {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  padding: 8px 14px;
+  border-radius: 4px;
+  font-weight: 600;
+}
+.spotlight-options button[aria-pressed="true"] {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+.spotlight-record {
+  padding: clamp(20px, 3vw, 32px);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--green);
+  box-shadow: 5px 5px 0 var(--surface-2);
+}
+.spotlight-record-top, .spotlight-links, .spotlight-record dl {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 20px;
+}
+.spotlight-record-top { justify-content: space-between; }
+.spotlight-status {
+  background: var(--green-soft);
+  color: var(--green);
+  padding: 4px 9px;
+  border-radius: 3px;
+  font-size: .85rem;
+  font-weight: 650;
+}
+.spotlight-record h3 { margin: 15px 0 8px; font-size: clamp(1.35rem, 2.4vw, 1.8rem); }
+.spotlight-record p, .spotlight-record dt { color: var(--muted); }
+.spotlight-record dl { margin: 18px 0; }
+.spotlight-record dt { font-size: .83rem; font-weight: 500; }
+.spotlight-record dd { margin: 0; font: 600 .94rem var(--mono); }
+.spotlight-links { border-top: 1px solid var(--line); padding-top: 14px; }
+.spotlight-links a { font-size: .94rem; }
+@media (max-width: 720px) {
+  .record-spotlight { grid-template-columns: 1fr; }
+}

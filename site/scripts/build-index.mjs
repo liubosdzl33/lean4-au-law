@@ -53,6 +53,7 @@ const curated = {
   'docs/CORPORATE_OPPRESSION.md': ['Legal models', 'Shareholder oppression', 'Selected court orders, standing and ASIC lodgement screens.'],
   'docs/CORPORATIONS_CONTINUOUS_DISCLOSURE.md': ['Legal models', 'Corporate continuous disclosure', 'Selected market notification, ASIC lodgement, availability and materiality screens.'],
   'docs/FAMILY_PROPERTY.md': ['Legal models', 'Family property and variation', 'Selected property, companion-animal and variation screens.'],
+  'docs/PORTAL_READER_GUIDE.md': ['Start here', 'Portal reader guide', 'Explore a law record and choose a Diátaxis reading path.'],
   'docs/PORTAL_TUTORIAL.md': ['Start here', 'Portal tutorial', 'Trace one official provision through a browser example and a Lean definition.'],
   'docs/PORTAL_HOW_TO.md': ['Project operations', 'Build and publish the portal', 'Run the static site locally and deploy it with GitHub Actions.'],
   'docs/PORTAL_REFERENCE.md': ['Methods & evidence', 'Portal routes and data', 'Find the portal routes, data inputs and model status meanings.'],

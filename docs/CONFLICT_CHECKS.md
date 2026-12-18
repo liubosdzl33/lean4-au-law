@@ -28,3 +28,8 @@ These checks depend on the interpretation and bindings supplied. They do not
 discover every interaction, validate legal meaning, or establish a statutory
 contradiction. Review the [conflict report](../reports/logic_conflict_report.md)
 and the official source before drawing conclusions.
+
+The [Electoral Act interaction report](../reports/electoral_enrolment_conflicts.md)
+also checks selected enrolment, notice and proceedings gates in Lean. It
+records the assumptions and distinguishes draft disagreements from conflicts
+in legislation.

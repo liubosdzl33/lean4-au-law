@@ -21,6 +21,10 @@ jobs:
           test: false
           lint: false
           use-mathlib-cache: false
+      - name: Check Electoral Act enrolment and voting gates
+        run: |
+          python3 tools/verify_electoral_enrolment.py --check --verify-lean
+          python3 tools/compare_electoral_enrolment_drafts.py --check --verify-lean
       - name: Check Queensland citation and reference rules
         run: |
           python3 tools/verify_qld_references.py --check --verify-lean

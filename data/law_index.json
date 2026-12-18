@@ -72,9 +72,9 @@
     "date": "2026-07-01",
     "official_url": "https://www.legislation.gov.au/C1918A00027/2026-07-01/2026-07-01/text/original/epub",
     "register_url": "https://www.legislation.gov.au/C1918A00027/2026-07-01/2026-07-01/text/original/epub",
-    "model_path": "LeanAuLaw/Commonwealth/Generated/Structure/SourceCommonwealthElectoralAct1918.lean",
+    "model_path": "LeanAuLaw/Commonwealth/ElectoralEnrolment.lean",
     "structure_path": "LeanAuLaw/Commonwealth/Generated/Structure/SourceCommonwealthElectoralAct1918.lean",
-    "status": "Source structure only",
+    "status": "Selected Lean model",
     "manifest": "data/campaign_manifests/commonwealth-electoral-act-1918-C2026C00260.json"
   },
   {

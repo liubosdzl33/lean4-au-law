@@ -1,0 +1,20 @@
+{
+  "source_key": "commonwealth-electoral-act-1918",
+  "version_id": "C2026C00260",
+  "source_sha256": "df9b4584944f3f8a5ed6e98af77fe9252256b84209c15a5495aa3eb0568c8cfb",
+  "source_url": "https://www.legislation.gov.au/C1918A00027/2026-07-01/2026-07-01/text/original/epub",
+  "model_path": "LeanAuLaw/Commonwealth/ElectoralEnrolment.lean",
+  "extractor": "commonwealth-provisions-v5",
+  "sections": {
+    "93": {
+      "locator": "Part VII \u2014 Qualifications and disqualifications for enrolment and for voting / section 93 Persons entitled to enrolment and to vote",
+      "provision_key": "v3:94e49b4830c735de1f246dbd2930ad4d9eaff4e333b2d44f8a39207649db90d5",
+      "text_sha256": "2fe0579c0bbd0b0f6c06dbdb58ff8dc5970529afb5047088c37de4940a57d84e"
+    },
+    "245": {
+      "locator": "Part XVI \u2014 The polling / section 245 Compulsory voting",
+      "provision_key": "v3:157412bf6040dc142ce01d4351c2799362effbfff5fd157e889aeaf478313b4d",
+      "text_sha256": "1b6e19356d770c7b4153e4dfc750ab381b54cbb1687177ebccf287657c7b4b12"
+    }
+  }
+}

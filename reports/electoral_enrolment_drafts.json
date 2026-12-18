@@ -1,0 +1,509 @@
+{
+  "config": {
+    "source_key": "commonwealth-electoral-act-1918",
+    "version_id": "C2026C00260",
+    "source_sha256": "df9b4584944f3f8a5ed6e98af77fe9252256b84209c15a5495aa3eb0568c8cfb",
+    "model": "qwen3:8b",
+    "jobs": {
+      "245(4)": [
+        "W",
+        "h",
+        "e",
+        "n",
+        " ",
+        "i",
+        "s",
+        " ",
+        "t",
+        "h",
+        "e",
+        " ",
+        "D",
+        "R",
+        "O",
+        " ",
+        "n",
+        "o",
+        "t",
+        " ",
+        "r",
+        "e",
+        "q",
+        "u",
+        "i",
+        "r",
+        "e",
+        "d",
+        " ",
+        "t",
+        "o",
+        " ",
+        "s",
+        "e",
+        "n",
+        "d",
+        " ",
+        "o",
+        "r",
+        " ",
+        "d",
+        "e",
+        "l",
+        "i",
+        "v",
+        "e",
+        "r",
+        " ",
+        "a",
+        " ",
+        "p",
+        "e",
+        "n",
+        "a",
+        "l",
+        "t",
+        "y",
+        " ",
+        "n",
+        "o",
+        "t",
+        "i",
+        "c",
+        "e",
+        "?"
+      ],
+      "245(6)": [
+        "W",
+        "h",
+        "e",
+        "n",
+        " ",
+        "m",
+        "u",
+        "s",
+        "t",
+        " ",
+        "a",
+        " ",
+        "s",
+        "e",
+        "c",
+        "o",
+        "n",
+        "d",
+        " ",
+        "p",
+        "e",
+        "n",
+        "a",
+        "l",
+        "t",
+        "y",
+        " ",
+        "n",
+        "o",
+        "t",
+        "i",
+        "c",
+        "e",
+        " ",
+        "b",
+        "e",
+        " ",
+        "s",
+        "e",
+        "n",
+        "t",
+        " ",
+        "a",
+        "f",
+        "t",
+        "e",
+        "r",
+        " ",
+        "t",
+        "h",
+        "e",
+        " ",
+        "f",
+        "i",
+        "r",
+        "s",
+        "t",
+        " ",
+        "n",
+        "o",
+        "t",
+        "i",
+        "c",
+        "e",
+        "?"
+      ],
+      "245(8)": [
+        "W",
+        "h",
+        "e",
+        "n",
+        " ",
+        "a",
+        "r",
+        "e",
+        " ",
+        "t",
+        "h",
+        "e",
+        " ",
+        "s",
+        "p",
+        "e",
+        "c",
+        "i",
+        "f",
+        "i",
+        "e",
+        "d",
+        " ",
+        "p",
+        "r",
+        "o",
+        "c",
+        "e",
+        "e",
+        "d",
+        "i",
+        "n",
+        "g",
+        "s",
+        " ",
+        "p",
+        "r",
+        "o",
+        "h",
+        "i",
+        "b",
+        "i",
+        "t",
+        "e",
+        "d",
+        " ",
+        "u",
+        "n",
+        "d",
+        "e",
+        "r",
+        " ",
+        "t",
+        "h",
+        "i",
+        "s",
+        " ",
+        "s",
+        "u",
+        "b",
+        "s",
+        "e",
+        "c",
+        "t",
+        "i",
+        "o",
+        "n",
+        "?"
+      ]
+    }
+  },
+  "drafts": {
+    "245(4)": {
+      "binding": {
+        "section": "245",
+        "focus": "4",
+        "start": 615,
+        "end": 894,
+        "text_sha256": "ec9566170655a4eae52b1877ce0b8dcaaaef233c11983f5693b5bc4cb63e629d"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2589.47,
+            "prompt_sha256": "ebaf5c88403a21bd1e7ec493289ea3f67baa9d3361b9c709664c513a542542b0",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 369,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 221,
+            "load_duration_ns": 133042994,
+            "input_vocabulary": [
+              "dro_satisfied_dead",
+              "dro_satisfied_absent",
+              "dro_satisfied_ineligible",
+              "dro_satisfied_valid_reason"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "dro_not_required_penalty_notice",
+        "meaning": "true means the DRO is not required to send or deliver a penalty notice",
+        "inputs": [
+          "dro_satisfied_dead",
+          "dro_satisfied_absent",
+          "dro_satisfied_ineligible",
+          "dro_satisfied_valid_reason"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "dro_satisfied_dead",
+              "value": true
+            },
+            {
+              "input": "dro_satisfied_absent",
+              "value": true
+            },
+            {
+              "input": "dro_satisfied_ineligible",
+              "value": true
+            },
+            {
+              "input": "dro_satisfied_valid_reason",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "The satisfaction of the DRO is not modeled",
+          "The legal standard for 'valid and sufficient reason' is not quantified",
+          "The absence of a penalty notice requirement is not explicitly modeled as a Boolean output beyond the conditionals"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "dro_satisfied_dead"
+          },
+          {
+            "var": "dro_satisfied_absent"
+          },
+          {
+            "var": "dro_satisfied_ineligible"
+          },
+          {
+            "var": "dro_satisfied_valid_reason"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 172,
+        "sha256": "87ae8deb207929cd550e059349ff0481bb93c620490e58e59eed6d79f3b6806b",
+        "truth_table_rows": 16,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_dro_not_required_penalty_notice (arg_dro_satisfied_dead arg_dro_satisfied_absent arg_dro_satisfied_ineligible arg_dro_satisfied_valid_reason : Bool) : Bool :=\n  (arg_dro_satisfied_dead && arg_dro_satisfied_absent && arg_dro_satisfied_ineligible && arg_dro_satisfied_valid_reason)\ntheorem candidate_dro_not_required_penalty_notice_has_true_case : candidate_dro_not_required_penalty_notice true true true true = true := by decide\ntheorem candidate_dro_not_required_penalty_notice_has_false_case : candidate_dro_not_required_penalty_notice false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "245(6)": {
+      "binding": {
+        "section": "245",
+        "focus": "6",
+        "start": 1555,
+        "end": 1887,
+        "text_sha256": "794f3a051bde5f6fd3d9b882c686d5e727d756f4bdf852404ece8139a0aeda38"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2098.21,
+            "prompt_sha256": "06a8e416ec7b59b874c3cd8183d5aa8d9427700c32c0d9cd5cfb17d649b597d0",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 362,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 162,
+            "load_duration_ns": 129164992,
+            "input_vocabulary": [
+              "first_notice",
+              "no_timely_specified_response"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "second_penalty_notice_required",
+        "meaning": "true means a second penalty notice must be sent after the first notice",
+        "inputs": [
+          "first_notice",
+          "no_timely_specified_response"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "first_notice",
+              "value": true
+            },
+            {
+              "input": "no_timely_specified_response",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "does not model the prescribed time for response",
+          "does not model the manner of response",
+          "does not model the method of delivery for the second notice"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "first_notice"
+          },
+          {
+            "var": "no_timely_specified_response"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 279,
+        "sha256": "3a6740fcef71e80b4ee7e929e1eb7cf4de6d54db2ff58c0603feeb551fd2fbfa",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_second_penalty_notice_required (arg_first_notice arg_no_timely_specified_response : Bool) : Bool :=\n  (arg_first_notice && arg_no_timely_specified_response)\ntheorem candidate_second_penalty_notice_required_has_true_case : candidate_second_penalty_notice_required true true = true := by decide\ntheorem candidate_second_penalty_notice_required_has_false_case : candidate_second_penalty_notice_required false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "245(8)": {
+      "binding": {
+        "section": "245",
+        "focus": "8",
+        "start": 2584,
+        "end": 3238,
+        "text_sha256": "9b236698692286fe8b85b4090a657fce392e1300cc8783df02e4411394f61104"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3826.82,
+            "prompt_sha256": "47f4096a82aa19a5a0030aec3a260d4b6944c24ad49137022ffd693a0f96f0a3",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 460,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 277,
+            "load_duration_ns": 129268425,
+            "input_vocabulary": [
+              "timely_payment",
+              "timely_voting_response",
+              "dro_satisfied_voted",
+              "timely_reason_response",
+              "dro_satisfied_reason"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "proceedings_prohibited",
+        "meaning": "true means that proceedings against the elector for a contravention of subsection (15) are prohibited",
+        "inputs": [
+          "timely_payment",
+          "timely_voting_response",
+          "dro_satisfied_voted",
+          "timely_reason_response",
+          "dro_satisfied_reason"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "timely_payment",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "timely_voting_response",
+              "value": true
+            },
+            {
+              "input": "dro_satisfied_voted",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "timely_reason_response",
+              "value": true
+            },
+            {
+              "input": "dro_satisfied_reason",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L6",
+        "limitations": [
+          "the exact timing of the response is not modeled",
+          "the definition of 'prescribed time' is not modeled",
+          "the satisfaction of the DRO is not modeled in detail",
+          "the nature of the penalty notice is not modeled"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "var": "timely_payment"
+          },
+          {
+            "and": [
+              {
+                "var": "timely_voting_response"
+              },
+              {
+                "var": "dro_satisfied_voted"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "timely_reason_response"
+              },
+              {
+                "var": "dro_satisfied_reason"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 567,
+        "end": 653,
+        "sha256": "efe1498d0c0382caaacb9b29babe5b7e581cebbf48d2e39ab80cad1f6b1c8097",
+        "truth_table_rows": 32,
+        "true_rows": 23
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_proceedings_prohibited (arg_timely_payment arg_timely_voting_response arg_dro_satisfied_voted arg_timely_reason_response arg_dro_satisfied_reason : Bool) : Bool :=\n  (arg_timely_payment || (arg_timely_voting_response && arg_dro_satisfied_voted) || (arg_timely_reason_response && arg_dro_satisfied_reason))\ntheorem candidate_proceedings_prohibited_has_true_case : candidate_proceedings_prohibited false false false true true = true := by decide\ntheorem candidate_proceedings_prohibited_has_false_case : candidate_proceedings_prohibited false false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

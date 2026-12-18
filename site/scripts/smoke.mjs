@@ -84,6 +84,10 @@ try {
   await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Law index', exact: true }).click();
   await page.getByRole('searchbox', { name: 'Search laws' }).fill('Constitution');
   await page.getByRole('button', { name: 'Clear filters' }).click();
+  await page.getByRole('searchbox', { name: 'Search laws' }).fill('Commonwealth Electoral Act 1918');
+  await page.locator('.law-table tbody tr').getByRole('link', { name: 'Commonwealth Electoral Act 1918' }).click();
+  assert.match(await page.getByRole('link', { name: 'View Lean source' }).getAttribute('href'), /ElectoralEnrolment\.lean/);
+  await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Law index', exact: true }).click();
   await page.getByRole('searchbox', { name: 'Search laws' }).fill('Biosecurity Act 2015');
   await page.locator('.law-table tbody tr').getByRole('link', { name: 'Biosecurity Act 2015' }).click();
   await page.getByText('This file records extracted source headings. Some instruments also include provisional local citation candidates.').waitFor();

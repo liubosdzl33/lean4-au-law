@@ -6,6 +6,8 @@ const site = dirname(dirname(fileURLToPath(import.meta.url)));
 const root = dirname(site);
 const content = join(site, 'public/content');
 const curated = {
+  'docs/ELECTORAL_ENROLMENT.md': ['Legal models', 'Electoral enrolment and voting', 'Selected enrolment, voting and penalty-notice gates.'],
+  'reports/electoral_enrolment_conflicts.md': ['Methods & evidence', 'Electoral Act interaction checks', 'Scoped interactions and local draft disagreements.'],
   'docs/QLD_REFERENCES.md': ['Legal models', 'Queensland citation and references', 'Explore statutory citation and version-reference routes.'],
   'docs/QLD_COMMENCEMENT.md': ['Legal models', 'Queensland commencement and continuity', 'Selected commencement, reference and amendment rules.'],
   'docs/STATE_STRUCTURAL_CORPUS.md': ['Methods & evidence', 'State and territory source structure', 'Inspect publisher heading extraction and its limits.'],

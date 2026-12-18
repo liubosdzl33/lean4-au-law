@@ -35,6 +35,8 @@ def build():
     for row in read(ROOT / "reports/layout_structural_corpus.json")["sources"]:
         structural[(row["source_key"], row["version_id"])] = row["lean_module"]
     state_models = read(ROOT / "data/law_index_models.json")
+    electoral = read(ROOT / "data/electoral_enrolment_source.json")
+    selected_models = {(electoral["source_key"], electoral["version_id"]): electoral}
     entries = {}
 
     def add(source, jurisdiction, manifest, priority=False):
@@ -56,6 +58,11 @@ def build():
                 if version not in source_comment or source.get("sha256", "") not in source_comment:
                     raise ValueError(f"Evidence version differs for {key}")
             status = "Source-linked rules"
+        elif jurisdiction == "Commonwealth" and identity in selected_models:
+            selected = selected_models[identity]
+            if source.get("sha256") != selected["source_sha256"]:
+                raise ValueError(f"Selected model source hash differs for {identity}")
+            model, status = selected["model_path"], "Selected Lean model"
         elif key in state_models and state_models[key][0] == version:
             model = state_models[key][1]
             status = "Selected Lean model"
@@ -119,7 +126,7 @@ def markdown(entries):
             title = e["title"].replace("|", "\\|")
             official = f"[{e['version']}]({e['official_url']})"
             model = (f"[{e['status']}]({e['model_path']})" if e["model_path"] else "Not yet indexed")
-            if e["jurisdiction"] != "Commonwealth" and e["structure_path"] and e["structure_path"] != e["model_path"]:
+            if (e["jurisdiction"] != "Commonwealth" or e["status"] == "Selected Lean model") and e["structure_path"] and e["structure_path"] != e["model_path"]:
                 model += f" · [Source structure]({e['structure_path']})"
             lines.append(f"| {title} | {official} | {model} |")
         lines.append("")

@@ -57,6 +57,10 @@ jobs:
           python3 tools/draft_gst_tax_documents.py --check --verify-lean
           python3 tools/compare_gst_tax_documents_drafts.py --check --verify-lean
           lake env lean examples/GstTaxDocuments.lean
+      - name: Check jobseeker payability
+        run: |
+          python3 tools/check_jobseeker_payability.py --check --verify-lean
+          python3 tools/draft_jobseeker_payability.py --check --verify-lean
       - name: Check education gift conditions
         run: |
           python3 tools/check_tax_gift_education.py --check --verify-lean

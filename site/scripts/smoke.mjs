@@ -126,6 +126,12 @@ try {
   await page.getByRole('searchbox', { name: 'Find in this file' }).fill('theorem fund_item_requires_public_fund');
   await page.getByRole('button', { name: 'Next match' }).click();
   await page.locator('.selected-line').getByText(/theorem fund_item_requires_public_fund/).waitFor();
+  await page.goto(base + '#/laws/' + encodeURIComponent('social-security-act-1991:C2026C00519'));
+  await page.getByRole('link', { name: /Jobseeker payability/ }).click();
+  await page.getByRole('heading', { name: 'Inspect Lean source' }).waitFor();
+  await page.getByRole('searchbox', { name: 'Find in this file' }).fill('theorem nil_exception_does_not_clear_assets_bar');
+  await page.getByRole('button', { name: 'Next match' }).click();
+  await page.locator('.selected-line').getByText(/theorem nil_exception_does_not_clear_assets_bar/).waitFor();
   await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Law index', exact: true }).click();
   await page.getByRole('searchbox', { name: 'Search laws' }).fill('Commonwealth Electoral Act 1918');
   await page.locator('.law-table tbody tr').getByRole('link', { name: 'Commonwealth Electoral Act 1918' }).click();

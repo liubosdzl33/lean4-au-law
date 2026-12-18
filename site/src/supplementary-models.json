@@ -166,5 +166,12 @@
     "source_pins": "data/tax_gift_education_source.json",
     "model_path": "LeanAuLaw/Commonwealth/TaxGiftEducation.lean",
     "label": "Education gift conditions"
+  },
+  {
+    "source_key": "social-security-act-1991",
+    "version_id": "C2026C00519",
+    "source_pins": "data/jobseeker_payability_source.json",
+    "model_path": "LeanAuLaw/Commonwealth/JobseekerPayability.lean",
+    "label": "Jobseeker payability"
   }
 ]

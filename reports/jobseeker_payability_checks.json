@@ -1,0 +1,17 @@
+{
+  "source_key": "social-security-act-1991",
+  "version_id": "C2026C00519",
+  "source_sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415",
+  "evidence_sha256": "ef424919525552c0ffc205a39f63adc4e09b8c118d3277249a3d2c53307da0c7",
+  "model_sha256": "91a0cf96af4b903a061a6f787114cbc67cd908e020c475fa7ef8823342fa72e8",
+  "finite_cases": {
+    "prospective600": 128,
+    "nilBar608": 8,
+    "interaction_selected_bars": 16,
+    "printedLimits611": 6,
+    "limit611": 6,
+    "assetsBar611": 720
+  },
+  "total_cases": 884,
+  "limits": "Indexed limits and legal classifications are supplied. Other qualification and payability rules remain open."
+}

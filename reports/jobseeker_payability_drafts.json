@@ -1,0 +1,850 @@
+{
+  "config": {
+    "source_key": "social-security-act-1991",
+    "version_id": "C2026C00519",
+    "source_sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415",
+    "model": "qwen3:8b",
+    "jobs": {
+      "600(1)": {
+        "binding": {
+          "section": "600",
+          "focus": "1",
+          "start": 69,
+          "end": 837,
+          "sha256": "914d120523f7313683bc776160c5f9d265cf750d1b991a29f812532d7095a02a",
+          "provision_key": "v3:408a69d1fc73f94022fc144d207697d97bd50eeb35d09512eacee0245bc7b62b"
+        },
+        "task": "Determine whether the prospective qualification conditions are met.",
+        "inputs": [
+          "receiving_jobseeker",
+          "expected_qualification",
+          "expected_payability",
+          "expected_compliance",
+          "no_debt_at_start",
+          "secretary_satisfied",
+          "period_determined"
+        ]
+      },
+      "608": {
+        "binding": {
+          "section": "608",
+          "focus": "",
+          "start": 0,
+          "end": 533,
+          "sha256": "52181a5ad874d47bb1c8b49a05749aa1220000241611063af2a3008ffa44987a",
+          "provision_key": "v3:cc752434681cc55ac865ab53f5344863eece0fa70e1965295e44b32852306a70"
+        },
+        "task": "Determine whether the nil-rate bar applies.",
+        "inputs": [
+          "rate_nil",
+          "solely_qualifying_election",
+          "solely_advance_pharmaceutical"
+        ]
+      },
+      "611(1)": {
+        "binding": {
+          "section": "611",
+          "focus": "1",
+          "start": 77,
+          "end": 234,
+          "sha256": "871c49257da6bf4a4bf802a63f4a7eb7855e990f46aa29a4e076e535911f14ae",
+          "provision_key": "v3:ba057f01dc9fa273ed080edee5e3e37748ce9e29d71ecd08c8a0353d81855f15"
+        },
+        "task": "Determine whether the assets-value bar applies.",
+        "inputs": [
+          "assets_exceed_limit",
+          "section_654_displaces"
+        ]
+      }
+    }
+  },
+  "drafts": {
+    "600(1)": {
+      "binding": {
+        "section": "600",
+        "focus": "1",
+        "start": 69,
+        "end": 837,
+        "sha256": "914d120523f7313683bc776160c5f9d265cf750d1b991a29f812532d7095a02a",
+        "provision_key": "v3:408a69d1fc73f94022fc144d207697d97bd50eeb35d09512eacee0245bc7b62b"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2762.63,
+            "prompt_sha256": "35053d0f9971ebd89b41e1417432f589d8611d8a725ab4694dc87c35e365a2d1",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 558,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 200,
+            "load_duration_ns": 136051107,
+            "input_vocabulary": [
+              "receiving_jobseeker",
+              "expected_qualification",
+              "expected_payability",
+              "expected_compliance",
+              "no_debt_at_start",
+              "secretary_satisfied",
+              "period_determined"
+            ]
+          },
+          "error": "declare exactly the supplied inputs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 4109.27,
+            "prompt_sha256": "88797b5917b2ca65af8d597d11ba9fcde329f943595eb12e9b1d157ec038a9db",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 742,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 232,
+            "load_duration_ns": 127669476,
+            "input_vocabulary": [
+              "receiving_jobseeker",
+              "expected_qualification",
+              "expected_payability",
+              "expected_compliance",
+              "no_debt_at_start",
+              "secretary_satisfied",
+              "period_determined"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "prospective_qualification_met",
+        "meaning": "true means the prospective qualification conditions are met for jobseeker payment.",
+        "inputs": [
+          "receiving_jobseeker",
+          "expected_qualification",
+          "expected_payability",
+          "expected_compliance",
+          "no_debt_at_start",
+          "secretary_satisfied",
+          "period_determined"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "receiving_jobseeker",
+              "value": true
+            },
+            {
+              "input": "expected_qualification",
+              "value": true
+            },
+            {
+              "input": "expected_payability",
+              "value": true
+            },
+            {
+              "input": "expected_compliance",
+              "value": true
+            },
+            {
+              "input": "no_debt_at_start",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "secretary_satisfied",
+              "value": true
+            },
+            {
+              "input": "period_determined",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "secretary_satisfied",
+          "period_determined",
+          "receiving_jobseeker",
+          "expected_qualification",
+          "expected_payability",
+          "expected_compliance",
+          "no_debt_at_start"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "receiving_jobseeker"
+              },
+              {
+                "var": "expected_qualification"
+              },
+              {
+                "var": "expected_payability"
+              },
+              {
+                "var": "expected_compliance"
+              },
+              {
+                "var": "no_debt_at_start"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "secretary_satisfied"
+              },
+              {
+                "var": "period_determined"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 204,
+        "sha256": "e091dbaa987e1df10ac6a5428ef9842b0ab6b042b4d6c3a12bd8f21d29836104",
+        "truth_table_rows": 128,
+        "true_rows": 35,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "comparison": {
+        "cases": 128,
+        "mismatches": [
+          {
+            "inputs": {
+              "receiving_jobseeker": false,
+              "expected_qualification": false,
+              "expected_payability": false,
+              "expected_compliance": false,
+              "no_debt_at_start": false,
+              "secretary_satisfied": true,
+              "period_determined": true
+            },
+            "candidate": true,
+            "reference": false
+          },
+          {
+            "inputs": {
+              "receiving_jobseeker": false,
+              "expected_qualification": false,
+              "expected_payability": false,
+              "expected_compliance": false,
+              "no_debt_at_start": true,
+              "secretary_satisfied": true,
+              "period_determined": true
+            },
+            "candidate": true,
+            "reference": false
+          },
+          {
+            "inputs": {
+              "receiving_jobseeker": false,
+              "expected_qualification": false,
+              "expected_payability": false,
+              "expected_compliance": true,
+              "no_debt_at_start": false,
+              "secretary_satisfied": true,
+              "period_determined": true
+            },
+            "candidate": true,
+            "reference": false
+          },
+          {
+            "inputs": {
+              "receiving_jobseeker": false,
+              "expected_qualification": false,
+              "expected_payability": false,
+              "expected_compliance": true,
+              "no_debt_at_start": true,
+              "secretary_satisfied": true,
+              "period_determined": true
+            },
+            "candidate": true,
+            "reference": false
+          },
+          {
+            "inputs": {
+              "receiving_jobseeker": false,
+              "expected_qualification": false,
+              "expected_payability": true,
+              "expected_compliance": false,
+              "no_debt_at_start": false,
+              "secretary_satisfied": true,
+              "period_determined": true
+            },
+            "candidate": true,
+            "reference": false
+          },
+          {
+            "inputs": {
+              "receiving_jobseeker": false,
+              "expected_qualification": false,
+              "expected_payability": true,
+              "expected_compliance": false,
+              "no_debt_at_start": true,
+              "secretary_satisfied": true,
+              "period_determined": true
+            },
+            "candidate": true,
+            "reference": false
+          },
+          {
+            "inputs": {
+              "receiving_jobseeker": false,
+              "expected_qualification": false,
+              "expected_payability": true,
+              "expected_compliance": true,
+              "no_debt_at_start": false,
+              "secretary_satisfied": true,
+              "period_determined": true
+            },
+            "candidate": true,
+            "reference": false
+          },
+          {
+            "inputs": {
+              "receiving_jobseeker": false,
+              "expected_qualification": false,
+              "expected_payability": true,
+              "expected_compliance": true,
+              "no_debt_at_start": true,
+              "secretary_satisfied": true,
+              "period_determined": true
+            },
+            "candidate": true,
+            "reference": false
+          },
+          {
+            "inputs": {
+              "receiving_jobseeker": false,
+              "expected_qualification": true,
+              "expected_payability": false,
+              "expected_compliance": false,
+              "no_debt_at_start": false,
+              "secretary_satisfied": true,
+              "period_determined": true
+            },
+            "candidate": true,
+            "reference": false
+          },
+          {
+            "inputs": {
+              "receiving_jobseeker": false,
+              "expected_qualification": true,
+              "expected_payability": false,
+              "expected_compliance": false,
+              "no_debt_at_start": true,
+              "secretary_satisfied": true,
+              "period_determined": true
+            },
+            "candidate": true,
+            "reference": false
+          },
+          {
+            "inputs": {
+              "receiving_jobseeker": false,
+              "expected_qualification": true,
+              "expected_payability": false,
+              "expected_compliance": true,
+              "no_debt_at_start": false,
+              "secretary_satisfied": true,
+              "period_determined": true
+            },
+            "candidate": true,
+            "reference": false
+          },
+          {
+            "inputs": {
+              "receiving_jobseeker": false,
+              "expected_qualification": true,
+              "expected_payability": false,
+              "expected_compliance": true,
+              "no_debt_at_start": true,
+              "secretary_satisfied": true,
+              "period_determined": true
+            },
+            "candidate": true,
+            "reference": false
+          },
+          {
+            "inputs": {
+              "receiving_jobseeker": false,
+              "expected_qualification": true,
+              "expected_payability": true,
+              "expected_compliance": false,
+              "no_debt_at_start": false,
+              "secretary_satisfied": true,
+              "period_determined": true
+            },
+            "candidate": true,
+            "reference": false
+          },
+          {
+            "inputs": {
+              "receiving_jobseeker": false,
+              "expected_qualification": true,
+              "expected_payability": true,
+              "expected_compliance": false,
+              "no_debt_at_start": true,
+              "secretary_satisfied": true,
+              "period_determined": true
+            },
+            "candidate": true,
+            "reference": false
+          },
+          {
+            "inputs": {
+              "receiving_jobseeker": false,
+              "expected_qualification": true,
+              "expected_payability": true,
+              "expected_compliance": true,
+              "no_debt_at_start": false,
+              "secretary_satisfied": true,
+              "period_determined": true
+            },
+            "candidate": true,
+            "reference": false
+          },
+          {
+            "inputs": {
+              "receiving_jobseeker": false,
+              "expected_qualification": true,
+              "expected_payability": true,
+              "expected_compliance": true,
+              "no_debt_at_start": true,
+              "secretary_satisfied": true,
+              "period_determined": true
+            },
+            "candidate": true,
+            "reference": false
+          },
+          {
+            "inputs": {
+              "receiving_jobseeker": true,
+              "expected_qualification": false,
+              "expected_payability": false,
+              "expected_compliance": false,
+              "no_debt_at_start": false,
+              "secretary_satisfied": true,
+              "period_determined": true
+            },
+            "candidate": true,
+            "reference": false
+          },
+          {
+            "inputs": {
+              "receiving_jobseeker": true,
+              "expected_qualification": false,
+              "expected_payability": false,
+              "expected_compliance": false,
+              "no_debt_at_start": true,
+              "secretary_satisfied": true,
+              "period_determined": true
+            },
+            "candidate": true,
+            "reference": false
+          },
+          {
+            "inputs": {
+              "receiving_jobseeker": true,
+              "expected_qualification": false,
+              "expected_payability": false,
+              "expected_compliance": true,
+              "no_debt_at_start": false,
+              "secretary_satisfied": true,
+              "period_determined": true
+            },
+            "candidate": true,
+            "reference": false
+          },
+          {
+            "inputs": {
+              "receiving_jobseeker": true,
+              "expected_qualification": false,
+              "expected_payability": false,
+              "expected_compliance": true,
+              "no_debt_at_start": true,
+              "secretary_satisfied": true,
+              "period_determined": true
+            },
+            "candidate": true,
+            "reference": false
+          },
+          {
+            "inputs": {
+              "receiving_jobseeker": true,
+              "expected_qualification": false,
+              "expected_payability": true,
+              "expected_compliance": false,
+              "no_debt_at_start": false,
+              "secretary_satisfied": true,
+              "period_determined": true
+            },
+            "candidate": true,
+            "reference": false
+          },
+          {
+            "inputs": {
+              "receiving_jobseeker": true,
+              "expected_qualification": false,
+              "expected_payability": true,
+              "expected_compliance": false,
+              "no_debt_at_start": true,
+              "secretary_satisfied": true,
+              "period_determined": true
+            },
+            "candidate": true,
+            "reference": false
+          },
+          {
+            "inputs": {
+              "receiving_jobseeker": true,
+              "expected_qualification": false,
+              "expected_payability": true,
+              "expected_compliance": true,
+              "no_debt_at_start": false,
+              "secretary_satisfied": true,
+              "period_determined": true
+            },
+            "candidate": true,
+            "reference": false
+          },
+          {
+            "inputs": {
+              "receiving_jobseeker": true,
+              "expected_qualification": false,
+              "expected_payability": true,
+              "expected_compliance": true,
+              "no_debt_at_start": true,
+              "secretary_satisfied": true,
+              "period_determined": true
+            },
+            "candidate": true,
+            "reference": false
+          },
+          {
+            "inputs": {
+              "receiving_jobseeker": true,
+              "expected_qualification": true,
+              "expected_payability": false,
+              "expected_compliance": false,
+              "no_debt_at_start": false,
+              "secretary_satisfied": true,
+              "period_determined": true
+            },
+            "candidate": true,
+            "reference": false
+          },
+          {
+            "inputs": {
+              "receiving_jobseeker": true,
+              "expected_qualification": true,
+              "expected_payability": false,
+              "expected_compliance": false,
+              "no_debt_at_start": true,
+              "secretary_satisfied": true,
+              "period_determined": true
+            },
+            "candidate": true,
+            "reference": false
+          },
+          {
+            "inputs": {
+              "receiving_jobseeker": true,
+              "expected_qualification": true,
+              "expected_payability": false,
+              "expected_compliance": true,
+              "no_debt_at_start": false,
+              "secretary_satisfied": true,
+              "period_determined": true
+            },
+            "candidate": true,
+            "reference": false
+          },
+          {
+            "inputs": {
+              "receiving_jobseeker": true,
+              "expected_qualification": true,
+              "expected_payability": false,
+              "expected_compliance": true,
+              "no_debt_at_start": true,
+              "secretary_satisfied": true,
+              "period_determined": true
+            },
+            "candidate": true,
+            "reference": false
+          },
+          {
+            "inputs": {
+              "receiving_jobseeker": true,
+              "expected_qualification": true,
+              "expected_payability": true,
+              "expected_compliance": false,
+              "no_debt_at_start": false,
+              "secretary_satisfied": true,
+              "period_determined": true
+            },
+            "candidate": true,
+            "reference": false
+          },
+          {
+            "inputs": {
+              "receiving_jobseeker": true,
+              "expected_qualification": true,
+              "expected_payability": true,
+              "expected_compliance": false,
+              "no_debt_at_start": true,
+              "secretary_satisfied": true,
+              "period_determined": true
+            },
+            "candidate": true,
+            "reference": false
+          },
+          {
+            "inputs": {
+              "receiving_jobseeker": true,
+              "expected_qualification": true,
+              "expected_payability": true,
+              "expected_compliance": true,
+              "no_debt_at_start": false,
+              "secretary_satisfied": true,
+              "period_determined": true
+            },
+            "candidate": true,
+            "reference": false
+          },
+          {
+            "inputs": {
+              "receiving_jobseeker": true,
+              "expected_qualification": true,
+              "expected_payability": true,
+              "expected_compliance": true,
+              "no_debt_at_start": true,
+              "secretary_satisfied": false,
+              "period_determined": false
+            },
+            "candidate": true,
+            "reference": false
+          },
+          {
+            "inputs": {
+              "receiving_jobseeker": true,
+              "expected_qualification": true,
+              "expected_payability": true,
+              "expected_compliance": true,
+              "no_debt_at_start": true,
+              "secretary_satisfied": false,
+              "period_determined": true
+            },
+            "candidate": true,
+            "reference": false
+          },
+          {
+            "inputs": {
+              "receiving_jobseeker": true,
+              "expected_qualification": true,
+              "expected_payability": true,
+              "expected_compliance": true,
+              "no_debt_at_start": true,
+              "secretary_satisfied": true,
+              "period_determined": false
+            },
+            "candidate": true,
+            "reference": false
+          }
+        ]
+      }
+    },
+    "608": {
+      "binding": {
+        "section": "608",
+        "focus": "",
+        "start": 0,
+        "end": 533,
+        "sha256": "52181a5ad874d47bb1c8b49a05749aa1220000241611063af2a3008ffa44987a",
+        "provision_key": "v3:cc752434681cc55ac865ab53f5344863eece0fa70e1965295e44b32852306a70"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2536.5,
+            "prompt_sha256": "f0264836cbb9b389ef70dce5a13ab8df599d021889bbf34acead391756c2eaaa",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 497,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 215,
+            "load_duration_ns": 128419258,
+            "input_vocabulary": [
+              "rate_nil",
+              "solely_qualifying_election",
+              "solely_advance_pharmaceutical"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "determine_nil_rate_bar_applies",
+        "meaning": "true means the nil-rate bar applies",
+        "inputs": [
+          "rate_nil",
+          "solely_qualifying_election",
+          "solely_advance_pharmaceutical"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "rate_nil",
+              "value": true
+            },
+            {
+              "input": "solely_qualifying_election",
+              "value": false
+            },
+            {
+              "input": "solely_advance_pharmaceutical",
+              "value": false
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "Does not model the interaction between subsections (1) and (2) beyond the stated conditions",
+          "Does not model the exact conditions under which the nil-rate bar is overridden by subsection (2)",
+          "Does not model the full legal context of subsections 915A(1) and 1061VA(1)"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "rate_nil"
+          },
+          {
+            "not": {
+              "var": "solely_qualifying_election"
+            }
+          },
+          {
+            "not": {
+              "var": "solely_advance_pharmaceutical"
+            }
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 280,
+        "sha256": "6cc01235bfdea12b99bdcbe6936496471bfd9e6a2111cb0480d01e2f2b8fa13f",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "comparison": {
+        "cases": 8,
+        "mismatches": []
+      }
+    },
+    "611(1)": {
+      "binding": {
+        "section": "611",
+        "focus": "1",
+        "start": 77,
+        "end": 234,
+        "sha256": "871c49257da6bf4a4bf802a63f4a7eb7855e990f46aa29a4e076e535911f14ae",
+        "provision_key": "v3:ba057f01dc9fa273ed080edee5e3e37748ce9e29d71ecd08c8a0353d81855f15"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1576.94,
+            "prompt_sha256": "7233948687ecd36cf57a1911b7c0a6c76b3e7fa346d10d04ee0a9e6c7fa33577",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 390,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 106,
+            "load_duration_ns": 132240165,
+            "input_vocabulary": [
+              "assets_exceed_limit",
+              "section_654_displaces"
+            ]
+          },
+          "error": "declare exactly the supplied inputs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 1829.22,
+            "prompt_sha256": "2a2d758003b151ca5becee2bfa67e4277ce2a2c83382e240104c70301363fd7c",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 486,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 129,
+            "load_duration_ns": 136645170,
+            "input_vocabulary": [
+              "assets_exceed_limit",
+              "section_654_displaces"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "assets_value_bar_applies",
+        "meaning": "true means the assets-value bar applies to jobseeker payment when section 654 does not displace it.",
+        "inputs": [
+          "assets_exceed_limit",
+          "section_654_displaces"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "assets_exceed_limit",
+              "value": true
+            },
+            {
+              "input": "section_654_displaces",
+              "value": false
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "section_654_displaces"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "assets_exceed_limit"
+          },
+          {
+            "not": {
+              "var": "section_654_displaces"
+            }
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 156,
+        "sha256": "cc66f4e35bea69d08801cafa2cfbb75e3e135125e505da2fc85e839e1f8b038f",
+        "truth_table_rows": 4,
+        "true_rows": 1
+      },
+      "comparison": {
+        "cases": 4,
+        "mismatches": []
+      }
+    }
+  }
+}

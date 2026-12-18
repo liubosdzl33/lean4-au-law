@@ -655,6 +655,34 @@ button, input, select { font-family: var(--sans); }
 }
 .home-outline .overline { margin-right: 4px; }
 .portal-template section[id] { scroll-margin-top: 100px; }
+.docs-section-index {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-top: 22px;
+  padding-block: 12px;
+  border-block: 1px solid var(--line);
+}
+.docs-section-index a {
+  color: var(--muted);
+  font-size: .88rem;
+  font-weight: 650;
+}
+.docs-section-index a:hover, .docs-section-index a[aria-current] {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.doc-article section[id] { scroll-margin-top: 110px; }
+.docs-detail-block {
+  border-top: 1px solid var(--line);
+  margin-top: 26px;
+  padding-top: 20px;
+}
+.docs-detail-block h2 { font-size: 1.8rem; margin: 5px 0 8px; }
+.docs-detail-block p { color: var(--muted); margin: 8px 0; }
+.docs-detail-links { display: flex; flex-wrap: wrap; gap: 10px 20px; margin-top: 12px; }
 .source-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 12px; }
 .source-tabs a {
   padding: 8px 13px;
@@ -688,5 +716,6 @@ button, input, select { font-family: var(--sans); }
 @media (max-width: 720px) {
   .home-outline { gap: 8px 13px; }
   .home-outline .overline { flex-basis: 100%; }
-  .portal-template section[id], .source-line { scroll-margin-top: 75px; }
+  .docs-section-index .overline { flex-basis: 100%; }
+  .portal-template section[id], .doc-article section[id], .source-line { scroll-margin-top: 75px; }
 }

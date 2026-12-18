@@ -95,6 +95,10 @@ with tutorials, how-to guides, reference and explanation. Tutorials teach
 through an example, how-to guides help complete a task, reference supports
 lookup, and explanation supplies context. Update the curated guide links in
 `src/main.tsx` and document descriptions in `scripts/build-index.mjs`.
+The section index adapts the supplied `Documentation/index.html` navigation.
+Its links use hash routes with section parameters so they work on Pages and
+can be opened directly. The documentation hub links to the source reader,
+review guidance and contribution instructions.
 Each guide with section headings includes an outline. On smaller screens it
 opens as a disclosure above the text. Section links work on GitHub Pages and
 can be copied directly.

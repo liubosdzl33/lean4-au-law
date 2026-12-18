@@ -306,27 +306,56 @@ const guidePaths: GuidePath[] = [
       links: [['How the portal represents law', 'portal_explanation'], ['Conflict checks', 'conflict_checks'], ['Related projects', 'related_work']] },
 ];
 function guideLink(id: string) { return id === 'walkthrough' ? '#/learn' : id === 'law-index' ? '#/laws' : docHref(id); }
-function DocsIntro() {
+const docsSections = [
+  ['first-steps', 'First steps'], ['guide-paths', 'Guide paths'],
+  ['evidence-guide', 'Source and proof'], ['maintainer-guide', 'Contributing'],
+] as const;
+function DocsIntro({ section }: { section: string | null }) {
   return <>
     <div className="breadcrumbs"><a href="#/">Portal</a><span>/</span> Documentation</div>
     <div className="eyebrow"><span className="pixel-dot"/> READER GUIDE</div>
     <h1>Documentation</h1>
     <p className="doc-lead">Explore the project by task. The guides follow <a className="text-link" href="https://diataxis.fr/">Diátaxis</a>, which separates learning, practical instructions, reference and explanation.</p>
-    <div className="docs-start-panel">
+    <nav className="docs-section-index" aria-label="Documentation sections">
+      <span className="overline">ON THIS PAGE</span>
+      {docsSections.map(([id, label]) => <a key={id} href={'#/docs?section=' + id} aria-current={section === id ? 'location' : undefined}>{label}</a>)}
+    </nav>
+    <section id="first-steps" className="docs-start-panel">
       <div><span className="overline">NEW TO THE PROJECT?</span>
         <h2>Follow a provision into Lean</h2>
         <p>See an official source, try a small rule and inspect its Lean definition. The example covers one selected provision.</p>
       </div>
       <a className="button primary" href="#/learn">Start the tutorial <Icon name="arrow" size={18}/></a>
-    </div>
-    <div className="docs-path-heading"><h2>Choose a guide</h2><p>Diátaxis organises the material by what you want to do.</p></div>
-    <div className="docs-intro-grid">{guidePaths.map(path => <section className="docs-intro-card" key={path.title}>
-      <span className="card-icon"><Icon name={path.icon}/></span>
-      <h2>{path.title}</h2><p>{path.description}</p>
-      <ul>{path.links.map(([label, id]) => <li key={id}><a href={guideLink(id)}>{label} <Icon name="arrow" size={15}/></a></li>)}</ul>
-      <a className="guide-path-link" href={'#/guide/' + path.slug}>Explore this path <Icon name="arrow" size={15}/><span className="sr-only"> for {path.title}</span></a>
-    </section>)}</div>
-    <p className="docs-intro-note">Use the documentation index to browse all project guides and reports.</p>
+    </section>
+    <section id="guide-paths">
+      <div className="docs-path-heading"><h2>Choose a guide</h2><p>Diátaxis organises the material by what you want to do.</p></div>
+      <div className="docs-intro-grid">{guidePaths.map(path => <section className="docs-intro-card" key={path.title}>
+        <span className="card-icon"><Icon name={path.icon}/></span>
+        <h2>{path.title}</h2><p>{path.description}</p>
+        <ul>{path.links.map(([label, id]) => <li key={id}><a href={guideLink(id)}>{label} <Icon name="arrow" size={15}/></a></li>)}</ul>
+        <a className="guide-path-link" href={'#/guide/' + path.slug}>Explore this path <Icon name="arrow" size={15}/><span className="sr-only"> for {path.title}</span></a>
+      </section>)}</div>
+      <p className="docs-intro-note">Use the documentation index to browse all project guides and reports.</p>
+    </section>
+    <section id="evidence-guide" className="docs-detail-block">
+      <div className="overline">READING THE EVIDENCE</div>
+      <h2>From source to proof</h2>
+      <p>Open a law record to find its official compilation and available Lean files. Read the review notes for the interpretation and assumptions, then inspect the definition and its checked theorems.</p>
+      <p>Some records contain only source structure. A checked theorem describes the encoded model and does not establish that the model captures every legal condition.</p>
+      <div className="docs-detail-links">
+        <a className="text-link" href="#/laws">Browse law records <Icon name="arrow" size={16}/></a>
+        <a className="text-link" href={docHref('portal_explanation')}>Read the explanation <Icon name="arrow" size={16}/></a>
+      </div>
+    </section>
+    <section id="maintainer-guide" className="docs-detail-block">
+      <div className="overline">FOR CONTRIBUTORS</div>
+      <h2>Build and contribute</h2>
+      <p>Use the how-to guides to run the project checks, build this portal and propose a source-linked rule for review.</p>
+      <div className="docs-detail-links">
+        <a className="text-link" href={docHref('portal_how_to')}>Build the portal <Icon name="arrow" size={16}/></a>
+        <a className="text-link" href={docHref('contributing')}>Contribution guide <Icon name="arrow" size={16}/></a>
+      </div>
+    </section>
   </>;
 }
 function GuidePage({ slug }: { slug: string }) {
@@ -362,7 +391,9 @@ function DocsPage({ id, section }: { id?: string; section: string | null }) {
   const filtered = filter.trim() ? searchDocs(filter, index) : docs;
   useEffect(() => { setMobileNav(false); }, [id]);
   useEffect(() => {
-    if (section) requestAnimationFrame(() => document.getElementById(section)?.scrollIntoView());
+    if (!section) return;
+    const frame = requestAnimationFrame(() => document.getElementById(section)?.scrollIntoView());
+    return () => cancelAnimationFrame(frame);
   }, [section]);
   return <div className="docs-layout page-width">
     <aside className={mobileNav ? 'docs-sidebar expanded' : 'docs-sidebar'}>
@@ -387,7 +418,7 @@ function DocsPage({ id, section }: { id?: string; section: string | null }) {
       </div>
     </aside>
     <article className="doc-article">
-      {!id ? <DocsIntro/> : doc ? <>
+      {!id ? <DocsIntro section={section}/> : doc ? <>
         <div className="breadcrumbs"><a href="#/">Portal</a><span>/</span><a href="#/docs">Documentation</a><span>/</span>{doc.group}</div>
         <div className="eyebrow"><span className="pixel-dot"/> {doc.group}</div>
         <h1>{doc.title}</h1>

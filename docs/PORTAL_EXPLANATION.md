@@ -40,6 +40,8 @@ The documentation hub follows [Diátaxis](https://diataxis.fr/). Tutorials guide
 learning, how-to guides support tasks, reference helps with lookup, and
 explanation supplies context. Each path links to the repository material it
 uses. The documentation index and search also expose the wider collection.
+The documentation landing page includes a shareable section index for first
+steps, guide paths, source and proof, and contributing.
 
 The supplied Law Firm template by htmlbeans informed the portal's header,
 navigation, content blocks and section index. The site retains adapted layout

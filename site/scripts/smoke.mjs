@@ -148,6 +148,15 @@ try {
   await page.getByText('No versions match these filters.', { exact: false }).waitFor();
   await page.goto(base + '#/docs');
   await page.getByRole('heading', { name: 'Documentation', exact: true }).waitFor();
+  const docsSections = page.getByRole('navigation', { name: 'Documentation sections' });
+  await docsSections.getByRole('link', { name: 'Source and proof' }).click();
+  assert.match(page.url(), /#\/docs\?section=evidence-guide$/);
+  await docsSections.locator('a[aria-current="location"]').getByText('Source and proof').waitFor();
+  await page.reload();
+  await page.getByRole('heading', { name: 'From source to proof' }).waitFor();
+  await docsSections.getByRole('link', { name: 'Contributing' }).click();
+  await page.getByRole('link', { name: 'Build the portal', exact: true }).waitFor();
+  await docsSections.getByRole('link', { name: 'Guide paths' }).click();
   for (const name of ['Tutorials', 'How-to guides', 'Reference', 'Explanation']) {
     await page.getByRole('heading', { name, exact: true }).waitFor();
   }

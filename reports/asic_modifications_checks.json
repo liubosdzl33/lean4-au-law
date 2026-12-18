@@ -1,0 +1,86 @@
+{
+  "model_sha256": "98d715a5ba0d63a47405bbcc86377a569603ffb979c9329bd7433dac6b8aa8fc",
+  "spec_sha256": {
+    "39E": "58ed948b6d122b6d5237b556d057b2d079b7a8e1b26a49566794ed8f999ba3ea",
+    "39F": "ee53fbddc1b89de244b48c0d5051ae21e86a9b759ee8fe39292d92b321b98663",
+    "39G": "29c9c5fe4616837c51dcb800f2361871a9f6202eb1af0e61ea0aa03435ebf594",
+    "39H": "d389dace774d7b9b00d5f2fc7765ea485d2dc17a7c4a40bc15af61ebbbe0a998",
+    "39I": "95f913c9eed26fb88e27321e2b4a964d83da1ae323e33eb251ae1336d836cdc1"
+  },
+  "draft_sha256": "31bc3a6e8d6c6548f4fa4bcbad20e53fb6ddbe5ff8d6c8e69e8d3cf7197524c6",
+  "checks": [
+    {
+      "scenario": "meaning",
+      "assignments": 2
+    },
+    {
+      "scenario": "omit",
+      "assignments": 2
+    },
+    {
+      "scenario": "scope",
+      "assignments": 2
+    },
+    {
+      "scenario": "actor",
+      "assignments": 40
+    },
+    {
+      "scenario": "asic-use",
+      "assignments": 144
+    },
+    {
+      "scenario": "necessary-use",
+      "assignments": 1152
+    },
+    {
+      "scenario": "state-share",
+      "assignments": 72
+    },
+    {
+      "scenario": "access-exception",
+      "assignments": 64
+    },
+    {
+      "scenario": "agency",
+      "assignments": 4
+    },
+    {
+      "scenario": "commissioner",
+      "assignments": 4
+    },
+    {
+      "scenario": "additional-use",
+      "assignments": 128
+    }
+  ],
+  "draft_review": [
+    {
+      "provision": "39E",
+      "note": "The draft identifies the default meaning. The model keeps the specified-otherwise exception."
+    },
+    {
+      "provision": "39F",
+      "note": "The omission applies to the applied definition, with the remaining definition supplied separately."
+    },
+    {
+      "provision": "39G",
+      "note": "The inserted actor categories include an ASIC member and a staff member authorised in writing for the relevant provision."
+    },
+    {
+      "provision": "39H",
+      "note": "The draft summarises sharing. The model separates purposes, necessity, recipients, state law, foreign agencies and access exceptions."
+    },
+    {
+      "provision": "39I",
+      "note": "The draft identifies the limited scope and responsible roles. Control and ambiguous cases are made explicit."
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 4037,
+    "generated_tokens": 807,
+    "load_duration_ns": 653955118,
+    "total_duration_ns": 9516316713
+  },
+  "limits": "Legal classifications, necessity, control and independent powers are supplied. These examples do not establish legal correctness."
+}

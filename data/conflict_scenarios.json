@@ -6600,7 +6600,7 @@
         }
       },
       "expect": "overlap",
-      "interpretation": "Failure to table on time does not itself affect the determination’s validity."
+      "interpretation": "Failure to table on time does not itself affect the determination\u2019s validity."
     },
     {
       "id": "arrival-repeal-endpoints",
@@ -8277,7 +8277,7 @@
         }
       },
       "expect": "disjoint",
-      "interpretation": "A substantial-compliance declaration requires an interested person’s application."
+      "interpretation": "A substantial-compliance declaration requires an interested person\u2019s application."
     },
     {
       "id": "limits-cancellation-carrier-ordered-consent",
@@ -10679,7 +10679,7 @@
         "var": "specialCircumstancesAppropriate"
       },
       "expect": "disjoint",
-      "interpretation": "Special circumstances may permit consideration of another person’s resources."
+      "interpretation": "Special circumstances may permit consideration of another person\u2019s resources."
     },
     {
       "id": "opinion-resignation-child-needs-factors",
@@ -11897,7 +11897,7 @@
         }
       },
       "expect": "disjoint",
-      "interpretation": "The deputy title pathways depend on the appointee’s choice."
+      "interpretation": "The deputy title pathways depend on the appointee\u2019s choice."
     },
     {
       "id": "notices-streams-secretary-effect",
@@ -12558,7 +12558,7 @@
         }
       },
       "expect": "disjoint",
-      "interpretation": "The substitution power requires the Minister’s public-interest view."
+      "interpretation": "The substitution power requires the Minister\u2019s public-interest view."
     },
     {
       "id": "positions-homes-protection-redaction",
@@ -14701,7 +14701,7 @@
         ]
       },
       "expect": "disjoint",
-      "interpretation": "Sections 11A–11C cannot qualify by the division route; the other listed routes are held false.",
+      "interpretation": "Sections 11A\u201311C cannot qualify by the division route; the other listed routes are held false.",
       "domain": true
     },
     {
@@ -15633,7 +15633,7 @@
         }
       },
       "expect": "overlap",
-      "interpretation": "Prospective qualification and waiting-period non-payment can coexist. The Secretary’s start-of-period payability expectation is a separate finding."
+      "interpretation": "Prospective qualification and waiting-period non-payment can coexist. The Secretary\u2019s start-of-period payability expectation is a separate finding."
     },
     {
       "id": "youth-repeated-start-branches",
@@ -17796,7 +17796,7 @@
         }
       },
       "expect": "disjoint",
-      "interpretation": "Section 362 requires hypothetical contravention by the second person for the first person’s reason."
+      "interpretation": "Section 362 requires hypothetical contravention by the second person for the first person\u2019s reason."
     },
     {
       "id": "procedure-steps-exclude-member",
@@ -18076,7 +18076,7 @@
         "var": "interim_injunction"
       },
       "expect": "disjoint",
-      "interpretation": "An application including an interim injunction is excepted from section 370’s restriction."
+      "interpretation": "An application including an interim injunction is excepted from section 370\u2019s restriction."
     },
     {
       "id": "costs-non-dismissal-excludes-365",
@@ -18345,7 +18345,7 @@
         }
       },
       "expect": "disjoint",
-      "interpretation": "The FWC must be satisfied that the representative caused the other party’s costs."
+      "interpretation": "The FWC must be satisfied that the representative caused the other party\u2019s costs."
     },
     {
       "id": "costs-order-needs-covered-order",
@@ -18930,7 +18930,7 @@
         }
       },
       "expect": "disjoint",
-      "interpretation": "Section 397(2) requires the FWC to consider determination in the parties’ absence adequate."
+      "interpretation": "Section 397(2) requires the FWC to consider determination in the parties\u2019 absence adequate."
     },
     {
       "id": "dismissal-procedure-contested-paper",
@@ -18998,7 +18998,7 @@
         }
       },
       "expect": "disjoint",
-      "interpretation": "Section 399(1) requires consideration of the parties’ views."
+      "interpretation": "Section 399(1) requires consideration of the parties\u2019 views."
     },
     {
       "id": "dismissal-procedure-hearing-efficiency",
@@ -19182,7 +19182,7 @@
         }
       },
       "expect": "disjoint",
-      "interpretation": "Section 401(1A) requires causation of the other party’s costs."
+      "interpretation": "Section 401(1A) requires causation of the other party\u2019s costs."
     },
     {
       "id": "dismissal-procedure-representative-permission",
@@ -29441,7 +29441,7 @@
         "var": "request"
       },
       "expect": "disjoint",
-      "interpretation": "Conversion in accordance with the other person’s written request is excluded."
+      "interpretation": "Conversion in accordance with the other person\u2019s written request is excluded."
     },
     {
       "id": "asic-12dn-raw-exception",
@@ -32467,7 +32467,7 @@
         }
       },
       "expect": "overlap",
-      "interpretation": "The right to address may coincide with the inspector’s power to require stopping."
+      "interpretation": "The right to address may coincide with the inspector\u2019s power to require stopping."
     },
     {
       "id": "asic-24-record-request",
@@ -33180,6 +33180,264 @@
       },
       "expect": "disjoint",
       "interpretation": "The additional application requires a covered indictable offence."
+    },
+    {
+      "id": "asic-3zqu-necessity",
+      "variables": [
+        "seized",
+        "officer",
+        "recipient",
+        "necessary",
+        "purpose"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_39h_necessary",
+          "inputs": {
+            "seizedUnderPart": {
+              "var": "seized"
+            },
+            "officer": {
+              "var": "officer"
+            },
+            "coveredRecipient": {
+              "var": "recipient"
+            },
+            "necessary": {
+              "var": "necessary"
+            },
+            "listedPurpose": {
+              "var": "purpose"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "necessary"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The subsection (2) route requires necessity for the listed purpose."
+    },
+    {
+      "id": "asic-3zqu-additional-necessity",
+      "variables": [
+        "seized",
+        "officer",
+        "recipient",
+        "necessary",
+        "purpose"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_39h_additional",
+          "inputs": {
+            "seizedUnderPart": {
+              "var": "seized"
+            },
+            "officer": {
+              "var": "officer"
+            },
+            "coveredRecipient": {
+              "var": "recipient"
+            },
+            "necessary": {
+              "var": "necessary"
+            },
+            "listedAdditionalPurpose": {
+              "var": "purpose"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "necessary"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The additional subsection (4) route requires necessity."
+    },
+    {
+      "id": "asic-3zqu-state-recipient",
+      "variables": [
+        "seized",
+        "officer",
+        "recipient",
+        "authorised"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_39h_state_share",
+          "inputs": {
+            "seizedUnderPart": {
+              "var": "seized"
+            },
+            "officer": {
+              "var": "officer"
+            },
+            "otherOfficer": {
+              "var": "recipient"
+            },
+            "stateLawRequiresOrAuthorises": {
+              "var": "authorised"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "recipient"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Subsection (6) requires another covered officer."
+    },
+    {
+      "id": "asic-3zqua-court",
+      "variables": [
+        "law",
+        "permission",
+        "thing",
+        "person",
+        "court"
+      ],
+      "enabled": {
+        "and": [
+          {
+            "rule": {
+              "id": "asic_39h_disapply",
+              "inputs": {
+                "otherCommonwealthLaw": {
+                  "var": "law"
+                },
+                "requiresOrPermits": {
+                  "var": "permission"
+                },
+                "seizedOrRelevantData": {
+                  "var": "thing"
+                },
+                "personNotGovernmentOrRepresentative": {
+                  "var": "person"
+                }
+              }
+            }
+          },
+          {
+            "not": {
+              "var": "court"
+            }
+          }
+        ]
+      },
+      "barred": {
+        "rule": {
+          "id": "asic_39h_court_exception",
+          "inputs": {
+            "courtOrTribunalPowerOrOrder": {
+              "var": "court"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The access disapplication is subject to the court or tribunal exception."
+    },
+    {
+      "id": "asic-3zqua-foi",
+      "variables": [
+        "law",
+        "permission",
+        "thing",
+        "person",
+        "foi"
+      ],
+      "enabled": {
+        "and": [
+          {
+            "rule": {
+              "id": "asic_39h_disapply",
+              "inputs": {
+                "otherCommonwealthLaw": {
+                  "var": "law"
+                },
+                "requiresOrPermits": {
+                  "var": "permission"
+                },
+                "seizedOrRelevantData": {
+                  "var": "thing"
+                },
+                "personNotGovernmentOrRepresentative": {
+                  "var": "person"
+                }
+              }
+            }
+          },
+          {
+            "not": {
+              "var": "foi"
+            }
+          }
+        ]
+      },
+      "barred": {
+        "rule": {
+          "id": "asic_39h_foi",
+          "inputs": {
+            "foiActOperation": {
+              "var": "foi"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The access disapplication leaves FOI Act operation unaffected."
+    },
+    {
+      "id": "asic-39g-authorised-staff",
+      "variables": [
+        "constable",
+        "member",
+        "staff"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_39g_3e1",
+          "inputs": {
+            "constable": {
+              "var": "constable"
+            },
+            "asicMember": {
+              "var": "member"
+            },
+            "authorisedStaffForProvision": {
+              "var": "staff"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "not": {
+              "var": "constable"
+            }
+          },
+          {
+            "not": {
+              "var": "member"
+            }
+          },
+          {
+            "not": {
+              "var": "staff"
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "The inserted actor categories require at least one qualifying role."
     }
   ]
 }

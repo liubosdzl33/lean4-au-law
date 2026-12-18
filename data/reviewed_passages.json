@@ -41288,6 +41288,181 @@
               "sha256": "ecf1299e944945660b07174b1562ada0dac9ae458bd004a8e896db09b1b653ca"
             }
           }
+        },
+        "39E": {
+          "provision_key": "v3:7f784a4350cee98e604109db73e632b75db1f4a118bafa0168d182a15054e844",
+          "text_sha256": "a10be6367cce8830d713a8559ee4eb040ffe92b17feefdd168bd115413ee5400",
+          "passages": {
+            "39E": {
+              "start": 0,
+              "end": 197,
+              "sha256": "a10be6367cce8830d713a8559ee4eb040ffe92b17feefdd168bd115413ee5400"
+            }
+          }
+        },
+        "39F": {
+          "provision_key": "v3:4c0209181d968cdf6f5209fcbe9daf22f2440784d6d898418103f09bf5285872",
+          "text_sha256": "ce6d75c2c4238b2a6f20a519a9bae50853b1f13eda19c3d856f3476cd6e3c611",
+          "passages": {
+            "39F": {
+              "start": 0,
+              "end": 227,
+              "sha256": "ce6d75c2c4238b2a6f20a519a9bae50853b1f13eda19c3d856f3476cd6e3c611"
+            }
+          }
+        },
+        "39G": {
+          "provision_key": "v3:15bc865d5ece2ee6231bce4b9bb64d0af64d82527a69a05bf360c5f1e08bb97d",
+          "text_sha256": "908cd4584d4274f49617122d02c9aada2dc5221e519e42ae778018a8764070dc",
+          "passages": {
+            "39G": {
+              "start": 0,
+              "end": 1121,
+              "sha256": "908cd4584d4274f49617122d02c9aada2dc5221e519e42ae778018a8764070dc"
+            },
+            "39G(1)": {
+              "start": 57,
+              "end": 346,
+              "sha256": "f11611ad57c866da802a9e13edc488f4498fac25c2a09e82cf54c72381123dd2"
+            },
+            "39G(2)": {
+              "start": 347,
+              "end": 636,
+              "sha256": "729984cccb02524071ecada738b8e65c1ba7bf7e0d874235e7b5d5a657602d26"
+            },
+            "39G(3)": {
+              "start": 637,
+              "end": 879,
+              "sha256": "022c3cb6d85f4700cff810eca6fbb8519a78febf44c44bf13d791aeaa4732996"
+            },
+            "39G(4)": {
+              "start": 880,
+              "end": 1121,
+              "sha256": "be1b8f322bef6f11663508fa51aae8f42f22311c20ccd9f4bc67137da89bae3c"
+            }
+          }
+        },
+        "39H": {
+          "provision_key": "v3:6c6cbfe78798c4c5388ff1e85c6be261d31ba65e16d97cb1f3386622ff12fc1a",
+          "text_sha256": "868d97019dc5486413ef943242cb241d22184f75bfc5eedcffea2f72b24bd394",
+          "passages": {
+            "39H": {
+              "start": 0,
+              "end": 7024,
+              "sha256": "868d97019dc5486413ef943242cb241d22184f75bfc5eedcffea2f72b24bd394"
+            },
+            "39H(3ZQU)(1)": {
+              "start": 241,
+              "end": 486,
+              "sha256": "37bc33f215b46f20ac717a26cc7394b014afd42d7f5b3d2f071a42c7d2cd06c0"
+            },
+            "39H(3ZQU)(2)": {
+              "start": 487,
+              "end": 1573,
+              "sha256": "11c607f995ecad2d35589982343708a38e9fd4c991bc83c0548477df8d68f33b"
+            },
+            "39H(3ZQU)(3)": {
+              "start": 1574,
+              "end": 1703,
+              "sha256": "ad973f43ad883a1b9179a3c91883c8795e0fd57dfca10d2d5a6a1919ef833cf6"
+            },
+            "39H(3ZQU)(4)": {
+              "start": 1704,
+              "end": 3546,
+              "sha256": "8202df901f08a1cca27b8434216ed40b8f9bc200121c389e8f92ce4acf16c926"
+            },
+            "39H(3ZQU)(5)": {
+              "start": 3547,
+              "end": 3719,
+              "sha256": "e13dbd6dd8cb17e8dd3ccb4650e606dbe58faa8ac7976ff32df489d13644ca16"
+            },
+            "39H(3ZQU)(6)": {
+              "start": 3720,
+              "end": 3981,
+              "sha256": "c78a170feb1e98c2e025a93a9f9af7184e4650ba0864636f5d854814ef40bc41"
+            },
+            "39H(3ZQU)(7)": {
+              "start": 3982,
+              "end": 4235,
+              "sha256": "a70c1cb8aab57a09c5825ec759eb117609b76fa5d4668b5d0822822d4c450be0"
+            },
+            "39H(3ZQU)(8)": {
+              "start": 4236,
+              "end": 4758,
+              "sha256": "2c1666db4eea92aaaa98ff441fc7fc97af7b1cce255a418ee39ebceb0b446f2f"
+            },
+            "39H(3ZQU)(9)": {
+              "start": 4759,
+              "end": 5308,
+              "sha256": "d1eb7e53bbb84cb6c00d4d444e8665b8a53ac9bf0116ff5223f038602573866d"
+            },
+            "39H(3ZQU)(10)": {
+              "start": 5309,
+              "end": 5904,
+              "sha256": "d451eab5a22d1863f761af0ff71001bc68caa74c7c18111e708cac75f45a1dfd"
+            },
+            "39H(3ZQUA)(1)": {
+              "start": 5994,
+              "end": 6394,
+              "sha256": "b3812558555ce85e12514a568acf4c8079196d0406099eebedfb142e725a4899"
+            },
+            "39H(3ZQUA)(2)": {
+              "start": 6395,
+              "end": 6507,
+              "sha256": "25e9e1f8474f6f1a62d2cc106169e511341404e15c129ae5066f35c109172885"
+            },
+            "39H(3ZQUA)(3)": {
+              "start": 6508,
+              "end": 6642,
+              "sha256": "28efb1faeb1ff0f90c0d7f1a202121f99e51b9d26c291144834dc6d02acad562"
+            },
+            "39H(3ZQUA)(4)": {
+              "start": 6643,
+              "end": 6936,
+              "sha256": "3e6dbe49a860fefaa0797501550a694d1fa82fd9d806098601fde241b1dfd8d3"
+            },
+            "39H(3ZQUA)(5)": {
+              "start": 6937,
+              "end": 7024,
+              "sha256": "4968b851e05d040d98b99775fdc7ac86c09f64eb65c6dd2d7cd197ade6c70470"
+            }
+          }
+        },
+        "39I": {
+          "provision_key": "v3:83fbf57e5f82fbfd576aa1bb0376a1a84049e598689548afee2efe7e7c0aae67",
+          "text_sha256": "75c2ade423a463647bb416d6b0dfaf3a8b68162d61752f7525c2bd84d32bea16",
+          "passages": {
+            "39I": {
+              "start": 0,
+              "end": 1847,
+              "sha256": "75c2ade423a463647bb416d6b0dfaf3a8b68162d61752f7525c2bd84d32bea16"
+            },
+            "39I(1)": {
+              "start": 24,
+              "end": 143,
+              "sha256": "eb296a7e0cddb3d11b0053d7cd952ec162880f1f1ff99105cc8a3eec81a98d3c"
+            },
+            "39I(2)": {
+              "start": 144,
+              "end": 255,
+              "sha256": "3ad8160a4bdc3e84d79baa8a0debcf0f4f0b1f5cef14b5680cb64832d58e1fd1"
+            },
+            "39I(3)": {
+              "start": 256,
+              "end": 1326,
+              "sha256": "8c4cfea2929f4e846fd31762b9568526178917ff82f5ec5a47541fd998f91f2e"
+            },
+            "39I(4)": {
+              "start": 1327,
+              "end": 1549,
+              "sha256": "67b144b5e8e1b3409e5ea5ea8b9da32f1fce1069dd125dc5520fb03fb66a42f4"
+            },
+            "39I(5)": {
+              "start": 1550,
+              "end": 1847,
+              "sha256": "b42b0581cf33aa9a9d984972a561afb93e8dfeff30784105134a42e6a01a44d8"
+            }
+          }
         }
       },
       "rule_passages": {
@@ -42714,6 +42889,78 @@
         ],
         "asic_39d_provisions": [
           "39D(4)"
+        ],
+        "asic_39e_meaning": [
+          "39E"
+        ],
+        "asic_39f_omit": [
+          "39F"
+        ],
+        "asic_39g_3e1": [
+          "39G(1)"
+        ],
+        "asic_39g_3e2": [
+          "39G(2)"
+        ],
+        "asic_39g_3la": [
+          "39G(3)"
+        ],
+        "asic_39g_3r": [
+          "39G(4)"
+        ],
+        "asic_39h_asic": [
+          "39H(3ZQU)(1)"
+        ],
+        "asic_39h_necessary": [
+          "39H(3ZQU)(2)"
+        ],
+        "asic_39h_nonprivate": [
+          "39H(3ZQU)(2)"
+        ],
+        "asic_39h_additional": [
+          "39H(3ZQU)(4)"
+        ],
+        "asic_39h_state_use": [
+          "39H(3ZQU)(5)"
+        ],
+        "asic_39h_state_share": [
+          "39H(3ZQU)(6)"
+        ],
+        "asic_39h_preserve": [
+          "39H(3ZQU)(7)"
+        ],
+        "asic_39h_foreign": [
+          "39H(3ZQU)(8)"
+        ],
+        "asic_39h_arrangement": [
+          "39H(3ZQU)(9)"
+        ],
+        "asic_39h_disapply": [
+          "39H(3ZQUA)(1)"
+        ],
+        "asic_39h_court_exception": [
+          "39H(3ZQUA)(4)"
+        ],
+        "asic_39h_foi": [
+          "39H(3ZQUA)(5)"
+        ],
+        "asic_39i_scope": [
+          "39I(1)"
+        ],
+        "asic_39i_only": [
+          "39I(2)"
+        ],
+        "asic_39i_agency": [
+          "39I(3)"
+        ],
+        "asic_39i_commissioner": [
+          "39I(3)"
+        ],
+        "asic_39i_omit": [
+          "39I(4)"
+        ],
+        "asic_39i_references": [
+          "39I(5)"
         ]
       }
     }

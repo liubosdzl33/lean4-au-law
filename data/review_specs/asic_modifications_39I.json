@@ -1,0 +1,150 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "39I",
+  "provision_key": "v3:83fbf57e5f82fbfd576aa1bb0376a1a84049e598689548afee2efe7e7c0aae67",
+  "provision_sha256": "75c2ade423a463647bb416d6b0dfaf3a8b68162d61752f7525c2bd84d32bea16",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "39I": {
+      "start": 0,
+      "end": 1847,
+      "sha256": "75c2ade423a463647bb416d6b0dfaf3a8b68162d61752f7525c2bd84d32bea16"
+    },
+    "39I(1)": {
+      "start": 24,
+      "end": 143,
+      "sha256": "eb296a7e0cddb3d11b0053d7cd952ec162880f1f1ff99105cc8a3eec81a98d3c"
+    },
+    "39I(2)": {
+      "start": 144,
+      "end": 255,
+      "sha256": "3ad8160a4bdc3e84d79baa8a0debcf0f4f0b1f5cef14b5680cb64832d58e1fd1"
+    },
+    "39I(3)": {
+      "start": 256,
+      "end": 1326,
+      "sha256": "8c4cfea2929f4e846fd31762b9568526178917ff82f5ec5a47541fd998f91f2e"
+    },
+    "39I(4)": {
+      "start": 1327,
+      "end": 1549,
+      "sha256": "67b144b5e8e1b3409e5ea5ea8b9da32f1fce1069dd125dc5520fb03fb66a42f4"
+    },
+    "39I(5)": {
+      "start": 1550,
+      "end": 1847,
+      "sha256": "b42b0581cf33aa9a9d984972a561afb93e8dfeff30784105134a42e6a01a44d8"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_39i_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "for39D1"
+      ],
+      "formula": {
+        "var": "for39D1"
+      },
+      "review_note": "The modifications apply to the applied provisions for 39D(1).",
+      "passage_ids": [
+        "39I(1)"
+      ]
+    },
+    {
+      "id": "asic_39i_only",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "for39D1"
+      ],
+      "formula": {
+        "var": "for39D1"
+      },
+      "review_note": "The modifications have no effect outside the specified application.",
+      "passage_ids": [
+        "39I(2)"
+      ]
+    },
+    {
+      "id": "asic_39i_agency",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "afpControl",
+        "asicControl"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "afpControl"
+          },
+          {
+            "var": "asicControl"
+          }
+        ]
+      },
+      "review_note": "The responsible agency is AFP or ASIC according to control of the data, device or thing.",
+      "passage_ids": [
+        "39I(3)"
+      ]
+    },
+    {
+      "id": "asic_39i_commissioner",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "afpControl",
+        "asicControl"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "afpControl"
+          },
+          {
+            "var": "asicControl"
+          }
+        ]
+      },
+      "review_note": "The responsible Commissioner is the AFP Commissioner or ASIC Chairperson according to control.",
+      "passage_ids": [
+        "39I(3)"
+      ]
+    },
+    {
+      "id": "asic_39i_omit",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "forApplied3E"
+      ],
+      "formula": {
+        "var": "forApplied3E"
+      },
+      "review_note": "For applied 3E, omit the subsection (1) note and the specified AFP membership words in subsection (4).",
+      "passage_ids": [
+        "39I(4)"
+      ]
+    },
+    {
+      "id": "asic_39i_references",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "listedReference"
+      ],
+      "formula": {
+        "var": "listedReference"
+      },
+      "review_note": "In 3L(1B), 3LAA(3), 3ZQX and 3ZQZB, Commissioner and AFP references become responsible Commissioner and agency references respectively.",
+      "passage_ids": [
+        "39I(5)"
+      ]
+    }
+  ]
+}

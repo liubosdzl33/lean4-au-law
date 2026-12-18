@@ -5127,3 +5127,10 @@ failure, specified conditions and foreign agreement where applicable.
 They distinguish objection consideration, decision notice and the
 condition-offence notice requirement. The additional Crimes Act
 application requires a covered indictable offence.
+
+## ASIC applied-provision modifications
+
+The [modifications model](../docs/ASIC_MODIFICATIONS.md) adds sections
+39E–39I. The [interaction checks](rule_conflict_checks.json) screen necessity,
+state-law recipients and the court, tribunal and FOI qualifications to
+access disapplication. The configured checks do not establish legal conflicts.

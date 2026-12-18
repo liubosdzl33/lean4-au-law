@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "320d5668f0efe67ccff7761167dd32d6b4b6f435af26d3ce0d87ee33ce4a892a",
+  "scenarios_sha256": "891c1eed52db1a3b593dfde2d2670547edcfaa1b6e00d228b0da7d9e1c68d0a7",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -19963,6 +19963,132 @@
           "source_key": "australian-securities-and-investments-commission-act-2001",
           "provision": "39D",
           "sha256": "24d9cb30d05eff7a02b717971c3c999854460fa8d6313bba3018594ab5fa8a4f"
+        }
+      ]
+    },
+    {
+      "id": "asic-3zqu-necessity",
+      "interpretation": "The subsection (2) route requires necessity for the listed purpose.",
+      "expect": "disjoint",
+      "assignments": 32,
+      "enabled": 1,
+      "barred": 16,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_39h_necessary",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "39H",
+          "sha256": "29603942f4c56bb275ab47840604d6b1b3e98dab693fcc4e7990e693cdcc65be"
+        }
+      ]
+    },
+    {
+      "id": "asic-3zqu-additional-necessity",
+      "interpretation": "The additional subsection (4) route requires necessity.",
+      "expect": "disjoint",
+      "assignments": 32,
+      "enabled": 1,
+      "barred": 16,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_39h_additional",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "39H",
+          "sha256": "e0599989643e7ecb41da259dd658caa79f008c92185c7a136c364f1259e0077d"
+        }
+      ]
+    },
+    {
+      "id": "asic-3zqu-state-recipient",
+      "interpretation": "Subsection (6) requires another covered officer.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 1,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_39h_state_share",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "39H",
+          "sha256": "bda3838c3054b401a7e5b66b7b9d423e92b4e953095dfa7e8ea71074ad753f93"
+        }
+      ]
+    },
+    {
+      "id": "asic-3zqua-court",
+      "interpretation": "The access disapplication is subject to the court or tribunal exception.",
+      "expect": "disjoint",
+      "assignments": 32,
+      "enabled": 1,
+      "barred": 16,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_39h_court_exception",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "39H",
+          "sha256": "7a3d1f63732a1128c3227e3dd125a43e33fad9c07d0e192fb2272cd766d85c04"
+        },
+        {
+          "id": "asic_39h_disapply",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "39H",
+          "sha256": "70475cc1a729c4baae7cc4b8ae279280426154e5ce4922823d32dfea43a89462"
+        }
+      ]
+    },
+    {
+      "id": "asic-3zqua-foi",
+      "interpretation": "The access disapplication leaves FOI Act operation unaffected.",
+      "expect": "disjoint",
+      "assignments": 32,
+      "enabled": 1,
+      "barred": 16,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_39h_disapply",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "39H",
+          "sha256": "70475cc1a729c4baae7cc4b8ae279280426154e5ce4922823d32dfea43a89462"
+        },
+        {
+          "id": "asic_39h_foi",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "39H",
+          "sha256": "86d898b06511e0c8858cf19cf0a54f29c322cb8faed3fd006bef19a9db50dcb7"
+        }
+      ]
+    },
+    {
+      "id": "asic-39g-authorised-staff",
+      "interpretation": "The inserted actor categories require at least one qualifying role.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 7,
+      "barred": 1,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_39g_3e1",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "39G",
+          "sha256": "bc9a92c24b8192dfd938f997de7e456ae3c04d55cc944eb94ef27c35658a3e01"
         }
       ]
     }

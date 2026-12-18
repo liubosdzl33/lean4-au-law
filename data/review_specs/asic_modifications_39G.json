@@ -1,0 +1,147 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "39G",
+  "provision_key": "v3:15bc865d5ece2ee6231bce4b9bb64d0af64d82527a69a05bf360c5f1e08bb97d",
+  "provision_sha256": "908cd4584d4274f49617122d02c9aada2dc5221e519e42ae778018a8764070dc",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "39G": {
+      "start": 0,
+      "end": 1121,
+      "sha256": "908cd4584d4274f49617122d02c9aada2dc5221e519e42ae778018a8764070dc"
+    },
+    "39G(1)": {
+      "start": 57,
+      "end": 346,
+      "sha256": "f11611ad57c866da802a9e13edc488f4498fac25c2a09e82cf54c72381123dd2"
+    },
+    "39G(2)": {
+      "start": 347,
+      "end": 636,
+      "sha256": "729984cccb02524071ecada738b8e65c1ba7bf7e0d874235e7b5d5a657602d26"
+    },
+    "39G(3)": {
+      "start": 637,
+      "end": 879,
+      "sha256": "022c3cb6d85f4700cff810eca6fbb8519a78febf44c44bf13d791aeaa4732996"
+    },
+    "39G(4)": {
+      "start": 880,
+      "end": 1121,
+      "sha256": "be1b8f322bef6f11663508fa51aae8f42f22311c20ccd9f4bc67137da89bae3c"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_39g_3e1",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "constable",
+        "asicMember",
+        "authorisedStaffForProvision"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "constable"
+          },
+          {
+            "var": "asicMember"
+          },
+          {
+            "var": "authorisedStaffForProvision"
+          }
+        ]
+      },
+      "review_note": "For 3E(1), the inserted wording identifies a constable, ASIC member or staff member authorised in writing for the subsection.",
+      "passage_ids": [
+        "39G(1)"
+      ]
+    },
+    {
+      "id": "asic_39g_3e2",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "constable",
+        "asicMember",
+        "authorisedStaffForProvision"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "constable"
+          },
+          {
+            "var": "asicMember"
+          },
+          {
+            "var": "authorisedStaffForProvision"
+          }
+        ]
+      },
+      "review_note": "The corresponding insertion applies to 3E(2).",
+      "passage_ids": [
+        "39G(2)"
+      ]
+    },
+    {
+      "id": "asic_39g_3la",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "constable",
+        "asicMember",
+        "authorisedStaffForProvision"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "constable"
+          },
+          {
+            "var": "asicMember"
+          },
+          {
+            "var": "authorisedStaffForProvision"
+          }
+        ]
+      },
+      "review_note": "The corresponding insertion applies to 3LA(1).",
+      "passage_ids": [
+        "39G(3)"
+      ]
+    },
+    {
+      "id": "asic_39g_3r",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "constable",
+        "asicMember",
+        "authorisedStaffForProvision"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "constable"
+          },
+          {
+            "var": "asicMember"
+          },
+          {
+            "var": "authorisedStaffForProvision"
+          }
+        ]
+      },
+      "review_note": "The corresponding insertion applies to 3R(1).",
+      "passage_ids": [
+        "39G(4)"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "39F",
+  "provision_key": "v3:4c0209181d968cdf6f5209fcbe9daf22f2440784d6d898418103f09bf5285872",
+  "provision_sha256": "ce6d75c2c4238b2a6f20a519a9bae50853b1f13eda19c3d856f3476cd6e3c611",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "39F": {
+      "start": 0,
+      "end": 227,
+      "sha256": "ce6d75c2c4238b2a6f20a519a9bae50853b1f13eda19c3d856f3476cd6e3c611"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_39f_omit",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "appliedDefinition"
+      ],
+      "formula": {
+        "var": "appliedDefinition"
+      },
+      "review_note": "For section 39D(1), omit the summary-offence words from the 3C(1) evidential material definition.",
+      "passage_ids": [
+        "39F"
+      ]
+    }
+  ]
+}

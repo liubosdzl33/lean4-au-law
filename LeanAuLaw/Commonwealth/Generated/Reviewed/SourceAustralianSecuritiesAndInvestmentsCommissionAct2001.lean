@@ -9229,6 +9229,477 @@ theorem asic_39d_provisions_depends_on_relatedProvision :
 theorem asic_39d_provisions_rejecting_assignment :
     asic_39d_provisions false false = false := rfl
 
+/- Reviewed on 2026-12-18. A term in a Subdivision B modification takes its Crimes Act meaning unless specified otherwise.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 3A — Extra application of Crimes Act search warrant provisions / Subdivision A — Basic extra application / section 39E Interpretation of modifications.
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: a10be6367cce8830d713a8559ee4eb040ffe92b17feefdd168bd115413ee5400. -/
+def asic_39e_meaning (specifiedOtherwise : Bool) : Bool :=
+  (!specifiedOtherwise)
+theorem asic_39e_meaning_satisfying_assignment :
+    asic_39e_meaning false = true := rfl
+theorem asic_39e_meaning_depends_on_specifiedOtherwise :
+    (asic_39e_meaning false = true) ∧
+      asic_39e_meaning true = false := by constructor <;> rfl
+theorem asic_39e_meaning_rejecting_assignment :
+    asic_39e_meaning true = false := rfl
+
+/- Reviewed on 2026-12-18. For section 39D(1), omit the summary-offence words from the 3C(1) evidential material definition.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 3A — Extra application of Crimes Act search warrant provisions / Subdivision B — Modifications / section 39F Major modifications—evidential material.
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: ce6d75c2c4238b2a6f20a519a9bae50853b1f13eda19c3d856f3476cd6e3c611. -/
+def asic_39f_omit (appliedDefinition : Bool) : Bool :=
+  appliedDefinition
+theorem asic_39f_omit_satisfying_assignment :
+    asic_39f_omit true = true := rfl
+theorem asic_39f_omit_depends_on_appliedDefinition :
+    (asic_39f_omit false = false) ∧
+      asic_39f_omit true = true := by constructor <;> rfl
+theorem asic_39f_omit_rejecting_assignment :
+    asic_39f_omit false = false := rfl
+
+/- Reviewed on 2026-12-18. For 3E(1), the inserted wording identifies a constable, ASIC member or staff member authorised in writing for the subsection.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 3A — Extra application of Crimes Act search warrant provisions / Subdivision B — Modifications / section 39G Major modifications—who may apply for a warrant etc. / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 908cd4584d4274f49617122d02c9aada2dc5221e519e42ae778018a8764070dc. -/
+def asic_39g_3e1 (constable asicMember authorisedStaffForProvision : Bool) : Bool :=
+  (constable || asicMember || authorisedStaffForProvision)
+theorem asic_39g_3e1_satisfying_assignment :
+    asic_39g_3e1 false false true = true := rfl
+theorem asic_39g_3e1_depends_on_constable :
+    (asic_39g_3e1 false false false = false) ∧
+      asic_39g_3e1 true false false = true := by constructor <;> rfl
+theorem asic_39g_3e1_depends_on_asicMember :
+    (asic_39g_3e1 false false false = false) ∧
+      asic_39g_3e1 false true false = true := by constructor <;> rfl
+theorem asic_39g_3e1_depends_on_authorisedStaffForProvision :
+    (asic_39g_3e1 false false false = false) ∧
+      asic_39g_3e1 false false true = true := by constructor <;> rfl
+theorem asic_39g_3e1_rejecting_assignment :
+    asic_39g_3e1 false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The corresponding insertion applies to 3E(2).
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 3A — Extra application of Crimes Act search warrant provisions / Subdivision B — Modifications / section 39G Major modifications—who may apply for a warrant etc. / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 908cd4584d4274f49617122d02c9aada2dc5221e519e42ae778018a8764070dc. -/
+def asic_39g_3e2 (constable asicMember authorisedStaffForProvision : Bool) : Bool :=
+  (constable || asicMember || authorisedStaffForProvision)
+theorem asic_39g_3e2_satisfying_assignment :
+    asic_39g_3e2 false false true = true := rfl
+theorem asic_39g_3e2_depends_on_constable :
+    (asic_39g_3e2 false false false = false) ∧
+      asic_39g_3e2 true false false = true := by constructor <;> rfl
+theorem asic_39g_3e2_depends_on_asicMember :
+    (asic_39g_3e2 false false false = false) ∧
+      asic_39g_3e2 false true false = true := by constructor <;> rfl
+theorem asic_39g_3e2_depends_on_authorisedStaffForProvision :
+    (asic_39g_3e2 false false false = false) ∧
+      asic_39g_3e2 false false true = true := by constructor <;> rfl
+theorem asic_39g_3e2_rejecting_assignment :
+    asic_39g_3e2 false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The corresponding insertion applies to 3LA(1).
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 3A — Extra application of Crimes Act search warrant provisions / Subdivision B — Modifications / section 39G Major modifications—who may apply for a warrant etc. / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 908cd4584d4274f49617122d02c9aada2dc5221e519e42ae778018a8764070dc. -/
+def asic_39g_3la (constable asicMember authorisedStaffForProvision : Bool) : Bool :=
+  (constable || asicMember || authorisedStaffForProvision)
+theorem asic_39g_3la_satisfying_assignment :
+    asic_39g_3la false false true = true := rfl
+theorem asic_39g_3la_depends_on_constable :
+    (asic_39g_3la false false false = false) ∧
+      asic_39g_3la true false false = true := by constructor <;> rfl
+theorem asic_39g_3la_depends_on_asicMember :
+    (asic_39g_3la false false false = false) ∧
+      asic_39g_3la false true false = true := by constructor <;> rfl
+theorem asic_39g_3la_depends_on_authorisedStaffForProvision :
+    (asic_39g_3la false false false = false) ∧
+      asic_39g_3la false false true = true := by constructor <;> rfl
+theorem asic_39g_3la_rejecting_assignment :
+    asic_39g_3la false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The corresponding insertion applies to 3R(1).
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 3A — Extra application of Crimes Act search warrant provisions / Subdivision B — Modifications / section 39G Major modifications—who may apply for a warrant etc. / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 908cd4584d4274f49617122d02c9aada2dc5221e519e42ae778018a8764070dc. -/
+def asic_39g_3r (constable asicMember authorisedStaffForProvision : Bool) : Bool :=
+  (constable || asicMember || authorisedStaffForProvision)
+theorem asic_39g_3r_satisfying_assignment :
+    asic_39g_3r false false true = true := rfl
+theorem asic_39g_3r_depends_on_constable :
+    (asic_39g_3r false false false = false) ∧
+      asic_39g_3r true false false = true := by constructor <;> rfl
+theorem asic_39g_3r_depends_on_asicMember :
+    (asic_39g_3r false false false = false) ∧
+      asic_39g_3r false true false = true := by constructor <;> rfl
+theorem asic_39g_3r_depends_on_authorisedStaffForProvision :
+    (asic_39g_3r false false false = false) ∧
+      asic_39g_3r false false true = true := by constructor <;> rfl
+theorem asic_39g_3r_rejecting_assignment :
+    asic_39g_3r false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Substituted 3ZQU(1) permits use or availability to ASIC members or staff for ASIC functions, duties or powers.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 3A — Extra application of Crimes Act search warrant provisions / Subdivision B — Modifications / section 39H Major modifications—purposes for which things may be used and shared.
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 868d97019dc5486413ef943242cb241d22184f75bfc5eedcffea2f72b24bd394. -/
+def asic_39h_asic (seizedUnderPart officer targetForAsicFunctions : Bool) : Bool :=
+  (seizedUnderPart && officer && targetForAsicFunctions)
+theorem asic_39h_asic_satisfying_assignment :
+    asic_39h_asic true true true = true := rfl
+theorem asic_39h_asic_depends_on_seizedUnderPart :
+    (asic_39h_asic false true true = false) ∧
+      asic_39h_asic true true true = true := by constructor <;> rfl
+theorem asic_39h_asic_depends_on_officer :
+    (asic_39h_asic true false true = false) ∧
+      asic_39h_asic true true true = true := by constructor <;> rfl
+theorem asic_39h_asic_depends_on_targetForAsicFunctions :
+    (asic_39h_asic true true false = false) ∧
+      asic_39h_asic true true true = true := by constructor <;> rfl
+theorem asic_39h_asic_rejecting_assignment :
+    asic_39h_asic false false false = false := rfl
+
+/- Reviewed on 2026-12-18. 3ZQU(2) permits specified necessary uses or availability to constables or Commonwealth officers.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 3A — Extra application of Crimes Act search warrant provisions / Subdivision B — Modifications / section 39H Major modifications—purposes for which things may be used and shared.
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 868d97019dc5486413ef943242cb241d22184f75bfc5eedcffea2f72b24bd394. -/
+def asic_39h_necessary (seizedUnderPart officer coveredRecipient necessary listedPurpose : Bool) : Bool :=
+  (seizedUnderPart && officer && coveredRecipient && necessary && listedPurpose)
+theorem asic_39h_necessary_satisfying_assignment :
+    asic_39h_necessary true true true true true = true := rfl
+theorem asic_39h_necessary_depends_on_seizedUnderPart :
+    (asic_39h_necessary false true true true true = false) ∧
+      asic_39h_necessary true true true true true = true := by constructor <;> rfl
+theorem asic_39h_necessary_depends_on_officer :
+    (asic_39h_necessary true false true true true = false) ∧
+      asic_39h_necessary true true true true true = true := by constructor <;> rfl
+theorem asic_39h_necessary_depends_on_coveredRecipient :
+    (asic_39h_necessary true true false true true = false) ∧
+      asic_39h_necessary true true true true true = true := by constructor <;> rfl
+theorem asic_39h_necessary_depends_on_necessary :
+    (asic_39h_necessary true true true false true = false) ∧
+      asic_39h_necessary true true true true true = true := by constructor <;> rfl
+theorem asic_39h_necessary_depends_on_listedPurpose :
+    (asic_39h_necessary true true true true false = false) ∧
+      asic_39h_necessary true true true true true = true := by constructor <;> rfl
+theorem asic_39h_necessary_rejecting_assignment :
+    asic_39h_necessary false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. 3ZQU(2)(a)(iii) and (d) exclude obligations of a private nature.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 3A — Extra application of Crimes Act search warrant provisions / Subdivision B — Modifications / section 39H Major modifications—purposes for which things may be used and shared.
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 868d97019dc5486413ef943242cb241d22184f75bfc5eedcffea2f72b24bd394. -/
+def asic_39h_nonprivate (obligation privateNature : Bool) : Bool :=
+  (obligation && (!privateNature))
+theorem asic_39h_nonprivate_satisfying_assignment :
+    asic_39h_nonprivate true false = true := rfl
+theorem asic_39h_nonprivate_depends_on_obligation :
+    (asic_39h_nonprivate false false = false) ∧
+      asic_39h_nonprivate true false = true := by constructor <;> rfl
+theorem asic_39h_nonprivate_depends_on_privateNature :
+    (asic_39h_nonprivate true false = true) ∧
+      asic_39h_nonprivate true true = false := by constructor <;> rfl
+theorem asic_39h_nonprivate_rejecting_assignment :
+    asic_39h_nonprivate false false = false := rfl
+
+/- Reviewed on 2026-12-18. 3ZQU(4) adds the specified necessary purposes, including designated proceedings, complaint processes and decisions.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 3A — Extra application of Crimes Act search warrant provisions / Subdivision B — Modifications / section 39H Major modifications—purposes for which things may be used and shared.
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 868d97019dc5486413ef943242cb241d22184f75bfc5eedcffea2f72b24bd394. -/
+def asic_39h_additional (seizedUnderPart officer coveredRecipient necessary listedAdditionalPurpose : Bool) : Bool :=
+  (seizedUnderPart && officer && coveredRecipient && necessary && listedAdditionalPurpose)
+theorem asic_39h_additional_satisfying_assignment :
+    asic_39h_additional true true true true true = true := rfl
+theorem asic_39h_additional_depends_on_seizedUnderPart :
+    (asic_39h_additional false true true true true = false) ∧
+      asic_39h_additional true true true true true = true := by constructor <;> rfl
+theorem asic_39h_additional_depends_on_officer :
+    (asic_39h_additional true false true true true = false) ∧
+      asic_39h_additional true true true true true = true := by constructor <;> rfl
+theorem asic_39h_additional_depends_on_coveredRecipient :
+    (asic_39h_additional true true false true true = false) ∧
+      asic_39h_additional true true true true true = true := by constructor <;> rfl
+theorem asic_39h_additional_depends_on_necessary :
+    (asic_39h_additional true true true false true = false) ∧
+      asic_39h_additional true true true true true = true := by constructor <;> rfl
+theorem asic_39h_additional_depends_on_listedAdditionalPurpose :
+    (asic_39h_additional true true true true false = false) ∧
+      asic_39h_additional true true true true true = true := by constructor <;> rfl
+theorem asic_39h_additional_rejecting_assignment :
+    asic_39h_additional false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. 3ZQU(5) permits other use required or authorised by State or Territory law.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 3A — Extra application of Crimes Act search warrant provisions / Subdivision B — Modifications / section 39H Major modifications—purposes for which things may be used and shared.
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 868d97019dc5486413ef943242cb241d22184f75bfc5eedcffea2f72b24bd394. -/
+def asic_39h_state_use (seizedUnderPart officer stateLawRequiresOrAuthorises : Bool) : Bool :=
+  (seizedUnderPart && officer && stateLawRequiresOrAuthorises)
+theorem asic_39h_state_use_satisfying_assignment :
+    asic_39h_state_use true true true = true := rfl
+theorem asic_39h_state_use_depends_on_seizedUnderPart :
+    (asic_39h_state_use false true true = false) ∧
+      asic_39h_state_use true true true = true := by constructor <;> rfl
+theorem asic_39h_state_use_depends_on_officer :
+    (asic_39h_state_use true false true = false) ∧
+      asic_39h_state_use true true true = true := by constructor <;> rfl
+theorem asic_39h_state_use_depends_on_stateLawRequiresOrAuthorises :
+    (asic_39h_state_use true true false = false) ∧
+      asic_39h_state_use true true true = true := by constructor <;> rfl
+theorem asic_39h_state_use_rejecting_assignment :
+    asic_39h_state_use false false false = false := rfl
+
+/- Reviewed on 2026-12-18. 3ZQU(6) permits making available to another constable or Commonwealth officer as required or authorised by State or Territory law.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 3A — Extra application of Crimes Act search warrant provisions / Subdivision B — Modifications / section 39H Major modifications—purposes for which things may be used and shared.
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 868d97019dc5486413ef943242cb241d22184f75bfc5eedcffea2f72b24bd394. -/
+def asic_39h_state_share (seizedUnderPart officer otherOfficer stateLawRequiresOrAuthorises : Bool) : Bool :=
+  (seizedUnderPart && officer && otherOfficer && stateLawRequiresOrAuthorises)
+theorem asic_39h_state_share_satisfying_assignment :
+    asic_39h_state_share true true true true = true := rfl
+theorem asic_39h_state_share_depends_on_seizedUnderPart :
+    (asic_39h_state_share false true true true = false) ∧
+      asic_39h_state_share true true true true = true := by constructor <;> rfl
+theorem asic_39h_state_share_depends_on_officer :
+    (asic_39h_state_share true false true true = false) ∧
+      asic_39h_state_share true true true true = true := by constructor <;> rfl
+theorem asic_39h_state_share_depends_on_otherOfficer :
+    (asic_39h_state_share true true false true = false) ∧
+      asic_39h_state_share true true true true = true := by constructor <;> rfl
+theorem asic_39h_state_share_depends_on_stateLawRequiresOrAuthorises :
+    (asic_39h_state_share true true true false = false) ∧
+      asic_39h_state_share true true true true = true := by constructor <;> rfl
+theorem asic_39h_state_share_rejecting_assignment :
+    asic_39h_state_share false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. 3ZQU(7) preserves other Commonwealth laws requiring or authorising use or availability.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 3A — Extra application of Crimes Act search warrant provisions / Subdivision B — Modifications / section 39H Major modifications—purposes for which things may be used and shared.
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 868d97019dc5486413ef943242cb241d22184f75bfc5eedcffea2f72b24bd394. -/
+def asic_39h_preserve (otherCommonwealthLaw : Bool) : Bool :=
+  otherCommonwealthLaw
+theorem asic_39h_preserve_satisfying_assignment :
+    asic_39h_preserve true = true := rfl
+theorem asic_39h_preserve_depends_on_otherCommonwealthLaw :
+    (asic_39h_preserve false = false) ∧
+      asic_39h_preserve true = true := by constructor <;> rfl
+theorem asic_39h_preserve_rejecting_assignment :
+    asic_39h_preserve false = false := rfl
+
+/- Reviewed on 2026-12-18. 3ZQU(8) permits availability to a foreign law-enforcement, intelligence or security agency for specified purposes or a foreign-law function or power.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 3A — Extra application of Crimes Act search warrant provisions / Subdivision B — Modifications / section 39H Major modifications—purposes for which things may be used and shared.
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 868d97019dc5486413ef943242cb241d22184f75bfc5eedcffea2f72b24bd394. -/
+def asic_39h_foreign (seizedUnderPart officer foreignAgency coveredPurpose foreignLawFunction : Bool) : Bool :=
+  (seizedUnderPart && officer && foreignAgency && (coveredPurpose || foreignLawFunction))
+theorem asic_39h_foreign_satisfying_assignment :
+    asic_39h_foreign true true true false true = true := rfl
+theorem asic_39h_foreign_depends_on_seizedUnderPart :
+    (asic_39h_foreign false true true false true = false) ∧
+      asic_39h_foreign true true true false true = true := by constructor <;> rfl
+theorem asic_39h_foreign_depends_on_officer :
+    (asic_39h_foreign true false true false true = false) ∧
+      asic_39h_foreign true true true false true = true := by constructor <;> rfl
+theorem asic_39h_foreign_depends_on_foreignAgency :
+    (asic_39h_foreign true true false false true = false) ∧
+      asic_39h_foreign true true true false true = true := by constructor <;> rfl
+theorem asic_39h_foreign_depends_on_coveredPurpose :
+    (asic_39h_foreign true true true false false = false) ∧
+      asic_39h_foreign true true true true false = true := by constructor <;> rfl
+theorem asic_39h_foreign_depends_on_foreignLawFunction :
+    (asic_39h_foreign true true true false false = false) ∧
+      asic_39h_foreign true true true false true = true := by constructor <;> rfl
+theorem asic_39h_foreign_rejecting_assignment :
+    asic_39h_foreign false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. 3ZQU(9) does not prevent arrangements for the specified purposes and disposal; it does not confer ministerial power.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 3A — Extra application of Crimes Act search warrant provisions / Subdivision B — Modifications / section 39H Major modifications—purposes for which things may be used and shared.
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 868d97019dc5486413ef943242cb241d22184f75bfc5eedcffea2f72b24bd394. -/
+def asic_39h_arrangement (ministerHasIndependentPower stateOrTerritoryMinister listedAgency specifiedPurposes disposalTerms : Bool) : Bool :=
+  (ministerHasIndependentPower && stateOrTerritoryMinister && listedAgency && specifiedPurposes && disposalTerms)
+theorem asic_39h_arrangement_satisfying_assignment :
+    asic_39h_arrangement true true true true true = true := rfl
+theorem asic_39h_arrangement_depends_on_ministerHasIndependentPower :
+    (asic_39h_arrangement false true true true true = false) ∧
+      asic_39h_arrangement true true true true true = true := by constructor <;> rfl
+theorem asic_39h_arrangement_depends_on_stateOrTerritoryMinister :
+    (asic_39h_arrangement true false true true true = false) ∧
+      asic_39h_arrangement true true true true true = true := by constructor <;> rfl
+theorem asic_39h_arrangement_depends_on_listedAgency :
+    (asic_39h_arrangement true true false true true = false) ∧
+      asic_39h_arrangement true true true true true = true := by constructor <;> rfl
+theorem asic_39h_arrangement_depends_on_specifiedPurposes :
+    (asic_39h_arrangement true true true false true = false) ∧
+      asic_39h_arrangement true true true true true = true := by constructor <;> rfl
+theorem asic_39h_arrangement_depends_on_disposalTerms :
+    (asic_39h_arrangement true true true true false = false) ∧
+      asic_39h_arrangement true true true true true = true := by constructor <;> rfl
+theorem asic_39h_arrangement_rejecting_assignment :
+    asic_39h_arrangement false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. 3ZQUA(1)–(3) disapplies other Commonwealth access requirements or permissions for covered private persons, subject to exceptions.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 3A — Extra application of Crimes Act search warrant provisions / Subdivision B — Modifications / section 39H Major modifications—purposes for which things may be used and shared.
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 868d97019dc5486413ef943242cb241d22184f75bfc5eedcffea2f72b24bd394. -/
+def asic_39h_disapply (otherCommonwealthLaw requiresOrPermits seizedOrRelevantData personNotGovernmentOrRepresentative : Bool) : Bool :=
+  (otherCommonwealthLaw && requiresOrPermits && seizedOrRelevantData && personNotGovernmentOrRepresentative)
+theorem asic_39h_disapply_satisfying_assignment :
+    asic_39h_disapply true true true true = true := rfl
+theorem asic_39h_disapply_depends_on_otherCommonwealthLaw :
+    (asic_39h_disapply false true true true = false) ∧
+      asic_39h_disapply true true true true = true := by constructor <;> rfl
+theorem asic_39h_disapply_depends_on_requiresOrPermits :
+    (asic_39h_disapply true false true true = false) ∧
+      asic_39h_disapply true true true true = true := by constructor <;> rfl
+theorem asic_39h_disapply_depends_on_seizedOrRelevantData :
+    (asic_39h_disapply true true false true = false) ∧
+      asic_39h_disapply true true true true = true := by constructor <;> rfl
+theorem asic_39h_disapply_depends_on_personNotGovernmentOrRepresentative :
+    (asic_39h_disapply true true true false = false) ∧
+      asic_39h_disapply true true true true = true := by constructor <;> rfl
+theorem asic_39h_disapply_rejecting_assignment :
+    asic_39h_disapply false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. 3ZQUA(4) preserves court and tribunal powers and orders.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 3A — Extra application of Crimes Act search warrant provisions / Subdivision B — Modifications / section 39H Major modifications—purposes for which things may be used and shared.
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 868d97019dc5486413ef943242cb241d22184f75bfc5eedcffea2f72b24bd394. -/
+def asic_39h_court_exception (courtOrTribunalPowerOrOrder : Bool) : Bool :=
+  courtOrTribunalPowerOrOrder
+theorem asic_39h_court_exception_satisfying_assignment :
+    asic_39h_court_exception true = true := rfl
+theorem asic_39h_court_exception_depends_on_courtOrTribunalPowerOrOrder :
+    (asic_39h_court_exception false = false) ∧
+      asic_39h_court_exception true = true := by constructor <;> rfl
+theorem asic_39h_court_exception_rejecting_assignment :
+    asic_39h_court_exception false = false := rfl
+
+/- Reviewed on 2026-12-18. 3ZQUA(5) preserves the operation of the Freedom of Information Act 1982.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 3A — Extra application of Crimes Act search warrant provisions / Subdivision B — Modifications / section 39H Major modifications—purposes for which things may be used and shared.
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 868d97019dc5486413ef943242cb241d22184f75bfc5eedcffea2f72b24bd394. -/
+def asic_39h_foi (foiActOperation : Bool) : Bool :=
+  foiActOperation
+theorem asic_39h_foi_satisfying_assignment :
+    asic_39h_foi true = true := rfl
+theorem asic_39h_foi_depends_on_foiActOperation :
+    (asic_39h_foi false = false) ∧
+      asic_39h_foi true = true := by constructor <;> rfl
+theorem asic_39h_foi_rejecting_assignment :
+    asic_39h_foi false = false := rfl
+
+/- Reviewed on 2026-12-18. The modifications apply to the applied provisions for 39D(1).
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 3A — Extra application of Crimes Act search warrant provisions / Subdivision B — Modifications / section 39I Minor modifications / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 75c2ade423a463647bb416d6b0dfaf3a8b68162d61752f7525c2bd84d32bea16. -/
+def asic_39i_scope (for39D1 : Bool) : Bool :=
+  for39D1
+theorem asic_39i_scope_satisfying_assignment :
+    asic_39i_scope true = true := rfl
+theorem asic_39i_scope_depends_on_for39D1 :
+    (asic_39i_scope false = false) ∧
+      asic_39i_scope true = true := by constructor <;> rfl
+theorem asic_39i_scope_rejecting_assignment :
+    asic_39i_scope false = false := rfl
+
+/- Reviewed on 2026-12-18. The modifications have no effect outside the specified application.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 3A — Extra application of Crimes Act search warrant provisions / Subdivision B — Modifications / section 39I Minor modifications / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 75c2ade423a463647bb416d6b0dfaf3a8b68162d61752f7525c2bd84d32bea16. -/
+def asic_39i_only (for39D1 : Bool) : Bool :=
+  for39D1
+theorem asic_39i_only_satisfying_assignment :
+    asic_39i_only true = true := rfl
+theorem asic_39i_only_depends_on_for39D1 :
+    (asic_39i_only false = false) ∧
+      asic_39i_only true = true := by constructor <;> rfl
+theorem asic_39i_only_rejecting_assignment :
+    asic_39i_only false = false := rfl
+
+/- Reviewed on 2026-12-18. The responsible agency is AFP or ASIC according to control of the data, device or thing.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 3A — Extra application of Crimes Act search warrant provisions / Subdivision B — Modifications / section 39I Minor modifications / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 75c2ade423a463647bb416d6b0dfaf3a8b68162d61752f7525c2bd84d32bea16. -/
+def asic_39i_agency (afpControl asicControl : Bool) : Bool :=
+  (afpControl || asicControl)
+theorem asic_39i_agency_satisfying_assignment :
+    asic_39i_agency false true = true := rfl
+theorem asic_39i_agency_depends_on_afpControl :
+    (asic_39i_agency false false = false) ∧
+      asic_39i_agency true false = true := by constructor <;> rfl
+theorem asic_39i_agency_depends_on_asicControl :
+    (asic_39i_agency false false = false) ∧
+      asic_39i_agency false true = true := by constructor <;> rfl
+theorem asic_39i_agency_rejecting_assignment :
+    asic_39i_agency false false = false := rfl
+
+/- Reviewed on 2026-12-18. The responsible Commissioner is the AFP Commissioner or ASIC Chairperson according to control.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 3A — Extra application of Crimes Act search warrant provisions / Subdivision B — Modifications / section 39I Minor modifications / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 75c2ade423a463647bb416d6b0dfaf3a8b68162d61752f7525c2bd84d32bea16. -/
+def asic_39i_commissioner (afpControl asicControl : Bool) : Bool :=
+  (afpControl || asicControl)
+theorem asic_39i_commissioner_satisfying_assignment :
+    asic_39i_commissioner false true = true := rfl
+theorem asic_39i_commissioner_depends_on_afpControl :
+    (asic_39i_commissioner false false = false) ∧
+      asic_39i_commissioner true false = true := by constructor <;> rfl
+theorem asic_39i_commissioner_depends_on_asicControl :
+    (asic_39i_commissioner false false = false) ∧
+      asic_39i_commissioner false true = true := by constructor <;> rfl
+theorem asic_39i_commissioner_rejecting_assignment :
+    asic_39i_commissioner false false = false := rfl
+
+/- Reviewed on 2026-12-18. For applied 3E, omit the subsection (1) note and the specified AFP membership words in subsection (4).
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 3A — Extra application of Crimes Act search warrant provisions / Subdivision B — Modifications / section 39I Minor modifications / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 75c2ade423a463647bb416d6b0dfaf3a8b68162d61752f7525c2bd84d32bea16. -/
+def asic_39i_omit (forApplied3E : Bool) : Bool :=
+  forApplied3E
+theorem asic_39i_omit_satisfying_assignment :
+    asic_39i_omit true = true := rfl
+theorem asic_39i_omit_depends_on_forApplied3E :
+    (asic_39i_omit false = false) ∧
+      asic_39i_omit true = true := by constructor <;> rfl
+theorem asic_39i_omit_rejecting_assignment :
+    asic_39i_omit false = false := rfl
+
+/- Reviewed on 2026-12-18. In 3L(1B), 3LAA(3), 3ZQX and 3ZQZB, Commissioner and AFP references become responsible Commissioner and agency references respectively.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 3A — Extra application of Crimes Act search warrant provisions / Subdivision B — Modifications / section 39I Minor modifications / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 75c2ade423a463647bb416d6b0dfaf3a8b68162d61752f7525c2bd84d32bea16. -/
+def asic_39i_references (listedReference : Bool) : Bool :=
+  listedReference
+theorem asic_39i_references_satisfying_assignment :
+    asic_39i_references true = true := rfl
+theorem asic_39i_references_depends_on_listedReference :
+    (asic_39i_references false = false) ∧
+      asic_39i_references true = true := by constructor <;> rfl
+theorem asic_39i_references_rejecting_assignment :
+    asic_39i_references false = false := rfl
+
 def asic_12da_base_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
     match inputs with
@@ -14436,5 +14907,293 @@ theorem asic_39d_provisions_input_assignments_are_distinct : (booleanAssignments
 theorem asic_39d_provisions_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
 theorem asic_39d_provisions_truth_table_true_count : booleanTrueCount asic_39d_provisions_truth_table = 3 := by decide
 theorem asic_39d_provisions_truth_table_false_count : booleanFalseCount asic_39d_provisions_truth_table = 1 := by decide
+
+def asic_39e_meaning_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [specifiedOtherwise] =>
+        asic_39e_meaning specifiedOtherwise
+    | _ => false)
+theorem asic_39e_meaning_truth_table_row_count : asic_39e_meaning_truth_table.length = 2 := by simp [asic_39e_meaning_truth_table, booleanAssignments_length]
+theorem asic_39e_meaning_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem asic_39e_meaning_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem asic_39e_meaning_truth_table_true_count : booleanTrueCount asic_39e_meaning_truth_table = 1 := by decide
+theorem asic_39e_meaning_truth_table_false_count : booleanFalseCount asic_39e_meaning_truth_table = 1 := by decide
+
+def asic_39f_omit_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [appliedDefinition] =>
+        asic_39f_omit appliedDefinition
+    | _ => false)
+theorem asic_39f_omit_truth_table_row_count : asic_39f_omit_truth_table.length = 2 := by simp [asic_39f_omit_truth_table, booleanAssignments_length]
+theorem asic_39f_omit_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem asic_39f_omit_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem asic_39f_omit_truth_table_true_count : booleanTrueCount asic_39f_omit_truth_table = 1 := by decide
+theorem asic_39f_omit_truth_table_false_count : booleanFalseCount asic_39f_omit_truth_table = 1 := by decide
+
+def asic_39g_3e1_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [constable, asicMember, authorisedStaffForProvision] =>
+        asic_39g_3e1 constable asicMember authorisedStaffForProvision
+    | _ => false)
+theorem asic_39g_3e1_truth_table_row_count : asic_39g_3e1_truth_table.length = 8 := by simp [asic_39g_3e1_truth_table, booleanAssignments_length]
+theorem asic_39g_3e1_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_39g_3e1_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_39g_3e1_truth_table_true_count : booleanTrueCount asic_39g_3e1_truth_table = 7 := by decide
+theorem asic_39g_3e1_truth_table_false_count : booleanFalseCount asic_39g_3e1_truth_table = 1 := by decide
+
+def asic_39g_3e2_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [constable, asicMember, authorisedStaffForProvision] =>
+        asic_39g_3e2 constable asicMember authorisedStaffForProvision
+    | _ => false)
+theorem asic_39g_3e2_truth_table_row_count : asic_39g_3e2_truth_table.length = 8 := by simp [asic_39g_3e2_truth_table, booleanAssignments_length]
+theorem asic_39g_3e2_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_39g_3e2_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_39g_3e2_truth_table_true_count : booleanTrueCount asic_39g_3e2_truth_table = 7 := by decide
+theorem asic_39g_3e2_truth_table_false_count : booleanFalseCount asic_39g_3e2_truth_table = 1 := by decide
+
+def asic_39g_3la_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [constable, asicMember, authorisedStaffForProvision] =>
+        asic_39g_3la constable asicMember authorisedStaffForProvision
+    | _ => false)
+theorem asic_39g_3la_truth_table_row_count : asic_39g_3la_truth_table.length = 8 := by simp [asic_39g_3la_truth_table, booleanAssignments_length]
+theorem asic_39g_3la_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_39g_3la_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_39g_3la_truth_table_true_count : booleanTrueCount asic_39g_3la_truth_table = 7 := by decide
+theorem asic_39g_3la_truth_table_false_count : booleanFalseCount asic_39g_3la_truth_table = 1 := by decide
+
+def asic_39g_3r_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [constable, asicMember, authorisedStaffForProvision] =>
+        asic_39g_3r constable asicMember authorisedStaffForProvision
+    | _ => false)
+theorem asic_39g_3r_truth_table_row_count : asic_39g_3r_truth_table.length = 8 := by simp [asic_39g_3r_truth_table, booleanAssignments_length]
+theorem asic_39g_3r_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_39g_3r_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_39g_3r_truth_table_true_count : booleanTrueCount asic_39g_3r_truth_table = 7 := by decide
+theorem asic_39g_3r_truth_table_false_count : booleanFalseCount asic_39g_3r_truth_table = 1 := by decide
+
+def asic_39h_asic_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [seizedUnderPart, officer, targetForAsicFunctions] =>
+        asic_39h_asic seizedUnderPart officer targetForAsicFunctions
+    | _ => false)
+theorem asic_39h_asic_truth_table_row_count : asic_39h_asic_truth_table.length = 8 := by simp [asic_39h_asic_truth_table, booleanAssignments_length]
+theorem asic_39h_asic_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_39h_asic_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_39h_asic_truth_table_true_count : booleanTrueCount asic_39h_asic_truth_table = 1 := by decide
+theorem asic_39h_asic_truth_table_false_count : booleanFalseCount asic_39h_asic_truth_table = 7 := by decide
+
+def asic_39h_necessary_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [seizedUnderPart, officer, coveredRecipient, necessary, listedPurpose] =>
+        asic_39h_necessary seizedUnderPart officer coveredRecipient necessary listedPurpose
+    | _ => false)
+theorem asic_39h_necessary_truth_table_row_count : asic_39h_necessary_truth_table.length = 32 := by simp [asic_39h_necessary_truth_table, booleanAssignments_length]
+theorem asic_39h_necessary_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem asic_39h_necessary_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem asic_39h_necessary_truth_table_true_count : booleanTrueCount asic_39h_necessary_truth_table = 1 := by decide
+theorem asic_39h_necessary_truth_table_false_count : booleanFalseCount asic_39h_necessary_truth_table = 31 := by decide
+
+def asic_39h_nonprivate_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [obligation, privateNature] =>
+        asic_39h_nonprivate obligation privateNature
+    | _ => false)
+theorem asic_39h_nonprivate_truth_table_row_count : asic_39h_nonprivate_truth_table.length = 4 := by simp [asic_39h_nonprivate_truth_table, booleanAssignments_length]
+theorem asic_39h_nonprivate_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_39h_nonprivate_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_39h_nonprivate_truth_table_true_count : booleanTrueCount asic_39h_nonprivate_truth_table = 1 := by decide
+theorem asic_39h_nonprivate_truth_table_false_count : booleanFalseCount asic_39h_nonprivate_truth_table = 3 := by decide
+
+def asic_39h_additional_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [seizedUnderPart, officer, coveredRecipient, necessary, listedAdditionalPurpose] =>
+        asic_39h_additional seizedUnderPart officer coveredRecipient necessary listedAdditionalPurpose
+    | _ => false)
+theorem asic_39h_additional_truth_table_row_count : asic_39h_additional_truth_table.length = 32 := by simp [asic_39h_additional_truth_table, booleanAssignments_length]
+theorem asic_39h_additional_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem asic_39h_additional_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem asic_39h_additional_truth_table_true_count : booleanTrueCount asic_39h_additional_truth_table = 1 := by decide
+theorem asic_39h_additional_truth_table_false_count : booleanFalseCount asic_39h_additional_truth_table = 31 := by decide
+
+def asic_39h_state_use_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [seizedUnderPart, officer, stateLawRequiresOrAuthorises] =>
+        asic_39h_state_use seizedUnderPart officer stateLawRequiresOrAuthorises
+    | _ => false)
+theorem asic_39h_state_use_truth_table_row_count : asic_39h_state_use_truth_table.length = 8 := by simp [asic_39h_state_use_truth_table, booleanAssignments_length]
+theorem asic_39h_state_use_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_39h_state_use_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_39h_state_use_truth_table_true_count : booleanTrueCount asic_39h_state_use_truth_table = 1 := by decide
+theorem asic_39h_state_use_truth_table_false_count : booleanFalseCount asic_39h_state_use_truth_table = 7 := by decide
+
+def asic_39h_state_share_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [seizedUnderPart, officer, otherOfficer, stateLawRequiresOrAuthorises] =>
+        asic_39h_state_share seizedUnderPart officer otherOfficer stateLawRequiresOrAuthorises
+    | _ => false)
+theorem asic_39h_state_share_truth_table_row_count : asic_39h_state_share_truth_table.length = 16 := by simp [asic_39h_state_share_truth_table, booleanAssignments_length]
+theorem asic_39h_state_share_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem asic_39h_state_share_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem asic_39h_state_share_truth_table_true_count : booleanTrueCount asic_39h_state_share_truth_table = 1 := by decide
+theorem asic_39h_state_share_truth_table_false_count : booleanFalseCount asic_39h_state_share_truth_table = 15 := by decide
+
+def asic_39h_preserve_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [otherCommonwealthLaw] =>
+        asic_39h_preserve otherCommonwealthLaw
+    | _ => false)
+theorem asic_39h_preserve_truth_table_row_count : asic_39h_preserve_truth_table.length = 2 := by simp [asic_39h_preserve_truth_table, booleanAssignments_length]
+theorem asic_39h_preserve_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem asic_39h_preserve_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem asic_39h_preserve_truth_table_true_count : booleanTrueCount asic_39h_preserve_truth_table = 1 := by decide
+theorem asic_39h_preserve_truth_table_false_count : booleanFalseCount asic_39h_preserve_truth_table = 1 := by decide
+
+def asic_39h_foreign_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [seizedUnderPart, officer, foreignAgency, coveredPurpose, foreignLawFunction] =>
+        asic_39h_foreign seizedUnderPart officer foreignAgency coveredPurpose foreignLawFunction
+    | _ => false)
+theorem asic_39h_foreign_truth_table_row_count : asic_39h_foreign_truth_table.length = 32 := by simp [asic_39h_foreign_truth_table, booleanAssignments_length]
+theorem asic_39h_foreign_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem asic_39h_foreign_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem asic_39h_foreign_truth_table_true_count : booleanTrueCount asic_39h_foreign_truth_table = 3 := by decide
+theorem asic_39h_foreign_truth_table_false_count : booleanFalseCount asic_39h_foreign_truth_table = 29 := by decide
+
+def asic_39h_arrangement_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [ministerHasIndependentPower, stateOrTerritoryMinister, listedAgency, specifiedPurposes, disposalTerms] =>
+        asic_39h_arrangement ministerHasIndependentPower stateOrTerritoryMinister listedAgency specifiedPurposes disposalTerms
+    | _ => false)
+theorem asic_39h_arrangement_truth_table_row_count : asic_39h_arrangement_truth_table.length = 32 := by simp [asic_39h_arrangement_truth_table, booleanAssignments_length]
+theorem asic_39h_arrangement_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem asic_39h_arrangement_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem asic_39h_arrangement_truth_table_true_count : booleanTrueCount asic_39h_arrangement_truth_table = 1 := by decide
+theorem asic_39h_arrangement_truth_table_false_count : booleanFalseCount asic_39h_arrangement_truth_table = 31 := by decide
+
+def asic_39h_disapply_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [otherCommonwealthLaw, requiresOrPermits, seizedOrRelevantData, personNotGovernmentOrRepresentative] =>
+        asic_39h_disapply otherCommonwealthLaw requiresOrPermits seizedOrRelevantData personNotGovernmentOrRepresentative
+    | _ => false)
+theorem asic_39h_disapply_truth_table_row_count : asic_39h_disapply_truth_table.length = 16 := by simp [asic_39h_disapply_truth_table, booleanAssignments_length]
+theorem asic_39h_disapply_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem asic_39h_disapply_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem asic_39h_disapply_truth_table_true_count : booleanTrueCount asic_39h_disapply_truth_table = 1 := by decide
+theorem asic_39h_disapply_truth_table_false_count : booleanFalseCount asic_39h_disapply_truth_table = 15 := by decide
+
+def asic_39h_court_exception_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [courtOrTribunalPowerOrOrder] =>
+        asic_39h_court_exception courtOrTribunalPowerOrOrder
+    | _ => false)
+theorem asic_39h_court_exception_truth_table_row_count : asic_39h_court_exception_truth_table.length = 2 := by simp [asic_39h_court_exception_truth_table, booleanAssignments_length]
+theorem asic_39h_court_exception_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem asic_39h_court_exception_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem asic_39h_court_exception_truth_table_true_count : booleanTrueCount asic_39h_court_exception_truth_table = 1 := by decide
+theorem asic_39h_court_exception_truth_table_false_count : booleanFalseCount asic_39h_court_exception_truth_table = 1 := by decide
+
+def asic_39h_foi_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [foiActOperation] =>
+        asic_39h_foi foiActOperation
+    | _ => false)
+theorem asic_39h_foi_truth_table_row_count : asic_39h_foi_truth_table.length = 2 := by simp [asic_39h_foi_truth_table, booleanAssignments_length]
+theorem asic_39h_foi_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem asic_39h_foi_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem asic_39h_foi_truth_table_true_count : booleanTrueCount asic_39h_foi_truth_table = 1 := by decide
+theorem asic_39h_foi_truth_table_false_count : booleanFalseCount asic_39h_foi_truth_table = 1 := by decide
+
+def asic_39i_scope_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [for39D1] =>
+        asic_39i_scope for39D1
+    | _ => false)
+theorem asic_39i_scope_truth_table_row_count : asic_39i_scope_truth_table.length = 2 := by simp [asic_39i_scope_truth_table, booleanAssignments_length]
+theorem asic_39i_scope_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem asic_39i_scope_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem asic_39i_scope_truth_table_true_count : booleanTrueCount asic_39i_scope_truth_table = 1 := by decide
+theorem asic_39i_scope_truth_table_false_count : booleanFalseCount asic_39i_scope_truth_table = 1 := by decide
+
+def asic_39i_only_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [for39D1] =>
+        asic_39i_only for39D1
+    | _ => false)
+theorem asic_39i_only_truth_table_row_count : asic_39i_only_truth_table.length = 2 := by simp [asic_39i_only_truth_table, booleanAssignments_length]
+theorem asic_39i_only_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem asic_39i_only_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem asic_39i_only_truth_table_true_count : booleanTrueCount asic_39i_only_truth_table = 1 := by decide
+theorem asic_39i_only_truth_table_false_count : booleanFalseCount asic_39i_only_truth_table = 1 := by decide
+
+def asic_39i_agency_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [afpControl, asicControl] =>
+        asic_39i_agency afpControl asicControl
+    | _ => false)
+theorem asic_39i_agency_truth_table_row_count : asic_39i_agency_truth_table.length = 4 := by simp [asic_39i_agency_truth_table, booleanAssignments_length]
+theorem asic_39i_agency_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_39i_agency_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_39i_agency_truth_table_true_count : booleanTrueCount asic_39i_agency_truth_table = 3 := by decide
+theorem asic_39i_agency_truth_table_false_count : booleanFalseCount asic_39i_agency_truth_table = 1 := by decide
+
+def asic_39i_commissioner_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [afpControl, asicControl] =>
+        asic_39i_commissioner afpControl asicControl
+    | _ => false)
+theorem asic_39i_commissioner_truth_table_row_count : asic_39i_commissioner_truth_table.length = 4 := by simp [asic_39i_commissioner_truth_table, booleanAssignments_length]
+theorem asic_39i_commissioner_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_39i_commissioner_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_39i_commissioner_truth_table_true_count : booleanTrueCount asic_39i_commissioner_truth_table = 3 := by decide
+theorem asic_39i_commissioner_truth_table_false_count : booleanFalseCount asic_39i_commissioner_truth_table = 1 := by decide
+
+def asic_39i_omit_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [forApplied3E] =>
+        asic_39i_omit forApplied3E
+    | _ => false)
+theorem asic_39i_omit_truth_table_row_count : asic_39i_omit_truth_table.length = 2 := by simp [asic_39i_omit_truth_table, booleanAssignments_length]
+theorem asic_39i_omit_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem asic_39i_omit_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem asic_39i_omit_truth_table_true_count : booleanTrueCount asic_39i_omit_truth_table = 1 := by decide
+theorem asic_39i_omit_truth_table_false_count : booleanFalseCount asic_39i_omit_truth_table = 1 := by decide
+
+def asic_39i_references_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [listedReference] =>
+        asic_39i_references listedReference
+    | _ => false)
+theorem asic_39i_references_truth_table_row_count : asic_39i_references_truth_table.length = 2 := by simp [asic_39i_references_truth_table, booleanAssignments_length]
+theorem asic_39i_references_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem asic_39i_references_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem asic_39i_references_truth_table_true_count : booleanTrueCount asic_39i_references_truth_table = 1 := by decide
+theorem asic_39i_references_truth_table_false_count : booleanFalseCount asic_39i_references_truth_table = 1 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

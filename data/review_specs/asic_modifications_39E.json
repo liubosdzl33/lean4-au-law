@@ -1,0 +1,36 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "39E",
+  "provision_key": "v3:7f784a4350cee98e604109db73e632b75db1f4a118bafa0168d182a15054e844",
+  "provision_sha256": "a10be6367cce8830d713a8559ee4eb040ffe92b17feefdd168bd115413ee5400",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "39E": {
+      "start": 0,
+      "end": 197,
+      "sha256": "a10be6367cce8830d713a8559ee4eb040ffe92b17feefdd168bd115413ee5400"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_39e_meaning",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "specifiedOtherwise"
+      ],
+      "formula": {
+        "not": {
+          "var": "specifiedOtherwise"
+        }
+      },
+      "review_note": "A term in a Subdivision B modification takes its Crimes Act meaning unless specified otherwise.",
+      "passage_ids": [
+        "39E"
+      ]
+    }
+  ]
+}

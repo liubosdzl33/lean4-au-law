@@ -1,0 +1,424 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "39H",
+  "provision_key": "v3:6c6cbfe78798c4c5388ff1e85c6be261d31ba65e16d97cb1f3386622ff12fc1a",
+  "provision_sha256": "868d97019dc5486413ef943242cb241d22184f75bfc5eedcffea2f72b24bd394",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "39H": {
+      "start": 0,
+      "end": 7024,
+      "sha256": "868d97019dc5486413ef943242cb241d22184f75bfc5eedcffea2f72b24bd394"
+    },
+    "39H(3ZQU)(1)": {
+      "start": 241,
+      "end": 486,
+      "sha256": "37bc33f215b46f20ac717a26cc7394b014afd42d7f5b3d2f071a42c7d2cd06c0"
+    },
+    "39H(3ZQU)(2)": {
+      "start": 487,
+      "end": 1573,
+      "sha256": "11c607f995ecad2d35589982343708a38e9fd4c991bc83c0548477df8d68f33b"
+    },
+    "39H(3ZQU)(3)": {
+      "start": 1574,
+      "end": 1703,
+      "sha256": "ad973f43ad883a1b9179a3c91883c8795e0fd57dfca10d2d5a6a1919ef833cf6"
+    },
+    "39H(3ZQU)(4)": {
+      "start": 1704,
+      "end": 3546,
+      "sha256": "8202df901f08a1cca27b8434216ed40b8f9bc200121c389e8f92ce4acf16c926"
+    },
+    "39H(3ZQU)(5)": {
+      "start": 3547,
+      "end": 3719,
+      "sha256": "e13dbd6dd8cb17e8dd3ccb4650e606dbe58faa8ac7976ff32df489d13644ca16"
+    },
+    "39H(3ZQU)(6)": {
+      "start": 3720,
+      "end": 3981,
+      "sha256": "c78a170feb1e98c2e025a93a9f9af7184e4650ba0864636f5d854814ef40bc41"
+    },
+    "39H(3ZQU)(7)": {
+      "start": 3982,
+      "end": 4235,
+      "sha256": "a70c1cb8aab57a09c5825ec759eb117609b76fa5d4668b5d0822822d4c450be0"
+    },
+    "39H(3ZQU)(8)": {
+      "start": 4236,
+      "end": 4758,
+      "sha256": "2c1666db4eea92aaaa98ff441fc7fc97af7b1cce255a418ee39ebceb0b446f2f"
+    },
+    "39H(3ZQU)(9)": {
+      "start": 4759,
+      "end": 5308,
+      "sha256": "d1eb7e53bbb84cb6c00d4d444e8665b8a53ac9bf0116ff5223f038602573866d"
+    },
+    "39H(3ZQU)(10)": {
+      "start": 5309,
+      "end": 5904,
+      "sha256": "d451eab5a22d1863f761af0ff71001bc68caa74c7c18111e708cac75f45a1dfd"
+    },
+    "39H(3ZQUA)(1)": {
+      "start": 5994,
+      "end": 6394,
+      "sha256": "b3812558555ce85e12514a568acf4c8079196d0406099eebedfb142e725a4899"
+    },
+    "39H(3ZQUA)(2)": {
+      "start": 6395,
+      "end": 6507,
+      "sha256": "25e9e1f8474f6f1a62d2cc106169e511341404e15c129ae5066f35c109172885"
+    },
+    "39H(3ZQUA)(3)": {
+      "start": 6508,
+      "end": 6642,
+      "sha256": "28efb1faeb1ff0f90c0d7f1a202121f99e51b9d26c291144834dc6d02acad562"
+    },
+    "39H(3ZQUA)(4)": {
+      "start": 6643,
+      "end": 6936,
+      "sha256": "3e6dbe49a860fefaa0797501550a694d1fa82fd9d806098601fde241b1dfd8d3"
+    },
+    "39H(3ZQUA)(5)": {
+      "start": 6937,
+      "end": 7024,
+      "sha256": "4968b851e05d040d98b99775fdc7ac86c09f64eb65c6dd2d7cd197ade6c70470"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_39h_asic",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "seizedUnderPart",
+        "officer",
+        "targetForAsicFunctions"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "seizedUnderPart"
+          },
+          {
+            "var": "officer"
+          },
+          {
+            "var": "targetForAsicFunctions"
+          }
+        ]
+      },
+      "review_note": "Substituted 3ZQU(1) permits use or availability to ASIC members or staff for ASIC functions, duties or powers.",
+      "passage_ids": [
+        "39H(3ZQU)(1)"
+      ]
+    },
+    {
+      "id": "asic_39h_necessary",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "seizedUnderPart",
+        "officer",
+        "coveredRecipient",
+        "necessary",
+        "listedPurpose"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "seizedUnderPart"
+          },
+          {
+            "var": "officer"
+          },
+          {
+            "var": "coveredRecipient"
+          },
+          {
+            "var": "necessary"
+          },
+          {
+            "var": "listedPurpose"
+          }
+        ]
+      },
+      "review_note": "3ZQU(2) permits specified necessary uses or availability to constables or Commonwealth officers.",
+      "passage_ids": [
+        "39H(3ZQU)(2)"
+      ]
+    },
+    {
+      "id": "asic_39h_nonprivate",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "obligation",
+        "privateNature"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "obligation"
+          },
+          {
+            "not": {
+              "var": "privateNature"
+            }
+          }
+        ]
+      },
+      "review_note": "3ZQU(2)(a)(iii) and (d) exclude obligations of a private nature.",
+      "passage_ids": [
+        "39H(3ZQU)(2)"
+      ]
+    },
+    {
+      "id": "asic_39h_additional",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "seizedUnderPart",
+        "officer",
+        "coveredRecipient",
+        "necessary",
+        "listedAdditionalPurpose"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "seizedUnderPart"
+          },
+          {
+            "var": "officer"
+          },
+          {
+            "var": "coveredRecipient"
+          },
+          {
+            "var": "necessary"
+          },
+          {
+            "var": "listedAdditionalPurpose"
+          }
+        ]
+      },
+      "review_note": "3ZQU(4) adds the specified necessary purposes, including designated proceedings, complaint processes and decisions.",
+      "passage_ids": [
+        "39H(3ZQU)(4)"
+      ]
+    },
+    {
+      "id": "asic_39h_state_use",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "seizedUnderPart",
+        "officer",
+        "stateLawRequiresOrAuthorises"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "seizedUnderPart"
+          },
+          {
+            "var": "officer"
+          },
+          {
+            "var": "stateLawRequiresOrAuthorises"
+          }
+        ]
+      },
+      "review_note": "3ZQU(5) permits other use required or authorised by State or Territory law.",
+      "passage_ids": [
+        "39H(3ZQU)(5)"
+      ]
+    },
+    {
+      "id": "asic_39h_state_share",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "seizedUnderPart",
+        "officer",
+        "otherOfficer",
+        "stateLawRequiresOrAuthorises"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "seizedUnderPart"
+          },
+          {
+            "var": "officer"
+          },
+          {
+            "var": "otherOfficer"
+          },
+          {
+            "var": "stateLawRequiresOrAuthorises"
+          }
+        ]
+      },
+      "review_note": "3ZQU(6) permits making available to another constable or Commonwealth officer as required or authorised by State or Territory law.",
+      "passage_ids": [
+        "39H(3ZQU)(6)"
+      ]
+    },
+    {
+      "id": "asic_39h_preserve",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "otherCommonwealthLaw"
+      ],
+      "formula": {
+        "var": "otherCommonwealthLaw"
+      },
+      "review_note": "3ZQU(7) preserves other Commonwealth laws requiring or authorising use or availability.",
+      "passage_ids": [
+        "39H(3ZQU)(7)"
+      ]
+    },
+    {
+      "id": "asic_39h_foreign",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "seizedUnderPart",
+        "officer",
+        "foreignAgency",
+        "coveredPurpose",
+        "foreignLawFunction"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "seizedUnderPart"
+          },
+          {
+            "var": "officer"
+          },
+          {
+            "var": "foreignAgency"
+          },
+          {
+            "or": [
+              {
+                "var": "coveredPurpose"
+              },
+              {
+                "var": "foreignLawFunction"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "3ZQU(8) permits availability to a foreign law-enforcement, intelligence or security agency for specified purposes or a foreign-law function or power.",
+      "passage_ids": [
+        "39H(3ZQU)(8)"
+      ]
+    },
+    {
+      "id": "asic_39h_arrangement",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "ministerHasIndependentPower",
+        "stateOrTerritoryMinister",
+        "listedAgency",
+        "specifiedPurposes",
+        "disposalTerms"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "ministerHasIndependentPower"
+          },
+          {
+            "var": "stateOrTerritoryMinister"
+          },
+          {
+            "var": "listedAgency"
+          },
+          {
+            "var": "specifiedPurposes"
+          },
+          {
+            "var": "disposalTerms"
+          }
+        ]
+      },
+      "review_note": "3ZQU(9) does not prevent arrangements for the specified purposes and disposal; it does not confer ministerial power.",
+      "passage_ids": [
+        "39H(3ZQU)(9)"
+      ]
+    },
+    {
+      "id": "asic_39h_disapply",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "otherCommonwealthLaw",
+        "requiresOrPermits",
+        "seizedOrRelevantData",
+        "personNotGovernmentOrRepresentative"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "otherCommonwealthLaw"
+          },
+          {
+            "var": "requiresOrPermits"
+          },
+          {
+            "var": "seizedOrRelevantData"
+          },
+          {
+            "var": "personNotGovernmentOrRepresentative"
+          }
+        ]
+      },
+      "review_note": "3ZQUA(1)–(3) disapplies other Commonwealth access requirements or permissions for covered private persons, subject to exceptions.",
+      "passage_ids": [
+        "39H(3ZQUA)(1)"
+      ]
+    },
+    {
+      "id": "asic_39h_court_exception",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "courtOrTribunalPowerOrOrder"
+      ],
+      "formula": {
+        "var": "courtOrTribunalPowerOrOrder"
+      },
+      "review_note": "3ZQUA(4) preserves court and tribunal powers and orders.",
+      "passage_ids": [
+        "39H(3ZQUA)(4)"
+      ]
+    },
+    {
+      "id": "asic_39h_foi",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "foiActOperation"
+      ],
+      "formula": {
+        "var": "foiActOperation"
+      },
+      "review_note": "3ZQUA(5) preserves the operation of the Freedom of Information Act 1982.",
+      "passage_ids": [
+        "39H(3ZQUA)(5)"
+      ]
+    }
+  ]
+}

@@ -172512,6 +172512,654 @@
       "excerpt_sha256": "2cfbaa05e2ff3b59f5fee00aaacf7f58074adf58ce3771f6be68d5e948a9bf45",
       "reviewed_on": "2026-12-18",
       "locator": "Part 3 — Investigations and information ‑ gathering / Division 3A — Extra application of Crimes Act search warrant provisions / Subdivision A — Basic extra application / section 39D Extra application of Crimes Act search warrant provisions / subsection (4)"
+    },
+    {
+      "id": "asic_39e_meaning",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A term in a Subdivision B modification takes its Crimes Act meaning unless specified otherwise.",
+      "boolean_inputs": [
+        "specifiedOtherwise"
+      ],
+      "formula": {
+        "not": {
+          "var": "specifiedOtherwise"
+        }
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "39E",
+      "provision_key": "v3:7f784a4350cee98e604109db73e632b75db1f4a118bafa0168d182a15054e844",
+      "extractor_version": 5,
+      "excerpt_sha256": "a10be6367cce8830d713a8559ee4eb040ffe92b17feefdd168bd115413ee5400",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 3A — Extra application of Crimes Act search warrant provisions / Subdivision A — Basic extra application / section 39E Interpretation of modifications"
+    },
+    {
+      "id": "asic_39f_omit",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For section 39D(1), omit the summary-offence words from the 3C(1) evidential material definition.",
+      "boolean_inputs": [
+        "appliedDefinition"
+      ],
+      "formula": {
+        "var": "appliedDefinition"
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "39F",
+      "provision_key": "v3:4c0209181d968cdf6f5209fcbe9daf22f2440784d6d898418103f09bf5285872",
+      "extractor_version": 5,
+      "excerpt_sha256": "ce6d75c2c4238b2a6f20a519a9bae50853b1f13eda19c3d856f3476cd6e3c611",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 3A — Extra application of Crimes Act search warrant provisions / Subdivision B — Modifications / section 39F Major modifications—evidential material"
+    },
+    {
+      "id": "asic_39g_3e1",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For 3E(1), the inserted wording identifies a constable, ASIC member or staff member authorised in writing for the subsection.",
+      "boolean_inputs": [
+        "constable",
+        "asicMember",
+        "authorisedStaffForProvision"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "constable"
+          },
+          {
+            "var": "asicMember"
+          },
+          {
+            "var": "authorisedStaffForProvision"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "39G",
+      "provision_key": "v3:15bc865d5ece2ee6231bce4b9bb64d0af64d82527a69a05bf360c5f1e08bb97d",
+      "extractor_version": 5,
+      "excerpt_sha256": "908cd4584d4274f49617122d02c9aada2dc5221e519e42ae778018a8764070dc",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 3A — Extra application of Crimes Act search warrant provisions / Subdivision B — Modifications / section 39G Major modifications—who may apply for a warrant etc. / subsection (1)"
+    },
+    {
+      "id": "asic_39g_3e2",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The corresponding insertion applies to 3E(2).",
+      "boolean_inputs": [
+        "constable",
+        "asicMember",
+        "authorisedStaffForProvision"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "constable"
+          },
+          {
+            "var": "asicMember"
+          },
+          {
+            "var": "authorisedStaffForProvision"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "39G",
+      "provision_key": "v3:15bc865d5ece2ee6231bce4b9bb64d0af64d82527a69a05bf360c5f1e08bb97d",
+      "extractor_version": 5,
+      "excerpt_sha256": "908cd4584d4274f49617122d02c9aada2dc5221e519e42ae778018a8764070dc",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 3A — Extra application of Crimes Act search warrant provisions / Subdivision B — Modifications / section 39G Major modifications—who may apply for a warrant etc. / subsection (2)"
+    },
+    {
+      "id": "asic_39g_3la",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The corresponding insertion applies to 3LA(1).",
+      "boolean_inputs": [
+        "constable",
+        "asicMember",
+        "authorisedStaffForProvision"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "constable"
+          },
+          {
+            "var": "asicMember"
+          },
+          {
+            "var": "authorisedStaffForProvision"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "39G",
+      "provision_key": "v3:15bc865d5ece2ee6231bce4b9bb64d0af64d82527a69a05bf360c5f1e08bb97d",
+      "extractor_version": 5,
+      "excerpt_sha256": "908cd4584d4274f49617122d02c9aada2dc5221e519e42ae778018a8764070dc",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 3A — Extra application of Crimes Act search warrant provisions / Subdivision B — Modifications / section 39G Major modifications—who may apply for a warrant etc. / subsection (3)"
+    },
+    {
+      "id": "asic_39g_3r",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The corresponding insertion applies to 3R(1).",
+      "boolean_inputs": [
+        "constable",
+        "asicMember",
+        "authorisedStaffForProvision"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "constable"
+          },
+          {
+            "var": "asicMember"
+          },
+          {
+            "var": "authorisedStaffForProvision"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "39G",
+      "provision_key": "v3:15bc865d5ece2ee6231bce4b9bb64d0af64d82527a69a05bf360c5f1e08bb97d",
+      "extractor_version": 5,
+      "excerpt_sha256": "908cd4584d4274f49617122d02c9aada2dc5221e519e42ae778018a8764070dc",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 3A — Extra application of Crimes Act search warrant provisions / Subdivision B — Modifications / section 39G Major modifications—who may apply for a warrant etc. / subsection (4)"
+    },
+    {
+      "id": "asic_39h_asic",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Substituted 3ZQU(1) permits use or availability to ASIC members or staff for ASIC functions, duties or powers.",
+      "boolean_inputs": [
+        "seizedUnderPart",
+        "officer",
+        "targetForAsicFunctions"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "seizedUnderPart"
+          },
+          {
+            "var": "officer"
+          },
+          {
+            "var": "targetForAsicFunctions"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "39H",
+      "provision_key": "v3:6c6cbfe78798c4c5388ff1e85c6be261d31ba65e16d97cb1f3386622ff12fc1a",
+      "extractor_version": 5,
+      "excerpt_sha256": "868d97019dc5486413ef943242cb241d22184f75bfc5eedcffea2f72b24bd394",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 3A — Extra application of Crimes Act search warrant provisions / Subdivision B — Modifications / section 39H Major modifications—purposes for which things may be used and shared"
+    },
+    {
+      "id": "asic_39h_necessary",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "3ZQU(2) permits specified necessary uses or availability to constables or Commonwealth officers.",
+      "boolean_inputs": [
+        "seizedUnderPart",
+        "officer",
+        "coveredRecipient",
+        "necessary",
+        "listedPurpose"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "seizedUnderPart"
+          },
+          {
+            "var": "officer"
+          },
+          {
+            "var": "coveredRecipient"
+          },
+          {
+            "var": "necessary"
+          },
+          {
+            "var": "listedPurpose"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "39H",
+      "provision_key": "v3:6c6cbfe78798c4c5388ff1e85c6be261d31ba65e16d97cb1f3386622ff12fc1a",
+      "extractor_version": 5,
+      "excerpt_sha256": "868d97019dc5486413ef943242cb241d22184f75bfc5eedcffea2f72b24bd394",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 3A — Extra application of Crimes Act search warrant provisions / Subdivision B — Modifications / section 39H Major modifications—purposes for which things may be used and shared"
+    },
+    {
+      "id": "asic_39h_nonprivate",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "3ZQU(2)(a)(iii) and (d) exclude obligations of a private nature.",
+      "boolean_inputs": [
+        "obligation",
+        "privateNature"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "obligation"
+          },
+          {
+            "not": {
+              "var": "privateNature"
+            }
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "39H",
+      "provision_key": "v3:6c6cbfe78798c4c5388ff1e85c6be261d31ba65e16d97cb1f3386622ff12fc1a",
+      "extractor_version": 5,
+      "excerpt_sha256": "868d97019dc5486413ef943242cb241d22184f75bfc5eedcffea2f72b24bd394",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 3A — Extra application of Crimes Act search warrant provisions / Subdivision B — Modifications / section 39H Major modifications—purposes for which things may be used and shared"
+    },
+    {
+      "id": "asic_39h_additional",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "3ZQU(4) adds the specified necessary purposes, including designated proceedings, complaint processes and decisions.",
+      "boolean_inputs": [
+        "seizedUnderPart",
+        "officer",
+        "coveredRecipient",
+        "necessary",
+        "listedAdditionalPurpose"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "seizedUnderPart"
+          },
+          {
+            "var": "officer"
+          },
+          {
+            "var": "coveredRecipient"
+          },
+          {
+            "var": "necessary"
+          },
+          {
+            "var": "listedAdditionalPurpose"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "39H",
+      "provision_key": "v3:6c6cbfe78798c4c5388ff1e85c6be261d31ba65e16d97cb1f3386622ff12fc1a",
+      "extractor_version": 5,
+      "excerpt_sha256": "868d97019dc5486413ef943242cb241d22184f75bfc5eedcffea2f72b24bd394",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 3A — Extra application of Crimes Act search warrant provisions / Subdivision B — Modifications / section 39H Major modifications—purposes for which things may be used and shared"
+    },
+    {
+      "id": "asic_39h_state_use",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "3ZQU(5) permits other use required or authorised by State or Territory law.",
+      "boolean_inputs": [
+        "seizedUnderPart",
+        "officer",
+        "stateLawRequiresOrAuthorises"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "seizedUnderPart"
+          },
+          {
+            "var": "officer"
+          },
+          {
+            "var": "stateLawRequiresOrAuthorises"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "39H",
+      "provision_key": "v3:6c6cbfe78798c4c5388ff1e85c6be261d31ba65e16d97cb1f3386622ff12fc1a",
+      "extractor_version": 5,
+      "excerpt_sha256": "868d97019dc5486413ef943242cb241d22184f75bfc5eedcffea2f72b24bd394",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 3A — Extra application of Crimes Act search warrant provisions / Subdivision B — Modifications / section 39H Major modifications—purposes for which things may be used and shared"
+    },
+    {
+      "id": "asic_39h_state_share",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "3ZQU(6) permits making available to another constable or Commonwealth officer as required or authorised by State or Territory law.",
+      "boolean_inputs": [
+        "seizedUnderPart",
+        "officer",
+        "otherOfficer",
+        "stateLawRequiresOrAuthorises"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "seizedUnderPart"
+          },
+          {
+            "var": "officer"
+          },
+          {
+            "var": "otherOfficer"
+          },
+          {
+            "var": "stateLawRequiresOrAuthorises"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "39H",
+      "provision_key": "v3:6c6cbfe78798c4c5388ff1e85c6be261d31ba65e16d97cb1f3386622ff12fc1a",
+      "extractor_version": 5,
+      "excerpt_sha256": "868d97019dc5486413ef943242cb241d22184f75bfc5eedcffea2f72b24bd394",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 3A — Extra application of Crimes Act search warrant provisions / Subdivision B — Modifications / section 39H Major modifications—purposes for which things may be used and shared"
+    },
+    {
+      "id": "asic_39h_preserve",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "3ZQU(7) preserves other Commonwealth laws requiring or authorising use or availability.",
+      "boolean_inputs": [
+        "otherCommonwealthLaw"
+      ],
+      "formula": {
+        "var": "otherCommonwealthLaw"
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "39H",
+      "provision_key": "v3:6c6cbfe78798c4c5388ff1e85c6be261d31ba65e16d97cb1f3386622ff12fc1a",
+      "extractor_version": 5,
+      "excerpt_sha256": "868d97019dc5486413ef943242cb241d22184f75bfc5eedcffea2f72b24bd394",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 3A — Extra application of Crimes Act search warrant provisions / Subdivision B — Modifications / section 39H Major modifications—purposes for which things may be used and shared"
+    },
+    {
+      "id": "asic_39h_foreign",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "3ZQU(8) permits availability to a foreign law-enforcement, intelligence or security agency for specified purposes or a foreign-law function or power.",
+      "boolean_inputs": [
+        "seizedUnderPart",
+        "officer",
+        "foreignAgency",
+        "coveredPurpose",
+        "foreignLawFunction"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "seizedUnderPart"
+          },
+          {
+            "var": "officer"
+          },
+          {
+            "var": "foreignAgency"
+          },
+          {
+            "or": [
+              {
+                "var": "coveredPurpose"
+              },
+              {
+                "var": "foreignLawFunction"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "39H",
+      "provision_key": "v3:6c6cbfe78798c4c5388ff1e85c6be261d31ba65e16d97cb1f3386622ff12fc1a",
+      "extractor_version": 5,
+      "excerpt_sha256": "868d97019dc5486413ef943242cb241d22184f75bfc5eedcffea2f72b24bd394",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 3A — Extra application of Crimes Act search warrant provisions / Subdivision B — Modifications / section 39H Major modifications—purposes for which things may be used and shared"
+    },
+    {
+      "id": "asic_39h_arrangement",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "3ZQU(9) does not prevent arrangements for the specified purposes and disposal; it does not confer ministerial power.",
+      "boolean_inputs": [
+        "ministerHasIndependentPower",
+        "stateOrTerritoryMinister",
+        "listedAgency",
+        "specifiedPurposes",
+        "disposalTerms"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "ministerHasIndependentPower"
+          },
+          {
+            "var": "stateOrTerritoryMinister"
+          },
+          {
+            "var": "listedAgency"
+          },
+          {
+            "var": "specifiedPurposes"
+          },
+          {
+            "var": "disposalTerms"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "39H",
+      "provision_key": "v3:6c6cbfe78798c4c5388ff1e85c6be261d31ba65e16d97cb1f3386622ff12fc1a",
+      "extractor_version": 5,
+      "excerpt_sha256": "868d97019dc5486413ef943242cb241d22184f75bfc5eedcffea2f72b24bd394",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 3A — Extra application of Crimes Act search warrant provisions / Subdivision B — Modifications / section 39H Major modifications—purposes for which things may be used and shared"
+    },
+    {
+      "id": "asic_39h_disapply",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "3ZQUA(1)–(3) disapplies other Commonwealth access requirements or permissions for covered private persons, subject to exceptions.",
+      "boolean_inputs": [
+        "otherCommonwealthLaw",
+        "requiresOrPermits",
+        "seizedOrRelevantData",
+        "personNotGovernmentOrRepresentative"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "otherCommonwealthLaw"
+          },
+          {
+            "var": "requiresOrPermits"
+          },
+          {
+            "var": "seizedOrRelevantData"
+          },
+          {
+            "var": "personNotGovernmentOrRepresentative"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "39H",
+      "provision_key": "v3:6c6cbfe78798c4c5388ff1e85c6be261d31ba65e16d97cb1f3386622ff12fc1a",
+      "extractor_version": 5,
+      "excerpt_sha256": "868d97019dc5486413ef943242cb241d22184f75bfc5eedcffea2f72b24bd394",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 3A — Extra application of Crimes Act search warrant provisions / Subdivision B — Modifications / section 39H Major modifications—purposes for which things may be used and shared"
+    },
+    {
+      "id": "asic_39h_court_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "3ZQUA(4) preserves court and tribunal powers and orders.",
+      "boolean_inputs": [
+        "courtOrTribunalPowerOrOrder"
+      ],
+      "formula": {
+        "var": "courtOrTribunalPowerOrOrder"
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "39H",
+      "provision_key": "v3:6c6cbfe78798c4c5388ff1e85c6be261d31ba65e16d97cb1f3386622ff12fc1a",
+      "extractor_version": 5,
+      "excerpt_sha256": "868d97019dc5486413ef943242cb241d22184f75bfc5eedcffea2f72b24bd394",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 3A — Extra application of Crimes Act search warrant provisions / Subdivision B — Modifications / section 39H Major modifications—purposes for which things may be used and shared"
+    },
+    {
+      "id": "asic_39h_foi",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "3ZQUA(5) preserves the operation of the Freedom of Information Act 1982.",
+      "boolean_inputs": [
+        "foiActOperation"
+      ],
+      "formula": {
+        "var": "foiActOperation"
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "39H",
+      "provision_key": "v3:6c6cbfe78798c4c5388ff1e85c6be261d31ba65e16d97cb1f3386622ff12fc1a",
+      "extractor_version": 5,
+      "excerpt_sha256": "868d97019dc5486413ef943242cb241d22184f75bfc5eedcffea2f72b24bd394",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 3A — Extra application of Crimes Act search warrant provisions / Subdivision B — Modifications / section 39H Major modifications—purposes for which things may be used and shared"
+    },
+    {
+      "id": "asic_39i_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The modifications apply to the applied provisions for 39D(1).",
+      "boolean_inputs": [
+        "for39D1"
+      ],
+      "formula": {
+        "var": "for39D1"
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "39I",
+      "provision_key": "v3:83fbf57e5f82fbfd576aa1bb0376a1a84049e598689548afee2efe7e7c0aae67",
+      "extractor_version": 5,
+      "excerpt_sha256": "75c2ade423a463647bb416d6b0dfaf3a8b68162d61752f7525c2bd84d32bea16",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 3A — Extra application of Crimes Act search warrant provisions / Subdivision B — Modifications / section 39I Minor modifications / subsection (1)"
+    },
+    {
+      "id": "asic_39i_only",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The modifications have no effect outside the specified application.",
+      "boolean_inputs": [
+        "for39D1"
+      ],
+      "formula": {
+        "var": "for39D1"
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "39I",
+      "provision_key": "v3:83fbf57e5f82fbfd576aa1bb0376a1a84049e598689548afee2efe7e7c0aae67",
+      "extractor_version": 5,
+      "excerpt_sha256": "75c2ade423a463647bb416d6b0dfaf3a8b68162d61752f7525c2bd84d32bea16",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 3A — Extra application of Crimes Act search warrant provisions / Subdivision B — Modifications / section 39I Minor modifications / subsection (2)"
+    },
+    {
+      "id": "asic_39i_agency",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The responsible agency is AFP or ASIC according to control of the data, device or thing.",
+      "boolean_inputs": [
+        "afpControl",
+        "asicControl"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "afpControl"
+          },
+          {
+            "var": "asicControl"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "39I",
+      "provision_key": "v3:83fbf57e5f82fbfd576aa1bb0376a1a84049e598689548afee2efe7e7c0aae67",
+      "extractor_version": 5,
+      "excerpt_sha256": "75c2ade423a463647bb416d6b0dfaf3a8b68162d61752f7525c2bd84d32bea16",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 3A — Extra application of Crimes Act search warrant provisions / Subdivision B — Modifications / section 39I Minor modifications / subsection (3)"
+    },
+    {
+      "id": "asic_39i_commissioner",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The responsible Commissioner is the AFP Commissioner or ASIC Chairperson according to control.",
+      "boolean_inputs": [
+        "afpControl",
+        "asicControl"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "afpControl"
+          },
+          {
+            "var": "asicControl"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "39I",
+      "provision_key": "v3:83fbf57e5f82fbfd576aa1bb0376a1a84049e598689548afee2efe7e7c0aae67",
+      "extractor_version": 5,
+      "excerpt_sha256": "75c2ade423a463647bb416d6b0dfaf3a8b68162d61752f7525c2bd84d32bea16",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 3A — Extra application of Crimes Act search warrant provisions / Subdivision B — Modifications / section 39I Minor modifications / subsection (3)"
+    },
+    {
+      "id": "asic_39i_omit",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For applied 3E, omit the subsection (1) note and the specified AFP membership words in subsection (4).",
+      "boolean_inputs": [
+        "forApplied3E"
+      ],
+      "formula": {
+        "var": "forApplied3E"
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "39I",
+      "provision_key": "v3:83fbf57e5f82fbfd576aa1bb0376a1a84049e598689548afee2efe7e7c0aae67",
+      "extractor_version": 5,
+      "excerpt_sha256": "75c2ade423a463647bb416d6b0dfaf3a8b68162d61752f7525c2bd84d32bea16",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 3A — Extra application of Crimes Act search warrant provisions / Subdivision B — Modifications / section 39I Minor modifications / subsection (4)"
+    },
+    {
+      "id": "asic_39i_references",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "In 3L(1B), 3LAA(3), 3ZQX and 3ZQZB, Commissioner and AFP references become responsible Commissioner and agency references respectively.",
+      "boolean_inputs": [
+        "listedReference"
+      ],
+      "formula": {
+        "var": "listedReference"
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "39I",
+      "provision_key": "v3:83fbf57e5f82fbfd576aa1bb0376a1a84049e598689548afee2efe7e7c0aae67",
+      "extractor_version": 5,
+      "excerpt_sha256": "75c2ade423a463647bb416d6b0dfaf3a8b68162d61752f7525c2bd84d32bea16",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 3A — Extra application of Crimes Act search warrant provisions / Subdivision B — Modifications / section 39I Minor modifications / subsection (5)"
     }
   ]
 }

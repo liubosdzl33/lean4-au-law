@@ -1,0 +1,46 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "122",
+  "provision_key": "v3:5bf0de7da009d0ea404999338e79d4d9ed45818ac84f3961e18da41a100b05a6",
+  "provision_sha256": "a063e86095f5f2e35912da3e5f53c36a30b91def11f0ba2dc2212c95b1405912",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "122": {
+      "start": 0,
+      "end": 338,
+      "sha256": "a063e86095f5f2e35912da3e5f53c36a30b91def11f0ba2dc2212c95b1405912"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_122_assist",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "agencyOrAuthority",
+        "servicesMadeAvailable",
+        "connectedFunctions"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "agencyOrAuthority"
+          },
+          {
+            "var": "servicesMadeAvailable"
+          },
+          {
+            "var": "connectedFunctions"
+          }
+        ]
+      },
+      "review_note": "Officers and employees of Commonwealth agencies or authorities whose services are made available in connection with ASIC functions assist ASIC.",
+      "passage_ids": [
+        "122"
+      ]
+    }
+  ]
+}

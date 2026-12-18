@@ -1,0 +1,94 @@
+{
+  "model_sha256": "713d7a79d62bcd6ed349c65df4120efe4130554a4cdb2a995b55e1f606f01e90",
+  "spec_sha256": {
+    "121": "0fe5eae83daa774931ca8112f090b15637960e9a44c276e5d940e5453f55c4f0",
+    "122": "35239c97502523382573cd547515e9f8f4221407b6d35daf45643df47c34e73e",
+    "122A": "4a07fe7e0c30072a7264d60d8e61f05f807e45fdc53bae1dca2c87e27f81be29",
+    "123": "826364c5069bf1177403e6bba25d6b37c2862d3ceb5f63faa38c04894d91ca08",
+    "125": "3521fe6ef819074506c6d8e2224dc0c4c547e83781d91af12078b6bb5df1c03b"
+  },
+  "draft_sha256": "3ad7a51f7f065718b3e46c3e25a82b812cd622cc7a480ab3957f7075ca984c1a",
+  "checks": [
+    {
+      "scenario": "engage121",
+      "assignments": 16
+    },
+    {
+      "scenario": "assist122",
+      "assignments": 8
+    },
+    {
+      "scenario": "determine122A",
+      "assignments": 8
+    },
+    {
+      "scenario": "interest123",
+      "assignments": 32
+    },
+    {
+      "scenario": "relationship123",
+      "assignments": 72
+    },
+    {
+      "scenario": "products123",
+      "assignments": 4
+    },
+    {
+      "scenario": "arrangement123",
+      "assignments": 4
+    },
+    {
+      "scenario": "timing123",
+      "assignments": 4
+    },
+    {
+      "scenario": "written123",
+      "assignments": 4
+    },
+    {
+      "scenario": "scope125",
+      "assignments": 128
+    },
+    {
+      "scenario": "notice125",
+      "assignments": 64
+    },
+    {
+      "scenario": "failure125",
+      "assignments": 8
+    },
+    {
+      "scenario": "penalty125",
+      "assignments": 1
+    }
+  ],
+  "draft_review": [
+    {
+      "provision": "121",
+      "note": "Consultants and service providers require suitable qualifications and experience and a written agreement."
+    },
+    {
+      "provision": "122",
+      "note": "The provision requires assistance by officers or employees whose services are made available for the relevant functions."
+    },
+    {
+      "provision": "122A",
+      "note": "A written determination may identify staff by a specified position and is a legislative instrument."
+    },
+    {
+      "provision": "123",
+      "note": "Disclosure is by members while the duty applies, including specified future relationships and arrangements. The draft incorrectly limits it to cessation."
+    },
+    {
+      "provision": "125",
+      "note": "The draft omits the role exclusions, forthwith notice and intentional or reckless failure to avoid conflict."
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 2393,
+    "generated_tokens": 777,
+    "load_duration_ns": 683255320,
+    "total_duration_ns": 8782454505
+  },
+  "limits": "Interest classifications, identification and conflict potential are supplied. Finite checks do not establish legal correctness."
+}

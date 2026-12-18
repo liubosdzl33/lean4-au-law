@@ -1,0 +1,156 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "125",
+  "provision_key": "v3:6f5965eb10bad95851bb6c6de22ee81f0a4ef6cddc4ae162f6ee79e2fb0dd3db",
+  "provision_sha256": "cafa86747f0c50907dc0365d523a74167191d058998bdda621da384d2520d092",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "125": {
+      "start": 0,
+      "end": 1133,
+      "sha256": "cafa86747f0c50907dc0365d523a74167191d058998bdda621da384d2520d092"
+    },
+    "125(1)": {
+      "start": 38,
+      "end": 766,
+      "sha256": "5ee82f7d55055ae397383486f690ba8cec525431655b0ed31317b9ef0e8b1969"
+    },
+    "125(2)": {
+      "start": 767,
+      "end": 965,
+      "sha256": "57d83f24f52b6a06b0bb3a57b5dbf0342d78063c05d62c4eee369a46f4ee8f06"
+    },
+    "125(3)": {
+      "start": 966,
+      "end": 1133,
+      "sha256": "08868f168c340cd6c63e38805490db375349c4af6ef2a0b762aadfeed42c3371"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_125_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "staff",
+        "excludedStaff",
+        "delegate",
+        "assistingDelegate",
+        "requiredConsider",
+        "conflictingInterest"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "and": [
+                  {
+                    "var": "staff"
+                  },
+                  {
+                    "not": {
+                      "var": "excludedStaff"
+                    }
+                  }
+                ]
+              },
+              {
+                "var": "delegate"
+              },
+              {
+                "var": "assistingDelegate"
+              }
+            ]
+          },
+          {
+            "var": "requiredConsider"
+          },
+          {
+            "var": "conflictingInterest"
+          }
+        ]
+      },
+      "review_note": "The notice and conflict rules apply to non-excluded staff, delegates or assistants required to consider a potentially conflicting interest.",
+      "passage_ids": [
+        "125(1)"
+      ]
+    },
+    {
+      "id": "asic_125_notice",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "scope",
+        "forthwith",
+        "written",
+        "statesMatterAndInterest",
+        "particulars"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "scope"
+          },
+          {
+            "var": "forthwith"
+          },
+          {
+            "var": "written"
+          },
+          {
+            "var": "statesMatterAndInterest"
+          },
+          {
+            "var": "particulars"
+          }
+        ]
+      },
+      "review_note": "A person in scope must forthwith give ASIC written notice stating the matter and interest and setting out particulars.",
+      "passage_ids": [
+        "125(2)"
+      ]
+    },
+    {
+      "id": "asic_125_failure",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "scope",
+        "failedAvoid",
+        "intentionallyOrRecklessly"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "scope"
+          },
+          {
+            "var": "failedAvoid"
+          },
+          {
+            "var": "intentionallyOrRecklessly"
+          }
+        ]
+      },
+      "review_note": "Intentional or reckless failure to do what is necessary to avoid the conflict is prohibited.",
+      "passage_ids": [
+        "125(3)"
+      ]
+    },
+    {
+      "id": "asic_125_penalty",
+      "kind": "reviewed_natural_constant",
+      "subsection": null,
+      "value": 1,
+      "unit": "years_imprisonment",
+      "review_note": "The penalty stated is one year imprisonment.",
+      "passage_ids": [
+        "125"
+      ]
+    }
+  ]
+}

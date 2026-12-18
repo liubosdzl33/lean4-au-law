@@ -1,0 +1,83 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "121",
+  "provision_key": "v3:7bf7081932fc1438d26f6085ac83df5afa0213725c655cbfcfebfa5b115b4b66",
+  "provision_sha256": "b2cf8451ac132c0bc30bd4cd298ac280dab873eda5aa54d9a633cd76922a1c3d",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "121": {
+      "start": 0,
+      "end": 428,
+      "sha256": "b2cf8451ac132c0bc30bd4cd298ac280dab873eda5aa54d9a633cd76922a1c3d"
+    },
+    "121(1)": {
+      "start": 21,
+      "end": 287,
+      "sha256": "c30d0c834f5b85aa4ddc1e3a3f6db21b68e2d4163a017442901dc46ad1a57369"
+    },
+    "121(2)": {
+      "start": 288,
+      "end": 428,
+      "sha256": "6dfdf9f23d445be867c4b2f9a7636779d12b07fd181aa566722bff0035397b3d"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_121_engage",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "chairOnBehalf",
+        "written",
+        "suitable",
+        "connectedFunctions"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "chairOnBehalf"
+          },
+          {
+            "var": "written"
+          },
+          {
+            "var": "suitable"
+          },
+          {
+            "var": "connectedFunctions"
+          }
+        ]
+      },
+      "review_note": "The Chairperson may engage suitably qualified and experienced consultants or service providers under written agreements.",
+      "passage_ids": [
+        "121(1)"
+      ]
+    },
+    {
+      "id": "asic_121_terms",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "engagedUnder1",
+        "chairDetermines"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "engagedUnder1"
+          },
+          {
+            "var": "chairDetermines"
+          }
+        ]
+      },
+      "review_note": "The Chairperson determines terms and conditions from time to time.",
+      "passage_ids": [
+        "121(2)"
+      ]
+    }
+  ]
+}

@@ -43431,6 +43431,131 @@
               "sha256": "c0b63e486163303a7e29fb359be2e69b79421f7acf13066bf8ab4babf5f2a130"
             }
           }
+        },
+        "121": {
+          "provision_key": "v3:7bf7081932fc1438d26f6085ac83df5afa0213725c655cbfcfebfa5b115b4b66",
+          "text_sha256": "b2cf8451ac132c0bc30bd4cd298ac280dab873eda5aa54d9a633cd76922a1c3d",
+          "passages": {
+            "121": {
+              "start": 0,
+              "end": 428,
+              "sha256": "b2cf8451ac132c0bc30bd4cd298ac280dab873eda5aa54d9a633cd76922a1c3d"
+            },
+            "121(1)": {
+              "start": 21,
+              "end": 287,
+              "sha256": "c30d0c834f5b85aa4ddc1e3a3f6db21b68e2d4163a017442901dc46ad1a57369"
+            },
+            "121(2)": {
+              "start": 288,
+              "end": 428,
+              "sha256": "6dfdf9f23d445be867c4b2f9a7636779d12b07fd181aa566722bff0035397b3d"
+            }
+          }
+        },
+        "122": {
+          "provision_key": "v3:5bf0de7da009d0ea404999338e79d4d9ed45818ac84f3961e18da41a100b05a6",
+          "text_sha256": "a063e86095f5f2e35912da3e5f53c36a30b91def11f0ba2dc2212c95b1405912",
+          "passages": {
+            "122": {
+              "start": 0,
+              "end": 338,
+              "sha256": "a063e86095f5f2e35912da3e5f53c36a30b91def11f0ba2dc2212c95b1405912"
+            }
+          }
+        },
+        "122A": {
+          "provision_key": "v3:3332d08e893bfa9f6fc0f360ba0562e71f298bfe05bf021d7c47aa5495077486",
+          "text_sha256": "43932f23f59f26418c083da10499497a3df274c38492f9e872b5e2d975ddfe72",
+          "passages": {
+            "122A": {
+              "start": 0,
+              "end": 372,
+              "sha256": "43932f23f59f26418c083da10499497a3df274c38492f9e872b5e2d975ddfe72"
+            },
+            "122A(1)": {
+              "start": 39,
+              "end": 165,
+              "sha256": "3a0116f1c838830cb6f540192d3b1378147e6ea05c898a934742993fa44a03bb"
+            },
+            "122A(2)": {
+              "start": 166,
+              "end": 302,
+              "sha256": "2732049877996e0025483dbc011039abbd7f0993fd6a79d9ef94a741b5418895"
+            },
+            "122A(3)": {
+              "start": 303,
+              "end": 372,
+              "sha256": "7f07e444a33002e9ee9ccfb343725cc50a5d4d97f8ecc7eaf07904eab6abedff"
+            }
+          }
+        },
+        "123": {
+          "provision_key": "v3:58f89e1958bd53fdbbb47cda86b81b245a662f604bbb46c1ee3c22da760276fc",
+          "text_sha256": "c53fbd903b8259d44e9886e4432163b93fbdc30340a3641656a64a60d9e95915",
+          "passages": {
+            "123": {
+              "start": 0,
+              "end": 1810,
+              "sha256": "c53fbd903b8259d44e9886e4432163b93fbdc30340a3641656a64a60d9e95915"
+            },
+            "123(1)": {
+              "start": 54,
+              "end": 916,
+              "sha256": "363c1929687e2a2d4e12be772d4d15a15773e1e017d044466edb5fe9203019ec"
+            },
+            "123(2)": {
+              "start": 917,
+              "end": 1146,
+              "sha256": "f1a69812f083de8fbfb778a5c8e3b72c9c3236099c26e3ecbed381301e2a8eef"
+            },
+            "123(3)": {
+              "start": 1147,
+              "end": 1268,
+              "sha256": "5e089f3562333b0b017ebeafc2c4c849a76545daa748b60b5dda5ab816e96116"
+            },
+            "123(4)": {
+              "start": 1269,
+              "end": 1417,
+              "sha256": "d2fb7d6977b5e0e1226c51daf6a4290277156d0b4ae17e47f716b4df1f1fe941"
+            },
+            "123(5)": {
+              "start": 1418,
+              "end": 1749,
+              "sha256": "58de0077c4f29ea31fc0833a4361c255b996b37a58190645083090181bc391d0"
+            },
+            "123(6)": {
+              "start": 1750,
+              "end": 1810,
+              "sha256": "b8fb9457359f28231808d38107792f72f45d0ba53e2dab651121d6c4707b8071"
+            }
+          }
+        },
+        "125": {
+          "provision_key": "v3:6f5965eb10bad95851bb6c6de22ee81f0a4ef6cddc4ae162f6ee79e2fb0dd3db",
+          "text_sha256": "cafa86747f0c50907dc0365d523a74167191d058998bdda621da384d2520d092",
+          "passages": {
+            "125": {
+              "start": 0,
+              "end": 1133,
+              "sha256": "cafa86747f0c50907dc0365d523a74167191d058998bdda621da384d2520d092"
+            },
+            "125(1)": {
+              "start": 38,
+              "end": 766,
+              "sha256": "5ee82f7d55055ae397383486f690ba8cec525431655b0ed31317b9ef0e8b1969"
+            },
+            "125(2)": {
+              "start": 767,
+              "end": 965,
+              "sha256": "57d83f24f52b6a06b0bb3a57b5dbf0342d78063c05d62c4eee369a46f4ee8f06"
+            },
+            "125(3)": {
+              "start": 966,
+              "end": 1133,
+              "sha256": "08868f168c340cd6c63e38805490db375349c4af6ef2a0b762aadfeed42c3371"
+            }
+          }
         }
       },
       "rule_passages": {
@@ -45823,6 +45948,57 @@
         ],
         "asic_120_protected": [
           "120(4)"
+        ],
+        "asic_121_engage": [
+          "121(1)"
+        ],
+        "asic_121_terms": [
+          "121(2)"
+        ],
+        "asic_122_assist": [
+          "122"
+        ],
+        "asic_122a_determine": [
+          "122A(1)"
+        ],
+        "asic_122a_position": [
+          "122A(2)"
+        ],
+        "asic_122a_instrument": [
+          "122A(3)"
+        ],
+        "asic_123_interest": [
+          "123(1)"
+        ],
+        "asic_123_regulated": [
+          "123(2)"
+        ],
+        "asic_123_products": [
+          "123(3)"
+        ],
+        "asic_123_relationship": [
+          "123(1)"
+        ],
+        "asic_123_arrangement": [
+          "123(1)"
+        ],
+        "asic_123_timing": [
+          "123(4)"
+        ],
+        "asic_123_written": [
+          "123(6)"
+        ],
+        "asic_125_scope": [
+          "125(1)"
+        ],
+        "asic_125_notice": [
+          "125(2)"
+        ],
+        "asic_125_failure": [
+          "125(3)"
+        ],
+        "asic_125_penalty": [
+          "125"
         ]
       }
     }

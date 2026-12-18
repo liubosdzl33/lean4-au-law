@@ -133,6 +133,8 @@ jobs:
           python3 tools/check_asic_member_conditions.py --check --verify-lean
           python3 tools/check_review_spec_links.py data/review_specs/asic_acting_staff_*.json
           python3 tools/check_asic_acting_staff.py --check --verify-lean
+          python3 tools/check_review_spec_links.py data/review_specs/asic_interests_staff_*.json
+          python3 tools/check_asic_interests_staff.py --check --verify-lean
       - name: Check federal acquisition queue and Judiciary Act jurisdiction
         run: |
           python3 -m tools.build_federal_acquisition_queue --check

@@ -15418,6 +15418,351 @@ theorem asic_120_protected_depends_on_period72Effect :
 theorem asic_120_protected_rejecting_assignment :
     asic_120_protected false false = false := rfl
 
+/- Reviewed on 2026-12-18. The Chairperson may engage suitably qualified and experienced consultants or service providers under written agreements.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 6 — ASIC’s staff / section 121 Consultants etc. / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: b2cf8451ac132c0bc30bd4cd298ac280dab873eda5aa54d9a633cd76922a1c3d. -/
+def asic_121_engage (chairOnBehalf written suitable connectedFunctions : Bool) : Bool :=
+  (chairOnBehalf && written && suitable && connectedFunctions)
+theorem asic_121_engage_satisfying_assignment :
+    asic_121_engage true true true true = true := rfl
+theorem asic_121_engage_depends_on_chairOnBehalf :
+    (asic_121_engage false true true true = false) ∧
+      asic_121_engage true true true true = true := by constructor <;> rfl
+theorem asic_121_engage_depends_on_written :
+    (asic_121_engage true false true true = false) ∧
+      asic_121_engage true true true true = true := by constructor <;> rfl
+theorem asic_121_engage_depends_on_suitable :
+    (asic_121_engage true true false true = false) ∧
+      asic_121_engage true true true true = true := by constructor <;> rfl
+theorem asic_121_engage_depends_on_connectedFunctions :
+    (asic_121_engage true true true false = false) ∧
+      asic_121_engage true true true true = true := by constructor <;> rfl
+theorem asic_121_engage_rejecting_assignment :
+    asic_121_engage false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The Chairperson determines terms and conditions from time to time.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 6 — ASIC’s staff / section 121 Consultants etc. / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: b2cf8451ac132c0bc30bd4cd298ac280dab873eda5aa54d9a633cd76922a1c3d. -/
+def asic_121_terms (engagedUnder1 chairDetermines : Bool) : Bool :=
+  (engagedUnder1 && chairDetermines)
+theorem asic_121_terms_satisfying_assignment :
+    asic_121_terms true true = true := rfl
+theorem asic_121_terms_depends_on_engagedUnder1 :
+    (asic_121_terms false true = false) ∧
+      asic_121_terms true true = true := by constructor <;> rfl
+theorem asic_121_terms_depends_on_chairDetermines :
+    (asic_121_terms true false = false) ∧
+      asic_121_terms true true = true := by constructor <;> rfl
+theorem asic_121_terms_rejecting_assignment :
+    asic_121_terms false false = false := rfl
+
+/- Reviewed on 2026-12-18. Officers and employees of Commonwealth agencies or authorities whose services are made available in connection with ASIC functions assist ASIC.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 6 — ASIC’s staff / section 122 Staff seconded to ASIC.
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: a063e86095f5f2e35912da3e5f53c36a30b91def11f0ba2dc2212c95b1405912. -/
+def asic_122_assist (agencyOrAuthority servicesMadeAvailable connectedFunctions : Bool) : Bool :=
+  (agencyOrAuthority && servicesMadeAvailable && connectedFunctions)
+theorem asic_122_assist_satisfying_assignment :
+    asic_122_assist true true true = true := rfl
+theorem asic_122_assist_depends_on_agencyOrAuthority :
+    (asic_122_assist false true true = false) ∧
+      asic_122_assist true true true = true := by constructor <;> rfl
+theorem asic_122_assist_depends_on_servicesMadeAvailable :
+    (asic_122_assist true false true = false) ∧
+      asic_122_assist true true true = true := by constructor <;> rfl
+theorem asic_122_assist_depends_on_connectedFunctions :
+    (asic_122_assist true true false = false) ∧
+      asic_122_assist true true true = true := by constructor <;> rfl
+theorem asic_122_assist_rejecting_assignment :
+    asic_122_assist false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The Chairperson may identify senior staff members by written instrument.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 6 — ASIC’s staff / section 122A Senior staff member determination / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 43932f23f59f26418c083da10499497a3df274c38492f9e872b5e2d975ddfe72. -/
+def asic_122a_determine (chair writtenInstrument staffMember : Bool) : Bool :=
+  (chair && writtenInstrument && staffMember)
+theorem asic_122a_determine_satisfying_assignment :
+    asic_122a_determine true true true = true := rfl
+theorem asic_122a_determine_depends_on_chair :
+    (asic_122a_determine false true true = false) ∧
+      asic_122a_determine true true true = true := by constructor <;> rfl
+theorem asic_122a_determine_depends_on_writtenInstrument :
+    (asic_122a_determine true false true = false) ∧
+      asic_122a_determine true true true = true := by constructor <;> rfl
+theorem asic_122a_determine_depends_on_staffMember :
+    (asic_122a_determine true true false = false) ∧
+      asic_122a_determine true true true = true := by constructor <;> rfl
+theorem asic_122a_determine_rejecting_assignment :
+    asic_122a_determine false false false = false := rfl
+
+/- Reviewed on 2026-12-18. A determination may identify a staff member holding or acting in a specified position.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 6 — ASIC’s staff / section 122A Senior staff member determination / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 43932f23f59f26418c083da10499497a3df274c38492f9e872b5e2d975ddfe72. -/
+def asic_122a_position (determination identifiesSpecifiedPosition : Bool) : Bool :=
+  (determination && identifiesSpecifiedPosition)
+theorem asic_122a_position_satisfying_assignment :
+    asic_122a_position true true = true := rfl
+theorem asic_122a_position_depends_on_determination :
+    (asic_122a_position false true = false) ∧
+      asic_122a_position true true = true := by constructor <;> rfl
+theorem asic_122a_position_depends_on_identifiesSpecifiedPosition :
+    (asic_122a_position true false = false) ∧
+      asic_122a_position true true = true := by constructor <;> rfl
+theorem asic_122a_position_rejecting_assignment :
+    asic_122a_position false false = false := rfl
+
+/- Reviewed on 2026-12-18. The determination is a legislative instrument.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 6 — ASIC’s staff / section 122A Senior staff member determination / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 43932f23f59f26418c083da10499497a3df274c38492f9e872b5e2d975ddfe72. -/
+def asic_122a_instrument (determinationUnder1 : Bool) : Bool :=
+  determinationUnder1
+theorem asic_122a_instrument_satisfying_assignment :
+    asic_122a_instrument true = true := rfl
+theorem asic_122a_instrument_depends_on_determinationUnder1 :
+    (asic_122a_instrument false = false) ∧
+      asic_122a_instrument true = true := by constructor <;> rfl
+theorem asic_122a_instrument_rejecting_assignment :
+    asic_122a_instrument false = false := rfl
+
+/- Reviewed on 2026-12-18. Members must disclose direct or indirect pecuniary interests in Australian businesses or ASIC-regulated interests.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 7 — Preventing conflicts of interest and misuse of information / Division 1 — Disclosure of interests / section 123 Members to disclose certain interests to Minister / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: c53fbd903b8259d44e9886e4432163b93fbdc30340a3641656a64a60d9e95915. -/
+def asic_123_interest (member pecuniary directOrIndirect australianBusiness regulatedInterest : Bool) : Bool :=
+  (member && pecuniary && directOrIndirect && (australianBusiness || regulatedInterest))
+theorem asic_123_interest_satisfying_assignment :
+    asic_123_interest true true true false true = true := rfl
+theorem asic_123_interest_depends_on_member :
+    (asic_123_interest false true true false true = false) ∧
+      asic_123_interest true true true false true = true := by constructor <;> rfl
+theorem asic_123_interest_depends_on_pecuniary :
+    (asic_123_interest true false true false true = false) ∧
+      asic_123_interest true true true false true = true := by constructor <;> rfl
+theorem asic_123_interest_depends_on_directOrIndirect :
+    (asic_123_interest true true false false true = false) ∧
+      asic_123_interest true true true false true = true := by constructor <;> rfl
+theorem asic_123_interest_depends_on_australianBusiness :
+    (asic_123_interest true true true false false = false) ∧
+      asic_123_interest true true true true false = true := by constructor <;> rfl
+theorem asic_123_interest_depends_on_regulatedInterest :
+    (asic_123_interest true true true false false = false) ∧
+      asic_123_interest true true true false true = true := by constructor <;> rfl
+theorem asic_123_interest_rejecting_assignment :
+    asic_123_interest false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. ASIC functions or powers over any aspect of acquisition, holding, disposal or provision of the interest or kind make it regulated.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 7 — Preventing conflicts of interest and misuse of information / Division 1 — Disclosure of interests / section 123 Members to disclose certain interests to Minister / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: c53fbd903b8259d44e9886e4432163b93fbdc30340a3641656a64a60d9e95915. -/
+def asic_123_regulated (functionOrPowerRelevantAspect : Bool) : Bool :=
+  functionOrPowerRelevantAspect
+theorem asic_123_regulated_satisfying_assignment :
+    asic_123_regulated true = true := rfl
+theorem asic_123_regulated_depends_on_functionOrPowerRelevantAspect :
+    (asic_123_regulated false = false) ∧
+      asic_123_regulated true = true := by constructor <;> rfl
+theorem asic_123_regulated_rejecting_assignment :
+    asic_123_regulated false = false := rfl
+
+/- Reviewed on 2026-12-18. An indirect pecuniary interest in financial products must identify the particular products.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 7 — Preventing conflicts of interest and misuse of information / Division 1 — Disclosure of interests / section 123 Members to disclose certain interests to Minister / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: c53fbd903b8259d44e9886e4432163b93fbdc30340a3641656a64a60d9e95915. -/
+def asic_123_products (indirectFinancialProducts identifiesProducts : Bool) : Bool :=
+  (indirectFinancialProducts && identifiesProducts)
+theorem asic_123_products_satisfying_assignment :
+    asic_123_products true true = true := rfl
+theorem asic_123_products_depends_on_indirectFinancialProducts :
+    (asic_123_products false true = false) ∧
+      asic_123_products true true = true := by constructor <;> rfl
+theorem asic_123_products_depends_on_identifiesProducts :
+    (asic_123_products true false = false) ∧
+      asic_123_products true true = true := by constructor <;> rfl
+theorem asic_123_products_rejecting_assignment :
+    asic_123_products false false = false := rfl
+
+/- Reviewed on 2026-12-18. Agreements, understandings and expectations of a resumed or new business relationship on leaving are disclosed, subject to subsection 5.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 7 — Preventing conflicts of interest and misuse of information / Division 1 — Disclosure of interests / section 123 Members to disclose certain interests to Minister / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: c53fbd903b8259d44e9886e4432163b93fbdc30340a3641656a64a60d9e95915. -/
+def asic_123_relationship (member relationshipOnLeaving qualifyingBasis identifiableIfNewExpectation : Bool) : Bool :=
+  (member && relationshipOnLeaving && qualifyingBasis && identifiableIfNewExpectation)
+theorem asic_123_relationship_satisfying_assignment :
+    asic_123_relationship true true true true = true := rfl
+theorem asic_123_relationship_depends_on_member :
+    (asic_123_relationship false true true true = false) ∧
+      asic_123_relationship true true true true = true := by constructor <;> rfl
+theorem asic_123_relationship_depends_on_relationshipOnLeaving :
+    (asic_123_relationship true false true true = false) ∧
+      asic_123_relationship true true true true = true := by constructor <;> rfl
+theorem asic_123_relationship_depends_on_qualifyingBasis :
+    (asic_123_relationship true true false true = false) ∧
+      asic_123_relationship true true true true = true := by constructor <;> rfl
+theorem asic_123_relationship_depends_on_identifiableIfNewExpectation :
+    (asic_123_relationship true true true false = false) ∧
+      asic_123_relationship true true true true = true := by constructor <;> rfl
+theorem asic_123_relationship_rejecting_assignment :
+    asic_123_relationship false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Severance or ongoing financial arrangements taking account of a disclosable relationship are covered.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 7 — Preventing conflicts of interest and misuse of information / Division 1 — Disclosure of interests / section 123 Members to disclose certain interests to Minister / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: c53fbd903b8259d44e9886e4432163b93fbdc30340a3641656a64a60d9e95915. -/
+def asic_123_arrangement (member financialArrangement takesAccountOfDisclosableRelationship : Bool) : Bool :=
+  (member && financialArrangement && takesAccountOfDisclosableRelationship)
+theorem asic_123_arrangement_satisfying_assignment :
+    asic_123_arrangement true true true = true := rfl
+theorem asic_123_arrangement_depends_on_member :
+    (asic_123_arrangement false true true = false) ∧
+      asic_123_arrangement true true true = true := by constructor <;> rfl
+theorem asic_123_arrangement_depends_on_financialArrangement :
+    (asic_123_arrangement true false true = false) ∧
+      asic_123_arrangement true true true = true := by constructor <;> rfl
+theorem asic_123_arrangement_depends_on_takesAccountOfDisclosableRelationship :
+    (asic_123_arrangement true true false = false) ∧
+      asic_123_arrangement true true true = true := by constructor <;> rfl
+theorem asic_123_arrangement_rejecting_assignment :
+    asic_123_arrangement false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Relationship and arrangement rules apply to events before or after appointment.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 7 — Preventing conflicts of interest and misuse of information / Division 1 — Disclosure of interests / section 123 Members to disclose certain interests to Minister / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: c53fbd903b8259d44e9886e4432163b93fbdc30340a3641656a64a60d9e95915. -/
+def asic_123_timing (beforeAppointment afterAppointment : Bool) : Bool :=
+  (beforeAppointment || afterAppointment)
+theorem asic_123_timing_satisfying_assignment :
+    asic_123_timing false true = true := rfl
+theorem asic_123_timing_depends_on_beforeAppointment :
+    (asic_123_timing false false = false) ∧
+      asic_123_timing true false = true := by constructor <;> rfl
+theorem asic_123_timing_depends_on_afterAppointment :
+    (asic_123_timing false false = false) ∧
+      asic_123_timing false true = true := by constructor <;> rfl
+theorem asic_123_timing_rejecting_assignment :
+    asic_123_timing false false = false := rfl
+
+/- Reviewed on 2026-12-18. Disclosure must be in writing to the Minister.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 7 — Preventing conflicts of interest and misuse of information / Division 1 — Disclosure of interests / section 123 Members to disclose certain interests to Minister / subsection (6).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: c53fbd903b8259d44e9886e4432163b93fbdc30340a3641656a64a60d9e95915. -/
+def asic_123_written (written toMinister : Bool) : Bool :=
+  (written && toMinister)
+theorem asic_123_written_satisfying_assignment :
+    asic_123_written true true = true := rfl
+theorem asic_123_written_depends_on_written :
+    (asic_123_written false true = false) ∧
+      asic_123_written true true = true := by constructor <;> rfl
+theorem asic_123_written_depends_on_toMinister :
+    (asic_123_written true false = false) ∧
+      asic_123_written true true = true := by constructor <;> rfl
+theorem asic_123_written_rejecting_assignment :
+    asic_123_written false false = false := rfl
+
+/- Reviewed on 2026-12-18. The notice and conflict rules apply to non-excluded staff, delegates or assistants required to consider a potentially conflicting interest.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 7 — Preventing conflicts of interest and misuse of information / Division 1 — Disclosure of interests / section 125 Notification of interests to ASIC / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: cafa86747f0c50907dc0365d523a74167191d058998bdda621da384d2520d092. -/
+def asic_125_scope (staff excludedStaff delegate assistingDelegate requiredConsider conflictingInterest : Bool) : Bool :=
+  (((staff && (!excludedStaff)) || delegate || assistingDelegate) && requiredConsider && conflictingInterest)
+theorem asic_125_scope_satisfying_assignment :
+    asic_125_scope false false false true true true = true := rfl
+theorem asic_125_scope_depends_on_staff :
+    (asic_125_scope false false false false true true = false) ∧
+      asic_125_scope true false false false true true = true := by constructor <;> rfl
+theorem asic_125_scope_depends_on_excludedStaff :
+    (asic_125_scope true false false false true true = true) ∧
+      asic_125_scope true true false false true true = false := by constructor <;> rfl
+theorem asic_125_scope_depends_on_delegate :
+    (asic_125_scope false false false false true true = false) ∧
+      asic_125_scope false false true false true true = true := by constructor <;> rfl
+theorem asic_125_scope_depends_on_assistingDelegate :
+    (asic_125_scope false false false false true true = false) ∧
+      asic_125_scope false false false true true true = true := by constructor <;> rfl
+theorem asic_125_scope_depends_on_requiredConsider :
+    (asic_125_scope false false false true false true = false) ∧
+      asic_125_scope false false false true true true = true := by constructor <;> rfl
+theorem asic_125_scope_depends_on_conflictingInterest :
+    (asic_125_scope false false false true true false = false) ∧
+      asic_125_scope false false false true true true = true := by constructor <;> rfl
+theorem asic_125_scope_rejecting_assignment :
+    asic_125_scope false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. A person in scope must forthwith give ASIC written notice stating the matter and interest and setting out particulars.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 7 — Preventing conflicts of interest and misuse of information / Division 1 — Disclosure of interests / section 125 Notification of interests to ASIC / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: cafa86747f0c50907dc0365d523a74167191d058998bdda621da384d2520d092. -/
+def asic_125_notice (scope forthwith written statesMatterAndInterest particulars : Bool) : Bool :=
+  (scope && forthwith && written && statesMatterAndInterest && particulars)
+theorem asic_125_notice_satisfying_assignment :
+    asic_125_notice true true true true true = true := rfl
+theorem asic_125_notice_depends_on_scope :
+    (asic_125_notice false true true true true = false) ∧
+      asic_125_notice true true true true true = true := by constructor <;> rfl
+theorem asic_125_notice_depends_on_forthwith :
+    (asic_125_notice true false true true true = false) ∧
+      asic_125_notice true true true true true = true := by constructor <;> rfl
+theorem asic_125_notice_depends_on_written :
+    (asic_125_notice true true false true true = false) ∧
+      asic_125_notice true true true true true = true := by constructor <;> rfl
+theorem asic_125_notice_depends_on_statesMatterAndInterest :
+    (asic_125_notice true true true false true = false) ∧
+      asic_125_notice true true true true true = true := by constructor <;> rfl
+theorem asic_125_notice_depends_on_particulars :
+    (asic_125_notice true true true true false = false) ∧
+      asic_125_notice true true true true true = true := by constructor <;> rfl
+theorem asic_125_notice_rejecting_assignment :
+    asic_125_notice false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Intentional or reckless failure to do what is necessary to avoid the conflict is prohibited.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 7 — Preventing conflicts of interest and misuse of information / Division 1 — Disclosure of interests / section 125 Notification of interests to ASIC / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: cafa86747f0c50907dc0365d523a74167191d058998bdda621da384d2520d092. -/
+def asic_125_failure (scope failedAvoid intentionallyOrRecklessly : Bool) : Bool :=
+  (scope && failedAvoid && intentionallyOrRecklessly)
+theorem asic_125_failure_satisfying_assignment :
+    asic_125_failure true true true = true := rfl
+theorem asic_125_failure_depends_on_scope :
+    (asic_125_failure false true true = false) ∧
+      asic_125_failure true true true = true := by constructor <;> rfl
+theorem asic_125_failure_depends_on_failedAvoid :
+    (asic_125_failure true false true = false) ∧
+      asic_125_failure true true true = true := by constructor <;> rfl
+theorem asic_125_failure_depends_on_intentionallyOrRecklessly :
+    (asic_125_failure true true false = false) ∧
+      asic_125_failure true true true = true := by constructor <;> rfl
+theorem asic_125_failure_rejecting_assignment :
+    asic_125_failure false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The penalty stated is one year imprisonment.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 7 — Preventing conflicts of interest and misuse of information / Division 1 — Disclosure of interests / section 125 Notification of interests to ASIC.
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: cafa86747f0c50907dc0365d523a74167191d058998bdda621da384d2520d092. -/
+/-- The source amount is expressed in years_imprisonment. -/
+def asic_125_penalty : Nat := 1
+theorem asic_125_penalty_equals_1 : asic_125_penalty = 1 := rfl
+
 def asic_12da_base_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
     match inputs with
@@ -24117,5 +24462,197 @@ theorem asic_120_protected_input_assignments_are_distinct : (booleanAssignments 
 theorem asic_120_protected_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
 theorem asic_120_protected_truth_table_true_count : booleanTrueCount asic_120_protected_truth_table = 1 := by decide
 theorem asic_120_protected_truth_table_false_count : booleanFalseCount asic_120_protected_truth_table = 3 := by decide
+
+def asic_121_engage_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [chairOnBehalf, written, suitable, connectedFunctions] =>
+        asic_121_engage chairOnBehalf written suitable connectedFunctions
+    | _ => false)
+theorem asic_121_engage_truth_table_row_count : asic_121_engage_truth_table.length = 16 := by simp [asic_121_engage_truth_table, booleanAssignments_length]
+theorem asic_121_engage_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem asic_121_engage_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem asic_121_engage_truth_table_true_count : booleanTrueCount asic_121_engage_truth_table = 1 := by decide
+theorem asic_121_engage_truth_table_false_count : booleanFalseCount asic_121_engage_truth_table = 15 := by decide
+
+def asic_121_terms_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [engagedUnder1, chairDetermines] =>
+        asic_121_terms engagedUnder1 chairDetermines
+    | _ => false)
+theorem asic_121_terms_truth_table_row_count : asic_121_terms_truth_table.length = 4 := by simp [asic_121_terms_truth_table, booleanAssignments_length]
+theorem asic_121_terms_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_121_terms_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_121_terms_truth_table_true_count : booleanTrueCount asic_121_terms_truth_table = 1 := by decide
+theorem asic_121_terms_truth_table_false_count : booleanFalseCount asic_121_terms_truth_table = 3 := by decide
+
+def asic_122_assist_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [agencyOrAuthority, servicesMadeAvailable, connectedFunctions] =>
+        asic_122_assist agencyOrAuthority servicesMadeAvailable connectedFunctions
+    | _ => false)
+theorem asic_122_assist_truth_table_row_count : asic_122_assist_truth_table.length = 8 := by simp [asic_122_assist_truth_table, booleanAssignments_length]
+theorem asic_122_assist_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_122_assist_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_122_assist_truth_table_true_count : booleanTrueCount asic_122_assist_truth_table = 1 := by decide
+theorem asic_122_assist_truth_table_false_count : booleanFalseCount asic_122_assist_truth_table = 7 := by decide
+
+def asic_122a_determine_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [chair, writtenInstrument, staffMember] =>
+        asic_122a_determine chair writtenInstrument staffMember
+    | _ => false)
+theorem asic_122a_determine_truth_table_row_count : asic_122a_determine_truth_table.length = 8 := by simp [asic_122a_determine_truth_table, booleanAssignments_length]
+theorem asic_122a_determine_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_122a_determine_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_122a_determine_truth_table_true_count : booleanTrueCount asic_122a_determine_truth_table = 1 := by decide
+theorem asic_122a_determine_truth_table_false_count : booleanFalseCount asic_122a_determine_truth_table = 7 := by decide
+
+def asic_122a_position_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [determination, identifiesSpecifiedPosition] =>
+        asic_122a_position determination identifiesSpecifiedPosition
+    | _ => false)
+theorem asic_122a_position_truth_table_row_count : asic_122a_position_truth_table.length = 4 := by simp [asic_122a_position_truth_table, booleanAssignments_length]
+theorem asic_122a_position_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_122a_position_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_122a_position_truth_table_true_count : booleanTrueCount asic_122a_position_truth_table = 1 := by decide
+theorem asic_122a_position_truth_table_false_count : booleanFalseCount asic_122a_position_truth_table = 3 := by decide
+
+def asic_122a_instrument_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [determinationUnder1] =>
+        asic_122a_instrument determinationUnder1
+    | _ => false)
+theorem asic_122a_instrument_truth_table_row_count : asic_122a_instrument_truth_table.length = 2 := by simp [asic_122a_instrument_truth_table, booleanAssignments_length]
+theorem asic_122a_instrument_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem asic_122a_instrument_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem asic_122a_instrument_truth_table_true_count : booleanTrueCount asic_122a_instrument_truth_table = 1 := by decide
+theorem asic_122a_instrument_truth_table_false_count : booleanFalseCount asic_122a_instrument_truth_table = 1 := by decide
+
+def asic_123_interest_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [member, pecuniary, directOrIndirect, australianBusiness, regulatedInterest] =>
+        asic_123_interest member pecuniary directOrIndirect australianBusiness regulatedInterest
+    | _ => false)
+theorem asic_123_interest_truth_table_row_count : asic_123_interest_truth_table.length = 32 := by simp [asic_123_interest_truth_table, booleanAssignments_length]
+theorem asic_123_interest_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem asic_123_interest_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem asic_123_interest_truth_table_true_count : booleanTrueCount asic_123_interest_truth_table = 3 := by decide
+theorem asic_123_interest_truth_table_false_count : booleanFalseCount asic_123_interest_truth_table = 29 := by decide
+
+def asic_123_regulated_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [functionOrPowerRelevantAspect] =>
+        asic_123_regulated functionOrPowerRelevantAspect
+    | _ => false)
+theorem asic_123_regulated_truth_table_row_count : asic_123_regulated_truth_table.length = 2 := by simp [asic_123_regulated_truth_table, booleanAssignments_length]
+theorem asic_123_regulated_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem asic_123_regulated_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem asic_123_regulated_truth_table_true_count : booleanTrueCount asic_123_regulated_truth_table = 1 := by decide
+theorem asic_123_regulated_truth_table_false_count : booleanFalseCount asic_123_regulated_truth_table = 1 := by decide
+
+def asic_123_products_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [indirectFinancialProducts, identifiesProducts] =>
+        asic_123_products indirectFinancialProducts identifiesProducts
+    | _ => false)
+theorem asic_123_products_truth_table_row_count : asic_123_products_truth_table.length = 4 := by simp [asic_123_products_truth_table, booleanAssignments_length]
+theorem asic_123_products_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_123_products_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_123_products_truth_table_true_count : booleanTrueCount asic_123_products_truth_table = 1 := by decide
+theorem asic_123_products_truth_table_false_count : booleanFalseCount asic_123_products_truth_table = 3 := by decide
+
+def asic_123_relationship_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [member, relationshipOnLeaving, qualifyingBasis, identifiableIfNewExpectation] =>
+        asic_123_relationship member relationshipOnLeaving qualifyingBasis identifiableIfNewExpectation
+    | _ => false)
+theorem asic_123_relationship_truth_table_row_count : asic_123_relationship_truth_table.length = 16 := by simp [asic_123_relationship_truth_table, booleanAssignments_length]
+theorem asic_123_relationship_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem asic_123_relationship_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem asic_123_relationship_truth_table_true_count : booleanTrueCount asic_123_relationship_truth_table = 1 := by decide
+theorem asic_123_relationship_truth_table_false_count : booleanFalseCount asic_123_relationship_truth_table = 15 := by decide
+
+def asic_123_arrangement_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [member, financialArrangement, takesAccountOfDisclosableRelationship] =>
+        asic_123_arrangement member financialArrangement takesAccountOfDisclosableRelationship
+    | _ => false)
+theorem asic_123_arrangement_truth_table_row_count : asic_123_arrangement_truth_table.length = 8 := by simp [asic_123_arrangement_truth_table, booleanAssignments_length]
+theorem asic_123_arrangement_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_123_arrangement_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_123_arrangement_truth_table_true_count : booleanTrueCount asic_123_arrangement_truth_table = 1 := by decide
+theorem asic_123_arrangement_truth_table_false_count : booleanFalseCount asic_123_arrangement_truth_table = 7 := by decide
+
+def asic_123_timing_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [beforeAppointment, afterAppointment] =>
+        asic_123_timing beforeAppointment afterAppointment
+    | _ => false)
+theorem asic_123_timing_truth_table_row_count : asic_123_timing_truth_table.length = 4 := by simp [asic_123_timing_truth_table, booleanAssignments_length]
+theorem asic_123_timing_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_123_timing_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_123_timing_truth_table_true_count : booleanTrueCount asic_123_timing_truth_table = 3 := by decide
+theorem asic_123_timing_truth_table_false_count : booleanFalseCount asic_123_timing_truth_table = 1 := by decide
+
+def asic_123_written_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [written, toMinister] =>
+        asic_123_written written toMinister
+    | _ => false)
+theorem asic_123_written_truth_table_row_count : asic_123_written_truth_table.length = 4 := by simp [asic_123_written_truth_table, booleanAssignments_length]
+theorem asic_123_written_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_123_written_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_123_written_truth_table_true_count : booleanTrueCount asic_123_written_truth_table = 1 := by decide
+theorem asic_123_written_truth_table_false_count : booleanFalseCount asic_123_written_truth_table = 3 := by decide
+
+def asic_125_scope_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [staff, excludedStaff, delegate, assistingDelegate, requiredConsider, conflictingInterest] =>
+        asic_125_scope staff excludedStaff delegate assistingDelegate requiredConsider conflictingInterest
+    | _ => false)
+theorem asic_125_scope_truth_table_row_count : asic_125_scope_truth_table.length = 64 := by simp [asic_125_scope_truth_table, booleanAssignments_length]
+theorem asic_125_scope_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem asic_125_scope_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem asic_125_scope_truth_table_true_count : booleanTrueCount asic_125_scope_truth_table = 13 := by decide
+theorem asic_125_scope_truth_table_false_count : booleanFalseCount asic_125_scope_truth_table = 51 := by decide
+
+def asic_125_notice_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [scope, forthwith, written, statesMatterAndInterest, particulars] =>
+        asic_125_notice scope forthwith written statesMatterAndInterest particulars
+    | _ => false)
+theorem asic_125_notice_truth_table_row_count : asic_125_notice_truth_table.length = 32 := by simp [asic_125_notice_truth_table, booleanAssignments_length]
+theorem asic_125_notice_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem asic_125_notice_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem asic_125_notice_truth_table_true_count : booleanTrueCount asic_125_notice_truth_table = 1 := by decide
+theorem asic_125_notice_truth_table_false_count : booleanFalseCount asic_125_notice_truth_table = 31 := by decide
+
+def asic_125_failure_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [scope, failedAvoid, intentionallyOrRecklessly] =>
+        asic_125_failure scope failedAvoid intentionallyOrRecklessly
+    | _ => false)
+theorem asic_125_failure_truth_table_row_count : asic_125_failure_truth_table.length = 8 := by simp [asic_125_failure_truth_table, booleanAssignments_length]
+theorem asic_125_failure_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_125_failure_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_125_failure_truth_table_true_count : booleanTrueCount asic_125_failure_truth_table = 1 := by decide
+theorem asic_125_failure_truth_table_false_count : booleanFalseCount asic_125_failure_truth_table = 7 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

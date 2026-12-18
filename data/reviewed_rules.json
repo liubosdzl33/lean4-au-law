@@ -181611,6 +181611,506 @@
       "excerpt_sha256": "290985b41d1147ca4837409515bfea680fb09402679577f93d5225246079b1c8",
       "reviewed_on": "2026-12-18",
       "locator": "Part 6 — ASIC’s staff / section 120 Staff / subsection (4)"
+    },
+    {
+      "id": "asic_121_engage",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Chairperson may engage suitably qualified and experienced consultants or service providers under written agreements.",
+      "boolean_inputs": [
+        "chairOnBehalf",
+        "written",
+        "suitable",
+        "connectedFunctions"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "chairOnBehalf"
+          },
+          {
+            "var": "written"
+          },
+          {
+            "var": "suitable"
+          },
+          {
+            "var": "connectedFunctions"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "121",
+      "provision_key": "v3:7bf7081932fc1438d26f6085ac83df5afa0213725c655cbfcfebfa5b115b4b66",
+      "extractor_version": 5,
+      "excerpt_sha256": "b2cf8451ac132c0bc30bd4cd298ac280dab873eda5aa54d9a633cd76922a1c3d",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 6 — ASIC’s staff / section 121 Consultants etc. / subsection (1)"
+    },
+    {
+      "id": "asic_121_terms",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Chairperson determines terms and conditions from time to time.",
+      "boolean_inputs": [
+        "engagedUnder1",
+        "chairDetermines"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "engagedUnder1"
+          },
+          {
+            "var": "chairDetermines"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "121",
+      "provision_key": "v3:7bf7081932fc1438d26f6085ac83df5afa0213725c655cbfcfebfa5b115b4b66",
+      "extractor_version": 5,
+      "excerpt_sha256": "b2cf8451ac132c0bc30bd4cd298ac280dab873eda5aa54d9a633cd76922a1c3d",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 6 — ASIC’s staff / section 121 Consultants etc. / subsection (2)"
+    },
+    {
+      "id": "asic_122_assist",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Officers and employees of Commonwealth agencies or authorities whose services are made available in connection with ASIC functions assist ASIC.",
+      "boolean_inputs": [
+        "agencyOrAuthority",
+        "servicesMadeAvailable",
+        "connectedFunctions"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "agencyOrAuthority"
+          },
+          {
+            "var": "servicesMadeAvailable"
+          },
+          {
+            "var": "connectedFunctions"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "122",
+      "provision_key": "v3:5bf0de7da009d0ea404999338e79d4d9ed45818ac84f3961e18da41a100b05a6",
+      "extractor_version": 5,
+      "excerpt_sha256": "a063e86095f5f2e35912da3e5f53c36a30b91def11f0ba2dc2212c95b1405912",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 6 — ASIC’s staff / section 122 Staff seconded to ASIC"
+    },
+    {
+      "id": "asic_122a_determine",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Chairperson may identify senior staff members by written instrument.",
+      "boolean_inputs": [
+        "chair",
+        "writtenInstrument",
+        "staffMember"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "chair"
+          },
+          {
+            "var": "writtenInstrument"
+          },
+          {
+            "var": "staffMember"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "122A",
+      "provision_key": "v3:3332d08e893bfa9f6fc0f360ba0562e71f298bfe05bf021d7c47aa5495077486",
+      "extractor_version": 5,
+      "excerpt_sha256": "43932f23f59f26418c083da10499497a3df274c38492f9e872b5e2d975ddfe72",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 6 — ASIC’s staff / section 122A Senior staff member determination / subsection (1)"
+    },
+    {
+      "id": "asic_122a_position",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A determination may identify a staff member holding or acting in a specified position.",
+      "boolean_inputs": [
+        "determination",
+        "identifiesSpecifiedPosition"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "determination"
+          },
+          {
+            "var": "identifiesSpecifiedPosition"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "122A",
+      "provision_key": "v3:3332d08e893bfa9f6fc0f360ba0562e71f298bfe05bf021d7c47aa5495077486",
+      "extractor_version": 5,
+      "excerpt_sha256": "43932f23f59f26418c083da10499497a3df274c38492f9e872b5e2d975ddfe72",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 6 — ASIC’s staff / section 122A Senior staff member determination / subsection (2)"
+    },
+    {
+      "id": "asic_122a_instrument",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The determination is a legislative instrument.",
+      "boolean_inputs": [
+        "determinationUnder1"
+      ],
+      "formula": {
+        "var": "determinationUnder1"
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "122A",
+      "provision_key": "v3:3332d08e893bfa9f6fc0f360ba0562e71f298bfe05bf021d7c47aa5495077486",
+      "extractor_version": 5,
+      "excerpt_sha256": "43932f23f59f26418c083da10499497a3df274c38492f9e872b5e2d975ddfe72",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 6 — ASIC’s staff / section 122A Senior staff member determination / subsection (3)"
+    },
+    {
+      "id": "asic_123_interest",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Members must disclose direct or indirect pecuniary interests in Australian businesses or ASIC-regulated interests.",
+      "boolean_inputs": [
+        "member",
+        "pecuniary",
+        "directOrIndirect",
+        "australianBusiness",
+        "regulatedInterest"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "member"
+          },
+          {
+            "var": "pecuniary"
+          },
+          {
+            "var": "directOrIndirect"
+          },
+          {
+            "or": [
+              {
+                "var": "australianBusiness"
+              },
+              {
+                "var": "regulatedInterest"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "123",
+      "provision_key": "v3:58f89e1958bd53fdbbb47cda86b81b245a662f604bbb46c1ee3c22da760276fc",
+      "extractor_version": 5,
+      "excerpt_sha256": "c53fbd903b8259d44e9886e4432163b93fbdc30340a3641656a64a60d9e95915",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 7 — Preventing conflicts of interest and misuse of information / Division 1 — Disclosure of interests / section 123 Members to disclose certain interests to Minister / subsection (1)"
+    },
+    {
+      "id": "asic_123_regulated",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "ASIC functions or powers over any aspect of acquisition, holding, disposal or provision of the interest or kind make it regulated.",
+      "boolean_inputs": [
+        "functionOrPowerRelevantAspect"
+      ],
+      "formula": {
+        "var": "functionOrPowerRelevantAspect"
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "123",
+      "provision_key": "v3:58f89e1958bd53fdbbb47cda86b81b245a662f604bbb46c1ee3c22da760276fc",
+      "extractor_version": 5,
+      "excerpt_sha256": "c53fbd903b8259d44e9886e4432163b93fbdc30340a3641656a64a60d9e95915",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 7 — Preventing conflicts of interest and misuse of information / Division 1 — Disclosure of interests / section 123 Members to disclose certain interests to Minister / subsection (2)"
+    },
+    {
+      "id": "asic_123_products",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An indirect pecuniary interest in financial products must identify the particular products.",
+      "boolean_inputs": [
+        "indirectFinancialProducts",
+        "identifiesProducts"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "indirectFinancialProducts"
+          },
+          {
+            "var": "identifiesProducts"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "123",
+      "provision_key": "v3:58f89e1958bd53fdbbb47cda86b81b245a662f604bbb46c1ee3c22da760276fc",
+      "extractor_version": 5,
+      "excerpt_sha256": "c53fbd903b8259d44e9886e4432163b93fbdc30340a3641656a64a60d9e95915",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 7 — Preventing conflicts of interest and misuse of information / Division 1 — Disclosure of interests / section 123 Members to disclose certain interests to Minister / subsection (3)"
+    },
+    {
+      "id": "asic_123_relationship",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Agreements, understandings and expectations of a resumed or new business relationship on leaving are disclosed, subject to subsection 5.",
+      "boolean_inputs": [
+        "member",
+        "relationshipOnLeaving",
+        "qualifyingBasis",
+        "identifiableIfNewExpectation"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "member"
+          },
+          {
+            "var": "relationshipOnLeaving"
+          },
+          {
+            "var": "qualifyingBasis"
+          },
+          {
+            "var": "identifiableIfNewExpectation"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "123",
+      "provision_key": "v3:58f89e1958bd53fdbbb47cda86b81b245a662f604bbb46c1ee3c22da760276fc",
+      "extractor_version": 5,
+      "excerpt_sha256": "c53fbd903b8259d44e9886e4432163b93fbdc30340a3641656a64a60d9e95915",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 7 — Preventing conflicts of interest and misuse of information / Division 1 — Disclosure of interests / section 123 Members to disclose certain interests to Minister / subsection (1)"
+    },
+    {
+      "id": "asic_123_arrangement",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Severance or ongoing financial arrangements taking account of a disclosable relationship are covered.",
+      "boolean_inputs": [
+        "member",
+        "financialArrangement",
+        "takesAccountOfDisclosableRelationship"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "member"
+          },
+          {
+            "var": "financialArrangement"
+          },
+          {
+            "var": "takesAccountOfDisclosableRelationship"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "123",
+      "provision_key": "v3:58f89e1958bd53fdbbb47cda86b81b245a662f604bbb46c1ee3c22da760276fc",
+      "extractor_version": 5,
+      "excerpt_sha256": "c53fbd903b8259d44e9886e4432163b93fbdc30340a3641656a64a60d9e95915",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 7 — Preventing conflicts of interest and misuse of information / Division 1 — Disclosure of interests / section 123 Members to disclose certain interests to Minister / subsection (1)"
+    },
+    {
+      "id": "asic_123_timing",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Relationship and arrangement rules apply to events before or after appointment.",
+      "boolean_inputs": [
+        "beforeAppointment",
+        "afterAppointment"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "beforeAppointment"
+          },
+          {
+            "var": "afterAppointment"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "123",
+      "provision_key": "v3:58f89e1958bd53fdbbb47cda86b81b245a662f604bbb46c1ee3c22da760276fc",
+      "extractor_version": 5,
+      "excerpt_sha256": "c53fbd903b8259d44e9886e4432163b93fbdc30340a3641656a64a60d9e95915",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 7 — Preventing conflicts of interest and misuse of information / Division 1 — Disclosure of interests / section 123 Members to disclose certain interests to Minister / subsection (4)"
+    },
+    {
+      "id": "asic_123_written",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Disclosure must be in writing to the Minister.",
+      "boolean_inputs": [
+        "written",
+        "toMinister"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "written"
+          },
+          {
+            "var": "toMinister"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "123",
+      "provision_key": "v3:58f89e1958bd53fdbbb47cda86b81b245a662f604bbb46c1ee3c22da760276fc",
+      "extractor_version": 5,
+      "excerpt_sha256": "c53fbd903b8259d44e9886e4432163b93fbdc30340a3641656a64a60d9e95915",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 7 — Preventing conflicts of interest and misuse of information / Division 1 — Disclosure of interests / section 123 Members to disclose certain interests to Minister / subsection (6)"
+    },
+    {
+      "id": "asic_125_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The notice and conflict rules apply to non-excluded staff, delegates or assistants required to consider a potentially conflicting interest.",
+      "boolean_inputs": [
+        "staff",
+        "excludedStaff",
+        "delegate",
+        "assistingDelegate",
+        "requiredConsider",
+        "conflictingInterest"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "and": [
+                  {
+                    "var": "staff"
+                  },
+                  {
+                    "not": {
+                      "var": "excludedStaff"
+                    }
+                  }
+                ]
+              },
+              {
+                "var": "delegate"
+              },
+              {
+                "var": "assistingDelegate"
+              }
+            ]
+          },
+          {
+            "var": "requiredConsider"
+          },
+          {
+            "var": "conflictingInterest"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "125",
+      "provision_key": "v3:6f5965eb10bad95851bb6c6de22ee81f0a4ef6cddc4ae162f6ee79e2fb0dd3db",
+      "extractor_version": 5,
+      "excerpt_sha256": "cafa86747f0c50907dc0365d523a74167191d058998bdda621da384d2520d092",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 7 — Preventing conflicts of interest and misuse of information / Division 1 — Disclosure of interests / section 125 Notification of interests to ASIC / subsection (1)"
+    },
+    {
+      "id": "asic_125_notice",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A person in scope must forthwith give ASIC written notice stating the matter and interest and setting out particulars.",
+      "boolean_inputs": [
+        "scope",
+        "forthwith",
+        "written",
+        "statesMatterAndInterest",
+        "particulars"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "scope"
+          },
+          {
+            "var": "forthwith"
+          },
+          {
+            "var": "written"
+          },
+          {
+            "var": "statesMatterAndInterest"
+          },
+          {
+            "var": "particulars"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "125",
+      "provision_key": "v3:6f5965eb10bad95851bb6c6de22ee81f0a4ef6cddc4ae162f6ee79e2fb0dd3db",
+      "extractor_version": 5,
+      "excerpt_sha256": "cafa86747f0c50907dc0365d523a74167191d058998bdda621da384d2520d092",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 7 — Preventing conflicts of interest and misuse of information / Division 1 — Disclosure of interests / section 125 Notification of interests to ASIC / subsection (2)"
+    },
+    {
+      "id": "asic_125_failure",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Intentional or reckless failure to do what is necessary to avoid the conflict is prohibited.",
+      "boolean_inputs": [
+        "scope",
+        "failedAvoid",
+        "intentionallyOrRecklessly"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "scope"
+          },
+          {
+            "var": "failedAvoid"
+          },
+          {
+            "var": "intentionallyOrRecklessly"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "125",
+      "provision_key": "v3:6f5965eb10bad95851bb6c6de22ee81f0a4ef6cddc4ae162f6ee79e2fb0dd3db",
+      "extractor_version": 5,
+      "excerpt_sha256": "cafa86747f0c50907dc0365d523a74167191d058998bdda621da384d2520d092",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 7 — Preventing conflicts of interest and misuse of information / Division 1 — Disclosure of interests / section 125 Notification of interests to ASIC / subsection (3)"
+    },
+    {
+      "id": "asic_125_penalty",
+      "kind": "reviewed_natural_constant",
+      "review_note": "The penalty stated is one year imprisonment.",
+      "unit": "years_imprisonment",
+      "value": 1,
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "125",
+      "provision_key": "v3:6f5965eb10bad95851bb6c6de22ee81f0a4ef6cddc4ae162f6ee79e2fb0dd3db",
+      "extractor_version": 5,
+      "excerpt_sha256": "cafa86747f0c50907dc0365d523a74167191d058998bdda621da384d2520d092",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 7 — Preventing conflicts of interest and misuse of information / Division 1 — Disclosure of interests / section 125 Notification of interests to ASIC"
     }
   ]
 }

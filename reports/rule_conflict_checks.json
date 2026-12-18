@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "aff2c88498d5eedd95a57aa001281175fc1959501c94f13caaed1e97dfc12d80",
+  "scenarios_sha256": "a2b80f5295ed26d7283480f9720fa68cfabd29f503f596c19bbdadf871efa55f",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -22564,6 +22564,177 @@
           "source_key": "australian-securities-and-investments-commission-act-2001",
           "provision": "120",
           "sha256": "4d179331231ba7fc1f2766bdb54af5d01dfd74a3d6d2fac6cc6ba5d8d4d018d0"
+        }
+      ]
+    },
+    {
+      "id": "asic-consultant-writing",
+      "interpretation": "Engagement requires a written agreement.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 1,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_121_engage",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "121",
+          "sha256": "c79ad59574b01ee77e705fc0b046cb0209f40e84c4219d4fc31a199514ba1d9c"
+        }
+      ]
+    },
+    {
+      "id": "asic-senior-instrument",
+      "interpretation": "Senior staff determination requires a written instrument.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_122a_determine",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "122A",
+          "sha256": "0eedc63b2c957e097d870759a1588266be3480452dce2139e0e1ff084a66ffef"
+        }
+      ]
+    },
+    {
+      "id": "asic-interest-pecuniary",
+      "interpretation": "The interest route in subsection 1 requires a pecuniary interest.",
+      "expect": "disjoint",
+      "assignments": 32,
+      "enabled": 3,
+      "barred": 16,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_123_interest",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "123",
+          "sha256": "6605045b559676c3239f7c0e7bca76068954d1e915cfee162eddbe5a9a3207ea"
+        }
+      ]
+    },
+    {
+      "id": "asic-products-identified",
+      "interpretation": "Particular products must be identified for an indirect financial-product interest.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_123_products",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "123",
+          "sha256": "0c96e2fdccfea6b026d2bfede12d8eeaed913af5de678508a5f96f9e84de5b79"
+        }
+      ]
+    },
+    {
+      "id": "asic-relationship-identification",
+      "interpretation": "A new-relationship expectation requires an identifiable party.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 1,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_123_relationship",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "123",
+          "sha256": "eab68e49c43292219c4b3dd195ffc15daf1fea7cf55513cca1c21a12bcd5d7b6"
+        }
+      ]
+    },
+    {
+      "id": "asic-disclosure-writing",
+      "interpretation": "Section 123 disclosure must be written.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_123_written",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "123",
+          "sha256": "80992146de37f8140ec955e81357126a019cd0927d84acc09cff452e8ff36b44"
+        }
+      ]
+    },
+    {
+      "id": "asic-conflict-required",
+      "interpretation": "Section 125 requires the person to be required to consider the matter.",
+      "expect": "disjoint",
+      "assignments": 64,
+      "enabled": 13,
+      "barred": 32,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_125_scope",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "125",
+          "sha256": "2a926227c08357d2581c723af0917f99208ee3075fa8740b0c42b79653a46918"
+        }
+      ]
+    },
+    {
+      "id": "asic-conflict-notice",
+      "interpretation": "The notice must be given forthwith.",
+      "expect": "disjoint",
+      "assignments": 32,
+      "enabled": 1,
+      "barred": 16,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_125_notice",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "125",
+          "sha256": "58031156d60dac239d45ff057da986b919a1aa8120c95728e6658a6500cd4e1e"
+        }
+      ]
+    },
+    {
+      "id": "asic-conflict-failure",
+      "interpretation": "The prohibited failure must be intentional or reckless.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_125_failure",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "125",
+          "sha256": "50fe481ff04e8ffa1bd8b5a1f71a8fcbb7c43c68315446295df8174b23227305"
         }
       ]
     }

@@ -37772,6 +37772,313 @@
       },
       "expect": "disjoint",
       "interpretation": "Transferred terms are protected during the applicable statutory period."
+    },
+    {
+      "id": "asic-consultant-writing",
+      "variables": [
+        "chair",
+        "written",
+        "suitable",
+        "connected"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_121_engage",
+          "inputs": {
+            "chairOnBehalf": {
+              "var": "chair"
+            },
+            "written": {
+              "var": "written"
+            },
+            "suitable": {
+              "var": "suitable"
+            },
+            "connectedFunctions": {
+              "var": "connected"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "written"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Engagement requires a written agreement."
+    },
+    {
+      "id": "asic-senior-instrument",
+      "variables": [
+        "chair",
+        "written",
+        "staff"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_122a_determine",
+          "inputs": {
+            "chair": {
+              "var": "chair"
+            },
+            "writtenInstrument": {
+              "var": "written"
+            },
+            "staffMember": {
+              "var": "staff"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "written"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Senior staff determination requires a written instrument."
+    },
+    {
+      "id": "asic-interest-pecuniary",
+      "variables": [
+        "member",
+        "pecuniary",
+        "direct",
+        "business",
+        "regulated"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_123_interest",
+          "inputs": {
+            "member": {
+              "var": "member"
+            },
+            "pecuniary": {
+              "var": "pecuniary"
+            },
+            "directOrIndirect": {
+              "var": "direct"
+            },
+            "australianBusiness": {
+              "var": "business"
+            },
+            "regulatedInterest": {
+              "var": "regulated"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "pecuniary"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The interest route in subsection 1 requires a pecuniary interest."
+    },
+    {
+      "id": "asic-products-identified",
+      "variables": [
+        "indirect",
+        "identifies"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_123_products",
+          "inputs": {
+            "indirectFinancialProducts": {
+              "var": "indirect"
+            },
+            "identifiesProducts": {
+              "var": "identifies"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "identifies"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Particular products must be identified for an indirect financial-product interest."
+    },
+    {
+      "id": "asic-relationship-identification",
+      "variables": [
+        "member",
+        "leaving",
+        "basis",
+        "identified"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_123_relationship",
+          "inputs": {
+            "member": {
+              "var": "member"
+            },
+            "relationshipOnLeaving": {
+              "var": "leaving"
+            },
+            "qualifyingBasis": {
+              "var": "basis"
+            },
+            "identifiableIfNewExpectation": {
+              "var": "identified"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "identified"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "A new-relationship expectation requires an identifiable party."
+    },
+    {
+      "id": "asic-disclosure-writing",
+      "variables": [
+        "written",
+        "minister"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_123_written",
+          "inputs": {
+            "written": {
+              "var": "written"
+            },
+            "toMinister": {
+              "var": "minister"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "written"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Section 123 disclosure must be written."
+    },
+    {
+      "id": "asic-conflict-required",
+      "variables": [
+        "staff",
+        "excluded",
+        "delegate",
+        "assisting",
+        "required",
+        "conflict"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_125_scope",
+          "inputs": {
+            "staff": {
+              "var": "staff"
+            },
+            "excludedStaff": {
+              "var": "excluded"
+            },
+            "delegate": {
+              "var": "delegate"
+            },
+            "assistingDelegate": {
+              "var": "assisting"
+            },
+            "requiredConsider": {
+              "var": "required"
+            },
+            "conflictingInterest": {
+              "var": "conflict"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "required"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Section 125 requires the person to be required to consider the matter."
+    },
+    {
+      "id": "asic-conflict-notice",
+      "variables": [
+        "scope",
+        "forthwith",
+        "written",
+        "states",
+        "particulars"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_125_notice",
+          "inputs": {
+            "scope": {
+              "var": "scope"
+            },
+            "forthwith": {
+              "var": "forthwith"
+            },
+            "written": {
+              "var": "written"
+            },
+            "statesMatterAndInterest": {
+              "var": "states"
+            },
+            "particulars": {
+              "var": "particulars"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "forthwith"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The notice must be given forthwith."
+    },
+    {
+      "id": "asic-conflict-failure",
+      "variables": [
+        "scope",
+        "failed",
+        "intentional"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_125_failure",
+          "inputs": {
+            "scope": {
+              "var": "scope"
+            },
+            "failedAvoid": {
+              "var": "failed"
+            },
+            "intentionallyOrRecklessly": {
+              "var": "intentional"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "intentional"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The prohibited failure must be intentional or reckless."
     }
   ]
 }

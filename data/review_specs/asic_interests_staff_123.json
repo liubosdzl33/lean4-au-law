@@ -1,0 +1,230 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "123",
+  "provision_key": "v3:58f89e1958bd53fdbbb47cda86b81b245a662f604bbb46c1ee3c22da760276fc",
+  "provision_sha256": "c53fbd903b8259d44e9886e4432163b93fbdc30340a3641656a64a60d9e95915",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "123": {
+      "start": 0,
+      "end": 1810,
+      "sha256": "c53fbd903b8259d44e9886e4432163b93fbdc30340a3641656a64a60d9e95915"
+    },
+    "123(1)": {
+      "start": 54,
+      "end": 916,
+      "sha256": "363c1929687e2a2d4e12be772d4d15a15773e1e017d044466edb5fe9203019ec"
+    },
+    "123(2)": {
+      "start": 917,
+      "end": 1146,
+      "sha256": "f1a69812f083de8fbfb778a5c8e3b72c9c3236099c26e3ecbed381301e2a8eef"
+    },
+    "123(3)": {
+      "start": 1147,
+      "end": 1268,
+      "sha256": "5e089f3562333b0b017ebeafc2c4c849a76545daa748b60b5dda5ab816e96116"
+    },
+    "123(4)": {
+      "start": 1269,
+      "end": 1417,
+      "sha256": "d2fb7d6977b5e0e1226c51daf6a4290277156d0b4ae17e47f716b4df1f1fe941"
+    },
+    "123(5)": {
+      "start": 1418,
+      "end": 1749,
+      "sha256": "58de0077c4f29ea31fc0833a4361c255b996b37a58190645083090181bc391d0"
+    },
+    "123(6)": {
+      "start": 1750,
+      "end": 1810,
+      "sha256": "b8fb9457359f28231808d38107792f72f45d0ba53e2dab651121d6c4707b8071"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_123_interest",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "member",
+        "pecuniary",
+        "directOrIndirect",
+        "australianBusiness",
+        "regulatedInterest"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "member"
+          },
+          {
+            "var": "pecuniary"
+          },
+          {
+            "var": "directOrIndirect"
+          },
+          {
+            "or": [
+              {
+                "var": "australianBusiness"
+              },
+              {
+                "var": "regulatedInterest"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Members must disclose direct or indirect pecuniary interests in Australian businesses or ASIC-regulated interests.",
+      "passage_ids": [
+        "123(1)"
+      ]
+    },
+    {
+      "id": "asic_123_regulated",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "functionOrPowerRelevantAspect"
+      ],
+      "formula": {
+        "var": "functionOrPowerRelevantAspect"
+      },
+      "review_note": "ASIC functions or powers over any aspect of acquisition, holding, disposal or provision of the interest or kind make it regulated.",
+      "passage_ids": [
+        "123(2)"
+      ]
+    },
+    {
+      "id": "asic_123_products",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "indirectFinancialProducts",
+        "identifiesProducts"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "indirectFinancialProducts"
+          },
+          {
+            "var": "identifiesProducts"
+          }
+        ]
+      },
+      "review_note": "An indirect pecuniary interest in financial products must identify the particular products.",
+      "passage_ids": [
+        "123(3)"
+      ]
+    },
+    {
+      "id": "asic_123_relationship",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "member",
+        "relationshipOnLeaving",
+        "qualifyingBasis",
+        "identifiableIfNewExpectation"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "member"
+          },
+          {
+            "var": "relationshipOnLeaving"
+          },
+          {
+            "var": "qualifyingBasis"
+          },
+          {
+            "var": "identifiableIfNewExpectation"
+          }
+        ]
+      },
+      "review_note": "Agreements, understandings and expectations of a resumed or new business relationship on leaving are disclosed, subject to subsection 5.",
+      "passage_ids": [
+        "123(1)"
+      ]
+    },
+    {
+      "id": "asic_123_arrangement",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "member",
+        "financialArrangement",
+        "takesAccountOfDisclosableRelationship"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "member"
+          },
+          {
+            "var": "financialArrangement"
+          },
+          {
+            "var": "takesAccountOfDisclosableRelationship"
+          }
+        ]
+      },
+      "review_note": "Severance or ongoing financial arrangements taking account of a disclosable relationship are covered.",
+      "passage_ids": [
+        "123(1)"
+      ]
+    },
+    {
+      "id": "asic_123_timing",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "beforeAppointment",
+        "afterAppointment"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "beforeAppointment"
+          },
+          {
+            "var": "afterAppointment"
+          }
+        ]
+      },
+      "review_note": "Relationship and arrangement rules apply to events before or after appointment.",
+      "passage_ids": [
+        "123(4)"
+      ]
+    },
+    {
+      "id": "asic_123_written",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "6",
+      "boolean_inputs": [
+        "written",
+        "toMinister"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "written"
+          },
+          {
+            "var": "toMinister"
+          }
+        ]
+      },
+      "review_note": "Disclosure must be in writing to the Minister.",
+      "passage_ids": [
+        "123(6)"
+      ]
+    }
+  ]
+}

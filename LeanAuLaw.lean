@@ -538,3 +538,4 @@ import LeanAuLaw.Commonwealth.ASICDelegation
 import LeanAuLaw.Commonwealth.ASICMeetingsAndOffice
 import LeanAuLaw.Commonwealth.ASICMemberConditions
 import LeanAuLaw.Commonwealth.ASICActingAndStaff
+import LeanAuLaw.Commonwealth.ASICInterestsAndStaff

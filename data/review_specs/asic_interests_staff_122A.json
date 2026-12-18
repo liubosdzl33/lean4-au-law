@@ -1,0 +1,99 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "122A",
+  "provision_key": "v3:3332d08e893bfa9f6fc0f360ba0562e71f298bfe05bf021d7c47aa5495077486",
+  "provision_sha256": "43932f23f59f26418c083da10499497a3df274c38492f9e872b5e2d975ddfe72",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "122A": {
+      "start": 0,
+      "end": 372,
+      "sha256": "43932f23f59f26418c083da10499497a3df274c38492f9e872b5e2d975ddfe72"
+    },
+    "122A(1)": {
+      "start": 39,
+      "end": 165,
+      "sha256": "3a0116f1c838830cb6f540192d3b1378147e6ea05c898a934742993fa44a03bb"
+    },
+    "122A(2)": {
+      "start": 166,
+      "end": 302,
+      "sha256": "2732049877996e0025483dbc011039abbd7f0993fd6a79d9ef94a741b5418895"
+    },
+    "122A(3)": {
+      "start": 303,
+      "end": 372,
+      "sha256": "7f07e444a33002e9ee9ccfb343725cc50a5d4d97f8ecc7eaf07904eab6abedff"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_122a_determine",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "chair",
+        "writtenInstrument",
+        "staffMember"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "chair"
+          },
+          {
+            "var": "writtenInstrument"
+          },
+          {
+            "var": "staffMember"
+          }
+        ]
+      },
+      "review_note": "The Chairperson may identify senior staff members by written instrument.",
+      "passage_ids": [
+        "122A(1)"
+      ]
+    },
+    {
+      "id": "asic_122a_position",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "determination",
+        "identifiesSpecifiedPosition"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "determination"
+          },
+          {
+            "var": "identifiesSpecifiedPosition"
+          }
+        ]
+      },
+      "review_note": "A determination may identify a staff member holding or acting in a specified position.",
+      "passage_ids": [
+        "122A(2)"
+      ]
+    },
+    {
+      "id": "asic_122a_instrument",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "determinationUnder1"
+      ],
+      "formula": {
+        "var": "determinationUnder1"
+      },
+      "review_note": "The determination is a legislative instrument.",
+      "passage_ids": [
+        "122A(3)"
+      ]
+    }
+  ]
+}

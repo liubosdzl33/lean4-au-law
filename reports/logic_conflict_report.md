@@ -5259,3 +5259,11 @@ The [acting and staff model](../docs/ASIC_ACTING_AND_STAFF.md) adds sections
 116–120. The [interaction checks](rule_conflict_checks.json) screen acting
 membership thresholds, substitution, vacancy limits, written agreements and
 transfer protections. These checks cover configured interactions only.
+
+## ASIC interests and staff
+
+The [interests model](../docs/ASIC_INTERESTS_AND_STAFF.md) adds sections 121–123
+and 125. The [interaction checks](rule_conflict_checks.json) screen written
+instruments, pecuniary interests, product identification, relationship
+expectations, notice timing and intentional or reckless failure. These checks
+cover configured interactions only.

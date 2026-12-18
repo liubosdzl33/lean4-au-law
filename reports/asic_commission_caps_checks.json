@@ -1,0 +1,68 @@
+{
+  "model_sha256": "334671d0668abcb6bbfa9c63f8654b60e0901d69ad0b0bf48eb913b5b0f2def4",
+  "spec_sha256": "4c4d8781db31e4d981ac69b8ea2b733ffbf8574d7fda074e6597f1edd09a88fd",
+  "draft_sha256": "293f833dbbd6433f11c1fff9cf1689c01192e41a6903e3d871533ad7d01d1b11",
+  "integration_sha256": "097a5ed59c176e7331feb1470fa50ef4c784026044a4a73726501f7f67f6b2db",
+  "checks": [
+    {
+      "scenario": "valuation",
+      "assignments": 32
+    },
+    {
+      "scenario": "allocation",
+      "assignments": 64
+    },
+    {
+      "scenario": "single-product",
+      "assignments": 1
+    },
+    {
+      "scenario": "no-product",
+      "assignments": 1
+    },
+    {
+      "scenario": "contravention",
+      "assignments": 2048
+    },
+    {
+      "scenario": "combine-empty",
+      "assignments": 1
+    },
+    {
+      "scenario": "combine-missing-provider",
+      "assignments": 1
+    },
+    {
+      "scenario": "combine-same-provider",
+      "assignments": 1
+    },
+    {
+      "scenario": "combine-joint",
+      "assignments": 1
+    },
+    {
+      "scenario": "credit-code",
+      "assignments": 16
+    },
+    {
+      "scenario": "consumer-recovery",
+      "assignments": 3
+    },
+    {
+      "scenario": "dealer-recovery",
+      "assignments": 3
+    },
+    {
+      "scenario": "no-dealer-route",
+      "assignments": 1
+    }
+  ],
+  "draft_review": "The draft omits the consumer-acquirer condition, warranty route, valuation and aggregation rules.",
+  "usage": {
+    "prompt_tokens": 1323,
+    "generated_tokens": 166,
+    "load_duration_ns": 136548970,
+    "total_duration_ns": 2012008643
+  },
+  "limits": "Instrument validity, applicable methods, market values and reasonable allocations are supplied."
+}

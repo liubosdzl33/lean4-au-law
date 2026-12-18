@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "56232dd0c7321f06bed5d0f11905f14b318afacdf054b2420edfaf78ae947ec9",
+  "scenarios_sha256": "b602f2285a969b99c42ecb8c35a225704e87d7d30f2bcbf59dde5656cb189002",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -18467,6 +18467,81 @@
           "source_key": "australian-securities-and-investments-commission-act-2001",
           "provision": "12GF",
           "sha256": "13ac9c48314ef36e3ccfd6eeb48de3e2ed8112a9c8cbab464e5a69f65eb6199a"
+        }
+      ]
+    },
+    {
+      "id": "asic-12gfa-cap-excess",
+      "interpretation": "The provider recovery route requires a 12DMC excess over the applicable cap.",
+      "expect": "disjoint",
+      "assignments": 512,
+      "enabled": 3,
+      "barred": 256,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_12dmc_contravention",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "12DMC",
+          "sha256": "4c141e78b087aebb8bb293fccf5a1350615f66b38f00f209a89fbd45b753b7e9"
+        },
+        {
+          "id": "asic_12gfa_consumer",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "12GFA",
+          "sha256": "5256408fc1c65ac1e094b3aa7ad5c71d62249425016de7e9e39ea78e6ba30652"
+        }
+      ]
+    },
+    {
+      "id": "asic-12gfa-cap-consumer",
+      "interpretation": "The cap contravention requires the vehicle acquirer to be an ACL consumer.",
+      "expect": "disjoint",
+      "assignments": 512,
+      "enabled": 3,
+      "barred": 256,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_12dmc_contravention",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "12DMC",
+          "sha256": "4c141e78b087aebb8bb293fccf5a1350615f66b38f00f209a89fbd45b753b7e9"
+        },
+        {
+          "id": "asic_12gfa_consumer",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "12GFA",
+          "sha256": "5256408fc1c65ac1e094b3aa7ad5c71d62249425016de7e9e39ea78e6ba30652"
+        }
+      ]
+    },
+    {
+      "id": "asic-12dmc-credit-preservation",
+      "interpretation": "The section 145 preservation does not apply under 12DMC(9) when the specified exception holds.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 5,
+      "barred": 6,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_12dmc_credit_exception",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "12DMC",
+          "sha256": "6ec7973d5d3c794c4b0edcfe8d5d75f067970e865032655e0aca6629cb63653b"
+        },
+        {
+          "id": "asic_12dmc_preserve_credit",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "12DMC",
+          "sha256": "3e5c763d6ef6cfbb6f63605d98f2c70fb90001043e684b614ad971ecf6614c90"
         }
       ]
     }

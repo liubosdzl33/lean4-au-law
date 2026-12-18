@@ -3022,6 +3022,252 @@ theorem asic_12gf_reduction_rejecting_assignment :
 def asic_12gf_action_years : Nat := 6
 theorem asic_12gf_action_years_equals_6 : asic_12gf_action_years = 6 := rfl
 
+/- Reviewed on 2026-12-18. The specified connections are sale or long-term lease to the recipient, connected credit, or a warranty by the recipient connected with sale or long-term lease to another.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision D — Consumer protection / section 12DMC Caps on commissions for add ‑ on risk products supplied in connection with motor vehicles / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 4c88f51903877d6adec34bf50e9ebb5d825d9914960cd82a00aefb7a17b6d590. -/
+def asic_12dmc_connection (saleOrLease credit warranty : Bool) : Bool :=
+  (saleOrLease || credit || warranty)
+theorem asic_12dmc_connection_satisfying_assignment :
+    asic_12dmc_connection false false true = true := rfl
+theorem asic_12dmc_connection_depends_on_saleOrLease :
+    (asic_12dmc_connection false false false = false) ∧
+      asic_12dmc_connection true false false = true := by constructor <;> rfl
+theorem asic_12dmc_connection_depends_on_credit :
+    (asic_12dmc_connection false false false = false) ∧
+      asic_12dmc_connection false true false = true := by constructor <;> rfl
+theorem asic_12dmc_connection_depends_on_warranty :
+    (asic_12dmc_connection false false false = false) ∧
+      asic_12dmc_connection false false true = true := by constructor <;> rfl
+theorem asic_12dmc_connection_rejecting_assignment :
+    asic_12dmc_connection false false false = false := rfl
+
+/- Reviewed on 2026-12-18. A person providing or receiving the commission contravenes only where the financial service, consumer, determination and excess conditions are met.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision D — Consumer protection / section 12DMC Caps on commissions for add ‑ on risk products supplied in connection with motor vehicles / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 4c88f51903877d6adec34bf50e9ebb5d825d9914960cd82a00aefb7a17b6d590. -/
+def asic_12dmc_contravention (providesOrReceives addOnRiskProduct connection vehicleAcquirerConsumer determinationCovers valueExceedsCap : Bool) : Bool :=
+  (providesOrReceives && addOnRiskProduct && connection && vehicleAcquirerConsumer && determinationCovers && valueExceedsCap)
+theorem asic_12dmc_contravention_satisfying_assignment :
+    asic_12dmc_contravention true true true true true true = true := rfl
+theorem asic_12dmc_contravention_depends_on_providesOrReceives :
+    (asic_12dmc_contravention false true true true true true = false) ∧
+      asic_12dmc_contravention true true true true true true = true := by constructor <;> rfl
+theorem asic_12dmc_contravention_depends_on_addOnRiskProduct :
+    (asic_12dmc_contravention true false true true true true = false) ∧
+      asic_12dmc_contravention true true true true true true = true := by constructor <;> rfl
+theorem asic_12dmc_contravention_depends_on_connection :
+    (asic_12dmc_contravention true true false true true true = false) ∧
+      asic_12dmc_contravention true true true true true true = true := by constructor <;> rfl
+theorem asic_12dmc_contravention_depends_on_vehicleAcquirerConsumer :
+    (asic_12dmc_contravention true true true false true true = false) ∧
+      asic_12dmc_contravention true true true true true true = true := by constructor <;> rfl
+theorem asic_12dmc_contravention_depends_on_determinationCovers :
+    (asic_12dmc_contravention true true true true false true = false) ∧
+      asic_12dmc_contravention true true true true true true = true := by constructor <;> rfl
+theorem asic_12dmc_contravention_depends_on_valueExceedsCap :
+    (asic_12dmc_contravention true true true true true false = false) ∧
+      asic_12dmc_contravention true true true true true true = true := by constructor <;> rfl
+theorem asic_12dmc_contravention_rejecting_assignment :
+    asic_12dmc_contravention false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. An add-on risk product is a financial product that is a facility through which, or through acquisition of which, financial risk is managed.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision D — Consumer protection / section 12DMC Caps on commissions for add ‑ on risk products supplied in connection with motor vehicles / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 4c88f51903877d6adec34bf50e9ebb5d825d9914960cd82a00aefb7a17b6d590. -/
+def asic_12dmc_product (financialProduct facilityManagesFinancialRisk : Bool) : Bool :=
+  (financialProduct && facilityManagesFinancialRisk)
+theorem asic_12dmc_product_satisfying_assignment :
+    asic_12dmc_product true true = true := rfl
+theorem asic_12dmc_product_depends_on_financialProduct :
+    (asic_12dmc_product false true = false) ∧
+      asic_12dmc_product true true = true := by constructor <;> rfl
+theorem asic_12dmc_product_depends_on_facilityManagesFinancialRisk :
+    (asic_12dmc_product true false = false) ∧
+      asic_12dmc_product true true = true := by constructor <;> rfl
+theorem asic_12dmc_product_rejecting_assignment :
+    asic_12dmc_product false false = false := rfl
+
+/- Reviewed on 2026-12-18. ASIC may determine a cap by legislative instrument for a specified kind of add-on risk product.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision D — Consumer protection / section 12DMC Caps on commissions for add ‑ on risk products supplied in connection with motor vehicles / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 4c88f51903877d6adec34bf50e9ebb5d825d9914960cd82a00aefb7a17b6d590. -/
+def asic_12dmc_instrument (asicLegislativeInstrument specifiedProductKind : Bool) : Bool :=
+  (asicLegislativeInstrument && specifiedProductKind)
+theorem asic_12dmc_instrument_satisfying_assignment :
+    asic_12dmc_instrument true true = true := rfl
+theorem asic_12dmc_instrument_depends_on_asicLegislativeInstrument :
+    (asic_12dmc_instrument false true = false) ∧
+      asic_12dmc_instrument true true = true := by constructor <;> rfl
+theorem asic_12dmc_instrument_depends_on_specifiedProductKind :
+    (asic_12dmc_instrument true false = false) ∧
+      asic_12dmc_instrument true true = true := by constructor <;> rfl
+theorem asic_12dmc_instrument_rejecting_assignment :
+    asic_12dmc_instrument false false = false := rfl
+
+/- Reviewed on 2026-12-18. A determination may limit covered circumstances and specify valuation methods.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision D — Consumer protection / section 12DMC Caps on commissions for add ‑ on risk products supplied in connection with motor vehicles / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 4c88f51903877d6adec34bf50e9ebb5d825d9914960cd82a00aefb7a17b6d590. -/
+def asic_12dmc_scope (kindSpecified circumstancesWithinInstrument : Bool) : Bool :=
+  (kindSpecified && circumstancesWithinInstrument)
+theorem asic_12dmc_scope_satisfying_assignment :
+    asic_12dmc_scope true true = true := rfl
+theorem asic_12dmc_scope_depends_on_kindSpecified :
+    (asic_12dmc_scope false true = false) ∧
+      asic_12dmc_scope true true = true := by constructor <;> rfl
+theorem asic_12dmc_scope_depends_on_circumstancesWithinInstrument :
+    (asic_12dmc_scope true false = false) ∧
+      asic_12dmc_scope true true = true := by constructor <;> rfl
+theorem asic_12dmc_scope_rejecting_assignment :
+    asic_12dmc_scope false false = false := rfl
+
+/- Reviewed on 2026-12-18. Use the applicable determination’s valuation method where it provides one.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision D — Consumer protection / section 12DMC Caps on commissions for add ‑ on risk products supplied in connection with motor vehicles / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 4c88f51903877d6adec34bf50e9ebb5d825d9914960cd82a00aefb7a17b6d590. -/
+def asic_12dmc_method (determinationCovers specifiesValuation : Bool) : Bool :=
+  (determinationCovers && specifiesValuation)
+theorem asic_12dmc_method_satisfying_assignment :
+    asic_12dmc_method true true = true := rfl
+theorem asic_12dmc_method_depends_on_determinationCovers :
+    (asic_12dmc_method false true = false) ∧
+      asic_12dmc_method true true = true := by constructor <;> rfl
+theorem asic_12dmc_method_depends_on_specifiesValuation :
+    (asic_12dmc_method true false = false) ∧
+      asic_12dmc_method true true = true := by constructor <;> rfl
+theorem asic_12dmc_method_rejecting_assignment :
+    asic_12dmc_method false false = false := rfl
+
+/- Reviewed on 2026-12-18. Absent a specified method, use the money amount plus the market value of the non-money component.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision D — Consumer protection / section 12DMC Caps on commissions for add ‑ on risk products supplied in connection with motor vehicles / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 4c88f51903877d6adec34bf50e9ebb5d825d9914960cd82a00aefb7a17b6d590. -/
+def asic_12dmc_default_value (determinationCovers specifiesValuation : Bool) : Bool :=
+  (determinationCovers && (!specifiesValuation))
+theorem asic_12dmc_default_value_satisfying_assignment :
+    asic_12dmc_default_value true false = true := rfl
+theorem asic_12dmc_default_value_depends_on_determinationCovers :
+    (asic_12dmc_default_value false false = false) ∧
+      asic_12dmc_default_value true false = true := by constructor <;> rfl
+theorem asic_12dmc_default_value_depends_on_specifiesValuation :
+    (asic_12dmc_default_value true false = true) ∧
+      asic_12dmc_default_value true true = false := by constructor <;> rfl
+theorem asic_12dmc_default_value_rejecting_assignment :
+    asic_12dmc_default_value false false = false := rfl
+
+/- Reviewed on 2026-12-18. For the default non-money market valuation disregard restrictions on conversion to money.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision D — Consumer protection / section 12DMC Caps on commissions for add ‑ on risk products supplied in connection with motor vehicles / subsection (6).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 4c88f51903877d6adec34bf50e9ebb5d825d9914960cd82a00aefb7a17b6d590. -/
+def asic_12dmc_restrictions (defaultMarketValuation : Bool) : Bool :=
+  defaultMarketValuation
+theorem asic_12dmc_restrictions_satisfying_assignment :
+    asic_12dmc_restrictions true = true := rfl
+theorem asic_12dmc_restrictions_depends_on_defaultMarketValuation :
+    (asic_12dmc_restrictions false = false) ∧
+      asic_12dmc_restrictions true = true := by constructor <;> rfl
+theorem asic_12dmc_restrictions_rejecting_assignment :
+    asic_12dmc_restrictions false = false := rfl
+
+/- Reviewed on 2026-12-18. For two or more products use the determination’s apportionment if specified, otherwise a reasonable basis.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision D — Consumer protection / section 12DMC Caps on commissions for add ‑ on risk products supplied in connection with motor vehicles / subsection (7).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 4c88f51903877d6adec34bf50e9ebb5d825d9914960cd82a00aefb7a17b6d590. -/
+def asic_12dmc_apportion (multipleProducts determinationSpecifiesApportionment : Bool) : Bool :=
+  (multipleProducts && determinationSpecifiesApportionment)
+theorem asic_12dmc_apportion_satisfying_assignment :
+    asic_12dmc_apportion true true = true := rfl
+theorem asic_12dmc_apportion_depends_on_multipleProducts :
+    (asic_12dmc_apportion false true = false) ∧
+      asic_12dmc_apportion true true = true := by constructor <;> rfl
+theorem asic_12dmc_apportion_depends_on_determinationSpecifiesApportionment :
+    (asic_12dmc_apportion true false = false) ∧
+      asic_12dmc_apportion true true = true := by constructor <;> rfl
+theorem asic_12dmc_apportion_rejecting_assignment :
+    asic_12dmc_apportion false false = false := rfl
+
+/- Reviewed on 2026-12-18. For multiple commissions treat them as a single commission comprising all values.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision D — Consumer protection / section 12DMC Caps on commissions for add ‑ on risk products supplied in connection with motor vehicles / subsection (8).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 4c88f51903877d6adec34bf50e9ebb5d825d9914960cd82a00aefb7a17b6d590. -/
+def asic_12dmc_multiple (multipleCommissions : Bool) : Bool :=
+  multipleCommissions
+theorem asic_12dmc_multiple_satisfying_assignment :
+    asic_12dmc_multiple true = true := rfl
+theorem asic_12dmc_multiple_depends_on_multipleCommissions :
+    (asic_12dmc_multiple false = false) ∧
+      asic_12dmc_multiple true = true := by constructor <;> rfl
+theorem asic_12dmc_multiple_rejecting_assignment :
+    asic_12dmc_multiple false = false := rfl
+
+/- Reviewed on 2026-12-18. Where multiple commissions have multiple providers the single commission is jointly provided by all of them.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision D — Consumer protection / section 12DMC Caps on commissions for add ‑ on risk products supplied in connection with motor vehicles / subsection (8).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 4c88f51903877d6adec34bf50e9ebb5d825d9914960cd82a00aefb7a17b6d590. -/
+def asic_12dmc_joint (multipleCommissions multipleProviders : Bool) : Bool :=
+  (multipleCommissions && multipleProviders)
+theorem asic_12dmc_joint_satisfying_assignment :
+    asic_12dmc_joint true true = true := rfl
+theorem asic_12dmc_joint_depends_on_multipleCommissions :
+    (asic_12dmc_joint false true = false) ∧
+      asic_12dmc_joint true true = true := by constructor <;> rfl
+theorem asic_12dmc_joint_depends_on_multipleProviders :
+    (asic_12dmc_joint true false = false) ∧
+      asic_12dmc_joint true true = true := by constructor <;> rfl
+theorem asic_12dmc_joint_rejecting_assignment :
+    asic_12dmc_joint false false = false := rfl
+
+/- Reviewed on 2026-12-18. The exception to preserving National Credit Code section 145 requires an add-on risk product of a determined kind and the vehicle sale/lease or connected-credit link.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision D — Consumer protection / section 12DMC Caps on commissions for add ‑ on risk products supplied in connection with motor vehicles / subsection (9).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 4c88f51903877d6adec34bf50e9ebb5d825d9914960cd82a00aefb7a17b6d590. -/
+def asic_12dmc_credit_exception (addOnKindCovered saleOrLease connectedCredit : Bool) : Bool :=
+  (addOnKindCovered && (saleOrLease || connectedCredit))
+theorem asic_12dmc_credit_exception_satisfying_assignment :
+    asic_12dmc_credit_exception true false true = true := rfl
+theorem asic_12dmc_credit_exception_depends_on_addOnKindCovered :
+    (asic_12dmc_credit_exception false false true = false) ∧
+      asic_12dmc_credit_exception true false true = true := by constructor <;> rfl
+theorem asic_12dmc_credit_exception_depends_on_saleOrLease :
+    (asic_12dmc_credit_exception true false false = false) ∧
+      asic_12dmc_credit_exception true true false = true := by constructor <;> rfl
+theorem asic_12dmc_credit_exception_depends_on_connectedCredit :
+    (asic_12dmc_credit_exception true false false = false) ∧
+      asic_12dmc_credit_exception true false true = true := by constructor <;> rfl
+theorem asic_12dmc_credit_exception_rejecting_assignment :
+    asic_12dmc_credit_exception false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Section 145 remains unaffected for consumer credit insurance unless the specified exception applies; the exception alone does not establish the effect of section 145.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision D — Consumer protection / section 12DMC Caps on commissions for add ‑ on risk products supplied in connection with motor vehicles / subsection (9).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 4c88f51903877d6adec34bf50e9ebb5d825d9914960cd82a00aefb7a17b6d590. -/
+def asic_12dmc_preserve_credit (consumerCreditInsurance exception : Bool) : Bool :=
+  (consumerCreditInsurance && (!exception))
+theorem asic_12dmc_preserve_credit_satisfying_assignment :
+    asic_12dmc_preserve_credit true false = true := rfl
+theorem asic_12dmc_preserve_credit_depends_on_consumerCreditInsurance :
+    (asic_12dmc_preserve_credit false false = false) ∧
+      asic_12dmc_preserve_credit true false = true := by constructor <;> rfl
+theorem asic_12dmc_preserve_credit_depends_on_exception :
+    (asic_12dmc_preserve_credit true false = true) ∧
+      asic_12dmc_preserve_credit true true = false := by constructor <;> rfl
+theorem asic_12dmc_preserve_credit_rejecting_assignment :
+    asic_12dmc_preserve_credit false false = false := rfl
+
 def asic_12da_base_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
     match inputs with
@@ -4677,5 +4923,161 @@ theorem asic_12gf_reduction_input_assignments_are_distinct : (booleanAssignments
 theorem asic_12gf_reduction_input_rows_have_expected_width : (booleanAssignments 7).all (fun row => row.length == 7) = true := booleanAssignments_width_all 7
 theorem asic_12gf_reduction_truth_table_true_count : booleanTrueCount asic_12gf_reduction_truth_table = 1 := by decide
 theorem asic_12gf_reduction_truth_table_false_count : booleanFalseCount asic_12gf_reduction_truth_table = 127 := by decide
+
+def asic_12dmc_connection_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [saleOrLease, credit, warranty] =>
+        asic_12dmc_connection saleOrLease credit warranty
+    | _ => false)
+theorem asic_12dmc_connection_truth_table_row_count : asic_12dmc_connection_truth_table.length = 8 := by simp [asic_12dmc_connection_truth_table, booleanAssignments_length]
+theorem asic_12dmc_connection_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_12dmc_connection_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_12dmc_connection_truth_table_true_count : booleanTrueCount asic_12dmc_connection_truth_table = 7 := by decide
+theorem asic_12dmc_connection_truth_table_false_count : booleanFalseCount asic_12dmc_connection_truth_table = 1 := by decide
+
+def asic_12dmc_contravention_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [providesOrReceives, addOnRiskProduct, connection, vehicleAcquirerConsumer, determinationCovers, valueExceedsCap] =>
+        asic_12dmc_contravention providesOrReceives addOnRiskProduct connection vehicleAcquirerConsumer determinationCovers valueExceedsCap
+    | _ => false)
+theorem asic_12dmc_contravention_truth_table_row_count : asic_12dmc_contravention_truth_table.length = 64 := by simp [asic_12dmc_contravention_truth_table, booleanAssignments_length]
+theorem asic_12dmc_contravention_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem asic_12dmc_contravention_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem asic_12dmc_contravention_truth_table_true_count : booleanTrueCount asic_12dmc_contravention_truth_table = 1 := by decide
+theorem asic_12dmc_contravention_truth_table_false_count : booleanFalseCount asic_12dmc_contravention_truth_table = 63 := by decide
+
+def asic_12dmc_product_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [financialProduct, facilityManagesFinancialRisk] =>
+        asic_12dmc_product financialProduct facilityManagesFinancialRisk
+    | _ => false)
+theorem asic_12dmc_product_truth_table_row_count : asic_12dmc_product_truth_table.length = 4 := by simp [asic_12dmc_product_truth_table, booleanAssignments_length]
+theorem asic_12dmc_product_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_12dmc_product_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_12dmc_product_truth_table_true_count : booleanTrueCount asic_12dmc_product_truth_table = 1 := by decide
+theorem asic_12dmc_product_truth_table_false_count : booleanFalseCount asic_12dmc_product_truth_table = 3 := by decide
+
+def asic_12dmc_instrument_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [asicLegislativeInstrument, specifiedProductKind] =>
+        asic_12dmc_instrument asicLegislativeInstrument specifiedProductKind
+    | _ => false)
+theorem asic_12dmc_instrument_truth_table_row_count : asic_12dmc_instrument_truth_table.length = 4 := by simp [asic_12dmc_instrument_truth_table, booleanAssignments_length]
+theorem asic_12dmc_instrument_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_12dmc_instrument_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_12dmc_instrument_truth_table_true_count : booleanTrueCount asic_12dmc_instrument_truth_table = 1 := by decide
+theorem asic_12dmc_instrument_truth_table_false_count : booleanFalseCount asic_12dmc_instrument_truth_table = 3 := by decide
+
+def asic_12dmc_scope_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [kindSpecified, circumstancesWithinInstrument] =>
+        asic_12dmc_scope kindSpecified circumstancesWithinInstrument
+    | _ => false)
+theorem asic_12dmc_scope_truth_table_row_count : asic_12dmc_scope_truth_table.length = 4 := by simp [asic_12dmc_scope_truth_table, booleanAssignments_length]
+theorem asic_12dmc_scope_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_12dmc_scope_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_12dmc_scope_truth_table_true_count : booleanTrueCount asic_12dmc_scope_truth_table = 1 := by decide
+theorem asic_12dmc_scope_truth_table_false_count : booleanFalseCount asic_12dmc_scope_truth_table = 3 := by decide
+
+def asic_12dmc_method_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [determinationCovers, specifiesValuation] =>
+        asic_12dmc_method determinationCovers specifiesValuation
+    | _ => false)
+theorem asic_12dmc_method_truth_table_row_count : asic_12dmc_method_truth_table.length = 4 := by simp [asic_12dmc_method_truth_table, booleanAssignments_length]
+theorem asic_12dmc_method_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_12dmc_method_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_12dmc_method_truth_table_true_count : booleanTrueCount asic_12dmc_method_truth_table = 1 := by decide
+theorem asic_12dmc_method_truth_table_false_count : booleanFalseCount asic_12dmc_method_truth_table = 3 := by decide
+
+def asic_12dmc_default_value_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [determinationCovers, specifiesValuation] =>
+        asic_12dmc_default_value determinationCovers specifiesValuation
+    | _ => false)
+theorem asic_12dmc_default_value_truth_table_row_count : asic_12dmc_default_value_truth_table.length = 4 := by simp [asic_12dmc_default_value_truth_table, booleanAssignments_length]
+theorem asic_12dmc_default_value_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_12dmc_default_value_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_12dmc_default_value_truth_table_true_count : booleanTrueCount asic_12dmc_default_value_truth_table = 1 := by decide
+theorem asic_12dmc_default_value_truth_table_false_count : booleanFalseCount asic_12dmc_default_value_truth_table = 3 := by decide
+
+def asic_12dmc_restrictions_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [defaultMarketValuation] =>
+        asic_12dmc_restrictions defaultMarketValuation
+    | _ => false)
+theorem asic_12dmc_restrictions_truth_table_row_count : asic_12dmc_restrictions_truth_table.length = 2 := by simp [asic_12dmc_restrictions_truth_table, booleanAssignments_length]
+theorem asic_12dmc_restrictions_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem asic_12dmc_restrictions_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem asic_12dmc_restrictions_truth_table_true_count : booleanTrueCount asic_12dmc_restrictions_truth_table = 1 := by decide
+theorem asic_12dmc_restrictions_truth_table_false_count : booleanFalseCount asic_12dmc_restrictions_truth_table = 1 := by decide
+
+def asic_12dmc_apportion_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [multipleProducts, determinationSpecifiesApportionment] =>
+        asic_12dmc_apportion multipleProducts determinationSpecifiesApportionment
+    | _ => false)
+theorem asic_12dmc_apportion_truth_table_row_count : asic_12dmc_apportion_truth_table.length = 4 := by simp [asic_12dmc_apportion_truth_table, booleanAssignments_length]
+theorem asic_12dmc_apportion_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_12dmc_apportion_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_12dmc_apportion_truth_table_true_count : booleanTrueCount asic_12dmc_apportion_truth_table = 1 := by decide
+theorem asic_12dmc_apportion_truth_table_false_count : booleanFalseCount asic_12dmc_apportion_truth_table = 3 := by decide
+
+def asic_12dmc_multiple_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [multipleCommissions] =>
+        asic_12dmc_multiple multipleCommissions
+    | _ => false)
+theorem asic_12dmc_multiple_truth_table_row_count : asic_12dmc_multiple_truth_table.length = 2 := by simp [asic_12dmc_multiple_truth_table, booleanAssignments_length]
+theorem asic_12dmc_multiple_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem asic_12dmc_multiple_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem asic_12dmc_multiple_truth_table_true_count : booleanTrueCount asic_12dmc_multiple_truth_table = 1 := by decide
+theorem asic_12dmc_multiple_truth_table_false_count : booleanFalseCount asic_12dmc_multiple_truth_table = 1 := by decide
+
+def asic_12dmc_joint_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [multipleCommissions, multipleProviders] =>
+        asic_12dmc_joint multipleCommissions multipleProviders
+    | _ => false)
+theorem asic_12dmc_joint_truth_table_row_count : asic_12dmc_joint_truth_table.length = 4 := by simp [asic_12dmc_joint_truth_table, booleanAssignments_length]
+theorem asic_12dmc_joint_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_12dmc_joint_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_12dmc_joint_truth_table_true_count : booleanTrueCount asic_12dmc_joint_truth_table = 1 := by decide
+theorem asic_12dmc_joint_truth_table_false_count : booleanFalseCount asic_12dmc_joint_truth_table = 3 := by decide
+
+def asic_12dmc_credit_exception_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [addOnKindCovered, saleOrLease, connectedCredit] =>
+        asic_12dmc_credit_exception addOnKindCovered saleOrLease connectedCredit
+    | _ => false)
+theorem asic_12dmc_credit_exception_truth_table_row_count : asic_12dmc_credit_exception_truth_table.length = 8 := by simp [asic_12dmc_credit_exception_truth_table, booleanAssignments_length]
+theorem asic_12dmc_credit_exception_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_12dmc_credit_exception_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_12dmc_credit_exception_truth_table_true_count : booleanTrueCount asic_12dmc_credit_exception_truth_table = 3 := by decide
+theorem asic_12dmc_credit_exception_truth_table_false_count : booleanFalseCount asic_12dmc_credit_exception_truth_table = 5 := by decide
+
+def asic_12dmc_preserve_credit_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [consumerCreditInsurance, exception] =>
+        asic_12dmc_preserve_credit consumerCreditInsurance exception
+    | _ => false)
+theorem asic_12dmc_preserve_credit_truth_table_row_count : asic_12dmc_preserve_credit_truth_table.length = 4 := by simp [asic_12dmc_preserve_credit_truth_table, booleanAssignments_length]
+theorem asic_12dmc_preserve_credit_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_12dmc_preserve_credit_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_12dmc_preserve_credit_truth_table_true_count : booleanTrueCount asic_12dmc_preserve_credit_truth_table = 1 := by decide
+theorem asic_12dmc_preserve_credit_truth_table_false_count : booleanFalseCount asic_12dmc_preserve_credit_truth_table = 3 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

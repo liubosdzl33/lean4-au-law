@@ -495,3 +495,5 @@ import LeanAuLaw.Commonwealth.ASICEnforcement
 import LeanAuLaw.Commonwealth.ASICRecovery
 
 import LeanAuLaw.Commonwealth.ASICRemedies
+
+import LeanAuLaw.Commonwealth.ASICCommissionCaps

@@ -30844,6 +30844,189 @@
       },
       "expect": "disjoint",
       "interpretation": "Fraudulent causation excludes the subsection (1B) reduction."
+    },
+    {
+      "id": "asic-12gfa-cap-excess",
+      "variables": [
+        "role",
+        "addon",
+        "connection",
+        "consumer",
+        "covers",
+        "exceeds",
+        "provided",
+        "sale",
+        "credit"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_12gfa_consumer",
+          "inputs": {
+            "commissionProvided": {
+              "var": "provided"
+            },
+            "financialServiceAddOn": {
+              "var": "addon"
+            },
+            "motorSaleOrLongLease": {
+              "var": "sale"
+            },
+            "connectedCredit": {
+              "var": "credit"
+            },
+            "contravenes12DMC": {
+              "rule": {
+                "id": "asic_12dmc_contravention",
+                "inputs": {
+                  "providesOrReceives": {
+                    "var": "role"
+                  },
+                  "addOnRiskProduct": {
+                    "var": "addon"
+                  },
+                  "connection": {
+                    "var": "connection"
+                  },
+                  "vehicleAcquirerConsumer": {
+                    "var": "consumer"
+                  },
+                  "determinationCovers": {
+                    "var": "covers"
+                  },
+                  "valueExceedsCap": {
+                    "var": "exceeds"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "exceeds"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The provider recovery route requires a 12DMC excess over the applicable cap."
+    },
+    {
+      "id": "asic-12gfa-cap-consumer",
+      "variables": [
+        "role",
+        "addon",
+        "connection",
+        "consumer",
+        "covers",
+        "exceeds",
+        "provided",
+        "sale",
+        "credit"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_12gfa_consumer",
+          "inputs": {
+            "commissionProvided": {
+              "var": "provided"
+            },
+            "financialServiceAddOn": {
+              "var": "addon"
+            },
+            "motorSaleOrLongLease": {
+              "var": "sale"
+            },
+            "connectedCredit": {
+              "var": "credit"
+            },
+            "contravenes12DMC": {
+              "rule": {
+                "id": "asic_12dmc_contravention",
+                "inputs": {
+                  "providesOrReceives": {
+                    "var": "role"
+                  },
+                  "addOnRiskProduct": {
+                    "var": "addon"
+                  },
+                  "connection": {
+                    "var": "connection"
+                  },
+                  "vehicleAcquirerConsumer": {
+                    "var": "consumer"
+                  },
+                  "determinationCovers": {
+                    "var": "covers"
+                  },
+                  "valueExceedsCap": {
+                    "var": "exceeds"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "consumer"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The cap contravention requires the vehicle acquirer to be an ACL consumer."
+    },
+    {
+      "id": "asic-12dmc-credit-preservation",
+      "variables": [
+        "kind",
+        "sale",
+        "credit",
+        "insurance"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_12dmc_preserve_credit",
+          "inputs": {
+            "consumerCreditInsurance": {
+              "var": "insurance"
+            },
+            "exception": {
+              "rule": {
+                "id": "asic_12dmc_credit_exception",
+                "inputs": {
+                  "addOnKindCovered": {
+                    "var": "kind"
+                  },
+                  "saleOrLease": {
+                    "var": "sale"
+                  },
+                  "connectedCredit": {
+                    "var": "credit"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "asic_12dmc_credit_exception",
+          "inputs": {
+            "addOnKindCovered": {
+              "var": "kind"
+            },
+            "saleOrLease": {
+              "var": "sale"
+            },
+            "connectedCredit": {
+              "var": "credit"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The section 145 preservation does not apply under 12DMC(9) when the specified exception holds."
     }
   ]
 }

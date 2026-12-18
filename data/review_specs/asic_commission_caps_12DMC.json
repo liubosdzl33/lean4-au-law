@@ -1,0 +1,379 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "12DMC",
+  "provision_key": "v3:2a66f105612a31acdd24b3965b2428dc39b1bd850df3d3ec40f1ad795ec563e2",
+  "provision_sha256": "4c88f51903877d6adec34bf50e9ebb5d825d9914960cd82a00aefb7a17b6d590",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "12DMC": {
+      "start": 0,
+      "end": 4432,
+      "sha256": "4c88f51903877d6adec34bf50e9ebb5d825d9914960cd82a00aefb7a17b6d590"
+    },
+    "12DMC(1)": {
+      "start": 138,
+      "end": 1325,
+      "sha256": "652251847ca3aa47cc30ee0e1ecc10828486ac6afc8d16edccfc528bf20a7f90"
+    },
+    "12DMC(2)": {
+      "start": 1326,
+      "end": 1549,
+      "sha256": "b3ae7e493622613cc31f0e065230432387b50009fe816c8270f23d42e326df44"
+    },
+    "12DMC(3)": {
+      "start": 1550,
+      "end": 1726,
+      "sha256": "0bfbb5ca2f055ff801633b485bcfc0b4146bc6e4180d7ed84afc235de2c2c23f"
+    },
+    "12DMC(4)": {
+      "start": 1727,
+      "end": 2080,
+      "sha256": "4abaf8c61e43102b300e975e17a6a7a1e8f513debef7f0d584c4368892edbc18"
+    },
+    "12DMC(5)": {
+      "start": 2081,
+      "end": 2610,
+      "sha256": "7da63ffb9fbb15054538ab015f4ed3a7091860a844971279b8b940f7886bb0c7"
+    },
+    "12DMC(6)": {
+      "start": 2611,
+      "end": 2778,
+      "sha256": "752870fcb2cb9a53cf47cb56955e14fcc272931858fdb6bee7011c4d789c162a"
+    },
+    "12DMC(7)": {
+      "start": 2779,
+      "end": 3168,
+      "sha256": "4a33de8d89a32f42787efc557e0771066e6add07eb9e17b1e6b59642e2d17a59"
+    },
+    "12DMC(8)": {
+      "start": 3169,
+      "end": 3719,
+      "sha256": "0543edab1d11095fc89e9fdba0bedb516a315bc35c184165f53f59987fdb216d"
+    },
+    "12DMC(9)": {
+      "start": 3720,
+      "end": 4432,
+      "sha256": "cf54e028fceb5cc98f70cdb119d0c1679689558b1184596c9e6a993aa9447b20"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_12dmc_connection",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "saleOrLease",
+        "credit",
+        "warranty"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "saleOrLease"
+          },
+          {
+            "var": "credit"
+          },
+          {
+            "var": "warranty"
+          }
+        ]
+      },
+      "review_note": "The specified connections are sale or long-term lease to the recipient, connected credit, or a warranty by the recipient connected with sale or long-term lease to another.",
+      "passage_ids": [
+        "12DMC(1)"
+      ]
+    },
+    {
+      "id": "asic_12dmc_contravention",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "providesOrReceives",
+        "addOnRiskProduct",
+        "connection",
+        "vehicleAcquirerConsumer",
+        "determinationCovers",
+        "valueExceedsCap"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "providesOrReceives"
+          },
+          {
+            "var": "addOnRiskProduct"
+          },
+          {
+            "var": "connection"
+          },
+          {
+            "var": "vehicleAcquirerConsumer"
+          },
+          {
+            "var": "determinationCovers"
+          },
+          {
+            "var": "valueExceedsCap"
+          }
+        ]
+      },
+      "review_note": "A person providing or receiving the commission contravenes only where the financial service, consumer, determination and excess conditions are met.",
+      "passage_ids": [
+        "12DMC(1)"
+      ]
+    },
+    {
+      "id": "asic_12dmc_product",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "financialProduct",
+        "facilityManagesFinancialRisk"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "financialProduct"
+          },
+          {
+            "var": "facilityManagesFinancialRisk"
+          }
+        ]
+      },
+      "review_note": "An add-on risk product is a financial product that is a facility through which, or through acquisition of which, financial risk is managed.",
+      "passage_ids": [
+        "12DMC(2)"
+      ]
+    },
+    {
+      "id": "asic_12dmc_instrument",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "asicLegislativeInstrument",
+        "specifiedProductKind"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "asicLegislativeInstrument"
+          },
+          {
+            "var": "specifiedProductKind"
+          }
+        ]
+      },
+      "review_note": "ASIC may determine a cap by legislative instrument for a specified kind of add-on risk product.",
+      "passage_ids": [
+        "12DMC(3)"
+      ]
+    },
+    {
+      "id": "asic_12dmc_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "kindSpecified",
+        "circumstancesWithinInstrument"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "kindSpecified"
+          },
+          {
+            "var": "circumstancesWithinInstrument"
+          }
+        ]
+      },
+      "review_note": "A determination may limit covered circumstances and specify valuation methods.",
+      "passage_ids": [
+        "12DMC(4)"
+      ]
+    },
+    {
+      "id": "asic_12dmc_method",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "determinationCovers",
+        "specifiesValuation"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "determinationCovers"
+          },
+          {
+            "var": "specifiesValuation"
+          }
+        ]
+      },
+      "review_note": "Use the applicable determination’s valuation method where it provides one.",
+      "passage_ids": [
+        "12DMC(5)"
+      ]
+    },
+    {
+      "id": "asic_12dmc_default_value",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "determinationCovers",
+        "specifiesValuation"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "determinationCovers"
+          },
+          {
+            "not": {
+              "var": "specifiesValuation"
+            }
+          }
+        ]
+      },
+      "review_note": "Absent a specified method, use the money amount plus the market value of the non-money component.",
+      "passage_ids": [
+        "12DMC(5)"
+      ]
+    },
+    {
+      "id": "asic_12dmc_restrictions",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "6",
+      "boolean_inputs": [
+        "defaultMarketValuation"
+      ],
+      "formula": {
+        "var": "defaultMarketValuation"
+      },
+      "review_note": "For the default non-money market valuation disregard restrictions on conversion to money.",
+      "passage_ids": [
+        "12DMC(6)"
+      ]
+    },
+    {
+      "id": "asic_12dmc_apportion",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "7",
+      "boolean_inputs": [
+        "multipleProducts",
+        "determinationSpecifiesApportionment"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "multipleProducts"
+          },
+          {
+            "var": "determinationSpecifiesApportionment"
+          }
+        ]
+      },
+      "review_note": "For two or more products use the determination’s apportionment if specified, otherwise a reasonable basis.",
+      "passage_ids": [
+        "12DMC(7)"
+      ]
+    },
+    {
+      "id": "asic_12dmc_multiple",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "8",
+      "boolean_inputs": [
+        "multipleCommissions"
+      ],
+      "formula": {
+        "var": "multipleCommissions"
+      },
+      "review_note": "For multiple commissions treat them as a single commission comprising all values.",
+      "passage_ids": [
+        "12DMC(8)"
+      ]
+    },
+    {
+      "id": "asic_12dmc_joint",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "8",
+      "boolean_inputs": [
+        "multipleCommissions",
+        "multipleProviders"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "multipleCommissions"
+          },
+          {
+            "var": "multipleProviders"
+          }
+        ]
+      },
+      "review_note": "Where multiple commissions have multiple providers the single commission is jointly provided by all of them.",
+      "passage_ids": [
+        "12DMC(8)"
+      ]
+    },
+    {
+      "id": "asic_12dmc_credit_exception",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "9",
+      "boolean_inputs": [
+        "addOnKindCovered",
+        "saleOrLease",
+        "connectedCredit"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "addOnKindCovered"
+          },
+          {
+            "or": [
+              {
+                "var": "saleOrLease"
+              },
+              {
+                "var": "connectedCredit"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The exception to preserving National Credit Code section 145 requires an add-on risk product of a determined kind and the vehicle sale/lease or connected-credit link.",
+      "passage_ids": [
+        "12DMC(9)"
+      ]
+    },
+    {
+      "id": "asic_12dmc_preserve_credit",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "9",
+      "boolean_inputs": [
+        "consumerCreditInsurance",
+        "exception"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "consumerCreditInsurance"
+          },
+          {
+            "not": {
+              "var": "exception"
+            }
+          }
+        ]
+      },
+      "review_note": "Section 145 remains unaffected for consumer credit insurance unless the specified exception applies; the exception alone does not establish the effect of section 145.",
+      "passage_ids": [
+        "12DMC(9)"
+      ]
+    }
+  ]
+}

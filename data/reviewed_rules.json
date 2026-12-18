@@ -163574,6 +163574,360 @@
       "excerpt_sha256": "200b05df6a6005d8524c25120aaa1905d91afad145d3cb5bfcfcd0370020b7cc",
       "reviewed_on": "2026-12-18",
       "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GF Actions for damages / subsection (2)"
+    },
+    {
+      "id": "asic_12dmc_connection",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The specified connections are sale or long-term lease to the recipient, connected credit, or a warranty by the recipient connected with sale or long-term lease to another.",
+      "boolean_inputs": [
+        "saleOrLease",
+        "credit",
+        "warranty"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "saleOrLease"
+          },
+          {
+            "var": "credit"
+          },
+          {
+            "var": "warranty"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12DMC",
+      "provision_key": "v3:2a66f105612a31acdd24b3965b2428dc39b1bd850df3d3ec40f1ad795ec563e2",
+      "extractor_version": 5,
+      "excerpt_sha256": "4c88f51903877d6adec34bf50e9ebb5d825d9914960cd82a00aefb7a17b6d590",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision D — Consumer protection / section 12DMC Caps on commissions for add ‑ on risk products supplied in connection with motor vehicles / subsection (1)"
+    },
+    {
+      "id": "asic_12dmc_contravention",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A person providing or receiving the commission contravenes only where the financial service, consumer, determination and excess conditions are met.",
+      "boolean_inputs": [
+        "providesOrReceives",
+        "addOnRiskProduct",
+        "connection",
+        "vehicleAcquirerConsumer",
+        "determinationCovers",
+        "valueExceedsCap"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "providesOrReceives"
+          },
+          {
+            "var": "addOnRiskProduct"
+          },
+          {
+            "var": "connection"
+          },
+          {
+            "var": "vehicleAcquirerConsumer"
+          },
+          {
+            "var": "determinationCovers"
+          },
+          {
+            "var": "valueExceedsCap"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12DMC",
+      "provision_key": "v3:2a66f105612a31acdd24b3965b2428dc39b1bd850df3d3ec40f1ad795ec563e2",
+      "extractor_version": 5,
+      "excerpt_sha256": "4c88f51903877d6adec34bf50e9ebb5d825d9914960cd82a00aefb7a17b6d590",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision D — Consumer protection / section 12DMC Caps on commissions for add ‑ on risk products supplied in connection with motor vehicles / subsection (1)"
+    },
+    {
+      "id": "asic_12dmc_product",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An add-on risk product is a financial product that is a facility through which, or through acquisition of which, financial risk is managed.",
+      "boolean_inputs": [
+        "financialProduct",
+        "facilityManagesFinancialRisk"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "financialProduct"
+          },
+          {
+            "var": "facilityManagesFinancialRisk"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12DMC",
+      "provision_key": "v3:2a66f105612a31acdd24b3965b2428dc39b1bd850df3d3ec40f1ad795ec563e2",
+      "extractor_version": 5,
+      "excerpt_sha256": "4c88f51903877d6adec34bf50e9ebb5d825d9914960cd82a00aefb7a17b6d590",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision D — Consumer protection / section 12DMC Caps on commissions for add ‑ on risk products supplied in connection with motor vehicles / subsection (2)"
+    },
+    {
+      "id": "asic_12dmc_instrument",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "ASIC may determine a cap by legislative instrument for a specified kind of add-on risk product.",
+      "boolean_inputs": [
+        "asicLegislativeInstrument",
+        "specifiedProductKind"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "asicLegislativeInstrument"
+          },
+          {
+            "var": "specifiedProductKind"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12DMC",
+      "provision_key": "v3:2a66f105612a31acdd24b3965b2428dc39b1bd850df3d3ec40f1ad795ec563e2",
+      "extractor_version": 5,
+      "excerpt_sha256": "4c88f51903877d6adec34bf50e9ebb5d825d9914960cd82a00aefb7a17b6d590",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision D — Consumer protection / section 12DMC Caps on commissions for add ‑ on risk products supplied in connection with motor vehicles / subsection (3)"
+    },
+    {
+      "id": "asic_12dmc_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A determination may limit covered circumstances and specify valuation methods.",
+      "boolean_inputs": [
+        "kindSpecified",
+        "circumstancesWithinInstrument"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "kindSpecified"
+          },
+          {
+            "var": "circumstancesWithinInstrument"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12DMC",
+      "provision_key": "v3:2a66f105612a31acdd24b3965b2428dc39b1bd850df3d3ec40f1ad795ec563e2",
+      "extractor_version": 5,
+      "excerpt_sha256": "4c88f51903877d6adec34bf50e9ebb5d825d9914960cd82a00aefb7a17b6d590",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision D — Consumer protection / section 12DMC Caps on commissions for add ‑ on risk products supplied in connection with motor vehicles / subsection (4)"
+    },
+    {
+      "id": "asic_12dmc_method",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Use the applicable determination’s valuation method where it provides one.",
+      "boolean_inputs": [
+        "determinationCovers",
+        "specifiesValuation"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "determinationCovers"
+          },
+          {
+            "var": "specifiesValuation"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12DMC",
+      "provision_key": "v3:2a66f105612a31acdd24b3965b2428dc39b1bd850df3d3ec40f1ad795ec563e2",
+      "extractor_version": 5,
+      "excerpt_sha256": "4c88f51903877d6adec34bf50e9ebb5d825d9914960cd82a00aefb7a17b6d590",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision D — Consumer protection / section 12DMC Caps on commissions for add ‑ on risk products supplied in connection with motor vehicles / subsection (5)"
+    },
+    {
+      "id": "asic_12dmc_default_value",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Absent a specified method, use the money amount plus the market value of the non-money component.",
+      "boolean_inputs": [
+        "determinationCovers",
+        "specifiesValuation"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "determinationCovers"
+          },
+          {
+            "not": {
+              "var": "specifiesValuation"
+            }
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12DMC",
+      "provision_key": "v3:2a66f105612a31acdd24b3965b2428dc39b1bd850df3d3ec40f1ad795ec563e2",
+      "extractor_version": 5,
+      "excerpt_sha256": "4c88f51903877d6adec34bf50e9ebb5d825d9914960cd82a00aefb7a17b6d590",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision D — Consumer protection / section 12DMC Caps on commissions for add ‑ on risk products supplied in connection with motor vehicles / subsection (5)"
+    },
+    {
+      "id": "asic_12dmc_restrictions",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For the default non-money market valuation disregard restrictions on conversion to money.",
+      "boolean_inputs": [
+        "defaultMarketValuation"
+      ],
+      "formula": {
+        "var": "defaultMarketValuation"
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12DMC",
+      "provision_key": "v3:2a66f105612a31acdd24b3965b2428dc39b1bd850df3d3ec40f1ad795ec563e2",
+      "extractor_version": 5,
+      "excerpt_sha256": "4c88f51903877d6adec34bf50e9ebb5d825d9914960cd82a00aefb7a17b6d590",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision D — Consumer protection / section 12DMC Caps on commissions for add ‑ on risk products supplied in connection with motor vehicles / subsection (6)"
+    },
+    {
+      "id": "asic_12dmc_apportion",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For two or more products use the determination’s apportionment if specified, otherwise a reasonable basis.",
+      "boolean_inputs": [
+        "multipleProducts",
+        "determinationSpecifiesApportionment"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "multipleProducts"
+          },
+          {
+            "var": "determinationSpecifiesApportionment"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12DMC",
+      "provision_key": "v3:2a66f105612a31acdd24b3965b2428dc39b1bd850df3d3ec40f1ad795ec563e2",
+      "extractor_version": 5,
+      "excerpt_sha256": "4c88f51903877d6adec34bf50e9ebb5d825d9914960cd82a00aefb7a17b6d590",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision D — Consumer protection / section 12DMC Caps on commissions for add ‑ on risk products supplied in connection with motor vehicles / subsection (7)"
+    },
+    {
+      "id": "asic_12dmc_multiple",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For multiple commissions treat them as a single commission comprising all values.",
+      "boolean_inputs": [
+        "multipleCommissions"
+      ],
+      "formula": {
+        "var": "multipleCommissions"
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12DMC",
+      "provision_key": "v3:2a66f105612a31acdd24b3965b2428dc39b1bd850df3d3ec40f1ad795ec563e2",
+      "extractor_version": 5,
+      "excerpt_sha256": "4c88f51903877d6adec34bf50e9ebb5d825d9914960cd82a00aefb7a17b6d590",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision D — Consumer protection / section 12DMC Caps on commissions for add ‑ on risk products supplied in connection with motor vehicles / subsection (8)"
+    },
+    {
+      "id": "asic_12dmc_joint",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Where multiple commissions have multiple providers the single commission is jointly provided by all of them.",
+      "boolean_inputs": [
+        "multipleCommissions",
+        "multipleProviders"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "multipleCommissions"
+          },
+          {
+            "var": "multipleProviders"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12DMC",
+      "provision_key": "v3:2a66f105612a31acdd24b3965b2428dc39b1bd850df3d3ec40f1ad795ec563e2",
+      "extractor_version": 5,
+      "excerpt_sha256": "4c88f51903877d6adec34bf50e9ebb5d825d9914960cd82a00aefb7a17b6d590",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision D — Consumer protection / section 12DMC Caps on commissions for add ‑ on risk products supplied in connection with motor vehicles / subsection (8)"
+    },
+    {
+      "id": "asic_12dmc_credit_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The exception to preserving National Credit Code section 145 requires an add-on risk product of a determined kind and the vehicle sale/lease or connected-credit link.",
+      "boolean_inputs": [
+        "addOnKindCovered",
+        "saleOrLease",
+        "connectedCredit"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "addOnKindCovered"
+          },
+          {
+            "or": [
+              {
+                "var": "saleOrLease"
+              },
+              {
+                "var": "connectedCredit"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12DMC",
+      "provision_key": "v3:2a66f105612a31acdd24b3965b2428dc39b1bd850df3d3ec40f1ad795ec563e2",
+      "extractor_version": 5,
+      "excerpt_sha256": "4c88f51903877d6adec34bf50e9ebb5d825d9914960cd82a00aefb7a17b6d590",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision D — Consumer protection / section 12DMC Caps on commissions for add ‑ on risk products supplied in connection with motor vehicles / subsection (9)"
+    },
+    {
+      "id": "asic_12dmc_preserve_credit",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 145 remains unaffected for consumer credit insurance unless the specified exception applies; the exception alone does not establish the effect of section 145.",
+      "boolean_inputs": [
+        "consumerCreditInsurance",
+        "exception"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "consumerCreditInsurance"
+          },
+          {
+            "not": {
+              "var": "exception"
+            }
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12DMC",
+      "provision_key": "v3:2a66f105612a31acdd24b3965b2428dc39b1bd850df3d3ec40f1ad795ec563e2",
+      "extractor_version": 5,
+      "excerpt_sha256": "4c88f51903877d6adec34bf50e9ebb5d825d9914960cd82a00aefb7a17b6d590",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision D — Consumer protection / section 12DMC Caps on commissions for add ‑ on risk products supplied in connection with motor vehicles / subsection (9)"
     }
   ]
 }

@@ -1,4 +1,5 @@
 import LeanAuLaw.Commonwealth.ASICEnforcement
+import LeanAuLaw.Commonwealth.ASICCommissionCaps
 
 /-! Selected ASIC Act remedies under sections 12GD, 12GF, 12GFA and 12GG.
 Findings of conduct, loss, court discretion and other statutory limits are supplied. -/
@@ -90,6 +91,28 @@ def dealerCommission (received addOnToDealer dealerWarranty saleOrLongLease cont
     (value : Nat) : Option Nat :=
   if asic_12gfa_dealer received addOnToDealer dealerWarranty saleOrLongLease contravenes12DMC
   then some value else none
+
+-- The outer option records whether the cap finding is known. The inner
+-- option records whether this route gives a recovery amount.
+def recoveryFromCap (route : Bool) (facts : ASICCommissionCaps.CapFacts)
+    (determination : ASICCommissionCaps.Determination) (value : Option Nat) : Option (Option Nat) :=
+  if !route then some none else
+    match ASICCommissionCaps.contravention facts determination value with
+    | none => none
+    | some false => some none
+    | some true => value.map some
+
+def consumerRecoveryFromCap (provided addOnToConsumer saleOrLongLease connectedCredit : Bool)
+    (facts : ASICCommissionCaps.CapFacts) (determination : ASICCommissionCaps.Determination)
+    (value : Option Nat) : Option (Option Nat) :=
+  recoveryFromCap (provided && addOnToConsumer && (saleOrLongLease || connectedCredit))
+    facts determination value
+
+def dealerRecoveryFromCap (received addOnToDealer dealerWarranty saleOrLongLease : Bool)
+    (facts : ASICCommissionCaps.CapFacts) (determination : ASICCommissionCaps.Determination)
+    (value : Option Nat) : Option (Option Nat) :=
+  recoveryFromCap (received && addOnToDealer && dealerWarranty && saleOrLongLease)
+    facts determination value
 
 def otherDamagesRightPreserved (rightUnder12GF : Bool) : Bool :=
   asic_12gfa_preserves rightUnder12GF

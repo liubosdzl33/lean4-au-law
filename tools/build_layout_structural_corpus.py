@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Extract section headings from pinned NT and Queensland publisher PDFs.
+"""Extract section headings from pinned state and territory publisher PDFs.
 
 The body headings must agree with labels in the publisher's contents. Schedules
 are excluded. The output is source structure, not a formal interpretation.
@@ -21,11 +21,17 @@ from tools.build_structural_corpus import lean_string
 DIRECTORY = ROOT / "LeanAuLaw/StateGenerated/Structure"
 INDEX = ROOT / "LeanAuLaw/StateStructuralCorpus.lean"
 REPORT = ROOT / "reports/layout_structural_corpus.json"
-MANIFESTS = ("data/manifest_northern_territory.json", "data/manifest_queensland.json")
+MANIFESTS = ("data/manifest_northern_territory.json", "data/manifest_queensland.json",
+             "data/manifest_tasmania.json", "data/manifest_western_australia.json",
+             "data/manifest_victoria.json")
 SOURCES = {
     "nt-interpretation-act-1978": "NtInterpretation",
     "qld-acts-interpretation-act-1954": "QldInterpretation",
     "qld-residential-tenancies-rooming-accommodation-act-2008": "QldResidentialTenancies",
+    "tas-acts-interpretation-act-1931": "TasInterpretation",
+    "wa-interpretation-act-1984": "WaInterpretation",
+    "vic-interpretation-of-legislation-act-1984": "VicInterpretation",
+    "vic-residential-tenancies-act-1997": "VicResidentialTenancies",
 }
 START = re.compile(r"^1[ \t]{2,}Short title[ \t]*$", re.M)
 SCHEDULE = re.compile(r"^Schedule(?: \d+)?[ \t]{2,}\S", re.M)
@@ -56,7 +62,9 @@ def pdf_bytes(source, download=False):
     elif download:
         url = source["url"]
         host = urlparse(url).hostname
-        if host not in {"legislation.nt.gov.au", "www.legislation.qld.gov.au"}:
+        if host not in {"legislation.nt.gov.au", "www.legislation.qld.gov.au",
+                        "www.legislation.tas.gov.au", "www.legislation.wa.gov.au",
+                        "content.legislation.vic.gov.au"}:
             raise ValueError("unexpected publisher")
         with urlopen(Request(url, headers={"User-Agent": "lean-au-law/1.0"}), timeout=90) as response:
             if response.status != 200 or urlparse(response.geturl()).hostname != host:
@@ -72,7 +80,130 @@ def pdf_bytes(source, download=False):
     return payload
 
 
+def aligned_sections(text, source, jurisdiction):
+    if jurisdiction == "tas":
+        start_pattern = r"^ {3}1\. Short title[ \t]*$"
+        heading_pattern = r"^ {0,12}(\d+[A-Z]*)\.[ \t]+(\S[^\n]*)$"
+        toc_pattern = r"^ {2,10}(\d+[A-Z]*)\.[ \t]+(\S.*)$"
+        end_pattern = r"^SCHEDULE(?: \d+)?[ \t]+[—–-]"
+    else:
+        start_pattern = r"^1\.[ \t]+Short title[ \t]*$"
+        heading_pattern = r"^(\d+[A-Z]*)\.[ \t]+(\S[^\n]*)$"
+        toc_pattern = r"^ {4,9}(\d+[A-Z]*)\.[ \t]+(\S.*)$"
+        end_pattern = r"^ *Notes[ \t]*$"
+    starts = list(re.finditer(start_pattern, text, re.M))
+    if len(starts) != 1:
+        raise ValueError("ambiguous first section")
+    start = starts[0]
+    lines = text[:start.start()].splitlines()
+    contents = {}
+    for i, line in enumerate(lines):
+        match = re.match(toc_pattern, line)
+        if not match:
+            continue
+        title = match[2].strip()
+        if jurisdiction == "wa":
+            # WA contents use a right-aligned page number.
+            j = i
+            while not re.search(r" {2,}\d+\s*$", title) and j + 1 < len(lines) and re.match(r"^ {13,}\S", lines[j + 1]):
+                j += 1
+                title += " " + lines[j].strip()
+            title = re.sub(r" {2,}\d+\s*$", "", title).strip()
+        else:
+            for line in lines[i + 1:]:
+                if not re.match(r"^ {11,}\S", line):
+                    break
+                title += " " + line.strip()
+        if match[1] in contents:
+            raise ValueError("duplicate contents label")
+        contents[match[1]] = title
+    body = text[start.start():]
+    end = re.search(end_pattern, body, re.M)
+    if not end:
+        raise ValueError("missing end boundary")
+    body = body[:end.start()]
+    candidates = list(re.finditer(heading_pattern, body, re.M))
+    headings = [m for m in candidates if m[1] in contents and
+                " ".join(body[m.start(2):m.start(2) + 500].split()).startswith(contents[m[1]])]
+    labels = [m[1] for m in headings]
+    if not labels or labels[0] != "1" or len(labels) != len(set(labels)) or set(labels) != set(contents):
+        raise ValueError("body and contents labels differ")
+    rows = []
+    for i, heading in enumerate(headings):
+        end = headings[i + 1].start() if i + 1 < len(headings) else len(body)
+        raw = body[heading.start():end]
+        normalized = " ".join(raw.split())
+        label = heading[1]
+        rows.append(dict(key="layout-v1:" + digest(source["sha256"] + "|" + label),
+                         label=label, title=contents[label], locator="section " + label,
+                         text_sha256=digest(normalized), normalized_chars=len(normalized)))
+    return rows
+
+
+def victorian_sections(text, source):
+    starts = list(re.finditer(r"^ {5}1 (?:Short title|Purposes)[ \t]*$", text, re.M))
+    if len(starts) != 1:
+        raise ValueError("ambiguous Victorian first section")
+    start = starts[0]
+    pre = text[:start.start()]
+    contents_start = re.search(r"^ *TABLE OF PROVISIONS *$", pre, re.M)
+    if not contents_start:
+        raise ValueError("missing Victorian contents")
+    pre = pre[contents_start.end():]
+    schedule = re.search(r"^ *Schedule(?: \d+)?[— \t]", pre, re.M)
+    if schedule:
+        pre = pre[:schedule.start()]
+    lines = pre.splitlines()
+    contents = {}
+    for i, line in enumerate(lines):
+        m = re.match(r"^ {2}(\d+[A-Z]*)[ \t]+(\S.*)$", line)
+        if not m:
+            continue
+        title, j = m[2].strip(), i
+        while not re.search(r" {2,}\d+\s*$", title) and j + 1 < len(lines) and re.match(r"^ {10,}\S", lines[j + 1]):
+            j += 1
+            title += " " + lines[j].strip()
+        title = re.sub(r" {2,}\d+\s*$", "", title).strip()
+        if m[1] in contents:
+            raise ValueError("duplicate Victorian contents label")
+        contents[m[1]] = title
+    body = text[start.start():]
+    end = re.search(r"^ *Endnotes[ \t]*$|^Schedule \d+—", body, re.M)
+    if not end:
+        raise ValueError("missing Victorian body boundary")
+    body = body[:end.start()]
+    headings = []
+    # Victorian marginal amendment notes may precede the section number.
+    for m in re.finditer(r"(?<!\S)(\d+[A-Z]*)[ \t]+(?=\S)", body):
+        if m[1] not in contents:
+            continue
+        line_start = body.rfind("\n", 0, m.start()) + 1
+        if m.start() - line_start > 32:
+            continue
+        line_end = body.find("\n", m.end())
+        title = re.split(r" {2,}", body[m.end():line_end if line_end >= 0 else len(body)])[0].strip()
+        if contents[m[1]].startswith(title) or title.startswith(contents[m[1]]):
+            headings.append(m)
+    if [m[1] for m in headings] != list(contents):
+        raise ValueError("Victorian body and contents order differs")
+    rows = []
+    for i, heading in enumerate(headings):
+        end = headings[i + 1].start() if i + 1 < len(headings) else len(body)
+        normalized = " ".join(body[heading.start():end].split())
+        label = heading[1]
+        rows.append(dict(key="layout-v1:" + digest(source["sha256"] + "|" + label),
+                         label=label, title=contents[label], locator="section " + label,
+                         text_sha256=digest(normalized), normalized_chars=len(normalized)))
+    return rows
+
+
 def extract_sections(text, source):
+    if source["key"].startswith("vic-"):
+        return victorian_sections(text, source)
+    if source["key"].startswith("tas-"):
+        return aligned_sections(text, source, "tas")
+    if source["key"].startswith("wa-"):
+        return aligned_sections(text, source, "wa")
     starts = list(START.finditer(text))
     if len(starts) != 1:
         raise ValueError("missing or ambiguous first section")

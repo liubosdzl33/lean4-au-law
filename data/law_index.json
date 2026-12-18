@@ -554,7 +554,7 @@
     "official_url": "https://www.legislation.tas.gov.au/view/whole/pdf/authorised/2022-10-24%202022-10-26/act-1931-059",
     "register_url": "https://www.legislation.tas.gov.au/view/whole/pdf/authorised/2022-10-24%202022-10-26/act-1931-059",
     "model_path": "LeanAuLaw/Tasmania/ActsInterpretation1931.lean",
-    "structure_path": null,
+    "structure_path": "LeanAuLaw/StateGenerated/Structure/TasInterpretation.lean",
     "status": "Selected Lean model",
     "manifest": "data/manifest_tasmania.json"
   },
@@ -567,7 +567,7 @@
     "official_url": "https://content.legislation.vic.gov.au/sites/default/files/2026-05/84-10096aa134-authorised.pdf",
     "register_url": "https://www.legislation.vic.gov.au/in-force/acts/interpretation-legislation-act-1984/134",
     "model_path": "LeanAuLaw/Victoria/InterpretationOfLegislationAct1984.lean",
-    "structure_path": null,
+    "structure_path": "LeanAuLaw/StateGenerated/Structure/VicInterpretation.lean",
     "status": "Selected Lean model",
     "manifest": "data/manifest_victoria.json"
   },
@@ -580,7 +580,7 @@
     "official_url": "https://content.legislation.vic.gov.au/sites/default/files/2026-10/97-109aa115-authorised.pdf",
     "register_url": "https://www.legislation.vic.gov.au/in-force/acts/residential-tenancies-act-1997/115",
     "model_path": "LeanAuLaw/Victoria/ResidentialTenanciesAct1997.lean",
-    "structure_path": null,
+    "structure_path": "LeanAuLaw/StateGenerated/Structure/VicResidentialTenancies.lean",
     "status": "Selected Lean model",
     "manifest": "data/manifest_victoria.json"
   },
@@ -606,7 +606,7 @@
     "official_url": "https://www.legislation.wa.gov.au/legislation/prod/filestore.nsf/FileURL/mrdoc_49111.pdf/%24FILE/Interpretation%20Act%201984%20-%20%5B07-k0-00%5D.pdf?OpenElement",
     "register_url": "https://www.legislation.wa.gov.au/legislation/prod/filestore.nsf/FileURL/mrdoc_49111.pdf/%24FILE/Interpretation%20Act%201984%20-%20%5B07-k0-00%5D.pdf?OpenElement",
     "model_path": "LeanAuLaw/WesternAustralia/InterpretationAct1984.lean",
-    "structure_path": null,
+    "structure_path": "LeanAuLaw/StateGenerated/Structure/WaInterpretation.lean",
     "status": "Selected Lean model",
     "manifest": "data/manifest_western_australia.json"
   }

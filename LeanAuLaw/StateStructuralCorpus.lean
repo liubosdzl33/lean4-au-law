@@ -2,11 +2,19 @@
 import LeanAuLaw.StateGenerated.Structure.NtInterpretation
 import LeanAuLaw.StateGenerated.Structure.QldInterpretation
 import LeanAuLaw.StateGenerated.Structure.QldResidentialTenancies
+import LeanAuLaw.StateGenerated.Structure.TasInterpretation
+import LeanAuLaw.StateGenerated.Structure.WaInterpretation
+import LeanAuLaw.StateGenerated.Structure.VicInterpretation
+import LeanAuLaw.StateGenerated.Structure.VicResidentialTenancies
 
 namespace LeanAuLaw.StateStructuralCorpus
 def instruments : Array LeanAuLaw.InstrumentStructure := #[
   LeanAuLaw.LayoutStructure.NtInterpretation.instrument,
   LeanAuLaw.LayoutStructure.QldInterpretation.instrument,
-  LeanAuLaw.LayoutStructure.QldResidentialTenancies.instrument
+  LeanAuLaw.LayoutStructure.QldResidentialTenancies.instrument,
+  LeanAuLaw.LayoutStructure.TasInterpretation.instrument,
+  LeanAuLaw.LayoutStructure.WaInterpretation.instrument,
+  LeanAuLaw.LayoutStructure.VicInterpretation.instrument,
+  LeanAuLaw.LayoutStructure.VicResidentialTenancies.instrument
 ]
 end LeanAuLaw.StateStructuralCorpus

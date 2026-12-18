@@ -1,7 +1,10 @@
 {
   "manifest_sha256": {
     "data/manifest_northern_territory.json": "29519e6ee035b90b1626bc53bc0b03bd32aa05d5d0ae516ebb2f633c9881c66c",
-    "data/manifest_queensland.json": "421493735eede62a8a5e56ccc5a0909876dbc7e0ac6dd38d0968b2912c2d337c"
+    "data/manifest_queensland.json": "421493735eede62a8a5e56ccc5a0909876dbc7e0ac6dd38d0968b2912c2d337c",
+    "data/manifest_tasmania.json": "80107ce46ebcce517311e23aa18310febe9354c0c6d4d000c8870e1183f36ece",
+    "data/manifest_western_australia.json": "531ef3c420b4bf8c67c7afeb15445e668c3c9c968a95bd60d041229ade96001a",
+    "data/manifest_victoria.json": "96619bb562a1c300984bd2953549de4a82f32fd9072417c5f519237d439b4fa4"
   },
   "extractor_version": 1002,
   "sources": [
@@ -28,8 +31,40 @@
       "heading_candidates": 728,
       "lean_module": "LeanAuLaw/StateGenerated/Structure/QldResidentialTenancies.lean",
       "lean_sha256": "df43c8051422737ed50924057b84b08a0f826bd9fa8cf49104fad6cca4404f21"
+    },
+    {
+      "source_key": "tas-acts-interpretation-act-1931",
+      "version_id": "authorised-2022-10-24",
+      "source_sha256": "248094a04d1891bbddfffdb292a18710bbb416aca4e7cb0b3ddd3a4151fed3b5",
+      "heading_candidates": 47,
+      "lean_module": "LeanAuLaw/StateGenerated/Structure/TasInterpretation.lean",
+      "lean_sha256": "7aa292d81ff59b3db85b195d08f5c69921b7f5edf50d48192c99b3b8e9e89586"
+    },
+    {
+      "source_key": "wa-interpretation-act-1984",
+      "version_id": "07-k0-00",
+      "source_sha256": "e0a4b070044cab4cc397b789055823a5e1b14f1521052c60b6d7956863d32e82",
+      "heading_candidates": 83,
+      "lean_module": "LeanAuLaw/StateGenerated/Structure/WaInterpretation.lean",
+      "lean_sha256": "8fe4bf0d8ed8506d99909225f93256d76cc84f740067eac7addda861fbe6c10e"
+    },
+    {
+      "source_key": "vic-interpretation-of-legislation-act-1984",
+      "version_id": "134",
+      "source_sha256": "c21cc4563c4fde7ce04a7cc94bad6e92627186042e7858df2a253c8ef5a02d7a",
+      "heading_candidates": 100,
+      "lean_module": "LeanAuLaw/StateGenerated/Structure/VicInterpretation.lean",
+      "lean_sha256": "c05dac42788b352313030ae512e02d0d4c1823bca273b0b2cdaed472db68fa96"
+    },
+    {
+      "source_key": "vic-residential-tenancies-act-1997",
+      "version_id": "115",
+      "source_sha256": "a49d3c1204601c438e3e5866319b6ad95304bc20dc19790e314d8c8ede8c4d63",
+      "heading_candidates": 1015,
+      "lean_module": "LeanAuLaw/StateGenerated/Structure/VicResidentialTenancies.lean",
+      "lean_sha256": "f56907fe4f445457a9c5f74f51e226fe0c7acd2d6c4809e65d833342946c4b87"
     }
   ],
-  "heading_candidates": 964,
+  "heading_candidates": 2209,
   "limits": "Section heading candidates only. Schedules and legal rules are excluded."
 }

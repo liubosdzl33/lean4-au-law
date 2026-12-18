@@ -1,6 +1,6 @@
 import unittest
 
-from tools.build_layout_structural_corpus import extract_sections
+from tools.build_layout_structural_corpus import aligned_sections, extract_sections, victorian_sections
 
 
 class LayoutStructureTests(unittest.TestCase):
@@ -28,6 +28,30 @@ class LayoutStructureTests(unittest.TestCase):
                      self.text.replace("2A        Another heading", "1         Another heading")):
             with self.assertRaises(ValueError):
                 extract_sections(text, self.source)
+
+    def test_aligned_tas_and_wa_contents(self):
+        examples = (
+            ("tas", "   1.             Short title\n   2.             Application\n   1. Short title\n    Act text.\n   2. Application\n    More.\nSCHEDULE 1 – Savings\n"),
+            ("wa", "       1.        Short title                         2\n"
+             "       2.        Application                         3\n"
+             "1.         Short title\n           Act text.\n2.         Application\n           More.\nNotes\n"),
+        )
+        for jurisdiction, text in examples:
+            rows = aligned_sections(text, self.source, jurisdiction)
+            self.assertEqual([r["label"] for r in rows], ["1", "2"])
+            with self.assertRaises(ValueError):
+                aligned_sections(text.replace("Application", "Different", 1), self.source, jurisdiction)
+
+    def test_victorian_marginal_notes_and_order(self):
+        text = ("TABLE OF PROVISIONS\n"
+                "  1          Short title                                             1\n"
+                "  2          Application                                             2\n"
+                "     1 Short title\n     Act text.\n"
+                "S. 2              2 Application\n     More.\nEndnotes\n")
+        rows = victorian_sections(text, self.source)
+        self.assertEqual([r["label"] for r in rows], ["1", "2"])
+        with self.assertRaises(ValueError):
+            victorian_sections(text.replace("2 Application", "2 Different"), self.source)
 
     def test_requires_schedule_boundary(self):
         with self.assertRaises(ValueError):

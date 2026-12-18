@@ -25,7 +25,7 @@ explains local development and deployment.
 | --- | --- |
 | Understand the workflow visually | [Project posters](docs/posters/README.md) |
 | Explore a worked model | [Civil hearsay guide](docs/CIVIL_HEARSAY.md) and [Lean file](LeanAuLaw/Commonwealth/CivilHearsay.lean) |
-| Explore Queensland and NT source structure | [State corpus guide](docs/STATE_STRUCTURAL_CORPUS.md) |
+| Explore state and territory source structure | [State corpus guide](docs/STATE_STRUCTURAL_CORPUS.md) |
 | Explore South Australian source structure | [South Australian corpus guide](docs/SA_STRUCTURAL_CORPUS.md) |
 | Explore source structure and citation checks | [Structural corpus guide](docs/STRUCTURAL_CORPUS.md) |
 | See what is covered | [Coverage gap](docs/FORMALIZATION_GAP.md) and [source audit](reports/reviewed_source_audit.json) |
@@ -120,21 +120,21 @@ to search and filter these entries.
 
 | Law | Official version | Lean version |
 | --- | --- | --- |
-| Acts Interpretation Act 1931 | [authorised-2022-10-24](https://www.legislation.tas.gov.au/view/whole/pdf/authorised/2022-10-24%202022-10-26/act-1931-059) | [Selected Lean model](LeanAuLaw/Tasmania/ActsInterpretation1931.lean) |
+| Acts Interpretation Act 1931 | [authorised-2022-10-24](https://www.legislation.tas.gov.au/view/whole/pdf/authorised/2022-10-24%202022-10-26/act-1931-059) | [Selected Lean model](LeanAuLaw/Tasmania/ActsInterpretation1931.lean) · [Source structure](LeanAuLaw/StateGenerated/Structure/TasInterpretation.lean) |
 
 ### Victoria
 
 | Law | Official version | Lean version |
 | --- | --- | --- |
-| Interpretation of Legislation Act 1984 | [134](https://content.legislation.vic.gov.au/sites/default/files/2026-05/84-10096aa134-authorised.pdf) | [Selected Lean model](LeanAuLaw/Victoria/InterpretationOfLegislationAct1984.lean) |
-| Residential Tenancies Act 1997 | [115](https://content.legislation.vic.gov.au/sites/default/files/2026-10/97-109aa115-authorised.pdf) | [Selected Lean model](LeanAuLaw/Victoria/ResidentialTenanciesAct1997.lean) |
+| Interpretation of Legislation Act 1984 | [134](https://content.legislation.vic.gov.au/sites/default/files/2026-05/84-10096aa134-authorised.pdf) | [Selected Lean model](LeanAuLaw/Victoria/InterpretationOfLegislationAct1984.lean) · [Source structure](LeanAuLaw/StateGenerated/Structure/VicInterpretation.lean) |
+| Residential Tenancies Act 1997 | [115](https://content.legislation.vic.gov.au/sites/default/files/2026-10/97-109aa115-authorised.pdf) | [Selected Lean model](LeanAuLaw/Victoria/ResidentialTenanciesAct1997.lean) · [Source structure](LeanAuLaw/StateGenerated/Structure/VicResidentialTenancies.lean) |
 
 ### Western Australia
 
 | Law | Official version | Lean version |
 | --- | --- | --- |
 | Criminal Code Act Compilation Act 1913 | [19-aq0-01](https://www.legislation.wa.gov.au/legislation/prod/filestore.nsf/FileURL/mrdoc_49336.pdf/%24FILE/Criminal%20Code%20Act%20Compilation%20Act%201913%20-%20%5B19-aq0-01%5D.pdf?OpenElement) | [Selected Lean model](LeanAuLaw/WesternAustralia/CriminalCode1913.lean) |
-| Interpretation Act 1984 | [07-k0-00](https://www.legislation.wa.gov.au/legislation/prod/filestore.nsf/FileURL/mrdoc_49111.pdf/%24FILE/Interpretation%20Act%201984%20-%20%5B07-k0-00%5D.pdf?OpenElement) | [Selected Lean model](LeanAuLaw/WesternAustralia/InterpretationAct1984.lean) |
+| Interpretation Act 1984 | [07-k0-00](https://www.legislation.wa.gov.au/legislation/prod/filestore.nsf/FileURL/mrdoc_49111.pdf/%24FILE/Interpretation%20Act%201984%20-%20%5B07-k0-00%5D.pdf?OpenElement) | [Selected Lean model](LeanAuLaw/WesternAustralia/InterpretationAct1984.lean) · [Source structure](LeanAuLaw/StateGenerated/Structure/WaInterpretation.lean) |
 
 <!-- LAW INDEX END -->
 

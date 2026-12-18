@@ -1,0 +1,46 @@
+{
+  "source_key": "commonwealth-of-australia-constitution-act",
+  "version_id": "C2013Q00005",
+  "source_sha256": "3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b",
+  "provision": "25",
+  "provision_key": "v3:19d4e99dbfe9ecd3a1c755ab9116335868b7c2fd34397dc45036ce4751b00658",
+  "provision_sha256": "dfbf427f06c735be9ea9c6c625c5ec8c660639e1d558b57360a45086588d84e9",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "25": {
+      "start": 0,
+      "end": 389,
+      "sha256": "dfbf427f06c735be9ea9c6c625c5ec8c660639e1d558b57360a45086588d84e9"
+    }
+  },
+  "rules": [
+    {
+      "id": "constitution_25_exclude",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "stateLaw",
+        "allPersonsOfRaceDisqualified",
+        "residentInState"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "stateLaw"
+          },
+          {
+            "var": "allPersonsOfRaceDisqualified"
+          },
+          {
+            "var": "residentInState"
+          }
+        ]
+      },
+      "review_note": "For section 24 counting, the stated historical condition excludes residents of the State of a race wholly disqualified by State law from voting for its more numerous House.",
+      "passage_ids": [
+        "25"
+      ]
+    }
+  ]
+}

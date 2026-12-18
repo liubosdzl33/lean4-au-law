@@ -38977,6 +38977,295 @@
       },
       "expect": "disjoint",
       "interpretation": "The notification duty concerns a vacancy in the Senate."
+    },
+    {
+      "id": "constitution-quorum-default",
+      "variables": [
+        "default",
+        "quorum"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "constitution_22_default",
+          "inputs": {
+            "notOtherwiseProvided": {
+              "var": "default"
+            },
+            "quorumMet": {
+              "var": "quorum"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "default"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The one-third quorum rule applies until Parliament otherwise provides."
+    },
+    {
+      "id": "constitution-round-half",
+      "variables": [
+        "greater"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "constitution_24_round",
+          "inputs": {
+            "remainderGreaterThanHalfQuota": {
+              "var": "greater"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "greater"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "An additional seat requires a remainder strictly greater than half the quota."
+    },
+    {
+      "id": "constitution-original-minimum",
+      "variables": [
+        "original",
+        "below"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "constitution_24_minimum",
+          "inputs": {
+            "originalState": {
+              "var": "original"
+            },
+            "belowFive": {
+              "var": "below"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "original"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The five-member minimum is for Original States."
+    },
+    {
+      "id": "constitution-original-minimum-threshold",
+      "variables": [
+        "original",
+        "below"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "constitution_24_minimum",
+          "inputs": {
+            "originalState": {
+              "var": "original"
+            },
+            "belowFive": {
+              "var": "below"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "below"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The floor adjustment applies when the proportional count is below five."
+    },
+    {
+      "id": "constitution-count-exclusion-state-law",
+      "variables": [
+        "law",
+        "all",
+        "resident"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "constitution_25_exclude",
+          "inputs": {
+            "stateLaw": {
+              "var": "law"
+            },
+            "allPersonsOfRaceDisqualified": {
+              "var": "all"
+            },
+            "residentInState": {
+              "var": "resident"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "law"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Section 25 requires disqualification by the relevant State law."
+    },
+    {
+      "id": "constitution-count-exclusion-residence",
+      "variables": [
+        "law",
+        "all",
+        "resident"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "constitution_25_exclude",
+          "inputs": {
+            "stateLaw": {
+              "var": "law"
+            },
+            "allPersonsOfRaceDisqualified": {
+              "var": "all"
+            },
+            "residentInState": {
+              "var": "resident"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "resident"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The excluded persons must reside in that State."
+    },
+    {
+      "id": "constitution-first-election-proviso",
+      "variables": [
+        "first",
+        "wa"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "constitution_26_wa",
+          "inputs": {
+            "firstElection": {
+              "var": "first"
+            },
+            "westernAustraliaOriginal": {
+              "var": "wa"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "first"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The alternative table applies to the first election only."
+    },
+    {
+      "id": "constitution-alter-subject",
+      "variables": [
+        "subject"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "constitution_27_alter",
+          "inputs": {
+            "subjectToConstitution": {
+              "var": "subject"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "subject"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Parliament\u2019s alteration power is subject to the Constitution."
+    },
+    {
+      "id": "constitution-division-boundary",
+      "variables": [
+        "within"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "constitution_29_division",
+          "inputs": {
+            "withinOneState": {
+              "var": "within"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "within"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "A division cannot include parts of different States."
+    },
+    {
+      "id": "constitution-state-qualification-default",
+      "variables": [
+        "default",
+        "prescribed"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "constitution_30_state_qualification",
+          "inputs": {
+            "notOtherwiseProvided": {
+              "var": "default"
+            },
+            "statePrescribed": {
+              "var": "prescribed"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "default"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The State qualification rule applies until Parliament otherwise provides."
+    },
+    {
+      "id": "constitution-elector-once",
+      "variables": [
+        "atMostOnce"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "constitution_30_once",
+          "inputs": {
+            "votesAtMostOnce": {
+              "var": "atMostOnce"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "atMostOnce"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "An elector may vote only once in choosing members."
     }
   ]
 }

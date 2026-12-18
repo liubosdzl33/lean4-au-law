@@ -542,3 +542,5 @@ import LeanAuLaw.Commonwealth.ASICInterestsAndStaff
 import LeanAuLaw.Commonwealth.ASICConfidentiality
 import LeanAuLaw.Commonwealth.ConstitutionSenateRotation
 import LeanAuLaw.Commonwealth.ConstitutionSenateMembers
+
+import LeanAuLaw.Commonwealth.ConstitutionHouse

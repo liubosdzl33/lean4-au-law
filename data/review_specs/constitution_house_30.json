@@ -1,0 +1,57 @@
+{
+  "source_key": "commonwealth-of-australia-constitution-act",
+  "version_id": "C2013Q00005",
+  "source_sha256": "3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b",
+  "provision": "30",
+  "provision_key": "v3:a30bd218e84fc29a1c8426bcb7fdc159b1126cf0600482136b4b501b8a1a8757",
+  "provision_sha256": "19aa189ed3127a47949fedbc6be1b718281c21b404d487d85a900686ff873174",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "30": {
+      "start": 0,
+      "end": 370,
+      "sha256": "19aa189ed3127a47949fedbc6be1b718281c21b404d487d85a900686ff873174"
+    }
+  },
+  "rules": [
+    {
+      "id": "constitution_30_state_qualification",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "notOtherwiseProvided",
+        "statePrescribed"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "notOtherwiseProvided"
+          },
+          {
+            "var": "statePrescribed"
+          }
+        ]
+      },
+      "review_note": "Until Parliament otherwise provides, electors have the State qualifications for the more numerous House.",
+      "passage_ids": [
+        "30"
+      ]
+    },
+    {
+      "id": "constitution_30_once",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "votesAtMostOnce"
+      ],
+      "formula": {
+        "var": "votesAtMostOnce"
+      },
+      "review_note": "Each elector may vote only once in choosing members.",
+      "passage_ids": [
+        "30"
+      ]
+    }
+  ]
+}

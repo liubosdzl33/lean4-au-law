@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "ca0c1d1d675b13938b16ee862bfab3af6dcbf25333991fbcbe52a43cfdcc7846",
+  "scenarios_sha256": "d883b130c9aba4c2251dded968e0d266fe7a23089ec3085e3ff64cc587bde6a8",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -23267,6 +23267,215 @@
           "source_key": "commonwealth-of-australia-constitution-act",
           "provision": "21",
           "sha256": "ec39d8d82fed842c90c4260709095ff749c43cf05464fac76d5a4e9d18eeaa1b"
+        }
+      ]
+    },
+    {
+      "id": "constitution-quorum-default",
+      "interpretation": "The one-third quorum rule applies until Parliament otherwise provides.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "constitution_22_default",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "22",
+          "sha256": "548c0ff3e6c933a0a9dd6116f8fbe92e747db614fb88e0bebd2d00f70c1880df"
+        }
+      ]
+    },
+    {
+      "id": "constitution-round-half",
+      "interpretation": "An additional seat requires a remainder strictly greater than half the quota.",
+      "expect": "disjoint",
+      "assignments": 2,
+      "enabled": 1,
+      "barred": 1,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "constitution_24_round",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "24",
+          "sha256": "237de5a30aea320fa2b2112aa1783d791fb6d91a5923dc9012df15b26d869af9"
+        }
+      ]
+    },
+    {
+      "id": "constitution-original-minimum",
+      "interpretation": "The five-member minimum is for Original States.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "constitution_24_minimum",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "24",
+          "sha256": "72e3e685f9c5595055c5a7dc57fe99cb99ca92b58d2ea1f152857573a7023390"
+        }
+      ]
+    },
+    {
+      "id": "constitution-original-minimum-threshold",
+      "interpretation": "The floor adjustment applies when the proportional count is below five.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "constitution_24_minimum",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "24",
+          "sha256": "72e3e685f9c5595055c5a7dc57fe99cb99ca92b58d2ea1f152857573a7023390"
+        }
+      ]
+    },
+    {
+      "id": "constitution-count-exclusion-state-law",
+      "interpretation": "Section 25 requires disqualification by the relevant State law.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "constitution_25_exclude",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "25",
+          "sha256": "a7393d7a7fbf57d25d5b89f8c9619bcaacf1b64a78b77ce799b6e4ba44674211"
+        }
+      ]
+    },
+    {
+      "id": "constitution-count-exclusion-residence",
+      "interpretation": "The excluded persons must reside in that State.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "constitution_25_exclude",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "25",
+          "sha256": "a7393d7a7fbf57d25d5b89f8c9619bcaacf1b64a78b77ce799b6e4ba44674211"
+        }
+      ]
+    },
+    {
+      "id": "constitution-first-election-proviso",
+      "interpretation": "The alternative table applies to the first election only.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "constitution_26_wa",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "26",
+          "sha256": "f96c4a6792e67cf441dfdef4ba0b99f72e9f867cc72c726cb1e2f344beb00a5e"
+        }
+      ]
+    },
+    {
+      "id": "constitution-alter-subject",
+      "interpretation": "Parliament’s alteration power is subject to the Constitution.",
+      "expect": "disjoint",
+      "assignments": 2,
+      "enabled": 1,
+      "barred": 1,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "constitution_27_alter",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "27",
+          "sha256": "a103cb27a4fa45296876f319d2ffe3d65f43322106230a12ae34fcb8dc09e11a"
+        }
+      ]
+    },
+    {
+      "id": "constitution-division-boundary",
+      "interpretation": "A division cannot include parts of different States.",
+      "expect": "disjoint",
+      "assignments": 2,
+      "enabled": 1,
+      "barred": 1,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "constitution_29_division",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "29",
+          "sha256": "1dffbb3acdbf65c25a68b1f5dc58a1e42d871c7f6f9f6bd3b25f2fe7f6063f87"
+        }
+      ]
+    },
+    {
+      "id": "constitution-state-qualification-default",
+      "interpretation": "The State qualification rule applies until Parliament otherwise provides.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "constitution_30_state_qualification",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "30",
+          "sha256": "9fe4d4a7c80c89195fabdc2c886f62d7cf37716d3a4156857eafcdb5caa3c69f"
+        }
+      ]
+    },
+    {
+      "id": "constitution-elector-once",
+      "interpretation": "An elector may vote only once in choosing members.",
+      "expect": "disjoint",
+      "assignments": 2,
+      "enabled": 1,
+      "barred": 1,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "constitution_30_once",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "30",
+          "sha256": "df818bc365e1538eacd47aae14894f1a62d7d9a50e797c376225dcbd38988f8c"
         }
       ]
     }

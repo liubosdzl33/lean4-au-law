@@ -1,0 +1,130 @@
+{
+  "model_sha256": "f91feac02fcb6fee89875d2350b5c708cbad9a3b278f2c22d85daab2802389f7",
+  "spec_sha256": {
+    "22": "1da7ac4737d4ae0ecdeac3832defe4f62af7764702f7ccb66b37e9b711be9bf5",
+    "23": "62c28df0487548a18fb68967eb28d398dd7725f362039ef3245a048551ed10b9",
+    "24": "052b497787a7097f28a428abdfceeece44bd8b3ea4667f6f91e52a34d4ba45b4",
+    "25": "4880b1af83d3e11754e5f53d2ac112958335ce55e6b1a381ed259592b248b97e",
+    "26": "1a9c3d4eee18b31747ffee64f63b1b371b8e98fb70bea0c5d0307af8afb9cbd5",
+    "27": "96b8d6bebc153facc642a6e27e58d05f1b719aa7c56da699a563babb0fbc6ebe",
+    "28": "077eeb26fdb56cac8eefc9278d33406f5e69c92c9a47db682d5b3d0065207a5c",
+    "29": "bc4498469088019d7280df9c562f6e7e4f95ce06cd7b30265b61352d68004129",
+    "30": "99036f4dfc86e4c514d9747717789b0000db60854fb646e6472c044516e9ecbc"
+  },
+  "draft_sha256": "5f4e6de80510af3911c38109552fd61d54bcb8ee97ae5a97560fcd7621e07c5c",
+  "checks": [
+    {
+      "scenario": "quorum22",
+      "assignments": 338
+    },
+    {
+      "scenario": "vote23",
+      "assignments": 49
+    },
+    {
+      "scenario": "presidentVote23",
+      "assignments": 1
+    },
+    {
+      "scenario": "nexus24",
+      "assignments": 4
+    },
+    {
+      "scenario": "qualification30",
+      "assignments": 4
+    },
+    {
+      "scenario": "seats24",
+      "assignments": 1216
+    },
+    {
+      "scenario": "invalidOrOverride24",
+      "assignments": 4
+    },
+    {
+      "scenario": "exclusion25",
+      "assignments": 8
+    },
+    {
+      "scenario": "population25",
+      "assignments": 60
+    },
+    {
+      "scenario": "firstElection26",
+      "assignments": 24
+    },
+    {
+      "scenario": "alter27",
+      "assignments": 2
+    },
+    {
+      "scenario": "dissolve28",
+      "assignments": 2
+    },
+    {
+      "scenario": "power29",
+      "assignments": 2
+    },
+    {
+      "scenario": "division29",
+      "assignments": 2
+    },
+    {
+      "scenario": "default29",
+      "assignments": 2
+    },
+    {
+      "scenario": "duration28",
+      "assignments": 10
+    },
+    {
+      "scenario": "oneVote30",
+      "assignments": 4
+    }
+  ],
+  "draft_review": [
+    {
+      "provision": "22",
+      "note": "The default quorum is at least one-third of the whole number, until Parliament otherwise provides."
+    },
+    {
+      "provision": "23",
+      "note": "Each senator, including the President, has one vote. Equal votes result in the negative."
+    },
+    {
+      "provision": "24",
+      "note": "The model uses the exact quota, a strict half-quota rounding threshold and the five-member Original State minimum."
+    },
+    {
+      "provision": "25",
+      "note": "The historical exclusion depends on the specified State law and residence. The model takes the legal finding as input."
+    },
+    {
+      "provision": "26",
+      "note": "The first-election tables differ according to the Western Australia proviso. The figures do not govern later elections."
+    },
+    {
+      "provision": "27",
+      "note": "Parliament may alter the number of members subject to the Constitution."
+    },
+    {
+      "provision": "28",
+      "note": "The House lasts three years from its first meeting unless dissolved sooner."
+    },
+    {
+      "provision": "29",
+      "note": "State division powers and the single-electorate default are subject to other provision. Divisions cannot cross State boundaries."
+    },
+    {
+      "provision": "30",
+      "note": "State elector qualifications apply until Parliament otherwise provides. Each elector may vote only once."
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 3476,
+    "generated_tokens": 1527,
+    "load_duration_ns": 1199818283,
+    "total_duration_ns": 17198332146
+  },
+  "limits": "Population and legal classifications are supplied. The quota oracle uses exact fractions. Finite checks do not establish legal correctness."
+}

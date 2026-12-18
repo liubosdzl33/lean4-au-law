@@ -184141,6 +184141,632 @@
       "excerpt_sha256": "d951f5bae1e4e351ac6cf380efea50caee0aaf8656bced684c6d5be1b3eb79de",
       "reviewed_on": "2026-12-18",
       "locator": "Chapter I. — The Parliament. / Part II. — The Senate. / section 21 Vacancy to be notified."
+    },
+    {
+      "id": "constitution_22_default",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Until Parliament otherwise provides, at least one-third of the whole number is necessary for a Senate meeting to exercise its powers.",
+      "boolean_inputs": [
+        "notOtherwiseProvided",
+        "quorumMet"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "notOtherwiseProvided"
+          },
+          {
+            "var": "quorumMet"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "22",
+      "provision_key": "v3:bdefe70f11a38e2d862f588f401fa5917739c1fb891fe0dea142d80ce29e3907",
+      "extractor_version": 5,
+      "excerpt_sha256": "2569f4cd311e509d5168d6165e3a357985e2163bfecfe799977de3f2da4a3c29",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part II. — The Senate. / section 22 Quorum."
+    },
+    {
+      "id": "constitution_22_divisor",
+      "kind": "reviewed_natural_constant",
+      "review_note": "The default quorum is at least one-third of the whole number of senators.",
+      "unit": "parts",
+      "value": 3,
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "22",
+      "provision_key": "v3:bdefe70f11a38e2d862f588f401fa5917739c1fb891fe0dea142d80ce29e3907",
+      "extractor_version": 5,
+      "excerpt_sha256": "2569f4cd311e509d5168d6165e3a357985e2163bfecfe799977de3f2da4a3c29",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part II. — The Senate. / section 22 Quorum."
+    },
+    {
+      "id": "constitution_23_majority",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Questions are determined by a majority of votes.",
+      "boolean_inputs": [
+        "majorityFor"
+      ],
+      "formula": {
+        "var": "majorityFor"
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "23",
+      "provision_key": "v3:550da67e0772989e03b33d3d4aa70f702f6ce334f2cb85fbdcc72babdb96a485",
+      "extractor_version": 5,
+      "excerpt_sha256": "99dd715c9cb23d253ae517ec02ad09c1684add947f132f832850d5969f794bc9",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part II. — The Senate. / section 23 Voting in Senate."
+    },
+    {
+      "id": "constitution_23_president_vote",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The President is in all cases entitled to a vote.",
+      "boolean_inputs": [
+        "president"
+      ],
+      "formula": {
+        "var": "president"
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "23",
+      "provision_key": "v3:550da67e0772989e03b33d3d4aa70f702f6ce334f2cb85fbdcc72babdb96a485",
+      "extractor_version": 5,
+      "excerpt_sha256": "99dd715c9cb23d253ae517ec02ad09c1684add947f132f832850d5969f794bc9",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part II. — The Senate. / section 23 Voting in Senate."
+    },
+    {
+      "id": "constitution_23_tie",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Equal votes result in the question passing in the negative.",
+      "boolean_inputs": [
+        "votesEqual"
+      ],
+      "formula": {
+        "var": "votesEqual"
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "23",
+      "provision_key": "v3:550da67e0772989e03b33d3d4aa70f702f6ce334f2cb85fbdcc72babdb96a485",
+      "extractor_version": 5,
+      "excerpt_sha256": "99dd715c9cb23d253ae517ec02ad09c1684add947f132f832850d5969f794bc9",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part II. — The Senate. / section 23 Voting in Senate."
+    },
+    {
+      "id": "constitution_23_votes",
+      "kind": "reviewed_natural_constant",
+      "review_note": "Each senator has one vote.",
+      "unit": "votes",
+      "value": 1,
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "23",
+      "provision_key": "v3:550da67e0772989e03b33d3d4aa70f702f6ce334f2cb85fbdcc72babdb96a485",
+      "extractor_version": 5,
+      "excerpt_sha256": "99dd715c9cb23d253ae517ec02ad09c1684add947f132f832850d5969f794bc9",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part II. — The Senate. / section 23 Voting in Senate."
+    },
+    {
+      "id": "constitution_24_nexus",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The number of House members is as nearly as practicable twice the number of senators.",
+      "boolean_inputs": [
+        "asNearlyPracticable",
+        "twiceSenators"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "asNearlyPracticable"
+          },
+          {
+            "var": "twiceSenators"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "24",
+      "provision_key": "v3:224867c1dc0e12e32bff0b76a4c03f5912051fb130418b43980a90eb969799bf",
+      "extractor_version": 5,
+      "excerpt_sha256": "a025dae60b99c70ae75f9dfe1eaf7f457814ed9ceecda6069f3cf9d5df52dc13",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part III. — The House of Representatives. / section 24 Constitution of House of Representatives."
+    },
+    {
+      "id": "constitution_24_default",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "State representation is proportional to population, determined by the stated method until Parliament otherwise provides.",
+      "boolean_inputs": [
+        "notOtherwiseProvided",
+        "stateProportion"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "notOtherwiseProvided"
+          },
+          {
+            "var": "stateProportion"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "24",
+      "provision_key": "v3:224867c1dc0e12e32bff0b76a4c03f5912051fb130418b43980a90eb969799bf",
+      "extractor_version": 5,
+      "excerpt_sha256": "a025dae60b99c70ae75f9dfe1eaf7f457814ed9ceecda6069f3cf9d5df52dc13",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part III. — The House of Representatives. / section 24 Constitution of House of Representatives."
+    },
+    {
+      "id": "constitution_24_round",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "One additional member is chosen when the remainder is strictly greater than half the quota.",
+      "boolean_inputs": [
+        "remainderGreaterThanHalfQuota"
+      ],
+      "formula": {
+        "var": "remainderGreaterThanHalfQuota"
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "24",
+      "provision_key": "v3:224867c1dc0e12e32bff0b76a4c03f5912051fb130418b43980a90eb969799bf",
+      "extractor_version": 5,
+      "excerpt_sha256": "a025dae60b99c70ae75f9dfe1eaf7f457814ed9ceecda6069f3cf9d5df52dc13",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part III. — The House of Representatives. / section 24 Constitution of House of Representatives."
+    },
+    {
+      "id": "constitution_24_minimum",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "At least five members must be chosen in each Original State notwithstanding the other provisions.",
+      "boolean_inputs": [
+        "originalState",
+        "belowFive"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "originalState"
+          },
+          {
+            "var": "belowFive"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "24",
+      "provision_key": "v3:224867c1dc0e12e32bff0b76a4c03f5912051fb130418b43980a90eb969799bf",
+      "extractor_version": 5,
+      "excerpt_sha256": "a025dae60b99c70ae75f9dfe1eaf7f457814ed9ceecda6069f3cf9d5df52dc13",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part III. — The House of Representatives. / section 24 Constitution of House of Representatives."
+    },
+    {
+      "id": "constitution_24_nexus_multiplier",
+      "kind": "reviewed_natural_constant",
+      "review_note": "The population quota uses twice the number of senators.",
+      "unit": "members_per_senator",
+      "value": 2,
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "24",
+      "provision_key": "v3:224867c1dc0e12e32bff0b76a4c03f5912051fb130418b43980a90eb969799bf",
+      "extractor_version": 5,
+      "excerpt_sha256": "a025dae60b99c70ae75f9dfe1eaf7f457814ed9ceecda6069f3cf9d5df52dc13",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part III. — The House of Representatives. / section 24 Constitution of House of Representatives."
+    },
+    {
+      "id": "constitution_24_min_members",
+      "kind": "reviewed_natural_constant",
+      "review_note": "Each Original State has at least five members.",
+      "unit": "members",
+      "value": 5,
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "24",
+      "provision_key": "v3:224867c1dc0e12e32bff0b76a4c03f5912051fb130418b43980a90eb969799bf",
+      "extractor_version": 5,
+      "excerpt_sha256": "a025dae60b99c70ae75f9dfe1eaf7f457814ed9ceecda6069f3cf9d5df52dc13",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part III. — The House of Representatives. / section 24 Constitution of House of Representatives."
+    },
+    {
+      "id": "constitution_25_exclude",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For section 24 counting, the stated historical condition excludes residents of the State of a race wholly disqualified by State law from voting for its more numerous House.",
+      "boolean_inputs": [
+        "stateLaw",
+        "allPersonsOfRaceDisqualified",
+        "residentInState"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "stateLaw"
+          },
+          {
+            "var": "allPersonsOfRaceDisqualified"
+          },
+          {
+            "var": "residentInState"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "25",
+      "provision_key": "v3:19d4e99dbfe9ecd3a1c755ab9116335868b7c2fd34397dc45036ce4751b00658",
+      "extractor_version": 5,
+      "excerpt_sha256": "dfbf427f06c735be9ea9c6c625c5ec8c660639e1d558b57360a45086588d84e9",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part III. — The House of Representatives. / section 25 Provision as to races disqualified from voting."
+    },
+    {
+      "id": "constitution_26_first",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "These numbers apply to the first election notwithstanding section 24.",
+      "boolean_inputs": [
+        "firstElection"
+      ],
+      "formula": {
+        "var": "firstElection"
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "26",
+      "provision_key": "v3:9493965b3b25afdda0bba902ef9e011a4d42b7597ce1dcb47bb357eb0d6af0c9",
+      "extractor_version": 5,
+      "excerpt_sha256": "977c4dc941913ff563d43830ab48a3046c4f40f24d36eb508c9d1cee8c54df8b",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part III. — The House of Representatives. / section 26 Representatives in first Parliament."
+    },
+    {
+      "id": "constitution_26_wa",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The alternative first-election numbers apply if Western Australia is an Original State.",
+      "boolean_inputs": [
+        "firstElection",
+        "westernAustraliaOriginal"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "firstElection"
+          },
+          {
+            "var": "westernAustraliaOriginal"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "26",
+      "provision_key": "v3:9493965b3b25afdda0bba902ef9e011a4d42b7597ce1dcb47bb357eb0d6af0c9",
+      "extractor_version": 5,
+      "excerpt_sha256": "977c4dc941913ff563d43830ab48a3046c4f40f24d36eb508c9d1cee8c54df8b",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part III. — The House of Representatives. / section 26 Representatives in first Parliament."
+    },
+    {
+      "id": "constitution_26_nsw_default",
+      "kind": "reviewed_natural_constant",
+      "review_note": "First-election allocation for New South Wales without the WA proviso.",
+      "unit": "members",
+      "value": 23,
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "26",
+      "provision_key": "v3:9493965b3b25afdda0bba902ef9e011a4d42b7597ce1dcb47bb357eb0d6af0c9",
+      "extractor_version": 5,
+      "excerpt_sha256": "977c4dc941913ff563d43830ab48a3046c4f40f24d36eb508c9d1cee8c54df8b",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part III. — The House of Representatives. / section 26 Representatives in first Parliament."
+    },
+    {
+      "id": "constitution_26_vic_default",
+      "kind": "reviewed_natural_constant",
+      "review_note": "First-election allocation for Victoria without the WA proviso.",
+      "unit": "members",
+      "value": 20,
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "26",
+      "provision_key": "v3:9493965b3b25afdda0bba902ef9e011a4d42b7597ce1dcb47bb357eb0d6af0c9",
+      "extractor_version": 5,
+      "excerpt_sha256": "977c4dc941913ff563d43830ab48a3046c4f40f24d36eb508c9d1cee8c54df8b",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part III. — The House of Representatives. / section 26 Representatives in first Parliament."
+    },
+    {
+      "id": "constitution_26_qld_default",
+      "kind": "reviewed_natural_constant",
+      "review_note": "First-election allocation for Queensland without the WA proviso.",
+      "unit": "members",
+      "value": 8,
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "26",
+      "provision_key": "v3:9493965b3b25afdda0bba902ef9e011a4d42b7597ce1dcb47bb357eb0d6af0c9",
+      "extractor_version": 5,
+      "excerpt_sha256": "977c4dc941913ff563d43830ab48a3046c4f40f24d36eb508c9d1cee8c54df8b",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part III. — The House of Representatives. / section 26 Representatives in first Parliament."
+    },
+    {
+      "id": "constitution_26_sa_default",
+      "kind": "reviewed_natural_constant",
+      "review_note": "First-election allocation for South Australia without the WA proviso.",
+      "unit": "members",
+      "value": 6,
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "26",
+      "provision_key": "v3:9493965b3b25afdda0bba902ef9e011a4d42b7597ce1dcb47bb357eb0d6af0c9",
+      "extractor_version": 5,
+      "excerpt_sha256": "977c4dc941913ff563d43830ab48a3046c4f40f24d36eb508c9d1cee8c54df8b",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part III. — The House of Representatives. / section 26 Representatives in first Parliament."
+    },
+    {
+      "id": "constitution_26_tas_default",
+      "kind": "reviewed_natural_constant",
+      "review_note": "First-election allocation for Tasmania without the WA proviso.",
+      "unit": "members",
+      "value": 5,
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "26",
+      "provision_key": "v3:9493965b3b25afdda0bba902ef9e011a4d42b7597ce1dcb47bb357eb0d6af0c9",
+      "extractor_version": 5,
+      "excerpt_sha256": "977c4dc941913ff563d43830ab48a3046c4f40f24d36eb508c9d1cee8c54df8b",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part III. — The House of Representatives. / section 26 Representatives in first Parliament."
+    },
+    {
+      "id": "constitution_26_nsw_wa",
+      "kind": "reviewed_natural_constant",
+      "review_note": "First-election allocation for New South Wales with the WA proviso.",
+      "unit": "members",
+      "value": 26,
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "26",
+      "provision_key": "v3:9493965b3b25afdda0bba902ef9e011a4d42b7597ce1dcb47bb357eb0d6af0c9",
+      "extractor_version": 5,
+      "excerpt_sha256": "977c4dc941913ff563d43830ab48a3046c4f40f24d36eb508c9d1cee8c54df8b",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part III. — The House of Representatives. / section 26 Representatives in first Parliament."
+    },
+    {
+      "id": "constitution_26_vic_wa",
+      "kind": "reviewed_natural_constant",
+      "review_note": "First-election allocation for Victoria with the WA proviso.",
+      "unit": "members",
+      "value": 23,
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "26",
+      "provision_key": "v3:9493965b3b25afdda0bba902ef9e011a4d42b7597ce1dcb47bb357eb0d6af0c9",
+      "extractor_version": 5,
+      "excerpt_sha256": "977c4dc941913ff563d43830ab48a3046c4f40f24d36eb508c9d1cee8c54df8b",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part III. — The House of Representatives. / section 26 Representatives in first Parliament."
+    },
+    {
+      "id": "constitution_26_qld_wa",
+      "kind": "reviewed_natural_constant",
+      "review_note": "First-election allocation for Queensland with the WA proviso.",
+      "unit": "members",
+      "value": 9,
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "26",
+      "provision_key": "v3:9493965b3b25afdda0bba902ef9e011a4d42b7597ce1dcb47bb357eb0d6af0c9",
+      "extractor_version": 5,
+      "excerpt_sha256": "977c4dc941913ff563d43830ab48a3046c4f40f24d36eb508c9d1cee8c54df8b",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part III. — The House of Representatives. / section 26 Representatives in first Parliament."
+    },
+    {
+      "id": "constitution_26_sa_wa",
+      "kind": "reviewed_natural_constant",
+      "review_note": "First-election allocation for South Australia with the WA proviso.",
+      "unit": "members",
+      "value": 7,
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "26",
+      "provision_key": "v3:9493965b3b25afdda0bba902ef9e011a4d42b7597ce1dcb47bb357eb0d6af0c9",
+      "extractor_version": 5,
+      "excerpt_sha256": "977c4dc941913ff563d43830ab48a3046c4f40f24d36eb508c9d1cee8c54df8b",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part III. — The House of Representatives. / section 26 Representatives in first Parliament."
+    },
+    {
+      "id": "constitution_26_wa_wa",
+      "kind": "reviewed_natural_constant",
+      "review_note": "First-election allocation for Western Australia with the WA proviso.",
+      "unit": "members",
+      "value": 5,
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "26",
+      "provision_key": "v3:9493965b3b25afdda0bba902ef9e011a4d42b7597ce1dcb47bb357eb0d6af0c9",
+      "extractor_version": 5,
+      "excerpt_sha256": "977c4dc941913ff563d43830ab48a3046c4f40f24d36eb508c9d1cee8c54df8b",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part III. — The House of Representatives. / section 26 Representatives in first Parliament."
+    },
+    {
+      "id": "constitution_26_tas_wa",
+      "kind": "reviewed_natural_constant",
+      "review_note": "First-election allocation for Tasmania with the WA proviso.",
+      "unit": "members",
+      "value": 5,
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "26",
+      "provision_key": "v3:9493965b3b25afdda0bba902ef9e011a4d42b7597ce1dcb47bb357eb0d6af0c9",
+      "extractor_version": 5,
+      "excerpt_sha256": "977c4dc941913ff563d43830ab48a3046c4f40f24d36eb508c9d1cee8c54df8b",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part III. — The House of Representatives. / section 26 Representatives in first Parliament."
+    },
+    {
+      "id": "constitution_27_alter",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subject to the Constitution, Parliament may increase or diminish the number of House members.",
+      "boolean_inputs": [
+        "subjectToConstitution"
+      ],
+      "formula": {
+        "var": "subjectToConstitution"
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "27",
+      "provision_key": "v3:ca35506aa7dd570ffa263ce76db90a1cfa97f7111984b1cc11df0d623ff290ee",
+      "extractor_version": 5,
+      "excerpt_sha256": "1cf16fc9deeff4a91754f6913759c0fc51e99c629a98785cff1864f686cc9965",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part III. — The House of Representatives. / section 27 Alteration of number of members."
+    },
+    {
+      "id": "constitution_28_dissolve",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Governor-General may dissolve the House earlier than its maximum duration.",
+      "boolean_inputs": [
+        "governorGeneral"
+      ],
+      "formula": {
+        "var": "governorGeneral"
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "28",
+      "provision_key": "v3:e4f405abd14cc2621eb9540a35bace268f00b8b09d6d67fe5a1f606850cf7eb7",
+      "extractor_version": 5,
+      "excerpt_sha256": "b58543057099c2dc720db4be38abcb328e8d1fd3dc9eb96336b8e32b0f72210e",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part III. — The House of Representatives. / section 28 Duration of House of Representatives."
+    },
+    {
+      "id": "constitution_28_years",
+      "kind": "reviewed_natural_constant",
+      "review_note": "The House continues for three years from its first meeting and no longer.",
+      "unit": "years",
+      "value": 3,
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "28",
+      "provision_key": "v3:e4f405abd14cc2621eb9540a35bace268f00b8b09d6d67fe5a1f606850cf7eb7",
+      "extractor_version": 5,
+      "excerpt_sha256": "b58543057099c2dc720db4be38abcb328e8d1fd3dc9eb96336b8e32b0f72210e",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part III. — The House of Representatives. / section 28 Duration of House of Representatives."
+    },
+    {
+      "id": "constitution_29_state_power",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Until Commonwealth Parliament otherwise provides, State Parliaments may determine divisions and members per division.",
+      "boolean_inputs": [
+        "notOtherwiseProvided"
+      ],
+      "formula": {
+        "var": "notOtherwiseProvided"
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "29",
+      "provision_key": "v3:8b271a67aae8827233c866cd45bcf8d47057a927b2473163faa05161f41950a5",
+      "extractor_version": 5,
+      "excerpt_sha256": "e8177d9cc0b7ded85128564c5f43a95aa174e31f7843bf70ee2a6d6f8c716962",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part III. — The House of Representatives. / section 29 Electoral divisions."
+    },
+    {
+      "id": "constitution_29_division",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A division cannot be formed from parts of different States.",
+      "boolean_inputs": [
+        "withinOneState"
+      ],
+      "formula": {
+        "var": "withinOneState"
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "29",
+      "provision_key": "v3:8b271a67aae8827233c866cd45bcf8d47057a927b2473163faa05161f41950a5",
+      "extractor_version": 5,
+      "excerpt_sha256": "e8177d9cc0b7ded85128564c5f43a95aa174e31f7843bf70ee2a6d6f8c716962",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part III. — The House of Representatives. / section 29 Electoral divisions."
+    },
+    {
+      "id": "constitution_29_default",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "In the absence of other provision, each State is one electorate.",
+      "boolean_inputs": [
+        "noOtherProvision"
+      ],
+      "formula": {
+        "var": "noOtherProvision"
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "29",
+      "provision_key": "v3:8b271a67aae8827233c866cd45bcf8d47057a927b2473163faa05161f41950a5",
+      "extractor_version": 5,
+      "excerpt_sha256": "e8177d9cc0b7ded85128564c5f43a95aa174e31f7843bf70ee2a6d6f8c716962",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part III. — The House of Representatives. / section 29 Electoral divisions."
+    },
+    {
+      "id": "constitution_30_state_qualification",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Until Parliament otherwise provides, electors have the State qualifications for the more numerous House.",
+      "boolean_inputs": [
+        "notOtherwiseProvided",
+        "statePrescribed"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "notOtherwiseProvided"
+          },
+          {
+            "var": "statePrescribed"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "30",
+      "provision_key": "v3:a30bd218e84fc29a1c8426bcb7fdc159b1126cf0600482136b4b501b8a1a8757",
+      "extractor_version": 5,
+      "excerpt_sha256": "19aa189ed3127a47949fedbc6be1b718281c21b404d487d85a900686ff873174",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part III. — The House of Representatives. / section 30 Qualification of electors."
+    },
+    {
+      "id": "constitution_30_once",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Each elector may vote only once in choosing members.",
+      "boolean_inputs": [
+        "votesAtMostOnce"
+      ],
+      "formula": {
+        "var": "votesAtMostOnce"
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "30",
+      "provision_key": "v3:a30bd218e84fc29a1c8426bcb7fdc159b1126cf0600482136b4b501b8a1a8757",
+      "extractor_version": 5,
+      "excerpt_sha256": "19aa189ed3127a47949fedbc6be1b718281c21b404d487d85a900686ff873174",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part III. — The House of Representatives. / section 30 Qualification of electors."
+    },
+    {
+      "id": "constitution_24_proportion",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "State membership is proportional to the respective populations, independently of the default calculation method.",
+      "boolean_inputs": [
+        "stateProportion"
+      ],
+      "formula": {
+        "var": "stateProportion"
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "24",
+      "provision_key": "v3:224867c1dc0e12e32bff0b76a4c03f5912051fb130418b43980a90eb969799bf",
+      "extractor_version": 5,
+      "excerpt_sha256": "a025dae60b99c70ae75f9dfe1eaf7f457814ed9ceecda6069f3cf9d5df52dc13",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part III. — The House of Representatives. / section 24 Constitution of House of Representatives."
     }
   ]
 }

@@ -1,0 +1,140 @@
+{
+  "source_key": "commonwealth-of-australia-constitution-act",
+  "version_id": "C2013Q00005",
+  "source_sha256": "3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b",
+  "provision": "24",
+  "provision_key": "v3:224867c1dc0e12e32bff0b76a4c03f5912051fb130418b43980a90eb969799bf",
+  "provision_sha256": "a025dae60b99c70ae75f9dfe1eaf7f457814ed9ceecda6069f3cf9d5df52dc13",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "24": {
+      "start": 0,
+      "end": 1099,
+      "sha256": "a025dae60b99c70ae75f9dfe1eaf7f457814ed9ceecda6069f3cf9d5df52dc13"
+    }
+  },
+  "rules": [
+    {
+      "id": "constitution_24_proportion",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "stateProportion"
+      ],
+      "formula": {
+        "var": "stateProportion"
+      },
+      "review_note": "State membership is proportional to the respective populations, independently of the default calculation method.",
+      "passage_ids": [
+        "24"
+      ]
+    },
+    {
+      "id": "constitution_24_nexus",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "asNearlyPracticable",
+        "twiceSenators"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "asNearlyPracticable"
+          },
+          {
+            "var": "twiceSenators"
+          }
+        ]
+      },
+      "review_note": "The number of House members is as nearly as practicable twice the number of senators.",
+      "passage_ids": [
+        "24"
+      ]
+    },
+    {
+      "id": "constitution_24_default",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "notOtherwiseProvided",
+        "stateProportion"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "notOtherwiseProvided"
+          },
+          {
+            "var": "stateProportion"
+          }
+        ]
+      },
+      "review_note": "State representation is proportional to population, determined by the stated method until Parliament otherwise provides.",
+      "passage_ids": [
+        "24"
+      ]
+    },
+    {
+      "id": "constitution_24_round",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "remainderGreaterThanHalfQuota"
+      ],
+      "formula": {
+        "var": "remainderGreaterThanHalfQuota"
+      },
+      "review_note": "One additional member is chosen when the remainder is strictly greater than half the quota.",
+      "passage_ids": [
+        "24"
+      ]
+    },
+    {
+      "id": "constitution_24_minimum",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "originalState",
+        "belowFive"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "originalState"
+          },
+          {
+            "var": "belowFive"
+          }
+        ]
+      },
+      "review_note": "At least five members must be chosen in each Original State notwithstanding the other provisions.",
+      "passage_ids": [
+        "24"
+      ]
+    },
+    {
+      "id": "constitution_24_nexus_multiplier",
+      "kind": "reviewed_natural_constant",
+      "subsection": null,
+      "value": 2,
+      "unit": "members_per_senator",
+      "review_note": "The population quota uses twice the number of senators.",
+      "passage_ids": [
+        "24"
+      ]
+    },
+    {
+      "id": "constitution_24_min_members",
+      "kind": "reviewed_natural_constant",
+      "subsection": null,
+      "value": 5,
+      "unit": "members",
+      "review_note": "Each Original State has at least five members.",
+      "passage_ids": [
+        "24"
+      ]
+    }
+  ]
+}

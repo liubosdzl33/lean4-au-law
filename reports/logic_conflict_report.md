@@ -5290,3 +5290,11 @@ The [membership model](../docs/CONSTITUTION_SENATE_MEMBERS.md) adds sections
 Governor advice, party requirements and exceptions, presidential selection,
 resignation, absence and notification. These checks cover configured
 interactions only.
+
+## Constitution Senate voting and House representation
+
+The [House model](../docs/CONSTITUTION_HOUSE.md) adds sections 22–30. The
+[interaction checks](rule_conflict_checks.json) screen the default quorum,
+strict rounding threshold, Original State minimum, population exclusion,
+first-election proviso, constitutional limits, division boundaries and elector
+qualification. These checks cover configured interactions only.

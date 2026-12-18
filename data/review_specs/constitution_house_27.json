@@ -1,0 +1,34 @@
+{
+  "source_key": "commonwealth-of-australia-constitution-act",
+  "version_id": "C2013Q00005",
+  "source_sha256": "3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b",
+  "provision": "27",
+  "provision_key": "v3:ca35506aa7dd570ffa263ce76db90a1cfa97f7111984b1cc11df0d623ff290ee",
+  "provision_sha256": "1cf16fc9deeff4a91754f6913759c0fc51e99c629a98785cff1864f686cc9965",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "27": {
+      "start": 0,
+      "end": 184,
+      "sha256": "1cf16fc9deeff4a91754f6913759c0fc51e99c629a98785cff1864f686cc9965"
+    }
+  },
+  "rules": [
+    {
+      "id": "constitution_27_alter",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "subjectToConstitution"
+      ],
+      "formula": {
+        "var": "subjectToConstitution"
+      },
+      "review_note": "Subject to the Constitution, Parliament may increase or diminish the number of House members.",
+      "passage_ids": [
+        "27"
+      ]
+    }
+  ]
+}

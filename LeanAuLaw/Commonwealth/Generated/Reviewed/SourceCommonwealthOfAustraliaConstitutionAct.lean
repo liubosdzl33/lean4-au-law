@@ -1297,6 +1297,459 @@ theorem constitution_21_notify_depends_on_notifiedGovernorState :
 theorem constitution_21_notify_rejecting_assignment :
     constitution_21_notify false false false false = false := rfl
 
+/- Reviewed on 2026-12-18. Until Parliament otherwise provides, at least one-third of the whole number is necessary for a Senate meeting to exercise its powers.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part II. — The Senate. / section 22 Quorum..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 2569f4cd311e509d5168d6165e3a357985e2163bfecfe799977de3f2da4a3c29. -/
+def constitution_22_default (notOtherwiseProvided quorumMet : Bool) : Bool :=
+  (notOtherwiseProvided && quorumMet)
+theorem constitution_22_default_satisfying_assignment :
+    constitution_22_default true true = true := rfl
+theorem constitution_22_default_depends_on_notOtherwiseProvided :
+    (constitution_22_default false true = false) ∧
+      constitution_22_default true true = true := by constructor <;> rfl
+theorem constitution_22_default_depends_on_quorumMet :
+    (constitution_22_default true false = false) ∧
+      constitution_22_default true true = true := by constructor <;> rfl
+theorem constitution_22_default_rejecting_assignment :
+    constitution_22_default false false = false := rfl
+
+/- Reviewed on 2026-12-18. The default quorum is at least one-third of the whole number of senators.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part II. — The Senate. / section 22 Quorum..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 2569f4cd311e509d5168d6165e3a357985e2163bfecfe799977de3f2da4a3c29. -/
+/-- The source amount is expressed in parts. -/
+def constitution_22_divisor : Nat := 3
+theorem constitution_22_divisor_equals_3 : constitution_22_divisor = 3 := rfl
+
+/- Reviewed on 2026-12-18. Questions are determined by a majority of votes.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part II. — The Senate. / section 23 Voting in Senate..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 99dd715c9cb23d253ae517ec02ad09c1684add947f132f832850d5969f794bc9. -/
+def constitution_23_majority (majorityFor : Bool) : Bool :=
+  majorityFor
+theorem constitution_23_majority_satisfying_assignment :
+    constitution_23_majority true = true := rfl
+theorem constitution_23_majority_depends_on_majorityFor :
+    (constitution_23_majority false = false) ∧
+      constitution_23_majority true = true := by constructor <;> rfl
+theorem constitution_23_majority_rejecting_assignment :
+    constitution_23_majority false = false := rfl
+
+/- Reviewed on 2026-12-18. The President is in all cases entitled to a vote.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part II. — The Senate. / section 23 Voting in Senate..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 99dd715c9cb23d253ae517ec02ad09c1684add947f132f832850d5969f794bc9. -/
+def constitution_23_president_vote (president : Bool) : Bool :=
+  president
+theorem constitution_23_president_vote_satisfying_assignment :
+    constitution_23_president_vote true = true := rfl
+theorem constitution_23_president_vote_depends_on_president :
+    (constitution_23_president_vote false = false) ∧
+      constitution_23_president_vote true = true := by constructor <;> rfl
+theorem constitution_23_president_vote_rejecting_assignment :
+    constitution_23_president_vote false = false := rfl
+
+/- Reviewed on 2026-12-18. Equal votes result in the question passing in the negative.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part II. — The Senate. / section 23 Voting in Senate..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 99dd715c9cb23d253ae517ec02ad09c1684add947f132f832850d5969f794bc9. -/
+def constitution_23_tie (votesEqual : Bool) : Bool :=
+  votesEqual
+theorem constitution_23_tie_satisfying_assignment :
+    constitution_23_tie true = true := rfl
+theorem constitution_23_tie_depends_on_votesEqual :
+    (constitution_23_tie false = false) ∧
+      constitution_23_tie true = true := by constructor <;> rfl
+theorem constitution_23_tie_rejecting_assignment :
+    constitution_23_tie false = false := rfl
+
+/- Reviewed on 2026-12-18. Each senator has one vote.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part II. — The Senate. / section 23 Voting in Senate..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 99dd715c9cb23d253ae517ec02ad09c1684add947f132f832850d5969f794bc9. -/
+/-- The source amount is expressed in votes. -/
+def constitution_23_votes : Nat := 1
+theorem constitution_23_votes_equals_1 : constitution_23_votes = 1 := rfl
+
+/- Reviewed on 2026-12-18. The number of House members is as nearly as practicable twice the number of senators.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part III. — The House of Representatives. / section 24 Constitution of House of Representatives..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: a025dae60b99c70ae75f9dfe1eaf7f457814ed9ceecda6069f3cf9d5df52dc13. -/
+def constitution_24_nexus (asNearlyPracticable twiceSenators : Bool) : Bool :=
+  (asNearlyPracticable && twiceSenators)
+theorem constitution_24_nexus_satisfying_assignment :
+    constitution_24_nexus true true = true := rfl
+theorem constitution_24_nexus_depends_on_asNearlyPracticable :
+    (constitution_24_nexus false true = false) ∧
+      constitution_24_nexus true true = true := by constructor <;> rfl
+theorem constitution_24_nexus_depends_on_twiceSenators :
+    (constitution_24_nexus true false = false) ∧
+      constitution_24_nexus true true = true := by constructor <;> rfl
+theorem constitution_24_nexus_rejecting_assignment :
+    constitution_24_nexus false false = false := rfl
+
+/- Reviewed on 2026-12-18. State representation is proportional to population, determined by the stated method until Parliament otherwise provides.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part III. — The House of Representatives. / section 24 Constitution of House of Representatives..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: a025dae60b99c70ae75f9dfe1eaf7f457814ed9ceecda6069f3cf9d5df52dc13. -/
+def constitution_24_default (notOtherwiseProvided stateProportion : Bool) : Bool :=
+  (notOtherwiseProvided && stateProportion)
+theorem constitution_24_default_satisfying_assignment :
+    constitution_24_default true true = true := rfl
+theorem constitution_24_default_depends_on_notOtherwiseProvided :
+    (constitution_24_default false true = false) ∧
+      constitution_24_default true true = true := by constructor <;> rfl
+theorem constitution_24_default_depends_on_stateProportion :
+    (constitution_24_default true false = false) ∧
+      constitution_24_default true true = true := by constructor <;> rfl
+theorem constitution_24_default_rejecting_assignment :
+    constitution_24_default false false = false := rfl
+
+/- Reviewed on 2026-12-18. One additional member is chosen when the remainder is strictly greater than half the quota.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part III. — The House of Representatives. / section 24 Constitution of House of Representatives..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: a025dae60b99c70ae75f9dfe1eaf7f457814ed9ceecda6069f3cf9d5df52dc13. -/
+def constitution_24_round (remainderGreaterThanHalfQuota : Bool) : Bool :=
+  remainderGreaterThanHalfQuota
+theorem constitution_24_round_satisfying_assignment :
+    constitution_24_round true = true := rfl
+theorem constitution_24_round_depends_on_remainderGreaterThanHalfQuota :
+    (constitution_24_round false = false) ∧
+      constitution_24_round true = true := by constructor <;> rfl
+theorem constitution_24_round_rejecting_assignment :
+    constitution_24_round false = false := rfl
+
+/- Reviewed on 2026-12-18. At least five members must be chosen in each Original State notwithstanding the other provisions.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part III. — The House of Representatives. / section 24 Constitution of House of Representatives..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: a025dae60b99c70ae75f9dfe1eaf7f457814ed9ceecda6069f3cf9d5df52dc13. -/
+def constitution_24_minimum (originalState belowFive : Bool) : Bool :=
+  (originalState && belowFive)
+theorem constitution_24_minimum_satisfying_assignment :
+    constitution_24_minimum true true = true := rfl
+theorem constitution_24_minimum_depends_on_originalState :
+    (constitution_24_minimum false true = false) ∧
+      constitution_24_minimum true true = true := by constructor <;> rfl
+theorem constitution_24_minimum_depends_on_belowFive :
+    (constitution_24_minimum true false = false) ∧
+      constitution_24_minimum true true = true := by constructor <;> rfl
+theorem constitution_24_minimum_rejecting_assignment :
+    constitution_24_minimum false false = false := rfl
+
+/- Reviewed on 2026-12-18. The population quota uses twice the number of senators.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part III. — The House of Representatives. / section 24 Constitution of House of Representatives..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: a025dae60b99c70ae75f9dfe1eaf7f457814ed9ceecda6069f3cf9d5df52dc13. -/
+/-- The source amount is expressed in members_per_senator. -/
+def constitution_24_nexus_multiplier : Nat := 2
+theorem constitution_24_nexus_multiplier_equals_2 : constitution_24_nexus_multiplier = 2 := rfl
+
+/- Reviewed on 2026-12-18. Each Original State has at least five members.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part III. — The House of Representatives. / section 24 Constitution of House of Representatives..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: a025dae60b99c70ae75f9dfe1eaf7f457814ed9ceecda6069f3cf9d5df52dc13. -/
+/-- The source amount is expressed in members. -/
+def constitution_24_min_members : Nat := 5
+theorem constitution_24_min_members_equals_5 : constitution_24_min_members = 5 := rfl
+
+/- Reviewed on 2026-12-18. For section 24 counting, the stated historical condition excludes residents of the State of a race wholly disqualified by State law from voting for its more numerous House.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part III. — The House of Representatives. / section 25 Provision as to races disqualified from voting..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: dfbf427f06c735be9ea9c6c625c5ec8c660639e1d558b57360a45086588d84e9. -/
+def constitution_25_exclude (stateLaw allPersonsOfRaceDisqualified residentInState : Bool) : Bool :=
+  (stateLaw && allPersonsOfRaceDisqualified && residentInState)
+theorem constitution_25_exclude_satisfying_assignment :
+    constitution_25_exclude true true true = true := rfl
+theorem constitution_25_exclude_depends_on_stateLaw :
+    (constitution_25_exclude false true true = false) ∧
+      constitution_25_exclude true true true = true := by constructor <;> rfl
+theorem constitution_25_exclude_depends_on_allPersonsOfRaceDisqualified :
+    (constitution_25_exclude true false true = false) ∧
+      constitution_25_exclude true true true = true := by constructor <;> rfl
+theorem constitution_25_exclude_depends_on_residentInState :
+    (constitution_25_exclude true true false = false) ∧
+      constitution_25_exclude true true true = true := by constructor <;> rfl
+theorem constitution_25_exclude_rejecting_assignment :
+    constitution_25_exclude false false false = false := rfl
+
+/- Reviewed on 2026-12-18. These numbers apply to the first election notwithstanding section 24.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part III. — The House of Representatives. / section 26 Representatives in first Parliament..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 977c4dc941913ff563d43830ab48a3046c4f40f24d36eb508c9d1cee8c54df8b. -/
+def constitution_26_first (firstElection : Bool) : Bool :=
+  firstElection
+theorem constitution_26_first_satisfying_assignment :
+    constitution_26_first true = true := rfl
+theorem constitution_26_first_depends_on_firstElection :
+    (constitution_26_first false = false) ∧
+      constitution_26_first true = true := by constructor <;> rfl
+theorem constitution_26_first_rejecting_assignment :
+    constitution_26_first false = false := rfl
+
+/- Reviewed on 2026-12-18. The alternative first-election numbers apply if Western Australia is an Original State.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part III. — The House of Representatives. / section 26 Representatives in first Parliament..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 977c4dc941913ff563d43830ab48a3046c4f40f24d36eb508c9d1cee8c54df8b. -/
+def constitution_26_wa (firstElection westernAustraliaOriginal : Bool) : Bool :=
+  (firstElection && westernAustraliaOriginal)
+theorem constitution_26_wa_satisfying_assignment :
+    constitution_26_wa true true = true := rfl
+theorem constitution_26_wa_depends_on_firstElection :
+    (constitution_26_wa false true = false) ∧
+      constitution_26_wa true true = true := by constructor <;> rfl
+theorem constitution_26_wa_depends_on_westernAustraliaOriginal :
+    (constitution_26_wa true false = false) ∧
+      constitution_26_wa true true = true := by constructor <;> rfl
+theorem constitution_26_wa_rejecting_assignment :
+    constitution_26_wa false false = false := rfl
+
+/- Reviewed on 2026-12-18. First-election allocation for New South Wales without the WA proviso.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part III. — The House of Representatives. / section 26 Representatives in first Parliament..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 977c4dc941913ff563d43830ab48a3046c4f40f24d36eb508c9d1cee8c54df8b. -/
+/-- The source amount is expressed in members. -/
+def constitution_26_nsw_default : Nat := 23
+theorem constitution_26_nsw_default_equals_23 : constitution_26_nsw_default = 23 := rfl
+
+/- Reviewed on 2026-12-18. First-election allocation for Victoria without the WA proviso.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part III. — The House of Representatives. / section 26 Representatives in first Parliament..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 977c4dc941913ff563d43830ab48a3046c4f40f24d36eb508c9d1cee8c54df8b. -/
+/-- The source amount is expressed in members. -/
+def constitution_26_vic_default : Nat := 20
+theorem constitution_26_vic_default_equals_20 : constitution_26_vic_default = 20 := rfl
+
+/- Reviewed on 2026-12-18. First-election allocation for Queensland without the WA proviso.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part III. — The House of Representatives. / section 26 Representatives in first Parliament..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 977c4dc941913ff563d43830ab48a3046c4f40f24d36eb508c9d1cee8c54df8b. -/
+/-- The source amount is expressed in members. -/
+def constitution_26_qld_default : Nat := 8
+theorem constitution_26_qld_default_equals_8 : constitution_26_qld_default = 8 := rfl
+
+/- Reviewed on 2026-12-18. First-election allocation for South Australia without the WA proviso.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part III. — The House of Representatives. / section 26 Representatives in first Parliament..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 977c4dc941913ff563d43830ab48a3046c4f40f24d36eb508c9d1cee8c54df8b. -/
+/-- The source amount is expressed in members. -/
+def constitution_26_sa_default : Nat := 6
+theorem constitution_26_sa_default_equals_6 : constitution_26_sa_default = 6 := rfl
+
+/- Reviewed on 2026-12-18. First-election allocation for Tasmania without the WA proviso.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part III. — The House of Representatives. / section 26 Representatives in first Parliament..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 977c4dc941913ff563d43830ab48a3046c4f40f24d36eb508c9d1cee8c54df8b. -/
+/-- The source amount is expressed in members. -/
+def constitution_26_tas_default : Nat := 5
+theorem constitution_26_tas_default_equals_5 : constitution_26_tas_default = 5 := rfl
+
+/- Reviewed on 2026-12-18. First-election allocation for New South Wales with the WA proviso.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part III. — The House of Representatives. / section 26 Representatives in first Parliament..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 977c4dc941913ff563d43830ab48a3046c4f40f24d36eb508c9d1cee8c54df8b. -/
+/-- The source amount is expressed in members. -/
+def constitution_26_nsw_wa : Nat := 26
+theorem constitution_26_nsw_wa_equals_26 : constitution_26_nsw_wa = 26 := rfl
+
+/- Reviewed on 2026-12-18. First-election allocation for Victoria with the WA proviso.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part III. — The House of Representatives. / section 26 Representatives in first Parliament..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 977c4dc941913ff563d43830ab48a3046c4f40f24d36eb508c9d1cee8c54df8b. -/
+/-- The source amount is expressed in members. -/
+def constitution_26_vic_wa : Nat := 23
+theorem constitution_26_vic_wa_equals_23 : constitution_26_vic_wa = 23 := rfl
+
+/- Reviewed on 2026-12-18. First-election allocation for Queensland with the WA proviso.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part III. — The House of Representatives. / section 26 Representatives in first Parliament..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 977c4dc941913ff563d43830ab48a3046c4f40f24d36eb508c9d1cee8c54df8b. -/
+/-- The source amount is expressed in members. -/
+def constitution_26_qld_wa : Nat := 9
+theorem constitution_26_qld_wa_equals_9 : constitution_26_qld_wa = 9 := rfl
+
+/- Reviewed on 2026-12-18. First-election allocation for South Australia with the WA proviso.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part III. — The House of Representatives. / section 26 Representatives in first Parliament..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 977c4dc941913ff563d43830ab48a3046c4f40f24d36eb508c9d1cee8c54df8b. -/
+/-- The source amount is expressed in members. -/
+def constitution_26_sa_wa : Nat := 7
+theorem constitution_26_sa_wa_equals_7 : constitution_26_sa_wa = 7 := rfl
+
+/- Reviewed on 2026-12-18. First-election allocation for Western Australia with the WA proviso.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part III. — The House of Representatives. / section 26 Representatives in first Parliament..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 977c4dc941913ff563d43830ab48a3046c4f40f24d36eb508c9d1cee8c54df8b. -/
+/-- The source amount is expressed in members. -/
+def constitution_26_wa_wa : Nat := 5
+theorem constitution_26_wa_wa_equals_5 : constitution_26_wa_wa = 5 := rfl
+
+/- Reviewed on 2026-12-18. First-election allocation for Tasmania with the WA proviso.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part III. — The House of Representatives. / section 26 Representatives in first Parliament..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 977c4dc941913ff563d43830ab48a3046c4f40f24d36eb508c9d1cee8c54df8b. -/
+/-- The source amount is expressed in members. -/
+def constitution_26_tas_wa : Nat := 5
+theorem constitution_26_tas_wa_equals_5 : constitution_26_tas_wa = 5 := rfl
+
+/- Reviewed on 2026-12-18. Subject to the Constitution, Parliament may increase or diminish the number of House members.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part III. — The House of Representatives. / section 27 Alteration of number of members..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 1cf16fc9deeff4a91754f6913759c0fc51e99c629a98785cff1864f686cc9965. -/
+def constitution_27_alter (subjectToConstitution : Bool) : Bool :=
+  subjectToConstitution
+theorem constitution_27_alter_satisfying_assignment :
+    constitution_27_alter true = true := rfl
+theorem constitution_27_alter_depends_on_subjectToConstitution :
+    (constitution_27_alter false = false) ∧
+      constitution_27_alter true = true := by constructor <;> rfl
+theorem constitution_27_alter_rejecting_assignment :
+    constitution_27_alter false = false := rfl
+
+/- Reviewed on 2026-12-18. The Governor-General may dissolve the House earlier than its maximum duration.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part III. — The House of Representatives. / section 28 Duration of House of Representatives..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: b58543057099c2dc720db4be38abcb328e8d1fd3dc9eb96336b8e32b0f72210e. -/
+def constitution_28_dissolve (governorGeneral : Bool) : Bool :=
+  governorGeneral
+theorem constitution_28_dissolve_satisfying_assignment :
+    constitution_28_dissolve true = true := rfl
+theorem constitution_28_dissolve_depends_on_governorGeneral :
+    (constitution_28_dissolve false = false) ∧
+      constitution_28_dissolve true = true := by constructor <;> rfl
+theorem constitution_28_dissolve_rejecting_assignment :
+    constitution_28_dissolve false = false := rfl
+
+/- Reviewed on 2026-12-18. The House continues for three years from its first meeting and no longer.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part III. — The House of Representatives. / section 28 Duration of House of Representatives..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: b58543057099c2dc720db4be38abcb328e8d1fd3dc9eb96336b8e32b0f72210e. -/
+/-- The source amount is expressed in years. -/
+def constitution_28_years : Nat := 3
+theorem constitution_28_years_equals_3 : constitution_28_years = 3 := rfl
+
+/- Reviewed on 2026-12-18. Until Commonwealth Parliament otherwise provides, State Parliaments may determine divisions and members per division.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part III. — The House of Representatives. / section 29 Electoral divisions..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: e8177d9cc0b7ded85128564c5f43a95aa174e31f7843bf70ee2a6d6f8c716962. -/
+def constitution_29_state_power (notOtherwiseProvided : Bool) : Bool :=
+  notOtherwiseProvided
+theorem constitution_29_state_power_satisfying_assignment :
+    constitution_29_state_power true = true := rfl
+theorem constitution_29_state_power_depends_on_notOtherwiseProvided :
+    (constitution_29_state_power false = false) ∧
+      constitution_29_state_power true = true := by constructor <;> rfl
+theorem constitution_29_state_power_rejecting_assignment :
+    constitution_29_state_power false = false := rfl
+
+/- Reviewed on 2026-12-18. A division cannot be formed from parts of different States.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part III. — The House of Representatives. / section 29 Electoral divisions..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: e8177d9cc0b7ded85128564c5f43a95aa174e31f7843bf70ee2a6d6f8c716962. -/
+def constitution_29_division (withinOneState : Bool) : Bool :=
+  withinOneState
+theorem constitution_29_division_satisfying_assignment :
+    constitution_29_division true = true := rfl
+theorem constitution_29_division_depends_on_withinOneState :
+    (constitution_29_division false = false) ∧
+      constitution_29_division true = true := by constructor <;> rfl
+theorem constitution_29_division_rejecting_assignment :
+    constitution_29_division false = false := rfl
+
+/- Reviewed on 2026-12-18. In the absence of other provision, each State is one electorate.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part III. — The House of Representatives. / section 29 Electoral divisions..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: e8177d9cc0b7ded85128564c5f43a95aa174e31f7843bf70ee2a6d6f8c716962. -/
+def constitution_29_default (noOtherProvision : Bool) : Bool :=
+  noOtherProvision
+theorem constitution_29_default_satisfying_assignment :
+    constitution_29_default true = true := rfl
+theorem constitution_29_default_depends_on_noOtherProvision :
+    (constitution_29_default false = false) ∧
+      constitution_29_default true = true := by constructor <;> rfl
+theorem constitution_29_default_rejecting_assignment :
+    constitution_29_default false = false := rfl
+
+/- Reviewed on 2026-12-18. Until Parliament otherwise provides, electors have the State qualifications for the more numerous House.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part III. — The House of Representatives. / section 30 Qualification of electors..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 19aa189ed3127a47949fedbc6be1b718281c21b404d487d85a900686ff873174. -/
+def constitution_30_state_qualification (notOtherwiseProvided statePrescribed : Bool) : Bool :=
+  (notOtherwiseProvided && statePrescribed)
+theorem constitution_30_state_qualification_satisfying_assignment :
+    constitution_30_state_qualification true true = true := rfl
+theorem constitution_30_state_qualification_depends_on_notOtherwiseProvided :
+    (constitution_30_state_qualification false true = false) ∧
+      constitution_30_state_qualification true true = true := by constructor <;> rfl
+theorem constitution_30_state_qualification_depends_on_statePrescribed :
+    (constitution_30_state_qualification true false = false) ∧
+      constitution_30_state_qualification true true = true := by constructor <;> rfl
+theorem constitution_30_state_qualification_rejecting_assignment :
+    constitution_30_state_qualification false false = false := rfl
+
+/- Reviewed on 2026-12-18. Each elector may vote only once in choosing members.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part III. — The House of Representatives. / section 30 Qualification of electors..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 19aa189ed3127a47949fedbc6be1b718281c21b404d487d85a900686ff873174. -/
+def constitution_30_once (votesAtMostOnce : Bool) : Bool :=
+  votesAtMostOnce
+theorem constitution_30_once_satisfying_assignment :
+    constitution_30_once true = true := rfl
+theorem constitution_30_once_depends_on_votesAtMostOnce :
+    (constitution_30_once false = false) ∧
+      constitution_30_once true = true := by constructor <;> rfl
+theorem constitution_30_once_rejecting_assignment :
+    constitution_30_once false = false := rfl
+
+/- Reviewed on 2026-12-18. State membership is proportional to the respective populations, independently of the default calculation method.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part III. — The House of Representatives. / section 24 Constitution of House of Representatives..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: a025dae60b99c70ae75f9dfe1eaf7f457814ed9ceecda6069f3cf9d5df52dc13. -/
+def constitution_24_proportion (stateProportion : Bool) : Bool :=
+  stateProportion
+theorem constitution_24_proportion_satisfying_assignment :
+    constitution_24_proportion true = true := rfl
+theorem constitution_24_proportion_depends_on_stateProportion :
+    (constitution_24_proportion false = false) ∧
+      constitution_24_proportion true = true := by constructor <;> rfl
+theorem constitution_24_proportion_rejecting_assignment :
+    constitution_24_proportion false = false := rfl
+
 def constitution_legislative_power_truth_table : List Bool :=
   (booleanAssignments 1).map (fun inputs =>
     match inputs with
@@ -2028,5 +2481,233 @@ theorem constitution_21_notify_input_assignments_are_distinct : (booleanAssignme
 theorem constitution_21_notify_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
 theorem constitution_21_notify_truth_table_true_count : booleanTrueCount constitution_21_notify_truth_table = 3 := by decide
 theorem constitution_21_notify_truth_table_false_count : booleanFalseCount constitution_21_notify_truth_table = 13 := by decide
+
+def constitution_22_default_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [notOtherwiseProvided, quorumMet] =>
+        constitution_22_default notOtherwiseProvided quorumMet
+    | _ => false)
+theorem constitution_22_default_truth_table_row_count : constitution_22_default_truth_table.length = 4 := by simp [constitution_22_default_truth_table, booleanAssignments_length]
+theorem constitution_22_default_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem constitution_22_default_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem constitution_22_default_truth_table_true_count : booleanTrueCount constitution_22_default_truth_table = 1 := by decide
+theorem constitution_22_default_truth_table_false_count : booleanFalseCount constitution_22_default_truth_table = 3 := by decide
+
+def constitution_23_majority_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [majorityFor] =>
+        constitution_23_majority majorityFor
+    | _ => false)
+theorem constitution_23_majority_truth_table_row_count : constitution_23_majority_truth_table.length = 2 := by simp [constitution_23_majority_truth_table, booleanAssignments_length]
+theorem constitution_23_majority_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem constitution_23_majority_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem constitution_23_majority_truth_table_true_count : booleanTrueCount constitution_23_majority_truth_table = 1 := by decide
+theorem constitution_23_majority_truth_table_false_count : booleanFalseCount constitution_23_majority_truth_table = 1 := by decide
+
+def constitution_23_president_vote_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [president] =>
+        constitution_23_president_vote president
+    | _ => false)
+theorem constitution_23_president_vote_truth_table_row_count : constitution_23_president_vote_truth_table.length = 2 := by simp [constitution_23_president_vote_truth_table, booleanAssignments_length]
+theorem constitution_23_president_vote_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem constitution_23_president_vote_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem constitution_23_president_vote_truth_table_true_count : booleanTrueCount constitution_23_president_vote_truth_table = 1 := by decide
+theorem constitution_23_president_vote_truth_table_false_count : booleanFalseCount constitution_23_president_vote_truth_table = 1 := by decide
+
+def constitution_23_tie_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [votesEqual] =>
+        constitution_23_tie votesEqual
+    | _ => false)
+theorem constitution_23_tie_truth_table_row_count : constitution_23_tie_truth_table.length = 2 := by simp [constitution_23_tie_truth_table, booleanAssignments_length]
+theorem constitution_23_tie_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem constitution_23_tie_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem constitution_23_tie_truth_table_true_count : booleanTrueCount constitution_23_tie_truth_table = 1 := by decide
+theorem constitution_23_tie_truth_table_false_count : booleanFalseCount constitution_23_tie_truth_table = 1 := by decide
+
+def constitution_24_nexus_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [asNearlyPracticable, twiceSenators] =>
+        constitution_24_nexus asNearlyPracticable twiceSenators
+    | _ => false)
+theorem constitution_24_nexus_truth_table_row_count : constitution_24_nexus_truth_table.length = 4 := by simp [constitution_24_nexus_truth_table, booleanAssignments_length]
+theorem constitution_24_nexus_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem constitution_24_nexus_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem constitution_24_nexus_truth_table_true_count : booleanTrueCount constitution_24_nexus_truth_table = 1 := by decide
+theorem constitution_24_nexus_truth_table_false_count : booleanFalseCount constitution_24_nexus_truth_table = 3 := by decide
+
+def constitution_24_default_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [notOtherwiseProvided, stateProportion] =>
+        constitution_24_default notOtherwiseProvided stateProportion
+    | _ => false)
+theorem constitution_24_default_truth_table_row_count : constitution_24_default_truth_table.length = 4 := by simp [constitution_24_default_truth_table, booleanAssignments_length]
+theorem constitution_24_default_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem constitution_24_default_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem constitution_24_default_truth_table_true_count : booleanTrueCount constitution_24_default_truth_table = 1 := by decide
+theorem constitution_24_default_truth_table_false_count : booleanFalseCount constitution_24_default_truth_table = 3 := by decide
+
+def constitution_24_round_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [remainderGreaterThanHalfQuota] =>
+        constitution_24_round remainderGreaterThanHalfQuota
+    | _ => false)
+theorem constitution_24_round_truth_table_row_count : constitution_24_round_truth_table.length = 2 := by simp [constitution_24_round_truth_table, booleanAssignments_length]
+theorem constitution_24_round_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem constitution_24_round_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem constitution_24_round_truth_table_true_count : booleanTrueCount constitution_24_round_truth_table = 1 := by decide
+theorem constitution_24_round_truth_table_false_count : booleanFalseCount constitution_24_round_truth_table = 1 := by decide
+
+def constitution_24_minimum_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [originalState, belowFive] =>
+        constitution_24_minimum originalState belowFive
+    | _ => false)
+theorem constitution_24_minimum_truth_table_row_count : constitution_24_minimum_truth_table.length = 4 := by simp [constitution_24_minimum_truth_table, booleanAssignments_length]
+theorem constitution_24_minimum_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem constitution_24_minimum_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem constitution_24_minimum_truth_table_true_count : booleanTrueCount constitution_24_minimum_truth_table = 1 := by decide
+theorem constitution_24_minimum_truth_table_false_count : booleanFalseCount constitution_24_minimum_truth_table = 3 := by decide
+
+def constitution_25_exclude_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [stateLaw, allPersonsOfRaceDisqualified, residentInState] =>
+        constitution_25_exclude stateLaw allPersonsOfRaceDisqualified residentInState
+    | _ => false)
+theorem constitution_25_exclude_truth_table_row_count : constitution_25_exclude_truth_table.length = 8 := by simp [constitution_25_exclude_truth_table, booleanAssignments_length]
+theorem constitution_25_exclude_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem constitution_25_exclude_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem constitution_25_exclude_truth_table_true_count : booleanTrueCount constitution_25_exclude_truth_table = 1 := by decide
+theorem constitution_25_exclude_truth_table_false_count : booleanFalseCount constitution_25_exclude_truth_table = 7 := by decide
+
+def constitution_26_first_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [firstElection] =>
+        constitution_26_first firstElection
+    | _ => false)
+theorem constitution_26_first_truth_table_row_count : constitution_26_first_truth_table.length = 2 := by simp [constitution_26_first_truth_table, booleanAssignments_length]
+theorem constitution_26_first_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem constitution_26_first_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem constitution_26_first_truth_table_true_count : booleanTrueCount constitution_26_first_truth_table = 1 := by decide
+theorem constitution_26_first_truth_table_false_count : booleanFalseCount constitution_26_first_truth_table = 1 := by decide
+
+def constitution_26_wa_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [firstElection, westernAustraliaOriginal] =>
+        constitution_26_wa firstElection westernAustraliaOriginal
+    | _ => false)
+theorem constitution_26_wa_truth_table_row_count : constitution_26_wa_truth_table.length = 4 := by simp [constitution_26_wa_truth_table, booleanAssignments_length]
+theorem constitution_26_wa_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem constitution_26_wa_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem constitution_26_wa_truth_table_true_count : booleanTrueCount constitution_26_wa_truth_table = 1 := by decide
+theorem constitution_26_wa_truth_table_false_count : booleanFalseCount constitution_26_wa_truth_table = 3 := by decide
+
+def constitution_27_alter_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [subjectToConstitution] =>
+        constitution_27_alter subjectToConstitution
+    | _ => false)
+theorem constitution_27_alter_truth_table_row_count : constitution_27_alter_truth_table.length = 2 := by simp [constitution_27_alter_truth_table, booleanAssignments_length]
+theorem constitution_27_alter_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem constitution_27_alter_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem constitution_27_alter_truth_table_true_count : booleanTrueCount constitution_27_alter_truth_table = 1 := by decide
+theorem constitution_27_alter_truth_table_false_count : booleanFalseCount constitution_27_alter_truth_table = 1 := by decide
+
+def constitution_28_dissolve_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [governorGeneral] =>
+        constitution_28_dissolve governorGeneral
+    | _ => false)
+theorem constitution_28_dissolve_truth_table_row_count : constitution_28_dissolve_truth_table.length = 2 := by simp [constitution_28_dissolve_truth_table, booleanAssignments_length]
+theorem constitution_28_dissolve_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem constitution_28_dissolve_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem constitution_28_dissolve_truth_table_true_count : booleanTrueCount constitution_28_dissolve_truth_table = 1 := by decide
+theorem constitution_28_dissolve_truth_table_false_count : booleanFalseCount constitution_28_dissolve_truth_table = 1 := by decide
+
+def constitution_29_state_power_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [notOtherwiseProvided] =>
+        constitution_29_state_power notOtherwiseProvided
+    | _ => false)
+theorem constitution_29_state_power_truth_table_row_count : constitution_29_state_power_truth_table.length = 2 := by simp [constitution_29_state_power_truth_table, booleanAssignments_length]
+theorem constitution_29_state_power_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem constitution_29_state_power_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem constitution_29_state_power_truth_table_true_count : booleanTrueCount constitution_29_state_power_truth_table = 1 := by decide
+theorem constitution_29_state_power_truth_table_false_count : booleanFalseCount constitution_29_state_power_truth_table = 1 := by decide
+
+def constitution_29_division_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [withinOneState] =>
+        constitution_29_division withinOneState
+    | _ => false)
+theorem constitution_29_division_truth_table_row_count : constitution_29_division_truth_table.length = 2 := by simp [constitution_29_division_truth_table, booleanAssignments_length]
+theorem constitution_29_division_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem constitution_29_division_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem constitution_29_division_truth_table_true_count : booleanTrueCount constitution_29_division_truth_table = 1 := by decide
+theorem constitution_29_division_truth_table_false_count : booleanFalseCount constitution_29_division_truth_table = 1 := by decide
+
+def constitution_29_default_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [noOtherProvision] =>
+        constitution_29_default noOtherProvision
+    | _ => false)
+theorem constitution_29_default_truth_table_row_count : constitution_29_default_truth_table.length = 2 := by simp [constitution_29_default_truth_table, booleanAssignments_length]
+theorem constitution_29_default_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem constitution_29_default_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem constitution_29_default_truth_table_true_count : booleanTrueCount constitution_29_default_truth_table = 1 := by decide
+theorem constitution_29_default_truth_table_false_count : booleanFalseCount constitution_29_default_truth_table = 1 := by decide
+
+def constitution_30_state_qualification_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [notOtherwiseProvided, statePrescribed] =>
+        constitution_30_state_qualification notOtherwiseProvided statePrescribed
+    | _ => false)
+theorem constitution_30_state_qualification_truth_table_row_count : constitution_30_state_qualification_truth_table.length = 4 := by simp [constitution_30_state_qualification_truth_table, booleanAssignments_length]
+theorem constitution_30_state_qualification_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem constitution_30_state_qualification_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem constitution_30_state_qualification_truth_table_true_count : booleanTrueCount constitution_30_state_qualification_truth_table = 1 := by decide
+theorem constitution_30_state_qualification_truth_table_false_count : booleanFalseCount constitution_30_state_qualification_truth_table = 3 := by decide
+
+def constitution_30_once_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [votesAtMostOnce] =>
+        constitution_30_once votesAtMostOnce
+    | _ => false)
+theorem constitution_30_once_truth_table_row_count : constitution_30_once_truth_table.length = 2 := by simp [constitution_30_once_truth_table, booleanAssignments_length]
+theorem constitution_30_once_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem constitution_30_once_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem constitution_30_once_truth_table_true_count : booleanTrueCount constitution_30_once_truth_table = 1 := by decide
+theorem constitution_30_once_truth_table_false_count : booleanFalseCount constitution_30_once_truth_table = 1 := by decide
+
+def constitution_24_proportion_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [stateProportion] =>
+        constitution_24_proportion stateProportion
+    | _ => false)
+theorem constitution_24_proportion_truth_table_row_count : constitution_24_proportion_truth_table.length = 2 := by simp [constitution_24_proportion_truth_table, booleanAssignments_length]
+theorem constitution_24_proportion_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem constitution_24_proportion_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem constitution_24_proportion_truth_table_true_count : booleanTrueCount constitution_24_proportion_truth_table = 1 := by decide
+theorem constitution_24_proportion_truth_table_false_count : booleanFalseCount constitution_24_proportion_truth_table = 1 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

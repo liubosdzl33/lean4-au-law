@@ -1,0 +1,53 @@
+{
+  "source_key": "commonwealth-of-australia-constitution-act",
+  "version_id": "C2013Q00005",
+  "source_sha256": "3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b",
+  "provision": "22",
+  "provision_key": "v3:bdefe70f11a38e2d862f588f401fa5917739c1fb891fe0dea142d80ce29e3907",
+  "provision_sha256": "2569f4cd311e509d5168d6165e3a357985e2163bfecfe799977de3f2da4a3c29",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "22": {
+      "start": 0,
+      "end": 212,
+      "sha256": "2569f4cd311e509d5168d6165e3a357985e2163bfecfe799977de3f2da4a3c29"
+    }
+  },
+  "rules": [
+    {
+      "id": "constitution_22_default",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "notOtherwiseProvided",
+        "quorumMet"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "notOtherwiseProvided"
+          },
+          {
+            "var": "quorumMet"
+          }
+        ]
+      },
+      "review_note": "Until Parliament otherwise provides, at least one-third of the whole number is necessary for a Senate meeting to exercise its powers.",
+      "passage_ids": [
+        "22"
+      ]
+    },
+    {
+      "id": "constitution_22_divisor",
+      "kind": "reviewed_natural_constant",
+      "subsection": null,
+      "value": 3,
+      "unit": "parts",
+      "review_note": "The default quorum is at least one-third of the whole number of senators.",
+      "passage_ids": [
+        "22"
+      ]
+    }
+  ]
+}

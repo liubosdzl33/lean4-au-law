@@ -1,0 +1,64 @@
+{
+  "source_key": "commonwealth-of-australia-constitution-act",
+  "version_id": "C2013Q00005",
+  "source_sha256": "3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b",
+  "provision": "29",
+  "provision_key": "v3:8b271a67aae8827233c866cd45bcf8d47057a927b2473163faa05161f41950a5",
+  "provision_sha256": "e8177d9cc0b7ded85128564c5f43a95aa174e31f7843bf70ee2a6d6f8c716962",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "29": {
+      "start": 0,
+      "end": 430,
+      "sha256": "e8177d9cc0b7ded85128564c5f43a95aa174e31f7843bf70ee2a6d6f8c716962"
+    }
+  },
+  "rules": [
+    {
+      "id": "constitution_29_state_power",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "notOtherwiseProvided"
+      ],
+      "formula": {
+        "var": "notOtherwiseProvided"
+      },
+      "review_note": "Until Commonwealth Parliament otherwise provides, State Parliaments may determine divisions and members per division.",
+      "passage_ids": [
+        "29"
+      ]
+    },
+    {
+      "id": "constitution_29_division",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "withinOneState"
+      ],
+      "formula": {
+        "var": "withinOneState"
+      },
+      "review_note": "A division cannot be formed from parts of different States.",
+      "passage_ids": [
+        "29"
+      ]
+    },
+    {
+      "id": "constitution_29_default",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "noOtherProvision"
+      ],
+      "formula": {
+        "var": "noOtherProvision"
+      },
+      "review_note": "In the absence of other provision, each State is one electorate.",
+      "passage_ids": [
+        "29"
+      ]
+    }
+  ]
+}

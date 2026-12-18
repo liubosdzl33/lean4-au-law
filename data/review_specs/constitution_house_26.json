@@ -1,0 +1,178 @@
+{
+  "source_key": "commonwealth-of-australia-constitution-act",
+  "version_id": "C2013Q00005",
+  "source_sha256": "3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b",
+  "provision": "26",
+  "provision_key": "v3:9493965b3b25afdda0bba902ef9e011a4d42b7597ce1dcb47bb357eb0d6af0c9",
+  "provision_sha256": "977c4dc941913ff563d43830ab48a3046c4f40f24d36eb508c9d1cee8c54df8b",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "26": {
+      "start": 0,
+      "end": 888,
+      "sha256": "977c4dc941913ff563d43830ab48a3046c4f40f24d36eb508c9d1cee8c54df8b"
+    }
+  },
+  "rules": [
+    {
+      "id": "constitution_26_first",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "firstElection"
+      ],
+      "formula": {
+        "var": "firstElection"
+      },
+      "review_note": "These numbers apply to the first election notwithstanding section 24.",
+      "passage_ids": [
+        "26"
+      ]
+    },
+    {
+      "id": "constitution_26_wa",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "firstElection",
+        "westernAustraliaOriginal"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "firstElection"
+          },
+          {
+            "var": "westernAustraliaOriginal"
+          }
+        ]
+      },
+      "review_note": "The alternative first-election numbers apply if Western Australia is an Original State.",
+      "passage_ids": [
+        "26"
+      ]
+    },
+    {
+      "id": "constitution_26_nsw_default",
+      "kind": "reviewed_natural_constant",
+      "subsection": null,
+      "value": 23,
+      "unit": "members",
+      "review_note": "First-election allocation for New South Wales without the WA proviso.",
+      "passage_ids": [
+        "26"
+      ]
+    },
+    {
+      "id": "constitution_26_vic_default",
+      "kind": "reviewed_natural_constant",
+      "subsection": null,
+      "value": 20,
+      "unit": "members",
+      "review_note": "First-election allocation for Victoria without the WA proviso.",
+      "passage_ids": [
+        "26"
+      ]
+    },
+    {
+      "id": "constitution_26_qld_default",
+      "kind": "reviewed_natural_constant",
+      "subsection": null,
+      "value": 8,
+      "unit": "members",
+      "review_note": "First-election allocation for Queensland without the WA proviso.",
+      "passage_ids": [
+        "26"
+      ]
+    },
+    {
+      "id": "constitution_26_sa_default",
+      "kind": "reviewed_natural_constant",
+      "subsection": null,
+      "value": 6,
+      "unit": "members",
+      "review_note": "First-election allocation for South Australia without the WA proviso.",
+      "passage_ids": [
+        "26"
+      ]
+    },
+    {
+      "id": "constitution_26_tas_default",
+      "kind": "reviewed_natural_constant",
+      "subsection": null,
+      "value": 5,
+      "unit": "members",
+      "review_note": "First-election allocation for Tasmania without the WA proviso.",
+      "passage_ids": [
+        "26"
+      ]
+    },
+    {
+      "id": "constitution_26_nsw_wa",
+      "kind": "reviewed_natural_constant",
+      "subsection": null,
+      "value": 26,
+      "unit": "members",
+      "review_note": "First-election allocation for New South Wales with the WA proviso.",
+      "passage_ids": [
+        "26"
+      ]
+    },
+    {
+      "id": "constitution_26_vic_wa",
+      "kind": "reviewed_natural_constant",
+      "subsection": null,
+      "value": 23,
+      "unit": "members",
+      "review_note": "First-election allocation for Victoria with the WA proviso.",
+      "passage_ids": [
+        "26"
+      ]
+    },
+    {
+      "id": "constitution_26_qld_wa",
+      "kind": "reviewed_natural_constant",
+      "subsection": null,
+      "value": 9,
+      "unit": "members",
+      "review_note": "First-election allocation for Queensland with the WA proviso.",
+      "passage_ids": [
+        "26"
+      ]
+    },
+    {
+      "id": "constitution_26_sa_wa",
+      "kind": "reviewed_natural_constant",
+      "subsection": null,
+      "value": 7,
+      "unit": "members",
+      "review_note": "First-election allocation for South Australia with the WA proviso.",
+      "passage_ids": [
+        "26"
+      ]
+    },
+    {
+      "id": "constitution_26_wa_wa",
+      "kind": "reviewed_natural_constant",
+      "subsection": null,
+      "value": 5,
+      "unit": "members",
+      "review_note": "First-election allocation for Western Australia with the WA proviso.",
+      "passage_ids": [
+        "26"
+      ]
+    },
+    {
+      "id": "constitution_26_tas_wa",
+      "kind": "reviewed_natural_constant",
+      "subsection": null,
+      "value": 5,
+      "unit": "members",
+      "review_note": "First-election allocation for Tasmania with the WA proviso.",
+      "passage_ids": [
+        "26"
+      ]
+    }
+  ]
+}

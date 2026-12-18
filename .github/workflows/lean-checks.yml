@@ -64,6 +64,12 @@ jobs:
           python3 tools/draft_gst_adjustments.py --check
           python3 tools/compare_gst_adjustments_drafts.py --check --verify-lean
           lake env lean examples/GstAdjustmentsInteraction.lean
+      - name: Check foreign-resident discount
+        run: |
+          python3 tools/verify_foreign_resident_discount.py --check --verify-lean
+          python3 tools/draft_foreign_resident_discount.py --check
+          python3 tools/compare_foreign_resident_discount_drafts.py --check --verify-lean
+          lake env lean examples/ForeignResidentDiscountInteraction.lean
       - name: Check affordable housing discount
         run: |
           python3 tools/verify_affordable_housing.py --check --verify-lean

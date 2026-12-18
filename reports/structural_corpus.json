@@ -1,5 +1,5 @@
 {
-  "manifest_sha256": "f6ee8a4601fc518e55bdfe77b2c2cf035e509063323f01cbc76aae9486c43255",
+  "manifest_sha256": "0932d57a3090d1872ea1018192d77121337b362d98e562e21f5baa589bc2b8fa",
   "extractor_version": 5,
   "sources": [
     {
@@ -366,6 +366,17 @@
       "lean_sha256": "e5489764afdfa1fe5737bf4b990aea2eb3a2a6376720ed78b1c66af16a8d73e9"
     },
     {
+      "source_key": "income-tax-assessment-act-1997",
+      "version_id": "C2026C00558",
+      "source_sha256": "99a56941d707d29c0cc4bbb724e1a97c24bd9a6baee0953f3a317ed5463eaac2",
+      "extractor_version": 5,
+      "heading_candidates": 4653,
+      "local_label_candidates": 0,
+      "reference_candidates": 12517,
+      "lean_module": "LeanAuLaw/Commonwealth/Generated/Structure/SourceIncomeTaxAssessmentAct1997VC2026C00558.lean",
+      "lean_sha256": "d960e2152dae9574896bd71ada79f1eda9175486355aac697d314f3b56f21e38"
+    },
+    {
       "source_key": "legislation-act-2003",
       "version_id": "C2019C00084",
       "source_sha256": "766d99d317e143d89d4dbf8f253bea026a14f81af73df4f8e01e4d4f790c923b",
@@ -421,8 +432,8 @@
       "lean_sha256": "ee28f221b31b7177bd1aa89d7319d8c257414bf3321639394bc96ef71531851f"
     }
   ],
-  "heading_candidates": 34850,
+  "heading_candidates": 39503,
   "local_label_candidates": 25351,
-  "reference_candidates": 80199,
+  "reference_candidates": 92716,
   "limits": "Heading and reference candidates are parser output, not a complete legal inventory or resolved references."
 }

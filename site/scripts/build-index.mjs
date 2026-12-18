@@ -7,6 +7,8 @@ const root = dirname(site);
 const content = join(site, 'public/content');
 const leanSources = join(site, 'public/lean-source');
 const curated = {
+  'docs/FOREIGN_RESIDENT_DISCOUNT.md': ['Legal models', 'Foreign-resident capital gains discount', 'New dwellings, residence periods and discount calculations.'],
+  'reports/foreign_resident_discount_conflicts.md': ['Methods & evidence', 'Foreign-resident discount interactions', 'Inspect scoped interactions and local draft comparisons.'],
   'docs/AFFORDABLE_HOUSING_DISCOUNT.md': ['Legal models', 'Affordable housing capital gains discount', 'Current and prospective housing discount routes, percentages and elections.'],
   'reports/affordable_housing_conflicts.md': ['Methods & evidence', 'Affordable housing interaction checks', 'Inspect scoped interactions and local draft disagreements.'],
   'docs/GST_ADJUSTMENTS.md': ['Legal models', 'GST adjustments and bad debts', 'Adjustment events, bad debts, partial credits and cash transitions.'],

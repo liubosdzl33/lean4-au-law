@@ -346,7 +346,7 @@
     "official_url": "https://www.legislation.gov.au/C2004A05138/2026-12-01/2026-12-01/text/original/epub",
     "register_url": "https://www.legislation.gov.au/C2004A05138/2026-12-01/2026-12-01/text/original/epub",
     "model_path": "LeanAuLaw/Commonwealth/AffordableHousingDiscount.lean",
-    "structure_path": null,
+    "structure_path": "LeanAuLaw/Commonwealth/Generated/Structure/SourceIncomeTaxAssessmentAct1997VC2026C00558.lean",
     "status": "Selected Lean model",
     "manifest": "data/manifest_affordable_housing.json"
   },

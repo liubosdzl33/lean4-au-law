@@ -652,3 +652,5 @@ import LeanAuLaw.Commonwealth.CompetitionConduct
 import LeanAuLaw.Commonwealth.CapitalGainsDiscount
 
 import LeanAuLaw.Commonwealth.AffordableHousingDiscount
+
+import LeanAuLaw.Commonwealth.ForeignResidentDiscount

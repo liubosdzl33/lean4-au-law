@@ -1,0 +1,323 @@
+{
+  "config": {
+    "source_key": "income-tax-assessment-act-1997",
+    "version_id": "C2026C00558",
+    "source_sha256": "99a56941d707d29c0cc4bbb724e1a97c24bd9a6baee0953f3a317ed5463eaac2",
+    "model": "qwen3:8b",
+    "jobs": {
+      "115-105(2)": {
+        "section": "115-105",
+        "focus": "2",
+        "task": "Determine whether section 115-105 applies.",
+        "inputs": [
+          "individual",
+          "asset_acquired",
+          "gain_from_asset_event",
+          "period_ends_after_cutoff",
+          "foreign_after_cutoff"
+        ]
+      },
+      "115-110(2)": {
+        "section": "115-110",
+        "focus": "2",
+        "task": "Determine whether section 115-110 applies.",
+        "inputs": [
+          "individual",
+          "trust_beneficiary",
+          "section215_applies",
+          "gain_on_day",
+          "period_ends_after_cutoff",
+          "foreign_after_cutoff"
+        ]
+      }
+    }
+  },
+  "drafts": {
+    "115-105(2)": {
+      "binding": {
+        "section": "115-105",
+        "focus": "2",
+        "start": 324,
+        "end": 951,
+        "text_sha256": "31e3c436c4d9bbd47caa253bfadee68225401019d0d44b16819265359a62c63c"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3235.42,
+            "prompt_sha256": "7710239f1c48932fdd6d933a26db863b0dfa4009c09846553a326f24c21b5a7f",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 546,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 221,
+            "load_duration_ns": 133242219,
+            "input_vocabulary": [
+              "individual",
+              "asset_acquired",
+              "gain_from_asset_event",
+              "period_ends_after_cutoff",
+              "foreign_after_cutoff"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "section_115_105_applies",
+        "meaning": "true means the conditions in subsection 2 of section 115-105 are satisfied",
+        "inputs": [
+          "individual",
+          "asset_acquired",
+          "gain_from_asset_event",
+          "period_ends_after_cutoff",
+          "foreign_after_cutoff"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "individual",
+              "value": true
+            },
+            {
+              "input": "asset_acquired",
+              "value": true
+            },
+            {
+              "input": "gain_from_asset_event",
+              "value": true
+            },
+            {
+              "input": "period_ends_after_cutoff",
+              "value": true
+            },
+            {
+              "input": "foreign_after_cutoff",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "the note in L10 about special rules for when assets are acquired is unmodeled",
+          "changed residency status in L11 is unmodeled"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "individual"
+          },
+          {
+            "var": "asset_acquired"
+          },
+          {
+            "var": "gain_from_asset_event"
+          },
+          {
+            "var": "period_ends_after_cutoff"
+          },
+          {
+            "var": "foreign_after_cutoff"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 125,
+        "sha256": "fc1fc7f11b6048975d72761c41566e67a75977e32e7f26f7a6627796318d2e8b",
+        "truth_table_rows": 32,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_section_115_105_applies (arg_individual arg_asset_acquired arg_gain_from_asset_event arg_period_ends_after_cutoff arg_foreign_after_cutoff : Bool) : Bool :=\n  (arg_individual && arg_asset_acquired && arg_gain_from_asset_event && arg_period_ends_after_cutoff && arg_foreign_after_cutoff)\ntheorem candidate_section_115_105_applies_has_true_case : candidate_section_115_105_applies true true true true true = true := by decide\ntheorem candidate_section_115_105_applies_has_false_case : candidate_section_115_105_applies false false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "115-110(2)": {
+      "binding": {
+        "section": "115-110",
+        "focus": "2",
+        "start": 383,
+        "end": 2414,
+        "text_sha256": "76b107246ecae6855797e3f23d5c08a2da746374d6cd1055d85c0fba3e3a7562"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3421.2,
+            "prompt_sha256": "76f47c2e8ea2d9a67c9b2f162f508643885350ffac74f489a45734b5cc36b78f",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 958,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 242,
+            "load_duration_ns": 139860640,
+            "input_vocabulary": [
+              "individual",
+              "trust_beneficiary",
+              "section215_applies",
+              "gain_on_day",
+              "period_ends_after_cutoff",
+              "foreign_after_cutoff"
+            ]
+          },
+          "error": "declare all supplied input names",
+          "candidate": {
+            "name": "section_115_110_applies",
+            "meaning": "true means the conditions in subsection 2 of section 115-110 are satisfied",
+            "inputs": [
+              "individual",
+              "trust_beneficiary",
+              "section215_applies",
+              "period_ends_after_cutoff",
+              "foreign_after_cutoff"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "individual",
+                  "value": true
+                },
+                {
+                  "input": "trust_beneficiary",
+                  "value": true
+                },
+                {
+                  "input": "section215_applies",
+                  "value": true
+                },
+                {
+                  "input": "period_ends_after_cutoff",
+                  "value": true
+                },
+                {
+                  "input": "foreign_after_cutoff",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3",
+            "limitations": [
+              "gain_on_day is unmodeled",
+              "the exact definition of fixed trust is unmodeled",
+              "the exact definition of CGT event is unmodeled",
+              "the exact definition of CGT asset is unmodeled"
+            ]
+          }
+        },
+        {
+          "usage": {
+            "elapsed_ms": 4379.56,
+            "prompt_sha256": "efc94867a576a98db0bb52c57d41843a31b385631c872339a82e520db8873638",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 1005,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 288,
+            "load_duration_ns": 134657293,
+            "input_vocabulary": [
+              "individual",
+              "trust_beneficiary",
+              "section215_applies",
+              "gain_on_day",
+              "period_ends_after_cutoff",
+              "foreign_after_cutoff"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "section_115_110_applies",
+        "meaning": "true means the conditions in section 115-110 are satisfied",
+        "inputs": [
+          "individual",
+          "trust_beneficiary",
+          "section215_applies",
+          "gain_on_day",
+          "period_ends_after_cutoff",
+          "foreign_after_cutoff"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "individual",
+              "value": true
+            },
+            {
+              "input": "trust_beneficiary",
+              "value": true
+            },
+            {
+              "input": "section215_applies",
+              "value": true
+            },
+            {
+              "input": "gain_on_day",
+              "value": true
+            },
+            {
+              "input": "period_ends_after_cutoff",
+              "value": true
+            },
+            {
+              "input": "foreign_after_cutoff",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "the definition of 'fixed trust' is not modeled",
+          "the definition of 'CGT event' and 'CGT asset' is not modeled",
+          "the definition of 'relevant trust gain' is not modeled",
+          "the definition of 'acquired by the trustee' is not modeled",
+          "the definition of 'interposed trusts' is not modeled"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "individual"
+          },
+          {
+            "var": "trust_beneficiary"
+          },
+          {
+            "var": "section215_applies"
+          },
+          {
+            "var": "gain_on_day"
+          },
+          {
+            "var": "period_ends_after_cutoff"
+          },
+          {
+            "var": "foreign_after_cutoff"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 350,
+        "sha256": "7f94a84931dfb4ee308a46676b3acf7e179a96672a3708e243a87a2a81e66eb5",
+        "truth_table_rows": 64,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_section_115_110_applies (arg_individual arg_trust_beneficiary arg_section215_applies arg_gain_on_day arg_period_ends_after_cutoff arg_foreign_after_cutoff : Bool) : Bool :=\n  (arg_individual && arg_trust_beneficiary && arg_section215_applies && arg_gain_on_day && arg_period_ends_after_cutoff && arg_foreign_after_cutoff)\ntheorem candidate_section_115_110_applies_has_true_case : candidate_section_115_110_applies true true true true true true = true := by decide\ntheorem candidate_section_115_110_applies_has_false_case : candidate_section_115_110_applies false false false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

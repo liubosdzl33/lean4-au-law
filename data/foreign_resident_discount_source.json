@@ -1,0 +1,22 @@
+{
+  "source_key": "income-tax-assessment-act-1997",
+  "version_id": "C2026C00558",
+  "source_sha256": "99a56941d707d29c0cc4bbb724e1a97c24bd9a6baee0953f3a317ed5463eaac2",
+  "source_url": "https://www.legislation.gov.au/C2004A05138/2026-12-01/2026-12-01/text/original/epub",
+  "model_path": "LeanAuLaw/Commonwealth/ForeignResidentDiscount.lean",
+  "housing_bridge_sha256": "14a8070cd848e6637098679e2da3560d7ac4eb23da2de7d2e2d10c8563d0f51d",
+  "amendment": {
+    "key": "treasury-tax-reform-no-3-2026",
+    "version_id": "C2026A00112",
+    "format": "epub",
+    "url": "https://www.legislation.gov.au/C2026A00112/asmade/2026-12-02/text/original/epub",
+    "sha256": "65b0158c949986c75223015c1ad172b63b8ffefd2a9fae4877fd8f543cda8869"
+  },
+  "formula_images": {
+    "image.050.png": "213567aa6d0714bda443acdb9e280ca222f3baa06e8a85f11391493807cda8ff",
+    "image.051.png": "bb3599fc860a8710d2d3d83a054fc4fc44ddf64bcc1b060463f8cdecdb5ccf37",
+    "image.052.png": "8fc2e945b5a2782f55d2a0098a7f69b010699508cc9339f36c3c98382c4e9ee7",
+    "image.053.png": "fd2cdea7879a7f7e3f7cc9e4709c94b0fef4054b22992a4b3f6703e95ed4f4a2"
+  },
+  "evidence_sha256": "cafaeb46d16c67d482d938585380b6f3a4fb765208aa6464185494cbf0be78ac"
+}

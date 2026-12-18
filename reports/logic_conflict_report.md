@@ -5591,3 +5591,7 @@ selected event exclusions, equity thresholds and percentage routes.
 ## Affordable housing discount
 
 The [housing interaction report](affordable_housing_conflicts.md) covers selected current and prospective discount routes, calculations and elections.
+
+## Foreign-resident discount
+
+The [foreign-resident interaction report](foreign_resident_discount_conflicts.md) covers selected percentage and new-dwelling routes.

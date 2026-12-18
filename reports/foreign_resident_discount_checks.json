@@ -1,0 +1,8 @@
+{
+  "source_sha256": "99a56941d707d29c0cc4bbb724e1a97c24bd9a6baee0953f3a317ed5463eaac2",
+  "pins_sha256": "72d969e53d2eabf5ca3281f240956416c0323af2ad06babfdd21617dfa978019",
+  "model_sha256": "8357663eeabdbdb347a133a1532f4a4dd36fe9f869334c9a1e952c7c454a71f2",
+  "checks_sha256": "ad7670f5a05a920a17eaacb67921f2d6e180a16be859499221438cc5b49ebf06",
+  "cases": 1135,
+  "limits": "Selected rules and supplied findings; dates and attribution are not established by Lean."
+}

@@ -1,0 +1,29 @@
+{
+  "source_sha256": "99a56941d707d29c0cc4bbb724e1a97c24bd9a6baee0953f3a317ed5463eaac2",
+  "drafts_sha256": "6667b42c377e3c5c6d5362f8543dbd98b7dc266e11dba4bff6e52a05cb1a64d0",
+  "model_sha256": "8357663eeabdbdb347a133a1532f4a4dd36fe9f869334c9a1e952c7c454a71f2",
+  "checks_sha256": "8ed6e6a4724699a17e2f660cb7fa7b99ec3005e12873992745fcf4c49eb3ee67",
+  "usage": {
+    "attempts": 3,
+    "prompt_tokens": 2509,
+    "generated_tokens": 751,
+    "attempts_without_usage": 0
+  },
+  "comparisons": [
+    {
+      "section": "115-105(2)",
+      "status": "compared",
+      "cases": 32,
+      "disagreements": 0,
+      "witnesses": []
+    },
+    {
+      "section": "115-110(2)",
+      "status": "compared",
+      "cases": 64,
+      "disagreements": 0,
+      "witnesses": []
+    }
+  ],
+  "limits": "Draft comparisons use supplied findings and the sections 115-105 and 115-110."
+}

@@ -551,6 +551,7 @@ function Coverage() {
       <div className="source-bar"><span style={{width: (100 * s.headings_with_matching_rules / s.extracted_headings) + '%'}}/></div>
       <code>{s.headings_with_matching_rules}/{s.extracted_headings}</code>
     </div>)}</div>
+    <p><a className="text-link" href={docHref('reports-comparison_review_index')}>Draft review</a></p>
     <p><a className="text-link" href={docHref('formalization_gap')}>Coverage guide <Icon name="arrow" size={17}/></a></p>
   </div>;
 }

@@ -7,6 +7,7 @@ const root = dirname(site);
 const content = join(site, 'public/content');
 const leanSources = join(site, 'public/lean-source');
 const curated = {
+  'reports/comparison_review_index.md': ['Methods & evidence', 'Draft review index', 'Find recorded disagreements and unbound comparisons for review.'],
   'docs/VICTORIA_FORMALISATION.md': ['Legal models', 'Victorian residential tenancies', 'Explore selected tenancy and rooming-house duties, standards and evidence.'],
   'docs/JOBSEEKER_PAYABILITY.md': ['Legal models', 'Jobseeker payability', 'Explore prospective qualification, nil-rate and assets tests.'],
   'reports/jobseeker_payability_conflicts.md': ['Methods & evidence', 'Jobseeker interactions', 'Inspect payability boundaries and local draft counterexamples.'],

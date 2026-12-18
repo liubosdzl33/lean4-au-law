@@ -1,0 +1,5220 @@
+{
+  "schema_version": 1,
+  "summary": {
+    "reports": 150,
+    "counted_rows": 1265,
+    "assignments": 28276,
+    "disagreements": 9180,
+    "reports_with_disagreements": 116,
+    "uncounted_rows": 244,
+    "unbound_rows": 19,
+    "unsupported_containers": 0
+  },
+  "reports": [
+    {
+      "file": "administrative_judicial_review_comparisons.json",
+      "sha256": "26f8dee9a3514d61c549d4e8ece355cbf5c7df0fba229d3acaca6635570634bb",
+      "counted_rows": 4,
+      "assignments": 60,
+      "disagreements": 1,
+      "uncounted_rows": 0,
+      "unbound_rows": 0,
+      "disagreement_rows": [
+        {
+          "row": 3,
+          "label": "13(5)",
+          "assignments": 8,
+          "disagreements": 1
+        }
+      ],
+      "container": "list"
+    },
+    {
+      "file": "administrative_review_tribunal_comparisons.json",
+      "sha256": "0126280d7d5d5323f5e25426100e3825ef240649bdfc24a049066a95d1c17798",
+      "counted_rows": 4,
+      "assignments": 14,
+      "disagreements": 1,
+      "uncounted_rows": 0,
+      "unbound_rows": 0,
+      "disagreement_rows": [
+        {
+          "row": 2,
+          "label": "19(4)",
+          "assignments": 4,
+          "disagreements": 1
+        }
+      ],
+      "container": "list"
+    },
+    {
+      "file": "affordable_housing_comparisons.json",
+      "sha256": "4226781e983aaf2726760998f3ce5a93fa8480427231dc6579ee716e1d3ff24e",
+      "counted_rows": 3,
+      "assignments": 262,
+      "disagreements": 18,
+      "uncounted_rows": 0,
+      "unbound_rows": 0,
+      "disagreement_rows": [
+        {
+          "row": 1,
+          "label": "115-125(2)",
+          "assignments": 256,
+          "disagreements": 16
+        },
+        {
+          "row": 2,
+          "label": "115-125(3)",
+          "assignments": 4,
+          "disagreements": 2
+        }
+      ],
+      "container": "list"
+    },
+    {
+      "file": "annual_candidate_comparisons.json",
+      "sha256": "f8ce3179c32403b1414821090810ddf9bbd273b488a7416daf9cb357a5bc2888",
+      "counted_rows": 0,
+      "assignments": 0,
+      "disagreements": 0,
+      "uncounted_rows": 9,
+      "unbound_rows": 0,
+      "disagreement_rows": [],
+      "container": "list"
+    },
+    {
+      "file": "asic_financial_conduct_comparisons.json",
+      "sha256": "4a9e2ac5b3538a48091f0b0de75119b1c59929f492deee7e9d3ebca26b02a5b3",
+      "counted_rows": 5,
+      "assignments": 88,
+      "disagreements": 44,
+      "uncounted_rows": 0,
+      "unbound_rows": 0,
+      "disagreement_rows": [
+        {
+          "row": 1,
+          "label": "12AC",
+          "assignments": 8,
+          "disagreements": 2
+        },
+        {
+          "row": 2,
+          "label": "12AD(5)",
+          "assignments": 16,
+          "disagreements": 14
+        },
+        {
+          "row": 3,
+          "label": "12DA(1)",
+          "assignments": 16,
+          "disagreements": 8
+        },
+        {
+          "row": 4,
+          "label": "12DA(1A)",
+          "assignments": 32,
+          "disagreements": 20
+        }
+      ],
+      "container": "list"
+    },
+    {
+      "file": "asic_representation_kinds_comparisons.json",
+      "sha256": "24d808c52091138fafc8617446354c2800b418700f2796d0d62259d0b7d8b8ed",
+      "counted_rows": 5,
+      "assignments": 44,
+      "disagreements": 4,
+      "uncounted_rows": 0,
+      "unbound_rows": 0,
+      "disagreement_rows": [
+        {
+          "row": 1,
+          "label": "12DB(1)(b)",
+          "assignments": 8,
+          "disagreements": 2
+        },
+        {
+          "row": 5,
+          "label": "12DB(1)(h)",
+          "assignments": 8,
+          "disagreements": 2
+        }
+      ],
+      "container": "list"
+    },
+    {
+      "file": "asic_representations_comparisons.json",
+      "sha256": "e789e1c3f28c4d8162a395166640154c73a97184dab56a58edc07eff7dd81ea0",
+      "counted_rows": 2,
+      "assignments": 34,
+      "disagreements": 15,
+      "uncounted_rows": 0,
+      "unbound_rows": 0,
+      "disagreement_rows": [
+        {
+          "row": 2,
+          "label": "12DB(2)",
+          "assignments": 32,
+          "disagreements": 15
+        }
+      ],
+      "container": "list"
+    },
+    {
+      "file": "averaging_candidate_comparisons.json",
+      "sha256": "a975514d63081b3b3a30daa90c172e4108c74d1c9d182bc1e7751f321a4c28c2",
+      "counted_rows": 0,
+      "assignments": 0,
+      "disagreements": 0,
+      "uncounted_rows": 4,
+      "unbound_rows": 0,
+      "disagreement_rows": [],
+      "container": "list"
+    },
+    {
+      "file": "award_powers_comparisons.json",
+      "sha256": "76d00ba5d4273aca008576ab779d7b941bc45d2d45366e0941f3601187c986ee",
+      "counted_rows": 40,
+      "assignments": 324,
+      "disagreements": 73,
+      "uncounted_rows": 0,
+      "unbound_rows": 0,
+      "disagreement_rows": [
+        {
+          "row": 1,
+          "label": "reports/candidates/award_powers/fair-award-power-ordinary.json",
+          "assignments": 64,
+          "disagreements": 3
+        },
+        {
+          "row": 3,
+          "label": "reports/candidates/award_powers/fair-award-power-work-value.json",
+          "assignments": 8,
+          "disagreements": 6
+        },
+        {
+          "row": 6,
+          "label": "reports/candidates/award_powers/fair-award-power-terms-application.json",
+          "assignments": 4,
+          "disagreements": 2
+        },
+        {
+          "row": 7,
+          "label": "reports/candidates/award_powers/fair-award-power-outworker-application.json",
+          "assignments": 4,
+          "disagreements": 2
+        },
+        {
+          "row": 8,
+          "label": "reports/candidates/award_powers/fair-award-power-increase-application.json",
+          "assignments": 4,
+          "disagreements": 2
+        },
+        {
+          "row": 9,
+          "label": "reports/candidates/award_powers/fair-award-power-increase-outworker.json",
+          "assignments": 4,
+          "disagreements": 2
+        },
+        {
+          "row": 10,
+          "label": "reports/candidates/award_powers/fair-award-power-reduce-application.json",
+          "assignments": 4,
+          "disagreements": 2
+        },
+        {
+          "row": 11,
+          "label": "reports/candidates/award_powers/fair-award-power-reduce-outworker.json",
+          "assignments": 4,
+          "disagreements": 2
+        },
+        {
+          "row": 17,
+          "label": "reports/candidates/award_powers/fair-award-power-name-initiative.json",
+          "assignments": 16,
+          "disagreements": 1
+        },
+        {
+          "row": 18,
+          "label": "reports/candidates/award_powers/fair-award-power-name-application.json",
+          "assignments": 4,
+          "disagreements": 1
+        },
+        {
+          "row": 19,
+          "label": "reports/candidates/award_powers/fair-award-power-transfer-application.json",
+          "assignments": 16,
+          "disagreements": 6
+        },
+        {
+          "row": 20,
+          "label": "reports/candidates/award_powers/fair-award-power-correction.json",
+          "assignments": 8,
+          "disagreements": 6
+        },
+        {
+          "row": 21,
+          "label": "reports/candidates/award_powers/fair-award-power-correction-application.json",
+          "assignments": 32,
+          "disagreements": 18
+        },
+        {
+          "row": 25,
+          "label": "reports/candidates/award_powers/fair-award-power-reduce-coverage.json",
+          "assignments": 8,
+          "disagreements": 4
+        },
+        {
+          "row": 26,
+          "label": "reports/candidates/award_powers/fair-award-power-make-coverage.json",
+          "assignments": 8,
+          "disagreements": 2
+        },
+        {
+          "row": 27,
+          "label": "reports/candidates/award_powers/fair-award-power-organisation-coverage.json",
+          "assignments": 8,
+          "disagreements": 3
+        },
+        {
+          "row": 30,
+          "label": "reports/candidates/award_powers/fair-award-power-nonwage-specified-day.json",
+          "assignments": 8,
+          "disagreements": 4
+        },
+        {
+          "row": 33,
+          "label": "reports/candidates/award_powers/fair-award-power-wage-specified-day.json",
+          "assignments": 8,
+          "disagreements": 3
+        },
+        {
+          "row": 36,
+          "label": "reports/candidates/award_powers/fair-award-power-retrospective.json",
+          "assignments": 8,
+          "disagreements": 1
+        },
+        {
+          "row": 37,
+          "label": "reports/candidates/award_powers/fair-award-power-approval-preserved.json",
+          "assignments": 4,
+          "disagreements": 1
+        },
+        {
+          "row": 40,
+          "label": "reports/candidates/award_powers/fair-award-power-publication-means.json",
+          "assignments": 4,
+          "disagreements": 2
+        }
+      ],
+      "container": "list"
+    },
+    {
+      "file": "award_terms_comparisons.json",
+      "sha256": "40fc825760f4663e613befd0d0a03ea0a82463a8022765116ff8e46055b695f6",
+      "counted_rows": 47,
+      "assignments": 902,
+      "disagreements": 552,
+      "uncounted_rows": 0,
+      "unbound_rows": 0,
+      "disagreement_rows": [
+        {
+          "row": 3,
+          "label": "reports/candidates/award_terms/fair-award-term-necessary.json",
+          "assignments": 16,
+          "disagreements": 2
+        },
+        {
+          "row": 4,
+          "label": "reports/candidates/award_terms/fair-award-term-general-matter.json",
+          "assignments": 512,
+          "disagreements": 509
+        },
+        {
+          "row": 6,
+          "label": "reports/candidates/award_terms/fair-award-term-allowance-identified.json",
+          "assignments": 4,
+          "disagreements": 2
+        },
+        {
+          "row": 7,
+          "label": "reports/candidates/award_terms/fair-award-term-outworker-subject.json",
+          "assignments": 8,
+          "disagreements": 4
+        },
+        {
+          "row": 8,
+          "label": "reports/candidates/award_terms/fair-award-term-outworker-term.json",
+          "assignments": 8,
+          "disagreements": 6
+        },
+        {
+          "row": 11,
+          "label": "reports/candidates/award_terms/fair-award-term-redundancy-variation.json",
+          "assignments": 16,
+          "disagreements": 4
+        },
+        {
+          "row": 21,
+          "label": "reports/candidates/award_terms/fair-award-term-traditional-exclusion.json",
+          "assignments": 4,
+          "disagreements": 2
+        },
+        {
+          "row": 23,
+          "label": "reports/candidates/award_terms/fair-award-term-state-exclusion.json",
+          "assignments": 2,
+          "disagreements": 2
+        },
+        {
+          "row": 24,
+          "label": "reports/candidates/award_terms/fair-award-term-enterprise-scope.json",
+          "assignments": 4,
+          "disagreements": 2
+        },
+        {
+          "row": 25,
+          "label": "reports/candidates/award_terms/fair-award-term-enterprise-named.json",
+          "assignments": 8,
+          "disagreements": 2
+        },
+        {
+          "row": 37,
+          "label": "reports/candidates/award_terms/fair-award-term-ordinary-hours.json",
+          "assignments": 4,
+          "disagreements": 1
+        },
+        {
+          "row": 38,
+          "label": "reports/candidates/award_terms/fair-award-term-pieceworker-requirement.json",
+          "assignments": 4,
+          "disagreements": 2
+        },
+        {
+          "row": 39,
+          "label": "reports/candidates/award_terms/fair-award-term-allowance-variation.json",
+          "assignments": 4,
+          "disagreements": 2
+        },
+        {
+          "row": 41,
+          "label": "reports/candidates/award_terms/fair-award-term-payment-deduction.json",
+          "assignments": 8,
+          "disagreements": 6
+        },
+        {
+          "row": 44,
+          "label": "reports/candidates/award_terms/fair-award-term-discrimination.json",
+          "assignments": 16,
+          "disagreements": 2
+        },
+        {
+          "row": 46,
+          "label": "reports/candidates/award_terms/fair-award-term-state-permission.json",
+          "assignments": 8,
+          "disagreements": 2
+        },
+        {
+          "row": 47,
+          "label": "reports/candidates/award_terms/fair-award-term-long-service.json",
+          "assignments": 2,
+          "disagreements": 2
+        }
+      ],
+      "container": "list"
+    },
+    {
+      "file": "candidate_comparisons.json",
+      "sha256": "55c3db9bd69792ada8999002df50a305bf330e214e8e015a4010c2d3fa656ec8",
+      "counted_rows": 0,
+      "assignments": 0,
+      "disagreements": 0,
+      "uncounted_rows": 3,
+      "unbound_rows": 0,
+      "disagreement_rows": [],
+      "container": "list"
+    },
+    {
+      "file": "capital_gains_discount_comparisons.json",
+      "sha256": "a09c918cc71ea157cc0a94630ece9208ea2c0391340b838dd2c5e882584c5240",
+      "counted_rows": 4,
+      "assignments": 26,
+      "disagreements": 2,
+      "uncounted_rows": 0,
+      "unbound_rows": 0,
+      "disagreement_rows": [
+        {
+          "row": 3,
+          "label": "115-45(2)",
+          "assignments": 4,
+          "disagreements": 2
+        }
+      ],
+      "container": "list"
+    },
+    {
+      "file": "code_conduct_comparisons.json",
+      "sha256": "a9a5099ccf58abe33db5be60fe68cca0803db4fdee3b9ebaa97741dad5c370ee",
+      "counted_rows": 5,
+      "assignments": 36,
+      "disagreements": 22,
+      "uncounted_rows": 0,
+      "unbound_rows": 0,
+      "disagreement_rows": [
+        {
+          "row": 1,
+          "label": "reports/candidates/code_conduct/code-conduct-classification.json",
+          "assignments": 8,
+          "disagreements": 6
+        },
+        {
+          "row": 2,
+          "label": "reports/candidates/code_conduct/code-conduct-engagement.json",
+          "assignments": 4,
+          "disagreements": 2
+        },
+        {
+          "row": 3,
+          "label": "reports/candidates/code_conduct/code-conduct-duty-source.json",
+          "assignments": 16,
+          "disagreements": 14
+        }
+      ],
+      "container": "list"
+    },
+    {
+      "file": "code_foundations_comparisons.json",
+      "sha256": "4941adcfb663bb0cd4710fd67edc4764284398b2931a751e95d4eb93374c6eec",
+      "counted_rows": 12,
+      "assignments": 72,
+      "disagreements": 19,
+      "uncounted_rows": 0,
+      "unbound_rows": 0,
+      "disagreement_rows": [
+        {
+          "row": 4,
+          "label": "reports/candidates/code_foundations/code-foundation-intoxication-scope.json",
+          "assignments": 16,
+          "disagreements": 6
+        },
+        {
+          "row": 6,
+          "label": "reports/candidates/code_foundations/code-foundation-elements.json",
+          "assignments": 4,
+          "disagreements": 2
+        },
+        {
+          "row": 7,
+          "label": "reports/candidates/code_foundations/code-foundation-no-fault.json",
+          "assignments": 4,
+          "disagreements": 1
+        },
+        {
+          "row": 8,
+          "label": "reports/candidates/code_foundations/code-foundation-different-fault.json",
+          "assignments": 4,
+          "disagreements": 1
+        },
+        {
+          "row": 11,
+          "label": "reports/candidates/code_foundations/code-foundation-element-proof.json",
+          "assignments": 16,
+          "disagreements": 9
+        }
+      ],
+      "container": "list"
+    },
+    {
+      "file": "community_candidate_comparisons.json",
+      "sha256": "67486924e9f2902eeb34ded86769bd30c0b55b41ccc0e963694d66370b408dd4",
+      "counted_rows": 0,
+      "assignments": 0,
+      "disagreements": 0,
+      "uncounted_rows": 12,
+      "unbound_rows": 0,
+      "disagreement_rows": [],
+      "container": "list"
+    },
+    {
+      "file": "company_execution_comparisons.json",
+      "sha256": "b5b1c380092b47057870fda4985e39010751dc508432ea3c8e6118d5aa4ddf25",
+      "counted_rows": 0,
+      "assignments": 0,
+      "disagreements": 0,
+      "uncounted_rows": 18,
+      "unbound_rows": 0,
+      "disagreement_rows": [],
+      "container": "list"
+    },
+    {
+      "file": "competition_conduct_comparisons.json",
+      "sha256": "fd48130c7aae75de532c69d5b6be979b37bae7a99f3df3c68ad49229f9da4299",
+      "counted_rows": 2,
+      "assignments": 32,
+      "disagreements": 2,
+      "uncounted_rows": 2,
+      "unbound_rows": 0,
+      "disagreement_rows": [
+        {
+          "row": 3,
+          "label": "47(10)",
+          "assignments": 16,
+          "disagreements": 2
+        }
+      ],
+      "container": "list"
+    },
+    {
+      "file": "constitution_founding_comparisons.json",
+      "sha256": "379434fdb4e491221b83e3ff62e8a70a352d24d9c895d2cc72ba48fbf9a6a6b0",
+      "counted_rows": 2,
+      "assignments": 20,
+      "disagreements": 2,
+      "uncounted_rows": 0,
+      "unbound_rows": 0,
+      "disagreement_rows": [
+        {
+          "row": 2,
+          "label": "scheduled4",
+          "assignments": 4,
+          "disagreements": 2
+        }
+      ],
+      "container": "list"
+    },
+    {
+      "file": "constitution_new_states_comparisons.json",
+      "sha256": "639ab799120a489b367bb257c3570c77e8d8bc2447ee1eb10146b4e71c743739",
+      "counted_rows": 2,
+      "assignments": 8,
+      "disagreements": 0,
+      "uncounted_rows": 0,
+      "unbound_rows": 0,
+      "disagreement_rows": [],
+      "container": "list"
+    },
+    {
+      "file": "consumer_guarantees_comparisons.json",
+      "sha256": "61b52f282a29ebd398b570f596da1014839d90efb990407089eddcfb01a1f02d",
+      "counted_rows": 0,
+      "assignments": 0,
+      "disagreements": 0,
+      "uncounted_rows": 8,
+      "unbound_rows": 0,
+      "disagreement_rows": [],
+      "container": "list"
+    },
+    {
+      "file": "corporate_derivative_comparisons.json",
+      "sha256": "760be2500149cb5ee0e349d2aa3aebd1cc8e4f1a52ddefc9d010674021143de1",
+      "counted_rows": 16,
+      "assignments": 164,
+      "disagreements": 58,
+      "uncounted_rows": 0,
+      "unbound_rows": 0,
+      "disagreement_rows": [
+        {
+          "row": 1,
+          "label": "reports/candidates/corporate_derivative/corp-derivative-236-eligible.json",
+          "assignments": 64,
+          "disagreements": 24
+        },
+        {
+          "row": 4,
+          "label": "reports/candidates/corporate_derivative/corp-derivative-237-notice.json",
+          "assignments": 8,
+          "disagreements": 3
+        },
+        {
+          "row": 5,
+          "label": "reports/candidates/corporate_derivative/corp-derivative-237-serious.json",
+          "assignments": 4,
+          "disagreements": 2
+        },
+        {
+          "row": 6,
+          "label": "reports/candidates/corporate_derivative/corp-derivative-237-belief.json",
+          "assignments": 4,
+          "disagreements": 1
+        },
+        {
+          "row": 9,
+          "label": "reports/candidates/corporate_derivative/corp-derivative-238-eligible.json",
+          "assignments": 32,
+          "disagreements": 20
+        },
+        {
+          "row": 15,
+          "label": "reports/candidates/corporate_derivative/corp-derivative-241-remuneration.json",
+          "assignments": 16,
+          "disagreements": 7
+        },
+        {
+          "row": 16,
+          "label": "reports/candidates/corporate_derivative/corp-derivative-242-costs.json",
+          "assignments": 8,
+          "disagreements": 1
+        }
+      ],
+      "container": "list"
+    },
+    {
+      "file": "corporate_document_sending_comparisons.json",
+      "sha256": "eef74dee743ca8f370aecfa0c47e3d510e0e2036028b0b2200e0f6b047dd4f5d",
+      "counted_rows": 2,
+      "assignments": 8,
+      "disagreements": 2,
+      "uncounted_rows": 0,
+      "unbound_rows": 0,
+      "disagreement_rows": [
+        {
+          "row": 2,
+          "label": "110K",
+          "assignments": 4,
+          "disagreements": 2
+        }
+      ],
+      "container": "list"
+    },
+    {
+      "file": "corporate_oppression_comparisons.json",
+      "sha256": "51d721ee5be76a81b5102b07ad872d8ab5577ab716f34cf1bdfd24e4eb9b5f93",
+      "counted_rows": 8,
+      "assignments": 194,
+      "disagreements": 136,
+      "uncounted_rows": 0,
+      "unbound_rows": 0,
+      "disagreement_rows": [
+        {
+          "row": 1,
+          "label": "reports/candidates/corporate_oppression/corp-oppression-232-member.json",
+          "assignments": 4,
+          "disagreements": 2
+        },
+        {
+          "row": 2,
+          "label": "reports/candidates/corporate_oppression_retry/corp-oppression-232-contrary.json",
+          "assignments": 16,
+          "disagreements": 6
+        },
+        {
+          "row": 5,
+          "label": "reports/candidates/corporate_oppression/corp-oppression-234-standing.json",
+          "assignments": 32,
+          "disagreements": 30
+        },
+        {
+          "row": 6,
+          "label": "reports/candidates/corporate_oppression/corp-oppression-234-asic.json",
+          "assignments": 128,
+          "disagreements": 98
+        }
+      ],
+      "container": "list"
+    },
+    {
+      "file": "corporate_uncontactable_comparisons.json",
+      "sha256": "7b9c65883468083f6b947b393c833da46ee5102b917fc3d9fc7f399ec7db1149",
+      "counted_rows": 2,
+      "assignments": 6,
+      "disagreements": 0,
+      "uncounted_rows": 0,
+      "unbound_rows": 0,
+      "disagreement_rows": [],
+      "container": "list"
+    },
+    {
+      "file": "corporations_continuous_disclosure_comparisons.json",
+      "sha256": "9200e5c9a7f46d889f6b3ef061241fcb7156c72ad831a291032f4152542b40de",
+      "counted_rows": 13,
+      "assignments": 108,
+      "disagreements": 5,
+      "uncounted_rows": 0,
+      "unbound_rows": 0,
+      "disagreement_rows": [
+        {
+          "row": 8,
+          "label": "reports/candidates/corporations_continuous_disclosure/corp-disclosure-676-inference.json",
+          "assignments": 4,
+          "disagreements": 2
+        },
+        {
+          "row": 9,
+          "label": "reports/candidates/corporations_continuous_disclosure/corp-disclosure-676-observable.json",
+          "assignments": 8,
+          "disagreements": 3
+        }
+      ],
+      "container": "list"
+    },
+    {
+      "file": "corporations_current_comparisons.json",
+      "sha256": "88320e2dcc40b38677622536bfda85e61454dba2d361446295bb2ec67985df89",
+      "counted_rows": 3,
+      "assignments": 28,
+      "disagreements": 4,
+      "uncounted_rows": 0,
+      "unbound_rows": 0,
+      "disagreement_rows": [
+        {
+          "row": 1,
+          "label": "205G(1)",
+          "assignments": 16,
+          "disagreements": 4
+        }
+      ],
+      "container": "list"
+    },
+    {
+      "file": "crimes_sentencing_comparisons.json",
+      "sha256": "03e8e505e85e8c816eb4e6ac732756a290111791a5997ff24274f7e317392d6e",
+      "counted_rows": 3,
+      "assignments": 70,
+      "disagreements": 64,
+      "uncounted_rows": 0,
+      "unbound_rows": 0,
+      "disagreement_rows": [
+        {
+          "row": 1,
+          "label": "16B",
+          "assignments": 4,
+          "disagreements": 2
+        },
+        {
+          "row": 3,
+          "label": "16A(2A) retry",
+          "assignments": 64,
+          "disagreements": 62
+        }
+      ],
+      "container": "list"
+    },
+    {
+      "file": "discount_acquisition_timing_comparisons.json",
+      "sha256": "635edb07cbdb00691ea9660a440ea7651d66be254ba2a5f828a15615775010e3",
+      "counted_rows": 1,
+      "assignments": 8,
+      "disagreements": 8,
+      "uncounted_rows": 1,
+      "unbound_rows": 0,
+      "disagreement_rows": [
+        {
+          "row": 1,
+          "label": "115-30(2)",
+          "assignments": 8,
+          "disagreements": 8
+        }
+      ],
+      "container": "list"
+    },
+    {
+      "file": "electoral_enrolment_comparisons.json",
+      "sha256": "ff38bde343e52a9e1740e3ff98c9ccce07bbb912cca8958d719edbf49f70eb89",
+      "counted_rows": 3,
+      "assignments": 52,
+      "disagreements": 14,
+      "uncounted_rows": 0,
+      "unbound_rows": 0,
+      "disagreement_rows": [
+        {
+          "row": 1,
+          "label": "245(4)",
+          "assignments": 16,
+          "disagreements": 14
+        }
+      ],
+      "container": "list"
+    },
+    {
+      "file": "electoral_nominations_comparisons.json",
+      "sha256": "57a72553b924c9da2a115572c48fe19b2cab654a9f7e4cc17a4540425ec4b7d0",
+      "counted_rows": 2,
+      "assignments": 24,
+      "disagreements": 4,
+      "uncounted_rows": 0,
+      "unbound_rows": 0,
+      "disagreement_rows": [
+        {
+          "row": 2,
+          "label": "170(1B)",
+          "assignments": 8,
+          "disagreements": 4
+        }
+      ],
+      "container": "list"
+    },
+    {
+      "file": "electoral_roll_routes_comparisons.json",
+      "sha256": "3aefd607012fcbceef1a882cd27b3dea4631fed7e7a24d836c1634774fa7e3f5",
+      "counted_rows": 3,
+      "assignments": 28,
+      "disagreements": 8,
+      "uncounted_rows": 0,
+      "unbound_rows": 0,
+      "disagreement_rows": [
+        {
+          "row": 3,
+          "label": "98AA(2)",
+          "assignments": 16,
+          "disagreements": 8
+        }
+      ],
+      "container": "list"
+    },
+    {
+      "file": "environmental_referral_reform_comparisons.json",
+      "sha256": "9e2d52c3fabf1391fd994825211168133bdfcc2a61705870fb18f93d65a30dbd",
+      "counted_rows": 2,
+      "assignments": 6,
+      "disagreements": 2,
+      "uncounted_rows": 0,
+      "unbound_rows": 0,
+      "disagreement_rows": [
+        {
+          "row": 1,
+          "label": "69A(1)",
+          "assignments": 4,
+          "disagreements": 2
+        }
+      ],
+      "container": "list"
+    },
+    {
+      "file": "environmental_referrals_comparisons.json",
+      "sha256": "7e2785feeb373f5b04971009801a9fea407dc13e38a9c6c9abc63a397026f5f3",
+      "counted_rows": 2,
+      "assignments": 8,
+      "disagreements": 0,
+      "uncounted_rows": 0,
+      "unbound_rows": 0,
+      "disagreement_rows": [],
+      "container": "list"
+    },
+    {
+      "file": "evidence_credibility_comparisons.json",
+      "sha256": "88869f1d5093c90409733654bac4349261aa1f64887b7b4887ceac17c9b08dab",
+      "counted_rows": 2,
+      "assignments": 40,
+      "disagreements": 2,
+      "uncounted_rows": 0,
+      "unbound_rows": 0,
+      "disagreement_rows": [
+        {
+          "row": 1,
+          "label": "108",
+          "assignments": 8,
+          "disagreements": 2
+        }
+      ],
+      "container": "list"
+    },
+    {
+      "file": "evidence_tendency_comparisons.json",
+      "sha256": "d5e3f1f390d6b8014bef4d01949665f49ef268cba80aedb7960ad3ce4bed21bd",
+      "counted_rows": 2,
+      "assignments": 16,
+      "disagreements": 2,
+      "uncounted_rows": 0,
+      "unbound_rows": 0,
+      "disagreement_rows": [
+        {
+          "row": 1,
+          "label": "97",
+          "assignments": 8,
+          "disagreements": 2
+        }
+      ],
+      "container": "list"
+    },
+    {
+      "file": "extensions_candidate_comparisons.json",
+      "sha256": "5711ac8be65e4cfe34398cb5c89fb8c4fa93268c5cc45eaa8da58f5c816f2f3b",
+      "counted_rows": 0,
+      "assignments": 0,
+      "disagreements": 0,
+      "uncounted_rows": 11,
+      "unbound_rows": 0,
+      "disagreement_rows": [],
+      "container": "list"
+    },
+    {
+      "file": "fair_casual_choice_comparisons.json",
+      "sha256": "e9e2b37e18ea70d116ff08bbf94d651fe5f04cf7f803ff307d81b2185a720a8e",
+      "counted_rows": 2,
+      "assignments": 116,
+      "disagreements": 59,
+      "uncounted_rows": 0,
+      "unbound_rows": 0,
+      "disagreement_rows": [
+        {
+          "row": 1,
+          "label": "66AAC",
+          "assignments": 8,
+          "disagreements": 5
+        },
+        {
+          "row": 2,
+          "label": "66AAD",
+          "assignments": 108,
+          "disagreements": 54
+        }
+      ],
+      "container": "list"
+    },
+    {
+      "file": "fair_instruments_comparisons.json",
+      "sha256": "4ece40e664509df6d48a048fa2bf848b116d341b0fee1f978a6868f82e976204",
+      "counted_rows": 30,
+      "assignments": 252,
+      "disagreements": 49,
+      "uncounted_rows": 0,
+      "unbound_rows": 0,
+      "disagreement_rows": [
+        {
+          "row": 2,
+          "label": "reports/candidates/fair_instruments/fair-instrument-award-contravention.json",
+          "assignments": 8,
+          "disagreements": 1
+        },
+        {
+          "row": 5,
+          "label": "reports/candidates/fair_instruments/fair-instrument-award-application.json",
+          "assignments": 16,
+          "disagreements": 2
+        },
+        {
+          "row": 6,
+          "label": "reports/candidates/fair_instruments/fair-instrument-award-coverage.json",
+          "assignments": 16,
+          "disagreements": 7
+        },
+        {
+          "row": 7,
+          "label": "reports/candidates/fair_instruments/fair-instrument-award-operation.json",
+          "assignments": 4,
+          "disagreements": 1
+        },
+        {
+          "row": 9,
+          "label": "reports/candidates/fair_instruments/fair-instrument-agreement-contravention.json",
+          "assignments": 8,
+          "disagreements": 1
+        },
+        {
+          "row": 13,
+          "label": "reports/candidates/fair_instruments/fair-instrument-agreement-org-coverage.json",
+          "assignments": 8,
+          "disagreements": 2
+        },
+        {
+          "row": 14,
+          "label": "reports/candidates/fair_instruments/fair-instrument-agreement-coverage.json",
+          "assignments": 32,
+          "disagreements": 16
+        },
+        {
+          "row": 15,
+          "label": "reports/candidates/fair_instruments/fair-instrument-agreement-start.json",
+          "assignments": 16,
+          "disagreements": 4
+        },
+        {
+          "row": 16,
+          "label": "reports/candidates/fair_instruments/fair-instrument-agreement-operation.json",
+          "assignments": 16,
+          "disagreements": 13
+        },
+        {
+          "row": 17,
+          "label": "reports/candidates/fair_instruments/fair-instrument-express-terms.json",
+          "assignments": 4,
+          "disagreements": 2
+        }
+      ],
+      "container": "list"
+    },
+    {
+      "file": "false_representations_comparisons.json",
+      "sha256": "afb963166b15f2b50588e7e4e613f8c3730be061c4a9c2c38fcd08f849f74cbb",
+      "counted_rows": 0,
+      "assignments": 0,
+      "disagreements": 0,
+      "uncounted_rows": 6,
+      "unbound_rows": 0,
+      "disagreement_rows": [],
+      "container": "list"
+    },
+    {
+      "file": "family_maintenance_comparisons.json",
+      "sha256": "52acb87dfc0007bba8304fc4e1e4e182b02ed10e7b4a3cecbb6056e697f61def",
+      "counted_rows": 28,
+      "assignments": 438,
+      "disagreements": 67,
+      "uncounted_rows": 0,
+      "unbound_rows": 0,
+      "disagreement_rows": [
+        {
+          "row": 1,
+          "label": "reports/candidates/family_maintenance/family-spouse-liability.json",
+          "assignments": 16,
+          "disagreements": 7
+        },
+        {
+          "row": 2,
+          "label": "reports/candidates/family_maintenance/family-spouse-bankruptcy.json",
+          "assignments": 16,
+          "disagreements": 1
+        },
+        {
+          "row": 3,
+          "label": "reports/candidates/family_maintenance/family-spouse-join-bankruptcy.json",
+          "assignments": 32,
+          "disagreements": 2
+        },
+        {
+          "row": 4,
+          "label": "reports/candidates/family_maintenance/family-spouse-submission.json",
+          "assignments": 8,
+          "disagreements": 2
+        },
+        {
+          "row": 7,
+          "label": "reports/candidates/family_maintenance/family-spouse-insolvency-submission.json",
+          "assignments": 8,
+          "disagreements": 1
+        },
+        {
+          "row": 9,
+          "label": "reports/candidates/family_maintenance/family-spouse-final.json",
+          "assignments": 8,
+          "disagreements": 3
+        },
+        {
+          "row": 10,
+          "label": "reports/candidates/family_maintenance/family-spouse-pension.json",
+          "assignments": 16,
+          "disagreements": 6
+        },
+        {
+          "row": 13,
+          "label": "reports/candidates/family_maintenance/family-spouse-specify-default.json",
+          "assignments": 4,
+          "disagreements": 3
+        },
+        {
+          "row": 16,
+          "label": "reports/candidates/family_maintenance/family-defacto-threshold.json",
+          "assignments": 32,
+          "disagreements": 6
+        },
+        {
+          "row": 17,
+          "label": "reports/candidates/family_maintenance/family-defacto-geography.json",
+          "assignments": 32,
+          "disagreements": 11
+        },
+        {
+          "row": 19,
+          "label": "reports/candidates/family_maintenance/family-defacto-join-bankruptcy.json",
+          "assignments": 32,
+          "disagreements": 2
+        },
+        {
+          "row": 21,
+          "label": "reports/candidates/family_maintenance/family-defacto-liability.json",
+          "assignments": 64,
+          "disagreements": 6
+        },
+        {
+          "row": 22,
+          "label": "reports/candidates/family_maintenance/family-defacto-pension.json",
+          "assignments": 16,
+          "disagreements": 6
+        },
+        {
+          "row": 27,
+          "label": "reports/candidates/family_maintenance/family-defacto-declare.json",
+          "assignments": 32,
+          "disagreements": 10
+        },
+        {
+          "row": 28,
+          "label": "reports/candidates/family_maintenance/family-defacto-consequential.json",
+          "assignments": 4,
+          "disagreements": 1
+        }
+      ],
+      "container": "list"
+    },
+    {
+      "file": "family_property_comparisons.json",
+      "sha256": "74965af9750c83841b01fc4229a76eb2356486d81b28831d9eecd2a82ac84732",
+      "counted_rows": 14,
+      "assignments": 744,
+      "disagreements": 697,
+      "uncounted_rows": 0,
+      "unbound_rows": 0,
+      "disagreement_rows": [
+        {
+          "row": 3,
+          "label": "reports/candidates/family_property/family-property-spouse-animal-factors.json",
+          "assignments": 256,
+          "disagreements": 254
+        },
+        {
+          "row": 5,
+          "label": "reports/candidates/family_property/family-property-spouse-set-aside.json",
+          "assignments": 32,
+          "disagreements": 30
+        },
+        {
+          "row": 8,
+          "label": "reports/candidates/family_property/family-property-defacto-animal-factors.json",
+          "assignments": 256,
+          "disagreements": 254
+        },
+        {
+          "row": 10,
+          "label": "reports/candidates/family_property/family-property-defacto-set-aside.json",
+          "assignments": 32,
+          "disagreements": 30
+        },
+        {
+          "row": 11,
+          "label": "reports/candidates/family_property/family-property-spouse-contributions.json",
+          "assignments": 128,
+          "disagreements": 126
+        },
+        {
+          "row": 14,
+          "label": "reports/candidates/family_property_retry/family-property-spouse-general.json",
+          "assignments": 8,
+          "disagreements": 3
+        }
+      ],
+      "container": "list"
+    },
+    {
+      "file": "flexible_candidate_comparisons.json",
+      "sha256": "7a4a1e56d1a8f18b69f35a714ec886df5aee80915067e7530ddffa21b596e21a",
+      "counted_rows": 0,
+      "assignments": 0,
+      "disagreements": 0,
+      "uncounted_rows": 8,
+      "unbound_rows": 0,
+      "disagreement_rows": [],
+      "container": "list"
+    },
+    {
+      "file": "foi_access_procedure_comparisons.json",
+      "sha256": "fb0e1e2a98b70fa6a2de16494858b9fb0f92c9edb2c343a542d6a1a01a1545c8",
+      "counted_rows": 12,
+      "assignments": 162,
+      "disagreements": 24,
+      "uncounted_rows": 0,
+      "unbound_rows": 0,
+      "disagreement_rows": [
+        {
+          "row": 2,
+          "label": "reports/candidates/foi_access_procedure/foi-alternative-form.json",
+          "assignments": 32,
+          "disagreements": 11
+        },
+        {
+          "row": 3,
+          "label": "reports/candidates/foi_access_procedure/foi-charge-cap.json",
+          "assignments": 16,
+          "disagreements": 1
+        },
+        {
+          "row": 4,
+          "label": "reports/candidates/foi_access_procedure/foi-edited-scope.json",
+          "assignments": 32,
+          "disagreements": 2
+        },
+        {
+          "row": 9,
+          "label": "reports/candidates/foi_access_procedure/foi-consult-extension.json",
+          "assignments": 8,
+          "disagreements": 3
+        },
+        {
+          "row": 10,
+          "label": "reports/candidates/foi_access_procedure/foi-deemed-withdrawal.json",
+          "assignments": 4,
+          "disagreements": 1
+        },
+        {
+          "row": 12,
+          "label": "reports/candidates/foi_access_procedure/foi-practical-reason.json",
+          "assignments": 32,
+          "disagreements": 6
+        }
+      ],
+      "container": "list"
+    },
+    {
+      "file": "foi_charges_exemptions_comparisons.json",
+      "sha256": "f6e29d6dfbb7db3928cd91656427c5b7310ed69748fff659e1345f85fd714c97",
+      "counted_rows": 12,
+      "assignments": 108,
+      "disagreements": 27,
+      "uncounted_rows": 0,
+      "unbound_rows": 0,
+      "disagreement_rows": [
+        {
+          "row": 2,
+          "label": "reports/candidates/foi_charges_exemptions/foi-charge-impose.json",
+          "assignments": 4,
+          "disagreements": 2
+        },
+        {
+          "row": 3,
+          "label": "reports/candidates/foi_charges_exemptions/foi-charge-reduction.json",
+          "assignments": 4,
+          "disagreements": 1
+        },
+        {
+          "row": 4,
+          "label": "reports/candidates/foi_charges_exemptions/foi-charge-default.json",
+          "assignments": 8,
+          "disagreements": 1
+        },
+        {
+          "row": 6,
+          "label": "reports/candidates/foi_charges_exemptions/foi-processing-charge.json",
+          "assignments": 8,
+          "disagreements": 1
+        },
+        {
+          "row": 7,
+          "label": "reports/candidates/foi_charges_exemptions/foi-processing-pause.json",
+          "assignments": 8,
+          "disagreements": 6
+        },
+        {
+          "row": 9,
+          "label": "reports/candidates/foi_charges_exemptions/foi-security-damage.json",
+          "assignments": 8,
+          "disagreements": 6
+        },
+        {
+          "row": 10,
+          "label": "reports/candidates/foi_charges_exemptions/foi-security-confidence.json",
+          "assignments": 32,
+          "disagreements": 8
+        },
+        {
+          "row": 12,
+          "label": "reports/candidates/foi_charges_exemptions/foi-cabinet-factual.json",
+          "assignments": 8,
+          "disagreements": 2
+        }
+      ],
+      "container": "list"
+    },
+    {
+      "file": "foi_conditional_exemptions_comparisons.json",
+      "sha256": "73384065780de1022aee67b903d0a9aeb95948bdadaac774ca67799e36e6e3bf",
+      "counted_rows": 10,
+      "assignments": 348,
+      "disagreements": 56,
+      "uncounted_rows": 0,
+      "unbound_rows": 0,
+      "disagreement_rows": [
+        {
+          "row": 3,
+          "label": "reports/candidates/foi_conditional_exemptions/foi-privacy.json",
+          "assignments": 16,
+          "disagreements": 1
+        },
+        {
+          "row": 4,
+          "label": "reports/candidates/foi_conditional_exemptions/foi-privacy-factors.json",
+          "assignments": 256,
+          "disagreements": 44
+        },
+        {
+          "row": 7,
+          "label": "reports/candidates/foi_conditional_exemptions/foi-business-trade.json",
+          "assignments": 8,
+          "disagreements": 5
+        },
+        {
+          "row": 9,
+          "label": "reports/candidates/foi_conditional_exemptions/foi-research.json",
+          "assignments": 8,
+          "disagreements": 1
+        },
+        {
+          "row": 10,
+          "label": "reports/candidates/foi_conditional_exemptions/foi-economy.json",
+          "assignments": 16,
+          "disagreements": 5
+        }
+      ],
+      "container": "list"
+    },
+    {
+      "file": "foi_consultation_notices_comparisons.json",
+      "sha256": "6f26b9cfabfc7f7433fac16f414c15f621e1ac5a91448f55be0ba8dafb1e79a9",
+      "counted_rows": 14,
+      "assignments": 399,
+      "disagreements": 65,
+      "uncounted_rows": 0,
+      "unbound_rows": 0,
+      "disagreement_rows": [
+        {
+          "row": 1,
+          "label": "reports/candidates/foi_consultation_notices/foi-existence-exemption.json",
+          "assignments": 16,
+          "disagreements": 8
+        },
+        {
+          "row": 2,
+          "label": "reports/candidates/foi_consultation_notices/foi-neither-confirm-nor-deny.json",
+          "assignments": 62,
+          "disagreements": 15
+        },
+        {
+          "row": 3,
+          "label": "reports/candidates/foi_consultation_notices/foi-ncnd-review.json",
+          "assignments": 32,
+          "disagreements": 13
+        },
+        {
+          "row": 7,
+          "label": "reports/candidates/foi_consultation_notices/foi-state-scope.json",
+          "assignments": 128,
+          "disagreements": 20
+        },
+        {
+          "row": 9,
+          "label": "reports/candidates/foi_consultation_notices/foi-state-release.json",
+          "assignments": 32,
+          "disagreements": 3
+        },
+        {
+          "row": 11,
+          "label": "reports/candidates/foi_consultation_notices/foi-business-submissions.json",
+          "assignments": 8,
+          "disagreements": 3
+        },
+        {
+          "row": 12,
+          "label": "reports/candidates/foi_consultation_notices/foi-business-stay.json",
+          "assignments": 4,
+          "disagreements": 3
+        }
+      ],
+      "container": "list"
+    },
+    {
+      "file": "foi_exemption_families_comparisons.json",
+      "sha256": "54b48e008c1ab2edb0fd0f8b77e821d3735f1b384577317e48bb99a513e2a45b",
+      "counted_rows": 13,
+      "assignments": 688,
+      "disagreements": 129,
+      "uncounted_rows": 0,
+      "unbound_rows": 0,
+      "disagreement_rows": [
+        {
+          "row": 1,
+          "label": "reports/candidates/foi_exemption_families/foi-investigation.json",
+          "assignments": 8,
+          "disagreements": 6
+        },
+        {
+          "row": 2,
+          "label": "reports/candidates/foi_exemption_families/foi-source-protection.json",
+          "assignments": 64,
+          "disagreements": 20
+        },
+        {
+          "row": 7,
+          "label": "reports/candidates/foi_exemption_families/foi-confidence-exception.json",
+          "assignments": 512,
+          "disagreements": 93
+        },
+        {
+          "row": 9,
+          "label": "reports/candidates/foi_exemption_families/foi-pbo-factual.json",
+          "assignments": 8,
+          "disagreements": 4
+        },
+        {
+          "row": 10,
+          "label": "reports/candidates/foi_exemption_families/foi-trade.json",
+          "assignments": 4,
+          "disagreements": 2
+        },
+        {
+          "row": 12,
+          "label": "reports/candidates/foi_exemption_families/foi-deliberative.json",
+          "assignments": 16,
+          "disagreements": 2
+        },
+        {
+          "row": 13,
+          "label": "reports/candidates/foi_exemption_families/foi-deliberative-exception.json",
+          "assignments": 16,
+          "disagreements": 2
+        }
+      ],
+      "container": "list"
+    },
+    {
+      "file": "foi_processing_comparisons.json",
+      "sha256": "20ded4a1278482c33bfd9adb5c43bc7d5a431cba6ae4a45807955e3259f6f91c",
+      "counted_rows": 9,
+      "assignments": 38,
+      "disagreements": 4,
+      "uncounted_rows": 0,
+      "unbound_rows": 0,
+      "disagreement_rows": [
+        {
+          "row": 4,
+          "label": "reports/candidates/foi_processing/foi-transfer-permission.json",
+          "assignments": 8,
+          "disagreements": 3
+        },
+        {
+          "row": 8,
+          "label": "reports/candidates/foi_processing/foi-transfer-notify.json",
+          "assignments": 4,
+          "disagreements": 1
+        }
+      ],
+      "container": "list"
+    },
+    {
+      "file": "foi_publication_comparisons.json",
+      "sha256": "6f39147fe0dd280b462724dcfccbd70ab56bf75536bf63af1f9538ccd8e57f8d",
+      "counted_rows": 3,
+      "assignments": 10,
+      "disagreements": 0,
+      "uncounted_rows": 1,
+      "unbound_rows": 0,
+      "disagreement_rows": [],
+      "container": "list"
+    },
+    {
+      "file": "foreign_resident_discount_comparisons.json",
+      "sha256": "a89de6820521079239bfbe967bc7c74c4c5e3a2766057dc1ae66a4aad9565811",
+      "counted_rows": 2,
+      "assignments": 96,
+      "disagreements": 0,
+      "uncounted_rows": 0,
+      "unbound_rows": 0,
+      "disagreement_rows": [],
+      "container": "list"
+    },
+    {
+      "file": "general_protections_comparisons.json",
+      "sha256": "278e5be72a21d92d42a2e04c42e150bc5b35c463b804538d38fdc2ed73f6dac8",
+      "counted_rows": 0,
+      "assignments": 0,
+      "disagreements": 0,
+      "uncounted_rows": 6,
+      "unbound_rows": 0,
+      "disagreement_rows": [],
+      "container": "list"
+    },
+    {
+      "file": "gst_adjustments_comparisons.json",
+      "sha256": "3964ceb6db5a1e232a1ae92c74e5dff3d0b039a21b94f8e83feea848d4760fac",
+      "counted_rows": 4,
+      "assignments": 56,
+      "disagreements": 6,
+      "uncounted_rows": 0,
+      "unbound_rows": 0,
+      "disagreement_rows": [
+        {
+          "row": 1,
+          "label": "19-10(1)",
+          "assignments": 8,
+          "disagreements": 6
+        }
+      ],
+      "container": "list"
+    },
+    {
+      "file": "gst_periods_attribution_comparisons.json",
+      "sha256": "4756288883c99eb0d9f3569cda31c9381680adceb2d260e94774fc0660717d28",
+      "counted_rows": 4,
+      "assignments": 60,
+      "disagreements": 20,
+      "uncounted_rows": 0,
+      "unbound_rows": 0,
+      "disagreement_rows": [
+        {
+          "row": 1,
+          "label": "27-15(1)",
+          "assignments": 8,
+          "disagreements": 6
+        },
+        {
+          "row": 3,
+          "label": "29-40(1)",
+          "assignments": 16,
+          "disagreements": 14
+        }
+      ],
+      "container": "list"
+    },
+    {
+      "file": "gst_registration_comparisons.json",
+      "sha256": "cd440768cf60dccd525c7a0eb93a4501ab451b63db9dc3dae79595ee66615131",
+      "counted_rows": 4,
+      "assignments": 28,
+      "disagreements": 2,
+      "uncounted_rows": 0,
+      "unbound_rows": 0,
+      "disagreement_rows": [
+        {
+          "row": 2,
+          "label": "25-5(1)",
+          "assignments": 8,
+          "disagreements": 2
+        }
+      ],
+      "container": "list"
+    },
+    {
+      "file": "gst_returns_payments_comparisons.json",
+      "sha256": "7c2e7f2cb0a5e310c3d8fc315115b59a47c05a89e8ddc155c6a2e4ae215c580b",
+      "counted_rows": 4,
+      "assignments": 26,
+      "disagreements": 0,
+      "uncounted_rows": 0,
+      "unbound_rows": 0,
+      "disagreement_rows": [],
+      "container": "list"
+    },
+    {
+      "file": "gst_supplies_and_credits_comparisons.json",
+      "sha256": "becf20ff42a815ed723122bf5ca0607fec8829da063dd7af15de931b9882da60",
+      "counted_rows": 3,
+      "assignments": 44,
+      "disagreements": 4,
+      "uncounted_rows": 1,
+      "unbound_rows": 0,
+      "disagreement_rows": [
+        {
+          "row": 2,
+          "label": "11-5",
+          "assignments": 32,
+          "disagreements": 2
+        },
+        {
+          "row": 3,
+          "label": "11-15(2)",
+          "assignments": 8,
+          "disagreements": 2
+        }
+      ],
+      "container": "list"
+    },
+    {
+      "file": "gst_tax_documents_comparisons.json",
+      "sha256": "0c3d8bc6be92b77b87b207d9540286affbb4ed491fedb0824de30529ce18e220",
+      "counted_rows": 2,
+      "assignments": 12,
+      "disagreements": 0,
+      "uncounted_rows": 0,
+      "unbound_rows": 0,
+      "disagreement_rows": [],
+      "container": "list"
+    },
+    {
+      "file": "hospital_candidate_comparisons.json",
+      "sha256": "cbf11680c2f05a92a401b8cb8c028b36888fcaef9b33e28d130065e2df50a94f",
+      "counted_rows": 0,
+      "assignments": 0,
+      "disagreements": 0,
+      "uncounted_rows": 8,
+      "unbound_rows": 0,
+      "disagreement_rows": [],
+      "container": "list"
+    },
+    {
+      "file": "judiciary_39b_comparisons.json",
+      "sha256": "9c387a68a2faaaa35ef70a17a1d84192144fd5f6ae60503a026545ee54bf67f2",
+      "counted_rows": 3,
+      "assignments": 108,
+      "disagreements": 12,
+      "uncounted_rows": 0,
+      "unbound_rows": 0,
+      "disagreement_rows": [
+        {
+          "row": 1,
+          "label": "1",
+          "assignments": 8,
+          "disagreements": 6
+        },
+        {
+          "row": 3,
+          "label": "1D",
+          "assignments": 96,
+          "disagreements": 6
+        }
+      ],
+      "container": "list"
+    },
+    {
+      "file": "judiciary_application_comparisons.json",
+      "sha256": "6e00e1e99cb45ddeee1a263a1165f9a09bd773495d35f9fadbf63919681dc9dd",
+      "counted_rows": 12,
+      "assignments": 184,
+      "disagreements": 11,
+      "uncounted_rows": 0,
+      "unbound_rows": 0,
+      "disagreement_rows": [
+        {
+          "row": 2,
+          "label": "reports/candidates/judiciary_application/judiciary-application-68-amend.json",
+          "assignments": 16,
+          "disagreements": 1
+        },
+        {
+          "row": 3,
+          "label": "reports/candidates/judiciary_application/judiciary-application-68-decline.json",
+          "assignments": 16,
+          "disagreements": 1
+        },
+        {
+          "row": 8,
+          "label": "reports/candidates/judiciary_application/judiciary-application-68-preserved.json",
+          "assignments": 8,
+          "disagreements": 6
+        },
+        {
+          "row": 10,
+          "label": "reports/candidates/judiciary_application/judiciary-application-79-tax.json",
+          "assignments": 8,
+          "disagreements": 1
+        },
+        {
+          "row": 12,
+          "label": "reports/candidates/judiciary_application_retry/judiciary-application-80-common.json",
+          "assignments": 32,
+          "disagreements": 2
+        }
+      ],
+      "container": "list"
+    },
+    {
+      "file": "judiciary_federal_comparisons.json",
+      "sha256": "828dbcf79e91ca81071f2769d1896744828a2c63a51615321ef59c16b5f0d6b6",
+      "counted_rows": 19,
+      "assignments": 206,
+      "disagreements": 8,
+      "uncounted_rows": 0,
+      "unbound_rows": 0,
+      "disagreement_rows": [
+        {
+          "row": 7,
+          "label": "reports/candidates/judiciary_federal/judiciary-federal-68b-state.json",
+          "assignments": 8,
+          "disagreements": 1
+        },
+        {
+          "row": 9,
+          "label": "reports/candidates/judiciary_federal/judiciary-federal-68c-order.json",
+          "assignments": 4,
+          "disagreements": 1
+        },
+        {
+          "row": 10,
+          "label": "reports/candidates/judiciary_federal/judiciary-federal-68c-sentence.json",
+          "assignments": 4,
+          "disagreements": 1
+        },
+        {
+          "row": 11,
+          "label": "reports/candidates/judiciary_federal/judiciary-federal-68c-references.json",
+          "assignments": 4,
+          "disagreements": 2
+        },
+        {
+          "row": 18,
+          "label": "reports/candidates/judiciary_federal_retry/judiciary-federal-68c-filing.json",
+          "assignments": 16,
+          "disagreements": 2
+        },
+        {
+          "row": 19,
+          "label": "reports/candidates/judiciary_federal_retry/judiciary-federal-68d-appeal.json",
+          "assignments": 8,
+          "disagreements": 1
+        }
+      ],
+      "container": "list"
+    },
+    {
+      "file": "judiciary_removal_comparisons.json",
+      "sha256": "31383db6f93186a90fba46a90bcc3649e117e44348f989057303f2868252ba57",
+      "counted_rows": 14,
+      "assignments": 194,
+      "disagreements": 71,
+      "uncounted_rows": 0,
+      "unbound_rows": 0,
+      "disagreement_rows": [
+        {
+          "row": 1,
+          "label": "reports/candidates/judiciary_removal/judiciary-removal-38-exclusive.json",
+          "assignments": 32,
+          "disagreements": 30
+        },
+        {
+          "row": 3,
+          "label": "reports/candidates/judiciary_removal/judiciary-removal-39-investment.json",
+          "assignments": 16,
+          "disagreements": 7
+        },
+        {
+          "row": 5,
+          "label": "reports/candidates/judiciary_removal/judiciary-removal-40-attorney.json",
+          "assignments": 4,
+          "disagreements": 1
+        },
+        {
+          "row": 7,
+          "label": "reports/candidates/judiciary_removal/judiciary-removal-40-general.json",
+          "assignments": 64,
+          "disagreements": 27
+        },
+        {
+          "row": 8,
+          "label": "reports/candidates/judiciary_removal_retry/judiciary-removal-40-all-consent.json",
+          "assignments": 4,
+          "disagreements": 1
+        },
+        {
+          "row": 10,
+          "label": "reports/candidates/judiciary_removal/judiciary-removal-42-mandatory.json",
+          "assignments": 4,
+          "disagreements": 2
+        },
+        {
+          "row": 14,
+          "label": "reports/candidates/judiciary_removal/judiciary-removal-44-jurisdiction.json",
+          "assignments": 8,
+          "disagreements": 3
+        }
+      ],
+      "container": "list"
+    },
+    {
+      "file": "judiciary_review_comparisons.json",
+      "sha256": "ac3991c41cc9b3f2de00728e55441a09abb976713e353fae54ab8302e9f9375a",
+      "counted_rows": 35,
+      "assignments": 266,
+      "disagreements": 25,
+      "uncounted_rows": 0,
+      "unbound_rows": 0,
+      "disagreement_rows": [
+        {
+          "row": 2,
+          "label": "reports/candidates/judiciary_review/judiciary-review-commission.json",
+          "assignments": 4,
+          "disagreements": 2
+        },
+        {
+          "row": 3,
+          "label": "reports/candidates/judiciary_review/judiciary-review-independent-prosecutor.json",
+          "assignments": 4,
+          "disagreements": 2
+        },
+        {
+          "row": 4,
+          "label": "reports/candidates/judiciary_review/judiciary-review-counsel-application.json",
+          "assignments": 16,
+          "disagreements": 1
+        },
+        {
+          "row": 9,
+          "label": "reports/candidates/judiciary_review/judiciary-review-outside-state-override.json",
+          "assignments": 4,
+          "disagreements": 2
+        },
+        {
+          "row": 11,
+          "label": "reports/candidates/judiciary_review/judiciary-review-discharge.json",
+          "assignments": 8,
+          "disagreements": 1
+        },
+        {
+          "row": 12,
+          "label": "reports/candidates/judiciary_review/judiciary-review-preserved-powers.json",
+          "assignments": 4,
+          "disagreements": 2
+        },
+        {
+          "row": 13,
+          "label": "reports/candidates/judiciary_review/judiciary-review-reservation-scope.json",
+          "assignments": 16,
+          "disagreements": 2
+        },
+        {
+          "row": 15,
+          "label": "reports/candidates/judiciary_review/judiciary-review-discretionary-reservation.json",
+          "assignments": 8,
+          "disagreements": 1
+        },
+        {
+          "row": 18,
+          "label": "reports/candidates/judiciary_review/judiciary-review-transmit-high.json",
+          "assignments": 4,
+          "disagreements": 1
+        },
+        {
+          "row": 21,
+          "label": "reports/candidates/judiciary_review/judiciary-review-restate.json",
+          "assignments": 4,
+          "disagreements": 1
+        },
+        {
+          "row": 23,
+          "label": "reports/candidates/judiciary_review/judiciary-review-custody-certificate.json",
+          "assignments": 4,
+          "disagreements": 1
+        },
+        {
+          "row": 29,
+          "label": "reports/candidates/judiciary_review/judiciary-review-arrest-scope.json",
+          "assignments": 16,
+          "disagreements": 6
+        },
+        {
+          "row": 33,
+          "label": "reports/candidates/judiciary_review/judiciary-review-warrant.json",
+          "assignments": 4,
+          "disagreements": 1
+        },
+        {
+          "row": 34,
+          "label": "reports/candidates/judiciary_review/judiciary-review-bail-after-arrest.json",
+          "assignments": 4,
+          "disagreements": 1
+        },
+        {
+          "row": 35,
+          "label": "reports/candidates/judiciary_review/judiciary-review-special-leave-bar.json",
+          "assignments": 32,
+          "disagreements": 1
+        }
+      ],
+      "container": "list"
+    },
+    {
+      "file": "leave_timing_candidate_comparisons.json",
+      "sha256": "08e612e243b3689fb58f5c6de79e30bf59fe156261c1f51bd882e9f20d321579",
+      "counted_rows": 0,
+      "assignments": 0,
+      "disagreements": 0,
+      "uncounted_rows": 8,
+      "unbound_rows": 0,
+      "disagreement_rows": [],
+      "container": "list"
+    },
+    {
+      "file": "legislation_registration_comparisons.json",
+      "sha256": "1afed473c298194080dd7bc6ff0fcb5fa218fa51e0993159ceda501e4aeeeac1",
+      "counted_rows": 3,
+      "assignments": 44,
+      "disagreements": 0,
+      "uncounted_rows": 1,
+      "unbound_rows": 0,
+      "disagreement_rows": [],
+      "container": "list"
+    },
+    {
+      "file": "national_health_administration_comparisons.json",
+      "sha256": "bf7544d068f185d8ca5b237b4b928784219e8f55f79e80f232ee9c473842a2f2",
+      "counted_rows": 4,
+      "assignments": 20,
+      "disagreements": 2,
+      "uncounted_rows": 0,
+      "unbound_rows": 0,
+      "disagreement_rows": [
+        {
+          "row": 4,
+          "label": "105AD(2)",
+          "assignments": 4,
+          "disagreements": 2
+        }
+      ],
+      "container": "list"
+    },
+    {
+      "file": "ombudsman_complaints_comparisons.json",
+      "sha256": "b9f8187794c100552dd666d38c906cf7ca1ba6cdc871f83a5a9ac6acb5a78e2d",
+      "counted_rows": 3,
+      "assignments": 48,
+      "disagreements": 6,
+      "uncounted_rows": 1,
+      "unbound_rows": 0,
+      "disagreement_rows": [
+        {
+          "row": 2,
+          "label": "6(4)",
+          "assignments": 16,
+          "disagreements": 2
+        },
+        {
+          "row": 3,
+          "label": "8(5)",
+          "assignments": 24,
+          "disagreements": 4
+        }
+      ],
+      "container": "list"
+    },
+    {
+      "file": "parental_candidate_comparisons.json",
+      "sha256": "2d7a50929904546da914ed13919b3b449ff85335058dea6d45094d39a37267b9",
+      "counted_rows": 0,
+      "assignments": 0,
+      "disagreements": 0,
+      "uncounted_rows": 7,
+      "unbound_rows": 0,
+      "disagreement_rows": [],
+      "container": "list"
+    },
+    {
+      "file": "personal_candidate_comparisons.json",
+      "sha256": "1de90b5e5ba101fb7c49872353fdb6189aed28a9da952717d19ffde6e6827d98",
+      "counted_rows": 0,
+      "assignments": 0,
+      "disagreements": 0,
+      "uncounted_rows": 10,
+      "unbound_rows": 0,
+      "disagreement_rows": [],
+      "container": "list"
+    },
+    {
+      "file": "privacy_access_comparisons.json",
+      "sha256": "8e7cb85c1f1868d1277792e7ca1f6d97baa5b749568cfb3adb555a3ce077bb88",
+      "counted_rows": 4,
+      "assignments": 80,
+      "disagreements": 3,
+      "uncounted_rows": 0,
+      "unbound_rows": 0,
+      "disagreement_rows": [
+        {
+          "row": 3,
+          "label": "13.2",
+          "assignments": 64,
+          "disagreements": 1
+        },
+        {
+          "row": 4,
+          "label": "13.4",
+          "assignments": 8,
+          "disagreements": 2
+        }
+      ],
+      "container": "list"
+    },
+    {
+      "file": "privacy_collection_comparisons.json",
+      "sha256": "872d00d77e40ec53f48ce135a6cc3df2896df6ed9684b2b93fa3207ddee8d8f0",
+      "counted_rows": 10,
+      "assignments": 78,
+      "disagreements": 13,
+      "uncounted_rows": 0,
+      "unbound_rows": 0,
+      "disagreement_rows": [
+        {
+          "row": 1,
+          "label": "3.1",
+          "assignments": 4,
+          "disagreements": 2
+        },
+        {
+          "row": 3,
+          "label": "3.3",
+          "assignments": 16,
+          "disagreements": 1
+        },
+        {
+          "row": 4,
+          "label": "3.6",
+          "assignments": 8,
+          "disagreements": 1
+        },
+        {
+          "row": 6,
+          "label": "5.1",
+          "assignments": 8,
+          "disagreements": 1
+        },
+        {
+          "row": 7,
+          "label": "6.1",
+          "assignments": 8,
+          "disagreements": 6
+        },
+        {
+          "row": 10,
+          "label": "6.7",
+          "assignments": 4,
+          "disagreements": 2
+        }
+      ],
+      "container": "list"
+    },
+    {
+      "file": "privacy_marketing_comparisons.json",
+      "sha256": "726b7ba930d236458f096feb3ed8991a812cb8e06568e29477139366bff641cc",
+      "counted_rows": 7,
+      "assignments": 314,
+      "disagreements": 178,
+      "uncounted_rows": 0,
+      "unbound_rows": 0,
+      "disagreement_rows": [
+        {
+          "row": 1,
+          "label": "7.1",
+          "assignments": 4,
+          "disagreements": 2
+        },
+        {
+          "row": 3,
+          "label": "7.3",
+          "assignments": 256,
+          "disagreements": 160
+        },
+        {
+          "row": 5,
+          "label": "7.6",
+          "assignments": 16,
+          "disagreements": 8
+        },
+        {
+          "row": 6,
+          "label": "7.7",
+          "assignments": 4,
+          "disagreements": 2
+        },
+        {
+          "row": 7,
+          "label": "7.8",
+          "assignments": 16,
+          "disagreements": 6
+        }
+      ],
+      "container": "list"
+    },
+    {
+      "file": "privacy_protection_comparisons.json",
+      "sha256": "f7ffb3ae1e36dfa3e75f878b7c892e41e1674a2b262bd4900be5fa08f46ed4bd",
+      "counted_rows": 10,
+      "assignments": 146,
+      "disagreements": 68,
+      "uncounted_rows": 0,
+      "unbound_rows": 0,
+      "disagreement_rows": [
+        {
+          "row": 2,
+          "label": "8.3",
+          "assignments": 8,
+          "disagreements": 2
+        },
+        {
+          "row": 3,
+          "label": "9.1",
+          "assignments": 4,
+          "disagreements": 2
+        },
+        {
+          "row": 4,
+          "label": "9.2",
+          "assignments": 64,
+          "disagreements": 62
+        },
+        {
+          "row": 10,
+          "label": "11.3",
+          "assignments": 4,
+          "disagreements": 2
+        }
+      ],
+      "container": "list"
+    },
+    {
+      "file": "privacy_transparency_comparisons.json",
+      "sha256": "1a1f91318940915d373b8d26ec339625ea05943fd68f19af86d14589b0cf4f27",
+      "counted_rows": 7,
+      "assignments": 34,
+      "disagreements": 8,
+      "uncounted_rows": 0,
+      "unbound_rows": 0,
+      "disagreement_rows": [
+        {
+          "row": 3,
+          "label": "1.4",
+          "assignments": 4,
+          "disagreements": 2
+        },
+        {
+          "row": 5,
+          "label": "1.9",
+          "assignments": 8,
+          "disagreements": 4
+        },
+        {
+          "row": 7,
+          "label": "2.2",
+          "assignments": 4,
+          "disagreements": 2
+        }
+      ],
+      "container": "list"
+    },
+    {
+      "file": "public_governance_reporting_comparisons.json",
+      "sha256": "e8f21c200ff3cc7a261f27da16dfedf7736e97450a0afb35650de825c62b8ae1",
+      "counted_rows": 2,
+      "assignments": 8,
+      "disagreements": 0,
+      "uncounted_rows": 2,
+      "unbound_rows": 0,
+      "disagreement_rows": [],
+      "container": "list"
+    },
+    {
+      "file": "pyramid_pricing_comparisons.json",
+      "sha256": "6ed472634b72c1fed0917b32db7a91fa44fee246ed31a9f968028b3ab1e4038c",
+      "counted_rows": 0,
+      "assignments": 0,
+      "disagreements": 0,
+      "uncounted_rows": 5,
+      "unbound_rows": 0,
+      "disagreement_rows": [],
+      "container": "list"
+    },
+    {
+      "file": "qld_account_comparisons.json",
+      "sha256": "29096ca67377d6c11419575539892e91ed2e41cd20461bd119b9bbff470e8e79",
+      "counted_rows": 7,
+      "assignments": 184,
+      "disagreements": 48,
+      "uncounted_rows": 3,
+      "unbound_rows": 0,
+      "disagreement_rows": [
+        {
+          "row": 4,
+          "label": "140",
+          "assignments": 4,
+          "disagreements": 1
+        },
+        {
+          "row": 7,
+          "label": "148",
+          "assignments": 128,
+          "disagreements": 47
+        }
+      ],
+      "container": "list"
+    },
+    {
+      "file": "qld_bond_comparisons.json",
+      "sha256": "44cb05e88d365c93e9993b4806288672f8d963286cae03e07640648fde57e0d9",
+      "counted_rows": 8,
+      "assignments": 196,
+      "disagreements": 39,
+      "uncounted_rows": 1,
+      "unbound_rows": 0,
+      "disagreement_rows": [
+        {
+          "row": 1,
+          "label": "111",
+          "assignments": 64,
+          "disagreements": 7
+        },
+        {
+          "row": 3,
+          "label": "113",
+          "assignments": 80,
+          "disagreements": 28
+        },
+        {
+          "row": 7,
+          "label": "118",
+          "assignments": 8,
+          "disagreements": 4
+        }
+      ],
+      "container": "list"
+    },
+    {
+      "file": "qld_compensation_comparisons.json",
+      "sha256": "afe360b201e38323948ac2fc55c34ffdc986139c7e2f978d86b9f730bcaeb5b3",
+      "counted_rows": 6,
+      "assignments": 48,
+      "disagreements": 1,
+      "uncounted_rows": 0,
+      "unbound_rows": 0,
+      "disagreement_rows": [
+        {
+          "row": 2,
+          "label": "358",
+          "assignments": 4,
+          "disagreements": 1
+        }
+      ],
+      "container": "list"
+    },
+    {
+      "file": "qld_deposit_comparisons.json",
+      "sha256": "b1d6738a09d45d6ee83abae08a700efce9bc9a497d4b6bbab04ce536b9d67e4b",
+      "counted_rows": 10,
+      "assignments": 120,
+      "disagreements": 10,
+      "uncounted_rows": 0,
+      "unbound_rows": 0,
+      "disagreement_rows": [
+        {
+          "row": 6,
+          "label": "166",
+          "assignments": 16,
+          "disagreements": 7
+        },
+        {
+          "row": 7,
+          "label": "166A",
+          "assignments": 8,
+          "disagreements": 3
+        }
+      ],
+      "container": "list"
+    },
+    {
+      "file": "qld_dispute_resolution_comparisons.json",
+      "sha256": "82676d218db08eb8aaac48c248f66b1613c0c5261f64f7116a8f4f8d86186afd",
+      "counted_rows": 15,
+      "assignments": 116,
+      "disagreements": 61,
+      "uncounted_rows": 2,
+      "unbound_rows": 0,
+      "disagreement_rows": [
+        {
+          "row": 1,
+          "label": "397",
+          "assignments": 4,
+          "disagreements": 1
+        },
+        {
+          "row": 2,
+          "label": "398",
+          "assignments": 16,
+          "disagreements": 14
+        },
+        {
+          "row": 4,
+          "label": "400",
+          "assignments": 16,
+          "disagreements": 7
+        },
+        {
+          "row": 5,
+          "label": "401",
+          "assignments": 2,
+          "disagreements": 1
+        },
+        {
+          "row": 6,
+          "label": "402",
+          "assignments": 4,
+          "disagreements": 1
+        },
+        {
+          "row": 8,
+          "label": "404",
+          "assignments": 4,
+          "disagreements": 2
+        },
+        {
+          "row": 9,
+          "label": "405",
+          "assignments": 8,
+          "disagreements": 2
+        },
+        {
+          "row": 11,
+          "label": "407",
+          "assignments": 4,
+          "disagreements": 1
+        },
+        {
+          "row": 15,
+          "label": "411",
+          "assignments": 32,
+          "disagreements": 30
+        },
+        {
+          "row": 17,
+          "label": "413",
+          "assignments": 8,
+          "disagreements": 2
+        }
+      ],
+      "container": "list"
+    },
+    {
+      "file": "qld_draft_comparisons.json",
+      "sha256": "73b74b6cfa7d3843f48c2e289afb76c25ee40f76e8a86c26f46f4173979cdff8",
+      "counted_rows": 12,
+      "assignments": 97,
+      "disagreements": 13,
+      "uncounted_rows": 0,
+      "unbound_rows": 0,
+      "disagreement_rows": [
+        {
+          "row": 2,
+          "label": "14A",
+          "assignments": 4,
+          "disagreements": 1
+        },
+        {
+          "row": 3,
+          "label": "14B",
+          "assignments": 4,
+          "disagreements": 1
+        },
+        {
+          "row": 4,
+          "label": "14C",
+          "assignments": 16,
+          "disagreements": 1
+        },
+        {
+          "row": 6,
+          "label": "20",
+          "assignments": 8,
+          "disagreements": 1
+        },
+        {
+          "row": 7,
+          "label": "21",
+          "assignments": 4,
+          "disagreements": 1
+        },
+        {
+          "row": 8,
+          "label": "87",
+          "assignments": 3,
+          "disagreements": 1
+        },
+        {
+          "row": 11,
+          "label": "92",
+          "assignments": 32,
+          "disagreements": 7
+        }
+      ],
+      "container": "list"
+    },
+    {
+      "file": "qld_emergency_process_comparisons.json",
+      "sha256": "ab8e6e2076aeb6c80f983313c950643d4143272b87cf6bc9bfb53c6a1a4b315a",
+      "counted_rows": 3,
+      "assignments": 16,
+      "disagreements": 2,
+      "uncounted_rows": 2,
+      "unbound_rows": 0,
+      "disagreement_rows": [
+        {
+          "row": 2,
+          "label": "218",
+          "assignments": 8,
+          "disagreements": 2
+        }
+      ],
+      "container": "list"
+    },
+    {
+      "file": "qld_enforcement_comparisons.json",
+      "sha256": "1fb5feff2dfc22f655d2675b3187e98115921d8e8033054bd977eadf4ff2cf26",
+      "counted_rows": 15,
+      "assignments": 136,
+      "disagreements": 25,
+      "uncounted_rows": 5,
+      "unbound_rows": 0,
+      "disagreement_rows": [
+        {
+          "row": 2,
+          "label": "435",
+          "assignments": 32,
+          "disagreements": 6
+        },
+        {
+          "row": 3,
+          "label": "436",
+          "assignments": 8,
+          "disagreements": 4
+        },
+        {
+          "row": 8,
+          "label": "441",
+          "assignments": 4,
+          "disagreements": 2
+        },
+        {
+          "row": 9,
+          "label": "442",
+          "assignments": 8,
+          "disagreements": 6
+        },
+        {
+          "row": 11,
+          "label": "444",
+          "assignments": 8,
+          "disagreements": 1
+        },
+        {
+          "row": 12,
+          "label": "445",
+          "assignments": 4,
+          "disagreements": 2
+        },
+        {
+          "row": 13,
+          "label": "446",
+          "assignments": 4,
+          "disagreements": 2
+        },
+        {
+          "row": 15,
+          "label": "448",
+          "assignments": 4,
+          "disagreements": 2
+        }
+      ],
+      "container": "list"
+    },
+    {
+      "file": "qld_entry_comparisons.json",
+      "sha256": "06091c00f97517c73e261dd7af7082ebfa2453cd4763140ca02fc1092e65b36a",
+      "counted_rows": 6,
+      "assignments": 54,
+      "disagreements": 20,
+      "uncounted_rows": 3,
+      "unbound_rows": 0,
+      "disagreement_rows": [
+        {
+          "row": 4,
+          "label": "195",
+          "assignments": 32,
+          "disagreements": 16
+        },
+        {
+          "row": 5,
+          "label": "195A",
+          "assignments": 4,
+          "disagreements": 2
+        },
+        {
+          "row": 7,
+          "label": "197",
+          "assignments": 8,
+          "disagreements": 2
+        }
+      ],
+      "container": "list"
+    },
+    {
+      "file": "qld_fixture_comparisons.json",
+      "sha256": "3176bb20e11dbb443aff3cc1aae9ecfff262ff576472506476ce865a525cdf6f",
+      "counted_rows": 10,
+      "assignments": 50,
+      "disagreements": 6,
+      "uncounted_rows": 3,
+      "unbound_rows": 0,
+      "disagreement_rows": [
+        {
+          "row": 2,
+          "label": "202",
+          "assignments": 2,
+          "disagreements": 1
+        },
+        {
+          "row": 4,
+          "label": "204",
+          "assignments": 4,
+          "disagreements": 2
+        },
+        {
+          "row": 7,
+          "label": "206A",
+          "assignments": 8,
+          "disagreements": 2
+        },
+        {
+          "row": 9,
+          "label": "208",
+          "assignments": 4,
+          "disagreements": 1
+        }
+      ],
+      "container": "list"
+    },
+    {
+      "file": "qld_followup_comparisons.json",
+      "sha256": "85eca6eb732fab89aec26c80453b6e4652b29f69551a4ea371f5fac155528078",
+      "counted_rows": 4,
+      "assignments": 72,
+      "disagreements": 17,
+      "uncounted_rows": 4,
+      "unbound_rows": 0,
+      "disagreement_rows": [
+        {
+          "row": 2,
+          "label": "13A",
+          "assignments": 60,
+          "disagreements": 15
+        },
+        {
+          "row": 7,
+          "label": "93B",
+          "assignments": 4,
+          "disagreements": 2
+        }
+      ],
+      "container": "list"
+    },
+    {
+      "file": "qld_house_rules_comparisons.json",
+      "sha256": "670e8f9c3131a3fad6e1f7095f88a78aab010d29cbec69a3239819cf21ad345e",
+      "counted_rows": 11,
+      "assignments": 309,
+      "disagreements": 150,
+      "uncounted_rows": 1,
+      "unbound_rows": 0,
+      "disagreement_rows": [
+        {
+          "row": 1,
+          "label": "266",
+          "assignments": 4,
+          "disagreements": 2
+        },
+        {
+          "row": 2,
+          "label": "267",
+          "assignments": 4,
+          "disagreements": 2
+        },
+        {
+          "row": 4,
+          "label": "269",
+          "assignments": 16,
+          "disagreements": 14
+        },
+        {
+          "row": 12,
+          "label": "276A",
+          "assignments": 256,
+          "disagreements": 132
+        }
+      ],
+      "container": "list"
+    },
+    {
+      "file": "qld_left_property_comparisons.json",
+      "sha256": "8f60cf3d765d2b96d7103c69535dc7cea21d8d1108c1546da4065f3dae65de65",
+      "counted_rows": 7,
+      "assignments": 120,
+      "disagreements": 15,
+      "uncounted_rows": 0,
+      "unbound_rows": 0,
+      "disagreement_rows": [
+        {
+          "row": 1,
+          "label": "363",
+          "assignments": 64,
+          "disagreements": 14
+        },
+        {
+          "row": 4,
+          "label": "365A",
+          "assignments": 4,
+          "disagreements": 1
+        }
+      ],
+      "container": "list"
+    },
+    {
+      "file": "qld_locks_repairs_comparisons.json",
+      "sha256": "37cfca01104233b99d2085f39abe86aa6b7e2087893cb92ecec3ac8d044ee74c",
+      "counted_rows": 7,
+      "assignments": 22,
+      "disagreements": 3,
+      "uncounted_rows": 0,
+      "unbound_rows": 0,
+      "disagreement_rows": [
+        {
+          "row": 1,
+          "label": "210",
+          "assignments": 2,
+          "disagreements": 1
+        },
+        {
+          "row": 5,
+          "label": "214",
+          "assignments": 4,
+          "disagreements": 2
+        }
+      ],
+      "container": "list"
+    },
+    {
+      "file": "qld_mortgagees_comparisons.json",
+      "sha256": "2be97c5e3ba089a9bd11ae7be806263f2e649f64ff36f69261b94a1995e365c6",
+      "counted_rows": 4,
+      "assignments": 24,
+      "disagreements": 6,
+      "uncounted_rows": 0,
+      "unbound_rows": 0,
+      "disagreement_rows": [
+        {
+          "row": 2,
+          "label": "318",
+          "assignments": 8,
+          "disagreements": 6
+        }
+      ],
+      "container": "list"
+    },
+    {
+      "file": "qld_notice_grounds_comparisons.json",
+      "sha256": "f0f1c7090b3a3618a8f092e3197def39df45135bd11f2f02fae6505b901295a9",
+      "counted_rows": 11,
+      "assignments": 90,
+      "disagreements": 18,
+      "uncounted_rows": 2,
+      "unbound_rows": 0,
+      "disagreement_rows": [
+        {
+          "row": 5,
+          "label": "290A",
+          "assignments": 16,
+          "disagreements": 14
+        },
+        {
+          "row": 8,
+          "label": "290D",
+          "assignments": 8,
+          "disagreements": 2
+        },
+        {
+          "row": 11,
+          "label": "290G",
+          "assignments": 4,
+          "disagreements": 2
+        }
+      ],
+      "container": "list"
+    },
+    {
+      "file": "qld_notice_procedure_comparisons.json",
+      "sha256": "7aa562b89cae8cd328e38e45c4b527115b5d55f685657083fcfdde6d30b6b5a6",
+      "counted_rows": 4,
+      "assignments": 240,
+      "disagreements": 3,
+      "uncounted_rows": 1,
+      "unbound_rows": 0,
+      "disagreement_rows": [
+        {
+          "row": 1,
+          "label": "324A",
+          "assignments": 32,
+          "disagreements": 3
+        }
+      ],
+      "container": "list"
+    },
+    {
+      "file": "qld_occupation_comparisons.json",
+      "sha256": "939285dfb7cd7eb8195545b810d2e643438e437f4e651d8b6e603c4e17907532",
+      "counted_rows": 11,
+      "assignments": 58,
+      "disagreements": 19,
+      "uncounted_rows": 0,
+      "unbound_rows": 0,
+      "disagreement_rows": [
+        {
+          "row": 2,
+          "label": "182",
+          "assignments": 2,
+          "disagreements": 1
+        },
+        {
+          "row": 3,
+          "label": "183",
+          "assignments": 8,
+          "disagreements": 6
+        },
+        {
+          "row": 4,
+          "label": "184",
+          "assignments": 8,
+          "disagreements": 6
+        },
+        {
+          "row": 5,
+          "label": "184A",
+          "assignments": 16,
+          "disagreements": 4
+        },
+        {
+          "row": 6,
+          "label": "184B",
+          "assignments": 4,
+          "disagreements": 1
+        },
+        {
+          "row": 11,
+          "label": "184G",
+          "assignments": 4,
+          "disagreements": 1
+        }
+      ],
+      "container": "list"
+    },
+    {
+      "file": "qld_park_rules_comparisons.json",
+      "sha256": "de6bab6ab36f4a8f72ff2c891275d58c3cb53d6f20da949f1df9165f4866a1b9",
+      "counted_rows": 6,
+      "assignments": 37,
+      "disagreements": 3,
+      "uncounted_rows": 3,
+      "unbound_rows": 0,
+      "disagreement_rows": [
+        {
+          "row": 6,
+          "label": "233",
+          "assignments": 4,
+          "disagreements": 2
+        },
+        {
+          "row": 8,
+          "label": "235",
+          "assignments": 3,
+          "disagreements": 1
+        }
+      ],
+      "container": "list"
+    },
+    {
+      "file": "qld_possession_comparisons.json",
+      "sha256": "dd5597bdab02a4668fc908ce072f76def5302caad0efd2fb13b008d89ce18945",
+      "counted_rows": 5,
+      "assignments": 274,
+      "disagreements": 5,
+      "uncounted_rows": 1,
+      "unbound_rows": 0,
+      "disagreement_rows": [
+        {
+          "row": 4,
+          "label": "355",
+          "assignments": 256,
+          "disagreements": 3
+        },
+        {
+          "row": 5,
+          "label": "356",
+          "assignments": 6,
+          "disagreements": 1
+        },
+        {
+          "row": 6,
+          "label": "357",
+          "assignments": 4,
+          "disagreements": 1
+        }
+      ],
+      "container": "list"
+    },
+    {
+      "file": "qld_premium_comparisons.json",
+      "sha256": "fb6b64346eb3217c1ab9f654ae5acc62556f64b3bfbcec262e35dcc199b37386",
+      "counted_rows": 11,
+      "assignments": 272,
+      "disagreements": 128,
+      "uncounted_rows": 0,
+      "unbound_rows": 0,
+      "disagreement_rows": [
+        {
+          "row": 2,
+          "label": "171",
+          "assignments": 128,
+          "disagreements": 80
+        },
+        {
+          "row": 3,
+          "label": "172",
+          "assignments": 8,
+          "disagreements": 6
+        },
+        {
+          "row": 4,
+          "label": "173",
+          "assignments": 16,
+          "disagreements": 14
+        },
+        {
+          "row": 6,
+          "label": "175",
+          "assignments": 4,
+          "disagreements": 2
+        },
+        {
+          "row": 7,
+          "label": "176",
+          "assignments": 16,
+          "disagreements": 2
+        },
+        {
+          "row": 9,
+          "label": "178",
+          "assignments": 16,
+          "disagreements": 14
+        },
+        {
+          "row": 11,
+          "label": "180",
+          "assignments": 32,
+          "disagreements": 10
+        }
+      ],
+      "container": "list"
+    },
+    {
+      "file": "qld_reference_comparisons.json",
+      "sha256": "f946dae812f0368371d830a244a6f616946c8d59e31ff83bea4a0f6d6231581d",
+      "counted_rows": 3,
+      "assignments": 14,
+      "disagreements": 3,
+      "uncounted_rows": 0,
+      "unbound_rows": 0,
+      "disagreement_rows": [
+        {
+          "row": 1,
+          "label": "14G(2)",
+          "assignments": 4,
+          "disagreements": 2
+        },
+        {
+          "row": 2,
+          "label": "14H(2)",
+          "assignments": 8,
+          "disagreements": 1
+        }
+      ],
+      "container": "list"
+    },
+    {
+      "file": "qld_refund_comparisons.json",
+      "sha256": "0da00c75654862859a763552b289a973be30f0004fc48b21b6df1760971ffed5",
+      "counted_rows": 10,
+      "assignments": 55,
+      "disagreements": 15,
+      "uncounted_rows": 0,
+      "unbound_rows": 0,
+      "disagreement_rows": [
+        {
+          "row": 1,
+          "label": "125",
+          "assignments": 8,
+          "disagreements": 3
+        },
+        {
+          "row": 2,
+          "label": "128",
+          "assignments": 4,
+          "disagreements": 2
+        },
+        {
+          "row": 3,
+          "label": "132",
+          "assignments": 16,
+          "disagreements": 8
+        },
+        {
+          "row": 4,
+          "label": "135A",
+          "assignments": 4,
+          "disagreements": 1
+        },
+        {
+          "row": 10,
+          "label": "136E",
+          "assignments": 1,
+          "disagreements": 1
+        }
+      ],
+      "container": "list"
+    },
+    {
+      "file": "qld_relocation_comparisons.json",
+      "sha256": "4fdc9e4e29263ed7f09990932e072dd1b1e54cfc34b41b872e383d03d4bd76b3",
+      "counted_rows": 6,
+      "assignments": 47,
+      "disagreements": 16,
+      "uncounted_rows": 0,
+      "unbound_rows": 0,
+      "disagreement_rows": [
+        {
+          "row": 2,
+          "label": "223",
+          "assignments": 16,
+          "disagreements": 14
+        },
+        {
+          "row": 3,
+          "label": "224",
+          "assignments": 4,
+          "disagreements": 2
+        }
+      ],
+      "container": "list"
+    },
+    {
+      "file": "qld_repair_orders_comparisons.json",
+      "sha256": "df3dadc7467e77884b64c2a98cd0e38a823e8615087967cd3d09b8ebd03dd4c9",
+      "counted_rows": 3,
+      "assignments": 22,
+      "disagreements": 14,
+      "uncounted_rows": 1,
+      "unbound_rows": 0,
+      "disagreement_rows": [
+        {
+          "row": 3,
+          "label": "221B",
+          "assignments": 16,
+          "disagreements": 14
+        }
+      ],
+      "container": "list"
+    },
+    {
+      "file": "qld_replacement_comparisons.json",
+      "sha256": "81e40100c812427cf2af789f57616eff5495ff0ddaa368a43f24fe203ef7001d",
+      "counted_rows": 3,
+      "assignments": 20,
+      "disagreements": 0,
+      "uncounted_rows": 2,
+      "unbound_rows": 0,
+      "disagreement_rows": [],
+      "container": "list"
+    },
+    {
+      "file": "qld_room_entry_comparisons.json",
+      "sha256": "5dbf62fabb6d6a439a5d8177dac96dbd3f8ea83866c1c4b8e3537964da43ebc3",
+      "counted_rows": 9,
+      "assignments": 86,
+      "disagreements": 9,
+      "uncounted_rows": 1,
+      "unbound_rows": 0,
+      "disagreement_rows": [
+        {
+          "row": 4,
+          "label": "259A",
+          "assignments": 16,
+          "disagreements": 8
+        },
+        {
+          "row": 10,
+          "label": "265",
+          "assignments": 4,
+          "disagreements": 1
+        }
+      ],
+      "container": "list"
+    },
+    {
+      "file": "qld_rooming_comparisons.json",
+      "sha256": "31429c05a540c0ca0e4123a1a622fe5e10ba827fbf1f759b9b85b8fd45cde7af",
+      "counted_rows": 7,
+      "assignments": 60,
+      "disagreements": 1,
+      "uncounted_rows": 1,
+      "unbound_rows": 0,
+      "disagreement_rows": [
+        {
+          "row": 1,
+          "label": "96",
+          "assignments": 2,
+          "disagreements": 1
+        }
+      ],
+      "container": "list"
+    },
+    {
+      "file": "qld_rooming_ending_comparisons.json",
+      "sha256": "944d5716696a35c4d586be362f50c56ce3ff83c8634ad716559aff72b092fb97",
+      "counted_rows": 11,
+      "assignments": 288,
+      "disagreements": 49,
+      "uncounted_rows": 0,
+      "unbound_rows": 0,
+      "disagreement_rows": [
+        {
+          "row": 2,
+          "label": "367",
+          "assignments": 8,
+          "disagreements": 3
+        },
+        {
+          "row": 5,
+          "label": "370",
+          "assignments": 32,
+          "disagreements": 6
+        },
+        {
+          "row": 6,
+          "label": "371",
+          "assignments": 128,
+          "disagreements": 32
+        },
+        {
+          "row": 7,
+          "label": "371A",
+          "assignments": 4,
+          "disagreements": 2
+        },
+        {
+          "row": 9,
+          "label": "371C",
+          "assignments": 16,
+          "disagreements": 4
+        },
+        {
+          "row": 10,
+          "label": "371D",
+          "assignments": 8,
+          "disagreements": 2
+        }
+      ],
+      "container": "list"
+    },
+    {
+      "file": "qld_rooming_obligations_comparisons.json",
+      "sha256": "da17614d6c94928906f71f2aa8bb71613d281785cd2e11d73deefb7573973583",
+      "counted_rows": 13,
+      "assignments": 81,
+      "disagreements": 12,
+      "uncounted_rows": 0,
+      "unbound_rows": 0,
+      "disagreement_rows": [
+        {
+          "row": 3,
+          "label": "249",
+          "assignments": 16,
+          "disagreements": 6
+        },
+        {
+          "row": 6,
+          "label": "252",
+          "assignments": 4,
+          "disagreements": 1
+        },
+        {
+          "row": 8,
+          "label": "253A",
+          "assignments": 4,
+          "disagreements": 2
+        },
+        {
+          "row": 10,
+          "label": "255",
+          "assignments": 4,
+          "disagreements": 1
+        },
+        {
+          "row": 13,
+          "label": "256AA",
+          "assignments": 16,
+          "disagreements": 2
+        }
+      ],
+      "container": "list"
+    },
+    {
+      "file": "qld_rooming_pets_comparisons.json",
+      "sha256": "a68af3c047777e21d8bb072a7ccda2cb8bb790f4e010f74215881781ffea058d",
+      "counted_rows": 7,
+      "assignments": 312,
+      "disagreements": 277,
+      "uncounted_rows": 1,
+      "unbound_rows": 0,
+      "disagreement_rows": [
+        {
+          "row": 2,
+          "label": "256A",
+          "assignments": 16,
+          "disagreements": 4
+        },
+        {
+          "row": 6,
+          "label": "256E",
+          "assignments": 256,
+          "disagreements": 254
+        },
+        {
+          "row": 7,
+          "label": "256F",
+          "assignments": 16,
+          "disagreements": 14
+        },
+        {
+          "row": 8,
+          "label": "256G",
+          "assignments": 14,
+          "disagreements": 5
+        }
+      ],
+      "container": "list"
+    },
+    {
+      "file": "qld_rooming_property_comparisons.json",
+      "sha256": "c4702446830847fea952c77e24c00cd18f4af36f64c63836c1e008ca32e80e4a",
+      "counted_rows": 11,
+      "assignments": 68,
+      "disagreements": 23,
+      "uncounted_rows": 0,
+      "unbound_rows": 0,
+      "disagreement_rows": [
+        {
+          "row": 4,
+          "label": "393",
+          "assignments": 8,
+          "disagreements": 6
+        },
+        {
+          "row": 8,
+          "label": "396A",
+          "assignments": 8,
+          "disagreements": 8
+        },
+        {
+          "row": 10,
+          "label": "396B",
+          "assignments": 12,
+          "disagreements": 7
+        },
+        {
+          "row": 11,
+          "label": "396C",
+          "assignments": 4,
+          "disagreements": 2
+        }
+      ],
+      "container": "list"
+    },
+    {
+      "file": "qld_rooming_resident_comparisons.json",
+      "sha256": "6e77d31d50d70cc04e1238dfed0494ebba70419ec0dacfc687f881d725b22fe0",
+      "counted_rows": 16,
+      "assignments": 564,
+      "disagreements": 32,
+      "uncounted_rows": 1,
+      "unbound_rows": 0,
+      "disagreement_rows": [
+        {
+          "row": 5,
+          "label": "377",
+          "assignments": 4,
+          "disagreements": 1
+        },
+        {
+          "row": 9,
+          "label": "380A",
+          "assignments": 256,
+          "disagreements": 14
+        },
+        {
+          "row": 10,
+          "label": "380B",
+          "assignments": 32,
+          "disagreements": 15
+        },
+        {
+          "row": 14,
+          "label": "381B",
+          "assignments": 4,
+          "disagreements": 2
+        }
+      ],
+      "container": "list"
+    },
+    {
+      "file": "qld_rooming_tribunal_comparisons.json",
+      "sha256": "3b1809ebd954fcc1ac3cead659550a89afd7ff130514a6d9fbaa487d09fecb3c",
+      "counted_rows": 15,
+      "assignments": 228,
+      "disagreements": 3,
+      "uncounted_rows": 0,
+      "unbound_rows": 0,
+      "disagreement_rows": [
+        {
+          "row": 2,
+          "label": "381G",
+          "assignments": 4,
+          "disagreements": 2
+        },
+        {
+          "row": 9,
+          "label": "385",
+          "assignments": 8,
+          "disagreements": 1
+        }
+      ],
+      "container": "list"
+    },
+    {
+      "file": "qld_standards_comparisons.json",
+      "sha256": "19c3006185714de6276f2a54bd38be34a6a725115e3f11467fec7a2eece39cfe",
+      "counted_rows": 7,
+      "assignments": 94,
+      "disagreements": 4,
+      "uncounted_rows": 0,
+      "unbound_rows": 0,
+      "disagreement_rows": [
+        {
+          "row": 5,
+          "label": "189",
+          "assignments": 4,
+          "disagreements": 2
+        },
+        {
+          "row": 6,
+          "label": "190",
+          "assignments": 4,
+          "disagreements": 2
+        }
+      ],
+      "container": "list"
+    },
+    {
+      "file": "qld_tenancy_ending_comparisons.json",
+      "sha256": "93c8d40bdaae37184e30d6d1763f33264acee5de91c5fd54e0b497ae9ef9ab90",
+      "counted_rows": 9,
+      "assignments": 44,
+      "disagreements": 9,
+      "uncounted_rows": 1,
+      "unbound_rows": 0,
+      "disagreement_rows": [
+        {
+          "row": 2,
+          "label": "278",
+          "assignments": 4,
+          "disagreements": 4
+        },
+        {
+          "row": 3,
+          "label": "279",
+          "assignments": 2,
+          "disagreements": 1
+        },
+        {
+          "row": 4,
+          "label": "280",
+          "assignments": 4,
+          "disagreements": 2
+        },
+        {
+          "row": 10,
+          "label": "286",
+          "assignments": 4,
+          "disagreements": 2
+        }
+      ],
+      "container": "list"
+    },
+    {
+      "file": "qld_tenancy_information_comparisons.json",
+      "sha256": "ddc7615eeac6da5af1b8567e57f69d3994a251e01f27757731dba5e95f88d851",
+      "counted_rows": 21,
+      "assignments": 126,
+      "disagreements": 26,
+      "uncounted_rows": 2,
+      "unbound_rows": 0,
+      "disagreement_rows": [
+        {
+          "row": 2,
+          "label": "455",
+          "assignments": 4,
+          "disagreements": 1
+        },
+        {
+          "row": 4,
+          "label": "457",
+          "assignments": 8,
+          "disagreements": 5
+        },
+        {
+          "row": 6,
+          "label": "457B",
+          "assignments": 16,
+          "disagreements": 2
+        },
+        {
+          "row": 7,
+          "label": "457C",
+          "assignments": 16,
+          "disagreements": 8
+        },
+        {
+          "row": 8,
+          "label": "457D",
+          "assignments": 4,
+          "disagreements": 1
+        },
+        {
+          "row": 9,
+          "label": "457E",
+          "assignments": 4,
+          "disagreements": 1
+        },
+        {
+          "row": 11,
+          "label": "458",
+          "assignments": 4,
+          "disagreements": 2
+        },
+        {
+          "row": 16,
+          "label": "459B",
+          "assignments": 4,
+          "disagreements": 1
+        },
+        {
+          "row": 17,
+          "label": "459C",
+          "assignments": 8,
+          "disagreements": 4
+        },
+        {
+          "row": 22,
+          "label": "463",
+          "assignments": 4,
+          "disagreements": 1
+        }
+      ],
+      "container": "list"
+    },
+    {
+      "file": "qld_tenant_applications_comparisons.json",
+      "sha256": "b973f7fe5d91df32fbc147d23fa239040558c98ab008ac02f33ccc94340ee6a3",
+      "counted_rows": 7,
+      "assignments": 132,
+      "disagreements": 52,
+      "uncounted_rows": 1,
+      "unbound_rows": 0,
+      "disagreement_rows": [
+        {
+          "row": 3,
+          "label": "311",
+          "assignments": 16,
+          "disagreements": 2
+        },
+        {
+          "row": 4,
+          "label": "312",
+          "assignments": 4,
+          "disagreements": 2
+        },
+        {
+          "row": 6,
+          "label": "313",
+          "assignments": 64,
+          "disagreements": 48
+        }
+      ],
+      "container": "list"
+    },
+    {
+      "file": "qld_tenant_remedies_comparisons.json",
+      "sha256": "8a08eb9002a91ab6cf8bb8122ae6531e33d9e1ac6b4af82df0780f2e31875c33",
+      "counted_rows": 13,
+      "assignments": 96,
+      "disagreements": 23,
+      "uncounted_rows": 1,
+      "unbound_rows": 0,
+      "disagreement_rows": [
+        {
+          "row": 6,
+          "label": "305",
+          "assignments": 8,
+          "disagreements": 2
+        },
+        {
+          "row": 7,
+          "label": "306",
+          "assignments": 8,
+          "disagreements": 4
+        },
+        {
+          "row": 8,
+          "label": "307",
+          "assignments": 4,
+          "disagreements": 2
+        },
+        {
+          "row": 9,
+          "label": "307A",
+          "assignments": 16,
+          "disagreements": 14
+        },
+        {
+          "row": 14,
+          "label": "308",
+          "assignments": 2,
+          "disagreements": 1
+        }
+      ],
+      "container": "list"
+    },
+    {
+      "file": "qld_termination_applications_comparisons.json",
+      "sha256": "5b28d277a1e5392d8043779746148e57fedc2aefdf5ad31c700e52dd8704845b",
+      "counted_rows": 10,
+      "assignments": 158,
+      "disagreements": 27,
+      "uncounted_rows": 0,
+      "unbound_rows": 0,
+      "disagreement_rows": [
+        {
+          "row": 4,
+          "label": "296",
+          "assignments": 16,
+          "disagreements": 1
+        },
+        {
+          "row": 5,
+          "label": "296A",
+          "assignments": 16,
+          "disagreements": 8
+        },
+        {
+          "row": 6,
+          "label": "297",
+          "assignments": 8,
+          "disagreements": 2
+        },
+        {
+          "row": 7,
+          "label": "297A",
+          "assignments": 8,
+          "disagreements": 2
+        },
+        {
+          "row": 8,
+          "label": "297B",
+          "assignments": 16,
+          "disagreements": 14
+        }
+      ],
+      "container": "list"
+    },
+    {
+      "file": "qld_termination_orders_comparisons.json",
+      "sha256": "5bc52d52e26bfba9b4f1cc1663b1bb2cefe808db84f29cd023ff207ca5024def",
+      "counted_rows": 10,
+      "assignments": 350,
+      "disagreements": 260,
+      "uncounted_rows": 0,
+      "unbound_rows": 0,
+      "disagreement_rows": [
+        {
+          "row": 3,
+          "label": "335",
+          "assignments": 256,
+          "disagreements": 254
+        },
+        {
+          "row": 7,
+          "label": "339",
+          "assignments": 16,
+          "disagreements": 6
+        }
+      ],
+      "container": "list"
+    },
+    {
+      "file": "qld_transfer_comparisons.json",
+      "sha256": "3cfdffc3f76ed7c8b648901f296a2be88e23d1b0e88d1006a65a38382510000d",
+      "counted_rows": 6,
+      "assignments": 50,
+      "disagreements": 4,
+      "uncounted_rows": 0,
+      "unbound_rows": 0,
+      "disagreement_rows": [
+        {
+          "row": 1,
+          "label": "237",
+          "assignments": 32,
+          "disagreements": 2
+        },
+        {
+          "row": 2,
+          "label": "238",
+          "assignments": 4,
+          "disagreements": 2
+        }
+      ],
+      "container": "list"
+    },
+    {
+      "file": "qld_tribunal_considerations_comparisons.json",
+      "sha256": "8ad11e28edce902715692055d5077cf5fa541a455092a1488a1885496b9e4076",
+      "counted_rows": 4,
+      "assignments": 18,
+      "disagreements": 0,
+      "uncounted_rows": 4,
+      "unbound_rows": 0,
+      "disagreement_rows": [],
+      "container": "list"
+    },
+    {
+      "file": "qld_tribunal_powers_comparisons.json",
+      "sha256": "e93fed3dbf6e0d6812890249b83a2efdb858253b26a217b0d82306ddac270e2a",
+      "counted_rows": 19,
+      "assignments": 218,
+      "disagreements": 46,
+      "uncounted_rows": 3,
+      "unbound_rows": 0,
+      "disagreement_rows": [
+        {
+          "row": 1,
+          "label": "414",
+          "assignments": 64,
+          "disagreements": 8
+        },
+        {
+          "row": 4,
+          "label": "416",
+          "assignments": 4,
+          "disagreements": 2
+        },
+        {
+          "row": 6,
+          "label": "418",
+          "assignments": 4,
+          "disagreements": 2
+        },
+        {
+          "row": 9,
+          "label": "421",
+          "assignments": 4,
+          "disagreements": 1
+        },
+        {
+          "row": 10,
+          "label": "422",
+          "assignments": 32,
+          "disagreements": 14
+        },
+        {
+          "row": 12,
+          "label": "424",
+          "assignments": 4,
+          "disagreements": 2
+        },
+        {
+          "row": 14,
+          "label": "426",
+          "assignments": 8,
+          "disagreements": 6
+        },
+        {
+          "row": 15,
+          "label": "427",
+          "assignments": 8,
+          "disagreements": 3
+        },
+        {
+          "row": 17,
+          "label": "429",
+          "assignments": 16,
+          "disagreements": 6
+        },
+        {
+          "row": 19,
+          "label": "431",
+          "assignments": 16,
+          "disagreements": 1
+        },
+        {
+          "row": 20,
+          "label": "432",
+          "assignments": 8,
+          "disagreements": 1
+        }
+      ],
+      "container": "list"
+    },
+    {
+      "file": "sa_foi_comparisons.json",
+      "sha256": "9aa485a86ad278c40cdf69523e57513dc7e17ac58c71fab0de41580e18aa74bb",
+      "counted_rows": 11,
+      "assignments": 150,
+      "disagreements": 19,
+      "uncounted_rows": 0,
+      "unbound_rows": 0,
+      "disagreement_rows": [
+        {
+          "row": 2,
+          "label": "14A(1)",
+          "assignments": 32,
+          "disagreements": 6
+        },
+        {
+          "row": 5,
+          "label": "16(1)",
+          "assignments": 4,
+          "disagreements": 2
+        },
+        {
+          "row": 6,
+          "label": "18(2a)",
+          "assignments": 4,
+          "disagreements": 2
+        },
+        {
+          "row": 7,
+          "label": "19(2)",
+          "assignments": 8,
+          "disagreements": 1
+        },
+        {
+          "row": 8,
+          "label": "20(2)",
+          "assignments": 8,
+          "disagreements": 6
+        },
+        {
+          "row": 10,
+          "label": "29(6)",
+          "assignments": 8,
+          "disagreements": 2
+        }
+      ],
+      "container": "list"
+    },
+    {
+      "file": "sa_foi_consultation_comparisons.json",
+      "sha256": "69597eafcdab30dcd0afb520d468dc4dd75903921bbaf1ffd06be99f3dfffb52",
+      "counted_rows": 12,
+      "assignments": 46,
+      "disagreements": 12,
+      "uncounted_rows": 0,
+      "unbound_rows": 0,
+      "disagreement_rows": [
+        {
+          "row": 1,
+          "label": "22(2)",
+          "assignments": 8,
+          "disagreements": 6
+        },
+        {
+          "row": 4,
+          "label": "23(1)",
+          "assignments": 4,
+          "disagreements": 2
+        },
+        {
+          "row": 5,
+          "label": "23(3)",
+          "assignments": 8,
+          "disagreements": 3
+        },
+        {
+          "row": 7,
+          "label": "25(2)",
+          "assignments": 4,
+          "disagreements": 1
+        }
+      ],
+      "container": "list"
+    },
+    {
+      "file": "sa_foi_fees_comparisons.json",
+      "sha256": "534826c82cde44e7309086c2a67eee2da0af35b137e4767c3c11515c47e59078",
+      "counted_rows": 5,
+      "assignments": 49,
+      "disagreements": 12,
+      "uncounted_rows": 0,
+      "unbound_rows": 0,
+      "disagreement_rows": [
+        {
+          "row": 1,
+          "label": "reg:3",
+          "assignments": 24,
+          "disagreements": 6
+        },
+        {
+          "row": 2,
+          "label": "reg:5",
+          "assignments": 4,
+          "disagreements": 2
+        },
+        {
+          "row": 3,
+          "label": "reg:6",
+          "assignments": 3,
+          "disagreements": 2
+        },
+        {
+          "row": 4,
+          "label": "act:53(2aa)",
+          "assignments": 16,
+          "disagreements": 2
+        }
+      ],
+      "container": "list"
+    },
+    {
+      "file": "sa_foi_procedure_comparisons.json",
+      "sha256": "296d78fcdde4fbbfe4713337885ad51eac8f320330d2b5199ef604fa6708a1b0",
+      "counted_rows": 10,
+      "assignments": 174,
+      "disagreements": 6,
+      "uncounted_rows": 0,
+      "unbound_rows": 0,
+      "disagreement_rows": [
+        {
+          "row": 1,
+          "label": "36(1)",
+          "assignments": 4,
+          "disagreements": 2
+        },
+        {
+          "row": 4,
+          "label": "41(1)",
+          "assignments": 8,
+          "disagreements": 3
+        },
+        {
+          "row": 5,
+          "label": "41(2)",
+          "assignments": 4,
+          "disagreements": 1
+        }
+      ],
+      "container": "list"
+    },
+    {
+      "file": "sa_foi_publication_comparisons.json",
+      "sha256": "d0510091cc98ef45bd9e77c6c1d170d8868e070c97ef0f05a4642e890d45c179",
+      "counted_rows": 10,
+      "assignments": 76,
+      "disagreements": 38,
+      "uncounted_rows": 0,
+      "unbound_rows": 0,
+      "disagreement_rows": [
+        {
+          "row": 3,
+          "label": "act:10(2)",
+          "assignments": 4,
+          "disagreements": 1
+        },
+        {
+          "row": 7,
+          "label": "act:17(6)",
+          "assignments": 4,
+          "disagreements": 3
+        },
+        {
+          "row": 8,
+          "label": "reg:3A",
+          "assignments": 4,
+          "disagreements": 2
+        },
+        {
+          "row": 9,
+          "label": "reg:4",
+          "assignments": 32,
+          "disagreements": 30
+        },
+        {
+          "row": 10,
+          "label": "reg:5",
+          "assignments": 4,
+          "disagreements": 2
+        }
+      ],
+      "container": "list"
+    },
+    {
+      "file": "sa_foi_review_comparisons.json",
+      "sha256": "f0c2833da006d9f3a2a13318870b065afcfbeaa04f376593e3893ad74e9010ba",
+      "counted_rows": 7,
+      "assignments": 32,
+      "disagreements": 5,
+      "uncounted_rows": 0,
+      "unbound_rows": 0,
+      "disagreement_rows": [
+        {
+          "row": 5,
+          "label": "40(2)",
+          "assignments": 8,
+          "disagreements": 3
+        },
+        {
+          "row": 7,
+          "label": "40(8)",
+          "assignments": 4,
+          "disagreements": 2
+        }
+      ],
+      "container": "list"
+    },
+    {
+      "file": "sa_foi_schedule_comparisons.json",
+      "sha256": "32dc68b60a60fca0da73642872384e0fcfafc7bdf8b00a0de2356a3c68681a84",
+      "counted_rows": 28,
+      "assignments": 366,
+      "disagreements": 86,
+      "uncounted_rows": 0,
+      "unbound_rows": 0,
+      "disagreement_rows": [
+        {
+          "row": 1,
+          "label": "1(1)",
+          "assignments": 32,
+          "disagreements": 30
+        },
+        {
+          "row": 3,
+          "label": "2(1)",
+          "assignments": 16,
+          "disagreements": 14
+        },
+        {
+          "row": 6,
+          "label": "4(1)",
+          "assignments": 8,
+          "disagreements": 6
+        },
+        {
+          "row": 9,
+          "label": "5(1)",
+          "assignments": 8,
+          "disagreements": 2
+        },
+        {
+          "row": 14,
+          "label": "7(1)",
+          "assignments": 16,
+          "disagreements": 2
+        },
+        {
+          "row": 17,
+          "label": "9(1)",
+          "assignments": 8,
+          "disagreements": 2
+        },
+        {
+          "row": 18,
+          "label": "9(2)",
+          "assignments": 4,
+          "disagreements": 2
+        },
+        {
+          "row": 20,
+          "label": "11",
+          "assignments": 8,
+          "disagreements": 6
+        },
+        {
+          "row": 22,
+          "label": "13(1)",
+          "assignments": 16,
+          "disagreements": 8
+        },
+        {
+          "row": 23,
+          "label": "14",
+          "assignments": 8,
+          "disagreements": 2
+        },
+        {
+          "row": 26,
+          "label": "17",
+          "assignments": 8,
+          "disagreements": 6
+        },
+        {
+          "row": 27,
+          "label": "18",
+          "assignments": 16,
+          "disagreements": 6
+        }
+      ],
+      "container": "list"
+    },
+    {
+      "file": "sa_foi_scope_comparisons.json",
+      "sha256": "37a16dd415b4fb6295543dce1e459b57038b05eb9b90fb8f560504e027e59048",
+      "counted_rows": 22,
+      "assignments": 472,
+      "disagreements": 373,
+      "uncounted_rows": 0,
+      "unbound_rows": 0,
+      "disagreement_rows": [
+        {
+          "row": 1,
+          "label": "act:4(2)",
+          "assignments": 4,
+          "disagreements": 2
+        },
+        {
+          "row": 6,
+          "label": "act:5A(1)",
+          "assignments": 8,
+          "disagreements": 6
+        },
+        {
+          "row": 12,
+          "label": "s2:m",
+          "assignments": 8,
+          "disagreements": 6
+        },
+        {
+          "row": 14,
+          "label": "reg:4",
+          "assignments": 64,
+          "disagreements": 62
+        },
+        {
+          "row": 15,
+          "label": "reg:5(1)",
+          "assignments": 16,
+          "disagreements": 14
+        },
+        {
+          "row": 16,
+          "label": "reg:6",
+          "assignments": 8,
+          "disagreements": 4
+        },
+        {
+          "row": 17,
+          "label": "reg:7",
+          "assignments": 16,
+          "disagreements": 2
+        },
+        {
+          "row": 18,
+          "label": "reg:8(1)",
+          "assignments": 256,
+          "disagreements": 254
+        },
+        {
+          "row": 20,
+          "label": "reg:12(1)",
+          "assignments": 4,
+          "disagreements": 2
+        },
+        {
+          "row": 21,
+          "label": "reg:13",
+          "assignments": 16,
+          "disagreements": 14
+        },
+        {
+          "row": 22,
+          "label": "reg:14",
+          "assignments": 32,
+          "disagreements": 7
+        }
+      ],
+      "container": "list"
+    },
+    {
+      "file": "sa_interpretation_comparisons.json",
+      "sha256": "3bd6c3c0cd51c72a5ae3d5620f50455808be7f0445531df41c0db0095c4870ac",
+      "counted_rows": 5,
+      "assignments": 20,
+      "disagreements": 5,
+      "uncounted_rows": 0,
+      "unbound_rows": 0,
+      "disagreement_rows": [
+        {
+          "row": 1,
+          "label": "19(2)",
+          "assignments": 8,
+          "disagreements": 2
+        },
+        {
+          "row": 2,
+          "label": "20",
+          "assignments": 2,
+          "disagreements": 1
+        },
+        {
+          "row": 3,
+          "label": "22(3)",
+          "assignments": 4,
+          "disagreements": 2
+        }
+      ],
+      "container": "list"
+    },
+    {
+      "file": "safe_jobs_candidate_comparisons.json",
+      "sha256": "39cf26df31747501484f9ee8c4652f573edc06b2e5964905c8ce29193ffd3dbb",
+      "counted_rows": 0,
+      "assignments": 0,
+      "disagreements": 0,
+      "uncounted_rows": 10,
+      "unbound_rows": 0,
+      "disagreement_rows": [],
+      "container": "list"
+    },
+    {
+      "file": "tax_benefits_comparisons.json",
+      "sha256": "67d919ee6570e652c9a4bfbf591772314d7030feaf5c4bc86c2de5d3e8aeff59",
+      "counted_rows": 9,
+      "assignments": 264,
+      "disagreements": 6,
+      "uncounted_rows": 0,
+      "unbound_rows": 0,
+      "disagreement_rows": [
+        {
+          "row": 3,
+          "label": "reports/candidates/tax_benefits/tax-benefit-work-in-progress.json",
+          "assignments": 4,
+          "disagreements": 1
+        },
+        {
+          "row": 7,
+          "label": "reports/candidates/tax_benefits/tax-benefit-scholarship-plan.json",
+          "assignments": 8,
+          "disagreements": 4
+        },
+        {
+          "row": 8,
+          "label": "reports/candidates/tax_benefits/tax-benefit-scholarship-inclusion.json",
+          "assignments": 64,
+          "disagreements": 1
+        }
+      ],
+      "container": "list"
+    },
+    {
+      "file": "tax_income_deductions_comparisons.json",
+      "sha256": "eba75fb535eaaf52374a632a5c4378e57b3cc1953429b6091f5ca056240e2576",
+      "counted_rows": 0,
+      "assignments": 0,
+      "disagreements": 0,
+      "uncounted_rows": 7,
+      "unbound_rows": 0,
+      "disagreement_rows": [],
+      "container": "list"
+    },
+    {
+      "file": "tax_receipts_comparisons.json",
+      "sha256": "e07f865345f716eae62a6738102636f6db48e03c0c74eae3cc3d372940391b4e",
+      "counted_rows": 10,
+      "assignments": 94,
+      "disagreements": 10,
+      "uncounted_rows": 0,
+      "unbound_rows": 0,
+      "disagreement_rows": [
+        {
+          "row": 3,
+          "label": "reports/candidates/tax_receipts/tax-receipt-royalty-excluded.json",
+          "assignments": 4,
+          "disagreements": 2
+        },
+        {
+          "row": 4,
+          "label": "reports/candidates/tax_receipts/tax-receipt-royalty-inclusion.json",
+          "assignments": 32,
+          "disagreements": 6
+        },
+        {
+          "row": 8,
+          "label": "reports/candidates/tax_receipts/tax-receipt-interest-time.json",
+          "assignments": 4,
+          "disagreements": 2
+        }
+      ],
+      "container": "list"
+    },
+    {
+      "file": "tax_specific_deductions_comparisons.json",
+      "sha256": "9f97da05283e64ea1be8476febb27d0f8d8df1fa35bf0001d89c6a9bc217fba6",
+      "counted_rows": 0,
+      "assignments": 0,
+      "disagreements": 0,
+      "uncounted_rows": 9,
+      "unbound_rows": 0,
+      "disagreement_rows": [],
+      "container": "list"
+    },
+    {
+      "file": "trust_capital_gains_comparisons.json",
+      "sha256": "f8ff9ee68d63ef4f0a79aa78f876c89de66d9de78b9b1a0737a528be5c638648",
+      "counted_rows": 2,
+      "assignments": 12,
+      "disagreements": 0,
+      "uncounted_rows": 0,
+      "unbound_rows": 0,
+      "disagreement_rows": [],
+      "container": "list"
+    },
+    {
+      "file": "unfair_contract_terms_comparisons.json",
+      "sha256": "ba67bb6360e1015b8f8dc0195e483d35d7e70e6c863c32ec132090b3ba18ee9e",
+      "counted_rows": 0,
+      "assignments": 0,
+      "disagreements": 0,
+      "uncounted_rows": 8,
+      "unbound_rows": 0,
+      "disagreement_rows": [],
+      "container": "list"
+    },
+    {
+      "file": "unsolicited_supply_comparisons.json",
+      "sha256": "695dbf62422fbcf438a25aad45e810301bf08ad4229669b34780bfc9cf999aa3",
+      "counted_rows": 0,
+      "assignments": 0,
+      "disagreements": 0,
+      "uncounted_rows": 5,
+      "unbound_rows": 0,
+      "disagreement_rows": [],
+      "container": "list"
+    },
+    {
+      "file": "vic_draft_comparisons.json",
+      "sha256": "aa3d90f5a67ae4cbc12a293cbe19b6067920bdc77b1d811cb54c52a286137b92",
+      "counted_rows": 167,
+      "assignments": 11214,
+      "disagreements": 4139,
+      "uncounted_rows": 0,
+      "unbound_rows": 0,
+      "disagreement_rows": [
+        {
+          "row": 1,
+          "label": "35",
+          "assignments": 4,
+          "disagreements": 1
+        },
+        {
+          "row": 2,
+          "label": "36",
+          "assignments": 8,
+          "disagreements": 8
+        },
+        {
+          "row": 4,
+          "label": "39",
+          "assignments": 4,
+          "disagreements": 2
+        },
+        {
+          "row": 5,
+          "label": "43",
+          "assignments": 4,
+          "disagreements": 1
+        },
+        {
+          "row": 6,
+          "label": "40",
+          "assignments": 4,
+          "disagreements": 1
+        },
+        {
+          "row": 7,
+          "label": "41",
+          "assignments": 4,
+          "disagreements": 3
+        },
+        {
+          "row": 8,
+          "label": "44",
+          "assignments": 16,
+          "disagreements": 16
+        },
+        {
+          "row": 9,
+          "label": "46",
+          "assignments": 16,
+          "disagreements": 3
+        },
+        {
+          "row": 10,
+          "label": "47",
+          "assignments": 8,
+          "disagreements": 1
+        },
+        {
+          "row": 11,
+          "label": "48",
+          "assignments": 4,
+          "disagreements": 1
+        },
+        {
+          "row": 12,
+          "label": "49",
+          "assignments": 16,
+          "disagreements": 7
+        },
+        {
+          "row": 13,
+          "label": "50",
+          "assignments": 8,
+          "disagreements": 3
+        },
+        {
+          "row": 14,
+          "label": "51",
+          "assignments": 32,
+          "disagreements": 6
+        },
+        {
+          "row": 15,
+          "label": "51A",
+          "assignments": 16,
+          "disagreements": 1
+        },
+        {
+          "row": 16,
+          "label": "52",
+          "assignments": 8,
+          "disagreements": 1
+        },
+        {
+          "row": 17,
+          "label": "53",
+          "assignments": 8,
+          "disagreements": 4
+        },
+        {
+          "row": 18,
+          "label": "53A",
+          "assignments": 32,
+          "disagreements": 3
+        },
+        {
+          "row": 19,
+          "label": "53B",
+          "assignments": 8,
+          "disagreements": 3
+        },
+        {
+          "row": 20,
+          "label": "53AA",
+          "assignments": 8,
+          "disagreements": 1
+        },
+        {
+          "row": 21,
+          "label": "54",
+          "assignments": 8,
+          "disagreements": 4
+        },
+        {
+          "row": 22,
+          "label": "54A",
+          "assignments": 8,
+          "disagreements": 1
+        },
+        {
+          "row": 23,
+          "label": "55",
+          "assignments": 8,
+          "disagreements": 3
+        },
+        {
+          "row": 24,
+          "label": "56",
+          "assignments": 8,
+          "disagreements": 1
+        },
+        {
+          "row": 27,
+          "label": "60",
+          "assignments": 4,
+          "disagreements": 2
+        },
+        {
+          "row": 29,
+          "label": "62",
+          "assignments": 4,
+          "disagreements": 1
+        },
+        {
+          "row": 30,
+          "label": "63",
+          "assignments": 4,
+          "disagreements": 1
+        },
+        {
+          "row": 31,
+          "label": "63A",
+          "assignments": 2,
+          "disagreements": 2
+        },
+        {
+          "row": 36,
+          "label": "65D",
+          "assignments": 16,
+          "disagreements": 3
+        },
+        {
+          "row": 38,
+          "label": "65F",
+          "assignments": 4,
+          "disagreements": 1
+        },
+        {
+          "row": 39,
+          "label": "66",
+          "assignments": 8,
+          "disagreements": 4
+        },
+        {
+          "row": 40,
+          "label": "67",
+          "assignments": 4,
+          "disagreements": 1
+        },
+        {
+          "row": 43,
+          "label": "68B",
+          "assignments": 8,
+          "disagreements": 4
+        },
+        {
+          "row": 44,
+          "label": "69",
+          "assignments": 8,
+          "disagreements": 1
+        },
+        {
+          "row": 45,
+          "label": "70",
+          "assignments": 32,
+          "disagreements": 1
+        },
+        {
+          "row": 46,
+          "label": "70A",
+          "assignments": 64,
+          "disagreements": 2
+        },
+        {
+          "row": 49,
+          "label": "71A",
+          "assignments": 64,
+          "disagreements": 27
+        },
+        {
+          "row": 51,
+          "label": "71C",
+          "assignments": 16,
+          "disagreements": 3
+        },
+        {
+          "row": 53,
+          "label": "71E",
+          "assignments": 128,
+          "disagreements": 63
+        },
+        {
+          "row": 54,
+          "label": "72AA",
+          "assignments": 8,
+          "disagreements": 1
+        },
+        {
+          "row": 55,
+          "label": "72",
+          "assignments": 256,
+          "disagreements": 77
+        },
+        {
+          "row": 56,
+          "label": "73",
+          "assignments": 8,
+          "disagreements": 6
+        },
+        {
+          "row": 57,
+          "label": "74",
+          "assignments": 8,
+          "disagreements": 1
+        },
+        {
+          "row": 58,
+          "label": "75",
+          "assignments": 16,
+          "disagreements": 1
+        },
+        {
+          "row": 59,
+          "label": "75A",
+          "assignments": 32,
+          "disagreements": 8
+        },
+        {
+          "row": 65,
+          "label": "81",
+          "assignments": 16,
+          "disagreements": 5
+        },
+        {
+          "row": 66,
+          "label": "82",
+          "assignments": 8,
+          "disagreements": 2
+        },
+        {
+          "row": 70,
+          "label": "86",
+          "assignments": 16,
+          "disagreements": 3
+        },
+        {
+          "row": 71,
+          "label": "87",
+          "assignments": 4,
+          "disagreements": 2
+        },
+        {
+          "row": 73,
+          "label": "89",
+          "assignments": 8,
+          "disagreements": 2
+        },
+        {
+          "row": 74,
+          "label": "89A",
+          "assignments": 8,
+          "disagreements": 1
+        },
+        {
+          "row": 75,
+          "label": "90",
+          "assignments": 32,
+          "disagreements": 1
+        },
+        {
+          "row": 77,
+          "label": "91A",
+          "assignments": 8,
+          "disagreements": 3
+        },
+        {
+          "row": 80,
+          "label": "91E",
+          "assignments": 16,
+          "disagreements": 5
+        },
+        {
+          "row": 82,
+          "label": "91G",
+          "assignments": 32,
+          "disagreements": 3
+        },
+        {
+          "row": 86,
+          "label": "91K",
+          "assignments": 32,
+          "disagreements": 16
+        },
+        {
+          "row": 87,
+          "label": "91L",
+          "assignments": 512,
+          "disagreements": 127
+        },
+        {
+          "row": 89,
+          "label": "91N",
+          "assignments": 8,
+          "disagreements": 2
+        },
+        {
+          "row": 90,
+          "label": "91O",
+          "assignments": 8,
+          "disagreements": 1
+        },
+        {
+          "row": 91,
+          "label": "91P",
+          "assignments": 32,
+          "disagreements": 7
+        },
+        {
+          "row": 94,
+          "label": "91S",
+          "assignments": 32,
+          "disagreements": 30
+        },
+        {
+          "row": 98,
+          "label": "91W",
+          "assignments": 64,
+          "disagreements": 2
+        },
+        {
+          "row": 99,
+          "label": "91Y",
+          "assignments": 4,
+          "disagreements": 2
+        },
+        {
+          "row": 100,
+          "label": "91YA",
+          "assignments": 8,
+          "disagreements": 5
+        },
+        {
+          "row": 101,
+          "label": "91YB",
+          "assignments": 8,
+          "disagreements": 5
+        },
+        {
+          "row": 103,
+          "label": "91ZA",
+          "assignments": 16,
+          "disagreements": 5
+        },
+        {
+          "row": 104,
+          "label": "91ZB",
+          "assignments": 512,
+          "disagreements": 507
+        },
+        {
+          "row": 106,
+          "label": "91ZD",
+          "assignments": 4,
+          "disagreements": 2
+        },
+        {
+          "row": 108,
+          "label": "91ZF",
+          "assignments": 16,
+          "disagreements": 8
+        },
+        {
+          "row": 110,
+          "label": "91ZH",
+          "assignments": 16,
+          "disagreements": 1
+        },
+        {
+          "row": 111,
+          "label": "91ZI",
+          "assignments": 256,
+          "disagreements": 17
+        },
+        {
+          "row": 113,
+          "label": "91ZK",
+          "assignments": 4,
+          "disagreements": 2
+        },
+        {
+          "row": 114,
+          "label": "91ZL",
+          "assignments": 4,
+          "disagreements": 2
+        },
+        {
+          "row": 116,
+          "label": "91ZN",
+          "assignments": 4,
+          "disagreements": 1
+        },
+        {
+          "row": 118,
+          "label": "91ZP",
+          "assignments": 32,
+          "disagreements": 8
+        },
+        {
+          "row": 120,
+          "label": "91ZR",
+          "assignments": 2048,
+          "disagreements": 2039
+        },
+        {
+          "row": 123,
+          "label": "91ZU",
+          "assignments": 16,
+          "disagreements": 1
+        },
+        {
+          "row": 124,
+          "label": "91ZV",
+          "assignments": 16,
+          "disagreements": 8
+        },
+        {
+          "row": 125,
+          "label": "91ZW",
+          "assignments": 16,
+          "disagreements": 8
+        },
+        {
+          "row": 126,
+          "label": "91ZX",
+          "assignments": 128,
+          "disagreements": 8
+        },
+        {
+          "row": 127,
+          "label": "91ZY",
+          "assignments": 64,
+          "disagreements": 8
+        },
+        {
+          "row": 128,
+          "label": "91ZZ",
+          "assignments": 32,
+          "disagreements": 3
+        },
+        {
+          "row": 129,
+          "label": "91ZZB",
+          "assignments": 8,
+          "disagreements": 1
+        },
+        {
+          "row": 130,
+          "label": "91ZZC",
+          "assignments": 32,
+          "disagreements": 7
+        },
+        {
+          "row": 131,
+          "label": "91ZZE",
+          "assignments": 16,
+          "disagreements": 3
+        },
+        {
+          "row": 132,
+          "label": "91ZZEA",
+          "assignments": 128,
+          "disagreements": 16
+        },
+        {
+          "row": 133,
+          "label": "91ZZEB",
+          "assignments": 1024,
+          "disagreements": 258
+        },
+        {
+          "row": 137,
+          "label": "91ZZH",
+          "assignments": 64,
+          "disagreements": 5
+        },
+        {
+          "row": 138,
+          "label": "91ZZJ",
+          "assignments": 32,
+          "disagreements": 7
+        },
+        {
+          "row": 139,
+          "label": "91ZZK",
+          "assignments": 64,
+          "disagreements": 14
+        },
+        {
+          "row": 140,
+          "label": "91ZZL",
+          "assignments": 8,
+          "disagreements": 6
+        },
+        {
+          "row": 143,
+          "label": "91ZZO",
+          "assignments": 512,
+          "disagreements": 7
+        },
+        {
+          "row": 144,
+          "label": "91ZZQ",
+          "assignments": 16,
+          "disagreements": 1
+        },
+        {
+          "row": 145,
+          "label": "91ZZS",
+          "assignments": 32,
+          "disagreements": 3
+        },
+        {
+          "row": 146,
+          "label": "91ZZT",
+          "assignments": 2,
+          "disagreements": 1
+        },
+        {
+          "row": 147,
+          "label": "91ZZU",
+          "assignments": 64,
+          "disagreements": 1
+        },
+        {
+          "row": 148,
+          "label": "91ZZV",
+          "assignments": 8,
+          "disagreements": 1
+        },
+        {
+          "row": 150,
+          "label": "92C",
+          "assignments": 1024,
+          "disagreements": 107
+        },
+        {
+          "row": 151,
+          "label": "93A",
+          "assignments": 64,
+          "disagreements": 7
+        },
+        {
+          "row": 152,
+          "label": "94A",
+          "assignments": 16,
+          "disagreements": 3
+        },
+        {
+          "row": 154,
+          "label": "94ABA",
+          "assignments": 8,
+          "disagreements": 1
+        },
+        {
+          "row": 155,
+          "label": "94AC",
+          "assignments": 4,
+          "disagreements": 2
+        },
+        {
+          "row": 156,
+          "label": "94AD",
+          "assignments": 512,
+          "disagreements": 505
+        },
+        {
+          "row": 158,
+          "label": "94AF",
+          "assignments": 32,
+          "disagreements": 2
+        },
+        {
+          "row": 159,
+          "label": "94B",
+          "assignments": 16,
+          "disagreements": 1
+        },
+        {
+          "row": 160,
+          "label": "94C",
+          "assignments": 1024,
+          "disagreements": 3
+        },
+        {
+          "row": 161,
+          "label": "94D",
+          "assignments": 1024,
+          "disagreements": 13
+        },
+        {
+          "row": 162,
+          "label": "94E",
+          "assignments": 4,
+          "disagreements": 1
+        },
+        {
+          "row": 163,
+          "label": "94I",
+          "assignments": 16,
+          "disagreements": 14
+        },
+        {
+          "row": 164,
+          "label": "95",
+          "assignments": 4,
+          "disagreements": 1
+        },
+        {
+          "row": 166,
+          "label": "97A",
+          "assignments": 32,
+          "disagreements": 4
+        },
+        {
+          "row": 167,
+          "label": "98",
+          "assignments": 32,
+          "disagreements": 7
+        }
+      ],
+      "container": "list"
+    },
+    {
+      "file": "vic_room_building_comparisons.json",
+      "sha256": "ffddc92324463863f5db71b080771d56b41da47df4c0bb1e685a7b71f41ae1ae",
+      "counted_rows": 5,
+      "assignments": 52,
+      "disagreements": 1,
+      "uncounted_rows": 2,
+      "unbound_rows": 2,
+      "disagreement_rows": [
+        {
+          "row": 4,
+          "label": "19",
+          "assignments": 4,
+          "disagreements": 1
+        }
+      ],
+      "container": "list"
+    },
+    {
+      "file": "vic_room_envelope_comparisons.json",
+      "sha256": "642219fc10178367fb9f5b4e48f30f9e7dbb7acfa272e9e65df74877632ceebf",
+      "counted_rows": 4,
+      "assignments": 72,
+      "disagreements": 4,
+      "uncounted_rows": 1,
+      "unbound_rows": 1,
+      "disagreement_rows": [
+        {
+          "row": 1,
+          "label": "23",
+          "assignments": 32,
+          "disagreements": 1
+        },
+        {
+          "row": 3,
+          "label": "25",
+          "assignments": 32,
+          "disagreements": 3
+        }
+      ],
+      "container": "list"
+    },
+    {
+      "file": "vic_room_facilities_comparisons.json",
+      "sha256": "5597508dec6ae95dc7fac60aa5d16aef39514da00d1eeadc90d9b6f9450b6004",
+      "counted_rows": 2,
+      "assignments": 48,
+      "disagreements": 0,
+      "uncounted_rows": 2,
+      "unbound_rows": 2,
+      "disagreement_rows": [],
+      "container": "list"
+    },
+    {
+      "file": "vic_room_standards_comparisons.json",
+      "sha256": "6727b1ab6e7af5eeaeca5ab1a076cda0668206f767f5a93b7390167f7865018e",
+      "counted_rows": 7,
+      "assignments": 92,
+      "disagreements": 16,
+      "uncounted_rows": 5,
+      "unbound_rows": 5,
+      "disagreement_rows": [
+        {
+          "row": 3,
+          "label": "142BAB",
+          "assignments": 16,
+          "disagreements": 3
+        },
+        {
+          "row": 8,
+          "label": "9",
+          "assignments": 32,
+          "disagreements": 7
+        },
+        {
+          "row": 10,
+          "label": "28",
+          "assignments": 8,
+          "disagreements": 6
+        }
+      ],
+      "container": "list"
+    },
+    {
+      "file": "vic_rooming_entry_comparisons.json",
+      "sha256": "496cf9e90aa330cb35f8af0fa2c269eaf181df59c4c310035b7757f093ff86ca",
+      "counted_rows": 7,
+      "assignments": 52,
+      "disagreements": 3,
+      "uncounted_rows": 1,
+      "unbound_rows": 1,
+      "disagreement_rows": [
+        {
+          "row": 3,
+          "label": "138",
+          "assignments": 2,
+          "disagreements": 2
+        },
+        {
+          "row": 6,
+          "label": "141",
+          "assignments": 16,
+          "disagreements": 1
+        }
+      ],
+      "container": "list"
+    },
+    {
+      "file": "vic_rooming_information_comparisons.json",
+      "sha256": "ac87eda1a617399f3077a2a85f78981d6d686a1bcbadcb7def9fe0ae2f93c707",
+      "counted_rows": 4,
+      "assignments": 18,
+      "disagreements": 2,
+      "uncounted_rows": 1,
+      "unbound_rows": 1,
+      "disagreement_rows": [
+        {
+          "row": 3,
+          "label": "126",
+          "assignments": 8,
+          "disagreements": 2
+        }
+      ],
+      "container": "list"
+    },
+    {
+      "file": "vic_rooming_operator_comparisons.json",
+      "sha256": "0e96282ac13ff46c52993f37c7e09ac603369c43f054715c5f6856f62403a9e8",
+      "counted_rows": 2,
+      "assignments": 8,
+      "disagreements": 2,
+      "uncounted_rows": 3,
+      "unbound_rows": 3,
+      "disagreement_rows": [
+        {
+          "row": 2,
+          "label": "120AAB",
+          "assignments": 4,
+          "disagreements": 2
+        }
+      ],
+      "container": "list"
+    },
+    {
+      "file": "vic_rooming_rent_comparisons.json",
+      "sha256": "468042cd09353d507e8ef79893f72668af17851d10dde7d1d38584e3c52d8dd3",
+      "counted_rows": 12,
+      "assignments": 610,
+      "disagreements": 140,
+      "uncounted_rows": 0,
+      "unbound_rows": 0,
+      "disagreement_rows": [
+        {
+          "row": 2,
+          "label": "99A",
+          "assignments": 32,
+          "disagreements": 1
+        },
+        {
+          "row": 4,
+          "label": "101",
+          "assignments": 256,
+          "disagreements": 1
+        },
+        {
+          "row": 5,
+          "label": "102",
+          "assignments": 16,
+          "disagreements": 3
+        },
+        {
+          "row": 8,
+          "label": "104",
+          "assignments": 256,
+          "disagreements": 127
+        },
+        {
+          "row": 9,
+          "label": "105",
+          "assignments": 8,
+          "disagreements": 3
+        },
+        {
+          "row": 11,
+          "label": "106A",
+          "assignments": 8,
+          "disagreements": 2
+        },
+        {
+          "row": 12,
+          "label": "107",
+          "assignments": 4,
+          "disagreements": 3
+        }
+      ],
+      "container": "list"
+    },
+    {
+      "file": "vic_rooming_repairs_comparisons.json",
+      "sha256": "aae69263683cb37134abd2184ab9d57c53292a2e6e6e249458c1d7c5393967a8",
+      "counted_rows": 6,
+      "assignments": 46,
+      "disagreements": 17,
+      "uncounted_rows": 2,
+      "unbound_rows": 2,
+      "disagreement_rows": [
+        {
+          "row": 1,
+          "label": "129",
+          "assignments": 16,
+          "disagreements": 4
+        },
+        {
+          "row": 2,
+          "label": "130",
+          "assignments": 8,
+          "disagreements": 6
+        },
+        {
+          "row": 4,
+          "label": "131A",
+          "assignments": 8,
+          "disagreements": 2
+        },
+        {
+          "row": 8,
+          "label": "135",
+          "assignments": 8,
+          "disagreements": 5
+        }
+      ],
+      "container": "list"
+    },
+    {
+      "file": "vic_rooming_services_comparisons.json",
+      "sha256": "a7ed42a52b36dea829f67fb2ab00b3b8d28c1d5e23393d268dba50bacf83e1fd",
+      "counted_rows": 12,
+      "assignments": 458,
+      "disagreements": 64,
+      "uncounted_rows": 2,
+      "unbound_rows": 2,
+      "disagreement_rows": [
+        {
+          "row": 1,
+          "label": "108",
+          "assignments": 64,
+          "disagreements": 15
+        },
+        {
+          "row": 3,
+          "label": "109A",
+          "assignments": 32,
+          "disagreements": 3
+        },
+        {
+          "row": 6,
+          "label": "112",
+          "assignments": 32,
+          "disagreements": 13
+        },
+        {
+          "row": 7,
+          "label": "113",
+          "assignments": 32,
+          "disagreements": 1
+        },
+        {
+          "row": 8,
+          "label": "114",
+          "assignments": 8,
+          "disagreements": 1
+        },
+        {
+          "row": 10,
+          "label": "115",
+          "assignments": 256,
+          "disagreements": 31
+        }
+      ],
+      "container": "list"
+    },
+    {
+      "file": "wa_interpretation_comparisons.json",
+      "sha256": "6b3ddf9805bc2fe6272bcdafca3202009123acff98872f0213f3d74a72ba3d6b",
+      "counted_rows": 0,
+      "assignments": 0,
+      "disagreements": 0,
+      "uncounted_rows": 4,
+      "unbound_rows": 0,
+      "disagreement_rows": [],
+      "container": "list"
+    },
+    {
+      "file": "wa_statutory_powers_comparisons.json",
+      "sha256": "3186035d1f3b2b0d14070c8fc41b55f93197d17a9dae7f04f1e851acb90d7f77",
+      "counted_rows": 9,
+      "assignments": 148,
+      "disagreements": 45,
+      "uncounted_rows": 0,
+      "unbound_rows": 0,
+      "disagreement_rows": [
+        {
+          "row": 1,
+          "label": "48(whole)",
+          "assignments": 8,
+          "disagreements": 3
+        },
+        {
+          "row": 2,
+          "label": "48A(whole)",
+          "assignments": 8,
+          "disagreements": 2
+        },
+        {
+          "row": 3,
+          "label": "49(whole)",
+          "assignments": 8,
+          "disagreements": 6
+        },
+        {
+          "row": 5,
+          "label": "53(whole)",
+          "assignments": 8,
+          "disagreements": 6
+        },
+        {
+          "row": 6,
+          "label": "54(1)",
+          "assignments": 24,
+          "disagreements": 5
+        },
+        {
+          "row": 7,
+          "label": "55(whole)",
+          "assignments": 64,
+          "disagreements": 9
+        },
+        {
+          "row": 8,
+          "label": "57(whole)",
+          "assignments": 16,
+          "disagreements": 14
+        }
+      ],
+      "container": "mapping"
+    }
+  ],
+  "limits": "Counts are copied from recorded comparisons under differing assumptions. They can overlap and include hypothetical assignments. They are not counts of conflicting laws or independently reverified legal findings."
+}

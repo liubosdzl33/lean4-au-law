@@ -52,6 +52,9 @@ The [worked example](examples/ReadCivilHearsay.lean) can be run with
    [reproduction instructions](docs/REPRODUCE.md) for source-cache setup.
    Update the coverage and [conflict report](reports/logic_conflict_report.md)
    when the change affects them.
+6. After changing a comparison report, run
+   `python3 tools/build_comparison_review_index.py` and commit the generated
+   review index. Use `--check` to verify it is current.
 
 ## Submit a change
 

@@ -377,6 +377,9 @@ try {
   await page.getByRole('button', { name: 'Valid JSON' }).click();
   assert.equal(await page.locator('tbody tr').count(), 14);
   await page.goto(base + '#/coverage');
+  await page.getByRole('link', { name: 'Draft review' }).click();
+  await page.getByRole('heading', { name: 'Draft review index' }).waitFor();
+  await page.goto(base + '#/coverage');
   await page.getByRole('heading', { name: 'Coverage explorer' }).waitFor();
   const gap = JSON.parse(readFileSync(new URL('../../reports/formalization_gap.json', import.meta.url), 'utf8'));
   assert.ok(gap.sources.length > 0, 'coverage report has no sources');

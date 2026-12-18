@@ -1,0 +1,54 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "231",
+  "provision_key": "v3:6469da094f8ed4795f5aaa07b83b806062aabcf62148c60ee3816fd68bfcd20b",
+  "provision_sha256": "06ec09b656576d7269e46e45cade9c0818842eeff37dcb9067e5ec2693de195b",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "231": {
+      "start": 0,
+      "end": 409,
+      "sha256": "06ec09b656576d7269e46e45cade9c0818842eeff37dcb9067e5ec2693de195b"
+    }
+  },
+  "rules": [
+    {
+      "id": "corporate_related_party_membership",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "memberOnRegistration",
+        "agreedAfterRegistration",
+        "enteredOnRegister",
+        "memberUnder167"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "memberOnRegistration"
+          },
+          {
+            "and": [
+              {
+                "var": "agreedAfterRegistration"
+              },
+              {
+                "var": "enteredOnRegister"
+              }
+            ]
+          },
+          {
+            "var": "memberUnder167"
+          }
+        ]
+      },
+      "review_note": "Membership arises on registration, by later agreement and entry on the register, or under section 167.",
+      "passage_ids": [
+        "231"
+      ]
+    }
+  ]
+}

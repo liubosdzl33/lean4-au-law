@@ -1,0 +1,311 @@
+{
+  "config": {
+    "source_key": "corporations-act-2001",
+    "version_id": "C2026C00545",
+    "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+    "model": "qwen3:8b",
+    "jobs": {
+      "228_4": {
+        "task": "When is a controlled entity a related party under subsection 228(4)?",
+        "inputs": [
+          "controlled_by_section_1_to_3_party",
+          "also_controlled_by_public_company"
+        ]
+      },
+      "228_6": {
+        "task": "When does anticipated related-party status apply?",
+        "inputs": [
+          "believes_likely_under_1_to_4",
+          "reasonable_grounds_likely_under_1_to_4"
+        ]
+      },
+      "231": {
+        "task": "When is a person a member of a company?",
+        "inputs": [
+          "member_on_registration",
+          "agreed_after_registration",
+          "entered_on_register",
+          "member_under_167"
+        ]
+      }
+    }
+  },
+  "drafts": {
+    "228_4": {
+      "binding": {
+        "section": "228",
+        "focus": "4",
+        "start": 756,
+        "end": 978,
+        "sha256": "ce6f80a336d6b5fa8a6716ea30c04cc2c92c5447f6736eba759677c8eb80e1fd"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2310.63,
+            "prompt_sha256": "9b52c80e86cadd114da322112d248f5c072370a7415cad0caad788a527dfd8c6",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 343,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 193,
+            "load_duration_ns": 143213797,
+            "input_vocabulary": [
+              "controlled_by_section_1_to_3_party",
+              "also_controlled_by_public_company"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "is_related_party_under_subsection_228_4",
+        "meaning": "true means the entity is a related party under subsection 228(4) of the Corporations Act 2001",
+        "inputs": [
+          "controlled_by_section_1_to_3_party",
+          "also_controlled_by_public_company"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "controlled_by_section_1_to_3_party",
+              "value": true
+            },
+            {
+              "input": "also_controlled_by_public_company",
+              "value": false
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "does not model the 'related party in previous 6 months' condition from L2",
+          "does not model the definition of 'related party' from subsection (1), (2), or (3)"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "controlled_by_section_1_to_3_party"
+          },
+          {
+            "not": {
+              "var": "also_controlled_by_public_company"
+            }
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 186,
+        "sha256": "40fe9856ae7f8d6ea1265d1a95f9146871e2ae2b2b10ae05a39632f516e920d0",
+        "truth_table_rows": 4,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_is_related_party_under_subsection_228_4 (arg_controlled_by_section_1_to_3_party arg_also_controlled_by_public_company : Bool) : Bool :=\n  (arg_controlled_by_section_1_to_3_party && (!arg_also_controlled_by_public_company))\ntheorem candidate_is_related_party_under_subsection_228_4_has_true_case : candidate_is_related_party_under_subsection_228_4 true false = true := by decide\ntheorem candidate_is_related_party_under_subsection_228_4_has_false_case : candidate_is_related_party_under_subsection_228_4 false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "228_6": {
+      "binding": {
+        "section": "228",
+        "focus": "6",
+        "start": 1287,
+        "end": 1608,
+        "sha256": "c10036d35429caa8dbaac37fe2b781f8582912975774ee6099da2941f93581fa"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2634.39,
+            "prompt_sha256": "d0b87587b4399fe7c8444af52e70b047a99728b129347f22cf0d17dda3f7b850",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 362,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 186,
+            "load_duration_ns": 134670409,
+            "input_vocabulary": [
+              "believes_likely_under_1_to_4",
+              "reasonable_grounds_likely_under_1_to_4"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "applies_anticipated_related_party_status",
+        "meaning": "true means the entity is likely to become a related party in the future",
+        "inputs": [
+          "believes_likely_under_1_to_4",
+          "reasonable_grounds_likely_under_1_to_4"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "believes_likely_under_1_to_4",
+              "value": true
+            },
+            {
+              "input": "reasonable_grounds_likely_under_1_to_4",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "believes_likely_under_1_to_4",
+              "value": true
+            },
+            {
+              "input": "reasonable_grounds_likely_under_1_to_4",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "the kind of related party must be referred to in subsection (1), (2), (3) or (4)"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "believes_likely_under_1_to_4"
+              },
+              {
+                "var": "reasonable_grounds_likely_under_1_to_4"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "believes_likely_under_1_to_4"
+              },
+              {
+                "var": "reasonable_grounds_likely_under_1_to_4"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 283,
+        "sha256": "bcad3710cd179fc96dc2c784e66ade093f59270ab8e45bb3dac73448245aa371",
+        "truth_table_rows": 4,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_applies_anticipated_related_party_status (arg_believes_likely_under_1_to_4 arg_reasonable_grounds_likely_under_1_to_4 : Bool) : Bool :=\n  ((arg_believes_likely_under_1_to_4 && arg_reasonable_grounds_likely_under_1_to_4) || (arg_believes_likely_under_1_to_4 && arg_reasonable_grounds_likely_under_1_to_4))\ntheorem candidate_applies_anticipated_related_party_status_has_true_case : candidate_applies_anticipated_related_party_status true true = true := by decide\ntheorem candidate_applies_anticipated_related_party_status_has_false_case : candidate_applies_anticipated_related_party_status false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "231": {
+      "binding": {
+        "section": "231",
+        "focus": "",
+        "start": 0,
+        "end": 409,
+        "sha256": "06ec09b656576d7269e46e45cade9c0818842eeff37dcb9067e5ec2693de195b"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3623.39,
+            "prompt_sha256": "de3b33769a571a556b053f0f823a30f4db8b5beeb22f1cdb5f1fa8eef75028f5",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 392,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 253,
+            "load_duration_ns": 137215763,
+            "input_vocabulary": [
+              "member_on_registration",
+              "agreed_after_registration",
+              "entered_on_register",
+              "member_under_167"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "is_member_of_company",
+        "meaning": "true means the person is a member of the company according to the legal definition in subsection 231(2) of the Corporations Act 2001.",
+        "inputs": [
+          "member_on_registration",
+          "agreed_after_registration",
+          "entered_on_register",
+          "member_under_167"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "member_on_registration",
+              "value": true
+            },
+            {
+              "input": "agreed_after_registration",
+              "value": true
+            },
+            {
+              "input": "entered_on_register",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "member_under_167",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L2, L3, L4",
+        "limitations": [
+          "Does not model the legal requirements for 'agreement' in subsection 231(2)(b) or the process of 'entry on the register'.",
+          "Does not model the specific conditions under section 167 that qualify as membership under subsection 231(2)(c)."
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "member_on_registration"
+              },
+              {
+                "var": "agreed_after_registration"
+              },
+              {
+                "var": "entered_on_register"
+              }
+            ]
+          },
+          {
+            "var": "member_under_167"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 28,
+        "end": 250,
+        "sha256": "5b4ccc1552187a36b7c3e509067ac57392ec53e01fa14770637ef90f241be39b",
+        "truth_table_rows": 16,
+        "true_rows": 9,
+        "line_ids": [
+          "L2",
+          "L3",
+          "L4"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_is_member_of_company (arg_member_on_registration arg_agreed_after_registration arg_entered_on_register arg_member_under_167 : Bool) : Bool :=\n  ((arg_member_on_registration && arg_agreed_after_registration && arg_entered_on_register) || arg_member_under_167)\ntheorem candidate_is_member_of_company_has_true_case : candidate_is_member_of_company false false false true = true := by decide\ntheorem candidate_is_member_of_company_has_false_case : candidate_is_member_of_company false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

@@ -14100,6 +14100,246 @@ theorem corporate_approval_court_declaration_depends_on_interestedPersonApplicat
 theorem corporate_approval_court_declaration_rejecting_assignment :
     corporate_approval_court_declaration false false = false := rfl
 
+/- Reviewed on 2026-12-19. An entity controlling the public company is a related party.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2E — Related party transactions / Part 2E.2 — Related parties and financial benefits / section 228 Related parties / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: e75153aa072a56da41acfd3250d148499d133db6cbb4e14d70b3f0abc2da10db. -/
+def corporate_related_party_controller (controlsPublicCompany : Bool) : Bool :=
+  controlsPublicCompany
+theorem corporate_related_party_controller_satisfying_assignment :
+    corporate_related_party_controller true = true := rfl
+theorem corporate_related_party_controller_depends_on_controlsPublicCompany :
+    (corporate_related_party_controller false = false) ∧
+      corporate_related_party_controller true = true := by constructor <;> rfl
+theorem corporate_related_party_controller_rejecting_assignment :
+    corporate_related_party_controller false = false := rfl
+
+/- Reviewed on 2026-12-19. Directors, directors of a controlling entity, constituents of a non-corporate controller and their spouses are related parties.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2E — Related party transactions / Part 2E.2 — Related parties and financial benefits / section 228 Related parties / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: e75153aa072a56da41acfd3250d148499d133db6cbb4e14d70b3f0abc2da10db. -/
+def corporate_related_party_director (directorOfCompany directorOfController constituentOfNonCorporateController spouseOfSpecifiedPerson : Bool) : Bool :=
+  (directorOfCompany || directorOfController || constituentOfNonCorporateController || spouseOfSpecifiedPerson)
+theorem corporate_related_party_director_satisfying_assignment :
+    corporate_related_party_director false false false true = true := rfl
+theorem corporate_related_party_director_depends_on_directorOfCompany :
+    (corporate_related_party_director false false false false = false) ∧
+      corporate_related_party_director true false false false = true := by constructor <;> rfl
+theorem corporate_related_party_director_depends_on_directorOfController :
+    (corporate_related_party_director false false false false = false) ∧
+      corporate_related_party_director false true false false = true := by constructor <;> rfl
+theorem corporate_related_party_director_depends_on_constituentOfNonCorporateController :
+    (corporate_related_party_director false false false false = false) ∧
+      corporate_related_party_director false false true false = true := by constructor <;> rfl
+theorem corporate_related_party_director_depends_on_spouseOfSpecifiedPerson :
+    (corporate_related_party_director false false false false = false) ∧
+      corporate_related_party_director false false false true = true := by constructor <;> rfl
+theorem corporate_related_party_director_rejecting_assignment :
+    corporate_related_party_director false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. Parents and children of persons under subsection (2) are related parties.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2E — Related party transactions / Part 2E.2 — Related parties and financial benefits / section 228 Related parties / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: e75153aa072a56da41acfd3250d148499d133db6cbb4e14d70b3f0abc2da10db. -/
+def corporate_related_party_relative (parentOfSection2Person childOfSection2Person : Bool) : Bool :=
+  (parentOfSection2Person || childOfSection2Person)
+theorem corporate_related_party_relative_satisfying_assignment :
+    corporate_related_party_relative false true = true := rfl
+theorem corporate_related_party_relative_depends_on_parentOfSection2Person :
+    (corporate_related_party_relative false false = false) ∧
+      corporate_related_party_relative true false = true := by constructor <;> rfl
+theorem corporate_related_party_relative_depends_on_childOfSection2Person :
+    (corporate_related_party_relative false false = false) ∧
+      corporate_related_party_relative false true = true := by constructor <;> rfl
+theorem corporate_related_party_relative_rejecting_assignment :
+    corporate_related_party_relative false false = false := rfl
+
+/- Reviewed on 2026-12-19. An entity controlled by a related party under subsections (1)–(3) is included unless also controlled by the public company.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2E — Related party transactions / Part 2E.2 — Related parties and financial benefits / section 228 Related parties / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: e75153aa072a56da41acfd3250d148499d133db6cbb4e14d70b3f0abc2da10db. -/
+def corporate_related_party_controlled (controlledBySection1To3Party alsoControlledByPublicCompany : Bool) : Bool :=
+  (controlledBySection1To3Party && (!alsoControlledByPublicCompany))
+theorem corporate_related_party_controlled_satisfying_assignment :
+    corporate_related_party_controlled true false = true := rfl
+theorem corporate_related_party_controlled_depends_on_controlledBySection1To3Party :
+    (corporate_related_party_controlled false false = false) ∧
+      corporate_related_party_controlled true false = true := by constructor <;> rfl
+theorem corporate_related_party_controlled_depends_on_alsoControlledByPublicCompany :
+    (corporate_related_party_controlled true false = true) ∧
+      corporate_related_party_controlled true true = false := by constructor <;> rfl
+theorem corporate_related_party_controlled_rejecting_assignment :
+    corporate_related_party_controlled false false = false := rfl
+
+/- Reviewed on 2026-12-19. An entity is related at the relevant time if it was related under subsections (1)–(4) within the previous six months.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2E — Related party transactions / Part 2E.2 — Related parties and financial benefits / section 228 Related parties / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: e75153aa072a56da41acfd3250d148499d133db6cbb4e14d70b3f0abc2da10db. -/
+def corporate_related_party_previous (wasRelatedUnder1To4WithinSixMonths : Bool) : Bool :=
+  wasRelatedUnder1To4WithinSixMonths
+theorem corporate_related_party_previous_satisfying_assignment :
+    corporate_related_party_previous true = true := rfl
+theorem corporate_related_party_previous_depends_on_wasRelatedUnder1To4WithinSixMonths :
+    (corporate_related_party_previous false = false) ∧
+      corporate_related_party_previous true = true := by constructor <;> rfl
+theorem corporate_related_party_previous_rejecting_assignment :
+    corporate_related_party_previous false = false := rfl
+
+/- Reviewed on 2026-12-19. Belief or reasonable grounds to believe the entity is likely to become related under subsections (1)–(4) suffices.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2E — Related party transactions / Part 2E.2 — Related parties and financial benefits / section 228 Related parties / subsection (6).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: e75153aa072a56da41acfd3250d148499d133db6cbb4e14d70b3f0abc2da10db. -/
+def corporate_related_party_future (believesLikelyUnder1To4 hasReasonableGroundsLikelyUnder1To4 : Bool) : Bool :=
+  (believesLikelyUnder1To4 || hasReasonableGroundsLikelyUnder1To4)
+theorem corporate_related_party_future_satisfying_assignment :
+    corporate_related_party_future false true = true := rfl
+theorem corporate_related_party_future_depends_on_believesLikelyUnder1To4 :
+    (corporate_related_party_future false false = false) ∧
+      corporate_related_party_future true false = true := by constructor <;> rfl
+theorem corporate_related_party_future_depends_on_hasReasonableGroundsLikelyUnder1To4 :
+    (corporate_related_party_future false false = false) ∧
+      corporate_related_party_future false true = true := by constructor <;> rfl
+theorem corporate_related_party_future_rejecting_assignment :
+    corporate_related_party_future false false = false := rfl
+
+/- Reviewed on 2026-12-19. Acting in concert on the specified understanding about a benefit to the related party is a related-party route.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2E — Related party transactions / Part 2E.2 — Related parties and financial benefits / section 228 Related parties / subsection (7).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: e75153aa072a56da41acfd3250d148499d133db6cbb4e14d70b3f0abc2da10db. -/
+def corporate_related_party_concert (actsInConcertWithRelatedParty understandsRelatedPartyBenefitsIfEntityBenefits : Bool) : Bool :=
+  (actsInConcertWithRelatedParty && understandsRelatedPartyBenefitsIfEntityBenefits)
+theorem corporate_related_party_concert_satisfying_assignment :
+    corporate_related_party_concert true true = true := rfl
+theorem corporate_related_party_concert_depends_on_actsInConcertWithRelatedParty :
+    (corporate_related_party_concert false true = false) ∧
+      corporate_related_party_concert true true = true := by constructor <;> rfl
+theorem corporate_related_party_concert_depends_on_understandsRelatedPartyBenefitsIfEntityBenefits :
+    (corporate_related_party_concert true false = false) ∧
+      corporate_related_party_concert true true = true := by constructor <;> rfl
+theorem corporate_related_party_concert_rejecting_assignment :
+    corporate_related_party_concert false false = false := rfl
+
+/- Reviewed on 2026-12-19. The interpretive directions require a broad reading, economic and commercial substance over legal form, and disregard of consideration, even if adequate.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2E — Related party transactions / Part 2E.2 — Related parties and financial benefits / section 229 Giving a financial benefit / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 37d3dcd79fa59a4e30ce031aa7eee70f13e36ebddec4870316660f61ba8bf7d0. -/
+def corporate_related_party_interpretation (broadReading substanceOverForm considerationDisregarded : Bool) : Bool :=
+  (broadReading && substanceOverForm && considerationDisregarded)
+theorem corporate_related_party_interpretation_satisfying_assignment :
+    corporate_related_party_interpretation true true true = true := rfl
+theorem corporate_related_party_interpretation_depends_on_broadReading :
+    (corporate_related_party_interpretation false true true = false) ∧
+      corporate_related_party_interpretation true true true = true := by constructor <;> rfl
+theorem corporate_related_party_interpretation_depends_on_substanceOverForm :
+    (corporate_related_party_interpretation true false true = false) ∧
+      corporate_related_party_interpretation true true true = true := by constructor <;> rfl
+theorem corporate_related_party_interpretation_depends_on_considerationDisregarded :
+    (corporate_related_party_interpretation true true false = false) ∧
+      corporate_related_party_interpretation true true true = true := by constructor <;> rfl
+theorem corporate_related_party_interpretation_rejecting_assignment :
+    corporate_related_party_interpretation false false false = false := rfl
+
+/- Reviewed on 2026-12-19. Indirect benefits, informal or non-binding agreements and non-monetary advantages are included examples. False does not establish no benefit.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2E — Related party transactions / Part 2E.2 — Related parties and financial benefits / section 229 Giving a financial benefit / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 37d3dcd79fa59a4e30ce031aa7eee70f13e36ebddec4870316660f61ba8bf7d0. -/
+def corporate_related_party_included (indirect informalOrNonbinding nonMonetaryAdvantage : Bool) : Bool :=
+  (indirect || informalOrNonbinding || nonMonetaryAdvantage)
+theorem corporate_related_party_included_satisfying_assignment :
+    corporate_related_party_included false false true = true := rfl
+theorem corporate_related_party_included_depends_on_indirect :
+    (corporate_related_party_included false false false = false) ∧
+      corporate_related_party_included true false false = true := by constructor <;> rfl
+theorem corporate_related_party_included_depends_on_informalOrNonbinding :
+    (corporate_related_party_included false false false = false) ∧
+      corporate_related_party_included false true false = true := by constructor <;> rfl
+theorem corporate_related_party_included_depends_on_nonMonetaryAdvantage :
+    (corporate_related_party_included false false false = false) ∧
+      corporate_related_party_included false false true = true := by constructor <;> rfl
+theorem corporate_related_party_included_rejecting_assignment :
+    corporate_related_party_included false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The listed transactions are examples of giving a benefit. Other transactions may also qualify.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2E — Related party transactions / Part 2E.2 — Related parties and financial benefits / section 229 Giving a financial benefit / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 37d3dcd79fa59a4e30ce031aa7eee70f13e36ebddec4870316660f61ba8bf7d0. -/
+def corporate_related_party_examples (financeOrProperty assetTrade lease services securitiesOrOption obligationTakenOrReleased : Bool) : Bool :=
+  (financeOrProperty || assetTrade || lease || services || securitiesOrOption || obligationTakenOrReleased)
+theorem corporate_related_party_examples_satisfying_assignment :
+    corporate_related_party_examples false false false false false true = true := rfl
+theorem corporate_related_party_examples_depends_on_financeOrProperty :
+    (corporate_related_party_examples false false false false false false = false) ∧
+      corporate_related_party_examples true false false false false false = true := by constructor <;> rfl
+theorem corporate_related_party_examples_depends_on_assetTrade :
+    (corporate_related_party_examples false false false false false false = false) ∧
+      corporate_related_party_examples false true false false false false = true := by constructor <;> rfl
+theorem corporate_related_party_examples_depends_on_lease :
+    (corporate_related_party_examples false false false false false false = false) ∧
+      corporate_related_party_examples false false true false false false = true := by constructor <;> rfl
+theorem corporate_related_party_examples_depends_on_services :
+    (corporate_related_party_examples false false false false false false = false) ∧
+      corporate_related_party_examples false false false true false false = true := by constructor <;> rfl
+theorem corporate_related_party_examples_depends_on_securitiesOrOption :
+    (corporate_related_party_examples false false false false false false = false) ∧
+      corporate_related_party_examples false false false false true false = true := by constructor <;> rfl
+theorem corporate_related_party_examples_depends_on_obligationTakenOrReleased :
+    (corporate_related_party_examples false false false false false false = false) ∧
+      corporate_related_party_examples false false false false false true = true := by constructor <;> rfl
+theorem corporate_related_party_examples_rejecting_assignment :
+    corporate_related_party_examples false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. Chapter authorisation or member approval alone does not relieve directors of statutory or fiduciary duties. The rule identifies the non-relief grounds, not a breach.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2E — Related party transactions / Part 2E.3 — Interaction with other rules / section 230 General duties still apply.
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: b78a0877e6bf7287ab8a4f2dd089d2035107f03ec351bd5f91955053990a24ae. -/
+def corporate_related_party_duties (transactionAuthorised memberApproved : Bool) : Bool :=
+  (transactionAuthorised || memberApproved)
+theorem corporate_related_party_duties_satisfying_assignment :
+    corporate_related_party_duties false true = true := rfl
+theorem corporate_related_party_duties_depends_on_transactionAuthorised :
+    (corporate_related_party_duties false false = false) ∧
+      corporate_related_party_duties true false = true := by constructor <;> rfl
+theorem corporate_related_party_duties_depends_on_memberApproved :
+    (corporate_related_party_duties false false = false) ∧
+      corporate_related_party_duties false true = true := by constructor <;> rfl
+theorem corporate_related_party_duties_rejecting_assignment :
+    corporate_related_party_duties false false = false := rfl
+
+/- Reviewed on 2026-12-19. Membership arises on registration, by later agreement and entry on the register, or under section 167.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2F — Members’ rights and remedies / section 231 Membership of a company.
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 06ec09b656576d7269e46e45cade9c0818842eeff37dcb9067e5ec2693de195b. -/
+def corporate_related_party_membership (memberOnRegistration agreedAfterRegistration enteredOnRegister memberUnder167 : Bool) : Bool :=
+  (memberOnRegistration || (agreedAfterRegistration && enteredOnRegister) || memberUnder167)
+theorem corporate_related_party_membership_satisfying_assignment :
+    corporate_related_party_membership false false false true = true := rfl
+theorem corporate_related_party_membership_depends_on_memberOnRegistration :
+    (corporate_related_party_membership false false false false = false) ∧
+      corporate_related_party_membership true false false false = true := by constructor <;> rfl
+theorem corporate_related_party_membership_depends_on_agreedAfterRegistration :
+    (corporate_related_party_membership false false true false = false) ∧
+      corporate_related_party_membership false true true false = true := by constructor <;> rfl
+theorem corporate_related_party_membership_depends_on_enteredOnRegister :
+    (corporate_related_party_membership false true false false = false) ∧
+      corporate_related_party_membership false true true false = true := by constructor <;> rfl
+theorem corporate_related_party_membership_depends_on_memberUnder167 :
+    (corporate_related_party_membership false false false false = false) ∧
+      corporate_related_party_membership false false false true = true := by constructor <;> rfl
+theorem corporate_related_party_membership_rejecting_assignment :
+    corporate_related_party_membership false false false false = false := rfl
+
 def corporations_act_2001_section_1041h_scope_truth_table : List Bool :=
   (booleanAssignments 5).map (fun inputs =>
     match inputs with
@@ -22847,5 +23087,149 @@ theorem corporate_approval_court_declaration_input_assignments_are_distinct : (b
 theorem corporate_approval_court_declaration_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
 theorem corporate_approval_court_declaration_truth_table_true_count : booleanTrueCount corporate_approval_court_declaration_truth_table = 1 := by decide
 theorem corporate_approval_court_declaration_truth_table_false_count : booleanFalseCount corporate_approval_court_declaration_truth_table = 3 := by decide
+
+def corporate_related_party_controller_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [controlsPublicCompany] =>
+        corporate_related_party_controller controlsPublicCompany
+    | _ => false)
+theorem corporate_related_party_controller_truth_table_row_count : corporate_related_party_controller_truth_table.length = 2 := by simp [corporate_related_party_controller_truth_table, booleanAssignments_length]
+theorem corporate_related_party_controller_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corporate_related_party_controller_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corporate_related_party_controller_truth_table_true_count : booleanTrueCount corporate_related_party_controller_truth_table = 1 := by decide
+theorem corporate_related_party_controller_truth_table_false_count : booleanFalseCount corporate_related_party_controller_truth_table = 1 := by decide
+
+def corporate_related_party_director_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [directorOfCompany, directorOfController, constituentOfNonCorporateController, spouseOfSpecifiedPerson] =>
+        corporate_related_party_director directorOfCompany directorOfController constituentOfNonCorporateController spouseOfSpecifiedPerson
+    | _ => false)
+theorem corporate_related_party_director_truth_table_row_count : corporate_related_party_director_truth_table.length = 16 := by simp [corporate_related_party_director_truth_table, booleanAssignments_length]
+theorem corporate_related_party_director_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem corporate_related_party_director_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem corporate_related_party_director_truth_table_true_count : booleanTrueCount corporate_related_party_director_truth_table = 15 := by decide
+theorem corporate_related_party_director_truth_table_false_count : booleanFalseCount corporate_related_party_director_truth_table = 1 := by decide
+
+def corporate_related_party_relative_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [parentOfSection2Person, childOfSection2Person] =>
+        corporate_related_party_relative parentOfSection2Person childOfSection2Person
+    | _ => false)
+theorem corporate_related_party_relative_truth_table_row_count : corporate_related_party_relative_truth_table.length = 4 := by simp [corporate_related_party_relative_truth_table, booleanAssignments_length]
+theorem corporate_related_party_relative_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corporate_related_party_relative_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corporate_related_party_relative_truth_table_true_count : booleanTrueCount corporate_related_party_relative_truth_table = 3 := by decide
+theorem corporate_related_party_relative_truth_table_false_count : booleanFalseCount corporate_related_party_relative_truth_table = 1 := by decide
+
+def corporate_related_party_controlled_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [controlledBySection1To3Party, alsoControlledByPublicCompany] =>
+        corporate_related_party_controlled controlledBySection1To3Party alsoControlledByPublicCompany
+    | _ => false)
+theorem corporate_related_party_controlled_truth_table_row_count : corporate_related_party_controlled_truth_table.length = 4 := by simp [corporate_related_party_controlled_truth_table, booleanAssignments_length]
+theorem corporate_related_party_controlled_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corporate_related_party_controlled_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corporate_related_party_controlled_truth_table_true_count : booleanTrueCount corporate_related_party_controlled_truth_table = 1 := by decide
+theorem corporate_related_party_controlled_truth_table_false_count : booleanFalseCount corporate_related_party_controlled_truth_table = 3 := by decide
+
+def corporate_related_party_previous_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [wasRelatedUnder1To4WithinSixMonths] =>
+        corporate_related_party_previous wasRelatedUnder1To4WithinSixMonths
+    | _ => false)
+theorem corporate_related_party_previous_truth_table_row_count : corporate_related_party_previous_truth_table.length = 2 := by simp [corporate_related_party_previous_truth_table, booleanAssignments_length]
+theorem corporate_related_party_previous_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corporate_related_party_previous_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corporate_related_party_previous_truth_table_true_count : booleanTrueCount corporate_related_party_previous_truth_table = 1 := by decide
+theorem corporate_related_party_previous_truth_table_false_count : booleanFalseCount corporate_related_party_previous_truth_table = 1 := by decide
+
+def corporate_related_party_future_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [believesLikelyUnder1To4, hasReasonableGroundsLikelyUnder1To4] =>
+        corporate_related_party_future believesLikelyUnder1To4 hasReasonableGroundsLikelyUnder1To4
+    | _ => false)
+theorem corporate_related_party_future_truth_table_row_count : corporate_related_party_future_truth_table.length = 4 := by simp [corporate_related_party_future_truth_table, booleanAssignments_length]
+theorem corporate_related_party_future_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corporate_related_party_future_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corporate_related_party_future_truth_table_true_count : booleanTrueCount corporate_related_party_future_truth_table = 3 := by decide
+theorem corporate_related_party_future_truth_table_false_count : booleanFalseCount corporate_related_party_future_truth_table = 1 := by decide
+
+def corporate_related_party_concert_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [actsInConcertWithRelatedParty, understandsRelatedPartyBenefitsIfEntityBenefits] =>
+        corporate_related_party_concert actsInConcertWithRelatedParty understandsRelatedPartyBenefitsIfEntityBenefits
+    | _ => false)
+theorem corporate_related_party_concert_truth_table_row_count : corporate_related_party_concert_truth_table.length = 4 := by simp [corporate_related_party_concert_truth_table, booleanAssignments_length]
+theorem corporate_related_party_concert_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corporate_related_party_concert_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corporate_related_party_concert_truth_table_true_count : booleanTrueCount corporate_related_party_concert_truth_table = 1 := by decide
+theorem corporate_related_party_concert_truth_table_false_count : booleanFalseCount corporate_related_party_concert_truth_table = 3 := by decide
+
+def corporate_related_party_interpretation_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [broadReading, substanceOverForm, considerationDisregarded] =>
+        corporate_related_party_interpretation broadReading substanceOverForm considerationDisregarded
+    | _ => false)
+theorem corporate_related_party_interpretation_truth_table_row_count : corporate_related_party_interpretation_truth_table.length = 8 := by simp [corporate_related_party_interpretation_truth_table, booleanAssignments_length]
+theorem corporate_related_party_interpretation_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corporate_related_party_interpretation_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corporate_related_party_interpretation_truth_table_true_count : booleanTrueCount corporate_related_party_interpretation_truth_table = 1 := by decide
+theorem corporate_related_party_interpretation_truth_table_false_count : booleanFalseCount corporate_related_party_interpretation_truth_table = 7 := by decide
+
+def corporate_related_party_included_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [indirect, informalOrNonbinding, nonMonetaryAdvantage] =>
+        corporate_related_party_included indirect informalOrNonbinding nonMonetaryAdvantage
+    | _ => false)
+theorem corporate_related_party_included_truth_table_row_count : corporate_related_party_included_truth_table.length = 8 := by simp [corporate_related_party_included_truth_table, booleanAssignments_length]
+theorem corporate_related_party_included_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corporate_related_party_included_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corporate_related_party_included_truth_table_true_count : booleanTrueCount corporate_related_party_included_truth_table = 7 := by decide
+theorem corporate_related_party_included_truth_table_false_count : booleanFalseCount corporate_related_party_included_truth_table = 1 := by decide
+
+def corporate_related_party_examples_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [financeOrProperty, assetTrade, lease, services, securitiesOrOption, obligationTakenOrReleased] =>
+        corporate_related_party_examples financeOrProperty assetTrade lease services securitiesOrOption obligationTakenOrReleased
+    | _ => false)
+theorem corporate_related_party_examples_truth_table_row_count : corporate_related_party_examples_truth_table.length = 64 := by simp [corporate_related_party_examples_truth_table, booleanAssignments_length]
+theorem corporate_related_party_examples_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem corporate_related_party_examples_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem corporate_related_party_examples_truth_table_true_count : booleanTrueCount corporate_related_party_examples_truth_table = 63 := by decide
+theorem corporate_related_party_examples_truth_table_false_count : booleanFalseCount corporate_related_party_examples_truth_table = 1 := by decide
+
+def corporate_related_party_duties_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [transactionAuthorised, memberApproved] =>
+        corporate_related_party_duties transactionAuthorised memberApproved
+    | _ => false)
+theorem corporate_related_party_duties_truth_table_row_count : corporate_related_party_duties_truth_table.length = 4 := by simp [corporate_related_party_duties_truth_table, booleanAssignments_length]
+theorem corporate_related_party_duties_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corporate_related_party_duties_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corporate_related_party_duties_truth_table_true_count : booleanTrueCount corporate_related_party_duties_truth_table = 3 := by decide
+theorem corporate_related_party_duties_truth_table_false_count : booleanFalseCount corporate_related_party_duties_truth_table = 1 := by decide
+
+def corporate_related_party_membership_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [memberOnRegistration, agreedAfterRegistration, enteredOnRegister, memberUnder167] =>
+        corporate_related_party_membership memberOnRegistration agreedAfterRegistration enteredOnRegister memberUnder167
+    | _ => false)
+theorem corporate_related_party_membership_truth_table_row_count : corporate_related_party_membership_truth_table.length = 16 := by simp [corporate_related_party_membership_truth_table, booleanAssignments_length]
+theorem corporate_related_party_membership_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem corporate_related_party_membership_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem corporate_related_party_membership_truth_table_true_count : booleanTrueCount corporate_related_party_membership_truth_table = 13 := by decide
+theorem corporate_related_party_membership_truth_table_false_count : booleanFalseCount corporate_related_party_membership_truth_table = 3 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

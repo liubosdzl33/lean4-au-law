@@ -1,0 +1,27 @@
+{
+  "evidence_sha256": "7ddac00bd1cb02f647337b0453f5188b04ae9e171bb333ae033ce4ec8ad59f07",
+  "specs_sha256": {
+    "corporate_related_party_228.json": "56d44d489ccf847f2a2ee5c0530aa8ffd67ee9e70b08384c854095a3bfee6009",
+    "corporate_related_party_229.json": "b99f03219ec4b59295305c53c629facafecacbdfe1bc56c31230fd36eb766f3a",
+    "corporate_related_party_230.json": "7dadf8dd07e1ff1f13286c06e57d02ba42a2e3d753072f8811275bd33b412d13",
+    "corporate_related_party_231.json": "490aabf0384b5337cbbd2868fc58247417c7393154d0c13ab84af12c03e7f899"
+  },
+  "model_sha256": "0306489782f419285d6c79a3bf08f6c32bff509d890928f0c0e9c4cc126bec98",
+  "generated_sha256": "883f1ac038d4fadf0fda6c6164159be2cb68e892b15fbbf9e156e729091a6566",
+  "cases": {
+    "controller": 2,
+    "director": 16,
+    "relative": 4,
+    "controlled": 4,
+    "previous": 2,
+    "future": 4,
+    "concert": 4,
+    "interpretation": 8,
+    "included": 8,
+    "examples": 64,
+    "duties": 4,
+    "membership": 16
+  },
+  "assignments": 136,
+  "limits": "Selected classification routes only. Control, relationships, timing and financial substance are supplied."
+}

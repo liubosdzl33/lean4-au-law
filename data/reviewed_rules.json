@@ -216964,6 +216964,348 @@
       "excerpt_sha256": "ea9ae32b244ed596808b425b95c607cccab757b1500f8daab32d8c5eae7b869d",
       "reviewed_on": "2026-12-19",
       "locator": "Chapter 2E — Related party transactions / Part 2E.1 — Member approval needed for related party benefit / Division 3 — Procedure for obtaining member approval / section 227 Declaration by court of substantial compliance / subsection (1)"
+    },
+    {
+      "id": "corporate_related_party_controller",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An entity controlling the public company is a related party.",
+      "boolean_inputs": [
+        "controlsPublicCompany"
+      ],
+      "formula": {
+        "var": "controlsPublicCompany"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "228",
+      "provision_key": "v3:62e86b362d7ca0d58db4f8d961a304685e24945f58e5ed7ec5d41521839d21d7",
+      "extractor_version": 5,
+      "excerpt_sha256": "e75153aa072a56da41acfd3250d148499d133db6cbb4e14d70b3f0abc2da10db",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 2E — Related party transactions / Part 2E.2 — Related parties and financial benefits / section 228 Related parties / subsection (1)"
+    },
+    {
+      "id": "corporate_related_party_director",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Directors, directors of a controlling entity, constituents of a non-corporate controller and their spouses are related parties.",
+      "boolean_inputs": [
+        "directorOfCompany",
+        "directorOfController",
+        "constituentOfNonCorporateController",
+        "spouseOfSpecifiedPerson"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "directorOfCompany"
+          },
+          {
+            "var": "directorOfController"
+          },
+          {
+            "var": "constituentOfNonCorporateController"
+          },
+          {
+            "var": "spouseOfSpecifiedPerson"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "228",
+      "provision_key": "v3:62e86b362d7ca0d58db4f8d961a304685e24945f58e5ed7ec5d41521839d21d7",
+      "extractor_version": 5,
+      "excerpt_sha256": "e75153aa072a56da41acfd3250d148499d133db6cbb4e14d70b3f0abc2da10db",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 2E — Related party transactions / Part 2E.2 — Related parties and financial benefits / section 228 Related parties / subsection (2)"
+    },
+    {
+      "id": "corporate_related_party_relative",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Parents and children of persons under subsection (2) are related parties.",
+      "boolean_inputs": [
+        "parentOfSection2Person",
+        "childOfSection2Person"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "parentOfSection2Person"
+          },
+          {
+            "var": "childOfSection2Person"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "228",
+      "provision_key": "v3:62e86b362d7ca0d58db4f8d961a304685e24945f58e5ed7ec5d41521839d21d7",
+      "extractor_version": 5,
+      "excerpt_sha256": "e75153aa072a56da41acfd3250d148499d133db6cbb4e14d70b3f0abc2da10db",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 2E — Related party transactions / Part 2E.2 — Related parties and financial benefits / section 228 Related parties / subsection (3)"
+    },
+    {
+      "id": "corporate_related_party_controlled",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An entity controlled by a related party under subsections (1)–(3) is included unless also controlled by the public company.",
+      "boolean_inputs": [
+        "controlledBySection1To3Party",
+        "alsoControlledByPublicCompany"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "controlledBySection1To3Party"
+          },
+          {
+            "not": {
+              "var": "alsoControlledByPublicCompany"
+            }
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "228",
+      "provision_key": "v3:62e86b362d7ca0d58db4f8d961a304685e24945f58e5ed7ec5d41521839d21d7",
+      "extractor_version": 5,
+      "excerpt_sha256": "e75153aa072a56da41acfd3250d148499d133db6cbb4e14d70b3f0abc2da10db",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 2E — Related party transactions / Part 2E.2 — Related parties and financial benefits / section 228 Related parties / subsection (4)"
+    },
+    {
+      "id": "corporate_related_party_previous",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An entity is related at the relevant time if it was related under subsections (1)–(4) within the previous six months.",
+      "boolean_inputs": [
+        "wasRelatedUnder1To4WithinSixMonths"
+      ],
+      "formula": {
+        "var": "wasRelatedUnder1To4WithinSixMonths"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "228",
+      "provision_key": "v3:62e86b362d7ca0d58db4f8d961a304685e24945f58e5ed7ec5d41521839d21d7",
+      "extractor_version": 5,
+      "excerpt_sha256": "e75153aa072a56da41acfd3250d148499d133db6cbb4e14d70b3f0abc2da10db",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 2E — Related party transactions / Part 2E.2 — Related parties and financial benefits / section 228 Related parties / subsection (5)"
+    },
+    {
+      "id": "corporate_related_party_future",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Belief or reasonable grounds to believe the entity is likely to become related under subsections (1)–(4) suffices.",
+      "boolean_inputs": [
+        "believesLikelyUnder1To4",
+        "hasReasonableGroundsLikelyUnder1To4"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "believesLikelyUnder1To4"
+          },
+          {
+            "var": "hasReasonableGroundsLikelyUnder1To4"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "228",
+      "provision_key": "v3:62e86b362d7ca0d58db4f8d961a304685e24945f58e5ed7ec5d41521839d21d7",
+      "extractor_version": 5,
+      "excerpt_sha256": "e75153aa072a56da41acfd3250d148499d133db6cbb4e14d70b3f0abc2da10db",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 2E — Related party transactions / Part 2E.2 — Related parties and financial benefits / section 228 Related parties / subsection (6)"
+    },
+    {
+      "id": "corporate_related_party_concert",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Acting in concert on the specified understanding about a benefit to the related party is a related-party route.",
+      "boolean_inputs": [
+        "actsInConcertWithRelatedParty",
+        "understandsRelatedPartyBenefitsIfEntityBenefits"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "actsInConcertWithRelatedParty"
+          },
+          {
+            "var": "understandsRelatedPartyBenefitsIfEntityBenefits"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "228",
+      "provision_key": "v3:62e86b362d7ca0d58db4f8d961a304685e24945f58e5ed7ec5d41521839d21d7",
+      "extractor_version": 5,
+      "excerpt_sha256": "e75153aa072a56da41acfd3250d148499d133db6cbb4e14d70b3f0abc2da10db",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 2E — Related party transactions / Part 2E.2 — Related parties and financial benefits / section 228 Related parties / subsection (7)"
+    },
+    {
+      "id": "corporate_related_party_interpretation",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The interpretive directions require a broad reading, economic and commercial substance over legal form, and disregard of consideration, even if adequate.",
+      "boolean_inputs": [
+        "broadReading",
+        "substanceOverForm",
+        "considerationDisregarded"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "broadReading"
+          },
+          {
+            "var": "substanceOverForm"
+          },
+          {
+            "var": "considerationDisregarded"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "229",
+      "provision_key": "v3:ac3faab059632decea60abb458a8ccbd88bc25178cb3269166239d7b9168ff1b",
+      "extractor_version": 5,
+      "excerpt_sha256": "37d3dcd79fa59a4e30ce031aa7eee70f13e36ebddec4870316660f61ba8bf7d0",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 2E — Related party transactions / Part 2E.2 — Related parties and financial benefits / section 229 Giving a financial benefit / subsection (1)"
+    },
+    {
+      "id": "corporate_related_party_included",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Indirect benefits, informal or non-binding agreements and non-monetary advantages are included examples. False does not establish no benefit.",
+      "boolean_inputs": [
+        "indirect",
+        "informalOrNonbinding",
+        "nonMonetaryAdvantage"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "indirect"
+          },
+          {
+            "var": "informalOrNonbinding"
+          },
+          {
+            "var": "nonMonetaryAdvantage"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "229",
+      "provision_key": "v3:ac3faab059632decea60abb458a8ccbd88bc25178cb3269166239d7b9168ff1b",
+      "extractor_version": 5,
+      "excerpt_sha256": "37d3dcd79fa59a4e30ce031aa7eee70f13e36ebddec4870316660f61ba8bf7d0",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 2E — Related party transactions / Part 2E.2 — Related parties and financial benefits / section 229 Giving a financial benefit / subsection (2)"
+    },
+    {
+      "id": "corporate_related_party_examples",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The listed transactions are examples of giving a benefit. Other transactions may also qualify.",
+      "boolean_inputs": [
+        "financeOrProperty",
+        "assetTrade",
+        "lease",
+        "services",
+        "securitiesOrOption",
+        "obligationTakenOrReleased"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "financeOrProperty"
+          },
+          {
+            "var": "assetTrade"
+          },
+          {
+            "var": "lease"
+          },
+          {
+            "var": "services"
+          },
+          {
+            "var": "securitiesOrOption"
+          },
+          {
+            "var": "obligationTakenOrReleased"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "229",
+      "provision_key": "v3:ac3faab059632decea60abb458a8ccbd88bc25178cb3269166239d7b9168ff1b",
+      "extractor_version": 5,
+      "excerpt_sha256": "37d3dcd79fa59a4e30ce031aa7eee70f13e36ebddec4870316660f61ba8bf7d0",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 2E — Related party transactions / Part 2E.2 — Related parties and financial benefits / section 229 Giving a financial benefit / subsection (3)"
+    },
+    {
+      "id": "corporate_related_party_duties",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Chapter authorisation or member approval alone does not relieve directors of statutory or fiduciary duties. The rule identifies the non-relief grounds, not a breach.",
+      "boolean_inputs": [
+        "transactionAuthorised",
+        "memberApproved"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "transactionAuthorised"
+          },
+          {
+            "var": "memberApproved"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "230",
+      "provision_key": "v3:c78f1160d1b4e52ff9e16800f5add14b71adcf7066446ff3711a558651b044b7",
+      "extractor_version": 5,
+      "excerpt_sha256": "b78a0877e6bf7287ab8a4f2dd089d2035107f03ec351bd5f91955053990a24ae",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 2E — Related party transactions / Part 2E.3 — Interaction with other rules / section 230 General duties still apply"
+    },
+    {
+      "id": "corporate_related_party_membership",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Membership arises on registration, by later agreement and entry on the register, or under section 167.",
+      "boolean_inputs": [
+        "memberOnRegistration",
+        "agreedAfterRegistration",
+        "enteredOnRegister",
+        "memberUnder167"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "memberOnRegistration"
+          },
+          {
+            "and": [
+              {
+                "var": "agreedAfterRegistration"
+              },
+              {
+                "var": "enteredOnRegister"
+              }
+            ]
+          },
+          {
+            "var": "memberUnder167"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "231",
+      "provision_key": "v3:6469da094f8ed4795f5aaa07b83b806062aabcf62148c60ee3816fd68bfcd20b",
+      "extractor_version": 5,
+      "excerpt_sha256": "06ec09b656576d7269e46e45cade9c0818842eeff37dcb9067e5ec2693de195b",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 2F — Members’ rights and remedies / section 231 Membership of a company"
     }
   ]
 }

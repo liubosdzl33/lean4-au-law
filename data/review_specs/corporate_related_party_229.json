@@ -1,0 +1,127 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "229",
+  "provision_key": "v3:ac3faab059632decea60abb458a8ccbd88bc25178cb3269166239d7b9168ff1b",
+  "provision_sha256": "37d3dcd79fa59a4e30ce031aa7eee70f13e36ebddec4870316660f61ba8bf7d0",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "229": {
+      "start": 0,
+      "end": 1297,
+      "sha256": "37d3dcd79fa59a4e30ce031aa7eee70f13e36ebddec4870316660f61ba8bf7d0"
+    },
+    "229(1)": {
+      "start": 31,
+      "end": 444,
+      "sha256": "aa2066d69526d57760c32f18fb7ce35c4d81a88bbeef4ae50020245981f94c26"
+    },
+    "229(2)": {
+      "start": 445,
+      "end": 833,
+      "sha256": "92fd267cb88c1ad11202938183a8ff04e29633139872de016c77baeb0a17c2d0"
+    },
+    "229(3)": {
+      "start": 834,
+      "end": 1297,
+      "sha256": "004d0e5e59fc5da6b88bc31c901a0ab1a7184598b3f3bb67b0cdcc9aa5de3a3a"
+    }
+  },
+  "rules": [
+    {
+      "id": "corporate_related_party_interpretation",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "broadReading",
+        "substanceOverForm",
+        "considerationDisregarded"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "broadReading"
+          },
+          {
+            "var": "substanceOverForm"
+          },
+          {
+            "var": "considerationDisregarded"
+          }
+        ]
+      },
+      "review_note": "The interpretive directions require a broad reading, economic and commercial substance over legal form, and disregard of consideration, even if adequate.",
+      "passage_ids": [
+        "229(1)"
+      ]
+    },
+    {
+      "id": "corporate_related_party_included",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "indirect",
+        "informalOrNonbinding",
+        "nonMonetaryAdvantage"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "indirect"
+          },
+          {
+            "var": "informalOrNonbinding"
+          },
+          {
+            "var": "nonMonetaryAdvantage"
+          }
+        ]
+      },
+      "review_note": "Indirect benefits, informal or non-binding agreements and non-monetary advantages are included examples. False does not establish no benefit.",
+      "passage_ids": [
+        "229(2)"
+      ]
+    },
+    {
+      "id": "corporate_related_party_examples",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "financeOrProperty",
+        "assetTrade",
+        "lease",
+        "services",
+        "securitiesOrOption",
+        "obligationTakenOrReleased"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "financeOrProperty"
+          },
+          {
+            "var": "assetTrade"
+          },
+          {
+            "var": "lease"
+          },
+          {
+            "var": "services"
+          },
+          {
+            "var": "securitiesOrOption"
+          },
+          {
+            "var": "obligationTakenOrReleased"
+          }
+        ]
+      },
+      "review_note": "The listed transactions are examples of giving a benefit. Other transactions may also qualify.",
+      "passage_ids": [
+        "229(3)"
+      ]
+    }
+  ]
+}

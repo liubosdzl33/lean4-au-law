@@ -501,6 +501,22 @@ abbrev corporate_approval_strict_liability := LeanAuLaw.Commonwealth.Generated.R
 abbrev corporate_approval_resolution_lodgement := LeanAuLaw.Commonwealth.Generated.ReviewedRules.corporate_approval_resolution_lodgement
 /- Section 227; extracted text ea9ae32b244ed596808b425b95c607cccab757b1500f8daab32d8c5eae7b869d. -/
 abbrev corporate_approval_court_declaration := LeanAuLaw.Commonwealth.Generated.ReviewedRules.corporate_approval_court_declaration
+/- Section 228; extracted text e75153aa072a56da41acfd3250d148499d133db6cbb4e14d70b3f0abc2da10db. -/
+abbrev corporate_related_party_concert := LeanAuLaw.Commonwealth.Generated.ReviewedRules.corporate_related_party_concert
+abbrev corporate_related_party_controlled := LeanAuLaw.Commonwealth.Generated.ReviewedRules.corporate_related_party_controlled
+abbrev corporate_related_party_controller := LeanAuLaw.Commonwealth.Generated.ReviewedRules.corporate_related_party_controller
+abbrev corporate_related_party_director := LeanAuLaw.Commonwealth.Generated.ReviewedRules.corporate_related_party_director
+abbrev corporate_related_party_future := LeanAuLaw.Commonwealth.Generated.ReviewedRules.corporate_related_party_future
+abbrev corporate_related_party_previous := LeanAuLaw.Commonwealth.Generated.ReviewedRules.corporate_related_party_previous
+abbrev corporate_related_party_relative := LeanAuLaw.Commonwealth.Generated.ReviewedRules.corporate_related_party_relative
+/- Section 229; extracted text 37d3dcd79fa59a4e30ce031aa7eee70f13e36ebddec4870316660f61ba8bf7d0. -/
+abbrev corporate_related_party_examples := LeanAuLaw.Commonwealth.Generated.ReviewedRules.corporate_related_party_examples
+abbrev corporate_related_party_included := LeanAuLaw.Commonwealth.Generated.ReviewedRules.corporate_related_party_included
+abbrev corporate_related_party_interpretation := LeanAuLaw.Commonwealth.Generated.ReviewedRules.corporate_related_party_interpretation
+/- Section 230; extracted text b78a0877e6bf7287ab8a4f2dd089d2035107f03ec351bd5f91955053990a24ae. -/
+abbrev corporate_related_party_duties := LeanAuLaw.Commonwealth.Generated.ReviewedRules.corporate_related_party_duties
+/- Section 231; extracted text 06ec09b656576d7269e46e45cade9c0818842eeff37dcb9067e5ec2693de195b. -/
+abbrev corporate_related_party_membership := LeanAuLaw.Commonwealth.Generated.ReviewedRules.corporate_related_party_membership
 /- Section 232; extracted text 9f491773e830393f47d2bda32546cd456b11aefdf1bb132159cbfad0a23422bf. -/
 abbrev corp_oppression_grounds := LeanAuLaw.Commonwealth.Generated.ReviewedRules.corp_oppression_grounds
 abbrev corp_oppression_subject := LeanAuLaw.Commonwealth.Generated.ReviewedRules.corp_oppression_subject

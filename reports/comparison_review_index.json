@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "summary": {
-    "reports": 161,
-    "counted_rows": 1294,
-    "assignments": 28621,
-    "disagreements": 9219,
-    "reports_with_disagreements": 124,
+    "reports": 162,
+    "counted_rows": 1297,
+    "assignments": 28645,
+    "disagreements": 9225,
+    "reports_with_disagreements": 125,
     "uncounted_rows": 258,
     "unbound_rows": 29,
     "unsupported_containers": 0
@@ -750,6 +750,30 @@
           "label": "reports/candidates/corporate_oppression/corp-oppression-234-asic.json",
           "assignments": 128,
           "disagreements": 98
+        }
+      ],
+      "container": "list"
+    },
+    {
+      "file": "corporate_related_party_comparisons.json",
+      "sha256": "1863c683675ace930c2e1064b0ba76fcb79be67637234285561b834777542571",
+      "counted_rows": 3,
+      "assignments": 24,
+      "disagreements": 6,
+      "uncounted_rows": 0,
+      "unbound_rows": 0,
+      "disagreement_rows": [
+        {
+          "row": 2,
+          "label": "228_6",
+          "assignments": 4,
+          "disagreements": 2
+        },
+        {
+          "row": 3,
+          "label": "231",
+          "assignments": 16,
+          "disagreements": 4
         }
       ],
       "container": "list"

@@ -12,7 +12,7 @@
     "corporate_benefit_216.json": "3e3b53ac042599ccf48d182b348ca196530bf3086296a117368d858b5d045b63"
   },
   "model_sha256": "54fa3a2cb3f3286fe4f6bfc99bf00efe590a59cf729fb785af2d948ec6ec46d0",
-  "generated_sha256": "4400fb1888d33e313e1ebaa11a527e8a03129f07209b6a41f27b2f329c7b78a5",
+  "generated_sha256": "883f1ac038d4fadf0fda6c6164159be2cb68e892b15fbbf9e156e729091a6566",
   "cases": {
     "approval": 8,
     "contract": 16,

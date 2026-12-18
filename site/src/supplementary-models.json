@@ -236,5 +236,12 @@
     "source_pins": "data/corporate_approval_source.json",
     "model_path": "LeanAuLaw/Commonwealth/CorporateMemberApproval.lean",
     "label": "Member approval"
+  },
+  {
+    "source_key": "corporations-act-2001",
+    "version_id": "C2026C00545",
+    "source_pins": "data/corporate_related_party_source.json",
+    "model_path": "LeanAuLaw/Commonwealth/CorporateRelatedParty.lean",
+    "label": "Related-party classification"
   }
 ]

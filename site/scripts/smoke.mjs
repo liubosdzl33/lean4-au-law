@@ -216,6 +216,11 @@ try {
   await page.getByRole('searchbox', { name: 'Find in this file' }).fill('def satisfiesWithRoutes');
   await page.getByRole('button', { name: 'Next match' }).click();
   await page.locator('.selected-line').getByText(/def satisfiesWithRoutes/).waitFor();
+  await page.goto(base + '#/laws/corporations-act-2001%3AC2026C00545');
+  await page.getByRole('link', { name: 'Related-party classification →' }).click();
+  await page.getByRole('searchbox', { name: 'Find in this file' }).fill('def related228');
+  await page.getByRole('button', { name: 'Next match' }).click();
+  await page.locator('.selected-line').getByText(/def related228/).waitFor();
   await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Laws', exact: true }).click();
   await page.getByRole('searchbox', { name: 'Search laws' }).fill('A New Tax System (Goods and Services Tax) Act 1999');
   await page.locator('.law-table tbody tr').getByRole('link', { name: 'A New Tax System (Goods and Services Tax) Act 1999', exact: true }).click();

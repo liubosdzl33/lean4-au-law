@@ -6577,6 +6577,100 @@
               "sha256": "a7a4afe56bd89a4736998aa82e77f3f26cf4e0700d9411ccd923b0ce40823b54"
             }
           }
+        },
+        "228": {
+          "provision_key": "v3:62e86b362d7ca0d58db4f8d961a304685e24945f58e5ed7ec5d41521839d21d7",
+          "text_sha256": "e75153aa072a56da41acfd3250d148499d133db6cbb4e14d70b3f0abc2da10db",
+          "passages": {
+            "228": {
+              "start": 0,
+              "end": 1870,
+              "sha256": "e75153aa072a56da41acfd3250d148499d133db6cbb4e14d70b3f0abc2da10db"
+            },
+            "228(1)": {
+              "start": 41,
+              "end": 155,
+              "sha256": "8a0c066f3a670ba064d46612102049d75469edcda3663b8d1dd24571ad5a79ec"
+            },
+            "228(2)": {
+              "start": 156,
+              "end": 571,
+              "sha256": "867a6204f1f49af2e5127d92d07e4135931965363fbc08997b994d2720d7d82a"
+            },
+            "228(3)": {
+              "start": 572,
+              "end": 755,
+              "sha256": "0e593df0766014152f3926fe887c4ddac51834c69563494c96d43c1a0876fa89"
+            },
+            "228(4)": {
+              "start": 756,
+              "end": 977,
+              "sha256": "8bb5f3e4b132c9a5e1f37722fa026c1f323c9e4420788d6ec7d301e457120c52"
+            },
+            "228(5)": {
+              "start": 978,
+              "end": 1286,
+              "sha256": "536a0ce86b1701275e755fb2b299af921011b30912c6f72b9af0b5a8f19deaa5"
+            },
+            "228(6)": {
+              "start": 1287,
+              "end": 1607,
+              "sha256": "05c8100d1f0a59bfd0e5629d2fecb6029fc3a6a64b4df6ba0d87c8824ffb9e69"
+            },
+            "228(7)": {
+              "start": 1608,
+              "end": 1870,
+              "sha256": "d19e8ac33f0eb0ad92c2c7350c12d944ec0303c66212dffaa2cb34c687340cbd"
+            }
+          }
+        },
+        "229": {
+          "provision_key": "v3:ac3faab059632decea60abb458a8ccbd88bc25178cb3269166239d7b9168ff1b",
+          "text_sha256": "37d3dcd79fa59a4e30ce031aa7eee70f13e36ebddec4870316660f61ba8bf7d0",
+          "passages": {
+            "229": {
+              "start": 0,
+              "end": 1297,
+              "sha256": "37d3dcd79fa59a4e30ce031aa7eee70f13e36ebddec4870316660f61ba8bf7d0"
+            },
+            "229(1)": {
+              "start": 31,
+              "end": 444,
+              "sha256": "aa2066d69526d57760c32f18fb7ce35c4d81a88bbeef4ae50020245981f94c26"
+            },
+            "229(2)": {
+              "start": 445,
+              "end": 833,
+              "sha256": "92fd267cb88c1ad11202938183a8ff04e29633139872de016c77baeb0a17c2d0"
+            },
+            "229(3)": {
+              "start": 834,
+              "end": 1297,
+              "sha256": "004d0e5e59fc5da6b88bc31c901a0ab1a7184598b3f3bb67b0cdcc9aa5de3a3a"
+            }
+          }
+        },
+        "230": {
+          "provision_key": "v3:c78f1160d1b4e52ff9e16800f5add14b71adcf7066446ff3711a558651b044b7",
+          "text_sha256": "b78a0877e6bf7287ab8a4f2dd089d2035107f03ec351bd5f91955053990a24ae",
+          "passages": {
+            "230": {
+              "start": 0,
+              "end": 344,
+              "sha256": "b78a0877e6bf7287ab8a4f2dd089d2035107f03ec351bd5f91955053990a24ae"
+            }
+          }
+        },
+        "231": {
+          "provision_key": "v3:6469da094f8ed4795f5aaa07b83b806062aabcf62148c60ee3816fd68bfcd20b",
+          "text_sha256": "06ec09b656576d7269e46e45cade9c0818842eeff37dcb9067e5ec2693de195b",
+          "passages": {
+            "231": {
+              "start": 0,
+              "end": 409,
+              "sha256": "06ec09b656576d7269e46e45cade9c0818842eeff37dcb9067e5ec2693de195b"
+            }
+          }
         }
       },
       "rule_passages": {
@@ -8838,6 +8932,42 @@
         ],
         "corporate_approval_court_declaration": [
           "227(1)"
+        ],
+        "corporate_related_party_controller": [
+          "228(1)"
+        ],
+        "corporate_related_party_director": [
+          "228(2)"
+        ],
+        "corporate_related_party_relative": [
+          "228(3)"
+        ],
+        "corporate_related_party_controlled": [
+          "228(4)"
+        ],
+        "corporate_related_party_previous": [
+          "228(5)"
+        ],
+        "corporate_related_party_future": [
+          "228(6)"
+        ],
+        "corporate_related_party_concert": [
+          "228(7)"
+        ],
+        "corporate_related_party_interpretation": [
+          "229(1)"
+        ],
+        "corporate_related_party_included": [
+          "229(2)"
+        ],
+        "corporate_related_party_examples": [
+          "229(3)"
+        ],
+        "corporate_related_party_duties": [
+          "230"
+        ],
+        "corporate_related_party_membership": [
+          "231"
         ]
       }
     },

@@ -1,0 +1,108 @@
+{
+  "drafts_sha256": "42bc8fc163933be2b72ebb8b1b485ec671f571e03ece2b3f000da1d3edaa5a52",
+  "model_sha256": "0306489782f419285d6c79a3bf08f6c32bff509d890928f0c0e9c4cc126bec98",
+  "checks_sha256": "efabbd58451799039082d37a9ed48baea9ebcc474696288eb2479c5b3f0d74a1",
+  "comparisons": [
+    {
+      "section": "228_4",
+      "status": "compared",
+      "cases": 4,
+      "disagreements": 0,
+      "witnesses": [],
+      "usage": {
+        "attempts": 1,
+        "prompt_tokens": 343,
+        "generated_tokens": 193,
+        "elapsed_ms": 2310.63,
+        "attempts_without_usage": 0
+      }
+    },
+    {
+      "section": "228_6",
+      "status": "compared",
+      "cases": 4,
+      "disagreements": 2,
+      "witnesses": [
+        {
+          "inputs": {
+            "believes_likely_under_1_to_4": false,
+            "reasonable_grounds_likely_under_1_to_4": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "believes_likely_under_1_to_4": true,
+            "reasonable_grounds_likely_under_1_to_4": false
+          },
+          "draft": false,
+          "model": true
+        }
+      ],
+      "usage": {
+        "attempts": 1,
+        "prompt_tokens": 362,
+        "generated_tokens": 186,
+        "elapsed_ms": 2634.39,
+        "attempts_without_usage": 0
+      }
+    },
+    {
+      "section": "231",
+      "status": "compared",
+      "cases": 16,
+      "disagreements": 4,
+      "witnesses": [
+        {
+          "inputs": {
+            "member_on_registration": false,
+            "agreed_after_registration": true,
+            "entered_on_register": true,
+            "member_under_167": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "member_on_registration": true,
+            "agreed_after_registration": false,
+            "entered_on_register": false,
+            "member_under_167": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "member_on_registration": true,
+            "agreed_after_registration": false,
+            "entered_on_register": true,
+            "member_under_167": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "member_on_registration": true,
+            "agreed_after_registration": true,
+            "entered_on_register": false,
+            "member_under_167": false
+          },
+          "draft": false,
+          "model": true
+        }
+      ],
+      "usage": {
+        "attempts": 1,
+        "prompt_tokens": 392,
+        "generated_tokens": 253,
+        "elapsed_ms": 3623.39,
+        "attempts_without_usage": 0
+      }
+    }
+  ],
+  "limits": "Inputs are mapped positionally to the named reviewed screens. Drafts remain unreviewed and legal findings are supplied."
+}

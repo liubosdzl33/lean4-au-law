@@ -1,9 +1,9 @@
 # Trust capital gains interaction checks
 
-The [195 generated checks](trust_capital_gains_checks.json) cover selected
+The [235 generated checks](trust_capital_gains_checks.json) cover selected
 Subdivision 115-C rules. The [interaction examples](../examples/TrustCapitalGainsInteraction.lean)
-connect specific entitlement, share, attribution, gross-up and the resident
-trustee choice. The [model](../LeanAuLaw/Commonwealth/TrustCapitalGains.lean)
+connect specific entitlement, share, attribution, gross-up, the resident
+trustee choice and beneficiary statements. The [model](../LeanAuLaw/Commonwealth/TrustCapitalGains.lean)
 uses supplied statutory findings and exact rational amounts.
 
 ## Findings
@@ -17,7 +17,8 @@ displaces sections 115-215 and 115-220.
 
 These examples check the interaction of selected definitions. They do not
 establish a legal conflict or determine factual entitlement. Indexation
-reworking and section 115-235 remain outside this model.
+reworking remains outside this model. Section 115-235 checks the supplied
+determination, reporting exception, statement contents and delivery timing.
 
 ## Potential section 115-222 issue
 

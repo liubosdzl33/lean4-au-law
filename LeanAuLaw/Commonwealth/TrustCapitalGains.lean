@@ -77,6 +77,25 @@ theorem alignedStepsHaveOneMultiplier (step smallBusiness : Bool) :
 example : multipliers99A false true false = [1, 2] := by decide
 example : multipliers99A true false false = [] := by decide
 
+/-- Section 115-235(1) and (3). The determination must cover the trust
+and the beneficiary must make a gain under section 115-215(3). A report
+given or required under Schedule 1 section 393-10 removes the duty. -/
+def statementRequired235 (determinationCoversTrust beneficiaryMakesGain
+    reportGivenOrRequired : Bool) : Bool :=
+  determinationCoversTrust && beneficiaryMakesGain && !reportGivenOrRequired
+
+structure StatementFindings where
+  approvedForm : Bool
+  eachGainAmount : Bool
+  gainCategories : Bool
+  effect215AndApplicable225 : Bool
+  deliveredWithinDeterminationPeriod : Bool
+
+/-- The content requirements in subsection (2) and delivery under (1). -/
+def statementComplies235 (f : StatementFindings) : Bool :=
+  f.approvedForm && f.eachGainAmount && f.gainCategories &&
+    f.effect215AndApplicable225 && f.deliveredWithinDeterminationPeriod
+
 /-- Section 115-220(1) uses a hypothetical present entitlement. -/
 def applies220 (isTrustee hypotheticalSection98Liability : Bool) : Bool :=
   isTrustee && hypotheticalSection98Liability

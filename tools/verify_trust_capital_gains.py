@@ -20,7 +20,7 @@ PINS = ROOT / "data/trust_capital_gains_source.json"
 EVIDENCE = ROOT / "data/trust_capital_gains_evidence.json"
 REPORT = ROOT / "reports/trust_capital_gains_checks.json"
 MODEL = ROOT / "LeanAuLaw/Commonwealth/TrustCapitalGains.lean"
-LABELS = ("115-210", "115-215", "115-220", "115-222", "115-225", "115-227", "115-228", "115-230")
+LABELS = ("115-210", "115-215", "115-220", "115-222", "115-225", "115-227", "115-228", "115-230", "115-235")
 
 
 def digest(data):
@@ -60,6 +60,14 @@ def checks():
         add(f"applies210 {lit(a)} {lit(b)}", lit(a and not b))
         add(f"discountCharacter215 {lit(a)} {lit(b)}", lit(a and b))
         add(f"applies220 {lit(a)} {lit(b)}", lit(a and b))
+    for covers, gain, report in product((False, True), repeat=3):
+        add(f"statementRequired235 {lit(covers)} {lit(gain)} {lit(report)}",
+            lit(covers and gain and not report))
+    fields = ("approvedForm", "eachGainAmount", "gainCategories",
+              "effect215AndApplicable225", "deliveredWithinDeterminationPeriod")
+    for bits in product((False, True), repeat=len(fields)):
+        record = "({ " + ", ".join(f"{k} := {lit(v)}" for k, v in zip(fields, bits)) + " } : StatementFindings)"
+        add(f"statementComplies235 {record}", lit(all(bits)))
     for trustee, applies99a in product((False, True), repeat=2):
         add(f"route99 {lit(trustee)} {lit(applies99a)}", lit(trustee and not applies99a))
         add(f"route99A {lit(trustee)} {lit(applies99a)}", lit(trustee and applies99a))

@@ -24,3 +24,9 @@ example : choiceEffective230 { elected with residentTrust := false } = false := 
 example : multipliers99A false true false = [1, 2] := by decide
 example : multipliers99A true false false = [] := by decide
 example : multipliers99A true true false = [2] := by decide
+
+example : statementRequired235 true true false = true := by decide
+example : statementRequired235 true true true = false := by decide
+example : statementComplies235
+    { approvedForm := true, eachGainAmount := true, gainCategories := true,
+      effect215AndApplicable225 := true, deliveredWithinDeterminationPeriod := false } = false := by decide

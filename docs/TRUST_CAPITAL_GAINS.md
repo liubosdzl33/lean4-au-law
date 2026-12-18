@@ -16,13 +16,15 @@ adjusted Division 6 percentage. Section 115-225 attributes a portion of the
 remaining gain and adjusts it when net income falls short of the specified
 sum. Sections 115-215, 115-220 and 115-222 then apply distinct beneficiary and trustee
 rules. An effective section 115-230 choice displaces those two sections and
-specifically entitles the trustee to the whole gain.
+specifically entitles the trustee to the whole gain. Section 115-235 covers
+beneficiary statements under a Commissioner determination and the reporting
+exception for Schedule 1 section 393-10.
 
 Amounts use exact rational arithmetic. The caller supplies findings about
 trust terms, records, residency, liabilities, financial benefits and the
 prior method statement. The indexation reworking under section 115-225(4)
 to (6) must be performed before supplying the remaining amount. The model
-does not determine these findings or implement section 115-235. Section 115-222
+does not determine these findings or the contents of a Commissioner determination. Section 115-222
 returns all matching multipliers to expose possible overlaps or gaps in the
 published step references.
 An absent result signals an invalid or unresolved denominator or amount.

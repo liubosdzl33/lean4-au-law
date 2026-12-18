@@ -384,6 +384,11 @@ jobs:
         run: |
           python3 tools/check_privacy_access.py --check --verify-lean
           python3 -m tools.compare_privacy_access --check --verify-lean
+      - name: Check amendment, appointment and FOI access gates
+        run: |
+          python3 tools/check_acts_administration.py --check --verify-lean
+          python3 tools/check_foi_access.py --check --verify-lean
+          python3 tools/link_existing_reviewed_rules.py --spec data/source_link_migrations/tax_loss_36_10.json --check-metadata
       - name: Check configured rule interactions
         run: python3 tools/check_rule_conflicts.py --check
       - name: Check Queensland draft comparisons against Lean

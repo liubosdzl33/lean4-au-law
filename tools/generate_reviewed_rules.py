@@ -478,8 +478,16 @@ def validate_rule(rule: dict, source_by_key: dict[str, dict]) -> None:
         if not re.fullmatch(r"v3:[0-9a-f]{64}", rule["provision_key"]):
             raise ValueError("reviewed taxable-income rules require a v3 provision key")
     if rule["kind"] == "reviewed_tax_loss":
-        if rule["extractor_version"] != 3:
-            raise ValueError("reviewed tax-loss rules must use schedule-aware extractor version 3")
+        # The linked 36-10 migration verified identical text under v3 and v5.
+        # Keep v5 restricted to that exact source and provision.
+        linked_v5 = (
+            rule["extractor_version"] == 5
+            and rule["provision_key"] == "v3:5ea6974a3af98ba79dbaaa830492912837bdab0d5009bef7fab55bc6d74b1225"
+            and rule["excerpt_sha256"] == "1f680d22c21767b8db8fb3cffe1aeb6ec5ea2add03f55b8984e995a12ba94072"
+            and source_by_key[rule["source_key"]]["sha256"] == "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba"
+        )
+        if rule["extractor_version"] != 3 and not linked_v5:
+            raise ValueError("reviewed tax-loss rules require v3 or the source-verified v5 migration")
         if not re.fullmatch(r"v3:[0-9a-f]{64}", rule["provision_key"]):
             raise ValueError("reviewed tax-loss rules require a v3 provision key")
     if rule["kind"] == "acl_s18_scope":

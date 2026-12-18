@@ -1,15 +1,15 @@
 {
-  "created_at_utc": "2026-12-18T05:10:50.301065+00:00",
-  "manifest_sha256": "d400bf564f6a678c55521271645209f4c0e64131862786089e8d6155711b713a",
-  "ledger_sha256": "7b8dcc64f8e9e741da08325af949f7caa518d25a5ae72e6310311a6472819a35",
+  "created_at_utc": "2026-12-18T05:37:28.296439+00:00",
+  "manifest_sha256": "777b5b37e0452c7998e50f8348c14b278a02973c7e3bf06bed2a2c0b52500ad8",
+  "ledger_sha256": "edab26d61264363ead8bafa084a3c975f7086901230369eabb1f4c73ab9d2031",
   "extractor_version": 5,
-  "source_count": 24,
+  "source_count": 25,
   "summary": {
-    "extracted_headings": 25180,
-    "headings_with_matching_rules": 1621,
-    "headings_without_matching_rules": 23559,
-    "reviewed_rules": 6043,
-    "matched_rules": 6043,
+    "extracted_headings": 25386,
+    "headings_with_matching_rules": 1628,
+    "headings_without_matching_rules": 23758,
+    "reviewed_rules": 6057,
+    "matched_rules": 6057,
     "unmatched_rules": 0
   },
   "sources": [
@@ -18,10 +18,10 @@
       "version_id": "C2026C00117",
       "sha256": "0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d",
       "extracted_headings": 83,
-      "headings_with_matching_rules": 28,
-      "headings_without_matching_rules": 55,
-      "reviewed_rules": 86,
-      "matched_rules": 86,
+      "headings_with_matching_rules": 32,
+      "headings_without_matching_rules": 51,
+      "reviewed_rules": 92,
+      "matched_rules": 92,
       "unmatched_rule_ids": []
     },
     {
@@ -275,6 +275,17 @@
       "headings_without_matching_rules": 369,
       "reviewed_rules": 850,
       "matched_rules": 850,
+      "unmatched_rule_ids": []
+    },
+    {
+      "source_key": "freedom-of-information-act-1982",
+      "version_id": "C2026C00433",
+      "sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e",
+      "extracted_headings": 206,
+      "headings_with_matching_rules": 3,
+      "headings_without_matching_rules": 203,
+      "reviewed_rules": 8,
+      "matched_rules": 8,
       "unmatched_rule_ids": []
     }
   ],

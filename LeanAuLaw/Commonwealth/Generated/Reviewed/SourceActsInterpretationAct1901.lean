@@ -1612,6 +1612,129 @@ theorem aia_repeal_no_revival_existing_depends_on_inForceOrExistingAtChange :
 theorem aia_repeal_no_revival_existing_rejecting_assignment :
     aia_repeal_no_revival_existing false false = false := rfl
 
+/- Reviewed on 2026-12-18. Subsection 11A(1) directs letter-by-letter alphabetical insertion of a definition when the position is unspecified.
+   Source: Acts Interpretation Act 1901, C2026C00117, Part 4 — Amendment, repeal and expiry of Acts / section 11A Inserting definitions into provisions or inserting items into lists or tables.
+   Source URL: https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub
+   Source SHA-256: 0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d
+   Extracted provision SHA-256: d3fece49c6d008dbb4433d8785349664f20f854c3884502fe59ce575c74ab335. -/
+def aia_insert_definition_alphabetically (amendingActInsertsDefinition positionSpecified : Bool) : Bool :=
+  (amendingActInsertsDefinition && (!positionSpecified))
+theorem aia_insert_definition_alphabetically_satisfying_assignment :
+    aia_insert_definition_alphabetically true false = true := rfl
+theorem aia_insert_definition_alphabetically_depends_on_amendingActInsertsDefinition :
+    (aia_insert_definition_alphabetically false false = false) ∧
+      aia_insert_definition_alphabetically true false = true := by constructor <;> rfl
+theorem aia_insert_definition_alphabetically_depends_on_positionSpecified :
+    (aia_insert_definition_alphabetically true false = true) ∧
+      aia_insert_definition_alphabetically true true = false := by constructor <;> rfl
+theorem aia_insert_definition_alphabetically_rejecting_assignment :
+    aia_insert_definition_alphabetically false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection 11A(2) requires an unspecified position and a list or table previously arranged alphabetically.
+   Source: Acts Interpretation Act 1901, C2026C00117, Part 4 — Amendment, repeal and expiry of Acts / section 11A Inserting definitions into provisions or inserting items into lists or tables.
+   Source URL: https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub
+   Source SHA-256: 0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d
+   Extracted provision SHA-256: d3fece49c6d008dbb4433d8785349664f20f854c3884502fe59ce575c74ab335. -/
+def aia_insert_item_alphabetically (amendingActInsertsItem positionSpecified previouslyAlphabetical : Bool) : Bool :=
+  (amendingActInsertsItem && (!positionSpecified) && previouslyAlphabetical)
+theorem aia_insert_item_alphabetically_satisfying_assignment :
+    aia_insert_item_alphabetically true false true = true := rfl
+theorem aia_insert_item_alphabetically_depends_on_amendingActInsertsItem :
+    (aia_insert_item_alphabetically false false true = false) ∧
+      aia_insert_item_alphabetically true false true = true := by constructor <;> rfl
+theorem aia_insert_item_alphabetically_depends_on_positionSpecified :
+    (aia_insert_item_alphabetically true false true = true) ∧
+      aia_insert_item_alphabetically true true true = false := by constructor <;> rfl
+theorem aia_insert_item_alphabetically_depends_on_previouslyAlphabetical :
+    (aia_insert_item_alphabetically true false false = false) ∧
+      aia_insert_item_alphabetically true false true = true := by constructor <;> rfl
+theorem aia_insert_item_alphabetically_rejecting_assignment :
+    aia_insert_item_alphabetically false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection 11B(1) requires an amending Act to be construed with the other Act as part of it.
+   Source: Acts Interpretation Act 1901, C2026C00117, Part 4 — Amendment, repeal and expiry of Acts / section 11B Amending Act to be construed with amended Act.
+   Source URL: https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub
+   Source SHA-256: 0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d
+   Extracted provision SHA-256: 45a473d1738e4557dbac2344bebafa6a8260144d0bc9ef06e8896b3a86a62fd5. -/
+def aia_construe_amending_with_principal (actAmendsAnother : Bool) : Bool :=
+  actAmendsAnother
+theorem aia_construe_amending_with_principal_satisfying_assignment :
+    aia_construe_amending_with_principal true = true := rfl
+theorem aia_construe_amending_with_principal_depends_on_actAmendsAnother :
+    (aia_construe_amending_with_principal false = false) ∧
+      aia_construe_amending_with_principal true = true := by constructor <;> rfl
+theorem aia_construe_amending_with_principal_rejecting_assignment :
+    aia_construe_amending_with_principal false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection 11B(2) carries the particular meaning into the related non-amending provision. Subsection (3) preserves the independent operation of (1).
+   Source: Acts Interpretation Act 1901, C2026C00117, Part 4 — Amendment, repeal and expiry of Acts / section 11B Amending Act to be construed with amended Act.
+   Source URL: https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub
+   Source SHA-256: 0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d
+   Extracted provision SHA-256: 45a473d1738e4557dbac2344bebafa6a8260144d0bc9ef06e8896b3a86a62fd5. -/
+def aia_nonamending_term_meaning (actAmendsPrincipal provisionDoesNotAmend relatesToOtherProvisionAmendment termHasParticularPrincipalMeaning : Bool) : Bool :=
+  (actAmendsPrincipal && provisionDoesNotAmend && relatesToOtherProvisionAmendment && termHasParticularPrincipalMeaning)
+theorem aia_nonamending_term_meaning_satisfying_assignment :
+    aia_nonamending_term_meaning true true true true = true := rfl
+theorem aia_nonamending_term_meaning_depends_on_actAmendsPrincipal :
+    (aia_nonamending_term_meaning false true true true = false) ∧
+      aia_nonamending_term_meaning true true true true = true := by constructor <;> rfl
+theorem aia_nonamending_term_meaning_depends_on_provisionDoesNotAmend :
+    (aia_nonamending_term_meaning true false true true = false) ∧
+      aia_nonamending_term_meaning true true true true = true := by constructor <;> rfl
+theorem aia_nonamending_term_meaning_depends_on_relatesToOtherProvisionAmendment :
+    (aia_nonamending_term_meaning true true false true = false) ∧
+      aia_nonamending_term_meaning true true true true = true := by constructor <;> rfl
+theorem aia_nonamending_term_meaning_depends_on_termHasParticularPrincipalMeaning :
+    (aia_nonamending_term_meaning true true true false = false) ∧
+      aia_nonamending_term_meaning true true true true = true := by constructor <;> rfl
+theorem aia_nonamending_term_meaning_rejecting_assignment :
+    aia_nonamending_term_meaning false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Section 33AA includes reappointment in an appointment power conferred by an Act, subject to contrary intention under section 2(2).
+   Source: Acts Interpretation Act 1901, C2026C00117, Part 7 — Powers, functions and duties / section 33AA Power to appoint includes power to reappoint.
+   Source URL: https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub
+   Source SHA-256: 0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d
+   Extracted provision SHA-256: 39a08c1887e4695d75543c367fbe5557ae5d11e87c117894ec3b376a8e2f928f. -/
+def aia_power_reappointment (actConfersAppointmentPower : Bool) : Bool :=
+  actConfersAppointmentPower
+theorem aia_power_reappointment_satisfying_assignment :
+    aia_power_reappointment true = true := rfl
+theorem aia_power_reappointment_depends_on_actConfersAppointmentPower :
+    (aia_power_reappointment false = false) ∧
+      aia_power_reappointment true = true := by constructor <;> rfl
+theorem aia_power_reappointment_rejecting_assignment :
+    aia_power_reappointment false = false := rfl
+
+/- Reviewed on 2026-12-18. Section 33AB protects acts from invalidity merely on the listed appointment grounds. It does not establish validity on other grounds.
+   Source: Acts Interpretation Act 1901, C2026C00117, Part 7 — Powers, functions and duties / section 33AB Validity of things done under appointments under Acts.
+   Source URL: https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub
+   Source SHA-256: 0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d
+   Extracted provision SHA-256: 9c4c7dcdc7700266923f4d4518c043cf554c72555af9301f6bde5ee0fa37d878. -/
+def aia_appointment_ground_protection (actByOrInRelationToPurportedAppointee occasionForAppointmentNotArisen appointmentDefectOrIrregularity appointmentCeased actingAppointment occasionToActNotArisenOrCeased : Bool) : Bool :=
+  (actByOrInRelationToPurportedAppointee && (occasionForAppointmentNotArisen || appointmentDefectOrIrregularity || appointmentCeased || (actingAppointment && occasionToActNotArisenOrCeased)))
+theorem aia_appointment_ground_protection_satisfying_assignment :
+    aia_appointment_ground_protection true false false false true true = true := rfl
+theorem aia_appointment_ground_protection_depends_on_actByOrInRelationToPurportedAppointee :
+    (aia_appointment_ground_protection false false false false true true = false) ∧
+      aia_appointment_ground_protection true false false false true true = true := by constructor <;> rfl
+theorem aia_appointment_ground_protection_depends_on_occasionForAppointmentNotArisen :
+    (aia_appointment_ground_protection true false false false false false = false) ∧
+      aia_appointment_ground_protection true true false false false false = true := by constructor <;> rfl
+theorem aia_appointment_ground_protection_depends_on_appointmentDefectOrIrregularity :
+    (aia_appointment_ground_protection true false false false false false = false) ∧
+      aia_appointment_ground_protection true false true false false false = true := by constructor <;> rfl
+theorem aia_appointment_ground_protection_depends_on_appointmentCeased :
+    (aia_appointment_ground_protection true false false false false false = false) ∧
+      aia_appointment_ground_protection true false false true false false = true := by constructor <;> rfl
+theorem aia_appointment_ground_protection_depends_on_actingAppointment :
+    (aia_appointment_ground_protection true false false false false true = false) ∧
+      aia_appointment_ground_protection true false false false true true = true := by constructor <;> rfl
+theorem aia_appointment_ground_protection_depends_on_occasionToActNotArisenOrCeased :
+    (aia_appointment_ground_protection true false false false true false = false) ∧
+      aia_appointment_ground_protection true false false false true true = true := by constructor <;> rfl
+theorem aia_appointment_ground_protection_rejecting_assignment :
+    aia_appointment_ground_protection false false false false false false = false := rfl
+
 def aia_s2g_single_corresponding_truth_table : List Bool :=
   (booleanAssignments 1).map (fun inputs =>
     match inputs with
@@ -2643,5 +2766,77 @@ theorem aia_repeal_no_revival_existing_input_assignments_are_distinct : (boolean
 theorem aia_repeal_no_revival_existing_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
 theorem aia_repeal_no_revival_existing_truth_table_true_count : booleanTrueCount aia_repeal_no_revival_existing_truth_table = 1 := by decide
 theorem aia_repeal_no_revival_existing_truth_table_false_count : booleanFalseCount aia_repeal_no_revival_existing_truth_table = 3 := by decide
+
+def aia_insert_definition_alphabetically_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [amendingActInsertsDefinition, positionSpecified] =>
+        aia_insert_definition_alphabetically amendingActInsertsDefinition positionSpecified
+    | _ => false)
+theorem aia_insert_definition_alphabetically_truth_table_row_count : aia_insert_definition_alphabetically_truth_table.length = 4 := by simp [aia_insert_definition_alphabetically_truth_table, booleanAssignments_length]
+theorem aia_insert_definition_alphabetically_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem aia_insert_definition_alphabetically_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem aia_insert_definition_alphabetically_truth_table_true_count : booleanTrueCount aia_insert_definition_alphabetically_truth_table = 1 := by decide
+theorem aia_insert_definition_alphabetically_truth_table_false_count : booleanFalseCount aia_insert_definition_alphabetically_truth_table = 3 := by decide
+
+def aia_insert_item_alphabetically_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [amendingActInsertsItem, positionSpecified, previouslyAlphabetical] =>
+        aia_insert_item_alphabetically amendingActInsertsItem positionSpecified previouslyAlphabetical
+    | _ => false)
+theorem aia_insert_item_alphabetically_truth_table_row_count : aia_insert_item_alphabetically_truth_table.length = 8 := by simp [aia_insert_item_alphabetically_truth_table, booleanAssignments_length]
+theorem aia_insert_item_alphabetically_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem aia_insert_item_alphabetically_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem aia_insert_item_alphabetically_truth_table_true_count : booleanTrueCount aia_insert_item_alphabetically_truth_table = 1 := by decide
+theorem aia_insert_item_alphabetically_truth_table_false_count : booleanFalseCount aia_insert_item_alphabetically_truth_table = 7 := by decide
+
+def aia_construe_amending_with_principal_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [actAmendsAnother] =>
+        aia_construe_amending_with_principal actAmendsAnother
+    | _ => false)
+theorem aia_construe_amending_with_principal_truth_table_row_count : aia_construe_amending_with_principal_truth_table.length = 2 := by simp [aia_construe_amending_with_principal_truth_table, booleanAssignments_length]
+theorem aia_construe_amending_with_principal_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem aia_construe_amending_with_principal_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem aia_construe_amending_with_principal_truth_table_true_count : booleanTrueCount aia_construe_amending_with_principal_truth_table = 1 := by decide
+theorem aia_construe_amending_with_principal_truth_table_false_count : booleanFalseCount aia_construe_amending_with_principal_truth_table = 1 := by decide
+
+def aia_nonamending_term_meaning_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [actAmendsPrincipal, provisionDoesNotAmend, relatesToOtherProvisionAmendment, termHasParticularPrincipalMeaning] =>
+        aia_nonamending_term_meaning actAmendsPrincipal provisionDoesNotAmend relatesToOtherProvisionAmendment termHasParticularPrincipalMeaning
+    | _ => false)
+theorem aia_nonamending_term_meaning_truth_table_row_count : aia_nonamending_term_meaning_truth_table.length = 16 := by simp [aia_nonamending_term_meaning_truth_table, booleanAssignments_length]
+theorem aia_nonamending_term_meaning_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem aia_nonamending_term_meaning_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem aia_nonamending_term_meaning_truth_table_true_count : booleanTrueCount aia_nonamending_term_meaning_truth_table = 1 := by decide
+theorem aia_nonamending_term_meaning_truth_table_false_count : booleanFalseCount aia_nonamending_term_meaning_truth_table = 15 := by decide
+
+def aia_power_reappointment_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [actConfersAppointmentPower] =>
+        aia_power_reappointment actConfersAppointmentPower
+    | _ => false)
+theorem aia_power_reappointment_truth_table_row_count : aia_power_reappointment_truth_table.length = 2 := by simp [aia_power_reappointment_truth_table, booleanAssignments_length]
+theorem aia_power_reappointment_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem aia_power_reappointment_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem aia_power_reappointment_truth_table_true_count : booleanTrueCount aia_power_reappointment_truth_table = 1 := by decide
+theorem aia_power_reappointment_truth_table_false_count : booleanFalseCount aia_power_reappointment_truth_table = 1 := by decide
+
+def aia_appointment_ground_protection_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [actByOrInRelationToPurportedAppointee, occasionForAppointmentNotArisen, appointmentDefectOrIrregularity, appointmentCeased, actingAppointment, occasionToActNotArisenOrCeased] =>
+        aia_appointment_ground_protection actByOrInRelationToPurportedAppointee occasionForAppointmentNotArisen appointmentDefectOrIrregularity appointmentCeased actingAppointment occasionToActNotArisenOrCeased
+    | _ => false)
+theorem aia_appointment_ground_protection_truth_table_row_count : aia_appointment_ground_protection_truth_table.length = 64 := by simp [aia_appointment_ground_protection_truth_table, booleanAssignments_length]
+theorem aia_appointment_ground_protection_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem aia_appointment_ground_protection_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem aia_appointment_ground_protection_truth_table_true_count : booleanTrueCount aia_appointment_ground_protection_truth_table = 29 := by decide
+theorem aia_appointment_ground_protection_truth_table_false_count : booleanFalseCount aia_appointment_ground_protection_truth_table = 35 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

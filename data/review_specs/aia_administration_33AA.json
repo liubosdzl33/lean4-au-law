@@ -1,0 +1,34 @@
+{
+  "source_key": "acts-interpretation-act-1901",
+  "version_id": "C2026C00117",
+  "source_sha256": "0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d",
+  "provision": "33AA",
+  "provision_key": "v3:5fde86d7781d863027b8871f0e8a86a39e1afd941333b44a09def3fdba5caa76",
+  "provision_sha256": "39a08c1887e4695d75543c367fbe5557ae5d11e87c117894ec3b376a8e2f928f",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "33AA": {
+      "start": 0,
+      "end": 175,
+      "sha256": "39a08c1887e4695d75543c367fbe5557ae5d11e87c117894ec3b376a8e2f928f"
+    }
+  },
+  "rules": [
+    {
+      "id": "aia_power_reappointment",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "actConfersAppointmentPower"
+      ],
+      "formula": {
+        "var": "actConfersAppointmentPower"
+      },
+      "review_note": "Section 33AA includes reappointment in an appointment power conferred by an Act, subject to contrary intention under section 2(2).",
+      "passage_ids": [
+        "33AA"
+      ]
+    }
+  ]
+}

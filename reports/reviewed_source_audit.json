@@ -1,11 +1,11 @@
 {
-  "created_at_utc": "2026-12-18T05:11:35.070194+00:00",
-  "ledger_sha256": "7b8dcc64f8e9e741da08325af949f7caa518d25a5ae72e6310311a6472819a35",
-  "manifest_sha256": "d400bf564f6a678c55521271645209f4c0e64131862786089e8d6155711b713a",
-  "checked_in_lean_sha256": "f8aa502d9469c0a6f63b25890374b131879cae998245fa26e77c7954749ced98",
+  "created_at_utc": "2026-12-18T05:38:13.285691+00:00",
+  "ledger_sha256": "edab26d61264363ead8bafa084a3c975f7086901230369eabb1f4c73ab9d2031",
+  "manifest_sha256": "777b5b37e0452c7998e50f8348c14b278a02973c7e3bf06bed2a2c0b52500ad8",
+  "checked_in_lean_sha256": "edf016e916d3b93c549bf78b3a4f62ff2743f76f7e9c8c5e025c5ad3b1dcbb0b",
   "checked_in_module_sha256": {
     "Reviewed/Base.lean": "1e21f6de88115173e0141620d7430920bb8872f1bbf6b1c56a86558ccf02aa3e",
-    "Reviewed/SourceActsInterpretationAct1901.lean": "f595e1e440690c25a53915febc0181274897e75ecdcff119fa9e697c5c554f55",
+    "Reviewed/SourceActsInterpretationAct1901.lean": "e853fc9785d2519274411df9bb4f922557ddbd2d59bd146a63ac622a94bda3f1",
     "Reviewed/SourceAustralianSecuritiesAndInvestmentsCommissionAct2001.lean": "a5f30f611a3bc679c11110b84b0f12adb209fbdbe9df75a5eeedd99b016c0c6d",
     "Reviewed/SourceBankingAct1959.lean": "3591cfa65cc2d157deec048a240ed52561b117bb4b35247cdbc134bbd4913818",
     "Reviewed/SourceCommonwealthOfAustraliaConstitutionAct.lean": "8aacfe739ed89340480ca792f8d47013c099e95dbb7607295d73e8b7ded7f6cc",
@@ -19,6 +19,7 @@
     "Reviewed/SourceFairWorkAct2009.lean": "7b443baca1d887596d47e9c708eed1827ca4e8a39ddecca377e2b8893ca7c068",
     "Reviewed/SourceFairWorkRegulations2009.lean": "881ff1e4a95ea9fb1b5b76fff8693b050e94275f4baaaef02fcbd83d8abb37e4",
     "Reviewed/SourceFamilyLawAct1975.lean": "90506e9237101344f808d85f99bb8be9cf46a472fd1d51e08531fcd3784f5414",
+    "Reviewed/SourceFreedomOfInformationAct1982.lean": "75301b44df26bdd6f309dd53261ef75d75bfb19ba861da512a0b1d7a3aa5ce17",
     "Reviewed/SourceGovernorGeneralAct1974.lean": "70af57550a9c6014b0c69d0be8ecc500c716948eb67ef674f586946b76fd2dad",
     "Reviewed/SourceIncomeTaxAssessmentAct1997.lean": "0757b815020c1b51754fc5082949cc4d64db5cf1112551cffd58a27248140c2a",
     "Reviewed/SourceJudiciaryAct1903.lean": "f8ea5183a0ee8c552a7804e27921d8b43a5412a99346b1d6fdbbee25761d073e",
@@ -29,10 +30,10 @@
     "Reviewed/SourcePrivacyAct1988.lean": "5a231b65bd3af9b3daf32130ebd492f06483044890b4bec8a6d0f99d57d8fccb",
     "Reviewed/SourceSocialSecurityAct1991.lean": "c15afb707eb85eb711c7fb587d50645f7eb68811f42029a6af54afd541f704c4",
     "Reviewed/SourceTaxationAdministrationAct1953.lean": "6488d5d65bf6e61c604071f58b5f66e8d26cb0c5d14923f25c6e356e99a25de3",
-    "ReviewedRules.lean": "f8aa502d9469c0a6f63b25890374b131879cae998245fa26e77c7954749ced98"
+    "ReviewedRules.lean": "edf016e916d3b93c549bf78b3a4f62ff2743f76f7e9c8c5e025c5ad3b1dcbb0b"
   },
-  "rule_count": 6043,
-  "title_section_pairs": 1620,
+  "rule_count": 6057,
+  "title_section_pairs": 1627,
   "sources": [
     {
       "key": "acts-interpretation-act-1901",
@@ -105,6 +106,11 @@
       "sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff"
     },
     {
+      "key": "freedom-of-information-act-1982",
+      "version_id": "C2026C00433",
+      "sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e"
+    },
+    {
       "key": "governor-general-act-1974",
       "version_id": "C2026C00257",
       "sha256": "c57a29d5eae63b671ec45363e8917fac217057e5696d015d765128719ee2351f"
@@ -162,6 +168,6 @@
     "lean_sha256": "f2a6b0b1862b4d04a482adc687ec93e460775b113d139ddb8c021e43bb086eef",
     "source_check_exit_code": 0
   },
-  "elapsed_seconds": 44.639,
+  "elapsed_seconds": 44.861,
   "limits": "Source and provision hashes and generated code are checked. Legal interpretation is not proved."
 }

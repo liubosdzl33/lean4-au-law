@@ -32,5 +32,12 @@ class ExistingRuleLinkTests(unittest.TestCase):
             links.check_metadata(self.spec, self.ledger, evidence)
 
 
+class TaxLossLinkTests(unittest.TestCase):
+    def test_pinned_tax_loss_migration(self):
+        spec = json.loads((links.ROOT / "data/source_link_migrations/tax_loss_36_10.json").read_text())
+        links.check_metadata(spec, json.loads(links.LEDGER.read_text()),
+                             json.loads(links.EVIDENCE.read_text()))
+
+
 if __name__ == "__main__":
     unittest.main()

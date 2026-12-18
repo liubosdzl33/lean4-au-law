@@ -1,0 +1,66 @@
+{
+  "source_key": "acts-interpretation-act-1901",
+  "version_id": "C2026C00117",
+  "source_sha256": "0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d",
+  "provision": "33AB",
+  "provision_key": "v3:88bd601fb47504e000d93dae407ca74d4236d0608625b378fc9089cba2bee837",
+  "provision_sha256": "9c4c7dcdc7700266923f4d4518c043cf554c72555af9301f6bde5ee0fa37d878",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "33AB": {
+      "start": 0,
+      "end": 543,
+      "sha256": "9c4c7dcdc7700266923f4d4518c043cf554c72555af9301f6bde5ee0fa37d878"
+    }
+  },
+  "rules": [
+    {
+      "id": "aia_appointment_ground_protection",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "actByOrInRelationToPurportedAppointee",
+        "occasionForAppointmentNotArisen",
+        "appointmentDefectOrIrregularity",
+        "appointmentCeased",
+        "actingAppointment",
+        "occasionToActNotArisenOrCeased"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "actByOrInRelationToPurportedAppointee"
+          },
+          {
+            "or": [
+              {
+                "var": "occasionForAppointmentNotArisen"
+              },
+              {
+                "var": "appointmentDefectOrIrregularity"
+              },
+              {
+                "var": "appointmentCeased"
+              },
+              {
+                "and": [
+                  {
+                    "var": "actingAppointment"
+                  },
+                  {
+                    "var": "occasionToActNotArisenOrCeased"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Section 33AB protects acts from invalidity merely on the listed appointment grounds. It does not establish validity on other grounds.",
+      "passage_ids": [
+        "33AB"
+      ]
+    }
+  ]
+}

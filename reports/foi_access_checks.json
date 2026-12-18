@@ -1,0 +1,30 @@
+{
+  "source_version": "C2026C00433",
+  "source_sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e",
+  "draft_sha256": "edec1dd4d038c4382ecbfcdbae26f88517e977f9db5c4bafe8d1721a71214d31",
+  "spec_sha256": {
+    "11": "c322950e3aae2983fb3bbaab13294b51fd883c33088d9cfcd45eb4a95f02e199",
+    "11A": "f626592cf9cca6df6d6bfdc01e7c2b45216116a95b9bc2d7ae4aca6683c7e8fc",
+    "15": "8dbcbf69dc07ab47e9355d3af9e07ecd71eb44b3f5726f9988a7fe459add9088"
+  },
+  "model_sha256": "e2fe4d32b07bf5acba25ce046cc5e9e3fe79b8c66b0e148ede88e4d547dd777a",
+  "generated_sha256": "75301b44df26bdd6f309dd53261ef75d75bfb19ba861da512a0b1d7a3aa5ce17",
+  "reference_cases": {
+    "foi_document_access_right": 16,
+    "foi_request_scope": 8,
+    "foi_mandatory_access_screen": 16,
+    "foi_access_not_required_exemption": 16,
+    "foi_request_content": 16,
+    "foi_request_delivery": 8,
+    "foi_assist_request": 8,
+    "foi_assist_redirect": 4
+  },
+  "draft_usage": {
+    "prompt_tokens": 2445,
+    "generated_tokens": 562,
+    "elapsed_ms": 6675.22,
+    "load_duration_ns": 394683785
+  },
+  "cached_tokens": null,
+  "limits": "Selected gates only. Document classification, other Act provisions and public-interest judgments remain external."
+}

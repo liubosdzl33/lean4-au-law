@@ -42835,6 +42835,193 @@
       },
       "expect": "overlap",
       "interpretation": "For a convicted person, the separate provision duties may overlap when the detention conditions also hold."
+    },
+    {
+      "id": "aia-definition-specified-position",
+      "variables": [
+        "inserts",
+        "specified"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "aia_insert_definition_alphabetically",
+          "inputs": {
+            "amendingActInsertsDefinition": {
+              "var": "inserts"
+            },
+            "positionSpecified": {
+              "var": "specified"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "specified"
+      },
+      "expect": "disjoint",
+      "interpretation": "Section 11A(1) supplies an alphabetical default only when no position is specified."
+    },
+    {
+      "id": "aia-related-term-general-construction",
+      "variables": [
+        "amends",
+        "nonAmending",
+        "related",
+        "sameMeaning"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "aia_nonamending_term_meaning",
+          "inputs": {
+            "actAmendsPrincipal": {
+              "var": "amends"
+            },
+            "provisionDoesNotAmend": {
+              "var": "nonAmending"
+            },
+            "relatesToOtherProvisionAmendment": {
+              "var": "related"
+            },
+            "termHasParticularPrincipalMeaning": {
+              "var": "sameMeaning"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "rule": {
+            "id": "aia_construe_amending_with_principal",
+            "inputs": {
+              "actAmendsAnother": {
+                "var": "amends"
+              }
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The related-term route in section 11B(2) requires an amending Act. Subsection (3) preserves the general construction rule."
+    },
+    {
+      "id": "aia-appointment-independent-invalidity",
+      "variables": [
+        "act",
+        "absent",
+        "defect",
+        "ceased",
+        "acting",
+        "occasion",
+        "otherInvalidity"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "aia_appointment_ground_protection",
+          "inputs": {
+            "actByOrInRelationToPurportedAppointee": {
+              "var": "act"
+            },
+            "occasionForAppointmentNotArisen": {
+              "var": "absent"
+            },
+            "appointmentDefectOrIrregularity": {
+              "var": "defect"
+            },
+            "appointmentCeased": {
+              "var": "ceased"
+            },
+            "actingAppointment": {
+              "var": "acting"
+            },
+            "occasionToActNotArisenOrCeased": {
+              "var": "occasion"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "otherInvalidity"
+      },
+      "expect": "overlap",
+      "interpretation": "Section 33AB removes invalidity merely on listed grounds. An independent invalidity ground may coexist; these are distinct effects, not a statutory contradiction."
+    },
+    {
+      "id": "foi-access-and-exemption",
+      "variables": [
+        "scope",
+        "absolute",
+        "conditional",
+        "contrary"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "foi_mandatory_access_screen",
+          "inputs": {
+            "inScope": {
+              "var": "scope"
+            },
+            "nonconditionalExemption": {
+              "var": "absolute"
+            },
+            "conditionallyExempt": {
+              "var": "conditional"
+            },
+            "contraryToPublicInterest": {
+              "var": "contrary"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "foi_access_not_required_exemption",
+          "inputs": {
+            "inScope": {
+              "var": "scope"
+            },
+            "nonconditionalExemption": {
+              "var": "absolute"
+            },
+            "conditionallyExempt": {
+              "var": "conditional"
+            },
+            "contraryToPublicInterest": {
+              "var": "contrary"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Under the supplied classifications, the section 11A mandatory-access screen excludes the exemption route. Other provisions remain applicable."
+    },
+    {
+      "id": "foi-conditional-route-independent-exemption",
+      "variables": [
+        "scope",
+        "absolute",
+        "conditional",
+        "contrary"
+      ],
+      "enabled": {
+        "and": [
+          {
+            "var": "scope"
+          },
+          {
+            "var": "conditional"
+          },
+          {
+            "not": {
+              "var": "contrary"
+            }
+          }
+        ]
+      },
+      "barred": {
+        "var": "absolute"
+      },
+      "expect": "overlap",
+      "interpretation": "A conditional route can coincide with a separate exemption. Section 11A(6) removes the access requirement in that case."
     }
   ]
 }

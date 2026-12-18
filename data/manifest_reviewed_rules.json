@@ -296,6 +296,18 @@
       "format": "epub",
       "url": "https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub",
       "sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a"
+    },
+    {
+      "key": "freedom-of-information-act-1982",
+      "title": "Freedom of Information Act 1982",
+      "series_id": "C2004A02562",
+      "version_id": "C2026C00433",
+      "version_date": "2026-09-29",
+      "status": "inForce",
+      "status_as_at": "2026-12-18",
+      "format": "epub",
+      "url": "https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub",
+      "sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e"
     }
   ],
   "purpose": "Pinned Commonwealth sources used by the source-reviewed Lean rule generator."

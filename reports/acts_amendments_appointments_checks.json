@@ -1,0 +1,29 @@
+{
+  "source_version": "C2026C00117",
+  "source_sha256": "0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d",
+  "draft_sha256": "8481f29619dc109f619f3f9d11bed0c21e739cd384e0ed78813bd6e95a11ecd9",
+  "model_sha256": "cfbc7f094e5b24c9ff823c904713e3e87a4e2bdb711ce8541b5242486bf10944",
+  "generated_sha256": "e853fc9785d2519274411df9bb4f922557ddbd2d59bd146a63ac622a94bda3f1",
+  "spec_sha256": {
+    "11A": "ad1775db59e3722a01c30f1a2d6517c1889bdac0e33669d51a7ad9dad8486084",
+    "11B": "b143b72339a6fd834d4b646876d6402ee5ecb549374529cf394070bb5e051f57",
+    "33AA": "394ad9a7858e09378d7845b281d373858adec92dbc1b9c239760548d1d56d7b5",
+    "33AB": "cbd2a14a801b500ef37daba02d5698002b890284ffa0ca130ecd27dc252592de"
+  },
+  "reference_cases": {
+    "aia_insert_definition_alphabetically": 4,
+    "aia_insert_item_alphabetically": 8,
+    "aia_construe_amending_with_principal": 2,
+    "aia_nonamending_term_meaning": 16,
+    "aia_power_reappointment": 2,
+    "aia_appointment_ground_protection": 64
+  },
+  "draft_usage": {
+    "prompt_tokens": 1776,
+    "generated_tokens": 586,
+    "elapsed_ms": 6483.68,
+    "load_duration_ns": 521772304
+  },
+  "cached_tokens": null,
+  "limits": "Finite cases validate encoded gates only. Source interpretation and other grounds remain open."
+}

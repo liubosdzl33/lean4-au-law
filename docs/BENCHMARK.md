@@ -244,3 +244,18 @@ read-only, tool-free responses. No separate Luna Usage screen is required for
 the per-turn token counts.
 
 The 13.83-second deterministic source pass covers bounded samples. It cannot estimate nationwide formalization or review time.
+
+
+## Evidence recheck on 18 December 2026
+
+The saved ten-source comparison and 14-tag matrix were revalidated with
+`tools/summarize_local_matrix.py --check` and
+`tools/summarize_luna_benchmark.py --check`. The
+[ten-source evidence](../reports/ten_source_evidence.json) was regenerated
+with source hash checks, a Lean build and the axiom audit. This recheck uses
+the saved model responses and usage. It did not rerun the model calls.
+
+The new [FOI access](FOI_ACCESS.md) and
+[amendment and appointment](ACTS_AMENDMENTS_APPOINTMENTS.md) drafts used the
+resident local Qwen model. They are separate from the original ten-source
+benchmark and from the Luna comparison.

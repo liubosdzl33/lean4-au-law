@@ -560,3 +560,6 @@ import LeanAuLaw.Commonwealth.ConstitutionFinance
 import LeanAuLaw.Commonwealth.ConstitutionTrade
 import LeanAuLaw.Commonwealth.ConstitutionStates
 import LeanAuLaw.Commonwealth.ConstitutionFederation
+
+import LeanAuLaw.Commonwealth.ActsAmendmentsAndAppointments
+import LeanAuLaw.Commonwealth.FreedomOfInformationAccess

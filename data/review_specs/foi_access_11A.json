@@ -1,0 +1,126 @@
+{
+  "source_key": "freedom-of-information-act-1982",
+  "version_id": "C2026C00433",
+  "source_sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e",
+  "provision": "11A",
+  "provision_key": "v3:94791576d6784af70656a44d371b0ed56959876a8b16e1e385125ddb295fb4fe",
+  "provision_sha256": "b3655481d62c20d11ddb83e24b2caacedb9b05f6ad6b630576cea342f5bf5b67",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "11A": {
+      "start": 0,
+      "end": 2330,
+      "sha256": "b3655481d62c20d11ddb83e24b2caacedb9b05f6ad6b630576cea342f5bf5b67"
+    }
+  },
+  "rules": [
+    {
+      "id": "foi_request_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "requestUnder15_2ForCoveredDocument",
+        "requiredAdvanceChargePaidOrNone",
+        "actApplies"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "requestUnder15_2ForCoveredDocument"
+          },
+          {
+            "var": "requiredAdvanceChargePaidOrNone"
+          },
+          {
+            "var": "actApplies"
+          }
+        ]
+      },
+      "review_note": "Subsections 11A(1) and (2) require a conforming request for a covered document, any required advance charge, and application of the Act.",
+      "passage_ids": [
+        "11A"
+      ]
+    },
+    {
+      "id": "foi_mandatory_access_screen",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "inScope",
+        "nonconditionalExemption",
+        "conditionallyExempt",
+        "contraryToPublicInterest"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "inScope"
+          },
+          {
+            "not": {
+              "var": "nonconditionalExemption"
+            }
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "conditionallyExempt"
+                }
+              },
+              {
+                "not": {
+                  "var": "contraryToPublicInterest"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Subsections 11A(3)\u2013(6) require access in scope unless a nonconditional exemption applies or the conditional public-interest test is contrary. Other provisions remain applicable.",
+      "passage_ids": [
+        "11A"
+      ]
+    },
+    {
+      "id": "foi_access_not_required_exemption",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "inScope",
+        "nonconditionalExemption",
+        "conditionallyExempt",
+        "contraryToPublicInterest"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "inScope"
+          },
+          {
+            "or": [
+              {
+                "var": "nonconditionalExemption"
+              },
+              {
+                "and": [
+                  {
+                    "var": "conditionallyExempt"
+                  },
+                  {
+                    "var": "contraryToPublicInterest"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Sections 11A(4)\u2013(6) remove the requirement under the Act for exempt documents. This does not prohibit disclosure on another basis.",
+      "passage_ids": [
+        "11A"
+      ]
+    }
+  ]
+}

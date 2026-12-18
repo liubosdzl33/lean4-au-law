@@ -1,0 +1,65 @@
+{
+  "source_key": "acts-interpretation-act-1901",
+  "version_id": "C2026C00117",
+  "source_sha256": "0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d",
+  "provision": "11B",
+  "provision_key": "v3:eb61bfd0e5c8c05287aba77be45a48340d55626b4d0ef4384a4bb28b5c805293",
+  "provision_sha256": "45a473d1738e4557dbac2344bebafa6a8260144d0bc9ef06e8896b3a86a62fd5",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "11B": {
+      "start": 0,
+      "end": 929,
+      "sha256": "45a473d1738e4557dbac2344bebafa6a8260144d0bc9ef06e8896b3a86a62fd5"
+    }
+  },
+  "rules": [
+    {
+      "id": "aia_construe_amending_with_principal",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "actAmendsAnother"
+      ],
+      "formula": {
+        "var": "actAmendsAnother"
+      },
+      "review_note": "Subsection 11B(1) requires an amending Act to be construed with the other Act as part of it.",
+      "passage_ids": [
+        "11B"
+      ]
+    },
+    {
+      "id": "aia_nonamending_term_meaning",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "actAmendsPrincipal",
+        "provisionDoesNotAmend",
+        "relatesToOtherProvisionAmendment",
+        "termHasParticularPrincipalMeaning"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "actAmendsPrincipal"
+          },
+          {
+            "var": "provisionDoesNotAmend"
+          },
+          {
+            "var": "relatesToOtherProvisionAmendment"
+          },
+          {
+            "var": "termHasParticularPrincipalMeaning"
+          }
+        ]
+      },
+      "review_note": "Subsection 11B(2) carries the particular meaning into the related non-amending provision. Subsection (3) preserves the independent operation of (1).",
+      "passage_ids": [
+        "11B"
+      ]
+    }
+  ]
+}

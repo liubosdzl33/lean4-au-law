@@ -1,0 +1,56 @@
+{
+  "source_key": "freedom-of-information-act-1982",
+  "version_id": "C2026C00433",
+  "source_sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e",
+  "provision": "11",
+  "provision_key": "v3:426e75762ec4b5b6ebb834e68c7335461ae3e257823c6893fe7b6ee3e86520b4",
+  "provision_sha256": "3a75e0bcf40842cbed1eda9e4ed6c335d08a8094b717ff63ba34a203ea0d589e",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "11": {
+      "start": 0,
+      "end": 491,
+      "sha256": "3a75e0bcf40842cbed1eda9e4ed6c335d08a8094b717ff63ba34a203ea0d589e"
+    }
+  },
+  "rules": [
+    {
+      "id": "foi_document_access_right",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "actApplies",
+        "agencyDocument",
+        "officialMinisterDocument",
+        "exemptDocument"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "actApplies"
+          },
+          {
+            "or": [
+              {
+                "var": "agencyDocument"
+              },
+              {
+                "var": "officialMinisterDocument"
+              }
+            ]
+          },
+          {
+            "not": {
+              "var": "exemptDocument"
+            }
+          }
+        ]
+      },
+      "review_note": "Section 11(1) gives a right subject to the Act for either covered document type, excluding exempt documents. The right is not determined by reasons under subsection (2).",
+      "passage_ids": [
+        "11"
+      ]
+    }
+  ]
+}

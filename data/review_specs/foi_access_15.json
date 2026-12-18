@@ -1,0 +1,131 @@
+{
+  "source_key": "freedom-of-information-act-1982",
+  "version_id": "C2026C00433",
+  "source_sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e",
+  "provision": "15",
+  "provision_key": "v3:2845b0305c0563c6eda700436b070e425f7c5cd456a56c10bc734b7bd55d1339",
+  "provision_sha256": "67ca58f15886d36d1c83644b70d33d15850200bf3900c9fd77d2163820b9adb7",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "15": {
+      "start": 0,
+      "end": 4114,
+      "sha256": "67ca58f15886d36d1c83644b70d33d15850200bf3900c9fd77d2163820b9adb7"
+    }
+  },
+  "rules": [
+    {
+      "id": "foi_request_content",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "written",
+        "statesActApplication",
+        "reasonableIdentification",
+        "noticeContactDetails"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "written"
+          },
+          {
+            "var": "statesActApplication"
+          },
+          {
+            "var": "reasonableIdentification"
+          },
+          {
+            "var": "noticeContactDetails"
+          }
+        ]
+      },
+      "review_note": "Subsection 15(2) specifies writing, an Act application statement, reasonably necessary identification and notice details. This gate covers content only.",
+      "passage_ids": [
+        "15"
+      ]
+    },
+    {
+      "id": "foi_request_delivery",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "deliveredToSpecifiedOfficerAtOffice",
+        "prepaidPostToSpecifiedAddress",
+        "electronicToSpecifiedAddress"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "deliveredToSpecifiedOfficerAtOffice"
+          },
+          {
+            "var": "prepaidPostToSpecifiedAddress"
+          },
+          {
+            "var": "electronicToSpecifiedAddress"
+          }
+        ]
+      },
+      "review_note": "Subsection 15(2A) provides delivery, prepaid post and specified electronic address routes. The request must be sent to the agency or Minister.",
+      "passage_ids": [
+        "15"
+      ]
+    },
+    {
+      "id": "foi_assist_request",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "agency",
+        "wishesToRequest",
+        "noncompliantRequestMade"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "agency"
+          },
+          {
+            "or": [
+              {
+                "var": "wishesToRequest"
+              },
+              {
+                "var": "noncompliantRequestMade"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Subsection 15(3) requires reasonable assistance to make a compliant request where a person wishes to request or has made a noncompliant request to an agency.",
+      "passage_ids": [
+        "15"
+      ]
+    },
+    {
+      "id": "foi_assist_redirect",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "requestDirectedToAgency",
+        "shouldGoToOtherAgencyOrMinister"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "requestDirectedToAgency"
+          },
+          {
+            "var": "shouldGoToOtherAgencyOrMinister"
+          }
+        ]
+      },
+      "review_note": "Subsection 15(4) requires reasonable steps by the first agency to assist redirection. Timing and extension provisions are outside this gate.",
+      "passage_ids": [
+        "15"
+      ]
+    }
+  ]
+}

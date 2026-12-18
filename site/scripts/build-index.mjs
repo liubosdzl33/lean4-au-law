@@ -7,6 +7,8 @@ const root = dirname(site);
 const content = join(site, 'public/content');
 const curated = {
   'docs/posters/README.md': ['Start here', 'Project posters', 'Visual guides to the verification pipeline and reading a model.'],
+  'docs/FOI_ACCESS.md': ['Legal models', 'Freedom of information access', 'Selected access, exemption and request gates.'],
+  'docs/ACTS_AMENDMENTS_APPOINTMENTS.md': ['Legal models', 'Amendments and appointments', 'Source-linked construction and appointment rules.'],
   'README.md': ['Start here', 'Project overview', 'The project, its purpose and the quick start.'],
   'CONTRIBUTING.md': ['Start here', 'Contributing', 'Set up the project and propose a source-linked rule.'],
   'docs/PROJECT_ROADMAP.md': ['Start here', 'Project roadmap', 'The national research plan and its milestones.'],

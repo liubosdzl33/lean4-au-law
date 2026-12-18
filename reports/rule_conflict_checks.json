@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "1b982272e82c30e604154c440d1a58059c8cd89a62d0a1b01b2c210a4108dee9",
+  "scenarios_sha256": "960f855873245591ffd6aa8e20cc38a7d803ba5637961c899edcdbe57eabca1f",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -25563,6 +25563,159 @@
           "sha256": "24890378c6eb3ff056bb6d976dfa4b4b92aac7a2238d6e996c71d102f9217579"
         }
       ]
+    },
+    {
+      "id": "aia-definition-specified-position",
+      "interpretation": "Section 11A(1) supplies an alphabetical default only when no position is specified.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "aia_insert_definition_alphabetically",
+          "source_key": "acts-interpretation-act-1901",
+          "provision": "11A",
+          "sha256": "f74d89534bbf7ea896db3e49fd0041623259a7daca593cc926438f48f35b2ffa"
+        }
+      ]
+    },
+    {
+      "id": "aia-related-term-general-construction",
+      "interpretation": "The related-term route in section 11B(2) requires an amending Act. Subsection (3) preserves the general construction rule.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 1,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "aia_construe_amending_with_principal",
+          "source_key": "acts-interpretation-act-1901",
+          "provision": "11B",
+          "sha256": "44291c980a15e24333fd064cc44cda514f6b061a60fbf6a9807c922bdae5a6d2"
+        },
+        {
+          "id": "aia_nonamending_term_meaning",
+          "source_key": "acts-interpretation-act-1901",
+          "provision": "11B",
+          "sha256": "caef92d026daf1009d2911d92724a6b591388306f4db721911412818db6e58b3"
+        }
+      ]
+    },
+    {
+      "id": "aia-appointment-independent-invalidity",
+      "interpretation": "Section 33AB removes invalidity merely on listed grounds. An independent invalidity ground may coexist; these are distinct effects, not a statutory contradiction.",
+      "expect": "overlap",
+      "assignments": 128,
+      "enabled": 58,
+      "barred": 64,
+      "overlap": 29,
+      "witnesses": [
+        {
+          "act": true,
+          "absent": false,
+          "defect": false,
+          "ceased": false,
+          "acting": true,
+          "occasion": true,
+          "otherInvalidity": true
+        },
+        {
+          "act": true,
+          "absent": false,
+          "defect": false,
+          "ceased": true,
+          "acting": false,
+          "occasion": false,
+          "otherInvalidity": true
+        },
+        {
+          "act": true,
+          "absent": false,
+          "defect": false,
+          "ceased": true,
+          "acting": false,
+          "occasion": true,
+          "otherInvalidity": true
+        },
+        {
+          "act": true,
+          "absent": false,
+          "defect": false,
+          "ceased": true,
+          "acting": true,
+          "occasion": false,
+          "otherInvalidity": true
+        },
+        {
+          "act": true,
+          "absent": false,
+          "defect": false,
+          "ceased": true,
+          "acting": true,
+          "occasion": true,
+          "otherInvalidity": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "aia_appointment_ground_protection",
+          "source_key": "acts-interpretation-act-1901",
+          "provision": "33AB",
+          "sha256": "7698dcc3428e06c6ac67ae6e1d6b885e9807ca56da55eaf548526ef0f1648ef7"
+        }
+      ]
+    },
+    {
+      "id": "foi-access-and-exemption",
+      "interpretation": "Under the supplied classifications, the section 11A mandatory-access screen excludes the exemption route. Other provisions remain applicable.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 3,
+      "barred": 5,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "foi_access_not_required_exemption",
+          "source_key": "freedom-of-information-act-1982",
+          "provision": "11A",
+          "sha256": "28e669a24b36a9537b0fb439cc483f3b3ad95490226fb3daff58851d69deae0c"
+        },
+        {
+          "id": "foi_mandatory_access_screen",
+          "source_key": "freedom-of-information-act-1982",
+          "provision": "11A",
+          "sha256": "ab60c55eae8cf69a24fcbc29563eb4362a8d9733d28c992d78adc73cd3f963d3"
+        }
+      ]
+    },
+    {
+      "id": "foi-conditional-route-independent-exemption",
+      "interpretation": "A conditional route can coincide with a separate exemption. Section 11A(6) removes the access requirement in that case.",
+      "expect": "overlap",
+      "assignments": 16,
+      "enabled": 2,
+      "barred": 8,
+      "overlap": 1,
+      "witnesses": [
+        {
+          "scope": true,
+          "absolute": true,
+          "conditional": true,
+          "contrary": false
+        }
+      ],
+      "matches_expectation": true,
+      "rules": []
     }
   ],
   "limits": "Only configured Boolean scenarios are tested. Overlap may reflect an intended exception. Legal effects and bindings require review."

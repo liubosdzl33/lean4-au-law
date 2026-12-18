@@ -10,6 +10,28 @@ Australian legislation.
 
 
 
+The [configured interaction audit](rule_conflict_checks.json) passes all
+1,059 checks. Of these, 164 have expected overlapping routes or effects.
+Overlap may indicate a statutory override or distinct effects. It does not
+establish a contradiction. This audit does not cover every Australian law.
+
+## FOI access and appointment protection
+
+The [FOI model](../docs/FOI_ACCESS.md) separates mandatory access from the
+exemption route across the supplied classifications. A conditional route can
+coincide with a separate exemption. Section 11A(6) removes the requirement
+in that case. This is a configured override.
+
+The [appointment model](../docs/ACTS_AMENDMENTS_APPOINTMENTS.md) finds that
+section 33AB protection against listed grounds can coexist with an independent
+invalidity ground. These effects do not establish a contradiction. The
+section 11A insertion default is disjoint from a specified position, and
+the section 11B related-term route requires an amending Act.
+
+The [interaction report](rule_conflict_checks.json) enumerates the configured
+Boolean domains. It cannot discover unconfigured conflicts or determine
+whether the supplied legal classifications are correct.
+
 ## Constitution federation provisions
 
 The [sections 111–120 model](../docs/CONSTITUTION_FEDERATION.md) checks

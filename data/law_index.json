@@ -240,6 +240,18 @@
     "manifest": "data/manifest_reviewed_rules.json"
   },
   {
+    "key": "freedom-of-information-act-1982",
+    "title": "Freedom of Information Act 1982",
+    "jurisdiction": "Commonwealth",
+    "version": "C2026C00433",
+    "date": "2026-09-29",
+    "official_url": "https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub",
+    "register_url": "https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub",
+    "model_path": "LeanAuLaw/Commonwealth/Generated/Reviewed/SourceFreedomOfInformationAct1982.lean",
+    "status": "Source-linked rules",
+    "manifest": "data/manifest_reviewed_rules.json"
+  },
+  {
     "key": "governor-general-act-1974",
     "title": "Governor-General Act 1974",
     "jurisdiction": "Commonwealth",

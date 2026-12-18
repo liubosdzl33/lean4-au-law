@@ -1,0 +1,76 @@
+{
+  "source_key": "income-tax-assessment-act-1997",
+  "version_id": "C2026C00471",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "extractor_version": 5,
+  "provisions": {
+    "36-10": {
+      "provision_key": "v3:5ea6974a3af98ba79dbaaa830492912837bdab0d5009bef7fab55bc6d74b1225",
+      "text_sha256": "1f680d22c21767b8db8fb3cffe1aeb6ec5ea2add03f55b8984e995a12ba94072",
+      "passages": {
+        "36-10": {
+          "start": 0,
+          "end": 883,
+          "sha256": "1f680d22c21767b8db8fb3cffe1aeb6ec5ea2add03f55b8984e995a12ba94072"
+        },
+        "36-10(1)": {
+          "start": 55,
+          "end": 159,
+          "sha256": "8f7ad0d7261190da6ea264b5ba67830a900a22c5d4f29c60d3f4efcd80dbe8f1"
+        },
+        "36-10(2)": {
+          "start": 160,
+          "end": 202,
+          "sha256": "e8d3a92663dc17e4d06d911cf007ed39b37f19c132c6d955c489787852985e2e"
+        },
+        "36-10(3)": {
+          "start": 203,
+          "end": 315,
+          "sha256": "63295d08a05cbc7bd78125777b3805b81ff2235c67fa5ddbf580cdfd85c2e527"
+        },
+        "36-10(4)": {
+          "start": 316,
+          "end": 694,
+          "sha256": "1abea705caed86add1ed31df781630199d0a5dc5d4b64697f54d5ddc407e4e88"
+        },
+        "36-10(5)": {
+          "start": 695,
+          "end": 883,
+          "sha256": "b56b820639514c4e8395de0ff4c67332dc86a06ab705828e52f8932ef98dc296"
+        }
+      },
+      "rules": {
+        "income_tax_assessment_act_1997_section_36_10_tax_loss_remainder": {
+          "rule_sha256": "e181e4a5c59939a37a640d2a9407cadc0353b43855d8b06e7743ee17393c160a",
+          "passage_ids": [
+            "36-10(4)"
+          ]
+        },
+        "tax_loss_calc_included_deduction": {
+          "rule_sha256": "902b550ad337f6314bd0492880e30250c31b10a1b7b63deccd983367c89c6563",
+          "passage_ids": [
+            "36-10(1)"
+          ]
+        },
+        "tax_loss_calc_subtract_exempt": {
+          "rule_sha256": "803cd1b6244ae41f21042bb2ac042ba4f1f334a2d432a0095560b72cedfec73a",
+          "passage_ids": [
+            "36-10(3)"
+          ]
+        },
+        "tax_loss_calc_loss_year": {
+          "rule_sha256": "14b3730dcc3c3b0dbdc5be37182c69a10144e52a631f9841f9d6650c4edc932c",
+          "passage_ids": [
+            "36-10(4)"
+          ]
+        },
+        "tax_loss_calc_shipping": {
+          "rule_sha256": "965db84d2de7a18ab6fb57264471b37a3ce18e6c5a600f3c646f0bc3a1b56455",
+          "passage_ids": [
+            "36-10(5)"
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,7 +1,7 @@
 {
-  "created_at_utc": "2026-12-17T21:49:48.725524+00:00",
+  "created_at_utc": "2026-12-18T05:38:49.838723+00:00",
   "matrix_sha256": "9e2a8ebecb0a3e375e22f1e3cda719f84a3b31a73ff47c63d89df7cfab94c1eb",
-  "ledger_sha256": "0e2c07e8d2167fc35b0690b85aa5cf342144bcfef5f19e5c8422e69e68d06186",
+  "ledger_sha256": "edab26d61264363ead8bafa084a3c975f7086901230369eabb1f4c73ab9d2031",
   "luna_report_sha256": "0fd49d1d22c1198d4dda8aae880092adadb344e89866950a12ac190fe13b9deb",
   "shared_account_quota_observation": {
     "path": "reports/luna_usage_observation.json",
@@ -18,7 +18,14 @@
       "status_as_at": "2026-12-14",
       "format": "pdf",
       "source_url": "https://www.legislation.gov.au/C2004A00075/2026-07-01/2026-07-01/text/original/pdf",
-      "source_check": null,
+      "source_check": {
+        "transport": "hash-verified local cache",
+        "bytes": 428854,
+        "analysis_ms": 545.56,
+        "heading_candidates": 68,
+        "reference_candidates": 120,
+        "sample_hash_matches": true
+      },
       "baseline_prepare_ms": 621.28,
       "source_sha256": "c57a29d5eae63b671ec45363e8917fac217057e5696d015d765128719ee2351f",
       "excerpt_sha256": "c1d6809fa359dc23738847b0f2b7ec6c9733a8cf5bb90e4922f44d15360e98da",
@@ -196,7 +203,14 @@
       "status_as_at": "2026-12-14",
       "format": "pdf",
       "source_url": "https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/pdf",
-      "source_check": null,
+      "source_check": {
+        "transport": "hash-verified local cache",
+        "bytes": 537652,
+        "analysis_ms": 87.39,
+        "heading_candidates": 150,
+        "reference_candidates": 140,
+        "sample_hash_matches": true
+      },
       "baseline_prepare_ms": 161.87,
       "source_sha256": "ce42d36669a3371b30595673067ae972eb1c7f6ea3ee24cab8d295651c026383",
       "excerpt_sha256": "b8e94e2cc2eb96fe022300979676e8a2bc5e94d59b48c626a6cf918a5e3f5f8c",
@@ -369,7 +383,14 @@
       "status_as_at": "2026-12-14",
       "format": "pdf",
       "source_url": "https://www.legislation.gov.au/F2013L01063/2025-03-04/2025-03-04/text/original/pdf",
-      "source_check": null,
+      "source_check": {
+        "transport": "hash-verified local cache",
+        "bytes": 317736,
+        "analysis_ms": 27.06,
+        "heading_candidates": 59,
+        "reference_candidates": 63,
+        "sample_hash_matches": true
+      },
       "baseline_prepare_ms": 90.29,
       "source_sha256": "90cc7a07cef371989890b2239fb414031ef3905c28441492687ac886dd7ed8b9",
       "excerpt_sha256": "18cdd6f86024ead764ca501d4c55ff14772e1fd18bbb2c5aa1f8008da6861edb",
@@ -539,7 +560,14 @@
       "status_as_at": "2026-12-14",
       "format": "epub",
       "source_url": "https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub",
-      "source_check": null,
+      "source_check": {
+        "transport": "hash-verified local cache",
+        "bytes": 228228,
+        "analysis_ms": 247.88,
+        "heading_candidates": 374,
+        "reference_candidates": 1022,
+        "sample_hash_matches": true
+      },
       "baseline_prepare_ms": 315.6,
       "source_sha256": "e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def",
       "excerpt_sha256": "6f62e426b181c19c53e099f545d927143e8671a7060b5f1826946e35c81f4a92",
@@ -710,7 +738,14 @@
       "status_as_at": "2026-12-14",
       "format": "epub",
       "source_url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
-      "source_check": null,
+      "source_check": {
+        "transport": "hash-verified local cache",
+        "bytes": 558401,
+        "analysis_ms": 724.1,
+        "heading_candidates": 959,
+        "reference_candidates": 2577,
+        "sample_hash_matches": true
+      },
       "baseline_prepare_ms": 800.28,
       "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
       "excerpt_sha256": "fc22673c5b35e05360eb15de5b8c972efcf938674700c36e40ba964f90fc1b5a",
@@ -883,7 +918,14 @@
       "status_as_at": "2026-12-14",
       "format": "epub",
       "source_url": "https://www.legislation.gov.au/F1996B03551/2026-11-28/2026-11-28/text/original/epub",
-      "source_check": null,
+      "source_check": {
+        "transport": "hash-verified local cache",
+        "bytes": 919919,
+        "analysis_ms": 1716.94,
+        "heading_candidates": 2429,
+        "reference_candidates": 4126,
+        "sample_hash_matches": true
+      },
       "baseline_prepare_ms": 1749.71,
       "source_sha256": "becfcc572b045a52c0a2e8de2ed3ce4982d9ae273143ce26ab67d1151887f16f",
       "excerpt_sha256": "a7e2ee66f57bf674b53d65b1120b7b65829f3ed3d2c7da177a43b455947d5599",
@@ -1060,7 +1102,14 @@
       "status_as_at": "2026-12-14",
       "format": "epub",
       "source_url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
-      "source_check": null,
+      "source_check": {
+        "transport": "hash-verified local cache",
+        "bytes": 2352711,
+        "analysis_ms": 2603.39,
+        "heading_candidates": 4355,
+        "reference_candidates": 12282,
+        "sample_hash_matches": true
+      },
       "baseline_prepare_ms": 2617.91,
       "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
       "excerpt_sha256": "783a2f2d3c360af98ed5cb65b4e9c1c9ee44f17ca0d310a1bbfabb7a52bd0607",
@@ -1235,7 +1284,14 @@
       "status_as_at": "2026-12-14",
       "format": "epub",
       "source_url": "https://www.legislation.gov.au/F2001B00274/2026-09-01/2026-09-01/text/original/epub",
-      "source_check": null,
+      "source_check": {
+        "transport": "hash-verified local cache",
+        "bytes": 2257748,
+        "analysis_ms": 1001.7,
+        "heading_candidates": 1449,
+        "reference_candidates": 5326,
+        "sample_hash_matches": true
+      },
       "baseline_prepare_ms": 1103.01,
       "source_sha256": "daf6e4010510d27ddbf2b61b2e5cb62a2314b8c989afb74a85b36f75b5eff340",
       "excerpt_sha256": "5fb1c14bbb0a243decff45e96c6d75d333a9525384ffe067f7358cb8d041d1be",
@@ -1407,7 +1463,14 @@
       "status_as_at": "2026-12-14",
       "format": "epub",
       "source_url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
-      "source_check": null,
+      "source_check": {
+        "transport": "hash-verified local cache",
+        "bytes": 808371,
+        "analysis_ms": 834.96,
+        "heading_candidates": 1696,
+        "reference_candidates": 3324,
+        "sample_hash_matches": true
+      },
       "baseline_prepare_ms": 885.98,
       "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
       "excerpt_sha256": "4725f4f3b0150abd850ba5596fbac263a13b45e243f43bab62df803249829895",
@@ -1416,10 +1479,14 @@
       "excerpt_truncated": false,
       "campaign_pin_matches": true,
       "reviewed_rules_with_same_excerpt_hash": [],
-      "boundary_normalized_match": null,
-      "related_rules_in_same_section": [
-        "fair_work_3_overarching_object"
-      ],
+      "boundary_normalized_match": {
+        "removed_next_heading": "Division 3 — Guide to this Act",
+        "provision_sha256": "0cce369031e7d73457bd792eca74273a6afa9881add1903e0805ed63a6bdc220",
+        "reviewed_rule_ids": [
+          "fair_work_3_overarching_object"
+        ]
+      },
+      "related_rules_in_same_section": [],
       "missing_generated_definitions": [],
       "pilot_theorems": [],
       "local_models": [
@@ -1577,7 +1644,14 @@
       "status_as_at": "2026-12-14",
       "format": "epub",
       "source_url": "https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub",
-      "source_check": null,
+      "source_check": {
+        "transport": "hash-verified local cache",
+        "bytes": 4525077,
+        "analysis_ms": 4165.9,
+        "heading_candidates": 4653,
+        "reference_candidates": 13224,
+        "sample_hash_matches": true
+      },
       "baseline_prepare_ms": 4283.95,
       "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
       "excerpt_sha256": "752ccf4abc23767d266cd6520d6b66789bf19272b8db00e1b21cc6a3ca8056bd",
@@ -1742,7 +1816,26 @@
       }
     }
   ],
-  "checks": {},
+  "checks": {
+    "lean_build": {
+      "command": [
+        "/home/pandaguo/.elan/bin/lake",
+        "build"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.499,
+      "output": "⚠ [348/760] Replayed LeanAuLaw.Commonwealth.YouthPaymentPeriods\nwarning: LeanAuLaw/Commonwealth/YouthPaymentPeriods.lean:54:61: This simp argument is unused:\n  h\n\nHint: Omit it from the simp argument list.\n  [apply] simp [participation, ssa_youth_participation_nonpayment]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n⚠ [434/760] Replayed LeanAuLaw.Commonwealth.MigrationDecisionTiming\nwarning: LeanAuLaw/Commonwealth/MigrationDecisionTiming.lean:76:5: Variable name `r` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _r\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\n⚠ [646/760] Replayed LeanAuLaw.Commonwealth.FederalSentencing\nwarning: LeanAuLaw/Commonwealth/FederalSentencing.lean:109:42: Variable name `b` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _b\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nBuild completed successfully (760 jobs).\n"
+    },
+    "axiom_audit": {
+      "command": [
+        "python3",
+        "tools/audit_lean_axioms.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 9.903,
+      "output": "Audited 59329 public theorem declarations across LeanAuLaw modules.\nAxiom dependencies:\n  Classical.choice: 5786 theorem(s)\n  Quot.sound: 11571 theorem(s)\n  propext: 29683 theorem(s)\nPASS: no sorry, native_decide, or unapproved project axiom dependency found.\n"
+    }
+  },
   "limits": [
     "Matching an excerpt hash links text to reviewed rules. It does not validate a model response.",
     "Related rules and pilot theorems cover selected abstractions. They do not establish model response fidelity.",

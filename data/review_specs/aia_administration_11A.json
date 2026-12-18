@@ -1,0 +1,73 @@
+{
+  "source_key": "acts-interpretation-act-1901",
+  "version_id": "C2026C00117",
+  "source_sha256": "0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d",
+  "provision": "11A",
+  "provision_key": "v3:02d11b33afba44a735cf5edd4475c349648f4d9c77f7072e00f739d50af812ff",
+  "provision_sha256": "d3fece49c6d008dbb4433d8785349664f20f854c3884502fe59ce575c74ab335",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "11A": {
+      "start": 0,
+      "end": 803,
+      "sha256": "d3fece49c6d008dbb4433d8785349664f20f854c3884502fe59ce575c74ab335"
+    }
+  },
+  "rules": [
+    {
+      "id": "aia_insert_definition_alphabetically",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "amendingActInsertsDefinition",
+        "positionSpecified"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "amendingActInsertsDefinition"
+          },
+          {
+            "not": {
+              "var": "positionSpecified"
+            }
+          }
+        ]
+      },
+      "review_note": "Subsection 11A(1) directs letter-by-letter alphabetical insertion of a definition when the position is unspecified.",
+      "passage_ids": [
+        "11A"
+      ]
+    },
+    {
+      "id": "aia_insert_item_alphabetically",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "amendingActInsertsItem",
+        "positionSpecified",
+        "previouslyAlphabetical"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "amendingActInsertsItem"
+          },
+          {
+            "not": {
+              "var": "positionSpecified"
+            }
+          },
+          {
+            "var": "previouslyAlphabetical"
+          }
+        ]
+      },
+      "review_note": "Subsection 11A(2) requires an unspecified position and a list or table previously arranged alphabetically.",
+      "passage_ids": [
+        "11A"
+      ]
+    }
+  ]
+}

@@ -101,7 +101,7 @@
       "provision": "36-10",
       "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 36 — Tax losses of earlier income years / Subdivision 36 ‑ A — Deductions for tax losses of earlier income years / section 36-10 How to calculate a tax loss for an income year",
       "provision_key": "v3:5ea6974a3af98ba79dbaaa830492912837bdab0d5009bef7fab55bc6d74b1225",
-      "extractor_version": 3,
+      "extractor_version": 5,
       "excerpt_sha256": "1f680d22c21767b8db8fb3cffe1aeb6ec5ea2add03f55b8984e995a12ba94072",
       "reviewed_on": "2026-12-15",
       "review_note": "Models only the arithmetic of section 36-10(1)-(4): eligible deductions excluding earlier-year tax losses, less total assessable income and an already-adjusted net exempt income amount. The adjusted amount is zero if there is no net exempt income and must account upstream for the section 36-10(5) shipping rule. A positive remainder is called a tax loss by subsection (4). It does not compute or classify the inputs, apply section 26-55 deduction limits, implement the section 36-10(5) adjustment or section 36-55 corporate modification, model decimal/rounding rules, or decide loss utilization in a later year."
@@ -192659,6 +192659,466 @@
       "excerpt_sha256": "dceadb48fccd0cb7fb74489d9bd7923e354c026d1d7fa04264316dad286e2c16",
       "reviewed_on": "2026-12-18",
       "locator": "Chapter V. — The States. / section 120 Custody of offenders against laws of the Commonwealth."
+    },
+    {
+      "id": "aia_insert_definition_alphabetically",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 11A(1) directs letter-by-letter alphabetical insertion of a definition when the position is unspecified.",
+      "boolean_inputs": [
+        "amendingActInsertsDefinition",
+        "positionSpecified"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "amendingActInsertsDefinition"
+          },
+          {
+            "not": {
+              "var": "positionSpecified"
+            }
+          }
+        ]
+      },
+      "source_key": "acts-interpretation-act-1901",
+      "provision": "11A",
+      "provision_key": "v3:02d11b33afba44a735cf5edd4475c349648f4d9c77f7072e00f739d50af812ff",
+      "extractor_version": 5,
+      "excerpt_sha256": "d3fece49c6d008dbb4433d8785349664f20f854c3884502fe59ce575c74ab335",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 4 — Amendment, repeal and expiry of Acts / section 11A Inserting definitions into provisions or inserting items into lists or tables"
+    },
+    {
+      "id": "aia_insert_item_alphabetically",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 11A(2) requires an unspecified position and a list or table previously arranged alphabetically.",
+      "boolean_inputs": [
+        "amendingActInsertsItem",
+        "positionSpecified",
+        "previouslyAlphabetical"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "amendingActInsertsItem"
+          },
+          {
+            "not": {
+              "var": "positionSpecified"
+            }
+          },
+          {
+            "var": "previouslyAlphabetical"
+          }
+        ]
+      },
+      "source_key": "acts-interpretation-act-1901",
+      "provision": "11A",
+      "provision_key": "v3:02d11b33afba44a735cf5edd4475c349648f4d9c77f7072e00f739d50af812ff",
+      "extractor_version": 5,
+      "excerpt_sha256": "d3fece49c6d008dbb4433d8785349664f20f854c3884502fe59ce575c74ab335",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 4 — Amendment, repeal and expiry of Acts / section 11A Inserting definitions into provisions or inserting items into lists or tables"
+    },
+    {
+      "id": "aia_construe_amending_with_principal",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 11B(1) requires an amending Act to be construed with the other Act as part of it.",
+      "boolean_inputs": [
+        "actAmendsAnother"
+      ],
+      "formula": {
+        "var": "actAmendsAnother"
+      },
+      "source_key": "acts-interpretation-act-1901",
+      "provision": "11B",
+      "provision_key": "v3:eb61bfd0e5c8c05287aba77be45a48340d55626b4d0ef4384a4bb28b5c805293",
+      "extractor_version": 5,
+      "excerpt_sha256": "45a473d1738e4557dbac2344bebafa6a8260144d0bc9ef06e8896b3a86a62fd5",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 4 — Amendment, repeal and expiry of Acts / section 11B Amending Act to be construed with amended Act"
+    },
+    {
+      "id": "aia_nonamending_term_meaning",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 11B(2) carries the particular meaning into the related non-amending provision. Subsection (3) preserves the independent operation of (1).",
+      "boolean_inputs": [
+        "actAmendsPrincipal",
+        "provisionDoesNotAmend",
+        "relatesToOtherProvisionAmendment",
+        "termHasParticularPrincipalMeaning"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "actAmendsPrincipal"
+          },
+          {
+            "var": "provisionDoesNotAmend"
+          },
+          {
+            "var": "relatesToOtherProvisionAmendment"
+          },
+          {
+            "var": "termHasParticularPrincipalMeaning"
+          }
+        ]
+      },
+      "source_key": "acts-interpretation-act-1901",
+      "provision": "11B",
+      "provision_key": "v3:eb61bfd0e5c8c05287aba77be45a48340d55626b4d0ef4384a4bb28b5c805293",
+      "extractor_version": 5,
+      "excerpt_sha256": "45a473d1738e4557dbac2344bebafa6a8260144d0bc9ef06e8896b3a86a62fd5",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 4 — Amendment, repeal and expiry of Acts / section 11B Amending Act to be construed with amended Act"
+    },
+    {
+      "id": "aia_power_reappointment",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 33AA includes reappointment in an appointment power conferred by an Act, subject to contrary intention under section 2(2).",
+      "boolean_inputs": [
+        "actConfersAppointmentPower"
+      ],
+      "formula": {
+        "var": "actConfersAppointmentPower"
+      },
+      "source_key": "acts-interpretation-act-1901",
+      "provision": "33AA",
+      "provision_key": "v3:5fde86d7781d863027b8871f0e8a86a39e1afd941333b44a09def3fdba5caa76",
+      "extractor_version": 5,
+      "excerpt_sha256": "39a08c1887e4695d75543c367fbe5557ae5d11e87c117894ec3b376a8e2f928f",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 7 — Powers, functions and duties / section 33AA Power to appoint includes power to reappoint"
+    },
+    {
+      "id": "aia_appointment_ground_protection",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 33AB protects acts from invalidity merely on the listed appointment grounds. It does not establish validity on other grounds.",
+      "boolean_inputs": [
+        "actByOrInRelationToPurportedAppointee",
+        "occasionForAppointmentNotArisen",
+        "appointmentDefectOrIrregularity",
+        "appointmentCeased",
+        "actingAppointment",
+        "occasionToActNotArisenOrCeased"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "actByOrInRelationToPurportedAppointee"
+          },
+          {
+            "or": [
+              {
+                "var": "occasionForAppointmentNotArisen"
+              },
+              {
+                "var": "appointmentDefectOrIrregularity"
+              },
+              {
+                "var": "appointmentCeased"
+              },
+              {
+                "and": [
+                  {
+                    "var": "actingAppointment"
+                  },
+                  {
+                    "var": "occasionToActNotArisenOrCeased"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "acts-interpretation-act-1901",
+      "provision": "33AB",
+      "provision_key": "v3:88bd601fb47504e000d93dae407ca74d4236d0608625b378fc9089cba2bee837",
+      "extractor_version": 5,
+      "excerpt_sha256": "9c4c7dcdc7700266923f4d4518c043cf554c72555af9301f6bde5ee0fa37d878",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 7 — Powers, functions and duties / section 33AB Validity of things done under appointments under Acts"
+    },
+    {
+      "id": "foi_document_access_right",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 11(1) gives a right subject to the Act for either covered document type, excluding exempt documents. The right is not determined by reasons under subsection (2).",
+      "boolean_inputs": [
+        "actApplies",
+        "agencyDocument",
+        "officialMinisterDocument",
+        "exemptDocument"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "actApplies"
+          },
+          {
+            "or": [
+              {
+                "var": "agencyDocument"
+              },
+              {
+                "var": "officialMinisterDocument"
+              }
+            ]
+          },
+          {
+            "not": {
+              "var": "exemptDocument"
+            }
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "11",
+      "provision_key": "v3:426e75762ec4b5b6ebb834e68c7335461ae3e257823c6893fe7b6ee3e86520b4",
+      "extractor_version": 5,
+      "excerpt_sha256": "3a75e0bcf40842cbed1eda9e4ed6c335d08a8094b717ff63ba34a203ea0d589e",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part III — Access to documents / section 11 Right of access"
+    },
+    {
+      "id": "foi_request_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsections 11A(1) and (2) require a conforming request for a covered document, any required advance charge, and application of the Act.",
+      "boolean_inputs": [
+        "requestUnder15_2ForCoveredDocument",
+        "requiredAdvanceChargePaidOrNone",
+        "actApplies"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "requestUnder15_2ForCoveredDocument"
+          },
+          {
+            "var": "requiredAdvanceChargePaidOrNone"
+          },
+          {
+            "var": "actApplies"
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "11A",
+      "provision_key": "v3:94791576d6784af70656a44d371b0ed56959876a8b16e1e385125ddb295fb4fe",
+      "extractor_version": 5,
+      "excerpt_sha256": "b3655481d62c20d11ddb83e24b2caacedb9b05f6ad6b630576cea342f5bf5b67",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part III — Access to documents / section 11A Access to documents on request"
+    },
+    {
+      "id": "foi_mandatory_access_screen",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsections 11A(3)–(6) require access in scope unless a nonconditional exemption applies or the conditional public-interest test is contrary. Other provisions remain applicable.",
+      "boolean_inputs": [
+        "inScope",
+        "nonconditionalExemption",
+        "conditionallyExempt",
+        "contraryToPublicInterest"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "inScope"
+          },
+          {
+            "not": {
+              "var": "nonconditionalExemption"
+            }
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "conditionallyExempt"
+                }
+              },
+              {
+                "not": {
+                  "var": "contraryToPublicInterest"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "11A",
+      "provision_key": "v3:94791576d6784af70656a44d371b0ed56959876a8b16e1e385125ddb295fb4fe",
+      "extractor_version": 5,
+      "excerpt_sha256": "b3655481d62c20d11ddb83e24b2caacedb9b05f6ad6b630576cea342f5bf5b67",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part III — Access to documents / section 11A Access to documents on request"
+    },
+    {
+      "id": "foi_access_not_required_exemption",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Sections 11A(4)–(6) remove the requirement under the Act for exempt documents. This does not prohibit disclosure on another basis.",
+      "boolean_inputs": [
+        "inScope",
+        "nonconditionalExemption",
+        "conditionallyExempt",
+        "contraryToPublicInterest"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "inScope"
+          },
+          {
+            "or": [
+              {
+                "var": "nonconditionalExemption"
+              },
+              {
+                "and": [
+                  {
+                    "var": "conditionallyExempt"
+                  },
+                  {
+                    "var": "contraryToPublicInterest"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "11A",
+      "provision_key": "v3:94791576d6784af70656a44d371b0ed56959876a8b16e1e385125ddb295fb4fe",
+      "extractor_version": 5,
+      "excerpt_sha256": "b3655481d62c20d11ddb83e24b2caacedb9b05f6ad6b630576cea342f5bf5b67",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part III — Access to documents / section 11A Access to documents on request"
+    },
+    {
+      "id": "foi_request_content",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 15(2) specifies writing, an Act application statement, reasonably necessary identification and notice details. This gate covers content only.",
+      "boolean_inputs": [
+        "written",
+        "statesActApplication",
+        "reasonableIdentification",
+        "noticeContactDetails"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "written"
+          },
+          {
+            "var": "statesActApplication"
+          },
+          {
+            "var": "reasonableIdentification"
+          },
+          {
+            "var": "noticeContactDetails"
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "15",
+      "provision_key": "v3:2845b0305c0563c6eda700436b070e425f7c5cd456a56c10bc734b7bd55d1339",
+      "extractor_version": 5,
+      "excerpt_sha256": "67ca58f15886d36d1c83644b70d33d15850200bf3900c9fd77d2163820b9adb7",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part III — Access to documents / section 15 Requests for access"
+    },
+    {
+      "id": "foi_request_delivery",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 15(2A) provides delivery, prepaid post and specified electronic address routes. The request must be sent to the agency or Minister.",
+      "boolean_inputs": [
+        "deliveredToSpecifiedOfficerAtOffice",
+        "prepaidPostToSpecifiedAddress",
+        "electronicToSpecifiedAddress"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "deliveredToSpecifiedOfficerAtOffice"
+          },
+          {
+            "var": "prepaidPostToSpecifiedAddress"
+          },
+          {
+            "var": "electronicToSpecifiedAddress"
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "15",
+      "provision_key": "v3:2845b0305c0563c6eda700436b070e425f7c5cd456a56c10bc734b7bd55d1339",
+      "extractor_version": 5,
+      "excerpt_sha256": "67ca58f15886d36d1c83644b70d33d15850200bf3900c9fd77d2163820b9adb7",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part III — Access to documents / section 15 Requests for access"
+    },
+    {
+      "id": "foi_assist_request",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 15(3) requires reasonable assistance to make a compliant request where a person wishes to request or has made a noncompliant request to an agency.",
+      "boolean_inputs": [
+        "agency",
+        "wishesToRequest",
+        "noncompliantRequestMade"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "agency"
+          },
+          {
+            "or": [
+              {
+                "var": "wishesToRequest"
+              },
+              {
+                "var": "noncompliantRequestMade"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "15",
+      "provision_key": "v3:2845b0305c0563c6eda700436b070e425f7c5cd456a56c10bc734b7bd55d1339",
+      "extractor_version": 5,
+      "excerpt_sha256": "67ca58f15886d36d1c83644b70d33d15850200bf3900c9fd77d2163820b9adb7",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part III — Access to documents / section 15 Requests for access"
+    },
+    {
+      "id": "foi_assist_redirect",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 15(4) requires reasonable steps by the first agency to assist redirection. Timing and extension provisions are outside this gate.",
+      "boolean_inputs": [
+        "requestDirectedToAgency",
+        "shouldGoToOtherAgencyOrMinister"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "requestDirectedToAgency"
+          },
+          {
+            "var": "shouldGoToOtherAgencyOrMinister"
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "15",
+      "provision_key": "v3:2845b0305c0563c6eda700436b070e425f7c5cd456a56c10bc734b7bd55d1339",
+      "extractor_version": 5,
+      "excerpt_sha256": "67ca58f15886d36d1c83644b70d33d15850200bf3900c9fd77d2163820b9adb7",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part III — Access to documents / section 15 Requests for access"
     }
   ]
 }

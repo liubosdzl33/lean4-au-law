@@ -24061,6 +24061,9 @@
         ],
         "tax_loss_calc_shipping": [
           "36-10(5)"
+        ],
+        "income_tax_assessment_act_1997_section_36_10_tax_loss_remainder": [
+          "36-10(4)"
         ]
       }
     },
@@ -28955,6 +28958,50 @@
               "sha256": "d229b3c77fdd662becaaf549eccfa1677b2c630eead8a7e982ae4f087cdf6d50"
             }
           }
+        },
+        "11A": {
+          "provision_key": "v3:02d11b33afba44a735cf5edd4475c349648f4d9c77f7072e00f739d50af812ff",
+          "text_sha256": "d3fece49c6d008dbb4433d8785349664f20f854c3884502fe59ce575c74ab335",
+          "passages": {
+            "11A": {
+              "start": 0,
+              "end": 803,
+              "sha256": "d3fece49c6d008dbb4433d8785349664f20f854c3884502fe59ce575c74ab335"
+            }
+          }
+        },
+        "11B": {
+          "provision_key": "v3:eb61bfd0e5c8c05287aba77be45a48340d55626b4d0ef4384a4bb28b5c805293",
+          "text_sha256": "45a473d1738e4557dbac2344bebafa6a8260144d0bc9ef06e8896b3a86a62fd5",
+          "passages": {
+            "11B": {
+              "start": 0,
+              "end": 929,
+              "sha256": "45a473d1738e4557dbac2344bebafa6a8260144d0bc9ef06e8896b3a86a62fd5"
+            }
+          }
+        },
+        "33AA": {
+          "provision_key": "v3:5fde86d7781d863027b8871f0e8a86a39e1afd941333b44a09def3fdba5caa76",
+          "text_sha256": "39a08c1887e4695d75543c367fbe5557ae5d11e87c117894ec3b376a8e2f928f",
+          "passages": {
+            "33AA": {
+              "start": 0,
+              "end": 175,
+              "sha256": "39a08c1887e4695d75543c367fbe5557ae5d11e87c117894ec3b376a8e2f928f"
+            }
+          }
+        },
+        "33AB": {
+          "provision_key": "v3:88bd601fb47504e000d93dae407ca74d4236d0608625b378fc9089cba2bee837",
+          "text_sha256": "9c4c7dcdc7700266923f4d4518c043cf554c72555af9301f6bde5ee0fa37d878",
+          "passages": {
+            "33AB": {
+              "start": 0,
+              "end": 543,
+              "sha256": "9c4c7dcdc7700266923f4d4518c043cf554c72555af9301f6bde5ee0fa37d878"
+            }
+          }
         }
       },
       "rule_passages": {
@@ -29216,6 +29263,24 @@
         ],
         "aia_repeal_no_revival_existing": [
           "7(2)"
+        ],
+        "aia_insert_definition_alphabetically": [
+          "11A"
+        ],
+        "aia_insert_item_alphabetically": [
+          "11A"
+        ],
+        "aia_construe_amending_with_principal": [
+          "11B"
+        ],
+        "aia_nonamending_term_meaning": [
+          "11B"
+        ],
+        "aia_power_reappointment": [
+          "33AA"
+        ],
+        "aia_appointment_ground_protection": [
+          "33AB"
         ]
       }
     },
@@ -48870,6 +48935,74 @@
         ],
         "asic_127_penalty": [
           "127(7)"
+        ]
+      }
+    },
+    {
+      "manifest": "data/manifest_reviewed_rules.json",
+      "source_key": "freedom-of-information-act-1982",
+      "version_id": "C2026C00433",
+      "source_sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e",
+      "extractor_version": 5,
+      "provisions": {
+        "11": {
+          "provision_key": "v3:426e75762ec4b5b6ebb834e68c7335461ae3e257823c6893fe7b6ee3e86520b4",
+          "text_sha256": "3a75e0bcf40842cbed1eda9e4ed6c335d08a8094b717ff63ba34a203ea0d589e",
+          "passages": {
+            "11": {
+              "start": 0,
+              "end": 491,
+              "sha256": "3a75e0bcf40842cbed1eda9e4ed6c335d08a8094b717ff63ba34a203ea0d589e"
+            }
+          }
+        },
+        "11A": {
+          "provision_key": "v3:94791576d6784af70656a44d371b0ed56959876a8b16e1e385125ddb295fb4fe",
+          "text_sha256": "b3655481d62c20d11ddb83e24b2caacedb9b05f6ad6b630576cea342f5bf5b67",
+          "passages": {
+            "11A": {
+              "start": 0,
+              "end": 2330,
+              "sha256": "b3655481d62c20d11ddb83e24b2caacedb9b05f6ad6b630576cea342f5bf5b67"
+            }
+          }
+        },
+        "15": {
+          "provision_key": "v3:2845b0305c0563c6eda700436b070e425f7c5cd456a56c10bc734b7bd55d1339",
+          "text_sha256": "67ca58f15886d36d1c83644b70d33d15850200bf3900c9fd77d2163820b9adb7",
+          "passages": {
+            "15": {
+              "start": 0,
+              "end": 4114,
+              "sha256": "67ca58f15886d36d1c83644b70d33d15850200bf3900c9fd77d2163820b9adb7"
+            }
+          }
+        }
+      },
+      "rule_passages": {
+        "foi_document_access_right": [
+          "11"
+        ],
+        "foi_request_scope": [
+          "11A"
+        ],
+        "foi_mandatory_access_screen": [
+          "11A"
+        ],
+        "foi_access_not_required_exemption": [
+          "11A"
+        ],
+        "foi_request_content": [
+          "15"
+        ],
+        "foi_request_delivery": [
+          "15"
+        ],
+        "foi_assist_request": [
+          "15"
+        ],
+        "foi_assist_redirect": [
+          "15"
         ]
       }
     }

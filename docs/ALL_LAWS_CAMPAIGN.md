@@ -1,5 +1,9 @@
 # Australia-wide legislation campaign
 
+The [FOI access increment](FOI_ACCESS.md) adds selected request and access gates.
+The [amendment and appointment increment](ACTS_AMENDMENTS_APPOINTMENTS.md)
+adds four Acts Interpretation Act sections.
+
 Historical increment notes below describe measurements available for those individual runs. The [ten-source Luna CLI benchmark](BENCHMARK.md#luna-cli-comparison) separately records per-turn token usage for the requested model name. It does not attest a backend revision or attribute account-wide quota to the run.
 
 The [Fair Work protection scope increment](FAIR_WORK_PROTECTION_SCOPE.md) adds direct, referral and substitution routes.

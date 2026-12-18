@@ -1,0 +1,26 @@
+{
+  "jurisdiction": "Commonwealth of Australia",
+  "publisher": "Federal Register of Legislation; Office of Parliamentary Counsel",
+  "checked_at": "2026-12-18",
+  "reuse": {
+    "license": "CC BY 4.0, except the Commonwealth Coat of Arms and material otherwise identified as third-party content",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "terms_url": "https://www.legislation.gov.au/terms-of-use",
+    "attribution_template": "Sourced from the Federal Register of Legislation at 2026-12-18. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au."
+  },
+  "sources": [
+    {
+      "key": "freedom-of-information-act-1982",
+      "title": "Freedom of Information Act 1982",
+      "series_id": "C2004A02562",
+      "version_id": "C2026C00433",
+      "version_date": "2026-09-29",
+      "status": "inForce",
+      "status_as_at": "2026-12-18",
+      "format": "epub",
+      "url": "https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub",
+      "sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e"
+    }
+  ],
+  "purpose": "Pinned source for incremental research and local drafting. Source metadata alone does not establish formal verification."
+}

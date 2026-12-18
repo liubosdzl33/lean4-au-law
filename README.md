@@ -55,6 +55,7 @@ to search and filter these entries.
 | --- | --- | --- |
 | Acts Interpretation Act 1901 | [C2008C00640](https://www.legislation.gov.au/C1901A00002/2008-12-04/2008-12-04/text/original/epub) | Not yet indexed |
 | Acts Interpretation Act 1901 | [C2026C00117](https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub) | [Source-linked rules](LeanAuLaw/Commonwealth/Generated/Reviewed/SourceActsInterpretationAct1901.lean) |
+| Administrative Review Tribunal Act 2024 | [C2026C00529](https://www.legislation.gov.au/C2024A00040/2026-11-27/2026-11-27/text/original/epub) | [Selected Lean model](LeanAuLaw/Commonwealth/AdministrativeReviewTribunal.lean) · [Source structure](LeanAuLaw/Commonwealth/Generated/Structure/SourceAdministrativeReviewTribunalAct2024.lean) |
 | Australian Securities and Investments Commission Act 2001 | [C2026C00504](https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub) | [Source-linked rules](LeanAuLaw/Commonwealth/Generated/Reviewed/SourceAustralianSecuritiesAndInvestmentsCommissionAct2001.lean) |
 | Banking Act 1959 | [C2026C00104](https://www.legislation.gov.au/C1959A00006/2026-03-31/2026-03-31/text/original/epub) | [Source-linked rules](LeanAuLaw/Commonwealth/Generated/Reviewed/SourceBankingAct1959.lean) |
 | Biosecurity Act 2015 | [C2026C00403](https://www.legislation.gov.au/C2015A00061/2026-09-16/2026-09-16/text/original/epub) | [Source structure only](LeanAuLaw/Commonwealth/Generated/Structure/SourceBiosecurityAct2015.lean) |

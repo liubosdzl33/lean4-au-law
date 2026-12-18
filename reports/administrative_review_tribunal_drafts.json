@@ -1,0 +1,636 @@
+{
+  "config": {
+    "source_key": "administrative-review-tribunal-act-2024",
+    "version_id": "C2026C00529",
+    "source_sha256": "9281fb88a7559ea1190ae5e506b5541d0035d64d901cf90635c7c7d08f5ec4c4",
+    "model": "qwen3:8b",
+    "jobs": {
+      "15": [
+        "W",
+        "h",
+        "e",
+        "n",
+        " ",
+        "i",
+        "s",
+        " ",
+        "a",
+        "n",
+        " ",
+        "o",
+        "r",
+        "g",
+        "a",
+        "n",
+        "i",
+        "s",
+        "a",
+        "t",
+        "i",
+        "o",
+        "n",
+        " ",
+        "t",
+        "a",
+        "k",
+        "e",
+        "n",
+        " ",
+        "t",
+        "o",
+        " ",
+        "h",
+        "a",
+        "v",
+        "e",
+        " ",
+        "a",
+        "f",
+        "f",
+        "e",
+        "c",
+        "t",
+        "e",
+        "d",
+        " ",
+        "i",
+        "n",
+        "t",
+        "e",
+        "r",
+        "e",
+        "s",
+        "t",
+        "s",
+        " ",
+        "u",
+        "n",
+        "d",
+        "e",
+        "r",
+        " ",
+        "s",
+        "e",
+        "c",
+        "t",
+        "i",
+        "o",
+        "n",
+        " ",
+        "1",
+        "5",
+        "?"
+      ],
+      "19(4)": [
+        "W",
+        "h",
+        "e",
+        "n",
+        " ",
+        "i",
+        "s",
+        " ",
+        "t",
+        "h",
+        "e",
+        " ",
+        "T",
+        "r",
+        "i",
+        "b",
+        "u",
+        "n",
+        "a",
+        "l",
+        " ",
+        "p",
+        "r",
+        "o",
+        "h",
+        "i",
+        "b",
+        "i",
+        "t",
+        "e",
+        "d",
+        " ",
+        "f",
+        "r",
+        "o",
+        "m",
+        " ",
+        "e",
+        "x",
+        "t",
+        "e",
+        "n",
+        "d",
+        "i",
+        "n",
+        "g",
+        " ",
+        "t",
+        "h",
+        "e",
+        " ",
+        "p",
+        "e",
+        "r",
+        "i",
+        "o",
+        "d",
+        " ",
+        "u",
+        "n",
+        "d",
+        "e",
+        "r",
+        " ",
+        "t",
+        "h",
+        "i",
+        "s",
+        " ",
+        "s",
+        "u",
+        "b",
+        "s",
+        "e",
+        "c",
+        "t",
+        "i",
+        "o",
+        "n",
+        "?"
+      ],
+      "27(2)": [
+        "W",
+        "h",
+        "e",
+        "n",
+        " ",
+        "d",
+        "o",
+        "e",
+        "s",
+        " ",
+        "t",
+        "h",
+        "i",
+        "s",
+        " ",
+        "e",
+        "x",
+        "c",
+        "e",
+        "p",
+        "t",
+        "i",
+        "o",
+        "n",
+        " ",
+        "d",
+        "i",
+        "s",
+        "p",
+        "l",
+        "a",
+        "c",
+        "e",
+        " ",
+        "t",
+        "h",
+        "e",
+        " ",
+        "c",
+        "o",
+        "p",
+        "y",
+        " ",
+        "r",
+        "e",
+        "q",
+        "u",
+        "i",
+        "r",
+        "e",
+        "m",
+        "e",
+        "n",
+        "t",
+        "?"
+      ],
+      "32(7)": [
+        "I",
+        "g",
+        "n",
+        "o",
+        "r",
+        "i",
+        "n",
+        "g",
+        " ",
+        "s",
+        "u",
+        "b",
+        "s",
+        "e",
+        "c",
+        "t",
+        "i",
+        "o",
+        "n",
+        " ",
+        "(",
+        "8",
+        ")",
+        ",",
+        " ",
+        "w",
+        "h",
+        "a",
+        "t",
+        " ",
+        "p",
+        "r",
+        "o",
+        "c",
+        "e",
+        "d",
+        "u",
+        "r",
+        "a",
+        "l",
+        " ",
+        "c",
+        "o",
+        "n",
+        "d",
+        "i",
+        "t",
+        "i",
+        "o",
+        "n",
+        "s",
+        " ",
+        "m",
+        "u",
+        "s",
+        "t",
+        " ",
+        "t",
+        "h",
+        "e",
+        " ",
+        "T",
+        "r",
+        "i",
+        "b",
+        "u",
+        "n",
+        "a",
+        "l",
+        " ",
+        "s",
+        "a",
+        "t",
+        "i",
+        "s",
+        "f",
+        "y",
+        "?"
+      ]
+    }
+  },
+  "drafts": {
+    "15": {
+      "binding": {
+        "section": "15",
+        "focus": "",
+        "start": 0,
+        "end": 463,
+        "text_sha256": "fdde4c540b1b0639003a42feb198bffc9f04a8a4b5d7e4b67be9ed98d295159e"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2037.38,
+            "prompt_sha256": "3a9261276a1b8e58c17d4f6402a117f4747669040e93fc15d782bb395bef95fe",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 386,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 172,
+            "load_duration_ns": 132229900,
+            "input_vocabulary": [
+              "matter_in_objects_at_decision",
+              "matter_removed"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "affected_interests",
+        "meaning": "true means the organisation is taken to have affected interests under section 15",
+        "inputs": [
+          "matter_in_objects_at_decision",
+          "matter_removed"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "matter_in_objects_at_decision",
+              "value": true
+            },
+            {
+              "input": "matter_removed",
+              "value": false
+            }
+          ]
+        ],
+        "evidence": "L3, L4",
+        "limitations": [
+          "does not model the timing of the decision relative to the objects or purposes",
+          "does not model the nature of the decision or the organisation's structure",
+          "does not model the legal definition of 'organisation or association of persons'"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "matter_in_objects_at_decision"
+          },
+          {
+            "not": {
+              "var": "matter_removed"
+            }
+          }
+        ]
+      },
+      "evidence": {
+        "start": 217,
+        "end": 463,
+        "sha256": "0b347f9802ce14f043ad576fb91762271cca49f261707e78d14fa4353c1ad1ea",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L3",
+          "L4"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_affected_interests (arg_matter_in_objects_at_decision arg_matter_removed : Bool) : Bool :=\n  (arg_matter_in_objects_at_decision && (!arg_matter_removed))\ntheorem candidate_affected_interests_has_true_case : candidate_affected_interests true false = true := by decide\ntheorem candidate_affected_interests_has_false_case : candidate_affected_interests false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "19(4)": {
+      "binding": {
+        "section": "19",
+        "focus": "4",
+        "start": 484,
+        "end": 845,
+        "text_sha256": "fc035a0a7716155e598921f5df03358efed6146880f34b9de16c3289b16aebb1"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2744.13,
+            "prompt_sha256": "0e0d1ada1bbd63eb936b6cc5edb2c6911a3cafe29f8609a636bc325ea6883233",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 370,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 216,
+            "load_duration_ns": 135601321,
+            "input_vocabulary": [
+              "reinstatement_available",
+              "reinstatement_refused"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "prohibited_from_extending",
+        "meaning": "true means the Tribunal is prohibited from extending the period",
+        "inputs": [
+          "reinstatement_available",
+          "reinstatement_refused"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "reinstatement_available",
+              "value": true
+            },
+            {
+              "input": "reinstatement_refused",
+              "value": false
+            }
+          ],
+          [
+            {
+              "input": "reinstatement_available",
+              "value": false
+            },
+            {
+              "input": "reinstatement_refused",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "The condition does not account for the Tribunal's discretion in other circumstances not specified in the subsection.",
+          "The interpretation of 'permits' and 'refuses' may vary based on context not modeled here."
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "reinstatement_available"
+              },
+              {
+                "not": {
+                  "var": "reinstatement_refused"
+                }
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "not": {
+                  "var": "reinstatement_available"
+                }
+              },
+              {
+                "var": "reinstatement_refused"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 317,
+        "sha256": "5c280560404e8d744b98de1712327371cb5ad1004cf54b91472826b4dfa0e387",
+        "truth_table_rows": 4,
+        "true_rows": 2,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_prohibited_from_extending (arg_reinstatement_available arg_reinstatement_refused : Bool) : Bool :=\n  ((arg_reinstatement_available && (!arg_reinstatement_refused)) || ((!arg_reinstatement_available) && arg_reinstatement_refused))\ntheorem candidate_prohibited_from_extending_has_true_case : candidate_prohibited_from_extending false true = true := by decide\ntheorem candidate_prohibited_from_extending_has_false_case : candidate_prohibited_from_extending false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "27(2)": {
+      "binding": {
+        "section": "27",
+        "focus": "2",
+        "start": 396,
+        "end": 607,
+        "text_sha256": "a2836c4a8d162239f8609d322b2dc1588ddec3aed3e13066fc89b09a56d600fa"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1429.05,
+            "prompt_sha256": "c370de596d44172592cd52f147d66e9e62798ea857be22b4e1c96c1bd4f0eeb6",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 337,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 123,
+            "load_duration_ns": 130443283,
+            "input_vocabulary": [
+              "certificate_relates"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "exception_displaces_copy_requirement",
+        "meaning": "true means the exception applies and displaces the copy requirement",
+        "inputs": [
+          "certificate_relates"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "certificate_relates",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "the certificate must be under section 91",
+          "the certificate must relate to the disclosure of the statement or document in the proceeding"
+        ]
+      },
+      "formula": {
+        "var": "certificate_relates"
+      },
+      "evidence": {
+        "start": 0,
+        "end": 211,
+        "sha256": "a2836c4a8d162239f8609d322b2dc1588ddec3aed3e13066fc89b09a56d600fa",
+        "truth_table_rows": 2,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_exception_displaces_copy_requirement (arg_certificate_relates : Bool) : Bool :=\n  arg_certificate_relates\ntheorem candidate_exception_displaces_copy_requirement_has_true_case : candidate_exception_displaces_copy_requirement true = true := by decide\ntheorem candidate_exception_displaces_copy_requirement_has_false_case : candidate_exception_displaces_copy_requirement false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "32(7)": {
+      "binding": {
+        "section": "32",
+        "focus": "7",
+        "start": 1236,
+        "end": 1721,
+        "text_sha256": "6c39e9b77f36020980c8b11a3a1e7fa3347b01abef9e5e4f2be2bf7643be0a84"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2169.03,
+            "prompt_sha256": "01dce323605d5a48b1111176abb6429e9100d19eede5eb1d65324b463c417835",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 397,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 197,
+            "load_duration_ns": 134206840,
+            "input_vocabulary": [
+              "opportunity_given",
+              "interests_considered"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "order_may_be_made",
+        "meaning": "true means the Tribunal is permitted to make, vary or revoke an order staying or otherwise affecting the operation or implementation of a reviewable decision",
+        "inputs": [
+          "opportunity_given",
+          "interests_considered"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "opportunity_given",
+              "value": true
+            },
+            {
+              "input": "interests_considered",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "the condition in subsection (8) is ignored",
+          "the Tribunal must still satisfy the conditions in subsection (7) for the order to be valid",
+          "the interpretation of 'reasonable opportunity' and 'interests of any person' is not modeled"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "opportunity_given"
+          },
+          {
+            "var": "interests_considered"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 484,
+        "sha256": "76e48a3ad40698b58aff6eeac300fb65422c087f402ece8a5ea77ee2ceda71d4",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_order_may_be_made (arg_opportunity_given arg_interests_considered : Bool) : Bool :=\n  (arg_opportunity_given && arg_interests_considered)\ntheorem candidate_order_may_be_made_has_true_case : candidate_order_may_be_made true true = true := by decide\ntheorem candidate_order_may_be_made_has_false_case : candidate_order_may_be_made false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

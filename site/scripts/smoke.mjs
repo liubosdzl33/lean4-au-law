@@ -111,6 +111,14 @@ try {
   await page.getByRole('button', { name: 'Next match' }).click();
   await page.locator('.selected-line').getByText(/def tribunalReview99ABD/).waitFor();
   await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Law index', exact: true }).click();
+  await page.getByRole('searchbox', { name: 'Search laws' }).fill('Administrative Review Tribunal Act 2024');
+  await page.locator('.law-table tbody tr').getByRole('link', { name: 'Administrative Review Tribunal Act 2024', exact: true }).click();
+  assert.match(await page.getByRole('link', { name: 'View Lean source' }).getAttribute('href'), /AdministrativeReviewTribunal\.lean/);
+  await page.getByRole('link', { name: 'Read model in portal' }).click();
+  await page.getByRole('searchbox', { name: 'Find in this file' }).fill('def stayOrderConditions32');
+  await page.getByRole('button', { name: 'Next match' }).click();
+  await page.locator('.selected-line').getByText(/def stayOrderConditions32/).waitFor();
+  await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Law index', exact: true }).click();
   await page.getByRole('searchbox', { name: 'Search laws' }).fill('Corporations Act 2001');
   await page.locator('.law-table tbody tr').filter({ hasText: 'C2026C00553' })
     .getByRole('link', { name: 'Corporations Act 2001', exact: true }).click();

@@ -1,5 +1,5 @@
 {
-  "manifest_sha256": "150c9f5c2d5cfe858400e792b9f795f822bc03e473e59f50d80b697b1928a240",
+  "manifest_sha256": "9004f7efdcc532457f2c2dc7e67748f0f85e373a55cb080bdaecaff76a4d2e87",
   "extractor_version": 5,
   "sources": [
     {
@@ -278,6 +278,17 @@
       "lean_sha256": "bb47701b88f8a239b782933ff55c6232c0bd3cb60beffc4f1e5bc8d39953c014"
     },
     {
+      "source_key": "administrative-review-tribunal-act-2024",
+      "version_id": "C2026C00529",
+      "source_sha256": "9281fb88a7559ea1190ae5e506b5541d0035d64d901cf90635c7c7d08f5ec4c4",
+      "extractor_version": 5,
+      "heading_candidates": 320,
+      "local_label_candidates": 315,
+      "reference_candidates": 510,
+      "lean_module": "LeanAuLaw/Commonwealth/Generated/Structure/SourceAdministrativeReviewTribunalAct2024.lean",
+      "lean_sha256": "af68f7603ce953441b1e45e2cbc8acd78a88cbac5341dee4afbb45defe216b6f"
+    },
+    {
       "source_key": "biosecurity-act-2015",
       "version_id": "C2026C00403",
       "source_sha256": "0ee036a04e471d50f327e0e61f9b645ae79089234a88edec17ca72310db35f0d",
@@ -344,8 +355,8 @@
       "lean_sha256": "5d69e32ae9e01bd3bcc472bc870675932aecc0ce9f273706e1e07dd8fdc97b85"
     }
   ],
-  "heading_candidates": 33119,
-  "local_label_candidates": 24540,
-  "reference_candidates": 77024,
+  "heading_candidates": 33439,
+  "local_label_candidates": 24855,
+  "reference_candidates": 77534,
   "limits": "Heading and reference candidates are parser output, not a complete legal inventory or resolved references."
 }

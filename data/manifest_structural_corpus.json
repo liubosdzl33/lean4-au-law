@@ -1,6 +1,7 @@
 {
   "inputs_sha256": {
     "data/manifest_reviewed_rules.json": "777b5b37e0452c7998e50f8348c14b278a02973c7e3bf06bed2a2c0b52500ad8",
+    "data/campaign_manifests/administrative-review-tribunal-act-2024-C2026C00529.json": "6a2bca1185bcc7e233894261f0811e59ba73013c24f014cd57ed35cee9f0e8ee",
     "data/campaign_manifests/australian-securities-and-investments-commission-act-2001-C2026C00504.json": "7a4dd6e220350347b60231da653ed0bbdf0a8b5fe74f4784c5eccb3c963ed5ff",
     "data/campaign_manifests/banking-act-1959-C2026C00104.json": "2b1ec1ac88baabd2329a7eefb9867538400fdf3e6d85995a70e51e1c8be3938f",
     "data/campaign_manifests/commonwealth-and-biosecurity.json": "a472d01e493ee49e01d7b6a826aea0d737b1a6aeefea9b33578492ca0988bdbf",
@@ -371,6 +372,20 @@
       "sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e",
       "origin_manifest": "data/manifest_reviewed_rules.json",
       "module_name": "SourceFreedomOfInformationAct1982"
+    },
+    {
+      "key": "administrative-review-tribunal-act-2024",
+      "title": "Administrative Review Tribunal Act 2024",
+      "series_id": "C2024A00040",
+      "version_id": "C2026C00529",
+      "version_date": "2026-11-27",
+      "status": "inForce",
+      "status_as_at": "2026-12-19",
+      "format": "epub",
+      "url": "https://www.legislation.gov.au/C2024A00040/2026-11-27/2026-11-27/text/original/epub",
+      "sha256": "9281fb88a7559ea1190ae5e506b5541d0035d64d901cf90635c7c7d08f5ec4c4",
+      "origin_manifest": "data/campaign_manifests/administrative-review-tribunal-act-2024-C2026C00529.json",
+      "module_name": "SourceAdministrativeReviewTribunalAct2024"
     },
     {
       "key": "biosecurity-act-2015",

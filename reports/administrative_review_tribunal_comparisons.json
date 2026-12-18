@@ -1,0 +1,52 @@
+{
+  "source_sha256": "9281fb88a7559ea1190ae5e506b5541d0035d64d901cf90635c7c7d08f5ec4c4",
+  "drafts_sha256": "7d5e90cf2a92d480416e8ab65815ba09ce8b5d547f2838a43ff47e03fa6e75a5",
+  "model_sha256": "5f5f3c4500cab8d4290f7a14d01854e619d093b3dea9e57a9db71eba0a6f48b9",
+  "checks_sha256": "810d379dffb3c135e7c2b093062d42c73c34472da33c814bffbbff5ab826a9c3",
+  "usage": {
+    "attempts": 4,
+    "prompt_tokens": 1490,
+    "generated_tokens": 708,
+    "attempts_without_usage": 0
+  },
+  "comparisons": [
+    {
+      "section": "15",
+      "assumptions": "The matter relates to the decision; removal is from the organisation's objects or purposes.",
+      "cases": 4,
+      "disagreements": 0,
+      "witnesses": []
+    },
+    {
+      "section": "19(4)",
+      "assumptions": "The inputs concern reinstatement under section 102. The question asks only about the prohibition.",
+      "cases": 4,
+      "disagreements": 1,
+      "witnesses": [
+        {
+          "inputs": {
+            "reinstatement_available": true,
+            "reinstatement_refused": true
+          },
+          "draft": false,
+          "model": true
+        }
+      ]
+    },
+    {
+      "section": "27(2)",
+      "assumptions": "A copy is otherwise required under subsection 27(1); the certificate relates to its disclosure.",
+      "cases": 2,
+      "disagreements": 0,
+      "witnesses": []
+    },
+    {
+      "section": "32(7)",
+      "assumptions": "The ordinary opportunity requirement is assessed without the subsection 32(8) exception.",
+      "cases": 4,
+      "disagreements": 0,
+      "witnesses": []
+    }
+  ],
+  "limits": "Disagreements concern candidate encodings under supplied findings."
+}

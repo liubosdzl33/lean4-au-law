@@ -26,6 +26,19 @@
     "manifest": "data/manifest_reviewed_rules.json"
   },
   {
+    "key": "administrative-review-tribunal-act-2024",
+    "title": "Administrative Review Tribunal Act 2024",
+    "jurisdiction": "Commonwealth",
+    "version": "C2026C00529",
+    "date": "2026-11-27",
+    "official_url": "https://www.legislation.gov.au/C2024A00040/2026-11-27/2026-11-27/text/original/epub",
+    "register_url": "https://www.legislation.gov.au/C2024A00040/2026-11-27/2026-11-27/text/original/epub",
+    "model_path": "LeanAuLaw/Commonwealth/AdministrativeReviewTribunal.lean",
+    "structure_path": "LeanAuLaw/Commonwealth/Generated/Structure/SourceAdministrativeReviewTribunalAct2024.lean",
+    "status": "Selected Lean model",
+    "manifest": "data/campaign_manifests/administrative-review-tribunal-act-2024-C2026C00529.json"
+  },
+  {
     "key": "australian-securities-and-investments-commission-act-2001",
     "title": "Australian Securities and Investments Commission Act 2001",
     "jurisdiction": "Commonwealth",

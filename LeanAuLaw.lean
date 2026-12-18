@@ -624,3 +624,5 @@ import LeanAuLaw.Commonwealth.ElectoralRollRoutes
 import LeanAuLaw.Commonwealth.Generated.CorporationsCurrent
 
 import LeanAuLaw.Commonwealth.NationalHealthAdministration
+
+import LeanAuLaw.Commonwealth.AdministrativeReviewTribunal

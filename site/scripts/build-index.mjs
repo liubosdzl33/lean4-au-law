@@ -7,6 +7,8 @@ const root = dirname(site);
 const content = join(site, 'public/content');
 const leanSources = join(site, 'public/lean-source');
 const curated = {
+  'docs/ADMINISTRATIVE_REVIEW_TRIBUNAL.md': ['Legal models', 'Administrative Review Tribunal procedures', 'Review access, document deadlines, decision changes and stays.'],
+  'reports/administrative_review_tribunal_conflicts.md': ['Methods & evidence', 'Tribunal interaction checks', 'Selected cross-law checks and local draft disagreements.'],
   'docs/NATIONAL_HEALTH_ADMINISTRATION.md': ['Legal models', 'National Health Act administration', 'Claims, debt notices, review and recommendation procedures.'],
   'reports/national_health_administration_conflicts.md': ['Methods & evidence', 'National Health Act interaction checks', 'Scoped administrative interactions and local draft disagreements.'],
   'docs/CORPORATIONS_VERSION_BRIDGE.md': ['Legal models', 'Corporations Act version bridge', 'Trace selected rules to the newer compilation and inspect changed provisions.'],

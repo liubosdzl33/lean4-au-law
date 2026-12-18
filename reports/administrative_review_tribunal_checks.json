@@ -1,0 +1,9 @@
+{
+  "source_sha256": "9281fb88a7559ea1190ae5e506b5541d0035d64d901cf90635c7c7d08f5ec4c4",
+  "pins_sha256": "e46a58dc4abfaf780e75c927ebd00bc633e2bf1ea8e7614bd26697c7ed7a0063",
+  "model_sha256": "5f5f3c4500cab8d4290f7a14d01854e619d093b3dea9e57a9db71eba0a6f48b9",
+  "checks_sha256": "beecebf47192eba64eaade3525f68695be74ba568f08c0eee1c7583cfd5b6b7b",
+  "cases": 344,
+  "interaction_cases": 9,
+  "limits": "Selected procedures under supplied findings and elapsed times; not a complete interpretation of the Act."
+}

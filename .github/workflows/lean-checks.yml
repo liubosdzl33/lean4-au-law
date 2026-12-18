@@ -30,6 +30,11 @@ jobs:
         run: |
           python3 tools/verify_national_health_administration.py --check --verify-lean
           python3 tools/compare_national_health_administration_drafts.py --check --verify-lean
+      - name: Check Administrative Review Tribunal procedures
+        run: |
+          python3 tools/verify_administrative_review_tribunal.py --check --verify-lean
+          python3 tools/compare_administrative_review_tribunal_drafts.py --check --verify-lean
+          lake env lean examples/TribunalHealthInteraction.lean
       - name: Check Electoral Act roll routes
         run: |
           python3 tools/verify_electoral_roll_routes.py --check --verify-lean

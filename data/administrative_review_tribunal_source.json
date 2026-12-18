@@ -1,0 +1,135 @@
+{
+  "source_key": "administrative-review-tribunal-act-2024",
+  "version_id": "C2026C00529",
+  "source_sha256": "9281fb88a7559ea1190ae5e506b5541d0035d64d901cf90635c7c7d08f5ec4c4",
+  "source_url": "https://www.legislation.gov.au/C2024A00040/2026-11-27/2026-11-27/text/original/epub",
+  "model_path": "LeanAuLaw/Commonwealth/AdministrativeReviewTribunal.lean",
+  "extractor": "commonwealth-provisions-v5",
+  "sections": {
+    "12": {
+      "locator": "Part 3 \u2014 Starting a review / Division 2 \u2014 Key concepts for review of decisions / section 12 Reviewable decisions",
+      "provision_key": "v3:71819a093a4739c8e3bf6989b430b73a2d8b3d35798c83808f0d49b18a10f1d2",
+      "text_sha256": "395ea1488b3565970359b1440d58c659fefc9e0abc327bc286e8b2a701557e84"
+    },
+    "13": {
+      "locator": "Part 3 \u2014 Starting a review / Division 2 \u2014 Key concepts for review of decisions / section 13 Instruments may provide for application to Tribunal for review",
+      "provision_key": "v3:27e79b8fe03260f183239f96dac26990d41b7db9c645a3b2f06a6ebd0a74b85c",
+      "text_sha256": "a1ee23948923d0d56c82564c4f77e5527927f25c9ce15e13999f3954cd1e9804"
+    },
+    "15": {
+      "locator": "Part 3 \u2014 Starting a review / Division 2 \u2014 Key concepts for review of decisions / section 15 Organisation or association whose interests are affected by a decision",
+      "provision_key": "v3:ccff40ff9fee06513897dcd4197196e24b006d5de8d6ec6b4012184939d8aad5",
+      "text_sha256": "fdde4c540b1b0639003a42feb198bffc9f04a8a4b5d7e4b67be9ed98d295159e"
+    },
+    "16": {
+      "locator": "Part 3 \u2014 Starting a review / Division 2 \u2014 Key concepts for review of decisions / section 16 Decision is taken to be made if timeframe expires",
+      "provision_key": "v3:057440de95bc6d58ffc9fc00a23b1880374aab997eb3408a9f173845ee3f8310",
+      "text_sha256": "3e21fa04e609f127ec2c1c026706967491adf4c8a67e132b1f09a9db860e0cbd"
+    },
+    "17": {
+      "locator": "Part 3 \u2014 Starting a review / Division 3 \u2014 Applying for review of decision / section 17 Who can apply",
+      "provision_key": "v3:345f5d7c9523a035738cd67503f8e6dae2202f07638034e1a38fdf9ebe8095da",
+      "text_sha256": "dc3c746ca39f3dd19035567830956fdb3c4a4b2a1a7cdfc03ad1b5830ac7603b"
+    },
+    "18": {
+      "locator": "Part 3 \u2014 Starting a review / Division 3 \u2014 Applying for review of decision / section 18 When to apply\u2014general rule",
+      "provision_key": "v3:369e0cc0a0a4c518c68bf9c80e456629d9341bb945e4608edb063e77b366905b",
+      "text_sha256": "801aa9fe02ff23b35d68d47f598c63b5846d46719f8781b0abf94569dec7225d"
+    },
+    "19": {
+      "locator": "Part 3 \u2014 Starting a review / Division 3 \u2014 Applying for review of decision / section 19 Exception\u2014Tribunal may extend period",
+      "provision_key": "v3:782a171e2879c9afa9925557370f0fcf3298453e5f782915277d44ced4522dfa",
+      "text_sha256": "7f861ff1f1a2c5f672b7e9dec43c3ed9350e3be8f380e85243515e82a41a949f"
+    },
+    "20": {
+      "locator": "Part 3 \u2014 Starting a review / Division 3 \u2014 Applying for review of decision / section 20 Exception\u2014no prescribed period applies",
+      "provision_key": "v3:4c45ac5d76f2acb120953334611ddd86e8543e5304489e26a50344efe2a32b63",
+      "text_sha256": "bc219db512151ff168278548e7bfeb26ef4786dfd4c15d697ad8fcbc44c43e93"
+    },
+    "21": {
+      "locator": "Part 3 \u2014 Starting a review / Division 4 \u2014 After an application is made / Subdivision A \u2014 Parties to proceeding / section 21 Parties and potential parties to be notified of application",
+      "provision_key": "v3:95fdb9709fcccdef038fce9aa530f9f3e2bcb18f2cab53d8bbbcc4e936f8b902",
+      "text_sha256": "010329d9d5637c6ff9e82f9371ebecc40f6725d89f123bf82466a07d78fce6bd"
+    },
+    "22": {
+      "locator": "Part 3 \u2014 Starting a review / Division 4 \u2014 After an application is made / Subdivision A \u2014 Parties to proceeding / section 22 Parties to proceeding for review",
+      "provision_key": "v3:5ceb092768c4fc151c739ee4ee27493502dd90607fcdb4ef547495ea472bd6d8",
+      "text_sha256": "faf04d071fba39fbabdfa2960a5e049effb6075856887a1fdacdf66101746e4f"
+    },
+    "23": {
+      "locator": "Part 3 \u2014 Starting a review / Division 4 \u2014 After an application is made / Subdivision B \u2014 Provision of reasons and documents / section 23 Decision \u2011 maker must give Tribunal reasons and documents\u2014general rule",
+      "provision_key": "v3:fa8664eec7257f0b2d56a90450e4cdbef77092f18428cd4f6373be5650c1d9ae",
+      "text_sha256": "2fb4da90122a7ccae8f6f327a130bb43ee4ba480bde2e6b86adf0dfae21addde"
+    },
+    "24": {
+      "locator": "Part 3 \u2014 Starting a review / Division 4 \u2014 After an application is made / Subdivision B \u2014 Provision of reasons and documents / section 24 Decision \u2011 maker must give Tribunal additional statement if Tribunal requires\u2014general rule",
+      "provision_key": "v3:fc9f397a66d19fa3eb3b3daff7b6d9f2c6c02428fcd2494a04f51d0259cbed18",
+      "text_sha256": "cebae191478888e274391bf0d26c3dcd451dc501b1dcb635d28414cfd71cced2"
+    },
+    "25": {
+      "locator": "Part 3 \u2014 Starting a review / Division 4 \u2014 After an application is made / Subdivision B \u2014 Provision of reasons and documents / section 25 Decision \u2011 maker must give Tribunal additional documents within 28 days\u2014general rule",
+      "provision_key": "v3:7b3ae76b5be258bc0c94e64591c0851c820ec5d283ec3d7825e9021c3ab763fc",
+      "text_sha256": "eff0894d5c0fbe4410fc6e020c6da5a48d17155ed8e3e4315a035222fdc1f797"
+    },
+    "26": {
+      "locator": "Part 3 \u2014 Starting a review / Division 4 \u2014 After an application is made / Subdivision B \u2014 Provision of reasons and documents / section 26 Decision \u2011 maker must give Tribunal additional documents on request\u2014general rule",
+      "provision_key": "v3:a7a96ce950942f2e7f6233af1dd662ab6c9bc1502027362a4f8e07c81d573dad",
+      "text_sha256": "89b7bbc2a60d1b8ce8c0424fb489b8f344ce1ce9ef074abe4e410ea683e628b5"
+    },
+    "27": {
+      "locator": "Part 3 \u2014 Starting a review / Division 4 \u2014 After an application is made / Subdivision B \u2014 Provision of reasons and documents / section 27 Decision \u2011 maker must give copies of reasons and documents to other parties\u2014general rule",
+      "provision_key": "v3:dda4e5be1003bc575e8e0b952b2770ac88beaacbf8884760a7a24698e7c89a0f",
+      "text_sha256": "e373e3471c2228ad15da026be349c72c1913663d5938d9959c3db4012cbb8a57"
+    },
+    "28": {
+      "locator": "Part 3 \u2014 Starting a review / Division 4 \u2014 After an application is made / Subdivision B \u2014 Provision of reasons and documents / section 28 Exceptions\u2014Tribunal may adjust requirements",
+      "provision_key": "v3:a0a776eb6dcf87f4301c9498e75c8c319757969c5f039f8176eed30f1c59107c",
+      "text_sha256": "cc19586111e701208f7734a28174bcc2fb8d03da0ec2f21138676e110695b4fd"
+    },
+    "29": {
+      "locator": "Part 3 \u2014 Starting a review / Division 4 \u2014 After an application is made / Subdivision B \u2014 Provision of reasons and documents / section 29 Exception\u2014while resolving whether to restrict publication or disclosure of information",
+      "provision_key": "v3:7086df749adf5e9ef9c3d5fb42c49d979ab22430a0b0e3065c8ac7be6945277e",
+      "text_sha256": "916f93fd1e555eb468d95252c75bbbed05fc481a050e551a9f402a947863a7d7"
+    },
+    "30": {
+      "locator": "Part 3 \u2014 Starting a review / Division 4 \u2014 After an application is made / Subdivision B \u2014 Provision of reasons and documents / section 30 Privilege and public interest",
+      "provision_key": "v3:de431cba9e98ed724cab35a1a418a657e2b4ff2f3d9874339827ccb079943d70",
+      "text_sha256": "6a6364b8f17aa828e5952e0c075e4a49ff320a720dd93c99e164dc6a1d88da7b"
+    },
+    "31": {
+      "locator": "Part 3 \u2014 Starting a review / Division 4 \u2014 After an application is made / Subdivision C \u2014 Effect of application for review on decision / section 31 Decision cannot be altered outside Tribunal process",
+      "provision_key": "v3:064c8a8a5fe66f610bafd439141887bd31c3576bd80b8999b460b81ef17df8e8",
+      "text_sha256": "5e8faae237aae476777c6693d8afe2dffd586b41db0f56eaba42d6e34445f4bb"
+    },
+    "32": {
+      "locator": "Part 3 \u2014 Starting a review / Division 4 \u2014 After an application is made / Subdivision C \u2014 Effect of application for review on decision / section 32 Reviewable decision continues to operate unless Tribunal orders otherwise",
+      "provision_key": "v3:b5cc0e7d125c3a00ab8a167fb777baccae0b67e9d875822a2c5ebf2632b92212",
+      "text_sha256": "f6772c311df6cfbab9801439c0e51b23d61a4aac2598bbf3da65a1dd18e79be3"
+    },
+    "34": {
+      "locator": "Part 4 \u2014 Proceedings / Division 2 \u2014 Applications to Tribunal / section 34 How to apply",
+      "provision_key": "v3:ce77406d265115b4a579bf47e5a76fae5468c59d857d700b2cba0945d91e9fcf",
+      "text_sha256": "8af694330b76ebafd4e0b25badae466c423d36d8e147a196c9503bf77a351e7e"
+    },
+    "35": {
+      "locator": "Part 4 \u2014 Proceedings / Division 2 \u2014 Applications to Tribunal / section 35 Applications may be made on behalf of a person",
+      "provision_key": "v3:61e0a7866b39bee2220919ea25810c96218a330aaa1412ce7571302019298f64",
+      "text_sha256": "ed6fe2ff31766de38d287de233120d331bbbfb6a23ef4cc189f12147239bfc9e"
+    },
+    "70": {
+      "locator": "Part 4 \u2014 Proceedings / Division 6 \u2014 Tribunal powers / Subdivision A \u2014 Hearings and evidence / section 70 Tribunal may restrict publication or disclosure of information",
+      "provision_key": "v3:9ced491f0ac2bbd3ebdbec4cd02e8f5eecc6060fb25fe095b4a69df7f28ab87b",
+      "text_sha256": "bed3d6883d3375e8f6ab1fb039ad30aa612c244de8c4ca4752da61adf931d738"
+    },
+    "91": {
+      "locator": "Part 4 \u2014 Proceedings / Division 7 \u2014 Public interest certificates and interventions / section 91 Disclosure of information\u2014public interest certificate",
+      "provision_key": "v3:c428f9e79121332619ee96cb7275f05aa03408727fa234898a0dcfe765bc883b",
+      "text_sha256": "0c5923528ac2cd71a5c568bc7cb02477a84a22844b35445c77d2cd762f9fcf01"
+    },
+    "102": {
+      "locator": "Part 4 \u2014 Proceedings / Division 8 \u2014 Decision / Subdivision A \u2014 Withdrawing and dismissing applications / section 102 Reinstatement of application",
+      "provision_key": "v3:4db821a14da9d36f51e10a6d189c89592c25b4d2e2f12078f8ab786a24beadca",
+      "text_sha256": "26f13e3cf27f1b11706a080ddb59198c1a9abf9dac36165eadc65a442b8504ba"
+    }
+  }
+}

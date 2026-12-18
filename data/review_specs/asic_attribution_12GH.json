@@ -1,0 +1,279 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "12GH",
+  "provision_key": "v3:8092235acbad0511a8a2b374ff650fd11318a18ac80d7e7719a0779707632fdd",
+  "provision_sha256": "ff653ae87191e540e81905edf4b3b71eb8ee70a3babeb5735d60f35339fae505",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "12GH": {
+      "start": 0,
+      "end": 2523,
+      "sha256": "ff653ae87191e540e81905edf4b3b71eb8ee70a3babeb5735d60f35339fae505"
+    },
+    "12GH(1)": {
+      "start": 47,
+      "end": 515,
+      "sha256": "73cfb6644857b4de505cb0f4143349a314f2483c4936b802804084fb99e9b1f5"
+    },
+    "12GH(2)": {
+      "start": 516,
+      "end": 1099,
+      "sha256": "9b41922698ed5840f2708ff1a375fd56e6c3aa617322a5be440d0ef1d3d4b861"
+    },
+    "12GH(3)": {
+      "start": 1100,
+      "end": 1583,
+      "sha256": "ad959c874bc5a3d6bdbb51ed8e23fbc3eed1b554e6f2068d85ab597d16594b73"
+    },
+    "12GH(4)": {
+      "start": 1584,
+      "end": 2170,
+      "sha256": "432180c00ed2a60de72d3a161d203d97ee242059414de3a1713ffcb5ea8963d6"
+    },
+    "12GH(5)": {
+      "start": 2171,
+      "end": 2407,
+      "sha256": "45d53226d14f8c07c4d2ef96d7455c9556d5376475de2e8f040543e3abf8fe4a"
+    },
+    "12GH(6)": {
+      "start": 2408,
+      "end": 2523,
+      "sha256": "31c520300e20af6ef6d93ab1e2bc150a82d4f4a5215cc8bd2ab125dd636f1799"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_12gh_corporate_mind",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "subdivisionProceeding",
+        "relevantConduct",
+        "mindNecessary",
+        "actorIsDirectorEmployeeAgent",
+        "actorEngagedInConduct",
+        "actualOrApparentAuthority",
+        "hasStateOfMind"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "subdivisionProceeding"
+          },
+          {
+            "var": "relevantConduct"
+          },
+          {
+            "var": "mindNecessary"
+          },
+          {
+            "var": "actorIsDirectorEmployeeAgent"
+          },
+          {
+            "var": "actorEngagedInConduct"
+          },
+          {
+            "var": "actualOrApparentAuthority"
+          },
+          {
+            "var": "hasStateOfMind"
+          }
+        ]
+      },
+      "review_note": "The specified authorised director, employee or agent’s state of mind is sufficient to establish the body corporate’s state of mind in the specified proceeding.",
+      "passage_ids": [
+        "12GH(1)"
+      ]
+    },
+    {
+      "id": "asic_12gh_corporate_conduct",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "onBehalf",
+        "actorDirectorEmployeeAgent",
+        "actorAuthority",
+        "otherActor",
+        "directionConsentAgreement",
+        "authorityForDirection"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "onBehalf"
+          },
+          {
+            "or": [
+              {
+                "and": [
+                  {
+                    "var": "actorDirectorEmployeeAgent"
+                  },
+                  {
+                    "var": "actorAuthority"
+                  }
+                ]
+              },
+              {
+                "and": [
+                  {
+                    "var": "otherActor"
+                  },
+                  {
+                    "var": "directionConsentAgreement"
+                  },
+                  {
+                    "var": "authorityForDirection"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Conduct on behalf of the body is attributed through an authorised director, employee or agent or another actor directed or consented to within authority.",
+      "passage_ids": [
+        "12GH(2)"
+      ]
+    },
+    {
+      "id": "asic_12gh_person_mind",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "subdivisionProceeding",
+        "relevantConduct",
+        "mindNecessary",
+        "actorEmployeeOrAgent",
+        "actorEngagedInConduct",
+        "actualOrApparentAuthority",
+        "hasStateOfMind"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "subdivisionProceeding"
+          },
+          {
+            "var": "relevantConduct"
+          },
+          {
+            "var": "mindNecessary"
+          },
+          {
+            "var": "actorEmployeeOrAgent"
+          },
+          {
+            "var": "actorEngagedInConduct"
+          },
+          {
+            "var": "actualOrApparentAuthority"
+          },
+          {
+            "var": "hasStateOfMind"
+          }
+        ]
+      },
+      "review_note": "The specified employee or agent’s state of mind is sufficient for a non-corporate person in the specified proceeding.",
+      "passage_ids": [
+        "12GH(3)"
+      ]
+    },
+    {
+      "id": "asic_12gh_person_conduct",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "onBehalf",
+        "actorEmployeeOrAgent",
+        "actorAuthority",
+        "otherActor",
+        "directionConsentAgreement",
+        "authorityForDirection"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "onBehalf"
+          },
+          {
+            "or": [
+              {
+                "and": [
+                  {
+                    "var": "actorEmployeeOrAgent"
+                  },
+                  {
+                    "var": "actorAuthority"
+                  }
+                ]
+              },
+              {
+                "and": [
+                  {
+                    "var": "otherActor"
+                  },
+                  {
+                    "var": "directionConsentAgreement"
+                  },
+                  {
+                    "var": "authorityForDirection"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Conduct on behalf of a non-corporate principal is attributed through the authorised actor or a person acting at the authorised direction or with consent or agreement.",
+      "passage_ids": [
+        "12GH(4)"
+      ]
+    },
+    {
+      "id": "asic_12gh_mind_meaning",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "knowledge",
+        "intentionOpinionBeliefPurpose",
+        "reasonsForIntentionOpinionBeliefPurpose"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "knowledge"
+          },
+          {
+            "var": "intentionOpinionBeliefPurpose"
+          },
+          {
+            "var": "reasonsForIntentionOpinionBeliefPurpose"
+          }
+        ]
+      },
+      "review_note": "State of mind includes knowledge, intention, opinion, belief, purpose and reasons for intention, opinion, belief or purpose.",
+      "passage_ids": [
+        "12GH(5)"
+      ]
+    },
+    {
+      "id": "asic_12gh_code",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "6",
+      "boolean_inputs": [
+        "offenceAgainstSubdivisionG"
+      ],
+      "formula": {
+        "var": "offenceAgainstSubdivisionG"
+      },
+      "review_note": "Part 2.5 of the Criminal Code does not apply to an offence against a provision of this Subdivision.",
+      "passage_ids": [
+        "12GH(6)"
+      ]
+    }
+  ]
+}

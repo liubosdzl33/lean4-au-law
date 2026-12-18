@@ -1,0 +1,363 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "12GI",
+  "provision_key": "v3:e912fc85b86702de6c3b93113192758c6cb498e8f7cd7ef4e7a47f48b9a95455",
+  "provision_sha256": "e52783139cbae3e582fcee98fe26a943ef5f45946ce5118b8eab7511f7dea150",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "12GI": {
+      "start": 0,
+      "end": 3478,
+      "sha256": "e52783139cbae3e582fcee98fe26a943ef5f45946ce5118b8eab7511f7dea150"
+    },
+    "12GI(1)": {
+      "start": 14,
+      "end": 960,
+      "sha256": "0689422f700abcbe79ed180559937ef6fa626db650a06d6889bbea41ec151399"
+    },
+    "12GI(1A)": {
+      "start": 961,
+      "end": 1180,
+      "sha256": "68539d8089c41a5fe603e3196f79f4561063647505123938db43be62233b29d7"
+    },
+    "12GI(2)": {
+      "start": 1181,
+      "end": 1667,
+      "sha256": "7a491cf147de1b50c7bca4dc566362d985630e597887eaffa39411e7b6fb1e25"
+    },
+    "12GI(3)": {
+      "start": 1668,
+      "end": 2266,
+      "sha256": "16e4a123e1b8aee260f1a29b3847f65d5b330b760fe99e92b27ee42c0d94e7e3"
+    },
+    "12GI(4)": {
+      "start": 2267,
+      "end": 3003,
+      "sha256": "b85a3d094dfcf38c01c7f3e83180ab243662df8dae275a565483b8cb2def2ee4"
+    },
+    "12GI(5)": {
+      "start": 3004,
+      "end": 3478,
+      "sha256": "881763bf5b92826f54989090500cc421a89c54cd35d362c136522119d11b3c37"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_12gi_mistake",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "coveredProsecution",
+        "defendantEstablishes",
+        "reasonableMistake"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "coveredProsecution"
+          },
+          {
+            "var": "defendantEstablishes"
+          },
+          {
+            "var": "reasonableMistake"
+          }
+        ]
+      },
+      "review_note": "Subject to subsection (3), the defendant bears the legal burden for reasonable mistake. Subsection (1A) applies the effect of Criminal Code section 9.2.",
+      "passage_ids": [
+        "12GI(1)"
+      ]
+    },
+    {
+      "id": "asic_12gi_mistake_effect",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1A",
+      "boolean_inputs": [
+        "consideredAtOrBefore",
+        "honestReasonableMistakenBelief",
+        "factsWouldNotContravene"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "consideredAtOrBefore"
+          },
+          {
+            "var": "honestReasonableMistakenBelief"
+          },
+          {
+            "var": "factsWouldNotContravene"
+          }
+        ]
+      },
+      "review_note": "Apply the section 9.2 effect to reasonable mistake, including consideration at or before the conduct and facts which would negate the contravention.",
+      "passage_ids": [
+        "12GI(1A)"
+      ]
+    },
+    {
+      "id": "asic_12gi_prior_consideration",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1A",
+      "boolean_inputs": [
+        "previouslyConsidered",
+        "honestlyReasonablySameCircumstances"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "previouslyConsidered"
+          },
+          {
+            "var": "honestlyReasonablySameCircumstances"
+          }
+        ]
+      },
+      "review_note": "Under the section 9.2 analogy, prior consideration can suffice when the circumstances are honestly and reasonably believed the same or substantially the same.",
+      "passage_ids": [
+        "12GI(1A)"
+      ]
+    },
+    {
+      "id": "asic_12gi_reliance",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "coveredProsecution",
+        "defendantEstablishes",
+        "dueToReasonableReliance",
+        "eligibleOther"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "coveredProsecution"
+          },
+          {
+            "var": "defendantEstablishes"
+          },
+          {
+            "var": "dueToReasonableReliance"
+          },
+          {
+            "var": "eligibleOther"
+          }
+        ]
+      },
+      "review_note": "Subject to subsection (3), reasonable reliance on information supplied by an eligible other person is a defence.",
+      "passage_ids": [
+        "12GI(1)"
+      ]
+    },
+    {
+      "id": "asic_12gi_diligence",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "coveredProsecution",
+        "defendantEstablishes",
+        "actDefaultEligibleOther",
+        "accident",
+        "otherCauseBeyondControl",
+        "reasonablePrecautions",
+        "dueDiligence"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "coveredProsecution"
+          },
+          {
+            "var": "defendantEstablishes"
+          },
+          {
+            "or": [
+              {
+                "var": "actDefaultEligibleOther"
+              },
+              {
+                "var": "accident"
+              },
+              {
+                "var": "otherCauseBeyondControl"
+              }
+            ]
+          },
+          {
+            "var": "reasonablePrecautions"
+          },
+          {
+            "var": "dueDiligence"
+          }
+        ]
+      },
+      "review_note": "Subject to subsection (3), the specified cause and both reasonable precautions and due diligence must be established.",
+      "passage_ids": [
+        "12GI(1)"
+      ]
+    },
+    {
+      "id": "asic_12gi_other_excluded",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "employeeOrAgent",
+        "corporateNonCCIVDirector",
+        "corporateDirectorOrAgent",
+        "directorEmployeeAgentOfCorporateDirector"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "employeeOrAgent"
+          },
+          {
+            "var": "corporateNonCCIVDirector"
+          },
+          {
+            "var": "corporateDirectorOrAgent"
+          },
+          {
+            "var": "directorEmployeeAgentOfCorporateDirector"
+          }
+        ]
+      },
+      "review_note": "Another person excludes the listed roles at the time of contravention. The corporate director and its personnel rules apply for a CCIV.",
+      "passage_ids": [
+        "12GI(2)"
+      ]
+    },
+    {
+      "id": "asic_12gi_notice",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "reliesOnInformation",
+        "orActDefault",
+        "leave",
+        "timelyWrittenService"
+      ],
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "not": {
+                  "var": "reliesOnInformation"
+                }
+              },
+              {
+                "not": {
+                  "var": "orActDefault"
+                }
+              }
+            ]
+          },
+          {
+            "var": "leave"
+          },
+          {
+            "var": "timelyWrittenService"
+          }
+        ]
+      },
+      "review_note": "A defence alleging reliance or another person’s act or default requires timely written identifying information served on the institutor unless leave is given.",
+      "passage_ids": [
+        "12GI(3)"
+      ]
+    },
+    {
+      "id": "asic_12gi_notice_days",
+      "kind": "reviewed_natural_constant",
+      "subsection": "3",
+      "value": 7,
+      "unit": "days",
+      "review_note": "Notice must be served not later than seven days before the day the hearing commences.",
+      "passage_ids": [
+        "12GI(3)"
+      ]
+    },
+    {
+      "id": "asic_12gi_advertisement",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "coveredProceeding",
+        "publicationBusiness",
+        "ordinaryCourse",
+        "didNotKnow",
+        "noReasonToSuspect",
+        "defendantEstablishes"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "coveredProceeding"
+          },
+          {
+            "var": "publicationBusiness"
+          },
+          {
+            "var": "ordinaryCourse"
+          },
+          {
+            "var": "didNotKnow"
+          },
+          {
+            "var": "noReasonToSuspect"
+          },
+          {
+            "var": "defendantEstablishes"
+          }
+        ]
+      },
+      "review_note": "The defendant must establish the advertisement business, ordinary receipt, absence of knowledge and absence of reason to suspect contravention.",
+      "passage_ids": [
+        "12GI(4)"
+      ]
+    },
+    {
+      "id": "asic_12gi_relief",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "proceedings12GBAOr12GBB",
+        "nonCorporate",
+        "appearsContravenedOrMayHave",
+        "honest",
+        "reasonable",
+        "oughtFairlyExcused"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "proceedings12GBAOr12GBB"
+          },
+          {
+            "var": "nonCorporate"
+          },
+          {
+            "var": "appearsContravenedOrMayHave"
+          },
+          {
+            "var": "honest"
+          },
+          {
+            "var": "reasonable"
+          },
+          {
+            "var": "oughtFairlyExcused"
+          }
+        ]
+      },
+      "review_note": "The Court may wholly or partly relieve a non-corporate person from pecuniary penalty where the specified conditions appear to it.",
+      "passage_ids": [
+        "12GI(5)"
+      ]
+    }
+  ]
+}

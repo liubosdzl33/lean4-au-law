@@ -3268,6 +3268,504 @@ theorem asic_12dmc_preserve_credit_depends_on_exception :
 theorem asic_12dmc_preserve_credit_rejecting_assignment :
     asic_12dmc_preserve_credit false false = false := rfl
 
+/- Reviewed on 2026-12-18. The specified authorised director, employee or agent’s state of mind is sufficient to establish the body corporate’s state of mind in the specified proceeding.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GH Conduct by directors, employees or agents / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: ff653ae87191e540e81905edf4b3b71eb8ee70a3babeb5735d60f35339fae505. -/
+def asic_12gh_corporate_mind (subdivisionProceeding relevantConduct mindNecessary actorIsDirectorEmployeeAgent actorEngagedInConduct actualOrApparentAuthority hasStateOfMind : Bool) : Bool :=
+  (subdivisionProceeding && relevantConduct && mindNecessary && actorIsDirectorEmployeeAgent && actorEngagedInConduct && actualOrApparentAuthority && hasStateOfMind)
+theorem asic_12gh_corporate_mind_satisfying_assignment :
+    asic_12gh_corporate_mind true true true true true true true = true := rfl
+theorem asic_12gh_corporate_mind_depends_on_subdivisionProceeding :
+    (asic_12gh_corporate_mind false true true true true true true = false) ∧
+      asic_12gh_corporate_mind true true true true true true true = true := by constructor <;> rfl
+theorem asic_12gh_corporate_mind_depends_on_relevantConduct :
+    (asic_12gh_corporate_mind true false true true true true true = false) ∧
+      asic_12gh_corporate_mind true true true true true true true = true := by constructor <;> rfl
+theorem asic_12gh_corporate_mind_depends_on_mindNecessary :
+    (asic_12gh_corporate_mind true true false true true true true = false) ∧
+      asic_12gh_corporate_mind true true true true true true true = true := by constructor <;> rfl
+theorem asic_12gh_corporate_mind_depends_on_actorIsDirectorEmployeeAgent :
+    (asic_12gh_corporate_mind true true true false true true true = false) ∧
+      asic_12gh_corporate_mind true true true true true true true = true := by constructor <;> rfl
+theorem asic_12gh_corporate_mind_depends_on_actorEngagedInConduct :
+    (asic_12gh_corporate_mind true true true true false true true = false) ∧
+      asic_12gh_corporate_mind true true true true true true true = true := by constructor <;> rfl
+theorem asic_12gh_corporate_mind_depends_on_actualOrApparentAuthority :
+    (asic_12gh_corporate_mind true true true true true false true = false) ∧
+      asic_12gh_corporate_mind true true true true true true true = true := by constructor <;> rfl
+theorem asic_12gh_corporate_mind_depends_on_hasStateOfMind :
+    (asic_12gh_corporate_mind true true true true true true false = false) ∧
+      asic_12gh_corporate_mind true true true true true true true = true := by constructor <;> rfl
+theorem asic_12gh_corporate_mind_rejecting_assignment :
+    asic_12gh_corporate_mind false false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Conduct on behalf of the body is attributed through an authorised director, employee or agent or another actor directed or consented to within authority.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GH Conduct by directors, employees or agents / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: ff653ae87191e540e81905edf4b3b71eb8ee70a3babeb5735d60f35339fae505. -/
+def asic_12gh_corporate_conduct (onBehalf actorDirectorEmployeeAgent actorAuthority otherActor directionConsentAgreement authorityForDirection : Bool) : Bool :=
+  (onBehalf && ((actorDirectorEmployeeAgent && actorAuthority) || (otherActor && directionConsentAgreement && authorityForDirection)))
+theorem asic_12gh_corporate_conduct_satisfying_assignment :
+    asic_12gh_corporate_conduct true false false true true true = true := rfl
+theorem asic_12gh_corporate_conduct_depends_on_onBehalf :
+    (asic_12gh_corporate_conduct false false false true true true = false) ∧
+      asic_12gh_corporate_conduct true false false true true true = true := by constructor <;> rfl
+theorem asic_12gh_corporate_conduct_depends_on_actorDirectorEmployeeAgent :
+    (asic_12gh_corporate_conduct true false true false false false = false) ∧
+      asic_12gh_corporate_conduct true true true false false false = true := by constructor <;> rfl
+theorem asic_12gh_corporate_conduct_depends_on_actorAuthority :
+    (asic_12gh_corporate_conduct true true false false false false = false) ∧
+      asic_12gh_corporate_conduct true true true false false false = true := by constructor <;> rfl
+theorem asic_12gh_corporate_conduct_depends_on_otherActor :
+    (asic_12gh_corporate_conduct true false false false true true = false) ∧
+      asic_12gh_corporate_conduct true false false true true true = true := by constructor <;> rfl
+theorem asic_12gh_corporate_conduct_depends_on_directionConsentAgreement :
+    (asic_12gh_corporate_conduct true false false true false true = false) ∧
+      asic_12gh_corporate_conduct true false false true true true = true := by constructor <;> rfl
+theorem asic_12gh_corporate_conduct_depends_on_authorityForDirection :
+    (asic_12gh_corporate_conduct true false false true true false = false) ∧
+      asic_12gh_corporate_conduct true false false true true true = true := by constructor <;> rfl
+theorem asic_12gh_corporate_conduct_rejecting_assignment :
+    asic_12gh_corporate_conduct false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The specified employee or agent’s state of mind is sufficient for a non-corporate person in the specified proceeding.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GH Conduct by directors, employees or agents / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: ff653ae87191e540e81905edf4b3b71eb8ee70a3babeb5735d60f35339fae505. -/
+def asic_12gh_person_mind (subdivisionProceeding relevantConduct mindNecessary actorEmployeeOrAgent actorEngagedInConduct actualOrApparentAuthority hasStateOfMind : Bool) : Bool :=
+  (subdivisionProceeding && relevantConduct && mindNecessary && actorEmployeeOrAgent && actorEngagedInConduct && actualOrApparentAuthority && hasStateOfMind)
+theorem asic_12gh_person_mind_satisfying_assignment :
+    asic_12gh_person_mind true true true true true true true = true := rfl
+theorem asic_12gh_person_mind_depends_on_subdivisionProceeding :
+    (asic_12gh_person_mind false true true true true true true = false) ∧
+      asic_12gh_person_mind true true true true true true true = true := by constructor <;> rfl
+theorem asic_12gh_person_mind_depends_on_relevantConduct :
+    (asic_12gh_person_mind true false true true true true true = false) ∧
+      asic_12gh_person_mind true true true true true true true = true := by constructor <;> rfl
+theorem asic_12gh_person_mind_depends_on_mindNecessary :
+    (asic_12gh_person_mind true true false true true true true = false) ∧
+      asic_12gh_person_mind true true true true true true true = true := by constructor <;> rfl
+theorem asic_12gh_person_mind_depends_on_actorEmployeeOrAgent :
+    (asic_12gh_person_mind true true true false true true true = false) ∧
+      asic_12gh_person_mind true true true true true true true = true := by constructor <;> rfl
+theorem asic_12gh_person_mind_depends_on_actorEngagedInConduct :
+    (asic_12gh_person_mind true true true true false true true = false) ∧
+      asic_12gh_person_mind true true true true true true true = true := by constructor <;> rfl
+theorem asic_12gh_person_mind_depends_on_actualOrApparentAuthority :
+    (asic_12gh_person_mind true true true true true false true = false) ∧
+      asic_12gh_person_mind true true true true true true true = true := by constructor <;> rfl
+theorem asic_12gh_person_mind_depends_on_hasStateOfMind :
+    (asic_12gh_person_mind true true true true true true false = false) ∧
+      asic_12gh_person_mind true true true true true true true = true := by constructor <;> rfl
+theorem asic_12gh_person_mind_rejecting_assignment :
+    asic_12gh_person_mind false false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Conduct on behalf of a non-corporate principal is attributed through the authorised actor or a person acting at the authorised direction or with consent or agreement.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GH Conduct by directors, employees or agents / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: ff653ae87191e540e81905edf4b3b71eb8ee70a3babeb5735d60f35339fae505. -/
+def asic_12gh_person_conduct (onBehalf actorEmployeeOrAgent actorAuthority otherActor directionConsentAgreement authorityForDirection : Bool) : Bool :=
+  (onBehalf && ((actorEmployeeOrAgent && actorAuthority) || (otherActor && directionConsentAgreement && authorityForDirection)))
+theorem asic_12gh_person_conduct_satisfying_assignment :
+    asic_12gh_person_conduct true false false true true true = true := rfl
+theorem asic_12gh_person_conduct_depends_on_onBehalf :
+    (asic_12gh_person_conduct false false false true true true = false) ∧
+      asic_12gh_person_conduct true false false true true true = true := by constructor <;> rfl
+theorem asic_12gh_person_conduct_depends_on_actorEmployeeOrAgent :
+    (asic_12gh_person_conduct true false true false false false = false) ∧
+      asic_12gh_person_conduct true true true false false false = true := by constructor <;> rfl
+theorem asic_12gh_person_conduct_depends_on_actorAuthority :
+    (asic_12gh_person_conduct true true false false false false = false) ∧
+      asic_12gh_person_conduct true true true false false false = true := by constructor <;> rfl
+theorem asic_12gh_person_conduct_depends_on_otherActor :
+    (asic_12gh_person_conduct true false false false true true = false) ∧
+      asic_12gh_person_conduct true false false true true true = true := by constructor <;> rfl
+theorem asic_12gh_person_conduct_depends_on_directionConsentAgreement :
+    (asic_12gh_person_conduct true false false true false true = false) ∧
+      asic_12gh_person_conduct true false false true true true = true := by constructor <;> rfl
+theorem asic_12gh_person_conduct_depends_on_authorityForDirection :
+    (asic_12gh_person_conduct true false false true true false = false) ∧
+      asic_12gh_person_conduct true false false true true true = true := by constructor <;> rfl
+theorem asic_12gh_person_conduct_rejecting_assignment :
+    asic_12gh_person_conduct false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. State of mind includes knowledge, intention, opinion, belief, purpose and reasons for intention, opinion, belief or purpose.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GH Conduct by directors, employees or agents / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: ff653ae87191e540e81905edf4b3b71eb8ee70a3babeb5735d60f35339fae505. -/
+def asic_12gh_mind_meaning (knowledge intentionOpinionBeliefPurpose reasonsForIntentionOpinionBeliefPurpose : Bool) : Bool :=
+  (knowledge || intentionOpinionBeliefPurpose || reasonsForIntentionOpinionBeliefPurpose)
+theorem asic_12gh_mind_meaning_satisfying_assignment :
+    asic_12gh_mind_meaning false false true = true := rfl
+theorem asic_12gh_mind_meaning_depends_on_knowledge :
+    (asic_12gh_mind_meaning false false false = false) ∧
+      asic_12gh_mind_meaning true false false = true := by constructor <;> rfl
+theorem asic_12gh_mind_meaning_depends_on_intentionOpinionBeliefPurpose :
+    (asic_12gh_mind_meaning false false false = false) ∧
+      asic_12gh_mind_meaning false true false = true := by constructor <;> rfl
+theorem asic_12gh_mind_meaning_depends_on_reasonsForIntentionOpinionBeliefPurpose :
+    (asic_12gh_mind_meaning false false false = false) ∧
+      asic_12gh_mind_meaning false false true = true := by constructor <;> rfl
+theorem asic_12gh_mind_meaning_rejecting_assignment :
+    asic_12gh_mind_meaning false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Part 2.5 of the Criminal Code does not apply to an offence against a provision of this Subdivision.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GH Conduct by directors, employees or agents / subsection (6).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: ff653ae87191e540e81905edf4b3b71eb8ee70a3babeb5735d60f35339fae505. -/
+def asic_12gh_code (offenceAgainstSubdivisionG : Bool) : Bool :=
+  offenceAgainstSubdivisionG
+theorem asic_12gh_code_satisfying_assignment :
+    asic_12gh_code true = true := rfl
+theorem asic_12gh_code_depends_on_offenceAgainstSubdivisionG :
+    (asic_12gh_code false = false) ∧
+      asic_12gh_code true = true := by constructor <;> rfl
+theorem asic_12gh_code_rejecting_assignment :
+    asic_12gh_code false = false := rfl
+
+/- Reviewed on 2026-12-18. Subject to subsection (3), the defendant bears the legal burden for reasonable mistake. Subsection (1A) applies the effect of Criminal Code section 9.2.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GI Defences / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: e52783139cbae3e582fcee98fe26a943ef5f45946ce5118b8eab7511f7dea150. -/
+def asic_12gi_mistake (coveredProsecution defendantEstablishes reasonableMistake : Bool) : Bool :=
+  (coveredProsecution && defendantEstablishes && reasonableMistake)
+theorem asic_12gi_mistake_satisfying_assignment :
+    asic_12gi_mistake true true true = true := rfl
+theorem asic_12gi_mistake_depends_on_coveredProsecution :
+    (asic_12gi_mistake false true true = false) ∧
+      asic_12gi_mistake true true true = true := by constructor <;> rfl
+theorem asic_12gi_mistake_depends_on_defendantEstablishes :
+    (asic_12gi_mistake true false true = false) ∧
+      asic_12gi_mistake true true true = true := by constructor <;> rfl
+theorem asic_12gi_mistake_depends_on_reasonableMistake :
+    (asic_12gi_mistake true true false = false) ∧
+      asic_12gi_mistake true true true = true := by constructor <;> rfl
+theorem asic_12gi_mistake_rejecting_assignment :
+    asic_12gi_mistake false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Apply the section 9.2 effect to reasonable mistake, including consideration at or before the conduct and facts which would negate the contravention.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GI Defences / subsection (1A).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: e52783139cbae3e582fcee98fe26a943ef5f45946ce5118b8eab7511f7dea150. -/
+def asic_12gi_mistake_effect (consideredAtOrBefore honestReasonableMistakenBelief factsWouldNotContravene : Bool) : Bool :=
+  (consideredAtOrBefore && honestReasonableMistakenBelief && factsWouldNotContravene)
+theorem asic_12gi_mistake_effect_satisfying_assignment :
+    asic_12gi_mistake_effect true true true = true := rfl
+theorem asic_12gi_mistake_effect_depends_on_consideredAtOrBefore :
+    (asic_12gi_mistake_effect false true true = false) ∧
+      asic_12gi_mistake_effect true true true = true := by constructor <;> rfl
+theorem asic_12gi_mistake_effect_depends_on_honestReasonableMistakenBelief :
+    (asic_12gi_mistake_effect true false true = false) ∧
+      asic_12gi_mistake_effect true true true = true := by constructor <;> rfl
+theorem asic_12gi_mistake_effect_depends_on_factsWouldNotContravene :
+    (asic_12gi_mistake_effect true true false = false) ∧
+      asic_12gi_mistake_effect true true true = true := by constructor <;> rfl
+theorem asic_12gi_mistake_effect_rejecting_assignment :
+    asic_12gi_mistake_effect false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Under the section 9.2 analogy, prior consideration can suffice when the circumstances are honestly and reasonably believed the same or substantially the same.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GI Defences / subsection (1A).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: e52783139cbae3e582fcee98fe26a943ef5f45946ce5118b8eab7511f7dea150. -/
+def asic_12gi_prior_consideration (previouslyConsidered honestlyReasonablySameCircumstances : Bool) : Bool :=
+  (previouslyConsidered && honestlyReasonablySameCircumstances)
+theorem asic_12gi_prior_consideration_satisfying_assignment :
+    asic_12gi_prior_consideration true true = true := rfl
+theorem asic_12gi_prior_consideration_depends_on_previouslyConsidered :
+    (asic_12gi_prior_consideration false true = false) ∧
+      asic_12gi_prior_consideration true true = true := by constructor <;> rfl
+theorem asic_12gi_prior_consideration_depends_on_honestlyReasonablySameCircumstances :
+    (asic_12gi_prior_consideration true false = false) ∧
+      asic_12gi_prior_consideration true true = true := by constructor <;> rfl
+theorem asic_12gi_prior_consideration_rejecting_assignment :
+    asic_12gi_prior_consideration false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subject to subsection (3), reasonable reliance on information supplied by an eligible other person is a defence.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GI Defences / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: e52783139cbae3e582fcee98fe26a943ef5f45946ce5118b8eab7511f7dea150. -/
+def asic_12gi_reliance (coveredProsecution defendantEstablishes dueToReasonableReliance eligibleOther : Bool) : Bool :=
+  (coveredProsecution && defendantEstablishes && dueToReasonableReliance && eligibleOther)
+theorem asic_12gi_reliance_satisfying_assignment :
+    asic_12gi_reliance true true true true = true := rfl
+theorem asic_12gi_reliance_depends_on_coveredProsecution :
+    (asic_12gi_reliance false true true true = false) ∧
+      asic_12gi_reliance true true true true = true := by constructor <;> rfl
+theorem asic_12gi_reliance_depends_on_defendantEstablishes :
+    (asic_12gi_reliance true false true true = false) ∧
+      asic_12gi_reliance true true true true = true := by constructor <;> rfl
+theorem asic_12gi_reliance_depends_on_dueToReasonableReliance :
+    (asic_12gi_reliance true true false true = false) ∧
+      asic_12gi_reliance true true true true = true := by constructor <;> rfl
+theorem asic_12gi_reliance_depends_on_eligibleOther :
+    (asic_12gi_reliance true true true false = false) ∧
+      asic_12gi_reliance true true true true = true := by constructor <;> rfl
+theorem asic_12gi_reliance_rejecting_assignment :
+    asic_12gi_reliance false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subject to subsection (3), the specified cause and both reasonable precautions and due diligence must be established.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GI Defences / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: e52783139cbae3e582fcee98fe26a943ef5f45946ce5118b8eab7511f7dea150. -/
+def asic_12gi_diligence (coveredProsecution defendantEstablishes actDefaultEligibleOther accident otherCauseBeyondControl reasonablePrecautions dueDiligence : Bool) : Bool :=
+  (coveredProsecution && defendantEstablishes && (actDefaultEligibleOther || accident || otherCauseBeyondControl) && reasonablePrecautions && dueDiligence)
+theorem asic_12gi_diligence_satisfying_assignment :
+    asic_12gi_diligence true true false false true true true = true := rfl
+theorem asic_12gi_diligence_depends_on_coveredProsecution :
+    (asic_12gi_diligence false true false false true true true = false) ∧
+      asic_12gi_diligence true true false false true true true = true := by constructor <;> rfl
+theorem asic_12gi_diligence_depends_on_defendantEstablishes :
+    (asic_12gi_diligence true false false false true true true = false) ∧
+      asic_12gi_diligence true true false false true true true = true := by constructor <;> rfl
+theorem asic_12gi_diligence_depends_on_actDefaultEligibleOther :
+    (asic_12gi_diligence true true false false false true true = false) ∧
+      asic_12gi_diligence true true true false false true true = true := by constructor <;> rfl
+theorem asic_12gi_diligence_depends_on_accident :
+    (asic_12gi_diligence true true false false false true true = false) ∧
+      asic_12gi_diligence true true false true false true true = true := by constructor <;> rfl
+theorem asic_12gi_diligence_depends_on_otherCauseBeyondControl :
+    (asic_12gi_diligence true true false false false true true = false) ∧
+      asic_12gi_diligence true true false false true true true = true := by constructor <;> rfl
+theorem asic_12gi_diligence_depends_on_reasonablePrecautions :
+    (asic_12gi_diligence true true false false true false true = false) ∧
+      asic_12gi_diligence true true false false true true true = true := by constructor <;> rfl
+theorem asic_12gi_diligence_depends_on_dueDiligence :
+    (asic_12gi_diligence true true false false true true false = false) ∧
+      asic_12gi_diligence true true false false true true true = true := by constructor <;> rfl
+theorem asic_12gi_diligence_rejecting_assignment :
+    asic_12gi_diligence false false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Another person excludes the listed roles at the time of contravention. The corporate director and its personnel rules apply for a CCIV.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GI Defences / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: e52783139cbae3e582fcee98fe26a943ef5f45946ce5118b8eab7511f7dea150. -/
+def asic_12gi_other_excluded (employeeOrAgent corporateNonCCIVDirector corporateDirectorOrAgent directorEmployeeAgentOfCorporateDirector : Bool) : Bool :=
+  (employeeOrAgent || corporateNonCCIVDirector || corporateDirectorOrAgent || directorEmployeeAgentOfCorporateDirector)
+theorem asic_12gi_other_excluded_satisfying_assignment :
+    asic_12gi_other_excluded false false false true = true := rfl
+theorem asic_12gi_other_excluded_depends_on_employeeOrAgent :
+    (asic_12gi_other_excluded false false false false = false) ∧
+      asic_12gi_other_excluded true false false false = true := by constructor <;> rfl
+theorem asic_12gi_other_excluded_depends_on_corporateNonCCIVDirector :
+    (asic_12gi_other_excluded false false false false = false) ∧
+      asic_12gi_other_excluded false true false false = true := by constructor <;> rfl
+theorem asic_12gi_other_excluded_depends_on_corporateDirectorOrAgent :
+    (asic_12gi_other_excluded false false false false = false) ∧
+      asic_12gi_other_excluded false false true false = true := by constructor <;> rfl
+theorem asic_12gi_other_excluded_depends_on_directorEmployeeAgentOfCorporateDirector :
+    (asic_12gi_other_excluded false false false false = false) ∧
+      asic_12gi_other_excluded false false false true = true := by constructor <;> rfl
+theorem asic_12gi_other_excluded_rejecting_assignment :
+    asic_12gi_other_excluded false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. A defence alleging reliance or another person’s act or default requires timely written identifying information served on the institutor unless leave is given.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GI Defences / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: e52783139cbae3e582fcee98fe26a943ef5f45946ce5118b8eab7511f7dea150. -/
+def asic_12gi_notice (reliesOnInformation orActDefault leave timelyWrittenService : Bool) : Bool :=
+  (((!reliesOnInformation) && (!orActDefault)) || leave || timelyWrittenService)
+theorem asic_12gi_notice_satisfying_assignment :
+    asic_12gi_notice false false false false = true := rfl
+theorem asic_12gi_notice_depends_on_reliesOnInformation :
+    (asic_12gi_notice false false false false = true) ∧
+      asic_12gi_notice true false false false = false := by constructor <;> rfl
+theorem asic_12gi_notice_depends_on_orActDefault :
+    (asic_12gi_notice false false false false = true) ∧
+      asic_12gi_notice false true false false = false := by constructor <;> rfl
+theorem asic_12gi_notice_depends_on_leave :
+    (asic_12gi_notice false true false false = false) ∧
+      asic_12gi_notice false true true false = true := by constructor <;> rfl
+theorem asic_12gi_notice_depends_on_timelyWrittenService :
+    (asic_12gi_notice false true false false = false) ∧
+      asic_12gi_notice false true false true = true := by constructor <;> rfl
+theorem asic_12gi_notice_rejecting_assignment :
+    asic_12gi_notice false true false false = false := rfl
+
+/- Reviewed on 2026-12-18. Notice must be served not later than seven days before the day the hearing commences.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GI Defences / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: e52783139cbae3e582fcee98fe26a943ef5f45946ce5118b8eab7511f7dea150. -/
+/-- The source amount is expressed in days. -/
+def asic_12gi_notice_days : Nat := 7
+theorem asic_12gi_notice_days_equals_7 : asic_12gi_notice_days = 7 := rfl
+
+/- Reviewed on 2026-12-18. The defendant must establish the advertisement business, ordinary receipt, absence of knowledge and absence of reason to suspect contravention.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GI Defences / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: e52783139cbae3e582fcee98fe26a943ef5f45946ce5118b8eab7511f7dea150. -/
+def asic_12gi_advertisement (coveredProceeding publicationBusiness ordinaryCourse didNotKnow noReasonToSuspect defendantEstablishes : Bool) : Bool :=
+  (coveredProceeding && publicationBusiness && ordinaryCourse && didNotKnow && noReasonToSuspect && defendantEstablishes)
+theorem asic_12gi_advertisement_satisfying_assignment :
+    asic_12gi_advertisement true true true true true true = true := rfl
+theorem asic_12gi_advertisement_depends_on_coveredProceeding :
+    (asic_12gi_advertisement false true true true true true = false) ∧
+      asic_12gi_advertisement true true true true true true = true := by constructor <;> rfl
+theorem asic_12gi_advertisement_depends_on_publicationBusiness :
+    (asic_12gi_advertisement true false true true true true = false) ∧
+      asic_12gi_advertisement true true true true true true = true := by constructor <;> rfl
+theorem asic_12gi_advertisement_depends_on_ordinaryCourse :
+    (asic_12gi_advertisement true true false true true true = false) ∧
+      asic_12gi_advertisement true true true true true true = true := by constructor <;> rfl
+theorem asic_12gi_advertisement_depends_on_didNotKnow :
+    (asic_12gi_advertisement true true true false true true = false) ∧
+      asic_12gi_advertisement true true true true true true = true := by constructor <;> rfl
+theorem asic_12gi_advertisement_depends_on_noReasonToSuspect :
+    (asic_12gi_advertisement true true true true false true = false) ∧
+      asic_12gi_advertisement true true true true true true = true := by constructor <;> rfl
+theorem asic_12gi_advertisement_depends_on_defendantEstablishes :
+    (asic_12gi_advertisement true true true true true false = false) ∧
+      asic_12gi_advertisement true true true true true true = true := by constructor <;> rfl
+theorem asic_12gi_advertisement_rejecting_assignment :
+    asic_12gi_advertisement false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The Court may wholly or partly relieve a non-corporate person from pecuniary penalty where the specified conditions appear to it.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GI Defences / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: e52783139cbae3e582fcee98fe26a943ef5f45946ce5118b8eab7511f7dea150. -/
+def asic_12gi_relief (proceedings12GBAOr12GBB nonCorporate appearsContravenedOrMayHave honest reasonable oughtFairlyExcused : Bool) : Bool :=
+  (proceedings12GBAOr12GBB && nonCorporate && appearsContravenedOrMayHave && honest && reasonable && oughtFairlyExcused)
+theorem asic_12gi_relief_satisfying_assignment :
+    asic_12gi_relief true true true true true true = true := rfl
+theorem asic_12gi_relief_depends_on_proceedings12GBAOr12GBB :
+    (asic_12gi_relief false true true true true true = false) ∧
+      asic_12gi_relief true true true true true true = true := by constructor <;> rfl
+theorem asic_12gi_relief_depends_on_nonCorporate :
+    (asic_12gi_relief true false true true true true = false) ∧
+      asic_12gi_relief true true true true true true = true := by constructor <;> rfl
+theorem asic_12gi_relief_depends_on_appearsContravenedOrMayHave :
+    (asic_12gi_relief true true false true true true = false) ∧
+      asic_12gi_relief true true true true true true = true := by constructor <;> rfl
+theorem asic_12gi_relief_depends_on_honest :
+    (asic_12gi_relief true true true false true true = false) ∧
+      asic_12gi_relief true true true true true true = true := by constructor <;> rfl
+theorem asic_12gi_relief_depends_on_reasonable :
+    (asic_12gi_relief true true true true false true = false) ∧
+      asic_12gi_relief true true true true true true = true := by constructor <;> rfl
+theorem asic_12gi_relief_depends_on_oughtFairlyExcused :
+    (asic_12gi_relief true true true true true false = false) ∧
+      asic_12gi_relief true true true true true true = true := by constructor <;> rfl
+theorem asic_12gi_relief_rejecting_assignment :
+    asic_12gi_relief false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Federal Court jurisdiction is conferred for the specified matters in which civil proceedings may be instituted.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GJ Jurisdiction of courts / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 544f55dd0074814bd6078f820e7b3143ac247f5742cbf77288d8a806671090a5. -/
+def asic_12gj_federal (divisionMatter orPart3Investigation civilMayBeInstituted : Bool) : Bool :=
+  ((divisionMatter || orPart3Investigation) && civilMayBeInstituted)
+theorem asic_12gj_federal_satisfying_assignment :
+    asic_12gj_federal false true true = true := rfl
+theorem asic_12gj_federal_depends_on_divisionMatter :
+    (asic_12gj_federal false false true = false) ∧
+      asic_12gj_federal true false true = true := by constructor <;> rfl
+theorem asic_12gj_federal_depends_on_orPart3Investigation :
+    (asic_12gj_federal false false true = false) ∧
+      asic_12gj_federal false true true = true := by constructor <;> rfl
+theorem asic_12gj_federal_depends_on_civilMayBeInstituted :
+    (asic_12gj_federal false true false = false) ∧
+      asic_12gj_federal false true true = true := by constructor <;> rfl
+theorem asic_12gj_federal_rejecting_assignment :
+    asic_12gj_federal false false false = false := rfl
+
+/- Reviewed on 2026-12-18. State courts are invested with federal jurisdiction within their existing jurisdictional limits for the specified instituted civil proceedings.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GJ Jurisdiction of courts / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 544f55dd0074814bd6078f820e7b3143ac247f5742cbf77288d8a806671090a5. -/
+def asic_12gj_state (divisionMatterOrPart3Investigation civilInstituted withinStateJurisdiction : Bool) : Bool :=
+  (divisionMatterOrPart3Investigation && civilInstituted && withinStateJurisdiction)
+theorem asic_12gj_state_satisfying_assignment :
+    asic_12gj_state true true true = true := rfl
+theorem asic_12gj_state_depends_on_divisionMatterOrPart3Investigation :
+    (asic_12gj_state false true true = false) ∧
+      asic_12gj_state true true true = true := by constructor <;> rfl
+theorem asic_12gj_state_depends_on_civilInstituted :
+    (asic_12gj_state true false true = false) ∧
+      asic_12gj_state true true true = true := by constructor <;> rfl
+theorem asic_12gj_state_depends_on_withinStateJurisdiction :
+    (asic_12gj_state true true false = false) ∧
+      asic_12gj_state true true true = true := by constructor <;> rfl
+theorem asic_12gj_state_rejecting_assignment :
+    asic_12gj_state false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Territory courts have jurisdiction in the specified instituted civil proceedings subject to the Constitution.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GJ Jurisdiction of courts / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 544f55dd0074814bd6078f820e7b3143ac247f5742cbf77288d8a806671090a5. -/
+def asic_12gj_territory (divisionMatterOrPart3Investigation civilInstituted subjectToConstitution : Bool) : Bool :=
+  (divisionMatterOrPart3Investigation && civilInstituted && subjectToConstitution)
+theorem asic_12gj_territory_satisfying_assignment :
+    asic_12gj_territory true true true = true := rfl
+theorem asic_12gj_territory_depends_on_divisionMatterOrPart3Investigation :
+    (asic_12gj_territory false true true = false) ∧
+      asic_12gj_territory true true true = true := by constructor <;> rfl
+theorem asic_12gj_territory_depends_on_civilInstituted :
+    (asic_12gj_territory true false true = false) ∧
+      asic_12gj_territory true true true = true := by constructor <;> rfl
+theorem asic_12gj_territory_depends_on_subjectToConstitution :
+    (asic_12gj_territory true true false = false) ∧
+      asic_12gj_territory true true true = true := by constructor <;> rfl
+theorem asic_12gj_territory_rejecting_assignment :
+    asic_12gj_territory false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection (2) does not enable an inferior State or Territory court to grant a kind of remedy unavailable under its local law.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GJ Jurisdiction of courts / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 544f55dd0074814bd6078f820e7b3143ac247f5742cbf77288d8a806671090a5. -/
+def asic_12gj_inferior (inferiorStateOrTerritoryCourt remedyAvailableUnderLocalLaw : Bool) : Bool :=
+  (inferiorStateOrTerritoryCourt && remedyAvailableUnderLocalLaw)
+theorem asic_12gj_inferior_satisfying_assignment :
+    asic_12gj_inferior true true = true := rfl
+theorem asic_12gj_inferior_depends_on_inferiorStateOrTerritoryCourt :
+    (asic_12gj_inferior false true = false) ∧
+      asic_12gj_inferior true true = true := by constructor <;> rfl
+theorem asic_12gj_inferior_depends_on_remedyAvailableUnderLocalLaw :
+    (asic_12gj_inferior true false = false) ∧
+      asic_12gj_inferior true true = true := by constructor <;> rfl
+theorem asic_12gj_inferior_rejecting_assignment :
+    asic_12gj_inferior false false = false := rfl
+
+/- Reviewed on 2026-12-18. Federal Court jurisdiction is exclusive except for the specified State and Territory jurisdiction and High Court jurisdiction under Constitution section 75.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GJ Jurisdiction of courts / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 544f55dd0074814bd6078f820e7b3143ac247f5742cbf77288d8a806671090a5. -/
+def asic_12gj_exclusive (federalJurisdictionConferred stateTerritoryJurisdiction highCourtSection75 : Bool) : Bool :=
+  (federalJurisdictionConferred && (!stateTerritoryJurisdiction) && (!highCourtSection75))
+theorem asic_12gj_exclusive_satisfying_assignment :
+    asic_12gj_exclusive true false false = true := rfl
+theorem asic_12gj_exclusive_depends_on_federalJurisdictionConferred :
+    (asic_12gj_exclusive false false false = false) ∧
+      asic_12gj_exclusive true false false = true := by constructor <;> rfl
+theorem asic_12gj_exclusive_depends_on_stateTerritoryJurisdiction :
+    (asic_12gj_exclusive true false false = true) ∧
+      asic_12gj_exclusive true true false = false := by constructor <;> rfl
+theorem asic_12gj_exclusive_depends_on_highCourtSection75 :
+    (asic_12gj_exclusive true false false = true) ∧
+      asic_12gj_exclusive true false true = false := by constructor <;> rfl
+theorem asic_12gj_exclusive_rejecting_assignment :
+    asic_12gj_exclusive false false false = false := rfl
+
 def asic_12da_base_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
     match inputs with
@@ -5079,5 +5577,245 @@ theorem asic_12dmc_preserve_credit_input_assignments_are_distinct : (booleanAssi
 theorem asic_12dmc_preserve_credit_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
 theorem asic_12dmc_preserve_credit_truth_table_true_count : booleanTrueCount asic_12dmc_preserve_credit_truth_table = 1 := by decide
 theorem asic_12dmc_preserve_credit_truth_table_false_count : booleanFalseCount asic_12dmc_preserve_credit_truth_table = 3 := by decide
+
+def asic_12gh_corporate_mind_truth_table : List Bool :=
+  (booleanAssignments 7).map (fun inputs =>
+    match inputs with
+    | [subdivisionProceeding, relevantConduct, mindNecessary, actorIsDirectorEmployeeAgent, actorEngagedInConduct, actualOrApparentAuthority, hasStateOfMind] =>
+        asic_12gh_corporate_mind subdivisionProceeding relevantConduct mindNecessary actorIsDirectorEmployeeAgent actorEngagedInConduct actualOrApparentAuthority hasStateOfMind
+    | _ => false)
+theorem asic_12gh_corporate_mind_truth_table_row_count : asic_12gh_corporate_mind_truth_table.length = 128 := by simp [asic_12gh_corporate_mind_truth_table, booleanAssignments_length]
+theorem asic_12gh_corporate_mind_input_assignments_are_distinct : (booleanAssignments 7).Nodup := booleanAssignments_nodup 7
+theorem asic_12gh_corporate_mind_input_rows_have_expected_width : (booleanAssignments 7).all (fun row => row.length == 7) = true := booleanAssignments_width_all 7
+theorem asic_12gh_corporate_mind_truth_table_true_count : booleanTrueCount asic_12gh_corporate_mind_truth_table = 1 := by decide
+theorem asic_12gh_corporate_mind_truth_table_false_count : booleanFalseCount asic_12gh_corporate_mind_truth_table = 127 := by decide
+
+def asic_12gh_corporate_conduct_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [onBehalf, actorDirectorEmployeeAgent, actorAuthority, otherActor, directionConsentAgreement, authorityForDirection] =>
+        asic_12gh_corporate_conduct onBehalf actorDirectorEmployeeAgent actorAuthority otherActor directionConsentAgreement authorityForDirection
+    | _ => false)
+theorem asic_12gh_corporate_conduct_truth_table_row_count : asic_12gh_corporate_conduct_truth_table.length = 64 := by simp [asic_12gh_corporate_conduct_truth_table, booleanAssignments_length]
+theorem asic_12gh_corporate_conduct_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem asic_12gh_corporate_conduct_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem asic_12gh_corporate_conduct_truth_table_true_count : booleanTrueCount asic_12gh_corporate_conduct_truth_table = 11 := by decide
+theorem asic_12gh_corporate_conduct_truth_table_false_count : booleanFalseCount asic_12gh_corporate_conduct_truth_table = 53 := by decide
+
+def asic_12gh_person_mind_truth_table : List Bool :=
+  (booleanAssignments 7).map (fun inputs =>
+    match inputs with
+    | [subdivisionProceeding, relevantConduct, mindNecessary, actorEmployeeOrAgent, actorEngagedInConduct, actualOrApparentAuthority, hasStateOfMind] =>
+        asic_12gh_person_mind subdivisionProceeding relevantConduct mindNecessary actorEmployeeOrAgent actorEngagedInConduct actualOrApparentAuthority hasStateOfMind
+    | _ => false)
+theorem asic_12gh_person_mind_truth_table_row_count : asic_12gh_person_mind_truth_table.length = 128 := by simp [asic_12gh_person_mind_truth_table, booleanAssignments_length]
+theorem asic_12gh_person_mind_input_assignments_are_distinct : (booleanAssignments 7).Nodup := booleanAssignments_nodup 7
+theorem asic_12gh_person_mind_input_rows_have_expected_width : (booleanAssignments 7).all (fun row => row.length == 7) = true := booleanAssignments_width_all 7
+theorem asic_12gh_person_mind_truth_table_true_count : booleanTrueCount asic_12gh_person_mind_truth_table = 1 := by decide
+theorem asic_12gh_person_mind_truth_table_false_count : booleanFalseCount asic_12gh_person_mind_truth_table = 127 := by decide
+
+def asic_12gh_person_conduct_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [onBehalf, actorEmployeeOrAgent, actorAuthority, otherActor, directionConsentAgreement, authorityForDirection] =>
+        asic_12gh_person_conduct onBehalf actorEmployeeOrAgent actorAuthority otherActor directionConsentAgreement authorityForDirection
+    | _ => false)
+theorem asic_12gh_person_conduct_truth_table_row_count : asic_12gh_person_conduct_truth_table.length = 64 := by simp [asic_12gh_person_conduct_truth_table, booleanAssignments_length]
+theorem asic_12gh_person_conduct_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem asic_12gh_person_conduct_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem asic_12gh_person_conduct_truth_table_true_count : booleanTrueCount asic_12gh_person_conduct_truth_table = 11 := by decide
+theorem asic_12gh_person_conduct_truth_table_false_count : booleanFalseCount asic_12gh_person_conduct_truth_table = 53 := by decide
+
+def asic_12gh_mind_meaning_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [knowledge, intentionOpinionBeliefPurpose, reasonsForIntentionOpinionBeliefPurpose] =>
+        asic_12gh_mind_meaning knowledge intentionOpinionBeliefPurpose reasonsForIntentionOpinionBeliefPurpose
+    | _ => false)
+theorem asic_12gh_mind_meaning_truth_table_row_count : asic_12gh_mind_meaning_truth_table.length = 8 := by simp [asic_12gh_mind_meaning_truth_table, booleanAssignments_length]
+theorem asic_12gh_mind_meaning_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_12gh_mind_meaning_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_12gh_mind_meaning_truth_table_true_count : booleanTrueCount asic_12gh_mind_meaning_truth_table = 7 := by decide
+theorem asic_12gh_mind_meaning_truth_table_false_count : booleanFalseCount asic_12gh_mind_meaning_truth_table = 1 := by decide
+
+def asic_12gh_code_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [offenceAgainstSubdivisionG] =>
+        asic_12gh_code offenceAgainstSubdivisionG
+    | _ => false)
+theorem asic_12gh_code_truth_table_row_count : asic_12gh_code_truth_table.length = 2 := by simp [asic_12gh_code_truth_table, booleanAssignments_length]
+theorem asic_12gh_code_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem asic_12gh_code_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem asic_12gh_code_truth_table_true_count : booleanTrueCount asic_12gh_code_truth_table = 1 := by decide
+theorem asic_12gh_code_truth_table_false_count : booleanFalseCount asic_12gh_code_truth_table = 1 := by decide
+
+def asic_12gi_mistake_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [coveredProsecution, defendantEstablishes, reasonableMistake] =>
+        asic_12gi_mistake coveredProsecution defendantEstablishes reasonableMistake
+    | _ => false)
+theorem asic_12gi_mistake_truth_table_row_count : asic_12gi_mistake_truth_table.length = 8 := by simp [asic_12gi_mistake_truth_table, booleanAssignments_length]
+theorem asic_12gi_mistake_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_12gi_mistake_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_12gi_mistake_truth_table_true_count : booleanTrueCount asic_12gi_mistake_truth_table = 1 := by decide
+theorem asic_12gi_mistake_truth_table_false_count : booleanFalseCount asic_12gi_mistake_truth_table = 7 := by decide
+
+def asic_12gi_mistake_effect_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [consideredAtOrBefore, honestReasonableMistakenBelief, factsWouldNotContravene] =>
+        asic_12gi_mistake_effect consideredAtOrBefore honestReasonableMistakenBelief factsWouldNotContravene
+    | _ => false)
+theorem asic_12gi_mistake_effect_truth_table_row_count : asic_12gi_mistake_effect_truth_table.length = 8 := by simp [asic_12gi_mistake_effect_truth_table, booleanAssignments_length]
+theorem asic_12gi_mistake_effect_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_12gi_mistake_effect_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_12gi_mistake_effect_truth_table_true_count : booleanTrueCount asic_12gi_mistake_effect_truth_table = 1 := by decide
+theorem asic_12gi_mistake_effect_truth_table_false_count : booleanFalseCount asic_12gi_mistake_effect_truth_table = 7 := by decide
+
+def asic_12gi_prior_consideration_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [previouslyConsidered, honestlyReasonablySameCircumstances] =>
+        asic_12gi_prior_consideration previouslyConsidered honestlyReasonablySameCircumstances
+    | _ => false)
+theorem asic_12gi_prior_consideration_truth_table_row_count : asic_12gi_prior_consideration_truth_table.length = 4 := by simp [asic_12gi_prior_consideration_truth_table, booleanAssignments_length]
+theorem asic_12gi_prior_consideration_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_12gi_prior_consideration_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_12gi_prior_consideration_truth_table_true_count : booleanTrueCount asic_12gi_prior_consideration_truth_table = 1 := by decide
+theorem asic_12gi_prior_consideration_truth_table_false_count : booleanFalseCount asic_12gi_prior_consideration_truth_table = 3 := by decide
+
+def asic_12gi_reliance_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [coveredProsecution, defendantEstablishes, dueToReasonableReliance, eligibleOther] =>
+        asic_12gi_reliance coveredProsecution defendantEstablishes dueToReasonableReliance eligibleOther
+    | _ => false)
+theorem asic_12gi_reliance_truth_table_row_count : asic_12gi_reliance_truth_table.length = 16 := by simp [asic_12gi_reliance_truth_table, booleanAssignments_length]
+theorem asic_12gi_reliance_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem asic_12gi_reliance_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem asic_12gi_reliance_truth_table_true_count : booleanTrueCount asic_12gi_reliance_truth_table = 1 := by decide
+theorem asic_12gi_reliance_truth_table_false_count : booleanFalseCount asic_12gi_reliance_truth_table = 15 := by decide
+
+def asic_12gi_diligence_truth_table : List Bool :=
+  (booleanAssignments 7).map (fun inputs =>
+    match inputs with
+    | [coveredProsecution, defendantEstablishes, actDefaultEligibleOther, accident, otherCauseBeyondControl, reasonablePrecautions, dueDiligence] =>
+        asic_12gi_diligence coveredProsecution defendantEstablishes actDefaultEligibleOther accident otherCauseBeyondControl reasonablePrecautions dueDiligence
+    | _ => false)
+theorem asic_12gi_diligence_truth_table_row_count : asic_12gi_diligence_truth_table.length = 128 := by simp [asic_12gi_diligence_truth_table, booleanAssignments_length]
+theorem asic_12gi_diligence_input_assignments_are_distinct : (booleanAssignments 7).Nodup := booleanAssignments_nodup 7
+theorem asic_12gi_diligence_input_rows_have_expected_width : (booleanAssignments 7).all (fun row => row.length == 7) = true := booleanAssignments_width_all 7
+theorem asic_12gi_diligence_truth_table_true_count : booleanTrueCount asic_12gi_diligence_truth_table = 7 := by decide
+theorem asic_12gi_diligence_truth_table_false_count : booleanFalseCount asic_12gi_diligence_truth_table = 121 := by decide
+
+def asic_12gi_other_excluded_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [employeeOrAgent, corporateNonCCIVDirector, corporateDirectorOrAgent, directorEmployeeAgentOfCorporateDirector] =>
+        asic_12gi_other_excluded employeeOrAgent corporateNonCCIVDirector corporateDirectorOrAgent directorEmployeeAgentOfCorporateDirector
+    | _ => false)
+theorem asic_12gi_other_excluded_truth_table_row_count : asic_12gi_other_excluded_truth_table.length = 16 := by simp [asic_12gi_other_excluded_truth_table, booleanAssignments_length]
+theorem asic_12gi_other_excluded_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem asic_12gi_other_excluded_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem asic_12gi_other_excluded_truth_table_true_count : booleanTrueCount asic_12gi_other_excluded_truth_table = 15 := by decide
+theorem asic_12gi_other_excluded_truth_table_false_count : booleanFalseCount asic_12gi_other_excluded_truth_table = 1 := by decide
+
+def asic_12gi_notice_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [reliesOnInformation, orActDefault, leave, timelyWrittenService] =>
+        asic_12gi_notice reliesOnInformation orActDefault leave timelyWrittenService
+    | _ => false)
+theorem asic_12gi_notice_truth_table_row_count : asic_12gi_notice_truth_table.length = 16 := by simp [asic_12gi_notice_truth_table, booleanAssignments_length]
+theorem asic_12gi_notice_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem asic_12gi_notice_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem asic_12gi_notice_truth_table_true_count : booleanTrueCount asic_12gi_notice_truth_table = 13 := by decide
+theorem asic_12gi_notice_truth_table_false_count : booleanFalseCount asic_12gi_notice_truth_table = 3 := by decide
+
+def asic_12gi_advertisement_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [coveredProceeding, publicationBusiness, ordinaryCourse, didNotKnow, noReasonToSuspect, defendantEstablishes] =>
+        asic_12gi_advertisement coveredProceeding publicationBusiness ordinaryCourse didNotKnow noReasonToSuspect defendantEstablishes
+    | _ => false)
+theorem asic_12gi_advertisement_truth_table_row_count : asic_12gi_advertisement_truth_table.length = 64 := by simp [asic_12gi_advertisement_truth_table, booleanAssignments_length]
+theorem asic_12gi_advertisement_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem asic_12gi_advertisement_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem asic_12gi_advertisement_truth_table_true_count : booleanTrueCount asic_12gi_advertisement_truth_table = 1 := by decide
+theorem asic_12gi_advertisement_truth_table_false_count : booleanFalseCount asic_12gi_advertisement_truth_table = 63 := by decide
+
+def asic_12gi_relief_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [proceedings12GBAOr12GBB, nonCorporate, appearsContravenedOrMayHave, honest, reasonable, oughtFairlyExcused] =>
+        asic_12gi_relief proceedings12GBAOr12GBB nonCorporate appearsContravenedOrMayHave honest reasonable oughtFairlyExcused
+    | _ => false)
+theorem asic_12gi_relief_truth_table_row_count : asic_12gi_relief_truth_table.length = 64 := by simp [asic_12gi_relief_truth_table, booleanAssignments_length]
+theorem asic_12gi_relief_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem asic_12gi_relief_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem asic_12gi_relief_truth_table_true_count : booleanTrueCount asic_12gi_relief_truth_table = 1 := by decide
+theorem asic_12gi_relief_truth_table_false_count : booleanFalseCount asic_12gi_relief_truth_table = 63 := by decide
+
+def asic_12gj_federal_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [divisionMatter, orPart3Investigation, civilMayBeInstituted] =>
+        asic_12gj_federal divisionMatter orPart3Investigation civilMayBeInstituted
+    | _ => false)
+theorem asic_12gj_federal_truth_table_row_count : asic_12gj_federal_truth_table.length = 8 := by simp [asic_12gj_federal_truth_table, booleanAssignments_length]
+theorem asic_12gj_federal_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_12gj_federal_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_12gj_federal_truth_table_true_count : booleanTrueCount asic_12gj_federal_truth_table = 3 := by decide
+theorem asic_12gj_federal_truth_table_false_count : booleanFalseCount asic_12gj_federal_truth_table = 5 := by decide
+
+def asic_12gj_state_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [divisionMatterOrPart3Investigation, civilInstituted, withinStateJurisdiction] =>
+        asic_12gj_state divisionMatterOrPart3Investigation civilInstituted withinStateJurisdiction
+    | _ => false)
+theorem asic_12gj_state_truth_table_row_count : asic_12gj_state_truth_table.length = 8 := by simp [asic_12gj_state_truth_table, booleanAssignments_length]
+theorem asic_12gj_state_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_12gj_state_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_12gj_state_truth_table_true_count : booleanTrueCount asic_12gj_state_truth_table = 1 := by decide
+theorem asic_12gj_state_truth_table_false_count : booleanFalseCount asic_12gj_state_truth_table = 7 := by decide
+
+def asic_12gj_territory_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [divisionMatterOrPart3Investigation, civilInstituted, subjectToConstitution] =>
+        asic_12gj_territory divisionMatterOrPart3Investigation civilInstituted subjectToConstitution
+    | _ => false)
+theorem asic_12gj_territory_truth_table_row_count : asic_12gj_territory_truth_table.length = 8 := by simp [asic_12gj_territory_truth_table, booleanAssignments_length]
+theorem asic_12gj_territory_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_12gj_territory_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_12gj_territory_truth_table_true_count : booleanTrueCount asic_12gj_territory_truth_table = 1 := by decide
+theorem asic_12gj_territory_truth_table_false_count : booleanFalseCount asic_12gj_territory_truth_table = 7 := by decide
+
+def asic_12gj_inferior_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [inferiorStateOrTerritoryCourt, remedyAvailableUnderLocalLaw] =>
+        asic_12gj_inferior inferiorStateOrTerritoryCourt remedyAvailableUnderLocalLaw
+    | _ => false)
+theorem asic_12gj_inferior_truth_table_row_count : asic_12gj_inferior_truth_table.length = 4 := by simp [asic_12gj_inferior_truth_table, booleanAssignments_length]
+theorem asic_12gj_inferior_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_12gj_inferior_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_12gj_inferior_truth_table_true_count : booleanTrueCount asic_12gj_inferior_truth_table = 1 := by decide
+theorem asic_12gj_inferior_truth_table_false_count : booleanFalseCount asic_12gj_inferior_truth_table = 3 := by decide
+
+def asic_12gj_exclusive_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [federalJurisdictionConferred, stateTerritoryJurisdiction, highCourtSection75] =>
+        asic_12gj_exclusive federalJurisdictionConferred stateTerritoryJurisdiction highCourtSection75
+    | _ => false)
+theorem asic_12gj_exclusive_truth_table_row_count : asic_12gj_exclusive_truth_table.length = 8 := by simp [asic_12gj_exclusive_truth_table, booleanAssignments_length]
+theorem asic_12gj_exclusive_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_12gj_exclusive_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_12gj_exclusive_truth_table_true_count : booleanTrueCount asic_12gj_exclusive_truth_table = 1 := by decide
+theorem asic_12gj_exclusive_truth_table_false_count : booleanFalseCount asic_12gj_exclusive_truth_table = 7 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

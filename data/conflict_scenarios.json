@@ -31027,6 +31027,291 @@
       },
       "expect": "disjoint",
       "interpretation": "The section 145 preservation does not apply under 12DMC(9) when the specified exception holds."
+    },
+    {
+      "id": "asic-12gi-reliance-excluded-person",
+      "variables": [
+        "employee",
+        "director",
+        "corporateDirector",
+        "staff",
+        "other",
+        "atTime",
+        "prosecution",
+        "established",
+        "reasonable"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_12gi_reliance",
+          "inputs": {
+            "coveredProsecution": {
+              "var": "prosecution"
+            },
+            "defendantEstablishes": {
+              "var": "established"
+            },
+            "dueToReasonableReliance": {
+              "var": "reasonable"
+            },
+            "eligibleOther": {
+              "and": [
+                {
+                  "var": "other"
+                },
+                {
+                  "not": {
+                    "and": [
+                      {
+                        "var": "atTime"
+                      },
+                      {
+                        "rule": {
+                          "id": "asic_12gi_other_excluded",
+                          "inputs": {
+                            "employeeOrAgent": {
+                              "var": "employee"
+                            },
+                            "corporateNonCCIVDirector": {
+                              "var": "director"
+                            },
+                            "corporateDirectorOrAgent": {
+                              "var": "corporateDirector"
+                            },
+                            "directorEmployeeAgentOfCorporateDirector": {
+                              "var": "staff"
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "var": "atTime"
+          },
+          {
+            "rule": {
+              "id": "asic_12gi_other_excluded",
+              "inputs": {
+                "employeeOrAgent": {
+                  "var": "employee"
+                },
+                "corporateNonCCIVDirector": {
+                  "var": "director"
+                },
+                "corporateDirectorOrAgent": {
+                  "var": "corporateDirector"
+                },
+                "directorEmployeeAgentOfCorporateDirector": {
+                  "var": "staff"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "Reliance on a person excluded by subsection (2) cannot satisfy the screened defence."
+    },
+    {
+      "id": "asic-12gi-reliance-notice",
+      "variables": [
+        "employee",
+        "director",
+        "corporateDirector",
+        "staff",
+        "other",
+        "atTime",
+        "prosecution",
+        "established",
+        "reasonable",
+        "reliance",
+        "act",
+        "leave",
+        "timely"
+      ],
+      "enabled": {
+        "and": [
+          {
+            "rule": {
+              "id": "asic_12gi_reliance",
+              "inputs": {
+                "coveredProsecution": {
+                  "var": "prosecution"
+                },
+                "defendantEstablishes": {
+                  "var": "established"
+                },
+                "dueToReasonableReliance": {
+                  "var": "reasonable"
+                },
+                "eligibleOther": {
+                  "and": [
+                    {
+                      "var": "other"
+                    },
+                    {
+                      "not": {
+                        "and": [
+                          {
+                            "var": "atTime"
+                          },
+                          {
+                            "rule": {
+                              "id": "asic_12gi_other_excluded",
+                              "inputs": {
+                                "employeeOrAgent": {
+                                  "var": "employee"
+                                },
+                                "corporateNonCCIVDirector": {
+                                  "var": "director"
+                                },
+                                "corporateDirectorOrAgent": {
+                                  "var": "corporateDirector"
+                                },
+                                "directorEmployeeAgentOfCorporateDirector": {
+                                  "var": "staff"
+                                }
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "rule": {
+              "id": "asic_12gi_notice",
+              "inputs": {
+                "reliesOnInformation": {
+                  "var": "reliance"
+                },
+                "orActDefault": {
+                  "var": "act"
+                },
+                "leave": {
+                  "var": "leave"
+                },
+                "timelyWrittenService": {
+                  "var": "timely"
+                }
+              }
+            }
+          },
+          {
+            "var": "reliance"
+          }
+        ]
+      },
+      "barred": {
+        "and": [
+          {
+            "not": {
+              "var": "leave"
+            }
+          },
+          {
+            "not": {
+              "var": "timely"
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "Reliance requires leave or timely written service."
+    },
+    {
+      "id": "asic-12gh-unauthorised-conduct",
+      "variables": [
+        "behalf",
+        "actor",
+        "authority",
+        "otherActor",
+        "direction",
+        "directionAuthority"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_12gh_corporate_conduct",
+          "inputs": {
+            "onBehalf": {
+              "var": "behalf"
+            },
+            "actorDirectorEmployeeAgent": {
+              "var": "actor"
+            },
+            "actorAuthority": {
+              "var": "authority"
+            },
+            "otherActor": {
+              "var": "otherActor"
+            },
+            "directionConsentAgreement": {
+              "var": "direction"
+            },
+            "authorityForDirection": {
+              "var": "directionAuthority"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "not": {
+              "var": "authority"
+            }
+          },
+          {
+            "not": {
+              "var": "directionAuthority"
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "Neither direct nor directed corporate conduct is attributed under this route without the relevant authority."
+    },
+    {
+      "id": "asic-12gj-high-court",
+      "variables": [
+        "federal",
+        "state",
+        "high"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_12gj_exclusive",
+          "inputs": {
+            "federalJurisdictionConferred": {
+              "var": "federal"
+            },
+            "stateTerritoryJurisdiction": {
+              "var": "state"
+            },
+            "highCourtSection75": {
+              "var": "high"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "high"
+      },
+      "expect": "disjoint",
+      "interpretation": "The Federal Court exclusivity provision preserves High Court section 75 jurisdiction."
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "b602f2285a969b99c42ecb8c35a225704e87d7d30f2bcbf59dde5656cb189002",
+  "scenarios_sha256": "ba57f968589428e3d10304cc4b26cc83bcf8582ede9815346f4f53f5e46bb8e3",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -18542,6 +18542,100 @@
           "source_key": "australian-securities-and-investments-commission-act-2001",
           "provision": "12DMC",
           "sha256": "3e5c763d6ef6cfbb6f63605d98f2c70fb90001043e684b614ad971ecf6614c90"
+        }
+      ]
+    },
+    {
+      "id": "asic-12gi-reliance-excluded-person",
+      "interpretation": "Reliance on a person excluded by subsection (2) cannot satisfy the screened defence.",
+      "expect": "disjoint",
+      "assignments": 512,
+      "enabled": 17,
+      "barred": 240,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_12gi_other_excluded",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "12GI",
+          "sha256": "ef3a7b8051f205bf60fe09d30ff42bc3526fc009cb5f18ce4ba947d501f7c3ae"
+        },
+        {
+          "id": "asic_12gi_reliance",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "12GI",
+          "sha256": "7a14ee49c1692fbb8134205a5b9c866da85f1789d00f6e52daea61b8b4f5d4fd"
+        }
+      ]
+    },
+    {
+      "id": "asic-12gi-reliance-notice",
+      "interpretation": "Reliance requires leave or timely written service.",
+      "expect": "disjoint",
+      "assignments": 8192,
+      "enabled": 102,
+      "barred": 2048,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_12gi_notice",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "12GI",
+          "sha256": "ecac0a80cc9ef95278bbee783f1927b4775336389ef1cf525caafaa8f6070577"
+        },
+        {
+          "id": "asic_12gi_other_excluded",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "12GI",
+          "sha256": "ef3a7b8051f205bf60fe09d30ff42bc3526fc009cb5f18ce4ba947d501f7c3ae"
+        },
+        {
+          "id": "asic_12gi_reliance",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "12GI",
+          "sha256": "7a14ee49c1692fbb8134205a5b9c866da85f1789d00f6e52daea61b8b4f5d4fd"
+        }
+      ]
+    },
+    {
+      "id": "asic-12gh-unauthorised-conduct",
+      "interpretation": "Neither direct nor directed corporate conduct is attributed under this route without the relevant authority.",
+      "expect": "disjoint",
+      "assignments": 64,
+      "enabled": 11,
+      "barred": 16,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_12gh_corporate_conduct",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "12GH",
+          "sha256": "c99ab5fdcb2334b3c39910e2df92c9dd37a944f4f08191a5c6af4b6bd0f5da71"
+        }
+      ]
+    },
+    {
+      "id": "asic-12gj-high-court",
+      "interpretation": "The Federal Court exclusivity provision preserves High Court section 75 jurisdiction.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_12gj_exclusive",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "12GJ",
+          "sha256": "1f1c166df80119b5228f1911fd6002f981ad41200a9476254b46fa5e67880a21"
         }
       ]
     }

@@ -163928,6 +163928,752 @@
       "excerpt_sha256": "4c88f51903877d6adec34bf50e9ebb5d825d9914960cd82a00aefb7a17b6d590",
       "reviewed_on": "2026-12-18",
       "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision D — Consumer protection / section 12DMC Caps on commissions for add ‑ on risk products supplied in connection with motor vehicles / subsection (9)"
+    },
+    {
+      "id": "asic_12gh_corporate_mind",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The specified authorised director, employee or agent’s state of mind is sufficient to establish the body corporate’s state of mind in the specified proceeding.",
+      "boolean_inputs": [
+        "subdivisionProceeding",
+        "relevantConduct",
+        "mindNecessary",
+        "actorIsDirectorEmployeeAgent",
+        "actorEngagedInConduct",
+        "actualOrApparentAuthority",
+        "hasStateOfMind"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "subdivisionProceeding"
+          },
+          {
+            "var": "relevantConduct"
+          },
+          {
+            "var": "mindNecessary"
+          },
+          {
+            "var": "actorIsDirectorEmployeeAgent"
+          },
+          {
+            "var": "actorEngagedInConduct"
+          },
+          {
+            "var": "actualOrApparentAuthority"
+          },
+          {
+            "var": "hasStateOfMind"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GH",
+      "provision_key": "v3:8092235acbad0511a8a2b374ff650fd11318a18ac80d7e7719a0779707632fdd",
+      "extractor_version": 5,
+      "excerpt_sha256": "ff653ae87191e540e81905edf4b3b71eb8ee70a3babeb5735d60f35339fae505",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GH Conduct by directors, employees or agents / subsection (1)"
+    },
+    {
+      "id": "asic_12gh_corporate_conduct",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Conduct on behalf of the body is attributed through an authorised director, employee or agent or another actor directed or consented to within authority.",
+      "boolean_inputs": [
+        "onBehalf",
+        "actorDirectorEmployeeAgent",
+        "actorAuthority",
+        "otherActor",
+        "directionConsentAgreement",
+        "authorityForDirection"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "onBehalf"
+          },
+          {
+            "or": [
+              {
+                "and": [
+                  {
+                    "var": "actorDirectorEmployeeAgent"
+                  },
+                  {
+                    "var": "actorAuthority"
+                  }
+                ]
+              },
+              {
+                "and": [
+                  {
+                    "var": "otherActor"
+                  },
+                  {
+                    "var": "directionConsentAgreement"
+                  },
+                  {
+                    "var": "authorityForDirection"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GH",
+      "provision_key": "v3:8092235acbad0511a8a2b374ff650fd11318a18ac80d7e7719a0779707632fdd",
+      "extractor_version": 5,
+      "excerpt_sha256": "ff653ae87191e540e81905edf4b3b71eb8ee70a3babeb5735d60f35339fae505",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GH Conduct by directors, employees or agents / subsection (2)"
+    },
+    {
+      "id": "asic_12gh_person_mind",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The specified employee or agent’s state of mind is sufficient for a non-corporate person in the specified proceeding.",
+      "boolean_inputs": [
+        "subdivisionProceeding",
+        "relevantConduct",
+        "mindNecessary",
+        "actorEmployeeOrAgent",
+        "actorEngagedInConduct",
+        "actualOrApparentAuthority",
+        "hasStateOfMind"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "subdivisionProceeding"
+          },
+          {
+            "var": "relevantConduct"
+          },
+          {
+            "var": "mindNecessary"
+          },
+          {
+            "var": "actorEmployeeOrAgent"
+          },
+          {
+            "var": "actorEngagedInConduct"
+          },
+          {
+            "var": "actualOrApparentAuthority"
+          },
+          {
+            "var": "hasStateOfMind"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GH",
+      "provision_key": "v3:8092235acbad0511a8a2b374ff650fd11318a18ac80d7e7719a0779707632fdd",
+      "extractor_version": 5,
+      "excerpt_sha256": "ff653ae87191e540e81905edf4b3b71eb8ee70a3babeb5735d60f35339fae505",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GH Conduct by directors, employees or agents / subsection (3)"
+    },
+    {
+      "id": "asic_12gh_person_conduct",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Conduct on behalf of a non-corporate principal is attributed through the authorised actor or a person acting at the authorised direction or with consent or agreement.",
+      "boolean_inputs": [
+        "onBehalf",
+        "actorEmployeeOrAgent",
+        "actorAuthority",
+        "otherActor",
+        "directionConsentAgreement",
+        "authorityForDirection"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "onBehalf"
+          },
+          {
+            "or": [
+              {
+                "and": [
+                  {
+                    "var": "actorEmployeeOrAgent"
+                  },
+                  {
+                    "var": "actorAuthority"
+                  }
+                ]
+              },
+              {
+                "and": [
+                  {
+                    "var": "otherActor"
+                  },
+                  {
+                    "var": "directionConsentAgreement"
+                  },
+                  {
+                    "var": "authorityForDirection"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GH",
+      "provision_key": "v3:8092235acbad0511a8a2b374ff650fd11318a18ac80d7e7719a0779707632fdd",
+      "extractor_version": 5,
+      "excerpt_sha256": "ff653ae87191e540e81905edf4b3b71eb8ee70a3babeb5735d60f35339fae505",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GH Conduct by directors, employees or agents / subsection (4)"
+    },
+    {
+      "id": "asic_12gh_mind_meaning",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "State of mind includes knowledge, intention, opinion, belief, purpose and reasons for intention, opinion, belief or purpose.",
+      "boolean_inputs": [
+        "knowledge",
+        "intentionOpinionBeliefPurpose",
+        "reasonsForIntentionOpinionBeliefPurpose"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "knowledge"
+          },
+          {
+            "var": "intentionOpinionBeliefPurpose"
+          },
+          {
+            "var": "reasonsForIntentionOpinionBeliefPurpose"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GH",
+      "provision_key": "v3:8092235acbad0511a8a2b374ff650fd11318a18ac80d7e7719a0779707632fdd",
+      "extractor_version": 5,
+      "excerpt_sha256": "ff653ae87191e540e81905edf4b3b71eb8ee70a3babeb5735d60f35339fae505",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GH Conduct by directors, employees or agents / subsection (5)"
+    },
+    {
+      "id": "asic_12gh_code",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Part 2.5 of the Criminal Code does not apply to an offence against a provision of this Subdivision.",
+      "boolean_inputs": [
+        "offenceAgainstSubdivisionG"
+      ],
+      "formula": {
+        "var": "offenceAgainstSubdivisionG"
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GH",
+      "provision_key": "v3:8092235acbad0511a8a2b374ff650fd11318a18ac80d7e7719a0779707632fdd",
+      "extractor_version": 5,
+      "excerpt_sha256": "ff653ae87191e540e81905edf4b3b71eb8ee70a3babeb5735d60f35339fae505",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GH Conduct by directors, employees or agents / subsection (6)"
+    },
+    {
+      "id": "asic_12gi_mistake",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subject to subsection (3), the defendant bears the legal burden for reasonable mistake. Subsection (1A) applies the effect of Criminal Code section 9.2.",
+      "boolean_inputs": [
+        "coveredProsecution",
+        "defendantEstablishes",
+        "reasonableMistake"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "coveredProsecution"
+          },
+          {
+            "var": "defendantEstablishes"
+          },
+          {
+            "var": "reasonableMistake"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GI",
+      "provision_key": "v3:e912fc85b86702de6c3b93113192758c6cb498e8f7cd7ef4e7a47f48b9a95455",
+      "extractor_version": 5,
+      "excerpt_sha256": "e52783139cbae3e582fcee98fe26a943ef5f45946ce5118b8eab7511f7dea150",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GI Defences / subsection (1)"
+    },
+    {
+      "id": "asic_12gi_mistake_effect",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Apply the section 9.2 effect to reasonable mistake, including consideration at or before the conduct and facts which would negate the contravention.",
+      "boolean_inputs": [
+        "consideredAtOrBefore",
+        "honestReasonableMistakenBelief",
+        "factsWouldNotContravene"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "consideredAtOrBefore"
+          },
+          {
+            "var": "honestReasonableMistakenBelief"
+          },
+          {
+            "var": "factsWouldNotContravene"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GI",
+      "provision_key": "v3:e912fc85b86702de6c3b93113192758c6cb498e8f7cd7ef4e7a47f48b9a95455",
+      "extractor_version": 5,
+      "excerpt_sha256": "e52783139cbae3e582fcee98fe26a943ef5f45946ce5118b8eab7511f7dea150",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GI Defences / subsection (1A)"
+    },
+    {
+      "id": "asic_12gi_prior_consideration",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Under the section 9.2 analogy, prior consideration can suffice when the circumstances are honestly and reasonably believed the same or substantially the same.",
+      "boolean_inputs": [
+        "previouslyConsidered",
+        "honestlyReasonablySameCircumstances"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "previouslyConsidered"
+          },
+          {
+            "var": "honestlyReasonablySameCircumstances"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GI",
+      "provision_key": "v3:e912fc85b86702de6c3b93113192758c6cb498e8f7cd7ef4e7a47f48b9a95455",
+      "extractor_version": 5,
+      "excerpt_sha256": "e52783139cbae3e582fcee98fe26a943ef5f45946ce5118b8eab7511f7dea150",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GI Defences / subsection (1A)"
+    },
+    {
+      "id": "asic_12gi_reliance",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subject to subsection (3), reasonable reliance on information supplied by an eligible other person is a defence.",
+      "boolean_inputs": [
+        "coveredProsecution",
+        "defendantEstablishes",
+        "dueToReasonableReliance",
+        "eligibleOther"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "coveredProsecution"
+          },
+          {
+            "var": "defendantEstablishes"
+          },
+          {
+            "var": "dueToReasonableReliance"
+          },
+          {
+            "var": "eligibleOther"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GI",
+      "provision_key": "v3:e912fc85b86702de6c3b93113192758c6cb498e8f7cd7ef4e7a47f48b9a95455",
+      "extractor_version": 5,
+      "excerpt_sha256": "e52783139cbae3e582fcee98fe26a943ef5f45946ce5118b8eab7511f7dea150",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GI Defences / subsection (1)"
+    },
+    {
+      "id": "asic_12gi_diligence",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subject to subsection (3), the specified cause and both reasonable precautions and due diligence must be established.",
+      "boolean_inputs": [
+        "coveredProsecution",
+        "defendantEstablishes",
+        "actDefaultEligibleOther",
+        "accident",
+        "otherCauseBeyondControl",
+        "reasonablePrecautions",
+        "dueDiligence"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "coveredProsecution"
+          },
+          {
+            "var": "defendantEstablishes"
+          },
+          {
+            "or": [
+              {
+                "var": "actDefaultEligibleOther"
+              },
+              {
+                "var": "accident"
+              },
+              {
+                "var": "otherCauseBeyondControl"
+              }
+            ]
+          },
+          {
+            "var": "reasonablePrecautions"
+          },
+          {
+            "var": "dueDiligence"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GI",
+      "provision_key": "v3:e912fc85b86702de6c3b93113192758c6cb498e8f7cd7ef4e7a47f48b9a95455",
+      "extractor_version": 5,
+      "excerpt_sha256": "e52783139cbae3e582fcee98fe26a943ef5f45946ce5118b8eab7511f7dea150",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GI Defences / subsection (1)"
+    },
+    {
+      "id": "asic_12gi_other_excluded",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Another person excludes the listed roles at the time of contravention. The corporate director and its personnel rules apply for a CCIV.",
+      "boolean_inputs": [
+        "employeeOrAgent",
+        "corporateNonCCIVDirector",
+        "corporateDirectorOrAgent",
+        "directorEmployeeAgentOfCorporateDirector"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "employeeOrAgent"
+          },
+          {
+            "var": "corporateNonCCIVDirector"
+          },
+          {
+            "var": "corporateDirectorOrAgent"
+          },
+          {
+            "var": "directorEmployeeAgentOfCorporateDirector"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GI",
+      "provision_key": "v3:e912fc85b86702de6c3b93113192758c6cb498e8f7cd7ef4e7a47f48b9a95455",
+      "extractor_version": 5,
+      "excerpt_sha256": "e52783139cbae3e582fcee98fe26a943ef5f45946ce5118b8eab7511f7dea150",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GI Defences / subsection (2)"
+    },
+    {
+      "id": "asic_12gi_notice",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A defence alleging reliance or another person’s act or default requires timely written identifying information served on the institutor unless leave is given.",
+      "boolean_inputs": [
+        "reliesOnInformation",
+        "orActDefault",
+        "leave",
+        "timelyWrittenService"
+      ],
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "not": {
+                  "var": "reliesOnInformation"
+                }
+              },
+              {
+                "not": {
+                  "var": "orActDefault"
+                }
+              }
+            ]
+          },
+          {
+            "var": "leave"
+          },
+          {
+            "var": "timelyWrittenService"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GI",
+      "provision_key": "v3:e912fc85b86702de6c3b93113192758c6cb498e8f7cd7ef4e7a47f48b9a95455",
+      "extractor_version": 5,
+      "excerpt_sha256": "e52783139cbae3e582fcee98fe26a943ef5f45946ce5118b8eab7511f7dea150",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GI Defences / subsection (3)"
+    },
+    {
+      "id": "asic_12gi_notice_days",
+      "kind": "reviewed_natural_constant",
+      "review_note": "Notice must be served not later than seven days before the day the hearing commences.",
+      "unit": "days",
+      "value": 7,
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GI",
+      "provision_key": "v3:e912fc85b86702de6c3b93113192758c6cb498e8f7cd7ef4e7a47f48b9a95455",
+      "extractor_version": 5,
+      "excerpt_sha256": "e52783139cbae3e582fcee98fe26a943ef5f45946ce5118b8eab7511f7dea150",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GI Defences / subsection (3)"
+    },
+    {
+      "id": "asic_12gi_advertisement",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The defendant must establish the advertisement business, ordinary receipt, absence of knowledge and absence of reason to suspect contravention.",
+      "boolean_inputs": [
+        "coveredProceeding",
+        "publicationBusiness",
+        "ordinaryCourse",
+        "didNotKnow",
+        "noReasonToSuspect",
+        "defendantEstablishes"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "coveredProceeding"
+          },
+          {
+            "var": "publicationBusiness"
+          },
+          {
+            "var": "ordinaryCourse"
+          },
+          {
+            "var": "didNotKnow"
+          },
+          {
+            "var": "noReasonToSuspect"
+          },
+          {
+            "var": "defendantEstablishes"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GI",
+      "provision_key": "v3:e912fc85b86702de6c3b93113192758c6cb498e8f7cd7ef4e7a47f48b9a95455",
+      "extractor_version": 5,
+      "excerpt_sha256": "e52783139cbae3e582fcee98fe26a943ef5f45946ce5118b8eab7511f7dea150",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GI Defences / subsection (4)"
+    },
+    {
+      "id": "asic_12gi_relief",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Court may wholly or partly relieve a non-corporate person from pecuniary penalty where the specified conditions appear to it.",
+      "boolean_inputs": [
+        "proceedings12GBAOr12GBB",
+        "nonCorporate",
+        "appearsContravenedOrMayHave",
+        "honest",
+        "reasonable",
+        "oughtFairlyExcused"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "proceedings12GBAOr12GBB"
+          },
+          {
+            "var": "nonCorporate"
+          },
+          {
+            "var": "appearsContravenedOrMayHave"
+          },
+          {
+            "var": "honest"
+          },
+          {
+            "var": "reasonable"
+          },
+          {
+            "var": "oughtFairlyExcused"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GI",
+      "provision_key": "v3:e912fc85b86702de6c3b93113192758c6cb498e8f7cd7ef4e7a47f48b9a95455",
+      "extractor_version": 5,
+      "excerpt_sha256": "e52783139cbae3e582fcee98fe26a943ef5f45946ce5118b8eab7511f7dea150",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GI Defences / subsection (5)"
+    },
+    {
+      "id": "asic_12gj_federal",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Federal Court jurisdiction is conferred for the specified matters in which civil proceedings may be instituted.",
+      "boolean_inputs": [
+        "divisionMatter",
+        "orPart3Investigation",
+        "civilMayBeInstituted"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "var": "divisionMatter"
+              },
+              {
+                "var": "orPart3Investigation"
+              }
+            ]
+          },
+          {
+            "var": "civilMayBeInstituted"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GJ",
+      "provision_key": "v3:5d84ae7a9c011a019606bd4e6f6b3328c5469f6e66f9ff4832ac44a956a457b9",
+      "extractor_version": 5,
+      "excerpt_sha256": "544f55dd0074814bd6078f820e7b3143ac247f5742cbf77288d8a806671090a5",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GJ Jurisdiction of courts / subsection (1)"
+    },
+    {
+      "id": "asic_12gj_state",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "State courts are invested with federal jurisdiction within their existing jurisdictional limits for the specified instituted civil proceedings.",
+      "boolean_inputs": [
+        "divisionMatterOrPart3Investigation",
+        "civilInstituted",
+        "withinStateJurisdiction"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "divisionMatterOrPart3Investigation"
+          },
+          {
+            "var": "civilInstituted"
+          },
+          {
+            "var": "withinStateJurisdiction"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GJ",
+      "provision_key": "v3:5d84ae7a9c011a019606bd4e6f6b3328c5469f6e66f9ff4832ac44a956a457b9",
+      "extractor_version": 5,
+      "excerpt_sha256": "544f55dd0074814bd6078f820e7b3143ac247f5742cbf77288d8a806671090a5",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GJ Jurisdiction of courts / subsection (2)"
+    },
+    {
+      "id": "asic_12gj_territory",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Territory courts have jurisdiction in the specified instituted civil proceedings subject to the Constitution.",
+      "boolean_inputs": [
+        "divisionMatterOrPart3Investigation",
+        "civilInstituted",
+        "subjectToConstitution"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "divisionMatterOrPart3Investigation"
+          },
+          {
+            "var": "civilInstituted"
+          },
+          {
+            "var": "subjectToConstitution"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GJ",
+      "provision_key": "v3:5d84ae7a9c011a019606bd4e6f6b3328c5469f6e66f9ff4832ac44a956a457b9",
+      "extractor_version": 5,
+      "excerpt_sha256": "544f55dd0074814bd6078f820e7b3143ac247f5742cbf77288d8a806671090a5",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GJ Jurisdiction of courts / subsection (2)"
+    },
+    {
+      "id": "asic_12gj_inferior",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (2) does not enable an inferior State or Territory court to grant a kind of remedy unavailable under its local law.",
+      "boolean_inputs": [
+        "inferiorStateOrTerritoryCourt",
+        "remedyAvailableUnderLocalLaw"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "inferiorStateOrTerritoryCourt"
+          },
+          {
+            "var": "remedyAvailableUnderLocalLaw"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GJ",
+      "provision_key": "v3:5d84ae7a9c011a019606bd4e6f6b3328c5469f6e66f9ff4832ac44a956a457b9",
+      "extractor_version": 5,
+      "excerpt_sha256": "544f55dd0074814bd6078f820e7b3143ac247f5742cbf77288d8a806671090a5",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GJ Jurisdiction of courts / subsection (3)"
+    },
+    {
+      "id": "asic_12gj_exclusive",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Federal Court jurisdiction is exclusive except for the specified State and Territory jurisdiction and High Court jurisdiction under Constitution section 75.",
+      "boolean_inputs": [
+        "federalJurisdictionConferred",
+        "stateTerritoryJurisdiction",
+        "highCourtSection75"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "federalJurisdictionConferred"
+          },
+          {
+            "not": {
+              "var": "stateTerritoryJurisdiction"
+            }
+          },
+          {
+            "not": {
+              "var": "highCourtSection75"
+            }
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GJ",
+      "provision_key": "v3:5d84ae7a9c011a019606bd4e6f6b3328c5469f6e66f9ff4832ac44a956a457b9",
+      "extractor_version": 5,
+      "excerpt_sha256": "544f55dd0074814bd6078f820e7b3143ac247f5742cbf77288d8a806671090a5",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GJ Jurisdiction of courts / subsection (4)"
     }
   ]
 }

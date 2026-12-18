@@ -5036,3 +5036,12 @@ satisfaction. They distinguish the public-applicant undertaking restriction
 from the Minister's undertaking route and exclude intentional or fraudulent
 causation from the specified 12DA damages reduction. Other limits on recovery
 require separate assessment.
+
+## ASIC attribution and defences
+
+The [attribution model](../docs/ASIC_ATTRIBUTION_DEFENCES.md) adds sections
+12GH–12GJ. The [interaction checks](rule_conflict_checks.json) exclude
+unauthorised conduct from the screened attribution route, and exclude
+reliance on an ineligible person or without required notice or leave.
+The jurisdiction screen preserves High Court section 75 jurisdiction.
+These checks use supplied authority and court findings.

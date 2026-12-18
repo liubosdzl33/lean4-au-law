@@ -1,0 +1,178 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "12GJ",
+  "provision_key": "v3:5d84ae7a9c011a019606bd4e6f6b3328c5469f6e66f9ff4832ac44a956a457b9",
+  "provision_sha256": "544f55dd0074814bd6078f820e7b3143ac247f5742cbf77288d8a806671090a5",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "12GJ": {
+      "start": 0,
+      "end": 1459,
+      "sha256": "544f55dd0074814bd6078f820e7b3143ac247f5742cbf77288d8a806671090a5"
+    },
+    "12GJ(1)": {
+      "start": 28,
+      "end": 354,
+      "sha256": "385226473fe17f4d305cc407631a120f0d4b2372599c26000342e3c5ac27db13"
+    },
+    "12GJ(2)": {
+      "start": 355,
+      "end": 946,
+      "sha256": "c5b441f345203e490403bfa99d29e3c886b342fedcf2a3aa07f4430e988fd919"
+    },
+    "12GJ(3)": {
+      "start": 947,
+      "end": 1159,
+      "sha256": "dd9e69e02ed38201ba1fc6d4f81535e8220282910918767de3420fab189cac86"
+    },
+    "12GJ(4)": {
+      "start": 1160,
+      "end": 1459,
+      "sha256": "8da56aa077b2ed537a8e4f32dbd4aadbf7fac7fae936e9dbd3522963ca4bfb53"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_12gj_federal",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "divisionMatter",
+        "orPart3Investigation",
+        "civilMayBeInstituted"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "var": "divisionMatter"
+              },
+              {
+                "var": "orPart3Investigation"
+              }
+            ]
+          },
+          {
+            "var": "civilMayBeInstituted"
+          }
+        ]
+      },
+      "review_note": "Federal Court jurisdiction is conferred for the specified matters in which civil proceedings may be instituted.",
+      "passage_ids": [
+        "12GJ(1)"
+      ]
+    },
+    {
+      "id": "asic_12gj_state",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "divisionMatterOrPart3Investigation",
+        "civilInstituted",
+        "withinStateJurisdiction"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "divisionMatterOrPart3Investigation"
+          },
+          {
+            "var": "civilInstituted"
+          },
+          {
+            "var": "withinStateJurisdiction"
+          }
+        ]
+      },
+      "review_note": "State courts are invested with federal jurisdiction within their existing jurisdictional limits for the specified instituted civil proceedings.",
+      "passage_ids": [
+        "12GJ(2)"
+      ]
+    },
+    {
+      "id": "asic_12gj_territory",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "divisionMatterOrPart3Investigation",
+        "civilInstituted",
+        "subjectToConstitution"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "divisionMatterOrPart3Investigation"
+          },
+          {
+            "var": "civilInstituted"
+          },
+          {
+            "var": "subjectToConstitution"
+          }
+        ]
+      },
+      "review_note": "Territory courts have jurisdiction in the specified instituted civil proceedings subject to the Constitution.",
+      "passage_ids": [
+        "12GJ(2)"
+      ]
+    },
+    {
+      "id": "asic_12gj_inferior",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "inferiorStateOrTerritoryCourt",
+        "remedyAvailableUnderLocalLaw"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "inferiorStateOrTerritoryCourt"
+          },
+          {
+            "var": "remedyAvailableUnderLocalLaw"
+          }
+        ]
+      },
+      "review_note": "Subsection (2) does not enable an inferior State or Territory court to grant a kind of remedy unavailable under its local law.",
+      "passage_ids": [
+        "12GJ(3)"
+      ]
+    },
+    {
+      "id": "asic_12gj_exclusive",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "federalJurisdictionConferred",
+        "stateTerritoryJurisdiction",
+        "highCourtSection75"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "federalJurisdictionConferred"
+          },
+          {
+            "not": {
+              "var": "stateTerritoryJurisdiction"
+            }
+          },
+          {
+            "not": {
+              "var": "highCourtSection75"
+            }
+          }
+        ]
+      },
+      "review_note": "Federal Court jurisdiction is exclusive except for the specified State and Territory jurisdiction and High Court jurisdiction under Constitution section 75.",
+      "passage_ids": [
+        "12GJ(4)"
+      ]
+    }
+  ]
+}

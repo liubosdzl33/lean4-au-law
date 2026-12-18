@@ -1,0 +1,100 @@
+{
+  "model_sha256": "df9dbee78641c02e6e6042ecbbe611afb9ef8d75c6b3e30ab4e2d72664ca95ac",
+  "spec_sha256": {
+    "12GH": "2286af93c0eac2e3fca62f464e08d82bd554b2dc82436b099b16313f64a9c704",
+    "12GI": "51224459adbf2c38d2ef89f2eade5328192f2210d661b5547d0e9885514f1547",
+    "12GJ": "1d44748395cd4dd5304079f561da0bb10e791e54b4f119e68e212ee73af66646"
+  },
+  "draft_sha256": "2c1c33a0472cc2279f851ee28db3bf1ac8741302c7d53e00a9ac87a03a9277e5",
+  "checks": [
+    {
+      "scenario": "sufficient-mind",
+      "assignments": 768
+    },
+    {
+      "scenario": "attributed-conduct",
+      "assignments": 384
+    },
+    {
+      "scenario": "eligible-other",
+      "assignments": 192
+    },
+    {
+      "scenario": "mind-kind",
+      "assignments": 7
+    },
+    {
+      "scenario": "mistake",
+      "assignments": 32
+    },
+    {
+      "scenario": "notice",
+      "assignments": 192
+    },
+    {
+      "scenario": "reliance-notice",
+      "assignments": 192
+    },
+    {
+      "scenario": "adjusted-deadline",
+      "assignments": 1
+    },
+    {
+      "scenario": "mistake-defence",
+      "assignments": 16
+    },
+    {
+      "scenario": "diligence",
+      "assignments": 512
+    },
+    {
+      "scenario": "advertisement",
+      "assignments": 64
+    },
+    {
+      "scenario": "civil-relief",
+      "assignments": 64
+    },
+    {
+      "scenario": "federal",
+      "assignments": 8
+    },
+    {
+      "scenario": "state",
+      "assignments": 8
+    },
+    {
+      "scenario": "territory",
+      "assignments": 8
+    },
+    {
+      "scenario": "exclusivity",
+      "assignments": 8
+    },
+    {
+      "scenario": "part25Excluded",
+      "assignments": 2
+    }
+  ],
+  "draft_review": [
+    {
+      "provision": "12GH",
+      "note": "The draft omits the separate non-corporate rules and the limited sufficient showing of state of mind."
+    },
+    {
+      "provision": "12GI",
+      "note": "The draft treats diligence as universal and misstates the notice deadline. It omits advertisement and discretionary relief routes."
+    },
+    {
+      "provision": "12GJ",
+      "note": "The draft omits the distinction between instituted and possible proceedings and the High Court exception."
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 2632,
+    "generated_tokens": 541,
+    "load_duration_ns": 414163621,
+    "total_duration_ns": 6266489685
+  },
+  "limits": "Authority, reasonable belief, proof, court findings and jurisdictional facts are supplied."
+}

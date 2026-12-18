@@ -1,0 +1,9 @@
+{
+  "source_sha256": "df9b4584944f3f8a5ed6e98af77fe9252256b84209c15a5495aa3eb0568c8cfb",
+  "pins_sha256": "31b88d85575b751830aaa97f14b60f3aa086ed5877e595baf0f183264acda364",
+  "model_sha256": "c01725db5f8770ad6b5ecb37748601dd3c664b08818fb478ba1005fe37c72af4",
+  "checks_sha256": "c53beff4581937ff753c50552864f09e0fb94d747c047ddbe9e96f2e4bea1b48",
+  "cases": 624,
+  "interaction_cases": 6,
+  "limits": "Selected routes under supplied findings. No determination of actual identity, entitlement or whole-Act consistency."
+}

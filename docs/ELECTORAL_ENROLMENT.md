@@ -8,6 +8,9 @@ hash and extracted section fingerprints. The
 [Lean model](../LeanAuLaw/Commonwealth/ElectoralEnrolment.lean) covers selected
 conditions only.
 
+The [roll routes guide](ELECTORAL_ROLL_ROUTES.md) continues with family,
+itinerant and prisoner enrolment and identity requirements.
+
 ## Read the gates
 
 Section 93(1), (7) and (8) supplies the adult enrolment route. The caller

@@ -1,0 +1,117 @@
+{
+  "source_sha256": "df9b4584944f3f8a5ed6e98af77fe9252256b84209c15a5495aa3eb0568c8cfb",
+  "drafts_sha256": "c5c77e303a4f065c3a39f8b59d37b6ad00e8075b2b907f981e9d2453a86d1b10",
+  "model_sha256": "c01725db5f8770ad6b5ecb37748601dd3c664b08818fb478ba1005fe37c72af4",
+  "checks_sha256": "4326ab51c8a768f23176518609357becdbdf356696076ecec95828bd8c1a2686",
+  "usage": {
+    "attempts": 3,
+    "prompt_tokens": 1200,
+    "generated_tokens": 691,
+    "attempts_without_usage": 0
+  },
+  "comparisons": [
+    {
+      "section": "96(1)",
+      "assumptions": "The two grounds each mean the person lacks entitlement because of that ground.",
+      "cases": 8,
+      "disagreements": 0,
+      "witnesses": []
+    },
+    {
+      "section": "96(4)",
+      "assumptions": "The timing and division findings refer to the same election. The effect is deferral, not refusal.",
+      "cases": 4,
+      "disagreements": 0,
+      "witnesses": []
+    },
+    {
+      "section": "98AA(2)",
+      "assumptions": "Each evidence input already includes the document, holder, or attestation conditions in the relevant paragraph.",
+      "cases": 16,
+      "disagreements": 8,
+      "witnesses": [
+        {
+          "inputs": {
+            "licence_evidence": false,
+            "passport_evidence": false,
+            "approved_enrollee_attestation": false,
+            "other_prescribed_evidence": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "licence_evidence": false,
+            "passport_evidence": false,
+            "approved_enrollee_attestation": true,
+            "other_prescribed_evidence": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "licence_evidence": false,
+            "passport_evidence": true,
+            "approved_enrollee_attestation": false,
+            "other_prescribed_evidence": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "licence_evidence": false,
+            "passport_evidence": true,
+            "approved_enrollee_attestation": false,
+            "other_prescribed_evidence": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "licence_evidence": false,
+            "passport_evidence": true,
+            "approved_enrollee_attestation": true,
+            "other_prescribed_evidence": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "licence_evidence": true,
+            "passport_evidence": false,
+            "approved_enrollee_attestation": false,
+            "other_prescribed_evidence": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "licence_evidence": true,
+            "passport_evidence": false,
+            "approved_enrollee_attestation": false,
+            "other_prescribed_evidence": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "licence_evidence": true,
+            "passport_evidence": false,
+            "approved_enrollee_attestation": true,
+            "other_prescribed_evidence": false
+          },
+          "draft": false,
+          "model": true
+        }
+      ]
+    }
+  ],
+  "limits": "Disagreements concern candidate encodings under supplied findings."
+}

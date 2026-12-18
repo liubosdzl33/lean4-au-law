@@ -33,3 +33,5 @@ The [Electoral Act interaction report](../reports/electoral_enrolment_conflicts.
 also checks selected enrolment, notice and proceedings gates in Lean. It
 records the assumptions and distinguishes draft disagreements from conflicts
 in legislation.
+The [roll-route interaction report](../reports/electoral_roll_routes_conflicts.md)
+checks identity, deferral and prisoner enrolment routes.

@@ -21,6 +21,10 @@ jobs:
           test: false
           lint: false
           use-mathlib-cache: false
+      - name: Check Electoral Act roll routes
+        run: |
+          python3 tools/verify_electoral_roll_routes.py --check --verify-lean
+          python3 tools/compare_electoral_roll_routes_drafts.py --check --verify-lean
       - name: Check Electoral Act enrolment and voting gates
         run: |
           python3 tools/verify_electoral_enrolment.py --check --verify-lean

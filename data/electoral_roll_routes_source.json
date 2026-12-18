@@ -1,0 +1,34 @@
+{
+  "source_key": "commonwealth-electoral-act-1918",
+  "version_id": "C2026C00260",
+  "source_sha256": "df9b4584944f3f8a5ed6e98af77fe9252256b84209c15a5495aa3eb0568c8cfb",
+  "source_url": "https://www.legislation.gov.au/C1918A00027/2026-07-01/2026-07-01/text/original/epub",
+  "extractor": "commonwealth-provisions-v5",
+  "sections": {
+    "95": {
+      "locator": "Part VII \u2014 Qualifications and disqualifications for enrolment and for voting / section 95 Eligibility of spouse, de facto partner or child of eligible overseas elector",
+      "provision_key": "v3:ab761ad30b99a64969243bba93d78fa40f0d46c869d23dfb21d6b6ec3778916b",
+      "text_sha256": "bf95176267ade2ab12426e5300a8bfc40e063fdc655c61c7aa698cde9ea493a0"
+    },
+    "96": {
+      "locator": "Part VII \u2014 Qualifications and disqualifications for enrolment and for voting / section 96 Itinerant electors",
+      "provision_key": "v3:2f869c6c652be5652d300ce7335ab1dafc81aff4ef55498023fe8674ac41a3e1",
+      "text_sha256": "197757e150dd0c27d31616dcb24d7f7e7eaab54cacf729645efc9e9525c9c85b"
+    },
+    "96A": {
+      "locator": "Part VII \u2014 Qualifications and disqualifications for enrolment and for voting / section 96A Enrolment of prisoners",
+      "provision_key": "v3:0747d74cfd9f457195c194cd3b219dc8d712caa64284bce513944670f92753fe",
+      "text_sha256": "757835afc1529d1b8dced9a1ccfcf8fa4a6189025010b3074b50c6b82e67ac7f"
+    },
+    "98": {
+      "locator": "Part VIII \u2014 Enrolment / section 98 Addition of names to Rolls",
+      "provision_key": "v3:fd139797decb35acc38b397f7b31651744b571192bc1a2c094cace808b247914",
+      "text_sha256": "233c996cad75775b0b4e2386a9baa424d25fabd44360cefa00403d5a93c6eda8"
+    },
+    "98AA": {
+      "locator": "Part VIII \u2014 Enrolment / section 98AA Evidence of identity requirements",
+      "provision_key": "v3:7915cf6744d9cffd4600dcf34f8464f25805a4b0a31c726112453b5f91886e74",
+      "text_sha256": "86d1187fd36af6c5dddf82f7291d919e8e013827df76ca86ccbf0b6250f39ad8"
+    }
+  }
+}

@@ -5642,3 +5642,8 @@ interpretation when both are assumed applicable.
 The [interaction review](constitution_new_states_conflicts.md) examines
 consent, seat requirements and deputies, including the possible overlap
 between sections 123 and 124.
+
+## Constitution founding provisions
+
+The [founding review](constitution_founding_conflicts.md) distinguishes the
+Act's historical provisions from the scheduled Constitution.

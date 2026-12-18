@@ -18,6 +18,9 @@ When Parliament otherwise provides, the default returns `none`.
 
 ## Coverage and limits
 
+The [founding provisions model](CONSTITUTION_FOUNDING.md) distinguishes
+sections 1–9 of the Act from sections 2–4 and 9 of the scheduled Constitution.
+
 - Sections 1, 5–8 and 22–23 cover legislative power, sessions, Senate
   representation, voting and the default quorum. Section 28 records the
   House term and possible earlier dissolution.

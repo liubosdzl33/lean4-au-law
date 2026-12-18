@@ -33,6 +33,12 @@ jobs:
           python3 tools/draft_constitution_new_states.py --check --verify-lean
           python3 tools/compare_constitution_new_states_drafts.py --check --verify-lean
           lake env lean examples/ConstitutionNewStates.lean
+      - name: Check Constitution founding provisions
+        run: |
+          python3 tools/verify_constitution_founding.py --check --verify-lean
+          python3 tools/draft_constitution_founding.py --check --verify-lean
+          python3 tools/compare_constitution_founding_drafts.py --check --verify-lean
+          lake env lean examples/ConstitutionFounding.lean
       - name: Check corporate document sending
         run: |
           python3 tools/verify_corporate_document_sending.py --check --verify-lean

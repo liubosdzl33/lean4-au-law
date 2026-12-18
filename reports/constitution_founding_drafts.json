@@ -1,0 +1,253 @@
+{
+  "config": {
+    "source_key": "commonwealth-of-australia-constitution-act",
+    "version_id": "C2013Q00005",
+    "source_sha256": "3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b",
+    "model": "qwen3:8b",
+    "jobs": {
+      "act4": {
+        "task": "Determine whether a colonial Parliament may make an anticipatory law under section 4.",
+        "inputs": [
+          "colonial_parliament",
+          "after_passing",
+          "operates_on_appointed_day",
+          "within_hypothetical_power"
+        ]
+      },
+      "scheduled4": {
+        "task": "Determine whether the provisions relating to the Governor-General extend to the person under scheduled section 4.",
+        "inputs": [
+          "current_governor_general",
+          "sovereign_appointed_administrator"
+        ]
+      }
+    }
+  },
+  "drafts": {
+    "act4": {
+      "binding": {
+        "part": "act",
+        "section": "4",
+        "focus": "",
+        "start": 0,
+        "end": 404,
+        "sha256": "40281f3dac65e22e753c8d1725ed83d222c352bffd1e780d0d4851581d7e5629"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2448.76,
+            "prompt_sha256": "1ee89a040c36bf35e937c441e7780afa55cc401393401fc7fe94d8ec11166445",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 382,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 193,
+            "load_duration_ns": 126630030,
+            "input_vocabulary": [
+              "colonial_parliament",
+              "after_passing",
+              "operates_on_appointed_day",
+              "within_hypothetical_power"
+            ]
+          },
+          "error": "declare exactly the supplied inputs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 4223.3,
+            "prompt_sha256": "c1345efff531b8de95719c145d5d06110bc73aaef04e2d756332c3eb5dda4eee",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 559,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 261,
+            "load_duration_ns": 131220673,
+            "input_vocabulary": [
+              "colonial_parliament",
+              "after_passing",
+              "operates_on_appointed_day",
+              "within_hypothetical_power"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "may_make_anticipatory_law",
+        "meaning": "true means the colonial Parliament may make a law that comes into operation on the appointed day before the Constitution takes effect",
+        "inputs": [
+          "after_passing",
+          "operates_on_appointed_day",
+          "within_hypothetical_power",
+          "colonial_parliament"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "after_passing",
+              "value": true
+            },
+            {
+              "input": "operates_on_appointed_day",
+              "value": true
+            },
+            {
+              "input": "within_hypothetical_power",
+              "value": true
+            },
+            {
+              "input": "colonial_parliament",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "after_passing",
+              "value": true
+            },
+            {
+              "input": "operates_on_appointed_day",
+              "value": true
+            },
+            {
+              "input": "within_hypothetical_power",
+              "value": true
+            },
+            {
+              "input": "colonial_parliament",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L2",
+        "limitations": [
+          "does not model the requirement that the law must be within the hypothetical power of the colonial Parliament as if the Constitution had taken effect at the passing of the Act",
+          "does not model the requirement that the law must be made by the Parliaments of the several colonies"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "after_passing"
+              },
+              {
+                "var": "operates_on_appointed_day"
+              },
+              {
+                "var": "within_hypothetical_power"
+              },
+              {
+                "var": "colonial_parliament"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "after_passing"
+              },
+              {
+                "var": "operates_on_appointed_day"
+              },
+              {
+                "var": "within_hypothetical_power"
+              },
+              {
+                "var": "colonial_parliament"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 24,
+        "end": 404,
+        "sha256": "3abc1b915f83710c77e861b2e116b3759c72abe4faeca15e872b18543498dd4d",
+        "truth_table_rows": 16,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_may_make_anticipatory_law (arg_after_passing arg_operates_on_appointed_day arg_within_hypothetical_power arg_colonial_parliament : Bool) : Bool :=\n  ((arg_after_passing && arg_operates_on_appointed_day && arg_within_hypothetical_power && arg_colonial_parliament) || (arg_after_passing && arg_operates_on_appointed_day && arg_within_hypothetical_power && arg_colonial_parliament))\ntheorem candidate_may_make_anticipatory_law_has_true_case : candidate_may_make_anticipatory_law true true true true = true := by decide\ntheorem candidate_may_make_anticipatory_law_has_false_case : candidate_may_make_anticipatory_law false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "scheduled4": {
+      "binding": {
+        "part": "scheduled_constitution",
+        "section": "4",
+        "focus": "",
+        "start": 0,
+        "end": 444,
+        "sha256": "61c5e9df3d5756573fd9e5156e4fbdf1fe0c8ce51d88832f0abcf5b2883420fa"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2418.86,
+            "prompt_sha256": "280b081038aaceb2aacb5c333d0142ce9424b5cce02b7c5c6bb5d742082c9335",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 389,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 184,
+            "load_duration_ns": 126332968,
+            "input_vocabulary": [
+              "current_governor_general",
+              "sovereign_appointed_administrator"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "provisions_extend_to_person",
+        "meaning": "true means the provisions of the Constitution relating to the Governor-General extend to the person under scheduled section 4",
+        "inputs": [
+          "current_governor_general",
+          "sovereign_appointed_administrator"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "current_governor_general",
+              "value": true
+            },
+            {
+              "input": "sovereign_appointed_administrator",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L2",
+        "limitations": [
+          "the text does not specify whether the current governor-general is the same as the sovereign-appointed administrator",
+          "the text does not clarify whether the provisions apply to a person appointed under a different section",
+          "the text does not define the scope of 'extend and apply'"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "current_governor_general"
+          },
+          {
+            "var": "sovereign_appointed_administrator"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 44,
+        "end": 444,
+        "sha256": "e68060c94e1c5690f283356f37cd92f8b34711652553bd294f6ff4ac4a50d19e",
+        "truth_table_rows": 4,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_provisions_extend_to_person (arg_current_governor_general arg_sovereign_appointed_administrator : Bool) : Bool :=\n  (arg_current_governor_general && arg_sovereign_appointed_administrator)\ntheorem candidate_provisions_extend_to_person_has_true_case : candidate_provisions_extend_to_person true true = true := by decide\ntheorem candidate_provisions_extend_to_person_has_false_case : candidate_provisions_extend_to_person false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

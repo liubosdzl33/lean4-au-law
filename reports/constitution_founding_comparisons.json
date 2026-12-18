@@ -1,0 +1,53 @@
+{
+  "drafts_sha256": "59b7905d705ce4eb6e0d7e246b15d029fb27d3868eeca547858d62c9dd497817",
+  "model_sha256": "d4b526b9da87adebfdab31e49fc39e0c7d78b78a0deae60283d104c278af1786",
+  "checks_sha256": "d627913885c6fe3e2e7218a811e60a53523dc6083311fb23b41b0e93e624ea7c",
+  "comparisons": [
+    {
+      "section": "act4",
+      "status": "compared",
+      "cases": 16,
+      "disagreements": 0,
+      "witnesses": [],
+      "usage": {
+        "attempts": 2,
+        "prompt_tokens": 941,
+        "generated_tokens": 454,
+        "elapsed_ms": 6672.06,
+        "attempts_without_usage": 0
+      }
+    },
+    {
+      "section": "scheduled4",
+      "status": "compared",
+      "cases": 4,
+      "disagreements": 2,
+      "witnesses": [
+        {
+          "inputs": {
+            "current_governor_general": false,
+            "sovereign_appointed_administrator": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "current_governor_general": true,
+            "sovereign_appointed_administrator": false
+          },
+          "draft": false,
+          "model": true
+        }
+      ],
+      "usage": {
+        "attempts": 1,
+        "prompt_tokens": 389,
+        "generated_tokens": 184,
+        "elapsed_ms": 2418.86,
+        "attempts_without_usage": 0
+      }
+    }
+  ],
+  "limits": "Act section 4 uses supplied hypothetical legislative competence. Scheduled section 4 uses supplied office and appointment findings. Drafts remain unreviewed."
+}

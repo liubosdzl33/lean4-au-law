@@ -1,0 +1,84 @@
+{
+  "act": {
+    "1": {
+      "provision_key": "v3:d2b70370132e6e8f8db99927a55cfb3bb673d1d4cdf237feb8816d25c46e7889",
+      "locator": "section 1 Short title.",
+      "text": "1. Short title.\nThis Act may be cited as the Commonwealth of Australia Constitution Act.",
+      "text_sha256": "6c096d68d33ca94d92b957585a59eca2ce21bd687ebf90d327bbffddb0410738"
+    },
+    "2": {
+      "provision_key": "v3:f568e0f843b9c2a8bb07f7b0c9514bdc69b27c1de1b0325422d049402188a990",
+      "locator": "section 2 Act to extend to the Queen’s successors.",
+      "text": "2. Act to extend to the Queen’s successors.\nThe provisions of this Act referring to the Queen shall extend to Her Majesty’s heirs and successors in the sovereignty of the United Kingdom.",
+      "text_sha256": "980204f424423fc1ed198562e59e36e27b30e589e1efd7f80abcfece25c4f58e"
+    },
+    "3": {
+      "provision_key": "v3:363d9bf3e26e1c814e2e8566fb9fb646b0189d3ef3ddda3ef5c1228fe87787c8",
+      "locator": "section 3 Proclamation of Commonwealth.",
+      "text": "3. Proclamation of Commonwealth.\nIt shall be lawful for the Queen, with the advice of the Privy Council, to declare by proclamation that, on and after a day therein appointed, not being later than one year after the passing of this Act, the people of New South Wales, Victoria, South Australia, Queensland, and Tasmania, and also, if Her Majesty is satisfied that the people of Western Australia have agreed thereto, of Western Australia, shall be united in a Federal Commonwealth under the name of the Commonwealth of Australia. But the Queen may, at any time after the proclamation, appoint a Governor ‑ General for the Commonwealth.",
+      "text_sha256": "3a7c4dfc9dbf321e24e4b043eb4373357dd23d82fa2a914e6abedea89c901f8f"
+    },
+    "4": {
+      "provision_key": "v3:e81656354895407180c5f1d44f2f29bbced863b96543bf0ff2db53924bd30f23",
+      "locator": "section 4 Commencement of Act.",
+      "text": "4. Commencement of Act.\nThe Commonwealth shall be established, and the Constitution of the Commonwealth shall take effect, on and after the day so appointed. But the Parliaments of the several colonies may at any time after the passing of this Act make any such laws, to come into operation on the day so appointed, as they might have made if the Constitution had taken effect at the passing of this Act.",
+      "text_sha256": "40281f3dac65e22e753c8d1725ed83d222c352bffd1e780d0d4851581d7e5629"
+    },
+    "5": {
+      "provision_key": "v3:7f5e09b9fe3bcff3c64419aa06fd928e5a68d4186e4c4f9ac4e88a1f7f28be55",
+      "locator": "section 5 Operation of the Constitution and laws.",
+      "text": "5. Operation of the Constitution and laws.\nThis Act, and all laws made by the Parliament of the Commonwealth under the Constitution, shall be binding on the courts, judges, and people of every State and of every part of the Commonwealth, notwithstanding anything in the laws of any State; and the laws of the Commonwealth shall be in force on all British ships, the Queen’s ships of war excepted, whose first port of clearance and whose port of destination are in the Commonwealth.",
+      "text_sha256": "678e5f659d8a8eacd47efee3eeca52089a545dc2ea9973a55ad14d5a329b4464"
+    },
+    "6": {
+      "provision_key": "v3:1a6359050dbf52ec27a0ab6256785ffc42afc7dfc3523335539bc4921f3af22f",
+      "locator": "section 6 Definitions.",
+      "text": "6. Definitions.\n“The Commonwealth” shall mean the Commonwealth of Australia as established under this Act.\n“The States” shall mean such of the colonies of New South Wales, New Zealand, Queensland, Tasmania, Victoria, Western Australia, and South Australia, including the northern territory of South Australia, as for the time being are parts of the Commonwealth, and such colonies or territories as may be admitted into or established by the Commonwealth as States; and each of such parts of the Commonwealth shall be called “a State.”\n“Original States” shall mean such States as are parts of the Commonwealth at its establishment.",
+      "text_sha256": "551ac9bdf36cd9659ccf4209d5989fb5050a6bfa25b4ef9548831487529832e2"
+    },
+    "7": {
+      "provision_key": "v3:f0111a53d8d80c0062dcfb150171b510534bacd867f81af252e7e9b90f36290b",
+      "locator": "section 7 Repeal of Federal Council Act.",
+      "text": "7. Repeal of Federal Council Act.\nThe Federal Council of Australasia Act, 1885, is hereby repealed, but so as not to affect any laws passed by the Federal Council of Australasia and in force at the establishment of the Commonwealth.\nAny such law may be repealed as to any State by the Parliament of the Commonwealth, or as to any colony not being a State by the Parliament thereof.",
+      "text_sha256": "3e29b944d755269eb82e4f8fcef08ca6d798721fc335c64f61d6b44f9c56aa67"
+    },
+    "8": {
+      "provision_key": "v3:52ef628d9891dfb4e62ea038629056e91c52e4be18584e32ce520d639b9fc35c",
+      "locator": "section 8 Application of Colonial Boundaries Act.",
+      "text": "8. Application of Colonial Boundaries Act.\nAfter the passing of this Act the Colonial Boundaries Act, 1895, shall not apply to any colony which becomes a State of the Commonwealth; but the Commonwealth shall be taken to be a self ‑ governing colony for the purposes of that Act.",
+      "text_sha256": "218a4fa754281bbd2c07fc55cbea694791138104c2fe22d2f96adbd517d162a5"
+    },
+    "9": {
+      "provision_key": "v3:60d365137a99d714bb0e8ac8556413dd979af48edb72b9afa8f253895f112104",
+      "locator": "section 9 Constitution.",
+      "text": "9. Constitution.\nThe Constitution of the Commonwealth shall be as follows:—",
+      "text_sha256": "76739198fc529b5515ff0e455b692ee3c320c700da16ce633b17b3dda62b6a5c"
+    }
+  },
+  "scheduled_constitution": {
+    "2": {
+      "provision_key": "v3:a6883a5371de87e0af42a804270493839211e8441ce4864079b11c3a0df50043",
+      "locator": "Chapter I. — The Parliament. / Part I. — General. / section 2 Governor-General.",
+      "text": "2. Governor-General.\nA Governor-General appointed by the Queen shall be Her Majesty’s representative in the Commonwealth, and shall have and may exercise in the Commonwealth during the Queen’s pleasure, but subject to this Constitution, such powers and functions of the Queen as her Majesty may be pleased to assign to him.",
+      "text_sha256": "20a40264ff93591daca605b4b6cac6ed7ea5340ab8a4a68e69527ff7175a92d4"
+    },
+    "3": {
+      "provision_key": "v3:4fc4b4b7a7e0e2dc41884695f8f598cacaf99542f545cc8166299cc8ecc77ccb",
+      "locator": "Chapter I. — The Parliament. / Part I. — General. / section 3 Salary of Governor-General.",
+      "text": "3. Salary of Governor-General.\nThere shall be payable to the Queen out of the Consolidated Revenue fund of the Commonwealth, for the salary of the Governor-General, and annual sum which, until the Parliament otherwise provides, shall be ten thousand pounds.\nThe salary of a Governor-General shall not be altered during his continuance in office.",
+      "text_sha256": "7a67f182101a9b36e4531f752f7a6e5db4361ea86821b1b4024d66e8d8c2f253"
+    },
+    "4": {
+      "provision_key": "v3:c3fa1ecf7196ed9f0e1d1b1e09381ac8ba5a635ed24bff72f3f1d48f23d08767",
+      "locator": "Chapter I. — The Parliament. / Part I. — General. / section 4 Provisions relating to Governor-General.",
+      "text": "4. Provisions relating to Governor-General.\nThe provisions of this Constitution relating to the Governor ‑ General extend and apply to the Governor ‑ General for the time being, or such person as the Queen may appoint to administer the Government of the Commonwealth; but no such person shall be entitled to receive any salary from the Commonwealth in respect of any other office during his administration of the Government of the Commonwealth.",
+      "text_sha256": "61c5e9df3d5756573fd9e5156e4fbdf1fe0c8ce51d88832f0abcf5b2883420fa"
+    },
+    "9": {
+      "provision_key": "v3:6b8f8314dbe321c59fe8c6035df338ab41328f25aea22578846219f55f939bc8",
+      "locator": "Chapter I. — The Parliament. / Part II. — The Senate. / section 9 Method of election of senators.",
+      "text": "9. Method of election of senators.\nThe Parliament of the Commonwealth may make laws prescribing the method of choosing senators, but so that the method shall be uniform for all the States. Subject to any such law, the Parliament of each State may make laws prescribing the method of choosing the senators for that State.\nTimes and places.\nThe Parliament of a State may make laws for determining the times and places of elections of senators for the State.",
+      "text_sha256": "f0be016461b3af395f6fccbf1cf622ec141a697e5135182e878140bf889ac2dd"
+    }
+  }
+}

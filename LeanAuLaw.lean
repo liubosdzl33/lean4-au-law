@@ -672,3 +672,5 @@ import LeanAuLaw.Commonwealth.CorporateDocumentSending
 import LeanAuLaw.Commonwealth.CorporateUncontactable
 
 import LeanAuLaw.Commonwealth.ConstitutionNewStates
+
+import LeanAuLaw.Commonwealth.ConstitutionFounding

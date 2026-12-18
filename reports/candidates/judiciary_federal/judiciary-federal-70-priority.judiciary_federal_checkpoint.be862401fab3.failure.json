@@ -1,0 +1,48 @@
+{
+  "status": "failed_validation",
+  "model": "qwen3:8b",
+  "source_key": "judiciary-act-1903",
+  "source_sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163",
+  "extractor_version": 5,
+  "provision_key": "v3:c6cadb12e9c96ff499171b3b2dcbe2167841fbc3aa68ce3eb152b44ec6852a65",
+  "focus": "2",
+  "focus_sha256": "e21209c513a8d5d1bddbe5b2103ef4b45973e1ee2ea7fb2414ac2419d54e1097",
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2645.59,
+        "prompt_sha256": "dc783a205ffc0b451a8ce8cbb059d67964cccaabc50dd9d0630bbac468cbf26a",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 311,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 257,
+        "load_duration_ns": 132897195
+      },
+      "validation_error": "constant predicates are not useful candidates"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 3418.18,
+        "prompt_sha256": "a2a692f5830d2bb6fc695ef46cde0d63b8e2295a7317ee433a1bea7e71d87c63",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 586,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 268,
+        "load_duration_ns": 134236665
+      },
+      "validation_error": "constant predicates are not useful candidates"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 3305.7,
+        "prompt_sha256": "a2a692f5830d2bb6fc695ef46cde0d63b8e2295a7317ee433a1bea7e71d87c63",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 586,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 268,
+        "load_duration_ns": 126862424
+      },
+      "validation_error": "constant predicates are not useful candidates"
+    }
+  ]
+}

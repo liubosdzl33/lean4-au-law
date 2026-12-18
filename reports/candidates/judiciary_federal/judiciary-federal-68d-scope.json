@@ -1,0 +1,199 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T10:56:30.903449+00:00",
+  "source": {
+    "key": "judiciary-act-1903",
+    "title": "Judiciary Act 1903",
+    "version_id": "C2024C00864",
+    "url": "https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub",
+    "sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163"
+  },
+  "provision": "68D",
+  "provision_key": "v3:5dd17708857745593e4856c2c0eeafa55fe88f1ea3d097baf7666e8bc93e4100",
+  "locator": "Part X — Criminal jurisdiction / Division 1 — Application of laws / section 68D Adjustments to State and Territory laws applying to proceedings for related summary offences before Federal Court of Australia",
+  "extractor_version": 5,
+  "provision_sha256": "bc5f6a54402c919efe422f7b4e9094f90630cef26f2c3e032345f574f8f23676",
+  "focus": "1",
+  "focus_span": {
+    "start": 131,
+    "end": 796,
+    "sha256": "5d202bda13c0b4efeb05ed8877dce4734b3a5b0d04549d94d849bc9ead65fe13"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When does section 68D apply? Name the rule judiciary_federal_68d_scope.",
+  "usage": {
+    "elapsed_ms": 5072.28,
+    "prompt_sha256": "de0391a65c9851bd66c7eddbb6c08e802dd32b36e6b0cfaad25802376b4053e0",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 871,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 416,
+    "load_duration_ns": 134221235
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 5334.28,
+        "prompt_sha256": "4a4a7e212b2e3a7168d7c6567c9c9f6b42de86fa62b1e81a4c7cf10bbd07dbe3",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 480,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 418,
+        "load_duration_ns": 130420898
+      },
+      "validation_error": "unknown or repeated input, or non-Boolean literal"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 5072.28,
+        "prompt_sha256": "de0391a65c9851bd66c7eddbb6c08e802dd32b36e6b0cfaad25802376b4053e0",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 871,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 416,
+        "load_duration_ns": 134221235
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "judiciary_federal_68d_scope",
+    "meaning": "true means section 68D applies when all conditions are met",
+    "inputs": [
+      "offence_related_summary",
+      "court_federal_jurisdiction",
+      "proceedings_federal_start",
+      "proceedings_primary",
+      "proceedings_appeal",
+      "proceedings_30ca"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "offence_related_summary",
+          "value": true
+        },
+        {
+          "input": "court_federal_jurisdiction",
+          "value": true
+        },
+        {
+          "input": "proceedings_federal_start",
+          "value": true
+        },
+        {
+          "input": "proceedings_primary",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "offence_related_summary",
+          "value": true
+        },
+        {
+          "input": "court_federal_jurisdiction",
+          "value": true
+        },
+        {
+          "input": "proceedings_federal_start",
+          "value": true
+        },
+        {
+          "input": "proceedings_appeal",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "offence_related_summary",
+          "value": true
+        },
+        {
+          "input": "court_federal_jurisdiction",
+          "value": true
+        },
+        {
+          "input": "proceedings_federal_start",
+          "value": true
+        },
+        {
+          "input": "proceedings_30ca",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3, L4, L5, L6, L7",
+    "limitations": [
+      "does not model the definition of 'related summary offence'",
+      "does not model the definition of 'Federal Court of Australia'",
+      "does not model the definition of 'primary proceedings'",
+      "does not model the definition of 'criminal appeal proceedings'",
+      "does not model the definition of 'section 30CA of that Act'"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "offence_related_summary"
+          },
+          {
+            "var": "court_federal_jurisdiction"
+          },
+          {
+            "var": "proceedings_federal_start"
+          },
+          {
+            "var": "proceedings_primary"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "offence_related_summary"
+          },
+          {
+            "var": "court_federal_jurisdiction"
+          },
+          {
+            "var": "proceedings_federal_start"
+          },
+          {
+            "var": "proceedings_appeal"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "offence_related_summary"
+          },
+          {
+            "var": "court_federal_jurisdiction"
+          },
+          {
+            "var": "proceedings_federal_start"
+          },
+          {
+            "var": "proceedings_30ca"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 131,
+    "end": 747,
+    "sha256": "1f7311a9a19f3fa512f969c579c3f8695df90c064a89e57e29914e7197e31715"
+  },
+  "truth_table_rows": 64,
+  "true_rows": 7,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

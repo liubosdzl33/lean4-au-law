@@ -1,0 +1,626 @@
+{
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/judiciary_federal/judiciary-federal-68a-scope.json",
+      "reviewed_rule": "judicial_federal_both_trial_courts",
+      "variables": [
+        "commonwealth",
+        "federal",
+        "indictable",
+        "state"
+      ],
+      "candidate_bindings": {
+        "court_federal_aust_jurisdiction": {
+          "var": "federal"
+        },
+        "court_state_territory_superior_jurisdiction": {
+          "var": "state"
+        },
+        "offence_indictable": {
+          "var": "indictable"
+        },
+        "offence_against_commonwealth_law": {
+          "var": "commonwealth"
+        }
+      },
+      "reviewed_bindings": {
+        "federalTrialJurisdiction": {
+          "var": "federal"
+        },
+        "stateTrialJurisdiction": {
+          "var": "state"
+        },
+        "commonwealthIndictable": {
+          "and": [
+            {
+              "var": "indictable"
+            },
+            {
+              "var": "commonwealth"
+            }
+          ]
+        }
+      },
+      "assumptions": "The two court flags denote jurisdiction to try the person on indictment for the offence."
+    },
+    {
+      "candidate": "reports/candidates/judiciary_federal/judiciary-federal-68a-trial.json",
+      "reviewed_rule": "judicial_federal_commit_trial",
+      "variables": [
+        "committal",
+        "federal",
+        "indictable",
+        "state"
+      ],
+      "candidate_bindings": {
+        "state_territory_jurisdiction": {
+          "var": "state"
+        },
+        "federal_court_jurisdiction": {
+          "var": "federal"
+        },
+        "indictable_offence": {
+          "var": "indictable"
+        },
+        "examination_commitment": {
+          "var": "committal"
+        }
+      },
+      "reviewed_bindings": {
+        "sectionApplies": {
+          "and": [
+            {
+              "var": "state"
+            },
+            {
+              "var": "federal"
+            },
+            {
+              "var": "indictable"
+            }
+          ]
+        },
+        "committalJurisdiction": {
+          "var": "committal"
+        }
+      },
+      "assumptions": "Assume the offence is against Commonwealth law and the courts are the specified trial courts."
+    },
+    {
+      "candidate": "reports/candidates/judiciary_federal/judiciary-federal-68a-sentence.json",
+      "reviewed_rule": "judicial_federal_commit_sentence",
+      "variables": [
+        "committal",
+        "guilty"
+      ],
+      "candidate_bindings": {
+        "state_territory_jurisdiction": {
+          "var": "committal"
+        },
+        "person_pleads_guilty": {
+          "var": "guilty"
+        }
+      },
+      "reviewed_bindings": {
+        "sectionApplies": true,
+        "committalJurisdiction": {
+          "var": "committal"
+        },
+        "guiltyPlea": {
+          "var": "guilty"
+        }
+      },
+      "assumptions": "Assume section 68A applies and the State jurisdiction flag denotes qualifying committals jurisdiction."
+    },
+    {
+      "candidate": "reports/candidates/judiciary_federal/judiciary-federal-68a-invite.json",
+      "reviewed_rule": "judicial_federal_invite_dpp",
+      "variables": [
+        "charged",
+        "proposes"
+      ],
+      "candidate_bindings": {
+        "charge_indictable_offence": {
+          "var": "charged"
+        },
+        "court_proposes_committal_order": {
+          "var": "proposes"
+        }
+      },
+      "reviewed_bindings": {
+        "sectionApplies": true,
+        "charged": {
+          "var": "charged"
+        },
+        "endOfProceedings": true,
+        "proposesCommittal": {
+          "var": "proposes"
+        }
+      },
+      "assumptions": "Assume section 68A applies and the proposal occurs at the end of proceedings."
+    },
+    {
+      "candidate": "reports/candidates/judiciary_federal/judiciary-federal-68a-consider.json",
+      "reviewed_rule": "judicial_federal_consider_dpp",
+      "variables": [
+        "jurisdiction",
+        "suggestion"
+      ],
+      "candidate_bindings": {
+        "court_has_jurisdiction": {
+          "var": "jurisdiction"
+        },
+        "director_suggested_court": {
+          "var": "suggestion"
+        }
+      },
+      "reviewed_bindings": {
+        "sectionApplies": {
+          "var": "jurisdiction"
+        },
+        "makingCommittalOrder": true,
+        "dppSuggestedCourt": {
+          "var": "suggestion"
+        }
+      },
+      "assumptions": "Assume the order is being made. The draft court-jurisdiction flag denotes section 68A scope."
+    },
+    {
+      "candidate": "reports/candidates/judiciary_federal/judiciary-federal-68a-fitness.json",
+      "reviewed_rule": "judicial_federal_fitness_reference",
+      "variables": [
+        "fitness"
+      ],
+      "candidate_bindings": {
+        "fitness_question_raised": {
+          "var": "fitness"
+        }
+      },
+      "reviewed_bindings": {
+        "sectionApplies": true,
+        "fitnessQuestion": {
+          "var": "fitness"
+        },
+        "qualifyingReference": true
+      },
+      "assumptions": "Assume section 68A applies and the reference is the one specified in section 68A(6)."
+    },
+    {
+      "candidate": "reports/candidates/judiciary_federal/judiciary-federal-68b-state.json",
+      "reviewed_rule": "judicial_federal_state_procedure",
+      "variables": [
+        "charge",
+        "federal",
+        "state"
+      ],
+      "candidate_bindings": {
+        "charge_commonwealth_offence": {
+          "var": "charge"
+        },
+        "jurisdiction_state_territory_by_68": {
+          "var": "state"
+        },
+        "jurisdiction_federal_also": {
+          "var": "federal"
+        }
+      },
+      "reviewed_bindings": {
+        "commonwealthCharge": {
+          "var": "charge"
+        },
+        "stateJurisdiction": {
+          "var": "state"
+        },
+        "stateProceedings": true
+      },
+      "assumptions": "Assume State proceedings. Federal jurisdiction is not a prerequisite to applying section 68(1) in the State court."
+    },
+    {
+      "candidate": "reports/candidates/judiciary_federal/judiciary-federal-68b-federal.json",
+      "reviewed_rule": "judicial_federal_federal_procedure",
+      "variables": [
+        "charge",
+        "federal",
+        "state"
+      ],
+      "candidate_bindings": {
+        "charge_commonwealth_offence": {
+          "var": "charge"
+        },
+        "jurisdiction_state_conferral": {
+          "var": "state"
+        },
+        "jurisdiction_federal_conferral": {
+          "var": "federal"
+        }
+      },
+      "reviewed_bindings": {
+        "commonwealthCharge": {
+          "var": "charge"
+        },
+        "stateJurisdiction": {
+          "var": "state"
+        },
+        "federalJurisdiction": {
+          "var": "federal"
+        },
+        "federalProceedings": true
+      },
+      "assumptions": "Assume Federal Court proceedings and no qualification under sections 68C or 68D."
+    },
+    {
+      "candidate": "reports/candidates/judiciary_federal/judiciary-federal-68c-order.json",
+      "reviewed_rule": "judicial_federal_venue_order",
+      "variables": [
+        "covered",
+        "jury"
+      ],
+      "candidate_bindings": {
+        "proceedings_covered_by_subsection_2": {
+          "var": "covered"
+        }
+      },
+      "reviewed_bindings": {
+        "sectionApplies": true,
+        "subsection2Proceedings": {
+          "var": "covered"
+        },
+        "juryEmpanelled": {
+          "var": "jury"
+        }
+      },
+      "assumptions": "Assume section 68C applies. The draft omits the timing of jury empanelment."
+    },
+    {
+      "candidate": "reports/candidates/judiciary_federal/judiciary-federal-68c-sentence.json",
+      "reviewed_rule": "judicial_federal_sentence_laws",
+      "variables": [
+        "law",
+        "sentencing"
+      ],
+      "candidate_bindings": {
+        "proceedings_for_sentencing_after_trial": {
+          "var": "sentencing"
+        },
+        "laws_of_state_or_territory": {
+          "var": "law"
+        }
+      },
+      "reviewed_bindings": {
+        "sectionApplies": true,
+        "primaryProceedings": {
+          "var": "sentencing"
+        },
+        "sentencingAfterTrial": {
+          "var": "sentencing"
+        }
+      },
+      "assumptions": "Assume a sentencing-after-trial proceeding is primary. The draft also requires a law flag."
+    },
+    {
+      "candidate": "reports/candidates/judiciary_federal/judiciary-federal-68c-references.json",
+      "reviewed_rule": "judicial_federal_court_reference",
+      "variables": [
+        "includes",
+        "reference"
+      ],
+      "candidate_bindings": {
+        "reference_in_laws": {
+          "var": "reference"
+        },
+        "court_includes_reference": {
+          "var": "includes"
+        }
+      },
+      "reviewed_bindings": {
+        "sectionApplies": true,
+        "supremeCourtReference": {
+          "or": [
+            {
+              "var": "reference"
+            },
+            {
+              "var": "includes"
+            }
+          ]
+        }
+      },
+      "assumptions": "Assume section 68C applies. Interpret the flags as direct and inclusive court references respectively."
+    },
+    {
+      "candidate": "reports/candidates/judiciary_federal/judiciary-federal-68c-consistency.json",
+      "reviewed_rule": "judicial_federal_law_compatible",
+      "variables": [
+        "commonwealth",
+        "federal",
+        "scope"
+      ],
+      "candidate_bindings": {
+        "law_state_applicable": {
+          "var": "scope"
+        },
+        "law_commonwealth_compatible": {
+          "var": "commonwealth"
+        },
+        "law_federal_rules_compliant": {
+          "var": "federal"
+        }
+      },
+      "reviewed_bindings": {
+        "sectionApplies": {
+          "var": "scope"
+        },
+        "consistentCommonwealthLaw": {
+          "var": "commonwealth"
+        },
+        "consistentFederalRules": {
+          "var": "federal"
+        }
+      },
+      "assumptions": "The law-applicable flag is interpreted as section scope before the consistency test."
+    },
+    {
+      "candidate": "reports/candidates/judiciary_federal/judiciary-federal-68d-scope.json",
+      "reviewed_rule": "judicial_federal_summary_scope",
+      "variables": [
+        "appeal",
+        "jurisdiction",
+        "primary",
+        "related",
+        "section30ca",
+        "started"
+      ],
+      "candidate_bindings": {
+        "offence_related_summary": {
+          "var": "related"
+        },
+        "court_federal_jurisdiction": {
+          "var": "jurisdiction"
+        },
+        "proceedings_federal_start": {
+          "var": "started"
+        },
+        "proceedings_primary": {
+          "var": "primary"
+        },
+        "proceedings_appeal": {
+          "var": "appeal"
+        },
+        "proceedings_30ca": {
+          "var": "section30ca"
+        }
+      },
+      "reviewed_bindings": {
+        "section68Offence": true,
+        "relatedSummaryOffence": {
+          "var": "related"
+        },
+        "federalTrialJurisdiction": {
+          "var": "jurisdiction"
+        },
+        "qualifyingProceedings": {
+          "and": [
+            {
+              "var": "started"
+            },
+            {
+              "or": [
+                {
+                  "var": "primary"
+                },
+                {
+                  "var": "appeal"
+                },
+                {
+                  "var": "section30ca"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "assumptions": "Assume the offence is referred to in section 68. Proceeding types denote qualifying related proceedings."
+    },
+    {
+      "candidate": "reports/candidates/judiciary_federal/judiciary-federal-68d-consistency.json",
+      "reviewed_rule": "judicial_federal_summary_law_compatible",
+      "variables": [
+        "commonwealth",
+        "federal",
+        "scope"
+      ],
+      "candidate_bindings": {
+        "state_law_applies": {
+          "var": "scope"
+        },
+        "commonwealth_consistent": {
+          "var": "commonwealth"
+        },
+        "federal_rules_consistent": {
+          "var": "federal"
+        }
+      },
+      "reviewed_bindings": {
+        "sectionApplies": {
+          "var": "scope"
+        },
+        "consistentCommonwealthLaw": {
+          "var": "commonwealth"
+        },
+        "consistentFederalRules": {
+          "var": "federal"
+        }
+      },
+      "assumptions": "The state-law-applies flag denotes the scope of the section 68D screen."
+    },
+    {
+      "candidate": "reports/candidates/judiciary_federal/judiciary-federal-70-multi.json",
+      "reviewed_rule": "judicial_federal_multi_state",
+      "variables": [
+        "begun",
+        "completed"
+      ],
+      "candidate_bindings": {
+        "offence_began_in_state": {
+          "var": "begun"
+        },
+        "offence_completed_in_another_state": {
+          "var": "completed"
+        }
+      },
+      "reviewed_bindings": {
+        "commonwealthOffence": true,
+        "begunInOnePlace": {
+          "var": "begun"
+        },
+        "completedInAnother": {
+          "var": "completed"
+        }
+      },
+      "assumptions": "Assume a Commonwealth offence. Section 68C or 68D overrides are considered separately."
+    },
+    {
+      "candidate": "reports/candidates/judiciary_federal_retry/judiciary-federal-68a-bail.json",
+      "reviewed_rule": "judicial_federal_bail_extension",
+      "variables": [
+        "federal",
+        "power",
+        "scope"
+      ],
+      "candidate_bindings": {
+        "section_applies": {
+          "var": "scope"
+        },
+        "federal_court_specified": {
+          "var": "federal"
+        },
+        "qualifying_bail_power": {
+          "var": "power"
+        }
+      },
+      "reviewed_bindings": {
+        "federalCourtSpecified": {
+          "var": "federal"
+        },
+        "qualifyingStateBailPower": {
+          "and": [
+            {
+              "var": "scope"
+            },
+            {
+              "var": "power"
+            }
+          ]
+        }
+      },
+      "assumptions": "The qualifying power is limited to section 68A. The draft explicitly checks section scope."
+    },
+    {
+      "candidate": "reports/candidates/judiciary_federal_retry/judiciary-federal-68c-scope.json",
+      "reviewed_rule": "judicial_federal_indictable_scope",
+      "variables": [
+        "commonwealth",
+        "federal",
+        "indictable",
+        "proceedings"
+      ],
+      "candidate_bindings": {
+        "commonwealth_offence": {
+          "var": "commonwealth"
+        },
+        "indictable_offence": {
+          "var": "indictable"
+        },
+        "federal_trial_jurisdiction": {
+          "var": "federal"
+        },
+        "qualifying_proceedings": {
+          "var": "proceedings"
+        }
+      },
+      "reviewed_bindings": {
+        "section68Offence": {
+          "var": "commonwealth"
+        },
+        "indictable": {
+          "var": "indictable"
+        },
+        "federalTrialJurisdiction": {
+          "var": "federal"
+        },
+        "qualifyingProceedings": {
+          "var": "proceedings"
+        }
+      },
+      "assumptions": "Assume the Commonwealth offence is one referred to in section 68."
+    },
+    {
+      "candidate": "reports/candidates/judiciary_federal_retry/judiciary-federal-68c-filing.json",
+      "reviewed_rule": "judicial_federal_venue_filing",
+      "variables": [
+        "committal",
+        "filing",
+        "primary",
+        "scope"
+      ],
+      "candidate_bindings": {
+        "section_applies": {
+          "var": "scope"
+        },
+        "primary_proceedings": {
+          "var": "primary"
+        },
+        "committal_order": {
+          "var": "committal"
+        },
+        "indictment_filed": {
+          "var": "filing"
+        }
+      },
+      "reviewed_bindings": {
+        "sectionApplies": {
+          "var": "scope"
+        },
+        "primaryProceedings": {
+          "var": "primary"
+        },
+        "committalOrder": {
+          "var": "committal"
+        },
+        "indictmentFiledInState": {
+          "var": "filing"
+        }
+      },
+      "assumptions": "Compare the filing route alone. The draft also accepts the committal route without distinguishing its location."
+    },
+    {
+      "candidate": "reports/candidates/judiciary_federal_retry/judiciary-federal-68d-appeal.json",
+      "reviewed_rule": "judicial_federal_summary_appeal_laws",
+      "variables": [
+        "appeal",
+        "corresponding",
+        "scope"
+      ],
+      "candidate_bindings": {
+        "section_applies": {
+          "var": "scope"
+        },
+        "criminal_appeal": {
+          "var": "appeal"
+        },
+        "corresponding_primary_proceedings": {
+          "var": "corresponding"
+        }
+      },
+      "reviewed_bindings": {
+        "sectionApplies": {
+          "var": "scope"
+        },
+        "criminalAppeal": {
+          "var": "appeal"
+        }
+      },
+      "assumptions": "Assume the appeal is a qualifying section 68D proceeding. Corresponding primary proceedings identify the law source."
+    }
+  ]
+}

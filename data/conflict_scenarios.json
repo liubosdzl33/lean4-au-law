@@ -49301,6 +49301,409 @@
       },
       "expect": "disjoint",
       "interpretation": "Prior orders continue until the High Court otherwise orders."
+    },
+    {
+      "id": "judiciary-federal-venue-priority",
+      "variables": [
+        "scope",
+        "primary",
+        "order",
+        "filing"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "judicial_federal_venue_committal",
+          "inputs": {
+            "sectionApplies": {
+              "var": "scope"
+            },
+            "primaryProceedings": {
+              "var": "primary"
+            },
+            "committalOrder": {
+              "var": "order"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "judicial_federal_venue_filing",
+          "inputs": {
+            "sectionApplies": {
+              "var": "scope"
+            },
+            "primaryProceedings": {
+              "var": "primary"
+            },
+            "committalOrder": {
+              "var": "order"
+            },
+            "indictmentFiledInState": {
+              "var": "filing"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The filing route applies only where the committal-order route does not."
+    },
+    {
+      "id": "judiciary-federal-trial-sentence",
+      "variables": [
+        "scope",
+        "primary",
+        "sentencing"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "judicial_federal_trial_laws",
+          "inputs": {
+            "sectionApplies": {
+              "var": "scope"
+            },
+            "primaryProceedings": {
+              "var": "primary"
+            },
+            "sentencingAfterTrial": {
+              "var": "sentencing"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "judicial_federal_sentence_laws",
+          "inputs": {
+            "sectionApplies": {
+              "var": "scope"
+            },
+            "primaryProceedings": {
+              "var": "primary"
+            },
+            "sentencingAfterTrial": {
+              "var": "sentencing"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Primary proceedings use either the hearing place or trial-end law, depending on sentencing status."
+    },
+    {
+      "id": "judiciary-federal-summary-trial-sentence",
+      "variables": [
+        "scope",
+        "primary",
+        "sentencing"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "judicial_federal_summary_primary_laws",
+          "inputs": {
+            "sectionApplies": {
+              "var": "scope"
+            },
+            "primaryProceedings": {
+              "var": "primary"
+            },
+            "sentencingAfterTrial": {
+              "var": "sentencing"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "judicial_federal_summary_sentence_laws",
+          "inputs": {
+            "sectionApplies": {
+              "var": "scope"
+            },
+            "primaryProceedings": {
+              "var": "primary"
+            },
+            "sentencingAfterTrial": {
+              "var": "sentencing"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The related-summary table distinguishes sentencing after trial."
+    },
+    {
+      "id": "judiciary-federal-venue-jury",
+      "variables": [
+        "scope",
+        "primary",
+        "jury"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "judicial_federal_venue_order",
+          "inputs": {
+            "sectionApplies": {
+              "var": "scope"
+            },
+            "subsection2Proceedings": {
+              "var": "primary"
+            },
+            "juryEmpanelled": {
+              "var": "jury"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "jury"
+      },
+      "expect": "disjoint",
+      "interpretation": "The section 68C(3) power is available only before the jury is empanelled."
+    },
+    {
+      "id": "judiciary-federal-constitutional-venue",
+      "variables": [
+        "scope",
+        "primary",
+        "jury",
+        "constitution",
+        "statute"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "judicial_federal_venue_order",
+          "inputs": {
+            "sectionApplies": {
+              "var": "scope"
+            },
+            "subsection2Proceedings": {
+              "var": "primary"
+            },
+            "juryEmpanelled": {
+              "var": "jury"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "judicial_federal_venue_override",
+          "inputs": {
+            "constitutionOtherwise": {
+              "var": "constitution"
+            },
+            "section70Or70AOtherwise": {
+              "var": "statute"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "The order timing gate can coincide with a superior constraint. The constraint must be considered separately."
+    },
+    {
+      "id": "judiciary-federal-common-law-compatibility",
+      "variables": [
+        "scope",
+        "common",
+        "federal"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "judicial_federal_law_compatible",
+          "inputs": {
+            "sectionApplies": {
+              "var": "scope"
+            },
+            "consistentCommonwealthLaw": {
+              "var": "common"
+            },
+            "consistentFederalRules": {
+              "var": "federal"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "common"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Inconsistency with Commonwealth law excludes application to that extent."
+    },
+    {
+      "id": "judiciary-federal-federal-rule-compatibility",
+      "variables": [
+        "scope",
+        "common",
+        "federal"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "judicial_federal_summary_law_compatible",
+          "inputs": {
+            "sectionApplies": {
+              "var": "scope"
+            },
+            "consistentCommonwealthLaw": {
+              "var": "common"
+            },
+            "consistentFederalRules": {
+              "var": "federal"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "federal"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Inconsistency with Federal Court Rules excludes application to that extent."
+    },
+    {
+      "id": "judiciary-federal-multi-state-override",
+      "variables": [
+        "common",
+        "begun",
+        "completed",
+        "override"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "judicial_federal_multi_state",
+          "inputs": {
+            "commonwealthOffence": {
+              "var": "common"
+            },
+            "begunInOnePlace": {
+              "var": "begun"
+            },
+            "completedInAnother": {
+              "var": "completed"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "override"
+      },
+      "expect": "overlap",
+      "interpretation": "Section 70 can describe the offence while sections 68C or 68D qualify its operation."
+    },
+    {
+      "id": "judiciary-federal-multi-state-effective",
+      "variables": [
+        "common",
+        "begun",
+        "completed",
+        "override"
+      ],
+      "enabled": {
+        "and": [
+          {
+            "rule": {
+              "id": "judicial_federal_multi_state",
+              "inputs": {
+                "commonwealthOffence": {
+                  "var": "common"
+                },
+                "begunInOnePlace": {
+                  "var": "begun"
+                },
+                "completedInAnother": {
+                  "var": "completed"
+                }
+              }
+            }
+          },
+          {
+            "not": {
+              "var": "override"
+            }
+          }
+        ]
+      },
+      "barred": {
+        "var": "override"
+      },
+      "expect": "disjoint",
+      "interpretation": "The composed multi-State route respects the sections 68C and 68D qualification."
+    },
+    {
+      "id": "judiciary-federal-parallel-procedures",
+      "variables": [
+        "common",
+        "state",
+        "fed"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "judicial_federal_state_procedure",
+          "inputs": {
+            "commonwealthCharge": {
+              "var": "common"
+            },
+            "stateJurisdiction": {
+              "var": "state"
+            },
+            "stateProceedings": true
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "judicial_federal_federal_procedure",
+          "inputs": {
+            "commonwealthCharge": {
+              "var": "common"
+            },
+            "stateJurisdiction": {
+              "var": "state"
+            },
+            "federalJurisdiction": {
+              "var": "fed"
+            },
+            "federalProceedings": true
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "Section 68B contemplates application in proceedings in either forum where both have jurisdiction."
+    },
+    {
+      "id": "judiciary-federal-dpp-consideration",
+      "variables": [
+        "scope",
+        "primary",
+        "order"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "judicial_federal_consider_dpp",
+          "inputs": {
+            "sectionApplies": {
+              "var": "scope"
+            },
+            "makingCommittalOrder": {
+              "var": "primary"
+            },
+            "dppSuggestedCourt": {
+              "var": "order"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "order"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The duty to consider a suggested court arises when making the committal order."
     }
   ]
 }

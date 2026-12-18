@@ -1,0 +1,241 @@
+{
+  "source_key": "judiciary-act-1903",
+  "version_id": "C2024C00864",
+  "source_sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163",
+  "provision": "68A",
+  "provision_key": "v3:f67015021313784aab710515b9dc1d1e7e258dcb614e260feff28ca9fac5cd20",
+  "provision_sha256": "7399ebde325ed223ee10f2a36658f0783bc42724f2d0fef792f5546e349100db",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "68A": {
+      "start": 0,
+      "end": 3921,
+      "sha256": "7399ebde325ed223ee10f2a36658f0783bc42724f2d0fef792f5546e349100db"
+    },
+    "68A(1)": {
+      "start": 144,
+      "end": 489,
+      "sha256": "c9220c023101acadde276ce4ac694b70da67ad110ce4470f3806d1e916c4ba79"
+    },
+    "68A(2)": {
+      "start": 489,
+      "end": 1370,
+      "sha256": "beadef779b870dfdf2825bdaa1fa70f1c205e2677d1d37a37356b946c7cf2d68"
+    },
+    "68A(3)": {
+      "start": 1370,
+      "end": 2056,
+      "sha256": "5b60ed54bcd325d9194745b521c3dd31586dedec0094672eac7bd7c83d40f711"
+    },
+    "68A(4)": {
+      "start": 2056,
+      "end": 2355,
+      "sha256": "6076643ff789764914adefb3bd72c0ae239170c433bf498833cc8cbe62af12a1"
+    },
+    "68A(5)": {
+      "start": 2355,
+      "end": 3413,
+      "sha256": "49706455ddff75c5051672b5dd81e4a5c03de9b9fef38a3ca1f7fc57ea616d78"
+    },
+    "68A(6)": {
+      "start": 3413,
+      "end": 3921,
+      "sha256": "e158eb7f528a92010a78577d3851998fa40bd297336960ee16715c39663cc668"
+    }
+  },
+  "rules": [
+    {
+      "id": "judicial_federal_both_trial_courts",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "federalTrialJurisdiction",
+        "stateTrialJurisdiction",
+        "commonwealthIndictable"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "federalTrialJurisdiction"
+          },
+          {
+            "var": "stateTrialJurisdiction"
+          },
+          {
+            "var": "commonwealthIndictable"
+          }
+        ]
+      },
+      "review_note": "Section 68A applies where both the Federal Court and a State or Territory court have trial jurisdiction on indictment for the Commonwealth offence.",
+      "passage_ids": [
+        "68A",
+        "68A(1)"
+      ]
+    },
+    {
+      "id": "judicial_federal_commit_trial",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "sectionApplies",
+        "committalJurisdiction"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "sectionApplies"
+          },
+          {
+            "var": "committalJurisdiction"
+          }
+        ]
+      },
+      "review_note": "A qualifying State or Territory committals court may commit for trial to either trial court, subject to subsections (3) and (4).",
+      "passage_ids": [
+        "68A",
+        "68A(2)"
+      ]
+    },
+    {
+      "id": "judicial_federal_commit_sentence",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "sectionApplies",
+        "committalJurisdiction",
+        "guiltyPlea"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "sectionApplies"
+          },
+          {
+            "var": "committalJurisdiction"
+          },
+          {
+            "var": "guiltyPlea"
+          }
+        ]
+      },
+      "review_note": "The qualifying committals court may commit for sentencing to either trial court following a guilty plea, subject to subsections (3) and (4).",
+      "passage_ids": [
+        "68A",
+        "68A(2)"
+      ]
+    },
+    {
+      "id": "judicial_federal_invite_dpp",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "sectionApplies",
+        "charged",
+        "endOfProceedings",
+        "proposesCommittal"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "sectionApplies"
+          },
+          {
+            "var": "charged"
+          },
+          {
+            "var": "endOfProceedings"
+          },
+          {
+            "var": "proposesCommittal"
+          }
+        ]
+      },
+      "review_note": "The committals court must invite the Director of Public Prosecutions to suggest a court, even if the Director is not a party.",
+      "passage_ids": [
+        "68A",
+        "68A(3)"
+      ]
+    },
+    {
+      "id": "judicial_federal_consider_dpp",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "sectionApplies",
+        "makingCommittalOrder",
+        "dppSuggestedCourt"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "sectionApplies"
+          },
+          {
+            "var": "makingCommittalOrder"
+          },
+          {
+            "var": "dppSuggestedCourt"
+          }
+        ]
+      },
+      "review_note": "When making the order the court must consider specifying the court suggested by the Director.",
+      "passage_ids": [
+        "68A",
+        "68A(4)"
+      ]
+    },
+    {
+      "id": "judicial_federal_bail_extension",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "federalCourtSpecified",
+        "qualifyingStateBailPower"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "federalCourtSpecified"
+          },
+          {
+            "var": "qualifyingStateBailPower"
+          }
+        ]
+      },
+      "review_note": "A qualifying State or Territory bail power extends to appearance before the Federal Court where the committal order specifies that Court.",
+      "passage_ids": [
+        "68A",
+        "68A(5)"
+      ]
+    },
+    {
+      "id": "judicial_federal_fitness_reference",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "6",
+      "boolean_inputs": [
+        "sectionApplies",
+        "fitnessQuestion",
+        "qualifyingReference"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "sectionApplies"
+          },
+          {
+            "var": "fitnessQuestion"
+          },
+          {
+            "var": "qualifyingReference"
+          }
+        ]
+      },
+      "review_note": "For the specified Crimes Act reference the relevant court can be either court to which proceedings could have been referred.",
+      "passage_ids": [
+        "68A",
+        "68A(6)"
+      ]
+    }
+  ]
+}

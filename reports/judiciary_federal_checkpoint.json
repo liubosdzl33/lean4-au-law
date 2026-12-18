@@ -1,0 +1,127 @@
+{
+  "updated_at_utc": "2026-12-18T10:57:23.197385+00:00",
+  "jobs_sha256": "be862401fab3654bffc9796d79d1834d105dbfad0fa66b529665c8843ed48482",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "judiciary-federal-68a-scope",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "38c8da6c4d35a366b95130de1f8c19c78d73874b050b48c690d0f7580b312c38"
+    },
+    {
+      "name": "judiciary-federal-68a-trial",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "db9c161daf47981f85fbcd4e66f4fbf30ae18c0c16b8e0f199cb0e073fac2247"
+    },
+    {
+      "name": "judiciary-federal-68a-sentence",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "a2c5d0245bb8c2293581dc7ff77d7200ca96f4ee7352a2a27c7412d59200435c"
+    },
+    {
+      "name": "judiciary-federal-68a-invite",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "ffabb2faa9281829816e882fcbcb1ead7570c3432e14af78f21b30aac65a784c"
+    },
+    {
+      "name": "judiciary-federal-68a-consider",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "807faf0245c2f3530b40240704afb9d0be689ca1da2e2528a98accb373029848"
+    },
+    {
+      "name": "judiciary-federal-68a-bail",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 444, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 411, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: inputs must be distinct short lowercase identifiers\n",
+      "failure_report": "reports/candidates/judiciary_federal/judiciary-federal-68a-bail.judiciary_federal_checkpoint.be862401fab3.failure.json",
+      "failure_report_sha256": "94f406af110166676d7eebbda914dbc2a821cd1bd9752db5f6beedc11f325ec1"
+    },
+    {
+      "name": "judiciary-federal-68a-fitness",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "bfc61bdbeeba24fb5d7127484b0083868b820a7ea987547c015871c1f20a5a68"
+    },
+    {
+      "name": "judiciary-federal-68b-state",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "6e84b663c5f5af488929695787a06981095a80827562254c11aca98621b9f126"
+    },
+    {
+      "name": "judiciary-federal-68b-federal",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "b1fdd9e0cbebcb67469571f1a0d3291ab755f77f982c9709ba18cf8dd94e6466"
+    },
+    {
+      "name": "judiciary-federal-68b-priority",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "203dd842b3528edc902022173cf099b0dd2dcbab4172d4d9917de95695d6476b"
+    },
+    {
+      "name": "judiciary-federal-68c-scope",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 444, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 411, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: evidence must be supplied line IDs\n",
+      "failure_report": "reports/candidates/judiciary_federal/judiciary-federal-68c-scope.judiciary_federal_checkpoint.be862401fab3.failure.json",
+      "failure_report_sha256": "d4abb84279dcb6f0590d1e15ee1f602b22b1e5082c202222f4eb4cca9975b03e"
+    },
+    {
+      "name": "judiciary-federal-68c-filing",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 444, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 411, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: inputs must be distinct short lowercase identifiers\n",
+      "failure_report": "reports/candidates/judiciary_federal/judiciary-federal-68c-filing.judiciary_federal_checkpoint.be862401fab3.failure.json",
+      "failure_report_sha256": "b9700138a0594b4882ddd0aa9d399dc4de6be523b4ae4d0dadc110456b915044"
+    },
+    {
+      "name": "judiciary-federal-68c-order",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "2a9cdad17c70b711186d5ef372be72c1f29cce205d24ee65e4ce40430c72a212"
+    },
+    {
+      "name": "judiciary-federal-68c-sentence",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "b5472198b8e73c5603f84fd4dce7ecbf41aa4999d241d738de37d06fdd0135b2"
+    },
+    {
+      "name": "judiciary-federal-68c-rules",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "efe94461fceef542f409e52c59332de50ea4f756a4dd84ad368cf92bdd5f2941"
+    },
+    {
+      "name": "judiciary-federal-68c-references",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "c26708d416c92ff033c428bacc1d8e29f4443b5dc0b49797373825f00a93bd60"
+    },
+    {
+      "name": "judiciary-federal-68c-consistency",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "6cce8045f0ad7911a91830635fdaaeb5bb1cd4b81d5af3b87209a01550fab4fa"
+    },
+    {
+      "name": "judiciary-federal-68d-scope",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "568a06092bfa2b2c0ca06d6c6700c14a2abaa4aa1780d2fc938f1c6746333b7e"
+    },
+    {
+      "name": "judiciary-federal-68d-appeal",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 444, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 411, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: inputs must be distinct short lowercase identifiers\n",
+      "failure_report": "reports/candidates/judiciary_federal/judiciary-federal-68d-appeal.judiciary_federal_checkpoint.be862401fab3.failure.json",
+      "failure_report_sha256": "65fb2e893aa31dd5764240af789c4b162d186c869b6d238bcef2a4fb58986075"
+    },
+    {
+      "name": "judiciary-federal-68d-consistency",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "27c2c40454d6d0a92718e21a44c6ebf150beda6a40e1ed852d9fe2c92bd53e20"
+    },
+    {
+      "name": "judiciary-federal-70-multi",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "ce8d79af4cb5e9e8bcd8c6065506b7a5a85676f3c513752c66dd03c1caf3e404"
+    },
+    {
+      "name": "judiciary-federal-70-priority",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 444, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 411, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: constant predicates are not useful candidates\n",
+      "failure_report": "reports/candidates/judiciary_federal/judiciary-federal-70-priority.judiciary_federal_checkpoint.be862401fab3.failure.json",
+      "failure_report_sha256": "ed4f716a3345c2ad7325611dab4ece746c4446c9915c6712795a126e4ec3a97d"
+    }
+  ]
+}

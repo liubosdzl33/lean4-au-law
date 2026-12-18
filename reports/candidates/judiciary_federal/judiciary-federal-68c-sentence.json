@@ -1,0 +1,107 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T10:55:55.378397+00:00",
+  "source": {
+    "key": "judiciary-act-1903",
+    "title": "Judiciary Act 1903",
+    "version_id": "C2024C00864",
+    "url": "https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub",
+    "sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163"
+  },
+  "provision": "68C",
+  "provision_key": "v3:a91bec6746b74238ce46d3b4d7081101f4d510575bf844dbfadf4b26cdfe843c",
+  "locator": "Part X — Criminal jurisdiction / Division 1 — Application of laws / section 68C Adjustments to State and Territory laws applying to indictable primary proceedings before Federal Court of Australia",
+  "extractor_version": 5,
+  "provision_sha256": "1b3691541bfa6b8cdba74f3d342690ad04d728899fb1404aaa6586b4c0876cd8",
+  "focus": "5",
+  "focus_span": {
+    "start": 2111,
+    "end": 3576,
+    "sha256": "73acdca4c3ceff81f15f339bc1018348ef74d713e61ad8c40364a725791f9a54"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Which laws apply to sentencing after trial under table item 2? Name the rule judiciary_federal_68c_sentence.",
+  "usage": {
+    "elapsed_ms": 2817.24,
+    "prompt_sha256": "b03ff604c5a0d523e5f90e13bad411bbf835bbd98a45e324e042c3ff696ebac1",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 892,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 179,
+    "load_duration_ns": 133492774
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2163.05,
+        "prompt_sha256": "3b88fc4137c6aadc1b24d85cd9ec33c2f5caf4ae6e068aaadb9ddd5f7a98da7e",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 698,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 196,
+        "load_duration_ns": 134090454
+      },
+      "validation_error": "unknown or repeated input, or non-Boolean literal"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 2817.24,
+        "prompt_sha256": "b03ff604c5a0d523e5f90e13bad411bbf835bbd98a45e324e042c3ff696ebac1",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 892,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 179,
+        "load_duration_ns": 133492774
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "judiciary_federal_68c_sentence",
+    "meaning": "true means the laws of the State or Territory apply in relation to the trial at the end of the trial.",
+    "inputs": [
+      "proceedings_for_sentencing_after_trial",
+      "laws_of_state_or_territory"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "proceedings_for_sentencing_after_trial",
+          "value": true
+        },
+        {
+          "input": "laws_of_state_or_territory",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L11",
+    "limitations": [
+      "the table item 2 does not specify the exact conditions under which the laws apply",
+      "the phrase 'laws of the State or Territory applying in relation to the trial at the end of the trial' is not explicitly defined",
+      "the application of these laws may depend on other factors not listed in the table"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "proceedings_for_sentencing_after_trial"
+      },
+      {
+        "var": "laws_of_state_or_territory"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 2646,
+    "end": 2739,
+    "sha256": "27234e407a51954fa44af994716c7513af55f869e0c2075abbd45b3af26c893a"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

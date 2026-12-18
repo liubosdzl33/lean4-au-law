@@ -1,0 +1,48 @@
+{
+  "status": "failed_validation",
+  "model": "qwen3:8b",
+  "source_key": "judiciary-act-1903",
+  "source_sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163",
+  "extractor_version": 5,
+  "provision_key": "v3:f67015021313784aab710515b9dc1d1e7e258dcb614e260feff28ca9fac5cd20",
+  "focus": "5",
+  "focus_sha256": "49706455ddff75c5051672b5dd81e4a5c03de9b9fef38a3ca1f7fc57ea616d78",
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 3301.79,
+        "prompt_sha256": "25a772c5e24183920c21d2136f4caae39c1dc6a0d1b557471664e45945cd0061",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 553,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 287,
+        "load_duration_ns": 130654604
+      },
+      "validation_error": "inputs must be distinct short lowercase identifiers"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 4679.49,
+        "prompt_sha256": "83687fb955ea9ac2a24219d8ed62a085469d699ca782dc66025ac55f07504b0d",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 829,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 285,
+        "load_duration_ns": 128936108
+      },
+      "validation_error": "inputs must be distinct short lowercase identifiers"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 3104.17,
+        "prompt_sha256": "83687fb955ea9ac2a24219d8ed62a085469d699ca782dc66025ac55f07504b0d",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 829,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 285,
+        "load_duration_ns": 129384214
+      },
+      "validation_error": "inputs must be distinct short lowercase identifiers"
+    }
+  ]
+}

@@ -11,7 +11,7 @@ Australian legislation.
 
 
 The [configured interaction audit](rule_conflict_checks.json) passes all
-1,209 checks. Of these, 198 have expected overlapping routes or effects.
+1,220 checks. Of these, 201 have expected overlapping routes or effects.
 Overlap may indicate a statutory override or distinct effects. It does not
 establish a contradiction. This audit does not cover every Australian law.
 
@@ -5506,3 +5506,10 @@ The [application model](../docs/JUDICIARY_APPLICATION.md) adds 13 configured
 checks for criminal jurisdiction, discretionary decline, applicable laws,
 location precedence and the common-law fallback. These checks cover the
 supplied scenarios only.
+
+## Judiciary Act Federal Court procedure
+
+The [Federal Court procedure model](../docs/JUDICIARY_FEDERAL_PROCEDURE.md)
+adds eleven configured checks for venue priority, sentencing law, court
+rules, parallel jurisdiction and section 70 overrides. Three scenarios
+expect overlap with a separate constraint or route.

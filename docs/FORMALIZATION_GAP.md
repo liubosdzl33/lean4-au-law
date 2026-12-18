@@ -215,3 +215,10 @@ investment, removal, remittal and continuing orders.
 The [application model](JUDICIARY_APPLICATION.md) adds 21 rules across
 sections 68, 79 and 80. Its 322 finite cases and 13 configured interactions
 cover selected criminal procedure, location, applicable law and common-law screens.
+
+## Judiciary Act Federal Court procedure
+
+The [Federal Court procedure model](JUDICIARY_FEDERAL_PROCEDURE.md) adds
+34 source-linked rules for sections 68A–68D and 70. Its 368 finite cases
+and eleven configured interactions cover committal, venue, law selection
+and statutory priority.

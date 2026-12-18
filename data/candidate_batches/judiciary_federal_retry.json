@@ -1,0 +1,70 @@
+{
+  "jobs": [
+    {
+      "name": "judiciary-federal-68a-bail",
+      "source_key": "judiciary-act-1903",
+      "provision_key": "v3:f67015021313784aab710515b9dc1d1e7e258dcb614e260feff28ca9fac5cd20",
+      "focus": "5",
+      "task": "When does the specified State bail power extend to the Federal Court? Name the rule judiciary_federal_68a_bail. Use the supplied input vocabulary and cite source line IDs.",
+      "input_vocabulary": [
+        "section_applies",
+        "federal_court_specified",
+        "qualifying_bail_power"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "judiciary-federal-68c-scope",
+      "source_key": "judiciary-act-1903",
+      "provision_key": "v3:a91bec6746b74238ce46d3b4d7081101f4d510575bf844dbfadf4b26cdfe843c",
+      "focus": "1",
+      "task": "When does section 68C apply? Name the rule judiciary_federal_68c_scope. Use the supplied input vocabulary and cite source line IDs.",
+      "input_vocabulary": [
+        "commonwealth_offence",
+        "indictable_offence",
+        "federal_trial_jurisdiction",
+        "qualifying_proceedings"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "judiciary-federal-68c-filing",
+      "source_key": "judiciary-act-1903",
+      "provision_key": "v3:a91bec6746b74238ce46d3b4d7081101f4d510575bf844dbfadf4b26cdfe843c",
+      "focus": "2",
+      "task": "When does the filing location determine the default hearing place? Name the rule judiciary_federal_68c_filing. Use the supplied input vocabulary and cite source line IDs.",
+      "input_vocabulary": [
+        "section_applies",
+        "primary_proceedings",
+        "committal_order",
+        "indictment_filed"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "judiciary-federal-68d-appeal",
+      "source_key": "judiciary-act-1903",
+      "provision_key": "v3:5dd17708857745593e4856c2c0eeafa55fe88f1ea3d097baf7666e8bc93e4100",
+      "focus": "2",
+      "task": "Which laws apply to the criminal appeal under table item 3? Name the rule judiciary_federal_68d_appeal. Use the supplied input vocabulary and cite source line IDs.",
+      "input_vocabulary": [
+        "section_applies",
+        "criminal_appeal",
+        "corresponding_primary_proceedings"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "judiciary-federal-70-priority",
+      "source_key": "judiciary-act-1903",
+      "provision_key": "v3:c6cadb12e9c96ff499171b3b2dcbe2167841fbc3aa68ce3eb152b44ec6852a65",
+      "focus": "2",
+      "task": "What qualifications apply to section 70? Name the rule judiciary_federal_70_priority. Use the supplied input vocabulary and cite source line IDs.",
+      "input_vocabulary": [
+        "section_seventy_applies",
+        "section_68c_or_68d_override"
+      ],
+      "constrain_evidence": true
+    }
+  ]
+}

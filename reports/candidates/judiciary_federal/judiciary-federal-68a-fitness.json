@@ -1,0 +1,83 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T10:54:26.248123+00:00",
+  "source": {
+    "key": "judiciary-act-1903",
+    "title": "Judiciary Act 1903",
+    "version_id": "C2024C00864",
+    "url": "https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub",
+    "sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163"
+  },
+  "provision": "68A",
+  "provision_key": "v3:f67015021313784aab710515b9dc1d1e7e258dcb614e260feff28ca9fac5cd20",
+  "locator": "Part X — Criminal jurisdiction / Division 1 — Application of laws / section 68A Committals jurisdiction if both Federal Court of Australia and State or Territory court have jurisdiction in relation to indictable offence",
+  "extractor_version": 5,
+  "provision_sha256": "7399ebde325ed223ee10f2a36658f0783bc42724f2d0fef792f5546e349100db",
+  "focus": "6",
+  "focus_span": {
+    "start": 3413,
+    "end": 3921,
+    "sha256": "e158eb7f528a92010a78577d3851998fa40bd297336960ee16715c39663cc668"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "How is the court reference modified for fitness? Name the rule judiciary_federal_68a_fitness.",
+  "usage": {
+    "elapsed_ms": 1880.12,
+    "prompt_sha256": "4ea6038a62607874a251be25ae245b39cf549b437bdc806a01a912421c3204f8",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 420,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 155,
+    "load_duration_ns": 129475566
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1880.12,
+        "prompt_sha256": "4ea6038a62607874a251be25ae245b39cf549b437bdc806a01a912421c3204f8",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 420,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 155,
+        "load_duration_ns": 129475566
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "judiciary_federal_68a_fitness",
+    "meaning": "the court reference is modified to allow the committal court to choose between the Federal Court of Australia or the superior State or Territory court for a fitness determination",
+    "inputs": [
+      "fitness_question_raised"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "fitness_question_raised",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2",
+    "limitations": [
+      "does not model the criteria for raising a fitness question",
+      "does not model the procedural steps for referring the fitness question",
+      "does not model the outcome of the fitness determination"
+    ]
+  },
+  "formula": {
+    "var": "fitness_question_raised"
+  },
+  "evidence_span": {
+    "start": 3413,
+    "end": 3921,
+    "sha256": "e158eb7f528a92010a78577d3851998fa40bd297336960ee16715c39663cc668"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

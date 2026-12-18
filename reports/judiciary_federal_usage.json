@@ -1,0 +1,730 @@
+{
+  "batches": [
+    {
+      "checkpoint": "reports/judiciary_federal_checkpoint.json",
+      "sha256": "4ce2daf7fa9428edb70d345a45a4b106160b19b75ecfbfbfa22d85e0b6a9ee3e",
+      "model": "qwen3:8b",
+      "rows": [
+        {
+          "name": "judiciary-federal-68a-scope",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2886.55,
+                "prompt_sha256": "bf13bbfe4a30ea9d48948eefad221edbbfc6cbc53081cf17d0bf7432a58830a5",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 396,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 275,
+                "load_duration_ns": 133085231
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "judiciary-federal-68a-trial",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 3007.29,
+                "prompt_sha256": "07f7e8c5863c62ba0fb234ac45506e43245461dce75c25c24cd8831a43814482",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 538,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 257,
+                "load_duration_ns": 134323079
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "judiciary-federal-68a-sentence",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2005.36,
+                "prompt_sha256": "7e64f5914cf28075fc1646ce14111f6d6cfd1d6b214200e3fa33c653cbb0b37c",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 538,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 178,
+                "load_duration_ns": 139372275
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "judiciary-federal-68a-invite",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1962.27,
+                "prompt_sha256": "33e2416df3f339cfc3b2093a0bb2d945f5d9ab952532cde7e6fd9b3bc71f0f22",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 472,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 184,
+                "load_duration_ns": 133299614
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "judiciary-federal-68a-consider",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1564.91,
+                "prompt_sha256": "bb93182c6f6a7d3bd6304bb520340418a933e9814c747d1780fb656ca21b69a3",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 373,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 143,
+                "load_duration_ns": 130354559
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "judiciary-federal-68a-bail",
+          "status": "failed",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 3301.79,
+                "prompt_sha256": "25a772c5e24183920c21d2136f4caae39c1dc6a0d1b557471664e45945cd0061",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 553,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 287,
+                "load_duration_ns": 130654604
+              },
+              "validation_error": "inputs must be distinct short lowercase identifiers"
+            },
+            {
+              "usage": {
+                "elapsed_ms": 4679.49,
+                "prompt_sha256": "83687fb955ea9ac2a24219d8ed62a085469d699ca782dc66025ac55f07504b0d",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 829,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 285,
+                "load_duration_ns": 128936108
+              },
+              "validation_error": "inputs must be distinct short lowercase identifiers"
+            },
+            {
+              "usage": {
+                "elapsed_ms": 3104.17,
+                "prompt_sha256": "83687fb955ea9ac2a24219d8ed62a085469d699ca782dc66025ac55f07504b0d",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 829,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 285,
+                "load_duration_ns": 129384214
+              },
+              "validation_error": "inputs must be distinct short lowercase identifiers"
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "judiciary-federal-68a-fitness",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1880.12,
+                "prompt_sha256": "4ea6038a62607874a251be25ae245b39cf549b437bdc806a01a912421c3204f8",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 420,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 155,
+                "load_duration_ns": 129475566
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "judiciary-federal-68b-state",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2824.83,
+                "prompt_sha256": "5d472ef5d50058a922cff2b9db67e0863e242888e24fe16a65caac10dfedae74",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 495,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 264,
+                "load_duration_ns": 138114435
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "judiciary-federal-68b-federal",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2240.48,
+                "prompt_sha256": "3527b7bb65f83bbcad826b01dae1e4a4db90b6587ed5cae1cf6f29f39ce9d05b",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 497,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 201,
+                "load_duration_ns": 142367089
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "judiciary-federal-68b-priority",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2057.23,
+                "prompt_sha256": "b738accef711b8fe0292aa245ed9bf4a7e6c599280f2a96bf03fa7e10a90e7a2",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 340,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 196,
+                "load_duration_ns": 132506991
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "judiciary-federal-68c-scope",
+          "status": "failed",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2528.81,
+                "prompt_sha256": "bc5665e1a767f86deb6a3be99291c0c1617bcef12290ef867ce78c94a7fa69c3",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 553,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 234,
+                "load_duration_ns": 133960133
+              },
+              "validation_error": "evidence must be supplied line IDs"
+            },
+            {
+              "usage": {
+                "elapsed_ms": 6745.68,
+                "prompt_sha256": "53484e46fa2dd7b98046c382755e8bb39143a070b0f26375bd81360bca5db75b",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 777,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 516,
+                "load_duration_ns": 133715519
+              },
+              "validation_error": "evidence must be supplied line IDs"
+            },
+            {
+              "usage": {
+                "elapsed_ms": 6693.73,
+                "prompt_sha256": "18314549985af8334b5790f47a5d66740e3807ea10e406e700f9b3287320c3e4",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 1029,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 516,
+                "load_duration_ns": 140986858
+              },
+              "validation_error": "evidence must be supplied line IDs"
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "judiciary-federal-68c-filing",
+          "status": "failed",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 4475.45,
+                "prompt_sha256": "2f19dc96d356312cfa7df1e63183dd3f93f16ea242a415d45dacc1c4fafa2369",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 461,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 387,
+                "load_duration_ns": 137060468
+              },
+              "validation_error": "inputs must be distinct short lowercase identifiers"
+            },
+            {
+              "usage": {
+                "elapsed_ms": 5024.07,
+                "prompt_sha256": "3f62e4d093df60350ff5d98d602edbbe3e28443a9150303c6fa6bc962b819cd8",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 826,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 385,
+                "load_duration_ns": 133639857
+              },
+              "validation_error": "inputs must be distinct short lowercase identifiers"
+            },
+            {
+              "usage": {
+                "elapsed_ms": 4221.3,
+                "prompt_sha256": "ee02e01661bef2229918b93e2989d593a244cf14fba292c6d0bf89184e6ed640",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 826,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 344,
+                "load_duration_ns": 140945747
+              },
+              "validation_error": "inputs must be distinct short lowercase identifiers"
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "judiciary-federal-68c-order",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1740.71,
+                "prompt_sha256": "f3904732b0bc6aca367afd155e747edd0e3240bb54b64f3ae849c89451f4e07d",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 355,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 158,
+                "load_duration_ns": 134806554
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "judiciary-federal-68c-sentence",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2163.05,
+                "prompt_sha256": "3b88fc4137c6aadc1b24d85cd9ec33c2f5caf4ae6e068aaadb9ddd5f7a98da7e",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 698,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 196,
+                "load_duration_ns": 134090454
+              },
+              "validation_error": "unknown or repeated input, or non-Boolean literal"
+            },
+            {
+              "usage": {
+                "elapsed_ms": 2817.24,
+                "prompt_sha256": "b03ff604c5a0d523e5f90e13bad411bbf835bbd98a45e324e042c3ff696ebac1",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 892,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 179,
+                "load_duration_ns": 133492774
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "judiciary-federal-68c-rules",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1422.53,
+                "prompt_sha256": "e992edc2e804029fc9c10ff983ef2bcb834a9225f2fe7f1c01a6dc30fa60dcd6",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 376,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 121,
+                "load_duration_ns": 139675807
+              },
+              "validation_error": "unknown or repeated input, or non-Boolean literal"
+            },
+            {
+              "usage": {
+                "elapsed_ms": 1892.12,
+                "prompt_sha256": "c2b6efaa29e22de7a8b0566f1bd88eeeb16517c820c3f7515eecb54c37ae30f6",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 519,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 176,
+                "load_duration_ns": 134028483
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "judiciary-federal-68c-references",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1713.85,
+                "prompt_sha256": "4d0bf7f9654a87da0b7f9f957751b3b94b20650a94e5d98ddcc386607088b36f",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 359,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 157,
+                "load_duration_ns": 136472429
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "judiciary-federal-68c-consistency",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2097.92,
+                "prompt_sha256": "49d36e18171fe759f2150f72da72aaa9bdf04ebe12e9fd370886164f437e808c",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 362,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 196,
+                "load_duration_ns": 141192130
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "judiciary-federal-68d-scope",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 5334.28,
+                "prompt_sha256": "4a4a7e212b2e3a7168d7c6567c9c9f6b42de86fa62b1e81a4c7cf10bbd07dbe3",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 480,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 418,
+                "load_duration_ns": 130420898
+              },
+              "validation_error": "unknown or repeated input, or non-Boolean literal"
+            },
+            {
+              "usage": {
+                "elapsed_ms": 5072.28,
+                "prompt_sha256": "de0391a65c9851bd66c7eddbb6c08e802dd32b36e6b0cfaad25802376b4053e0",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 871,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 416,
+                "load_duration_ns": 134221235
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "judiciary-federal-68d-appeal",
+          "status": "failed",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2223.54,
+                "prompt_sha256": "2781e7404f2ad62352ce8e59f2ae43201924a2c477e82c326053c50367e0d934",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 597,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 196,
+                "load_duration_ns": 132387647
+              },
+              "validation_error": "inputs must be distinct short lowercase identifiers"
+            },
+            {
+              "usage": {
+                "elapsed_ms": 2119.45,
+                "prompt_sha256": "0c8ec073b60dbd0e9a41141211377f6c0b05dd02cb4dbd12c1798b6d8c29d40a",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 783,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 185,
+                "load_duration_ns": 131422883
+              },
+              "validation_error": "inputs must be distinct short lowercase identifiers"
+            },
+            {
+              "usage": {
+                "elapsed_ms": 2655.94,
+                "prompt_sha256": "0c8ec073b60dbd0e9a41141211377f6c0b05dd02cb4dbd12c1798b6d8c29d40a",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 783,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 185,
+                "load_duration_ns": 130875114
+              },
+              "validation_error": "inputs must be distinct short lowercase identifiers"
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "judiciary-federal-68d-consistency",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2298.95,
+                "prompt_sha256": "8d1b583ae93d87b2c84f6633d20195f5a975a92311daec3c9ab40c4e186187d1",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 363,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 208,
+                "load_duration_ns": 131960661
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "judiciary-federal-70-multi",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1983.31,
+                "prompt_sha256": "2adcea3dd6f6e8c5046b705404697308b36aa47123bfd41bc93655ef9146a443",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 355,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 178,
+                "load_duration_ns": 135967481
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "judiciary-federal-70-priority",
+          "status": "failed",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2645.59,
+                "prompt_sha256": "dc783a205ffc0b451a8ce8cbb059d67964cccaabc50dd9d0630bbac468cbf26a",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 311,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 257,
+                "load_duration_ns": 132897195
+              },
+              "validation_error": "constant predicates are not useful candidates"
+            },
+            {
+              "usage": {
+                "elapsed_ms": 3418.18,
+                "prompt_sha256": "a2a692f5830d2bb6fc695ef46cde0d63b8e2295a7317ee433a1bea7e71d87c63",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 586,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 268,
+                "load_duration_ns": 134236665
+              },
+              "validation_error": "constant predicates are not useful candidates"
+            },
+            {
+              "usage": {
+                "elapsed_ms": 3305.7,
+                "prompt_sha256": "a2a692f5830d2bb6fc695ef46cde0d63b8e2295a7317ee433a1bea7e71d87c63",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 586,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 268,
+                "load_duration_ns": 126862424
+              },
+              "validation_error": "constant predicates are not useful candidates"
+            }
+          ],
+          "unmeasured": false
+        }
+      ]
+    },
+    {
+      "checkpoint": "reports/judiciary_federal_retry_checkpoint.json",
+      "sha256": "3f5ba8a33c9256411524a8dce1f32b2f95be8f225162123c65603a191901b31a",
+      "model": "qwen3:8b",
+      "rows": [
+        {
+          "name": "judiciary-federal-68a-bail",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2358.61,
+                "prompt_sha256": "1118f0fa8aee5b152ccc75597aa38de0d71acbb032d80d5c58f858f0ac6f78be",
+                "prompt_variant": "boolean-line-enum-v1",
+                "prompt_tokens": 585,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 207,
+                "load_duration_ns": 132004990,
+                "input_vocabulary": [
+                  "section_applies",
+                  "federal_court_specified",
+                  "qualifying_bail_power"
+                ]
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "judiciary-federal-68c-scope",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2757.23,
+                "prompt_sha256": "1817760c71c2b70c89cba2c860328649d6aba05d39e278f246ef6d0e6e0e6275",
+                "prompt_variant": "boolean-line-enum-v1",
+                "prompt_tokens": 591,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 241,
+                "load_duration_ns": 129855239,
+                "input_vocabulary": [
+                  "commonwealth_offence",
+                  "indictable_offence",
+                  "federal_trial_jurisdiction",
+                  "qualifying_proceedings"
+                ]
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "judiciary-federal-68c-filing",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 3035.21,
+                "prompt_sha256": "051bdfeda249dc2f19bc39210c19ec64db53665bc2e5d845b0e880a078b28122",
+                "prompt_variant": "boolean-line-enum-v1",
+                "prompt_tokens": 495,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 234,
+                "load_duration_ns": 134489058,
+                "input_vocabulary": [
+                  "section_applies",
+                  "primary_proceedings",
+                  "committal_order",
+                  "indictment_filed"
+                ]
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "judiciary-federal-68d-appeal",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2554.26,
+                "prompt_sha256": "435d3d8845da5411f7120caf8c772e674377b79569d32149c6e2e97bbb77085d",
+                "prompt_variant": "boolean-line-enum-v1",
+                "prompt_tokens": 629,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 220,
+                "load_duration_ns": 130638921,
+                "input_vocabulary": [
+                  "section_applies",
+                  "criminal_appeal",
+                  "corresponding_primary_proceedings"
+                ]
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "judiciary-federal-70-priority",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2166.65,
+                "prompt_sha256": "76946a29811006536b31e2c4183826db35b2d61be2db0ef95c3545d506a23c2e",
+                "prompt_variant": "boolean-line-enum-v1",
+                "prompt_tokens": 347,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 195,
+                "load_duration_ns": 126161824,
+                "input_vocabulary": [
+                  "section_seventy_applies",
+                  "section_68c_or_68d_override"
+                ]
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        }
+      ]
+    }
+  ],
+  "attempt_count": 40,
+  "usage": {
+    "prompt_tokens": {
+      "sum": 22675,
+      "missing": 0
+    },
+    "generated_tokens": {
+      "sum": 9951,
+      "missing": 0
+    },
+    "elapsed_ms": {
+      "sum": 118980.13,
+      "missing": 0
+    }
+  },
+  "unmeasured_failed_jobs": 0,
+  "limits": "Counts cover recorded attempts in these checkpoints. Reused drafts add no new usage. Network failures may lack telemetry."
+}

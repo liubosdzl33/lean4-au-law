@@ -1,0 +1,113 @@
+{
+  "source_key": "judiciary-act-1903",
+  "version_id": "C2024C00864",
+  "source_sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163",
+  "provision": "68B",
+  "provision_key": "v3:6c19897c6c2fceb01f75b0831cb424b7315c1e8a054432117a68a054efda8ce7",
+  "provision_sha256": "d03332bda28669a75d4735f1ca87d9366f66375da12303c0060526c7bdbb2f1b",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "68B": {
+      "start": 0,
+      "end": 898,
+      "sha256": "d03332bda28669a75d4735f1ca87d9366f66375da12303c0060526c7bdbb2f1b"
+    },
+    "68B(1)": {
+      "start": 152,
+      "end": 834,
+      "sha256": "b5f8984bff6285254da2d24a140f35d015995378fc008a86daf32d61af1ac29a"
+    },
+    "68B(2)": {
+      "start": 834,
+      "end": 898,
+      "sha256": "2432d4b81085fa2da41bec39988ef9e634432c5bddfe65151ae0e5f829582c7a"
+    }
+  },
+  "rules": [
+    {
+      "id": "judicial_federal_state_procedure",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "commonwealthCharge",
+        "stateJurisdiction",
+        "stateProceedings"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "commonwealthCharge"
+          },
+          {
+            "var": "stateJurisdiction"
+          },
+          {
+            "var": "stateProceedings"
+          }
+        ]
+      },
+      "review_note": "Section 68(1) applies to the qualifying State or Territory proceedings even if the Federal Court also has jurisdiction.",
+      "passage_ids": [
+        "68B",
+        "68B(1)"
+      ]
+    },
+    {
+      "id": "judicial_federal_federal_procedure",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "commonwealthCharge",
+        "stateJurisdiction",
+        "federalJurisdiction",
+        "federalProceedings"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "commonwealthCharge"
+          },
+          {
+            "var": "stateJurisdiction"
+          },
+          {
+            "var": "federalJurisdiction"
+          },
+          {
+            "var": "federalProceedings"
+          }
+        ]
+      },
+      "review_note": "Section 68(1) also applies to the Federal Court proceedings in the stated circumstances, subject to sections 68C and 68D.",
+      "passage_ids": [
+        "68B",
+        "68B(1)"
+      ]
+    },
+    {
+      "id": "judicial_federal_adjustment_priority",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "federalProceedings",
+        "section68COr68DApplies"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "federalProceedings"
+          },
+          {
+            "var": "section68COr68DApplies"
+          }
+        ]
+      },
+      "review_note": "Paragraph 68B(1)(b) operates subject to sections 68C and 68D.",
+      "passage_ids": [
+        "68B",
+        "68B(2)"
+      ]
+    }
+  ]
+}

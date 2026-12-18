@@ -1,0 +1,449 @@
+{
+  "source_key": "judiciary-act-1903",
+  "version_id": "C2024C00864",
+  "source_sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163",
+  "provision": "68C",
+  "provision_key": "v3:a91bec6746b74238ce46d3b4d7081101f4d510575bf844dbfadf4b26cdfe843c",
+  "provision_sha256": "1b3691541bfa6b8cdba74f3d342690ad04d728899fb1404aaa6586b4c0876cd8",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "68C": {
+      "start": 0,
+      "end": 4341,
+      "sha256": "1b3691541bfa6b8cdba74f3d342690ad04d728899fb1404aaa6586b4c0876cd8"
+    },
+    "68C(1)": {
+      "start": 121,
+      "end": 1049,
+      "sha256": "3e7366a19f638d42cbc68094811c77b5df8591e92f98b804e8c239cfa67b9aa6"
+    },
+    "68C(2)": {
+      "start": 1049,
+      "end": 1732,
+      "sha256": "0c6a3644701a714294995e0f45b619613a954df4544bf2954e8f17d03191f809"
+    },
+    "68C(3)": {
+      "start": 1732,
+      "end": 1956,
+      "sha256": "f607968389a0084e65af6761b61e59971f476180e8edcb6f05d8728ee7276512"
+    },
+    "68C(4)": {
+      "start": 1956,
+      "end": 2111,
+      "sha256": "1ae1dd94ca1b62be6fe131bb77dacae328c9f9c1c92052c8a9d1ed631ae7f8a6"
+    },
+    "68C(5)": {
+      "start": 2111,
+      "end": 3576,
+      "sha256": "73acdca4c3ceff81f15f339bc1018348ef74d713e61ad8c40364a725791f9a54"
+    },
+    "68C(6)": {
+      "start": 3576,
+      "end": 3849,
+      "sha256": "ffb0d714be3a93007092aa60f1acb89b471b497d947e87fecf4d4b79aad48249"
+    },
+    "68C(7)": {
+      "start": 3849,
+      "end": 4121,
+      "sha256": "997b89ac2ba4ae885143266b95be2d75482fb1fb5396630ec44e91aeab9b39b5"
+    },
+    "68C(8)": {
+      "start": 4121,
+      "end": 4341,
+      "sha256": "0d336f63888bb517276d13273b6b20277bd942beb99d9d763a7c1ea794af5119"
+    }
+  },
+  "rules": [
+    {
+      "id": "judicial_federal_indictable_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "section68Offence",
+        "indictable",
+        "federalTrialJurisdiction",
+        "qualifyingProceedings"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "section68Offence"
+          },
+          {
+            "var": "indictable"
+          },
+          {
+            "var": "federalTrialJurisdiction"
+          },
+          {
+            "var": "qualifyingProceedings"
+          }
+        ]
+      },
+      "review_note": "Section 68C applies to the specified primary, appeal, stated-case, reserved-question and referred proceedings for an indictable offence.",
+      "passage_ids": [
+        "68C",
+        "68C(1)"
+      ]
+    },
+    {
+      "id": "judicial_federal_venue_committal",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "sectionApplies",
+        "primaryProceedings",
+        "committalOrder"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "sectionApplies"
+          },
+          {
+            "var": "primaryProceedings"
+          },
+          {
+            "var": "committalOrder"
+          }
+        ]
+      },
+      "review_note": "Where the qualifying primary proceedings include appearance under the committal order, the specified State or Territory is the default hearing place.",
+      "passage_ids": [
+        "68C",
+        "68C(2)"
+      ]
+    },
+    {
+      "id": "judicial_federal_venue_filing",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "sectionApplies",
+        "primaryProceedings",
+        "committalOrder",
+        "indictmentFiledInState"
+      ],
+      "formula": {
+        "and": [
+          {
+            "and": [
+              {
+                "var": "sectionApplies"
+              },
+              {
+                "var": "primaryProceedings"
+              }
+            ]
+          },
+          {
+            "not": {
+              "var": "committalOrder"
+            }
+          },
+          {
+            "var": "indictmentFiledInState"
+          }
+        ]
+      },
+      "review_note": "Absent the paragraph (2)(a) route, the State or Territory where the indictment is filed supplies the default hearing place.",
+      "passage_ids": [
+        "68C",
+        "68C(2)"
+      ]
+    },
+    {
+      "id": "judicial_federal_venue_order",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "sectionApplies",
+        "subsection2Proceedings",
+        "juryEmpanelled"
+      ],
+      "formula": {
+        "and": [
+          {
+            "and": [
+              {
+                "var": "sectionApplies"
+              },
+              {
+                "var": "subsection2Proceedings"
+              }
+            ]
+          },
+          {
+            "not": {
+              "var": "juryEmpanelled"
+            }
+          }
+        ]
+      },
+      "review_note": "Before the jury is empanelled the Federal Court may specify a hearing State or Territory, subject to subsection (4).",
+      "passage_ids": [
+        "68C",
+        "68C(3)"
+      ]
+    },
+    {
+      "id": "judicial_federal_venue_override",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "constitutionOtherwise",
+        "section70Or70AOtherwise"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "constitutionOtherwise"
+          },
+          {
+            "var": "section70Or70AOtherwise"
+          }
+        ]
+      },
+      "review_note": "Subsections (2) and (3) are subject to Constitution section 80 and sections 70 and 70A.",
+      "passage_ids": [
+        "68C",
+        "68C(4)"
+      ]
+    },
+    {
+      "id": "judicial_federal_trial_laws",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "sectionApplies",
+        "primaryProceedings",
+        "sentencingAfterTrial"
+      ],
+      "formula": {
+        "and": [
+          {
+            "and": [
+              {
+                "var": "sectionApplies"
+              },
+              {
+                "var": "primaryProceedings"
+              }
+            ]
+          },
+          {
+            "not": {
+              "var": "sentencingAfterTrial"
+            }
+          }
+        ]
+      },
+      "review_note": "Table item 1 uses the laws of the State or Territory where the Federal Court hears the primary proceedings, other than sentencing after trial.",
+      "passage_ids": [
+        "68C",
+        "68C(5)"
+      ]
+    },
+    {
+      "id": "judicial_federal_sentence_laws",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "sectionApplies",
+        "primaryProceedings",
+        "sentencingAfterTrial"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "sectionApplies"
+          },
+          {
+            "var": "primaryProceedings"
+          },
+          {
+            "var": "sentencingAfterTrial"
+          }
+        ]
+      },
+      "review_note": "Table item 2 uses the laws applying to the trial at its end for sentencing following a Federal Court trial.",
+      "passage_ids": [
+        "68C",
+        "68C(5)"
+      ]
+    },
+    {
+      "id": "judicial_federal_appeal_laws",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "sectionApplies",
+        "criminalAppeal"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "sectionApplies"
+          },
+          {
+            "var": "criminalAppeal"
+          }
+        ]
+      },
+      "review_note": "Table item 3 uses the laws applying to the corresponding primary proceedings at their end.",
+      "passage_ids": [
+        "68C",
+        "68C(5)"
+      ]
+    },
+    {
+      "id": "judicial_federal_case_laws",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "sectionApplies",
+        "caseStatedOrQuestionReserved"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "sectionApplies"
+          },
+          {
+            "var": "caseStatedOrQuestionReserved"
+          }
+        ]
+      },
+      "review_note": "Table item 4 uses the laws applying in the proceedings during which the case was stated or question reserved.",
+      "passage_ids": [
+        "68C",
+        "68C(5)"
+      ]
+    },
+    {
+      "id": "judicial_federal_section30cb_laws",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "sectionApplies",
+        "section30CBProceedings"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "sectionApplies"
+          },
+          {
+            "var": "section30CBProceedings"
+          }
+        ]
+      },
+      "review_note": "Table item 5 uses the laws applying to the corresponding primary proceedings at their end.",
+      "passage_ids": [
+        "68C",
+        "68C(5)"
+      ]
+    },
+    {
+      "id": "judicial_federal_referral_laws",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "sectionApplies",
+        "courtFitnessReferral"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "sectionApplies"
+          },
+          {
+            "var": "courtFitnessReferral"
+          }
+        ]
+      },
+      "review_note": "Table item 6 uses the laws applying in the proceedings during which the court made the referral.",
+      "passage_ids": [
+        "68C",
+        "68C(5)"
+      ]
+    },
+    {
+      "id": "judicial_federal_supreme_rules",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "6",
+      "boolean_inputs": [
+        "sectionApplies",
+        "supremeCriminalRules"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "sectionApplies"
+          },
+          {
+            "var": "supremeCriminalRules"
+          }
+        ]
+      },
+      "review_note": "The applicable laws include Supreme Court rules applying to criminal proceedings and exclude rules of other State or Territory courts.",
+      "passage_ids": [
+        "68C",
+        "68C(6)"
+      ]
+    },
+    {
+      "id": "judicial_federal_court_reference",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "7",
+      "boolean_inputs": [
+        "sectionApplies",
+        "supremeCourtReference"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "sectionApplies"
+          },
+          {
+            "var": "supremeCourtReference"
+          }
+        ]
+      },
+      "review_note": "Qualifying references to the Supreme Court, including references to a court that include it, are read as references to the Federal Court.",
+      "passage_ids": [
+        "68C",
+        "68C(7)"
+      ]
+    },
+    {
+      "id": "judicial_federal_law_compatible",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "8",
+      "boolean_inputs": [
+        "sectionApplies",
+        "consistentCommonwealthLaw",
+        "consistentFederalRules"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "sectionApplies"
+          },
+          {
+            "var": "consistentCommonwealthLaw"
+          },
+          {
+            "var": "consistentFederalRules"
+          }
+        ]
+      },
+      "review_note": "State or Territory laws apply only to the extent consistent with Commonwealth laws and Federal Court Rules.",
+      "passage_ids": [
+        "68C",
+        "68C(8)"
+      ]
+    }
+  ]
+}

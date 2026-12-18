@@ -1,0 +1,95 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T10:54:59.117372+00:00",
+  "source": {
+    "key": "judiciary-act-1903",
+    "title": "Judiciary Act 1903",
+    "version_id": "C2024C00864",
+    "url": "https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub",
+    "sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163"
+  },
+  "provision": "68B",
+  "provision_key": "v3:6c19897c6c2fceb01f75b0831cb424b7315c1e8a054432117a68a054efda8ce7",
+  "locator": "Part X — Criminal jurisdiction / Division 1 — Application of laws / section 68B Application of State and Territory laws if Federal Court of Australia and State or Territory court both have jurisdiction in relation to an offence",
+  "extractor_version": 5,
+  "provision_sha256": "d03332bda28669a75d4735f1ca87d9366f66375da12303c0060526c7bdbb2f1b",
+  "focus": "2",
+  "focus_span": {
+    "start": 834,
+    "end": 898,
+    "sha256": "2432d4b81085fa2da41bec39988ef9e634432c5bddfe65151ae0e5f829582c7a"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "What qualifications apply to paragraph 68B(1)(b)? Name the rule judiciary_federal_68b_priority.",
+  "usage": {
+    "elapsed_ms": 2057.23,
+    "prompt_sha256": "b738accef711b8fe0292aa245ed9bf4a7e6c599280f2a96bf03fa7e10a90e7a2",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 340,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 196,
+    "load_duration_ns": 132506991
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2057.23,
+        "prompt_sha256": "b738accef711b8fe0292aa245ed9bf4a7e6c599280f2a96bf03fa7e10a90e7a2",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 340,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 196,
+        "load_duration_ns": 132506991
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "judiciary_federal_68b_priority",
+    "meaning": "true means the federal court has priority in cases where both federal and state/territory courts have jurisdiction",
+    "inputs": [
+      "federal_court_has_jurisdiction",
+      "state_or_territory_court_has_jurisdiction"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "federal_court_has_jurisdiction",
+          "value": true
+        },
+        {
+          "input": "state_or_territory_court_has_jurisdiction",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the specific conditions of sections 68C and 68D",
+      "does not model the nature of the offence",
+      "does not model the exact priority rules beyond the general statement in subsection (2)"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "federal_court_has_jurisdiction"
+      },
+      {
+        "var": "state_or_territory_court_has_jurisdiction"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 834,
+    "end": 898,
+    "sha256": "2432d4b81085fa2da41bec39988ef9e634432c5bddfe65151ae0e5f829582c7a"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

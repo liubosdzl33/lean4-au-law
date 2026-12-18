@@ -206042,6 +206042,1010 @@
       "excerpt_sha256": "bca3964c42269c0df6f79ce49eeba35537b7797baacca2bd1271fc7d722d1401",
       "reviewed_on": "2026-12-18",
       "locator": "Part XI — Supplementary provisions / Division 2 — Application of laws / section 80 Common law to govern"
+    },
+    {
+      "id": "judicial_federal_both_trial_courts",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 68A applies where both the Federal Court and a State or Territory court have trial jurisdiction on indictment for the Commonwealth offence.",
+      "boolean_inputs": [
+        "federalTrialJurisdiction",
+        "stateTrialJurisdiction",
+        "commonwealthIndictable"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "federalTrialJurisdiction"
+          },
+          {
+            "var": "stateTrialJurisdiction"
+          },
+          {
+            "var": "commonwealthIndictable"
+          }
+        ]
+      },
+      "source_key": "judiciary-act-1903",
+      "provision": "68A",
+      "provision_key": "v3:f67015021313784aab710515b9dc1d1e7e258dcb614e260feff28ca9fac5cd20",
+      "extractor_version": 5,
+      "excerpt_sha256": "7399ebde325ed223ee10f2a36658f0783bc42724f2d0fef792f5546e349100db",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part X — Criminal jurisdiction / Division 1 — Application of laws / section 68A Committals jurisdiction if both Federal Court of Australia and State or Territory court have jurisdiction in relation to indictable offence / subsection (1)"
+    },
+    {
+      "id": "judicial_federal_commit_trial",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A qualifying State or Territory committals court may commit for trial to either trial court, subject to subsections (3) and (4).",
+      "boolean_inputs": [
+        "sectionApplies",
+        "committalJurisdiction"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "sectionApplies"
+          },
+          {
+            "var": "committalJurisdiction"
+          }
+        ]
+      },
+      "source_key": "judiciary-act-1903",
+      "provision": "68A",
+      "provision_key": "v3:f67015021313784aab710515b9dc1d1e7e258dcb614e260feff28ca9fac5cd20",
+      "extractor_version": 5,
+      "excerpt_sha256": "7399ebde325ed223ee10f2a36658f0783bc42724f2d0fef792f5546e349100db",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part X — Criminal jurisdiction / Division 1 — Application of laws / section 68A Committals jurisdiction if both Federal Court of Australia and State or Territory court have jurisdiction in relation to indictable offence / subsection (2)"
+    },
+    {
+      "id": "judicial_federal_commit_sentence",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The qualifying committals court may commit for sentencing to either trial court following a guilty plea, subject to subsections (3) and (4).",
+      "boolean_inputs": [
+        "sectionApplies",
+        "committalJurisdiction",
+        "guiltyPlea"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "sectionApplies"
+          },
+          {
+            "var": "committalJurisdiction"
+          },
+          {
+            "var": "guiltyPlea"
+          }
+        ]
+      },
+      "source_key": "judiciary-act-1903",
+      "provision": "68A",
+      "provision_key": "v3:f67015021313784aab710515b9dc1d1e7e258dcb614e260feff28ca9fac5cd20",
+      "extractor_version": 5,
+      "excerpt_sha256": "7399ebde325ed223ee10f2a36658f0783bc42724f2d0fef792f5546e349100db",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part X — Criminal jurisdiction / Division 1 — Application of laws / section 68A Committals jurisdiction if both Federal Court of Australia and State or Territory court have jurisdiction in relation to indictable offence / subsection (2)"
+    },
+    {
+      "id": "judicial_federal_invite_dpp",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The committals court must invite the Director of Public Prosecutions to suggest a court, even if the Director is not a party.",
+      "boolean_inputs": [
+        "sectionApplies",
+        "charged",
+        "endOfProceedings",
+        "proposesCommittal"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "sectionApplies"
+          },
+          {
+            "var": "charged"
+          },
+          {
+            "var": "endOfProceedings"
+          },
+          {
+            "var": "proposesCommittal"
+          }
+        ]
+      },
+      "source_key": "judiciary-act-1903",
+      "provision": "68A",
+      "provision_key": "v3:f67015021313784aab710515b9dc1d1e7e258dcb614e260feff28ca9fac5cd20",
+      "extractor_version": 5,
+      "excerpt_sha256": "7399ebde325ed223ee10f2a36658f0783bc42724f2d0fef792f5546e349100db",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part X — Criminal jurisdiction / Division 1 — Application of laws / section 68A Committals jurisdiction if both Federal Court of Australia and State or Territory court have jurisdiction in relation to indictable offence / subsection (3)"
+    },
+    {
+      "id": "judicial_federal_consider_dpp",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "When making the order the court must consider specifying the court suggested by the Director.",
+      "boolean_inputs": [
+        "sectionApplies",
+        "makingCommittalOrder",
+        "dppSuggestedCourt"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "sectionApplies"
+          },
+          {
+            "var": "makingCommittalOrder"
+          },
+          {
+            "var": "dppSuggestedCourt"
+          }
+        ]
+      },
+      "source_key": "judiciary-act-1903",
+      "provision": "68A",
+      "provision_key": "v3:f67015021313784aab710515b9dc1d1e7e258dcb614e260feff28ca9fac5cd20",
+      "extractor_version": 5,
+      "excerpt_sha256": "7399ebde325ed223ee10f2a36658f0783bc42724f2d0fef792f5546e349100db",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part X — Criminal jurisdiction / Division 1 — Application of laws / section 68A Committals jurisdiction if both Federal Court of Australia and State or Territory court have jurisdiction in relation to indictable offence / subsection (4)"
+    },
+    {
+      "id": "judicial_federal_bail_extension",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A qualifying State or Territory bail power extends to appearance before the Federal Court where the committal order specifies that Court.",
+      "boolean_inputs": [
+        "federalCourtSpecified",
+        "qualifyingStateBailPower"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "federalCourtSpecified"
+          },
+          {
+            "var": "qualifyingStateBailPower"
+          }
+        ]
+      },
+      "source_key": "judiciary-act-1903",
+      "provision": "68A",
+      "provision_key": "v3:f67015021313784aab710515b9dc1d1e7e258dcb614e260feff28ca9fac5cd20",
+      "extractor_version": 5,
+      "excerpt_sha256": "7399ebde325ed223ee10f2a36658f0783bc42724f2d0fef792f5546e349100db",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part X — Criminal jurisdiction / Division 1 — Application of laws / section 68A Committals jurisdiction if both Federal Court of Australia and State or Territory court have jurisdiction in relation to indictable offence / subsection (5)"
+    },
+    {
+      "id": "judicial_federal_fitness_reference",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For the specified Crimes Act reference the relevant court can be either court to which proceedings could have been referred.",
+      "boolean_inputs": [
+        "sectionApplies",
+        "fitnessQuestion",
+        "qualifyingReference"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "sectionApplies"
+          },
+          {
+            "var": "fitnessQuestion"
+          },
+          {
+            "var": "qualifyingReference"
+          }
+        ]
+      },
+      "source_key": "judiciary-act-1903",
+      "provision": "68A",
+      "provision_key": "v3:f67015021313784aab710515b9dc1d1e7e258dcb614e260feff28ca9fac5cd20",
+      "extractor_version": 5,
+      "excerpt_sha256": "7399ebde325ed223ee10f2a36658f0783bc42724f2d0fef792f5546e349100db",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part X — Criminal jurisdiction / Division 1 — Application of laws / section 68A Committals jurisdiction if both Federal Court of Australia and State or Territory court have jurisdiction in relation to indictable offence / subsection (6)"
+    },
+    {
+      "id": "judicial_federal_state_procedure",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 68(1) applies to the qualifying State or Territory proceedings even if the Federal Court also has jurisdiction.",
+      "boolean_inputs": [
+        "commonwealthCharge",
+        "stateJurisdiction",
+        "stateProceedings"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "commonwealthCharge"
+          },
+          {
+            "var": "stateJurisdiction"
+          },
+          {
+            "var": "stateProceedings"
+          }
+        ]
+      },
+      "source_key": "judiciary-act-1903",
+      "provision": "68B",
+      "provision_key": "v3:6c19897c6c2fceb01f75b0831cb424b7315c1e8a054432117a68a054efda8ce7",
+      "extractor_version": 5,
+      "excerpt_sha256": "d03332bda28669a75d4735f1ca87d9366f66375da12303c0060526c7bdbb2f1b",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part X — Criminal jurisdiction / Division 1 — Application of laws / section 68B Application of State and Territory laws if Federal Court of Australia and State or Territory court both have jurisdiction in relation to an offence / subsection (1)"
+    },
+    {
+      "id": "judicial_federal_federal_procedure",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 68(1) also applies to the Federal Court proceedings in the stated circumstances, subject to sections 68C and 68D.",
+      "boolean_inputs": [
+        "commonwealthCharge",
+        "stateJurisdiction",
+        "federalJurisdiction",
+        "federalProceedings"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "commonwealthCharge"
+          },
+          {
+            "var": "stateJurisdiction"
+          },
+          {
+            "var": "federalJurisdiction"
+          },
+          {
+            "var": "federalProceedings"
+          }
+        ]
+      },
+      "source_key": "judiciary-act-1903",
+      "provision": "68B",
+      "provision_key": "v3:6c19897c6c2fceb01f75b0831cb424b7315c1e8a054432117a68a054efda8ce7",
+      "extractor_version": 5,
+      "excerpt_sha256": "d03332bda28669a75d4735f1ca87d9366f66375da12303c0060526c7bdbb2f1b",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part X — Criminal jurisdiction / Division 1 — Application of laws / section 68B Application of State and Territory laws if Federal Court of Australia and State or Territory court both have jurisdiction in relation to an offence / subsection (1)"
+    },
+    {
+      "id": "judicial_federal_adjustment_priority",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph 68B(1)(b) operates subject to sections 68C and 68D.",
+      "boolean_inputs": [
+        "federalProceedings",
+        "section68COr68DApplies"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "federalProceedings"
+          },
+          {
+            "var": "section68COr68DApplies"
+          }
+        ]
+      },
+      "source_key": "judiciary-act-1903",
+      "provision": "68B",
+      "provision_key": "v3:6c19897c6c2fceb01f75b0831cb424b7315c1e8a054432117a68a054efda8ce7",
+      "extractor_version": 5,
+      "excerpt_sha256": "d03332bda28669a75d4735f1ca87d9366f66375da12303c0060526c7bdbb2f1b",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part X — Criminal jurisdiction / Division 1 — Application of laws / section 68B Application of State and Territory laws if Federal Court of Australia and State or Territory court both have jurisdiction in relation to an offence / subsection (2)"
+    },
+    {
+      "id": "judicial_federal_indictable_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 68C applies to the specified primary, appeal, stated-case, reserved-question and referred proceedings for an indictable offence.",
+      "boolean_inputs": [
+        "section68Offence",
+        "indictable",
+        "federalTrialJurisdiction",
+        "qualifyingProceedings"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "section68Offence"
+          },
+          {
+            "var": "indictable"
+          },
+          {
+            "var": "federalTrialJurisdiction"
+          },
+          {
+            "var": "qualifyingProceedings"
+          }
+        ]
+      },
+      "source_key": "judiciary-act-1903",
+      "provision": "68C",
+      "provision_key": "v3:a91bec6746b74238ce46d3b4d7081101f4d510575bf844dbfadf4b26cdfe843c",
+      "extractor_version": 5,
+      "excerpt_sha256": "1b3691541bfa6b8cdba74f3d342690ad04d728899fb1404aaa6586b4c0876cd8",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part X — Criminal jurisdiction / Division 1 — Application of laws / section 68C Adjustments to State and Territory laws applying to indictable primary proceedings before Federal Court of Australia / subsection (1)"
+    },
+    {
+      "id": "judicial_federal_venue_committal",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Where the qualifying primary proceedings include appearance under the committal order, the specified State or Territory is the default hearing place.",
+      "boolean_inputs": [
+        "sectionApplies",
+        "primaryProceedings",
+        "committalOrder"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "sectionApplies"
+          },
+          {
+            "var": "primaryProceedings"
+          },
+          {
+            "var": "committalOrder"
+          }
+        ]
+      },
+      "source_key": "judiciary-act-1903",
+      "provision": "68C",
+      "provision_key": "v3:a91bec6746b74238ce46d3b4d7081101f4d510575bf844dbfadf4b26cdfe843c",
+      "extractor_version": 5,
+      "excerpt_sha256": "1b3691541bfa6b8cdba74f3d342690ad04d728899fb1404aaa6586b4c0876cd8",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part X — Criminal jurisdiction / Division 1 — Application of laws / section 68C Adjustments to State and Territory laws applying to indictable primary proceedings before Federal Court of Australia / subsection (2)"
+    },
+    {
+      "id": "judicial_federal_venue_filing",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Absent the paragraph (2)(a) route, the State or Territory where the indictment is filed supplies the default hearing place.",
+      "boolean_inputs": [
+        "sectionApplies",
+        "primaryProceedings",
+        "committalOrder",
+        "indictmentFiledInState"
+      ],
+      "formula": {
+        "and": [
+          {
+            "and": [
+              {
+                "var": "sectionApplies"
+              },
+              {
+                "var": "primaryProceedings"
+              }
+            ]
+          },
+          {
+            "not": {
+              "var": "committalOrder"
+            }
+          },
+          {
+            "var": "indictmentFiledInState"
+          }
+        ]
+      },
+      "source_key": "judiciary-act-1903",
+      "provision": "68C",
+      "provision_key": "v3:a91bec6746b74238ce46d3b4d7081101f4d510575bf844dbfadf4b26cdfe843c",
+      "extractor_version": 5,
+      "excerpt_sha256": "1b3691541bfa6b8cdba74f3d342690ad04d728899fb1404aaa6586b4c0876cd8",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part X — Criminal jurisdiction / Division 1 — Application of laws / section 68C Adjustments to State and Territory laws applying to indictable primary proceedings before Federal Court of Australia / subsection (2)"
+    },
+    {
+      "id": "judicial_federal_venue_order",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Before the jury is empanelled the Federal Court may specify a hearing State or Territory, subject to subsection (4).",
+      "boolean_inputs": [
+        "sectionApplies",
+        "subsection2Proceedings",
+        "juryEmpanelled"
+      ],
+      "formula": {
+        "and": [
+          {
+            "and": [
+              {
+                "var": "sectionApplies"
+              },
+              {
+                "var": "subsection2Proceedings"
+              }
+            ]
+          },
+          {
+            "not": {
+              "var": "juryEmpanelled"
+            }
+          }
+        ]
+      },
+      "source_key": "judiciary-act-1903",
+      "provision": "68C",
+      "provision_key": "v3:a91bec6746b74238ce46d3b4d7081101f4d510575bf844dbfadf4b26cdfe843c",
+      "extractor_version": 5,
+      "excerpt_sha256": "1b3691541bfa6b8cdba74f3d342690ad04d728899fb1404aaa6586b4c0876cd8",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part X — Criminal jurisdiction / Division 1 — Application of laws / section 68C Adjustments to State and Territory laws applying to indictable primary proceedings before Federal Court of Australia / subsection (3)"
+    },
+    {
+      "id": "judicial_federal_venue_override",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsections (2) and (3) are subject to Constitution section 80 and sections 70 and 70A.",
+      "boolean_inputs": [
+        "constitutionOtherwise",
+        "section70Or70AOtherwise"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "constitutionOtherwise"
+          },
+          {
+            "var": "section70Or70AOtherwise"
+          }
+        ]
+      },
+      "source_key": "judiciary-act-1903",
+      "provision": "68C",
+      "provision_key": "v3:a91bec6746b74238ce46d3b4d7081101f4d510575bf844dbfadf4b26cdfe843c",
+      "extractor_version": 5,
+      "excerpt_sha256": "1b3691541bfa6b8cdba74f3d342690ad04d728899fb1404aaa6586b4c0876cd8",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part X — Criminal jurisdiction / Division 1 — Application of laws / section 68C Adjustments to State and Territory laws applying to indictable primary proceedings before Federal Court of Australia / subsection (4)"
+    },
+    {
+      "id": "judicial_federal_trial_laws",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Table item 1 uses the laws of the State or Territory where the Federal Court hears the primary proceedings, other than sentencing after trial.",
+      "boolean_inputs": [
+        "sectionApplies",
+        "primaryProceedings",
+        "sentencingAfterTrial"
+      ],
+      "formula": {
+        "and": [
+          {
+            "and": [
+              {
+                "var": "sectionApplies"
+              },
+              {
+                "var": "primaryProceedings"
+              }
+            ]
+          },
+          {
+            "not": {
+              "var": "sentencingAfterTrial"
+            }
+          }
+        ]
+      },
+      "source_key": "judiciary-act-1903",
+      "provision": "68C",
+      "provision_key": "v3:a91bec6746b74238ce46d3b4d7081101f4d510575bf844dbfadf4b26cdfe843c",
+      "extractor_version": 5,
+      "excerpt_sha256": "1b3691541bfa6b8cdba74f3d342690ad04d728899fb1404aaa6586b4c0876cd8",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part X — Criminal jurisdiction / Division 1 — Application of laws / section 68C Adjustments to State and Territory laws applying to indictable primary proceedings before Federal Court of Australia / subsection (5)"
+    },
+    {
+      "id": "judicial_federal_sentence_laws",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Table item 2 uses the laws applying to the trial at its end for sentencing following a Federal Court trial.",
+      "boolean_inputs": [
+        "sectionApplies",
+        "primaryProceedings",
+        "sentencingAfterTrial"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "sectionApplies"
+          },
+          {
+            "var": "primaryProceedings"
+          },
+          {
+            "var": "sentencingAfterTrial"
+          }
+        ]
+      },
+      "source_key": "judiciary-act-1903",
+      "provision": "68C",
+      "provision_key": "v3:a91bec6746b74238ce46d3b4d7081101f4d510575bf844dbfadf4b26cdfe843c",
+      "extractor_version": 5,
+      "excerpt_sha256": "1b3691541bfa6b8cdba74f3d342690ad04d728899fb1404aaa6586b4c0876cd8",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part X — Criminal jurisdiction / Division 1 — Application of laws / section 68C Adjustments to State and Territory laws applying to indictable primary proceedings before Federal Court of Australia / subsection (5)"
+    },
+    {
+      "id": "judicial_federal_appeal_laws",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Table item 3 uses the laws applying to the corresponding primary proceedings at their end.",
+      "boolean_inputs": [
+        "sectionApplies",
+        "criminalAppeal"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "sectionApplies"
+          },
+          {
+            "var": "criminalAppeal"
+          }
+        ]
+      },
+      "source_key": "judiciary-act-1903",
+      "provision": "68C",
+      "provision_key": "v3:a91bec6746b74238ce46d3b4d7081101f4d510575bf844dbfadf4b26cdfe843c",
+      "extractor_version": 5,
+      "excerpt_sha256": "1b3691541bfa6b8cdba74f3d342690ad04d728899fb1404aaa6586b4c0876cd8",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part X — Criminal jurisdiction / Division 1 — Application of laws / section 68C Adjustments to State and Territory laws applying to indictable primary proceedings before Federal Court of Australia / subsection (5)"
+    },
+    {
+      "id": "judicial_federal_case_laws",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Table item 4 uses the laws applying in the proceedings during which the case was stated or question reserved.",
+      "boolean_inputs": [
+        "sectionApplies",
+        "caseStatedOrQuestionReserved"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "sectionApplies"
+          },
+          {
+            "var": "caseStatedOrQuestionReserved"
+          }
+        ]
+      },
+      "source_key": "judiciary-act-1903",
+      "provision": "68C",
+      "provision_key": "v3:a91bec6746b74238ce46d3b4d7081101f4d510575bf844dbfadf4b26cdfe843c",
+      "extractor_version": 5,
+      "excerpt_sha256": "1b3691541bfa6b8cdba74f3d342690ad04d728899fb1404aaa6586b4c0876cd8",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part X — Criminal jurisdiction / Division 1 — Application of laws / section 68C Adjustments to State and Territory laws applying to indictable primary proceedings before Federal Court of Australia / subsection (5)"
+    },
+    {
+      "id": "judicial_federal_section30cb_laws",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Table item 5 uses the laws applying to the corresponding primary proceedings at their end.",
+      "boolean_inputs": [
+        "sectionApplies",
+        "section30CBProceedings"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "sectionApplies"
+          },
+          {
+            "var": "section30CBProceedings"
+          }
+        ]
+      },
+      "source_key": "judiciary-act-1903",
+      "provision": "68C",
+      "provision_key": "v3:a91bec6746b74238ce46d3b4d7081101f4d510575bf844dbfadf4b26cdfe843c",
+      "extractor_version": 5,
+      "excerpt_sha256": "1b3691541bfa6b8cdba74f3d342690ad04d728899fb1404aaa6586b4c0876cd8",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part X — Criminal jurisdiction / Division 1 — Application of laws / section 68C Adjustments to State and Territory laws applying to indictable primary proceedings before Federal Court of Australia / subsection (5)"
+    },
+    {
+      "id": "judicial_federal_referral_laws",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Table item 6 uses the laws applying in the proceedings during which the court made the referral.",
+      "boolean_inputs": [
+        "sectionApplies",
+        "courtFitnessReferral"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "sectionApplies"
+          },
+          {
+            "var": "courtFitnessReferral"
+          }
+        ]
+      },
+      "source_key": "judiciary-act-1903",
+      "provision": "68C",
+      "provision_key": "v3:a91bec6746b74238ce46d3b4d7081101f4d510575bf844dbfadf4b26cdfe843c",
+      "extractor_version": 5,
+      "excerpt_sha256": "1b3691541bfa6b8cdba74f3d342690ad04d728899fb1404aaa6586b4c0876cd8",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part X — Criminal jurisdiction / Division 1 — Application of laws / section 68C Adjustments to State and Territory laws applying to indictable primary proceedings before Federal Court of Australia / subsection (5)"
+    },
+    {
+      "id": "judicial_federal_supreme_rules",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The applicable laws include Supreme Court rules applying to criminal proceedings and exclude rules of other State or Territory courts.",
+      "boolean_inputs": [
+        "sectionApplies",
+        "supremeCriminalRules"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "sectionApplies"
+          },
+          {
+            "var": "supremeCriminalRules"
+          }
+        ]
+      },
+      "source_key": "judiciary-act-1903",
+      "provision": "68C",
+      "provision_key": "v3:a91bec6746b74238ce46d3b4d7081101f4d510575bf844dbfadf4b26cdfe843c",
+      "extractor_version": 5,
+      "excerpt_sha256": "1b3691541bfa6b8cdba74f3d342690ad04d728899fb1404aaa6586b4c0876cd8",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part X — Criminal jurisdiction / Division 1 — Application of laws / section 68C Adjustments to State and Territory laws applying to indictable primary proceedings before Federal Court of Australia / subsection (6)"
+    },
+    {
+      "id": "judicial_federal_court_reference",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Qualifying references to the Supreme Court, including references to a court that include it, are read as references to the Federal Court.",
+      "boolean_inputs": [
+        "sectionApplies",
+        "supremeCourtReference"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "sectionApplies"
+          },
+          {
+            "var": "supremeCourtReference"
+          }
+        ]
+      },
+      "source_key": "judiciary-act-1903",
+      "provision": "68C",
+      "provision_key": "v3:a91bec6746b74238ce46d3b4d7081101f4d510575bf844dbfadf4b26cdfe843c",
+      "extractor_version": 5,
+      "excerpt_sha256": "1b3691541bfa6b8cdba74f3d342690ad04d728899fb1404aaa6586b4c0876cd8",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part X — Criminal jurisdiction / Division 1 — Application of laws / section 68C Adjustments to State and Territory laws applying to indictable primary proceedings before Federal Court of Australia / subsection (7)"
+    },
+    {
+      "id": "judicial_federal_law_compatible",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "State or Territory laws apply only to the extent consistent with Commonwealth laws and Federal Court Rules.",
+      "boolean_inputs": [
+        "sectionApplies",
+        "consistentCommonwealthLaw",
+        "consistentFederalRules"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "sectionApplies"
+          },
+          {
+            "var": "consistentCommonwealthLaw"
+          },
+          {
+            "var": "consistentFederalRules"
+          }
+        ]
+      },
+      "source_key": "judiciary-act-1903",
+      "provision": "68C",
+      "provision_key": "v3:a91bec6746b74238ce46d3b4d7081101f4d510575bf844dbfadf4b26cdfe843c",
+      "extractor_version": 5,
+      "excerpt_sha256": "1b3691541bfa6b8cdba74f3d342690ad04d728899fb1404aaa6586b4c0876cd8",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part X — Criminal jurisdiction / Division 1 — Application of laws / section 68C Adjustments to State and Territory laws applying to indictable primary proceedings before Federal Court of Australia / subsection (8)"
+    },
+    {
+      "id": "judicial_federal_summary_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 68D applies to the specified primary, criminal appeal and section 30CA proceedings for a related summary offence.",
+      "boolean_inputs": [
+        "section68Offence",
+        "relatedSummaryOffence",
+        "federalTrialJurisdiction",
+        "qualifyingProceedings"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "section68Offence"
+          },
+          {
+            "var": "relatedSummaryOffence"
+          },
+          {
+            "var": "federalTrialJurisdiction"
+          },
+          {
+            "var": "qualifyingProceedings"
+          }
+        ]
+      },
+      "source_key": "judiciary-act-1903",
+      "provision": "68D",
+      "provision_key": "v3:5dd17708857745593e4856c2c0eeafa55fe88f1ea3d097baf7666e8bc93e4100",
+      "extractor_version": 5,
+      "excerpt_sha256": "bc5f6a54402c919efe422f7b4e9094f90630cef26f2c3e032345f574f8f23676",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part X — Criminal jurisdiction / Division 1 — Application of laws / section 68D Adjustments to State and Territory laws applying to proceedings for related summary offences before Federal Court of Australia / subsection (1)"
+    },
+    {
+      "id": "judicial_federal_summary_primary_laws",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Table item 1 uses the laws of the State or Territory where the Federal Court hears the primary proceedings other than sentencing following trial.",
+      "boolean_inputs": [
+        "sectionApplies",
+        "primaryProceedings",
+        "sentencingAfterTrial"
+      ],
+      "formula": {
+        "and": [
+          {
+            "and": [
+              {
+                "var": "sectionApplies"
+              },
+              {
+                "var": "primaryProceedings"
+              }
+            ]
+          },
+          {
+            "not": {
+              "var": "sentencingAfterTrial"
+            }
+          }
+        ]
+      },
+      "source_key": "judiciary-act-1903",
+      "provision": "68D",
+      "provision_key": "v3:5dd17708857745593e4856c2c0eeafa55fe88f1ea3d097baf7666e8bc93e4100",
+      "extractor_version": 5,
+      "excerpt_sha256": "bc5f6a54402c919efe422f7b4e9094f90630cef26f2c3e032345f574f8f23676",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part X — Criminal jurisdiction / Division 1 — Application of laws / section 68D Adjustments to State and Territory laws applying to proceedings for related summary offences before Federal Court of Australia / subsection (2)"
+    },
+    {
+      "id": "judicial_federal_summary_sentence_laws",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Table item 2 uses the laws applying to the trial at its end for sentencing after trial.",
+      "boolean_inputs": [
+        "sectionApplies",
+        "primaryProceedings",
+        "sentencingAfterTrial"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "sectionApplies"
+          },
+          {
+            "var": "primaryProceedings"
+          },
+          {
+            "var": "sentencingAfterTrial"
+          }
+        ]
+      },
+      "source_key": "judiciary-act-1903",
+      "provision": "68D",
+      "provision_key": "v3:5dd17708857745593e4856c2c0eeafa55fe88f1ea3d097baf7666e8bc93e4100",
+      "extractor_version": 5,
+      "excerpt_sha256": "bc5f6a54402c919efe422f7b4e9094f90630cef26f2c3e032345f574f8f23676",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part X — Criminal jurisdiction / Division 1 — Application of laws / section 68D Adjustments to State and Territory laws applying to proceedings for related summary offences before Federal Court of Australia / subsection (2)"
+    },
+    {
+      "id": "judicial_federal_summary_appeal_laws",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Table item 3 uses the laws applying to the corresponding primary proceedings at their end.",
+      "boolean_inputs": [
+        "sectionApplies",
+        "criminalAppeal"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "sectionApplies"
+          },
+          {
+            "var": "criminalAppeal"
+          }
+        ]
+      },
+      "source_key": "judiciary-act-1903",
+      "provision": "68D",
+      "provision_key": "v3:5dd17708857745593e4856c2c0eeafa55fe88f1ea3d097baf7666e8bc93e4100",
+      "extractor_version": 5,
+      "excerpt_sha256": "bc5f6a54402c919efe422f7b4e9094f90630cef26f2c3e032345f574f8f23676",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part X — Criminal jurisdiction / Division 1 — Application of laws / section 68D Adjustments to State and Territory laws applying to proceedings for related summary offences before Federal Court of Australia / subsection (2)"
+    },
+    {
+      "id": "judicial_federal_summary_case_laws",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Table item 4 uses the laws applying in the proceedings during which the case was stated or question reserved.",
+      "boolean_inputs": [
+        "sectionApplies",
+        "caseStatedOrQuestionReserved"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "sectionApplies"
+          },
+          {
+            "var": "caseStatedOrQuestionReserved"
+          }
+        ]
+      },
+      "source_key": "judiciary-act-1903",
+      "provision": "68D",
+      "provision_key": "v3:5dd17708857745593e4856c2c0eeafa55fe88f1ea3d097baf7666e8bc93e4100",
+      "extractor_version": 5,
+      "excerpt_sha256": "bc5f6a54402c919efe422f7b4e9094f90630cef26f2c3e032345f574f8f23676",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part X — Criminal jurisdiction / Division 1 — Application of laws / section 68D Adjustments to State and Territory laws applying to proceedings for related summary offences before Federal Court of Australia / subsection (2)"
+    },
+    {
+      "id": "judicial_federal_summary_supreme_rules",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Supreme Court criminal rules are included and other State or Territory court rules are excluded.",
+      "boolean_inputs": [
+        "sectionApplies",
+        "supremeCriminalRules"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "sectionApplies"
+          },
+          {
+            "var": "supremeCriminalRules"
+          }
+        ]
+      },
+      "source_key": "judiciary-act-1903",
+      "provision": "68D",
+      "provision_key": "v3:5dd17708857745593e4856c2c0eeafa55fe88f1ea3d097baf7666e8bc93e4100",
+      "extractor_version": 5,
+      "excerpt_sha256": "bc5f6a54402c919efe422f7b4e9094f90630cef26f2c3e032345f574f8f23676",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part X — Criminal jurisdiction / Division 1 — Application of laws / section 68D Adjustments to State and Territory laws applying to proceedings for related summary offences before Federal Court of Australia / subsection (3)"
+    },
+    {
+      "id": "judicial_federal_summary_court_reference",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Qualifying Supreme Court references are read as references to the Federal Court.",
+      "boolean_inputs": [
+        "sectionApplies",
+        "supremeCourtReference"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "sectionApplies"
+          },
+          {
+            "var": "supremeCourtReference"
+          }
+        ]
+      },
+      "source_key": "judiciary-act-1903",
+      "provision": "68D",
+      "provision_key": "v3:5dd17708857745593e4856c2c0eeafa55fe88f1ea3d097baf7666e8bc93e4100",
+      "extractor_version": 5,
+      "excerpt_sha256": "bc5f6a54402c919efe422f7b4e9094f90630cef26f2c3e032345f574f8f23676",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part X — Criminal jurisdiction / Division 1 — Application of laws / section 68D Adjustments to State and Territory laws applying to proceedings for related summary offences before Federal Court of Australia / subsection (4)"
+    },
+    {
+      "id": "judicial_federal_summary_law_compatible",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "State or Territory laws apply only to the extent consistent with Commonwealth laws and Federal Court Rules.",
+      "boolean_inputs": [
+        "sectionApplies",
+        "consistentCommonwealthLaw",
+        "consistentFederalRules"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "sectionApplies"
+          },
+          {
+            "var": "consistentCommonwealthLaw"
+          },
+          {
+            "var": "consistentFederalRules"
+          }
+        ]
+      },
+      "source_key": "judiciary-act-1903",
+      "provision": "68D",
+      "provision_key": "v3:5dd17708857745593e4856c2c0eeafa55fe88f1ea3d097baf7666e8bc93e4100",
+      "extractor_version": 5,
+      "excerpt_sha256": "bc5f6a54402c919efe422f7b4e9094f90630cef26f2c3e032345f574f8f23676",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part X — Criminal jurisdiction / Division 1 — Application of laws / section 68D Adjustments to State and Territory laws applying to proceedings for related summary offences before Federal Court of Australia / subsection (5)"
+    },
+    {
+      "id": "judicial_federal_multi_state",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An offence begun in one State or part of the Commonwealth and completed in another may be dealt with in either, subject to sections 68C and 68D.",
+      "boolean_inputs": [
+        "commonwealthOffence",
+        "begunInOnePlace",
+        "completedInAnother"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "commonwealthOffence"
+          },
+          {
+            "var": "begunInOnePlace"
+          },
+          {
+            "var": "completedInAnother"
+          }
+        ]
+      },
+      "source_key": "judiciary-act-1903",
+      "provision": "70",
+      "provision_key": "v3:c6cadb12e9c96ff499171b3b2dcbe2167841fbc3aa68ce3eb152b44ec6852a65",
+      "extractor_version": 5,
+      "excerpt_sha256": "cc8308d32ffeca96bc2fa458a5f690ccf68f82b3fb8f5cf6f47eb57bc929a825",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part X — Criminal jurisdiction / Division 2 — Indictable offences / section 70 Offences committed in several States / subsection (1)"
+    },
+    {
+      "id": "judicial_federal_multi_state_override",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 70 operates subject to sections 68C and 68D.",
+      "boolean_inputs": [
+        "section70Scope",
+        "section68COr68DOtherwise"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "section70Scope"
+          },
+          {
+            "var": "section68COr68DOtherwise"
+          }
+        ]
+      },
+      "source_key": "judiciary-act-1903",
+      "provision": "70",
+      "provision_key": "v3:c6cadb12e9c96ff499171b3b2dcbe2167841fbc3aa68ce3eb152b44ec6852a65",
+      "extractor_version": 5,
+      "excerpt_sha256": "cc8308d32ffeca96bc2fa458a5f690ccf68f82b3fb8f5cf6f47eb57bc929a825",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part X — Criminal jurisdiction / Division 2 — Indictable offences / section 70 Offences committed in several States / subsection (2)"
     }
   ]
 }

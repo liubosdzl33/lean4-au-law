@@ -1,0 +1,81 @@
+{
+  "source_key": "judiciary-act-1903",
+  "version_id": "C2024C00864",
+  "source_sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163",
+  "provision": "70",
+  "provision_key": "v3:c6cadb12e9c96ff499171b3b2dcbe2167841fbc3aa68ce3eb152b44ec6852a65",
+  "provision_sha256": "cc8308d32ffeca96bc2fa458a5f690ccf68f82b3fb8f5cf6f47eb57bc929a825",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "70": {
+      "start": 0,
+      "end": 392,
+      "sha256": "cc8308d32ffeca96bc2fa458a5f690ccf68f82b3fb8f5cf6f47eb57bc929a825"
+    },
+    "70(1)": {
+      "start": 40,
+      "end": 332,
+      "sha256": "01b77538e6781f41d4e63cf80f033ab77ed24418f20b9fce0d89ae862bdc94cc"
+    },
+    "70(2)": {
+      "start": 332,
+      "end": 392,
+      "sha256": "e21209c513a8d5d1bddbe5b2103ef4b45973e1ee2ea7fb2414ac2419d54e1097"
+    }
+  },
+  "rules": [
+    {
+      "id": "judicial_federal_multi_state",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "commonwealthOffence",
+        "begunInOnePlace",
+        "completedInAnother"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "commonwealthOffence"
+          },
+          {
+            "var": "begunInOnePlace"
+          },
+          {
+            "var": "completedInAnother"
+          }
+        ]
+      },
+      "review_note": "An offence begun in one State or part of the Commonwealth and completed in another may be dealt with in either, subject to sections 68C and 68D.",
+      "passage_ids": [
+        "70",
+        "70(1)"
+      ]
+    },
+    {
+      "id": "judicial_federal_multi_state_override",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "section70Scope",
+        "section68COr68DOtherwise"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "section70Scope"
+          },
+          {
+            "var": "section68COr68DOtherwise"
+          }
+        ]
+      },
+      "review_note": "Section 70 operates subject to sections 68C and 68D.",
+      "passage_ids": [
+        "70",
+        "70(2)"
+      ]
+    }
+  ]
+}

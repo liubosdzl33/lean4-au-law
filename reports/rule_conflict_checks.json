@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "beaa311ed3c60e0efd45ac483691874be5782d2469783b765ba8fd11f4b2397c",
+  "scenarios_sha256": "e49e3d089911c82a562607fbc77704c627bab0a53371a1190cb94dafca60b5f5",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -29843,6 +29843,280 @@
           "source_key": "judiciary-act-1903",
           "provision": "43",
           "sha256": "d5d8b17a592dc421414533439a71b3d3ddc044527efcceddc00b8e27a1daf324"
+        }
+      ]
+    },
+    {
+      "id": "judiciary-federal-venue-priority",
+      "interpretation": "The filing route applies only where the committal-order route does not.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 2,
+      "barred": 1,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "judicial_federal_venue_committal",
+          "source_key": "judiciary-act-1903",
+          "provision": "68C",
+          "sha256": "3ebfd7b7a34eab0bf0de7f82a060fd094bdffa2596cdfdb215a610b4a1073032"
+        },
+        {
+          "id": "judicial_federal_venue_filing",
+          "source_key": "judiciary-act-1903",
+          "provision": "68C",
+          "sha256": "85a8ffef2e792e281d307cfdbaf1aadd5fbba5c6f78aec7b1641f8f8e3cd12cf"
+        }
+      ]
+    },
+    {
+      "id": "judiciary-federal-trial-sentence",
+      "interpretation": "Primary proceedings use either the hearing place or trial-end law, depending on sentencing status.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 1,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "judicial_federal_sentence_laws",
+          "source_key": "judiciary-act-1903",
+          "provision": "68C",
+          "sha256": "757b1b985983e4a358f8876ecb774172a7f73307f81d2fbbc4e125fb4961bf6c"
+        },
+        {
+          "id": "judicial_federal_trial_laws",
+          "source_key": "judiciary-act-1903",
+          "provision": "68C",
+          "sha256": "5dec644c1ba37e9fb2044e6668b21dbd0251665c9a8da9b10ce65895e2fa70a5"
+        }
+      ]
+    },
+    {
+      "id": "judiciary-federal-summary-trial-sentence",
+      "interpretation": "The related-summary table distinguishes sentencing after trial.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 1,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "judicial_federal_summary_primary_laws",
+          "source_key": "judiciary-act-1903",
+          "provision": "68D",
+          "sha256": "392b612dde818706574d9c90304025a56f5399c06b8a62f1717c2b18a78b2f48"
+        },
+        {
+          "id": "judicial_federal_summary_sentence_laws",
+          "source_key": "judiciary-act-1903",
+          "provision": "68D",
+          "sha256": "bb51e02615976902125cacae0340bbc4081b1ebc7b0fbb7b4443c7dcf87a4302"
+        }
+      ]
+    },
+    {
+      "id": "judiciary-federal-venue-jury",
+      "interpretation": "The section 68C(3) power is available only before the jury is empanelled.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "judicial_federal_venue_order",
+          "source_key": "judiciary-act-1903",
+          "provision": "68C",
+          "sha256": "e361d98039e3b3cf0cd5884fc3af3306724bff23c03f9934dbbce05d3e5888d4"
+        }
+      ]
+    },
+    {
+      "id": "judiciary-federal-constitutional-venue",
+      "interpretation": "The order timing gate can coincide with a superior constraint. The constraint must be considered separately.",
+      "expect": "overlap",
+      "assignments": 32,
+      "enabled": 4,
+      "barred": 24,
+      "overlap": 3,
+      "witnesses": [
+        {
+          "scope": true,
+          "primary": true,
+          "jury": false,
+          "constitution": false,
+          "statute": true
+        },
+        {
+          "scope": true,
+          "primary": true,
+          "jury": false,
+          "constitution": true,
+          "statute": false
+        },
+        {
+          "scope": true,
+          "primary": true,
+          "jury": false,
+          "constitution": true,
+          "statute": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "judicial_federal_venue_order",
+          "source_key": "judiciary-act-1903",
+          "provision": "68C",
+          "sha256": "e361d98039e3b3cf0cd5884fc3af3306724bff23c03f9934dbbce05d3e5888d4"
+        },
+        {
+          "id": "judicial_federal_venue_override",
+          "source_key": "judiciary-act-1903",
+          "provision": "68C",
+          "sha256": "01156ef7ae4ba4a15c5b71ab532639ef1233cb424a2cd9d51cd52bbbdb9a37aa"
+        }
+      ]
+    },
+    {
+      "id": "judiciary-federal-common-law-compatibility",
+      "interpretation": "Inconsistency with Commonwealth law excludes application to that extent.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "judicial_federal_law_compatible",
+          "source_key": "judiciary-act-1903",
+          "provision": "68C",
+          "sha256": "3d5177975eeaa92531ba98dbdd9385c54193519dca7dc6285df0d5357054e72c"
+        }
+      ]
+    },
+    {
+      "id": "judiciary-federal-federal-rule-compatibility",
+      "interpretation": "Inconsistency with Federal Court Rules excludes application to that extent.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "judicial_federal_summary_law_compatible",
+          "source_key": "judiciary-act-1903",
+          "provision": "68D",
+          "sha256": "f0a68103fe6c6719e059bce580e754a8cc08a128d4f89c2601763d1f26f3fe42"
+        }
+      ]
+    },
+    {
+      "id": "judiciary-federal-multi-state-override",
+      "interpretation": "Section 70 can describe the offence while sections 68C or 68D qualify its operation.",
+      "expect": "overlap",
+      "assignments": 16,
+      "enabled": 2,
+      "barred": 8,
+      "overlap": 1,
+      "witnesses": [
+        {
+          "common": true,
+          "begun": true,
+          "completed": true,
+          "override": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "judicial_federal_multi_state",
+          "source_key": "judiciary-act-1903",
+          "provision": "70",
+          "sha256": "1821d2df713f77cba026a526ae812f7bc93152924d712a38d05bff6462698d36"
+        }
+      ]
+    },
+    {
+      "id": "judiciary-federal-multi-state-effective",
+      "interpretation": "The composed multi-State route respects the sections 68C and 68D qualification.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 1,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "judicial_federal_multi_state",
+          "source_key": "judiciary-act-1903",
+          "provision": "70",
+          "sha256": "1821d2df713f77cba026a526ae812f7bc93152924d712a38d05bff6462698d36"
+        }
+      ]
+    },
+    {
+      "id": "judiciary-federal-parallel-procedures",
+      "interpretation": "Section 68B contemplates application in proceedings in either forum where both have jurisdiction.",
+      "expect": "overlap",
+      "assignments": 8,
+      "enabled": 2,
+      "barred": 1,
+      "overlap": 1,
+      "witnesses": [
+        {
+          "common": true,
+          "state": true,
+          "fed": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "judicial_federal_federal_procedure",
+          "source_key": "judiciary-act-1903",
+          "provision": "68B",
+          "sha256": "e7c10c5383ffbaae9e2760a1854f8e12e08e40059d69b7339db9eec1633f4d40"
+        },
+        {
+          "id": "judicial_federal_state_procedure",
+          "source_key": "judiciary-act-1903",
+          "provision": "68B",
+          "sha256": "8d21251e6d1aa48349ad3073b18a5aa433b1f02dbadd1ddfd5bf7925e2e5713e"
+        }
+      ]
+    },
+    {
+      "id": "judiciary-federal-dpp-consideration",
+      "interpretation": "The duty to consider a suggested court arises when making the committal order.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "judicial_federal_consider_dpp",
+          "source_key": "judiciary-act-1903",
+          "provision": "68A",
+          "sha256": "4a9a9e60477e61b7c75750f6eaf4a998d7c5441e08dbb6cf3bc02bc9a25c30d9"
         }
       ]
     }

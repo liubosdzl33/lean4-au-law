@@ -1,0 +1,95 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T10:54:05.652308+00:00",
+  "source": {
+    "key": "judiciary-act-1903",
+    "title": "Judiciary Act 1903",
+    "version_id": "C2024C00864",
+    "url": "https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub",
+    "sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163"
+  },
+  "provision": "68A",
+  "provision_key": "v3:f67015021313784aab710515b9dc1d1e7e258dcb614e260feff28ca9fac5cd20",
+  "locator": "Part X — Criminal jurisdiction / Division 1 — Application of laws / section 68A Committals jurisdiction if both Federal Court of Australia and State or Territory court have jurisdiction in relation to indictable offence",
+  "extractor_version": 5,
+  "provision_sha256": "7399ebde325ed223ee10f2a36658f0783bc42724f2d0fef792f5546e349100db",
+  "focus": "3",
+  "focus_span": {
+    "start": 1370,
+    "end": 2056,
+    "sha256": "5b60ed54bcd325d9194745b521c3dd31586dedec0094672eac7bd7c83d40f711"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When must the court invite a DPP suggestion? Name the rule judiciary_federal_68a_invite.",
+  "usage": {
+    "elapsed_ms": 1962.27,
+    "prompt_sha256": "33e2416df3f339cfc3b2093a0bb2d945f5d9ab952532cde7e6fd9b3bc71f0f22",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 472,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 184,
+    "load_duration_ns": 133299614
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1962.27,
+        "prompt_sha256": "33e2416df3f339cfc3b2093a0bb2d945f5d9ab952532cde7e6fd9b3bc71f0f22",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 472,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 184,
+        "load_duration_ns": 133299614
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "judiciary_federal_68a_invite",
+    "meaning": "true means the court must invite the DPP to suggest the court for trial or sentencing",
+    "inputs": [
+      "charge_indictable_offence",
+      "court_proposes_committal_order"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "charge_indictable_offence",
+          "value": true
+        },
+        {
+          "input": "court_proposes_committal_order",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L3, L4",
+    "limitations": [
+      "does not model the specific nature of the indictable offence",
+      "does not model the identity of the State or Territory committals court",
+      "does not model the role of the Director of Public Prosecutions in the proceedings"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "charge_indictable_offence"
+      },
+      {
+        "var": "court_proposes_committal_order"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 1461,
+    "end": 1894,
+    "sha256": "608c7313c9e8c426890c89b1ac9336860dd695c5047e553c6a891de55b97bdf3"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

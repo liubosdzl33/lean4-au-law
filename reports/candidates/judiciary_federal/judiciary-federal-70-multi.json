@@ -1,0 +1,95 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T10:57:07.001679+00:00",
+  "source": {
+    "key": "judiciary-act-1903",
+    "title": "Judiciary Act 1903",
+    "version_id": "C2024C00864",
+    "url": "https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub",
+    "sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163"
+  },
+  "provision": "70",
+  "provision_key": "v3:c6cadb12e9c96ff499171b3b2dcbe2167841fbc3aa68ce3eb152b44ec6852a65",
+  "locator": "Part X — Criminal jurisdiction / Division 2 — Indictable offences / section 70 Offences committed in several States",
+  "extractor_version": 5,
+  "provision_sha256": "cc8308d32ffeca96bc2fa458a5f690ccf68f82b3fb8f5cf6f47eb57bc929a825",
+  "focus": "1",
+  "focus_span": {
+    "start": 40,
+    "end": 332,
+    "sha256": "01b77538e6781f41d4e63cf80f033ab77ed24418f20b9fce0d89ae862bdc94cc"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When can an offence begun and completed in different places be dealt with in either? Name the rule judiciary_federal_70_multi.",
+  "usage": {
+    "elapsed_ms": 1983.31,
+    "prompt_sha256": "2adcea3dd6f6e8c5046b705404697308b36aa47123bfd41bc93655ef9146a443",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 355,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 178,
+    "load_duration_ns": 135967481
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1983.31,
+        "prompt_sha256": "2adcea3dd6f6e8c5046b705404697308b36aa47123bfd41bc93655ef9146a443",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 355,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 178,
+        "load_duration_ns": 135967481
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "judiciary_federal_70_multi",
+    "meaning": "true means the offence may be dealt with, tried and punished in either State or part",
+    "inputs": [
+      "offence_began_in_state",
+      "offence_completed_in_another_state"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "offence_began_in_state",
+          "value": true
+        },
+        {
+          "input": "offence_completed_in_another_state",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the specific laws of the Commonwealth",
+      "does not model the requirement that the offence must be against the laws of the Commonwealth",
+      "does not model the legal consequences of trying the offender in either jurisdiction"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "offence_began_in_state"
+      },
+      {
+        "var": "offence_completed_in_another_state"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 40,
+    "end": 331,
+    "sha256": "853ce981a9c3fb2acc2f90e44275c57064158b92e78b5b2d3bd3f59168947134"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

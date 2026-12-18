@@ -1,0 +1,94 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T10:54:09.357779+00:00",
+  "source": {
+    "key": "judiciary-act-1903",
+    "title": "Judiciary Act 1903",
+    "version_id": "C2024C00864",
+    "url": "https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub",
+    "sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163"
+  },
+  "provision": "68A",
+  "provision_key": "v3:f67015021313784aab710515b9dc1d1e7e258dcb614e260feff28ca9fac5cd20",
+  "locator": "Part X — Criminal jurisdiction / Division 1 — Application of laws / section 68A Committals jurisdiction if both Federal Court of Australia and State or Territory court have jurisdiction in relation to indictable offence",
+  "extractor_version": 5,
+  "provision_sha256": "7399ebde325ed223ee10f2a36658f0783bc42724f2d0fef792f5546e349100db",
+  "focus": "4",
+  "focus_span": {
+    "start": 2056,
+    "end": 2355,
+    "sha256": "6076643ff789764914adefb3bd72c0ae239170c433bf498833cc8cbe62af12a1"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When must the court consider the suggested court? Name the rule judiciary_federal_68a_consider.",
+  "usage": {
+    "elapsed_ms": 1564.91,
+    "prompt_sha256": "bb93182c6f6a7d3bd6304bb520340418a933e9814c747d1780fb656ca21b69a3",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 373,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 143,
+    "load_duration_ns": 130354559
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1564.91,
+        "prompt_sha256": "bb93182c6f6a7d3bd6304bb520340418a933e9814c747d1780fb656ca21b69a3",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 373,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 143,
+        "load_duration_ns": 130354559
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "judiciary_federal_68a_consider",
+    "meaning": "true means the court must consider the suggested court",
+    "inputs": [
+      "court_has_jurisdiction",
+      "director_suggested_court"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "court_has_jurisdiction",
+          "value": true
+        },
+        {
+          "input": "director_suggested_court",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "whether the court has jurisdiction is not modeled",
+      "whether the Director has suggested a court is not modeled"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "court_has_jurisdiction"
+      },
+      {
+        "var": "director_suggested_court"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 2056,
+    "end": 2282,
+    "sha256": "59fb8a42f48bec654e661636c50f6abe3b419a4c0795c69c0a442d37a292039a"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

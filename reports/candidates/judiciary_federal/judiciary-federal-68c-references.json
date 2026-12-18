@@ -1,0 +1,118 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T10:56:04.702406+00:00",
+  "source": {
+    "key": "judiciary-act-1903",
+    "title": "Judiciary Act 1903",
+    "version_id": "C2024C00864",
+    "url": "https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub",
+    "sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163"
+  },
+  "provision": "68C",
+  "provision_key": "v3:a91bec6746b74238ce46d3b4d7081101f4d510575bf844dbfadf4b26cdfe843c",
+  "locator": "Part X — Criminal jurisdiction / Division 1 — Application of laws / section 68C Adjustments to State and Territory laws applying to indictable primary proceedings before Federal Court of Australia",
+  "extractor_version": 5,
+  "provision_sha256": "1b3691541bfa6b8cdba74f3d342690ad04d728899fb1404aaa6586b4c0876cd8",
+  "focus": "7",
+  "focus_span": {
+    "start": 3849,
+    "end": 4121,
+    "sha256": "997b89ac2ba4ae885143266b95be2d75482fb1fb5396630ec44e91aeab9b39b5"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "How are Supreme Court references read? Name the rule judiciary_federal_68c_references.",
+  "usage": {
+    "elapsed_ms": 1713.85,
+    "prompt_sha256": "4d0bf7f9654a87da0b7f9f957751b3b94b20650a94e5d98ddcc386607088b36f",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 359,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 157,
+    "load_duration_ns": 136472429
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1713.85,
+        "prompt_sha256": "4d0bf7f9654a87da0b7f9f957751b3b94b20650a94e5d98ddcc386607088b36f",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 359,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 157,
+        "load_duration_ns": 136472429
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "judiciary_federal_68c_references",
+    "meaning": "true means a reference to the State or Territory Supreme Court in laws is treated as a reference to the Federal Court",
+    "inputs": [
+      "reference_in_laws",
+      "court_includes_reference"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "reference_in_laws",
+          "value": true
+        },
+        {
+          "input": "court_includes_reference",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "reference_in_laws",
+          "value": true
+        },
+        {
+          "input": "court_includes_reference",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "interpretation of 'reference' and 'includes a reference' not modeled",
+      "scope of 'laws' not modeled"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "reference_in_laws"
+          },
+          {
+            "var": "court_includes_reference"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "reference_in_laws"
+          },
+          {
+            "var": "court_includes_reference"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 3849,
+    "end": 4120,
+    "sha256": "6754f341167432c87096da2574ff310ebc86b9c35b20292ee97f7c0995073406"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

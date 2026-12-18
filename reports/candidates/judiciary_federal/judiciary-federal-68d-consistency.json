@@ -1,0 +1,104 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T10:57:01.144237+00:00",
+  "source": {
+    "key": "judiciary-act-1903",
+    "title": "Judiciary Act 1903",
+    "version_id": "C2024C00864",
+    "url": "https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub",
+    "sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163"
+  },
+  "provision": "68D",
+  "provision_key": "v3:5dd17708857745593e4856c2c0eeafa55fe88f1ea3d097baf7666e8bc93e4100",
+  "locator": "Part X — Criminal jurisdiction / Division 1 — Application of laws / section 68D Adjustments to State and Territory laws applying to proceedings for related summary offences before Federal Court of Australia",
+  "extractor_version": 5,
+  "provision_sha256": "bc5f6a54402c919efe422f7b4e9094f90630cef26f2c3e032345f574f8f23676",
+  "focus": "5",
+  "focus_span": {
+    "start": 2429,
+    "end": 2649,
+    "sha256": "c322217ccc4cefaa6ba9571537cfe96395a4704217ce8d71da0e983306dd0269"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "What limits application of State or Territory laws? Name the rule judiciary_federal_68d_consistency.",
+  "usage": {
+    "elapsed_ms": 2298.95,
+    "prompt_sha256": "8d1b583ae93d87b2c84f6633d20195f5a975a92311daec3c9ab40c4e186187d1",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 363,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 208,
+    "load_duration_ns": 131960661
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2298.95,
+        "prompt_sha256": "8d1b583ae93d87b2c84f6633d20195f5a975a92311daec3c9ab40c4e186187d1",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 363,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 208,
+        "load_duration_ns": 131960661
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "judiciary_federal_68d_consistency",
+    "meaning": "true means the State or Territory law is not inconsistent with Commonwealth law and not inconsistent with Federal Court Rules",
+    "inputs": [
+      "state_law_applies",
+      "commonwealth_consistent",
+      "federal_rules_consistent"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "state_law_applies",
+          "value": true
+        },
+        {
+          "input": "commonwealth_consistent",
+          "value": true
+        },
+        {
+          "input": "federal_rules_consistent",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3",
+    "limitations": [
+      "does not model the specific content of State or Territory laws",
+      "does not model the specific content of Commonwealth laws",
+      "does not model the specific content of Federal Court Rules",
+      "does not model the process of determining inconsistency"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "state_law_applies"
+      },
+      {
+        "var": "commonwealth_consistent"
+      },
+      {
+        "var": "federal_rules_consistent"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 2429,
+    "end": 2649,
+    "sha256": "c322217ccc4cefaa6ba9571537cfe96395a4704217ce8d71da0e983306dd0269"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

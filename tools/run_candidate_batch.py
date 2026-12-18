@@ -21,7 +21,7 @@ from tools.lean_executable import resolve_lean_executable  # noqa: E402
 from tools.model_workload_lock import acquire_model_workload_lock  # noqa: E402
 from tools.parse_commonwealth import validate_manifest  # noqa: E402
 from tools.propose_boolean_rule import (  # noqa: E402
-    source_focused_span, hash_text, lean_candidate, validate_candidate,
+    source_focused_span, hash_text, lean_candidate, validate_candidate, NAME,
 )
 from tools.propose_sections import extract_provisions  # noqa: E402
 from tools.source_files import fetch_or_load_source  # noqa: E402
@@ -30,6 +30,13 @@ from tools.source_files import fetch_or_load_source  # noqa: E402
 
 class ModelBusyError(RuntimeError):
     pass
+
+
+def valid_input_vocabulary(value):
+    """Validate an optional, source-specific vocabulary for a draft job."""
+    return (isinstance(value, list) and 1 <= len(value) <= 8
+            and all(isinstance(n, str) and NAME.fullmatch(n) and len(n) >= 5 for n in value)
+            and len(set(value)) == len(value))
 
 
 def run_model_command(command: list[str], *, wait_for_model: bool):
@@ -65,6 +72,8 @@ def verify_record(record: dict, source: dict, provision: dict, job: dict, model:
         if record.get(field) != value:
             raise ValueError(f"saved {field} does not match the current job and source")
     formula, check = validate_candidate(record["candidate"], excerpt)
+    if "input_vocabulary" in job and not set(record["candidate"]["inputs"]) <= set(job["input_vocabulary"]):
+        raise ValueError("saved candidate exceeds the job input vocabulary")
     evidence = {"start": start + check["start"], "end": start + check["end"], "sha256": check["sha256"]}
     if (record.get("formula") != formula or record.get("evidence_span") != evidence
             or record.get("truth_table_rows") != check["truth_table_rows"]
@@ -105,7 +114,9 @@ def main() -> int:
     names = set()
     for job in jobs:
         required = {"name", "source_key", "provision_key", "focus", "task"}
-        if (set(job) not in (required, required | {"extractor_version"})
+        if (not required <= set(job) or set(job) - required - {"extractor_version", "input_vocabulary", "constrain_evidence"}
+                or ("input_vocabulary" in job and not valid_input_vocabulary(job["input_vocabulary"]))
+                or type(job.get("constrain_evidence", False)) is not bool
                 or type(job.get("extractor_version", 5)) is not int
                 or job.get("extractor_version", 5) not in (5, 6)
                 or not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", job["name"])
@@ -202,6 +213,10 @@ def main() -> int:
                                "--task", job["task"], "--model", args.model,
                                "--output", str(output.resolve()), "--check-lean",
                                "--failure-report", str(failure_report.resolve())]
+                    if "input_vocabulary" in job:
+                        command.extend(["--input-vocabulary", ",".join(job["input_vocabulary"])])
+                    if job.get("constrain_evidence"):
+                        command.append("--constrain-evidence")
                     previous_failure = failure_report.stat().st_mtime_ns if failure_report.is_file() else None
                     try:
                         run = run_model_command(command, wait_for_model=args.wait_for_model)

@@ -1,0 +1,32 @@
+{
+  "updated_at_utc": "2026-12-18T10:58:13.633751+00:00",
+  "jobs_sha256": "511b5b086e1f31ab5be0103d675a504ed1f809f53a56f74310f91b929671cef8",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "judiciary-federal-68a-bail",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "817d3e42d19f95e60069fb6a595340e0ea102fbf837e2589febbee6fc92bb99f"
+    },
+    {
+      "name": "judiciary-federal-68c-scope",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "dd6a2d4dcc327ce516d9ff44e2897f14a201a304f0b0cdc616e182482a6181c2"
+    },
+    {
+      "name": "judiciary-federal-68c-filing",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "e9fd47968b4fd85c1a98e273fb0c056382c86b12b16e03430aa28df5679109e6"
+    },
+    {
+      "name": "judiciary-federal-68d-appeal",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "33440d9d04b4ddade800c71c23483cd9a6851a98ecc012be734966a7ce4c9159"
+    },
+    {
+      "name": "judiciary-federal-70-priority",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "a8e0fbc54d5babf96b558de210dbf140711dda4ed5d6058a0e7907fb2cc40950"
+    }
+  ]
+}

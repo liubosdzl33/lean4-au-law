@@ -1,7 +1,7 @@
 import unittest
 
 from tools.propose_boolean_rule import evidence_schema, focused_span, hash_text, validate_candidate
-from tools.run_candidate_batch import verify_record
+from tools.run_candidate_batch import valid_input_vocabulary, verify_record
 
 
 class CandidateBatchTests(unittest.TestCase):
@@ -41,6 +41,18 @@ class CandidateBatchTests(unittest.TestCase):
             verify_record(record, source, provision, job, "local")
         record["extractor_version"] = 6
         self.assertIn("candidate_request_gate", verify_record(record, source, provision, job, "local"))
+
+    def test_job_vocabulary_is_validated_and_enforced(self):
+        for invalid in ([], ["tiny"], ["request_made", "request_made"], ["BadName"], "request_made"):
+            with self.subTest(invalid=invalid):
+                self.assertFalse(valid_input_vocabulary(invalid))
+        self.assertTrue(valid_input_vocabulary(["request_made", "hours_reasonable"]))
+        record, source, provision, job = self.fixture()
+        job["input_vocabulary"] = ["request_made", "hours_reasonable"]
+        self.assertIn("candidate_request_gate", verify_record(record, source, provision, job, "local"))
+        job["input_vocabulary"] = ["request_made"]
+        with self.assertRaisesRegex(ValueError, "vocabulary"):
+            verify_record(record, source, provision, job, "local")
 
     def test_evidence_schema_only_offers_valid_source_lines(self):
         text = "First condition applies.\nSecond condition applies.\nThird condition applies."

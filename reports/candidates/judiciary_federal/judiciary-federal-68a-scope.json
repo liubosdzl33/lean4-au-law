@@ -1,0 +1,111 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T10:53:51.721535+00:00",
+  "source": {
+    "key": "judiciary-act-1903",
+    "title": "Judiciary Act 1903",
+    "version_id": "C2024C00864",
+    "url": "https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub",
+    "sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163"
+  },
+  "provision": "68A",
+  "provision_key": "v3:f67015021313784aab710515b9dc1d1e7e258dcb614e260feff28ca9fac5cd20",
+  "locator": "Part X — Criminal jurisdiction / Division 1 — Application of laws / section 68A Committals jurisdiction if both Federal Court of Australia and State or Territory court have jurisdiction in relation to indictable offence",
+  "extractor_version": 5,
+  "provision_sha256": "7399ebde325ed223ee10f2a36658f0783bc42724f2d0fef792f5546e349100db",
+  "focus": "1",
+  "focus_span": {
+    "start": 144,
+    "end": 489,
+    "sha256": "c9220c023101acadde276ce4ac694b70da67ad110ce4470f3806d1e916c4ba79"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When does section 68A apply? Name the rule judiciary_federal_68a_scope.",
+  "usage": {
+    "elapsed_ms": 2886.55,
+    "prompt_sha256": "bf13bbfe4a30ea9d48948eefad221edbbfc6cbc53081cf17d0bf7432a58830a5",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 396,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 275,
+    "load_duration_ns": 133085231
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2886.55,
+        "prompt_sha256": "bf13bbfe4a30ea9d48948eefad221edbbfc6cbc53081cf17d0bf7432a58830a5",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 396,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 275,
+        "load_duration_ns": 133085231
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "judiciary_federal_68a_scope",
+    "meaning": "section 68A applies when both the Federal Court of Australia and a superior State or Territory court have jurisdiction to try a person on indictment for an indictable offence against a law of the Commonwealth",
+    "inputs": [
+      "court_federal_aust_jurisdiction",
+      "court_state_territory_superior_jurisdiction",
+      "offence_indictable",
+      "offence_against_commonwealth_law"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "court_federal_aust_jurisdiction",
+          "value": true
+        },
+        {
+          "input": "court_state_territory_superior_jurisdiction",
+          "value": true
+        },
+        {
+          "input": "offence_indictable",
+          "value": true
+        },
+        {
+          "input": "offence_against_commonwealth_law",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3, L4",
+    "limitations": [
+      "the specific criteria for determining jurisdiction are not modeled",
+      "the process of working out which court the person should be committed to is not modeled",
+      "the definition of 'superior State or Territory court' is not modeled"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "court_federal_aust_jurisdiction"
+      },
+      {
+        "var": "court_state_territory_superior_jurisdiction"
+      },
+      {
+        "var": "offence_indictable"
+      },
+      {
+        "var": "offence_against_commonwealth_law"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 144,
+    "end": 430,
+    "sha256": "ffe095ed4a69f694a788fddbfc83e1b8f0439fd8e704f5dff6d884bb9a741c35"
+  },
+  "truth_table_rows": 16,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

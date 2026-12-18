@@ -1,6 +1,6 @@
 {
-  "created_at_utc": "2026-12-18T10:43:29.977933+00:00",
-  "ledger_sha256": "86bf246b297e24cd3ab8ccaa2abae0607bc00997e6004a09c927aa6ed584c75e",
+  "created_at_utc": "2026-12-18T10:55:05.188068+00:00",
+  "ledger_sha256": "7e4bdcf1a9d8b8f154a8d8bf1ddecff18a231fbe222ae8e12be41b8b37ea47d1",
   "manifest_sha256": "777b5b37e0452c7998e50f8348c14b278a02973c7e3bf06bed2a2c0b52500ad8",
   "checked_in_lean_sha256": "edf016e916d3b93c549bf78b3a4f62ff2743f76f7e9c8c5e025c5ad3b1dcbb0b",
   "checked_in_module_sha256": {
@@ -22,7 +22,7 @@
     "Reviewed/SourceFreedomOfInformationAct1982.lean": "add82d9f6d6d08170ab4b8cffc6ad09f9a319218b3382d14f2c1d35ddfdb770c",
     "Reviewed/SourceGovernorGeneralAct1974.lean": "70af57550a9c6014b0c69d0be8ecc500c716948eb67ef674f586946b76fd2dad",
     "Reviewed/SourceIncomeTaxAssessmentAct1997.lean": "0757b815020c1b51754fc5082949cc4d64db5cf1112551cffd58a27248140c2a",
-    "Reviewed/SourceJudiciaryAct1903.lean": "c24398307f6f2352feace6cf78516c5f2c6278d230efc7c7195b289d95961614",
+    "Reviewed/SourceJudiciaryAct1903.lean": "62d3b52348c2c6f47b5896d4d5d61abba322b73d9b6713b712679b6d0fb81666",
     "Reviewed/SourceMigrationAct1958.lean": "432911e6182b1e9be05059abd4edbede7192dccf4bb06c7dc84ecdeec252aab7",
     "Reviewed/SourceMigrationRegulations1994.lean": "1810090cc7f62a47259eddc27941b0a6118b98c6af135687c3bb8f45c8677d0b",
     "Reviewed/SourceNationalDisabilityInsuranceSchemeAct2013.lean": "42dab513ce398091bdc3146be86d1899432a77a13bfa03e4da54517729c527cf",
@@ -32,8 +32,8 @@
     "Reviewed/SourceTaxationAdministrationAct1953.lean": "6488d5d65bf6e61c604071f58b5f66e8d26cb0c5d14923f25c6e356e99a25de3",
     "ReviewedRules.lean": "edf016e916d3b93c549bf78b3a4f62ff2743f76f7e9c8c5e025c5ad3b1dcbb0b"
   },
-  "rule_count": 6493,
-  "title_section_pairs": 1716,
+  "rule_count": 6527,
+  "title_section_pairs": 1721,
   "sources": [
     {
       "key": "acts-interpretation-act-1901",
@@ -168,6 +168,6 @@
     "lean_sha256": "f2a6b0b1862b4d04a482adc687ec93e460775b113d139ddb8c021e43bb086eef",
     "source_check_exit_code": 0
   },
-  "elapsed_seconds": 45.485,
+  "elapsed_seconds": 45.015,
   "limits": "Source and provision hashes and generated code are checked. Legal interpretation is not proved."
 }

@@ -1180,6 +1180,690 @@ theorem judicial_application_local_modification_depends_on_localStatuteModifies 
 theorem judicial_application_local_modification_rejecting_assignment :
     judicial_application_local_modification false false = false := rfl
 
+/- Reviewed on 2026-12-18. Section 68A applies where both the Federal Court and a State or Territory court have trial jurisdiction on indictment for the Commonwealth offence.
+   Source: Judiciary Act 1903, C2024C00864, Part X — Criminal jurisdiction / Division 1 — Application of laws / section 68A Committals jurisdiction if both Federal Court of Australia and State or Territory court have jurisdiction in relation to indictable offence / subsection (1).
+   Source URL: https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub
+   Source SHA-256: 3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163
+   Extracted provision SHA-256: 7399ebde325ed223ee10f2a36658f0783bc42724f2d0fef792f5546e349100db. -/
+def judicial_federal_both_trial_courts (federalTrialJurisdiction stateTrialJurisdiction commonwealthIndictable : Bool) : Bool :=
+  (federalTrialJurisdiction && stateTrialJurisdiction && commonwealthIndictable)
+theorem judicial_federal_both_trial_courts_satisfying_assignment :
+    judicial_federal_both_trial_courts true true true = true := rfl
+theorem judicial_federal_both_trial_courts_depends_on_federalTrialJurisdiction :
+    (judicial_federal_both_trial_courts false true true = false) ∧
+      judicial_federal_both_trial_courts true true true = true := by constructor <;> rfl
+theorem judicial_federal_both_trial_courts_depends_on_stateTrialJurisdiction :
+    (judicial_federal_both_trial_courts true false true = false) ∧
+      judicial_federal_both_trial_courts true true true = true := by constructor <;> rfl
+theorem judicial_federal_both_trial_courts_depends_on_commonwealthIndictable :
+    (judicial_federal_both_trial_courts true true false = false) ∧
+      judicial_federal_both_trial_courts true true true = true := by constructor <;> rfl
+theorem judicial_federal_both_trial_courts_rejecting_assignment :
+    judicial_federal_both_trial_courts false false false = false := rfl
+
+/- Reviewed on 2026-12-18. A qualifying State or Territory committals court may commit for trial to either trial court, subject to subsections (3) and (4).
+   Source: Judiciary Act 1903, C2024C00864, Part X — Criminal jurisdiction / Division 1 — Application of laws / section 68A Committals jurisdiction if both Federal Court of Australia and State or Territory court have jurisdiction in relation to indictable offence / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub
+   Source SHA-256: 3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163
+   Extracted provision SHA-256: 7399ebde325ed223ee10f2a36658f0783bc42724f2d0fef792f5546e349100db. -/
+def judicial_federal_commit_trial (sectionApplies committalJurisdiction : Bool) : Bool :=
+  (sectionApplies && committalJurisdiction)
+theorem judicial_federal_commit_trial_satisfying_assignment :
+    judicial_federal_commit_trial true true = true := rfl
+theorem judicial_federal_commit_trial_depends_on_sectionApplies :
+    (judicial_federal_commit_trial false true = false) ∧
+      judicial_federal_commit_trial true true = true := by constructor <;> rfl
+theorem judicial_federal_commit_trial_depends_on_committalJurisdiction :
+    (judicial_federal_commit_trial true false = false) ∧
+      judicial_federal_commit_trial true true = true := by constructor <;> rfl
+theorem judicial_federal_commit_trial_rejecting_assignment :
+    judicial_federal_commit_trial false false = false := rfl
+
+/- Reviewed on 2026-12-18. The qualifying committals court may commit for sentencing to either trial court following a guilty plea, subject to subsections (3) and (4).
+   Source: Judiciary Act 1903, C2024C00864, Part X — Criminal jurisdiction / Division 1 — Application of laws / section 68A Committals jurisdiction if both Federal Court of Australia and State or Territory court have jurisdiction in relation to indictable offence / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub
+   Source SHA-256: 3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163
+   Extracted provision SHA-256: 7399ebde325ed223ee10f2a36658f0783bc42724f2d0fef792f5546e349100db. -/
+def judicial_federal_commit_sentence (sectionApplies committalJurisdiction guiltyPlea : Bool) : Bool :=
+  (sectionApplies && committalJurisdiction && guiltyPlea)
+theorem judicial_federal_commit_sentence_satisfying_assignment :
+    judicial_federal_commit_sentence true true true = true := rfl
+theorem judicial_federal_commit_sentence_depends_on_sectionApplies :
+    (judicial_federal_commit_sentence false true true = false) ∧
+      judicial_federal_commit_sentence true true true = true := by constructor <;> rfl
+theorem judicial_federal_commit_sentence_depends_on_committalJurisdiction :
+    (judicial_federal_commit_sentence true false true = false) ∧
+      judicial_federal_commit_sentence true true true = true := by constructor <;> rfl
+theorem judicial_federal_commit_sentence_depends_on_guiltyPlea :
+    (judicial_federal_commit_sentence true true false = false) ∧
+      judicial_federal_commit_sentence true true true = true := by constructor <;> rfl
+theorem judicial_federal_commit_sentence_rejecting_assignment :
+    judicial_federal_commit_sentence false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The committals court must invite the Director of Public Prosecutions to suggest a court, even if the Director is not a party.
+   Source: Judiciary Act 1903, C2024C00864, Part X — Criminal jurisdiction / Division 1 — Application of laws / section 68A Committals jurisdiction if both Federal Court of Australia and State or Territory court have jurisdiction in relation to indictable offence / subsection (3).
+   Source URL: https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub
+   Source SHA-256: 3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163
+   Extracted provision SHA-256: 7399ebde325ed223ee10f2a36658f0783bc42724f2d0fef792f5546e349100db. -/
+def judicial_federal_invite_dpp (sectionApplies charged endOfProceedings proposesCommittal : Bool) : Bool :=
+  (sectionApplies && charged && endOfProceedings && proposesCommittal)
+theorem judicial_federal_invite_dpp_satisfying_assignment :
+    judicial_federal_invite_dpp true true true true = true := rfl
+theorem judicial_federal_invite_dpp_depends_on_sectionApplies :
+    (judicial_federal_invite_dpp false true true true = false) ∧
+      judicial_federal_invite_dpp true true true true = true := by constructor <;> rfl
+theorem judicial_federal_invite_dpp_depends_on_charged :
+    (judicial_federal_invite_dpp true false true true = false) ∧
+      judicial_federal_invite_dpp true true true true = true := by constructor <;> rfl
+theorem judicial_federal_invite_dpp_depends_on_endOfProceedings :
+    (judicial_federal_invite_dpp true true false true = false) ∧
+      judicial_federal_invite_dpp true true true true = true := by constructor <;> rfl
+theorem judicial_federal_invite_dpp_depends_on_proposesCommittal :
+    (judicial_federal_invite_dpp true true true false = false) ∧
+      judicial_federal_invite_dpp true true true true = true := by constructor <;> rfl
+theorem judicial_federal_invite_dpp_rejecting_assignment :
+    judicial_federal_invite_dpp false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. When making the order the court must consider specifying the court suggested by the Director.
+   Source: Judiciary Act 1903, C2024C00864, Part X — Criminal jurisdiction / Division 1 — Application of laws / section 68A Committals jurisdiction if both Federal Court of Australia and State or Territory court have jurisdiction in relation to indictable offence / subsection (4).
+   Source URL: https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub
+   Source SHA-256: 3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163
+   Extracted provision SHA-256: 7399ebde325ed223ee10f2a36658f0783bc42724f2d0fef792f5546e349100db. -/
+def judicial_federal_consider_dpp (sectionApplies makingCommittalOrder dppSuggestedCourt : Bool) : Bool :=
+  (sectionApplies && makingCommittalOrder && dppSuggestedCourt)
+theorem judicial_federal_consider_dpp_satisfying_assignment :
+    judicial_federal_consider_dpp true true true = true := rfl
+theorem judicial_federal_consider_dpp_depends_on_sectionApplies :
+    (judicial_federal_consider_dpp false true true = false) ∧
+      judicial_federal_consider_dpp true true true = true := by constructor <;> rfl
+theorem judicial_federal_consider_dpp_depends_on_makingCommittalOrder :
+    (judicial_federal_consider_dpp true false true = false) ∧
+      judicial_federal_consider_dpp true true true = true := by constructor <;> rfl
+theorem judicial_federal_consider_dpp_depends_on_dppSuggestedCourt :
+    (judicial_federal_consider_dpp true true false = false) ∧
+      judicial_federal_consider_dpp true true true = true := by constructor <;> rfl
+theorem judicial_federal_consider_dpp_rejecting_assignment :
+    judicial_federal_consider_dpp false false false = false := rfl
+
+/- Reviewed on 2026-12-18. A qualifying State or Territory bail power extends to appearance before the Federal Court where the committal order specifies that Court.
+   Source: Judiciary Act 1903, C2024C00864, Part X — Criminal jurisdiction / Division 1 — Application of laws / section 68A Committals jurisdiction if both Federal Court of Australia and State or Territory court have jurisdiction in relation to indictable offence / subsection (5).
+   Source URL: https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub
+   Source SHA-256: 3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163
+   Extracted provision SHA-256: 7399ebde325ed223ee10f2a36658f0783bc42724f2d0fef792f5546e349100db. -/
+def judicial_federal_bail_extension (federalCourtSpecified qualifyingStateBailPower : Bool) : Bool :=
+  (federalCourtSpecified && qualifyingStateBailPower)
+theorem judicial_federal_bail_extension_satisfying_assignment :
+    judicial_federal_bail_extension true true = true := rfl
+theorem judicial_federal_bail_extension_depends_on_federalCourtSpecified :
+    (judicial_federal_bail_extension false true = false) ∧
+      judicial_federal_bail_extension true true = true := by constructor <;> rfl
+theorem judicial_federal_bail_extension_depends_on_qualifyingStateBailPower :
+    (judicial_federal_bail_extension true false = false) ∧
+      judicial_federal_bail_extension true true = true := by constructor <;> rfl
+theorem judicial_federal_bail_extension_rejecting_assignment :
+    judicial_federal_bail_extension false false = false := rfl
+
+/- Reviewed on 2026-12-18. For the specified Crimes Act reference the relevant court can be either court to which proceedings could have been referred.
+   Source: Judiciary Act 1903, C2024C00864, Part X — Criminal jurisdiction / Division 1 — Application of laws / section 68A Committals jurisdiction if both Federal Court of Australia and State or Territory court have jurisdiction in relation to indictable offence / subsection (6).
+   Source URL: https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub
+   Source SHA-256: 3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163
+   Extracted provision SHA-256: 7399ebde325ed223ee10f2a36658f0783bc42724f2d0fef792f5546e349100db. -/
+def judicial_federal_fitness_reference (sectionApplies fitnessQuestion qualifyingReference : Bool) : Bool :=
+  (sectionApplies && fitnessQuestion && qualifyingReference)
+theorem judicial_federal_fitness_reference_satisfying_assignment :
+    judicial_federal_fitness_reference true true true = true := rfl
+theorem judicial_federal_fitness_reference_depends_on_sectionApplies :
+    (judicial_federal_fitness_reference false true true = false) ∧
+      judicial_federal_fitness_reference true true true = true := by constructor <;> rfl
+theorem judicial_federal_fitness_reference_depends_on_fitnessQuestion :
+    (judicial_federal_fitness_reference true false true = false) ∧
+      judicial_federal_fitness_reference true true true = true := by constructor <;> rfl
+theorem judicial_federal_fitness_reference_depends_on_qualifyingReference :
+    (judicial_federal_fitness_reference true true false = false) ∧
+      judicial_federal_fitness_reference true true true = true := by constructor <;> rfl
+theorem judicial_federal_fitness_reference_rejecting_assignment :
+    judicial_federal_fitness_reference false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Section 68(1) applies to the qualifying State or Territory proceedings even if the Federal Court also has jurisdiction.
+   Source: Judiciary Act 1903, C2024C00864, Part X — Criminal jurisdiction / Division 1 — Application of laws / section 68B Application of State and Territory laws if Federal Court of Australia and State or Territory court both have jurisdiction in relation to an offence / subsection (1).
+   Source URL: https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub
+   Source SHA-256: 3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163
+   Extracted provision SHA-256: d03332bda28669a75d4735f1ca87d9366f66375da12303c0060526c7bdbb2f1b. -/
+def judicial_federal_state_procedure (commonwealthCharge stateJurisdiction stateProceedings : Bool) : Bool :=
+  (commonwealthCharge && stateJurisdiction && stateProceedings)
+theorem judicial_federal_state_procedure_satisfying_assignment :
+    judicial_federal_state_procedure true true true = true := rfl
+theorem judicial_federal_state_procedure_depends_on_commonwealthCharge :
+    (judicial_federal_state_procedure false true true = false) ∧
+      judicial_federal_state_procedure true true true = true := by constructor <;> rfl
+theorem judicial_federal_state_procedure_depends_on_stateJurisdiction :
+    (judicial_federal_state_procedure true false true = false) ∧
+      judicial_federal_state_procedure true true true = true := by constructor <;> rfl
+theorem judicial_federal_state_procedure_depends_on_stateProceedings :
+    (judicial_federal_state_procedure true true false = false) ∧
+      judicial_federal_state_procedure true true true = true := by constructor <;> rfl
+theorem judicial_federal_state_procedure_rejecting_assignment :
+    judicial_federal_state_procedure false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Section 68(1) also applies to the Federal Court proceedings in the stated circumstances, subject to sections 68C and 68D.
+   Source: Judiciary Act 1903, C2024C00864, Part X — Criminal jurisdiction / Division 1 — Application of laws / section 68B Application of State and Territory laws if Federal Court of Australia and State or Territory court both have jurisdiction in relation to an offence / subsection (1).
+   Source URL: https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub
+   Source SHA-256: 3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163
+   Extracted provision SHA-256: d03332bda28669a75d4735f1ca87d9366f66375da12303c0060526c7bdbb2f1b. -/
+def judicial_federal_federal_procedure (commonwealthCharge stateJurisdiction federalJurisdiction federalProceedings : Bool) : Bool :=
+  (commonwealthCharge && stateJurisdiction && federalJurisdiction && federalProceedings)
+theorem judicial_federal_federal_procedure_satisfying_assignment :
+    judicial_federal_federal_procedure true true true true = true := rfl
+theorem judicial_federal_federal_procedure_depends_on_commonwealthCharge :
+    (judicial_federal_federal_procedure false true true true = false) ∧
+      judicial_federal_federal_procedure true true true true = true := by constructor <;> rfl
+theorem judicial_federal_federal_procedure_depends_on_stateJurisdiction :
+    (judicial_federal_federal_procedure true false true true = false) ∧
+      judicial_federal_federal_procedure true true true true = true := by constructor <;> rfl
+theorem judicial_federal_federal_procedure_depends_on_federalJurisdiction :
+    (judicial_federal_federal_procedure true true false true = false) ∧
+      judicial_federal_federal_procedure true true true true = true := by constructor <;> rfl
+theorem judicial_federal_federal_procedure_depends_on_federalProceedings :
+    (judicial_federal_federal_procedure true true true false = false) ∧
+      judicial_federal_federal_procedure true true true true = true := by constructor <;> rfl
+theorem judicial_federal_federal_procedure_rejecting_assignment :
+    judicial_federal_federal_procedure false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Paragraph 68B(1)(b) operates subject to sections 68C and 68D.
+   Source: Judiciary Act 1903, C2024C00864, Part X — Criminal jurisdiction / Division 1 — Application of laws / section 68B Application of State and Territory laws if Federal Court of Australia and State or Territory court both have jurisdiction in relation to an offence / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub
+   Source SHA-256: 3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163
+   Extracted provision SHA-256: d03332bda28669a75d4735f1ca87d9366f66375da12303c0060526c7bdbb2f1b. -/
+def judicial_federal_adjustment_priority (federalProceedings section68COr68DApplies : Bool) : Bool :=
+  (federalProceedings && section68COr68DApplies)
+theorem judicial_federal_adjustment_priority_satisfying_assignment :
+    judicial_federal_adjustment_priority true true = true := rfl
+theorem judicial_federal_adjustment_priority_depends_on_federalProceedings :
+    (judicial_federal_adjustment_priority false true = false) ∧
+      judicial_federal_adjustment_priority true true = true := by constructor <;> rfl
+theorem judicial_federal_adjustment_priority_depends_on_section68COr68DApplies :
+    (judicial_federal_adjustment_priority true false = false) ∧
+      judicial_federal_adjustment_priority true true = true := by constructor <;> rfl
+theorem judicial_federal_adjustment_priority_rejecting_assignment :
+    judicial_federal_adjustment_priority false false = false := rfl
+
+/- Reviewed on 2026-12-18. Section 68C applies to the specified primary, appeal, stated-case, reserved-question and referred proceedings for an indictable offence.
+   Source: Judiciary Act 1903, C2024C00864, Part X — Criminal jurisdiction / Division 1 — Application of laws / section 68C Adjustments to State and Territory laws applying to indictable primary proceedings before Federal Court of Australia / subsection (1).
+   Source URL: https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub
+   Source SHA-256: 3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163
+   Extracted provision SHA-256: 1b3691541bfa6b8cdba74f3d342690ad04d728899fb1404aaa6586b4c0876cd8. -/
+def judicial_federal_indictable_scope (section68Offence indictable federalTrialJurisdiction qualifyingProceedings : Bool) : Bool :=
+  (section68Offence && indictable && federalTrialJurisdiction && qualifyingProceedings)
+theorem judicial_federal_indictable_scope_satisfying_assignment :
+    judicial_federal_indictable_scope true true true true = true := rfl
+theorem judicial_federal_indictable_scope_depends_on_section68Offence :
+    (judicial_federal_indictable_scope false true true true = false) ∧
+      judicial_federal_indictable_scope true true true true = true := by constructor <;> rfl
+theorem judicial_federal_indictable_scope_depends_on_indictable :
+    (judicial_federal_indictable_scope true false true true = false) ∧
+      judicial_federal_indictable_scope true true true true = true := by constructor <;> rfl
+theorem judicial_federal_indictable_scope_depends_on_federalTrialJurisdiction :
+    (judicial_federal_indictable_scope true true false true = false) ∧
+      judicial_federal_indictable_scope true true true true = true := by constructor <;> rfl
+theorem judicial_federal_indictable_scope_depends_on_qualifyingProceedings :
+    (judicial_federal_indictable_scope true true true false = false) ∧
+      judicial_federal_indictable_scope true true true true = true := by constructor <;> rfl
+theorem judicial_federal_indictable_scope_rejecting_assignment :
+    judicial_federal_indictable_scope false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Where the qualifying primary proceedings include appearance under the committal order, the specified State or Territory is the default hearing place.
+   Source: Judiciary Act 1903, C2024C00864, Part X — Criminal jurisdiction / Division 1 — Application of laws / section 68C Adjustments to State and Territory laws applying to indictable primary proceedings before Federal Court of Australia / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub
+   Source SHA-256: 3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163
+   Extracted provision SHA-256: 1b3691541bfa6b8cdba74f3d342690ad04d728899fb1404aaa6586b4c0876cd8. -/
+def judicial_federal_venue_committal (sectionApplies primaryProceedings committalOrder : Bool) : Bool :=
+  (sectionApplies && primaryProceedings && committalOrder)
+theorem judicial_federal_venue_committal_satisfying_assignment :
+    judicial_federal_venue_committal true true true = true := rfl
+theorem judicial_federal_venue_committal_depends_on_sectionApplies :
+    (judicial_federal_venue_committal false true true = false) ∧
+      judicial_federal_venue_committal true true true = true := by constructor <;> rfl
+theorem judicial_federal_venue_committal_depends_on_primaryProceedings :
+    (judicial_federal_venue_committal true false true = false) ∧
+      judicial_federal_venue_committal true true true = true := by constructor <;> rfl
+theorem judicial_federal_venue_committal_depends_on_committalOrder :
+    (judicial_federal_venue_committal true true false = false) ∧
+      judicial_federal_venue_committal true true true = true := by constructor <;> rfl
+theorem judicial_federal_venue_committal_rejecting_assignment :
+    judicial_federal_venue_committal false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Absent the paragraph (2)(a) route, the State or Territory where the indictment is filed supplies the default hearing place.
+   Source: Judiciary Act 1903, C2024C00864, Part X — Criminal jurisdiction / Division 1 — Application of laws / section 68C Adjustments to State and Territory laws applying to indictable primary proceedings before Federal Court of Australia / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub
+   Source SHA-256: 3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163
+   Extracted provision SHA-256: 1b3691541bfa6b8cdba74f3d342690ad04d728899fb1404aaa6586b4c0876cd8. -/
+def judicial_federal_venue_filing (sectionApplies primaryProceedings committalOrder indictmentFiledInState : Bool) : Bool :=
+  ((sectionApplies && primaryProceedings) && (!committalOrder) && indictmentFiledInState)
+theorem judicial_federal_venue_filing_satisfying_assignment :
+    judicial_federal_venue_filing true true false true = true := rfl
+theorem judicial_federal_venue_filing_depends_on_sectionApplies :
+    (judicial_federal_venue_filing false true false true = false) ∧
+      judicial_federal_venue_filing true true false true = true := by constructor <;> rfl
+theorem judicial_federal_venue_filing_depends_on_primaryProceedings :
+    (judicial_federal_venue_filing true false false true = false) ∧
+      judicial_federal_venue_filing true true false true = true := by constructor <;> rfl
+theorem judicial_federal_venue_filing_depends_on_committalOrder :
+    (judicial_federal_venue_filing true true false true = true) ∧
+      judicial_federal_venue_filing true true true true = false := by constructor <;> rfl
+theorem judicial_federal_venue_filing_depends_on_indictmentFiledInState :
+    (judicial_federal_venue_filing true true false false = false) ∧
+      judicial_federal_venue_filing true true false true = true := by constructor <;> rfl
+theorem judicial_federal_venue_filing_rejecting_assignment :
+    judicial_federal_venue_filing false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Before the jury is empanelled the Federal Court may specify a hearing State or Territory, subject to subsection (4).
+   Source: Judiciary Act 1903, C2024C00864, Part X — Criminal jurisdiction / Division 1 — Application of laws / section 68C Adjustments to State and Territory laws applying to indictable primary proceedings before Federal Court of Australia / subsection (3).
+   Source URL: https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub
+   Source SHA-256: 3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163
+   Extracted provision SHA-256: 1b3691541bfa6b8cdba74f3d342690ad04d728899fb1404aaa6586b4c0876cd8. -/
+def judicial_federal_venue_order (sectionApplies subsection2Proceedings juryEmpanelled : Bool) : Bool :=
+  ((sectionApplies && subsection2Proceedings) && (!juryEmpanelled))
+theorem judicial_federal_venue_order_satisfying_assignment :
+    judicial_federal_venue_order true true false = true := rfl
+theorem judicial_federal_venue_order_depends_on_sectionApplies :
+    (judicial_federal_venue_order false true false = false) ∧
+      judicial_federal_venue_order true true false = true := by constructor <;> rfl
+theorem judicial_federal_venue_order_depends_on_subsection2Proceedings :
+    (judicial_federal_venue_order true false false = false) ∧
+      judicial_federal_venue_order true true false = true := by constructor <;> rfl
+theorem judicial_federal_venue_order_depends_on_juryEmpanelled :
+    (judicial_federal_venue_order true true false = true) ∧
+      judicial_federal_venue_order true true true = false := by constructor <;> rfl
+theorem judicial_federal_venue_order_rejecting_assignment :
+    judicial_federal_venue_order false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsections (2) and (3) are subject to Constitution section 80 and sections 70 and 70A.
+   Source: Judiciary Act 1903, C2024C00864, Part X — Criminal jurisdiction / Division 1 — Application of laws / section 68C Adjustments to State and Territory laws applying to indictable primary proceedings before Federal Court of Australia / subsection (4).
+   Source URL: https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub
+   Source SHA-256: 3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163
+   Extracted provision SHA-256: 1b3691541bfa6b8cdba74f3d342690ad04d728899fb1404aaa6586b4c0876cd8. -/
+def judicial_federal_venue_override (constitutionOtherwise section70Or70AOtherwise : Bool) : Bool :=
+  (constitutionOtherwise || section70Or70AOtherwise)
+theorem judicial_federal_venue_override_satisfying_assignment :
+    judicial_federal_venue_override false true = true := rfl
+theorem judicial_federal_venue_override_depends_on_constitutionOtherwise :
+    (judicial_federal_venue_override false false = false) ∧
+      judicial_federal_venue_override true false = true := by constructor <;> rfl
+theorem judicial_federal_venue_override_depends_on_section70Or70AOtherwise :
+    (judicial_federal_venue_override false false = false) ∧
+      judicial_federal_venue_override false true = true := by constructor <;> rfl
+theorem judicial_federal_venue_override_rejecting_assignment :
+    judicial_federal_venue_override false false = false := rfl
+
+/- Reviewed on 2026-12-18. Table item 1 uses the laws of the State or Territory where the Federal Court hears the primary proceedings, other than sentencing after trial.
+   Source: Judiciary Act 1903, C2024C00864, Part X — Criminal jurisdiction / Division 1 — Application of laws / section 68C Adjustments to State and Territory laws applying to indictable primary proceedings before Federal Court of Australia / subsection (5).
+   Source URL: https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub
+   Source SHA-256: 3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163
+   Extracted provision SHA-256: 1b3691541bfa6b8cdba74f3d342690ad04d728899fb1404aaa6586b4c0876cd8. -/
+def judicial_federal_trial_laws (sectionApplies primaryProceedings sentencingAfterTrial : Bool) : Bool :=
+  ((sectionApplies && primaryProceedings) && (!sentencingAfterTrial))
+theorem judicial_federal_trial_laws_satisfying_assignment :
+    judicial_federal_trial_laws true true false = true := rfl
+theorem judicial_federal_trial_laws_depends_on_sectionApplies :
+    (judicial_federal_trial_laws false true false = false) ∧
+      judicial_federal_trial_laws true true false = true := by constructor <;> rfl
+theorem judicial_federal_trial_laws_depends_on_primaryProceedings :
+    (judicial_federal_trial_laws true false false = false) ∧
+      judicial_federal_trial_laws true true false = true := by constructor <;> rfl
+theorem judicial_federal_trial_laws_depends_on_sentencingAfterTrial :
+    (judicial_federal_trial_laws true true false = true) ∧
+      judicial_federal_trial_laws true true true = false := by constructor <;> rfl
+theorem judicial_federal_trial_laws_rejecting_assignment :
+    judicial_federal_trial_laws false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Table item 2 uses the laws applying to the trial at its end for sentencing following a Federal Court trial.
+   Source: Judiciary Act 1903, C2024C00864, Part X — Criminal jurisdiction / Division 1 — Application of laws / section 68C Adjustments to State and Territory laws applying to indictable primary proceedings before Federal Court of Australia / subsection (5).
+   Source URL: https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub
+   Source SHA-256: 3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163
+   Extracted provision SHA-256: 1b3691541bfa6b8cdba74f3d342690ad04d728899fb1404aaa6586b4c0876cd8. -/
+def judicial_federal_sentence_laws (sectionApplies primaryProceedings sentencingAfterTrial : Bool) : Bool :=
+  (sectionApplies && primaryProceedings && sentencingAfterTrial)
+theorem judicial_federal_sentence_laws_satisfying_assignment :
+    judicial_federal_sentence_laws true true true = true := rfl
+theorem judicial_federal_sentence_laws_depends_on_sectionApplies :
+    (judicial_federal_sentence_laws false true true = false) ∧
+      judicial_federal_sentence_laws true true true = true := by constructor <;> rfl
+theorem judicial_federal_sentence_laws_depends_on_primaryProceedings :
+    (judicial_federal_sentence_laws true false true = false) ∧
+      judicial_federal_sentence_laws true true true = true := by constructor <;> rfl
+theorem judicial_federal_sentence_laws_depends_on_sentencingAfterTrial :
+    (judicial_federal_sentence_laws true true false = false) ∧
+      judicial_federal_sentence_laws true true true = true := by constructor <;> rfl
+theorem judicial_federal_sentence_laws_rejecting_assignment :
+    judicial_federal_sentence_laws false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Table item 3 uses the laws applying to the corresponding primary proceedings at their end.
+   Source: Judiciary Act 1903, C2024C00864, Part X — Criminal jurisdiction / Division 1 — Application of laws / section 68C Adjustments to State and Territory laws applying to indictable primary proceedings before Federal Court of Australia / subsection (5).
+   Source URL: https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub
+   Source SHA-256: 3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163
+   Extracted provision SHA-256: 1b3691541bfa6b8cdba74f3d342690ad04d728899fb1404aaa6586b4c0876cd8. -/
+def judicial_federal_appeal_laws (sectionApplies criminalAppeal : Bool) : Bool :=
+  (sectionApplies && criminalAppeal)
+theorem judicial_federal_appeal_laws_satisfying_assignment :
+    judicial_federal_appeal_laws true true = true := rfl
+theorem judicial_federal_appeal_laws_depends_on_sectionApplies :
+    (judicial_federal_appeal_laws false true = false) ∧
+      judicial_federal_appeal_laws true true = true := by constructor <;> rfl
+theorem judicial_federal_appeal_laws_depends_on_criminalAppeal :
+    (judicial_federal_appeal_laws true false = false) ∧
+      judicial_federal_appeal_laws true true = true := by constructor <;> rfl
+theorem judicial_federal_appeal_laws_rejecting_assignment :
+    judicial_federal_appeal_laws false false = false := rfl
+
+/- Reviewed on 2026-12-18. Table item 4 uses the laws applying in the proceedings during which the case was stated or question reserved.
+   Source: Judiciary Act 1903, C2024C00864, Part X — Criminal jurisdiction / Division 1 — Application of laws / section 68C Adjustments to State and Territory laws applying to indictable primary proceedings before Federal Court of Australia / subsection (5).
+   Source URL: https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub
+   Source SHA-256: 3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163
+   Extracted provision SHA-256: 1b3691541bfa6b8cdba74f3d342690ad04d728899fb1404aaa6586b4c0876cd8. -/
+def judicial_federal_case_laws (sectionApplies caseStatedOrQuestionReserved : Bool) : Bool :=
+  (sectionApplies && caseStatedOrQuestionReserved)
+theorem judicial_federal_case_laws_satisfying_assignment :
+    judicial_federal_case_laws true true = true := rfl
+theorem judicial_federal_case_laws_depends_on_sectionApplies :
+    (judicial_federal_case_laws false true = false) ∧
+      judicial_federal_case_laws true true = true := by constructor <;> rfl
+theorem judicial_federal_case_laws_depends_on_caseStatedOrQuestionReserved :
+    (judicial_federal_case_laws true false = false) ∧
+      judicial_federal_case_laws true true = true := by constructor <;> rfl
+theorem judicial_federal_case_laws_rejecting_assignment :
+    judicial_federal_case_laws false false = false := rfl
+
+/- Reviewed on 2026-12-18. Table item 5 uses the laws applying to the corresponding primary proceedings at their end.
+   Source: Judiciary Act 1903, C2024C00864, Part X — Criminal jurisdiction / Division 1 — Application of laws / section 68C Adjustments to State and Territory laws applying to indictable primary proceedings before Federal Court of Australia / subsection (5).
+   Source URL: https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub
+   Source SHA-256: 3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163
+   Extracted provision SHA-256: 1b3691541bfa6b8cdba74f3d342690ad04d728899fb1404aaa6586b4c0876cd8. -/
+def judicial_federal_section30cb_laws (sectionApplies section30CBProceedings : Bool) : Bool :=
+  (sectionApplies && section30CBProceedings)
+theorem judicial_federal_section30cb_laws_satisfying_assignment :
+    judicial_federal_section30cb_laws true true = true := rfl
+theorem judicial_federal_section30cb_laws_depends_on_sectionApplies :
+    (judicial_federal_section30cb_laws false true = false) ∧
+      judicial_federal_section30cb_laws true true = true := by constructor <;> rfl
+theorem judicial_federal_section30cb_laws_depends_on_section30CBProceedings :
+    (judicial_federal_section30cb_laws true false = false) ∧
+      judicial_federal_section30cb_laws true true = true := by constructor <;> rfl
+theorem judicial_federal_section30cb_laws_rejecting_assignment :
+    judicial_federal_section30cb_laws false false = false := rfl
+
+/- Reviewed on 2026-12-18. Table item 6 uses the laws applying in the proceedings during which the court made the referral.
+   Source: Judiciary Act 1903, C2024C00864, Part X — Criminal jurisdiction / Division 1 — Application of laws / section 68C Adjustments to State and Territory laws applying to indictable primary proceedings before Federal Court of Australia / subsection (5).
+   Source URL: https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub
+   Source SHA-256: 3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163
+   Extracted provision SHA-256: 1b3691541bfa6b8cdba74f3d342690ad04d728899fb1404aaa6586b4c0876cd8. -/
+def judicial_federal_referral_laws (sectionApplies courtFitnessReferral : Bool) : Bool :=
+  (sectionApplies && courtFitnessReferral)
+theorem judicial_federal_referral_laws_satisfying_assignment :
+    judicial_federal_referral_laws true true = true := rfl
+theorem judicial_federal_referral_laws_depends_on_sectionApplies :
+    (judicial_federal_referral_laws false true = false) ∧
+      judicial_federal_referral_laws true true = true := by constructor <;> rfl
+theorem judicial_federal_referral_laws_depends_on_courtFitnessReferral :
+    (judicial_federal_referral_laws true false = false) ∧
+      judicial_federal_referral_laws true true = true := by constructor <;> rfl
+theorem judicial_federal_referral_laws_rejecting_assignment :
+    judicial_federal_referral_laws false false = false := rfl
+
+/- Reviewed on 2026-12-18. The applicable laws include Supreme Court rules applying to criminal proceedings and exclude rules of other State or Territory courts.
+   Source: Judiciary Act 1903, C2024C00864, Part X — Criminal jurisdiction / Division 1 — Application of laws / section 68C Adjustments to State and Territory laws applying to indictable primary proceedings before Federal Court of Australia / subsection (6).
+   Source URL: https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub
+   Source SHA-256: 3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163
+   Extracted provision SHA-256: 1b3691541bfa6b8cdba74f3d342690ad04d728899fb1404aaa6586b4c0876cd8. -/
+def judicial_federal_supreme_rules (sectionApplies supremeCriminalRules : Bool) : Bool :=
+  (sectionApplies && supremeCriminalRules)
+theorem judicial_federal_supreme_rules_satisfying_assignment :
+    judicial_federal_supreme_rules true true = true := rfl
+theorem judicial_federal_supreme_rules_depends_on_sectionApplies :
+    (judicial_federal_supreme_rules false true = false) ∧
+      judicial_federal_supreme_rules true true = true := by constructor <;> rfl
+theorem judicial_federal_supreme_rules_depends_on_supremeCriminalRules :
+    (judicial_federal_supreme_rules true false = false) ∧
+      judicial_federal_supreme_rules true true = true := by constructor <;> rfl
+theorem judicial_federal_supreme_rules_rejecting_assignment :
+    judicial_federal_supreme_rules false false = false := rfl
+
+/- Reviewed on 2026-12-18. Qualifying references to the Supreme Court, including references to a court that include it, are read as references to the Federal Court.
+   Source: Judiciary Act 1903, C2024C00864, Part X — Criminal jurisdiction / Division 1 — Application of laws / section 68C Adjustments to State and Territory laws applying to indictable primary proceedings before Federal Court of Australia / subsection (7).
+   Source URL: https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub
+   Source SHA-256: 3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163
+   Extracted provision SHA-256: 1b3691541bfa6b8cdba74f3d342690ad04d728899fb1404aaa6586b4c0876cd8. -/
+def judicial_federal_court_reference (sectionApplies supremeCourtReference : Bool) : Bool :=
+  (sectionApplies && supremeCourtReference)
+theorem judicial_federal_court_reference_satisfying_assignment :
+    judicial_federal_court_reference true true = true := rfl
+theorem judicial_federal_court_reference_depends_on_sectionApplies :
+    (judicial_federal_court_reference false true = false) ∧
+      judicial_federal_court_reference true true = true := by constructor <;> rfl
+theorem judicial_federal_court_reference_depends_on_supremeCourtReference :
+    (judicial_federal_court_reference true false = false) ∧
+      judicial_federal_court_reference true true = true := by constructor <;> rfl
+theorem judicial_federal_court_reference_rejecting_assignment :
+    judicial_federal_court_reference false false = false := rfl
+
+/- Reviewed on 2026-12-18. State or Territory laws apply only to the extent consistent with Commonwealth laws and Federal Court Rules.
+   Source: Judiciary Act 1903, C2024C00864, Part X — Criminal jurisdiction / Division 1 — Application of laws / section 68C Adjustments to State and Territory laws applying to indictable primary proceedings before Federal Court of Australia / subsection (8).
+   Source URL: https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub
+   Source SHA-256: 3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163
+   Extracted provision SHA-256: 1b3691541bfa6b8cdba74f3d342690ad04d728899fb1404aaa6586b4c0876cd8. -/
+def judicial_federal_law_compatible (sectionApplies consistentCommonwealthLaw consistentFederalRules : Bool) : Bool :=
+  (sectionApplies && consistentCommonwealthLaw && consistentFederalRules)
+theorem judicial_federal_law_compatible_satisfying_assignment :
+    judicial_federal_law_compatible true true true = true := rfl
+theorem judicial_federal_law_compatible_depends_on_sectionApplies :
+    (judicial_federal_law_compatible false true true = false) ∧
+      judicial_federal_law_compatible true true true = true := by constructor <;> rfl
+theorem judicial_federal_law_compatible_depends_on_consistentCommonwealthLaw :
+    (judicial_federal_law_compatible true false true = false) ∧
+      judicial_federal_law_compatible true true true = true := by constructor <;> rfl
+theorem judicial_federal_law_compatible_depends_on_consistentFederalRules :
+    (judicial_federal_law_compatible true true false = false) ∧
+      judicial_federal_law_compatible true true true = true := by constructor <;> rfl
+theorem judicial_federal_law_compatible_rejecting_assignment :
+    judicial_federal_law_compatible false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Section 68D applies to the specified primary, criminal appeal and section 30CA proceedings for a related summary offence.
+   Source: Judiciary Act 1903, C2024C00864, Part X — Criminal jurisdiction / Division 1 — Application of laws / section 68D Adjustments to State and Territory laws applying to proceedings for related summary offences before Federal Court of Australia / subsection (1).
+   Source URL: https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub
+   Source SHA-256: 3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163
+   Extracted provision SHA-256: bc5f6a54402c919efe422f7b4e9094f90630cef26f2c3e032345f574f8f23676. -/
+def judicial_federal_summary_scope (section68Offence relatedSummaryOffence federalTrialJurisdiction qualifyingProceedings : Bool) : Bool :=
+  (section68Offence && relatedSummaryOffence && federalTrialJurisdiction && qualifyingProceedings)
+theorem judicial_federal_summary_scope_satisfying_assignment :
+    judicial_federal_summary_scope true true true true = true := rfl
+theorem judicial_federal_summary_scope_depends_on_section68Offence :
+    (judicial_federal_summary_scope false true true true = false) ∧
+      judicial_federal_summary_scope true true true true = true := by constructor <;> rfl
+theorem judicial_federal_summary_scope_depends_on_relatedSummaryOffence :
+    (judicial_federal_summary_scope true false true true = false) ∧
+      judicial_federal_summary_scope true true true true = true := by constructor <;> rfl
+theorem judicial_federal_summary_scope_depends_on_federalTrialJurisdiction :
+    (judicial_federal_summary_scope true true false true = false) ∧
+      judicial_federal_summary_scope true true true true = true := by constructor <;> rfl
+theorem judicial_federal_summary_scope_depends_on_qualifyingProceedings :
+    (judicial_federal_summary_scope true true true false = false) ∧
+      judicial_federal_summary_scope true true true true = true := by constructor <;> rfl
+theorem judicial_federal_summary_scope_rejecting_assignment :
+    judicial_federal_summary_scope false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Table item 1 uses the laws of the State or Territory where the Federal Court hears the primary proceedings other than sentencing following trial.
+   Source: Judiciary Act 1903, C2024C00864, Part X — Criminal jurisdiction / Division 1 — Application of laws / section 68D Adjustments to State and Territory laws applying to proceedings for related summary offences before Federal Court of Australia / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub
+   Source SHA-256: 3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163
+   Extracted provision SHA-256: bc5f6a54402c919efe422f7b4e9094f90630cef26f2c3e032345f574f8f23676. -/
+def judicial_federal_summary_primary_laws (sectionApplies primaryProceedings sentencingAfterTrial : Bool) : Bool :=
+  ((sectionApplies && primaryProceedings) && (!sentencingAfterTrial))
+theorem judicial_federal_summary_primary_laws_satisfying_assignment :
+    judicial_federal_summary_primary_laws true true false = true := rfl
+theorem judicial_federal_summary_primary_laws_depends_on_sectionApplies :
+    (judicial_federal_summary_primary_laws false true false = false) ∧
+      judicial_federal_summary_primary_laws true true false = true := by constructor <;> rfl
+theorem judicial_federal_summary_primary_laws_depends_on_primaryProceedings :
+    (judicial_federal_summary_primary_laws true false false = false) ∧
+      judicial_federal_summary_primary_laws true true false = true := by constructor <;> rfl
+theorem judicial_federal_summary_primary_laws_depends_on_sentencingAfterTrial :
+    (judicial_federal_summary_primary_laws true true false = true) ∧
+      judicial_federal_summary_primary_laws true true true = false := by constructor <;> rfl
+theorem judicial_federal_summary_primary_laws_rejecting_assignment :
+    judicial_federal_summary_primary_laws false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Table item 2 uses the laws applying to the trial at its end for sentencing after trial.
+   Source: Judiciary Act 1903, C2024C00864, Part X — Criminal jurisdiction / Division 1 — Application of laws / section 68D Adjustments to State and Territory laws applying to proceedings for related summary offences before Federal Court of Australia / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub
+   Source SHA-256: 3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163
+   Extracted provision SHA-256: bc5f6a54402c919efe422f7b4e9094f90630cef26f2c3e032345f574f8f23676. -/
+def judicial_federal_summary_sentence_laws (sectionApplies primaryProceedings sentencingAfterTrial : Bool) : Bool :=
+  (sectionApplies && primaryProceedings && sentencingAfterTrial)
+theorem judicial_federal_summary_sentence_laws_satisfying_assignment :
+    judicial_federal_summary_sentence_laws true true true = true := rfl
+theorem judicial_federal_summary_sentence_laws_depends_on_sectionApplies :
+    (judicial_federal_summary_sentence_laws false true true = false) ∧
+      judicial_federal_summary_sentence_laws true true true = true := by constructor <;> rfl
+theorem judicial_federal_summary_sentence_laws_depends_on_primaryProceedings :
+    (judicial_federal_summary_sentence_laws true false true = false) ∧
+      judicial_federal_summary_sentence_laws true true true = true := by constructor <;> rfl
+theorem judicial_federal_summary_sentence_laws_depends_on_sentencingAfterTrial :
+    (judicial_federal_summary_sentence_laws true true false = false) ∧
+      judicial_federal_summary_sentence_laws true true true = true := by constructor <;> rfl
+theorem judicial_federal_summary_sentence_laws_rejecting_assignment :
+    judicial_federal_summary_sentence_laws false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Table item 3 uses the laws applying to the corresponding primary proceedings at their end.
+   Source: Judiciary Act 1903, C2024C00864, Part X — Criminal jurisdiction / Division 1 — Application of laws / section 68D Adjustments to State and Territory laws applying to proceedings for related summary offences before Federal Court of Australia / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub
+   Source SHA-256: 3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163
+   Extracted provision SHA-256: bc5f6a54402c919efe422f7b4e9094f90630cef26f2c3e032345f574f8f23676. -/
+def judicial_federal_summary_appeal_laws (sectionApplies criminalAppeal : Bool) : Bool :=
+  (sectionApplies && criminalAppeal)
+theorem judicial_federal_summary_appeal_laws_satisfying_assignment :
+    judicial_federal_summary_appeal_laws true true = true := rfl
+theorem judicial_federal_summary_appeal_laws_depends_on_sectionApplies :
+    (judicial_federal_summary_appeal_laws false true = false) ∧
+      judicial_federal_summary_appeal_laws true true = true := by constructor <;> rfl
+theorem judicial_federal_summary_appeal_laws_depends_on_criminalAppeal :
+    (judicial_federal_summary_appeal_laws true false = false) ∧
+      judicial_federal_summary_appeal_laws true true = true := by constructor <;> rfl
+theorem judicial_federal_summary_appeal_laws_rejecting_assignment :
+    judicial_federal_summary_appeal_laws false false = false := rfl
+
+/- Reviewed on 2026-12-18. Table item 4 uses the laws applying in the proceedings during which the case was stated or question reserved.
+   Source: Judiciary Act 1903, C2024C00864, Part X — Criminal jurisdiction / Division 1 — Application of laws / section 68D Adjustments to State and Territory laws applying to proceedings for related summary offences before Federal Court of Australia / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub
+   Source SHA-256: 3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163
+   Extracted provision SHA-256: bc5f6a54402c919efe422f7b4e9094f90630cef26f2c3e032345f574f8f23676. -/
+def judicial_federal_summary_case_laws (sectionApplies caseStatedOrQuestionReserved : Bool) : Bool :=
+  (sectionApplies && caseStatedOrQuestionReserved)
+theorem judicial_federal_summary_case_laws_satisfying_assignment :
+    judicial_federal_summary_case_laws true true = true := rfl
+theorem judicial_federal_summary_case_laws_depends_on_sectionApplies :
+    (judicial_federal_summary_case_laws false true = false) ∧
+      judicial_federal_summary_case_laws true true = true := by constructor <;> rfl
+theorem judicial_federal_summary_case_laws_depends_on_caseStatedOrQuestionReserved :
+    (judicial_federal_summary_case_laws true false = false) ∧
+      judicial_federal_summary_case_laws true true = true := by constructor <;> rfl
+theorem judicial_federal_summary_case_laws_rejecting_assignment :
+    judicial_federal_summary_case_laws false false = false := rfl
+
+/- Reviewed on 2026-12-18. Supreme Court criminal rules are included and other State or Territory court rules are excluded.
+   Source: Judiciary Act 1903, C2024C00864, Part X — Criminal jurisdiction / Division 1 — Application of laws / section 68D Adjustments to State and Territory laws applying to proceedings for related summary offences before Federal Court of Australia / subsection (3).
+   Source URL: https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub
+   Source SHA-256: 3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163
+   Extracted provision SHA-256: bc5f6a54402c919efe422f7b4e9094f90630cef26f2c3e032345f574f8f23676. -/
+def judicial_federal_summary_supreme_rules (sectionApplies supremeCriminalRules : Bool) : Bool :=
+  (sectionApplies && supremeCriminalRules)
+theorem judicial_federal_summary_supreme_rules_satisfying_assignment :
+    judicial_federal_summary_supreme_rules true true = true := rfl
+theorem judicial_federal_summary_supreme_rules_depends_on_sectionApplies :
+    (judicial_federal_summary_supreme_rules false true = false) ∧
+      judicial_federal_summary_supreme_rules true true = true := by constructor <;> rfl
+theorem judicial_federal_summary_supreme_rules_depends_on_supremeCriminalRules :
+    (judicial_federal_summary_supreme_rules true false = false) ∧
+      judicial_federal_summary_supreme_rules true true = true := by constructor <;> rfl
+theorem judicial_federal_summary_supreme_rules_rejecting_assignment :
+    judicial_federal_summary_supreme_rules false false = false := rfl
+
+/- Reviewed on 2026-12-18. Qualifying Supreme Court references are read as references to the Federal Court.
+   Source: Judiciary Act 1903, C2024C00864, Part X — Criminal jurisdiction / Division 1 — Application of laws / section 68D Adjustments to State and Territory laws applying to proceedings for related summary offences before Federal Court of Australia / subsection (4).
+   Source URL: https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub
+   Source SHA-256: 3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163
+   Extracted provision SHA-256: bc5f6a54402c919efe422f7b4e9094f90630cef26f2c3e032345f574f8f23676. -/
+def judicial_federal_summary_court_reference (sectionApplies supremeCourtReference : Bool) : Bool :=
+  (sectionApplies && supremeCourtReference)
+theorem judicial_federal_summary_court_reference_satisfying_assignment :
+    judicial_federal_summary_court_reference true true = true := rfl
+theorem judicial_federal_summary_court_reference_depends_on_sectionApplies :
+    (judicial_federal_summary_court_reference false true = false) ∧
+      judicial_federal_summary_court_reference true true = true := by constructor <;> rfl
+theorem judicial_federal_summary_court_reference_depends_on_supremeCourtReference :
+    (judicial_federal_summary_court_reference true false = false) ∧
+      judicial_federal_summary_court_reference true true = true := by constructor <;> rfl
+theorem judicial_federal_summary_court_reference_rejecting_assignment :
+    judicial_federal_summary_court_reference false false = false := rfl
+
+/- Reviewed on 2026-12-18. State or Territory laws apply only to the extent consistent with Commonwealth laws and Federal Court Rules.
+   Source: Judiciary Act 1903, C2024C00864, Part X — Criminal jurisdiction / Division 1 — Application of laws / section 68D Adjustments to State and Territory laws applying to proceedings for related summary offences before Federal Court of Australia / subsection (5).
+   Source URL: https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub
+   Source SHA-256: 3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163
+   Extracted provision SHA-256: bc5f6a54402c919efe422f7b4e9094f90630cef26f2c3e032345f574f8f23676. -/
+def judicial_federal_summary_law_compatible (sectionApplies consistentCommonwealthLaw consistentFederalRules : Bool) : Bool :=
+  (sectionApplies && consistentCommonwealthLaw && consistentFederalRules)
+theorem judicial_federal_summary_law_compatible_satisfying_assignment :
+    judicial_federal_summary_law_compatible true true true = true := rfl
+theorem judicial_federal_summary_law_compatible_depends_on_sectionApplies :
+    (judicial_federal_summary_law_compatible false true true = false) ∧
+      judicial_federal_summary_law_compatible true true true = true := by constructor <;> rfl
+theorem judicial_federal_summary_law_compatible_depends_on_consistentCommonwealthLaw :
+    (judicial_federal_summary_law_compatible true false true = false) ∧
+      judicial_federal_summary_law_compatible true true true = true := by constructor <;> rfl
+theorem judicial_federal_summary_law_compatible_depends_on_consistentFederalRules :
+    (judicial_federal_summary_law_compatible true true false = false) ∧
+      judicial_federal_summary_law_compatible true true true = true := by constructor <;> rfl
+theorem judicial_federal_summary_law_compatible_rejecting_assignment :
+    judicial_federal_summary_law_compatible false false false = false := rfl
+
+/- Reviewed on 2026-12-18. An offence begun in one State or part of the Commonwealth and completed in another may be dealt with in either, subject to sections 68C and 68D.
+   Source: Judiciary Act 1903, C2024C00864, Part X — Criminal jurisdiction / Division 2 — Indictable offences / section 70 Offences committed in several States / subsection (1).
+   Source URL: https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub
+   Source SHA-256: 3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163
+   Extracted provision SHA-256: cc8308d32ffeca96bc2fa458a5f690ccf68f82b3fb8f5cf6f47eb57bc929a825. -/
+def judicial_federal_multi_state (commonwealthOffence begunInOnePlace completedInAnother : Bool) : Bool :=
+  (commonwealthOffence && begunInOnePlace && completedInAnother)
+theorem judicial_federal_multi_state_satisfying_assignment :
+    judicial_federal_multi_state true true true = true := rfl
+theorem judicial_federal_multi_state_depends_on_commonwealthOffence :
+    (judicial_federal_multi_state false true true = false) ∧
+      judicial_federal_multi_state true true true = true := by constructor <;> rfl
+theorem judicial_federal_multi_state_depends_on_begunInOnePlace :
+    (judicial_federal_multi_state true false true = false) ∧
+      judicial_federal_multi_state true true true = true := by constructor <;> rfl
+theorem judicial_federal_multi_state_depends_on_completedInAnother :
+    (judicial_federal_multi_state true true false = false) ∧
+      judicial_federal_multi_state true true true = true := by constructor <;> rfl
+theorem judicial_federal_multi_state_rejecting_assignment :
+    judicial_federal_multi_state false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Section 70 operates subject to sections 68C and 68D.
+   Source: Judiciary Act 1903, C2024C00864, Part X — Criminal jurisdiction / Division 2 — Indictable offences / section 70 Offences committed in several States / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub
+   Source SHA-256: 3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163
+   Extracted provision SHA-256: cc8308d32ffeca96bc2fa458a5f690ccf68f82b3fb8f5cf6f47eb57bc929a825. -/
+def judicial_federal_multi_state_override (section70Scope section68COr68DOtherwise : Bool) : Bool :=
+  (section70Scope && section68COr68DOtherwise)
+theorem judicial_federal_multi_state_override_satisfying_assignment :
+    judicial_federal_multi_state_override true true = true := rfl
+theorem judicial_federal_multi_state_override_depends_on_section70Scope :
+    (judicial_federal_multi_state_override false true = false) ∧
+      judicial_federal_multi_state_override true true = true := by constructor <;> rfl
+theorem judicial_federal_multi_state_override_depends_on_section68COr68DOtherwise :
+    (judicial_federal_multi_state_override true false = false) ∧
+      judicial_federal_multi_state_override true true = true := by constructor <;> rfl
+theorem judicial_federal_multi_state_override_rejecting_assignment :
+    judicial_federal_multi_state_override false false = false := rfl
+
 def judiciary_39b_officer_writ_truth_table : List Bool :=
   (booleanAssignments 2).map (fun inputs =>
     match inputs with
@@ -1899,5 +2583,413 @@ theorem judicial_application_local_modification_input_assignments_are_distinct :
 theorem judicial_application_local_modification_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
 theorem judicial_application_local_modification_truth_table_true_count : booleanTrueCount judicial_application_local_modification_truth_table = 1 := by decide
 theorem judicial_application_local_modification_truth_table_false_count : booleanFalseCount judicial_application_local_modification_truth_table = 3 := by decide
+
+def judicial_federal_both_trial_courts_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [federalTrialJurisdiction, stateTrialJurisdiction, commonwealthIndictable] =>
+        judicial_federal_both_trial_courts federalTrialJurisdiction stateTrialJurisdiction commonwealthIndictable
+    | _ => false)
+theorem judicial_federal_both_trial_courts_truth_table_row_count : judicial_federal_both_trial_courts_truth_table.length = 8 := by simp [judicial_federal_both_trial_courts_truth_table, booleanAssignments_length]
+theorem judicial_federal_both_trial_courts_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem judicial_federal_both_trial_courts_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem judicial_federal_both_trial_courts_truth_table_true_count : booleanTrueCount judicial_federal_both_trial_courts_truth_table = 1 := by decide
+theorem judicial_federal_both_trial_courts_truth_table_false_count : booleanFalseCount judicial_federal_both_trial_courts_truth_table = 7 := by decide
+
+def judicial_federal_commit_trial_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [sectionApplies, committalJurisdiction] =>
+        judicial_federal_commit_trial sectionApplies committalJurisdiction
+    | _ => false)
+theorem judicial_federal_commit_trial_truth_table_row_count : judicial_federal_commit_trial_truth_table.length = 4 := by simp [judicial_federal_commit_trial_truth_table, booleanAssignments_length]
+theorem judicial_federal_commit_trial_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem judicial_federal_commit_trial_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem judicial_federal_commit_trial_truth_table_true_count : booleanTrueCount judicial_federal_commit_trial_truth_table = 1 := by decide
+theorem judicial_federal_commit_trial_truth_table_false_count : booleanFalseCount judicial_federal_commit_trial_truth_table = 3 := by decide
+
+def judicial_federal_commit_sentence_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [sectionApplies, committalJurisdiction, guiltyPlea] =>
+        judicial_federal_commit_sentence sectionApplies committalJurisdiction guiltyPlea
+    | _ => false)
+theorem judicial_federal_commit_sentence_truth_table_row_count : judicial_federal_commit_sentence_truth_table.length = 8 := by simp [judicial_federal_commit_sentence_truth_table, booleanAssignments_length]
+theorem judicial_federal_commit_sentence_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem judicial_federal_commit_sentence_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem judicial_federal_commit_sentence_truth_table_true_count : booleanTrueCount judicial_federal_commit_sentence_truth_table = 1 := by decide
+theorem judicial_federal_commit_sentence_truth_table_false_count : booleanFalseCount judicial_federal_commit_sentence_truth_table = 7 := by decide
+
+def judicial_federal_invite_dpp_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [sectionApplies, charged, endOfProceedings, proposesCommittal] =>
+        judicial_federal_invite_dpp sectionApplies charged endOfProceedings proposesCommittal
+    | _ => false)
+theorem judicial_federal_invite_dpp_truth_table_row_count : judicial_federal_invite_dpp_truth_table.length = 16 := by simp [judicial_federal_invite_dpp_truth_table, booleanAssignments_length]
+theorem judicial_federal_invite_dpp_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem judicial_federal_invite_dpp_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem judicial_federal_invite_dpp_truth_table_true_count : booleanTrueCount judicial_federal_invite_dpp_truth_table = 1 := by decide
+theorem judicial_federal_invite_dpp_truth_table_false_count : booleanFalseCount judicial_federal_invite_dpp_truth_table = 15 := by decide
+
+def judicial_federal_consider_dpp_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [sectionApplies, makingCommittalOrder, dppSuggestedCourt] =>
+        judicial_federal_consider_dpp sectionApplies makingCommittalOrder dppSuggestedCourt
+    | _ => false)
+theorem judicial_federal_consider_dpp_truth_table_row_count : judicial_federal_consider_dpp_truth_table.length = 8 := by simp [judicial_federal_consider_dpp_truth_table, booleanAssignments_length]
+theorem judicial_federal_consider_dpp_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem judicial_federal_consider_dpp_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem judicial_federal_consider_dpp_truth_table_true_count : booleanTrueCount judicial_federal_consider_dpp_truth_table = 1 := by decide
+theorem judicial_federal_consider_dpp_truth_table_false_count : booleanFalseCount judicial_federal_consider_dpp_truth_table = 7 := by decide
+
+def judicial_federal_bail_extension_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [federalCourtSpecified, qualifyingStateBailPower] =>
+        judicial_federal_bail_extension federalCourtSpecified qualifyingStateBailPower
+    | _ => false)
+theorem judicial_federal_bail_extension_truth_table_row_count : judicial_federal_bail_extension_truth_table.length = 4 := by simp [judicial_federal_bail_extension_truth_table, booleanAssignments_length]
+theorem judicial_federal_bail_extension_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem judicial_federal_bail_extension_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem judicial_federal_bail_extension_truth_table_true_count : booleanTrueCount judicial_federal_bail_extension_truth_table = 1 := by decide
+theorem judicial_federal_bail_extension_truth_table_false_count : booleanFalseCount judicial_federal_bail_extension_truth_table = 3 := by decide
+
+def judicial_federal_fitness_reference_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [sectionApplies, fitnessQuestion, qualifyingReference] =>
+        judicial_federal_fitness_reference sectionApplies fitnessQuestion qualifyingReference
+    | _ => false)
+theorem judicial_federal_fitness_reference_truth_table_row_count : judicial_federal_fitness_reference_truth_table.length = 8 := by simp [judicial_federal_fitness_reference_truth_table, booleanAssignments_length]
+theorem judicial_federal_fitness_reference_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem judicial_federal_fitness_reference_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem judicial_federal_fitness_reference_truth_table_true_count : booleanTrueCount judicial_federal_fitness_reference_truth_table = 1 := by decide
+theorem judicial_federal_fitness_reference_truth_table_false_count : booleanFalseCount judicial_federal_fitness_reference_truth_table = 7 := by decide
+
+def judicial_federal_state_procedure_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [commonwealthCharge, stateJurisdiction, stateProceedings] =>
+        judicial_federal_state_procedure commonwealthCharge stateJurisdiction stateProceedings
+    | _ => false)
+theorem judicial_federal_state_procedure_truth_table_row_count : judicial_federal_state_procedure_truth_table.length = 8 := by simp [judicial_federal_state_procedure_truth_table, booleanAssignments_length]
+theorem judicial_federal_state_procedure_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem judicial_federal_state_procedure_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem judicial_federal_state_procedure_truth_table_true_count : booleanTrueCount judicial_federal_state_procedure_truth_table = 1 := by decide
+theorem judicial_federal_state_procedure_truth_table_false_count : booleanFalseCount judicial_federal_state_procedure_truth_table = 7 := by decide
+
+def judicial_federal_federal_procedure_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [commonwealthCharge, stateJurisdiction, federalJurisdiction, federalProceedings] =>
+        judicial_federal_federal_procedure commonwealthCharge stateJurisdiction federalJurisdiction federalProceedings
+    | _ => false)
+theorem judicial_federal_federal_procedure_truth_table_row_count : judicial_federal_federal_procedure_truth_table.length = 16 := by simp [judicial_federal_federal_procedure_truth_table, booleanAssignments_length]
+theorem judicial_federal_federal_procedure_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem judicial_federal_federal_procedure_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem judicial_federal_federal_procedure_truth_table_true_count : booleanTrueCount judicial_federal_federal_procedure_truth_table = 1 := by decide
+theorem judicial_federal_federal_procedure_truth_table_false_count : booleanFalseCount judicial_federal_federal_procedure_truth_table = 15 := by decide
+
+def judicial_federal_adjustment_priority_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [federalProceedings, section68COr68DApplies] =>
+        judicial_federal_adjustment_priority federalProceedings section68COr68DApplies
+    | _ => false)
+theorem judicial_federal_adjustment_priority_truth_table_row_count : judicial_federal_adjustment_priority_truth_table.length = 4 := by simp [judicial_federal_adjustment_priority_truth_table, booleanAssignments_length]
+theorem judicial_federal_adjustment_priority_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem judicial_federal_adjustment_priority_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem judicial_federal_adjustment_priority_truth_table_true_count : booleanTrueCount judicial_federal_adjustment_priority_truth_table = 1 := by decide
+theorem judicial_federal_adjustment_priority_truth_table_false_count : booleanFalseCount judicial_federal_adjustment_priority_truth_table = 3 := by decide
+
+def judicial_federal_indictable_scope_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [section68Offence, indictable, federalTrialJurisdiction, qualifyingProceedings] =>
+        judicial_federal_indictable_scope section68Offence indictable federalTrialJurisdiction qualifyingProceedings
+    | _ => false)
+theorem judicial_federal_indictable_scope_truth_table_row_count : judicial_federal_indictable_scope_truth_table.length = 16 := by simp [judicial_federal_indictable_scope_truth_table, booleanAssignments_length]
+theorem judicial_federal_indictable_scope_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem judicial_federal_indictable_scope_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem judicial_federal_indictable_scope_truth_table_true_count : booleanTrueCount judicial_federal_indictable_scope_truth_table = 1 := by decide
+theorem judicial_federal_indictable_scope_truth_table_false_count : booleanFalseCount judicial_federal_indictable_scope_truth_table = 15 := by decide
+
+def judicial_federal_venue_committal_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [sectionApplies, primaryProceedings, committalOrder] =>
+        judicial_federal_venue_committal sectionApplies primaryProceedings committalOrder
+    | _ => false)
+theorem judicial_federal_venue_committal_truth_table_row_count : judicial_federal_venue_committal_truth_table.length = 8 := by simp [judicial_federal_venue_committal_truth_table, booleanAssignments_length]
+theorem judicial_federal_venue_committal_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem judicial_federal_venue_committal_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem judicial_federal_venue_committal_truth_table_true_count : booleanTrueCount judicial_federal_venue_committal_truth_table = 1 := by decide
+theorem judicial_federal_venue_committal_truth_table_false_count : booleanFalseCount judicial_federal_venue_committal_truth_table = 7 := by decide
+
+def judicial_federal_venue_filing_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [sectionApplies, primaryProceedings, committalOrder, indictmentFiledInState] =>
+        judicial_federal_venue_filing sectionApplies primaryProceedings committalOrder indictmentFiledInState
+    | _ => false)
+theorem judicial_federal_venue_filing_truth_table_row_count : judicial_federal_venue_filing_truth_table.length = 16 := by simp [judicial_federal_venue_filing_truth_table, booleanAssignments_length]
+theorem judicial_federal_venue_filing_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem judicial_federal_venue_filing_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem judicial_federal_venue_filing_truth_table_true_count : booleanTrueCount judicial_federal_venue_filing_truth_table = 1 := by decide
+theorem judicial_federal_venue_filing_truth_table_false_count : booleanFalseCount judicial_federal_venue_filing_truth_table = 15 := by decide
+
+def judicial_federal_venue_order_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [sectionApplies, subsection2Proceedings, juryEmpanelled] =>
+        judicial_federal_venue_order sectionApplies subsection2Proceedings juryEmpanelled
+    | _ => false)
+theorem judicial_federal_venue_order_truth_table_row_count : judicial_federal_venue_order_truth_table.length = 8 := by simp [judicial_federal_venue_order_truth_table, booleanAssignments_length]
+theorem judicial_federal_venue_order_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem judicial_federal_venue_order_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem judicial_federal_venue_order_truth_table_true_count : booleanTrueCount judicial_federal_venue_order_truth_table = 1 := by decide
+theorem judicial_federal_venue_order_truth_table_false_count : booleanFalseCount judicial_federal_venue_order_truth_table = 7 := by decide
+
+def judicial_federal_venue_override_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [constitutionOtherwise, section70Or70AOtherwise] =>
+        judicial_federal_venue_override constitutionOtherwise section70Or70AOtherwise
+    | _ => false)
+theorem judicial_federal_venue_override_truth_table_row_count : judicial_federal_venue_override_truth_table.length = 4 := by simp [judicial_federal_venue_override_truth_table, booleanAssignments_length]
+theorem judicial_federal_venue_override_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem judicial_federal_venue_override_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem judicial_federal_venue_override_truth_table_true_count : booleanTrueCount judicial_federal_venue_override_truth_table = 3 := by decide
+theorem judicial_federal_venue_override_truth_table_false_count : booleanFalseCount judicial_federal_venue_override_truth_table = 1 := by decide
+
+def judicial_federal_trial_laws_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [sectionApplies, primaryProceedings, sentencingAfterTrial] =>
+        judicial_federal_trial_laws sectionApplies primaryProceedings sentencingAfterTrial
+    | _ => false)
+theorem judicial_federal_trial_laws_truth_table_row_count : judicial_federal_trial_laws_truth_table.length = 8 := by simp [judicial_federal_trial_laws_truth_table, booleanAssignments_length]
+theorem judicial_federal_trial_laws_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem judicial_federal_trial_laws_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem judicial_federal_trial_laws_truth_table_true_count : booleanTrueCount judicial_federal_trial_laws_truth_table = 1 := by decide
+theorem judicial_federal_trial_laws_truth_table_false_count : booleanFalseCount judicial_federal_trial_laws_truth_table = 7 := by decide
+
+def judicial_federal_sentence_laws_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [sectionApplies, primaryProceedings, sentencingAfterTrial] =>
+        judicial_federal_sentence_laws sectionApplies primaryProceedings sentencingAfterTrial
+    | _ => false)
+theorem judicial_federal_sentence_laws_truth_table_row_count : judicial_federal_sentence_laws_truth_table.length = 8 := by simp [judicial_federal_sentence_laws_truth_table, booleanAssignments_length]
+theorem judicial_federal_sentence_laws_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem judicial_federal_sentence_laws_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem judicial_federal_sentence_laws_truth_table_true_count : booleanTrueCount judicial_federal_sentence_laws_truth_table = 1 := by decide
+theorem judicial_federal_sentence_laws_truth_table_false_count : booleanFalseCount judicial_federal_sentence_laws_truth_table = 7 := by decide
+
+def judicial_federal_appeal_laws_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [sectionApplies, criminalAppeal] =>
+        judicial_federal_appeal_laws sectionApplies criminalAppeal
+    | _ => false)
+theorem judicial_federal_appeal_laws_truth_table_row_count : judicial_federal_appeal_laws_truth_table.length = 4 := by simp [judicial_federal_appeal_laws_truth_table, booleanAssignments_length]
+theorem judicial_federal_appeal_laws_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem judicial_federal_appeal_laws_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem judicial_federal_appeal_laws_truth_table_true_count : booleanTrueCount judicial_federal_appeal_laws_truth_table = 1 := by decide
+theorem judicial_federal_appeal_laws_truth_table_false_count : booleanFalseCount judicial_federal_appeal_laws_truth_table = 3 := by decide
+
+def judicial_federal_case_laws_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [sectionApplies, caseStatedOrQuestionReserved] =>
+        judicial_federal_case_laws sectionApplies caseStatedOrQuestionReserved
+    | _ => false)
+theorem judicial_federal_case_laws_truth_table_row_count : judicial_federal_case_laws_truth_table.length = 4 := by simp [judicial_federal_case_laws_truth_table, booleanAssignments_length]
+theorem judicial_federal_case_laws_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem judicial_federal_case_laws_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem judicial_federal_case_laws_truth_table_true_count : booleanTrueCount judicial_federal_case_laws_truth_table = 1 := by decide
+theorem judicial_federal_case_laws_truth_table_false_count : booleanFalseCount judicial_federal_case_laws_truth_table = 3 := by decide
+
+def judicial_federal_section30cb_laws_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [sectionApplies, section30CBProceedings] =>
+        judicial_federal_section30cb_laws sectionApplies section30CBProceedings
+    | _ => false)
+theorem judicial_federal_section30cb_laws_truth_table_row_count : judicial_federal_section30cb_laws_truth_table.length = 4 := by simp [judicial_federal_section30cb_laws_truth_table, booleanAssignments_length]
+theorem judicial_federal_section30cb_laws_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem judicial_federal_section30cb_laws_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem judicial_federal_section30cb_laws_truth_table_true_count : booleanTrueCount judicial_federal_section30cb_laws_truth_table = 1 := by decide
+theorem judicial_federal_section30cb_laws_truth_table_false_count : booleanFalseCount judicial_federal_section30cb_laws_truth_table = 3 := by decide
+
+def judicial_federal_referral_laws_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [sectionApplies, courtFitnessReferral] =>
+        judicial_federal_referral_laws sectionApplies courtFitnessReferral
+    | _ => false)
+theorem judicial_federal_referral_laws_truth_table_row_count : judicial_federal_referral_laws_truth_table.length = 4 := by simp [judicial_federal_referral_laws_truth_table, booleanAssignments_length]
+theorem judicial_federal_referral_laws_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem judicial_federal_referral_laws_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem judicial_federal_referral_laws_truth_table_true_count : booleanTrueCount judicial_federal_referral_laws_truth_table = 1 := by decide
+theorem judicial_federal_referral_laws_truth_table_false_count : booleanFalseCount judicial_federal_referral_laws_truth_table = 3 := by decide
+
+def judicial_federal_supreme_rules_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [sectionApplies, supremeCriminalRules] =>
+        judicial_federal_supreme_rules sectionApplies supremeCriminalRules
+    | _ => false)
+theorem judicial_federal_supreme_rules_truth_table_row_count : judicial_federal_supreme_rules_truth_table.length = 4 := by simp [judicial_federal_supreme_rules_truth_table, booleanAssignments_length]
+theorem judicial_federal_supreme_rules_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem judicial_federal_supreme_rules_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem judicial_federal_supreme_rules_truth_table_true_count : booleanTrueCount judicial_federal_supreme_rules_truth_table = 1 := by decide
+theorem judicial_federal_supreme_rules_truth_table_false_count : booleanFalseCount judicial_federal_supreme_rules_truth_table = 3 := by decide
+
+def judicial_federal_court_reference_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [sectionApplies, supremeCourtReference] =>
+        judicial_federal_court_reference sectionApplies supremeCourtReference
+    | _ => false)
+theorem judicial_federal_court_reference_truth_table_row_count : judicial_federal_court_reference_truth_table.length = 4 := by simp [judicial_federal_court_reference_truth_table, booleanAssignments_length]
+theorem judicial_federal_court_reference_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem judicial_federal_court_reference_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem judicial_federal_court_reference_truth_table_true_count : booleanTrueCount judicial_federal_court_reference_truth_table = 1 := by decide
+theorem judicial_federal_court_reference_truth_table_false_count : booleanFalseCount judicial_federal_court_reference_truth_table = 3 := by decide
+
+def judicial_federal_law_compatible_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [sectionApplies, consistentCommonwealthLaw, consistentFederalRules] =>
+        judicial_federal_law_compatible sectionApplies consistentCommonwealthLaw consistentFederalRules
+    | _ => false)
+theorem judicial_federal_law_compatible_truth_table_row_count : judicial_federal_law_compatible_truth_table.length = 8 := by simp [judicial_federal_law_compatible_truth_table, booleanAssignments_length]
+theorem judicial_federal_law_compatible_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem judicial_federal_law_compatible_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem judicial_federal_law_compatible_truth_table_true_count : booleanTrueCount judicial_federal_law_compatible_truth_table = 1 := by decide
+theorem judicial_federal_law_compatible_truth_table_false_count : booleanFalseCount judicial_federal_law_compatible_truth_table = 7 := by decide
+
+def judicial_federal_summary_scope_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [section68Offence, relatedSummaryOffence, federalTrialJurisdiction, qualifyingProceedings] =>
+        judicial_federal_summary_scope section68Offence relatedSummaryOffence federalTrialJurisdiction qualifyingProceedings
+    | _ => false)
+theorem judicial_federal_summary_scope_truth_table_row_count : judicial_federal_summary_scope_truth_table.length = 16 := by simp [judicial_federal_summary_scope_truth_table, booleanAssignments_length]
+theorem judicial_federal_summary_scope_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem judicial_federal_summary_scope_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem judicial_federal_summary_scope_truth_table_true_count : booleanTrueCount judicial_federal_summary_scope_truth_table = 1 := by decide
+theorem judicial_federal_summary_scope_truth_table_false_count : booleanFalseCount judicial_federal_summary_scope_truth_table = 15 := by decide
+
+def judicial_federal_summary_primary_laws_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [sectionApplies, primaryProceedings, sentencingAfterTrial] =>
+        judicial_federal_summary_primary_laws sectionApplies primaryProceedings sentencingAfterTrial
+    | _ => false)
+theorem judicial_federal_summary_primary_laws_truth_table_row_count : judicial_federal_summary_primary_laws_truth_table.length = 8 := by simp [judicial_federal_summary_primary_laws_truth_table, booleanAssignments_length]
+theorem judicial_federal_summary_primary_laws_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem judicial_federal_summary_primary_laws_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem judicial_federal_summary_primary_laws_truth_table_true_count : booleanTrueCount judicial_federal_summary_primary_laws_truth_table = 1 := by decide
+theorem judicial_federal_summary_primary_laws_truth_table_false_count : booleanFalseCount judicial_federal_summary_primary_laws_truth_table = 7 := by decide
+
+def judicial_federal_summary_sentence_laws_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [sectionApplies, primaryProceedings, sentencingAfterTrial] =>
+        judicial_federal_summary_sentence_laws sectionApplies primaryProceedings sentencingAfterTrial
+    | _ => false)
+theorem judicial_federal_summary_sentence_laws_truth_table_row_count : judicial_federal_summary_sentence_laws_truth_table.length = 8 := by simp [judicial_federal_summary_sentence_laws_truth_table, booleanAssignments_length]
+theorem judicial_federal_summary_sentence_laws_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem judicial_federal_summary_sentence_laws_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem judicial_federal_summary_sentence_laws_truth_table_true_count : booleanTrueCount judicial_federal_summary_sentence_laws_truth_table = 1 := by decide
+theorem judicial_federal_summary_sentence_laws_truth_table_false_count : booleanFalseCount judicial_federal_summary_sentence_laws_truth_table = 7 := by decide
+
+def judicial_federal_summary_appeal_laws_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [sectionApplies, criminalAppeal] =>
+        judicial_federal_summary_appeal_laws sectionApplies criminalAppeal
+    | _ => false)
+theorem judicial_federal_summary_appeal_laws_truth_table_row_count : judicial_federal_summary_appeal_laws_truth_table.length = 4 := by simp [judicial_federal_summary_appeal_laws_truth_table, booleanAssignments_length]
+theorem judicial_federal_summary_appeal_laws_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem judicial_federal_summary_appeal_laws_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem judicial_federal_summary_appeal_laws_truth_table_true_count : booleanTrueCount judicial_federal_summary_appeal_laws_truth_table = 1 := by decide
+theorem judicial_federal_summary_appeal_laws_truth_table_false_count : booleanFalseCount judicial_federal_summary_appeal_laws_truth_table = 3 := by decide
+
+def judicial_federal_summary_case_laws_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [sectionApplies, caseStatedOrQuestionReserved] =>
+        judicial_federal_summary_case_laws sectionApplies caseStatedOrQuestionReserved
+    | _ => false)
+theorem judicial_federal_summary_case_laws_truth_table_row_count : judicial_federal_summary_case_laws_truth_table.length = 4 := by simp [judicial_federal_summary_case_laws_truth_table, booleanAssignments_length]
+theorem judicial_federal_summary_case_laws_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem judicial_federal_summary_case_laws_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem judicial_federal_summary_case_laws_truth_table_true_count : booleanTrueCount judicial_federal_summary_case_laws_truth_table = 1 := by decide
+theorem judicial_federal_summary_case_laws_truth_table_false_count : booleanFalseCount judicial_federal_summary_case_laws_truth_table = 3 := by decide
+
+def judicial_federal_summary_supreme_rules_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [sectionApplies, supremeCriminalRules] =>
+        judicial_federal_summary_supreme_rules sectionApplies supremeCriminalRules
+    | _ => false)
+theorem judicial_federal_summary_supreme_rules_truth_table_row_count : judicial_federal_summary_supreme_rules_truth_table.length = 4 := by simp [judicial_federal_summary_supreme_rules_truth_table, booleanAssignments_length]
+theorem judicial_federal_summary_supreme_rules_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem judicial_federal_summary_supreme_rules_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem judicial_federal_summary_supreme_rules_truth_table_true_count : booleanTrueCount judicial_federal_summary_supreme_rules_truth_table = 1 := by decide
+theorem judicial_federal_summary_supreme_rules_truth_table_false_count : booleanFalseCount judicial_federal_summary_supreme_rules_truth_table = 3 := by decide
+
+def judicial_federal_summary_court_reference_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [sectionApplies, supremeCourtReference] =>
+        judicial_federal_summary_court_reference sectionApplies supremeCourtReference
+    | _ => false)
+theorem judicial_federal_summary_court_reference_truth_table_row_count : judicial_federal_summary_court_reference_truth_table.length = 4 := by simp [judicial_federal_summary_court_reference_truth_table, booleanAssignments_length]
+theorem judicial_federal_summary_court_reference_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem judicial_federal_summary_court_reference_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem judicial_federal_summary_court_reference_truth_table_true_count : booleanTrueCount judicial_federal_summary_court_reference_truth_table = 1 := by decide
+theorem judicial_federal_summary_court_reference_truth_table_false_count : booleanFalseCount judicial_federal_summary_court_reference_truth_table = 3 := by decide
+
+def judicial_federal_summary_law_compatible_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [sectionApplies, consistentCommonwealthLaw, consistentFederalRules] =>
+        judicial_federal_summary_law_compatible sectionApplies consistentCommonwealthLaw consistentFederalRules
+    | _ => false)
+theorem judicial_federal_summary_law_compatible_truth_table_row_count : judicial_federal_summary_law_compatible_truth_table.length = 8 := by simp [judicial_federal_summary_law_compatible_truth_table, booleanAssignments_length]
+theorem judicial_federal_summary_law_compatible_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem judicial_federal_summary_law_compatible_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem judicial_federal_summary_law_compatible_truth_table_true_count : booleanTrueCount judicial_federal_summary_law_compatible_truth_table = 1 := by decide
+theorem judicial_federal_summary_law_compatible_truth_table_false_count : booleanFalseCount judicial_federal_summary_law_compatible_truth_table = 7 := by decide
+
+def judicial_federal_multi_state_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [commonwealthOffence, begunInOnePlace, completedInAnother] =>
+        judicial_federal_multi_state commonwealthOffence begunInOnePlace completedInAnother
+    | _ => false)
+theorem judicial_federal_multi_state_truth_table_row_count : judicial_federal_multi_state_truth_table.length = 8 := by simp [judicial_federal_multi_state_truth_table, booleanAssignments_length]
+theorem judicial_federal_multi_state_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem judicial_federal_multi_state_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem judicial_federal_multi_state_truth_table_true_count : booleanTrueCount judicial_federal_multi_state_truth_table = 1 := by decide
+theorem judicial_federal_multi_state_truth_table_false_count : booleanFalseCount judicial_federal_multi_state_truth_table = 7 := by decide
+
+def judicial_federal_multi_state_override_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [section70Scope, section68COr68DOtherwise] =>
+        judicial_federal_multi_state_override section70Scope section68COr68DOtherwise
+    | _ => false)
+theorem judicial_federal_multi_state_override_truth_table_row_count : judicial_federal_multi_state_override_truth_table.length = 4 := by simp [judicial_federal_multi_state_override_truth_table, booleanAssignments_length]
+theorem judicial_federal_multi_state_override_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem judicial_federal_multi_state_override_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem judicial_federal_multi_state_override_truth_table_true_count : booleanTrueCount judicial_federal_multi_state_override_truth_table = 1 := by decide
+theorem judicial_federal_multi_state_override_truth_table_false_count : booleanFalseCount judicial_federal_multi_state_override_truth_table = 3 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

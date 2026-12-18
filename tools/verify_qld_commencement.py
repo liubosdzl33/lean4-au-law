@@ -6,8 +6,10 @@ from itertools import product
 import json
 from pathlib import Path
 import subprocess
+import sys
 import tempfile
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from tools.build_layout_structural_corpus import ROOT, HEADING, SCHEDULE, START, pdf_bytes, sources
 
 PINS = ROOT / "data/qld_commencement_source.json"

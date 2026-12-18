@@ -1,0 +1,65 @@
+{
+  "source_key": "freedom-of-information-act-1982",
+  "version_id": "C2026C00433",
+  "source_sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e",
+  "provision": "15AB",
+  "provision_key": "v3:3728088ba95ceb549ab10c1737827874142ef3bac82df917cbd2105c30f0b648",
+  "provision_sha256": "01b688ee6643581b9e3303a664a708a14e568efd11ee60eb63db20305e3ac22c",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "15AB": {
+      "start": 0,
+      "end": 938,
+      "sha256": "01b688ee6643581b9e3303a664a708a14e568efd11ee60eb63db20305e3ac22c"
+    }
+  },
+  "rules": [
+    {
+      "id": "foi_complex_request_application",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "agencyOrMinister",
+        "considersInsufficientBecauseComplexOrVoluminous"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "agencyOrMinister"
+          },
+          {
+            "var": "considersInsufficientBecauseComplexOrVoluminous"
+          }
+        ]
+      },
+      "review_note": "Subsection (1) permits an agency or Minister to apply when it considers the period insufficient because the request is complex or voluminous. The assessment is an input.",
+      "passage_ids": [
+        "15AB"
+      ]
+    },
+    {
+      "id": "foi_commissioner_extension_power",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "applicationUnderSection",
+        "commissionerSatisfiedJustified"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "applicationUnderSection"
+          },
+          {
+            "var": "commissionerSatisfiedJustified"
+          }
+        ]
+      },
+      "review_note": "Subsection (2) permits a written instrument if the Commissioner is satisfied the application is justified. The period chosen and notice under subsection (3) remain external.",
+      "passage_ids": [
+        "15AB"
+      ]
+    }
+  ]
+}

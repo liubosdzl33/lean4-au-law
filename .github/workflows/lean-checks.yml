@@ -388,6 +388,7 @@ jobs:
         run: |
           python3 tools/check_acts_administration.py --check --verify-lean
           python3 tools/check_foi_access.py --check --verify-lean
+          python3 tools/check_foi_timing.py --check --verify-lean
           python3 tools/link_existing_reviewed_rules.py --spec data/source_link_migrations/tax_loss_36_10.json --check-metadata
       - name: Check configured rule interactions
         run: python3 tools/check_rule_conflicts.py --check
@@ -472,6 +473,7 @@ jobs:
       - name: Check Victorian rooming operator draft comparisons
         run: |
           python3 -m tools.compare_vic_rooming_operator_drafts --check --verify-lean
+          python3 -m tools.verify_victoria_tenancies --download
           python3 -m tools.draft_victoria --source rooming-operator --check
       - name: Check Victorian rooming services draft comparisons
         run: python3 -m tools.compare_vic_rooming_services_drafts --check --verify-lean

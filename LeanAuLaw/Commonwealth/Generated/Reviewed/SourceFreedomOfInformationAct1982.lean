@@ -181,6 +181,180 @@ theorem foi_assist_redirect_depends_on_shouldGoToOtherAgencyOrMinister :
 theorem foi_assist_redirect_rejecting_assignment :
     foi_assist_redirect false false = false := rfl
 
+/- Reviewed on 2026-12-18. Section 15AA permits a further period of at most 30 days for the specified period, with written agreement and written notice to the Commissioner as soon as practicable. Timeliness and period classification are external judgments.
+   Source: Freedom of Information Act 1982, C2026C00433, Part III — Access to documents / section 15AA Extension of time with agreement.
+   Source URL: https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub
+   Source SHA-256: 0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e
+   Extracted provision SHA-256: ebb42da0639fa59c138aa30dca22faa4a23e0232928dc9284b4f4c8726e83613. -/
+def foi_agreed_extension_screen (agencyOrMinister relevantPeriod withinThirtyDays writtenAgreement timelyWrittenNotice : Bool) : Bool :=
+  (agencyOrMinister && relevantPeriod && withinThirtyDays && writtenAgreement && timelyWrittenNotice)
+theorem foi_agreed_extension_screen_satisfying_assignment :
+    foi_agreed_extension_screen true true true true true = true := rfl
+theorem foi_agreed_extension_screen_depends_on_agencyOrMinister :
+    (foi_agreed_extension_screen false true true true true = false) ∧
+      foi_agreed_extension_screen true true true true true = true := by constructor <;> rfl
+theorem foi_agreed_extension_screen_depends_on_relevantPeriod :
+    (foi_agreed_extension_screen true false true true true = false) ∧
+      foi_agreed_extension_screen true true true true true = true := by constructor <;> rfl
+theorem foi_agreed_extension_screen_depends_on_withinThirtyDays :
+    (foi_agreed_extension_screen true true false true true = false) ∧
+      foi_agreed_extension_screen true true true true true = true := by constructor <;> rfl
+theorem foi_agreed_extension_screen_depends_on_writtenAgreement :
+    (foi_agreed_extension_screen true true true false true = false) ∧
+      foi_agreed_extension_screen true true true true true = true := by constructor <;> rfl
+theorem foi_agreed_extension_screen_depends_on_timelyWrittenNotice :
+    (foi_agreed_extension_screen true true true true false = false) ∧
+      foi_agreed_extension_screen true true true true true = true := by constructor <;> rfl
+theorem foi_agreed_extension_screen_rejecting_assignment :
+    foi_agreed_extension_screen false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection (1) permits an agency or Minister to apply when it considers the period insufficient because the request is complex or voluminous. The assessment is an input.
+   Source: Freedom of Information Act 1982, C2026C00433, Part III — Access to documents / section 15AB Extension of time for complex or voluminous requests.
+   Source URL: https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub
+   Source SHA-256: 0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e
+   Extracted provision SHA-256: 01b688ee6643581b9e3303a664a708a14e568efd11ee60eb63db20305e3ac22c. -/
+def foi_complex_request_application (agencyOrMinister considersInsufficientBecauseComplexOrVoluminous : Bool) : Bool :=
+  (agencyOrMinister && considersInsufficientBecauseComplexOrVoluminous)
+theorem foi_complex_request_application_satisfying_assignment :
+    foi_complex_request_application true true = true := rfl
+theorem foi_complex_request_application_depends_on_agencyOrMinister :
+    (foi_complex_request_application false true = false) ∧
+      foi_complex_request_application true true = true := by constructor <;> rfl
+theorem foi_complex_request_application_depends_on_considersInsufficientBecauseComplexOrVoluminous :
+    (foi_complex_request_application true false = false) ∧
+      foi_complex_request_application true true = true := by constructor <;> rfl
+theorem foi_complex_request_application_rejecting_assignment :
+    foi_complex_request_application false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection (2) permits a written instrument if the Commissioner is satisfied the application is justified. The period chosen and notice under subsection (3) remain external.
+   Source: Freedom of Information Act 1982, C2026C00433, Part III — Access to documents / section 15AB Extension of time for complex or voluminous requests.
+   Source URL: https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub
+   Source SHA-256: 0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e
+   Extracted provision SHA-256: 01b688ee6643581b9e3303a664a708a14e568efd11ee60eb63db20305e3ac22c. -/
+def foi_commissioner_extension_power (applicationUnderSection commissionerSatisfiedJustified : Bool) : Bool :=
+  (applicationUnderSection && commissionerSatisfiedJustified)
+theorem foi_commissioner_extension_power_satisfying_assignment :
+    foi_commissioner_extension_power true true = true := rfl
+theorem foi_commissioner_extension_power_depends_on_applicationUnderSection :
+    (foi_commissioner_extension_power false true = false) ∧
+      foi_commissioner_extension_power true true = true := by constructor <;> rfl
+theorem foi_commissioner_extension_power_depends_on_commissionerSatisfiedJustified :
+    (foi_commissioner_extension_power true false = false) ∧
+      foi_commissioner_extension_power true true = true := by constructor <;> rfl
+theorem foi_commissioner_extension_power_rejecting_assignment :
+    foi_commissioner_extension_power false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsections (1) and (2) require a request, expiry of the applicable initial period and no decision notice received. Computation of the period is external.
+   Source: Freedom of Information Act 1982, C2026C00433, Part III — Access to documents / section 15AC Decision not made on request within time—deemed refusal.
+   Source URL: https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub
+   Source SHA-256: 0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e
+   Extracted provision SHA-256: 9a433b6fec79ff1220f8da92c06a4e43d472025a880840e904eb1af6d60d93f9. -/
+def foi_decision_time_section_scope (requestMade initialPeriodEnded noticeNotReceived : Bool) : Bool :=
+  (requestMade && initialPeriodEnded && noticeNotReceived)
+theorem foi_decision_time_section_scope_satisfying_assignment :
+    foi_decision_time_section_scope true true true = true := rfl
+theorem foi_decision_time_section_scope_depends_on_requestMade :
+    (foi_decision_time_section_scope false true true = false) ∧
+      foi_decision_time_section_scope true true true = true := by constructor <;> rfl
+theorem foi_decision_time_section_scope_depends_on_initialPeriodEnded :
+    (foi_decision_time_section_scope true false true = false) ∧
+      foi_decision_time_section_scope true true true = true := by constructor <;> rfl
+theorem foi_decision_time_section_scope_depends_on_noticeNotReceived :
+    (foi_decision_time_section_scope true true false = false) ∧
+      foi_decision_time_section_scope true true true = true := by constructor <;> rfl
+theorem foi_decision_time_section_scope_rejecting_assignment :
+    foi_decision_time_section_scope false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection (7) disapplies the deemed refusal retrospectively when a decision is made within allowed further time and all imposed conditions are complied with.
+   Source: Freedom of Information Act 1982, C2026C00433, Part III — Access to documents / section 15AC Decision not made on request within time—deemed refusal.
+   Source URL: https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub
+   Source SHA-256: 0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e
+   Extracted provision SHA-256: 9a433b6fec79ff1220f8da92c06a4e43d472025a880840e904eb1af6d60d93f9. -/
+def foi_deemed_refusal_cure (furtherTimeAllowed decisionWithinFurtherTime conditionsComplied : Bool) : Bool :=
+  (furtherTimeAllowed && decisionWithinFurtherTime && conditionsComplied)
+theorem foi_deemed_refusal_cure_satisfying_assignment :
+    foi_deemed_refusal_cure true true true = true := rfl
+theorem foi_deemed_refusal_cure_depends_on_furtherTimeAllowed :
+    (foi_deemed_refusal_cure false true true = false) ∧
+      foi_deemed_refusal_cure true true true = true := by constructor <;> rfl
+theorem foi_deemed_refusal_cure_depends_on_decisionWithinFurtherTime :
+    (foi_deemed_refusal_cure true false true = false) ∧
+      foi_deemed_refusal_cure true true true = true := by constructor <;> rfl
+theorem foi_deemed_refusal_cure_depends_on_conditionsComplied :
+    (foi_deemed_refusal_cure true true false = false) ∧
+      foi_deemed_refusal_cure true true true = true := by constructor <;> rfl
+theorem foi_deemed_refusal_cure_rejecting_assignment :
+    foi_deemed_refusal_cure false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection (8) applies the deemed refusal with an extended initial period if the decision is not made in further time or a condition is not complied with. Timing is supplied externally.
+   Source: Freedom of Information Act 1982, C2026C00433, Part III — Access to documents / section 15AC Decision not made on request within time—deemed refusal.
+   Source URL: https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub
+   Source SHA-256: 0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e
+   Extracted provision SHA-256: 9a433b6fec79ff1220f8da92c06a4e43d472025a880840e904eb1af6d60d93f9. -/
+def foi_refusal_after_further_time (sectionApplies furtherTimeAllowed decisionWithinFurtherTime conditionsComplied : Bool) : Bool :=
+  (sectionApplies && furtherTimeAllowed && ((!decisionWithinFurtherTime) || (!conditionsComplied)))
+theorem foi_refusal_after_further_time_satisfying_assignment :
+    foi_refusal_after_further_time true true false false = true := rfl
+theorem foi_refusal_after_further_time_depends_on_sectionApplies :
+    (foi_refusal_after_further_time false true false false = false) ∧
+      foi_refusal_after_further_time true true false false = true := by constructor <;> rfl
+theorem foi_refusal_after_further_time_depends_on_furtherTimeAllowed :
+    (foi_refusal_after_further_time true false false false = false) ∧
+      foi_refusal_after_further_time true true false false = true := by constructor <;> rfl
+theorem foi_refusal_after_further_time_depends_on_decisionWithinFurtherTime :
+    (foi_refusal_after_further_time true true false true = true) ∧
+      foi_refusal_after_further_time true true true true = false := by constructor <;> rfl
+theorem foi_refusal_after_further_time_depends_on_conditionsComplied :
+    (foi_refusal_after_further_time true true true false = true) ∧
+      foi_refusal_after_further_time true true true true = false := by constructor <;> rfl
+theorem foi_refusal_after_further_time_rejecting_assignment :
+    foi_refusal_after_further_time false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection (1) applies to a qualifying request, non-discrete information, no apparent wish for the specified media, and production using ordinarily available equipment or a transcript of a held recording.
+   Source: Freedom of Information Act 1982, C2026C00433, Part III — Access to documents / section 17 Requests involving use of computers etc..
+   Source URL: https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub
+   Source SHA-256: 0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e
+   Extracted provision SHA-256: 0d4e6e11a022480624643870d0810cd608e0c835f7524ef1696ea64fb749099a. -/
+def foi_written_document_route (compliantRequest informationNotDiscrete noComputerMediaRequested ordinaryEquipmentCanProduce heldRecordingCanBeTranscribed : Bool) : Bool :=
+  (compliantRequest && informationNotDiscrete && noComputerMediaRequested && (ordinaryEquipmentCanProduce || heldRecordingCanBeTranscribed))
+theorem foi_written_document_route_satisfying_assignment :
+    foi_written_document_route true true true false true = true := rfl
+theorem foi_written_document_route_depends_on_compliantRequest :
+    (foi_written_document_route false true true false true = false) ∧
+      foi_written_document_route true true true false true = true := by constructor <;> rfl
+theorem foi_written_document_route_depends_on_informationNotDiscrete :
+    (foi_written_document_route true false true false true = false) ∧
+      foi_written_document_route true true true false true = true := by constructor <;> rfl
+theorem foi_written_document_route_depends_on_noComputerMediaRequested :
+    (foi_written_document_route true true false false true = false) ∧
+      foi_written_document_route true true true false true = true := by constructor <;> rfl
+theorem foi_written_document_route_depends_on_ordinaryEquipmentCanProduce :
+    (foi_written_document_route true true true false false = false) ∧
+      foi_written_document_route true true true true false = true := by constructor <;> rfl
+theorem foi_written_document_route_depends_on_heldRecordingCanBeTranscribed :
+    (foi_written_document_route true true true false false = false) ∧
+      foi_written_document_route true true true false true = true := by constructor <;> rfl
+theorem foi_written_document_route_rejecting_assignment :
+    foi_written_document_route false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection (2) removes the obligation where compliance would substantially and unreasonably divert agency resources. The assessment is external.
+   Source: Freedom of Information Act 1982, C2026C00433, Part III — Access to documents / section 17 Requests involving use of computers etc..
+   Source URL: https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub
+   Source SHA-256: 0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e
+   Extracted provision SHA-256: 0d4e6e11a022480624643870d0810cd608e0c835f7524ef1696ea64fb749099a. -/
+def foi_written_document_treatment (subsectionOneApplies substantialUnreasonableDiversion : Bool) : Bool :=
+  (subsectionOneApplies && (!substantialUnreasonableDiversion))
+theorem foi_written_document_treatment_satisfying_assignment :
+    foi_written_document_treatment true false = true := rfl
+theorem foi_written_document_treatment_depends_on_subsectionOneApplies :
+    (foi_written_document_treatment false false = false) ∧
+      foi_written_document_treatment true false = true := by constructor <;> rfl
+theorem foi_written_document_treatment_depends_on_substantialUnreasonableDiversion :
+    (foi_written_document_treatment true false = true) ∧
+      foi_written_document_treatment true true = false := by constructor <;> rfl
+theorem foi_written_document_treatment_rejecting_assignment :
+    foi_written_document_treatment false false = false := rfl
+
 def foi_document_access_right_truth_table : List Bool :=
   (booleanAssignments 4).map (fun inputs =>
     match inputs with
@@ -276,5 +450,101 @@ theorem foi_assist_redirect_input_assignments_are_distinct : (booleanAssignments
 theorem foi_assist_redirect_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
 theorem foi_assist_redirect_truth_table_true_count : booleanTrueCount foi_assist_redirect_truth_table = 1 := by decide
 theorem foi_assist_redirect_truth_table_false_count : booleanFalseCount foi_assist_redirect_truth_table = 3 := by decide
+
+def foi_agreed_extension_screen_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [agencyOrMinister, relevantPeriod, withinThirtyDays, writtenAgreement, timelyWrittenNotice] =>
+        foi_agreed_extension_screen agencyOrMinister relevantPeriod withinThirtyDays writtenAgreement timelyWrittenNotice
+    | _ => false)
+theorem foi_agreed_extension_screen_truth_table_row_count : foi_agreed_extension_screen_truth_table.length = 32 := by simp [foi_agreed_extension_screen_truth_table, booleanAssignments_length]
+theorem foi_agreed_extension_screen_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem foi_agreed_extension_screen_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem foi_agreed_extension_screen_truth_table_true_count : booleanTrueCount foi_agreed_extension_screen_truth_table = 1 := by decide
+theorem foi_agreed_extension_screen_truth_table_false_count : booleanFalseCount foi_agreed_extension_screen_truth_table = 31 := by decide
+
+def foi_complex_request_application_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [agencyOrMinister, considersInsufficientBecauseComplexOrVoluminous] =>
+        foi_complex_request_application agencyOrMinister considersInsufficientBecauseComplexOrVoluminous
+    | _ => false)
+theorem foi_complex_request_application_truth_table_row_count : foi_complex_request_application_truth_table.length = 4 := by simp [foi_complex_request_application_truth_table, booleanAssignments_length]
+theorem foi_complex_request_application_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem foi_complex_request_application_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem foi_complex_request_application_truth_table_true_count : booleanTrueCount foi_complex_request_application_truth_table = 1 := by decide
+theorem foi_complex_request_application_truth_table_false_count : booleanFalseCount foi_complex_request_application_truth_table = 3 := by decide
+
+def foi_commissioner_extension_power_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [applicationUnderSection, commissionerSatisfiedJustified] =>
+        foi_commissioner_extension_power applicationUnderSection commissionerSatisfiedJustified
+    | _ => false)
+theorem foi_commissioner_extension_power_truth_table_row_count : foi_commissioner_extension_power_truth_table.length = 4 := by simp [foi_commissioner_extension_power_truth_table, booleanAssignments_length]
+theorem foi_commissioner_extension_power_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem foi_commissioner_extension_power_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem foi_commissioner_extension_power_truth_table_true_count : booleanTrueCount foi_commissioner_extension_power_truth_table = 1 := by decide
+theorem foi_commissioner_extension_power_truth_table_false_count : booleanFalseCount foi_commissioner_extension_power_truth_table = 3 := by decide
+
+def foi_decision_time_section_scope_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [requestMade, initialPeriodEnded, noticeNotReceived] =>
+        foi_decision_time_section_scope requestMade initialPeriodEnded noticeNotReceived
+    | _ => false)
+theorem foi_decision_time_section_scope_truth_table_row_count : foi_decision_time_section_scope_truth_table.length = 8 := by simp [foi_decision_time_section_scope_truth_table, booleanAssignments_length]
+theorem foi_decision_time_section_scope_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem foi_decision_time_section_scope_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem foi_decision_time_section_scope_truth_table_true_count : booleanTrueCount foi_decision_time_section_scope_truth_table = 1 := by decide
+theorem foi_decision_time_section_scope_truth_table_false_count : booleanFalseCount foi_decision_time_section_scope_truth_table = 7 := by decide
+
+def foi_deemed_refusal_cure_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [furtherTimeAllowed, decisionWithinFurtherTime, conditionsComplied] =>
+        foi_deemed_refusal_cure furtherTimeAllowed decisionWithinFurtherTime conditionsComplied
+    | _ => false)
+theorem foi_deemed_refusal_cure_truth_table_row_count : foi_deemed_refusal_cure_truth_table.length = 8 := by simp [foi_deemed_refusal_cure_truth_table, booleanAssignments_length]
+theorem foi_deemed_refusal_cure_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem foi_deemed_refusal_cure_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem foi_deemed_refusal_cure_truth_table_true_count : booleanTrueCount foi_deemed_refusal_cure_truth_table = 1 := by decide
+theorem foi_deemed_refusal_cure_truth_table_false_count : booleanFalseCount foi_deemed_refusal_cure_truth_table = 7 := by decide
+
+def foi_refusal_after_further_time_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [sectionApplies, furtherTimeAllowed, decisionWithinFurtherTime, conditionsComplied] =>
+        foi_refusal_after_further_time sectionApplies furtherTimeAllowed decisionWithinFurtherTime conditionsComplied
+    | _ => false)
+theorem foi_refusal_after_further_time_truth_table_row_count : foi_refusal_after_further_time_truth_table.length = 16 := by simp [foi_refusal_after_further_time_truth_table, booleanAssignments_length]
+theorem foi_refusal_after_further_time_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem foi_refusal_after_further_time_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem foi_refusal_after_further_time_truth_table_true_count : booleanTrueCount foi_refusal_after_further_time_truth_table = 3 := by decide
+theorem foi_refusal_after_further_time_truth_table_false_count : booleanFalseCount foi_refusal_after_further_time_truth_table = 13 := by decide
+
+def foi_written_document_route_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [compliantRequest, informationNotDiscrete, noComputerMediaRequested, ordinaryEquipmentCanProduce, heldRecordingCanBeTranscribed] =>
+        foi_written_document_route compliantRequest informationNotDiscrete noComputerMediaRequested ordinaryEquipmentCanProduce heldRecordingCanBeTranscribed
+    | _ => false)
+theorem foi_written_document_route_truth_table_row_count : foi_written_document_route_truth_table.length = 32 := by simp [foi_written_document_route_truth_table, booleanAssignments_length]
+theorem foi_written_document_route_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem foi_written_document_route_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem foi_written_document_route_truth_table_true_count : booleanTrueCount foi_written_document_route_truth_table = 3 := by decide
+theorem foi_written_document_route_truth_table_false_count : booleanFalseCount foi_written_document_route_truth_table = 29 := by decide
+
+def foi_written_document_treatment_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [subsectionOneApplies, substantialUnreasonableDiversion] =>
+        foi_written_document_treatment subsectionOneApplies substantialUnreasonableDiversion
+    | _ => false)
+theorem foi_written_document_treatment_truth_table_row_count : foi_written_document_treatment_truth_table.length = 4 := by simp [foi_written_document_treatment_truth_table, booleanAssignments_length]
+theorem foi_written_document_treatment_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem foi_written_document_treatment_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem foi_written_document_treatment_truth_table_true_count : booleanTrueCount foi_written_document_treatment_truth_table = 1 := by decide
+theorem foi_written_document_treatment_truth_table_false_count : booleanFalseCount foi_written_document_treatment_truth_table = 3 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

@@ -1,0 +1,148 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T05:57:21.909688+00:00",
+  "source": {
+    "key": "freedom-of-information-act-1982",
+    "title": "Freedom of Information Act 1982",
+    "version_id": "C2026C00433",
+    "url": "https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub",
+    "sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e"
+  },
+  "provision": "17",
+  "provision_key": "v3:61c5e6cd139f9b624bc838d6e63ae31b60325b49fd92e97d4da3fc9f8d3578da",
+  "locator": "Part III — Access to documents / section 17 Requests involving use of computers etc.",
+  "extractor_version": 5,
+  "provision_sha256": "0d4e6e11a022480624643870d0810cd608e0c835f7524ef1696ea64fb749099a",
+  "focus": "1",
+  "focus_span": {
+    "start": 44,
+    "end": 1095,
+    "sha256": "380f4ca8673274d9172664e9f0046dd19baa5b147ed29d6105cbc525cdb44181"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Whether the agency must deal with the request as if a written document were held under subsection 17(1), before the subsection (2) resource exception.",
+  "usage": {
+    "elapsed_ms": 3868.6,
+    "prompt_sha256": "9e067da989f8f4e46a2f4b55aac4d3bd96a206c11de32a86351efdc28ebedad3",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 536,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 284,
+    "load_duration_ns": 130317390
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 3868.6,
+        "prompt_sha256": "9e067da989f8f4e46a2f4b55aac4d3bd96a206c11de32a86351efdc28ebedad3",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 536,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 284,
+        "load_duration_ns": 130317390
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "must_treat_as_written_document",
+    "meaning": "true means the agency is required to treat the request as if a written document were held under subsection 17(1)",
+    "inputs": [
+      "request_meets_requirements",
+      "desire_for_non_discrete_info",
+      "no_wish_for_computer_media",
+      "agency_can_produce_written"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "request_meets_requirements",
+          "value": true
+        },
+        {
+          "input": "desire_for_non_discrete_info",
+          "value": true
+        },
+        {
+          "input": "no_wish_for_computer_media",
+          "value": true
+        },
+        {
+          "input": "agency_can_produce_written",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "request_meets_requirements",
+          "value": true
+        },
+        {
+          "input": "desire_for_non_discrete_info",
+          "value": true
+        },
+        {
+          "input": "no_wish_for_computer_media",
+          "value": true
+        },
+        {
+          "input": "agency_can_produce_written",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3, L4, L5, L6, L7, L8",
+    "limitations": [
+      "the condition that the agency could produce a written document is not explicitly defined in the text",
+      "the requirement that the request be made in accordance with subsection 15(2) is not modeled as a separate condition"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "request_meets_requirements"
+          },
+          {
+            "var": "desire_for_non_discrete_info"
+          },
+          {
+            "var": "no_wish_for_computer_media"
+          },
+          {
+            "var": "agency_can_produce_written"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "request_meets_requirements"
+          },
+          {
+            "var": "desire_for_non_discrete_info"
+          },
+          {
+            "var": "no_wish_for_computer_media"
+          },
+          {
+            "var": "agency_can_produce_written"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 44,
+    "end": 1094,
+    "sha256": "5ff9b0a9fc5ae4e127b9c46ab5fe627c0ee1e90a3f7a3ec111742906e580827a"
+  },
+  "truth_table_rows": 16,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

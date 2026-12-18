@@ -1,0 +1,75 @@
+{
+  "spec_sha256": {
+    "15AA": "16bc5b653c0d946df023a87c12d518f3cc65b3a869b9fe74f2187f1428b2c40d",
+    "15AB": "a7837b4a9db0d5002bdd3f0e334fd29fae27ffaa2f14b6b0d53eacbccb0e9e74",
+    "15AC": "d02828c6f5d7f68bb39aecce989b038c17a6a3915cc2f7903517ce2ef26805b3",
+    "17": "09c85d7e75ada59b1c64a229ba2275d854cc346bf5f510983d888f3ff96cdcad"
+  },
+  "drafts": {
+    "15AA": {
+      "sha256": "c50e43e8afa7a571126f80fae9b1316f0558dfe41345034bad6ced8a45729a3b",
+      "usage": {
+        "elapsed_ms": 1678.94,
+        "prompt_sha256": "3423a968ec1d7850eaa55489369d705d0ba953f49a844633541e94fb3706d9fc",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 416,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 119,
+        "load_duration_ns": 134136160
+      },
+      "attempts": 1
+    },
+    "15AB": {
+      "sha256": "a2b671c176a04e9da4ec5eaa7ea894a7943255e0835ad333ccbc0289444f40e6",
+      "usage": {
+        "elapsed_ms": 1729.68,
+        "prompt_sha256": "c4619499a378f9ee0ebdea301e5713340d3bd8f730c04a4c2e58ac0252c19dab",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 379,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 151,
+        "load_duration_ns": 130308580
+      },
+      "attempts": 1
+    },
+    "15AC": {
+      "sha256": "ac49aaed079611006e28239f98b4f60c05f14a9c7c1adb122c92ad0b1e27ba29",
+      "usage": {
+        "elapsed_ms": 2068.66,
+        "prompt_sha256": "8b99828dbe0fb281e5bd21e6502c916d1335c6052f81199d17f1516a33ac90a6",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 386,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 198,
+        "load_duration_ns": 130144547
+      },
+      "attempts": 1
+    },
+    "17": {
+      "sha256": "a3af004091e12ec2ad8c6c73f31fceea43ff624c94ce1f07be026b252d091050",
+      "usage": {
+        "elapsed_ms": 3868.6,
+        "prompt_sha256": "9e067da989f8f4e46a2f4b55aac4d3bd96a206c11de32a86351efdc28ebedad3",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 536,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 284,
+        "load_duration_ns": 130317390
+      },
+      "attempts": 1
+    }
+  },
+  "reference_cases": {
+    "foi_agreed_extension_screen": 32,
+    "foi_complex_request_application": 4,
+    "foi_commissioner_extension_power": 4,
+    "foi_decision_time_section_scope": 8,
+    "foi_deemed_refusal_cure": 8,
+    "foi_refusal_after_further_time": 16,
+    "foi_written_document_route": 32,
+    "foi_written_document_treatment": 4
+  },
+  "model_sha256": "e88c2494f75e5686ffb8427f503b660ae11165619f8cdecdb929a8f6f8894b89",
+  "generated_sha256": "d7ba70fa4ff562e38fac0d83a35d964b2dbb723fb7f861d6f6201859bf2e42b0",
+  "limits": "Selected gates only. Periods, judgment inputs and other provisions remain external."
+}

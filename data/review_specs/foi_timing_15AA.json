@@ -1,0 +1,54 @@
+{
+  "source_key": "freedom-of-information-act-1982",
+  "version_id": "C2026C00433",
+  "source_sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e",
+  "provision": "15AA",
+  "provision_key": "v3:a9e843f63b332e7885f4226c144719a79e51fa2b2a826b379ed2e5be7f2e3017",
+  "provision_sha256": "ebb42da0639fa59c138aa30dca22faa4a23e0232928dc9284b4f4c8726e83613",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "15AA": {
+      "start": 0,
+      "end": 471,
+      "sha256": "ebb42da0639fa59c138aa30dca22faa4a23e0232928dc9284b4f4c8726e83613"
+    }
+  },
+  "rules": [
+    {
+      "id": "foi_agreed_extension_screen",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "agencyOrMinister",
+        "relevantPeriod",
+        "withinThirtyDays",
+        "writtenAgreement",
+        "timelyWrittenNotice"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "agencyOrMinister"
+          },
+          {
+            "var": "relevantPeriod"
+          },
+          {
+            "var": "withinThirtyDays"
+          },
+          {
+            "var": "writtenAgreement"
+          },
+          {
+            "var": "timelyWrittenNotice"
+          }
+        ]
+      },
+      "review_note": "Section 15AA permits a further period of at most 30 days for the specified period, with written agreement and written notice to the Commissioner as soon as practicable. Timeliness and period classification are external judgments.",
+      "passage_ids": [
+        "15AA"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "source_key": "freedom-of-information-act-1982",
+  "version_id": "C2026C00433",
+  "source_sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e",
+  "provision": "17",
+  "provision_key": "v3:61c5e6cd139f9b624bc838d6e63ae31b60325b49fd92e97d4da3fc9f8d3578da",
+  "provision_sha256": "0d4e6e11a022480624643870d0810cd608e0c835f7524ef1696ea64fb749099a",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "17": {
+      "start": 0,
+      "end": 1267,
+      "sha256": "0d4e6e11a022480624643870d0810cd608e0c835f7524ef1696ea64fb749099a"
+    }
+  },
+  "rules": [
+    {
+      "id": "foi_written_document_route",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "compliantRequest",
+        "informationNotDiscrete",
+        "noComputerMediaRequested",
+        "ordinaryEquipmentCanProduce",
+        "heldRecordingCanBeTranscribed"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "compliantRequest"
+          },
+          {
+            "var": "informationNotDiscrete"
+          },
+          {
+            "var": "noComputerMediaRequested"
+          },
+          {
+            "or": [
+              {
+                "var": "ordinaryEquipmentCanProduce"
+              },
+              {
+                "var": "heldRecordingCanBeTranscribed"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Subsection (1) applies to a qualifying request, non-discrete information, no apparent wish for the specified media, and production using ordinarily available equipment or a transcript of a held recording.",
+      "passage_ids": [
+        "17"
+      ]
+    },
+    {
+      "id": "foi_written_document_treatment",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "subsectionOneApplies",
+        "substantialUnreasonableDiversion"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "subsectionOneApplies"
+          },
+          {
+            "not": {
+              "var": "substantialUnreasonableDiversion"
+            }
+          }
+        ]
+      },
+      "review_note": "Subsection (2) removes the obligation where compliance would substantially and unreasonably divert agency resources. The assessment is external.",
+      "passage_ids": [
+        "17"
+      ]
+    }
+  ]
+}

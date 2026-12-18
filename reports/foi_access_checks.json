@@ -8,7 +8,7 @@
     "15": "8dbcbf69dc07ab47e9355d3af9e07ecd71eb44b3f5726f9988a7fe459add9088"
   },
   "model_sha256": "e2fe4d32b07bf5acba25ce046cc5e9e3fe79b8c66b0e148ede88e4d547dd777a",
-  "generated_sha256": "75301b44df26bdd6f309dd53261ef75d75bfb19ba861da512a0b1d7a3aa5ce17",
+  "generated_sha256": "d7ba70fa4ff562e38fac0d83a35d964b2dbb723fb7f861d6f6201859bf2e42b0",
   "reference_cases": {
     "foi_document_access_right": 16,
     "foi_request_scope": 8,

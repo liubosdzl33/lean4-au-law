@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "960f855873245591ffd6aa8e20cc38a7d803ba5637961c899edcdbe57eabca1f",
+  "scenarios_sha256": "6baffd452d359f07d7b59d80c3a3581cfcdabdc63a4b3359d5e6cbce238f7346",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -25716,6 +25716,69 @@
       ],
       "matches_expectation": true,
       "rules": []
+    },
+    {
+      "id": "foi-cure-versus-late-refusal",
+      "interpretation": "Section 15AC(7) cure and the subsection (8) failure condition cannot both hold under the same timing and compliance inputs.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 2,
+      "barred": 3,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "foi_deemed_refusal_cure",
+          "source_key": "freedom-of-information-act-1982",
+          "provision": "15AC",
+          "sha256": "7a9e04170ff9f62a75d7c05169fcc25e96650a58b19a1d752ef1d6b82d2c55b4"
+        },
+        {
+          "id": "foi_refusal_after_further_time",
+          "source_key": "freedom-of-information-act-1982",
+          "provision": "15AC",
+          "sha256": "33a41197192a801585669e90ecd300db79ca2aa6430abc1f00887481ee9bc516"
+        }
+      ]
+    },
+    {
+      "id": "foi-resource-exception-versus-treatment",
+      "interpretation": "Section 17(2) removes the subsection (1) treatment obligation where substantial and unreasonable diversion is established.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "foi_written_document_treatment",
+          "source_key": "freedom-of-information-act-1982",
+          "provision": "17",
+          "sha256": "1f84935e447e26e760bdcbd56038c2b8887cd7222cfbbf28908351f6e59a8401"
+        }
+      ]
+    },
+    {
+      "id": "foi-agreement-without-notice",
+      "interpretation": "Section 15AA requires timely written notice to the Commissioner as well as written agreement and the duration limit.",
+      "expect": "disjoint",
+      "assignments": 32,
+      "enabled": 1,
+      "barred": 16,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "foi_agreed_extension_screen",
+          "source_key": "freedom-of-information-act-1982",
+          "provision": "15AA",
+          "sha256": "dfa5343b220435deb17e2bf13974eaf3a2debb33f7147a4cd9d89a1fd1e6b67f"
+        }
+      ]
     }
   ],
   "limits": "Only configured Boolean scenarios are tested. Overlap may reflect an intended exception. Legal effects and bindings require review."

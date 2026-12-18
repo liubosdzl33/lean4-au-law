@@ -48977,6 +48977,50 @@
               "sha256": "67ca58f15886d36d1c83644b70d33d15850200bf3900c9fd77d2163820b9adb7"
             }
           }
+        },
+        "15AA": {
+          "provision_key": "v3:a9e843f63b332e7885f4226c144719a79e51fa2b2a826b379ed2e5be7f2e3017",
+          "text_sha256": "ebb42da0639fa59c138aa30dca22faa4a23e0232928dc9284b4f4c8726e83613",
+          "passages": {
+            "15AA": {
+              "start": 0,
+              "end": 471,
+              "sha256": "ebb42da0639fa59c138aa30dca22faa4a23e0232928dc9284b4f4c8726e83613"
+            }
+          }
+        },
+        "15AB": {
+          "provision_key": "v3:3728088ba95ceb549ab10c1737827874142ef3bac82df917cbd2105c30f0b648",
+          "text_sha256": "01b688ee6643581b9e3303a664a708a14e568efd11ee60eb63db20305e3ac22c",
+          "passages": {
+            "15AB": {
+              "start": 0,
+              "end": 938,
+              "sha256": "01b688ee6643581b9e3303a664a708a14e568efd11ee60eb63db20305e3ac22c"
+            }
+          }
+        },
+        "15AC": {
+          "provision_key": "v3:d90f2972d69117ca9fe034fe0bae655363ee0449e66e1f3198a4711cec3b86c5",
+          "text_sha256": "9a433b6fec79ff1220f8da92c06a4e43d472025a880840e904eb1af6d60d93f9",
+          "passages": {
+            "15AC": {
+              "start": 0,
+              "end": 2341,
+              "sha256": "9a433b6fec79ff1220f8da92c06a4e43d472025a880840e904eb1af6d60d93f9"
+            }
+          }
+        },
+        "17": {
+          "provision_key": "v3:61c5e6cd139f9b624bc838d6e63ae31b60325b49fd92e97d4da3fc9f8d3578da",
+          "text_sha256": "0d4e6e11a022480624643870d0810cd608e0c835f7524ef1696ea64fb749099a",
+          "passages": {
+            "17": {
+              "start": 0,
+              "end": 1267,
+              "sha256": "0d4e6e11a022480624643870d0810cd608e0c835f7524ef1696ea64fb749099a"
+            }
+          }
         }
       },
       "rule_passages": {
@@ -49003,6 +49047,30 @@
         ],
         "foi_assist_redirect": [
           "15"
+        ],
+        "foi_agreed_extension_screen": [
+          "15AA"
+        ],
+        "foi_complex_request_application": [
+          "15AB"
+        ],
+        "foi_commissioner_extension_power": [
+          "15AB"
+        ],
+        "foi_decision_time_section_scope": [
+          "15AC"
+        ],
+        "foi_deemed_refusal_cure": [
+          "15AC"
+        ],
+        "foi_refusal_after_further_time": [
+          "15AC"
+        ],
+        "foi_written_document_route": [
+          "17"
+        ],
+        "foi_written_document_treatment": [
+          "17"
         ]
       }
     }

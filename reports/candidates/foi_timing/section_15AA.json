@@ -1,0 +1,94 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T05:56:41.725114+00:00",
+  "source": {
+    "key": "freedom-of-information-act-1982",
+    "title": "Freedom of Information Act 1982",
+    "version_id": "C2026C00433",
+    "url": "https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub",
+    "sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e"
+  },
+  "provision": "15AA",
+  "provision_key": "v3:a9e843f63b332e7885f4226c144719a79e51fa2b2a826b379ed2e5be7f2e3017",
+  "locator": "Part III — Access to documents / section 15AA Extension of time with agreement",
+  "extractor_version": 5,
+  "provision_sha256": "ebb42da0639fa59c138aa30dca22faa4a23e0232928dc9284b4f4c8726e83613",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 471,
+    "sha256": "ebb42da0639fa59c138aa30dca22faa4a23e0232928dc9284b4f4c8726e83613"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Whether the agreement, notice and duration conditions for the extension in section 15AA are met. Treat promptness as an external judgment.",
+  "usage": {
+    "elapsed_ms": 1678.94,
+    "prompt_sha256": "3423a968ec1d7850eaa55489369d705d0ba953f49a844633541e94fb3706d9fc",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 416,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 119,
+    "load_duration_ns": 134136160
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1678.94,
+        "prompt_sha256": "3423a968ec1d7850eaa55489369d705d0ba953f49a844633541e94fb3706d9fc",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 416,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 119,
+        "load_duration_ns": 134136160
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "extension_conditions_met",
+    "meaning": "true means the applicant agrees in writing and the agency gives written notice to the Information Commissioner as soon as practicable",
+    "inputs": [
+      "agreement_given",
+      "notice_given"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "agreement_given",
+          "value": true
+        },
+        {
+          "input": "notice_given",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L3, L4",
+    "limitations": [
+      "promptness is treated as an external judgment and not modeled",
+      "the 30-day duration is not modeled"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "agreement_given"
+      },
+      {
+        "var": "notice_given"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 265,
+    "end": 471,
+    "sha256": "c1c978b7c65c6b5d37c7f514fac67fa616045408c9f3b9cc48df39bf5e69bfd4"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

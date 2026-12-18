@@ -43022,6 +43022,116 @@
       },
       "expect": "overlap",
       "interpretation": "A conditional route can coincide with a separate exemption. Section 11A(6) removes the access requirement in that case."
+    },
+    {
+      "id": "foi-cure-versus-late-refusal",
+      "variables": [
+        "scope",
+        "allowed",
+        "timely",
+        "compliant"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "foi_deemed_refusal_cure",
+          "inputs": {
+            "furtherTimeAllowed": {
+              "var": "allowed"
+            },
+            "decisionWithinFurtherTime": {
+              "var": "timely"
+            },
+            "conditionsComplied": {
+              "var": "compliant"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "foi_refusal_after_further_time",
+          "inputs": {
+            "sectionApplies": {
+              "var": "scope"
+            },
+            "furtherTimeAllowed": {
+              "var": "allowed"
+            },
+            "decisionWithinFurtherTime": {
+              "var": "timely"
+            },
+            "conditionsComplied": {
+              "var": "compliant"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Section 15AC(7) cure and the subsection (8) failure condition cannot both hold under the same timing and compliance inputs."
+    },
+    {
+      "id": "foi-resource-exception-versus-treatment",
+      "variables": [
+        "route",
+        "diversion"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "foi_written_document_treatment",
+          "inputs": {
+            "subsectionOneApplies": {
+              "var": "route"
+            },
+            "substantialUnreasonableDiversion": {
+              "var": "diversion"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "diversion"
+      },
+      "expect": "disjoint",
+      "interpretation": "Section 17(2) removes the subsection (1) treatment obligation where substantial and unreasonable diversion is established."
+    },
+    {
+      "id": "foi-agreement-without-notice",
+      "variables": [
+        "actor",
+        "period",
+        "duration",
+        "agreement",
+        "notice"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "foi_agreed_extension_screen",
+          "inputs": {
+            "agencyOrMinister": {
+              "var": "actor"
+            },
+            "relevantPeriod": {
+              "var": "period"
+            },
+            "withinThirtyDays": {
+              "var": "duration"
+            },
+            "writtenAgreement": {
+              "var": "agreement"
+            },
+            "timelyWrittenNotice": {
+              "var": "notice"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "notice"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Section 15AA requires timely written notice to the Commissioner as well as written agreement and the duration limit."
     }
   ]
 }

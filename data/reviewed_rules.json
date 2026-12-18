@@ -193119,6 +193119,268 @@
       "excerpt_sha256": "67ca58f15886d36d1c83644b70d33d15850200bf3900c9fd77d2163820b9adb7",
       "reviewed_on": "2026-12-18",
       "locator": "Part III — Access to documents / section 15 Requests for access"
+    },
+    {
+      "id": "foi_agreed_extension_screen",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 15AA permits a further period of at most 30 days for the specified period, with written agreement and written notice to the Commissioner as soon as practicable. Timeliness and period classification are external judgments.",
+      "boolean_inputs": [
+        "agencyOrMinister",
+        "relevantPeriod",
+        "withinThirtyDays",
+        "writtenAgreement",
+        "timelyWrittenNotice"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "agencyOrMinister"
+          },
+          {
+            "var": "relevantPeriod"
+          },
+          {
+            "var": "withinThirtyDays"
+          },
+          {
+            "var": "writtenAgreement"
+          },
+          {
+            "var": "timelyWrittenNotice"
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "15AA",
+      "provision_key": "v3:a9e843f63b332e7885f4226c144719a79e51fa2b2a826b379ed2e5be7f2e3017",
+      "extractor_version": 5,
+      "excerpt_sha256": "ebb42da0639fa59c138aa30dca22faa4a23e0232928dc9284b4f4c8726e83613",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part III — Access to documents / section 15AA Extension of time with agreement"
+    },
+    {
+      "id": "foi_complex_request_application",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (1) permits an agency or Minister to apply when it considers the period insufficient because the request is complex or voluminous. The assessment is an input.",
+      "boolean_inputs": [
+        "agencyOrMinister",
+        "considersInsufficientBecauseComplexOrVoluminous"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "agencyOrMinister"
+          },
+          {
+            "var": "considersInsufficientBecauseComplexOrVoluminous"
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "15AB",
+      "provision_key": "v3:3728088ba95ceb549ab10c1737827874142ef3bac82df917cbd2105c30f0b648",
+      "extractor_version": 5,
+      "excerpt_sha256": "01b688ee6643581b9e3303a664a708a14e568efd11ee60eb63db20305e3ac22c",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part III — Access to documents / section 15AB Extension of time for complex or voluminous requests"
+    },
+    {
+      "id": "foi_commissioner_extension_power",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (2) permits a written instrument if the Commissioner is satisfied the application is justified. The period chosen and notice under subsection (3) remain external.",
+      "boolean_inputs": [
+        "applicationUnderSection",
+        "commissionerSatisfiedJustified"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "applicationUnderSection"
+          },
+          {
+            "var": "commissionerSatisfiedJustified"
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "15AB",
+      "provision_key": "v3:3728088ba95ceb549ab10c1737827874142ef3bac82df917cbd2105c30f0b648",
+      "extractor_version": 5,
+      "excerpt_sha256": "01b688ee6643581b9e3303a664a708a14e568efd11ee60eb63db20305e3ac22c",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part III — Access to documents / section 15AB Extension of time for complex or voluminous requests"
+    },
+    {
+      "id": "foi_decision_time_section_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsections (1) and (2) require a request, expiry of the applicable initial period and no decision notice received. Computation of the period is external.",
+      "boolean_inputs": [
+        "requestMade",
+        "initialPeriodEnded",
+        "noticeNotReceived"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "requestMade"
+          },
+          {
+            "var": "initialPeriodEnded"
+          },
+          {
+            "var": "noticeNotReceived"
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "15AC",
+      "provision_key": "v3:d90f2972d69117ca9fe034fe0bae655363ee0449e66e1f3198a4711cec3b86c5",
+      "extractor_version": 5,
+      "excerpt_sha256": "9a433b6fec79ff1220f8da92c06a4e43d472025a880840e904eb1af6d60d93f9",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part III — Access to documents / section 15AC Decision not made on request within time—deemed refusal"
+    },
+    {
+      "id": "foi_deemed_refusal_cure",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (7) disapplies the deemed refusal retrospectively when a decision is made within allowed further time and all imposed conditions are complied with.",
+      "boolean_inputs": [
+        "furtherTimeAllowed",
+        "decisionWithinFurtherTime",
+        "conditionsComplied"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "furtherTimeAllowed"
+          },
+          {
+            "var": "decisionWithinFurtherTime"
+          },
+          {
+            "var": "conditionsComplied"
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "15AC",
+      "provision_key": "v3:d90f2972d69117ca9fe034fe0bae655363ee0449e66e1f3198a4711cec3b86c5",
+      "extractor_version": 5,
+      "excerpt_sha256": "9a433b6fec79ff1220f8da92c06a4e43d472025a880840e904eb1af6d60d93f9",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part III — Access to documents / section 15AC Decision not made on request within time—deemed refusal"
+    },
+    {
+      "id": "foi_refusal_after_further_time",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (8) applies the deemed refusal with an extended initial period if the decision is not made in further time or a condition is not complied with. Timing is supplied externally.",
+      "boolean_inputs": [
+        "sectionApplies",
+        "furtherTimeAllowed",
+        "decisionWithinFurtherTime",
+        "conditionsComplied"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "sectionApplies"
+          },
+          {
+            "var": "furtherTimeAllowed"
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "decisionWithinFurtherTime"
+                }
+              },
+              {
+                "not": {
+                  "var": "conditionsComplied"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "15AC",
+      "provision_key": "v3:d90f2972d69117ca9fe034fe0bae655363ee0449e66e1f3198a4711cec3b86c5",
+      "extractor_version": 5,
+      "excerpt_sha256": "9a433b6fec79ff1220f8da92c06a4e43d472025a880840e904eb1af6d60d93f9",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part III — Access to documents / section 15AC Decision not made on request within time—deemed refusal"
+    },
+    {
+      "id": "foi_written_document_route",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (1) applies to a qualifying request, non-discrete information, no apparent wish for the specified media, and production using ordinarily available equipment or a transcript of a held recording.",
+      "boolean_inputs": [
+        "compliantRequest",
+        "informationNotDiscrete",
+        "noComputerMediaRequested",
+        "ordinaryEquipmentCanProduce",
+        "heldRecordingCanBeTranscribed"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "compliantRequest"
+          },
+          {
+            "var": "informationNotDiscrete"
+          },
+          {
+            "var": "noComputerMediaRequested"
+          },
+          {
+            "or": [
+              {
+                "var": "ordinaryEquipmentCanProduce"
+              },
+              {
+                "var": "heldRecordingCanBeTranscribed"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "17",
+      "provision_key": "v3:61c5e6cd139f9b624bc838d6e63ae31b60325b49fd92e97d4da3fc9f8d3578da",
+      "extractor_version": 5,
+      "excerpt_sha256": "0d4e6e11a022480624643870d0810cd608e0c835f7524ef1696ea64fb749099a",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part III — Access to documents / section 17 Requests involving use of computers etc."
+    },
+    {
+      "id": "foi_written_document_treatment",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (2) removes the obligation where compliance would substantially and unreasonably divert agency resources. The assessment is external.",
+      "boolean_inputs": [
+        "subsectionOneApplies",
+        "substantialUnreasonableDiversion"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "subsectionOneApplies"
+          },
+          {
+            "not": {
+              "var": "substantialUnreasonableDiversion"
+            }
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "17",
+      "provision_key": "v3:61c5e6cd139f9b624bc838d6e63ae31b60325b49fd92e97d4da3fc9f8d3578da",
+      "extractor_version": 5,
+      "excerpt_sha256": "0d4e6e11a022480624643870d0810cd608e0c835f7524ef1696ea64fb749099a",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part III — Access to documents / section 17 Requests involving use of computers etc."
     }
   ]
 }

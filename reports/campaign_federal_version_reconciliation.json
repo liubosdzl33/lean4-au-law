@@ -2,10 +2,10 @@
   "snapshot_sha256": "ba8fd1dc598488154b2e4feb5fbf17487b592284aaa4a1295d849c3e1ec2516c",
   "snapshot_date": "2026-12-17",
   "inventory_records": 51724,
-  "campaign_pins": 39,
+  "campaign_pins": 40,
   "status_counts": {
     "date_only_match_unconfirmed": 4,
-    "different_version": 5,
+    "different_version": 6,
     "registered_version_match": 30
   },
   "duplicate_series": {
@@ -259,6 +259,19 @@
         {
           "register_id": "C2026C00436",
           "start": "2026-09-29T00:00:00"
+        }
+      ]
+    },
+    {
+      "source_key": "environment-protection-and-biodiversity-conservation-act-1999",
+      "series_id": "C2004A00485",
+      "pinned_version": "C2026C00369",
+      "pinned_date": "2026-08-24",
+      "status": "different_version",
+      "inventory_versions": [
+        {
+          "register_id": null,
+          "start": "2026-12-01T00:00:00"
         }
       ]
     },

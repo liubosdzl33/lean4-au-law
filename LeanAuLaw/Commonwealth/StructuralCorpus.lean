@@ -31,6 +31,7 @@ import LeanAuLaw.Commonwealth.Generated.Structure.SourceCommonwealthElectoralAct
 import LeanAuLaw.Commonwealth.Generated.Structure.SourceCorporationsAct2001VC2026C00553
 import LeanAuLaw.Commonwealth.Generated.Structure.SourceCriminalCodeAct1995VC2026C00538
 import LeanAuLaw.Commonwealth.Generated.Structure.SourceDefenceAct1903
+import LeanAuLaw.Commonwealth.Generated.Structure.SourceEnvironmentProtectionAndBiodiversityConservationAct1999
 import LeanAuLaw.Commonwealth.Generated.Structure.SourceGoodsAndServicesTaxAct1999
 import LeanAuLaw.Commonwealth.Generated.Structure.SourceIncomeTaxAssessmentAct1997VC2026C00558
 import LeanAuLaw.Commonwealth.Generated.Structure.SourceLegislationAct2003
@@ -73,6 +74,7 @@ def instruments : Array LeanAuLaw.InstrumentStructure := #[
   LeanAuLaw.Commonwealth.Structure.SourceCorporationsAct2001VC2026C00553.instrument,
   LeanAuLaw.Commonwealth.Structure.SourceCriminalCodeAct1995VC2026C00538.instrument,
   LeanAuLaw.Commonwealth.Structure.SourceDefenceAct1903.instrument,
+  LeanAuLaw.Commonwealth.Structure.SourceEnvironmentProtectionAndBiodiversityConservationAct1999.instrument,
   LeanAuLaw.Commonwealth.Structure.SourceGoodsAndServicesTaxAct1999.instrument,
   LeanAuLaw.Commonwealth.Structure.SourceIncomeTaxAssessmentAct1997VC2026C00558.instrument,
   LeanAuLaw.Commonwealth.Structure.SourceLegislationAct2003.instrument,
@@ -114,6 +116,7 @@ def withCandidates : Array (LeanAuLaw.InstrumentStructure × Array LeanAuLaw.Loc
   (LeanAuLaw.Commonwealth.Structure.SourceCorporationsAct2001VC2026C00553.instrument, LeanAuLaw.Commonwealth.Structure.SourceCorporationsAct2001VC2026C00553.localCandidates),
   (LeanAuLaw.Commonwealth.Structure.SourceCriminalCodeAct1995VC2026C00538.instrument, LeanAuLaw.Commonwealth.Structure.SourceCriminalCodeAct1995VC2026C00538.localCandidates),
   (LeanAuLaw.Commonwealth.Structure.SourceDefenceAct1903.instrument, LeanAuLaw.Commonwealth.Structure.SourceDefenceAct1903.localCandidates),
+  (LeanAuLaw.Commonwealth.Structure.SourceEnvironmentProtectionAndBiodiversityConservationAct1999.instrument, LeanAuLaw.Commonwealth.Structure.SourceEnvironmentProtectionAndBiodiversityConservationAct1999.localCandidates),
   (LeanAuLaw.Commonwealth.Structure.SourceGoodsAndServicesTaxAct1999.instrument, LeanAuLaw.Commonwealth.Structure.SourceGoodsAndServicesTaxAct1999.localCandidates),
   (LeanAuLaw.Commonwealth.Structure.SourceIncomeTaxAssessmentAct1997VC2026C00558.instrument, LeanAuLaw.Commonwealth.Structure.SourceIncomeTaxAssessmentAct1997VC2026C00558.localCandidates),
   (LeanAuLaw.Commonwealth.Structure.SourceLegislationAct2003.instrument, LeanAuLaw.Commonwealth.Structure.SourceLegislationAct2003.localCandidates),

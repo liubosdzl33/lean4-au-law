@@ -7,6 +7,10 @@ const root = dirname(site);
 const content = join(site, 'public/content');
 const leanSources = join(site, 'public/lean-source');
 const curated = {
+  'docs/ENVIRONMENTAL_REFERRALS.md': ['Legal models', 'Environmental referrals', 'Selected historical Part 7 referral and decision gates.'],
+  'reports/environmental_referrals_conflicts.md': ['Methods & evidence', 'Environmental referral interactions', 'Inspect source limits, timing checks and local proposals.'],
+  'docs/TRUST_CAPITAL_GAINS.md': ['Legal models', 'Trust capital gains', 'Selected attribution, trustee choice and statement rules.'],
+  'reports/trust_capital_gains_conflicts.md': ['Methods & evidence', 'Trust capital gains interactions', 'Inspect the potential section 115-222 step-reference issue.'],
   'reports/discount_percentage_overlap.md': ['Methods & evidence', 'Discount percentage overlap', 'Inspect a hypothetical overlap between dwelling discount routes.'],
   'docs/DISCOUNT_ACQUISITION_TIMING.md': ['Legal models', 'Discount acquisition timing', 'Rollover, inheritance and special holding tests.'],
   'reports/discount_acquisition_timing_conflicts.md': ['Methods & evidence', 'Discount acquisition interactions', 'Inspect timing exceptions and local draft disagreements.'],

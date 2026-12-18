@@ -1,0 +1,185 @@
+{
+  "config": {
+    "source_key": "environment-protection-and-biodiversity-conservation-act-1999",
+    "version_id": "C2026C00369",
+    "source_sha256": "603ad41f62b3f51c88f5c6e4cdd152ad72aa9b083122873c6022778c152b410f",
+    "model": "qwen3:8b",
+    "jobs": {
+      "74A(1)": {
+        "section": "74A",
+        "focus": "1",
+        "task": "Determine whether the Minister may decline a component referral.",
+        "inputs": [
+          "referral_received",
+          "satisfied_component_of_larger_action"
+        ]
+      },
+      "75(1A)": {
+        "section": "75",
+        "focus": "1A",
+        "task": "Determine whether a public comment must be considered under subsection 1A.",
+        "inputs": [
+          "responds_to_invitation",
+          "within_specified_period"
+        ]
+      }
+    }
+  },
+  "drafts": {
+    "74A(1)": {
+      "binding": {
+        "section": "74A",
+        "focus": "1",
+        "start": 53,
+        "end": 342,
+        "text_sha256": "a315a2f9b85fc2215669d02b4ad22cba2b9aa77a303f82f25441fc4f348a91d6"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1769.89,
+            "prompt_sha256": "f05ae9ff35262cdc7048d80f14909a7fcbf8a48b27a3675212e5c55d3c691e70",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 360,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 148,
+            "load_duration_ns": 133269091,
+            "input_vocabulary": [
+              "referral_received",
+              "satisfied_component_of_larger_action"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "may_decline_component_referral",
+        "meaning": "true means the Minister may decline a component referral",
+        "inputs": [
+          "referral_received",
+          "satisfied_component_of_larger_action"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "referral_received",
+              "value": true
+            },
+            {
+              "input": "satisfied_component_of_larger_action",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "the Minister's discretion is not modeled",
+          "the conditions for declining a referral are not fully modeled",
+          "the consequences of declining a referral are not modeled"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "referral_received"
+          },
+          {
+            "var": "satisfied_component_of_larger_action"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 288,
+        "sha256": "5fdbaeebaaa2c1a0af7f36dea5bb2ac5b4353ba6e127e150b9fa66cca08c5019",
+        "truth_table_rows": 4,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_may_decline_component_referral (arg_referral_received arg_satisfied_component_of_larger_action : Bool) : Bool :=\n  (arg_referral_received && arg_satisfied_component_of_larger_action)\ntheorem candidate_may_decline_component_referral_has_true_case : candidate_may_decline_component_referral true true = true := by decide\ntheorem candidate_may_decline_component_referral_has_false_case : candidate_may_decline_component_referral false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "75(1A)": {
+      "binding": {
+        "section": "75",
+        "focus": "1A",
+        "start": 668,
+        "end": 1018,
+        "text_sha256": "a1494aa324a867bdbc18a6272b7583681afd45d96c3263ae7a8994af10f1e339"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2150.5,
+            "prompt_sha256": "c9b06da200532d1bc6f04842e5e50938b00d541003120f2237515587bff76c26",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 390,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 188,
+            "load_duration_ns": 136004897,
+            "input_vocabulary": [
+              "responds_to_invitation",
+              "within_specified_period"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "must_consider_comment",
+        "meaning": "true means the Minister is required to take into account the public comment as part of the decision-making process under subsection 1A.",
+        "inputs": [
+          "responds_to_invitation",
+          "within_specified_period"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "responds_to_invitation",
+              "value": true
+            },
+            {
+              "input": "within_specified_period",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "Does not model the content or substance of the comments.",
+          "Does not model the Minister's discretion in weighing the comments.",
+          "Does not model the requirement to provide the invitation under subsection 74(3)."
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "responds_to_invitation"
+          },
+          {
+            "var": "within_specified_period"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 322,
+        "sha256": "2de59cd896920fbbe7404de9752aa39c89aae8c5176bcc31830aa6af17756638",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_must_consider_comment (arg_responds_to_invitation arg_within_specified_period : Bool) : Bool :=\n  (arg_responds_to_invitation && arg_within_specified_period)\ntheorem candidate_must_consider_comment_has_true_case : candidate_must_consider_comment true true = true := by decide\ntheorem candidate_must_consider_comment_has_false_case : candidate_must_consider_comment false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

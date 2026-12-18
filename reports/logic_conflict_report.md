@@ -5607,3 +5607,7 @@ The [percentage overlap review](discount_percentage_overlap.md) records a hypoth
 ## Trust capital gains
 
 See the [trust attribution interaction checks](trust_capital_gains_conflicts.md) for the shortfall adjustment, gross-up and resident trustee choice.
+
+## Environmental referrals
+
+The [referral interaction report](environmental_referrals_conflicts.md) checks selected historical referral and decision gates. December amendments remain outside that model.

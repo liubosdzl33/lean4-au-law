@@ -139,8 +139,8 @@ theorem noTrusteeIncrease (special discount : Bool) (a : Rat) :
     trusteeIncrease220 false special discount a = 0 := by
   simp [trusteeIncrease220]
 
-example : attributable225 50 20 100 30 40 20 = some 5 := by native_decide
-example : specificAmount228 100 30 60 true true true true = some 50 := by native_decide
-example : extraGain215 25 true false = 50 := by native_decide
+example : attributable225 50 20 100 30 40 20 = some 5 := by decide +kernel
+example : specificAmount228 100 30 60 true true true true = some 50 := by decide +kernel
+example : extraGain215 25 true false = 50 := by decide +kernel
 
 end LeanAuLaw.Commonwealth.TrustCapitalGains

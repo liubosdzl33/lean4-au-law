@@ -247,6 +247,19 @@
     "manifest": "data/campaign_manifests/defence-act-1903-C2026C00436.json"
   },
   {
+    "key": "environment-protection-and-biodiversity-conservation-act-1999",
+    "title": "Environment Protection and Biodiversity Conservation Act 1999",
+    "jurisdiction": "Commonwealth",
+    "version": "C2026C00369",
+    "date": "2026-08-24",
+    "official_url": "https://www.legislation.gov.au/C2004A00485/2026-08-24/2026-08-24/text/original/epub",
+    "register_url": "https://www.legislation.gov.au/C2004A00485/2026-08-24/2026-08-24/text/original/epub",
+    "model_path": "LeanAuLaw/Commonwealth/EnvironmentalReferrals.lean",
+    "structure_path": "LeanAuLaw/Commonwealth/Generated/Structure/SourceEnvironmentProtectionAndBiodiversityConservationAct1999.lean",
+    "status": "Historical compilation, selected Lean model",
+    "manifest": "data/campaign_manifests/environment-protection-and-biodiversity-conservation-act-1999-C2026C00369.json"
+  },
+  {
     "key": "evidence-act-1995",
     "title": "Evidence Act 1995",
     "jurisdiction": "Commonwealth",

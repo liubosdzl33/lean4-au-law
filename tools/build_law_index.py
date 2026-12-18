@@ -41,7 +41,8 @@ def build():
                  "data/administrative_judicial_review_source.json",
                  "data/legislation_registration_source.json",
                  "data/pgpa_reporting_act_source.json", "data/pgpa_reporting_rule_source.json",
-                 "data/gst_supplies_and_credits_source.json", "data/affordable_housing_source.json"):
+                 "data/gst_supplies_and_credits_source.json", "data/affordable_housing_source.json",
+                 "data/environmental_referrals_source.json"):
         selected = read(ROOT / path)
         selected_models[(selected["source_key"], selected["version_id"])] = selected
     bridge = read(ROOT / "reports/corporations_version_bridge.json")["newer"]
@@ -70,7 +71,8 @@ def build():
             selected = selected_models[identity]
             if source.get("sha256") != selected["source_sha256"]:
                 raise ValueError(f"Selected model source hash differs for {identity}")
-            model, status = selected["model_path"], "Selected Lean model"
+            model, status = selected["model_path"], ("Historical compilation, selected Lean model"
+                if selected.get("version_selection") else "Selected Lean model")
         elif jurisdiction == "Commonwealth" and identity == (bridge["key"], bridge["version_id"]):
             if source.get("sha256") != bridge["sha256"]:
                 raise ValueError(f"Version bridge source hash differs for {identity}")

@@ -1,8 +1,8 @@
 {
   "source_sha256": "99a56941d707d29c0cc4bbb724e1a97c24bd9a6baee0953f3a317ed5463eaac2",
   "pins_sha256": "d86c91c08d22331f79c07753a28239a52af31ebd22289c32578b5d7abe3e8ce0",
-  "model_sha256": "adfbc12dd048bb6b5a7765960c09fb3dcf04ffe2aa9b83b135a72a56e0b51ae5",
-  "checks_sha256": "e478d6a399f398310e32b0bbcc8dd73b4693926884d5bb9b6e92ac8861a380c0",
+  "model_sha256": "83a820d788fd36e0f720c0e31c1f35267a94651e57e9af360ad50b36a688bcaa",
+  "checks_sha256": "de30bee4878b0f831a6a3eb39508bf95f132c2bf6263a846e80131572e1ec8ec",
   "cases": 235,
   "limits": "Trust findings and prior method-statement amounts are supplied. Indexation reworking is external."
 }

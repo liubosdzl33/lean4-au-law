@@ -54,7 +54,7 @@ def checks():
     lines = []
     lit = lambda v: str(v).lower()
     def add(expr, expected, numeric=False):
-        lines.append(f"example : {expr} = {expected} := by " + ("native_decide" if numeric else "decide"))
+        lines.append(f"example : {expr} = {expected} := by " + ("decide +kernel" if numeric else "decide"))
 
     for a, b in product((False, True), repeat=2):
         add(f"applies210 {lit(a)} {lit(b)}", lit(a and not b))

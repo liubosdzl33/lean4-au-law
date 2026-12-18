@@ -1,0 +1,29 @@
+{
+  "source_sha256": "603ad41f62b3f51c88f5c6e4cdd152ad72aa9b083122873c6022778c152b410f",
+  "drafts_sha256": "76116452ce478d89aa610494d7201c3ebd2f8fcdb748d1715c7206913efd1e46",
+  "model_sha256": "814f05ccee9b45b5c98b43d5a5dbe6ce66d13485d357f95a85ce3f3cc1efd026",
+  "checks_sha256": "13f40e3d5013ea5d1ba7902a98b89537a7a486197541874aa81aa1e2a948c788",
+  "usage": {
+    "attempts": 2,
+    "prompt_tokens": 750,
+    "generated_tokens": 336,
+    "attempts_without_usage": 0
+  },
+  "comparisons": [
+    {
+      "section": "74A(1)",
+      "status": "compared",
+      "cases": 4,
+      "disagreements": 0,
+      "witnesses": []
+    },
+    {
+      "section": "75(1A)",
+      "status": "compared",
+      "cases": 4,
+      "disagreements": 0,
+      "witnesses": []
+    }
+  ],
+  "limits": "Comparisons use supplied referral, component and comment findings. The pinned compilation omits unincorporated amendments."
+}

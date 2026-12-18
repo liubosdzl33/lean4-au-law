@@ -1,0 +1,27 @@
+{
+  "jurisdiction": "Commonwealth of Australia",
+  "publisher": "Federal Register of Legislation; Office of Parliamentary Counsel",
+  "checked_at": "2026-12-19",
+  "reuse": {
+    "license": "CC BY 4.0, except the Commonwealth Coat of Arms and material otherwise identified as third-party content",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "terms_url": "https://www.legislation.gov.au/terms-of-use",
+    "attribution_template": "Sourced from the Federal Register of Legislation at 2026-12-19. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au."
+  },
+  "sources": [
+    {
+      "key": "environment-protection-and-biodiversity-conservation-act-1999",
+      "title": "Environment Protection and Biodiversity Conservation Act 1999",
+      "series_id": "C2004A00485",
+      "version_id": "C2026C00369",
+      "version_date": "2026-08-24",
+      "status": "inForce",
+      "status_as_at": "2026-12-19",
+      "format": "epub",
+      "url": "https://www.legislation.gov.au/C2004A00485/2026-08-24/2026-08-24/text/original/epub",
+      "sha256": "603ad41f62b3f51c88f5c6e4cdd152ad72aa9b083122873c6022778c152b410f",
+      "version_selection": "Latest registered compilation. Current register metadata reports unincorporated amendments from 2026-12-01; these are not included."
+    }
+  ],
+  "purpose": "Pin the latest published compilation for historical source extraction. Unincorporated amendments require separate review before current-law use."
+}

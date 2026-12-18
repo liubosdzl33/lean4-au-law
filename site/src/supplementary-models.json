@@ -61,5 +61,12 @@
     "source_pins": "data/trust_capital_gains_source.json",
     "model_path": "LeanAuLaw/Commonwealth/TrustCapitalGains.lean",
     "label": "Trust capital gains"
+  },
+  {
+    "source_key": "environment-protection-and-biodiversity-conservation-act-1999",
+    "version_id": "C2026C00369",
+    "source_pins": "data/environmental_referrals_source.json",
+    "model_path": "LeanAuLaw/Commonwealth/EnvironmentalReferrals.lean",
+    "label": "Environmental referrals, August 2026 compilation"
   }
 ]

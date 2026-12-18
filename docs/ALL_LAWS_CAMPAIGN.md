@@ -1,5 +1,7 @@
 # Australia-wide legislation campaign
 
+The [environmental referral increment](ENVIRONMENTAL_REFERRALS.md) pins the August 2026 compilation. Unincorporated December amendments require separate review.
+
 The [FOI access increment](FOI_ACCESS.md) adds selected request and access gates.
 The [amendment and appointment increment](ACTS_AMENDMENTS_APPOINTMENTS.md)
 adds four Acts Interpretation Act sections.

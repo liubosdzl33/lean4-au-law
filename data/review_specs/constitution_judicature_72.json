@@ -1,0 +1,262 @@
+{
+  "source_key": "commonwealth-of-australia-constitution-act",
+  "version_id": "C2013Q00005",
+  "source_sha256": "3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b",
+  "provision": "72",
+  "provision_key": "v3:a2fe509a54740ddc7dec9c8468aa0e0011e8a52a40b723df21829a5ffd9cba44",
+  "provision_sha256": "db07e4ce87d52f0cb4710f197bf8772ad39076a3439a2474927ad482c33ef158",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "72": {
+      "start": 0,
+      "end": 2348,
+      "sha256": "db07e4ce87d52f0cb4710f197bf8772ad39076a3439a2474927ad482c33ef158"
+    }
+  },
+  "rules": [
+    {
+      "id": "constitution_72_appoint",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "governorGeneralInCouncil"
+      ],
+      "formula": {
+        "var": "governorGeneralInCouncil"
+      },
+      "review_note": "Justices of the High Court and other courts created by Parliament are appointed by the Governor-General in Council.",
+      "passage_ids": [
+        "72"
+      ]
+    },
+    {
+      "id": "constitution_72_remove",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "governorGeneralInCouncil",
+        "bothHousesAddress",
+        "sameSession",
+        "provedMisbehaviourOrIncapacity"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "governorGeneralInCouncil"
+          },
+          {
+            "var": "bothHousesAddress"
+          },
+          {
+            "var": "sameSession"
+          },
+          {
+            "var": "provedMisbehaviourOrIncapacity"
+          }
+        ]
+      },
+      "review_note": "Removal requires the Governor-General in Council on an address from both Houses in the same session on proved misbehaviour or incapacity.",
+      "passage_ids": [
+        "72"
+      ]
+    },
+    {
+      "id": "constitution_72_remuneration",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "duringContinuance",
+        "diminished"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "duringContinuance"
+          },
+          {
+            "not": {
+              "var": "diminished"
+            }
+          }
+        ]
+      },
+      "review_note": "Remuneration may not be diminished during continuance in office.",
+      "passage_ids": [
+        "72"
+      ]
+    },
+    {
+      "id": "constitution_72_high_age",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "highCourt",
+        "ageBelowSeventy"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "highCourt"
+          },
+          {
+            "var": "ageBelowSeventy"
+          }
+        ]
+      },
+      "review_note": "A High Court appointment must be before age 70 and expires on attaining that age, subject to transitional protection.",
+      "passage_ids": [
+        "72"
+      ]
+    },
+    {
+      "id": "constitution_72_created_age",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "createdCourt",
+        "ageBelowAppointmentMaximum"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "createdCourt"
+          },
+          {
+            "var": "ageBelowAppointmentMaximum"
+          }
+        ]
+      },
+      "review_note": "Other courts created by Parliament use the maximum age in force at appointment.",
+      "passage_ids": [
+        "72"
+      ]
+    },
+    {
+      "id": "constitution_72_lower_age",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "createdCourt",
+        "ageLessThanSeventy"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "createdCourt"
+          },
+          {
+            "var": "ageLessThanSeventy"
+          }
+        ]
+      },
+      "review_note": "Parliament may fix a lower maximum age for a court it created.",
+      "passage_ids": [
+        "72"
+      ]
+    },
+    {
+      "id": "constitution_72_resign",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "writing",
+        "signed",
+        "deliveredToGovernorGeneral"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "writing"
+          },
+          {
+            "var": "signed"
+          },
+          {
+            "var": "deliveredToGovernorGeneral"
+          }
+        ]
+      },
+      "review_note": "A Justice may resign by signed writing delivered to the Governor-General.",
+      "passage_ids": [
+        "72"
+      ]
+    },
+    {
+      "id": "constitution_72_preserved",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "appointmentBeforeCommencement"
+      ],
+      "formula": {
+        "var": "appointmentBeforeCommencement"
+      },
+      "review_note": "The 1977 alteration does not affect continuance under an appointment before commencement.",
+      "passage_ids": [
+        "72"
+      ]
+    },
+    {
+      "id": "constitution_72_new_office",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "sameCourt",
+        "differentStatusOrDesignation",
+        "appointedToOtherOffice"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "sameCourt"
+          },
+          {
+            "var": "differentStatusOrDesignation"
+          },
+          {
+            "var": "appointedToOtherOffice"
+          }
+        ]
+      },
+      "review_note": "Appointment to another Justice office of the same court with different status or designation counts as an appointment.",
+      "passage_ids": [
+        "72"
+      ]
+    },
+    {
+      "id": "constitution_72_no_retroactive",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "appointmentBeforeAmendment",
+        "amendmentOrRepeal"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "appointmentBeforeAmendment"
+          },
+          {
+            "var": "amendmentOrRepeal"
+          }
+        ]
+      },
+      "review_note": "A later repeal or amendment of a lower-age law does not affect the term of an earlier appointment.",
+      "passage_ids": [
+        "72"
+      ]
+    },
+    {
+      "id": "constitution_72_age",
+      "kind": "reviewed_natural_constant",
+      "subsection": null,
+      "value": 70,
+      "unit": "years",
+      "review_note": "The High Court age and the default maximum for courts created by Parliament are 70.",
+      "passage_ids": [
+        "72"
+      ]
+    }
+  ]
+}

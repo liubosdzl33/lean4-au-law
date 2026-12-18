@@ -4303,6 +4303,744 @@ theorem constitution_70_transfer_depends_on_vestedAtEstablishment :
 theorem constitution_70_transfer_rejecting_assignment :
     constitution_70_transfer false false = false := rfl
 
+/- Reviewed on 2026-12-18. Judicial power is vested in the High Court, other federal courts created by Parliament and other courts invested with federal jurisdiction.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter III. — The Judicature. / section 71 Judicial power and Courts..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 976a8aca85a05cddd83b5090ca15668af2d55cb68fcab0247d92cd8ca02aec7d. -/
+def constitution_71_vesting (highCourt federalCourtCreated otherCourtInvested : Bool) : Bool :=
+  (highCourt || federalCourtCreated || otherCourtInvested)
+theorem constitution_71_vesting_satisfying_assignment :
+    constitution_71_vesting false false true = true := rfl
+theorem constitution_71_vesting_depends_on_highCourt :
+    (constitution_71_vesting false false false = false) ∧
+      constitution_71_vesting true false false = true := by constructor <;> rfl
+theorem constitution_71_vesting_depends_on_federalCourtCreated :
+    (constitution_71_vesting false false false = false) ∧
+      constitution_71_vesting false true false = true := by constructor <;> rfl
+theorem constitution_71_vesting_depends_on_otherCourtInvested :
+    (constitution_71_vesting false false false = false) ∧
+      constitution_71_vesting false false true = true := by constructor <;> rfl
+theorem constitution_71_vesting_rejecting_assignment :
+    constitution_71_vesting false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The High Court comprises a Chief Justice and at least two other Justices as Parliament prescribes.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter III. — The Judicature. / section 71 Judicial power and Courts..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 976a8aca85a05cddd83b5090ca15668af2d55cb68fcab0247d92cd8ca02aec7d. -/
+def constitution_71_composition (chiefJustice parliamentPrescribed enoughOtherJustices : Bool) : Bool :=
+  (chiefJustice && parliamentPrescribed && enoughOtherJustices)
+theorem constitution_71_composition_satisfying_assignment :
+    constitution_71_composition true true true = true := rfl
+theorem constitution_71_composition_depends_on_chiefJustice :
+    (constitution_71_composition false true true = false) ∧
+      constitution_71_composition true true true = true := by constructor <;> rfl
+theorem constitution_71_composition_depends_on_parliamentPrescribed :
+    (constitution_71_composition true false true = false) ∧
+      constitution_71_composition true true true = true := by constructor <;> rfl
+theorem constitution_71_composition_depends_on_enoughOtherJustices :
+    (constitution_71_composition true true false = false) ∧
+      constitution_71_composition true true true = true := by constructor <;> rfl
+theorem constitution_71_composition_rejecting_assignment :
+    constitution_71_composition false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The High Court must have at least two Justices besides the Chief Justice.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter III. — The Judicature. / section 71 Judicial power and Courts..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 976a8aca85a05cddd83b5090ca15668af2d55cb68fcab0247d92cd8ca02aec7d. -/
+/-- The source amount is expressed in justices. -/
+def constitution_71_min_other : Nat := 2
+theorem constitution_71_min_other_equals_2 : constitution_71_min_other = 2 := rfl
+
+/- Reviewed on 2026-12-18. Justices of the High Court and other courts created by Parliament are appointed by the Governor-General in Council.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter III. — The Judicature. / section 72 Judges’ appointment, tenure and remuneration..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: db07e4ce87d52f0cb4710f197bf8772ad39076a3439a2474927ad482c33ef158. -/
+def constitution_72_appoint (governorGeneralInCouncil : Bool) : Bool :=
+  governorGeneralInCouncil
+theorem constitution_72_appoint_satisfying_assignment :
+    constitution_72_appoint true = true := rfl
+theorem constitution_72_appoint_depends_on_governorGeneralInCouncil :
+    (constitution_72_appoint false = false) ∧
+      constitution_72_appoint true = true := by constructor <;> rfl
+theorem constitution_72_appoint_rejecting_assignment :
+    constitution_72_appoint false = false := rfl
+
+/- Reviewed on 2026-12-18. Removal requires the Governor-General in Council on an address from both Houses in the same session on proved misbehaviour or incapacity.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter III. — The Judicature. / section 72 Judges’ appointment, tenure and remuneration..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: db07e4ce87d52f0cb4710f197bf8772ad39076a3439a2474927ad482c33ef158. -/
+def constitution_72_remove (governorGeneralInCouncil bothHousesAddress sameSession provedMisbehaviourOrIncapacity : Bool) : Bool :=
+  (governorGeneralInCouncil && bothHousesAddress && sameSession && provedMisbehaviourOrIncapacity)
+theorem constitution_72_remove_satisfying_assignment :
+    constitution_72_remove true true true true = true := rfl
+theorem constitution_72_remove_depends_on_governorGeneralInCouncil :
+    (constitution_72_remove false true true true = false) ∧
+      constitution_72_remove true true true true = true := by constructor <;> rfl
+theorem constitution_72_remove_depends_on_bothHousesAddress :
+    (constitution_72_remove true false true true = false) ∧
+      constitution_72_remove true true true true = true := by constructor <;> rfl
+theorem constitution_72_remove_depends_on_sameSession :
+    (constitution_72_remove true true false true = false) ∧
+      constitution_72_remove true true true true = true := by constructor <;> rfl
+theorem constitution_72_remove_depends_on_provedMisbehaviourOrIncapacity :
+    (constitution_72_remove true true true false = false) ∧
+      constitution_72_remove true true true true = true := by constructor <;> rfl
+theorem constitution_72_remove_rejecting_assignment :
+    constitution_72_remove false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Remuneration may not be diminished during continuance in office.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter III. — The Judicature. / section 72 Judges’ appointment, tenure and remuneration..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: db07e4ce87d52f0cb4710f197bf8772ad39076a3439a2474927ad482c33ef158. -/
+def constitution_72_remuneration (duringContinuance diminished : Bool) : Bool :=
+  (duringContinuance && (!diminished))
+theorem constitution_72_remuneration_satisfying_assignment :
+    constitution_72_remuneration true false = true := rfl
+theorem constitution_72_remuneration_depends_on_duringContinuance :
+    (constitution_72_remuneration false false = false) ∧
+      constitution_72_remuneration true false = true := by constructor <;> rfl
+theorem constitution_72_remuneration_depends_on_diminished :
+    (constitution_72_remuneration true false = true) ∧
+      constitution_72_remuneration true true = false := by constructor <;> rfl
+theorem constitution_72_remuneration_rejecting_assignment :
+    constitution_72_remuneration false false = false := rfl
+
+/- Reviewed on 2026-12-18. A High Court appointment must be before age 70 and expires on attaining that age, subject to transitional protection.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter III. — The Judicature. / section 72 Judges’ appointment, tenure and remuneration..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: db07e4ce87d52f0cb4710f197bf8772ad39076a3439a2474927ad482c33ef158. -/
+def constitution_72_high_age (highCourt ageBelowSeventy : Bool) : Bool :=
+  (highCourt && ageBelowSeventy)
+theorem constitution_72_high_age_satisfying_assignment :
+    constitution_72_high_age true true = true := rfl
+theorem constitution_72_high_age_depends_on_highCourt :
+    (constitution_72_high_age false true = false) ∧
+      constitution_72_high_age true true = true := by constructor <;> rfl
+theorem constitution_72_high_age_depends_on_ageBelowSeventy :
+    (constitution_72_high_age true false = false) ∧
+      constitution_72_high_age true true = true := by constructor <;> rfl
+theorem constitution_72_high_age_rejecting_assignment :
+    constitution_72_high_age false false = false := rfl
+
+/- Reviewed on 2026-12-18. Other courts created by Parliament use the maximum age in force at appointment.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter III. — The Judicature. / section 72 Judges’ appointment, tenure and remuneration..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: db07e4ce87d52f0cb4710f197bf8772ad39076a3439a2474927ad482c33ef158. -/
+def constitution_72_created_age (createdCourt ageBelowAppointmentMaximum : Bool) : Bool :=
+  (createdCourt && ageBelowAppointmentMaximum)
+theorem constitution_72_created_age_satisfying_assignment :
+    constitution_72_created_age true true = true := rfl
+theorem constitution_72_created_age_depends_on_createdCourt :
+    (constitution_72_created_age false true = false) ∧
+      constitution_72_created_age true true = true := by constructor <;> rfl
+theorem constitution_72_created_age_depends_on_ageBelowAppointmentMaximum :
+    (constitution_72_created_age true false = false) ∧
+      constitution_72_created_age true true = true := by constructor <;> rfl
+theorem constitution_72_created_age_rejecting_assignment :
+    constitution_72_created_age false false = false := rfl
+
+/- Reviewed on 2026-12-18. Parliament may fix a lower maximum age for a court it created.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter III. — The Judicature. / section 72 Judges’ appointment, tenure and remuneration..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: db07e4ce87d52f0cb4710f197bf8772ad39076a3439a2474927ad482c33ef158. -/
+def constitution_72_lower_age (createdCourt ageLessThanSeventy : Bool) : Bool :=
+  (createdCourt && ageLessThanSeventy)
+theorem constitution_72_lower_age_satisfying_assignment :
+    constitution_72_lower_age true true = true := rfl
+theorem constitution_72_lower_age_depends_on_createdCourt :
+    (constitution_72_lower_age false true = false) ∧
+      constitution_72_lower_age true true = true := by constructor <;> rfl
+theorem constitution_72_lower_age_depends_on_ageLessThanSeventy :
+    (constitution_72_lower_age true false = false) ∧
+      constitution_72_lower_age true true = true := by constructor <;> rfl
+theorem constitution_72_lower_age_rejecting_assignment :
+    constitution_72_lower_age false false = false := rfl
+
+/- Reviewed on 2026-12-18. A Justice may resign by signed writing delivered to the Governor-General.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter III. — The Judicature. / section 72 Judges’ appointment, tenure and remuneration..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: db07e4ce87d52f0cb4710f197bf8772ad39076a3439a2474927ad482c33ef158. -/
+def constitution_72_resign (writing signed deliveredToGovernorGeneral : Bool) : Bool :=
+  (writing && signed && deliveredToGovernorGeneral)
+theorem constitution_72_resign_satisfying_assignment :
+    constitution_72_resign true true true = true := rfl
+theorem constitution_72_resign_depends_on_writing :
+    (constitution_72_resign false true true = false) ∧
+      constitution_72_resign true true true = true := by constructor <;> rfl
+theorem constitution_72_resign_depends_on_signed :
+    (constitution_72_resign true false true = false) ∧
+      constitution_72_resign true true true = true := by constructor <;> rfl
+theorem constitution_72_resign_depends_on_deliveredToGovernorGeneral :
+    (constitution_72_resign true true false = false) ∧
+      constitution_72_resign true true true = true := by constructor <;> rfl
+theorem constitution_72_resign_rejecting_assignment :
+    constitution_72_resign false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The 1977 alteration does not affect continuance under an appointment before commencement.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter III. — The Judicature. / section 72 Judges’ appointment, tenure and remuneration..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: db07e4ce87d52f0cb4710f197bf8772ad39076a3439a2474927ad482c33ef158. -/
+def constitution_72_preserved (appointmentBeforeCommencement : Bool) : Bool :=
+  appointmentBeforeCommencement
+theorem constitution_72_preserved_satisfying_assignment :
+    constitution_72_preserved true = true := rfl
+theorem constitution_72_preserved_depends_on_appointmentBeforeCommencement :
+    (constitution_72_preserved false = false) ∧
+      constitution_72_preserved true = true := by constructor <;> rfl
+theorem constitution_72_preserved_rejecting_assignment :
+    constitution_72_preserved false = false := rfl
+
+/- Reviewed on 2026-12-18. Appointment to another Justice office of the same court with different status or designation counts as an appointment.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter III. — The Judicature. / section 72 Judges’ appointment, tenure and remuneration..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: db07e4ce87d52f0cb4710f197bf8772ad39076a3439a2474927ad482c33ef158. -/
+def constitution_72_new_office (sameCourt differentStatusOrDesignation appointedToOtherOffice : Bool) : Bool :=
+  (sameCourt && differentStatusOrDesignation && appointedToOtherOffice)
+theorem constitution_72_new_office_satisfying_assignment :
+    constitution_72_new_office true true true = true := rfl
+theorem constitution_72_new_office_depends_on_sameCourt :
+    (constitution_72_new_office false true true = false) ∧
+      constitution_72_new_office true true true = true := by constructor <;> rfl
+theorem constitution_72_new_office_depends_on_differentStatusOrDesignation :
+    (constitution_72_new_office true false true = false) ∧
+      constitution_72_new_office true true true = true := by constructor <;> rfl
+theorem constitution_72_new_office_depends_on_appointedToOtherOffice :
+    (constitution_72_new_office true true false = false) ∧
+      constitution_72_new_office true true true = true := by constructor <;> rfl
+theorem constitution_72_new_office_rejecting_assignment :
+    constitution_72_new_office false false false = false := rfl
+
+/- Reviewed on 2026-12-18. A later repeal or amendment of a lower-age law does not affect the term of an earlier appointment.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter III. — The Judicature. / section 72 Judges’ appointment, tenure and remuneration..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: db07e4ce87d52f0cb4710f197bf8772ad39076a3439a2474927ad482c33ef158. -/
+def constitution_72_no_retroactive (appointmentBeforeAmendment amendmentOrRepeal : Bool) : Bool :=
+  (appointmentBeforeAmendment && amendmentOrRepeal)
+theorem constitution_72_no_retroactive_satisfying_assignment :
+    constitution_72_no_retroactive true true = true := rfl
+theorem constitution_72_no_retroactive_depends_on_appointmentBeforeAmendment :
+    (constitution_72_no_retroactive false true = false) ∧
+      constitution_72_no_retroactive true true = true := by constructor <;> rfl
+theorem constitution_72_no_retroactive_depends_on_amendmentOrRepeal :
+    (constitution_72_no_retroactive true false = false) ∧
+      constitution_72_no_retroactive true true = true := by constructor <;> rfl
+theorem constitution_72_no_retroactive_rejecting_assignment :
+    constitution_72_no_retroactive false false = false := rfl
+
+/- Reviewed on 2026-12-18. The High Court age and the default maximum for courts created by Parliament are 70.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter III. — The Judicature. / section 72 Judges’ appointment, tenure and remuneration..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: db07e4ce87d52f0cb4710f197bf8772ad39076a3439a2474927ad482c33ef158. -/
+/-- The source amount is expressed in years. -/
+def constitution_72_age : Nat := 70
+theorem constitution_72_age_equals_70 : constitution_72_age = 70 := rfl
+
+/- Reviewed on 2026-12-18. Appeals lie from Justices exercising the High Court’s original jurisdiction.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter III. — The Judicature. / section 73 Appellate jurisdiction of High Court. / subsection (i).
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: f241fa242b859b7cc4dde879aef362a99e3cb6898d3a474ca428934fcb3d73ce. -/
+def constitution_73_high (highCourtOriginalJustice : Bool) : Bool :=
+  highCourtOriginalJustice
+theorem constitution_73_high_satisfying_assignment :
+    constitution_73_high true = true := rfl
+theorem constitution_73_high_depends_on_highCourtOriginalJustice :
+    (constitution_73_high false = false) ∧
+      constitution_73_high true = true := by constructor <;> rfl
+theorem constitution_73_high_rejecting_assignment :
+    constitution_73_high false = false := rfl
+
+/- Reviewed on 2026-12-18. Appeals include other federal courts or courts exercising federal jurisdiction, State Supreme Courts and specified other State courts.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter III. — The Judicature. / section 73 Appellate jurisdiction of High Court. / subsection (ii).
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: f241fa242b859b7cc4dde879aef362a99e3cb6898d3a474ca428934fcb3d73ce. -/
+def constitution_73_courts (federalOrFederalJurisdiction stateSupreme otherStateHistoricalAppeal : Bool) : Bool :=
+  (federalOrFederalJurisdiction || stateSupreme || otherStateHistoricalAppeal)
+theorem constitution_73_courts_satisfying_assignment :
+    constitution_73_courts false false true = true := rfl
+theorem constitution_73_courts_depends_on_federalOrFederalJurisdiction :
+    (constitution_73_courts false false false = false) ∧
+      constitution_73_courts true false false = true := by constructor <;> rfl
+theorem constitution_73_courts_depends_on_stateSupreme :
+    (constitution_73_courts false false false = false) ∧
+      constitution_73_courts false true false = true := by constructor <;> rfl
+theorem constitution_73_courts_depends_on_otherStateHistoricalAppeal :
+    (constitution_73_courts false false false = false) ∧
+      constitution_73_courts false false true = true := by constructor <;> rfl
+theorem constitution_73_courts_rejecting_assignment :
+    constitution_73_courts false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Inter-State Commission appeals concern questions of law only.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter III. — The Judicature. / section 73 Appellate jurisdiction of High Court. / subsection (iii).
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: f241fa242b859b7cc4dde879aef362a99e3cb6898d3a474ca428934fcb3d73ce. -/
+def constitution_73_commission (interStateCommission questionOfLaw : Bool) : Bool :=
+  (interStateCommission && questionOfLaw)
+theorem constitution_73_commission_satisfying_assignment :
+    constitution_73_commission true true = true := rfl
+theorem constitution_73_commission_depends_on_interStateCommission :
+    (constitution_73_commission false true = false) ∧
+      constitution_73_commission true true = true := by constructor <;> rfl
+theorem constitution_73_commission_depends_on_questionOfLaw :
+    (constitution_73_commission true false = false) ∧
+      constitution_73_commission true true = true := by constructor <;> rfl
+theorem constitution_73_commission_rejecting_assignment :
+    constitution_73_commission false false = false := rfl
+
+/- Reviewed on 2026-12-18. Parliament cannot prevent a State Supreme Court appeal in a matter within the historical Privy Council floor.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter III. — The Judicature. / section 73 Appellate jurisdiction of High Court..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: f241fa242b859b7cc4dde879aef362a99e3cb6898d3a474ca428934fcb3d73ce. -/
+def constitution_73_floor (stateSupreme historicalPrivyCouncilAppeal : Bool) : Bool :=
+  (stateSupreme && historicalPrivyCouncilAppeal)
+theorem constitution_73_floor_satisfying_assignment :
+    constitution_73_floor true true = true := rfl
+theorem constitution_73_floor_depends_on_stateSupreme :
+    (constitution_73_floor false true = false) ∧
+      constitution_73_floor true true = true := by constructor <;> rfl
+theorem constitution_73_floor_depends_on_historicalPrivyCouncilAppeal :
+    (constitution_73_floor true false = false) ∧
+      constitution_73_floor true true = true := by constructor <;> rfl
+theorem constitution_73_floor_rejecting_assignment :
+    constitution_73_floor false false = false := rfl
+
+/- Reviewed on 2026-12-18. The High Court judgment in such appeals is final and conclusive.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter III. — The Judicature. / section 73 Appellate jurisdiction of High Court..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: f241fa242b859b7cc4dde879aef362a99e3cb6898d3a474ca428934fcb3d73ce. -/
+def constitution_73_final (judgmentInSuchAppeal : Bool) : Bool :=
+  judgmentInSuchAppeal
+theorem constitution_73_final_satisfying_assignment :
+    constitution_73_final true = true := rfl
+theorem constitution_73_final_depends_on_judgmentInSuchAppeal :
+    (constitution_73_final false = false) ∧
+      constitution_73_final true = true := by constructor <;> rfl
+theorem constitution_73_final_rejecting_assignment :
+    constitution_73_final false = false := rfl
+
+/- Reviewed on 2026-12-18. Until Parliament otherwise provides, the specified Privy Council appeal conditions apply to State Supreme Court appeals to the High Court.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter III. — The Judicature. / section 73 Appellate jurisdiction of High Court..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: f241fa242b859b7cc4dde879aef362a99e3cb6898d3a474ca428934fcb3d73ce. -/
+def constitution_73_default (notOtherwiseProvided stateSupreme : Bool) : Bool :=
+  (notOtherwiseProvided && stateSupreme)
+theorem constitution_73_default_satisfying_assignment :
+    constitution_73_default true true = true := rfl
+theorem constitution_73_default_depends_on_notOtherwiseProvided :
+    (constitution_73_default false true = false) ∧
+      constitution_73_default true true = true := by constructor <;> rfl
+theorem constitution_73_default_depends_on_stateSupreme :
+    (constitution_73_default true false = false) ∧
+      constitution_73_default true true = true := by constructor <;> rfl
+theorem constitution_73_default_rejecting_assignment :
+    constitution_73_default false false = false := rfl
+
+/- Reviewed on 2026-12-18. The special restriction concerns inter se constitutional power questions between the Commonwealth and States or between States.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter III. — The Judicature. / section 74 Appeal to Queen in Council..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 5b6f4195dcf26d9a327103bed0b9b002f5d9b32e5ba699ddad23056179cb0b75. -/
+def constitution_74_inter_se (interSeCommonwealthStates interSeStates : Bool) : Bool :=
+  (interSeCommonwealthStates || interSeStates)
+theorem constitution_74_inter_se_satisfying_assignment :
+    constitution_74_inter_se false true = true := rfl
+theorem constitution_74_inter_se_depends_on_interSeCommonwealthStates :
+    (constitution_74_inter_se false false = false) ∧
+      constitution_74_inter_se true false = true := by constructor <;> rfl
+theorem constitution_74_inter_se_depends_on_interSeStates :
+    (constitution_74_inter_se false false = false) ∧
+      constitution_74_inter_se false true = true := by constructor <;> rfl
+theorem constitution_74_inter_se_rejecting_assignment :
+    constitution_74_inter_se false false = false := rfl
+
+/- Reviewed on 2026-12-18. The High Court may certify an inter se question for special reason; an appeal then lies without further leave.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter III. — The Judicature. / section 74 Appeal to Queen in Council..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 5b6f4195dcf26d9a327103bed0b9b002f5d9b32e5ba699ddad23056179cb0b75. -/
+def constitution_74_certificate (interSeQuestion highCourtCertificate specialReason : Bool) : Bool :=
+  (interSeQuestion && highCourtCertificate && specialReason)
+theorem constitution_74_certificate_satisfying_assignment :
+    constitution_74_certificate true true true = true := rfl
+theorem constitution_74_certificate_depends_on_interSeQuestion :
+    (constitution_74_certificate false true true = false) ∧
+      constitution_74_certificate true true true = true := by constructor <;> rfl
+theorem constitution_74_certificate_depends_on_highCourtCertificate :
+    (constitution_74_certificate true false true = false) ∧
+      constitution_74_certificate true true true = true := by constructor <;> rfl
+theorem constitution_74_certificate_depends_on_specialReason :
+    (constitution_74_certificate true true false = false) ∧
+      constitution_74_certificate true true true = true := by constructor <;> rfl
+theorem constitution_74_certificate_rejecting_assignment :
+    constitution_74_certificate false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Except as provided in the section, the royal prerogative to grant special leave is preserved.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter III. — The Judicature. / section 74 Appeal to Queen in Council..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 5b6f4195dcf26d9a327103bed0b9b002f5d9b32e5ba699ddad23056179cb0b75. -/
+def constitution_74_prerogative (outsideSectionRestriction royalSpecialLeave : Bool) : Bool :=
+  (outsideSectionRestriction && royalSpecialLeave)
+theorem constitution_74_prerogative_satisfying_assignment :
+    constitution_74_prerogative true true = true := rfl
+theorem constitution_74_prerogative_depends_on_outsideSectionRestriction :
+    (constitution_74_prerogative false true = false) ∧
+      constitution_74_prerogative true true = true := by constructor <;> rfl
+theorem constitution_74_prerogative_depends_on_royalSpecialLeave :
+    (constitution_74_prerogative true false = false) ∧
+      constitution_74_prerogative true true = true := by constructor <;> rfl
+theorem constitution_74_prerogative_rejecting_assignment :
+    constitution_74_prerogative false false = false := rfl
+
+/- Reviewed on 2026-12-18. Parliament may limit matters in which special leave may be sought.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter III. — The Judicature. / section 74 Appeal to Queen in Council..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 5b6f4195dcf26d9a327103bed0b9b002f5d9b32e5ba699ddad23056179cb0b75. -/
+def constitution_74_limit_bill (proposedLawLimitsLeave : Bool) : Bool :=
+  proposedLawLimitsLeave
+theorem constitution_74_limit_bill_satisfying_assignment :
+    constitution_74_limit_bill true = true := rfl
+theorem constitution_74_limit_bill_depends_on_proposedLawLimitsLeave :
+    (constitution_74_limit_bill false = false) ∧
+      constitution_74_limit_bill true = true := by constructor <;> rfl
+theorem constitution_74_limit_bill_rejecting_assignment :
+    constitution_74_limit_bill false = false := rfl
+
+/- Reviewed on 2026-12-18. A proposed law containing such a limitation must be reserved for the sovereign’s pleasure.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter III. — The Judicature. / section 74 Appeal to Queen in Council..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 5b6f4195dcf26d9a327103bed0b9b002f5d9b32e5ba699ddad23056179cb0b75. -/
+def constitution_74_reserve (proposedLawLimitsLeave : Bool) : Bool :=
+  proposedLawLimitsLeave
+theorem constitution_74_reserve_satisfying_assignment :
+    constitution_74_reserve true = true := rfl
+theorem constitution_74_reserve_depends_on_proposedLawLimitsLeave :
+    (constitution_74_reserve false = false) ∧
+      constitution_74_reserve true = true := by constructor <;> rfl
+theorem constitution_74_reserve_rejecting_assignment :
+    constitution_74_reserve false = false := rfl
+
+/- Reviewed on 2026-12-18. Original jurisdiction includes matters arising under a treaty.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter III. — The Judicature. / section 75 Original jurisdiction of High Court..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 0572c52484d27dbf99777895d0275b26a48af9c80752b2a083e050c1cfe44abb. -/
+def constitution_75_treaty (arisingUnderTreaty : Bool) : Bool :=
+  arisingUnderTreaty
+theorem constitution_75_treaty_satisfying_assignment :
+    constitution_75_treaty true = true := rfl
+theorem constitution_75_treaty_depends_on_arisingUnderTreaty :
+    (constitution_75_treaty false = false) ∧
+      constitution_75_treaty true = true := by constructor <;> rfl
+theorem constitution_75_treaty_rejecting_assignment :
+    constitution_75_treaty false = false := rfl
+
+/- Reviewed on 2026-12-18. Original jurisdiction includes matters affecting consuls or other representatives of other countries.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter III. — The Judicature. / section 75 Original jurisdiction of High Court..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 0572c52484d27dbf99777895d0275b26a48af9c80752b2a083e050c1cfe44abb. -/
+def constitution_75_consuls (affectingForeignConsulOrRepresentative : Bool) : Bool :=
+  affectingForeignConsulOrRepresentative
+theorem constitution_75_consuls_satisfying_assignment :
+    constitution_75_consuls true = true := rfl
+theorem constitution_75_consuls_depends_on_affectingForeignConsulOrRepresentative :
+    (constitution_75_consuls false = false) ∧
+      constitution_75_consuls true = true := by constructor <;> rfl
+theorem constitution_75_consuls_rejecting_assignment :
+    constitution_75_consuls false = false := rfl
+
+/- Reviewed on 2026-12-18. Original jurisdiction includes the Commonwealth or a person suing or sued on its behalf as a party.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter III. — The Judicature. / section 75 Original jurisdiction of High Court..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 0572c52484d27dbf99777895d0275b26a48af9c80752b2a083e050c1cfe44abb. -/
+def constitution_75_commonwealth (commonwealthParty orOnItsBehalf : Bool) : Bool :=
+  (commonwealthParty || orOnItsBehalf)
+theorem constitution_75_commonwealth_satisfying_assignment :
+    constitution_75_commonwealth false true = true := rfl
+theorem constitution_75_commonwealth_depends_on_commonwealthParty :
+    (constitution_75_commonwealth false false = false) ∧
+      constitution_75_commonwealth true false = true := by constructor <;> rfl
+theorem constitution_75_commonwealth_depends_on_orOnItsBehalf :
+    (constitution_75_commonwealth false false = false) ∧
+      constitution_75_commonwealth false true = true := by constructor <;> rfl
+theorem constitution_75_commonwealth_rejecting_assignment :
+    constitution_75_commonwealth false false = false := rfl
+
+/- Reviewed on 2026-12-18. Original jurisdiction includes the specified interstate disputes.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter III. — The Judicature. / section 75 Original jurisdiction of High Court..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 0572c52484d27dbf99777895d0275b26a48af9c80752b2a083e050c1cfe44abb. -/
+def constitution_75_states (betweenStates residentsDifferentStates stateAndOtherStateResident : Bool) : Bool :=
+  (betweenStates || residentsDifferentStates || stateAndOtherStateResident)
+theorem constitution_75_states_satisfying_assignment :
+    constitution_75_states false false true = true := rfl
+theorem constitution_75_states_depends_on_betweenStates :
+    (constitution_75_states false false false = false) ∧
+      constitution_75_states true false false = true := by constructor <;> rfl
+theorem constitution_75_states_depends_on_residentsDifferentStates :
+    (constitution_75_states false false false = false) ∧
+      constitution_75_states false true false = true := by constructor <;> rfl
+theorem constitution_75_states_depends_on_stateAndOtherStateResident :
+    (constitution_75_states false false false = false) ∧
+      constitution_75_states false false true = true := by constructor <;> rfl
+theorem constitution_75_states_rejecting_assignment :
+    constitution_75_states false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Original jurisdiction includes mandamus, prohibition or injunction sought against a Commonwealth officer.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter III. — The Judicature. / section 75 Original jurisdiction of High Court..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 0572c52484d27dbf99777895d0275b26a48af9c80752b2a083e050c1cfe44abb. -/
+def constitution_75_officer (specifiedWritOrInjunction againstCommonwealthOfficer : Bool) : Bool :=
+  (specifiedWritOrInjunction && againstCommonwealthOfficer)
+theorem constitution_75_officer_satisfying_assignment :
+    constitution_75_officer true true = true := rfl
+theorem constitution_75_officer_depends_on_specifiedWritOrInjunction :
+    (constitution_75_officer false true = false) ∧
+      constitution_75_officer true true = true := by constructor <;> rfl
+theorem constitution_75_officer_depends_on_againstCommonwealthOfficer :
+    (constitution_75_officer true false = false) ∧
+      constitution_75_officer true true = true := by constructor <;> rfl
+theorem constitution_75_officer_rejecting_assignment :
+    constitution_75_officer false false = false := rfl
+
+/- Reviewed on 2026-12-18. Parliament may confer original jurisdiction in constitutional matters.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter III. — The Judicature. / section 76 Additional original jurisdiction..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 999cefda181b82df7586a548e37058ab4fd9aa0524e2d8cf2deb044ab0827f2a. -/
+def constitution_76_constitution (arisingUnderConstitutionOrInterpretation : Bool) : Bool :=
+  arisingUnderConstitutionOrInterpretation
+theorem constitution_76_constitution_satisfying_assignment :
+    constitution_76_constitution true = true := rfl
+theorem constitution_76_constitution_depends_on_arisingUnderConstitutionOrInterpretation :
+    (constitution_76_constitution false = false) ∧
+      constitution_76_constitution true = true := by constructor <;> rfl
+theorem constitution_76_constitution_rejecting_assignment :
+    constitution_76_constitution false = false := rfl
+
+/- Reviewed on 2026-12-18. Parliament may confer original jurisdiction in matters arising under its laws.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter III. — The Judicature. / section 76 Additional original jurisdiction..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 999cefda181b82df7586a548e37058ab4fd9aa0524e2d8cf2deb044ab0827f2a. -/
+def constitution_76_laws (arisingUnderParliamentLaw : Bool) : Bool :=
+  arisingUnderParliamentLaw
+theorem constitution_76_laws_satisfying_assignment :
+    constitution_76_laws true = true := rfl
+theorem constitution_76_laws_depends_on_arisingUnderParliamentLaw :
+    (constitution_76_laws false = false) ∧
+      constitution_76_laws true = true := by constructor <;> rfl
+theorem constitution_76_laws_rejecting_assignment :
+    constitution_76_laws false = false := rfl
+
+/- Reviewed on 2026-12-18. Parliament may confer original jurisdiction in Admiralty and maritime matters.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter III. — The Judicature. / section 76 Additional original jurisdiction..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 999cefda181b82df7586a548e37058ab4fd9aa0524e2d8cf2deb044ab0827f2a. -/
+def constitution_76_admiralty (admiraltyOrMaritime : Bool) : Bool :=
+  admiraltyOrMaritime
+theorem constitution_76_admiralty_satisfying_assignment :
+    constitution_76_admiralty true = true := rfl
+theorem constitution_76_admiralty_depends_on_admiraltyOrMaritime :
+    (constitution_76_admiralty false = false) ∧
+      constitution_76_admiralty true = true := by constructor <;> rfl
+theorem constitution_76_admiralty_rejecting_assignment :
+    constitution_76_admiralty false = false := rfl
+
+/- Reviewed on 2026-12-18. Parliament may confer original jurisdiction in the specified competing State-law claims.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter III. — The Judicature. / section 76 Additional original jurisdiction..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 999cefda181b82df7586a548e37058ab4fd9aa0524e2d8cf2deb044ab0827f2a. -/
+def constitution_76_states (sameSubjectClaimedUnderDifferentStateLaws : Bool) : Bool :=
+  sameSubjectClaimedUnderDifferentStateLaws
+theorem constitution_76_states_satisfying_assignment :
+    constitution_76_states true = true := rfl
+theorem constitution_76_states_depends_on_sameSubjectClaimedUnderDifferentStateLaws :
+    (constitution_76_states false = false) ∧
+      constitution_76_states true = true := by constructor <;> rfl
+theorem constitution_76_states_rejecting_assignment :
+    constitution_76_states false = false := rfl
+
+/- Reviewed on 2026-12-18. Parliament may define the jurisdiction of federal courts other than the High Court in matters under sections 75 and 76.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter III. — The Judicature. / section 77 Power to define jurisdiction. / subsection (i).
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: cfdc2b08a85895b386b487a25682ae1ebbf1de1a41511340005c36f42023109c. -/
+def constitution_77_define (matterUnder75Or76 federalCourtOtherThanHigh : Bool) : Bool :=
+  (matterUnder75Or76 && federalCourtOtherThanHigh)
+theorem constitution_77_define_satisfying_assignment :
+    constitution_77_define true true = true := rfl
+theorem constitution_77_define_depends_on_matterUnder75Or76 :
+    (constitution_77_define false true = false) ∧
+      constitution_77_define true true = true := by constructor <;> rfl
+theorem constitution_77_define_depends_on_federalCourtOtherThanHigh :
+    (constitution_77_define true false = false) ∧
+      constitution_77_define true true = true := by constructor <;> rfl
+theorem constitution_77_define_rejecting_assignment :
+    constitution_77_define false false = false := rfl
+
+/- Reviewed on 2026-12-18. Parliament may define the extent of federal exclusivity over State jurisdiction in those matters.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter III. — The Judicature. / section 77 Power to define jurisdiction. / subsection (ii).
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: cfdc2b08a85895b386b487a25682ae1ebbf1de1a41511340005c36f42023109c. -/
+def constitution_77_exclusive (matterUnder75Or76 federalJurisdiction exclusiveOfStateJurisdiction : Bool) : Bool :=
+  (matterUnder75Or76 && federalJurisdiction && exclusiveOfStateJurisdiction)
+theorem constitution_77_exclusive_satisfying_assignment :
+    constitution_77_exclusive true true true = true := rfl
+theorem constitution_77_exclusive_depends_on_matterUnder75Or76 :
+    (constitution_77_exclusive false true true = false) ∧
+      constitution_77_exclusive true true true = true := by constructor <;> rfl
+theorem constitution_77_exclusive_depends_on_federalJurisdiction :
+    (constitution_77_exclusive true false true = false) ∧
+      constitution_77_exclusive true true true = true := by constructor <;> rfl
+theorem constitution_77_exclusive_depends_on_exclusiveOfStateJurisdiction :
+    (constitution_77_exclusive true true false = false) ∧
+      constitution_77_exclusive true true true = true := by constructor <;> rfl
+theorem constitution_77_exclusive_rejecting_assignment :
+    constitution_77_exclusive false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Parliament may invest State courts with federal jurisdiction in those matters.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter III. — The Judicature. / section 77 Power to define jurisdiction. / subsection (iii).
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: cfdc2b08a85895b386b487a25682ae1ebbf1de1a41511340005c36f42023109c. -/
+def constitution_77_invest (matterUnder75Or76 stateCourt : Bool) : Bool :=
+  (matterUnder75Or76 && stateCourt)
+theorem constitution_77_invest_satisfying_assignment :
+    constitution_77_invest true true = true := rfl
+theorem constitution_77_invest_depends_on_matterUnder75Or76 :
+    (constitution_77_invest false true = false) ∧
+      constitution_77_invest true true = true := by constructor <;> rfl
+theorem constitution_77_invest_depends_on_stateCourt :
+    (constitution_77_invest true false = false) ∧
+      constitution_77_invest true true = true := by constructor <;> rfl
+theorem constitution_77_invest_rejecting_assignment :
+    constitution_77_invest false false = false := rfl
+
+/- Reviewed on 2026-12-18. Parliament may confer rights to proceed against the Commonwealth or a State within judicial power.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter III. — The Judicature. / section 78 Proceedings against Commonwealth or State..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 50f325219993433d67273d25cabc613d4fc028d70e3fbf2db9647fd823629aed. -/
+def constitution_78_proceed (withinJudicialPower againstCommonwealthOrState : Bool) : Bool :=
+  (withinJudicialPower && againstCommonwealthOrState)
+theorem constitution_78_proceed_satisfying_assignment :
+    constitution_78_proceed true true = true := rfl
+theorem constitution_78_proceed_depends_on_withinJudicialPower :
+    (constitution_78_proceed false true = false) ∧
+      constitution_78_proceed true true = true := by constructor <;> rfl
+theorem constitution_78_proceed_depends_on_againstCommonwealthOrState :
+    (constitution_78_proceed true false = false) ∧
+      constitution_78_proceed true true = true := by constructor <;> rfl
+theorem constitution_78_proceed_rejecting_assignment :
+    constitution_78_proceed false false = false := rfl
+
+/- Reviewed on 2026-12-18. Federal jurisdiction may be exercised by the number of judges prescribed by Parliament.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter III. — The Judicature. / section 79 Number of judges..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: bae599483c302bc64c6104dc48966886b84865c478823e1783a7975b06636616. -/
+def constitution_79_number (federalJurisdiction numberPrescribedByParliament : Bool) : Bool :=
+  (federalJurisdiction && numberPrescribedByParliament)
+theorem constitution_79_number_satisfying_assignment :
+    constitution_79_number true true = true := rfl
+theorem constitution_79_number_depends_on_federalJurisdiction :
+    (constitution_79_number false true = false) ∧
+      constitution_79_number true true = true := by constructor <;> rfl
+theorem constitution_79_number_depends_on_numberPrescribedByParliament :
+    (constitution_79_number true false = false) ∧
+      constitution_79_number true true = true := by constructor <;> rfl
+theorem constitution_79_number_rejecting_assignment :
+    constitution_79_number false false = false := rfl
+
+/- Reviewed on 2026-12-18. Trial on indictment of a Commonwealth offence shall be by jury.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter III. — The Judicature. / section 80 Trial by jury..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: f5add35b8bbf7c04ea732a1584542350b073b650784eb0d89ac8e49b5b25daaf. -/
+def constitution_80_jury (indictment commonwealthOffence : Bool) : Bool :=
+  (indictment && commonwealthOffence)
+theorem constitution_80_jury_satisfying_assignment :
+    constitution_80_jury true true = true := rfl
+theorem constitution_80_jury_depends_on_indictment :
+    (constitution_80_jury false true = false) ∧
+      constitution_80_jury true true = true := by constructor <;> rfl
+theorem constitution_80_jury_depends_on_commonwealthOffence :
+    (constitution_80_jury true false = false) ∧
+      constitution_80_jury true true = true := by constructor <;> rfl
+theorem constitution_80_jury_rejecting_assignment :
+    constitution_80_jury false false = false := rfl
+
+/- Reviewed on 2026-12-18. Such trial is held in the State where the offence was committed.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter III. — The Judicature. / section 80 Trial by jury..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: f5add35b8bbf7c04ea732a1584542350b073b650784eb0d89ac8e49b5b25daaf. -/
+def constitution_80_state (indictmentCommonwealthOffence committedInState trialInThatState : Bool) : Bool :=
+  (indictmentCommonwealthOffence && committedInState && trialInThatState)
+theorem constitution_80_state_satisfying_assignment :
+    constitution_80_state true true true = true := rfl
+theorem constitution_80_state_depends_on_indictmentCommonwealthOffence :
+    (constitution_80_state false true true = false) ∧
+      constitution_80_state true true true = true := by constructor <;> rfl
+theorem constitution_80_state_depends_on_committedInState :
+    (constitution_80_state true false true = false) ∧
+      constitution_80_state true true true = true := by constructor <;> rfl
+theorem constitution_80_state_depends_on_trialInThatState :
+    (constitution_80_state true true false = false) ∧
+      constitution_80_state true true true = true := by constructor <;> rfl
+theorem constitution_80_state_rejecting_assignment :
+    constitution_80_state false false false = false := rfl
+
+/- Reviewed on 2026-12-18. For an offence not committed within a State, Parliament prescribes the trial place or places.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter III. — The Judicature. / section 80 Trial by jury..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: f5add35b8bbf7c04ea732a1584542350b073b650784eb0d89ac8e49b5b25daaf. -/
+def constitution_80_outside (indictmentCommonwealthOffence outsideState placePrescribedByParliament : Bool) : Bool :=
+  (indictmentCommonwealthOffence && outsideState && placePrescribedByParliament)
+theorem constitution_80_outside_satisfying_assignment :
+    constitution_80_outside true true true = true := rfl
+theorem constitution_80_outside_depends_on_indictmentCommonwealthOffence :
+    (constitution_80_outside false true true = false) ∧
+      constitution_80_outside true true true = true := by constructor <;> rfl
+theorem constitution_80_outside_depends_on_outsideState :
+    (constitution_80_outside true false true = false) ∧
+      constitution_80_outside true true true = true := by constructor <;> rfl
+theorem constitution_80_outside_depends_on_placePrescribedByParliament :
+    (constitution_80_outside true true false = false) ∧
+      constitution_80_outside true true true = true := by constructor <;> rfl
+theorem constitution_80_outside_rejecting_assignment :
+    constitution_80_outside false false false = false := rfl
+
 def constitution_legislative_power_truth_table : List Bool :=
   (booleanAssignments 1).map (fun inputs =>
     match inputs with
@@ -6750,5 +7488,485 @@ theorem constitution_70_transfer_input_assignments_are_distinct : (booleanAssign
 theorem constitution_70_transfer_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
 theorem constitution_70_transfer_truth_table_true_count : booleanTrueCount constitution_70_transfer_truth_table = 1 := by decide
 theorem constitution_70_transfer_truth_table_false_count : booleanFalseCount constitution_70_transfer_truth_table = 3 := by decide
+
+def constitution_71_vesting_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [highCourt, federalCourtCreated, otherCourtInvested] =>
+        constitution_71_vesting highCourt federalCourtCreated otherCourtInvested
+    | _ => false)
+theorem constitution_71_vesting_truth_table_row_count : constitution_71_vesting_truth_table.length = 8 := by simp [constitution_71_vesting_truth_table, booleanAssignments_length]
+theorem constitution_71_vesting_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem constitution_71_vesting_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem constitution_71_vesting_truth_table_true_count : booleanTrueCount constitution_71_vesting_truth_table = 7 := by decide
+theorem constitution_71_vesting_truth_table_false_count : booleanFalseCount constitution_71_vesting_truth_table = 1 := by decide
+
+def constitution_71_composition_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [chiefJustice, parliamentPrescribed, enoughOtherJustices] =>
+        constitution_71_composition chiefJustice parliamentPrescribed enoughOtherJustices
+    | _ => false)
+theorem constitution_71_composition_truth_table_row_count : constitution_71_composition_truth_table.length = 8 := by simp [constitution_71_composition_truth_table, booleanAssignments_length]
+theorem constitution_71_composition_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem constitution_71_composition_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem constitution_71_composition_truth_table_true_count : booleanTrueCount constitution_71_composition_truth_table = 1 := by decide
+theorem constitution_71_composition_truth_table_false_count : booleanFalseCount constitution_71_composition_truth_table = 7 := by decide
+
+def constitution_72_appoint_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [governorGeneralInCouncil] =>
+        constitution_72_appoint governorGeneralInCouncil
+    | _ => false)
+theorem constitution_72_appoint_truth_table_row_count : constitution_72_appoint_truth_table.length = 2 := by simp [constitution_72_appoint_truth_table, booleanAssignments_length]
+theorem constitution_72_appoint_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem constitution_72_appoint_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem constitution_72_appoint_truth_table_true_count : booleanTrueCount constitution_72_appoint_truth_table = 1 := by decide
+theorem constitution_72_appoint_truth_table_false_count : booleanFalseCount constitution_72_appoint_truth_table = 1 := by decide
+
+def constitution_72_remove_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [governorGeneralInCouncil, bothHousesAddress, sameSession, provedMisbehaviourOrIncapacity] =>
+        constitution_72_remove governorGeneralInCouncil bothHousesAddress sameSession provedMisbehaviourOrIncapacity
+    | _ => false)
+theorem constitution_72_remove_truth_table_row_count : constitution_72_remove_truth_table.length = 16 := by simp [constitution_72_remove_truth_table, booleanAssignments_length]
+theorem constitution_72_remove_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem constitution_72_remove_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem constitution_72_remove_truth_table_true_count : booleanTrueCount constitution_72_remove_truth_table = 1 := by decide
+theorem constitution_72_remove_truth_table_false_count : booleanFalseCount constitution_72_remove_truth_table = 15 := by decide
+
+def constitution_72_remuneration_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [duringContinuance, diminished] =>
+        constitution_72_remuneration duringContinuance diminished
+    | _ => false)
+theorem constitution_72_remuneration_truth_table_row_count : constitution_72_remuneration_truth_table.length = 4 := by simp [constitution_72_remuneration_truth_table, booleanAssignments_length]
+theorem constitution_72_remuneration_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem constitution_72_remuneration_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem constitution_72_remuneration_truth_table_true_count : booleanTrueCount constitution_72_remuneration_truth_table = 1 := by decide
+theorem constitution_72_remuneration_truth_table_false_count : booleanFalseCount constitution_72_remuneration_truth_table = 3 := by decide
+
+def constitution_72_high_age_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [highCourt, ageBelowSeventy] =>
+        constitution_72_high_age highCourt ageBelowSeventy
+    | _ => false)
+theorem constitution_72_high_age_truth_table_row_count : constitution_72_high_age_truth_table.length = 4 := by simp [constitution_72_high_age_truth_table, booleanAssignments_length]
+theorem constitution_72_high_age_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem constitution_72_high_age_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem constitution_72_high_age_truth_table_true_count : booleanTrueCount constitution_72_high_age_truth_table = 1 := by decide
+theorem constitution_72_high_age_truth_table_false_count : booleanFalseCount constitution_72_high_age_truth_table = 3 := by decide
+
+def constitution_72_created_age_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [createdCourt, ageBelowAppointmentMaximum] =>
+        constitution_72_created_age createdCourt ageBelowAppointmentMaximum
+    | _ => false)
+theorem constitution_72_created_age_truth_table_row_count : constitution_72_created_age_truth_table.length = 4 := by simp [constitution_72_created_age_truth_table, booleanAssignments_length]
+theorem constitution_72_created_age_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem constitution_72_created_age_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem constitution_72_created_age_truth_table_true_count : booleanTrueCount constitution_72_created_age_truth_table = 1 := by decide
+theorem constitution_72_created_age_truth_table_false_count : booleanFalseCount constitution_72_created_age_truth_table = 3 := by decide
+
+def constitution_72_lower_age_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [createdCourt, ageLessThanSeventy] =>
+        constitution_72_lower_age createdCourt ageLessThanSeventy
+    | _ => false)
+theorem constitution_72_lower_age_truth_table_row_count : constitution_72_lower_age_truth_table.length = 4 := by simp [constitution_72_lower_age_truth_table, booleanAssignments_length]
+theorem constitution_72_lower_age_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem constitution_72_lower_age_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem constitution_72_lower_age_truth_table_true_count : booleanTrueCount constitution_72_lower_age_truth_table = 1 := by decide
+theorem constitution_72_lower_age_truth_table_false_count : booleanFalseCount constitution_72_lower_age_truth_table = 3 := by decide
+
+def constitution_72_resign_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [writing, signed, deliveredToGovernorGeneral] =>
+        constitution_72_resign writing signed deliveredToGovernorGeneral
+    | _ => false)
+theorem constitution_72_resign_truth_table_row_count : constitution_72_resign_truth_table.length = 8 := by simp [constitution_72_resign_truth_table, booleanAssignments_length]
+theorem constitution_72_resign_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem constitution_72_resign_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem constitution_72_resign_truth_table_true_count : booleanTrueCount constitution_72_resign_truth_table = 1 := by decide
+theorem constitution_72_resign_truth_table_false_count : booleanFalseCount constitution_72_resign_truth_table = 7 := by decide
+
+def constitution_72_preserved_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [appointmentBeforeCommencement] =>
+        constitution_72_preserved appointmentBeforeCommencement
+    | _ => false)
+theorem constitution_72_preserved_truth_table_row_count : constitution_72_preserved_truth_table.length = 2 := by simp [constitution_72_preserved_truth_table, booleanAssignments_length]
+theorem constitution_72_preserved_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem constitution_72_preserved_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem constitution_72_preserved_truth_table_true_count : booleanTrueCount constitution_72_preserved_truth_table = 1 := by decide
+theorem constitution_72_preserved_truth_table_false_count : booleanFalseCount constitution_72_preserved_truth_table = 1 := by decide
+
+def constitution_72_new_office_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [sameCourt, differentStatusOrDesignation, appointedToOtherOffice] =>
+        constitution_72_new_office sameCourt differentStatusOrDesignation appointedToOtherOffice
+    | _ => false)
+theorem constitution_72_new_office_truth_table_row_count : constitution_72_new_office_truth_table.length = 8 := by simp [constitution_72_new_office_truth_table, booleanAssignments_length]
+theorem constitution_72_new_office_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem constitution_72_new_office_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem constitution_72_new_office_truth_table_true_count : booleanTrueCount constitution_72_new_office_truth_table = 1 := by decide
+theorem constitution_72_new_office_truth_table_false_count : booleanFalseCount constitution_72_new_office_truth_table = 7 := by decide
+
+def constitution_72_no_retroactive_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [appointmentBeforeAmendment, amendmentOrRepeal] =>
+        constitution_72_no_retroactive appointmentBeforeAmendment amendmentOrRepeal
+    | _ => false)
+theorem constitution_72_no_retroactive_truth_table_row_count : constitution_72_no_retroactive_truth_table.length = 4 := by simp [constitution_72_no_retroactive_truth_table, booleanAssignments_length]
+theorem constitution_72_no_retroactive_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem constitution_72_no_retroactive_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem constitution_72_no_retroactive_truth_table_true_count : booleanTrueCount constitution_72_no_retroactive_truth_table = 1 := by decide
+theorem constitution_72_no_retroactive_truth_table_false_count : booleanFalseCount constitution_72_no_retroactive_truth_table = 3 := by decide
+
+def constitution_73_high_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [highCourtOriginalJustice] =>
+        constitution_73_high highCourtOriginalJustice
+    | _ => false)
+theorem constitution_73_high_truth_table_row_count : constitution_73_high_truth_table.length = 2 := by simp [constitution_73_high_truth_table, booleanAssignments_length]
+theorem constitution_73_high_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem constitution_73_high_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem constitution_73_high_truth_table_true_count : booleanTrueCount constitution_73_high_truth_table = 1 := by decide
+theorem constitution_73_high_truth_table_false_count : booleanFalseCount constitution_73_high_truth_table = 1 := by decide
+
+def constitution_73_courts_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [federalOrFederalJurisdiction, stateSupreme, otherStateHistoricalAppeal] =>
+        constitution_73_courts federalOrFederalJurisdiction stateSupreme otherStateHistoricalAppeal
+    | _ => false)
+theorem constitution_73_courts_truth_table_row_count : constitution_73_courts_truth_table.length = 8 := by simp [constitution_73_courts_truth_table, booleanAssignments_length]
+theorem constitution_73_courts_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem constitution_73_courts_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem constitution_73_courts_truth_table_true_count : booleanTrueCount constitution_73_courts_truth_table = 7 := by decide
+theorem constitution_73_courts_truth_table_false_count : booleanFalseCount constitution_73_courts_truth_table = 1 := by decide
+
+def constitution_73_commission_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [interStateCommission, questionOfLaw] =>
+        constitution_73_commission interStateCommission questionOfLaw
+    | _ => false)
+theorem constitution_73_commission_truth_table_row_count : constitution_73_commission_truth_table.length = 4 := by simp [constitution_73_commission_truth_table, booleanAssignments_length]
+theorem constitution_73_commission_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem constitution_73_commission_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem constitution_73_commission_truth_table_true_count : booleanTrueCount constitution_73_commission_truth_table = 1 := by decide
+theorem constitution_73_commission_truth_table_false_count : booleanFalseCount constitution_73_commission_truth_table = 3 := by decide
+
+def constitution_73_floor_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [stateSupreme, historicalPrivyCouncilAppeal] =>
+        constitution_73_floor stateSupreme historicalPrivyCouncilAppeal
+    | _ => false)
+theorem constitution_73_floor_truth_table_row_count : constitution_73_floor_truth_table.length = 4 := by simp [constitution_73_floor_truth_table, booleanAssignments_length]
+theorem constitution_73_floor_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem constitution_73_floor_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem constitution_73_floor_truth_table_true_count : booleanTrueCount constitution_73_floor_truth_table = 1 := by decide
+theorem constitution_73_floor_truth_table_false_count : booleanFalseCount constitution_73_floor_truth_table = 3 := by decide
+
+def constitution_73_final_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [judgmentInSuchAppeal] =>
+        constitution_73_final judgmentInSuchAppeal
+    | _ => false)
+theorem constitution_73_final_truth_table_row_count : constitution_73_final_truth_table.length = 2 := by simp [constitution_73_final_truth_table, booleanAssignments_length]
+theorem constitution_73_final_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem constitution_73_final_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem constitution_73_final_truth_table_true_count : booleanTrueCount constitution_73_final_truth_table = 1 := by decide
+theorem constitution_73_final_truth_table_false_count : booleanFalseCount constitution_73_final_truth_table = 1 := by decide
+
+def constitution_73_default_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [notOtherwiseProvided, stateSupreme] =>
+        constitution_73_default notOtherwiseProvided stateSupreme
+    | _ => false)
+theorem constitution_73_default_truth_table_row_count : constitution_73_default_truth_table.length = 4 := by simp [constitution_73_default_truth_table, booleanAssignments_length]
+theorem constitution_73_default_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem constitution_73_default_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem constitution_73_default_truth_table_true_count : booleanTrueCount constitution_73_default_truth_table = 1 := by decide
+theorem constitution_73_default_truth_table_false_count : booleanFalseCount constitution_73_default_truth_table = 3 := by decide
+
+def constitution_74_inter_se_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [interSeCommonwealthStates, interSeStates] =>
+        constitution_74_inter_se interSeCommonwealthStates interSeStates
+    | _ => false)
+theorem constitution_74_inter_se_truth_table_row_count : constitution_74_inter_se_truth_table.length = 4 := by simp [constitution_74_inter_se_truth_table, booleanAssignments_length]
+theorem constitution_74_inter_se_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem constitution_74_inter_se_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem constitution_74_inter_se_truth_table_true_count : booleanTrueCount constitution_74_inter_se_truth_table = 3 := by decide
+theorem constitution_74_inter_se_truth_table_false_count : booleanFalseCount constitution_74_inter_se_truth_table = 1 := by decide
+
+def constitution_74_certificate_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [interSeQuestion, highCourtCertificate, specialReason] =>
+        constitution_74_certificate interSeQuestion highCourtCertificate specialReason
+    | _ => false)
+theorem constitution_74_certificate_truth_table_row_count : constitution_74_certificate_truth_table.length = 8 := by simp [constitution_74_certificate_truth_table, booleanAssignments_length]
+theorem constitution_74_certificate_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem constitution_74_certificate_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem constitution_74_certificate_truth_table_true_count : booleanTrueCount constitution_74_certificate_truth_table = 1 := by decide
+theorem constitution_74_certificate_truth_table_false_count : booleanFalseCount constitution_74_certificate_truth_table = 7 := by decide
+
+def constitution_74_prerogative_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [outsideSectionRestriction, royalSpecialLeave] =>
+        constitution_74_prerogative outsideSectionRestriction royalSpecialLeave
+    | _ => false)
+theorem constitution_74_prerogative_truth_table_row_count : constitution_74_prerogative_truth_table.length = 4 := by simp [constitution_74_prerogative_truth_table, booleanAssignments_length]
+theorem constitution_74_prerogative_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem constitution_74_prerogative_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem constitution_74_prerogative_truth_table_true_count : booleanTrueCount constitution_74_prerogative_truth_table = 1 := by decide
+theorem constitution_74_prerogative_truth_table_false_count : booleanFalseCount constitution_74_prerogative_truth_table = 3 := by decide
+
+def constitution_74_limit_bill_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [proposedLawLimitsLeave] =>
+        constitution_74_limit_bill proposedLawLimitsLeave
+    | _ => false)
+theorem constitution_74_limit_bill_truth_table_row_count : constitution_74_limit_bill_truth_table.length = 2 := by simp [constitution_74_limit_bill_truth_table, booleanAssignments_length]
+theorem constitution_74_limit_bill_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem constitution_74_limit_bill_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem constitution_74_limit_bill_truth_table_true_count : booleanTrueCount constitution_74_limit_bill_truth_table = 1 := by decide
+theorem constitution_74_limit_bill_truth_table_false_count : booleanFalseCount constitution_74_limit_bill_truth_table = 1 := by decide
+
+def constitution_74_reserve_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [proposedLawLimitsLeave] =>
+        constitution_74_reserve proposedLawLimitsLeave
+    | _ => false)
+theorem constitution_74_reserve_truth_table_row_count : constitution_74_reserve_truth_table.length = 2 := by simp [constitution_74_reserve_truth_table, booleanAssignments_length]
+theorem constitution_74_reserve_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem constitution_74_reserve_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem constitution_74_reserve_truth_table_true_count : booleanTrueCount constitution_74_reserve_truth_table = 1 := by decide
+theorem constitution_74_reserve_truth_table_false_count : booleanFalseCount constitution_74_reserve_truth_table = 1 := by decide
+
+def constitution_75_treaty_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [arisingUnderTreaty] =>
+        constitution_75_treaty arisingUnderTreaty
+    | _ => false)
+theorem constitution_75_treaty_truth_table_row_count : constitution_75_treaty_truth_table.length = 2 := by simp [constitution_75_treaty_truth_table, booleanAssignments_length]
+theorem constitution_75_treaty_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem constitution_75_treaty_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem constitution_75_treaty_truth_table_true_count : booleanTrueCount constitution_75_treaty_truth_table = 1 := by decide
+theorem constitution_75_treaty_truth_table_false_count : booleanFalseCount constitution_75_treaty_truth_table = 1 := by decide
+
+def constitution_75_consuls_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [affectingForeignConsulOrRepresentative] =>
+        constitution_75_consuls affectingForeignConsulOrRepresentative
+    | _ => false)
+theorem constitution_75_consuls_truth_table_row_count : constitution_75_consuls_truth_table.length = 2 := by simp [constitution_75_consuls_truth_table, booleanAssignments_length]
+theorem constitution_75_consuls_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem constitution_75_consuls_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem constitution_75_consuls_truth_table_true_count : booleanTrueCount constitution_75_consuls_truth_table = 1 := by decide
+theorem constitution_75_consuls_truth_table_false_count : booleanFalseCount constitution_75_consuls_truth_table = 1 := by decide
+
+def constitution_75_commonwealth_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [commonwealthParty, orOnItsBehalf] =>
+        constitution_75_commonwealth commonwealthParty orOnItsBehalf
+    | _ => false)
+theorem constitution_75_commonwealth_truth_table_row_count : constitution_75_commonwealth_truth_table.length = 4 := by simp [constitution_75_commonwealth_truth_table, booleanAssignments_length]
+theorem constitution_75_commonwealth_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem constitution_75_commonwealth_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem constitution_75_commonwealth_truth_table_true_count : booleanTrueCount constitution_75_commonwealth_truth_table = 3 := by decide
+theorem constitution_75_commonwealth_truth_table_false_count : booleanFalseCount constitution_75_commonwealth_truth_table = 1 := by decide
+
+def constitution_75_states_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [betweenStates, residentsDifferentStates, stateAndOtherStateResident] =>
+        constitution_75_states betweenStates residentsDifferentStates stateAndOtherStateResident
+    | _ => false)
+theorem constitution_75_states_truth_table_row_count : constitution_75_states_truth_table.length = 8 := by simp [constitution_75_states_truth_table, booleanAssignments_length]
+theorem constitution_75_states_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem constitution_75_states_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem constitution_75_states_truth_table_true_count : booleanTrueCount constitution_75_states_truth_table = 7 := by decide
+theorem constitution_75_states_truth_table_false_count : booleanFalseCount constitution_75_states_truth_table = 1 := by decide
+
+def constitution_75_officer_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [specifiedWritOrInjunction, againstCommonwealthOfficer] =>
+        constitution_75_officer specifiedWritOrInjunction againstCommonwealthOfficer
+    | _ => false)
+theorem constitution_75_officer_truth_table_row_count : constitution_75_officer_truth_table.length = 4 := by simp [constitution_75_officer_truth_table, booleanAssignments_length]
+theorem constitution_75_officer_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem constitution_75_officer_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem constitution_75_officer_truth_table_true_count : booleanTrueCount constitution_75_officer_truth_table = 1 := by decide
+theorem constitution_75_officer_truth_table_false_count : booleanFalseCount constitution_75_officer_truth_table = 3 := by decide
+
+def constitution_76_constitution_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [arisingUnderConstitutionOrInterpretation] =>
+        constitution_76_constitution arisingUnderConstitutionOrInterpretation
+    | _ => false)
+theorem constitution_76_constitution_truth_table_row_count : constitution_76_constitution_truth_table.length = 2 := by simp [constitution_76_constitution_truth_table, booleanAssignments_length]
+theorem constitution_76_constitution_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem constitution_76_constitution_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem constitution_76_constitution_truth_table_true_count : booleanTrueCount constitution_76_constitution_truth_table = 1 := by decide
+theorem constitution_76_constitution_truth_table_false_count : booleanFalseCount constitution_76_constitution_truth_table = 1 := by decide
+
+def constitution_76_laws_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [arisingUnderParliamentLaw] =>
+        constitution_76_laws arisingUnderParliamentLaw
+    | _ => false)
+theorem constitution_76_laws_truth_table_row_count : constitution_76_laws_truth_table.length = 2 := by simp [constitution_76_laws_truth_table, booleanAssignments_length]
+theorem constitution_76_laws_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem constitution_76_laws_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem constitution_76_laws_truth_table_true_count : booleanTrueCount constitution_76_laws_truth_table = 1 := by decide
+theorem constitution_76_laws_truth_table_false_count : booleanFalseCount constitution_76_laws_truth_table = 1 := by decide
+
+def constitution_76_admiralty_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [admiraltyOrMaritime] =>
+        constitution_76_admiralty admiraltyOrMaritime
+    | _ => false)
+theorem constitution_76_admiralty_truth_table_row_count : constitution_76_admiralty_truth_table.length = 2 := by simp [constitution_76_admiralty_truth_table, booleanAssignments_length]
+theorem constitution_76_admiralty_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem constitution_76_admiralty_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem constitution_76_admiralty_truth_table_true_count : booleanTrueCount constitution_76_admiralty_truth_table = 1 := by decide
+theorem constitution_76_admiralty_truth_table_false_count : booleanFalseCount constitution_76_admiralty_truth_table = 1 := by decide
+
+def constitution_76_states_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [sameSubjectClaimedUnderDifferentStateLaws] =>
+        constitution_76_states sameSubjectClaimedUnderDifferentStateLaws
+    | _ => false)
+theorem constitution_76_states_truth_table_row_count : constitution_76_states_truth_table.length = 2 := by simp [constitution_76_states_truth_table, booleanAssignments_length]
+theorem constitution_76_states_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem constitution_76_states_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem constitution_76_states_truth_table_true_count : booleanTrueCount constitution_76_states_truth_table = 1 := by decide
+theorem constitution_76_states_truth_table_false_count : booleanFalseCount constitution_76_states_truth_table = 1 := by decide
+
+def constitution_77_define_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [matterUnder75Or76, federalCourtOtherThanHigh] =>
+        constitution_77_define matterUnder75Or76 federalCourtOtherThanHigh
+    | _ => false)
+theorem constitution_77_define_truth_table_row_count : constitution_77_define_truth_table.length = 4 := by simp [constitution_77_define_truth_table, booleanAssignments_length]
+theorem constitution_77_define_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem constitution_77_define_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem constitution_77_define_truth_table_true_count : booleanTrueCount constitution_77_define_truth_table = 1 := by decide
+theorem constitution_77_define_truth_table_false_count : booleanFalseCount constitution_77_define_truth_table = 3 := by decide
+
+def constitution_77_exclusive_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [matterUnder75Or76, federalJurisdiction, exclusiveOfStateJurisdiction] =>
+        constitution_77_exclusive matterUnder75Or76 federalJurisdiction exclusiveOfStateJurisdiction
+    | _ => false)
+theorem constitution_77_exclusive_truth_table_row_count : constitution_77_exclusive_truth_table.length = 8 := by simp [constitution_77_exclusive_truth_table, booleanAssignments_length]
+theorem constitution_77_exclusive_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem constitution_77_exclusive_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem constitution_77_exclusive_truth_table_true_count : booleanTrueCount constitution_77_exclusive_truth_table = 1 := by decide
+theorem constitution_77_exclusive_truth_table_false_count : booleanFalseCount constitution_77_exclusive_truth_table = 7 := by decide
+
+def constitution_77_invest_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [matterUnder75Or76, stateCourt] =>
+        constitution_77_invest matterUnder75Or76 stateCourt
+    | _ => false)
+theorem constitution_77_invest_truth_table_row_count : constitution_77_invest_truth_table.length = 4 := by simp [constitution_77_invest_truth_table, booleanAssignments_length]
+theorem constitution_77_invest_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem constitution_77_invest_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem constitution_77_invest_truth_table_true_count : booleanTrueCount constitution_77_invest_truth_table = 1 := by decide
+theorem constitution_77_invest_truth_table_false_count : booleanFalseCount constitution_77_invest_truth_table = 3 := by decide
+
+def constitution_78_proceed_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [withinJudicialPower, againstCommonwealthOrState] =>
+        constitution_78_proceed withinJudicialPower againstCommonwealthOrState
+    | _ => false)
+theorem constitution_78_proceed_truth_table_row_count : constitution_78_proceed_truth_table.length = 4 := by simp [constitution_78_proceed_truth_table, booleanAssignments_length]
+theorem constitution_78_proceed_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem constitution_78_proceed_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem constitution_78_proceed_truth_table_true_count : booleanTrueCount constitution_78_proceed_truth_table = 1 := by decide
+theorem constitution_78_proceed_truth_table_false_count : booleanFalseCount constitution_78_proceed_truth_table = 3 := by decide
+
+def constitution_79_number_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [federalJurisdiction, numberPrescribedByParliament] =>
+        constitution_79_number federalJurisdiction numberPrescribedByParliament
+    | _ => false)
+theorem constitution_79_number_truth_table_row_count : constitution_79_number_truth_table.length = 4 := by simp [constitution_79_number_truth_table, booleanAssignments_length]
+theorem constitution_79_number_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem constitution_79_number_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem constitution_79_number_truth_table_true_count : booleanTrueCount constitution_79_number_truth_table = 1 := by decide
+theorem constitution_79_number_truth_table_false_count : booleanFalseCount constitution_79_number_truth_table = 3 := by decide
+
+def constitution_80_jury_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [indictment, commonwealthOffence] =>
+        constitution_80_jury indictment commonwealthOffence
+    | _ => false)
+theorem constitution_80_jury_truth_table_row_count : constitution_80_jury_truth_table.length = 4 := by simp [constitution_80_jury_truth_table, booleanAssignments_length]
+theorem constitution_80_jury_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem constitution_80_jury_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem constitution_80_jury_truth_table_true_count : booleanTrueCount constitution_80_jury_truth_table = 1 := by decide
+theorem constitution_80_jury_truth_table_false_count : booleanFalseCount constitution_80_jury_truth_table = 3 := by decide
+
+def constitution_80_state_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [indictmentCommonwealthOffence, committedInState, trialInThatState] =>
+        constitution_80_state indictmentCommonwealthOffence committedInState trialInThatState
+    | _ => false)
+theorem constitution_80_state_truth_table_row_count : constitution_80_state_truth_table.length = 8 := by simp [constitution_80_state_truth_table, booleanAssignments_length]
+theorem constitution_80_state_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem constitution_80_state_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem constitution_80_state_truth_table_true_count : booleanTrueCount constitution_80_state_truth_table = 1 := by decide
+theorem constitution_80_state_truth_table_false_count : booleanFalseCount constitution_80_state_truth_table = 7 := by decide
+
+def constitution_80_outside_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [indictmentCommonwealthOffence, outsideState, placePrescribedByParliament] =>
+        constitution_80_outside indictmentCommonwealthOffence outsideState placePrescribedByParliament
+    | _ => false)
+theorem constitution_80_outside_truth_table_row_count : constitution_80_outside_truth_table.length = 8 := by simp [constitution_80_outside_truth_table, booleanAssignments_length]
+theorem constitution_80_outside_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem constitution_80_outside_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem constitution_80_outside_truth_table_true_count : booleanTrueCount constitution_80_outside_truth_table = 1 := by decide
+theorem constitution_80_outside_truth_table_false_count : booleanFalseCount constitution_80_outside_truth_table = 7 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

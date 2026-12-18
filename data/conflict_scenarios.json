@@ -41209,6 +41209,393 @@
       },
       "expect": "disjoint",
       "interpretation": "The transfer concerns matters passing to the Commonwealth Executive."
+    },
+    {
+      "id": "constitution-judicature-removal-session",
+      "variables": [
+        "gg",
+        "both",
+        "session",
+        "ground"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "constitution_72_remove",
+          "inputs": {
+            "governorGeneralInCouncil": {
+              "var": "gg"
+            },
+            "bothHousesAddress": {
+              "var": "both"
+            },
+            "sameSession": {
+              "var": "session"
+            },
+            "provedMisbehaviourOrIncapacity": {
+              "var": "ground"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "session"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Both Houses must address the Governor-General in Council in the same session."
+    },
+    {
+      "id": "constitution-judicature-removal-ground",
+      "variables": [
+        "gg",
+        "both",
+        "session",
+        "ground"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "constitution_72_remove",
+          "inputs": {
+            "governorGeneralInCouncil": {
+              "var": "gg"
+            },
+            "bothHousesAddress": {
+              "var": "both"
+            },
+            "sameSession": {
+              "var": "session"
+            },
+            "provedMisbehaviourOrIncapacity": {
+              "var": "ground"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "ground"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Removal requires proved misbehaviour or incapacity."
+    },
+    {
+      "id": "constitution-judicature-remuneration",
+      "variables": [
+        "continuance",
+        "diminished"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "constitution_72_remuneration",
+          "inputs": {
+            "duringContinuance": {
+              "var": "continuance"
+            },
+            "diminished": {
+              "var": "diminished"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "diminished"
+      },
+      "expect": "disjoint",
+      "interpretation": "Remuneration cannot be diminished during continuance in office."
+    },
+    {
+      "id": "constitution-judicature-high-age",
+      "variables": [
+        "high",
+        "below"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "constitution_72_high_age",
+          "inputs": {
+            "highCourt": {
+              "var": "high"
+            },
+            "ageBelowSeventy": {
+              "var": "below"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "below"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "New High Court appointments must precede age 70."
+    },
+    {
+      "id": "constitution-judicature-lower-age",
+      "variables": [
+        "created",
+        "lower"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "constitution_72_lower_age",
+          "inputs": {
+            "createdCourt": {
+              "var": "created"
+            },
+            "ageLessThanSeventy": {
+              "var": "lower"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "lower"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "A lower maximum must be below 70."
+    },
+    {
+      "id": "constitution-judicature-appeal-floor",
+      "variables": [
+        "state",
+        "historical",
+        "bar"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "constitution_73_floor",
+          "inputs": {
+            "stateSupreme": {
+              "var": "state"
+            },
+            "historicalPrivyCouncilAppeal": {
+              "var": "historical"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "bar"
+      },
+      "expect": "overlap",
+      "interpretation": "The historical State Supreme Court floor can overlap a purported parliamentary bar."
+    },
+    {
+      "id": "constitution-judicature-commission-law",
+      "variables": [
+        "commission",
+        "law"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "constitution_73_commission",
+          "inputs": {
+            "interStateCommission": {
+              "var": "commission"
+            },
+            "questionOfLaw": {
+              "var": "law"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "law"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The Inter-State Commission appeal route is limited to questions of law."
+    },
+    {
+      "id": "constitution-judicature-certificate-reason",
+      "variables": [
+        "interse",
+        "certificate",
+        "reason"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "constitution_74_certificate",
+          "inputs": {
+            "interSeQuestion": {
+              "var": "interse"
+            },
+            "highCourtCertificate": {
+              "var": "certificate"
+            },
+            "specialReason": {
+              "var": "reason"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "reason"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Certification requires a special reason."
+    },
+    {
+      "id": "constitution-judicature-officer-writ",
+      "variables": [
+        "writ",
+        "officer"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "constitution_75_officer",
+          "inputs": {
+            "specifiedWritOrInjunction": {
+              "var": "writ"
+            },
+            "againstCommonwealthOfficer": {
+              "var": "officer"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "officer"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The specified writ or injunction must be sought against a Commonwealth officer."
+    },
+    {
+      "id": "constitution-judicature-state-investment",
+      "variables": [
+        "matter",
+        "state"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "constitution_77_invest",
+          "inputs": {
+            "matterUnder75Or76": {
+              "var": "matter"
+            },
+            "stateCourt": {
+              "var": "state"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "matter"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Section 77 investment concerns matters under sections 75 and 76."
+    },
+    {
+      "id": "constitution-judicature-proceedings",
+      "variables": [
+        "within",
+        "against"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "constitution_78_proceed",
+          "inputs": {
+            "withinJudicialPower": {
+              "var": "within"
+            },
+            "againstCommonwealthOrState": {
+              "var": "against"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "within"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Proceedings legislation is limited to matters within judicial power."
+    },
+    {
+      "id": "constitution-judicature-jury",
+      "variables": [
+        "indictment",
+        "offence"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "constitution_80_jury",
+          "inputs": {
+            "indictment": {
+              "var": "indictment"
+            },
+            "commonwealthOffence": {
+              "var": "offence"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "indictment"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The section 80 jury requirement applies to trial on indictment."
+    },
+    {
+      "id": "constitution-judicature-venue-state",
+      "variables": [
+        "indictment",
+        "inside",
+        "outside",
+        "same",
+        "prescribed"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "constitution_80_state",
+          "inputs": {
+            "indictmentCommonwealthOffence": {
+              "var": "indictment"
+            },
+            "committedInState": {
+              "var": "inside"
+            },
+            "trialInThatState": {
+              "var": "same"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "constitution_80_outside",
+          "inputs": {
+            "indictmentCommonwealthOffence": {
+              "var": "indictment"
+            },
+            "outsideState": {
+              "not": {
+                "var": "inside"
+              }
+            },
+            "placePrescribedByParliament": {
+              "var": "prescribed"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The State and outside-State venue routes are exclusive."
     }
   ]
 }

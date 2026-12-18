@@ -188481,6 +188481,1028 @@
       "excerpt_sha256": "e0e5521378e4df75de22570466bebd7b237bb0585458b5a784cfc2e4b249b364",
       "reviewed_on": "2026-12-18",
       "locator": "Chapter II. — The Executive Government. / section 70 Certain powers of Governors to vest in Governor-General."
+    },
+    {
+      "id": "constitution_71_vesting",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Judicial power is vested in the High Court, other federal courts created by Parliament and other courts invested with federal jurisdiction.",
+      "boolean_inputs": [
+        "highCourt",
+        "federalCourtCreated",
+        "otherCourtInvested"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "highCourt"
+          },
+          {
+            "var": "federalCourtCreated"
+          },
+          {
+            "var": "otherCourtInvested"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "71",
+      "provision_key": "v3:6556864936d00cf679e458af03adbba2daac84655d62f6cb75e9ab9589d78545",
+      "extractor_version": 5,
+      "excerpt_sha256": "976a8aca85a05cddd83b5090ca15668af2d55cb68fcab0247d92cd8ca02aec7d",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter III. — The Judicature. / section 71 Judicial power and Courts."
+    },
+    {
+      "id": "constitution_71_composition",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The High Court comprises a Chief Justice and at least two other Justices as Parliament prescribes.",
+      "boolean_inputs": [
+        "chiefJustice",
+        "parliamentPrescribed",
+        "enoughOtherJustices"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "chiefJustice"
+          },
+          {
+            "var": "parliamentPrescribed"
+          },
+          {
+            "var": "enoughOtherJustices"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "71",
+      "provision_key": "v3:6556864936d00cf679e458af03adbba2daac84655d62f6cb75e9ab9589d78545",
+      "extractor_version": 5,
+      "excerpt_sha256": "976a8aca85a05cddd83b5090ca15668af2d55cb68fcab0247d92cd8ca02aec7d",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter III. — The Judicature. / section 71 Judicial power and Courts."
+    },
+    {
+      "id": "constitution_71_min_other",
+      "kind": "reviewed_natural_constant",
+      "review_note": "The High Court must have at least two Justices besides the Chief Justice.",
+      "unit": "justices",
+      "value": 2,
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "71",
+      "provision_key": "v3:6556864936d00cf679e458af03adbba2daac84655d62f6cb75e9ab9589d78545",
+      "extractor_version": 5,
+      "excerpt_sha256": "976a8aca85a05cddd83b5090ca15668af2d55cb68fcab0247d92cd8ca02aec7d",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter III. — The Judicature. / section 71 Judicial power and Courts."
+    },
+    {
+      "id": "constitution_72_appoint",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Justices of the High Court and other courts created by Parliament are appointed by the Governor-General in Council.",
+      "boolean_inputs": [
+        "governorGeneralInCouncil"
+      ],
+      "formula": {
+        "var": "governorGeneralInCouncil"
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "72",
+      "provision_key": "v3:a2fe509a54740ddc7dec9c8468aa0e0011e8a52a40b723df21829a5ffd9cba44",
+      "extractor_version": 5,
+      "excerpt_sha256": "db07e4ce87d52f0cb4710f197bf8772ad39076a3439a2474927ad482c33ef158",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter III. — The Judicature. / section 72 Judges’ appointment, tenure and remuneration."
+    },
+    {
+      "id": "constitution_72_remove",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Removal requires the Governor-General in Council on an address from both Houses in the same session on proved misbehaviour or incapacity.",
+      "boolean_inputs": [
+        "governorGeneralInCouncil",
+        "bothHousesAddress",
+        "sameSession",
+        "provedMisbehaviourOrIncapacity"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "governorGeneralInCouncil"
+          },
+          {
+            "var": "bothHousesAddress"
+          },
+          {
+            "var": "sameSession"
+          },
+          {
+            "var": "provedMisbehaviourOrIncapacity"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "72",
+      "provision_key": "v3:a2fe509a54740ddc7dec9c8468aa0e0011e8a52a40b723df21829a5ffd9cba44",
+      "extractor_version": 5,
+      "excerpt_sha256": "db07e4ce87d52f0cb4710f197bf8772ad39076a3439a2474927ad482c33ef158",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter III. — The Judicature. / section 72 Judges’ appointment, tenure and remuneration."
+    },
+    {
+      "id": "constitution_72_remuneration",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Remuneration may not be diminished during continuance in office.",
+      "boolean_inputs": [
+        "duringContinuance",
+        "diminished"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "duringContinuance"
+          },
+          {
+            "not": {
+              "var": "diminished"
+            }
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "72",
+      "provision_key": "v3:a2fe509a54740ddc7dec9c8468aa0e0011e8a52a40b723df21829a5ffd9cba44",
+      "extractor_version": 5,
+      "excerpt_sha256": "db07e4ce87d52f0cb4710f197bf8772ad39076a3439a2474927ad482c33ef158",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter III. — The Judicature. / section 72 Judges’ appointment, tenure and remuneration."
+    },
+    {
+      "id": "constitution_72_high_age",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A High Court appointment must be before age 70 and expires on attaining that age, subject to transitional protection.",
+      "boolean_inputs": [
+        "highCourt",
+        "ageBelowSeventy"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "highCourt"
+          },
+          {
+            "var": "ageBelowSeventy"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "72",
+      "provision_key": "v3:a2fe509a54740ddc7dec9c8468aa0e0011e8a52a40b723df21829a5ffd9cba44",
+      "extractor_version": 5,
+      "excerpt_sha256": "db07e4ce87d52f0cb4710f197bf8772ad39076a3439a2474927ad482c33ef158",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter III. — The Judicature. / section 72 Judges’ appointment, tenure and remuneration."
+    },
+    {
+      "id": "constitution_72_created_age",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Other courts created by Parliament use the maximum age in force at appointment.",
+      "boolean_inputs": [
+        "createdCourt",
+        "ageBelowAppointmentMaximum"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "createdCourt"
+          },
+          {
+            "var": "ageBelowAppointmentMaximum"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "72",
+      "provision_key": "v3:a2fe509a54740ddc7dec9c8468aa0e0011e8a52a40b723df21829a5ffd9cba44",
+      "extractor_version": 5,
+      "excerpt_sha256": "db07e4ce87d52f0cb4710f197bf8772ad39076a3439a2474927ad482c33ef158",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter III. — The Judicature. / section 72 Judges’ appointment, tenure and remuneration."
+    },
+    {
+      "id": "constitution_72_lower_age",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Parliament may fix a lower maximum age for a court it created.",
+      "boolean_inputs": [
+        "createdCourt",
+        "ageLessThanSeventy"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "createdCourt"
+          },
+          {
+            "var": "ageLessThanSeventy"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "72",
+      "provision_key": "v3:a2fe509a54740ddc7dec9c8468aa0e0011e8a52a40b723df21829a5ffd9cba44",
+      "extractor_version": 5,
+      "excerpt_sha256": "db07e4ce87d52f0cb4710f197bf8772ad39076a3439a2474927ad482c33ef158",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter III. — The Judicature. / section 72 Judges’ appointment, tenure and remuneration."
+    },
+    {
+      "id": "constitution_72_resign",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A Justice may resign by signed writing delivered to the Governor-General.",
+      "boolean_inputs": [
+        "writing",
+        "signed",
+        "deliveredToGovernorGeneral"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "writing"
+          },
+          {
+            "var": "signed"
+          },
+          {
+            "var": "deliveredToGovernorGeneral"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "72",
+      "provision_key": "v3:a2fe509a54740ddc7dec9c8468aa0e0011e8a52a40b723df21829a5ffd9cba44",
+      "extractor_version": 5,
+      "excerpt_sha256": "db07e4ce87d52f0cb4710f197bf8772ad39076a3439a2474927ad482c33ef158",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter III. — The Judicature. / section 72 Judges’ appointment, tenure and remuneration."
+    },
+    {
+      "id": "constitution_72_preserved",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The 1977 alteration does not affect continuance under an appointment before commencement.",
+      "boolean_inputs": [
+        "appointmentBeforeCommencement"
+      ],
+      "formula": {
+        "var": "appointmentBeforeCommencement"
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "72",
+      "provision_key": "v3:a2fe509a54740ddc7dec9c8468aa0e0011e8a52a40b723df21829a5ffd9cba44",
+      "extractor_version": 5,
+      "excerpt_sha256": "db07e4ce87d52f0cb4710f197bf8772ad39076a3439a2474927ad482c33ef158",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter III. — The Judicature. / section 72 Judges’ appointment, tenure and remuneration."
+    },
+    {
+      "id": "constitution_72_new_office",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Appointment to another Justice office of the same court with different status or designation counts as an appointment.",
+      "boolean_inputs": [
+        "sameCourt",
+        "differentStatusOrDesignation",
+        "appointedToOtherOffice"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "sameCourt"
+          },
+          {
+            "var": "differentStatusOrDesignation"
+          },
+          {
+            "var": "appointedToOtherOffice"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "72",
+      "provision_key": "v3:a2fe509a54740ddc7dec9c8468aa0e0011e8a52a40b723df21829a5ffd9cba44",
+      "extractor_version": 5,
+      "excerpt_sha256": "db07e4ce87d52f0cb4710f197bf8772ad39076a3439a2474927ad482c33ef158",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter III. — The Judicature. / section 72 Judges’ appointment, tenure and remuneration."
+    },
+    {
+      "id": "constitution_72_no_retroactive",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A later repeal or amendment of a lower-age law does not affect the term of an earlier appointment.",
+      "boolean_inputs": [
+        "appointmentBeforeAmendment",
+        "amendmentOrRepeal"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "appointmentBeforeAmendment"
+          },
+          {
+            "var": "amendmentOrRepeal"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "72",
+      "provision_key": "v3:a2fe509a54740ddc7dec9c8468aa0e0011e8a52a40b723df21829a5ffd9cba44",
+      "extractor_version": 5,
+      "excerpt_sha256": "db07e4ce87d52f0cb4710f197bf8772ad39076a3439a2474927ad482c33ef158",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter III. — The Judicature. / section 72 Judges’ appointment, tenure and remuneration."
+    },
+    {
+      "id": "constitution_72_age",
+      "kind": "reviewed_natural_constant",
+      "review_note": "The High Court age and the default maximum for courts created by Parliament are 70.",
+      "unit": "years",
+      "value": 70,
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "72",
+      "provision_key": "v3:a2fe509a54740ddc7dec9c8468aa0e0011e8a52a40b723df21829a5ffd9cba44",
+      "extractor_version": 5,
+      "excerpt_sha256": "db07e4ce87d52f0cb4710f197bf8772ad39076a3439a2474927ad482c33ef158",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter III. — The Judicature. / section 72 Judges’ appointment, tenure and remuneration."
+    },
+    {
+      "id": "constitution_73_high",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Appeals lie from Justices exercising the High Court’s original jurisdiction.",
+      "boolean_inputs": [
+        "highCourtOriginalJustice"
+      ],
+      "formula": {
+        "var": "highCourtOriginalJustice"
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "73",
+      "provision_key": "v3:a36af7da4d43baa4713f6c1d547efa32ee5540c812271bbca270e9d41f1425cc",
+      "extractor_version": 5,
+      "excerpt_sha256": "f241fa242b859b7cc4dde879aef362a99e3cb6898d3a474ca428934fcb3d73ce",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter III. — The Judicature. / section 73 Appellate jurisdiction of High Court. / subsection (i)"
+    },
+    {
+      "id": "constitution_73_courts",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Appeals include other federal courts or courts exercising federal jurisdiction, State Supreme Courts and specified other State courts.",
+      "boolean_inputs": [
+        "federalOrFederalJurisdiction",
+        "stateSupreme",
+        "otherStateHistoricalAppeal"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "federalOrFederalJurisdiction"
+          },
+          {
+            "var": "stateSupreme"
+          },
+          {
+            "var": "otherStateHistoricalAppeal"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "73",
+      "provision_key": "v3:a36af7da4d43baa4713f6c1d547efa32ee5540c812271bbca270e9d41f1425cc",
+      "extractor_version": 5,
+      "excerpt_sha256": "f241fa242b859b7cc4dde879aef362a99e3cb6898d3a474ca428934fcb3d73ce",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter III. — The Judicature. / section 73 Appellate jurisdiction of High Court. / subsection (ii)"
+    },
+    {
+      "id": "constitution_73_commission",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Inter-State Commission appeals concern questions of law only.",
+      "boolean_inputs": [
+        "interStateCommission",
+        "questionOfLaw"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "interStateCommission"
+          },
+          {
+            "var": "questionOfLaw"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "73",
+      "provision_key": "v3:a36af7da4d43baa4713f6c1d547efa32ee5540c812271bbca270e9d41f1425cc",
+      "extractor_version": 5,
+      "excerpt_sha256": "f241fa242b859b7cc4dde879aef362a99e3cb6898d3a474ca428934fcb3d73ce",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter III. — The Judicature. / section 73 Appellate jurisdiction of High Court. / subsection (iii)"
+    },
+    {
+      "id": "constitution_73_floor",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Parliament cannot prevent a State Supreme Court appeal in a matter within the historical Privy Council floor.",
+      "boolean_inputs": [
+        "stateSupreme",
+        "historicalPrivyCouncilAppeal"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "stateSupreme"
+          },
+          {
+            "var": "historicalPrivyCouncilAppeal"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "73",
+      "provision_key": "v3:a36af7da4d43baa4713f6c1d547efa32ee5540c812271bbca270e9d41f1425cc",
+      "extractor_version": 5,
+      "excerpt_sha256": "f241fa242b859b7cc4dde879aef362a99e3cb6898d3a474ca428934fcb3d73ce",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter III. — The Judicature. / section 73 Appellate jurisdiction of High Court."
+    },
+    {
+      "id": "constitution_73_final",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The High Court judgment in such appeals is final and conclusive.",
+      "boolean_inputs": [
+        "judgmentInSuchAppeal"
+      ],
+      "formula": {
+        "var": "judgmentInSuchAppeal"
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "73",
+      "provision_key": "v3:a36af7da4d43baa4713f6c1d547efa32ee5540c812271bbca270e9d41f1425cc",
+      "extractor_version": 5,
+      "excerpt_sha256": "f241fa242b859b7cc4dde879aef362a99e3cb6898d3a474ca428934fcb3d73ce",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter III. — The Judicature. / section 73 Appellate jurisdiction of High Court."
+    },
+    {
+      "id": "constitution_73_default",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Until Parliament otherwise provides, the specified Privy Council appeal conditions apply to State Supreme Court appeals to the High Court.",
+      "boolean_inputs": [
+        "notOtherwiseProvided",
+        "stateSupreme"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "notOtherwiseProvided"
+          },
+          {
+            "var": "stateSupreme"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "73",
+      "provision_key": "v3:a36af7da4d43baa4713f6c1d547efa32ee5540c812271bbca270e9d41f1425cc",
+      "extractor_version": 5,
+      "excerpt_sha256": "f241fa242b859b7cc4dde879aef362a99e3cb6898d3a474ca428934fcb3d73ce",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter III. — The Judicature. / section 73 Appellate jurisdiction of High Court."
+    },
+    {
+      "id": "constitution_74_inter_se",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The special restriction concerns inter se constitutional power questions between the Commonwealth and States or between States.",
+      "boolean_inputs": [
+        "interSeCommonwealthStates",
+        "interSeStates"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "interSeCommonwealthStates"
+          },
+          {
+            "var": "interSeStates"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "74",
+      "provision_key": "v3:3bda173545e13ab00e4296af27a8ab71e862934d19491acd46f748a844706787",
+      "extractor_version": 5,
+      "excerpt_sha256": "5b6f4195dcf26d9a327103bed0b9b002f5d9b32e5ba699ddad23056179cb0b75",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter III. — The Judicature. / section 74 Appeal to Queen in Council."
+    },
+    {
+      "id": "constitution_74_certificate",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The High Court may certify an inter se question for special reason; an appeal then lies without further leave.",
+      "boolean_inputs": [
+        "interSeQuestion",
+        "highCourtCertificate",
+        "specialReason"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "interSeQuestion"
+          },
+          {
+            "var": "highCourtCertificate"
+          },
+          {
+            "var": "specialReason"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "74",
+      "provision_key": "v3:3bda173545e13ab00e4296af27a8ab71e862934d19491acd46f748a844706787",
+      "extractor_version": 5,
+      "excerpt_sha256": "5b6f4195dcf26d9a327103bed0b9b002f5d9b32e5ba699ddad23056179cb0b75",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter III. — The Judicature. / section 74 Appeal to Queen in Council."
+    },
+    {
+      "id": "constitution_74_prerogative",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Except as provided in the section, the royal prerogative to grant special leave is preserved.",
+      "boolean_inputs": [
+        "outsideSectionRestriction",
+        "royalSpecialLeave"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "outsideSectionRestriction"
+          },
+          {
+            "var": "royalSpecialLeave"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "74",
+      "provision_key": "v3:3bda173545e13ab00e4296af27a8ab71e862934d19491acd46f748a844706787",
+      "extractor_version": 5,
+      "excerpt_sha256": "5b6f4195dcf26d9a327103bed0b9b002f5d9b32e5ba699ddad23056179cb0b75",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter III. — The Judicature. / section 74 Appeal to Queen in Council."
+    },
+    {
+      "id": "constitution_74_limit_bill",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Parliament may limit matters in which special leave may be sought.",
+      "boolean_inputs": [
+        "proposedLawLimitsLeave"
+      ],
+      "formula": {
+        "var": "proposedLawLimitsLeave"
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "74",
+      "provision_key": "v3:3bda173545e13ab00e4296af27a8ab71e862934d19491acd46f748a844706787",
+      "extractor_version": 5,
+      "excerpt_sha256": "5b6f4195dcf26d9a327103bed0b9b002f5d9b32e5ba699ddad23056179cb0b75",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter III. — The Judicature. / section 74 Appeal to Queen in Council."
+    },
+    {
+      "id": "constitution_74_reserve",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A proposed law containing such a limitation must be reserved for the sovereign’s pleasure.",
+      "boolean_inputs": [
+        "proposedLawLimitsLeave"
+      ],
+      "formula": {
+        "var": "proposedLawLimitsLeave"
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "74",
+      "provision_key": "v3:3bda173545e13ab00e4296af27a8ab71e862934d19491acd46f748a844706787",
+      "extractor_version": 5,
+      "excerpt_sha256": "5b6f4195dcf26d9a327103bed0b9b002f5d9b32e5ba699ddad23056179cb0b75",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter III. — The Judicature. / section 74 Appeal to Queen in Council."
+    },
+    {
+      "id": "constitution_75_treaty",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Original jurisdiction includes matters arising under a treaty.",
+      "boolean_inputs": [
+        "arisingUnderTreaty"
+      ],
+      "formula": {
+        "var": "arisingUnderTreaty"
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "75",
+      "provision_key": "v3:6ee5dc7e21ac9580a15eb5c0d8463ff25ad916c4701bc93e6e869b31fa1735df",
+      "extractor_version": 5,
+      "excerpt_sha256": "0572c52484d27dbf99777895d0275b26a48af9c80752b2a083e050c1cfe44abb",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter III. — The Judicature. / section 75 Original jurisdiction of High Court."
+    },
+    {
+      "id": "constitution_75_consuls",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Original jurisdiction includes matters affecting consuls or other representatives of other countries.",
+      "boolean_inputs": [
+        "affectingForeignConsulOrRepresentative"
+      ],
+      "formula": {
+        "var": "affectingForeignConsulOrRepresentative"
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "75",
+      "provision_key": "v3:6ee5dc7e21ac9580a15eb5c0d8463ff25ad916c4701bc93e6e869b31fa1735df",
+      "extractor_version": 5,
+      "excerpt_sha256": "0572c52484d27dbf99777895d0275b26a48af9c80752b2a083e050c1cfe44abb",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter III. — The Judicature. / section 75 Original jurisdiction of High Court."
+    },
+    {
+      "id": "constitution_75_commonwealth",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Original jurisdiction includes the Commonwealth or a person suing or sued on its behalf as a party.",
+      "boolean_inputs": [
+        "commonwealthParty",
+        "orOnItsBehalf"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "commonwealthParty"
+          },
+          {
+            "var": "orOnItsBehalf"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "75",
+      "provision_key": "v3:6ee5dc7e21ac9580a15eb5c0d8463ff25ad916c4701bc93e6e869b31fa1735df",
+      "extractor_version": 5,
+      "excerpt_sha256": "0572c52484d27dbf99777895d0275b26a48af9c80752b2a083e050c1cfe44abb",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter III. — The Judicature. / section 75 Original jurisdiction of High Court."
+    },
+    {
+      "id": "constitution_75_states",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Original jurisdiction includes the specified interstate disputes.",
+      "boolean_inputs": [
+        "betweenStates",
+        "residentsDifferentStates",
+        "stateAndOtherStateResident"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "betweenStates"
+          },
+          {
+            "var": "residentsDifferentStates"
+          },
+          {
+            "var": "stateAndOtherStateResident"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "75",
+      "provision_key": "v3:6ee5dc7e21ac9580a15eb5c0d8463ff25ad916c4701bc93e6e869b31fa1735df",
+      "extractor_version": 5,
+      "excerpt_sha256": "0572c52484d27dbf99777895d0275b26a48af9c80752b2a083e050c1cfe44abb",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter III. — The Judicature. / section 75 Original jurisdiction of High Court."
+    },
+    {
+      "id": "constitution_75_officer",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Original jurisdiction includes mandamus, prohibition or injunction sought against a Commonwealth officer.",
+      "boolean_inputs": [
+        "specifiedWritOrInjunction",
+        "againstCommonwealthOfficer"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "specifiedWritOrInjunction"
+          },
+          {
+            "var": "againstCommonwealthOfficer"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "75",
+      "provision_key": "v3:6ee5dc7e21ac9580a15eb5c0d8463ff25ad916c4701bc93e6e869b31fa1735df",
+      "extractor_version": 5,
+      "excerpt_sha256": "0572c52484d27dbf99777895d0275b26a48af9c80752b2a083e050c1cfe44abb",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter III. — The Judicature. / section 75 Original jurisdiction of High Court."
+    },
+    {
+      "id": "constitution_76_constitution",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Parliament may confer original jurisdiction in constitutional matters.",
+      "boolean_inputs": [
+        "arisingUnderConstitutionOrInterpretation"
+      ],
+      "formula": {
+        "var": "arisingUnderConstitutionOrInterpretation"
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "76",
+      "provision_key": "v3:2afa063cbdc35d7743dbbfe463789eac693d187c1ec0be5da69ddbd9e45d4ccc",
+      "extractor_version": 5,
+      "excerpt_sha256": "999cefda181b82df7586a548e37058ab4fd9aa0524e2d8cf2deb044ab0827f2a",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter III. — The Judicature. / section 76 Additional original jurisdiction."
+    },
+    {
+      "id": "constitution_76_laws",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Parliament may confer original jurisdiction in matters arising under its laws.",
+      "boolean_inputs": [
+        "arisingUnderParliamentLaw"
+      ],
+      "formula": {
+        "var": "arisingUnderParliamentLaw"
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "76",
+      "provision_key": "v3:2afa063cbdc35d7743dbbfe463789eac693d187c1ec0be5da69ddbd9e45d4ccc",
+      "extractor_version": 5,
+      "excerpt_sha256": "999cefda181b82df7586a548e37058ab4fd9aa0524e2d8cf2deb044ab0827f2a",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter III. — The Judicature. / section 76 Additional original jurisdiction."
+    },
+    {
+      "id": "constitution_76_admiralty",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Parliament may confer original jurisdiction in Admiralty and maritime matters.",
+      "boolean_inputs": [
+        "admiraltyOrMaritime"
+      ],
+      "formula": {
+        "var": "admiraltyOrMaritime"
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "76",
+      "provision_key": "v3:2afa063cbdc35d7743dbbfe463789eac693d187c1ec0be5da69ddbd9e45d4ccc",
+      "extractor_version": 5,
+      "excerpt_sha256": "999cefda181b82df7586a548e37058ab4fd9aa0524e2d8cf2deb044ab0827f2a",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter III. — The Judicature. / section 76 Additional original jurisdiction."
+    },
+    {
+      "id": "constitution_76_states",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Parliament may confer original jurisdiction in the specified competing State-law claims.",
+      "boolean_inputs": [
+        "sameSubjectClaimedUnderDifferentStateLaws"
+      ],
+      "formula": {
+        "var": "sameSubjectClaimedUnderDifferentStateLaws"
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "76",
+      "provision_key": "v3:2afa063cbdc35d7743dbbfe463789eac693d187c1ec0be5da69ddbd9e45d4ccc",
+      "extractor_version": 5,
+      "excerpt_sha256": "999cefda181b82df7586a548e37058ab4fd9aa0524e2d8cf2deb044ab0827f2a",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter III. — The Judicature. / section 76 Additional original jurisdiction."
+    },
+    {
+      "id": "constitution_77_define",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Parliament may define the jurisdiction of federal courts other than the High Court in matters under sections 75 and 76.",
+      "boolean_inputs": [
+        "matterUnder75Or76",
+        "federalCourtOtherThanHigh"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "matterUnder75Or76"
+          },
+          {
+            "var": "federalCourtOtherThanHigh"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "77",
+      "provision_key": "v3:5f7f28bf24222269b3d5e806d9dd8e662bcac9cf3d0dcbbba73f054475a28114",
+      "extractor_version": 5,
+      "excerpt_sha256": "cfdc2b08a85895b386b487a25682ae1ebbf1de1a41511340005c36f42023109c",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter III. — The Judicature. / section 77 Power to define jurisdiction. / subsection (i)"
+    },
+    {
+      "id": "constitution_77_exclusive",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Parliament may define the extent of federal exclusivity over State jurisdiction in those matters.",
+      "boolean_inputs": [
+        "matterUnder75Or76",
+        "federalJurisdiction",
+        "exclusiveOfStateJurisdiction"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "matterUnder75Or76"
+          },
+          {
+            "var": "federalJurisdiction"
+          },
+          {
+            "var": "exclusiveOfStateJurisdiction"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "77",
+      "provision_key": "v3:5f7f28bf24222269b3d5e806d9dd8e662bcac9cf3d0dcbbba73f054475a28114",
+      "extractor_version": 5,
+      "excerpt_sha256": "cfdc2b08a85895b386b487a25682ae1ebbf1de1a41511340005c36f42023109c",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter III. — The Judicature. / section 77 Power to define jurisdiction. / subsection (ii)"
+    },
+    {
+      "id": "constitution_77_invest",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Parliament may invest State courts with federal jurisdiction in those matters.",
+      "boolean_inputs": [
+        "matterUnder75Or76",
+        "stateCourt"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "matterUnder75Or76"
+          },
+          {
+            "var": "stateCourt"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "77",
+      "provision_key": "v3:5f7f28bf24222269b3d5e806d9dd8e662bcac9cf3d0dcbbba73f054475a28114",
+      "extractor_version": 5,
+      "excerpt_sha256": "cfdc2b08a85895b386b487a25682ae1ebbf1de1a41511340005c36f42023109c",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter III. — The Judicature. / section 77 Power to define jurisdiction. / subsection (iii)"
+    },
+    {
+      "id": "constitution_78_proceed",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Parliament may confer rights to proceed against the Commonwealth or a State within judicial power.",
+      "boolean_inputs": [
+        "withinJudicialPower",
+        "againstCommonwealthOrState"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "withinJudicialPower"
+          },
+          {
+            "var": "againstCommonwealthOrState"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "78",
+      "provision_key": "v3:de06012506093df3bbace7dbaf0e732b1a68a4ccbdfd6c31080d67c12c6aaf10",
+      "extractor_version": 5,
+      "excerpt_sha256": "50f325219993433d67273d25cabc613d4fc028d70e3fbf2db9647fd823629aed",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter III. — The Judicature. / section 78 Proceedings against Commonwealth or State."
+    },
+    {
+      "id": "constitution_79_number",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Federal jurisdiction may be exercised by the number of judges prescribed by Parliament.",
+      "boolean_inputs": [
+        "federalJurisdiction",
+        "numberPrescribedByParliament"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "federalJurisdiction"
+          },
+          {
+            "var": "numberPrescribedByParliament"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "79",
+      "provision_key": "v3:671fd33769133d5413dc8b39f8f662917c2c0daac6c689aa804261da26c7615b",
+      "extractor_version": 5,
+      "excerpt_sha256": "bae599483c302bc64c6104dc48966886b84865c478823e1783a7975b06636616",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter III. — The Judicature. / section 79 Number of judges."
+    },
+    {
+      "id": "constitution_80_jury",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Trial on indictment of a Commonwealth offence shall be by jury.",
+      "boolean_inputs": [
+        "indictment",
+        "commonwealthOffence"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "indictment"
+          },
+          {
+            "var": "commonwealthOffence"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "80",
+      "provision_key": "v3:fec72fb14596ab828b41f5d37e95f787e9372c6ee4ef86aea6b72f889374e127",
+      "extractor_version": 5,
+      "excerpt_sha256": "f5add35b8bbf7c04ea732a1584542350b073b650784eb0d89ac8e49b5b25daaf",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter III. — The Judicature. / section 80 Trial by jury."
+    },
+    {
+      "id": "constitution_80_state",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Such trial is held in the State where the offence was committed.",
+      "boolean_inputs": [
+        "indictmentCommonwealthOffence",
+        "committedInState",
+        "trialInThatState"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "indictmentCommonwealthOffence"
+          },
+          {
+            "var": "committedInState"
+          },
+          {
+            "var": "trialInThatState"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "80",
+      "provision_key": "v3:fec72fb14596ab828b41f5d37e95f787e9372c6ee4ef86aea6b72f889374e127",
+      "extractor_version": 5,
+      "excerpt_sha256": "f5add35b8bbf7c04ea732a1584542350b073b650784eb0d89ac8e49b5b25daaf",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter III. — The Judicature. / section 80 Trial by jury."
+    },
+    {
+      "id": "constitution_80_outside",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For an offence not committed within a State, Parliament prescribes the trial place or places.",
+      "boolean_inputs": [
+        "indictmentCommonwealthOffence",
+        "outsideState",
+        "placePrescribedByParliament"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "indictmentCommonwealthOffence"
+          },
+          {
+            "var": "outsideState"
+          },
+          {
+            "var": "placePrescribedByParliament"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "80",
+      "provision_key": "v3:fec72fb14596ab828b41f5d37e95f787e9372c6ee4ef86aea6b72f889374e127",
+      "extractor_version": 5,
+      "excerpt_sha256": "f5add35b8bbf7c04ea732a1584542350b073b650784eb0d89ac8e49b5b25daaf",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter III. — The Judicature. / section 80 Trial by jury."
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "91ac3280f8983dc2cd3aedb9852f84b3eee08b66f50172a8055222b2538eca63",
+  "scenarios_sha256": "a22089b35eed56c69dbfb1b6ca0feaeb50b7250b571d359417cfbe6c47acc3b0",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -24590,6 +24590,265 @@
           "source_key": "commonwealth-of-australia-constitution-act",
           "provision": "70",
           "sha256": "caa0e2ffcee38a25c45a9eabea954522f589ebddd66ac12e9766af8a3f4bfa57"
+        }
+      ]
+    },
+    {
+      "id": "constitution-judicature-removal-session",
+      "interpretation": "Both Houses must address the Governor-General in Council in the same session.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 1,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "constitution_72_remove",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "72",
+          "sha256": "7c817f6876ba3ec03064d3cfb58473a0e8cc84aa13b05fd7bde9c512d8629fe2"
+        }
+      ]
+    },
+    {
+      "id": "constitution-judicature-removal-ground",
+      "interpretation": "Removal requires proved misbehaviour or incapacity.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 1,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "constitution_72_remove",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "72",
+          "sha256": "7c817f6876ba3ec03064d3cfb58473a0e8cc84aa13b05fd7bde9c512d8629fe2"
+        }
+      ]
+    },
+    {
+      "id": "constitution-judicature-remuneration",
+      "interpretation": "Remuneration cannot be diminished during continuance in office.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "constitution_72_remuneration",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "72",
+          "sha256": "5488bbc46629b7d4bf9d642d8db69f5b64f93154ae7e97f63799205c72e5aa0e"
+        }
+      ]
+    },
+    {
+      "id": "constitution-judicature-high-age",
+      "interpretation": "New High Court appointments must precede age 70.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "constitution_72_high_age",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "72",
+          "sha256": "9198b6b292bfe4b75a640cf435b709151644fce254fbda94e552c5a67f6b2776"
+        }
+      ]
+    },
+    {
+      "id": "constitution-judicature-lower-age",
+      "interpretation": "A lower maximum must be below 70.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "constitution_72_lower_age",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "72",
+          "sha256": "ece80d26ddf3ca81dfa63cea0e88f8361b96ce008e6f67fa21e295457f8fefbe"
+        }
+      ]
+    },
+    {
+      "id": "constitution-judicature-appeal-floor",
+      "interpretation": "The historical State Supreme Court floor can overlap a purported parliamentary bar.",
+      "expect": "overlap",
+      "assignments": 8,
+      "enabled": 2,
+      "barred": 4,
+      "overlap": 1,
+      "witnesses": [
+        {
+          "state": true,
+          "historical": true,
+          "bar": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "constitution_73_floor",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "73",
+          "sha256": "92bfc9243f18c403b67299050b27766f54bfef20a7632753e4d1446798745591"
+        }
+      ]
+    },
+    {
+      "id": "constitution-judicature-commission-law",
+      "interpretation": "The Inter-State Commission appeal route is limited to questions of law.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "constitution_73_commission",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "73",
+          "sha256": "a964f098eb84511adf390aa62fe7dc1d3f27a9ee172208acc7e7ec2a536551a5"
+        }
+      ]
+    },
+    {
+      "id": "constitution-judicature-certificate-reason",
+      "interpretation": "Certification requires a special reason.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "constitution_74_certificate",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "74",
+          "sha256": "9e8dfabc47024a842ea8900f5110bd0221e1f82e3d63a4ff6661e1711c14dffc"
+        }
+      ]
+    },
+    {
+      "id": "constitution-judicature-officer-writ",
+      "interpretation": "The specified writ or injunction must be sought against a Commonwealth officer.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "constitution_75_officer",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "75",
+          "sha256": "efcd590aeb510c4073a9becb6c1976cc445164d7e1c61640230b6c54f2dd3e53"
+        }
+      ]
+    },
+    {
+      "id": "constitution-judicature-state-investment",
+      "interpretation": "Section 77 investment concerns matters under sections 75 and 76.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "constitution_77_invest",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "77",
+          "sha256": "6fe578869bfc20bff6c8a1499afcfa2e8b12741c0c7eac4853f8f72d8d827c0b"
+        }
+      ]
+    },
+    {
+      "id": "constitution-judicature-proceedings",
+      "interpretation": "Proceedings legislation is limited to matters within judicial power.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "constitution_78_proceed",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "78",
+          "sha256": "af70d8b259ea04c521ca46034ff212c244cec3d9cc788a3a6a5b5bb0b680b818"
+        }
+      ]
+    },
+    {
+      "id": "constitution-judicature-jury",
+      "interpretation": "The section 80 jury requirement applies to trial on indictment.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "constitution_80_jury",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "80",
+          "sha256": "dd2933357bffc278dcf374e9dad534d7bd3891b07811974e42b10f712bf14e5b"
+        }
+      ]
+    },
+    {
+      "id": "constitution-judicature-venue-state",
+      "interpretation": "The State and outside-State venue routes are exclusive.",
+      "expect": "disjoint",
+      "assignments": 32,
+      "enabled": 4,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "constitution_80_outside",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "80",
+          "sha256": "2cb640fce5c7a56765718c5fd2ffa68df644ede00e2958cdc60ff0da99c7b429"
+        },
+        {
+          "id": "constitution_80_state",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "80",
+          "sha256": "3152a71317422d2afd4a159f036bc8d757e4eb006ca81cbdb32a425dac1aa4cf"
         }
       ]
     }

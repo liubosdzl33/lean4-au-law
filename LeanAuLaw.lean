@@ -554,3 +554,5 @@ import LeanAuLaw.Commonwealth.ConstitutionPowers
 import LeanAuLaw.Commonwealth.ConstitutionLegislation
 
 import LeanAuLaw.Commonwealth.ConstitutionExecutive
+
+import LeanAuLaw.Commonwealth.ConstitutionJudicature

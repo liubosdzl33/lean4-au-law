@@ -1,0 +1,84 @@
+{
+  "source_key": "commonwealth-of-australia-constitution-act",
+  "version_id": "C2013Q00005",
+  "source_sha256": "3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b",
+  "provision": "71",
+  "provision_key": "v3:6556864936d00cf679e458af03adbba2daac84655d62f6cb75e9ab9589d78545",
+  "provision_sha256": "976a8aca85a05cddd83b5090ca15668af2d55cb68fcab0247d92cd8ca02aec7d",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "71": {
+      "start": 0,
+      "end": 407,
+      "sha256": "976a8aca85a05cddd83b5090ca15668af2d55cb68fcab0247d92cd8ca02aec7d"
+    }
+  },
+  "rules": [
+    {
+      "id": "constitution_71_vesting",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "highCourt",
+        "federalCourtCreated",
+        "otherCourtInvested"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "highCourt"
+          },
+          {
+            "var": "federalCourtCreated"
+          },
+          {
+            "var": "otherCourtInvested"
+          }
+        ]
+      },
+      "review_note": "Judicial power is vested in the High Court, other federal courts created by Parliament and other courts invested with federal jurisdiction.",
+      "passage_ids": [
+        "71"
+      ]
+    },
+    {
+      "id": "constitution_71_composition",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "chiefJustice",
+        "parliamentPrescribed",
+        "enoughOtherJustices"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "chiefJustice"
+          },
+          {
+            "var": "parliamentPrescribed"
+          },
+          {
+            "var": "enoughOtherJustices"
+          }
+        ]
+      },
+      "review_note": "The High Court comprises a Chief Justice and at least two other Justices as Parliament prescribes.",
+      "passage_ids": [
+        "71"
+      ]
+    },
+    {
+      "id": "constitution_71_min_other",
+      "kind": "reviewed_natural_constant",
+      "subsection": null,
+      "value": 2,
+      "unit": "justices",
+      "review_note": "The High Court must have at least two Justices besides the Chief Justice.",
+      "passage_ids": [
+        "71"
+      ]
+    }
+  ]
+}

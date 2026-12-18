@@ -1,0 +1,107 @@
+{
+  "source_key": "commonwealth-of-australia-constitution-act",
+  "version_id": "C2013Q00005",
+  "source_sha256": "3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b",
+  "provision": "77",
+  "provision_key": "v3:5f7f28bf24222269b3d5e806d9dd8e662bcac9cf3d0dcbbba73f054475a28114",
+  "provision_sha256": "cfdc2b08a85895b386b487a25682ae1ebbf1de1a41511340005c36f42023109c",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "77": {
+      "start": 0,
+      "end": 438,
+      "sha256": "cfdc2b08a85895b386b487a25682ae1ebbf1de1a41511340005c36f42023109c"
+    },
+    "77(i)": {
+      "start": 134,
+      "end": 212,
+      "sha256": "3c2296dd7003c59ee42b9ccea528cec95746729ec2c52bb8114ab2958e9619f7"
+    },
+    "77(ii)": {
+      "start": 213,
+      "end": 373,
+      "sha256": "a3130e046afe5411683c8a861b008d17447b69c6c6e2ba321a393290426071db"
+    },
+    "77(iii)": {
+      "start": 374,
+      "end": 438,
+      "sha256": "388ed0a71fcbb0371202053369b489e085d0cb53494737b34c06a2ad84d61c71"
+    }
+  },
+  "rules": [
+    {
+      "id": "constitution_77_define",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "i",
+      "boolean_inputs": [
+        "matterUnder75Or76",
+        "federalCourtOtherThanHigh"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "matterUnder75Or76"
+          },
+          {
+            "var": "federalCourtOtherThanHigh"
+          }
+        ]
+      },
+      "review_note": "Parliament may define the jurisdiction of federal courts other than the High Court in matters under sections 75 and 76.",
+      "passage_ids": [
+        "77(i)"
+      ]
+    },
+    {
+      "id": "constitution_77_exclusive",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "ii",
+      "boolean_inputs": [
+        "matterUnder75Or76",
+        "federalJurisdiction",
+        "exclusiveOfStateJurisdiction"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "matterUnder75Or76"
+          },
+          {
+            "var": "federalJurisdiction"
+          },
+          {
+            "var": "exclusiveOfStateJurisdiction"
+          }
+        ]
+      },
+      "review_note": "Parliament may define the extent of federal exclusivity over State jurisdiction in those matters.",
+      "passage_ids": [
+        "77(ii)"
+      ]
+    },
+    {
+      "id": "constitution_77_invest",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "iii",
+      "boolean_inputs": [
+        "matterUnder75Or76",
+        "stateCourt"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "matterUnder75Or76"
+          },
+          {
+            "var": "stateCourt"
+          }
+        ]
+      },
+      "review_note": "Parliament may invest State courts with federal jurisdiction in those matters.",
+      "passage_ids": [
+        "77(iii)"
+      ]
+    }
+  ]
+}

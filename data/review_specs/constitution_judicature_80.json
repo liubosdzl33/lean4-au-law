@@ -1,0 +1,96 @@
+{
+  "source_key": "commonwealth-of-australia-constitution-act",
+  "version_id": "C2013Q00005",
+  "source_sha256": "3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b",
+  "provision": "80",
+  "provision_key": "v3:fec72fb14596ab828b41f5d37e95f787e9372c6ee4ef86aea6b72f889374e127",
+  "provision_sha256": "f5add35b8bbf7c04ea732a1584542350b073b650784eb0d89ac8e49b5b25daaf",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "80": {
+      "start": 0,
+      "end": 324,
+      "sha256": "f5add35b8bbf7c04ea732a1584542350b073b650784eb0d89ac8e49b5b25daaf"
+    }
+  },
+  "rules": [
+    {
+      "id": "constitution_80_jury",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "indictment",
+        "commonwealthOffence"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "indictment"
+          },
+          {
+            "var": "commonwealthOffence"
+          }
+        ]
+      },
+      "review_note": "Trial on indictment of a Commonwealth offence shall be by jury.",
+      "passage_ids": [
+        "80"
+      ]
+    },
+    {
+      "id": "constitution_80_state",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "indictmentCommonwealthOffence",
+        "committedInState",
+        "trialInThatState"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "indictmentCommonwealthOffence"
+          },
+          {
+            "var": "committedInState"
+          },
+          {
+            "var": "trialInThatState"
+          }
+        ]
+      },
+      "review_note": "Such trial is held in the State where the offence was committed.",
+      "passage_ids": [
+        "80"
+      ]
+    },
+    {
+      "id": "constitution_80_outside",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "indictmentCommonwealthOffence",
+        "outsideState",
+        "placePrescribedByParliament"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "indictmentCommonwealthOffence"
+          },
+          {
+            "var": "outsideState"
+          },
+          {
+            "var": "placePrescribedByParliament"
+          }
+        ]
+      },
+      "review_note": "For an offence not committed within a State, Parliament prescribes the trial place or places.",
+      "passage_ids": [
+        "80"
+      ]
+    }
+  ]
+}

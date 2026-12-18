@@ -1,0 +1,79 @@
+{
+  "source_key": "commonwealth-of-australia-constitution-act",
+  "version_id": "C2013Q00005",
+  "source_sha256": "3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b",
+  "provision": "76",
+  "provision_key": "v3:2afa063cbdc35d7743dbbfe463789eac693d187c1ec0be5da69ddbd9e45d4ccc",
+  "provision_sha256": "999cefda181b82df7586a548e37058ab4fd9aa0524e2d8cf2deb044ab0827f2a",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "76": {
+      "start": 0,
+      "end": 389,
+      "sha256": "999cefda181b82df7586a548e37058ab4fd9aa0524e2d8cf2deb044ab0827f2a"
+    }
+  },
+  "rules": [
+    {
+      "id": "constitution_76_constitution",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "arisingUnderConstitutionOrInterpretation"
+      ],
+      "formula": {
+        "var": "arisingUnderConstitutionOrInterpretation"
+      },
+      "review_note": "Parliament may confer original jurisdiction in constitutional matters.",
+      "passage_ids": [
+        "76"
+      ]
+    },
+    {
+      "id": "constitution_76_laws",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "arisingUnderParliamentLaw"
+      ],
+      "formula": {
+        "var": "arisingUnderParliamentLaw"
+      },
+      "review_note": "Parliament may confer original jurisdiction in matters arising under its laws.",
+      "passage_ids": [
+        "76"
+      ]
+    },
+    {
+      "id": "constitution_76_admiralty",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "admiraltyOrMaritime"
+      ],
+      "formula": {
+        "var": "admiraltyOrMaritime"
+      },
+      "review_note": "Parliament may confer original jurisdiction in Admiralty and maritime matters.",
+      "passage_ids": [
+        "76"
+      ]
+    },
+    {
+      "id": "constitution_76_states",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "sameSubjectClaimedUnderDifferentStateLaws"
+      ],
+      "formula": {
+        "var": "sameSubjectClaimedUnderDifferentStateLaws"
+      },
+      "review_note": "Parliament may confer original jurisdiction in the specified competing State-law claims.",
+      "passage_ids": [
+        "76"
+      ]
+    }
+  ]
+}

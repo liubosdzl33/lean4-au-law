@@ -1,0 +1,42 @@
+{
+  "source_key": "commonwealth-of-australia-constitution-act",
+  "version_id": "C2013Q00005",
+  "source_sha256": "3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b",
+  "provision": "78",
+  "provision_key": "v3:de06012506093df3bbace7dbaf0e732b1a68a4ccbdfd6c31080d67c12c6aaf10",
+  "provision_sha256": "50f325219993433d67273d25cabc613d4fc028d70e3fbf2db9647fd823629aed",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "78": {
+      "start": 0,
+      "end": 203,
+      "sha256": "50f325219993433d67273d25cabc613d4fc028d70e3fbf2db9647fd823629aed"
+    }
+  },
+  "rules": [
+    {
+      "id": "constitution_78_proceed",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "withinJudicialPower",
+        "againstCommonwealthOrState"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "withinJudicialPower"
+          },
+          {
+            "var": "againstCommonwealthOrState"
+          }
+        ]
+      },
+      "review_note": "Parliament may confer rights to proceed against the Commonwealth or a State within judicial power.",
+      "passage_ids": [
+        "78"
+      ]
+    }
+  ]
+}

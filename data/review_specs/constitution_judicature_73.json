@@ -1,0 +1,160 @@
+{
+  "source_key": "commonwealth-of-australia-constitution-act",
+  "version_id": "C2013Q00005",
+  "source_sha256": "3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b",
+  "provision": "73",
+  "provision_key": "v3:a36af7da4d43baa4713f6c1d547efa32ee5540c812271bbca270e9d41f1425cc",
+  "provision_sha256": "f241fa242b859b7cc4dde879aef362a99e3cb6898d3a474ca428934fcb3d73ce",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "73": {
+      "start": 0,
+      "end": 1234,
+      "sha256": "f241fa242b859b7cc4dde879aef362a99e3cb6898d3a474ca428934fcb3d73ce"
+    },
+    "73(i)": {
+      "start": 247,
+      "end": 334,
+      "sha256": "567446d61358578fb66d278fa311db0d31019b760e0ee89fe53ae61bf842cd4c"
+    },
+    "73(ii)": {
+      "start": 335,
+      "end": 575,
+      "sha256": "1e62e0bf8095c8d0d37415f20250505044bc1d9e03dc6b24d9251d959db06f72"
+    },
+    "73(iii)": {
+      "start": 576,
+      "end": 646,
+      "sha256": "6c317996617763f0ae23f5e7a32d7d71e6bdf69c593e45116bdedeb4a474d0c6"
+    }
+  },
+  "rules": [
+    {
+      "id": "constitution_73_high",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "i",
+      "boolean_inputs": [
+        "highCourtOriginalJustice"
+      ],
+      "formula": {
+        "var": "highCourtOriginalJustice"
+      },
+      "review_note": "Appeals lie from Justices exercising the High Court’s original jurisdiction.",
+      "passage_ids": [
+        "73(i)"
+      ]
+    },
+    {
+      "id": "constitution_73_courts",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "ii",
+      "boolean_inputs": [
+        "federalOrFederalJurisdiction",
+        "stateSupreme",
+        "otherStateHistoricalAppeal"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "federalOrFederalJurisdiction"
+          },
+          {
+            "var": "stateSupreme"
+          },
+          {
+            "var": "otherStateHistoricalAppeal"
+          }
+        ]
+      },
+      "review_note": "Appeals include other federal courts or courts exercising federal jurisdiction, State Supreme Courts and specified other State courts.",
+      "passage_ids": [
+        "73(ii)"
+      ]
+    },
+    {
+      "id": "constitution_73_commission",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "iii",
+      "boolean_inputs": [
+        "interStateCommission",
+        "questionOfLaw"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "interStateCommission"
+          },
+          {
+            "var": "questionOfLaw"
+          }
+        ]
+      },
+      "review_note": "Inter-State Commission appeals concern questions of law only.",
+      "passage_ids": [
+        "73(iii)"
+      ]
+    },
+    {
+      "id": "constitution_73_floor",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "stateSupreme",
+        "historicalPrivyCouncilAppeal"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "stateSupreme"
+          },
+          {
+            "var": "historicalPrivyCouncilAppeal"
+          }
+        ]
+      },
+      "review_note": "Parliament cannot prevent a State Supreme Court appeal in a matter within the historical Privy Council floor.",
+      "passage_ids": [
+        "73"
+      ]
+    },
+    {
+      "id": "constitution_73_final",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "judgmentInSuchAppeal"
+      ],
+      "formula": {
+        "var": "judgmentInSuchAppeal"
+      },
+      "review_note": "The High Court judgment in such appeals is final and conclusive.",
+      "passage_ids": [
+        "73"
+      ]
+    },
+    {
+      "id": "constitution_73_default",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "notOtherwiseProvided",
+        "stateSupreme"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "notOtherwiseProvided"
+          },
+          {
+            "var": "stateSupreme"
+          }
+        ]
+      },
+      "review_note": "Until Parliament otherwise provides, the specified Privy Council appeal conditions apply to State Supreme Court appeals to the High Court.",
+      "passage_ids": [
+        "73"
+      ]
+    }
+  ]
+}

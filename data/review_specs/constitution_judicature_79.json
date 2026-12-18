@@ -1,0 +1,42 @@
+{
+  "source_key": "commonwealth-of-australia-constitution-act",
+  "version_id": "C2013Q00005",
+  "source_sha256": "3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b",
+  "provision": "79",
+  "provision_key": "v3:671fd33769133d5413dc8b39f8f662917c2c0daac6c689aa804261da26c7615b",
+  "provision_sha256": "bae599483c302bc64c6104dc48966886b84865c478823e1783a7975b06636616",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "79": {
+      "start": 0,
+      "end": 131,
+      "sha256": "bae599483c302bc64c6104dc48966886b84865c478823e1783a7975b06636616"
+    }
+  },
+  "rules": [
+    {
+      "id": "constitution_79_number",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "federalJurisdiction",
+        "numberPrescribedByParliament"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "federalJurisdiction"
+          },
+          {
+            "var": "numberPrescribedByParliament"
+          }
+        ]
+      },
+      "review_note": "Federal jurisdiction may be exercised by the number of judges prescribed by Parliament.",
+      "passage_ids": [
+        "79"
+      ]
+    }
+  ]
+}

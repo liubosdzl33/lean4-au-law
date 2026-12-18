@@ -1,0 +1,122 @@
+{
+  "source_key": "commonwealth-of-australia-constitution-act",
+  "version_id": "C2013Q00005",
+  "source_sha256": "3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b",
+  "provision": "75",
+  "provision_key": "v3:6ee5dc7e21ac9580a15eb5c0d8463ff25ad916c4701bc93e6e869b31fa1735df",
+  "provision_sha256": "0572c52484d27dbf99777895d0275b26a48af9c80752b2a083e050c1cfe44abb",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "75": {
+      "start": 0,
+      "end": 545,
+      "sha256": "0572c52484d27dbf99777895d0275b26a48af9c80752b2a083e050c1cfe44abb"
+    }
+  },
+  "rules": [
+    {
+      "id": "constitution_75_treaty",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "arisingUnderTreaty"
+      ],
+      "formula": {
+        "var": "arisingUnderTreaty"
+      },
+      "review_note": "Original jurisdiction includes matters arising under a treaty.",
+      "passage_ids": [
+        "75"
+      ]
+    },
+    {
+      "id": "constitution_75_consuls",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "affectingForeignConsulOrRepresentative"
+      ],
+      "formula": {
+        "var": "affectingForeignConsulOrRepresentative"
+      },
+      "review_note": "Original jurisdiction includes matters affecting consuls or other representatives of other countries.",
+      "passage_ids": [
+        "75"
+      ]
+    },
+    {
+      "id": "constitution_75_commonwealth",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "commonwealthParty",
+        "orOnItsBehalf"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "commonwealthParty"
+          },
+          {
+            "var": "orOnItsBehalf"
+          }
+        ]
+      },
+      "review_note": "Original jurisdiction includes the Commonwealth or a person suing or sued on its behalf as a party.",
+      "passage_ids": [
+        "75"
+      ]
+    },
+    {
+      "id": "constitution_75_states",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "betweenStates",
+        "residentsDifferentStates",
+        "stateAndOtherStateResident"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "betweenStates"
+          },
+          {
+            "var": "residentsDifferentStates"
+          },
+          {
+            "var": "stateAndOtherStateResident"
+          }
+        ]
+      },
+      "review_note": "Original jurisdiction includes the specified interstate disputes.",
+      "passage_ids": [
+        "75"
+      ]
+    },
+    {
+      "id": "constitution_75_officer",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "specifiedWritOrInjunction",
+        "againstCommonwealthOfficer"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "specifiedWritOrInjunction"
+          },
+          {
+            "var": "againstCommonwealthOfficer"
+          }
+        ]
+      },
+      "review_note": "Original jurisdiction includes mandamus, prohibition or injunction sought against a Commonwealth officer.",
+      "passage_ids": [
+        "75"
+      ]
+    }
+  ]
+}

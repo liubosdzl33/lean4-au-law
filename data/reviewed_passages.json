@@ -36983,6 +36983,91 @@
               "sha256": "e0e5521378e4df75de22570466bebd7b237bb0585458b5a784cfc2e4b249b364"
             }
           }
+        },
+        "73": {
+          "provision_key": "v3:a36af7da4d43baa4713f6c1d547efa32ee5540c812271bbca270e9d41f1425cc",
+          "text_sha256": "f241fa242b859b7cc4dde879aef362a99e3cb6898d3a474ca428934fcb3d73ce",
+          "passages": {
+            "73": {
+              "start": 0,
+              "end": 1234,
+              "sha256": "f241fa242b859b7cc4dde879aef362a99e3cb6898d3a474ca428934fcb3d73ce"
+            },
+            "73(i)": {
+              "start": 247,
+              "end": 334,
+              "sha256": "567446d61358578fb66d278fa311db0d31019b760e0ee89fe53ae61bf842cd4c"
+            },
+            "73(ii)": {
+              "start": 335,
+              "end": 575,
+              "sha256": "1e62e0bf8095c8d0d37415f20250505044bc1d9e03dc6b24d9251d959db06f72"
+            },
+            "73(iii)": {
+              "start": 576,
+              "end": 646,
+              "sha256": "6c317996617763f0ae23f5e7a32d7d71e6bdf69c593e45116bdedeb4a474d0c6"
+            }
+          }
+        },
+        "74": {
+          "provision_key": "v3:3bda173545e13ab00e4296af27a8ab71e862934d19491acd46f748a844706787",
+          "text_sha256": "5b6f4195dcf26d9a327103bed0b9b002f5d9b32e5ba699ddad23056179cb0b75",
+          "passages": {
+            "74": {
+              "start": 0,
+              "end": 1114,
+              "sha256": "5b6f4195dcf26d9a327103bed0b9b002f5d9b32e5ba699ddad23056179cb0b75"
+            }
+          }
+        },
+        "77": {
+          "provision_key": "v3:5f7f28bf24222269b3d5e806d9dd8e662bcac9cf3d0dcbbba73f054475a28114",
+          "text_sha256": "cfdc2b08a85895b386b487a25682ae1ebbf1de1a41511340005c36f42023109c",
+          "passages": {
+            "77": {
+              "start": 0,
+              "end": 438,
+              "sha256": "cfdc2b08a85895b386b487a25682ae1ebbf1de1a41511340005c36f42023109c"
+            },
+            "77(i)": {
+              "start": 134,
+              "end": 212,
+              "sha256": "3c2296dd7003c59ee42b9ccea528cec95746729ec2c52bb8114ab2958e9619f7"
+            },
+            "77(ii)": {
+              "start": 213,
+              "end": 373,
+              "sha256": "a3130e046afe5411683c8a861b008d17447b69c6c6e2ba321a393290426071db"
+            },
+            "77(iii)": {
+              "start": 374,
+              "end": 438,
+              "sha256": "388ed0a71fcbb0371202053369b489e085d0cb53494737b34c06a2ad84d61c71"
+            }
+          }
+        },
+        "78": {
+          "provision_key": "v3:de06012506093df3bbace7dbaf0e732b1a68a4ccbdfd6c31080d67c12c6aaf10",
+          "text_sha256": "50f325219993433d67273d25cabc613d4fc028d70e3fbf2db9647fd823629aed",
+          "passages": {
+            "78": {
+              "start": 0,
+              "end": 203,
+              "sha256": "50f325219993433d67273d25cabc613d4fc028d70e3fbf2db9647fd823629aed"
+            }
+          }
+        },
+        "79": {
+          "provision_key": "v3:671fd33769133d5413dc8b39f8f662917c2c0daac6c689aa804261da26c7615b",
+          "text_sha256": "bae599483c302bc64c6104dc48966886b84865c478823e1783a7975b06636616",
+          "passages": {
+            "79": {
+              "start": 0,
+              "end": 131,
+              "sha256": "bae599483c302bc64c6104dc48966886b84865c478823e1783a7975b06636616"
+            }
+          }
         }
       },
       "rule_passages": {
@@ -37744,6 +37829,132 @@
         ],
         "constitution_70_transfer": [
           "70"
+        ],
+        "constitution_71_vesting": [
+          "71"
+        ],
+        "constitution_71_composition": [
+          "71"
+        ],
+        "constitution_71_min_other": [
+          "71"
+        ],
+        "constitution_72_appoint": [
+          "72"
+        ],
+        "constitution_72_remove": [
+          "72"
+        ],
+        "constitution_72_remuneration": [
+          "72"
+        ],
+        "constitution_72_high_age": [
+          "72"
+        ],
+        "constitution_72_created_age": [
+          "72"
+        ],
+        "constitution_72_lower_age": [
+          "72"
+        ],
+        "constitution_72_resign": [
+          "72"
+        ],
+        "constitution_72_preserved": [
+          "72"
+        ],
+        "constitution_72_new_office": [
+          "72"
+        ],
+        "constitution_72_no_retroactive": [
+          "72"
+        ],
+        "constitution_72_age": [
+          "72"
+        ],
+        "constitution_73_high": [
+          "73(i)"
+        ],
+        "constitution_73_courts": [
+          "73(ii)"
+        ],
+        "constitution_73_commission": [
+          "73(iii)"
+        ],
+        "constitution_73_floor": [
+          "73"
+        ],
+        "constitution_73_final": [
+          "73"
+        ],
+        "constitution_73_default": [
+          "73"
+        ],
+        "constitution_74_inter_se": [
+          "74"
+        ],
+        "constitution_74_certificate": [
+          "74"
+        ],
+        "constitution_74_prerogative": [
+          "74"
+        ],
+        "constitution_74_limit_bill": [
+          "74"
+        ],
+        "constitution_74_reserve": [
+          "74"
+        ],
+        "constitution_75_treaty": [
+          "75"
+        ],
+        "constitution_75_consuls": [
+          "75"
+        ],
+        "constitution_75_commonwealth": [
+          "75"
+        ],
+        "constitution_75_states": [
+          "75"
+        ],
+        "constitution_75_officer": [
+          "75"
+        ],
+        "constitution_76_constitution": [
+          "76"
+        ],
+        "constitution_76_laws": [
+          "76"
+        ],
+        "constitution_76_admiralty": [
+          "76"
+        ],
+        "constitution_76_states": [
+          "76"
+        ],
+        "constitution_77_define": [
+          "77(i)"
+        ],
+        "constitution_77_exclusive": [
+          "77(ii)"
+        ],
+        "constitution_77_invest": [
+          "77(iii)"
+        ],
+        "constitution_78_proceed": [
+          "78"
+        ],
+        "constitution_79_number": [
+          "79"
+        ],
+        "constitution_80_jury": [
+          "80"
+        ],
+        "constitution_80_state": [
+          "80"
+        ],
+        "constitution_80_outside": [
+          "80"
         ]
       }
     },

@@ -632,3 +632,5 @@ import LeanAuLaw.Commonwealth.OmbudsmanComplaints
 import LeanAuLaw.Commonwealth.FreedomOfInformationPublication
 
 import LeanAuLaw.Commonwealth.AdministrativeJudicialReview
+
+import LeanAuLaw.Commonwealth.LegislationRegistration

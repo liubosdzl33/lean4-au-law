@@ -6,6 +6,9 @@ Australian, Western Australian, Victorian, Queensland, Tasmanian and
 Northern Territory pilots represented in Lean; this is not a review of all
 Australian legislation.
 
+The [Legislation Act scrutiny report](legislation_registration_conflicts.md)
+adds separately checked registration, disallowance and sunsetting interactions.
+
 
 
 

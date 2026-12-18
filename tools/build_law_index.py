@@ -38,7 +38,8 @@ def build():
     selected_models = {}
     for path in ("data/electoral_enrolment_source.json", "data/national_health_administration_source.json",
                  "data/administrative_review_tribunal_source.json", "data/ombudsman_complaints_source.json",
-                 "data/administrative_judicial_review_source.json"):
+                 "data/administrative_judicial_review_source.json",
+                 "data/legislation_registration_source.json"):
         selected = read(ROOT / path)
         selected_models[(selected["source_key"], selected["version_id"])] = selected
     bridge = read(ROOT / "reports/corporations_version_bridge.json")["newer"]
@@ -49,8 +50,8 @@ def build():
         identity = (key, version)
         if identity in entries and not priority:
             return
-        url = source.get("item_url") or source["url"]
-        original = source["url"]
+        url = source.get("item_url") or source.get("display_url") or source["url"]
+        original = source.get("display_url") or source["url"]
         if not original.startswith("https://"):
             raise ValueError(f"Invalid official URL for {identity}")
         model, status = None, "No Lean model indexed"

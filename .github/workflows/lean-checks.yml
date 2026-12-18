@@ -52,6 +52,12 @@ jobs:
           python3 tools/draft_administrative_judicial_review.py --check
           python3 tools/compare_administrative_judicial_review_drafts.py --check --verify-lean
           lake env lean examples/JudicialReviewOmbudsmanInteraction.lean
+      - name: Check legislation registration and scrutiny
+        run: |
+          python3 tools/verify_legislation_registration.py --check --verify-lean
+          python3 tools/draft_legislation_registration.py --check
+          python3 tools/compare_legislation_registration_drafts.py --check --verify-lean
+          lake env lean examples/LegislationScrutinyInteraction.lean
       - name: Check Electoral Act roll routes
         run: |
           python3 tools/verify_electoral_roll_routes.py --check --verify-lean

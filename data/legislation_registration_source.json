@@ -1,0 +1,45 @@
+{
+  "source_key": "legislation-act-2003",
+  "version_id": "C2019C00084",
+  "source_sha256": "766d99d317e143d89d4dbf8f253bea026a14f81af73df4f8e01e4d4f790c923b",
+  "source_url": "https://www.legislation.gov.au/C2004A01224/2019-02-24/2019-02-24/text/original/epub",
+  "model_path": "LeanAuLaw/Commonwealth/LegislationRegistration.lean",
+  "extractor": "commonwealth-provisions-v5",
+  "sections": {
+    "12": {
+      "locator": "Chapter 1 \u2014 Introduction / Part 2 \u2014 Key concepts for legislative instruments and notifiable instruments / section 12 Commencement of legislative instruments and notifiable instruments",
+      "provision_key": "v3:db5056ad6639dbebde36e75b4806cfa55820bf06d3bc233885e853b1b9565412",
+      "text_sha256": "e37053ea26a4fcae64a8ed0b0a830ad8b6b46e72d5785beff36f4888b0bacf3a"
+    },
+    "15G": {
+      "locator": "Chapter 2 \u2014 Registration of Acts, legislative instruments and notifiable instruments / Part 1 \u2014 The Federal Register of Legislation / Division 3 \u2014 Registration on Federal Register of Legislation / section 15G Lodgement of legislative instruments and notifiable instruments, and other material",
+      "provision_key": "v3:62323b6ef3601db41d6d6189f7f1537af37def7d4a6371ed9ae14e7ab1daeb3d",
+      "text_sha256": "e5045493637e32787cc00e1e15914de7b2386e0a67e0f2b40c57fde4dd82151c"
+    },
+    "38": {
+      "locator": "Chapter 3 \u2014 Legislative instruments and notifiable instruments / Part 2 \u2014 Parliamentary scrutiny of legislative instruments / section 38 Tabling of legislative instruments",
+      "provision_key": "v3:319d79e608e57d96c9e0fa86ac3726e4f0ea75a6b451559f00c33cea7e02d02e",
+      "text_sha256": "a086ddec019bc69ecc6ae1ef31ddf038c6af5c1e70e6d33e297b4ef8e31a50ab"
+    },
+    "42": {
+      "locator": "Chapter 3 \u2014 Legislative instruments and notifiable instruments / Part 2 \u2014 Parliamentary scrutiny of legislative instruments / section 42 Disallowance of legislative instruments",
+      "provision_key": "v3:8ee4bab54999466f508f26935f553271309c52d4cd5408eb10f6bcb3c7740461",
+      "text_sha256": "4c8354f465e8402f2fc5541bf2fcd631a338dc4bca75d0fec9737e633d0362ff"
+    },
+    "44": {
+      "locator": "Chapter 3 \u2014 Legislative instruments and notifiable instruments / Part 2 \u2014 Parliamentary scrutiny of legislative instruments / section 44 Legislative instruments that are not subject to disallowance",
+      "provision_key": "v3:6f4362792b0419bbefeabfc317e0de709e81d53e7e79c048363a9122301e6d08",
+      "text_sha256": "84f0c36a873afc1ece919fa80730b7ec23ec1c9070e2a6d115c29912b745470e"
+    },
+    "50": {
+      "locator": "Chapter 3 \u2014 Legislative instruments and notifiable instruments / Part 4 \u2014 Sunsetting of legislative instruments / section 50 Sunsetting",
+      "provision_key": "v3:da85742fce31638d6ea0701f88507b0713728eacb288e89508e8151ddfb15113",
+      "text_sha256": "f3eb4969aa6a624a3b89da2595705523266df888a8d12d9ad4606715c521f0f7"
+    },
+    "54": {
+      "locator": "Chapter 3 \u2014 Legislative instruments and notifiable instruments / Part 4 \u2014 Sunsetting of legislative instruments / section 54 Instruments to which this Part does not apply",
+      "provision_key": "v3:8b8e91a46531fa861c71161923fcf1453121b50426e844cf5626b2ecc7a77cfe",
+      "text_sha256": "a951a6d8545966a22e8c7cb833111df371f1cf9db687b54d9b505b06f3d2424d"
+    }
+  }
+}

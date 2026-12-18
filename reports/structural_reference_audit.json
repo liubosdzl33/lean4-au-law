@@ -1,5 +1,5 @@
 {
-  "manifest_sha256": "aba74d43bb793d8e9ededb94551aaee06b3f430d48bc08cb7aa33ee2f23b7db7",
+  "manifest_sha256": "06ff769600b1cfa8fbad78501ee49b0321f0e3b81fed7ae1baa922e4ce93387f",
   "extractor_version": 5,
   "sources": [
     {
@@ -4280,6 +4280,111 @@
       }
     },
     {
+      "source_key": "legislation-act-2003",
+      "version_id": "C2019C00084",
+      "source_sha256": "766d99d317e143d89d4dbf8f253bea026a14f81af73df4f8e01e4d4f790c923b",
+      "counts": {
+        "one_local_label": 78,
+        "qualified_unresolved": 12,
+        "relative_plural_or_subdivision": 59
+      },
+      "examples": {
+        "one_local_label": [
+          {
+            "origin_key": "v3:e6580dcf3b8ce9461f9d250525a9a921798dc9a4060410d9877bb53cdf03315e",
+            "origin_label": "4",
+            "offset": 82,
+            "citation": "section 15C",
+            "label": "15c",
+            "local_label_matches": [
+              "v3:5688c05832f87bc059df4870beabc50cc07d56f987c032cc91ed689d15212a28"
+            ],
+            "match_count": 1
+          },
+          {
+            "origin_key": "v3:e6580dcf3b8ce9461f9d250525a9a921798dc9a4060410d9877bb53cdf03315e",
+            "origin_label": "4",
+            "offset": 166,
+            "citation": "section 15ZA",
+            "label": "15za",
+            "local_label_matches": [
+              "v3:d2a634e260e8c27203a30f604ad6c420b692202fece3a48295a5689c5145a724"
+            ],
+            "match_count": 1
+          },
+          {
+            "origin_key": "v3:e6580dcf3b8ce9461f9d250525a9a921798dc9a4060410d9877bb53cdf03315e",
+            "origin_label": "4",
+            "offset": 1307,
+            "citation": "section 42",
+            "label": "42",
+            "local_label_matches": [
+              "v3:8ee4bab54999466f508f26935f553271309c52d4cd5408eb10f6bcb3c7740461"
+            ],
+            "match_count": 1
+          }
+        ],
+        "qualified_unresolved": [
+          {
+            "origin_key": "v3:e6580dcf3b8ce9461f9d250525a9a921798dc9a4060410d9877bb53cdf03315e",
+            "origin_label": "4",
+            "offset": 2509,
+            "citation": "section 2B",
+            "label": "2b",
+            "local_label_matches": [],
+            "match_count": 0
+          },
+          {
+            "origin_key": "v3:e6580dcf3b8ce9461f9d250525a9a921798dc9a4060410d9877bb53cdf03315e",
+            "origin_label": "4",
+            "offset": 2877,
+            "citation": "section 2B",
+            "label": "2b",
+            "local_label_matches": [],
+            "match_count": 0
+          },
+          {
+            "origin_key": "v3:e6580dcf3b8ce9461f9d250525a9a921798dc9a4060410d9877bb53cdf03315e",
+            "origin_label": "4",
+            "offset": 4599,
+            "citation": "section 2B",
+            "label": "2b",
+            "local_label_matches": [],
+            "match_count": 0
+          }
+        ],
+        "relative_plural_or_subdivision": [
+          {
+            "origin_key": "v3:d884289cc593393be0758a483570087e7d75dc190685b09dde8bfaf8d10844a6",
+            "origin_label": "2",
+            "offset": 281,
+            "citation": "Sections 1",
+            "label": "1",
+            "local_label_matches": [],
+            "match_count": 0
+          },
+          {
+            "origin_key": "v3:d884289cc593393be0758a483570087e7d75dc190685b09dde8bfaf8d10844a6",
+            "origin_label": "2",
+            "offset": 435,
+            "citation": "Sections 3",
+            "label": "3",
+            "local_label_matches": [],
+            "match_count": 0
+          },
+          {
+            "origin_key": "v3:e6580dcf3b8ce9461f9d250525a9a921798dc9a4060410d9877bb53cdf03315e",
+            "origin_label": "4",
+            "offset": 42,
+            "citation": "subsection 5(1)",
+            "label": "5",
+            "local_label_matches": [],
+            "match_count": 0
+          }
+        ]
+      }
+    },
+    {
       "source_key": "national-health-act-1953",
       "version_id": "C2026C00540",
       "source_sha256": "9912cce972aaa09bc52205d2697da499eb31ced677d1203b2e40344bcd6c1bc4",
@@ -4553,9 +4658,9 @@
   "counts": {
     "multiple_local_labels": 1309,
     "no_local_label": 8989,
-    "one_local_label": 25162,
-    "qualified_unresolved": 5737,
-    "relative_plural_or_subdivision": 36953
+    "one_local_label": 25240,
+    "qualified_unresolved": 5749,
+    "relative_plural_or_subdivision": 37012
   },
   "limits": "Lexical candidates only. A local label match does not establish instrument identity, subdivision, or legal correctness. Qualified and relative references require further resolution."
 }

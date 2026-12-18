@@ -34,6 +34,7 @@
     "data/campaign_manifests/family-law-act-1975-C2025C00341.json": "63473497524e63f6f91377d670b7c109376fbeec63b462122f86c79728a7d079",
     "data/campaign_manifests/freedom-of-information-act-1982-C2026C00433.json": "1445de2044f645fe78100d8f2dbf551733a977465d6a7ca697115b59eb18ac9e",
     "data/campaign_manifests/judiciary-act-1903-C2024C00864.json": "a3e3eac86c00f082925c4a3accf8e90b4fd2469c84b1308ada9f59af0bdb22cd",
+    "data/campaign_manifests/legislation-act-2003-C2019C00084.json": "a9f2d5f00d20c5a35c521e0b2724589622f33878fdf40369e08484dab6ea1a85",
     "data/campaign_manifests/national-health-act-1953-C2026C00540.json": "c8a70d9990f65a606d1b5006cfaef72bf8087098fe8859cf3089eca345e935df",
     "data/campaign_manifests/ombudsman-act-1976-C2026C00475.json": "feef4154cd6e946f4d7c68dc4b16fe2a988d071fc00e6733965f89eda08b8703",
     "data/campaign_manifests/privacy-act-1988-C2026C00555.json": "1657b7db6ff2efedefc03656d675e6f76f52e52cf49cf0b18f46fd02cabdb293",
@@ -56,17 +57,17 @@
   "stage_counts": {
     "current_version_missing": 27,
     "has_reviewed_rules": 18,
-    "pinned_needs_review": 8,
+    "pinned_needs_review": 9,
     "registered_version_missing": 269,
-    "source_pin_missing": 51375,
+    "source_pin_missing": 51374,
     "title_metadata_missing": 54
   },
   "collection_stage_counts": {
     "Act": {
       "has_reviewed_rules": 15,
-      "pinned_needs_review": 8,
+      "pinned_needs_review": 9,
       "registered_version_missing": 141,
-      "source_pin_missing": 4635
+      "source_pin_missing": 4634
     },
     "AdministrativeArrangementsOrder": {
       "source_pin_missing": 1
@@ -101,9 +102,9 @@
   },
   "principal_act_stage_counts": {
     "has_reviewed_rules": 15,
-    "pinned_needs_review": 8,
+    "pinned_needs_review": 9,
     "registered_version_missing": 17,
-    "source_pin_missing": 1224
+    "source_pin_missing": 1223
   },
   "first_queue_rows": [
     {
@@ -198,6 +199,30 @@
           "key": "corporations-act-2001",
           "version_id": "C2026C00553",
           "sha256": "9f03c718e610ef2062e50e0c0a82d3b3503d50eeeb656e21874abb5c80ef6942"
+        }
+      ],
+      "reviewed_rule_count": 0
+    },
+    {
+      "title_id": "C2004A01224",
+      "titles": [
+        "Legislation Act 2003"
+      ],
+      "collection": "Act",
+      "principal": true,
+      "stage": "pinned_needs_review",
+      "next_action": "Verify cached text and queue provisions for review.",
+      "current_versions": [
+        {
+          "register_id": "C2019C00084",
+          "start": "2019-02-24T00:00:00"
+        }
+      ],
+      "matching_pins": [
+        {
+          "key": "legislation-act-2003",
+          "version_id": "C2019C00084",
+          "sha256": "766d99d317e143d89d4dbf8f253bea026a14f81af73df4f8e01e4d4f790c923b"
         }
       ],
       "reviewed_rule_count": 0
@@ -561,30 +586,6 @@
         }
       ],
       "reviewed_rule_count": 200
-    },
-    {
-      "title_id": "C2004A04121",
-      "titles": [
-        "Social Security Act 1991"
-      ],
-      "collection": "Act",
-      "principal": true,
-      "stage": "has_reviewed_rules",
-      "next_action": "Audit remaining provisions and review gaps for this version.",
-      "current_versions": [
-        {
-          "register_id": "C2026C00519",
-          "start": "2026-11-27T00:00:00"
-        }
-      ],
-      "matching_pins": [
-        {
-          "key": "social-security-act-1991",
-          "version_id": "C2026C00519",
-          "sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415"
-        }
-      ],
-      "reviewed_rule_count": 253
     }
   ],
   "limits": [

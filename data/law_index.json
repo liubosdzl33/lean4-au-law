@@ -338,6 +338,19 @@
     "manifest": "data/manifest_reviewed_rules.json"
   },
   {
+    "key": "legislation-act-2003",
+    "title": "Legislation Act 2003",
+    "jurisdiction": "Commonwealth",
+    "version": "C2019C00084",
+    "date": "2019-02-24",
+    "official_url": "https://www.legislation.gov.au/C2004A01224/2019-02-24/2019-02-24/text/original/epub/OEBPS/document_1/document_1.html",
+    "register_url": "https://www.legislation.gov.au/C2004A01224/2019-02-24/2019-02-24/text/original/epub/OEBPS/document_1/document_1.html",
+    "model_path": "LeanAuLaw/Commonwealth/LegislationRegistration.lean",
+    "structure_path": "LeanAuLaw/Commonwealth/Generated/Structure/SourceLegislationAct2003.lean",
+    "status": "Selected Lean model",
+    "manifest": "data/campaign_manifests/legislation-act-2003-C2019C00084.json"
+  },
+  {
     "key": "migration-act-1958",
     "title": "Migration Act 1958",
     "jurisdiction": "Commonwealth",

@@ -1,0 +1,466 @@
+{
+  "config": {
+    "source_key": "legislation-act-2003",
+    "version_id": "C2019C00084",
+    "source_sha256": "766d99d317e143d89d4dbf8f253bea026a14f81af73df4f8e01e4d4f790c923b",
+    "model": "qwen3:8b",
+    "jobs": {
+      "12(2)": {
+        "section": "12",
+        "focus": "2",
+        "task": "When does subsection 12(2) prevent application to a person?",
+        "inputs": [
+          "commonwealth_or_authority",
+          "rights_disadvantaged",
+          "prior_liability"
+        ]
+      },
+      "38(3)": {
+        "section": "38",
+        "focus": "3",
+        "task": "When is an instrument repealed for failure to table?",
+        "inputs": [
+          "deadline_passed",
+          "laid_in_time_each_house"
+        ]
+      },
+      "44(1)": {
+        "section": "44",
+        "focus": "1",
+        "task": "When does the intergovernmental exemption apply under subsection 44(1)?",
+        "inputs": [
+          "intergovernmental",
+          "authorised",
+          "corporations_act",
+          "regulation",
+          "otherwise_disallowable"
+        ]
+      },
+      "54(1)": {
+        "section": "54",
+        "focus": "1",
+        "task": "When does the intergovernmental sunsetting exemption apply?",
+        "inputs": [
+          "intergovernmental",
+          "authorised",
+          "corporations_act"
+        ]
+      }
+    }
+  },
+  "drafts": {
+    "12(2)": {
+      "binding": {
+        "section": "12",
+        "focus": "2",
+        "start": 975,
+        "end": 1642,
+        "text_sha256": "0b98299b4a481adf5f3562b45a2698d04a7f34215bec5ad825dbc8a71bc77ced"
+      },
+      "status": "failed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2751.6,
+            "prompt_sha256": "dbb8c1e4e80da491bcdd344ecdfb9e5ee7b1fb804a2e8c92c131399b9de79eea",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 429,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 175,
+            "load_duration_ns": 136588193,
+            "input_vocabulary": [
+              "commonwealth_or_authority",
+              "rights_disadvantaged",
+              "prior_liability"
+            ]
+          },
+          "error": "declare all supplied input names"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2115.73,
+            "prompt_sha256": "21767afc593f4e2c40f4a807c2ac304eacece93b47f839afbd743459d9e18c68",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 464,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 158,
+            "load_duration_ns": 128662731,
+            "input_vocabulary": [
+              "commonwealth_or_authority",
+              "rights_disadvantaged",
+              "prior_liability"
+            ]
+          },
+          "error": "declare all supplied input names"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 1824.5,
+            "prompt_sha256": "21767afc593f4e2c40f4a807c2ac304eacece93b47f839afbd743459d9e18c68",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 464,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 159,
+            "load_duration_ns": 126553080,
+            "input_vocabulary": [
+              "commonwealth_or_authority",
+              "rights_disadvantaged",
+              "prior_liability"
+            ]
+          },
+          "error": "declare all supplied input names"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 1847.3,
+            "prompt_sha256": "21767afc593f4e2c40f4a807c2ac304eacece93b47f839afbd743459d9e18c68",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 464,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 159,
+            "load_duration_ns": 134810052,
+            "input_vocabulary": [
+              "commonwealth_or_authority",
+              "rights_disadvantaged",
+              "prior_liability"
+            ]
+          },
+          "error": "declare all supplied input names"
+        }
+      ]
+    },
+    "38(3)": {
+      "binding": {
+        "section": "38",
+        "focus": "3",
+        "start": 299,
+        "end": 513,
+        "text_sha256": "1e08bb2c1f7a9e9993837c4f9e8abbe768a451092488d846539633fe948fbeb1"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1267.57,
+            "prompt_sha256": "608cddbeb3d269e69817bb1951bbc92500d78df2754b68b47bfb5380b2b6f2da",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 318,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 112,
+            "load_duration_ns": 125477509,
+            "input_vocabulary": [
+              "deadline_passed",
+              "laid_in_time_each_house"
+            ]
+          },
+          "error": "declare all supplied input names"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2588.45,
+            "prompt_sha256": "7c386b882964d38361431e16eed9a1d52e3288efaef7e07cf408ae08b1390e33",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 347,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 172,
+            "load_duration_ns": 126142849,
+            "input_vocabulary": [
+              "deadline_passed",
+              "laid_in_time_each_house"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "repealed_for_failure_to_table",
+        "meaning": "true means the legislative instrument is repealed immediately after the last day for it to be laid before each House",
+        "inputs": [
+          "deadline_passed",
+          "laid_in_time_each_house"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "deadline_passed",
+              "value": true
+            },
+            {
+              "input": "laid_in_time_each_house",
+              "value": false
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "Does not model the specific timing of the last day for laying",
+          "Does not model the exact legal consequences beyond repeal",
+          "Does not model the definition of 'legislative instrument'"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "deadline_passed"
+          },
+          {
+            "not": {
+              "var": "laid_in_time_each_house"
+            }
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 214,
+        "sha256": "1e08bb2c1f7a9e9993837c4f9e8abbe768a451092488d846539633fe948fbeb1",
+        "truth_table_rows": 4,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_repealed_for_failure_to_table (arg_deadline_passed arg_laid_in_time_each_house : Bool) : Bool :=\n  (arg_deadline_passed && (!arg_laid_in_time_each_house))\ntheorem candidate_repealed_for_failure_to_table_has_true_case : candidate_repealed_for_failure_to_table true false = true := by decide\ntheorem candidate_repealed_for_failure_to_table_has_false_case : candidate_repealed_for_failure_to_table false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "44(1)": {
+      "binding": {
+        "section": "44",
+        "focus": "1",
+        "start": 64,
+        "end": 655,
+        "text_sha256": "e816f68b66018708c103b0c524ae1d920a5d269039cc08b729abb5f421336a86"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2515.8,
+            "prompt_sha256": "ac1c4b055b0c0da6b56103c8bb98d3aca95e05d98f82159e2842cacc53c1bc6d",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 425,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 203,
+            "load_duration_ns": 127176545,
+            "input_vocabulary": [
+              "intergovernmental",
+              "authorised",
+              "corporations_act",
+              "regulation",
+              "otherwise_disallowable"
+            ]
+          },
+          "error": "declare all supplied input names"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 3961.09,
+            "prompt_sha256": "558db671c7c34717380166a9fc2d15c40b2e39aeeabc74d2bfe642f8a7688a7c",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 461,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 294,
+            "load_duration_ns": 135848626,
+            "input_vocabulary": [
+              "intergovernmental",
+              "authorised",
+              "corporations_act",
+              "regulation",
+              "otherwise_disallowable"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "intergovernmental_exemption_applies",
+        "meaning": "true means the intergovernmental exemption applies when the legislative instrument is enabled by legislation that facilitates the establishment or operation of an intergovernmental body or scheme involving the Commonwealth and one or more States or Territories, and the instrument is authorised by that legislation for the purposes of the body or scheme.",
+        "inputs": [
+          "intergovernmental",
+          "authorised",
+          "corporations_act",
+          "regulation",
+          "otherwise_disallowable"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "intergovernmental",
+              "value": true
+            },
+            {
+              "input": "authorised",
+              "value": true
+            },
+            {
+              "input": "corporations_act",
+              "value": false
+            },
+            {
+              "input": "regulation",
+              "value": false
+            },
+            {
+              "input": "otherwise_disallowable",
+              "value": false
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "does not model the exact nature of the intergovernmental body or scheme",
+          "does not model the specific effect of the enabling legislation",
+          "does not model the disallowability of the instrument under other Acts"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "intergovernmental"
+          },
+          {
+            "var": "authorised"
+          },
+          {
+            "not": {
+              "var": "corporations_act"
+            }
+          },
+          {
+            "not": {
+              "var": "regulation"
+            }
+          },
+          {
+            "not": {
+              "var": "otherwise_disallowable"
+            }
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 453,
+        "sha256": "e6d5a922496e408842fadd4c69a29150816c2b05e0f08affefad1ec1d05b19f3",
+        "truth_table_rows": 32,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_intergovernmental_exemption_applies (arg_intergovernmental arg_authorised arg_corporations_act arg_regulation arg_otherwise_disallowable : Bool) : Bool :=\n  (arg_intergovernmental && arg_authorised && (!arg_corporations_act) && (!arg_regulation) && (!arg_otherwise_disallowable))\ntheorem candidate_intergovernmental_exemption_applies_has_true_case : candidate_intergovernmental_exemption_applies true true false false false = true := by decide\ntheorem candidate_intergovernmental_exemption_applies_has_false_case : candidate_intergovernmental_exemption_applies false false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "54(1)": {
+      "binding": {
+        "section": "54",
+        "focus": "1",
+        "start": 49,
+        "end": 458,
+        "text_sha256": "c95309a7e7ec958c84fd8b34c746b3699e0544e965a55c7d31327b3223829fd3"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3343.98,
+            "prompt_sha256": "ca8dd963a14fc13b2c7a9174666b4c36cd71af3785f4fb72df998410450a9cdf",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 372,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 187,
+            "load_duration_ns": 131605156,
+            "input_vocabulary": [
+              "intergovernmental",
+              "authorised",
+              "corporations_act"
+            ]
+          },
+          "error": "declare all supplied input names"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2936.89,
+            "prompt_sha256": "cf10b451caa076682e2379eed217c786394a2335a70abffaaa4eaf9999acdb05",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 401,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 204,
+            "load_duration_ns": 128388303,
+            "input_vocabulary": [
+              "intergovernmental",
+              "authorised",
+              "corporations_act"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "intergovernmental_sunsetting_exemption_applies",
+        "meaning": "true means the legislative instrument is exempt from the sunsetting provisions of Part 4 of Chapter 3",
+        "inputs": [
+          "intergovernmental",
+          "authorised",
+          "corporations_act"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "intergovernmental",
+              "value": true
+            },
+            {
+              "input": "authorised",
+              "value": true
+            },
+            {
+              "input": "corporations_act",
+              "value": false
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "does not model the specific nature of the intergovernmental body or scheme",
+          "does not model the exact scope of the enabling legislation",
+          "does not model the relationship between the body and the instrument"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "intergovernmental"
+          },
+          {
+            "var": "authorised"
+          },
+          {
+            "not": {
+              "var": "corporations_act"
+            }
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 408,
+        "sha256": "bcb12e0ac7fdb1a18106cb443aa20f5cd7704516fe3d0324c14011ce4205110b",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_intergovernmental_sunsetting_exemption_applies (arg_intergovernmental arg_authorised arg_corporations_act : Bool) : Bool :=\n  (arg_intergovernmental && arg_authorised && (!arg_corporations_act))\ntheorem candidate_intergovernmental_sunsetting_exemption_applies_has_true_case : candidate_intergovernmental_sunsetting_exemption_applies true true false = true := by decide\ntheorem candidate_intergovernmental_sunsetting_exemption_applies_has_false_case : candidate_intergovernmental_sunsetting_exemption_applies false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

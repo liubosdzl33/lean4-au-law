@@ -140,6 +140,14 @@ try {
     .getByRole('link', { name: 'Corporations Act 2001', exact: true }).click();
   assert.match(await page.getByRole('link', { name: 'View Lean source' }).getAttribute('href'), /CorporationsCurrent\.lean/);
   await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Law index', exact: true }).click();
+  await page.getByRole('searchbox', { name: 'Search laws' }).fill('Legislation Act 2003');
+  await page.locator('.law-table tbody tr').getByRole('link', { name: 'Legislation Act 2003', exact: true }).click();
+  assert.match(await page.getByRole('link', { name: /Official version/ }).getAttribute('href'), /C2019|2019-02-24/);
+  await page.getByRole('link', { name: 'Read model in portal' }).click();
+  await page.getByRole('searchbox', { name: 'Find in this file' }).fill('def retrospectiveBar12');
+  await page.getByRole('button', { name: 'Next match' }).click();
+  await page.locator('.selected-line').getByText(/def retrospectiveBar12/).waitFor();
+  await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Law index', exact: true }).click();
   await page.getByRole('searchbox', { name: 'Search laws' }).fill('Biosecurity Act 2015');
   await page.locator('.law-table tbody tr').getByRole('link', { name: 'Biosecurity Act 2015' }).click();
   await page.getByText('This file records extracted source headings. Some instruments also include provisional local citation candidates.').waitFor();

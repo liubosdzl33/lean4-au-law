@@ -1,5 +1,5 @@
 {
-  "manifest_sha256": "aba74d43bb793d8e9ededb94551aaee06b3f430d48bc08cb7aa33ee2f23b7db7",
+  "manifest_sha256": "06ff769600b1cfa8fbad78501ee49b0321f0e3b81fed7ae1baa922e4ce93387f",
   "extractor_version": 5,
   "sources": [
     {
@@ -355,6 +355,17 @@
       "lean_sha256": "18383fac46b64ae8d2cfbc5f62dfd6403def46630fb9636f97737a3b6a05e31a"
     },
     {
+      "source_key": "legislation-act-2003",
+      "version_id": "C2019C00084",
+      "source_sha256": "766d99d317e143d89d4dbf8f253bea026a14f81af73df4f8e01e4d4f790c923b",
+      "extractor_version": 5,
+      "heading_candidates": 84,
+      "local_label_candidates": 78,
+      "reference_candidates": 149,
+      "lean_module": "LeanAuLaw/Commonwealth/Generated/Structure/SourceLegislationAct2003.lean",
+      "lean_sha256": "4ed3bf7fe095dede383adb2f7d493562e10a7aac30c05b03f463aedd78b4a758"
+    },
+    {
       "source_key": "national-health-act-1953",
       "version_id": "C2026C00540",
       "source_sha256": "9912cce972aaa09bc52205d2697da499eb31ced677d1203b2e40344bcd6c1bc4",
@@ -377,8 +388,8 @@
       "lean_sha256": "91fe6f939a42cf448fc288083552ff091dd3551976d77c1fa2fb05fee1169640"
     }
   ],
-  "heading_candidates": 33677,
-  "local_label_candidates": 25162,
-  "reference_candidates": 78150,
+  "heading_candidates": 33761,
+  "local_label_candidates": 25240,
+  "reference_candidates": 78299,
   "limits": "Heading and reference candidates are parser output, not a complete legal inventory or resolved references."
 }

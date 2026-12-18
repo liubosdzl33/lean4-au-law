@@ -1,0 +1,53 @@
+{
+  "source_sha256": "766d99d317e143d89d4dbf8f253bea026a14f81af73df4f8e01e4d4f790c923b",
+  "drafts_sha256": "fc9c26ed3e286afec2fc6f840d4e55a0b5e2f170c872fd9e39ad8b51509ed366",
+  "model_sha256": "de52a769bd456ab503fe8158265e6c7d927623935e31ca8ead60cff4f6a30a8c",
+  "checks_sha256": "e90f2d8ab26c7408eb0e2a9676959b8c22f5a28afafa6a34c5a8cd3a6a23e707",
+  "usage": {
+    "attempts": 10,
+    "prompt_tokens": 4145,
+    "generated_tokens": 1823,
+    "attempts_without_usage": 0
+  },
+  "comparisons": [
+    {
+      "section": "12(2)",
+      "status": "no valid draft",
+      "assumptions": "The instrument commences before registration and no contrary Act provision applies.",
+      "cases": 0,
+      "disagreements": null,
+      "witnesses": []
+    },
+    {
+      "section": "38(3)",
+      "status": "compared",
+      "assumptions": "The instrument is legislative and the deadline is assessed for each House.",
+      "cases": 4,
+      "disagreements": 0,
+      "excluded_cases": 0,
+      "unrestricted_disagreements": 0,
+      "witnesses": []
+    },
+    {
+      "section": "44(1)",
+      "status": "compared",
+      "assumptions": "Only the intergovernmental route is assessed; express and prescribed exemptions are absent.",
+      "cases": 32,
+      "disagreements": 0,
+      "excluded_cases": 0,
+      "unrestricted_disagreements": 0,
+      "witnesses": []
+    },
+    {
+      "section": "54(1)",
+      "status": "compared",
+      "assumptions": "Only the intergovernmental route is assessed.",
+      "cases": 8,
+      "disagreements": 0,
+      "excluded_cases": 0,
+      "unrestricted_disagreements": 0,
+      "witnesses": []
+    }
+  ],
+  "limits": "Disagreements concern candidate encodings under supplied findings."
+}

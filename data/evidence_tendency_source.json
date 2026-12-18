@@ -1,0 +1,9 @@
+{
+  "source_key": "evidence-act-1995",
+  "version_id": "C2025C00340",
+  "source_sha256": "d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313",
+  "source_url": "https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub",
+  "model_path": "LeanAuLaw/Commonwealth/EvidenceTendency.lean",
+  "evidence_sha256": "52e41fd4f36c67776e1f22b140de3ed9542d7a6b5ea1c35ed5ac4d8410e80ff2",
+  "limits": "Selected rules use supplied judicial and legal findings."
+}

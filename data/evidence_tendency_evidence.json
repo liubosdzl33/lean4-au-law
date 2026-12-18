@@ -1,0 +1,56 @@
+{
+  "94": {
+    "provision_key": "v3:e34b8a11423c529053c84b0e9dc5b8be1969de49e86ad3e4f06c9da20552ee04",
+    "locator": "Chapter 3 — Admissibility of evidence / Part 3.6 — Tendency and coincidence / section 94 Application",
+    "text": "94 Application\n(1) This Part does not apply to evidence that relates only to the credibility of a witness.\n(2) This Part does not apply so far as a proceeding relates to bail or sentencing.\n(3) This Part does not apply to evidence of:\n(a) the character, reputation or conduct of a person; or\n(b) a tendency that a person has or had;\nif that character, reputation, conduct or tendency is a fact in issue.",
+    "text_sha256": "3f0ad2fcff846dccedbdf6a0bc3ddd48ea89f9e372b1ba84f34b93e1403b2f61"
+  },
+  "95": {
+    "provision_key": "v3:fb0e4c5b74267945653ecdc52986d2fc8c42f7992753f7037500c6697e33b63e",
+    "locator": "Chapter 3 — Admissibility of evidence / Part 3.6 — Tendency and coincidence / section 95 Use of evidence for other purposes",
+    "text": "95 Use of evidence for other purposes\n(1) Evidence that under this Part is not admissible to prove a particular matter must not be used to prove that matter even if it is relevant for another purpose.\n(2) Evidence that under this Part cannot be used against a party to prove a particular matter must not be used against the party to prove that matter even if it is relevant for another purpose.",
+    "text_sha256": "4cbc8b4c1dc25aacfc618f00829eb92645e66c0eb03d4a7135b00439834b9d02"
+  },
+  "96": {
+    "provision_key": "v3:a15b7d03123584171abfd19741aadb3f1ff23dc969352db5e40cd9bf4aa3746c",
+    "locator": "Chapter 3 — Admissibility of evidence / Part 3.6 — Tendency and coincidence / section 96 Failure to act",
+    "text": "96 Failure to act\nA reference in this Part to doing an act includes a reference to failing to do that act.",
+    "text_sha256": "5f986c15e31538cc3c00216750279b28f2c0ff39e7bbbcb96a77bf53da4f8dc3"
+  },
+  "97": {
+    "provision_key": "v3:1c0b7ff5d4bc68e4ebc4047e9dad16fa9d805e54061d8ef6790457ed7b89d16c",
+    "locator": "Chapter 3 — Admissibility of evidence / Part 3.6 — Tendency and coincidence / section 97 The tendency rule",
+    "text": "97 The tendency rule\n(1) Evidence of the character, reputation or conduct of a person, or a tendency that a person has or had, is not admissible to prove that a person has or had a tendency (whether because of the person’s character or otherwise) to act in a particular way, or to have a particular state of mind unless:\n(a) the party seeking to adduce the evidence gave reasonable notice in writing to each other party of the party’s intention to adduce the evidence; and\n(b) the court thinks that the evidence will, either by itself or having regard to other evidence adduced or to be adduced by the party seeking to adduce the evidence, have significant probative value.\n(2) Paragraph (1)(a) does not apply if:\n(a) the evidence is adduced in accordance with any directions made by the court under section 100; or\n(b) the evidence is adduced to explain or contradict tendency evidence adduced by another party.\nNote: The tendency rule is subject to specific exceptions concerning character of and expert opinion about accused persons (sections 110 and 111). Other provisions of this Act, or of other laws, may operate as further exceptions.",
+    "text_sha256": "ec5e76f168251c9c1f0265dc28e532237fd833236e27b3f0d7392bcf34895858"
+  },
+  "98": {
+    "provision_key": "v3:a682bb48cd12a84f721393f13beb6d8b0fa145d1a49ce35317b933ff3d567d33",
+    "locator": "Chapter 3 — Admissibility of evidence / Part 3.6 — Tendency and coincidence / section 98 The coincidence rule",
+    "text": "98 The coincidence rule\n(1) Evidence that 2 or more events occurred is not admissible to prove that a person did a particular act or had a particular state of mind on the basis that, having regard to any similarities in the events or the circumstances in which they occurred, or any similarities in both the events and the circumstances in which they occurred, it is improbable that the events occurred coincidentally unless:\n(a) the party seeking to adduce the evidence gave reasonable notice in writing to each other party of the party’s intention to adduce the evidence; and\n(b) the court thinks that the evidence will, either by itself or having regard to other evidence adduced or to be adduced by the party seeking to adduce the evidence, have significant probative value.\nNote: One of the events referred to in subsection (1) may be an event the occurrence of which is a fact in issue in the proceeding.\n(2) Paragraph (1)(a) does not apply if:\n(a) the evidence is adduced in accordance with any directions made by the court under section 100; or\n(b) the evidence is adduced to explain or contradict coincidence evidence adduced by another party.\nNote: Other provisions of this Act, or of other laws, may operate as exceptions to the coincidence rule.",
+    "text_sha256": "75692fb65cb3efaf1394e28092c0d8d7859a4765514835a957ec3ae0d648d148"
+  },
+  "99": {
+    "provision_key": "v3:14cf4b9d0f456d20100fa05595ff171afc0b5a35b4836b38e7e998925c546a12",
+    "locator": "Chapter 3 — Admissibility of evidence / Part 3.6 — Tendency and coincidence / section 99 Requirements for notices",
+    "text": "99 Requirements for notices\nNotices given under section 97 or 98 are to be given in accordance with any regulations or rules of court made for the purposes of this section.",
+    "text_sha256": "6f1f19691d4fd83d1559364d292528eb91a2188f70366c9c1c6e441edefd066f"
+  },
+  "100": {
+    "provision_key": "v3:09fde1bb5ed20a3c6dac3261fe3c787238b3814325df7fb40adc3c1d7ecf0bb4",
+    "locator": "Chapter 3 — Admissibility of evidence / Part 3.6 — Tendency and coincidence / section 100 Court may dispense with notice requirements",
+    "text": "100 Court may dispense with notice requirements\n(1) The court may, on the application of a party, direct that the tendency rule is not to apply to particular tendency evidence despite the party’s failure to give notice under section 97.\n(2) The court may, on the application of a party, direct that the coincidence rule is not to apply to particular coincidence evidence despite the party’s failure to give notice under section 98.\n(3) The application may be made either before or after the time by which the party would, apart from this section, be required to give, or to have given, the notice.\n(4) In a civil proceeding, the party’s application may be made without notice of it having been given to one or more of the other parties.\n(5) The direction:\n(a) is subject to such conditions (if any) as the court thinks fit; and\n(b) may be given either at or before the hearing.\n(6) Without limiting the court’s power to impose conditions under this section, those conditions may include one or more of the following:\n(a) a condition that the party give notice of its intention to adduce the evidence to a specified party, or to each other party other than a specified party;\n(b) a condition that the party give such notice only in respect of specified tendency evidence, or all tendency evidence that the party intends to adduce other than specified tendency evidence;\n(c) a condition that the party give such notice only in respect of specified coincidence evidence, or all coincidence evidence that the party intends to adduce other than specified coincidence evidence.",
+    "text_sha256": "caa3a8c629e021f8850bdc8aca404f5a87a6f9c4ebbb8f40c64e502a3ba5bd38"
+  },
+  "101": {
+    "provision_key": "v3:0c365f8580ea82e79468e93663fff00e767de11ed433c5e6a96a419dc52562c3",
+    "locator": "Chapter 3 — Admissibility of evidence / Part 3.6 — Tendency and coincidence / section 101 Further restrictions on tendency evidence and coincidence evidence adduced by prosecution",
+    "text": "101 Further restrictions on tendency evidence and coincidence evidence adduced by prosecution\n(1) This section only applies in a criminal proceeding and so applies in addition to sections 97 and 98.\n(2) Tendency evidence about a defendant, or coincidence evidence about a defendant, that is adduced by the prosecution cannot be used against the defendant unless the probative value of the evidence substantially outweighs any prejudicial effect it may have on the defendant.\n(3) This section does not apply to tendency evidence that the prosecution adduces to explain or contradict tendency evidence adduced by the defendant.\n(4) This section does not apply to coincidence evidence that the prosecution adduces to explain or contradict coincidence evidence adduced by the defendant.",
+    "text_sha256": "0fc13074ffd4122161a788a45296f05dcba08962f7547602cda970bee19638fe"
+  },
+  "101A": {
+    "provision_key": "v3:dba70ac471c00e91941ff3523091a6420870ff043e83aab0be98febfb74d3734",
+    "locator": "Chapter 3 — Admissibility of evidence / Part 3.7 — Credibility / Division 1 — Credibility evidence / section 101A Credibility evidence",
+    "text": "101A Credibility evidence\nCredibility evidence , in relation to a witness or other person, is evidence relevant to the credibility of the witness or person that:\n(a) is relevant only because it affects the assessment of the credibility of the witness or person; or\n(b) is relevant:\n(i) because it affects the assessment of the credibility of the witness or person; and\n(ii) for some other purpose for which it is not admissible, or cannot be used, because of a provision of Parts 3.2 to 3.6.\nNote 1: Sections 60 and 77 will not affect the application of paragraph (b), because they cannot apply to evidence that is yet to be admitted.\nNote 2: Section 101A was inserted as a response to the decision of the High Court of Australia in Adam v The Queen (2001) 207 CLR 96.",
+    "text_sha256": "876d0da09014eb39a03748598f61079a730d48c0393f24816eb40ab0da018007"
+  }
+}

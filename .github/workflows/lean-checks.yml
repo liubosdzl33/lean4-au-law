@@ -39,6 +39,12 @@ jobs:
           python3 tools/draft_constitution_founding.py --check --verify-lean
           python3 tools/compare_constitution_founding_drafts.py --check --verify-lean
           lake env lean examples/ConstitutionFounding.lean
+      - name: Check Evidence Act tendency and coincidence
+        run: |
+          python3 tools/verify_evidence_tendency.py --check --verify-lean
+          python3 tools/draft_evidence_tendency.py --check --verify-lean
+          python3 tools/compare_evidence_tendency_drafts.py --check --verify-lean
+          lake env lean examples/EvidenceTendency.lean
       - name: Check corporate document sending
         run: |
           python3 tools/verify_corporate_document_sending.py --check --verify-lean

@@ -1,0 +1,55 @@
+{
+  "drafts_sha256": "7f45fbabfae753cec43a278018d64d80290dd4f88ff4b50e6b04b6f03f25c6ad",
+  "model_sha256": "7983131d54bfdbd9b14a9fcd4cc1d0105b1741ff10d12dd999d13077795299c1",
+  "checks_sha256": "6485f5759bff62f6b556380073735a789ab2abb330af560c34ae3897a654d000",
+  "comparisons": [
+    {
+      "section": "97",
+      "status": "compared",
+      "cases": 8,
+      "disagreements": 2,
+      "witnesses": [
+        {
+          "inputs": {
+            "compliant_notice": false,
+            "reply_to_other_party": true,
+            "significant_value": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "compliant_notice": true,
+            "reply_to_other_party": false,
+            "significant_value": true
+          },
+          "draft": false,
+          "model": true
+        }
+      ],
+      "usage": {
+        "attempts": 3,
+        "prompt_tokens": 1996,
+        "generated_tokens": 510,
+        "elapsed_ms": 6638.719999999999,
+        "attempts_without_usage": 0
+      }
+    },
+    {
+      "section": "101A",
+      "status": "compared",
+      "cases": 8,
+      "disagreements": 0,
+      "witnesses": [],
+      "usage": {
+        "attempts": 1,
+        "prompt_tokens": 542,
+        "generated_tokens": 217,
+        "elapsed_ms": 2509.52,
+        "attempts_without_usage": 0
+      }
+    }
+  ],
+  "limits": "Section 97 assumes the Part and rule apply and no section 100 direction. Section 101A uses supplied credibility and other-purpose findings. Drafts remain unreviewed."
+}

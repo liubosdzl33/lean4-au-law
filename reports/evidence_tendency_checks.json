@@ -1,0 +1,7 @@
+{
+  "pins_sha256": "f9a74db359d6c2e3256c978a96be5405e2f2bf2f27ca27e2e13387ed88769f36",
+  "model_sha256": "7983131d54bfdbd9b14a9fcd4cc1d0105b1741ff10d12dd999d13077795299c1",
+  "checks_sha256": "d273be26af600f66b1a8258f8502d4c3a902fbc7caeec7c06299a98bb9d2c5a9",
+  "cases": 870,
+  "limits": "Selected Part 3.6 and section 101A screens, not overall admissibility."
+}

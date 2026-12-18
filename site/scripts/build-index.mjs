@@ -7,6 +7,8 @@ const root = dirname(site);
 const content = join(site, 'public/content');
 const leanSources = join(site, 'public/lean-source');
 const curated = {
+  'docs/EVIDENCE_TENDENCY.md': ['Legal models', 'Tendency and coincidence evidence', 'Explore notice, directions and prosecution-use screens.'],
+  'reports/evidence_tendency_conflicts.md': ['Methods & evidence', 'Tendency evidence interactions', 'Inspect the distinction between admissibility and use.'],
   'docs/CONSTITUTION_FOUNDING.md': ['Legal models', 'Constitution founding provisions', 'Distinguish the Act from the scheduled Constitution.'],
   'reports/constitution_founding_conflicts.md': ['Methods & evidence', 'Constitution founding interactions', 'Review historical and constitutional limits.'],
   'docs/CONSTITUTION_NEW_STATES.md': ['Legal models', 'Constitution new States and territories', 'Explore sections 121–126 and their source-linked screens.'],

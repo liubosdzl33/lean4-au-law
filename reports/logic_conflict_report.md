@@ -5647,3 +5647,8 @@ between sections 123 and 124.
 
 The [founding review](constitution_founding_conflicts.md) distinguishes the
 Act's historical provisions from the scheduled Constitution.
+
+## Tendency and coincidence evidence
+
+The [interaction review](evidence_tendency_conflicts.md) checks the
+relationship between the notice routes, court directions and prosecution use.

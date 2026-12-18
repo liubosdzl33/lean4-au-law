@@ -31673,6 +31673,142 @@
       },
       "expect": "disjoint",
       "interpretation": "A party to previously concluded proceedings cannot be joined under section 12GV."
+    },
+    {
+      "id": "asic-12gxg-withdrawal",
+      "variables": [
+        "paid",
+        "timely",
+        "withdrawn"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_12gxg_effect",
+          "inputs": {
+            "paidFull": {
+              "var": "paid"
+            },
+            "beforeEnd": {
+              "var": "timely"
+            },
+            "withdrawn": {
+              "var": "withdrawn"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "withdrawn"
+      },
+      "expect": "disjoint",
+      "interpretation": "Withdrawal prevents the section 12GXG payment effect."
+    },
+    {
+      "id": "asic-12gx-single-multiple",
+      "variables": [
+        "single",
+        "same",
+        "timed",
+        "failure",
+        "days",
+        "each"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_12gx_single",
+          "inputs": {
+            "singleContravention": {
+              "var": "single"
+            },
+            "singleProvision": {
+              "var": "same"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "asic_12gx_multiple",
+          "inputs": {
+            "singleProvision": {
+              "var": "same"
+            },
+            "timeBoundDuty": {
+              "var": "timed"
+            },
+            "failureOrRefusal": {
+              "var": "failure"
+            },
+            "moreThanOneDay": {
+              "var": "days"
+            },
+            "eachDayConstitutesContravention": {
+              "var": "each"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "The daily exception and ordinary screen can coincide on supplied facts."
+    },
+    {
+      "id": "asic-12gxe-refund",
+      "variables": [
+        "notAll",
+        "prosecution",
+        "penalty",
+        "paid"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_12gxe_refund",
+          "inputs": {
+            "notAllPaid": {
+              "var": "notAll"
+            },
+            "prosecuted": {
+              "var": "prosecution"
+            },
+            "penaltyProceedings": {
+              "var": "penalty"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "notAll"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The instalment refund rule requires incomplete payment."
+    },
+    {
+      "id": "asic-12gxf-refund",
+      "variables": [
+        "withdrawn",
+        "paid"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_12gxf_refund",
+          "inputs": {
+            "withdrawn": {
+              "var": "withdrawn"
+            },
+            "alreadyPaid": {
+              "var": "paid"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "withdrawn"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The withdrawal refund requires withdrawal."
     }
   ]
 }

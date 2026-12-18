@@ -1,0 +1,142 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "12GXG",
+  "provision_key": "v3:393590e84690349918b3732734f037fd5d14fa4bfc02eb93139260bad1dc4f43",
+  "provision_sha256": "920c72db0a45213e9e462419a8986948ddd3661aec64582fbf763403a7a6989a",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "12GXG": {
+      "start": 0,
+      "end": 1281,
+      "sha256": "920c72db0a45213e9e462419a8986948ddd3661aec64582fbf763403a7a6989a"
+    },
+    "12GXG(1)": {
+      "start": 34,
+      "end": 1213,
+      "sha256": "7cfb352be5e46d13d55464892851e6447893bd1abf5454458d18b2567403e9c5"
+    },
+    "12GXG(2)": {
+      "start": 1214,
+      "end": 1281,
+      "sha256": "83e2ea2473363ba583aa4c58c4046e8d07d146575fb68779cc97c872533e5d1b"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_12gxg_effect",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "paidFull",
+        "beforeEnd",
+        "withdrawn"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "paidFull"
+          },
+          {
+            "var": "beforeEnd"
+          },
+          {
+            "not": {
+              "var": "withdrawn"
+            }
+          }
+        ]
+      },
+      "review_note": "Timely full payment discharges liability and prevents the specified proceedings unless the notice was withdrawn.",
+      "passage_ids": [
+        "12GXG(1)"
+      ]
+    },
+    {
+      "id": "asic_12gxg_prosecution",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "effectivePayment",
+        "offenceProvision"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "effectivePayment"
+          },
+          {
+            "var": "offenceProvision"
+          }
+        ]
+      },
+      "review_note": "An effective payment prevents prosecution for the alleged offence.",
+      "passage_ids": [
+        "12GXG(1)"
+      ]
+    },
+    {
+      "id": "asic_12gxg_penalty",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "effectivePayment",
+        "civilPenaltyProvision"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "effectivePayment"
+          },
+          {
+            "var": "civilPenaltyProvision"
+          }
+        ]
+      },
+      "review_note": "An effective payment prevents proceedings seeking a pecuniary penalty.",
+      "passage_ids": [
+        "12GXG(1)"
+      ]
+    },
+    {
+      "id": "asic_12gxg_no_admission",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "effectivePayment"
+      ],
+      "formula": {
+        "var": "effectivePayment"
+      },
+      "review_note": "Payment is not an admission of guilt or liability.",
+      "passage_ids": [
+        "12GXG(1)"
+      ]
+    },
+    {
+      "id": "asic_12gxg_no_conviction",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "effectivePayment",
+        "offenceProvision"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "effectivePayment"
+          },
+          {
+            "var": "offenceProvision"
+          }
+        ]
+      },
+      "review_note": "For an offence provision, effective payment is not regarded as conviction.",
+      "passage_ids": [
+        "12GXG(1)"
+      ]
+    }
+  ]
+}

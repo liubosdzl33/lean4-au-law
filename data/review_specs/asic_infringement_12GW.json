@@ -1,0 +1,96 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "12GW",
+  "provision_key": "v3:26155d364cefdc876417b588e03dd58d289708b635dc7a5b5455e3c00e6f2744",
+  "provision_sha256": "34546c2c06d0d535e85ecc9b975bea22857718e905cca79b8995ca4124672f4f",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "12GW": {
+      "start": 0,
+      "end": 526,
+      "sha256": "34546c2c06d0d535e85ecc9b975bea22857718e905cca79b8995ca4124672f4f"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_12gw_vicarious",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "apportionableClaim",
+        "otherPersonLiable",
+        "vicariousBasis"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "apportionableClaim"
+          },
+          {
+            "var": "otherPersonLiable"
+          },
+          {
+            "var": "vicariousBasis"
+          }
+        ]
+      },
+      "review_note": "The Subdivision does not prevent vicarious liability for another person’s proportion.",
+      "passage_ids": [
+        "12GW"
+      ]
+    },
+    {
+      "id": "asic_12gw_partner",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "apportionableClaim",
+        "partner",
+        "otherPartnerLiable"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "apportionableClaim"
+          },
+          {
+            "var": "partner"
+          },
+          {
+            "var": "otherPartnerLiable"
+          }
+        ]
+      },
+      "review_note": "The Subdivision does not prevent a partner being severally liable for the other partner’s proportion.",
+      "passage_ids": [
+        "12GW"
+      ]
+    },
+    {
+      "id": "asic_12gw_other_act",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "otherActImposesSeveral",
+        "otherwiseApportionable"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "otherActImposesSeveral"
+          },
+          {
+            "var": "otherwiseApportionable"
+          }
+        ]
+      },
+      "review_note": "The operation of another Act imposing several liability is unaffected to that extent.",
+      "passage_ids": [
+        "12GW"
+      ]
+    }
+  ]
+}

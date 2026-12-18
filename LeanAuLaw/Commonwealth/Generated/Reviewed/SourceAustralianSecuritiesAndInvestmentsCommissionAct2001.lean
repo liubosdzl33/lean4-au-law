@@ -4768,6 +4768,939 @@ theorem asic_12gv_leave_depends_on_previouslyConcludedParty :
 theorem asic_12gv_leave_rejecting_assignment :
     asic_12gv_leave false false = false := rfl
 
+/- Reviewed on 2026-12-18. The Subdivision does not prevent vicarious liability for another person’s proportion.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GA — Proportionate liability for misleading and deceptive conduct / section 12GW Application of Subdivision.
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 34546c2c06d0d535e85ecc9b975bea22857718e905cca79b8995ca4124672f4f. -/
+def asic_12gw_vicarious (apportionableClaim otherPersonLiable vicariousBasis : Bool) : Bool :=
+  (apportionableClaim && otherPersonLiable && vicariousBasis)
+theorem asic_12gw_vicarious_satisfying_assignment :
+    asic_12gw_vicarious true true true = true := rfl
+theorem asic_12gw_vicarious_depends_on_apportionableClaim :
+    (asic_12gw_vicarious false true true = false) ∧
+      asic_12gw_vicarious true true true = true := by constructor <;> rfl
+theorem asic_12gw_vicarious_depends_on_otherPersonLiable :
+    (asic_12gw_vicarious true false true = false) ∧
+      asic_12gw_vicarious true true true = true := by constructor <;> rfl
+theorem asic_12gw_vicarious_depends_on_vicariousBasis :
+    (asic_12gw_vicarious true true false = false) ∧
+      asic_12gw_vicarious true true true = true := by constructor <;> rfl
+theorem asic_12gw_vicarious_rejecting_assignment :
+    asic_12gw_vicarious false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The Subdivision does not prevent a partner being severally liable for the other partner’s proportion.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GA — Proportionate liability for misleading and deceptive conduct / section 12GW Application of Subdivision.
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 34546c2c06d0d535e85ecc9b975bea22857718e905cca79b8995ca4124672f4f. -/
+def asic_12gw_partner (apportionableClaim partner otherPartnerLiable : Bool) : Bool :=
+  (apportionableClaim && partner && otherPartnerLiable)
+theorem asic_12gw_partner_satisfying_assignment :
+    asic_12gw_partner true true true = true := rfl
+theorem asic_12gw_partner_depends_on_apportionableClaim :
+    (asic_12gw_partner false true true = false) ∧
+      asic_12gw_partner true true true = true := by constructor <;> rfl
+theorem asic_12gw_partner_depends_on_partner :
+    (asic_12gw_partner true false true = false) ∧
+      asic_12gw_partner true true true = true := by constructor <;> rfl
+theorem asic_12gw_partner_depends_on_otherPartnerLiable :
+    (asic_12gw_partner true true false = false) ∧
+      asic_12gw_partner true true true = true := by constructor <;> rfl
+theorem asic_12gw_partner_rejecting_assignment :
+    asic_12gw_partner false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The operation of another Act imposing several liability is unaffected to that extent.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GA — Proportionate liability for misleading and deceptive conduct / section 12GW Application of Subdivision.
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 34546c2c06d0d535e85ecc9b975bea22857718e905cca79b8995ca4124672f4f. -/
+def asic_12gw_other_act (otherActImposesSeveral otherwiseApportionable : Bool) : Bool :=
+  (otherActImposesSeveral && otherwiseApportionable)
+theorem asic_12gw_other_act_satisfying_assignment :
+    asic_12gw_other_act true true = true := rfl
+theorem asic_12gw_other_act_depends_on_otherActImposesSeveral :
+    (asic_12gw_other_act false true = false) ∧
+      asic_12gw_other_act true true = true := by constructor <;> rfl
+theorem asic_12gw_other_act_depends_on_otherwiseApportionable :
+    (asic_12gw_other_act true false = false) ∧
+      asic_12gw_other_act true true = true := by constructor <;> rfl
+theorem asic_12gw_other_act_rejecting_assignment :
+    asic_12gw_other_act false false = false := rfl
+
+/- Reviewed on 2026-12-18. ASIC may give notice on reasonable grounds of a covered contravention.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GB — Infringement notices / section 12GX When an infringement notice may be given / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: d1bc7cc05749ae0ad27f90841b40f68b3f8d4e35c4eb460feeaf4e4aa7475d64. -/
+def asic_12gx_issue (reasonableBelief coveredProvision person : Bool) : Bool :=
+  (reasonableBelief && coveredProvision && person)
+theorem asic_12gx_issue_satisfying_assignment :
+    asic_12gx_issue true true true = true := rfl
+theorem asic_12gx_issue_depends_on_reasonableBelief :
+    (asic_12gx_issue false true true = false) ∧
+      asic_12gx_issue true true true = true := by constructor <;> rfl
+theorem asic_12gx_issue_depends_on_coveredProvision :
+    (asic_12gx_issue true false true = false) ∧
+      asic_12gx_issue true true true = true := by constructor <;> rfl
+theorem asic_12gx_issue_depends_on_person :
+    (asic_12gx_issue true true false = false) ∧
+      asic_12gx_issue true true true = true := by constructor <;> rfl
+theorem asic_12gx_issue_rejecting_assignment :
+    asic_12gx_issue false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Notice must be given within 12 months after the alleged contravention day.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GB — Infringement notices / section 12GX When an infringement notice may be given / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: d1bc7cc05749ae0ad27f90841b40f68b3f8d4e35c4eb460feeaf4e4aa7475d64. -/
+def asic_12gx_time (withinTwelveMonths : Bool) : Bool :=
+  withinTwelveMonths
+theorem asic_12gx_time_satisfying_assignment :
+    asic_12gx_time true = true := rfl
+theorem asic_12gx_time_depends_on_withinTwelveMonths :
+    (asic_12gx_time false = false) ∧
+      asic_12gx_time true = true := by constructor <;> rfl
+theorem asic_12gx_time_rejecting_assignment :
+    asic_12gx_time false = false := rfl
+
+/- Reviewed on 2026-12-18. A single notice ordinarily relates to one contravention of one provision.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GB — Infringement notices / section 12GX When an infringement notice may be given / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: d1bc7cc05749ae0ad27f90841b40f68b3f8d4e35c4eb460feeaf4e4aa7475d64. -/
+def asic_12gx_single (singleContravention singleProvision : Bool) : Bool :=
+  (singleContravention && singleProvision)
+theorem asic_12gx_single_satisfying_assignment :
+    asic_12gx_single true true = true := rfl
+theorem asic_12gx_single_depends_on_singleContravention :
+    (asic_12gx_single false true = false) ∧
+      asic_12gx_single true true = true := by constructor <;> rfl
+theorem asic_12gx_single_depends_on_singleProvision :
+    (asic_12gx_single true false = false) ∧
+      asic_12gx_single true true = true := by constructor <;> rfl
+theorem asic_12gx_single_rejecting_assignment :
+    asic_12gx_single false false = false := rfl
+
+/- Reviewed on 2026-12-18. Multiple contraventions may be combined only for the specified repeated daily failure of one time-bound duty.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GB — Infringement notices / section 12GX When an infringement notice may be given / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: d1bc7cc05749ae0ad27f90841b40f68b3f8d4e35c4eb460feeaf4e4aa7475d64. -/
+def asic_12gx_multiple (singleProvision timeBoundDuty failureOrRefusal moreThanOneDay eachDayConstitutesContravention : Bool) : Bool :=
+  (singleProvision && timeBoundDuty && failureOrRefusal && moreThanOneDay && eachDayConstitutesContravention)
+theorem asic_12gx_multiple_satisfying_assignment :
+    asic_12gx_multiple true true true true true = true := rfl
+theorem asic_12gx_multiple_depends_on_singleProvision :
+    (asic_12gx_multiple false true true true true = false) ∧
+      asic_12gx_multiple true true true true true = true := by constructor <;> rfl
+theorem asic_12gx_multiple_depends_on_timeBoundDuty :
+    (asic_12gx_multiple true false true true true = false) ∧
+      asic_12gx_multiple true true true true true = true := by constructor <;> rfl
+theorem asic_12gx_multiple_depends_on_failureOrRefusal :
+    (asic_12gx_multiple true true false true true = false) ∧
+      asic_12gx_multiple true true true true true = true := by constructor <;> rfl
+theorem asic_12gx_multiple_depends_on_moreThanOneDay :
+    (asic_12gx_multiple true true true false true = false) ∧
+      asic_12gx_multiple true true true true true = true := by constructor <;> rfl
+theorem asic_12gx_multiple_depends_on_eachDayConstitutesContravention :
+    (asic_12gx_multiple true true true true false = false) ∧
+      asic_12gx_multiple true true true true true = true := by constructor <;> rfl
+theorem asic_12gx_multiple_rejecting_assignment :
+    asic_12gx_multiple false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Where both offence and civil penalty provisions apply, the notice must relate to the offence provision.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GB — Infringement notices / section 12GX When an infringement notice may be given / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: d1bc7cc05749ae0ad27f90841b40f68b3f8d4e35c4eb460feeaf4e4aa7475d64. -/
+def asic_12gx_offence (offenceProvision civilPenaltyProvision : Bool) : Bool :=
+  (offenceProvision && civilPenaltyProvision)
+theorem asic_12gx_offence_satisfying_assignment :
+    asic_12gx_offence true true = true := rfl
+theorem asic_12gx_offence_depends_on_offenceProvision :
+    (asic_12gx_offence false true = false) ∧
+      asic_12gx_offence true true = true := by constructor <;> rfl
+theorem asic_12gx_offence_depends_on_civilPenaltyProvision :
+    (asic_12gx_offence true false = false) ∧
+      asic_12gx_offence true true = true := by constructor <;> rfl
+theorem asic_12gx_offence_rejecting_assignment :
+    asic_12gx_offence false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subdivision C, D subject to the listed exclusions, DA and GC are covered. The D exclusions are 12DA, 12DE, 12DG(1), 12DI and 12DM.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GB — Infringement notices / section 12GXA Provisions subject to an infringement notice.
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: a104a7f1c29d1f6026afbac32c71b5f42c907eb9a9d99b63bc270ad0ed82c5ee. -/
+def asic_12gxa_covered (subdivisionC subdivisionD subdivisionDA subdivisionGC excludedD : Bool) : Bool :=
+  (subdivisionC || (subdivisionD && (!excludedD)) || subdivisionDA || subdivisionGC)
+theorem asic_12gxa_covered_satisfying_assignment :
+    asic_12gxa_covered false false false true false = true := rfl
+theorem asic_12gxa_covered_depends_on_subdivisionC :
+    (asic_12gxa_covered false false false false false = false) ∧
+      asic_12gxa_covered true false false false false = true := by constructor <;> rfl
+theorem asic_12gxa_covered_depends_on_subdivisionD :
+    (asic_12gxa_covered false false false false false = false) ∧
+      asic_12gxa_covered false true false false false = true := by constructor <;> rfl
+theorem asic_12gxa_covered_depends_on_subdivisionDA :
+    (asic_12gxa_covered false false false false false = false) ∧
+      asic_12gxa_covered false false true false false = true := by constructor <;> rfl
+theorem asic_12gxa_covered_depends_on_subdivisionGC :
+    (asic_12gxa_covered false false false false false = false) ∧
+      asic_12gxa_covered false false false true false = true := by constructor <;> rfl
+theorem asic_12gxa_covered_depends_on_excludedD :
+    (asic_12gxa_covered false true false false false = true) ∧
+      asic_12gxa_covered false true false false true = false := by constructor <;> rfl
+theorem asic_12gxa_covered_rejecting_assignment :
+    asic_12gxa_covered false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Paragraphs (a)–(d) require identification and contact information.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GB — Infringement notices / section 12GXB Matters to be included in an infringement notice / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: af417a797978186f3db6be30122060251da782bbbc20670a2d13cb924f3d1f70. -/
+def asic_12gxb_identify (uniqueNumber dayGiven recipientName issuerName issuerContact : Bool) : Bool :=
+  (uniqueNumber && dayGiven && recipientName && issuerName && issuerContact)
+theorem asic_12gxb_identify_satisfying_assignment :
+    asic_12gxb_identify true true true true true = true := rfl
+theorem asic_12gxb_identify_depends_on_uniqueNumber :
+    (asic_12gxb_identify false true true true true = false) ∧
+      asic_12gxb_identify true true true true true = true := by constructor <;> rfl
+theorem asic_12gxb_identify_depends_on_dayGiven :
+    (asic_12gxb_identify true false true true true = false) ∧
+      asic_12gxb_identify true true true true true = true := by constructor <;> rfl
+theorem asic_12gxb_identify_depends_on_recipientName :
+    (asic_12gxb_identify true true false true true = false) ∧
+      asic_12gxb_identify true true true true true = true := by constructor <;> rfl
+theorem asic_12gxb_identify_depends_on_issuerName :
+    (asic_12gxb_identify true true true false true = false) ∧
+      asic_12gxb_identify true true true true true = true := by constructor <;> rfl
+theorem asic_12gxb_identify_depends_on_issuerContact :
+    (asic_12gxb_identify true true true true false = false) ∧
+      asic_12gxb_identify true true true true true = true := by constructor <;> rfl
+theorem asic_12gxb_identify_rejecting_assignment :
+    asic_12gxb_identify false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Paragraph (e) requires details for each allegation, including time if known.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GB — Infringement notices / section 12GXB Matters to be included in an infringement notice / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: af417a797978186f3db6be30122060251da782bbbc20670a2d13cb924f3d1f70. -/
+def asic_12gxb_allegation (briefDetails provision maximumPenalty day place timeIfKnown : Bool) : Bool :=
+  (briefDetails && provision && maximumPenalty && day && place && timeIfKnown)
+theorem asic_12gxb_allegation_satisfying_assignment :
+    asic_12gxb_allegation true true true true true true = true := rfl
+theorem asic_12gxb_allegation_depends_on_briefDetails :
+    (asic_12gxb_allegation false true true true true true = false) ∧
+      asic_12gxb_allegation true true true true true true = true := by constructor <;> rfl
+theorem asic_12gxb_allegation_depends_on_provision :
+    (asic_12gxb_allegation true false true true true true = false) ∧
+      asic_12gxb_allegation true true true true true true = true := by constructor <;> rfl
+theorem asic_12gxb_allegation_depends_on_maximumPenalty :
+    (asic_12gxb_allegation true true false true true true = false) ∧
+      asic_12gxb_allegation true true true true true true = true := by constructor <;> rfl
+theorem asic_12gxb_allegation_depends_on_day :
+    (asic_12gxb_allegation true true true false true true = false) ∧
+      asic_12gxb_allegation true true true true true true = true := by constructor <;> rfl
+theorem asic_12gxb_allegation_depends_on_place :
+    (asic_12gxb_allegation true true true true false true = false) ∧
+      asic_12gxb_allegation true true true true true true = true := by constructor <;> rfl
+theorem asic_12gxb_allegation_depends_on_timeIfKnown :
+    (asic_12gxb_allegation true true true true true false = false) ∧
+      asic_12gxb_allegation true true true true true true = true := by constructor <;> rfl
+theorem asic_12gxb_allegation_rejecting_assignment :
+    asic_12gxb_allegation false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Paragraphs (f)–(k) require payment details, period and exceptions, effects, non-admission and application rights.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GB — Infringement notices / section 12GXB Matters to be included in an infringement notice / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: af417a797978186f3db6be30122060251da782bbbc20670a2d13cb924f3d1f70. -/
+def asic_12gxb_payment (amount paymentMethod periodStatement paymentEffect nonAdmission extensionOrInstalment : Bool) : Bool :=
+  (amount && paymentMethod && periodStatement && paymentEffect && nonAdmission && extensionOrInstalment)
+theorem asic_12gxb_payment_satisfying_assignment :
+    asic_12gxb_payment true true true true true true = true := rfl
+theorem asic_12gxb_payment_depends_on_amount :
+    (asic_12gxb_payment false true true true true true = false) ∧
+      asic_12gxb_payment true true true true true true = true := by constructor <;> rfl
+theorem asic_12gxb_payment_depends_on_paymentMethod :
+    (asic_12gxb_payment true false true true true true = false) ∧
+      asic_12gxb_payment true true true true true true = true := by constructor <;> rfl
+theorem asic_12gxb_payment_depends_on_periodStatement :
+    (asic_12gxb_payment true true false true true true = false) ∧
+      asic_12gxb_payment true true true true true true = true := by constructor <;> rfl
+theorem asic_12gxb_payment_depends_on_paymentEffect :
+    (asic_12gxb_payment true true true false true true = false) ∧
+      asic_12gxb_payment true true true true true true = true := by constructor <;> rfl
+theorem asic_12gxb_payment_depends_on_nonAdmission :
+    (asic_12gxb_payment true true true true false true = false) ∧
+      asic_12gxb_payment true true true true true true = true := by constructor <;> rfl
+theorem asic_12gxb_payment_depends_on_extensionOrInstalment :
+    (asic_12gxb_payment true true true true true false = false) ∧
+      asic_12gxb_payment true true true true true true = true := by constructor <;> rfl
+theorem asic_12gxb_payment_rejecting_assignment :
+    asic_12gxb_payment false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Paragraphs (l)–(o) require non-payment and withdrawal consequences and the right to written representations.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GB — Infringement notices / section 12GXB Matters to be included in an infringement notice / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: af417a797978186f3db6be30122060251da782bbbc20670a2d13cb924f3d1f70. -/
+def asic_12gxb_withdrawal (nonPaymentEffect withdrawalMethod withdrawalEffect representationsRight : Bool) : Bool :=
+  (nonPaymentEffect && withdrawalMethod && withdrawalEffect && representationsRight)
+theorem asic_12gxb_withdrawal_satisfying_assignment :
+    asic_12gxb_withdrawal true true true true = true := rfl
+theorem asic_12gxb_withdrawal_depends_on_nonPaymentEffect :
+    (asic_12gxb_withdrawal false true true true = false) ∧
+      asic_12gxb_withdrawal true true true true = true := by constructor <;> rfl
+theorem asic_12gxb_withdrawal_depends_on_withdrawalMethod :
+    (asic_12gxb_withdrawal true false true true = false) ∧
+      asic_12gxb_withdrawal true true true true = true := by constructor <;> rfl
+theorem asic_12gxb_withdrawal_depends_on_withdrawalEffect :
+    (asic_12gxb_withdrawal true true false true = false) ∧
+      asic_12gxb_withdrawal true true true true = true := by constructor <;> rfl
+theorem asic_12gxb_withdrawal_depends_on_representationsRight :
+    (asic_12gxb_withdrawal true true true false = false) ∧
+      asic_12gxb_withdrawal true true true true = true := by constructor <;> rfl
+theorem asic_12gxb_withdrawal_rejecting_assignment :
+    asic_12gxb_withdrawal false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Table item 1 specifies 60 units for a body corporate.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GB — Infringement notices / section 12GXB Matters to be included in an infringement notice / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: af417a797978186f3db6be30122060251da782bbbc20670a2d13cb924f3d1f70. -/
+/-- The source amount is expressed in penalty_units. -/
+def asic_12gxb_ordinary_body : Nat := 60
+theorem asic_12gxb_ordinary_body_equals_60 : asic_12gxb_ordinary_body = 60 := rfl
+
+/- Reviewed on 2026-12-18. Table item 1 specifies 12 units otherwise.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GB — Infringement notices / section 12GXB Matters to be included in an infringement notice / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: af417a797978186f3db6be30122060251da782bbbc20670a2d13cb924f3d1f70. -/
+/-- The source amount is expressed in penalty_units. -/
+def asic_12gxb_ordinary_person : Nat := 12
+theorem asic_12gxb_ordinary_person_equals_12 : asic_12gxb_ordinary_person = 12 := rfl
+
+/- Reviewed on 2026-12-18. Table item 2 specifies 30 units for a body corporate.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GB — Infringement notices / section 12GXB Matters to be included in an infringement notice / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: af417a797978186f3db6be30122060251da782bbbc20670a2d13cb924f3d1f70. -/
+/-- The source amount is expressed in penalty_units. -/
+def asic_12gxb_gyb_body : Nat := 30
+theorem asic_12gxb_gyb_body_equals_30 : asic_12gxb_gyb_body = 30 := rfl
+
+/- Reviewed on 2026-12-18. Table item 2 specifies 6 units otherwise.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GB — Infringement notices / section 12GXB Matters to be included in an infringement notice / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: af417a797978186f3db6be30122060251da782bbbc20670a2d13cb924f3d1f70. -/
+/-- The source amount is expressed in penalty_units. -/
+def asic_12gxb_gyb_person : Nat := 6
+theorem asic_12gxb_gyb_person_equals_6 : asic_12gxb_gyb_person = 6 := rfl
+
+/- Reviewed on 2026-12-18. Table item 3 specifies 50 units for a body corporate.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GB — Infringement notices / section 12GXB Matters to be included in an infringement notice / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: af417a797978186f3db6be30122060251da782bbbc20670a2d13cb924f3d1f70. -/
+/-- The source amount is expressed in penalty_units. -/
+def asic_12gxb_gyc_body : Nat := 50
+theorem asic_12gxb_gyc_body_equals_50 : asic_12gxb_gyc_body = 50 := rfl
+
+/- Reviewed on 2026-12-18. Table item 3 specifies 10 units otherwise.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GB — Infringement notices / section 12GXB Matters to be included in an infringement notice / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: af417a797978186f3db6be30122060251da782bbbc20670a2d13cb924f3d1f70. -/
+/-- The source amount is expressed in penalty_units. -/
+def asic_12gxb_gyc_person : Nat := 10
+theorem asic_12gxb_gyc_person_equals_10 : asic_12gxb_gyc_person = 10 := rfl
+
+/- Reviewed on 2026-12-18. The usual period begins the day after notice and continues 28 days.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GB — Infringement notices / section 12GXC Payment period / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 7efeb65b4fd28921787ca4312e99f3be567c491bf9f367e0a39470f68a770758. -/
+/-- The source amount is expressed in days. -/
+def asic_12gxc_days : Nat := 28
+theorem asic_12gxc_days_equals_28 : asic_12gxc_days = 28 := rfl
+
+/- Reviewed on 2026-12-18. The refusal endpoint includes seven days after notice or deemed refusal.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GB — Infringement notices / section 12GXC Payment period / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 7efeb65b4fd28921787ca4312e99f3be567c491bf9f367e0a39470f68a770758. -/
+/-- The source amount is expressed in days. -/
+def asic_12gxc_refusal_days : Nat := 7
+theorem asic_12gxc_refusal_days_equals_7 : asic_12gxc_refusal_days = 7 := rfl
+
+/- Reviewed on 2026-12-18. An extension under 12GXD sets the period as extended.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GB — Infringement notices / section 12GXC Payment period / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 7efeb65b4fd28921787ca4312e99f3be567c491bf9f367e0a39470f68a770758. -/
+def asic_12gxc_extension (extensionGranted : Bool) : Bool :=
+  extensionGranted
+theorem asic_12gxc_extension_satisfying_assignment :
+    asic_12gxc_extension true = true := rfl
+theorem asic_12gxc_extension_depends_on_extensionGranted :
+    (asic_12gxc_extension false = false) ∧
+      asic_12gxc_extension true = true := by constructor <;> rfl
+theorem asic_12gxc_extension_rejecting_assignment :
+    asic_12gxc_extension false = false := rfl
+
+/- Reviewed on 2026-12-18. The period ends at the earlier of the final instalment deadline and the missed instalment deadline.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GB — Infringement notices / section 12GXC Payment period / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 7efeb65b4fd28921787ca4312e99f3be567c491bf9f367e0a39470f68a770758. -/
+def asic_12gxc_instalments (arrangementMade : Bool) : Bool :=
+  arrangementMade
+theorem asic_12gxc_instalments_satisfying_assignment :
+    asic_12gxc_instalments true = true := rfl
+theorem asic_12gxc_instalments_depends_on_arrangementMade :
+    (asic_12gxc_instalments false = false) ∧
+      asic_12gxc_instalments true = true := by constructor <;> rfl
+theorem asic_12gxc_instalments_rejecting_assignment :
+    asic_12gxc_instalments false = false := rfl
+
+/- Reviewed on 2026-12-18. Refusal of an extension uses the latest of the specified dates.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GB — Infringement notices / section 12GXC Payment period / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 7efeb65b4fd28921787ca4312e99f3be567c491bf9f367e0a39470f68a770758. -/
+def asic_12gxc_refusal (extensionRefused : Bool) : Bool :=
+  extensionRefused
+theorem asic_12gxc_refusal_satisfying_assignment :
+    asic_12gxc_refusal true = true := rfl
+theorem asic_12gxc_refusal_depends_on_extensionRefused :
+    (asic_12gxc_refusal false = false) ∧
+      asic_12gxc_refusal true = true := by constructor <;> rfl
+theorem asic_12gxc_refusal_rejecting_assignment :
+    asic_12gxc_refusal false = false := rfl
+
+/- Reviewed on 2026-12-18. Refusal of instalments uses the latest of the specified dates.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GB — Infringement notices / section 12GXC Payment period / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 7efeb65b4fd28921787ca4312e99f3be567c491bf9f367e0a39470f68a770758. -/
+def asic_12gxc_instalment_refusal (arrangementRefused : Bool) : Bool :=
+  arrangementRefused
+theorem asic_12gxc_instalment_refusal_satisfying_assignment :
+    asic_12gxc_instalment_refusal true = true := rfl
+theorem asic_12gxc_instalment_refusal_depends_on_arrangementRefused :
+    (asic_12gxc_instalment_refusal false = false) ∧
+      asic_12gxc_instalment_refusal true = true := by constructor <;> rfl
+theorem asic_12gxc_instalment_refusal_rejecting_assignment :
+    asic_12gxc_instalment_refusal false = false := rfl
+
+/- Reviewed on 2026-12-18. Refusal to withdraw uses the latest of the specified dates.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GB — Infringement notices / section 12GXC Payment period / subsection (6).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 7efeb65b4fd28921787ca4312e99f3be567c491bf9f367e0a39470f68a770758. -/
+def asic_12gxc_withdrawal_refusal (withdrawalRefused : Bool) : Bool :=
+  withdrawalRefused
+theorem asic_12gxc_withdrawal_refusal_satisfying_assignment :
+    asic_12gxc_withdrawal_refusal true = true := rfl
+theorem asic_12gxc_withdrawal_refusal_depends_on_withdrawalRefused :
+    (asic_12gxc_withdrawal_refusal false = false) ∧
+      asic_12gxc_withdrawal_refusal true = true := by constructor <;> rfl
+theorem asic_12gxc_withdrawal_refusal_rejecting_assignment :
+    asic_12gxc_withdrawal_refusal false = false := rfl
+
+/- Reviewed on 2026-12-18. ASIC must decide and notify within 14 days of a compliant application.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GB — Infringement notices / section 12GXD Extension of time to pay amount / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: a557a269afb6a3c6a9500600d2e1a9dfe7899e920060245641635fc962c3fa10. -/
+/-- The source amount is expressed in days. -/
+def asic_12gxd_days : Nat := 14
+theorem asic_12gxd_days_equals_14 : asic_12gxd_days = 14 := rfl
+
+/- Reviewed on 2026-12-18. The recipient may apply during the payment period.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GB — Infringement notices / section 12GXD Extension of time to pay amount / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: a557a269afb6a3c6a9500600d2e1a9dfe7899e920060245641635fc962c3fa10. -/
+def asic_12gxd_apply (noticeGiven duringPaymentPeriod : Bool) : Bool :=
+  (noticeGiven && duringPaymentPeriod)
+theorem asic_12gxd_apply_satisfying_assignment :
+    asic_12gxd_apply true true = true := rfl
+theorem asic_12gxd_apply_depends_on_noticeGiven :
+    (asic_12gxd_apply false true = false) ∧
+      asic_12gxd_apply true true = true := by constructor <;> rfl
+theorem asic_12gxd_apply_depends_on_duringPaymentPeriod :
+    (asic_12gxd_apply true false = false) ∧
+      asic_12gxd_apply true true = true := by constructor <;> rfl
+theorem asic_12gxd_apply_rejecting_assignment :
+    asic_12gxd_apply false false = false := rfl
+
+/- Reviewed on 2026-12-18. ASIC may extend in writing on application or its own initiative before or after expiry.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GB — Infringement notices / section 12GXD Extension of time to pay amount / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: a557a269afb6a3c6a9500600d2e1a9dfe7899e920060245641635fc962c3fa10. -/
+def asic_12gxd_extend (inWriting applicationMade ownInitiative : Bool) : Bool :=
+  (inWriting && (applicationMade || ownInitiative))
+theorem asic_12gxd_extend_satisfying_assignment :
+    asic_12gxd_extend true false true = true := rfl
+theorem asic_12gxd_extend_depends_on_inWriting :
+    (asic_12gxd_extend false false true = false) ∧
+      asic_12gxd_extend true false true = true := by constructor <;> rfl
+theorem asic_12gxd_extend_depends_on_applicationMade :
+    (asic_12gxd_extend true false false = false) ∧
+      asic_12gxd_extend true true false = true := by constructor <;> rfl
+theorem asic_12gxd_extend_depends_on_ownInitiative :
+    (asic_12gxd_extend true false false = false) ∧
+      asic_12gxd_extend true false true = true := by constructor <;> rfl
+theorem asic_12gxd_extend_rejecting_assignment :
+    asic_12gxd_extend false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Non-compliance with subsection (3) deems refusal on the last day of the 14-day period.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GB — Infringement notices / section 12GXD Extension of time to pay amount / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: a557a269afb6a3c6a9500600d2e1a9dfe7899e920060245641635fc962c3fa10. -/
+def asic_12gxd_deemed (validApplication compliedWithin14Days : Bool) : Bool :=
+  (validApplication && (!compliedWithin14Days))
+theorem asic_12gxd_deemed_satisfying_assignment :
+    asic_12gxd_deemed true false = true := rfl
+theorem asic_12gxd_deemed_depends_on_validApplication :
+    (asic_12gxd_deemed false false = false) ∧
+      asic_12gxd_deemed true false = true := by constructor <;> rfl
+theorem asic_12gxd_deemed_depends_on_compliedWithin14Days :
+    (asic_12gxd_deemed true false = true) ∧
+      asic_12gxd_deemed true true = false := by constructor <;> rfl
+theorem asic_12gxd_deemed_rejecting_assignment :
+    asic_12gxd_deemed false false = false := rfl
+
+/- Reviewed on 2026-12-18. The recipient may apply within 28 days after notice is given.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GB — Infringement notices / section 12GXE Payment by instalments / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 2f234b73e0d30394baa74bb93d867258d7b4c7137bba2747aa5aa2b5d5e03bee. -/
+/-- The source amount is expressed in days. -/
+def asic_12gxe_apply_days : Nat := 28
+theorem asic_12gxe_apply_days_equals_28 : asic_12gxe_apply_days = 28 := rfl
+
+/- Reviewed on 2026-12-18. ASIC must decide and notify within 14 days of a compliant application.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GB — Infringement notices / section 12GXE Payment by instalments / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 2f234b73e0d30394baa74bb93d867258d7b4c7137bba2747aa5aa2b5d5e03bee. -/
+/-- The source amount is expressed in days. -/
+def asic_12gxe_decide_days : Nat := 14
+theorem asic_12gxe_decide_days_equals_14 : asic_12gxe_decide_days = 14 := rfl
+
+/- Reviewed on 2026-12-18. The recipient may apply within 28 days after notice.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GB — Infringement notices / section 12GXE Payment by instalments / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 2f234b73e0d30394baa74bb93d867258d7b4c7137bba2747aa5aa2b5d5e03bee. -/
+def asic_12gxe_apply (noticeGiven within28Days : Bool) : Bool :=
+  (noticeGiven && within28Days)
+theorem asic_12gxe_apply_satisfying_assignment :
+    asic_12gxe_apply true true = true := rfl
+theorem asic_12gxe_apply_depends_on_noticeGiven :
+    (asic_12gxe_apply false true = false) ∧
+      asic_12gxe_apply true true = true := by constructor <;> rfl
+theorem asic_12gxe_apply_depends_on_within28Days :
+    (asic_12gxe_apply true false = false) ∧
+      asic_12gxe_apply true true = true := by constructor <;> rfl
+theorem asic_12gxe_apply_rejecting_assignment :
+    asic_12gxe_apply false false = false := rfl
+
+/- Reviewed on 2026-12-18. ASIC may arrange instalments in writing on application or its own initiative, before or after expiry.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GB — Infringement notices / section 12GXE Payment by instalments / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 2f234b73e0d30394baa74bb93d867258d7b4c7137bba2747aa5aa2b5d5e03bee. -/
+def asic_12gxe_arrange (inWriting applicationMade ownInitiative : Bool) : Bool :=
+  (inWriting && (applicationMade || ownInitiative))
+theorem asic_12gxe_arrange_satisfying_assignment :
+    asic_12gxe_arrange true false true = true := rfl
+theorem asic_12gxe_arrange_depends_on_inWriting :
+    (asic_12gxe_arrange false false true = false) ∧
+      asic_12gxe_arrange true false true = true := by constructor <;> rfl
+theorem asic_12gxe_arrange_depends_on_applicationMade :
+    (asic_12gxe_arrange true false false = false) ∧
+      asic_12gxe_arrange true true false = true := by constructor <;> rfl
+theorem asic_12gxe_arrange_depends_on_ownInitiative :
+    (asic_12gxe_arrange true false false = false) ∧
+      asic_12gxe_arrange true false true = true := by constructor <;> rfl
+theorem asic_12gxe_arrange_rejecting_assignment :
+    asic_12gxe_arrange false false false = false := rfl
+
+/- Reviewed on 2026-12-18. For a grant, written notice specifies each instalment date and amount.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GB — Infringement notices / section 12GXE Payment by instalments / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 2f234b73e0d30394baa74bb93d867258d7b4c7137bba2747aa5aa2b5d5e03bee. -/
+def asic_12gxe_notify (validApplication decision notified inWriting granted dates amounts : Bool) : Bool :=
+  (validApplication && decision && notified && inWriting && ((!granted) || (dates && amounts)))
+theorem asic_12gxe_notify_satisfying_assignment :
+    asic_12gxe_notify true true true true false false false = true := rfl
+theorem asic_12gxe_notify_depends_on_validApplication :
+    (asic_12gxe_notify false true true true false false false = false) ∧
+      asic_12gxe_notify true true true true false false false = true := by constructor <;> rfl
+theorem asic_12gxe_notify_depends_on_decision :
+    (asic_12gxe_notify true false true true false false false = false) ∧
+      asic_12gxe_notify true true true true false false false = true := by constructor <;> rfl
+theorem asic_12gxe_notify_depends_on_notified :
+    (asic_12gxe_notify true true false true false false false = false) ∧
+      asic_12gxe_notify true true true true false false false = true := by constructor <;> rfl
+theorem asic_12gxe_notify_depends_on_inWriting :
+    (asic_12gxe_notify true true true false false false false = false) ∧
+      asic_12gxe_notify true true true true false false false = true := by constructor <;> rfl
+theorem asic_12gxe_notify_depends_on_granted :
+    (asic_12gxe_notify true true true true false false false = true) ∧
+      asic_12gxe_notify true true true true true false false = false := by constructor <;> rfl
+theorem asic_12gxe_notify_depends_on_dates :
+    (asic_12gxe_notify true true true true true false true = false) ∧
+      asic_12gxe_notify true true true true true true true = true := by constructor <;> rfl
+theorem asic_12gxe_notify_depends_on_amounts :
+    (asic_12gxe_notify true true true true true true false = false) ∧
+      asic_12gxe_notify true true true true true true true = true := by constructor <;> rfl
+theorem asic_12gxe_notify_rejecting_assignment :
+    asic_12gxe_notify false false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Failure to comply with subsection (3) is deemed refusal on day 14.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GB — Infringement notices / section 12GXE Payment by instalments / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 2f234b73e0d30394baa74bb93d867258d7b4c7137bba2747aa5aa2b5d5e03bee. -/
+def asic_12gxe_deemed (validApplication compliedWithin14Days : Bool) : Bool :=
+  (validApplication && (!compliedWithin14Days))
+theorem asic_12gxe_deemed_satisfying_assignment :
+    asic_12gxe_deemed true false = true := rfl
+theorem asic_12gxe_deemed_depends_on_validApplication :
+    (asic_12gxe_deemed false false = false) ∧
+      asic_12gxe_deemed true false = true := by constructor <;> rfl
+theorem asic_12gxe_deemed_depends_on_compliedWithin14Days :
+    (asic_12gxe_deemed true false = true) ∧
+      asic_12gxe_deemed true true = false := by constructor <;> rfl
+theorem asic_12gxe_deemed_rejecting_assignment :
+    asic_12gxe_deemed false false = false := rfl
+
+/- Reviewed on 2026-12-18. Refund paid instalments if not all were paid and prosecution or penalty proceedings follow.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GB — Infringement notices / section 12GXE Payment by instalments / subsection (6).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 2f234b73e0d30394baa74bb93d867258d7b4c7137bba2747aa5aa2b5d5e03bee. -/
+def asic_12gxe_refund (notAllPaid prosecuted penaltyProceedings : Bool) : Bool :=
+  (notAllPaid && (prosecuted || penaltyProceedings))
+theorem asic_12gxe_refund_satisfying_assignment :
+    asic_12gxe_refund true false true = true := rfl
+theorem asic_12gxe_refund_depends_on_notAllPaid :
+    (asic_12gxe_refund false false true = false) ∧
+      asic_12gxe_refund true false true = true := by constructor <;> rfl
+theorem asic_12gxe_refund_depends_on_prosecuted :
+    (asic_12gxe_refund true false false = false) ∧
+      asic_12gxe_refund true true false = true := by constructor <;> rfl
+theorem asic_12gxe_refund_depends_on_penaltyProceedings :
+    (asic_12gxe_refund true false false = false) ∧
+      asic_12gxe_refund true false true = true := by constructor <;> rfl
+theorem asic_12gxe_refund_rejecting_assignment :
+    asic_12gxe_refund false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Written withdrawal representations may be made within 28 days after notice.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GB — Infringement notices / section 12GXF Withdrawal of an infringement notice / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 4ed1c2c982aa6058ad9bbd4ffbfd0c16a8811f9651360188dc16b6c946f2017b. -/
+/-- The source amount is expressed in days. -/
+def asic_12gxf_apply_days : Nat := 28
+theorem asic_12gxf_apply_days_equals_28 : asic_12gxf_apply_days = 28 := rfl
+
+/- Reviewed on 2026-12-18. ASIC must decide and notify within 14 days of compliant representations.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GB — Infringement notices / section 12GXF Withdrawal of an infringement notice / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 4ed1c2c982aa6058ad9bbd4ffbfd0c16a8811f9651360188dc16b6c946f2017b. -/
+/-- The source amount is expressed in days. -/
+def asic_12gxf_decide_days : Nat := 14
+theorem asic_12gxf_decide_days_equals_14 : asic_12gxf_decide_days = 14 := rfl
+
+/- Reviewed on 2026-12-18. The recipient may make written representations within 28 days.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GB — Infringement notices / section 12GXF Withdrawal of an infringement notice / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 4ed1c2c982aa6058ad9bbd4ffbfd0c16a8811f9651360188dc16b6c946f2017b. -/
+def asic_12gxf_represent (noticeGiven written within28Days : Bool) : Bool :=
+  (noticeGiven && written && within28Days)
+theorem asic_12gxf_represent_satisfying_assignment :
+    asic_12gxf_represent true true true = true := rfl
+theorem asic_12gxf_represent_depends_on_noticeGiven :
+    (asic_12gxf_represent false true true = false) ∧
+      asic_12gxf_represent true true true = true := by constructor <;> rfl
+theorem asic_12gxf_represent_depends_on_written :
+    (asic_12gxf_represent true false true = false) ∧
+      asic_12gxf_represent true true true = true := by constructor <;> rfl
+theorem asic_12gxf_represent_depends_on_within28Days :
+    (asic_12gxf_represent true true false = false) ∧
+      asic_12gxf_represent true true true = true := by constructor <;> rfl
+theorem asic_12gxf_represent_rejecting_assignment :
+    asic_12gxf_represent false false false = false := rfl
+
+/- Reviewed on 2026-12-18. ASIC may withdraw on compliant representations or its own initiative before or after expiry.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GB — Infringement notices / section 12GXF Withdrawal of an infringement notice / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 4ed1c2c982aa6058ad9bbd4ffbfd0c16a8811f9651360188dc16b6c946f2017b. -/
+def asic_12gxf_withdraw (representationsMade ownInitiative : Bool) : Bool :=
+  (representationsMade || ownInitiative)
+theorem asic_12gxf_withdraw_satisfying_assignment :
+    asic_12gxf_withdraw false true = true := rfl
+theorem asic_12gxf_withdraw_depends_on_representationsMade :
+    (asic_12gxf_withdraw false false = false) ∧
+      asic_12gxf_withdraw true false = true := by constructor <;> rfl
+theorem asic_12gxf_withdraw_depends_on_ownInitiative :
+    (asic_12gxf_withdraw false false = false) ∧
+      asic_12gxf_withdraw false true = true := by constructor <;> rfl
+theorem asic_12gxf_withdraw_rejecting_assignment :
+    asic_12gxf_withdraw false false = false := rfl
+
+/- Reviewed on 2026-12-18. ASIC must consider written representations and may consider the listed history, circumstances and other relevant matters.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GB — Infringement notices / section 12GXF Withdrawal of an infringement notice / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 4ed1c2c982aa6058ad9bbd4ffbfd0c16a8811f9651360188dc16b6c946f2017b. -/
+def asic_12gxf_consider (writtenRepresentations : Bool) : Bool :=
+  writtenRepresentations
+theorem asic_12gxf_consider_satisfying_assignment :
+    asic_12gxf_consider true = true := rfl
+theorem asic_12gxf_consider_depends_on_writtenRepresentations :
+    (asic_12gxf_consider false = false) ∧
+      asic_12gxf_consider true = true := by constructor <;> rfl
+theorem asic_12gxf_consider_rejecting_assignment :
+    asic_12gxf_consider false = false := rfl
+
+/- Reviewed on 2026-12-18. Failure to comply with subsection (3) is deemed refusal on day 14.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GB — Infringement notices / section 12GXF Withdrawal of an infringement notice / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 4ed1c2c982aa6058ad9bbd4ffbfd0c16a8811f9651360188dc16b6c946f2017b. -/
+def asic_12gxf_deemed (validRepresentations compliedWithin14Days : Bool) : Bool :=
+  (validRepresentations && (!compliedWithin14Days))
+theorem asic_12gxf_deemed_satisfying_assignment :
+    asic_12gxf_deemed true false = true := rfl
+theorem asic_12gxf_deemed_depends_on_validRepresentations :
+    (asic_12gxf_deemed false false = false) ∧
+      asic_12gxf_deemed true false = true := by constructor <;> rfl
+theorem asic_12gxf_deemed_depends_on_compliedWithin14Days :
+    (asic_12gxf_deemed true false = true) ∧
+      asic_12gxf_deemed true true = false := by constructor <;> rfl
+theorem asic_12gxf_deemed_rejecting_assignment :
+    asic_12gxf_deemed false false = false := rfl
+
+/- Reviewed on 2026-12-18. The withdrawal notice must identify the person and notice, state withdrawal and specify consequences.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GB — Infringement notices / section 12GXF Withdrawal of an infringement notice / subsection (6).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 4ed1c2c982aa6058ad9bbd4ffbfd0c16a8811f9651360188dc16b6c946f2017b. -/
+def asic_12gxf_notice (name address dayGiven number withdrawn consequences : Bool) : Bool :=
+  (name && address && dayGiven && number && withdrawn && consequences)
+theorem asic_12gxf_notice_satisfying_assignment :
+    asic_12gxf_notice true true true true true true = true := rfl
+theorem asic_12gxf_notice_depends_on_name :
+    (asic_12gxf_notice false true true true true true = false) ∧
+      asic_12gxf_notice true true true true true true = true := by constructor <;> rfl
+theorem asic_12gxf_notice_depends_on_address :
+    (asic_12gxf_notice true false true true true true = false) ∧
+      asic_12gxf_notice true true true true true true = true := by constructor <;> rfl
+theorem asic_12gxf_notice_depends_on_dayGiven :
+    (asic_12gxf_notice true true false true true true = false) ∧
+      asic_12gxf_notice true true true true true true = true := by constructor <;> rfl
+theorem asic_12gxf_notice_depends_on_number :
+    (asic_12gxf_notice true true true false true true = false) ∧
+      asic_12gxf_notice true true true true true true = true := by constructor <;> rfl
+theorem asic_12gxf_notice_depends_on_withdrawn :
+    (asic_12gxf_notice true true true true false true = false) ∧
+      asic_12gxf_notice true true true true true true = true := by constructor <;> rfl
+theorem asic_12gxf_notice_depends_on_consequences :
+    (asic_12gxf_notice true true true true true false = false) ∧
+      asic_12gxf_notice true true true true true true = true := by constructor <;> rfl
+theorem asic_12gxf_notice_rejecting_assignment :
+    asic_12gxf_notice false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Refund the amount paid if the notice is withdrawn.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GB — Infringement notices / section 12GXF Withdrawal of an infringement notice / subsection (7).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 4ed1c2c982aa6058ad9bbd4ffbfd0c16a8811f9651360188dc16b6c946f2017b. -/
+def asic_12gxf_refund (withdrawn alreadyPaid : Bool) : Bool :=
+  (withdrawn && alreadyPaid)
+theorem asic_12gxf_refund_satisfying_assignment :
+    asic_12gxf_refund true true = true := rfl
+theorem asic_12gxf_refund_depends_on_withdrawn :
+    (asic_12gxf_refund false true = false) ∧
+      asic_12gxf_refund true true = true := by constructor <;> rfl
+theorem asic_12gxf_refund_depends_on_alreadyPaid :
+    (asic_12gxf_refund true false = false) ∧
+      asic_12gxf_refund true true = true := by constructor <;> rfl
+theorem asic_12gxf_refund_rejecting_assignment :
+    asic_12gxf_refund false false = false := rfl
+
+/- Reviewed on 2026-12-18. Timely full payment discharges liability and prevents the specified proceedings unless the notice was withdrawn.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GB — Infringement notices / section 12GXG Effect of payment of amount / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 920c72db0a45213e9e462419a8986948ddd3661aec64582fbf763403a7a6989a. -/
+def asic_12gxg_effect (paidFull beforeEnd withdrawn : Bool) : Bool :=
+  (paidFull && beforeEnd && (!withdrawn))
+theorem asic_12gxg_effect_satisfying_assignment :
+    asic_12gxg_effect true true false = true := rfl
+theorem asic_12gxg_effect_depends_on_paidFull :
+    (asic_12gxg_effect false true false = false) ∧
+      asic_12gxg_effect true true false = true := by constructor <;> rfl
+theorem asic_12gxg_effect_depends_on_beforeEnd :
+    (asic_12gxg_effect true false false = false) ∧
+      asic_12gxg_effect true true false = true := by constructor <;> rfl
+theorem asic_12gxg_effect_depends_on_withdrawn :
+    (asic_12gxg_effect true true false = true) ∧
+      asic_12gxg_effect true true true = false := by constructor <;> rfl
+theorem asic_12gxg_effect_rejecting_assignment :
+    asic_12gxg_effect false false false = false := rfl
+
+/- Reviewed on 2026-12-18. An effective payment prevents prosecution for the alleged offence.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GB — Infringement notices / section 12GXG Effect of payment of amount / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 920c72db0a45213e9e462419a8986948ddd3661aec64582fbf763403a7a6989a. -/
+def asic_12gxg_prosecution (effectivePayment offenceProvision : Bool) : Bool :=
+  (effectivePayment && offenceProvision)
+theorem asic_12gxg_prosecution_satisfying_assignment :
+    asic_12gxg_prosecution true true = true := rfl
+theorem asic_12gxg_prosecution_depends_on_effectivePayment :
+    (asic_12gxg_prosecution false true = false) ∧
+      asic_12gxg_prosecution true true = true := by constructor <;> rfl
+theorem asic_12gxg_prosecution_depends_on_offenceProvision :
+    (asic_12gxg_prosecution true false = false) ∧
+      asic_12gxg_prosecution true true = true := by constructor <;> rfl
+theorem asic_12gxg_prosecution_rejecting_assignment :
+    asic_12gxg_prosecution false false = false := rfl
+
+/- Reviewed on 2026-12-18. An effective payment prevents proceedings seeking a pecuniary penalty.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GB — Infringement notices / section 12GXG Effect of payment of amount / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 920c72db0a45213e9e462419a8986948ddd3661aec64582fbf763403a7a6989a. -/
+def asic_12gxg_penalty (effectivePayment civilPenaltyProvision : Bool) : Bool :=
+  (effectivePayment && civilPenaltyProvision)
+theorem asic_12gxg_penalty_satisfying_assignment :
+    asic_12gxg_penalty true true = true := rfl
+theorem asic_12gxg_penalty_depends_on_effectivePayment :
+    (asic_12gxg_penalty false true = false) ∧
+      asic_12gxg_penalty true true = true := by constructor <;> rfl
+theorem asic_12gxg_penalty_depends_on_civilPenaltyProvision :
+    (asic_12gxg_penalty true false = false) ∧
+      asic_12gxg_penalty true true = true := by constructor <;> rfl
+theorem asic_12gxg_penalty_rejecting_assignment :
+    asic_12gxg_penalty false false = false := rfl
+
+/- Reviewed on 2026-12-18. Payment is not an admission of guilt or liability.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GB — Infringement notices / section 12GXG Effect of payment of amount / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 920c72db0a45213e9e462419a8986948ddd3661aec64582fbf763403a7a6989a. -/
+def asic_12gxg_no_admission (effectivePayment : Bool) : Bool :=
+  effectivePayment
+theorem asic_12gxg_no_admission_satisfying_assignment :
+    asic_12gxg_no_admission true = true := rfl
+theorem asic_12gxg_no_admission_depends_on_effectivePayment :
+    (asic_12gxg_no_admission false = false) ∧
+      asic_12gxg_no_admission true = true := by constructor <;> rfl
+theorem asic_12gxg_no_admission_rejecting_assignment :
+    asic_12gxg_no_admission false = false := rfl
+
+/- Reviewed on 2026-12-18. For an offence provision, effective payment is not regarded as conviction.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GB — Infringement notices / section 12GXG Effect of payment of amount / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 920c72db0a45213e9e462419a8986948ddd3661aec64582fbf763403a7a6989a. -/
+def asic_12gxg_no_conviction (effectivePayment offenceProvision : Bool) : Bool :=
+  (effectivePayment && offenceProvision)
+theorem asic_12gxg_no_conviction_satisfying_assignment :
+    asic_12gxg_no_conviction true true = true := rfl
+theorem asic_12gxg_no_conviction_depends_on_effectivePayment :
+    (asic_12gxg_no_conviction false true = false) ∧
+      asic_12gxg_no_conviction true true = true := by constructor <;> rfl
+theorem asic_12gxg_no_conviction_depends_on_offenceProvision :
+    (asic_12gxg_no_conviction true false = false) ∧
+      asic_12gxg_no_conviction true true = true := by constructor <;> rfl
+theorem asic_12gxg_no_conviction_rejecting_assignment :
+    asic_12gxg_no_conviction false false = false := rfl
+
+/- Reviewed on 2026-12-18. The Subdivision does not affect liability where a notice is not complied with, not given, or withdrawn.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GB — Infringement notices / section 12GXH Effect of this Subdivision.
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: c17c4cf5bf5df54ebf9a202f67b2178d728ecd79802438d54411699ceeb4ee0e. -/
+def asic_12gxh_liability (notComplied notGiven withdrawn : Bool) : Bool :=
+  (notComplied || notGiven || withdrawn)
+theorem asic_12gxh_liability_satisfying_assignment :
+    asic_12gxh_liability false false true = true := rfl
+theorem asic_12gxh_liability_depends_on_notComplied :
+    (asic_12gxh_liability false false false = false) ∧
+      asic_12gxh_liability true false false = true := by constructor <;> rfl
+theorem asic_12gxh_liability_depends_on_notGiven :
+    (asic_12gxh_liability false false false = false) ∧
+      asic_12gxh_liability false true false = true := by constructor <;> rfl
+theorem asic_12gxh_liability_depends_on_withdrawn :
+    (asic_12gxh_liability false false false = false) ∧
+      asic_12gxh_liability false false true = true := by constructor <;> rfl
+theorem asic_12gxh_liability_rejecting_assignment :
+    asic_12gxh_liability false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The Subdivision does not require a notice for a covered alleged contravention.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GB — Infringement notices / section 12GXH Effect of this Subdivision.
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: c17c4cf5bf5df54ebf9a202f67b2178d728ecd79802438d54411699ceeb4ee0e. -/
+def asic_12gxh_notice_optional (coveredAllegation : Bool) : Bool :=
+  coveredAllegation
+theorem asic_12gxh_notice_optional_satisfying_assignment :
+    asic_12gxh_notice_optional true = true := rfl
+theorem asic_12gxh_notice_optional_depends_on_coveredAllegation :
+    (asic_12gxh_notice_optional false = false) ∧
+      asic_12gxh_notice_optional true = true := by constructor <;> rfl
+theorem asic_12gxh_notice_optional_rejecting_assignment :
+    asic_12gxh_notice_optional false = false := rfl
+
+/- Reviewed on 2026-12-18. The Subdivision does not prevent two or more notices for a covered alleged contravention.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GB — Infringement notices / section 12GXH Effect of this Subdivision.
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: c17c4cf5bf5df54ebf9a202f67b2178d728ecd79802438d54411699ceeb4ee0e. -/
+def asic_12gxh_multiple_notices (coveredAllegation : Bool) : Bool :=
+  coveredAllegation
+theorem asic_12gxh_multiple_notices_satisfying_assignment :
+    asic_12gxh_multiple_notices true = true := rfl
+theorem asic_12gxh_multiple_notices_depends_on_coveredAllegation :
+    (asic_12gxh_multiple_notices false = false) ∧
+      asic_12gxh_multiple_notices true = true := by constructor <;> rfl
+theorem asic_12gxh_multiple_notices_rejecting_assignment :
+    asic_12gxh_multiple_notices false = false := rfl
+
+/- Reviewed on 2026-12-18. The Court retains discretion to determine the penalty for a person found to have contravened a covered provision.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GB — Infringement notices / section 12GXH Effect of this Subdivision.
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: c17c4cf5bf5df54ebf9a202f67b2178d728ecd79802438d54411699ceeb4ee0e. -/
+def asic_12gxh_discretion (courtFoundContravention : Bool) : Bool :=
+  courtFoundContravention
+theorem asic_12gxh_discretion_satisfying_assignment :
+    asic_12gxh_discretion true = true := rfl
+theorem asic_12gxh_discretion_depends_on_courtFoundContravention :
+    (asic_12gxh_discretion false = false) ∧
+      asic_12gxh_discretion true = true := by constructor <;> rfl
+theorem asic_12gxh_discretion_rejecting_assignment :
+    asic_12gxh_discretion false = false := rfl
+
 def asic_12da_base_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
     match inputs with
@@ -7431,5 +8364,497 @@ theorem asic_12gv_leave_input_assignments_are_distinct : (booleanAssignments 2).
 theorem asic_12gv_leave_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
 theorem asic_12gv_leave_truth_table_true_count : booleanTrueCount asic_12gv_leave_truth_table = 1 := by decide
 theorem asic_12gv_leave_truth_table_false_count : booleanFalseCount asic_12gv_leave_truth_table = 3 := by decide
+
+def asic_12gw_vicarious_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [apportionableClaim, otherPersonLiable, vicariousBasis] =>
+        asic_12gw_vicarious apportionableClaim otherPersonLiable vicariousBasis
+    | _ => false)
+theorem asic_12gw_vicarious_truth_table_row_count : asic_12gw_vicarious_truth_table.length = 8 := by simp [asic_12gw_vicarious_truth_table, booleanAssignments_length]
+theorem asic_12gw_vicarious_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_12gw_vicarious_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_12gw_vicarious_truth_table_true_count : booleanTrueCount asic_12gw_vicarious_truth_table = 1 := by decide
+theorem asic_12gw_vicarious_truth_table_false_count : booleanFalseCount asic_12gw_vicarious_truth_table = 7 := by decide
+
+def asic_12gw_partner_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [apportionableClaim, partner, otherPartnerLiable] =>
+        asic_12gw_partner apportionableClaim partner otherPartnerLiable
+    | _ => false)
+theorem asic_12gw_partner_truth_table_row_count : asic_12gw_partner_truth_table.length = 8 := by simp [asic_12gw_partner_truth_table, booleanAssignments_length]
+theorem asic_12gw_partner_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_12gw_partner_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_12gw_partner_truth_table_true_count : booleanTrueCount asic_12gw_partner_truth_table = 1 := by decide
+theorem asic_12gw_partner_truth_table_false_count : booleanFalseCount asic_12gw_partner_truth_table = 7 := by decide
+
+def asic_12gw_other_act_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [otherActImposesSeveral, otherwiseApportionable] =>
+        asic_12gw_other_act otherActImposesSeveral otherwiseApportionable
+    | _ => false)
+theorem asic_12gw_other_act_truth_table_row_count : asic_12gw_other_act_truth_table.length = 4 := by simp [asic_12gw_other_act_truth_table, booleanAssignments_length]
+theorem asic_12gw_other_act_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_12gw_other_act_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_12gw_other_act_truth_table_true_count : booleanTrueCount asic_12gw_other_act_truth_table = 1 := by decide
+theorem asic_12gw_other_act_truth_table_false_count : booleanFalseCount asic_12gw_other_act_truth_table = 3 := by decide
+
+def asic_12gx_issue_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [reasonableBelief, coveredProvision, person] =>
+        asic_12gx_issue reasonableBelief coveredProvision person
+    | _ => false)
+theorem asic_12gx_issue_truth_table_row_count : asic_12gx_issue_truth_table.length = 8 := by simp [asic_12gx_issue_truth_table, booleanAssignments_length]
+theorem asic_12gx_issue_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_12gx_issue_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_12gx_issue_truth_table_true_count : booleanTrueCount asic_12gx_issue_truth_table = 1 := by decide
+theorem asic_12gx_issue_truth_table_false_count : booleanFalseCount asic_12gx_issue_truth_table = 7 := by decide
+
+def asic_12gx_time_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [withinTwelveMonths] =>
+        asic_12gx_time withinTwelveMonths
+    | _ => false)
+theorem asic_12gx_time_truth_table_row_count : asic_12gx_time_truth_table.length = 2 := by simp [asic_12gx_time_truth_table, booleanAssignments_length]
+theorem asic_12gx_time_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem asic_12gx_time_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem asic_12gx_time_truth_table_true_count : booleanTrueCount asic_12gx_time_truth_table = 1 := by decide
+theorem asic_12gx_time_truth_table_false_count : booleanFalseCount asic_12gx_time_truth_table = 1 := by decide
+
+def asic_12gx_single_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [singleContravention, singleProvision] =>
+        asic_12gx_single singleContravention singleProvision
+    | _ => false)
+theorem asic_12gx_single_truth_table_row_count : asic_12gx_single_truth_table.length = 4 := by simp [asic_12gx_single_truth_table, booleanAssignments_length]
+theorem asic_12gx_single_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_12gx_single_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_12gx_single_truth_table_true_count : booleanTrueCount asic_12gx_single_truth_table = 1 := by decide
+theorem asic_12gx_single_truth_table_false_count : booleanFalseCount asic_12gx_single_truth_table = 3 := by decide
+
+def asic_12gx_multiple_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [singleProvision, timeBoundDuty, failureOrRefusal, moreThanOneDay, eachDayConstitutesContravention] =>
+        asic_12gx_multiple singleProvision timeBoundDuty failureOrRefusal moreThanOneDay eachDayConstitutesContravention
+    | _ => false)
+theorem asic_12gx_multiple_truth_table_row_count : asic_12gx_multiple_truth_table.length = 32 := by simp [asic_12gx_multiple_truth_table, booleanAssignments_length]
+theorem asic_12gx_multiple_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem asic_12gx_multiple_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem asic_12gx_multiple_truth_table_true_count : booleanTrueCount asic_12gx_multiple_truth_table = 1 := by decide
+theorem asic_12gx_multiple_truth_table_false_count : booleanFalseCount asic_12gx_multiple_truth_table = 31 := by decide
+
+def asic_12gx_offence_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [offenceProvision, civilPenaltyProvision] =>
+        asic_12gx_offence offenceProvision civilPenaltyProvision
+    | _ => false)
+theorem asic_12gx_offence_truth_table_row_count : asic_12gx_offence_truth_table.length = 4 := by simp [asic_12gx_offence_truth_table, booleanAssignments_length]
+theorem asic_12gx_offence_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_12gx_offence_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_12gx_offence_truth_table_true_count : booleanTrueCount asic_12gx_offence_truth_table = 1 := by decide
+theorem asic_12gx_offence_truth_table_false_count : booleanFalseCount asic_12gx_offence_truth_table = 3 := by decide
+
+def asic_12gxa_covered_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [subdivisionC, subdivisionD, subdivisionDA, subdivisionGC, excludedD] =>
+        asic_12gxa_covered subdivisionC subdivisionD subdivisionDA subdivisionGC excludedD
+    | _ => false)
+theorem asic_12gxa_covered_truth_table_row_count : asic_12gxa_covered_truth_table.length = 32 := by simp [asic_12gxa_covered_truth_table, booleanAssignments_length]
+theorem asic_12gxa_covered_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem asic_12gxa_covered_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem asic_12gxa_covered_truth_table_true_count : booleanTrueCount asic_12gxa_covered_truth_table = 29 := by decide
+theorem asic_12gxa_covered_truth_table_false_count : booleanFalseCount asic_12gxa_covered_truth_table = 3 := by decide
+
+def asic_12gxb_identify_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [uniqueNumber, dayGiven, recipientName, issuerName, issuerContact] =>
+        asic_12gxb_identify uniqueNumber dayGiven recipientName issuerName issuerContact
+    | _ => false)
+theorem asic_12gxb_identify_truth_table_row_count : asic_12gxb_identify_truth_table.length = 32 := by simp [asic_12gxb_identify_truth_table, booleanAssignments_length]
+theorem asic_12gxb_identify_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem asic_12gxb_identify_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem asic_12gxb_identify_truth_table_true_count : booleanTrueCount asic_12gxb_identify_truth_table = 1 := by decide
+theorem asic_12gxb_identify_truth_table_false_count : booleanFalseCount asic_12gxb_identify_truth_table = 31 := by decide
+
+def asic_12gxb_allegation_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [briefDetails, provision, maximumPenalty, day, place, timeIfKnown] =>
+        asic_12gxb_allegation briefDetails provision maximumPenalty day place timeIfKnown
+    | _ => false)
+theorem asic_12gxb_allegation_truth_table_row_count : asic_12gxb_allegation_truth_table.length = 64 := by simp [asic_12gxb_allegation_truth_table, booleanAssignments_length]
+theorem asic_12gxb_allegation_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem asic_12gxb_allegation_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem asic_12gxb_allegation_truth_table_true_count : booleanTrueCount asic_12gxb_allegation_truth_table = 1 := by decide
+theorem asic_12gxb_allegation_truth_table_false_count : booleanFalseCount asic_12gxb_allegation_truth_table = 63 := by decide
+
+def asic_12gxb_payment_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [amount, paymentMethod, periodStatement, paymentEffect, nonAdmission, extensionOrInstalment] =>
+        asic_12gxb_payment amount paymentMethod periodStatement paymentEffect nonAdmission extensionOrInstalment
+    | _ => false)
+theorem asic_12gxb_payment_truth_table_row_count : asic_12gxb_payment_truth_table.length = 64 := by simp [asic_12gxb_payment_truth_table, booleanAssignments_length]
+theorem asic_12gxb_payment_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem asic_12gxb_payment_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem asic_12gxb_payment_truth_table_true_count : booleanTrueCount asic_12gxb_payment_truth_table = 1 := by decide
+theorem asic_12gxb_payment_truth_table_false_count : booleanFalseCount asic_12gxb_payment_truth_table = 63 := by decide
+
+def asic_12gxb_withdrawal_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [nonPaymentEffect, withdrawalMethod, withdrawalEffect, representationsRight] =>
+        asic_12gxb_withdrawal nonPaymentEffect withdrawalMethod withdrawalEffect representationsRight
+    | _ => false)
+theorem asic_12gxb_withdrawal_truth_table_row_count : asic_12gxb_withdrawal_truth_table.length = 16 := by simp [asic_12gxb_withdrawal_truth_table, booleanAssignments_length]
+theorem asic_12gxb_withdrawal_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem asic_12gxb_withdrawal_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem asic_12gxb_withdrawal_truth_table_true_count : booleanTrueCount asic_12gxb_withdrawal_truth_table = 1 := by decide
+theorem asic_12gxb_withdrawal_truth_table_false_count : booleanFalseCount asic_12gxb_withdrawal_truth_table = 15 := by decide
+
+def asic_12gxc_extension_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [extensionGranted] =>
+        asic_12gxc_extension extensionGranted
+    | _ => false)
+theorem asic_12gxc_extension_truth_table_row_count : asic_12gxc_extension_truth_table.length = 2 := by simp [asic_12gxc_extension_truth_table, booleanAssignments_length]
+theorem asic_12gxc_extension_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem asic_12gxc_extension_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem asic_12gxc_extension_truth_table_true_count : booleanTrueCount asic_12gxc_extension_truth_table = 1 := by decide
+theorem asic_12gxc_extension_truth_table_false_count : booleanFalseCount asic_12gxc_extension_truth_table = 1 := by decide
+
+def asic_12gxc_instalments_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [arrangementMade] =>
+        asic_12gxc_instalments arrangementMade
+    | _ => false)
+theorem asic_12gxc_instalments_truth_table_row_count : asic_12gxc_instalments_truth_table.length = 2 := by simp [asic_12gxc_instalments_truth_table, booleanAssignments_length]
+theorem asic_12gxc_instalments_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem asic_12gxc_instalments_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem asic_12gxc_instalments_truth_table_true_count : booleanTrueCount asic_12gxc_instalments_truth_table = 1 := by decide
+theorem asic_12gxc_instalments_truth_table_false_count : booleanFalseCount asic_12gxc_instalments_truth_table = 1 := by decide
+
+def asic_12gxc_refusal_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [extensionRefused] =>
+        asic_12gxc_refusal extensionRefused
+    | _ => false)
+theorem asic_12gxc_refusal_truth_table_row_count : asic_12gxc_refusal_truth_table.length = 2 := by simp [asic_12gxc_refusal_truth_table, booleanAssignments_length]
+theorem asic_12gxc_refusal_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem asic_12gxc_refusal_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem asic_12gxc_refusal_truth_table_true_count : booleanTrueCount asic_12gxc_refusal_truth_table = 1 := by decide
+theorem asic_12gxc_refusal_truth_table_false_count : booleanFalseCount asic_12gxc_refusal_truth_table = 1 := by decide
+
+def asic_12gxc_instalment_refusal_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [arrangementRefused] =>
+        asic_12gxc_instalment_refusal arrangementRefused
+    | _ => false)
+theorem asic_12gxc_instalment_refusal_truth_table_row_count : asic_12gxc_instalment_refusal_truth_table.length = 2 := by simp [asic_12gxc_instalment_refusal_truth_table, booleanAssignments_length]
+theorem asic_12gxc_instalment_refusal_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem asic_12gxc_instalment_refusal_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem asic_12gxc_instalment_refusal_truth_table_true_count : booleanTrueCount asic_12gxc_instalment_refusal_truth_table = 1 := by decide
+theorem asic_12gxc_instalment_refusal_truth_table_false_count : booleanFalseCount asic_12gxc_instalment_refusal_truth_table = 1 := by decide
+
+def asic_12gxc_withdrawal_refusal_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [withdrawalRefused] =>
+        asic_12gxc_withdrawal_refusal withdrawalRefused
+    | _ => false)
+theorem asic_12gxc_withdrawal_refusal_truth_table_row_count : asic_12gxc_withdrawal_refusal_truth_table.length = 2 := by simp [asic_12gxc_withdrawal_refusal_truth_table, booleanAssignments_length]
+theorem asic_12gxc_withdrawal_refusal_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem asic_12gxc_withdrawal_refusal_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem asic_12gxc_withdrawal_refusal_truth_table_true_count : booleanTrueCount asic_12gxc_withdrawal_refusal_truth_table = 1 := by decide
+theorem asic_12gxc_withdrawal_refusal_truth_table_false_count : booleanFalseCount asic_12gxc_withdrawal_refusal_truth_table = 1 := by decide
+
+def asic_12gxd_apply_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [noticeGiven, duringPaymentPeriod] =>
+        asic_12gxd_apply noticeGiven duringPaymentPeriod
+    | _ => false)
+theorem asic_12gxd_apply_truth_table_row_count : asic_12gxd_apply_truth_table.length = 4 := by simp [asic_12gxd_apply_truth_table, booleanAssignments_length]
+theorem asic_12gxd_apply_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_12gxd_apply_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_12gxd_apply_truth_table_true_count : booleanTrueCount asic_12gxd_apply_truth_table = 1 := by decide
+theorem asic_12gxd_apply_truth_table_false_count : booleanFalseCount asic_12gxd_apply_truth_table = 3 := by decide
+
+def asic_12gxd_extend_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [inWriting, applicationMade, ownInitiative] =>
+        asic_12gxd_extend inWriting applicationMade ownInitiative
+    | _ => false)
+theorem asic_12gxd_extend_truth_table_row_count : asic_12gxd_extend_truth_table.length = 8 := by simp [asic_12gxd_extend_truth_table, booleanAssignments_length]
+theorem asic_12gxd_extend_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_12gxd_extend_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_12gxd_extend_truth_table_true_count : booleanTrueCount asic_12gxd_extend_truth_table = 3 := by decide
+theorem asic_12gxd_extend_truth_table_false_count : booleanFalseCount asic_12gxd_extend_truth_table = 5 := by decide
+
+def asic_12gxd_deemed_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [validApplication, compliedWithin14Days] =>
+        asic_12gxd_deemed validApplication compliedWithin14Days
+    | _ => false)
+theorem asic_12gxd_deemed_truth_table_row_count : asic_12gxd_deemed_truth_table.length = 4 := by simp [asic_12gxd_deemed_truth_table, booleanAssignments_length]
+theorem asic_12gxd_deemed_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_12gxd_deemed_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_12gxd_deemed_truth_table_true_count : booleanTrueCount asic_12gxd_deemed_truth_table = 1 := by decide
+theorem asic_12gxd_deemed_truth_table_false_count : booleanFalseCount asic_12gxd_deemed_truth_table = 3 := by decide
+
+def asic_12gxe_apply_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [noticeGiven, within28Days] =>
+        asic_12gxe_apply noticeGiven within28Days
+    | _ => false)
+theorem asic_12gxe_apply_truth_table_row_count : asic_12gxe_apply_truth_table.length = 4 := by simp [asic_12gxe_apply_truth_table, booleanAssignments_length]
+theorem asic_12gxe_apply_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_12gxe_apply_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_12gxe_apply_truth_table_true_count : booleanTrueCount asic_12gxe_apply_truth_table = 1 := by decide
+theorem asic_12gxe_apply_truth_table_false_count : booleanFalseCount asic_12gxe_apply_truth_table = 3 := by decide
+
+def asic_12gxe_arrange_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [inWriting, applicationMade, ownInitiative] =>
+        asic_12gxe_arrange inWriting applicationMade ownInitiative
+    | _ => false)
+theorem asic_12gxe_arrange_truth_table_row_count : asic_12gxe_arrange_truth_table.length = 8 := by simp [asic_12gxe_arrange_truth_table, booleanAssignments_length]
+theorem asic_12gxe_arrange_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_12gxe_arrange_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_12gxe_arrange_truth_table_true_count : booleanTrueCount asic_12gxe_arrange_truth_table = 3 := by decide
+theorem asic_12gxe_arrange_truth_table_false_count : booleanFalseCount asic_12gxe_arrange_truth_table = 5 := by decide
+
+def asic_12gxe_notify_truth_table : List Bool :=
+  (booleanAssignments 7).map (fun inputs =>
+    match inputs with
+    | [validApplication, decision, notified, inWriting, granted, dates, amounts] =>
+        asic_12gxe_notify validApplication decision notified inWriting granted dates amounts
+    | _ => false)
+theorem asic_12gxe_notify_truth_table_row_count : asic_12gxe_notify_truth_table.length = 128 := by simp [asic_12gxe_notify_truth_table, booleanAssignments_length]
+theorem asic_12gxe_notify_input_assignments_are_distinct : (booleanAssignments 7).Nodup := booleanAssignments_nodup 7
+theorem asic_12gxe_notify_input_rows_have_expected_width : (booleanAssignments 7).all (fun row => row.length == 7) = true := booleanAssignments_width_all 7
+theorem asic_12gxe_notify_truth_table_true_count : booleanTrueCount asic_12gxe_notify_truth_table = 5 := by decide
+theorem asic_12gxe_notify_truth_table_false_count : booleanFalseCount asic_12gxe_notify_truth_table = 123 := by decide
+
+def asic_12gxe_deemed_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [validApplication, compliedWithin14Days] =>
+        asic_12gxe_deemed validApplication compliedWithin14Days
+    | _ => false)
+theorem asic_12gxe_deemed_truth_table_row_count : asic_12gxe_deemed_truth_table.length = 4 := by simp [asic_12gxe_deemed_truth_table, booleanAssignments_length]
+theorem asic_12gxe_deemed_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_12gxe_deemed_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_12gxe_deemed_truth_table_true_count : booleanTrueCount asic_12gxe_deemed_truth_table = 1 := by decide
+theorem asic_12gxe_deemed_truth_table_false_count : booleanFalseCount asic_12gxe_deemed_truth_table = 3 := by decide
+
+def asic_12gxe_refund_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [notAllPaid, prosecuted, penaltyProceedings] =>
+        asic_12gxe_refund notAllPaid prosecuted penaltyProceedings
+    | _ => false)
+theorem asic_12gxe_refund_truth_table_row_count : asic_12gxe_refund_truth_table.length = 8 := by simp [asic_12gxe_refund_truth_table, booleanAssignments_length]
+theorem asic_12gxe_refund_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_12gxe_refund_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_12gxe_refund_truth_table_true_count : booleanTrueCount asic_12gxe_refund_truth_table = 3 := by decide
+theorem asic_12gxe_refund_truth_table_false_count : booleanFalseCount asic_12gxe_refund_truth_table = 5 := by decide
+
+def asic_12gxf_represent_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [noticeGiven, written, within28Days] =>
+        asic_12gxf_represent noticeGiven written within28Days
+    | _ => false)
+theorem asic_12gxf_represent_truth_table_row_count : asic_12gxf_represent_truth_table.length = 8 := by simp [asic_12gxf_represent_truth_table, booleanAssignments_length]
+theorem asic_12gxf_represent_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_12gxf_represent_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_12gxf_represent_truth_table_true_count : booleanTrueCount asic_12gxf_represent_truth_table = 1 := by decide
+theorem asic_12gxf_represent_truth_table_false_count : booleanFalseCount asic_12gxf_represent_truth_table = 7 := by decide
+
+def asic_12gxf_withdraw_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [representationsMade, ownInitiative] =>
+        asic_12gxf_withdraw representationsMade ownInitiative
+    | _ => false)
+theorem asic_12gxf_withdraw_truth_table_row_count : asic_12gxf_withdraw_truth_table.length = 4 := by simp [asic_12gxf_withdraw_truth_table, booleanAssignments_length]
+theorem asic_12gxf_withdraw_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_12gxf_withdraw_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_12gxf_withdraw_truth_table_true_count : booleanTrueCount asic_12gxf_withdraw_truth_table = 3 := by decide
+theorem asic_12gxf_withdraw_truth_table_false_count : booleanFalseCount asic_12gxf_withdraw_truth_table = 1 := by decide
+
+def asic_12gxf_consider_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [writtenRepresentations] =>
+        asic_12gxf_consider writtenRepresentations
+    | _ => false)
+theorem asic_12gxf_consider_truth_table_row_count : asic_12gxf_consider_truth_table.length = 2 := by simp [asic_12gxf_consider_truth_table, booleanAssignments_length]
+theorem asic_12gxf_consider_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem asic_12gxf_consider_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem asic_12gxf_consider_truth_table_true_count : booleanTrueCount asic_12gxf_consider_truth_table = 1 := by decide
+theorem asic_12gxf_consider_truth_table_false_count : booleanFalseCount asic_12gxf_consider_truth_table = 1 := by decide
+
+def asic_12gxf_deemed_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [validRepresentations, compliedWithin14Days] =>
+        asic_12gxf_deemed validRepresentations compliedWithin14Days
+    | _ => false)
+theorem asic_12gxf_deemed_truth_table_row_count : asic_12gxf_deemed_truth_table.length = 4 := by simp [asic_12gxf_deemed_truth_table, booleanAssignments_length]
+theorem asic_12gxf_deemed_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_12gxf_deemed_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_12gxf_deemed_truth_table_true_count : booleanTrueCount asic_12gxf_deemed_truth_table = 1 := by decide
+theorem asic_12gxf_deemed_truth_table_false_count : booleanFalseCount asic_12gxf_deemed_truth_table = 3 := by decide
+
+def asic_12gxf_notice_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [name, address, dayGiven, number, withdrawn, consequences] =>
+        asic_12gxf_notice name address dayGiven number withdrawn consequences
+    | _ => false)
+theorem asic_12gxf_notice_truth_table_row_count : asic_12gxf_notice_truth_table.length = 64 := by simp [asic_12gxf_notice_truth_table, booleanAssignments_length]
+theorem asic_12gxf_notice_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem asic_12gxf_notice_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem asic_12gxf_notice_truth_table_true_count : booleanTrueCount asic_12gxf_notice_truth_table = 1 := by decide
+theorem asic_12gxf_notice_truth_table_false_count : booleanFalseCount asic_12gxf_notice_truth_table = 63 := by decide
+
+def asic_12gxf_refund_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [withdrawn, alreadyPaid] =>
+        asic_12gxf_refund withdrawn alreadyPaid
+    | _ => false)
+theorem asic_12gxf_refund_truth_table_row_count : asic_12gxf_refund_truth_table.length = 4 := by simp [asic_12gxf_refund_truth_table, booleanAssignments_length]
+theorem asic_12gxf_refund_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_12gxf_refund_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_12gxf_refund_truth_table_true_count : booleanTrueCount asic_12gxf_refund_truth_table = 1 := by decide
+theorem asic_12gxf_refund_truth_table_false_count : booleanFalseCount asic_12gxf_refund_truth_table = 3 := by decide
+
+def asic_12gxg_effect_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [paidFull, beforeEnd, withdrawn] =>
+        asic_12gxg_effect paidFull beforeEnd withdrawn
+    | _ => false)
+theorem asic_12gxg_effect_truth_table_row_count : asic_12gxg_effect_truth_table.length = 8 := by simp [asic_12gxg_effect_truth_table, booleanAssignments_length]
+theorem asic_12gxg_effect_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_12gxg_effect_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_12gxg_effect_truth_table_true_count : booleanTrueCount asic_12gxg_effect_truth_table = 1 := by decide
+theorem asic_12gxg_effect_truth_table_false_count : booleanFalseCount asic_12gxg_effect_truth_table = 7 := by decide
+
+def asic_12gxg_prosecution_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [effectivePayment, offenceProvision] =>
+        asic_12gxg_prosecution effectivePayment offenceProvision
+    | _ => false)
+theorem asic_12gxg_prosecution_truth_table_row_count : asic_12gxg_prosecution_truth_table.length = 4 := by simp [asic_12gxg_prosecution_truth_table, booleanAssignments_length]
+theorem asic_12gxg_prosecution_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_12gxg_prosecution_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_12gxg_prosecution_truth_table_true_count : booleanTrueCount asic_12gxg_prosecution_truth_table = 1 := by decide
+theorem asic_12gxg_prosecution_truth_table_false_count : booleanFalseCount asic_12gxg_prosecution_truth_table = 3 := by decide
+
+def asic_12gxg_penalty_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [effectivePayment, civilPenaltyProvision] =>
+        asic_12gxg_penalty effectivePayment civilPenaltyProvision
+    | _ => false)
+theorem asic_12gxg_penalty_truth_table_row_count : asic_12gxg_penalty_truth_table.length = 4 := by simp [asic_12gxg_penalty_truth_table, booleanAssignments_length]
+theorem asic_12gxg_penalty_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_12gxg_penalty_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_12gxg_penalty_truth_table_true_count : booleanTrueCount asic_12gxg_penalty_truth_table = 1 := by decide
+theorem asic_12gxg_penalty_truth_table_false_count : booleanFalseCount asic_12gxg_penalty_truth_table = 3 := by decide
+
+def asic_12gxg_no_admission_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [effectivePayment] =>
+        asic_12gxg_no_admission effectivePayment
+    | _ => false)
+theorem asic_12gxg_no_admission_truth_table_row_count : asic_12gxg_no_admission_truth_table.length = 2 := by simp [asic_12gxg_no_admission_truth_table, booleanAssignments_length]
+theorem asic_12gxg_no_admission_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem asic_12gxg_no_admission_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem asic_12gxg_no_admission_truth_table_true_count : booleanTrueCount asic_12gxg_no_admission_truth_table = 1 := by decide
+theorem asic_12gxg_no_admission_truth_table_false_count : booleanFalseCount asic_12gxg_no_admission_truth_table = 1 := by decide
+
+def asic_12gxg_no_conviction_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [effectivePayment, offenceProvision] =>
+        asic_12gxg_no_conviction effectivePayment offenceProvision
+    | _ => false)
+theorem asic_12gxg_no_conviction_truth_table_row_count : asic_12gxg_no_conviction_truth_table.length = 4 := by simp [asic_12gxg_no_conviction_truth_table, booleanAssignments_length]
+theorem asic_12gxg_no_conviction_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_12gxg_no_conviction_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_12gxg_no_conviction_truth_table_true_count : booleanTrueCount asic_12gxg_no_conviction_truth_table = 1 := by decide
+theorem asic_12gxg_no_conviction_truth_table_false_count : booleanFalseCount asic_12gxg_no_conviction_truth_table = 3 := by decide
+
+def asic_12gxh_liability_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [notComplied, notGiven, withdrawn] =>
+        asic_12gxh_liability notComplied notGiven withdrawn
+    | _ => false)
+theorem asic_12gxh_liability_truth_table_row_count : asic_12gxh_liability_truth_table.length = 8 := by simp [asic_12gxh_liability_truth_table, booleanAssignments_length]
+theorem asic_12gxh_liability_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_12gxh_liability_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_12gxh_liability_truth_table_true_count : booleanTrueCount asic_12gxh_liability_truth_table = 7 := by decide
+theorem asic_12gxh_liability_truth_table_false_count : booleanFalseCount asic_12gxh_liability_truth_table = 1 := by decide
+
+def asic_12gxh_notice_optional_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [coveredAllegation] =>
+        asic_12gxh_notice_optional coveredAllegation
+    | _ => false)
+theorem asic_12gxh_notice_optional_truth_table_row_count : asic_12gxh_notice_optional_truth_table.length = 2 := by simp [asic_12gxh_notice_optional_truth_table, booleanAssignments_length]
+theorem asic_12gxh_notice_optional_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem asic_12gxh_notice_optional_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem asic_12gxh_notice_optional_truth_table_true_count : booleanTrueCount asic_12gxh_notice_optional_truth_table = 1 := by decide
+theorem asic_12gxh_notice_optional_truth_table_false_count : booleanFalseCount asic_12gxh_notice_optional_truth_table = 1 := by decide
+
+def asic_12gxh_multiple_notices_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [coveredAllegation] =>
+        asic_12gxh_multiple_notices coveredAllegation
+    | _ => false)
+theorem asic_12gxh_multiple_notices_truth_table_row_count : asic_12gxh_multiple_notices_truth_table.length = 2 := by simp [asic_12gxh_multiple_notices_truth_table, booleanAssignments_length]
+theorem asic_12gxh_multiple_notices_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem asic_12gxh_multiple_notices_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem asic_12gxh_multiple_notices_truth_table_true_count : booleanTrueCount asic_12gxh_multiple_notices_truth_table = 1 := by decide
+theorem asic_12gxh_multiple_notices_truth_table_false_count : booleanFalseCount asic_12gxh_multiple_notices_truth_table = 1 := by decide
+
+def asic_12gxh_discretion_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [courtFoundContravention] =>
+        asic_12gxh_discretion courtFoundContravention
+    | _ => false)
+theorem asic_12gxh_discretion_truth_table_row_count : asic_12gxh_discretion_truth_table.length = 2 := by simp [asic_12gxh_discretion_truth_table, booleanAssignments_length]
+theorem asic_12gxh_discretion_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem asic_12gxh_discretion_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem asic_12gxh_discretion_truth_table_true_count : booleanTrueCount asic_12gxh_discretion_truth_table = 1 := by decide
+theorem asic_12gxh_discretion_truth_table_false_count : booleanFalseCount asic_12gxh_discretion_truth_table = 1 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

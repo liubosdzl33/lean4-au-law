@@ -5062,3 +5062,11 @@ exclude an intentional or fraudulent concurrent wrongdoer from the
 section 12GR limit, require the specified judgment for contribution
 protection, and screen aggregate compensation and prior-party joinder.
 The checks use supplied findings and do not establish a statutory contradiction.
+## ASIC infringement notices
+
+The [infringement model](../docs/ASIC_INFRINGEMENT_NOTICES.md) adds sections
+12GW and 12GX–12GXH. The [interaction checks](rule_conflict_checks.json)
+exclude withdrawn notices from the payment discharge and require the
+specified conditions for instalment and withdrawal refunds. The ordinary
+and repeated-failure screens can coincide on supplied facts. These checks
+do not establish that a particular notice is valid.

@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "5ecf92327ca7dee1cb60bcbbed1a600e8d58f372121a43763c4a9a210de9a378",
+  "scenarios_sha256": "99b1ebf86fc49767b0a1ba2bc6811283407ee7a330bd9484f3e3a857d7c282d6",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -18912,6 +18912,97 @@
           "source_key": "australian-securities-and-investments-commission-act-2001",
           "provision": "12GV",
           "sha256": "ec8f271fb08a98255a93e7cdae3c64b98f7caa14d34391405650cea34b8d0b8c"
+        }
+      ]
+    },
+    {
+      "id": "asic-12gxg-withdrawal",
+      "interpretation": "Withdrawal prevents the section 12GXG payment effect.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_12gxg_effect",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "12GXG",
+          "sha256": "9fb7385f22deee841f4253f603b13ff6b04d64ddcc3ccfb6ee1833038713fb91"
+        }
+      ]
+    },
+    {
+      "id": "asic-12gx-single-multiple",
+      "interpretation": "The daily exception and ordinary screen can coincide on supplied facts.",
+      "expect": "overlap",
+      "assignments": 64,
+      "enabled": 16,
+      "barred": 2,
+      "overlap": 1,
+      "witnesses": [
+        {
+          "single": true,
+          "same": true,
+          "timed": true,
+          "failure": true,
+          "days": true,
+          "each": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_12gx_multiple",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "12GX",
+          "sha256": "0ba5624f58f0ca6aeb1252ac137afee1387c2da5045f3c6dc88ed9da9cc807f5"
+        },
+        {
+          "id": "asic_12gx_single",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "12GX",
+          "sha256": "4ebca9b228548a5c2662a2ee6d94483d444d89e5693399adf4d9c0ac9c030f3c"
+        }
+      ]
+    },
+    {
+      "id": "asic-12gxe-refund",
+      "interpretation": "The instalment refund rule requires incomplete payment.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 6,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_12gxe_refund",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "12GXE",
+          "sha256": "6d140c4de20cc4f59be0ee25190578071409ebf95bc25fa87791f3f7cf56b2aa"
+        }
+      ]
+    },
+    {
+      "id": "asic-12gxf-refund",
+      "interpretation": "The withdrawal refund requires withdrawal.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_12gxf_refund",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "12GXF",
+          "sha256": "5dc82c2ce7efacae448a9ee4627538b28b3265ad0551170f270734b6942ab488"
         }
       ]
     }

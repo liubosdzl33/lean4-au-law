@@ -1,0 +1,146 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "12GXC",
+  "provision_key": "v3:641b7c03f1c89d0670d11ed920330ed2d7c2adceef6664a8c59085809091bcf7",
+  "provision_sha256": "7efeb65b4fd28921787ca4312e99f3be567c491bf9f367e0a39470f68a770758",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "12GXC": {
+      "start": 0,
+      "end": 2399,
+      "sha256": "7efeb65b4fd28921787ca4312e99f3be567c491bf9f367e0a39470f68a770758"
+    },
+    "12GXC(1)": {
+      "start": 42,
+      "end": 251,
+      "sha256": "39a1025f46cf738dd5bec124779a4395c82d64fe770a5690b15f30817469de38"
+    },
+    "12GXC(2)": {
+      "start": 252,
+      "end": 363,
+      "sha256": "9bb665c56785ce5f6636752b8dd5d7fd6c0920b95422ae3aa595a3c5b09a4851"
+    },
+    "12GXC(3)": {
+      "start": 364,
+      "end": 869,
+      "sha256": "c4769b5712295e40a026c9318d3afc0bf974e77dd8f445c591f370ef3e5967b6"
+    },
+    "12GXC(4)": {
+      "start": 870,
+      "end": 1271,
+      "sha256": "ec2b9f4ea0be524468d4a3bb8d5d69360a8c9b2da2b02ff704e39131e1cff80a"
+    },
+    "12GXC(5)": {
+      "start": 1272,
+      "end": 1878,
+      "sha256": "89e1d56ab5d6c05a2e9b22131cdc3e99803bf9f3f545e44ff3b10b08aac05afb"
+    },
+    "12GXC(6)": {
+      "start": 1879,
+      "end": 2399,
+      "sha256": "ba45d732660b772ef8af888fdd0bed9af25e421d80b7611f50f6ca8f4a34ef9c"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_12gxc_days",
+      "kind": "reviewed_natural_constant",
+      "subsection": "1",
+      "value": 28,
+      "unit": "days",
+      "review_note": "The usual period begins the day after notice and continues 28 days.",
+      "passage_ids": [
+        "12GXC(1)"
+      ]
+    },
+    {
+      "id": "asic_12gxc_refusal_days",
+      "kind": "reviewed_natural_constant",
+      "subsection": "3",
+      "value": 7,
+      "unit": "days",
+      "review_note": "The refusal endpoint includes seven days after notice or deemed refusal.",
+      "passage_ids": [
+        "12GXC(3)"
+      ]
+    },
+    {
+      "id": "asic_12gxc_extension",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "extensionGranted"
+      ],
+      "formula": {
+        "var": "extensionGranted"
+      },
+      "review_note": "An extension under 12GXD sets the period as extended.",
+      "passage_ids": [
+        "12GXC(2)"
+      ]
+    },
+    {
+      "id": "asic_12gxc_instalments",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "arrangementMade"
+      ],
+      "formula": {
+        "var": "arrangementMade"
+      },
+      "review_note": "The period ends at the earlier of the final instalment deadline and the missed instalment deadline.",
+      "passage_ids": [
+        "12GXC(4)"
+      ]
+    },
+    {
+      "id": "asic_12gxc_refusal",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "extensionRefused"
+      ],
+      "formula": {
+        "var": "extensionRefused"
+      },
+      "review_note": "Refusal of an extension uses the latest of the specified dates.",
+      "passage_ids": [
+        "12GXC(3)"
+      ]
+    },
+    {
+      "id": "asic_12gxc_instalment_refusal",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "arrangementRefused"
+      ],
+      "formula": {
+        "var": "arrangementRefused"
+      },
+      "review_note": "Refusal of instalments uses the latest of the specified dates.",
+      "passage_ids": [
+        "12GXC(5)"
+      ]
+    },
+    {
+      "id": "asic_12gxc_withdrawal_refusal",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "6",
+      "boolean_inputs": [
+        "withdrawalRefused"
+      ],
+      "formula": {
+        "var": "withdrawalRefused"
+      },
+      "review_note": "Refusal to withdraw uses the latest of the specified dates.",
+      "passage_ids": [
+        "12GXC(6)"
+      ]
+    }
+  ]
+}

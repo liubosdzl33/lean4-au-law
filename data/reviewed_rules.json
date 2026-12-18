@@ -166112,6 +166112,1350 @@
       "excerpt_sha256": "306551dcaaffc6b9a30e0b3f06c2c8b4bb7592c49c747e731da57e34befa8e79",
       "reviewed_on": "2026-12-18",
       "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GA — Proportionate liability for misleading and deceptive conduct / section 12GV Joining non ‑ party concurrent wrongdoer in the action"
+    },
+    {
+      "id": "asic_12gw_vicarious",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Subdivision does not prevent vicarious liability for another person’s proportion.",
+      "boolean_inputs": [
+        "apportionableClaim",
+        "otherPersonLiable",
+        "vicariousBasis"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "apportionableClaim"
+          },
+          {
+            "var": "otherPersonLiable"
+          },
+          {
+            "var": "vicariousBasis"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GW",
+      "provision_key": "v3:26155d364cefdc876417b588e03dd58d289708b635dc7a5b5455e3c00e6f2744",
+      "extractor_version": 5,
+      "excerpt_sha256": "34546c2c06d0d535e85ecc9b975bea22857718e905cca79b8995ca4124672f4f",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GA — Proportionate liability for misleading and deceptive conduct / section 12GW Application of Subdivision"
+    },
+    {
+      "id": "asic_12gw_partner",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Subdivision does not prevent a partner being severally liable for the other partner’s proportion.",
+      "boolean_inputs": [
+        "apportionableClaim",
+        "partner",
+        "otherPartnerLiable"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "apportionableClaim"
+          },
+          {
+            "var": "partner"
+          },
+          {
+            "var": "otherPartnerLiable"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GW",
+      "provision_key": "v3:26155d364cefdc876417b588e03dd58d289708b635dc7a5b5455e3c00e6f2744",
+      "extractor_version": 5,
+      "excerpt_sha256": "34546c2c06d0d535e85ecc9b975bea22857718e905cca79b8995ca4124672f4f",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GA — Proportionate liability for misleading and deceptive conduct / section 12GW Application of Subdivision"
+    },
+    {
+      "id": "asic_12gw_other_act",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The operation of another Act imposing several liability is unaffected to that extent.",
+      "boolean_inputs": [
+        "otherActImposesSeveral",
+        "otherwiseApportionable"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "otherActImposesSeveral"
+          },
+          {
+            "var": "otherwiseApportionable"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GW",
+      "provision_key": "v3:26155d364cefdc876417b588e03dd58d289708b635dc7a5b5455e3c00e6f2744",
+      "extractor_version": 5,
+      "excerpt_sha256": "34546c2c06d0d535e85ecc9b975bea22857718e905cca79b8995ca4124672f4f",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GA — Proportionate liability for misleading and deceptive conduct / section 12GW Application of Subdivision"
+    },
+    {
+      "id": "asic_12gx_issue",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "ASIC may give notice on reasonable grounds of a covered contravention.",
+      "boolean_inputs": [
+        "reasonableBelief",
+        "coveredProvision",
+        "person"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "reasonableBelief"
+          },
+          {
+            "var": "coveredProvision"
+          },
+          {
+            "var": "person"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GX",
+      "provision_key": "v3:4a1434ab5b407a797f52fca6e71ee10ed360a088d91d3d64021fbf2708927d5b",
+      "extractor_version": 5,
+      "excerpt_sha256": "d1bc7cc05749ae0ad27f90841b40f68b3f8d4e35c4eb460feeaf4e4aa7475d64",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GB — Infringement notices / section 12GX When an infringement notice may be given / subsection (1)"
+    },
+    {
+      "id": "asic_12gx_time",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Notice must be given within 12 months after the alleged contravention day.",
+      "boolean_inputs": [
+        "withinTwelveMonths"
+      ],
+      "formula": {
+        "var": "withinTwelveMonths"
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GX",
+      "provision_key": "v3:4a1434ab5b407a797f52fca6e71ee10ed360a088d91d3d64021fbf2708927d5b",
+      "extractor_version": 5,
+      "excerpt_sha256": "d1bc7cc05749ae0ad27f90841b40f68b3f8d4e35c4eb460feeaf4e4aa7475d64",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GB — Infringement notices / section 12GX When an infringement notice may be given / subsection (2)"
+    },
+    {
+      "id": "asic_12gx_single",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A single notice ordinarily relates to one contravention of one provision.",
+      "boolean_inputs": [
+        "singleContravention",
+        "singleProvision"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "singleContravention"
+          },
+          {
+            "var": "singleProvision"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GX",
+      "provision_key": "v3:4a1434ab5b407a797f52fca6e71ee10ed360a088d91d3d64021fbf2708927d5b",
+      "extractor_version": 5,
+      "excerpt_sha256": "d1bc7cc05749ae0ad27f90841b40f68b3f8d4e35c4eb460feeaf4e4aa7475d64",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GB — Infringement notices / section 12GX When an infringement notice may be given / subsection (3)"
+    },
+    {
+      "id": "asic_12gx_multiple",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Multiple contraventions may be combined only for the specified repeated daily failure of one time-bound duty.",
+      "boolean_inputs": [
+        "singleProvision",
+        "timeBoundDuty",
+        "failureOrRefusal",
+        "moreThanOneDay",
+        "eachDayConstitutesContravention"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "singleProvision"
+          },
+          {
+            "var": "timeBoundDuty"
+          },
+          {
+            "var": "failureOrRefusal"
+          },
+          {
+            "var": "moreThanOneDay"
+          },
+          {
+            "var": "eachDayConstitutesContravention"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GX",
+      "provision_key": "v3:4a1434ab5b407a797f52fca6e71ee10ed360a088d91d3d64021fbf2708927d5b",
+      "extractor_version": 5,
+      "excerpt_sha256": "d1bc7cc05749ae0ad27f90841b40f68b3f8d4e35c4eb460feeaf4e4aa7475d64",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GB — Infringement notices / section 12GX When an infringement notice may be given / subsection (4)"
+    },
+    {
+      "id": "asic_12gx_offence",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Where both offence and civil penalty provisions apply, the notice must relate to the offence provision.",
+      "boolean_inputs": [
+        "offenceProvision",
+        "civilPenaltyProvision"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "offenceProvision"
+          },
+          {
+            "var": "civilPenaltyProvision"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GX",
+      "provision_key": "v3:4a1434ab5b407a797f52fca6e71ee10ed360a088d91d3d64021fbf2708927d5b",
+      "extractor_version": 5,
+      "excerpt_sha256": "d1bc7cc05749ae0ad27f90841b40f68b3f8d4e35c4eb460feeaf4e4aa7475d64",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GB — Infringement notices / section 12GX When an infringement notice may be given / subsection (5)"
+    },
+    {
+      "id": "asic_12gxa_covered",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subdivision C, D subject to the listed exclusions, DA and GC are covered. The D exclusions are 12DA, 12DE, 12DG(1), 12DI and 12DM.",
+      "boolean_inputs": [
+        "subdivisionC",
+        "subdivisionD",
+        "subdivisionDA",
+        "subdivisionGC",
+        "excludedD"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "subdivisionC"
+          },
+          {
+            "and": [
+              {
+                "var": "subdivisionD"
+              },
+              {
+                "not": {
+                  "var": "excludedD"
+                }
+              }
+            ]
+          },
+          {
+            "var": "subdivisionDA"
+          },
+          {
+            "var": "subdivisionGC"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GXA",
+      "provision_key": "v3:f73c515e5f823d5c2810a5cb0a0ded7976676ddbc9b83b1825a81094ecce1a7f",
+      "extractor_version": 5,
+      "excerpt_sha256": "a104a7f1c29d1f6026afbac32c71b5f42c907eb9a9d99b63bc270ad0ed82c5ee",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GB — Infringement notices / section 12GXA Provisions subject to an infringement notice"
+    },
+    {
+      "id": "asic_12gxb_identify",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraphs (a)–(d) require identification and contact information.",
+      "boolean_inputs": [
+        "uniqueNumber",
+        "dayGiven",
+        "recipientName",
+        "issuerName",
+        "issuerContact"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "uniqueNumber"
+          },
+          {
+            "var": "dayGiven"
+          },
+          {
+            "var": "recipientName"
+          },
+          {
+            "var": "issuerName"
+          },
+          {
+            "var": "issuerContact"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GXB",
+      "provision_key": "v3:99bf699d979408b25ddcd6ec0c942588ce0ff585d0b16b7230721d2beb1c7894",
+      "extractor_version": 5,
+      "excerpt_sha256": "af417a797978186f3db6be30122060251da782bbbc20670a2d13cb924f3d1f70",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GB — Infringement notices / section 12GXB Matters to be included in an infringement notice / subsection (1)"
+    },
+    {
+      "id": "asic_12gxb_allegation",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph (e) requires details for each allegation, including time if known.",
+      "boolean_inputs": [
+        "briefDetails",
+        "provision",
+        "maximumPenalty",
+        "day",
+        "place",
+        "timeIfKnown"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "briefDetails"
+          },
+          {
+            "var": "provision"
+          },
+          {
+            "var": "maximumPenalty"
+          },
+          {
+            "var": "day"
+          },
+          {
+            "var": "place"
+          },
+          {
+            "var": "timeIfKnown"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GXB",
+      "provision_key": "v3:99bf699d979408b25ddcd6ec0c942588ce0ff585d0b16b7230721d2beb1c7894",
+      "extractor_version": 5,
+      "excerpt_sha256": "af417a797978186f3db6be30122060251da782bbbc20670a2d13cb924f3d1f70",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GB — Infringement notices / section 12GXB Matters to be included in an infringement notice / subsection (1)"
+    },
+    {
+      "id": "asic_12gxb_payment",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraphs (f)–(k) require payment details, period and exceptions, effects, non-admission and application rights.",
+      "boolean_inputs": [
+        "amount",
+        "paymentMethod",
+        "periodStatement",
+        "paymentEffect",
+        "nonAdmission",
+        "extensionOrInstalment"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "amount"
+          },
+          {
+            "var": "paymentMethod"
+          },
+          {
+            "var": "periodStatement"
+          },
+          {
+            "var": "paymentEffect"
+          },
+          {
+            "var": "nonAdmission"
+          },
+          {
+            "var": "extensionOrInstalment"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GXB",
+      "provision_key": "v3:99bf699d979408b25ddcd6ec0c942588ce0ff585d0b16b7230721d2beb1c7894",
+      "extractor_version": 5,
+      "excerpt_sha256": "af417a797978186f3db6be30122060251da782bbbc20670a2d13cb924f3d1f70",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GB — Infringement notices / section 12GXB Matters to be included in an infringement notice / subsection (1)"
+    },
+    {
+      "id": "asic_12gxb_withdrawal",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraphs (l)–(o) require non-payment and withdrawal consequences and the right to written representations.",
+      "boolean_inputs": [
+        "nonPaymentEffect",
+        "withdrawalMethod",
+        "withdrawalEffect",
+        "representationsRight"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "nonPaymentEffect"
+          },
+          {
+            "var": "withdrawalMethod"
+          },
+          {
+            "var": "withdrawalEffect"
+          },
+          {
+            "var": "representationsRight"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GXB",
+      "provision_key": "v3:99bf699d979408b25ddcd6ec0c942588ce0ff585d0b16b7230721d2beb1c7894",
+      "extractor_version": 5,
+      "excerpt_sha256": "af417a797978186f3db6be30122060251da782bbbc20670a2d13cb924f3d1f70",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GB — Infringement notices / section 12GXB Matters to be included in an infringement notice / subsection (1)"
+    },
+    {
+      "id": "asic_12gxb_ordinary_body",
+      "kind": "reviewed_natural_constant",
+      "review_note": "Table item 1 specifies 60 units for a body corporate.",
+      "unit": "penalty_units",
+      "value": 60,
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GXB",
+      "provision_key": "v3:99bf699d979408b25ddcd6ec0c942588ce0ff585d0b16b7230721d2beb1c7894",
+      "extractor_version": 5,
+      "excerpt_sha256": "af417a797978186f3db6be30122060251da782bbbc20670a2d13cb924f3d1f70",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GB — Infringement notices / section 12GXB Matters to be included in an infringement notice / subsection (2)"
+    },
+    {
+      "id": "asic_12gxb_ordinary_person",
+      "kind": "reviewed_natural_constant",
+      "review_note": "Table item 1 specifies 12 units otherwise.",
+      "unit": "penalty_units",
+      "value": 12,
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GXB",
+      "provision_key": "v3:99bf699d979408b25ddcd6ec0c942588ce0ff585d0b16b7230721d2beb1c7894",
+      "extractor_version": 5,
+      "excerpt_sha256": "af417a797978186f3db6be30122060251da782bbbc20670a2d13cb924f3d1f70",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GB — Infringement notices / section 12GXB Matters to be included in an infringement notice / subsection (2)"
+    },
+    {
+      "id": "asic_12gxb_gyb_body",
+      "kind": "reviewed_natural_constant",
+      "review_note": "Table item 2 specifies 30 units for a body corporate.",
+      "unit": "penalty_units",
+      "value": 30,
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GXB",
+      "provision_key": "v3:99bf699d979408b25ddcd6ec0c942588ce0ff585d0b16b7230721d2beb1c7894",
+      "extractor_version": 5,
+      "excerpt_sha256": "af417a797978186f3db6be30122060251da782bbbc20670a2d13cb924f3d1f70",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GB — Infringement notices / section 12GXB Matters to be included in an infringement notice / subsection (2)"
+    },
+    {
+      "id": "asic_12gxb_gyb_person",
+      "kind": "reviewed_natural_constant",
+      "review_note": "Table item 2 specifies 6 units otherwise.",
+      "unit": "penalty_units",
+      "value": 6,
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GXB",
+      "provision_key": "v3:99bf699d979408b25ddcd6ec0c942588ce0ff585d0b16b7230721d2beb1c7894",
+      "extractor_version": 5,
+      "excerpt_sha256": "af417a797978186f3db6be30122060251da782bbbc20670a2d13cb924f3d1f70",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GB — Infringement notices / section 12GXB Matters to be included in an infringement notice / subsection (2)"
+    },
+    {
+      "id": "asic_12gxb_gyc_body",
+      "kind": "reviewed_natural_constant",
+      "review_note": "Table item 3 specifies 50 units for a body corporate.",
+      "unit": "penalty_units",
+      "value": 50,
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GXB",
+      "provision_key": "v3:99bf699d979408b25ddcd6ec0c942588ce0ff585d0b16b7230721d2beb1c7894",
+      "extractor_version": 5,
+      "excerpt_sha256": "af417a797978186f3db6be30122060251da782bbbc20670a2d13cb924f3d1f70",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GB — Infringement notices / section 12GXB Matters to be included in an infringement notice / subsection (2)"
+    },
+    {
+      "id": "asic_12gxb_gyc_person",
+      "kind": "reviewed_natural_constant",
+      "review_note": "Table item 3 specifies 10 units otherwise.",
+      "unit": "penalty_units",
+      "value": 10,
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GXB",
+      "provision_key": "v3:99bf699d979408b25ddcd6ec0c942588ce0ff585d0b16b7230721d2beb1c7894",
+      "extractor_version": 5,
+      "excerpt_sha256": "af417a797978186f3db6be30122060251da782bbbc20670a2d13cb924f3d1f70",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GB — Infringement notices / section 12GXB Matters to be included in an infringement notice / subsection (2)"
+    },
+    {
+      "id": "asic_12gxc_days",
+      "kind": "reviewed_natural_constant",
+      "review_note": "The usual period begins the day after notice and continues 28 days.",
+      "unit": "days",
+      "value": 28,
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GXC",
+      "provision_key": "v3:641b7c03f1c89d0670d11ed920330ed2d7c2adceef6664a8c59085809091bcf7",
+      "extractor_version": 5,
+      "excerpt_sha256": "7efeb65b4fd28921787ca4312e99f3be567c491bf9f367e0a39470f68a770758",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GB — Infringement notices / section 12GXC Payment period / subsection (1)"
+    },
+    {
+      "id": "asic_12gxc_refusal_days",
+      "kind": "reviewed_natural_constant",
+      "review_note": "The refusal endpoint includes seven days after notice or deemed refusal.",
+      "unit": "days",
+      "value": 7,
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GXC",
+      "provision_key": "v3:641b7c03f1c89d0670d11ed920330ed2d7c2adceef6664a8c59085809091bcf7",
+      "extractor_version": 5,
+      "excerpt_sha256": "7efeb65b4fd28921787ca4312e99f3be567c491bf9f367e0a39470f68a770758",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GB — Infringement notices / section 12GXC Payment period / subsection (3)"
+    },
+    {
+      "id": "asic_12gxc_extension",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An extension under 12GXD sets the period as extended.",
+      "boolean_inputs": [
+        "extensionGranted"
+      ],
+      "formula": {
+        "var": "extensionGranted"
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GXC",
+      "provision_key": "v3:641b7c03f1c89d0670d11ed920330ed2d7c2adceef6664a8c59085809091bcf7",
+      "extractor_version": 5,
+      "excerpt_sha256": "7efeb65b4fd28921787ca4312e99f3be567c491bf9f367e0a39470f68a770758",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GB — Infringement notices / section 12GXC Payment period / subsection (2)"
+    },
+    {
+      "id": "asic_12gxc_instalments",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The period ends at the earlier of the final instalment deadline and the missed instalment deadline.",
+      "boolean_inputs": [
+        "arrangementMade"
+      ],
+      "formula": {
+        "var": "arrangementMade"
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GXC",
+      "provision_key": "v3:641b7c03f1c89d0670d11ed920330ed2d7c2adceef6664a8c59085809091bcf7",
+      "extractor_version": 5,
+      "excerpt_sha256": "7efeb65b4fd28921787ca4312e99f3be567c491bf9f367e0a39470f68a770758",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GB — Infringement notices / section 12GXC Payment period / subsection (4)"
+    },
+    {
+      "id": "asic_12gxc_refusal",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Refusal of an extension uses the latest of the specified dates.",
+      "boolean_inputs": [
+        "extensionRefused"
+      ],
+      "formula": {
+        "var": "extensionRefused"
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GXC",
+      "provision_key": "v3:641b7c03f1c89d0670d11ed920330ed2d7c2adceef6664a8c59085809091bcf7",
+      "extractor_version": 5,
+      "excerpt_sha256": "7efeb65b4fd28921787ca4312e99f3be567c491bf9f367e0a39470f68a770758",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GB — Infringement notices / section 12GXC Payment period / subsection (3)"
+    },
+    {
+      "id": "asic_12gxc_instalment_refusal",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Refusal of instalments uses the latest of the specified dates.",
+      "boolean_inputs": [
+        "arrangementRefused"
+      ],
+      "formula": {
+        "var": "arrangementRefused"
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GXC",
+      "provision_key": "v3:641b7c03f1c89d0670d11ed920330ed2d7c2adceef6664a8c59085809091bcf7",
+      "extractor_version": 5,
+      "excerpt_sha256": "7efeb65b4fd28921787ca4312e99f3be567c491bf9f367e0a39470f68a770758",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GB — Infringement notices / section 12GXC Payment period / subsection (5)"
+    },
+    {
+      "id": "asic_12gxc_withdrawal_refusal",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Refusal to withdraw uses the latest of the specified dates.",
+      "boolean_inputs": [
+        "withdrawalRefused"
+      ],
+      "formula": {
+        "var": "withdrawalRefused"
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GXC",
+      "provision_key": "v3:641b7c03f1c89d0670d11ed920330ed2d7c2adceef6664a8c59085809091bcf7",
+      "extractor_version": 5,
+      "excerpt_sha256": "7efeb65b4fd28921787ca4312e99f3be567c491bf9f367e0a39470f68a770758",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GB — Infringement notices / section 12GXC Payment period / subsection (6)"
+    },
+    {
+      "id": "asic_12gxd_days",
+      "kind": "reviewed_natural_constant",
+      "review_note": "ASIC must decide and notify within 14 days of a compliant application.",
+      "unit": "days",
+      "value": 14,
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GXD",
+      "provision_key": "v3:0295f5427fe699a918a92773c84f7c80569263b68a09229e0f594439d2599ac9",
+      "extractor_version": 5,
+      "excerpt_sha256": "a557a269afb6a3c6a9500600d2e1a9dfe7899e920060245641635fc962c3fa10",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GB — Infringement notices / section 12GXD Extension of time to pay amount / subsection (3)"
+    },
+    {
+      "id": "asic_12gxd_apply",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The recipient may apply during the payment period.",
+      "boolean_inputs": [
+        "noticeGiven",
+        "duringPaymentPeriod"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "noticeGiven"
+          },
+          {
+            "var": "duringPaymentPeriod"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GXD",
+      "provision_key": "v3:0295f5427fe699a918a92773c84f7c80569263b68a09229e0f594439d2599ac9",
+      "extractor_version": 5,
+      "excerpt_sha256": "a557a269afb6a3c6a9500600d2e1a9dfe7899e920060245641635fc962c3fa10",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GB — Infringement notices / section 12GXD Extension of time to pay amount / subsection (1)"
+    },
+    {
+      "id": "asic_12gxd_extend",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "ASIC may extend in writing on application or its own initiative before or after expiry.",
+      "boolean_inputs": [
+        "inWriting",
+        "applicationMade",
+        "ownInitiative"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "inWriting"
+          },
+          {
+            "or": [
+              {
+                "var": "applicationMade"
+              },
+              {
+                "var": "ownInitiative"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GXD",
+      "provision_key": "v3:0295f5427fe699a918a92773c84f7c80569263b68a09229e0f594439d2599ac9",
+      "extractor_version": 5,
+      "excerpt_sha256": "a557a269afb6a3c6a9500600d2e1a9dfe7899e920060245641635fc962c3fa10",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GB — Infringement notices / section 12GXD Extension of time to pay amount / subsection (2)"
+    },
+    {
+      "id": "asic_12gxd_deemed",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Non-compliance with subsection (3) deems refusal on the last day of the 14-day period.",
+      "boolean_inputs": [
+        "validApplication",
+        "compliedWithin14Days"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "validApplication"
+          },
+          {
+            "not": {
+              "var": "compliedWithin14Days"
+            }
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GXD",
+      "provision_key": "v3:0295f5427fe699a918a92773c84f7c80569263b68a09229e0f594439d2599ac9",
+      "extractor_version": 5,
+      "excerpt_sha256": "a557a269afb6a3c6a9500600d2e1a9dfe7899e920060245641635fc962c3fa10",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GB — Infringement notices / section 12GXD Extension of time to pay amount / subsection (4)"
+    },
+    {
+      "id": "asic_12gxe_apply_days",
+      "kind": "reviewed_natural_constant",
+      "review_note": "The recipient may apply within 28 days after notice is given.",
+      "unit": "days",
+      "value": 28,
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GXE",
+      "provision_key": "v3:96245884923513307de9d3993d420b4d44b5d290e47ad4febf258ca44b84b5b9",
+      "extractor_version": 5,
+      "excerpt_sha256": "2f234b73e0d30394baa74bb93d867258d7b4c7137bba2747aa5aa2b5d5e03bee",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GB — Infringement notices / section 12GXE Payment by instalments / subsection (1)"
+    },
+    {
+      "id": "asic_12gxe_decide_days",
+      "kind": "reviewed_natural_constant",
+      "review_note": "ASIC must decide and notify within 14 days of a compliant application.",
+      "unit": "days",
+      "value": 14,
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GXE",
+      "provision_key": "v3:96245884923513307de9d3993d420b4d44b5d290e47ad4febf258ca44b84b5b9",
+      "extractor_version": 5,
+      "excerpt_sha256": "2f234b73e0d30394baa74bb93d867258d7b4c7137bba2747aa5aa2b5d5e03bee",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GB — Infringement notices / section 12GXE Payment by instalments / subsection (3)"
+    },
+    {
+      "id": "asic_12gxe_apply",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The recipient may apply within 28 days after notice.",
+      "boolean_inputs": [
+        "noticeGiven",
+        "within28Days"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "noticeGiven"
+          },
+          {
+            "var": "within28Days"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GXE",
+      "provision_key": "v3:96245884923513307de9d3993d420b4d44b5d290e47ad4febf258ca44b84b5b9",
+      "extractor_version": 5,
+      "excerpt_sha256": "2f234b73e0d30394baa74bb93d867258d7b4c7137bba2747aa5aa2b5d5e03bee",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GB — Infringement notices / section 12GXE Payment by instalments / subsection (1)"
+    },
+    {
+      "id": "asic_12gxe_arrange",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "ASIC may arrange instalments in writing on application or its own initiative, before or after expiry.",
+      "boolean_inputs": [
+        "inWriting",
+        "applicationMade",
+        "ownInitiative"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "inWriting"
+          },
+          {
+            "or": [
+              {
+                "var": "applicationMade"
+              },
+              {
+                "var": "ownInitiative"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GXE",
+      "provision_key": "v3:96245884923513307de9d3993d420b4d44b5d290e47ad4febf258ca44b84b5b9",
+      "extractor_version": 5,
+      "excerpt_sha256": "2f234b73e0d30394baa74bb93d867258d7b4c7137bba2747aa5aa2b5d5e03bee",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GB — Infringement notices / section 12GXE Payment by instalments / subsection (2)"
+    },
+    {
+      "id": "asic_12gxe_notify",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For a grant, written notice specifies each instalment date and amount.",
+      "boolean_inputs": [
+        "validApplication",
+        "decision",
+        "notified",
+        "inWriting",
+        "granted",
+        "dates",
+        "amounts"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "validApplication"
+          },
+          {
+            "var": "decision"
+          },
+          {
+            "var": "notified"
+          },
+          {
+            "var": "inWriting"
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "granted"
+                }
+              },
+              {
+                "and": [
+                  {
+                    "var": "dates"
+                  },
+                  {
+                    "var": "amounts"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GXE",
+      "provision_key": "v3:96245884923513307de9d3993d420b4d44b5d290e47ad4febf258ca44b84b5b9",
+      "extractor_version": 5,
+      "excerpt_sha256": "2f234b73e0d30394baa74bb93d867258d7b4c7137bba2747aa5aa2b5d5e03bee",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GB — Infringement notices / section 12GXE Payment by instalments / subsection (3)"
+    },
+    {
+      "id": "asic_12gxe_deemed",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Failure to comply with subsection (3) is deemed refusal on day 14.",
+      "boolean_inputs": [
+        "validApplication",
+        "compliedWithin14Days"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "validApplication"
+          },
+          {
+            "not": {
+              "var": "compliedWithin14Days"
+            }
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GXE",
+      "provision_key": "v3:96245884923513307de9d3993d420b4d44b5d290e47ad4febf258ca44b84b5b9",
+      "extractor_version": 5,
+      "excerpt_sha256": "2f234b73e0d30394baa74bb93d867258d7b4c7137bba2747aa5aa2b5d5e03bee",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GB — Infringement notices / section 12GXE Payment by instalments / subsection (4)"
+    },
+    {
+      "id": "asic_12gxe_refund",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Refund paid instalments if not all were paid and prosecution or penalty proceedings follow.",
+      "boolean_inputs": [
+        "notAllPaid",
+        "prosecuted",
+        "penaltyProceedings"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "notAllPaid"
+          },
+          {
+            "or": [
+              {
+                "var": "prosecuted"
+              },
+              {
+                "var": "penaltyProceedings"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GXE",
+      "provision_key": "v3:96245884923513307de9d3993d420b4d44b5d290e47ad4febf258ca44b84b5b9",
+      "extractor_version": 5,
+      "excerpt_sha256": "2f234b73e0d30394baa74bb93d867258d7b4c7137bba2747aa5aa2b5d5e03bee",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GB — Infringement notices / section 12GXE Payment by instalments / subsection (6)"
+    },
+    {
+      "id": "asic_12gxf_apply_days",
+      "kind": "reviewed_natural_constant",
+      "review_note": "Written withdrawal representations may be made within 28 days after notice.",
+      "unit": "days",
+      "value": 28,
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GXF",
+      "provision_key": "v3:eae89a68408f0dd39987d7fdf6c56d01a1e4caf5a3af9a684c55e1c63452e568",
+      "extractor_version": 5,
+      "excerpt_sha256": "4ed1c2c982aa6058ad9bbd4ffbfd0c16a8811f9651360188dc16b6c946f2017b",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GB — Infringement notices / section 12GXF Withdrawal of an infringement notice / subsection (1)"
+    },
+    {
+      "id": "asic_12gxf_decide_days",
+      "kind": "reviewed_natural_constant",
+      "review_note": "ASIC must decide and notify within 14 days of compliant representations.",
+      "unit": "days",
+      "value": 14,
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GXF",
+      "provision_key": "v3:eae89a68408f0dd39987d7fdf6c56d01a1e4caf5a3af9a684c55e1c63452e568",
+      "extractor_version": 5,
+      "excerpt_sha256": "4ed1c2c982aa6058ad9bbd4ffbfd0c16a8811f9651360188dc16b6c946f2017b",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GB — Infringement notices / section 12GXF Withdrawal of an infringement notice / subsection (3)"
+    },
+    {
+      "id": "asic_12gxf_represent",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The recipient may make written representations within 28 days.",
+      "boolean_inputs": [
+        "noticeGiven",
+        "written",
+        "within28Days"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "noticeGiven"
+          },
+          {
+            "var": "written"
+          },
+          {
+            "var": "within28Days"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GXF",
+      "provision_key": "v3:eae89a68408f0dd39987d7fdf6c56d01a1e4caf5a3af9a684c55e1c63452e568",
+      "extractor_version": 5,
+      "excerpt_sha256": "4ed1c2c982aa6058ad9bbd4ffbfd0c16a8811f9651360188dc16b6c946f2017b",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GB — Infringement notices / section 12GXF Withdrawal of an infringement notice / subsection (1)"
+    },
+    {
+      "id": "asic_12gxf_withdraw",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "ASIC may withdraw on compliant representations or its own initiative before or after expiry.",
+      "boolean_inputs": [
+        "representationsMade",
+        "ownInitiative"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "representationsMade"
+          },
+          {
+            "var": "ownInitiative"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GXF",
+      "provision_key": "v3:eae89a68408f0dd39987d7fdf6c56d01a1e4caf5a3af9a684c55e1c63452e568",
+      "extractor_version": 5,
+      "excerpt_sha256": "4ed1c2c982aa6058ad9bbd4ffbfd0c16a8811f9651360188dc16b6c946f2017b",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GB — Infringement notices / section 12GXF Withdrawal of an infringement notice / subsection (2)"
+    },
+    {
+      "id": "asic_12gxf_consider",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "ASIC must consider written representations and may consider the listed history, circumstances and other relevant matters.",
+      "boolean_inputs": [
+        "writtenRepresentations"
+      ],
+      "formula": {
+        "var": "writtenRepresentations"
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GXF",
+      "provision_key": "v3:eae89a68408f0dd39987d7fdf6c56d01a1e4caf5a3af9a684c55e1c63452e568",
+      "extractor_version": 5,
+      "excerpt_sha256": "4ed1c2c982aa6058ad9bbd4ffbfd0c16a8811f9651360188dc16b6c946f2017b",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GB — Infringement notices / section 12GXF Withdrawal of an infringement notice / subsection (4)"
+    },
+    {
+      "id": "asic_12gxf_deemed",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Failure to comply with subsection (3) is deemed refusal on day 14.",
+      "boolean_inputs": [
+        "validRepresentations",
+        "compliedWithin14Days"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "validRepresentations"
+          },
+          {
+            "not": {
+              "var": "compliedWithin14Days"
+            }
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GXF",
+      "provision_key": "v3:eae89a68408f0dd39987d7fdf6c56d01a1e4caf5a3af9a684c55e1c63452e568",
+      "extractor_version": 5,
+      "excerpt_sha256": "4ed1c2c982aa6058ad9bbd4ffbfd0c16a8811f9651360188dc16b6c946f2017b",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GB — Infringement notices / section 12GXF Withdrawal of an infringement notice / subsection (5)"
+    },
+    {
+      "id": "asic_12gxf_notice",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The withdrawal notice must identify the person and notice, state withdrawal and specify consequences.",
+      "boolean_inputs": [
+        "name",
+        "address",
+        "dayGiven",
+        "number",
+        "withdrawn",
+        "consequences"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "name"
+          },
+          {
+            "var": "address"
+          },
+          {
+            "var": "dayGiven"
+          },
+          {
+            "var": "number"
+          },
+          {
+            "var": "withdrawn"
+          },
+          {
+            "var": "consequences"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GXF",
+      "provision_key": "v3:eae89a68408f0dd39987d7fdf6c56d01a1e4caf5a3af9a684c55e1c63452e568",
+      "extractor_version": 5,
+      "excerpt_sha256": "4ed1c2c982aa6058ad9bbd4ffbfd0c16a8811f9651360188dc16b6c946f2017b",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GB — Infringement notices / section 12GXF Withdrawal of an infringement notice / subsection (6)"
+    },
+    {
+      "id": "asic_12gxf_refund",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Refund the amount paid if the notice is withdrawn.",
+      "boolean_inputs": [
+        "withdrawn",
+        "alreadyPaid"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "withdrawn"
+          },
+          {
+            "var": "alreadyPaid"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GXF",
+      "provision_key": "v3:eae89a68408f0dd39987d7fdf6c56d01a1e4caf5a3af9a684c55e1c63452e568",
+      "extractor_version": 5,
+      "excerpt_sha256": "4ed1c2c982aa6058ad9bbd4ffbfd0c16a8811f9651360188dc16b6c946f2017b",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GB — Infringement notices / section 12GXF Withdrawal of an infringement notice / subsection (7)"
+    },
+    {
+      "id": "asic_12gxg_effect",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Timely full payment discharges liability and prevents the specified proceedings unless the notice was withdrawn.",
+      "boolean_inputs": [
+        "paidFull",
+        "beforeEnd",
+        "withdrawn"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "paidFull"
+          },
+          {
+            "var": "beforeEnd"
+          },
+          {
+            "not": {
+              "var": "withdrawn"
+            }
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GXG",
+      "provision_key": "v3:393590e84690349918b3732734f037fd5d14fa4bfc02eb93139260bad1dc4f43",
+      "extractor_version": 5,
+      "excerpt_sha256": "920c72db0a45213e9e462419a8986948ddd3661aec64582fbf763403a7a6989a",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GB — Infringement notices / section 12GXG Effect of payment of amount / subsection (1)"
+    },
+    {
+      "id": "asic_12gxg_prosecution",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An effective payment prevents prosecution for the alleged offence.",
+      "boolean_inputs": [
+        "effectivePayment",
+        "offenceProvision"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "effectivePayment"
+          },
+          {
+            "var": "offenceProvision"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GXG",
+      "provision_key": "v3:393590e84690349918b3732734f037fd5d14fa4bfc02eb93139260bad1dc4f43",
+      "extractor_version": 5,
+      "excerpt_sha256": "920c72db0a45213e9e462419a8986948ddd3661aec64582fbf763403a7a6989a",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GB — Infringement notices / section 12GXG Effect of payment of amount / subsection (1)"
+    },
+    {
+      "id": "asic_12gxg_penalty",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An effective payment prevents proceedings seeking a pecuniary penalty.",
+      "boolean_inputs": [
+        "effectivePayment",
+        "civilPenaltyProvision"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "effectivePayment"
+          },
+          {
+            "var": "civilPenaltyProvision"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GXG",
+      "provision_key": "v3:393590e84690349918b3732734f037fd5d14fa4bfc02eb93139260bad1dc4f43",
+      "extractor_version": 5,
+      "excerpt_sha256": "920c72db0a45213e9e462419a8986948ddd3661aec64582fbf763403a7a6989a",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GB — Infringement notices / section 12GXG Effect of payment of amount / subsection (1)"
+    },
+    {
+      "id": "asic_12gxg_no_admission",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Payment is not an admission of guilt or liability.",
+      "boolean_inputs": [
+        "effectivePayment"
+      ],
+      "formula": {
+        "var": "effectivePayment"
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GXG",
+      "provision_key": "v3:393590e84690349918b3732734f037fd5d14fa4bfc02eb93139260bad1dc4f43",
+      "extractor_version": 5,
+      "excerpt_sha256": "920c72db0a45213e9e462419a8986948ddd3661aec64582fbf763403a7a6989a",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GB — Infringement notices / section 12GXG Effect of payment of amount / subsection (1)"
+    },
+    {
+      "id": "asic_12gxg_no_conviction",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For an offence provision, effective payment is not regarded as conviction.",
+      "boolean_inputs": [
+        "effectivePayment",
+        "offenceProvision"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "effectivePayment"
+          },
+          {
+            "var": "offenceProvision"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GXG",
+      "provision_key": "v3:393590e84690349918b3732734f037fd5d14fa4bfc02eb93139260bad1dc4f43",
+      "extractor_version": 5,
+      "excerpt_sha256": "920c72db0a45213e9e462419a8986948ddd3661aec64582fbf763403a7a6989a",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GB — Infringement notices / section 12GXG Effect of payment of amount / subsection (1)"
+    },
+    {
+      "id": "asic_12gxh_liability",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Subdivision does not affect liability where a notice is not complied with, not given, or withdrawn.",
+      "boolean_inputs": [
+        "notComplied",
+        "notGiven",
+        "withdrawn"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "notComplied"
+          },
+          {
+            "var": "notGiven"
+          },
+          {
+            "var": "withdrawn"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GXH",
+      "provision_key": "v3:ed0eae9e537d158470699be7c4e1c320f3adaa7ae687bc5a06dbce99f0331a1e",
+      "extractor_version": 5,
+      "excerpt_sha256": "c17c4cf5bf5df54ebf9a202f67b2178d728ecd79802438d54411699ceeb4ee0e",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GB — Infringement notices / section 12GXH Effect of this Subdivision"
+    },
+    {
+      "id": "asic_12gxh_notice_optional",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Subdivision does not require a notice for a covered alleged contravention.",
+      "boolean_inputs": [
+        "coveredAllegation"
+      ],
+      "formula": {
+        "var": "coveredAllegation"
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GXH",
+      "provision_key": "v3:ed0eae9e537d158470699be7c4e1c320f3adaa7ae687bc5a06dbce99f0331a1e",
+      "extractor_version": 5,
+      "excerpt_sha256": "c17c4cf5bf5df54ebf9a202f67b2178d728ecd79802438d54411699ceeb4ee0e",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GB — Infringement notices / section 12GXH Effect of this Subdivision"
+    },
+    {
+      "id": "asic_12gxh_multiple_notices",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Subdivision does not prevent two or more notices for a covered alleged contravention.",
+      "boolean_inputs": [
+        "coveredAllegation"
+      ],
+      "formula": {
+        "var": "coveredAllegation"
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GXH",
+      "provision_key": "v3:ed0eae9e537d158470699be7c4e1c320f3adaa7ae687bc5a06dbce99f0331a1e",
+      "extractor_version": 5,
+      "excerpt_sha256": "c17c4cf5bf5df54ebf9a202f67b2178d728ecd79802438d54411699ceeb4ee0e",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GB — Infringement notices / section 12GXH Effect of this Subdivision"
+    },
+    {
+      "id": "asic_12gxh_discretion",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Court retains discretion to determine the penalty for a person found to have contravened a covered provision.",
+      "boolean_inputs": [
+        "courtFoundContravention"
+      ],
+      "formula": {
+        "var": "courtFoundContravention"
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GXH",
+      "provision_key": "v3:ed0eae9e537d158470699be7c4e1c320f3adaa7ae687bc5a06dbce99f0331a1e",
+      "extractor_version": 5,
+      "excerpt_sha256": "c17c4cf5bf5df54ebf9a202f67b2178d728ecd79802438d54411699ceeb4ee0e",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GB — Infringement notices / section 12GXH Effect of this Subdivision"
     }
   ]
 }

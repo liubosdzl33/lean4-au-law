@@ -1,0 +1,60 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "12GXA",
+  "provision_key": "v3:f73c515e5f823d5c2810a5cb0a0ded7976676ddbc9b83b1825a81094ecce1a7f",
+  "provision_sha256": "a104a7f1c29d1f6026afbac32c71b5f42c907eb9a9d99b63bc270ad0ed82c5ee",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "12GXA": {
+      "start": 0,
+      "end": 353,
+      "sha256": "a104a7f1c29d1f6026afbac32c71b5f42c907eb9a9d99b63bc270ad0ed82c5ee"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_12gxa_covered",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "subdivisionC",
+        "subdivisionD",
+        "subdivisionDA",
+        "subdivisionGC",
+        "excludedD"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "subdivisionC"
+          },
+          {
+            "and": [
+              {
+                "var": "subdivisionD"
+              },
+              {
+                "not": {
+                  "var": "excludedD"
+                }
+              }
+            ]
+          },
+          {
+            "var": "subdivisionDA"
+          },
+          {
+            "var": "subdivisionGC"
+          }
+        ]
+      },
+      "review_note": "Subdivision C, D subject to the listed exclusions, DA and GC are covered. The D exclusions are 12DA, 12DE, 12DG(1), 12DI and 12DM.",
+      "passage_ids": [
+        "12GXA"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,134 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "12GXD",
+  "provision_key": "v3:0295f5427fe699a918a92773c84f7c80569263b68a09229e0f594439d2599ac9",
+  "provision_sha256": "a557a269afb6a3c6a9500600d2e1a9dfe7899e920060245641635fc962c3fa10",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "12GXD": {
+      "start": 0,
+      "end": 1047,
+      "sha256": "a557a269afb6a3c6a9500600d2e1a9dfe7899e920060245641635fc962c3fa10"
+    },
+    "12GXD(1)": {
+      "start": 38,
+      "end": 212,
+      "sha256": "7db76fa80ef49751eb8bec6ba4ed191a4d3fb6cf24f8e4f4ef68c62472872e09"
+    },
+    "12GXD(2)": {
+      "start": 213,
+      "end": 459,
+      "sha256": "5f6662aa085ac5664feffbc6513ad61930215fc48d698802be3c014261829a77"
+    },
+    "12GXD(3)": {
+      "start": 460,
+      "end": 731,
+      "sha256": "d5b97ebcc2f6dc7ef179a2455b4f79ba2ad3fdc9d878c64e987cfd21dfde8b15"
+    },
+    "12GXD(4)": {
+      "start": 732,
+      "end": 971,
+      "sha256": "96c52d2be5db6b144b842905a3924f4c76a6d2e68a8df477ddd301ec8e9f028e"
+    },
+    "12GXD(5)": {
+      "start": 972,
+      "end": 1047,
+      "sha256": "061a3723527a88a428fc92ee09b0ad9dcc4da5312e0de32b66fb2c76698aa5e8"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_12gxd_days",
+      "kind": "reviewed_natural_constant",
+      "subsection": "3",
+      "value": 14,
+      "unit": "days",
+      "review_note": "ASIC must decide and notify within 14 days of a compliant application.",
+      "passage_ids": [
+        "12GXD(3)"
+      ]
+    },
+    {
+      "id": "asic_12gxd_apply",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "noticeGiven",
+        "duringPaymentPeriod"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "noticeGiven"
+          },
+          {
+            "var": "duringPaymentPeriod"
+          }
+        ]
+      },
+      "review_note": "The recipient may apply during the payment period.",
+      "passage_ids": [
+        "12GXD(1)"
+      ]
+    },
+    {
+      "id": "asic_12gxd_extend",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "inWriting",
+        "applicationMade",
+        "ownInitiative"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "inWriting"
+          },
+          {
+            "or": [
+              {
+                "var": "applicationMade"
+              },
+              {
+                "var": "ownInitiative"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "ASIC may extend in writing on application or its own initiative before or after expiry.",
+      "passage_ids": [
+        "12GXD(2)"
+      ]
+    },
+    {
+      "id": "asic_12gxd_deemed",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "validApplication",
+        "compliedWithin14Days"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "validApplication"
+          },
+          {
+            "not": {
+              "var": "compliedWithin14Days"
+            }
+          }
+        ]
+      },
+      "review_note": "Non-compliance with subsection (3) deems refusal on the last day of the 14-day period.",
+      "passage_ids": [
+        "12GXD(4)"
+      ]
+    }
+  ]
+}

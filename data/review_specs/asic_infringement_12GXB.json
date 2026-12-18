@@ -1,0 +1,239 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "12GXB",
+  "provision_key": "v3:99bf699d979408b25ddcd6ec0c942588ce0ff585d0b16b7230721d2beb1c7894",
+  "provision_sha256": "af417a797978186f3db6be30122060251da782bbbc20670a2d13cb924f3d1f70",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "12GXB": {
+      "start": 0,
+      "end": 4476,
+      "sha256": "af417a797978186f3db6be30122060251da782bbbc20670a2d13cb924f3d1f70"
+    },
+    "12GXB(1)": {
+      "start": 55,
+      "end": 3762,
+      "sha256": "6b63ffeac653c1954cd2682ce5f1405768e0b5493096d0e3384a32efd65d20ee"
+    },
+    "12GXB(2)": {
+      "start": 3763,
+      "end": 4476,
+      "sha256": "2e8c8f1a9d840c1231226f395d4cca8d189ed524e576d226285af76f84bc9f5b"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_12gxb_identify",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "uniqueNumber",
+        "dayGiven",
+        "recipientName",
+        "issuerName",
+        "issuerContact"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "uniqueNumber"
+          },
+          {
+            "var": "dayGiven"
+          },
+          {
+            "var": "recipientName"
+          },
+          {
+            "var": "issuerName"
+          },
+          {
+            "var": "issuerContact"
+          }
+        ]
+      },
+      "review_note": "Paragraphs (a)–(d) require identification and contact information.",
+      "passage_ids": [
+        "12GXB(1)"
+      ]
+    },
+    {
+      "id": "asic_12gxb_allegation",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "briefDetails",
+        "provision",
+        "maximumPenalty",
+        "day",
+        "place",
+        "timeIfKnown"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "briefDetails"
+          },
+          {
+            "var": "provision"
+          },
+          {
+            "var": "maximumPenalty"
+          },
+          {
+            "var": "day"
+          },
+          {
+            "var": "place"
+          },
+          {
+            "var": "timeIfKnown"
+          }
+        ]
+      },
+      "review_note": "Paragraph (e) requires details for each allegation, including time if known.",
+      "passage_ids": [
+        "12GXB(1)"
+      ]
+    },
+    {
+      "id": "asic_12gxb_payment",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "amount",
+        "paymentMethod",
+        "periodStatement",
+        "paymentEffect",
+        "nonAdmission",
+        "extensionOrInstalment"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "amount"
+          },
+          {
+            "var": "paymentMethod"
+          },
+          {
+            "var": "periodStatement"
+          },
+          {
+            "var": "paymentEffect"
+          },
+          {
+            "var": "nonAdmission"
+          },
+          {
+            "var": "extensionOrInstalment"
+          }
+        ]
+      },
+      "review_note": "Paragraphs (f)–(k) require payment details, period and exceptions, effects, non-admission and application rights.",
+      "passage_ids": [
+        "12GXB(1)"
+      ]
+    },
+    {
+      "id": "asic_12gxb_withdrawal",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "nonPaymentEffect",
+        "withdrawalMethod",
+        "withdrawalEffect",
+        "representationsRight"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "nonPaymentEffect"
+          },
+          {
+            "var": "withdrawalMethod"
+          },
+          {
+            "var": "withdrawalEffect"
+          },
+          {
+            "var": "representationsRight"
+          }
+        ]
+      },
+      "review_note": "Paragraphs (l)–(o) require non-payment and withdrawal consequences and the right to written representations.",
+      "passage_ids": [
+        "12GXB(1)"
+      ]
+    },
+    {
+      "id": "asic_12gxb_ordinary_body",
+      "kind": "reviewed_natural_constant",
+      "subsection": "2",
+      "value": 60,
+      "unit": "penalty_units",
+      "review_note": "Table item 1 specifies 60 units for a body corporate.",
+      "passage_ids": [
+        "12GXB(2)"
+      ]
+    },
+    {
+      "id": "asic_12gxb_ordinary_person",
+      "kind": "reviewed_natural_constant",
+      "subsection": "2",
+      "value": 12,
+      "unit": "penalty_units",
+      "review_note": "Table item 1 specifies 12 units otherwise.",
+      "passage_ids": [
+        "12GXB(2)"
+      ]
+    },
+    {
+      "id": "asic_12gxb_gyb_body",
+      "kind": "reviewed_natural_constant",
+      "subsection": "2",
+      "value": 30,
+      "unit": "penalty_units",
+      "review_note": "Table item 2 specifies 30 units for a body corporate.",
+      "passage_ids": [
+        "12GXB(2)"
+      ]
+    },
+    {
+      "id": "asic_12gxb_gyb_person",
+      "kind": "reviewed_natural_constant",
+      "subsection": "2",
+      "value": 6,
+      "unit": "penalty_units",
+      "review_note": "Table item 2 specifies 6 units otherwise.",
+      "passage_ids": [
+        "12GXB(2)"
+      ]
+    },
+    {
+      "id": "asic_12gxb_gyc_body",
+      "kind": "reviewed_natural_constant",
+      "subsection": "2",
+      "value": 50,
+      "unit": "penalty_units",
+      "review_note": "Table item 3 specifies 50 units for a body corporate.",
+      "passage_ids": [
+        "12GXB(2)"
+      ]
+    },
+    {
+      "id": "asic_12gxb_gyc_person",
+      "kind": "reviewed_natural_constant",
+      "subsection": "2",
+      "value": 10,
+      "unit": "penalty_units",
+      "review_note": "Table item 3 specifies 10 units otherwise.",
+      "passage_ids": [
+        "12GXB(2)"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,167 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "12GX",
+  "provision_key": "v3:4a1434ab5b407a797f52fca6e71ee10ed360a088d91d3d64021fbf2708927d5b",
+  "provision_sha256": "d1bc7cc05749ae0ad27f90841b40f68b3f8d4e35c4eb460feeaf4e4aa7475d64",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "12GX": {
+      "start": 0,
+      "end": 1226,
+      "sha256": "d1bc7cc05749ae0ad27f90841b40f68b3f8d4e35c4eb460feeaf4e4aa7475d64"
+    },
+    "12GX(1)": {
+      "start": 46,
+      "end": 267,
+      "sha256": "c3f6ed84935fc23b67f5e736661bc373489e4c657a6216bad4e25223a885fb90"
+    },
+    "12GX(2)": {
+      "start": 268,
+      "end": 399,
+      "sha256": "99c5c5721704831cee4b0d18dfc6b57273cd305448ac53ab488f06a33625abb4"
+    },
+    "12GX(3)": {
+      "start": 400,
+      "end": 528,
+      "sha256": "5dfdc1125f05bbd68ab4e3faa2c739e147d727494cbda7d79fc8a3a2c5e28be1"
+    },
+    "12GX(4)": {
+      "start": 529,
+      "end": 995,
+      "sha256": "6dc7149365459487ea68865c02c745480f954bb4d1754c75d93832422af68e0d"
+    },
+    "12GX(5)": {
+      "start": 996,
+      "end": 1226,
+      "sha256": "50af11c3b8fd78203bf335ad44d9ba86dcab1bc5b203a3979cad4220d02f3de3"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_12gx_issue",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "reasonableBelief",
+        "coveredProvision",
+        "person"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "reasonableBelief"
+          },
+          {
+            "var": "coveredProvision"
+          },
+          {
+            "var": "person"
+          }
+        ]
+      },
+      "review_note": "ASIC may give notice on reasonable grounds of a covered contravention.",
+      "passage_ids": [
+        "12GX(1)"
+      ]
+    },
+    {
+      "id": "asic_12gx_time",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "withinTwelveMonths"
+      ],
+      "formula": {
+        "var": "withinTwelveMonths"
+      },
+      "review_note": "Notice must be given within 12 months after the alleged contravention day.",
+      "passage_ids": [
+        "12GX(2)"
+      ]
+    },
+    {
+      "id": "asic_12gx_single",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "singleContravention",
+        "singleProvision"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "singleContravention"
+          },
+          {
+            "var": "singleProvision"
+          }
+        ]
+      },
+      "review_note": "A single notice ordinarily relates to one contravention of one provision.",
+      "passage_ids": [
+        "12GX(3)"
+      ]
+    },
+    {
+      "id": "asic_12gx_multiple",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "singleProvision",
+        "timeBoundDuty",
+        "failureOrRefusal",
+        "moreThanOneDay",
+        "eachDayConstitutesContravention"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "singleProvision"
+          },
+          {
+            "var": "timeBoundDuty"
+          },
+          {
+            "var": "failureOrRefusal"
+          },
+          {
+            "var": "moreThanOneDay"
+          },
+          {
+            "var": "eachDayConstitutesContravention"
+          }
+        ]
+      },
+      "review_note": "Multiple contraventions may be combined only for the specified repeated daily failure of one time-bound duty.",
+      "passage_ids": [
+        "12GX(4)"
+      ]
+    },
+    {
+      "id": "asic_12gx_offence",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "offenceProvision",
+        "civilPenaltyProvision"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "offenceProvision"
+          },
+          {
+            "var": "civilPenaltyProvision"
+          }
+        ]
+      },
+      "review_note": "Where both offence and civil penalty provisions apply, the notice must relate to the offence provision.",
+      "passage_ids": [
+        "12GX(5)"
+      ]
+    }
+  ]
+}

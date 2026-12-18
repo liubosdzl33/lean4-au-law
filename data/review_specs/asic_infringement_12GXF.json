@@ -1,0 +1,228 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "12GXF",
+  "provision_key": "v3:eae89a68408f0dd39987d7fdf6c56d01a1e4caf5a3af9a684c55e1c63452e568",
+  "provision_sha256": "4ed1c2c982aa6058ad9bbd4ffbfd0c16a8811f9651360188dc16b6c946f2017b",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "12GXF": {
+      "start": 0,
+      "end": 2907,
+      "sha256": "4ed1c2c982aa6058ad9bbd4ffbfd0c16a8811f9651360188dc16b6c946f2017b"
+    },
+    "12GXF(1)": {
+      "start": 88,
+      "end": 302,
+      "sha256": "29c94fb3426934535ffc9263d8e66805e79bbdaff12f4543cf821b3a59888cc0"
+    },
+    "12GXF(2)": {
+      "start": 303,
+      "end": 544,
+      "sha256": "4ab38aadeabb19f882639bddddad5fd5ba618d5d721387fd2660161b40712db8"
+    },
+    "12GXF(3)": {
+      "start": 545,
+      "end": 930,
+      "sha256": "8847fe87781b85e4a590647e4ef38fffb4f2df8243af3bd17bfce695dd4b580c"
+    },
+    "12GXF(4)": {
+      "start": 931,
+      "end": 1534,
+      "sha256": "a22be89bd9dfe390ed11564ef39bbb7a31fdd84ace367042776111a682ec0177"
+    },
+    "12GXF(5)": {
+      "start": 1535,
+      "end": 1759,
+      "sha256": "08c8ea10007641667e95ab6d93f6b8bc73a704552c1658ca1e1778a244869bba"
+    },
+    "12GXF(6)": {
+      "start": 1760,
+      "end": 2719,
+      "sha256": "772503bcec4cf70078c3cdfe4adcf64ea3673e7c5836e14abf97ea40faacddeb"
+    },
+    "12GXF(7)": {
+      "start": 2720,
+      "end": 2907,
+      "sha256": "c7476752491f78ad69b9e93480ef470384a6d88dd75278dcbd353a275ab0b38a"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_12gxf_apply_days",
+      "kind": "reviewed_natural_constant",
+      "subsection": "1",
+      "value": 28,
+      "unit": "days",
+      "review_note": "Written withdrawal representations may be made within 28 days after notice.",
+      "passage_ids": [
+        "12GXF(1)"
+      ]
+    },
+    {
+      "id": "asic_12gxf_decide_days",
+      "kind": "reviewed_natural_constant",
+      "subsection": "3",
+      "value": 14,
+      "unit": "days",
+      "review_note": "ASIC must decide and notify within 14 days of compliant representations.",
+      "passage_ids": [
+        "12GXF(3)"
+      ]
+    },
+    {
+      "id": "asic_12gxf_represent",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "noticeGiven",
+        "written",
+        "within28Days"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "noticeGiven"
+          },
+          {
+            "var": "written"
+          },
+          {
+            "var": "within28Days"
+          }
+        ]
+      },
+      "review_note": "The recipient may make written representations within 28 days.",
+      "passage_ids": [
+        "12GXF(1)"
+      ]
+    },
+    {
+      "id": "asic_12gxf_withdraw",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "representationsMade",
+        "ownInitiative"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "representationsMade"
+          },
+          {
+            "var": "ownInitiative"
+          }
+        ]
+      },
+      "review_note": "ASIC may withdraw on compliant representations or its own initiative before or after expiry.",
+      "passage_ids": [
+        "12GXF(2)"
+      ]
+    },
+    {
+      "id": "asic_12gxf_consider",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "writtenRepresentations"
+      ],
+      "formula": {
+        "var": "writtenRepresentations"
+      },
+      "review_note": "ASIC must consider written representations and may consider the listed history, circumstances and other relevant matters.",
+      "passage_ids": [
+        "12GXF(4)"
+      ]
+    },
+    {
+      "id": "asic_12gxf_deemed",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "validRepresentations",
+        "compliedWithin14Days"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "validRepresentations"
+          },
+          {
+            "not": {
+              "var": "compliedWithin14Days"
+            }
+          }
+        ]
+      },
+      "review_note": "Failure to comply with subsection (3) is deemed refusal on day 14.",
+      "passage_ids": [
+        "12GXF(5)"
+      ]
+    },
+    {
+      "id": "asic_12gxf_notice",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "6",
+      "boolean_inputs": [
+        "name",
+        "address",
+        "dayGiven",
+        "number",
+        "withdrawn",
+        "consequences"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "name"
+          },
+          {
+            "var": "address"
+          },
+          {
+            "var": "dayGiven"
+          },
+          {
+            "var": "number"
+          },
+          {
+            "var": "withdrawn"
+          },
+          {
+            "var": "consequences"
+          }
+        ]
+      },
+      "review_note": "The withdrawal notice must identify the person and notice, state withdrawal and specify consequences.",
+      "passage_ids": [
+        "12GXF(6)"
+      ]
+    },
+    {
+      "id": "asic_12gxf_refund",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "7",
+      "boolean_inputs": [
+        "withdrawn",
+        "alreadyPaid"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "withdrawn"
+          },
+          {
+            "var": "alreadyPaid"
+          }
+        ]
+      },
+      "review_note": "Refund the amount paid if the notice is withdrawn.",
+      "passage_ids": [
+        "12GXF(7)"
+      ]
+    }
+  ]
+}

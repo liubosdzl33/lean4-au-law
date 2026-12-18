@@ -1,0 +1,91 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "12GXH",
+  "provision_key": "v3:ed0eae9e537d158470699be7c4e1c320f3adaa7ae687bc5a06dbce99f0331a1e",
+  "provision_sha256": "c17c4cf5bf5df54ebf9a202f67b2178d728ecd79802438d54411699ceeb4ee0e",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "12GXH": {
+      "start": 0,
+      "end": 1030,
+      "sha256": "c17c4cf5bf5df54ebf9a202f67b2178d728ecd79802438d54411699ceeb4ee0e"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_12gxh_liability",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "notComplied",
+        "notGiven",
+        "withdrawn"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "notComplied"
+          },
+          {
+            "var": "notGiven"
+          },
+          {
+            "var": "withdrawn"
+          }
+        ]
+      },
+      "review_note": "The Subdivision does not affect liability where a notice is not complied with, not given, or withdrawn.",
+      "passage_ids": [
+        "12GXH"
+      ]
+    },
+    {
+      "id": "asic_12gxh_notice_optional",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "coveredAllegation"
+      ],
+      "formula": {
+        "var": "coveredAllegation"
+      },
+      "review_note": "The Subdivision does not require a notice for a covered alleged contravention.",
+      "passage_ids": [
+        "12GXH"
+      ]
+    },
+    {
+      "id": "asic_12gxh_multiple_notices",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "coveredAllegation"
+      ],
+      "formula": {
+        "var": "coveredAllegation"
+      },
+      "review_note": "The Subdivision does not prevent two or more notices for a covered alleged contravention.",
+      "passage_ids": [
+        "12GXH"
+      ]
+    },
+    {
+      "id": "asic_12gxh_discretion",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "courtFoundContravention"
+      ],
+      "formula": {
+        "var": "courtFoundContravention"
+      },
+      "review_note": "The Court retains discretion to determine the penalty for a person found to have contravened a covered provision.",
+      "passage_ids": [
+        "12GXH"
+      ]
+    }
+  ]
+}

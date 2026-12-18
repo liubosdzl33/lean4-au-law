@@ -1,0 +1,171 @@
+{
+  "model_sha256": "5386ba67dcff25259f73e629ed231eb31e28848933ac33e2428c7ab0eb0eabc3",
+  "spec_sha256": {
+    "12GW": "6671b87c15924e92378822dff0cf8df576afbabb9918c9b0636fd520a6061766",
+    "12GX": "49c50f0b2250cd42e12390a322099d6b721f6b6f0496c24e91931881799cea4e",
+    "12GXA": "07152756d13bfacd38841952bc3dc7d5f6cedbe19a02706d06e8010a8c110170",
+    "12GXB": "7657a7cc5e6dd05c162133befd9d47d5c61839b5d716b8195f5a31a7987ff519",
+    "12GXC": "d67eb0d9afcdd61b8749741e59deacb94eeb5300162eec6d9bd511a083d634e1",
+    "12GXD": "1a3342396f113505bf0f7a0344c3249623e641caceebdb0a096a09bcf9337284",
+    "12GXE": "a91a00365f1af134de7bbcef4877b4b33547a86958fc0d49468532a14afa453f",
+    "12GXF": "638e7efa12501c5470a9b60fe5eb41b15492cdf3e41f31092135712ae5c3ce72",
+    "12GXG": "a6b7d473ad6ca07a4b37a02f9a40c9345eae92cfe502a5ca6b0b67ab803f1e05",
+    "12GXH": "ac5a99d6fb1a831f2871e211880e3c282f9b72dc6845cbbc46ac2cbbfe986c39"
+  },
+  "draft_sha256": "5c7e3154d6b5c2a622f1566021a9b73f42c5b79bfd9beb3c22e4a78f1a3017cc",
+  "checks": [
+    {
+      "scenario": "vicariousPreserved",
+      "assignments": 8
+    },
+    {
+      "scenario": "partnerPreserved",
+      "assignments": 8
+    },
+    {
+      "scenario": "otherActPreserved",
+      "assignments": 4
+    },
+    {
+      "scenario": "mayExtend",
+      "assignments": 8
+    },
+    {
+      "scenario": "mayArrangeInstalments",
+      "assignments": 8
+    },
+    {
+      "scenario": "mayWithdraw",
+      "assignments": 4
+    },
+    {
+      "scenario": "effectivePayment",
+      "assignments": 8
+    },
+    {
+      "scenario": "liabilityUnaffected",
+      "assignments": 8
+    },
+    {
+      "scenario": "coverage",
+      "assignments": 10
+    },
+    {
+      "scenario": "D-exclusions",
+      "assignments": 6
+    },
+    {
+      "scenario": "grouping",
+      "assignments": 64
+    },
+    {
+      "scenario": "notice-kind",
+      "assignments": 3
+    },
+    {
+      "scenario": "penalty-table",
+      "assignments": 7
+    },
+    {
+      "scenario": "amount",
+      "assignments": 12
+    },
+    {
+      "scenario": "contents",
+      "assignments": 22
+    },
+    {
+      "scenario": "refund-instalments",
+      "assignments": 8
+    },
+    {
+      "scenario": "refund-withdrawal",
+      "assignments": 4
+    },
+    {
+      "scenario": "application-deadline",
+      "assignments": 4
+    },
+    {
+      "scenario": "representation-deadline",
+      "assignments": 4
+    },
+    {
+      "scenario": "payment-period",
+      "assignments": 3
+    },
+    {
+      "scenario": "payment-end",
+      "assignments": 4
+    },
+    {
+      "scenario": "deemed-refusal",
+      "assignments": 2
+    },
+    {
+      "scenario": "payment-effects",
+      "assignments": 24
+    },
+    {
+      "scenario": "issue-deadline",
+      "assignments": 5
+    },
+    {
+      "scenario": "possible-proceedings",
+      "assignments": 2
+    },
+    {
+      "scenario": "withdrawal-representation",
+      "assignments": 1
+    }
+  ],
+  "draft_review": [
+    {
+      "provision": "12GW",
+      "note": "The draft misses the express preservation of partner liability."
+    },
+    {
+      "provision": "12GX",
+      "note": "The draft omits the ordinary single-contravention rule and the detailed daily exception."
+    },
+    {
+      "provision": "12GXA",
+      "note": "The draft omits Subdivisions DA and GC."
+    },
+    {
+      "provision": "12GXB",
+      "note": "The draft misses the penalty table, payment exceptions and detailed notice statements."
+    },
+    {
+      "provision": "12GXC",
+      "note": "The draft omits the instalment default and latest-of refusal endpoints."
+    },
+    {
+      "provision": "12GXD",
+      "note": "The draft needs the written decision requirement and repeat extensions."
+    },
+    {
+      "provision": "12GXE",
+      "note": "The draft omits the writing, schedule details and precise refund conditions."
+    },
+    {
+      "provision": "12GXF",
+      "note": "The draft omits mandatory consideration and the detailed withdrawal notice."
+    },
+    {
+      "provision": "12GXG",
+      "note": "The draft captures discharge and withdrawal but needs separate offence and civil effects."
+    },
+    {
+      "provision": "12GXH",
+      "note": "The draft identifies the principal preservation rules."
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 7248,
+    "generated_tokens": 1698,
+    "load_duration_ns": 1382141975,
+    "total_duration_ns": 19779463955
+  },
+  "limits": "Legal findings, adjusted dates, notice content correctness and operative decisions are supplied."
+}

@@ -1,0 +1,234 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "12GXE",
+  "provision_key": "v3:96245884923513307de9d3993d420b4d44b5d290e47ad4febf258ca44b84b5b9",
+  "provision_sha256": "2f234b73e0d30394baa74bb93d867258d7b4c7137bba2747aa5aa2b5d5e03bee",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "12GXE": {
+      "start": 0,
+      "end": 1743,
+      "sha256": "2f234b73e0d30394baa74bb93d867258d7b4c7137bba2747aa5aa2b5d5e03bee"
+    },
+    "12GXE(1)": {
+      "start": 29,
+      "end": 256,
+      "sha256": "55b0dd515fe40a7ab76a8f4cd33a07e3791bf918cb10eaf83d7feb3e6fdc4ab4"
+    },
+    "12GXE(2)": {
+      "start": 257,
+      "end": 553,
+      "sha256": "ae0b2f5325a50214c1fed04e32935737b6bea5ae2b44d218ebc878908074ec9e"
+    },
+    "12GXE(3)": {
+      "start": 554,
+      "end": 1036,
+      "sha256": "2dfd746e3331fe6c85c6dbf87dd021a9e8c8e36c6a7e2b59c23e6e2f1bd90e2b"
+    },
+    "12GXE(4)": {
+      "start": 1037,
+      "end": 1316,
+      "sha256": "8b53f1185578ce71bdf8d54ef10a35ab16de1073baaf9415b8d434068a790fc7"
+    },
+    "12GXE(5)": {
+      "start": 1317,
+      "end": 1433,
+      "sha256": "f0c2957aeee964cc68430f7f2efe60fdc261f0428cd318c825d7f88933ae9fd5"
+    },
+    "12GXE(6)": {
+      "start": 1434,
+      "end": 1743,
+      "sha256": "97c6018fd3848cb53d7f5948c1f6dba5328e5c2eb9409b5cc77b984d91a076b6"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_12gxe_apply_days",
+      "kind": "reviewed_natural_constant",
+      "subsection": "1",
+      "value": 28,
+      "unit": "days",
+      "review_note": "The recipient may apply within 28 days after notice is given.",
+      "passage_ids": [
+        "12GXE(1)"
+      ]
+    },
+    {
+      "id": "asic_12gxe_decide_days",
+      "kind": "reviewed_natural_constant",
+      "subsection": "3",
+      "value": 14,
+      "unit": "days",
+      "review_note": "ASIC must decide and notify within 14 days of a compliant application.",
+      "passage_ids": [
+        "12GXE(3)"
+      ]
+    },
+    {
+      "id": "asic_12gxe_apply",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "noticeGiven",
+        "within28Days"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "noticeGiven"
+          },
+          {
+            "var": "within28Days"
+          }
+        ]
+      },
+      "review_note": "The recipient may apply within 28 days after notice.",
+      "passage_ids": [
+        "12GXE(1)"
+      ]
+    },
+    {
+      "id": "asic_12gxe_arrange",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "inWriting",
+        "applicationMade",
+        "ownInitiative"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "inWriting"
+          },
+          {
+            "or": [
+              {
+                "var": "applicationMade"
+              },
+              {
+                "var": "ownInitiative"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "ASIC may arrange instalments in writing on application or its own initiative, before or after expiry.",
+      "passage_ids": [
+        "12GXE(2)"
+      ]
+    },
+    {
+      "id": "asic_12gxe_notify",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "validApplication",
+        "decision",
+        "notified",
+        "inWriting",
+        "granted",
+        "dates",
+        "amounts"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "validApplication"
+          },
+          {
+            "var": "decision"
+          },
+          {
+            "var": "notified"
+          },
+          {
+            "var": "inWriting"
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "granted"
+                }
+              },
+              {
+                "and": [
+                  {
+                    "var": "dates"
+                  },
+                  {
+                    "var": "amounts"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "For a grant, written notice specifies each instalment date and amount.",
+      "passage_ids": [
+        "12GXE(3)"
+      ]
+    },
+    {
+      "id": "asic_12gxe_deemed",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "validApplication",
+        "compliedWithin14Days"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "validApplication"
+          },
+          {
+            "not": {
+              "var": "compliedWithin14Days"
+            }
+          }
+        ]
+      },
+      "review_note": "Failure to comply with subsection (3) is deemed refusal on day 14.",
+      "passage_ids": [
+        "12GXE(4)"
+      ]
+    },
+    {
+      "id": "asic_12gxe_refund",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "6",
+      "boolean_inputs": [
+        "notAllPaid",
+        "prosecuted",
+        "penaltyProceedings"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "notAllPaid"
+          },
+          {
+            "or": [
+              {
+                "var": "prosecuted"
+              },
+              {
+                "var": "penaltyProceedings"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Refund paid instalments if not all were paid and prosecution or penalty proceedings follow.",
+      "passage_ids": [
+        "12GXE(6)"
+      ]
+    }
+  ]
+}

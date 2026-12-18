@@ -1,0 +1,648 @@
+{
+  "config": {
+    "source_key": "vic-residential-tenancies-rooming-house-standards-regulations-2023",
+    "version_id": "002",
+    "source_sha256": "fc6fe0ea2c8bb1dcfcafcc84e93d0cd1ac968eca4fe4350042fe2b8809926f8f",
+    "model": "qwen3:8b",
+    "jobs": {
+      "16": "What must an emergency evacuation diagram meet under regulation 16?",
+      "17": "What connection standards apply to outlets and circuits under regulation 17?",
+      "18": "From 1 May 2023, what ventilation standard applies to a Class 1b building?",
+      "19": "What light must a habitable room have under regulation 19(2)?",
+      "20": "When must a gas safety check be conducted under regulation 20?",
+      "21": "When must an electrical safety check be conducted under regulation 21?",
+      "22": "Which windows need coverings under regulation 22?"
+    }
+  },
+  "drafts": {
+    "16": {
+      "binding": {
+        "section": "16",
+        "text_sha256": "9f86be47124b30cf43fbb4d1a46b0c14896cde37d0dccf96b174b75872568c1e"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2562.93,
+            "prompt_sha256": "02b10dd9a0860eb9f2bff5ad4b278b8ed95bd1dc6a1e3914dafedf225602a9e2",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 407,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 208,
+            "load_duration_ns": 130798700
+          }
+        }
+      ],
+      "candidate": {
+        "name": "evacuation_diagram_meets_standard",
+        "meaning": "true means the diagram meets the regulatory standard for emergency plans and procedures",
+        "inputs": [
+          "diagram_prepared_per_as3745",
+          "diagram_displayed_in_resident_rooms",
+          "diagram_displayed_in_common_areas"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "diagram_prepared_per_as3745",
+              "value": true
+            },
+            {
+              "input": "diagram_displayed_in_resident_rooms",
+              "value": true
+            },
+            {
+              "input": "diagram_displayed_in_common_areas",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "does not model the exact content or format of the diagram",
+          "does not model the frequency of updates to the diagram",
+          "does not model the responsibility for maintaining the diagram"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "diagram_prepared_per_as3745"
+          },
+          {
+            "var": "diagram_displayed_in_resident_rooms"
+          },
+          {
+            "var": "diagram_displayed_in_common_areas"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 165,
+        "sha256": "54e5e82f00e7eb029ea1ba6a548e5843ab8a9427a69e046a61fb030660c35a6c",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_evacuation_diagram_meets_standard (arg_diagram_prepared_per_as3745 arg_diagram_displayed_in_resident_rooms arg_diagram_displayed_in_common_areas : Bool) : Bool :=\n  (arg_diagram_prepared_per_as3745 && arg_diagram_displayed_in_resident_rooms && arg_diagram_displayed_in_common_areas)\ntheorem candidate_evacuation_diagram_meets_standard_has_true_case : candidate_evacuation_diagram_meets_standard true true true = true := by decide\ntheorem candidate_evacuation_diagram_meets_standard_has_false_case : candidate_evacuation_diagram_meets_standard false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "17": {
+      "binding": {
+        "section": "17",
+        "text_sha256": "b35729274556acfa319dd433d0815aca6468b54e15aeb538869656eeefd8d96a"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 5340.78,
+            "prompt_sha256": "ca4d2671c4f0ef7b61fc8f03042c52068941729885377db1a93869986fc9e29f",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 734,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 370,
+            "load_duration_ns": 130761977
+          },
+          "error": "inputs must be distinct short lowercase identifiers"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 5512.08,
+            "prompt_sha256": "352791cb760dea227aad1936a07bdd1a2dee13936e3818da9b13c08abb320036",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 751,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 427,
+            "load_duration_ns": 136976741
+          }
+        }
+      ],
+      "candidate": {
+        "name": "connection_standards_apply",
+        "meaning": "true means the outlets and circuits are connected to a switchboard type circuit breaker that complies with AS/NZS 3000 and a switchboard-type residual current device that complies with one of the specified standards.",
+        "inputs": [
+          "switchboard_circuit_breaker_complies",
+          "residual_current_device_complies",
+          "residual_current_device_complies_asnz3190",
+          "residual_current_device_complies_asnz61008_1",
+          "residual_current_device_complies_asnz61009_1"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "switchboard_circuit_breaker_complies",
+              "value": true
+            },
+            {
+              "input": "residual_current_device_complies",
+              "value": true
+            },
+            {
+              "input": "residual_current_device_complies_asnz3190",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "switchboard_circuit_breaker_complies",
+              "value": true
+            },
+            {
+              "input": "residual_current_device_complies",
+              "value": true
+            },
+            {
+              "input": "residual_current_device_complies_asnz61008_1",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "switchboard_circuit_breaker_complies",
+              "value": true
+            },
+            {
+              "input": "residual_current_device_complies",
+              "value": true
+            },
+            {
+              "input": "residual_current_device_complies_asnz61009_1",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "Does not model the exact wording of 'as published from time to time' in compliance checks.",
+          "Does not model the requirement that the residual current device must be a switchboard-type.",
+          "Does not model the requirement that the circuit breaker must be a switchboard type."
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "switchboard_circuit_breaker_complies"
+              },
+              {
+                "var": "residual_current_device_complies"
+              },
+              {
+                "var": "residual_current_device_complies_asnz3190"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "switchboard_circuit_breaker_complies"
+              },
+              {
+                "var": "residual_current_device_complies"
+              },
+              {
+                "var": "residual_current_device_complies_asnz61008_1"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "switchboard_circuit_breaker_complies"
+              },
+              {
+                "var": "residual_current_device_complies"
+              },
+              {
+                "var": "residual_current_device_complies_asnz61009_1"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 171,
+        "sha256": "8c6e8fe38db4c8084bfc1987797fc32cdbe2a9a9c3dcb065d8361309fcc20149",
+        "truth_table_rows": 32,
+        "true_rows": 7,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_connection_standards_apply (arg_switchboard_circuit_breaker_complies arg_residual_current_device_complies arg_residual_current_device_complies_asnz3190 arg_residual_current_device_complies_asnz61008_1 arg_residual_current_device_complies_asnz61009_1 : Bool) : Bool :=\n  ((arg_switchboard_circuit_breaker_complies && arg_residual_current_device_complies && arg_residual_current_device_complies_asnz3190) || (arg_switchboard_circuit_breaker_complies && arg_residual_current_device_complies && arg_residual_current_device_complies_asnz61008_1) || (arg_switchboard_circuit_breaker_complies && arg_residual_current_device_complies && arg_residual_current_device_complies_asnz61009_1))\ntheorem candidate_connection_standards_apply_has_true_case : candidate_connection_standards_apply true true false false true = true := by decide\ntheorem candidate_connection_standards_apply_has_false_case : candidate_connection_standards_apply false false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "18": {
+      "binding": {
+        "section": "18",
+        "text_sha256": "23969c4b2de50c5c065f00b646a1b9a4d99013a47e76647c9f67f589b6a37ab4"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2899.35,
+            "prompt_sha256": "0e05841bb7c5354a263b70d75aad4b75d3fc8f30f9accc1a94584ba652f38939",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 1233,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 223,
+            "load_duration_ns": 129277370
+          }
+        }
+      ],
+      "candidate": {
+        "name": "ventilation_standard_class_1b_1_may_2023",
+        "meaning": "true means the ventilation standard for a Class 1b building from 1 May 2023 applies",
+        "inputs": [
+          "date_after_1_may_2023",
+          "building_class_1b"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "date_after_1_may_2023",
+              "value": true
+            },
+            {
+              "input": "building_class_1b",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L31, L32, L33",
+        "limitations": [
+          "does not model the exact BCA references",
+          "does not model the transition period from 26 February 2023 to 30 April 2023",
+          "does not model the specific BCA requirements (e.g., H4P5, H4D7(2))"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "date_after_1_may_2023"
+          },
+          {
+            "var": "building_class_1b"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 1606,
+        "end": 1763,
+        "sha256": "e23db92b4eb56227d4e942aaf7b8e838c1e00c3df926bb5d772b6e725d599c92",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L31",
+          "L32",
+          "L33"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_ventilation_standard_class_1b_1_may_2023 (arg_date_after_1_may_2023 arg_building_class_1b : Bool) : Bool :=\n  (arg_date_after_1_may_2023 && arg_building_class_1b)\ntheorem candidate_ventilation_standard_class_1b_1_may_2023_has_true_case : candidate_ventilation_standard_class_1b_1_may_2023 true true = true := by decide\ntheorem candidate_ventilation_standard_class_1b_1_may_2023_has_false_case : candidate_ventilation_standard_class_1b_1_may_2023 false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "19": {
+      "binding": {
+        "section": "19",
+        "text_sha256": "ba5ebc35768be3a1161bc8136b1c467b9cc8c835a2aee0ea97b8586104598b99"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2046.5,
+            "prompt_sha256": "193a9a92ba5ba4d6b7515d3ffe00986d528c8b5889f1648158000f3ccc99d639",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 603,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 155,
+            "load_duration_ns": 131036718
+          }
+        }
+      ],
+      "candidate": {
+        "name": "light_in_habitable_room",
+        "meaning": "true means the room has access to natural light during daylight hours as defined in the regulation",
+        "inputs": [
+          "natural_light_daylight_hours"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "natural_light_daylight_hours",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L11",
+        "limitations": [
+          "the regulation does not specify the exact level of illuminance required for natural light",
+          "the requirement for artificial light during non-daylight hours is not modeled",
+          "the definition of 'habitable room' is not explicitly provided in the text"
+        ]
+      },
+      "formula": {
+        "var": "natural_light_daylight_hours"
+      },
+      "evidence": {
+        "start": 510,
+        "end": 571,
+        "sha256": "2da219507ba35304c7c4428c22d097b24778ee3e0b854af854533ea4cf93db72",
+        "truth_table_rows": 2,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_light_in_habitable_room (arg_natural_light_daylight_hours : Bool) : Bool :=\n  arg_natural_light_daylight_hours\ntheorem candidate_light_in_habitable_room_has_true_case : candidate_light_in_habitable_room true = true := by decide\ntheorem candidate_light_in_habitable_room_has_false_case : candidate_light_in_habitable_room false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "20": {
+      "binding": {
+        "section": "20",
+        "text_sha256": "17ad19264ffbcc0c9d4c098eca4d3fcc53dafa880c0f98bfac9d90aefd83a836"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2376.78,
+            "prompt_sha256": "d9dc65605f1eae2bcdbfb3c033b2dad836de6d5bbad60c7cea4162f358d49b02",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 475,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 181,
+            "load_duration_ns": 133309736
+          }
+        }
+      ],
+      "candidate": {
+        "name": "gas_safety_check_required",
+        "meaning": "true means a gas safety check is required under regulation 20",
+        "inputs": [
+          "gas_appliance_present",
+          "last_check_date",
+          "resident_occupancy_date"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "gas_appliance_present",
+              "value": true
+            },
+            {
+              "input": "last_check_date",
+              "value": false
+            },
+            {
+              "input": "resident_occupancy_date",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L5, L6, L7",
+        "limitations": [
+          "does not model the exact date of last check",
+          "does not model the exact date of resident occupancy",
+          "does not model the exact time frame for 'as soon as practicable'"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "gas_appliance_present"
+          },
+          {
+            "not": {
+              "var": "last_check_date"
+            }
+          },
+          {
+            "var": "resident_occupancy_date"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 204,
+        "end": 395,
+        "sha256": "e0e214b1cf94ebd86dcaf45de1cbae88d1d45c9f1f4ae1327dbfd3888841b2f3",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L5",
+          "L6",
+          "L7"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_gas_safety_check_required (arg_gas_appliance_present arg_last_check_date arg_resident_occupancy_date : Bool) : Bool :=\n  (arg_gas_appliance_present && (!arg_last_check_date) && arg_resident_occupancy_date)\ntheorem candidate_gas_safety_check_required_has_true_case : candidate_gas_safety_check_required true false true = true := by decide\ntheorem candidate_gas_safety_check_required_has_false_case : candidate_gas_safety_check_required false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "21": {
+      "binding": {
+        "section": "21",
+        "text_sha256": "87ea8ef6eb2841c1c2c96920f1c3bf06ec15356965572f6dbbdc01d7a84e4158"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1791.86,
+            "prompt_sha256": "1781509df1fbed36ee90102dfc27787e301937e5432d888461ee0246fbb2c043",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 550,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 144,
+            "load_duration_ns": 130477968
+          }
+        }
+      ],
+      "candidate": {
+        "name": "electrical_safety_check_required",
+        "meaning": "true means an electrical safety check is required under regulation 21",
+        "inputs": [
+          "check_conducted",
+          "check_due"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "check_conducted",
+              "value": false
+            },
+            {
+              "input": "check_due",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "check_conducted",
+              "value": false
+            },
+            {
+              "input": "check_due",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L4, L5, L6",
+        "limitations": [
+          "the regulation does not specify what constitutes a 'suitably licensed or qualified electrician' or 'electrical installations, appliances and fittings'"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "not": {
+                  "var": "check_conducted"
+                }
+              },
+              {
+                "var": "check_due"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "not": {
+                  "var": "check_conducted"
+                }
+              },
+              {
+                "var": "check_due"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 126,
+        "end": 305,
+        "sha256": "53188eac8ad351fb69980c1f95e2b6624fcf061e5beeec56ed886877d8987958",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L4",
+          "L5",
+          "L6"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_electrical_safety_check_required (arg_check_conducted arg_check_due : Bool) : Bool :=\n  (((!arg_check_conducted) && arg_check_due) || ((!arg_check_conducted) && arg_check_due))\ntheorem candidate_electrical_safety_check_required_has_true_case : candidate_electrical_safety_check_required false true = true := by decide\ntheorem candidate_electrical_safety_check_required_has_false_case : candidate_electrical_safety_check_required false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "22": {
+      "binding": {
+        "section": "22",
+        "text_sha256": "2fd56fc9c4120625bbb454c94294deebc84a10bc22be9dd393f03343c196397f"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3703.73,
+            "prompt_sha256": "0c1238ba8642e9683b9683d0fe8da4f478dd47165afe4ebacdfde5864d6d5598",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 423,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 240,
+            "load_duration_ns": 138287747
+          },
+          "error": "formula must reference every declared input; unused inputs: ['notice_given']"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 1709.96,
+            "prompt_sha256": "cf77322710066a55fa6ae29f59f2374f4e517376944013f079fd7410ce5f84db",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 446,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 159,
+            "load_duration_ns": 133323374
+          }
+        }
+      ],
+      "candidate": {
+        "name": "window_needs_covering",
+        "meaning": "true means the window must have an internal covering as per regulation",
+        "inputs": [
+          "light_blocked",
+          "covering_type"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "light_blocked",
+              "value": true
+            },
+            {
+              "input": "covering_type",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L7, L8, L9",
+        "limitations": [
+          "does not model the date threshold (26 February 2025)",
+          "does not model the room type (habitable room likely to be used as a living area, other than a room provided to a resident)"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "light_blocked"
+          },
+          {
+            "var": "covering_type"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 307,
+        "end": 461,
+        "sha256": "af63b361a0cb5d0e7ff4989af84c0304f861a31af5d5e008bd3681008def943b",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L7",
+          "L8",
+          "L9"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_window_needs_covering (arg_light_blocked arg_covering_type : Bool) : Bool :=\n  (arg_light_blocked && arg_covering_type)\ntheorem candidate_window_needs_covering_has_true_case : candidate_window_needs_covering true true = true := by decide\ntheorem candidate_window_needs_covering_has_false_case : candidate_window_needs_covering false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

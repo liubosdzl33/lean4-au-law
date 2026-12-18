@@ -818,6 +818,13 @@ jobs:
           python3 tools/check_victoria_rooming_information.py --check --verify-lean
           python3 tools/check_victoria_rooming_repairs.py --check --verify-lean
           python3 tools/check_victoria_rooming_entry.py --check --verify-lean
+      - name: Check Victorian rooming-house building standards
+        run: |
+          if ! command -v pdftotext; then sudo apt-get update && sudo apt-get install -y poppler-utils; fi
+          python3 -m tools.verify_victoria_rooming_building --download
+          python3 tools/check_victoria_rooming_building.py --check --verify-lean
+          python3 -m tools.draft_vic_room_building --check
+          python3 -m tools.compare_vic_room_building_drafts --check --verify-lean
       - name: Check Victorian rooming-house facilities
         run: |
           python3 -m tools.verify_victoria_rooming_facilities --download

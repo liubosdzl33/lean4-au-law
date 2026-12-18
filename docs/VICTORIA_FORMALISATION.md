@@ -851,3 +851,43 @@ python3 tools/check_victoria_rooming_facilities.py --check --verify-lean
 python3 -m tools.draft_vic_room_facilities --check
 python3 -m tools.compare_vic_room_facilities_drafts --check --verify-lean
 ```
+
+## Rooming-house building standards
+
+[RoomingHouseBuilding](../LeanAuLaw/Victoria/RoomingHouseBuilding.lean)
+screens selected regulations 15–22 in authorised version 002 of the
+[Rooming House Standards Regulations](https://www.legislation.vic.gov.au/in-force/statutory-rules/residential-tenancies-rooming-house-standards-regulations-2023/002).
+The [source pins](../data/vic_room_building_boundaries.json) bind the provisions
+to the publisher’s PDF. The model covers evacuation diagrams, electrical
+connections, ventilation, lighting, safety checks and living-area windows.
+
+The ventilation screen selects the applicable building-class and date basis.
+The caller supplies the relevant BCA findings for every space. Safety screens
+use supplied findings about recurring checks, qualifications, coverage and
+timely catch-up at occupancy. The underlying technical standards and actual
+inspection records require separate assessment.
+
+The [finite and interaction checks](../reports/vic_room_building_checks.json)
+compare the selected rules with reference conditions. In particular,
+sections 142B(1) and 142BAA(1) can prohibit provision and require records at the
+same time. The record duty does not permit provision of a noncompliant room.
+This limited check cannot rule out conflicts across the Act.
+
+The [local drafts](../reports/vic_room_building_drafts.json) contain nine
+Qwen3 8B attempts using 5,622 prompt tokens and 2,107 generated tokens.
+The [comparisons](../reports/vic_room_building_comparisons.json) document
+assumptions and leave the ventilation and gas-check drafts unbound. All
+proposals remain unreviewed.
+
+The regulation 19 draft accepts daylight alone in the scoped habitable-room
+comparison. The reference also requires appropriate artificial light during
+non-daylight hours. The other four compared drafts agree under their stated
+assumptions. Agreement does not establish that a draft covers the whole rule.
+
+```sh
+lake build LeanAuLaw.Victoria.RoomingHouseBuilding
+python3 -m tools.verify_victoria_rooming_building --download
+python3 tools/check_victoria_rooming_building.py --check --verify-lean
+python3 -m tools.draft_vic_room_building --check
+python3 -m tools.compare_vic_room_building_drafts --check --verify-lean
+```

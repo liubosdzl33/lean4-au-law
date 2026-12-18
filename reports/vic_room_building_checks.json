@@ -1,0 +1,60 @@
+{
+  "model_sha256": "50d6d28bfec22f16d8e1f9f978b9eb2e0322d19c2c4453f500b5db4c508ce0ed",
+  "pins_sha256": "62b1623c72e309acd87a21f01968cddcf63c01fec97a8d59ba4dcd9761ba2f1b",
+  "scope": "Selected regulations 16\u201322 and interaction of Act ss 142B(1), 142BAA(1). Technical findings are supplied.",
+  "limits": "Finite checks do not determine technical compliance or legal fidelity. A provision prohibition and a record duty can apply together.",
+  "checks": [
+    {
+      "scenario": "emergencyDiagramCompliant",
+      "assignments": 8
+    },
+    {
+      "scenario": "circuitCompliant",
+      "assignments": 16
+    },
+    {
+      "scenario": "lightingCompliant",
+      "assignments": 16
+    },
+    {
+      "scenario": "ventilationBasis",
+      "assignments": 12
+    },
+    {
+      "scenario": "ventilationCompliant",
+      "assignments": 385
+    },
+    {
+      "scenario": "safetyCheckCompliant",
+      "assignments": 64
+    },
+    {
+      "scenario": "gasSafetyCompliant",
+      "assignments": 128
+    },
+    {
+      "scenario": "livingWindowStandardApplies",
+      "assignments": 192
+    },
+    {
+      "scenario": "livingWindowCompliant",
+      "assignments": 192
+    },
+    {
+      "scenario": "provisionProhibited",
+      "assignments": 16
+    },
+    {
+      "scenario": "recordsRequired",
+      "assignments": 16
+    },
+    {
+      "scenario": "recordsCompliant",
+      "assignments": 16
+    },
+    {
+      "scenario": "safetyRecordCompliant",
+      "assignments": 16
+    }
+  ]
+}

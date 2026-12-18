@@ -1,0 +1,56 @@
+{
+  "source_key": "evidence-act-1995",
+  "version_id": "C2025C00340",
+  "source_sha256": "d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313",
+  "provision": "123",
+  "provision_key": "v3:3f3bd6ce816674a359bcaf44bb520e0ba48318973210d1eecc56415213c9f2a1",
+  "provision_sha256": "0c1fce6fe08464acf8a387fe259fb8b5a581275a88f044195ce86ac3ba713ba7",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "123": {
+      "start": 0,
+      "end": 550,
+      "sha256": "0c1fce6fe08464acf8a387fe259fb8b5a581275a88f044195ce86ac3ba713ba7"
+    }
+  },
+  "rules": [
+    {
+      "id": "evidence_privilege_loss_defendant_exception",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "criminalProceeding",
+        "defendantAdduces",
+        "associatedProtectedCommunication",
+        "associatedProtectedDocument"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "criminalProceeding"
+          },
+          {
+            "var": "defendantAdduces"
+          },
+          {
+            "not": {
+              "or": [
+                {
+                  "var": "associatedProtectedCommunication"
+                },
+                {
+                  "var": "associatedProtectedDocument"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "review_note": "In criminal proceedings the Division does not prevent a defendant adducing evidence except the specified confidential communications or documents of an associated defendant in connection with their prosecution.",
+      "passage_ids": [
+        "123"
+      ]
+    }
+  ]
+}

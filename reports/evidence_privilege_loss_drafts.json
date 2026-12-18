@@ -1,0 +1,553 @@
+{
+  "config": {
+    "source_key": "evidence-act-1995",
+    "version_id": "C2025C00340",
+    "source_sha256": "d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313",
+    "model": "qwen3:8b",
+    "jobs": {
+      "122_3": {
+        "task": "When is disclosure deemed inconsistent conduct under section 122(3)?",
+        "inputs": [
+          "knowing_voluntary_disclosure",
+          "disclosure_with_consent"
+        ]
+      },
+      "124_2": {
+        "task": "When does section 124(2) remove the Division bar?",
+        "inputs": [
+          "within_joint_scope",
+          "joint_party",
+          "communication_to_lawyer",
+          "confidential_document",
+          "matter_connection"
+        ]
+      },
+      "125_2": {
+        "task": "When may the court find furtherance under section 125(2)?",
+        "inputs": [
+          "misconduct_fact_in_issue",
+          "reasonable_grounds_commission",
+          "reasonable_grounds_furtherance"
+        ]
+      },
+      "126": {
+        "task": "When does section 126 remove the bar for related material?",
+        "inputs": [
+          "original_not_prevented",
+          "related_communication_or_document",
+          "reasonably_necessary"
+        ]
+      }
+    }
+  },
+  "drafts": {
+    "122_3": {
+      "binding": {
+        "section": "122",
+        "focus": "3",
+        "start": 498,
+        "end": 808,
+        "sha256": "6314c704373dd0a43ae6bbeacffc8e71ac83cdd36ef86d996587b3b78a903176"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2756.78,
+            "prompt_sha256": "f798ddc29f66e9fc694ffba6db620158d5a50ec7ab0637d1a9bddbd32358ba81",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 352,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 194,
+            "load_duration_ns": 135113801,
+            "input_vocabulary": [
+              "knowing_voluntary_disclosure",
+              "disclosure_with_consent"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "is_disclosure_inconsistent_conduct",
+        "meaning": "true means the disclosure is deemed inconsistent conduct under section 122(3) of the Evidence Act 1995",
+        "inputs": [
+          "knowing_voluntary_disclosure",
+          "disclosure_with_consent"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "knowing_voluntary_disclosure",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "disclosure_with_consent",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "does not model the 'without limiting subsection (2)' clause",
+          "does not model the intent or context of the disclosure",
+          "does not model the distinction between express and implied consent"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "var": "knowing_voluntary_disclosure"
+          },
+          {
+            "var": "disclosure_with_consent"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 309,
+        "sha256": "8ba1bd504ad49311db3641d146f708a0bcf093e6518c448f922eebf54d0b24b0",
+        "truth_table_rows": 4,
+        "true_rows": 3,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_is_disclosure_inconsistent_conduct (arg_knowing_voluntary_disclosure arg_disclosure_with_consent : Bool) : Bool :=\n  (arg_knowing_voluntary_disclosure || arg_disclosure_with_consent)\ntheorem candidate_is_disclosure_inconsistent_conduct_has_true_case : candidate_is_disclosure_inconsistent_conduct false true = true := by decide\ntheorem candidate_is_disclosure_inconsistent_conduct_has_false_case : candidate_is_disclosure_inconsistent_conduct false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "124_2": {
+      "binding": {
+        "section": "124",
+        "focus": "2",
+        "start": 252,
+        "end": 535,
+        "sha256": "d4814367fd6a810b63c20c93acd5b67816d8df02fc09415ac1305744d2768611"
+      },
+      "status": "failed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2803.52,
+            "prompt_sha256": "81d5d70e706097557423ac5d32661e044d472c44420a5780541ccb40288eee34",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 361,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 229,
+            "load_duration_ns": 136863949,
+            "input_vocabulary": [
+              "within_joint_scope",
+              "joint_party",
+              "communication_to_lawyer",
+              "confidential_document",
+              "matter_connection"
+            ]
+          },
+          "error": "formula must reference every declared input; unused inputs: ['within_joint_scope']",
+          "candidate": {
+            "name": "division_bar_removal",
+            "meaning": "true means the Division bar is removed for the specified evidence",
+            "inputs": [
+              "within_joint_scope",
+              "joint_party",
+              "communication_to_lawyer",
+              "confidential_document",
+              "matter_connection"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "joint_party",
+                  "value": true
+                },
+                {
+                  "input": "communication_to_lawyer",
+                  "value": true
+                },
+                {
+                  "input": "matter_connection",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "joint_party",
+                  "value": true
+                },
+                {
+                  "input": "confidential_document",
+                  "value": true
+                },
+                {
+                  "input": "matter_connection",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3",
+            "limitations": [
+              "does not model the specific party involved in the communication or document",
+              "does not model the nature of the communication or document",
+              "does not model the exact legal context of the matter"
+            ]
+          }
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2570.32,
+            "prompt_sha256": "acf99cf37560e29cf757cf1e611ba5e72696cfdedd551fd65cdb762a9f80bcc7",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 581,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 204,
+            "load_duration_ns": 129632734,
+            "input_vocabulary": [
+              "within_joint_scope",
+              "joint_party",
+              "communication_to_lawyer",
+              "confidential_document",
+              "matter_connection"
+            ]
+          },
+          "error": "declare exactly the supplied inputs",
+          "candidate": {
+            "name": "division_bar_removal",
+            "meaning": "true means the Division bar is removed for the specified evidence",
+            "inputs": [
+              "joint_party",
+              "communication_to_lawyer",
+              "confidential_document",
+              "matter_connection"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "joint_party",
+                  "value": true
+                },
+                {
+                  "input": "communication_to_lawyer",
+                  "value": true
+                },
+                {
+                  "input": "matter_connection",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "joint_party",
+                  "value": true
+                },
+                {
+                  "input": "confidential_document",
+                  "value": true
+                },
+                {
+                  "input": "matter_connection",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3",
+            "limitations": [
+              "does not model the specific party involved in the communication or document",
+              "does not model the nature of the communication or document",
+              "does not model the exact legal context of the matter"
+            ]
+          }
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2221.05,
+            "prompt_sha256": "153ff863be72b451dd1827ba66f2ad51a95cbecb432c309880d687a4ecef80ef",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 403,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 170,
+            "load_duration_ns": 132068007,
+            "input_vocabulary": [
+              "within_joint_scope",
+              "joint_party",
+              "communication_to_lawyer",
+              "confidential_document",
+              "matter_connection"
+            ]
+          },
+          "error": "declare exactly the supplied inputs",
+          "candidate": {
+            "name": "division_bar_removal",
+            "meaning": "true means the Division bar is removed for the specified evidence",
+            "inputs": [
+              "communication_to_lawyer",
+              "confidential_document",
+              "matter_connection"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "communication_to_lawyer",
+                  "value": true
+                },
+                {
+                  "input": "matter_connection",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "confidential_document",
+                  "value": true
+                },
+                {
+                  "input": "matter_connection",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3",
+            "limitations": [
+              "joint_party is not modeled",
+              "within_joint_scope is not modeled"
+            ]
+          }
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2155.25,
+            "prompt_sha256": "4224ebf9179ca31b942e70eaeda4057fb3f0ba6808627f793b3363c10df2e774",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 516,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 147,
+            "load_duration_ns": 128715244,
+            "input_vocabulary": [
+              "within_joint_scope",
+              "joint_party",
+              "communication_to_lawyer",
+              "confidential_document",
+              "matter_connection"
+            ]
+          },
+          "error": "declare exactly the supplied inputs",
+          "candidate": {
+            "name": "division_bar_removal",
+            "meaning": "true means the Division bar is removed for the specified evidence",
+            "inputs": [
+              "communication_to_lawyer",
+              "confidential_document",
+              "matter_connection"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "communication_to_lawyer",
+                  "value": true
+                },
+                {
+                  "input": "matter_connection",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "confidential_document",
+                  "value": true
+                },
+                {
+                  "input": "matter_connection",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3",
+            "limitations": [
+              "joint_party is not modeled",
+              "within_joint_scope is not modeled"
+            ]
+          }
+        }
+      ]
+    },
+    "125_2": {
+      "binding": {
+        "section": "125",
+        "focus": "2",
+        "start": 621,
+        "end": 1091,
+        "sha256": "ec5bf71638cf36967761bd3f11f0930707c575e8e7f79f6e94bd4db862247f87"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2527.19,
+            "prompt_sha256": "5ffc7e80f39a8ee2a5231263df712f8e6d4eaa0d19efa601b5ea2bf388244433",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 404,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 209,
+            "load_duration_ns": 130433166,
+            "input_vocabulary": [
+              "misconduct_fact_in_issue",
+              "reasonable_grounds_commission",
+              "reasonable_grounds_furtherance"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "court_find_furtherance",
+        "meaning": "true means the court may find that the communication was made or the document was prepared in furtherance of the fraud, offence, or act, or the abuse of power",
+        "inputs": [
+          "misconduct_fact_in_issue",
+          "reasonable_grounds_commission",
+          "reasonable_grounds_furtherance"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "misconduct_fact_in_issue",
+              "value": true
+            },
+            {
+              "input": "reasonable_grounds_commission",
+              "value": true
+            },
+            {
+              "input": "reasonable_grounds_furtherance",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "the court's discretion is not modeled",
+          "the nature of the fraud, offence, or act is not modeled",
+          "the context of the communication or document is not modeled"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "misconduct_fact_in_issue"
+          },
+          {
+            "var": "reasonable_grounds_commission"
+          },
+          {
+            "var": "reasonable_grounds_furtherance"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 386,
+        "sha256": "9745ab0019f01033e97240fe4251420ecc4490676eb393bc23456f4537c43b4f",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_court_find_furtherance (arg_misconduct_fact_in_issue arg_reasonable_grounds_commission arg_reasonable_grounds_furtherance : Bool) : Bool :=\n  (arg_misconduct_fact_in_issue && arg_reasonable_grounds_commission && arg_reasonable_grounds_furtherance)\ntheorem candidate_court_find_furtherance_has_true_case : candidate_court_find_furtherance true true true = true := by decide\ntheorem candidate_court_find_furtherance_has_false_case : candidate_court_find_furtherance false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "126": {
+      "binding": {
+        "section": "126",
+        "focus": "",
+        "start": 0,
+        "end": 885,
+        "sha256": "4533bc0250d9f867def603a7c1bcd9d79726d0d1fac1081e111f787649ae5fc7"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3383.77,
+            "prompt_sha256": "090f9332791f674462a0906392fb42a654b8c28230dc270a44fbcae3e5581ac4",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 489,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 219,
+            "load_duration_ns": 132721211,
+            "input_vocabulary": [
+              "original_not_prevented",
+              "related_communication_or_document",
+              "reasonably_necessary"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "related_material_admissibility",
+        "meaning": "true means the related communication or document is admissible despite privilege",
+        "inputs": [
+          "original_not_prevented",
+          "related_communication_or_document",
+          "reasonably_necessary"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "original_not_prevented",
+              "value": true
+            },
+            {
+              "input": "related_communication_or_document",
+              "value": true
+            },
+            {
+              "input": "reasonably_necessary",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L2",
+        "limitations": [
+          "does not model the specific legal context of privilege and admissibility beyond the Boolean conditions",
+          "does not model the application of other sections (121, 122, 123, 124, 125) that may affect the original not prevented status",
+          "does not model the exact nature of 'reasonably necessary' in legal terms"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "original_not_prevented"
+          },
+          {
+            "var": "related_communication_or_document"
+          },
+          {
+            "var": "reasonably_necessary"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 73,
+        "end": 436,
+        "sha256": "69858caa3fe50ed8013b85d2fc07b4c0e2f37a26b2065928eaf5aa37ed907706",
+        "truth_table_rows": 8,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_related_material_admissibility (arg_original_not_prevented arg_related_communication_or_document arg_reasonably_necessary : Bool) : Bool :=\n  (arg_original_not_prevented && arg_related_communication_or_document && arg_reasonably_necessary)\ntheorem candidate_related_material_admissibility_has_true_case : candidate_related_material_admissibility true true true = true := by decide\ntheorem candidate_related_material_admissibility_has_false_case : candidate_related_material_admissibility false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

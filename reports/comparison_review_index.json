@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
   "summary": {
-    "reports": 158,
-    "counted_rows": 1283,
-    "assignments": 28517,
+    "reports": 159,
+    "counted_rows": 1286,
+    "assignments": 28537,
     "disagreements": 9209,
     "reports_with_disagreements": 122,
-    "uncounted_rows": 257,
+    "uncounted_rows": 258,
     "unbound_rows": 29,
     "unsupported_containers": 0
   },
@@ -1001,6 +1001,17 @@
           "disagreements": 2
         }
       ],
+      "container": "list"
+    },
+    {
+      "file": "evidence_privilege_loss_comparisons.json",
+      "sha256": "8188d2df5d1210ab4f02c7df4ac836227cc76e066cf3ed69143e8ec5b1e90670",
+      "counted_rows": 3,
+      "assignments": 20,
+      "disagreements": 0,
+      "uncounted_rows": 1,
+      "unbound_rows": 0,
+      "disagreement_rows": [],
       "container": "list"
     },
     {

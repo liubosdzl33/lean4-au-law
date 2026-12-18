@@ -1,6 +1,6 @@
 {
-  "created_at_utc": "2026-12-18T22:53:31.479933+00:00",
-  "ledger_sha256": "4275491b67fca302426024c4c239c96357d968ef627365dca210ae6057c69d9d",
+  "created_at_utc": "2026-12-18T23:02:47.699884+00:00",
+  "ledger_sha256": "4f44ae10e4949ac6322dd73d94c89066745de76de615514a3c61dca001c52781",
   "manifest_sha256": "777b5b37e0452c7998e50f8348c14b278a02973c7e3bf06bed2a2c0b52500ad8",
   "checked_in_lean_sha256": "edf016e916d3b93c549bf78b3a4f62ff2743f76f7e9c8c5e025c5ad3b1dcbb0b",
   "checked_in_module_sha256": {
@@ -15,7 +15,7 @@
     "Reviewed/SourceCorporationsRegulations2001.lean": "6a00b0f87196e8a0660cbff3f52ca83aa21b547a6bf240be0568ac7db9abe74d",
     "Reviewed/SourceCrimesAct1914.lean": "8b93642463c191eb44787b20377d5a2e00f086177af29ad9052f166303972aa3",
     "Reviewed/SourceCriminalCodeAct1995.lean": "fefa7cee5664d00d3a767ae777e7857a18e5dec28eadc051cb636033d348ae12",
-    "Reviewed/SourceEvidenceAct1995.lean": "9f269803291db24275daf562c02c7de35ccd8e72e3853022ca55716f4b863d33",
+    "Reviewed/SourceEvidenceAct1995.lean": "fdf819be87248784e8a0f128f1b1f2cb85ae361744826e819d82a1f13d039a84",
     "Reviewed/SourceFairWorkAct2009.lean": "a10b9f2f430e6f18944ada935ea013733d8f14d06850e65fd372e0e669bdae0f",
     "Reviewed/SourceFairWorkRegulations2009.lean": "881ff1e4a95ea9fb1b5b76fff8693b050e94275f4baaaef02fcbd83d8abb37e4",
     "Reviewed/SourceFamilyLawAct1975.lean": "76fb20e83bbc1ecf85b5b55d2902a8ed988b71fd5b1d324ecaf7a0461b37cfcf",
@@ -32,8 +32,8 @@
     "Reviewed/SourceTaxationAdministrationAct1953.lean": "6488d5d65bf6e61c604071f58b5f66e8d26cb0c5d14923f25c6e356e99a25de3",
     "ReviewedRules.lean": "edf016e916d3b93c549bf78b3a4f62ff2743f76f7e9c8c5e025c5ad3b1dcbb0b"
   },
-  "rule_count": 6798,
-  "title_section_pairs": 1836,
+  "rule_count": 6810,
+  "title_section_pairs": 1841,
   "sources": [
     {
       "key": "acts-interpretation-act-1901",
@@ -168,6 +168,6 @@
     "lean_sha256": "f2a6b0b1862b4d04a482adc687ec93e460775b113d139ddb8c021e43bb086eef",
     "source_check_exit_code": 0
   },
-  "elapsed_seconds": 45.19,
+  "elapsed_seconds": 45.364,
   "limits": "Source and provision hashes and generated code are checked. Legal interpretation is not proved."
 }

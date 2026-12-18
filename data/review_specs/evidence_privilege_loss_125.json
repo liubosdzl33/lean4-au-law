@@ -1,0 +1,92 @@
+{
+  "source_key": "evidence-act-1995",
+  "version_id": "C2025C00340",
+  "source_sha256": "d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313",
+  "provision": "125",
+  "provision_key": "v3:a41ffb4e60cf5fe5460693b089fa18f5890bd6435ef052b04119fa6fd60e9acf",
+  "provision_sha256": "5610db3ebd177dca891a3ca08927b55968193a1f8a3ba2f17b9342f19b60abc3",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "125": {
+      "start": 0,
+      "end": 1172,
+      "sha256": "5610db3ebd177dca891a3ca08927b55968193a1f8a3ba2f17b9342f19b60abc3"
+    },
+    "125(1)": {
+      "start": 47,
+      "end": 620,
+      "sha256": "58df345054d5933b05f716cc8cb16119367369b83a815637c8f5b8c96dd92a48"
+    },
+    "125(2)": {
+      "start": 621,
+      "end": 1090,
+      "sha256": "94ed62cdf76e0e438ad0362466b0020c5c53cbfdc5be003cb6b23a2555cef29d"
+    },
+    "125(3)": {
+      "start": 1091,
+      "end": 1172,
+      "sha256": "218263f4650cb3ac7ebf911aead05f7be331797485605bf5cf2214a1efd8a1c1"
+    }
+  },
+  "rules": [
+    {
+      "id": "evidence_privilege_loss_misconduct",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "specifiedAuthorOrParty",
+        "furtheranceFraudOffenceOrCivilPenalty",
+        "knownOrShouldKnowDeliberateAbuse"
+      ],
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "specifiedAuthorOrParty"
+              },
+              {
+                "var": "furtheranceFraudOffenceOrCivilPenalty"
+              }
+            ]
+          },
+          {
+            "var": "knownOrShouldKnowDeliberateAbuse"
+          }
+        ]
+      },
+      "review_note": "The Division does not prevent the specified communication or document in furtherance of fraud, an offence or a civil-penalty act, or material known or reasonably knowable to further a deliberate abuse of power.",
+      "passage_ids": [
+        "125(1)"
+      ]
+    },
+    {
+      "id": "evidence_privilege_loss_finding_permitted",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "misconductFactInIssue",
+        "reasonableGroundsCommission",
+        "reasonableGroundsFurtherance"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "misconductFactInIssue"
+          },
+          {
+            "var": "reasonableGroundsCommission"
+          },
+          {
+            "var": "reasonableGroundsFurtherance"
+          }
+        ]
+      },
+      "review_note": "Where the misconduct is a fact in issue and reasonable grounds support both its commission and furtherance, the court may find the communication or document was so made or prepared. This is permission, not a required finding.",
+      "passage_ids": [
+        "125(2)"
+      ]
+    }
+  ]
+}

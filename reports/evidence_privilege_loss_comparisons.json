@@ -1,0 +1,61 @@
+{
+  "drafts_sha256": "e4090d942a0d2af11d143c0231f1c03de904a59deff538429824a84f1c99bdec",
+  "model_sha256": "1ebccaccbcff32223774a39570e164f7552d9c0f23cc29be8419755d4b27f97b",
+  "checks_sha256": "69e5a07a40123f16d818d03d618e07705b695099c4331d66830f5722364df6b4",
+  "comparisons": [
+    {
+      "section": "122_3",
+      "status": "compared",
+      "cases": 4,
+      "disagreements": 0,
+      "witnesses": [],
+      "usage": {
+        "attempts": 1,
+        "prompt_tokens": 352,
+        "generated_tokens": 194,
+        "elapsed_ms": 2756.78,
+        "attempts_without_usage": 0
+      }
+    },
+    {
+      "section": "124_2",
+      "status": "no valid draft",
+      "usage": {
+        "attempts": 4,
+        "prompt_tokens": 1861,
+        "generated_tokens": 750,
+        "elapsed_ms": 9750.14,
+        "attempts_without_usage": 0
+      }
+    },
+    {
+      "section": "125_2",
+      "status": "compared",
+      "cases": 8,
+      "disagreements": 0,
+      "witnesses": [],
+      "usage": {
+        "attempts": 1,
+        "prompt_tokens": 404,
+        "generated_tokens": 209,
+        "elapsed_ms": 2527.19,
+        "attempts_without_usage": 0
+      }
+    },
+    {
+      "section": "126",
+      "status": "compared",
+      "cases": 8,
+      "disagreements": 0,
+      "witnesses": [],
+      "usage": {
+        "attempts": 1,
+        "prompt_tokens": 489,
+        "generated_tokens": 219,
+        "elapsed_ms": 3383.77,
+        "attempts_without_usage": 0
+      }
+    }
+  ],
+  "limits": "Section 122(3) compares deemed disclosure before the qualifications in subsections (4) and (5). Section 124(2) assumes joint scope. Section 125(2) concerns eligibility for a discretionary finding. Section 126 compares related-material conditions. Drafts remain unreviewed."
+}

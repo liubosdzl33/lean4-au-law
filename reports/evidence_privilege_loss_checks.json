@@ -1,0 +1,29 @@
+{
+  "evidence_sha256": "3b7dab3806c9095690ecf040315782710095d2c202eb1bf5ee1a459d1669d642",
+  "specs_sha256": {
+    "evidence_privilege_loss_122.json": "37c28d1b2652699cd8d55bdb79b4dbe5abe3d879f2ef7b752e82feafa0151a0b",
+    "evidence_privilege_loss_123.json": "4605abacb34f8b89d03afc153981ed6ecd499cfeb369d4a022f81af53075086f",
+    "evidence_privilege_loss_124.json": "f2ab0ab777294b4d90b38bdb20951b858b79abd7fed9f1cd1a5b22926ebab2da",
+    "evidence_privilege_loss_125.json": "1956e768dfc5661cb66adcfe69cd22bb86392c87ee4c450272a04fb9383a01b3",
+    "evidence_privilege_loss_126.json": "5bad360327829248b6b4949939ab517a5c09ef7304c02c733b62c66b893a9abb"
+  },
+  "model_sha256": "1ebccaccbcff32223774a39570e164f7552d9c0f23cc29be8419755d4b27f97b",
+  "generated_sha256": "fdf819be87248784e8a0f128f1b1f2cb85ae361744826e819d82a1f13d039a84",
+  "cases": {
+    "consent": 2,
+    "inconsistent_conduct": 4,
+    "deemed_disclosure": 4,
+    "authorised_disclosure": 4,
+    "protected_disclosure": 64,
+    "memory_document": 2,
+    "defendant_exception": 16,
+    "joint_scope": 8,
+    "joint_evidence": 32,
+    "misconduct": 8,
+    "finding_permitted": 8,
+    "related_material": 8
+  },
+  "assignments": 160,
+  "route_assignments": 16,
+  "limits": "Selected privilege_loss bars and exceptions only. Legal findings and other admissibility rules remain external."
+}

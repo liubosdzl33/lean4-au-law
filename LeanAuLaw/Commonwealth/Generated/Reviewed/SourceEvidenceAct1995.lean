@@ -7303,6 +7303,255 @@ theorem evidence_privilege_right_exception_depends_on_affectsPersonRight :
 theorem evidence_privilege_right_exception_rejecting_assignment :
     evidence_privilege_right_exception false false = false := rfl
 
+/- Reviewed on 2026-12-19. The Division does not prevent evidence given with the consent of the client or party concerned.
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.10 — Privileges / Division 1 — Client legal privilege / section 122 Loss of client legal privilege: consent and related matters / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: d3693347135e30d5d8e00c65b45360d25d922cc9ac4e1874a782da7c2a00f81a. -/
+def evidence_privilege_loss_consent (clientOrPartyConsents : Bool) : Bool :=
+  clientOrPartyConsents
+theorem evidence_privilege_loss_consent_satisfying_assignment :
+    evidence_privilege_loss_consent true = true := rfl
+theorem evidence_privilege_loss_consent_depends_on_clientOrPartyConsents :
+    (evidence_privilege_loss_consent false = false) ∧
+      evidence_privilege_loss_consent true = true := by constructor <;> rfl
+theorem evidence_privilege_loss_consent_rejecting_assignment :
+    evidence_privilege_loss_consent false = false := rfl
+
+/- Reviewed on 2026-12-19. Subject to subsection (5), conduct inconsistent with objection to the specified disclosure removes the Division bar. Protected disclosure alone cannot establish inconsistency.
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.10 — Privileges / Division 1 — Client legal privilege / section 122 Loss of client legal privilege: consent and related matters / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: d3693347135e30d5d8e00c65b45360d25d922cc9ac4e1874a782da7c2a00f81a. -/
+def evidence_privilege_loss_inconsistent_conduct (inconsistentWithObjecting protectedBySubsection5 : Bool) : Bool :=
+  (inconsistentWithObjecting && (!protectedBySubsection5))
+theorem evidence_privilege_loss_inconsistent_conduct_satisfying_assignment :
+    evidence_privilege_loss_inconsistent_conduct true false = true := rfl
+theorem evidence_privilege_loss_inconsistent_conduct_depends_on_inconsistentWithObjecting :
+    (evidence_privilege_loss_inconsistent_conduct false false = false) ∧
+      evidence_privilege_loss_inconsistent_conduct true false = true := by constructor <;> rfl
+theorem evidence_privilege_loss_inconsistent_conduct_depends_on_protectedBySubsection5 :
+    (evidence_privilege_loss_inconsistent_conduct true false = true) ∧
+      evidence_privilege_loss_inconsistent_conduct true true = false := by constructor <;> rfl
+theorem evidence_privilege_loss_inconsistent_conduct_rejecting_assignment :
+    evidence_privilege_loss_inconsistent_conduct false false = false := rfl
+
+/- Reviewed on 2026-12-19. Without limiting subsection (2), knowing voluntary disclosure of the substance to another person or disclosure with express or implied consent is deemed inconsistent conduct, subject to subsection (5) and subsection (4).
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.10 — Privileges / Division 1 — Client legal privilege / section 122 Loss of client legal privilege: consent and related matters / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: d3693347135e30d5d8e00c65b45360d25d922cc9ac4e1874a782da7c2a00f81a. -/
+def evidence_privilege_loss_deemed_disclosure (knowingVoluntaryDisclosure disclosureWithConsent : Bool) : Bool :=
+  (knowingVoluntaryDisclosure || disclosureWithConsent)
+theorem evidence_privilege_loss_deemed_disclosure_satisfying_assignment :
+    evidence_privilege_loss_deemed_disclosure false true = true := rfl
+theorem evidence_privilege_loss_deemed_disclosure_depends_on_knowingVoluntaryDisclosure :
+    (evidence_privilege_loss_deemed_disclosure false false = false) ∧
+      evidence_privilege_loss_deemed_disclosure true false = true := by constructor <;> rfl
+theorem evidence_privilege_loss_deemed_disclosure_depends_on_disclosureWithConsent :
+    (evidence_privilege_loss_deemed_disclosure false false = false) ∧
+      evidence_privilege_loss_deemed_disclosure false true = true := by constructor <;> rfl
+theorem evidence_privilege_loss_deemed_disclosure_rejecting_assignment :
+    evidence_privilege_loss_deemed_disclosure false false = false := rfl
+
+/- Reviewed on 2026-12-19. A disclosure by the specified employee or agent is excluded from paragraph (3)(a) unless authorised by the client, party or lawyer. Other routes remain separate.
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.10 — Privileges / Division 1 — Client legal privilege / section 122 Loss of client legal privilege: consent and related matters / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: d3693347135e30d5d8e00c65b45360d25d922cc9ac4e1874a782da7c2a00f81a. -/
+def evidence_privilege_loss_authorised_disclosure (disclosureByEmployeeOrAgentOfClientPartyOrLawyer authorisedByClientPartyOrLawyer : Bool) : Bool :=
+  ((!disclosureByEmployeeOrAgentOfClientPartyOrLawyer) || authorisedByClientPartyOrLawyer)
+theorem evidence_privilege_loss_authorised_disclosure_satisfying_assignment :
+    evidence_privilege_loss_authorised_disclosure false false = true := rfl
+theorem evidence_privilege_loss_authorised_disclosure_depends_on_disclosureByEmployeeOrAgentOfClientPartyOrLawyer :
+    (evidence_privilege_loss_authorised_disclosure false false = true) ∧
+      evidence_privilege_loss_authorised_disclosure true false = false := by constructor <;> rfl
+theorem evidence_privilege_loss_authorised_disclosure_depends_on_authorisedByClientPartyOrLawyer :
+    (evidence_privilege_loss_authorised_disclosure true false = false) ∧
+      evidence_privilege_loss_authorised_disclosure true true = true := by constructor <;> rfl
+theorem evidence_privilege_loss_authorised_disclosure_rejecting_assignment :
+    evidence_privilege_loss_authorised_disclosure true false = false := rfl
+
+/- Reviewed on 2026-12-19. The listed confidential, compelled, coerced, qualifying ministerial, shared-lawyer and common-interest disclosures alone do not establish inconsistent conduct.
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.10 — Privileges / Division 1 — Client legal privilege / section 122 Loss of client legal privilege: consent and related matters / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: d3693347135e30d5d8e00c65b45360d25d922cc9ac4e1874a782da7c2a00f81a. -/
+def evidence_privilege_loss_protected_disclosure (disclosedInMakingOrPreparingConfidentialMaterial duressOrDeception legalCompulsion qualifyingMinisterDisclosure sameLawyerMatterDisclosure commonInterestDisclosure : Bool) : Bool :=
+  (disclosedInMakingOrPreparingConfidentialMaterial || duressOrDeception || legalCompulsion || qualifyingMinisterDisclosure || sameLawyerMatterDisclosure || commonInterestDisclosure)
+theorem evidence_privilege_loss_protected_disclosure_satisfying_assignment :
+    evidence_privilege_loss_protected_disclosure false false false false false true = true := rfl
+theorem evidence_privilege_loss_protected_disclosure_depends_on_disclosedInMakingOrPreparingConfidentialMaterial :
+    (evidence_privilege_loss_protected_disclosure false false false false false false = false) ∧
+      evidence_privilege_loss_protected_disclosure true false false false false false = true := by constructor <;> rfl
+theorem evidence_privilege_loss_protected_disclosure_depends_on_duressOrDeception :
+    (evidence_privilege_loss_protected_disclosure false false false false false false = false) ∧
+      evidence_privilege_loss_protected_disclosure false true false false false false = true := by constructor <;> rfl
+theorem evidence_privilege_loss_protected_disclosure_depends_on_legalCompulsion :
+    (evidence_privilege_loss_protected_disclosure false false false false false false = false) ∧
+      evidence_privilege_loss_protected_disclosure false false true false false false = true := by constructor <;> rfl
+theorem evidence_privilege_loss_protected_disclosure_depends_on_qualifyingMinisterDisclosure :
+    (evidence_privilege_loss_protected_disclosure false false false false false false = false) ∧
+      evidence_privilege_loss_protected_disclosure false false false true false false = true := by constructor <;> rfl
+theorem evidence_privilege_loss_protected_disclosure_depends_on_sameLawyerMatterDisclosure :
+    (evidence_privilege_loss_protected_disclosure false false false false false false = false) ∧
+      evidence_privilege_loss_protected_disclosure false false false false true false = true := by constructor <;> rfl
+theorem evidence_privilege_loss_protected_disclosure_depends_on_commonInterestDisclosure :
+    (evidence_privilege_loss_protected_disclosure false false false false false false = false) ∧
+      evidence_privilege_loss_protected_disclosure false false false false false true = true := by constructor <;> rfl
+theorem evidence_privilege_loss_protected_disclosure_rejecting_assignment :
+    evidence_privilege_loss_protected_disclosure false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The Division does not prevent evidence of a document used by a witness to try to revive memory or as mentioned in section 32 or 33.
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.10 — Privileges / Division 1 — Client legal privilege / section 122 Loss of client legal privilege: consent and related matters / subsection (6).
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: d3693347135e30d5d8e00c65b45360d25d922cc9ac4e1874a782da7c2a00f81a. -/
+def evidence_privilege_loss_memory_document (documentUsedToReviveMemoryOrUnder32Or33 : Bool) : Bool :=
+  documentUsedToReviveMemoryOrUnder32Or33
+theorem evidence_privilege_loss_memory_document_satisfying_assignment :
+    evidence_privilege_loss_memory_document true = true := rfl
+theorem evidence_privilege_loss_memory_document_depends_on_documentUsedToReviveMemoryOrUnder32Or33 :
+    (evidence_privilege_loss_memory_document false = false) ∧
+      evidence_privilege_loss_memory_document true = true := by constructor <;> rfl
+theorem evidence_privilege_loss_memory_document_rejecting_assignment :
+    evidence_privilege_loss_memory_document false = false := rfl
+
+/- Reviewed on 2026-12-19. In criminal proceedings the Division does not prevent a defendant adducing evidence except the specified confidential communications or documents of an associated defendant in connection with their prosecution.
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.10 — Privileges / Division 1 — Client legal privilege / section 123 Loss of client legal privilege: defendants.
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: 0c1fce6fe08464acf8a387fe259fb8b5a581275a88f044195ce86ac3ba713ba7. -/
+def evidence_privilege_loss_defendant_exception (criminalProceeding defendantAdduces associatedProtectedCommunication associatedProtectedDocument : Bool) : Bool :=
+  (criminalProceeding && defendantAdduces && (!(associatedProtectedCommunication || associatedProtectedDocument)))
+theorem evidence_privilege_loss_defendant_exception_satisfying_assignment :
+    evidence_privilege_loss_defendant_exception true true false false = true := rfl
+theorem evidence_privilege_loss_defendant_exception_depends_on_criminalProceeding :
+    (evidence_privilege_loss_defendant_exception false true false false = false) ∧
+      evidence_privilege_loss_defendant_exception true true false false = true := by constructor <;> rfl
+theorem evidence_privilege_loss_defendant_exception_depends_on_defendantAdduces :
+    (evidence_privilege_loss_defendant_exception true false false false = false) ∧
+      evidence_privilege_loss_defendant_exception true true false false = true := by constructor <;> rfl
+theorem evidence_privilege_loss_defendant_exception_depends_on_associatedProtectedCommunication :
+    (evidence_privilege_loss_defendant_exception true true false false = true) ∧
+      evidence_privilege_loss_defendant_exception true true true false = false := by constructor <;> rfl
+theorem evidence_privilege_loss_defendant_exception_depends_on_associatedProtectedDocument :
+    (evidence_privilege_loss_defendant_exception true true false false = true) ∧
+      evidence_privilege_loss_defendant_exception true true false true = false := by constructor <;> rfl
+theorem evidence_privilege_loss_defendant_exception_rejecting_assignment :
+    evidence_privilege_loss_defendant_exception false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. Section 124 applies to civil proceedings where two or more parties jointly retained a lawyer on the same matter before commencement.
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.10 — Privileges / Division 1 — Client legal privilege / section 124 Loss of client legal privilege: joint clients / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: e16ec99deb5339257f73ea34b60018dbaef4739e9bca34cf8a45185c7a52f500. -/
+def evidence_privilege_loss_joint_scope (civilProceeding twoOrMorePartiesJointlyRetainedLawyerBeforeProceeding sameMatter : Bool) : Bool :=
+  (civilProceeding && twoOrMorePartiesJointlyRetainedLawyerBeforeProceeding && sameMatter)
+theorem evidence_privilege_loss_joint_scope_satisfying_assignment :
+    evidence_privilege_loss_joint_scope true true true = true := rfl
+theorem evidence_privilege_loss_joint_scope_depends_on_civilProceeding :
+    (evidence_privilege_loss_joint_scope false true true = false) ∧
+      evidence_privilege_loss_joint_scope true true true = true := by constructor <;> rfl
+theorem evidence_privilege_loss_joint_scope_depends_on_twoOrMorePartiesJointlyRetainedLawyerBeforeProceeding :
+    (evidence_privilege_loss_joint_scope true false true = false) ∧
+      evidence_privilege_loss_joint_scope true true true = true := by constructor <;> rfl
+theorem evidence_privilege_loss_joint_scope_depends_on_sameMatter :
+    (evidence_privilege_loss_joint_scope true true false = false) ∧
+      evidence_privilege_loss_joint_scope true true true = true := by constructor <;> rfl
+theorem evidence_privilege_loss_joint_scope_rejecting_assignment :
+    evidence_privilege_loss_joint_scope false false false = false := rfl
+
+/- Reviewed on 2026-12-19. Within subsection (1), one joint party may adduce the specified communication or confidential document connected with the matter.
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.10 — Privileges / Division 1 — Client legal privilege / section 124 Loss of client legal privilege: joint clients / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: e16ec99deb5339257f73ea34b60018dbaef4739e9bca34cf8a45185c7a52f500. -/
+def evidence_privilege_loss_joint_evidence (withinJointScope oneOfJointParties communicationToLawyer confidentialDocumentByOrAtDirectionOrRequest matterConnection : Bool) : Bool :=
+  (withinJointScope && oneOfJointParties && (communicationToLawyer || confidentialDocumentByOrAtDirectionOrRequest) && matterConnection)
+theorem evidence_privilege_loss_joint_evidence_satisfying_assignment :
+    evidence_privilege_loss_joint_evidence true true false true true = true := rfl
+theorem evidence_privilege_loss_joint_evidence_depends_on_withinJointScope :
+    (evidence_privilege_loss_joint_evidence false true false true true = false) ∧
+      evidence_privilege_loss_joint_evidence true true false true true = true := by constructor <;> rfl
+theorem evidence_privilege_loss_joint_evidence_depends_on_oneOfJointParties :
+    (evidence_privilege_loss_joint_evidence true false false true true = false) ∧
+      evidence_privilege_loss_joint_evidence true true false true true = true := by constructor <;> rfl
+theorem evidence_privilege_loss_joint_evidence_depends_on_communicationToLawyer :
+    (evidence_privilege_loss_joint_evidence true true false false true = false) ∧
+      evidence_privilege_loss_joint_evidence true true true false true = true := by constructor <;> rfl
+theorem evidence_privilege_loss_joint_evidence_depends_on_confidentialDocumentByOrAtDirectionOrRequest :
+    (evidence_privilege_loss_joint_evidence true true false false true = false) ∧
+      evidence_privilege_loss_joint_evidence true true false true true = true := by constructor <;> rfl
+theorem evidence_privilege_loss_joint_evidence_depends_on_matterConnection :
+    (evidence_privilege_loss_joint_evidence true true false true false = false) ∧
+      evidence_privilege_loss_joint_evidence true true false true true = true := by constructor <;> rfl
+theorem evidence_privilege_loss_joint_evidence_rejecting_assignment :
+    evidence_privilege_loss_joint_evidence false false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The Division does not prevent the specified communication or document in furtherance of fraud, an offence or a civil-penalty act, or material known or reasonably knowable to further a deliberate abuse of power.
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.10 — Privileges / Division 1 — Client legal privilege / section 125 Loss of client legal privilege: misconduct / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: 5610db3ebd177dca891a3ca08927b55968193a1f8a3ba2f17b9342f19b60abc3. -/
+def evidence_privilege_loss_misconduct (specifiedAuthorOrParty furtheranceFraudOffenceOrCivilPenalty knownOrShouldKnowDeliberateAbuse : Bool) : Bool :=
+  ((specifiedAuthorOrParty && furtheranceFraudOffenceOrCivilPenalty) || knownOrShouldKnowDeliberateAbuse)
+theorem evidence_privilege_loss_misconduct_satisfying_assignment :
+    evidence_privilege_loss_misconduct false false true = true := rfl
+theorem evidence_privilege_loss_misconduct_depends_on_specifiedAuthorOrParty :
+    (evidence_privilege_loss_misconduct false true false = false) ∧
+      evidence_privilege_loss_misconduct true true false = true := by constructor <;> rfl
+theorem evidence_privilege_loss_misconduct_depends_on_furtheranceFraudOffenceOrCivilPenalty :
+    (evidence_privilege_loss_misconduct true false false = false) ∧
+      evidence_privilege_loss_misconduct true true false = true := by constructor <;> rfl
+theorem evidence_privilege_loss_misconduct_depends_on_knownOrShouldKnowDeliberateAbuse :
+    (evidence_privilege_loss_misconduct false false false = false) ∧
+      evidence_privilege_loss_misconduct false false true = true := by constructor <;> rfl
+theorem evidence_privilege_loss_misconduct_rejecting_assignment :
+    evidence_privilege_loss_misconduct false false false = false := rfl
+
+/- Reviewed on 2026-12-19. Where the misconduct is a fact in issue and reasonable grounds support both its commission and furtherance, the court may find the communication or document was so made or prepared. This is permission, not a required finding.
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.10 — Privileges / Division 1 — Client legal privilege / section 125 Loss of client legal privilege: misconduct / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: 5610db3ebd177dca891a3ca08927b55968193a1f8a3ba2f17b9342f19b60abc3. -/
+def evidence_privilege_loss_finding_permitted (misconductFactInIssue reasonableGroundsCommission reasonableGroundsFurtherance : Bool) : Bool :=
+  (misconductFactInIssue && reasonableGroundsCommission && reasonableGroundsFurtherance)
+theorem evidence_privilege_loss_finding_permitted_satisfying_assignment :
+    evidence_privilege_loss_finding_permitted true true true = true := rfl
+theorem evidence_privilege_loss_finding_permitted_depends_on_misconductFactInIssue :
+    (evidence_privilege_loss_finding_permitted false true true = false) ∧
+      evidence_privilege_loss_finding_permitted true true true = true := by constructor <;> rfl
+theorem evidence_privilege_loss_finding_permitted_depends_on_reasonableGroundsCommission :
+    (evidence_privilege_loss_finding_permitted true false true = false) ∧
+      evidence_privilege_loss_finding_permitted true true true = true := by constructor <;> rfl
+theorem evidence_privilege_loss_finding_permitted_depends_on_reasonableGroundsFurtherance :
+    (evidence_privilege_loss_finding_permitted true true false = false) ∧
+      evidence_privilege_loss_finding_permitted true true true = true := by constructor <;> rfl
+theorem evidence_privilege_loss_finding_permitted_rejecting_assignment :
+    evidence_privilege_loss_finding_permitted false false false = false := rfl
+
+/- Reviewed on 2026-12-19. Sections 121–125 do not prevent evidence of another communication or document reasonably necessary to understand material whose adducing those sections permit.
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.10 — Privileges / Division 1 — Client legal privilege / section 126 Loss of client legal privilege: related communications and documents.
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: 4533bc0250d9f867def603a7c1bcd9d79726d0d1fac1081e111f787649ae5fc7. -/
+def evidence_privilege_loss_related_material (originalNotPreventedBy121To125 relatedCommunicationOrDocument reasonablyNecessaryForProperUnderstanding : Bool) : Bool :=
+  (originalNotPreventedBy121To125 && relatedCommunicationOrDocument && reasonablyNecessaryForProperUnderstanding)
+theorem evidence_privilege_loss_related_material_satisfying_assignment :
+    evidence_privilege_loss_related_material true true true = true := rfl
+theorem evidence_privilege_loss_related_material_depends_on_originalNotPreventedBy121To125 :
+    (evidence_privilege_loss_related_material false true true = false) ∧
+      evidence_privilege_loss_related_material true true true = true := by constructor <;> rfl
+theorem evidence_privilege_loss_related_material_depends_on_relatedCommunicationOrDocument :
+    (evidence_privilege_loss_related_material true false true = false) ∧
+      evidence_privilege_loss_related_material true true true = true := by constructor <;> rfl
+theorem evidence_privilege_loss_related_material_depends_on_reasonablyNecessaryForProperUnderstanding :
+    (evidence_privilege_loss_related_material true true false = false) ∧
+      evidence_privilege_loss_related_material true true true = true := by constructor <;> rfl
+theorem evidence_privilege_loss_related_material_rejecting_assignment :
+    evidence_privilege_loss_related_material false false false = false := rfl
+
 def evidence_act_1995_s135_discretionary_refusal_ground_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
     match inputs with
@@ -11226,5 +11475,149 @@ theorem evidence_privilege_right_exception_input_assignments_are_distinct : (boo
 theorem evidence_privilege_right_exception_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
 theorem evidence_privilege_right_exception_truth_table_true_count : booleanTrueCount evidence_privilege_right_exception_truth_table = 1 := by decide
 theorem evidence_privilege_right_exception_truth_table_false_count : booleanFalseCount evidence_privilege_right_exception_truth_table = 3 := by decide
+
+def evidence_privilege_loss_consent_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [clientOrPartyConsents] =>
+        evidence_privilege_loss_consent clientOrPartyConsents
+    | _ => false)
+theorem evidence_privilege_loss_consent_truth_table_row_count : evidence_privilege_loss_consent_truth_table.length = 2 := by simp [evidence_privilege_loss_consent_truth_table, booleanAssignments_length]
+theorem evidence_privilege_loss_consent_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem evidence_privilege_loss_consent_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem evidence_privilege_loss_consent_truth_table_true_count : booleanTrueCount evidence_privilege_loss_consent_truth_table = 1 := by decide
+theorem evidence_privilege_loss_consent_truth_table_false_count : booleanFalseCount evidence_privilege_loss_consent_truth_table = 1 := by decide
+
+def evidence_privilege_loss_inconsistent_conduct_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [inconsistentWithObjecting, protectedBySubsection5] =>
+        evidence_privilege_loss_inconsistent_conduct inconsistentWithObjecting protectedBySubsection5
+    | _ => false)
+theorem evidence_privilege_loss_inconsistent_conduct_truth_table_row_count : evidence_privilege_loss_inconsistent_conduct_truth_table.length = 4 := by simp [evidence_privilege_loss_inconsistent_conduct_truth_table, booleanAssignments_length]
+theorem evidence_privilege_loss_inconsistent_conduct_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem evidence_privilege_loss_inconsistent_conduct_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem evidence_privilege_loss_inconsistent_conduct_truth_table_true_count : booleanTrueCount evidence_privilege_loss_inconsistent_conduct_truth_table = 1 := by decide
+theorem evidence_privilege_loss_inconsistent_conduct_truth_table_false_count : booleanFalseCount evidence_privilege_loss_inconsistent_conduct_truth_table = 3 := by decide
+
+def evidence_privilege_loss_deemed_disclosure_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [knowingVoluntaryDisclosure, disclosureWithConsent] =>
+        evidence_privilege_loss_deemed_disclosure knowingVoluntaryDisclosure disclosureWithConsent
+    | _ => false)
+theorem evidence_privilege_loss_deemed_disclosure_truth_table_row_count : evidence_privilege_loss_deemed_disclosure_truth_table.length = 4 := by simp [evidence_privilege_loss_deemed_disclosure_truth_table, booleanAssignments_length]
+theorem evidence_privilege_loss_deemed_disclosure_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem evidence_privilege_loss_deemed_disclosure_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem evidence_privilege_loss_deemed_disclosure_truth_table_true_count : booleanTrueCount evidence_privilege_loss_deemed_disclosure_truth_table = 3 := by decide
+theorem evidence_privilege_loss_deemed_disclosure_truth_table_false_count : booleanFalseCount evidence_privilege_loss_deemed_disclosure_truth_table = 1 := by decide
+
+def evidence_privilege_loss_authorised_disclosure_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [disclosureByEmployeeOrAgentOfClientPartyOrLawyer, authorisedByClientPartyOrLawyer] =>
+        evidence_privilege_loss_authorised_disclosure disclosureByEmployeeOrAgentOfClientPartyOrLawyer authorisedByClientPartyOrLawyer
+    | _ => false)
+theorem evidence_privilege_loss_authorised_disclosure_truth_table_row_count : evidence_privilege_loss_authorised_disclosure_truth_table.length = 4 := by simp [evidence_privilege_loss_authorised_disclosure_truth_table, booleanAssignments_length]
+theorem evidence_privilege_loss_authorised_disclosure_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem evidence_privilege_loss_authorised_disclosure_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem evidence_privilege_loss_authorised_disclosure_truth_table_true_count : booleanTrueCount evidence_privilege_loss_authorised_disclosure_truth_table = 3 := by decide
+theorem evidence_privilege_loss_authorised_disclosure_truth_table_false_count : booleanFalseCount evidence_privilege_loss_authorised_disclosure_truth_table = 1 := by decide
+
+def evidence_privilege_loss_protected_disclosure_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [disclosedInMakingOrPreparingConfidentialMaterial, duressOrDeception, legalCompulsion, qualifyingMinisterDisclosure, sameLawyerMatterDisclosure, commonInterestDisclosure] =>
+        evidence_privilege_loss_protected_disclosure disclosedInMakingOrPreparingConfidentialMaterial duressOrDeception legalCompulsion qualifyingMinisterDisclosure sameLawyerMatterDisclosure commonInterestDisclosure
+    | _ => false)
+theorem evidence_privilege_loss_protected_disclosure_truth_table_row_count : evidence_privilege_loss_protected_disclosure_truth_table.length = 64 := by simp [evidence_privilege_loss_protected_disclosure_truth_table, booleanAssignments_length]
+theorem evidence_privilege_loss_protected_disclosure_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem evidence_privilege_loss_protected_disclosure_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem evidence_privilege_loss_protected_disclosure_truth_table_true_count : booleanTrueCount evidence_privilege_loss_protected_disclosure_truth_table = 63 := by decide
+theorem evidence_privilege_loss_protected_disclosure_truth_table_false_count : booleanFalseCount evidence_privilege_loss_protected_disclosure_truth_table = 1 := by decide
+
+def evidence_privilege_loss_memory_document_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [documentUsedToReviveMemoryOrUnder32Or33] =>
+        evidence_privilege_loss_memory_document documentUsedToReviveMemoryOrUnder32Or33
+    | _ => false)
+theorem evidence_privilege_loss_memory_document_truth_table_row_count : evidence_privilege_loss_memory_document_truth_table.length = 2 := by simp [evidence_privilege_loss_memory_document_truth_table, booleanAssignments_length]
+theorem evidence_privilege_loss_memory_document_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem evidence_privilege_loss_memory_document_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem evidence_privilege_loss_memory_document_truth_table_true_count : booleanTrueCount evidence_privilege_loss_memory_document_truth_table = 1 := by decide
+theorem evidence_privilege_loss_memory_document_truth_table_false_count : booleanFalseCount evidence_privilege_loss_memory_document_truth_table = 1 := by decide
+
+def evidence_privilege_loss_defendant_exception_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [criminalProceeding, defendantAdduces, associatedProtectedCommunication, associatedProtectedDocument] =>
+        evidence_privilege_loss_defendant_exception criminalProceeding defendantAdduces associatedProtectedCommunication associatedProtectedDocument
+    | _ => false)
+theorem evidence_privilege_loss_defendant_exception_truth_table_row_count : evidence_privilege_loss_defendant_exception_truth_table.length = 16 := by simp [evidence_privilege_loss_defendant_exception_truth_table, booleanAssignments_length]
+theorem evidence_privilege_loss_defendant_exception_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem evidence_privilege_loss_defendant_exception_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem evidence_privilege_loss_defendant_exception_truth_table_true_count : booleanTrueCount evidence_privilege_loss_defendant_exception_truth_table = 1 := by decide
+theorem evidence_privilege_loss_defendant_exception_truth_table_false_count : booleanFalseCount evidence_privilege_loss_defendant_exception_truth_table = 15 := by decide
+
+def evidence_privilege_loss_joint_scope_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [civilProceeding, twoOrMorePartiesJointlyRetainedLawyerBeforeProceeding, sameMatter] =>
+        evidence_privilege_loss_joint_scope civilProceeding twoOrMorePartiesJointlyRetainedLawyerBeforeProceeding sameMatter
+    | _ => false)
+theorem evidence_privilege_loss_joint_scope_truth_table_row_count : evidence_privilege_loss_joint_scope_truth_table.length = 8 := by simp [evidence_privilege_loss_joint_scope_truth_table, booleanAssignments_length]
+theorem evidence_privilege_loss_joint_scope_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem evidence_privilege_loss_joint_scope_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem evidence_privilege_loss_joint_scope_truth_table_true_count : booleanTrueCount evidence_privilege_loss_joint_scope_truth_table = 1 := by decide
+theorem evidence_privilege_loss_joint_scope_truth_table_false_count : booleanFalseCount evidence_privilege_loss_joint_scope_truth_table = 7 := by decide
+
+def evidence_privilege_loss_joint_evidence_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [withinJointScope, oneOfJointParties, communicationToLawyer, confidentialDocumentByOrAtDirectionOrRequest, matterConnection] =>
+        evidence_privilege_loss_joint_evidence withinJointScope oneOfJointParties communicationToLawyer confidentialDocumentByOrAtDirectionOrRequest matterConnection
+    | _ => false)
+theorem evidence_privilege_loss_joint_evidence_truth_table_row_count : evidence_privilege_loss_joint_evidence_truth_table.length = 32 := by simp [evidence_privilege_loss_joint_evidence_truth_table, booleanAssignments_length]
+theorem evidence_privilege_loss_joint_evidence_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem evidence_privilege_loss_joint_evidence_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem evidence_privilege_loss_joint_evidence_truth_table_true_count : booleanTrueCount evidence_privilege_loss_joint_evidence_truth_table = 3 := by decide
+theorem evidence_privilege_loss_joint_evidence_truth_table_false_count : booleanFalseCount evidence_privilege_loss_joint_evidence_truth_table = 29 := by decide
+
+def evidence_privilege_loss_misconduct_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [specifiedAuthorOrParty, furtheranceFraudOffenceOrCivilPenalty, knownOrShouldKnowDeliberateAbuse] =>
+        evidence_privilege_loss_misconduct specifiedAuthorOrParty furtheranceFraudOffenceOrCivilPenalty knownOrShouldKnowDeliberateAbuse
+    | _ => false)
+theorem evidence_privilege_loss_misconduct_truth_table_row_count : evidence_privilege_loss_misconduct_truth_table.length = 8 := by simp [evidence_privilege_loss_misconduct_truth_table, booleanAssignments_length]
+theorem evidence_privilege_loss_misconduct_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem evidence_privilege_loss_misconduct_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem evidence_privilege_loss_misconduct_truth_table_true_count : booleanTrueCount evidence_privilege_loss_misconduct_truth_table = 5 := by decide
+theorem evidence_privilege_loss_misconduct_truth_table_false_count : booleanFalseCount evidence_privilege_loss_misconduct_truth_table = 3 := by decide
+
+def evidence_privilege_loss_finding_permitted_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [misconductFactInIssue, reasonableGroundsCommission, reasonableGroundsFurtherance] =>
+        evidence_privilege_loss_finding_permitted misconductFactInIssue reasonableGroundsCommission reasonableGroundsFurtherance
+    | _ => false)
+theorem evidence_privilege_loss_finding_permitted_truth_table_row_count : evidence_privilege_loss_finding_permitted_truth_table.length = 8 := by simp [evidence_privilege_loss_finding_permitted_truth_table, booleanAssignments_length]
+theorem evidence_privilege_loss_finding_permitted_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem evidence_privilege_loss_finding_permitted_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem evidence_privilege_loss_finding_permitted_truth_table_true_count : booleanTrueCount evidence_privilege_loss_finding_permitted_truth_table = 1 := by decide
+theorem evidence_privilege_loss_finding_permitted_truth_table_false_count : booleanFalseCount evidence_privilege_loss_finding_permitted_truth_table = 7 := by decide
+
+def evidence_privilege_loss_related_material_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [originalNotPreventedBy121To125, relatedCommunicationOrDocument, reasonablyNecessaryForProperUnderstanding] =>
+        evidence_privilege_loss_related_material originalNotPreventedBy121To125 relatedCommunicationOrDocument reasonablyNecessaryForProperUnderstanding
+    | _ => false)
+theorem evidence_privilege_loss_related_material_truth_table_row_count : evidence_privilege_loss_related_material_truth_table.length = 8 := by simp [evidence_privilege_loss_related_material_truth_table, booleanAssignments_length]
+theorem evidence_privilege_loss_related_material_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem evidence_privilege_loss_related_material_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem evidence_privilege_loss_related_material_truth_table_true_count : booleanTrueCount evidence_privilege_loss_related_material_truth_table = 1 := by decide
+theorem evidence_privilege_loss_related_material_truth_table_false_count : booleanFalseCount evidence_privilege_loss_related_material_truth_table = 7 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

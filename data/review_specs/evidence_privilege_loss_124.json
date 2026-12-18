@@ -1,0 +1,95 @@
+{
+  "source_key": "evidence-act-1995",
+  "version_id": "C2025C00340",
+  "source_sha256": "d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313",
+  "provision": "124",
+  "provision_key": "v3:44abed5c46f2da25a88f5fddb52a569acf829275e0c186e7260f611bad567919",
+  "provision_sha256": "e16ec99deb5339257f73ea34b60018dbaef4739e9bca34cf8a45185c7a52f500",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "124": {
+      "start": 0,
+      "end": 535,
+      "sha256": "e16ec99deb5339257f73ea34b60018dbaef4739e9bca34cf8a45185c7a52f500"
+    },
+    "124(1)": {
+      "start": 50,
+      "end": 251,
+      "sha256": "ce43dfb064f698266862fced52219e132cb0453dfd72036321071cd19cb0345f"
+    },
+    "124(2)": {
+      "start": 252,
+      "end": 535,
+      "sha256": "d4814367fd6a810b63c20c93acd5b67816d8df02fc09415ac1305744d2768611"
+    }
+  },
+  "rules": [
+    {
+      "id": "evidence_privilege_loss_joint_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "civilProceeding",
+        "twoOrMorePartiesJointlyRetainedLawyerBeforeProceeding",
+        "sameMatter"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "civilProceeding"
+          },
+          {
+            "var": "twoOrMorePartiesJointlyRetainedLawyerBeforeProceeding"
+          },
+          {
+            "var": "sameMatter"
+          }
+        ]
+      },
+      "review_note": "Section 124 applies to civil proceedings where two or more parties jointly retained a lawyer on the same matter before commencement.",
+      "passage_ids": [
+        "124(1)"
+      ]
+    },
+    {
+      "id": "evidence_privilege_loss_joint_evidence",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "withinJointScope",
+        "oneOfJointParties",
+        "communicationToLawyer",
+        "confidentialDocumentByOrAtDirectionOrRequest",
+        "matterConnection"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "withinJointScope"
+          },
+          {
+            "var": "oneOfJointParties"
+          },
+          {
+            "or": [
+              {
+                "var": "communicationToLawyer"
+              },
+              {
+                "var": "confidentialDocumentByOrAtDirectionOrRequest"
+              }
+            ]
+          },
+          {
+            "var": "matterConnection"
+          }
+        ]
+      },
+      "review_note": "Within subsection (1), one joint party may adduce the specified communication or confidential document connected with the matter.",
+      "passage_ids": [
+        "124(2)"
+      ]
+    }
+  ]
+}

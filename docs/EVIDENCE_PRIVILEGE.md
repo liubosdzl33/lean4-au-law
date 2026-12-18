@@ -20,8 +20,9 @@ The [pinned text](../data/evidence_privilege_evidence.json) and
   communications or documents affecting a person's right.
 
 The model combines the selected bars and section 121 exceptions. It does not
-resolve the legal findings, the remaining definitions, sections 122–126 or
-other admissibility rules. A false selected bar does not establish admissibility.
+resolve the legal findings, remaining definitions or other admissibility
+rules. The [privilege loss model](EVIDENCE_PRIVILEGE_LOSS.md) covers selected
+sections 122–126. A false selected bar does not establish admissibility.
 
 The [interaction review](../reports/evidence_privilege_conflicts.md)
 records the conditional findings and draft counterexamples.

@@ -215207,6 +215207,372 @@
       "excerpt_sha256": "081d5da939e7230c4bc88894563fb4870e9edac01c2e1ce2c0280903e9fd4173",
       "reviewed_on": "2026-12-19",
       "locator": "Chapter 3 — Admissibility of evidence / Part 3.10 — Privileges / Division 1 — Client legal privilege / section 121 Loss of client legal privilege: generally / subsection (3)"
+    },
+    {
+      "id": "evidence_privilege_loss_consent",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Division does not prevent evidence given with the consent of the client or party concerned.",
+      "boolean_inputs": [
+        "clientOrPartyConsents"
+      ],
+      "formula": {
+        "var": "clientOrPartyConsents"
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "122",
+      "provision_key": "v3:bbb0badb9492b85fe63e0b2bd18d59333bfdaaed3fbc1f6448ae3e5f7c8e58d8",
+      "extractor_version": 5,
+      "excerpt_sha256": "d3693347135e30d5d8e00c65b45360d25d922cc9ac4e1874a782da7c2a00f81a",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.10 — Privileges / Division 1 — Client legal privilege / section 122 Loss of client legal privilege: consent and related matters / subsection (1)"
+    },
+    {
+      "id": "evidence_privilege_loss_inconsistent_conduct",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subject to subsection (5), conduct inconsistent with objection to the specified disclosure removes the Division bar. Protected disclosure alone cannot establish inconsistency.",
+      "boolean_inputs": [
+        "inconsistentWithObjecting",
+        "protectedBySubsection5"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "inconsistentWithObjecting"
+          },
+          {
+            "not": {
+              "var": "protectedBySubsection5"
+            }
+          }
+        ]
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "122",
+      "provision_key": "v3:bbb0badb9492b85fe63e0b2bd18d59333bfdaaed3fbc1f6448ae3e5f7c8e58d8",
+      "extractor_version": 5,
+      "excerpt_sha256": "d3693347135e30d5d8e00c65b45360d25d922cc9ac4e1874a782da7c2a00f81a",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.10 — Privileges / Division 1 — Client legal privilege / section 122 Loss of client legal privilege: consent and related matters / subsection (2)"
+    },
+    {
+      "id": "evidence_privilege_loss_deemed_disclosure",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Without limiting subsection (2), knowing voluntary disclosure of the substance to another person or disclosure with express or implied consent is deemed inconsistent conduct, subject to subsection (5) and subsection (4).",
+      "boolean_inputs": [
+        "knowingVoluntaryDisclosure",
+        "disclosureWithConsent"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "knowingVoluntaryDisclosure"
+          },
+          {
+            "var": "disclosureWithConsent"
+          }
+        ]
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "122",
+      "provision_key": "v3:bbb0badb9492b85fe63e0b2bd18d59333bfdaaed3fbc1f6448ae3e5f7c8e58d8",
+      "extractor_version": 5,
+      "excerpt_sha256": "d3693347135e30d5d8e00c65b45360d25d922cc9ac4e1874a782da7c2a00f81a",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.10 — Privileges / Division 1 — Client legal privilege / section 122 Loss of client legal privilege: consent and related matters / subsection (3)"
+    },
+    {
+      "id": "evidence_privilege_loss_authorised_disclosure",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A disclosure by the specified employee or agent is excluded from paragraph (3)(a) unless authorised by the client, party or lawyer. Other routes remain separate.",
+      "boolean_inputs": [
+        "disclosureByEmployeeOrAgentOfClientPartyOrLawyer",
+        "authorisedByClientPartyOrLawyer"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "disclosureByEmployeeOrAgentOfClientPartyOrLawyer"
+            }
+          },
+          {
+            "var": "authorisedByClientPartyOrLawyer"
+          }
+        ]
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "122",
+      "provision_key": "v3:bbb0badb9492b85fe63e0b2bd18d59333bfdaaed3fbc1f6448ae3e5f7c8e58d8",
+      "extractor_version": 5,
+      "excerpt_sha256": "d3693347135e30d5d8e00c65b45360d25d922cc9ac4e1874a782da7c2a00f81a",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.10 — Privileges / Division 1 — Client legal privilege / section 122 Loss of client legal privilege: consent and related matters / subsection (4)"
+    },
+    {
+      "id": "evidence_privilege_loss_protected_disclosure",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The listed confidential, compelled, coerced, qualifying ministerial, shared-lawyer and common-interest disclosures alone do not establish inconsistent conduct.",
+      "boolean_inputs": [
+        "disclosedInMakingOrPreparingConfidentialMaterial",
+        "duressOrDeception",
+        "legalCompulsion",
+        "qualifyingMinisterDisclosure",
+        "sameLawyerMatterDisclosure",
+        "commonInterestDisclosure"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "disclosedInMakingOrPreparingConfidentialMaterial"
+          },
+          {
+            "var": "duressOrDeception"
+          },
+          {
+            "var": "legalCompulsion"
+          },
+          {
+            "var": "qualifyingMinisterDisclosure"
+          },
+          {
+            "var": "sameLawyerMatterDisclosure"
+          },
+          {
+            "var": "commonInterestDisclosure"
+          }
+        ]
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "122",
+      "provision_key": "v3:bbb0badb9492b85fe63e0b2bd18d59333bfdaaed3fbc1f6448ae3e5f7c8e58d8",
+      "extractor_version": 5,
+      "excerpt_sha256": "d3693347135e30d5d8e00c65b45360d25d922cc9ac4e1874a782da7c2a00f81a",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.10 — Privileges / Division 1 — Client legal privilege / section 122 Loss of client legal privilege: consent and related matters / subsection (5)"
+    },
+    {
+      "id": "evidence_privilege_loss_memory_document",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Division does not prevent evidence of a document used by a witness to try to revive memory or as mentioned in section 32 or 33.",
+      "boolean_inputs": [
+        "documentUsedToReviveMemoryOrUnder32Or33"
+      ],
+      "formula": {
+        "var": "documentUsedToReviveMemoryOrUnder32Or33"
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "122",
+      "provision_key": "v3:bbb0badb9492b85fe63e0b2bd18d59333bfdaaed3fbc1f6448ae3e5f7c8e58d8",
+      "extractor_version": 5,
+      "excerpt_sha256": "d3693347135e30d5d8e00c65b45360d25d922cc9ac4e1874a782da7c2a00f81a",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.10 — Privileges / Division 1 — Client legal privilege / section 122 Loss of client legal privilege: consent and related matters / subsection (6)"
+    },
+    {
+      "id": "evidence_privilege_loss_defendant_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "In criminal proceedings the Division does not prevent a defendant adducing evidence except the specified confidential communications or documents of an associated defendant in connection with their prosecution.",
+      "boolean_inputs": [
+        "criminalProceeding",
+        "defendantAdduces",
+        "associatedProtectedCommunication",
+        "associatedProtectedDocument"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "criminalProceeding"
+          },
+          {
+            "var": "defendantAdduces"
+          },
+          {
+            "not": {
+              "or": [
+                {
+                  "var": "associatedProtectedCommunication"
+                },
+                {
+                  "var": "associatedProtectedDocument"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "123",
+      "provision_key": "v3:3f3bd6ce816674a359bcaf44bb520e0ba48318973210d1eecc56415213c9f2a1",
+      "extractor_version": 5,
+      "excerpt_sha256": "0c1fce6fe08464acf8a387fe259fb8b5a581275a88f044195ce86ac3ba713ba7",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.10 — Privileges / Division 1 — Client legal privilege / section 123 Loss of client legal privilege: defendants"
+    },
+    {
+      "id": "evidence_privilege_loss_joint_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 124 applies to civil proceedings where two or more parties jointly retained a lawyer on the same matter before commencement.",
+      "boolean_inputs": [
+        "civilProceeding",
+        "twoOrMorePartiesJointlyRetainedLawyerBeforeProceeding",
+        "sameMatter"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "civilProceeding"
+          },
+          {
+            "var": "twoOrMorePartiesJointlyRetainedLawyerBeforeProceeding"
+          },
+          {
+            "var": "sameMatter"
+          }
+        ]
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "124",
+      "provision_key": "v3:44abed5c46f2da25a88f5fddb52a569acf829275e0c186e7260f611bad567919",
+      "extractor_version": 5,
+      "excerpt_sha256": "e16ec99deb5339257f73ea34b60018dbaef4739e9bca34cf8a45185c7a52f500",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.10 — Privileges / Division 1 — Client legal privilege / section 124 Loss of client legal privilege: joint clients / subsection (1)"
+    },
+    {
+      "id": "evidence_privilege_loss_joint_evidence",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Within subsection (1), one joint party may adduce the specified communication or confidential document connected with the matter.",
+      "boolean_inputs": [
+        "withinJointScope",
+        "oneOfJointParties",
+        "communicationToLawyer",
+        "confidentialDocumentByOrAtDirectionOrRequest",
+        "matterConnection"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "withinJointScope"
+          },
+          {
+            "var": "oneOfJointParties"
+          },
+          {
+            "or": [
+              {
+                "var": "communicationToLawyer"
+              },
+              {
+                "var": "confidentialDocumentByOrAtDirectionOrRequest"
+              }
+            ]
+          },
+          {
+            "var": "matterConnection"
+          }
+        ]
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "124",
+      "provision_key": "v3:44abed5c46f2da25a88f5fddb52a569acf829275e0c186e7260f611bad567919",
+      "extractor_version": 5,
+      "excerpt_sha256": "e16ec99deb5339257f73ea34b60018dbaef4739e9bca34cf8a45185c7a52f500",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.10 — Privileges / Division 1 — Client legal privilege / section 124 Loss of client legal privilege: joint clients / subsection (2)"
+    },
+    {
+      "id": "evidence_privilege_loss_misconduct",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Division does not prevent the specified communication or document in furtherance of fraud, an offence or a civil-penalty act, or material known or reasonably knowable to further a deliberate abuse of power.",
+      "boolean_inputs": [
+        "specifiedAuthorOrParty",
+        "furtheranceFraudOffenceOrCivilPenalty",
+        "knownOrShouldKnowDeliberateAbuse"
+      ],
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "specifiedAuthorOrParty"
+              },
+              {
+                "var": "furtheranceFraudOffenceOrCivilPenalty"
+              }
+            ]
+          },
+          {
+            "var": "knownOrShouldKnowDeliberateAbuse"
+          }
+        ]
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "125",
+      "provision_key": "v3:a41ffb4e60cf5fe5460693b089fa18f5890bd6435ef052b04119fa6fd60e9acf",
+      "extractor_version": 5,
+      "excerpt_sha256": "5610db3ebd177dca891a3ca08927b55968193a1f8a3ba2f17b9342f19b60abc3",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.10 — Privileges / Division 1 — Client legal privilege / section 125 Loss of client legal privilege: misconduct / subsection (1)"
+    },
+    {
+      "id": "evidence_privilege_loss_finding_permitted",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Where the misconduct is a fact in issue and reasonable grounds support both its commission and furtherance, the court may find the communication or document was so made or prepared. This is permission, not a required finding.",
+      "boolean_inputs": [
+        "misconductFactInIssue",
+        "reasonableGroundsCommission",
+        "reasonableGroundsFurtherance"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "misconductFactInIssue"
+          },
+          {
+            "var": "reasonableGroundsCommission"
+          },
+          {
+            "var": "reasonableGroundsFurtherance"
+          }
+        ]
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "125",
+      "provision_key": "v3:a41ffb4e60cf5fe5460693b089fa18f5890bd6435ef052b04119fa6fd60e9acf",
+      "extractor_version": 5,
+      "excerpt_sha256": "5610db3ebd177dca891a3ca08927b55968193a1f8a3ba2f17b9342f19b60abc3",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.10 — Privileges / Division 1 — Client legal privilege / section 125 Loss of client legal privilege: misconduct / subsection (2)"
+    },
+    {
+      "id": "evidence_privilege_loss_related_material",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Sections 121–125 do not prevent evidence of another communication or document reasonably necessary to understand material whose adducing those sections permit.",
+      "boolean_inputs": [
+        "originalNotPreventedBy121To125",
+        "relatedCommunicationOrDocument",
+        "reasonablyNecessaryForProperUnderstanding"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "originalNotPreventedBy121To125"
+          },
+          {
+            "var": "relatedCommunicationOrDocument"
+          },
+          {
+            "var": "reasonablyNecessaryForProperUnderstanding"
+          }
+        ]
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "126",
+      "provision_key": "v3:d86b7a8f02a6e178bc8e871708f727d83054f28ff140c7b07a18b451c5f2d411",
+      "extractor_version": 5,
+      "excerpt_sha256": "4533bc0250d9f867def603a7c1bcd9d79726d0d1fac1081e111f787649ae5fc7",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.10 — Privileges / Division 1 — Client legal privilege / section 126 Loss of client legal privilege: related communications and documents"
     }
   ]
 }

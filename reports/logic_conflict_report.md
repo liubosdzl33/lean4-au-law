@@ -5599,3 +5599,7 @@ The [foreign-resident interaction report](foreign_resident_discount_conflicts.md
 ## Discount acquisition timing
 
 The [timing interaction report](discount_acquisition_timing_conflicts.md) checks selected rollover and inheritance exceptions.
+
+## Discount percentage overlap
+
+The [percentage overlap review](discount_percentage_overlap.md) records a hypothetical 50% and 55% route difference for further legal review.

@@ -70,6 +70,7 @@ jobs:
           python3 tools/draft_discount_acquisition_timing.py --check
           python3 tools/compare_discount_acquisition_timing_drafts.py --check --verify-lean
           lake env lean examples/DiscountAcquisitionTimingInteraction.lean
+          lake env lean examples/DiscountPercentageInteraction.lean
       - name: Check foreign-resident discount
         run: |
           python3 tools/verify_foreign_resident_discount.py --check --verify-lean

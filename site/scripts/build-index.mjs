@@ -7,6 +7,7 @@ const root = dirname(site);
 const content = join(site, 'public/content');
 const leanSources = join(site, 'public/lean-source');
 const curated = {
+  'reports/discount_percentage_overlap.md': ['Methods & evidence', 'Discount percentage overlap', 'Inspect a hypothetical overlap between dwelling discount routes.'],
   'docs/DISCOUNT_ACQUISITION_TIMING.md': ['Legal models', 'Discount acquisition timing', 'Rollover, inheritance and special holding tests.'],
   'reports/discount_acquisition_timing_conflicts.md': ['Methods & evidence', 'Discount acquisition interactions', 'Inspect timing exceptions and local draft disagreements.'],
   'docs/FOREIGN_RESIDENT_DISCOUNT.md': ['Legal models', 'Foreign-resident capital gains discount', 'New dwellings, residence periods and discount calculations.'],

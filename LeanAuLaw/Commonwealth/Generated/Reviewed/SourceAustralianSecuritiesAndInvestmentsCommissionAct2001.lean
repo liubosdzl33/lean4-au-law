@@ -4303,6 +4303,471 @@ theorem asic_12glb_order_depends_on_publicationLimb :
 theorem asic_12glb_order_rejecting_assignment :
     asic_12glb_order false false = false := rfl
 
+/- Reviewed on 2026-12-18. The applicable State or Territory professional standards law limits occupational liability for a 12DA action in the same way as under that law, subject to subsection (2).
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GNA Limit on liability for misleading or deceptive conduct / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: b0d11e5023ce4061334c5e396d8c1efeb2799e0bd92a11886998232318ef1265. -/
+def asic_12gna_scope (action12DA occupationalLiability professionalStandardsLaw : Bool) : Bool :=
+  (action12DA && occupationalLiability && professionalStandardsLaw)
+theorem asic_12gna_scope_satisfying_assignment :
+    asic_12gna_scope true true true = true := rfl
+theorem asic_12gna_scope_depends_on_action12DA :
+    (asic_12gna_scope false true true = false) ∧
+      asic_12gna_scope true true true = true := by constructor <;> rfl
+theorem asic_12gna_scope_depends_on_occupationalLiability :
+    (asic_12gna_scope true false true = false) ∧
+      asic_12gna_scope true true true = true := by constructor <;> rfl
+theorem asic_12gna_scope_depends_on_professionalStandardsLaw :
+    (asic_12gna_scope true true false = false) ∧
+      asic_12gna_scope true true true = true := by constructor <;> rfl
+theorem asic_12gna_scope_rejecting_assignment :
+    asic_12gna_scope false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Only a scheme prescribed at the contravention time applies, in its form at first prescription with modifications prescribed at the contravention time.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GNA Limit on liability for misleading or deceptive conduct / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: b0d11e5023ce4061334c5e396d8c1efeb2799e0bd92a11886998232318ef1265. -/
+def asic_12gna_scheme (schemePrescribedAtContravention : Bool) : Bool :=
+  schemePrescribedAtContravention
+theorem asic_12gna_scheme_satisfying_assignment :
+    asic_12gna_scheme true = true := rfl
+theorem asic_12gna_scheme_depends_on_schemePrescribedAtContravention :
+    (asic_12gna_scheme false = false) ∧
+      asic_12gna_scheme true = true := by constructor <;> rfl
+theorem asic_12gna_scheme_rejecting_assignment :
+    asic_12gna_scheme false = false := rfl
+
+/- Reviewed on 2026-12-18. Choice of law operates as for a tort in determining the applicable State or Territory law.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GNA Limit on liability for misleading or deceptive conduct / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: b0d11e5023ce4061334c5e396d8c1efeb2799e0bd92a11886998232318ef1265. -/
+def asic_12gna_choice (particular12DAContravention : Bool) : Bool :=
+  particular12DAContravention
+theorem asic_12gna_choice_satisfying_assignment :
+    asic_12gna_choice true = true := rfl
+theorem asic_12gna_choice_depends_on_particular12DAContravention :
+    (asic_12gna_choice false = false) ∧
+      asic_12gna_choice true = true := by constructor <;> rfl
+theorem asic_12gna_choice_rejecting_assignment :
+    asic_12gna_choice false = false := rfl
+
+/- Reviewed on 2026-12-18. An occupational association represents persons of the same occupation and is principally limited to them.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GNA Limit on liability for misleading or deceptive conduct / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: b0d11e5023ce4061334c5e396d8c1efeb2799e0bd92a11886998232318ef1265. -/
+def asic_12gna_association (representsSameOccupation membershipPrincipallySameOccupation : Bool) : Bool :=
+  (representsSameOccupation && membershipPrincipallySameOccupation)
+theorem asic_12gna_association_satisfying_assignment :
+    asic_12gna_association true true = true := rfl
+theorem asic_12gna_association_depends_on_representsSameOccupation :
+    (asic_12gna_association false true = false) ∧
+      asic_12gna_association true true = true := by constructor <;> rfl
+theorem asic_12gna_association_depends_on_membershipPrincipallySameOccupation :
+    (asic_12gna_association true false = false) ∧
+      asic_12gna_association true true = true := by constructor <;> rfl
+theorem asic_12gna_association_rejecting_assignment :
+    asic_12gna_association false false = false := rfl
+
+/- Reviewed on 2026-12-18. Occupational liability is direct or vicarious civil liability arising from the member’s act or omission in the course of occupation.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GNA Limit on liability for misleading or deceptive conduct / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: b0d11e5023ce4061334c5e396d8c1efeb2799e0bd92a11886998232318ef1265. -/
+def asic_12gna_occupational (civilLiability memberOfAssociation actOrOmissionInOccupation : Bool) : Bool :=
+  (civilLiability && memberOfAssociation && actOrOmissionInOccupation)
+theorem asic_12gna_occupational_satisfying_assignment :
+    asic_12gna_occupational true true true = true := rfl
+theorem asic_12gna_occupational_depends_on_civilLiability :
+    (asic_12gna_occupational false true true = false) ∧
+      asic_12gna_occupational true true true = true := by constructor <;> rfl
+theorem asic_12gna_occupational_depends_on_memberOfAssociation :
+    (asic_12gna_occupational true false true = false) ∧
+      asic_12gna_occupational true true true = true := by constructor <;> rfl
+theorem asic_12gna_occupational_depends_on_actOrOmissionInOccupation :
+    (asic_12gna_occupational true true false = false) ∧
+      asic_12gna_occupational true true true = true := by constructor <;> rfl
+theorem asic_12gna_occupational_rejecting_assignment :
+    asic_12gna_occupational false false false = false := rfl
+
+/- Reviewed on 2026-12-18. A professional standards law limits occupational liability by schemes formulated and published in accordance with that law.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GNA Limit on liability for misleading or deceptive conduct / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: b0d11e5023ce4061334c5e396d8c1efeb2799e0bd92a11886998232318ef1265. -/
+def asic_12gna_law (limitsOccupationalLiability schemesFormulatedAndPublishedUnderLaw : Bool) : Bool :=
+  (limitsOccupationalLiability && schemesFormulatedAndPublishedUnderLaw)
+theorem asic_12gna_law_satisfying_assignment :
+    asic_12gna_law true true = true := rfl
+theorem asic_12gna_law_depends_on_limitsOccupationalLiability :
+    (asic_12gna_law false true = false) ∧
+      asic_12gna_law true true = true := by constructor <;> rfl
+theorem asic_12gna_law_depends_on_schemesFormulatedAndPublishedUnderLaw :
+    (asic_12gna_law true false = false) ∧
+      asic_12gna_law true true = true := by constructor <;> rfl
+theorem asic_12gna_law_rejecting_assignment :
+    asic_12gna_law false false = false := rfl
+
+/- Reviewed on 2026-12-18. Only 12GF damages for economic loss or property damage caused by 12DA conduct are apportionable.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GA — Proportionate liability for misleading and deceptive conduct / section 12GP Application of Subdivision / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 95fd3c36cdcc9c45c7106a01e08a862ca92640e7c347d82859db29c2ec5ca925. -/
+def asic_12gp_claim (damages12GF economicOrProperty causedBy12DA : Bool) : Bool :=
+  (damages12GF && economicOrProperty && causedBy12DA)
+theorem asic_12gp_claim_satisfying_assignment :
+    asic_12gp_claim true true true = true := rfl
+theorem asic_12gp_claim_depends_on_damages12GF :
+    (asic_12gp_claim false true true = false) ∧
+      asic_12gp_claim true true true = true := by constructor <;> rfl
+theorem asic_12gp_claim_depends_on_economicOrProperty :
+    (asic_12gp_claim true false true = false) ∧
+      asic_12gp_claim true true true = true := by constructor <;> rfl
+theorem asic_12gp_claim_depends_on_causedBy12DA :
+    (asic_12gp_claim true true false = false) ∧
+      asic_12gp_claim true true true = true := by constructor <;> rfl
+theorem asic_12gp_claim_rejecting_assignment :
+    asic_12gp_claim false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The same loss in proceedings is a single apportionable claim despite multiple causes of action.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GA — Proportionate liability for misleading and deceptive conduct / section 12GP Application of Subdivision / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 95fd3c36cdcc9c45c7106a01e08a862ca92640e7c347d82859db29c2ec5ca925. -/
+def asic_12gp_single (sameLossInProceedings : Bool) : Bool :=
+  sameLossInProceedings
+theorem asic_12gp_single_satisfying_assignment :
+    asic_12gp_single true = true := rfl
+theorem asic_12gp_single_depends_on_sameLossInProceedings :
+    (asic_12gp_single false = false) ∧
+      asic_12gp_single true = true := by constructor <;> rfl
+theorem asic_12gp_single_rejecting_assignment :
+    asic_12gp_single false = false := rfl
+
+/- Reviewed on 2026-12-18. Two or more persons whose acts or omissions independently or jointly cause the claimed loss are concurrent wrongdoers.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GA — Proportionate liability for misleading and deceptive conduct / section 12GP Application of Subdivision / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 95fd3c36cdcc9c45c7106a01e08a862ca92640e7c347d82859db29c2ec5ca925. -/
+def asic_12gp_concurrent (twoOrMorePersons actsOrOmissionsCauseLoss : Bool) : Bool :=
+  (twoOrMorePersons && actsOrOmissionsCauseLoss)
+theorem asic_12gp_concurrent_satisfying_assignment :
+    asic_12gp_concurrent true true = true := rfl
+theorem asic_12gp_concurrent_depends_on_twoOrMorePersons :
+    (asic_12gp_concurrent false true = false) ∧
+      asic_12gp_concurrent true true = true := by constructor <;> rfl
+theorem asic_12gp_concurrent_depends_on_actsOrOmissionsCauseLoss :
+    (asic_12gp_concurrent true false = false) ∧
+      asic_12gp_concurrent true true = true := by constructor <;> rfl
+theorem asic_12gp_concurrent_rejecting_assignment :
+    asic_12gp_concurrent false false = false := rfl
+
+/- Reviewed on 2026-12-18. Insolvency, winding up, cessation or death do not remove concurrent-wrongdoer status.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GA — Proportionate liability for misleading and deceptive conduct / section 12GP Application of Subdivision / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 95fd3c36cdcc9c45c7106a01e08a862ca92640e7c347d82859db29c2ec5ca925. -/
+def asic_12gp_status (concurrentWrongdoer : Bool) : Bool :=
+  concurrentWrongdoer
+theorem asic_12gp_status_satisfying_assignment :
+    asic_12gp_status true = true := rfl
+theorem asic_12gp_status_depends_on_concurrentWrongdoer :
+    (asic_12gp_status false = false) ∧
+      asic_12gp_status true = true := by constructor <;> rfl
+theorem asic_12gp_status_rejecting_assignment :
+    asic_12gp_status false = false := rfl
+
+/- Reviewed on 2026-12-18. An intentional or fraudulent concurrent wrongdoer does not receive the benefit of this Subdivision’s exclusion of liability.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GA — Proportionate liability for misleading and deceptive conduct / section 12GQ Certain concurrent wrongdoers not to have benefit of apportionment / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: bbda94a1671450aec84c0735c561d2eafaeee0e115f1385159fd1cdb5b8a5460. -/
+def asic_12gq_excluded (concurrentWrongdoer intendedLoss fraudulentlyCausedLoss : Bool) : Bool :=
+  (concurrentWrongdoer && (intendedLoss || fraudulentlyCausedLoss))
+theorem asic_12gq_excluded_satisfying_assignment :
+    asic_12gq_excluded true false true = true := rfl
+theorem asic_12gq_excluded_depends_on_concurrentWrongdoer :
+    (asic_12gq_excluded false false true = false) ∧
+      asic_12gq_excluded true false true = true := by constructor <;> rfl
+theorem asic_12gq_excluded_depends_on_intendedLoss :
+    (asic_12gq_excluded true false false = false) ∧
+      asic_12gq_excluded true true false = true := by constructor <;> rfl
+theorem asic_12gq_excluded_depends_on_fraudulentlyCausedLoss :
+    (asic_12gq_excluded true false false = false) ∧
+      asic_12gq_excluded true false true = true := by constructor <;> rfl
+theorem asic_12gq_excluded_rejecting_assignment :
+    asic_12gq_excluded false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Liability of an excluded concurrent wrongdoer is determined under other relevant legal rules.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GA — Proportionate liability for misleading and deceptive conduct / section 12GQ Certain concurrent wrongdoers not to have benefit of apportionment / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: bbda94a1671450aec84c0735c561d2eafaeee0e115f1385159fd1cdb5b8a5460. -/
+def asic_12gq_other_law (excludedConcurrentWrongdoer : Bool) : Bool :=
+  excludedConcurrentWrongdoer
+theorem asic_12gq_other_law_satisfying_assignment :
+    asic_12gq_other_law true = true := rfl
+theorem asic_12gq_other_law_depends_on_excludedConcurrentWrongdoer :
+    (asic_12gq_other_law false = false) ∧
+      asic_12gq_other_law true = true := by constructor <;> rfl
+theorem asic_12gq_other_law_rejecting_assignment :
+    asic_12gq_other_law false = false := rfl
+
+/- Reviewed on 2026-12-18. The Subdivision determines liability of a concurrent wrongdoer who is not excluded.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GA — Proportionate liability for misleading and deceptive conduct / section 12GQ Certain concurrent wrongdoers not to have benefit of apportionment / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: bbda94a1671450aec84c0735c561d2eafaeee0e115f1385159fd1cdb5b8a5460. -/
+def asic_12gq_subdivision (concurrentWrongdoer excluded : Bool) : Bool :=
+  (concurrentWrongdoer && (!excluded))
+theorem asic_12gq_subdivision_satisfying_assignment :
+    asic_12gq_subdivision true false = true := rfl
+theorem asic_12gq_subdivision_depends_on_concurrentWrongdoer :
+    (asic_12gq_subdivision false false = false) ∧
+      asic_12gq_subdivision true false = true := by constructor <;> rfl
+theorem asic_12gq_subdivision_depends_on_excluded :
+    (asic_12gq_subdivision true false = true) ∧
+      asic_12gq_subdivision true true = false := by constructor <;> rfl
+theorem asic_12gq_subdivision_rejecting_assignment :
+    asic_12gq_subdivision false false = false := rfl
+
+/- Reviewed on 2026-12-18. The defendant’s liability is limited to the just proportion of claimed loss having regard to responsibility; judgment cannot exceed it.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GA — Proportionate liability for misleading and deceptive conduct / section 12GR Proportionate liability for apportionable claims / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: eb02cb33a1db15f4f8e580644c8c3c18087e6ae5f5b5175a1b945f36f1d526c2. -/
+def asic_12gr_limit (apportionableClaim defendantConcurrent notExcluded : Bool) : Bool :=
+  (apportionableClaim && defendantConcurrent && notExcluded)
+theorem asic_12gr_limit_satisfying_assignment :
+    asic_12gr_limit true true true = true := rfl
+theorem asic_12gr_limit_depends_on_apportionableClaim :
+    (asic_12gr_limit false true true = false) ∧
+      asic_12gr_limit true true true = true := by constructor <;> rfl
+theorem asic_12gr_limit_depends_on_defendantConcurrent :
+    (asic_12gr_limit true false true = false) ∧
+      asic_12gr_limit true true true = true := by constructor <;> rfl
+theorem asic_12gr_limit_depends_on_notExcluded :
+    (asic_12gr_limit true true false = false) ∧
+      asic_12gr_limit true true true = true := by constructor <;> rfl
+theorem asic_12gr_limit_rejecting_assignment :
+    asic_12gr_limit false false false = false := rfl
+
+/- Reviewed on 2026-12-18. In mixed proceedings determine the apportionable claim under this Subdivision and the other claim under other relevant law.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GA — Proportionate liability for misleading and deceptive conduct / section 12GR Proportionate liability for apportionable claims / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: eb02cb33a1db15f4f8e580644c8c3c18087e6ae5f5b5175a1b945f36f1d526c2. -/
+def asic_12gr_mixed (apportionableClaim otherClaim : Bool) : Bool :=
+  (apportionableClaim && otherClaim)
+theorem asic_12gr_mixed_satisfying_assignment :
+    asic_12gr_mixed true true = true := rfl
+theorem asic_12gr_mixed_depends_on_apportionableClaim :
+    (asic_12gr_mixed false true = false) ∧
+      asic_12gr_mixed true true = true := by constructor <;> rfl
+theorem asic_12gr_mixed_depends_on_otherClaim :
+    (asic_12gr_mixed true false = false) ∧
+      asic_12gr_mixed true true = true := by constructor <;> rfl
+theorem asic_12gr_mixed_rejecting_assignment :
+    asic_12gr_mixed false false = false := rfl
+
+/- Reviewed on 2026-12-18. Exclude the proportion for which the plaintiff is contributorily negligent under relevant law.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GA — Proportionate liability for misleading and deceptive conduct / section 12GR Proportionate liability for apportionable claims / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: eb02cb33a1db15f4f8e580644c8c3c18087e6ae5f5b5175a1b945f36f1d526c2. -/
+def asic_12gr_contributory (apportioning plaintiffContributoryNegligence : Bool) : Bool :=
+  (apportioning && plaintiffContributoryNegligence)
+theorem asic_12gr_contributory_satisfying_assignment :
+    asic_12gr_contributory true true = true := rfl
+theorem asic_12gr_contributory_depends_on_apportioning :
+    (asic_12gr_contributory false true = false) ∧
+      asic_12gr_contributory true true = true := by constructor <;> rfl
+theorem asic_12gr_contributory_depends_on_plaintiffContributoryNegligence :
+    (asic_12gr_contributory true false = false) ∧
+      asic_12gr_contributory true true = true := by constructor <;> rfl
+theorem asic_12gr_contributory_rejecting_assignment :
+    asic_12gr_contributory false false = false := rfl
+
+/- Reviewed on 2026-12-18. The Court may consider the comparative responsibility of a non-party concurrent wrongdoer.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GA — Proportionate liability for misleading and deceptive conduct / section 12GR Proportionate liability for apportionable claims / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: eb02cb33a1db15f4f8e580644c8c3c18087e6ae5f5b5175a1b945f36f1d526c2. -/
+def asic_12gr_nonparty (apportioning nonPartyConcurrent : Bool) : Bool :=
+  (apportioning && nonPartyConcurrent)
+theorem asic_12gr_nonparty_satisfying_assignment :
+    asic_12gr_nonparty true true = true := rfl
+theorem asic_12gr_nonparty_depends_on_apportioning :
+    (asic_12gr_nonparty false true = false) ∧
+      asic_12gr_nonparty true true = true := by constructor <;> rfl
+theorem asic_12gr_nonparty_depends_on_nonPartyConcurrent :
+    (asic_12gr_nonparty true false = false) ∧
+      asic_12gr_nonparty true true = true := by constructor <;> rfl
+theorem asic_12gr_nonparty_rejecting_assignment :
+    asic_12gr_nonparty false false = false := rfl
+
+/- Reviewed on 2026-12-18. The section applies whether or not all concurrent wrongdoers are parties.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GA — Proportionate liability for misleading and deceptive conduct / section 12GR Proportionate liability for apportionable claims / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: eb02cb33a1db15f4f8e580644c8c3c18087e6ae5f5b5175a1b945f36f1d526c2. -/
+def asic_12gr_apply (apportionableClaim : Bool) : Bool :=
+  apportionableClaim
+theorem asic_12gr_apply_satisfying_assignment :
+    asic_12gr_apply true = true := rfl
+theorem asic_12gr_apply_depends_on_apportionableClaim :
+    (asic_12gr_apply false = false) ∧
+      asic_12gr_apply true = true := by constructor <;> rfl
+theorem asic_12gr_apply_rejecting_assignment :
+    asic_12gr_apply false = false := rfl
+
+/- Reviewed on 2026-12-18. Defendant includes a joined defendant or other party except a plaintiff.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GA — Proportionate liability for misleading and deceptive conduct / section 12GR Proportionate liability for apportionable claims / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: eb02cb33a1db15f4f8e580644c8c3c18087e6ae5f5b5175a1b945f36f1d526c2. -/
+def asic_12gr_defendant (originalDefendant joinedParty isPlaintiff : Bool) : Bool :=
+  (originalDefendant || (joinedParty && (!isPlaintiff)))
+theorem asic_12gr_defendant_satisfying_assignment :
+    asic_12gr_defendant false true false = true := rfl
+theorem asic_12gr_defendant_depends_on_originalDefendant :
+    (asic_12gr_defendant false false false = false) ∧
+      asic_12gr_defendant true false false = true := by constructor <;> rfl
+theorem asic_12gr_defendant_depends_on_joinedParty :
+    (asic_12gr_defendant false false false = false) ∧
+      asic_12gr_defendant false true false = true := by constructor <;> rfl
+theorem asic_12gr_defendant_depends_on_isPlaintiff :
+    (asic_12gr_defendant false true false = true) ∧
+      asic_12gr_defendant false true true = false := by constructor <;> rfl
+theorem asic_12gr_defendant_rejecting_assignment :
+    asic_12gr_defendant false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The Court may award all or any unnecessary costs caused by failure to give the required prompt written notice of a possible concurrent wrongdoer.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GA — Proportionate liability for misleading and deceptive conduct / section 12GS Defendant to notify plaintiff of concurrent wrongdoer of whom defendant is aware / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 9f32729a7d97876fb804e10f0f0a3342a5a095b02a188c30fa4cf4e5c70c4c8f. -/
+def asic_12gs_costs (defendant apportionableClaim reasonableGrounds failedPromptWrittenNotice unnecessaryCostsDueToIgnorance : Bool) : Bool :=
+  (defendant && apportionableClaim && reasonableGrounds && failedPromptWrittenNotice && unnecessaryCostsDueToIgnorance)
+theorem asic_12gs_costs_satisfying_assignment :
+    asic_12gs_costs true true true true true = true := rfl
+theorem asic_12gs_costs_depends_on_defendant :
+    (asic_12gs_costs false true true true true = false) ∧
+      asic_12gs_costs true true true true true = true := by constructor <;> rfl
+theorem asic_12gs_costs_depends_on_apportionableClaim :
+    (asic_12gs_costs true false true true true = false) ∧
+      asic_12gs_costs true true true true true = true := by constructor <;> rfl
+theorem asic_12gs_costs_depends_on_reasonableGrounds :
+    (asic_12gs_costs true true false true true = false) ∧
+      asic_12gs_costs true true true true true = true := by constructor <;> rfl
+theorem asic_12gs_costs_depends_on_failedPromptWrittenNotice :
+    (asic_12gs_costs true true true false true = false) ∧
+      asic_12gs_costs true true true true true = true := by constructor <;> rfl
+theorem asic_12gs_costs_depends_on_unnecessaryCostsDueToIgnorance :
+    (asic_12gs_costs true true true true false = false) ∧
+      asic_12gs_costs true true true true true = true := by constructor <;> rfl
+theorem asic_12gs_costs_rejecting_assignment :
+    asic_12gs_costs false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The Court may assess those costs on an indemnity basis or otherwise.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GA — Proportionate liability for misleading and deceptive conduct / section 12GS Defendant to notify plaintiff of concurrent wrongdoer of whom defendant is aware / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 9f32729a7d97876fb804e10f0f0a3342a5a095b02a188c30fa4cf4e5c70c4c8f. -/
+def asic_12gs_assessment (costsOrdered : Bool) : Bool :=
+  costsOrdered
+theorem asic_12gs_assessment_satisfying_assignment :
+    asic_12gs_assessment true = true := rfl
+theorem asic_12gs_assessment_depends_on_costsOrdered :
+    (asic_12gs_assessment false = false) ∧
+      asic_12gs_assessment true = true := by constructor <;> rfl
+theorem asic_12gs_assessment_rejecting_assignment :
+    asic_12gs_assessment false = false := rfl
+
+/- Reviewed on 2026-12-18. A defendant with the specified judgment cannot be required to contribute to or indemnify another concurrent wrongdoer for the apportionable claim.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GA — Proportionate liability for misleading and deceptive conduct / section 12GT Contribution not recoverable from defendant.
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 9683f983d67dda06c4838217e0ce6dba9cddffd4ab726571d67086068222bbaa. -/
+def asic_12gt_protection (judgmentUnderSubdivision defendantConcurrent apportionableClaim : Bool) : Bool :=
+  (judgmentUnderSubdivision && defendantConcurrent && apportionableClaim)
+theorem asic_12gt_protection_satisfying_assignment :
+    asic_12gt_protection true true true = true := rfl
+theorem asic_12gt_protection_depends_on_judgmentUnderSubdivision :
+    (asic_12gt_protection false true true = false) ∧
+      asic_12gt_protection true true true = true := by constructor <;> rfl
+theorem asic_12gt_protection_depends_on_defendantConcurrent :
+    (asic_12gt_protection true false true = false) ∧
+      asic_12gt_protection true true true = true := by constructor <;> rfl
+theorem asic_12gt_protection_depends_on_apportionableClaim :
+    (asic_12gt_protection true true false = false) ∧
+      asic_12gt_protection true true true = true := by constructor <;> rfl
+theorem asic_12gt_protection_rejecting_assignment :
+    asic_12gt_protection false false false = false := rfl
+
+/- Reviewed on 2026-12-18. A previous judgment for an apportionable part does not prevent another action against another concurrent wrongdoer for the same loss.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GA — Proportionate liability for misleading and deceptive conduct / section 12GU Subsequent actions / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 4e59690bf515168afa20ace009921ee72ca0a58240d1cd3640afa661f471c413. -/
+def asic_12gu_action (apportionableClaim previousJudgmentConcurrent apportionablePart otherConcurrent : Bool) : Bool :=
+  (apportionableClaim && previousJudgmentConcurrent && apportionablePart && otherConcurrent)
+theorem asic_12gu_action_satisfying_assignment :
+    asic_12gu_action true true true true = true := rfl
+theorem asic_12gu_action_depends_on_apportionableClaim :
+    (asic_12gu_action false true true true = false) ∧
+      asic_12gu_action true true true true = true := by constructor <;> rfl
+theorem asic_12gu_action_depends_on_previousJudgmentConcurrent :
+    (asic_12gu_action true false true true = false) ∧
+      asic_12gu_action true true true true = true := by constructor <;> rfl
+theorem asic_12gu_action_depends_on_apportionablePart :
+    (asic_12gu_action true true false true = false) ∧
+      asic_12gu_action true true true true = true := by constructor <;> rfl
+theorem asic_12gu_action_depends_on_otherConcurrent :
+    (asic_12gu_action true true true false = false) ∧
+      asic_12gu_action true true true true = true := by constructor <;> rfl
+theorem asic_12gu_action_rejecting_assignment :
+    asic_12gu_action false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Total compensation including previous recoveries cannot exceed actual loss or damage.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GA — Proportionate liability for misleading and deceptive conduct / section 12GU Subsequent actions / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 4e59690bf515168afa20ace009921ee72ca0a58240d1cd3640afa661f471c413. -/
+def asic_12gu_cap (subsequentAction compensationWithinActualLoss : Bool) : Bool :=
+  (subsequentAction && compensationWithinActualLoss)
+theorem asic_12gu_cap_satisfying_assignment :
+    asic_12gu_cap true true = true := rfl
+theorem asic_12gu_cap_depends_on_subsequentAction :
+    (asic_12gu_cap false true = false) ∧
+      asic_12gu_cap true true = true := by constructor <;> rfl
+theorem asic_12gu_cap_depends_on_compensationWithinActualLoss :
+    (asic_12gu_cap true false = false) ∧
+      asic_12gu_cap true true = true := by constructor <;> rfl
+theorem asic_12gu_cap_rejecting_assignment :
+    asic_12gu_cap false false = false := rfl
+
+/- Reviewed on 2026-12-18. The Court may give leave to join persons as defendants, but must not join a party to previously concluded proceedings in respect of the apportionable claim.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GA — Proportionate liability for misleading and deceptive conduct / section 12GV Joining non ‑ party concurrent wrongdoer in the action.
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 306551dcaaffc6b9a30e0b3f06c2c8b4bb7592c49c747e731da57e34befa8e79. -/
+def asic_12gv_leave (apportionableClaim previouslyConcludedParty : Bool) : Bool :=
+  (apportionableClaim && (!previouslyConcludedParty))
+theorem asic_12gv_leave_satisfying_assignment :
+    asic_12gv_leave true false = true := rfl
+theorem asic_12gv_leave_depends_on_apportionableClaim :
+    (asic_12gv_leave false false = false) ∧
+      asic_12gv_leave true false = true := by constructor <;> rfl
+theorem asic_12gv_leave_depends_on_previouslyConcludedParty :
+    (asic_12gv_leave true false = true) ∧
+      asic_12gv_leave true true = false := by constructor <;> rfl
+theorem asic_12gv_leave_rejecting_assignment :
+    asic_12gv_leave false false = false := rfl
+
 def asic_12da_base_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
     match inputs with
@@ -6666,5 +7131,305 @@ theorem asic_12glb_order_input_assignments_are_distinct : (booleanAssignments 2)
 theorem asic_12glb_order_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
 theorem asic_12glb_order_truth_table_true_count : booleanTrueCount asic_12glb_order_truth_table = 1 := by decide
 theorem asic_12glb_order_truth_table_false_count : booleanFalseCount asic_12glb_order_truth_table = 3 := by decide
+
+def asic_12gna_scope_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [action12DA, occupationalLiability, professionalStandardsLaw] =>
+        asic_12gna_scope action12DA occupationalLiability professionalStandardsLaw
+    | _ => false)
+theorem asic_12gna_scope_truth_table_row_count : asic_12gna_scope_truth_table.length = 8 := by simp [asic_12gna_scope_truth_table, booleanAssignments_length]
+theorem asic_12gna_scope_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_12gna_scope_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_12gna_scope_truth_table_true_count : booleanTrueCount asic_12gna_scope_truth_table = 1 := by decide
+theorem asic_12gna_scope_truth_table_false_count : booleanFalseCount asic_12gna_scope_truth_table = 7 := by decide
+
+def asic_12gna_scheme_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [schemePrescribedAtContravention] =>
+        asic_12gna_scheme schemePrescribedAtContravention
+    | _ => false)
+theorem asic_12gna_scheme_truth_table_row_count : asic_12gna_scheme_truth_table.length = 2 := by simp [asic_12gna_scheme_truth_table, booleanAssignments_length]
+theorem asic_12gna_scheme_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem asic_12gna_scheme_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem asic_12gna_scheme_truth_table_true_count : booleanTrueCount asic_12gna_scheme_truth_table = 1 := by decide
+theorem asic_12gna_scheme_truth_table_false_count : booleanFalseCount asic_12gna_scheme_truth_table = 1 := by decide
+
+def asic_12gna_choice_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [particular12DAContravention] =>
+        asic_12gna_choice particular12DAContravention
+    | _ => false)
+theorem asic_12gna_choice_truth_table_row_count : asic_12gna_choice_truth_table.length = 2 := by simp [asic_12gna_choice_truth_table, booleanAssignments_length]
+theorem asic_12gna_choice_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem asic_12gna_choice_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem asic_12gna_choice_truth_table_true_count : booleanTrueCount asic_12gna_choice_truth_table = 1 := by decide
+theorem asic_12gna_choice_truth_table_false_count : booleanFalseCount asic_12gna_choice_truth_table = 1 := by decide
+
+def asic_12gna_association_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [representsSameOccupation, membershipPrincipallySameOccupation] =>
+        asic_12gna_association representsSameOccupation membershipPrincipallySameOccupation
+    | _ => false)
+theorem asic_12gna_association_truth_table_row_count : asic_12gna_association_truth_table.length = 4 := by simp [asic_12gna_association_truth_table, booleanAssignments_length]
+theorem asic_12gna_association_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_12gna_association_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_12gna_association_truth_table_true_count : booleanTrueCount asic_12gna_association_truth_table = 1 := by decide
+theorem asic_12gna_association_truth_table_false_count : booleanFalseCount asic_12gna_association_truth_table = 3 := by decide
+
+def asic_12gna_occupational_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [civilLiability, memberOfAssociation, actOrOmissionInOccupation] =>
+        asic_12gna_occupational civilLiability memberOfAssociation actOrOmissionInOccupation
+    | _ => false)
+theorem asic_12gna_occupational_truth_table_row_count : asic_12gna_occupational_truth_table.length = 8 := by simp [asic_12gna_occupational_truth_table, booleanAssignments_length]
+theorem asic_12gna_occupational_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_12gna_occupational_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_12gna_occupational_truth_table_true_count : booleanTrueCount asic_12gna_occupational_truth_table = 1 := by decide
+theorem asic_12gna_occupational_truth_table_false_count : booleanFalseCount asic_12gna_occupational_truth_table = 7 := by decide
+
+def asic_12gna_law_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [limitsOccupationalLiability, schemesFormulatedAndPublishedUnderLaw] =>
+        asic_12gna_law limitsOccupationalLiability schemesFormulatedAndPublishedUnderLaw
+    | _ => false)
+theorem asic_12gna_law_truth_table_row_count : asic_12gna_law_truth_table.length = 4 := by simp [asic_12gna_law_truth_table, booleanAssignments_length]
+theorem asic_12gna_law_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_12gna_law_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_12gna_law_truth_table_true_count : booleanTrueCount asic_12gna_law_truth_table = 1 := by decide
+theorem asic_12gna_law_truth_table_false_count : booleanFalseCount asic_12gna_law_truth_table = 3 := by decide
+
+def asic_12gp_claim_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [damages12GF, economicOrProperty, causedBy12DA] =>
+        asic_12gp_claim damages12GF economicOrProperty causedBy12DA
+    | _ => false)
+theorem asic_12gp_claim_truth_table_row_count : asic_12gp_claim_truth_table.length = 8 := by simp [asic_12gp_claim_truth_table, booleanAssignments_length]
+theorem asic_12gp_claim_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_12gp_claim_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_12gp_claim_truth_table_true_count : booleanTrueCount asic_12gp_claim_truth_table = 1 := by decide
+theorem asic_12gp_claim_truth_table_false_count : booleanFalseCount asic_12gp_claim_truth_table = 7 := by decide
+
+def asic_12gp_single_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [sameLossInProceedings] =>
+        asic_12gp_single sameLossInProceedings
+    | _ => false)
+theorem asic_12gp_single_truth_table_row_count : asic_12gp_single_truth_table.length = 2 := by simp [asic_12gp_single_truth_table, booleanAssignments_length]
+theorem asic_12gp_single_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem asic_12gp_single_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem asic_12gp_single_truth_table_true_count : booleanTrueCount asic_12gp_single_truth_table = 1 := by decide
+theorem asic_12gp_single_truth_table_false_count : booleanFalseCount asic_12gp_single_truth_table = 1 := by decide
+
+def asic_12gp_concurrent_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [twoOrMorePersons, actsOrOmissionsCauseLoss] =>
+        asic_12gp_concurrent twoOrMorePersons actsOrOmissionsCauseLoss
+    | _ => false)
+theorem asic_12gp_concurrent_truth_table_row_count : asic_12gp_concurrent_truth_table.length = 4 := by simp [asic_12gp_concurrent_truth_table, booleanAssignments_length]
+theorem asic_12gp_concurrent_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_12gp_concurrent_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_12gp_concurrent_truth_table_true_count : booleanTrueCount asic_12gp_concurrent_truth_table = 1 := by decide
+theorem asic_12gp_concurrent_truth_table_false_count : booleanFalseCount asic_12gp_concurrent_truth_table = 3 := by decide
+
+def asic_12gp_status_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [concurrentWrongdoer] =>
+        asic_12gp_status concurrentWrongdoer
+    | _ => false)
+theorem asic_12gp_status_truth_table_row_count : asic_12gp_status_truth_table.length = 2 := by simp [asic_12gp_status_truth_table, booleanAssignments_length]
+theorem asic_12gp_status_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem asic_12gp_status_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem asic_12gp_status_truth_table_true_count : booleanTrueCount asic_12gp_status_truth_table = 1 := by decide
+theorem asic_12gp_status_truth_table_false_count : booleanFalseCount asic_12gp_status_truth_table = 1 := by decide
+
+def asic_12gq_excluded_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [concurrentWrongdoer, intendedLoss, fraudulentlyCausedLoss] =>
+        asic_12gq_excluded concurrentWrongdoer intendedLoss fraudulentlyCausedLoss
+    | _ => false)
+theorem asic_12gq_excluded_truth_table_row_count : asic_12gq_excluded_truth_table.length = 8 := by simp [asic_12gq_excluded_truth_table, booleanAssignments_length]
+theorem asic_12gq_excluded_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_12gq_excluded_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_12gq_excluded_truth_table_true_count : booleanTrueCount asic_12gq_excluded_truth_table = 3 := by decide
+theorem asic_12gq_excluded_truth_table_false_count : booleanFalseCount asic_12gq_excluded_truth_table = 5 := by decide
+
+def asic_12gq_other_law_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [excludedConcurrentWrongdoer] =>
+        asic_12gq_other_law excludedConcurrentWrongdoer
+    | _ => false)
+theorem asic_12gq_other_law_truth_table_row_count : asic_12gq_other_law_truth_table.length = 2 := by simp [asic_12gq_other_law_truth_table, booleanAssignments_length]
+theorem asic_12gq_other_law_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem asic_12gq_other_law_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem asic_12gq_other_law_truth_table_true_count : booleanTrueCount asic_12gq_other_law_truth_table = 1 := by decide
+theorem asic_12gq_other_law_truth_table_false_count : booleanFalseCount asic_12gq_other_law_truth_table = 1 := by decide
+
+def asic_12gq_subdivision_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [concurrentWrongdoer, excluded] =>
+        asic_12gq_subdivision concurrentWrongdoer excluded
+    | _ => false)
+theorem asic_12gq_subdivision_truth_table_row_count : asic_12gq_subdivision_truth_table.length = 4 := by simp [asic_12gq_subdivision_truth_table, booleanAssignments_length]
+theorem asic_12gq_subdivision_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_12gq_subdivision_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_12gq_subdivision_truth_table_true_count : booleanTrueCount asic_12gq_subdivision_truth_table = 1 := by decide
+theorem asic_12gq_subdivision_truth_table_false_count : booleanFalseCount asic_12gq_subdivision_truth_table = 3 := by decide
+
+def asic_12gr_limit_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [apportionableClaim, defendantConcurrent, notExcluded] =>
+        asic_12gr_limit apportionableClaim defendantConcurrent notExcluded
+    | _ => false)
+theorem asic_12gr_limit_truth_table_row_count : asic_12gr_limit_truth_table.length = 8 := by simp [asic_12gr_limit_truth_table, booleanAssignments_length]
+theorem asic_12gr_limit_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_12gr_limit_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_12gr_limit_truth_table_true_count : booleanTrueCount asic_12gr_limit_truth_table = 1 := by decide
+theorem asic_12gr_limit_truth_table_false_count : booleanFalseCount asic_12gr_limit_truth_table = 7 := by decide
+
+def asic_12gr_mixed_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [apportionableClaim, otherClaim] =>
+        asic_12gr_mixed apportionableClaim otherClaim
+    | _ => false)
+theorem asic_12gr_mixed_truth_table_row_count : asic_12gr_mixed_truth_table.length = 4 := by simp [asic_12gr_mixed_truth_table, booleanAssignments_length]
+theorem asic_12gr_mixed_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_12gr_mixed_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_12gr_mixed_truth_table_true_count : booleanTrueCount asic_12gr_mixed_truth_table = 1 := by decide
+theorem asic_12gr_mixed_truth_table_false_count : booleanFalseCount asic_12gr_mixed_truth_table = 3 := by decide
+
+def asic_12gr_contributory_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [apportioning, plaintiffContributoryNegligence] =>
+        asic_12gr_contributory apportioning plaintiffContributoryNegligence
+    | _ => false)
+theorem asic_12gr_contributory_truth_table_row_count : asic_12gr_contributory_truth_table.length = 4 := by simp [asic_12gr_contributory_truth_table, booleanAssignments_length]
+theorem asic_12gr_contributory_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_12gr_contributory_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_12gr_contributory_truth_table_true_count : booleanTrueCount asic_12gr_contributory_truth_table = 1 := by decide
+theorem asic_12gr_contributory_truth_table_false_count : booleanFalseCount asic_12gr_contributory_truth_table = 3 := by decide
+
+def asic_12gr_nonparty_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [apportioning, nonPartyConcurrent] =>
+        asic_12gr_nonparty apportioning nonPartyConcurrent
+    | _ => false)
+theorem asic_12gr_nonparty_truth_table_row_count : asic_12gr_nonparty_truth_table.length = 4 := by simp [asic_12gr_nonparty_truth_table, booleanAssignments_length]
+theorem asic_12gr_nonparty_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_12gr_nonparty_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_12gr_nonparty_truth_table_true_count : booleanTrueCount asic_12gr_nonparty_truth_table = 1 := by decide
+theorem asic_12gr_nonparty_truth_table_false_count : booleanFalseCount asic_12gr_nonparty_truth_table = 3 := by decide
+
+def asic_12gr_apply_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [apportionableClaim] =>
+        asic_12gr_apply apportionableClaim
+    | _ => false)
+theorem asic_12gr_apply_truth_table_row_count : asic_12gr_apply_truth_table.length = 2 := by simp [asic_12gr_apply_truth_table, booleanAssignments_length]
+theorem asic_12gr_apply_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem asic_12gr_apply_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem asic_12gr_apply_truth_table_true_count : booleanTrueCount asic_12gr_apply_truth_table = 1 := by decide
+theorem asic_12gr_apply_truth_table_false_count : booleanFalseCount asic_12gr_apply_truth_table = 1 := by decide
+
+def asic_12gr_defendant_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [originalDefendant, joinedParty, isPlaintiff] =>
+        asic_12gr_defendant originalDefendant joinedParty isPlaintiff
+    | _ => false)
+theorem asic_12gr_defendant_truth_table_row_count : asic_12gr_defendant_truth_table.length = 8 := by simp [asic_12gr_defendant_truth_table, booleanAssignments_length]
+theorem asic_12gr_defendant_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_12gr_defendant_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_12gr_defendant_truth_table_true_count : booleanTrueCount asic_12gr_defendant_truth_table = 5 := by decide
+theorem asic_12gr_defendant_truth_table_false_count : booleanFalseCount asic_12gr_defendant_truth_table = 3 := by decide
+
+def asic_12gs_costs_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [defendant, apportionableClaim, reasonableGrounds, failedPromptWrittenNotice, unnecessaryCostsDueToIgnorance] =>
+        asic_12gs_costs defendant apportionableClaim reasonableGrounds failedPromptWrittenNotice unnecessaryCostsDueToIgnorance
+    | _ => false)
+theorem asic_12gs_costs_truth_table_row_count : asic_12gs_costs_truth_table.length = 32 := by simp [asic_12gs_costs_truth_table, booleanAssignments_length]
+theorem asic_12gs_costs_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem asic_12gs_costs_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem asic_12gs_costs_truth_table_true_count : booleanTrueCount asic_12gs_costs_truth_table = 1 := by decide
+theorem asic_12gs_costs_truth_table_false_count : booleanFalseCount asic_12gs_costs_truth_table = 31 := by decide
+
+def asic_12gs_assessment_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [costsOrdered] =>
+        asic_12gs_assessment costsOrdered
+    | _ => false)
+theorem asic_12gs_assessment_truth_table_row_count : asic_12gs_assessment_truth_table.length = 2 := by simp [asic_12gs_assessment_truth_table, booleanAssignments_length]
+theorem asic_12gs_assessment_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem asic_12gs_assessment_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem asic_12gs_assessment_truth_table_true_count : booleanTrueCount asic_12gs_assessment_truth_table = 1 := by decide
+theorem asic_12gs_assessment_truth_table_false_count : booleanFalseCount asic_12gs_assessment_truth_table = 1 := by decide
+
+def asic_12gt_protection_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [judgmentUnderSubdivision, defendantConcurrent, apportionableClaim] =>
+        asic_12gt_protection judgmentUnderSubdivision defendantConcurrent apportionableClaim
+    | _ => false)
+theorem asic_12gt_protection_truth_table_row_count : asic_12gt_protection_truth_table.length = 8 := by simp [asic_12gt_protection_truth_table, booleanAssignments_length]
+theorem asic_12gt_protection_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_12gt_protection_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_12gt_protection_truth_table_true_count : booleanTrueCount asic_12gt_protection_truth_table = 1 := by decide
+theorem asic_12gt_protection_truth_table_false_count : booleanFalseCount asic_12gt_protection_truth_table = 7 := by decide
+
+def asic_12gu_action_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [apportionableClaim, previousJudgmentConcurrent, apportionablePart, otherConcurrent] =>
+        asic_12gu_action apportionableClaim previousJudgmentConcurrent apportionablePart otherConcurrent
+    | _ => false)
+theorem asic_12gu_action_truth_table_row_count : asic_12gu_action_truth_table.length = 16 := by simp [asic_12gu_action_truth_table, booleanAssignments_length]
+theorem asic_12gu_action_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem asic_12gu_action_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem asic_12gu_action_truth_table_true_count : booleanTrueCount asic_12gu_action_truth_table = 1 := by decide
+theorem asic_12gu_action_truth_table_false_count : booleanFalseCount asic_12gu_action_truth_table = 15 := by decide
+
+def asic_12gu_cap_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [subsequentAction, compensationWithinActualLoss] =>
+        asic_12gu_cap subsequentAction compensationWithinActualLoss
+    | _ => false)
+theorem asic_12gu_cap_truth_table_row_count : asic_12gu_cap_truth_table.length = 4 := by simp [asic_12gu_cap_truth_table, booleanAssignments_length]
+theorem asic_12gu_cap_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_12gu_cap_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_12gu_cap_truth_table_true_count : booleanTrueCount asic_12gu_cap_truth_table = 1 := by decide
+theorem asic_12gu_cap_truth_table_false_count : booleanFalseCount asic_12gu_cap_truth_table = 3 := by decide
+
+def asic_12gv_leave_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [apportionableClaim, previouslyConcludedParty] =>
+        asic_12gv_leave apportionableClaim previouslyConcludedParty
+    | _ => false)
+theorem asic_12gv_leave_truth_table_row_count : asic_12gv_leave_truth_table.length = 4 := by simp [asic_12gv_leave_truth_table, booleanAssignments_length]
+theorem asic_12gv_leave_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_12gv_leave_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_12gv_leave_truth_table_true_count : booleanTrueCount asic_12gv_leave_truth_table = 1 := by decide
+theorem asic_12gv_leave_truth_table_false_count : booleanFalseCount asic_12gv_leave_truth_table = 3 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

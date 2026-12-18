@@ -1,0 +1,46 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "12GT",
+  "provision_key": "v3:3609f8260186f5220de025d0a2723ae30bc0c98fa9b70302bb3fddba1b8d397a",
+  "provision_sha256": "9683f983d67dda06c4838217e0ce6dba9cddffd4ab726571d67086068222bbaa",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "12GT": {
+      "start": 0,
+      "end": 522,
+      "sha256": "9683f983d67dda06c4838217e0ce6dba9cddffd4ab726571d67086068222bbaa"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_12gt_protection",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "judgmentUnderSubdivision",
+        "defendantConcurrent",
+        "apportionableClaim"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "judgmentUnderSubdivision"
+          },
+          {
+            "var": "defendantConcurrent"
+          },
+          {
+            "var": "apportionableClaim"
+          }
+        ]
+      },
+      "review_note": "A defendant with the specified judgment cannot be required to contribute to or indemnify another concurrent wrongdoer for the apportionable claim.",
+      "passage_ids": [
+        "12GT"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,124 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "12GP",
+  "provision_key": "v3:7eaf8f664f6aae7c45ba3f162b0b4fada64435cde1780bde618ff3f9f901f294",
+  "provision_sha256": "95fd3c36cdcc9c45c7106a01e08a862ca92640e7c347d82859db29c2ec5ca925",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "12GP": {
+      "start": 0,
+      "end": 1079,
+      "sha256": "95fd3c36cdcc9c45c7106a01e08a862ca92640e7c347d82859db29c2ec5ca925"
+    },
+    "12GP(1)": {
+      "start": 32,
+      "end": 276,
+      "sha256": "9f0186bafba196b8cba5fa6c44af1fe0f86e80166d5b1f7585fabadbafc677ca"
+    },
+    "12GP(2)": {
+      "start": 277,
+      "end": 542,
+      "sha256": "7e558679fdfe87755cab47ebbcb75ec98bef04f253e7b0b6e17ab59079eaa74b"
+    },
+    "12GP(3)": {
+      "start": 543,
+      "end": 806,
+      "sha256": "2153841d6ffb4f42e4eb3e16238f18cecb6c2c6d2531a0d67828c645c89255eb"
+    },
+    "12GP(4)": {
+      "start": 807,
+      "end": 926,
+      "sha256": "ceb1f1ea45e286e8dfbaebad3f6c5cc8ce008a9b71cc03d0af7dd2228b40ac19"
+    },
+    "12GP(5)": {
+      "start": 927,
+      "end": 1079,
+      "sha256": "b534e306bddecc95a1223c75321f8444cc1fe37a2002e0ed549a83f3aaadde0b"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_12gp_claim",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "damages12GF",
+        "economicOrProperty",
+        "causedBy12DA"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "damages12GF"
+          },
+          {
+            "var": "economicOrProperty"
+          },
+          {
+            "var": "causedBy12DA"
+          }
+        ]
+      },
+      "review_note": "Only 12GF damages for economic loss or property damage caused by 12DA conduct are apportionable.",
+      "passage_ids": [
+        "12GP(1)"
+      ]
+    },
+    {
+      "id": "asic_12gp_single",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "sameLossInProceedings"
+      ],
+      "formula": {
+        "var": "sameLossInProceedings"
+      },
+      "review_note": "The same loss in proceedings is a single apportionable claim despite multiple causes of action.",
+      "passage_ids": [
+        "12GP(2)"
+      ]
+    },
+    {
+      "id": "asic_12gp_concurrent",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "twoOrMorePersons",
+        "actsOrOmissionsCauseLoss"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "twoOrMorePersons"
+          },
+          {
+            "var": "actsOrOmissionsCauseLoss"
+          }
+        ]
+      },
+      "review_note": "Two or more persons whose acts or omissions independently or jointly cause the claimed loss are concurrent wrongdoers.",
+      "passage_ids": [
+        "12GP(3)"
+      ]
+    },
+    {
+      "id": "asic_12gp_status",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "concurrentWrongdoer"
+      ],
+      "formula": {
+        "var": "concurrentWrongdoer"
+      },
+      "review_note": "Insolvency, winding up, cessation or death do not remove concurrent-wrongdoer status.",
+      "passage_ids": [
+        "12GP(5)"
+      ]
+    }
+  ]
+}

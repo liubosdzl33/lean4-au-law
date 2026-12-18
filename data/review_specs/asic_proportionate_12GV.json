@@ -1,0 +1,54 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "12GV",
+  "provision_key": "v3:af2d49d84e9404a5ecc1034abb60ee7e0fb604a96d9946d4846fe86918343d04",
+  "provision_sha256": "306551dcaaffc6b9a30e0b3f06c2c8b4bb7592c49c747e731da57e34befa8e79",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "12GV": {
+      "start": 0,
+      "end": 352,
+      "sha256": "306551dcaaffc6b9a30e0b3f06c2c8b4bb7592c49c747e731da57e34befa8e79"
+    },
+    "12GV(1)": {
+      "start": 60,
+      "end": 192,
+      "sha256": "6ea03063f943baaba35feea546dcbd4bbbc45042d25ad9ffc623c827ec7e4f28"
+    },
+    "12GV(2)": {
+      "start": 193,
+      "end": 352,
+      "sha256": "51302025daf4df6fa03fe0975e0ea0f923c6a60903eeca189a2fc123e3a99491"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_12gv_leave",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "apportionableClaim",
+        "previouslyConcludedParty"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "apportionableClaim"
+          },
+          {
+            "not": {
+              "var": "previouslyConcludedParty"
+            }
+          }
+        ]
+      },
+      "review_note": "The Court may give leave to join persons as defendants, but must not join a party to previously concluded proceedings in respect of the apportionable claim.",
+      "passage_ids": [
+        "12GV"
+      ]
+    }
+  ]
+}

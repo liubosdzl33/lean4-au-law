@@ -1,0 +1,169 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "12GNA",
+  "provision_key": "v3:a1ad37c520921962874d23e1d6057f5fe3dc302f6881818c9cb0ce084b11353e",
+  "provision_sha256": "b0d11e5023ce4061334c5e396d8c1efeb2799e0bd92a11886998232318ef1265",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "12GNA": {
+      "start": 0,
+      "end": 2064,
+      "sha256": "b0d11e5023ce4061334c5e396d8c1efeb2799e0bd92a11886998232318ef1265"
+    },
+    "12GNA(1)": {
+      "start": 124,
+      "end": 483,
+      "sha256": "ba31a0f3676f3698d12589b8581a565aa545317c4e04d21c6a0a8b013219ba07"
+    },
+    "12GNA(2)": {
+      "start": 484,
+      "end": 1098,
+      "sha256": "59ed9258695a7d194209588a64022d447e4cd13d8d0284fc4ff5ab8ea95a88ca"
+    },
+    "12GNA(3)": {
+      "start": 1099,
+      "end": 1422,
+      "sha256": "0ab8d3578ca9e7ed1124e6e874848f6b74b9580354cbe4556dbbcdee15e6844b"
+    },
+    "12GNA(4)": {
+      "start": 1423,
+      "end": 2064,
+      "sha256": "dbb57019cc9112194bda240632a057b34d1021b85fa16837ad5e144a743b5538"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_12gna_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "action12DA",
+        "occupationalLiability",
+        "professionalStandardsLaw"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "action12DA"
+          },
+          {
+            "var": "occupationalLiability"
+          },
+          {
+            "var": "professionalStandardsLaw"
+          }
+        ]
+      },
+      "review_note": "The applicable State or Territory professional standards law limits occupational liability for a 12DA action in the same way as under that law, subject to subsection (2).",
+      "passage_ids": [
+        "12GNA(1)"
+      ]
+    },
+    {
+      "id": "asic_12gna_scheme",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "schemePrescribedAtContravention"
+      ],
+      "formula": {
+        "var": "schemePrescribedAtContravention"
+      },
+      "review_note": "Only a scheme prescribed at the contravention time applies, in its form at first prescription with modifications prescribed at the contravention time.",
+      "passage_ids": [
+        "12GNA(2)"
+      ]
+    },
+    {
+      "id": "asic_12gna_choice",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "particular12DAContravention"
+      ],
+      "formula": {
+        "var": "particular12DAContravention"
+      },
+      "review_note": "Choice of law operates as for a tort in determining the applicable State or Territory law.",
+      "passage_ids": [
+        "12GNA(3)"
+      ]
+    },
+    {
+      "id": "asic_12gna_association",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "representsSameOccupation",
+        "membershipPrincipallySameOccupation"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "representsSameOccupation"
+          },
+          {
+            "var": "membershipPrincipallySameOccupation"
+          }
+        ]
+      },
+      "review_note": "An occupational association represents persons of the same occupation and is principally limited to them.",
+      "passage_ids": [
+        "12GNA(4)"
+      ]
+    },
+    {
+      "id": "asic_12gna_occupational",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "civilLiability",
+        "memberOfAssociation",
+        "actOrOmissionInOccupation"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "civilLiability"
+          },
+          {
+            "var": "memberOfAssociation"
+          },
+          {
+            "var": "actOrOmissionInOccupation"
+          }
+        ]
+      },
+      "review_note": "Occupational liability is direct or vicarious civil liability arising from the member’s act or omission in the course of occupation.",
+      "passage_ids": [
+        "12GNA(4)"
+      ]
+    },
+    {
+      "id": "asic_12gna_law",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "limitsOccupationalLiability",
+        "schemesFormulatedAndPublishedUnderLaw"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "limitsOccupationalLiability"
+          },
+          {
+            "var": "schemesFormulatedAndPublishedUnderLaw"
+          }
+        ]
+      },
+      "review_note": "A professional standards law limits occupational liability by schemes formulated and published in accordance with that law.",
+      "passage_ids": [
+        "12GNA(4)"
+      ]
+    }
+  ]
+}

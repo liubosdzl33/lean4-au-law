@@ -1,0 +1,83 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "12GU",
+  "provision_key": "v3:bf547d6917eb18635d2adc4777f31c94cac0e09d1e0baf0e4f41f7dc4dbe359e",
+  "provision_sha256": "4e59690bf515168afa20ace009921ee72ca0a58240d1cd3640afa661f471c413",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "12GU": {
+      "start": 0,
+      "end": 711,
+      "sha256": "4e59690bf515168afa20ace009921ee72ca0a58240d1cd3640afa661f471c413"
+    },
+    "12GU(1)": {
+      "start": 24,
+      "end": 342,
+      "sha256": "66d9df7b4791b07e460862a99c4e49d957938faf6b5ac7cb5b72a1ee1ffd3e67"
+    },
+    "12GU(2)": {
+      "start": 343,
+      "end": 711,
+      "sha256": "3ae65d6094867e0257d33e7b2cf8be76681df3b0bf96bfc8c757f01dd50038ee"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_12gu_action",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "apportionableClaim",
+        "previousJudgmentConcurrent",
+        "apportionablePart",
+        "otherConcurrent"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "apportionableClaim"
+          },
+          {
+            "var": "previousJudgmentConcurrent"
+          },
+          {
+            "var": "apportionablePart"
+          },
+          {
+            "var": "otherConcurrent"
+          }
+        ]
+      },
+      "review_note": "A previous judgment for an apportionable part does not prevent another action against another concurrent wrongdoer for the same loss.",
+      "passage_ids": [
+        "12GU(1)"
+      ]
+    },
+    {
+      "id": "asic_12gu_cap",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "subsequentAction",
+        "compensationWithinActualLoss"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "subsequentAction"
+          },
+          {
+            "var": "compensationWithinActualLoss"
+          }
+        ]
+      },
+      "review_note": "Total compensation including previous recoveries cannot exceed actual loss or damage.",
+      "passage_ids": [
+        "12GU(2)"
+      ]
+    }
+  ]
+}

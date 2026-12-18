@@ -165456,6 +165456,662 @@
       "excerpt_sha256": "4662181e87777f4f2d4f410782001be7b12fcfb414e528607421e9a3909cb6fa",
       "reviewed_on": "2026-12-18",
       "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GLB Punitive orders requiring adverse publicity / subsection (2)"
+    },
+    {
+      "id": "asic_12gna_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The applicable State or Territory professional standards law limits occupational liability for a 12DA action in the same way as under that law, subject to subsection (2).",
+      "boolean_inputs": [
+        "action12DA",
+        "occupationalLiability",
+        "professionalStandardsLaw"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "action12DA"
+          },
+          {
+            "var": "occupationalLiability"
+          },
+          {
+            "var": "professionalStandardsLaw"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GNA",
+      "provision_key": "v3:a1ad37c520921962874d23e1d6057f5fe3dc302f6881818c9cb0ce084b11353e",
+      "extractor_version": 5,
+      "excerpt_sha256": "b0d11e5023ce4061334c5e396d8c1efeb2799e0bd92a11886998232318ef1265",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GNA Limit on liability for misleading or deceptive conduct / subsection (1)"
+    },
+    {
+      "id": "asic_12gna_scheme",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Only a scheme prescribed at the contravention time applies, in its form at first prescription with modifications prescribed at the contravention time.",
+      "boolean_inputs": [
+        "schemePrescribedAtContravention"
+      ],
+      "formula": {
+        "var": "schemePrescribedAtContravention"
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GNA",
+      "provision_key": "v3:a1ad37c520921962874d23e1d6057f5fe3dc302f6881818c9cb0ce084b11353e",
+      "extractor_version": 5,
+      "excerpt_sha256": "b0d11e5023ce4061334c5e396d8c1efeb2799e0bd92a11886998232318ef1265",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GNA Limit on liability for misleading or deceptive conduct / subsection (2)"
+    },
+    {
+      "id": "asic_12gna_choice",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Choice of law operates as for a tort in determining the applicable State or Territory law.",
+      "boolean_inputs": [
+        "particular12DAContravention"
+      ],
+      "formula": {
+        "var": "particular12DAContravention"
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GNA",
+      "provision_key": "v3:a1ad37c520921962874d23e1d6057f5fe3dc302f6881818c9cb0ce084b11353e",
+      "extractor_version": 5,
+      "excerpt_sha256": "b0d11e5023ce4061334c5e396d8c1efeb2799e0bd92a11886998232318ef1265",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GNA Limit on liability for misleading or deceptive conduct / subsection (3)"
+    },
+    {
+      "id": "asic_12gna_association",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An occupational association represents persons of the same occupation and is principally limited to them.",
+      "boolean_inputs": [
+        "representsSameOccupation",
+        "membershipPrincipallySameOccupation"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "representsSameOccupation"
+          },
+          {
+            "var": "membershipPrincipallySameOccupation"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GNA",
+      "provision_key": "v3:a1ad37c520921962874d23e1d6057f5fe3dc302f6881818c9cb0ce084b11353e",
+      "extractor_version": 5,
+      "excerpt_sha256": "b0d11e5023ce4061334c5e396d8c1efeb2799e0bd92a11886998232318ef1265",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GNA Limit on liability for misleading or deceptive conduct / subsection (4)"
+    },
+    {
+      "id": "asic_12gna_occupational",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Occupational liability is direct or vicarious civil liability arising from the member’s act or omission in the course of occupation.",
+      "boolean_inputs": [
+        "civilLiability",
+        "memberOfAssociation",
+        "actOrOmissionInOccupation"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "civilLiability"
+          },
+          {
+            "var": "memberOfAssociation"
+          },
+          {
+            "var": "actOrOmissionInOccupation"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GNA",
+      "provision_key": "v3:a1ad37c520921962874d23e1d6057f5fe3dc302f6881818c9cb0ce084b11353e",
+      "extractor_version": 5,
+      "excerpt_sha256": "b0d11e5023ce4061334c5e396d8c1efeb2799e0bd92a11886998232318ef1265",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GNA Limit on liability for misleading or deceptive conduct / subsection (4)"
+    },
+    {
+      "id": "asic_12gna_law",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A professional standards law limits occupational liability by schemes formulated and published in accordance with that law.",
+      "boolean_inputs": [
+        "limitsOccupationalLiability",
+        "schemesFormulatedAndPublishedUnderLaw"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "limitsOccupationalLiability"
+          },
+          {
+            "var": "schemesFormulatedAndPublishedUnderLaw"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GNA",
+      "provision_key": "v3:a1ad37c520921962874d23e1d6057f5fe3dc302f6881818c9cb0ce084b11353e",
+      "extractor_version": 5,
+      "excerpt_sha256": "b0d11e5023ce4061334c5e396d8c1efeb2799e0bd92a11886998232318ef1265",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GNA Limit on liability for misleading or deceptive conduct / subsection (4)"
+    },
+    {
+      "id": "asic_12gp_claim",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Only 12GF damages for economic loss or property damage caused by 12DA conduct are apportionable.",
+      "boolean_inputs": [
+        "damages12GF",
+        "economicOrProperty",
+        "causedBy12DA"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "damages12GF"
+          },
+          {
+            "var": "economicOrProperty"
+          },
+          {
+            "var": "causedBy12DA"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GP",
+      "provision_key": "v3:7eaf8f664f6aae7c45ba3f162b0b4fada64435cde1780bde618ff3f9f901f294",
+      "extractor_version": 5,
+      "excerpt_sha256": "95fd3c36cdcc9c45c7106a01e08a862ca92640e7c347d82859db29c2ec5ca925",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GA — Proportionate liability for misleading and deceptive conduct / section 12GP Application of Subdivision / subsection (1)"
+    },
+    {
+      "id": "asic_12gp_single",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The same loss in proceedings is a single apportionable claim despite multiple causes of action.",
+      "boolean_inputs": [
+        "sameLossInProceedings"
+      ],
+      "formula": {
+        "var": "sameLossInProceedings"
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GP",
+      "provision_key": "v3:7eaf8f664f6aae7c45ba3f162b0b4fada64435cde1780bde618ff3f9f901f294",
+      "extractor_version": 5,
+      "excerpt_sha256": "95fd3c36cdcc9c45c7106a01e08a862ca92640e7c347d82859db29c2ec5ca925",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GA — Proportionate liability for misleading and deceptive conduct / section 12GP Application of Subdivision / subsection (2)"
+    },
+    {
+      "id": "asic_12gp_concurrent",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Two or more persons whose acts or omissions independently or jointly cause the claimed loss are concurrent wrongdoers.",
+      "boolean_inputs": [
+        "twoOrMorePersons",
+        "actsOrOmissionsCauseLoss"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "twoOrMorePersons"
+          },
+          {
+            "var": "actsOrOmissionsCauseLoss"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GP",
+      "provision_key": "v3:7eaf8f664f6aae7c45ba3f162b0b4fada64435cde1780bde618ff3f9f901f294",
+      "extractor_version": 5,
+      "excerpt_sha256": "95fd3c36cdcc9c45c7106a01e08a862ca92640e7c347d82859db29c2ec5ca925",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GA — Proportionate liability for misleading and deceptive conduct / section 12GP Application of Subdivision / subsection (3)"
+    },
+    {
+      "id": "asic_12gp_status",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Insolvency, winding up, cessation or death do not remove concurrent-wrongdoer status.",
+      "boolean_inputs": [
+        "concurrentWrongdoer"
+      ],
+      "formula": {
+        "var": "concurrentWrongdoer"
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GP",
+      "provision_key": "v3:7eaf8f664f6aae7c45ba3f162b0b4fada64435cde1780bde618ff3f9f901f294",
+      "extractor_version": 5,
+      "excerpt_sha256": "95fd3c36cdcc9c45c7106a01e08a862ca92640e7c347d82859db29c2ec5ca925",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GA — Proportionate liability for misleading and deceptive conduct / section 12GP Application of Subdivision / subsection (5)"
+    },
+    {
+      "id": "asic_12gq_excluded",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An intentional or fraudulent concurrent wrongdoer does not receive the benefit of this Subdivision’s exclusion of liability.",
+      "boolean_inputs": [
+        "concurrentWrongdoer",
+        "intendedLoss",
+        "fraudulentlyCausedLoss"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "concurrentWrongdoer"
+          },
+          {
+            "or": [
+              {
+                "var": "intendedLoss"
+              },
+              {
+                "var": "fraudulentlyCausedLoss"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GQ",
+      "provision_key": "v3:5160c59857f3482c55fcb8b82fddc5c3c4c7fe62ff22f231412d696a0cbdf53b",
+      "extractor_version": 5,
+      "excerpt_sha256": "bbda94a1671450aec84c0735c561d2eafaeee0e115f1385159fd1cdb5b8a5460",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GA — Proportionate liability for misleading and deceptive conduct / section 12GQ Certain concurrent wrongdoers not to have benefit of apportionment / subsection (1)"
+    },
+    {
+      "id": "asic_12gq_other_law",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Liability of an excluded concurrent wrongdoer is determined under other relevant legal rules.",
+      "boolean_inputs": [
+        "excludedConcurrentWrongdoer"
+      ],
+      "formula": {
+        "var": "excludedConcurrentWrongdoer"
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GQ",
+      "provision_key": "v3:5160c59857f3482c55fcb8b82fddc5c3c4c7fe62ff22f231412d696a0cbdf53b",
+      "extractor_version": 5,
+      "excerpt_sha256": "bbda94a1671450aec84c0735c561d2eafaeee0e115f1385159fd1cdb5b8a5460",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GA — Proportionate liability for misleading and deceptive conduct / section 12GQ Certain concurrent wrongdoers not to have benefit of apportionment / subsection (2)"
+    },
+    {
+      "id": "asic_12gq_subdivision",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Subdivision determines liability of a concurrent wrongdoer who is not excluded.",
+      "boolean_inputs": [
+        "concurrentWrongdoer",
+        "excluded"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "concurrentWrongdoer"
+          },
+          {
+            "not": {
+              "var": "excluded"
+            }
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GQ",
+      "provision_key": "v3:5160c59857f3482c55fcb8b82fddc5c3c4c7fe62ff22f231412d696a0cbdf53b",
+      "extractor_version": 5,
+      "excerpt_sha256": "bbda94a1671450aec84c0735c561d2eafaeee0e115f1385159fd1cdb5b8a5460",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GA — Proportionate liability for misleading and deceptive conduct / section 12GQ Certain concurrent wrongdoers not to have benefit of apportionment / subsection (3)"
+    },
+    {
+      "id": "asic_12gr_limit",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The defendant’s liability is limited to the just proportion of claimed loss having regard to responsibility; judgment cannot exceed it.",
+      "boolean_inputs": [
+        "apportionableClaim",
+        "defendantConcurrent",
+        "notExcluded"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "apportionableClaim"
+          },
+          {
+            "var": "defendantConcurrent"
+          },
+          {
+            "var": "notExcluded"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GR",
+      "provision_key": "v3:fd386f44ff52bd818dfeb9f209de4739daf7370db19cad449e5e14e534ee2be7",
+      "extractor_version": 5,
+      "excerpt_sha256": "eb02cb33a1db15f4f8e580644c8c3c18087e6ae5f5b5175a1b945f36f1d526c2",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GA — Proportionate liability for misleading and deceptive conduct / section 12GR Proportionate liability for apportionable claims / subsection (1)"
+    },
+    {
+      "id": "asic_12gr_mixed",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "In mixed proceedings determine the apportionable claim under this Subdivision and the other claim under other relevant law.",
+      "boolean_inputs": [
+        "apportionableClaim",
+        "otherClaim"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "apportionableClaim"
+          },
+          {
+            "var": "otherClaim"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GR",
+      "provision_key": "v3:fd386f44ff52bd818dfeb9f209de4739daf7370db19cad449e5e14e534ee2be7",
+      "extractor_version": 5,
+      "excerpt_sha256": "eb02cb33a1db15f4f8e580644c8c3c18087e6ae5f5b5175a1b945f36f1d526c2",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GA — Proportionate liability for misleading and deceptive conduct / section 12GR Proportionate liability for apportionable claims / subsection (2)"
+    },
+    {
+      "id": "asic_12gr_contributory",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Exclude the proportion for which the plaintiff is contributorily negligent under relevant law.",
+      "boolean_inputs": [
+        "apportioning",
+        "plaintiffContributoryNegligence"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "apportioning"
+          },
+          {
+            "var": "plaintiffContributoryNegligence"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GR",
+      "provision_key": "v3:fd386f44ff52bd818dfeb9f209de4739daf7370db19cad449e5e14e534ee2be7",
+      "extractor_version": 5,
+      "excerpt_sha256": "eb02cb33a1db15f4f8e580644c8c3c18087e6ae5f5b5175a1b945f36f1d526c2",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GA — Proportionate liability for misleading and deceptive conduct / section 12GR Proportionate liability for apportionable claims / subsection (3)"
+    },
+    {
+      "id": "asic_12gr_nonparty",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Court may consider the comparative responsibility of a non-party concurrent wrongdoer.",
+      "boolean_inputs": [
+        "apportioning",
+        "nonPartyConcurrent"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "apportioning"
+          },
+          {
+            "var": "nonPartyConcurrent"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GR",
+      "provision_key": "v3:fd386f44ff52bd818dfeb9f209de4739daf7370db19cad449e5e14e534ee2be7",
+      "extractor_version": 5,
+      "excerpt_sha256": "eb02cb33a1db15f4f8e580644c8c3c18087e6ae5f5b5175a1b945f36f1d526c2",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GA — Proportionate liability for misleading and deceptive conduct / section 12GR Proportionate liability for apportionable claims / subsection (3)"
+    },
+    {
+      "id": "asic_12gr_apply",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The section applies whether or not all concurrent wrongdoers are parties.",
+      "boolean_inputs": [
+        "apportionableClaim"
+      ],
+      "formula": {
+        "var": "apportionableClaim"
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GR",
+      "provision_key": "v3:fd386f44ff52bd818dfeb9f209de4739daf7370db19cad449e5e14e534ee2be7",
+      "extractor_version": 5,
+      "excerpt_sha256": "eb02cb33a1db15f4f8e580644c8c3c18087e6ae5f5b5175a1b945f36f1d526c2",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GA — Proportionate liability for misleading and deceptive conduct / section 12GR Proportionate liability for apportionable claims / subsection (4)"
+    },
+    {
+      "id": "asic_12gr_defendant",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Defendant includes a joined defendant or other party except a plaintiff.",
+      "boolean_inputs": [
+        "originalDefendant",
+        "joinedParty",
+        "isPlaintiff"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "originalDefendant"
+          },
+          {
+            "and": [
+              {
+                "var": "joinedParty"
+              },
+              {
+                "not": {
+                  "var": "isPlaintiff"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GR",
+      "provision_key": "v3:fd386f44ff52bd818dfeb9f209de4739daf7370db19cad449e5e14e534ee2be7",
+      "extractor_version": 5,
+      "excerpt_sha256": "eb02cb33a1db15f4f8e580644c8c3c18087e6ae5f5b5175a1b945f36f1d526c2",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GA — Proportionate liability for misleading and deceptive conduct / section 12GR Proportionate liability for apportionable claims / subsection (5)"
+    },
+    {
+      "id": "asic_12gs_costs",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Court may award all or any unnecessary costs caused by failure to give the required prompt written notice of a possible concurrent wrongdoer.",
+      "boolean_inputs": [
+        "defendant",
+        "apportionableClaim",
+        "reasonableGrounds",
+        "failedPromptWrittenNotice",
+        "unnecessaryCostsDueToIgnorance"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "defendant"
+          },
+          {
+            "var": "apportionableClaim"
+          },
+          {
+            "var": "reasonableGrounds"
+          },
+          {
+            "var": "failedPromptWrittenNotice"
+          },
+          {
+            "var": "unnecessaryCostsDueToIgnorance"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GS",
+      "provision_key": "v3:f1188c55252fdd6590d0e36b22622c8105730fc725f3af00305425e363b04b33",
+      "extractor_version": 5,
+      "excerpt_sha256": "9f32729a7d97876fb804e10f0f0a3342a5a095b02a188c30fa4cf4e5c70c4c8f",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GA — Proportionate liability for misleading and deceptive conduct / section 12GS Defendant to notify plaintiff of concurrent wrongdoer of whom defendant is aware / subsection (1)"
+    },
+    {
+      "id": "asic_12gs_assessment",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Court may assess those costs on an indemnity basis or otherwise.",
+      "boolean_inputs": [
+        "costsOrdered"
+      ],
+      "formula": {
+        "var": "costsOrdered"
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GS",
+      "provision_key": "v3:f1188c55252fdd6590d0e36b22622c8105730fc725f3af00305425e363b04b33",
+      "extractor_version": 5,
+      "excerpt_sha256": "9f32729a7d97876fb804e10f0f0a3342a5a095b02a188c30fa4cf4e5c70c4c8f",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GA — Proportionate liability for misleading and deceptive conduct / section 12GS Defendant to notify plaintiff of concurrent wrongdoer of whom defendant is aware / subsection (2)"
+    },
+    {
+      "id": "asic_12gt_protection",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A defendant with the specified judgment cannot be required to contribute to or indemnify another concurrent wrongdoer for the apportionable claim.",
+      "boolean_inputs": [
+        "judgmentUnderSubdivision",
+        "defendantConcurrent",
+        "apportionableClaim"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "judgmentUnderSubdivision"
+          },
+          {
+            "var": "defendantConcurrent"
+          },
+          {
+            "var": "apportionableClaim"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GT",
+      "provision_key": "v3:3609f8260186f5220de025d0a2723ae30bc0c98fa9b70302bb3fddba1b8d397a",
+      "extractor_version": 5,
+      "excerpt_sha256": "9683f983d67dda06c4838217e0ce6dba9cddffd4ab726571d67086068222bbaa",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GA — Proportionate liability for misleading and deceptive conduct / section 12GT Contribution not recoverable from defendant"
+    },
+    {
+      "id": "asic_12gu_action",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A previous judgment for an apportionable part does not prevent another action against another concurrent wrongdoer for the same loss.",
+      "boolean_inputs": [
+        "apportionableClaim",
+        "previousJudgmentConcurrent",
+        "apportionablePart",
+        "otherConcurrent"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "apportionableClaim"
+          },
+          {
+            "var": "previousJudgmentConcurrent"
+          },
+          {
+            "var": "apportionablePart"
+          },
+          {
+            "var": "otherConcurrent"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GU",
+      "provision_key": "v3:bf547d6917eb18635d2adc4777f31c94cac0e09d1e0baf0e4f41f7dc4dbe359e",
+      "extractor_version": 5,
+      "excerpt_sha256": "4e59690bf515168afa20ace009921ee72ca0a58240d1cd3640afa661f471c413",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GA — Proportionate liability for misleading and deceptive conduct / section 12GU Subsequent actions / subsection (1)"
+    },
+    {
+      "id": "asic_12gu_cap",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Total compensation including previous recoveries cannot exceed actual loss or damage.",
+      "boolean_inputs": [
+        "subsequentAction",
+        "compensationWithinActualLoss"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "subsequentAction"
+          },
+          {
+            "var": "compensationWithinActualLoss"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GU",
+      "provision_key": "v3:bf547d6917eb18635d2adc4777f31c94cac0e09d1e0baf0e4f41f7dc4dbe359e",
+      "extractor_version": 5,
+      "excerpt_sha256": "4e59690bf515168afa20ace009921ee72ca0a58240d1cd3640afa661f471c413",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GA — Proportionate liability for misleading and deceptive conduct / section 12GU Subsequent actions / subsection (2)"
+    },
+    {
+      "id": "asic_12gv_leave",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Court may give leave to join persons as defendants, but must not join a party to previously concluded proceedings in respect of the apportionable claim.",
+      "boolean_inputs": [
+        "apportionableClaim",
+        "previouslyConcludedParty"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "apportionableClaim"
+          },
+          {
+            "not": {
+              "var": "previouslyConcludedParty"
+            }
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GV",
+      "provision_key": "v3:af2d49d84e9404a5ecc1034abb60ee7e0fb604a96d9946d4846fe86918343d04",
+      "extractor_version": 5,
+      "excerpt_sha256": "306551dcaaffc6b9a30e0b3f06c2c8b4bb7592c49c747e731da57e34befa8e79",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GA — Proportionate liability for misleading and deceptive conduct / section 12GV Joining non ‑ party concurrent wrongdoer in the action"
     }
   ]
 }

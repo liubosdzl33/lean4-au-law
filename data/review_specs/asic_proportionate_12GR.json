@@ -1,0 +1,188 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "12GR",
+  "provision_key": "v3:fd386f44ff52bd818dfeb9f209de4739daf7370db19cad449e5e14e534ee2be7",
+  "provision_sha256": "eb02cb33a1db15f4f8e580644c8c3c18087e6ae5f5b5175a1b945f36f1d526c2",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "12GR": {
+      "start": 0,
+      "end": 1608,
+      "sha256": "eb02cb33a1db15f4f8e580644c8c3c18087e6ae5f5b5175a1b945f36f1d526c2"
+    },
+    "12GR(1)": {
+      "start": 54,
+      "end": 485,
+      "sha256": "6b443c627e8e6b890a51ceb32ad8e93aa212fd6181eb7e276ca2ff6c79ac782b"
+    },
+    "12GR(2)": {
+      "start": 486,
+      "end": 860,
+      "sha256": "8dfc1c9b1fa4fd6140973b9fe6920ecef8af66f62c7a0dfcc74f87f0edda4b62"
+    },
+    "12GR(3)": {
+      "start": 861,
+      "end": 1222,
+      "sha256": "e0a9126480864d01766b89cfdcfca30d55c75b80d2b12e6f1a1b16d6235d2e13"
+    },
+    "12GR(4)": {
+      "start": 1223,
+      "end": 1368,
+      "sha256": "4f80a29ef0e2192b0340926382ed8976c7a621a93daca6d70767a0bd0a4d950d"
+    },
+    "12GR(5)": {
+      "start": 1369,
+      "end": 1608,
+      "sha256": "76c81b1de519d9eda2cc8503727540f147e17c8ce4ad275d005d28a1615b0d1b"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_12gr_limit",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "apportionableClaim",
+        "defendantConcurrent",
+        "notExcluded"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "apportionableClaim"
+          },
+          {
+            "var": "defendantConcurrent"
+          },
+          {
+            "var": "notExcluded"
+          }
+        ]
+      },
+      "review_note": "The defendant’s liability is limited to the just proportion of claimed loss having regard to responsibility; judgment cannot exceed it.",
+      "passage_ids": [
+        "12GR(1)"
+      ]
+    },
+    {
+      "id": "asic_12gr_mixed",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "apportionableClaim",
+        "otherClaim"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "apportionableClaim"
+          },
+          {
+            "var": "otherClaim"
+          }
+        ]
+      },
+      "review_note": "In mixed proceedings determine the apportionable claim under this Subdivision and the other claim under other relevant law.",
+      "passage_ids": [
+        "12GR(2)"
+      ]
+    },
+    {
+      "id": "asic_12gr_contributory",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "apportioning",
+        "plaintiffContributoryNegligence"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "apportioning"
+          },
+          {
+            "var": "plaintiffContributoryNegligence"
+          }
+        ]
+      },
+      "review_note": "Exclude the proportion for which the plaintiff is contributorily negligent under relevant law.",
+      "passage_ids": [
+        "12GR(3)"
+      ]
+    },
+    {
+      "id": "asic_12gr_nonparty",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "apportioning",
+        "nonPartyConcurrent"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "apportioning"
+          },
+          {
+            "var": "nonPartyConcurrent"
+          }
+        ]
+      },
+      "review_note": "The Court may consider the comparative responsibility of a non-party concurrent wrongdoer.",
+      "passage_ids": [
+        "12GR(3)"
+      ]
+    },
+    {
+      "id": "asic_12gr_apply",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "apportionableClaim"
+      ],
+      "formula": {
+        "var": "apportionableClaim"
+      },
+      "review_note": "The section applies whether or not all concurrent wrongdoers are parties.",
+      "passage_ids": [
+        "12GR(4)"
+      ]
+    },
+    {
+      "id": "asic_12gr_defendant",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "originalDefendant",
+        "joinedParty",
+        "isPlaintiff"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "originalDefendant"
+          },
+          {
+            "and": [
+              {
+                "var": "joinedParty"
+              },
+              {
+                "not": {
+                  "var": "isPlaintiff"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Defendant includes a joined defendant or other party except a plaintiff.",
+      "passage_ids": [
+        "12GR(5)"
+      ]
+    }
+  ]
+}

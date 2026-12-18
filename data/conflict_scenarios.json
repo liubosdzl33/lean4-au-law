@@ -31503,6 +31503,176 @@
       },
       "expect": "overlap",
       "interpretation": "The eligibility screens for non-punitive and adverse publicity orders can coincide; the Court retains discretion."
+    },
+    {
+      "id": "asic-12gq-12gr-exclusion",
+      "variables": [
+        "claim",
+        "concurrent",
+        "intent",
+        "fraud"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_12gq_excluded",
+          "inputs": {
+            "concurrentWrongdoer": {
+              "var": "concurrent"
+            },
+            "intendedLoss": {
+              "var": "intent"
+            },
+            "fraudulentlyCausedLoss": {
+              "var": "fraud"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "asic_12gr_limit",
+          "inputs": {
+            "apportionableClaim": {
+              "var": "claim"
+            },
+            "defendantConcurrent": {
+              "var": "concurrent"
+            },
+            "notExcluded": {
+              "not": {
+                "rule": {
+                  "id": "asic_12gq_excluded",
+                  "inputs": {
+                    "concurrentWrongdoer": {
+                      "var": "concurrent"
+                    },
+                    "intendedLoss": {
+                      "var": "intent"
+                    },
+                    "fraudulentlyCausedLoss": {
+                      "var": "fraud"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "An excluded concurrent wrongdoer cannot receive the section 12GR limit."
+    },
+    {
+      "id": "asic-12gq-intent-fraud",
+      "variables": [
+        "concurrent",
+        "intent",
+        "fraud"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_12gq_excluded",
+          "inputs": {
+            "concurrentWrongdoer": {
+              "var": "concurrent"
+            },
+            "intendedLoss": {
+              "var": "intent"
+            },
+            "fraudulentlyCausedLoss": {
+              "var": "fraud"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "intent"
+      },
+      "expect": "overlap",
+      "interpretation": "Intent can trigger exclusion without requiring fraud."
+    },
+    {
+      "id": "asic-12gt-protection",
+      "variables": [
+        "judgment",
+        "concurrent",
+        "claim"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_12gt_protection",
+          "inputs": {
+            "judgmentUnderSubdivision": {
+              "var": "judgment"
+            },
+            "defendantConcurrent": {
+              "var": "concurrent"
+            },
+            "apportionableClaim": {
+              "var": "claim"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "judgment"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Contribution protection requires the specified judgment."
+    },
+    {
+      "id": "asic-12gu-cap",
+      "variables": [
+        "subsequent",
+        "withinCap"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_12gu_cap",
+          "inputs": {
+            "subsequentAction": {
+              "var": "subsequent"
+            },
+            "compensationWithinActualLoss": {
+              "var": "withinCap"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "withinCap"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Aggregate compensation in a subsequent action cannot exceed actual loss."
+    },
+    {
+      "id": "asic-12gv-prior-party",
+      "variables": [
+        "claim",
+        "prior"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_12gv_leave",
+          "inputs": {
+            "apportionableClaim": {
+              "var": "claim"
+            },
+            "previouslyConcludedParty": {
+              "var": "prior"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "prior"
+      },
+      "expect": "disjoint",
+      "interpretation": "A party to previously concluded proceedings cannot be joined under section 12GV."
     }
   ]
 }

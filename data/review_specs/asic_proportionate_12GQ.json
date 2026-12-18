@@ -1,0 +1,105 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "12GQ",
+  "provision_key": "v3:5160c59857f3482c55fcb8b82fddc5c3c4c7fe62ff22f231412d696a0cbdf53b",
+  "provision_sha256": "bbda94a1671450aec84c0735c561d2eafaeee0e115f1385159fd1cdb5b8a5460",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "12GQ": {
+      "start": 0,
+      "end": 836,
+      "sha256": "bbda94a1671450aec84c0735c561d2eafaeee0e115f1385159fd1cdb5b8a5460"
+    },
+    "12GQ(1)": {
+      "start": 72,
+      "end": 498,
+      "sha256": "18c5633c42ce565a5d7459ffd81b3ed4f1e4ddee957b681366b899c627ae71e8"
+    },
+    "12GQ(2)": {
+      "start": 499,
+      "end": 665,
+      "sha256": "33ef2a0611ed7820c3356ca775e5909da049ac122b525c06ab44d8f1d8455d3a"
+    },
+    "12GQ(3)": {
+      "start": 666,
+      "end": 836,
+      "sha256": "578d7065e0e062a75cebac9b01369e04a7690e9ecf346d0a8eedb3cbf0c9be99"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_12gq_excluded",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "concurrentWrongdoer",
+        "intendedLoss",
+        "fraudulentlyCausedLoss"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "concurrentWrongdoer"
+          },
+          {
+            "or": [
+              {
+                "var": "intendedLoss"
+              },
+              {
+                "var": "fraudulentlyCausedLoss"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "An intentional or fraudulent concurrent wrongdoer does not receive the benefit of this Subdivision’s exclusion of liability.",
+      "passage_ids": [
+        "12GQ(1)"
+      ]
+    },
+    {
+      "id": "asic_12gq_other_law",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "excludedConcurrentWrongdoer"
+      ],
+      "formula": {
+        "var": "excludedConcurrentWrongdoer"
+      },
+      "review_note": "Liability of an excluded concurrent wrongdoer is determined under other relevant legal rules.",
+      "passage_ids": [
+        "12GQ(2)"
+      ]
+    },
+    {
+      "id": "asic_12gq_subdivision",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "concurrentWrongdoer",
+        "excluded"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "concurrentWrongdoer"
+          },
+          {
+            "not": {
+              "var": "excluded"
+            }
+          }
+        ]
+      },
+      "review_note": "The Subdivision determines liability of a concurrent wrongdoer who is not excluded.",
+      "passage_ids": [
+        "12GQ(3)"
+      ]
+    }
+  ]
+}

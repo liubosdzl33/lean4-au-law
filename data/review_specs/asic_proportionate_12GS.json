@@ -1,0 +1,79 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "12GS",
+  "provision_key": "v3:f1188c55252fdd6590d0e36b22622c8105730fc725f3af00305425e363b04b33",
+  "provision_sha256": "9f32729a7d97876fb804e10f0f0a3342a5a095b02a188c30fa4cf4e5c70c4c8f",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "12GS": {
+      "start": 0,
+      "end": 984,
+      "sha256": "9f32729a7d97876fb804e10f0f0a3342a5a095b02a188c30fa4cf4e5c70c4c8f"
+    },
+    "12GS(1)": {
+      "start": 86,
+      "end": 869,
+      "sha256": "deb2484781ee71bb6f88a531b5c92656cece9e67bed4db94878b60dd9f87d1e0"
+    },
+    "12GS(2)": {
+      "start": 870,
+      "end": 984,
+      "sha256": "6fb51d4f2d6bdebaf4bd2be309d4a657a86829232fc689a73d0338177756f0a8"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_12gs_costs",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "defendant",
+        "apportionableClaim",
+        "reasonableGrounds",
+        "failedPromptWrittenNotice",
+        "unnecessaryCostsDueToIgnorance"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "defendant"
+          },
+          {
+            "var": "apportionableClaim"
+          },
+          {
+            "var": "reasonableGrounds"
+          },
+          {
+            "var": "failedPromptWrittenNotice"
+          },
+          {
+            "var": "unnecessaryCostsDueToIgnorance"
+          }
+        ]
+      },
+      "review_note": "The Court may award all or any unnecessary costs caused by failure to give the required prompt written notice of a possible concurrent wrongdoer.",
+      "passage_ids": [
+        "12GS(1)"
+      ]
+    },
+    {
+      "id": "asic_12gs_assessment",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "costsOrdered"
+      ],
+      "formula": {
+        "var": "costsOrdered"
+      },
+      "review_note": "The Court may assess those costs on an indemnity basis or otherwise.",
+      "passage_ids": [
+        "12GS(2)"
+      ]
+    }
+  ]
+}

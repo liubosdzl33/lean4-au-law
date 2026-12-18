@@ -1,0 +1,113 @@
+{
+  "model_sha256": "e9609f1f79b8315f979222ed8b474f8233501cba11d3eb7342cffa6aacf050cc",
+  "spec_sha256": {
+    "12GNA": "8478f3b86bcf4a7949d6ab7b322f65f88109bcd017e6b8f17810fe0f3d4d31ce",
+    "12GP": "f520a08634f3972f3c2f02ff6bc1f74e383c231ed90a89828ba4acabcc40ce7d",
+    "12GQ": "19f0528fd695a62815efecd5e55c82fa91a738871908999514ccfdcc763661ea",
+    "12GR": "9f0c019cabb805fbbc66b8c3923b7e1d02ac6913ac05d8d60d5138005b7a90e8",
+    "12GS": "06e07fe3ea28c062758401cbd4ea986174b8fbe51d771f20412bd28e59fa1a2d",
+    "12GT": "7f2e07b411f2dd86896d83b0bb9d87df770d1ada36e554a9e6769ee0bdb3630c",
+    "12GU": "c746015c5e5a809e7e57e528576f326c70b2507c60c0c5aed0826c989b7f3590",
+    "12GV": "66c8ed510c7dc885e5843f98b44d64b37cce38569c25cd0f72673048b580f833"
+  },
+  "draft_sha256": "c993d700a722ed372d4d4009c3f7f4e43f8a9e9a82c6ba94ec4bb56e341ab3b1",
+  "checks": [
+    {
+      "scenario": "claim",
+      "assignments": 24
+    },
+    {
+      "scenario": "excluded",
+      "assignments": 8
+    },
+    {
+      "scenario": "route",
+      "assignments": 16
+    },
+    {
+      "scenario": "limit",
+      "assignments": 32
+    },
+    {
+      "scenario": "professional",
+      "assignments": 8
+    },
+    {
+      "scenario": "protection",
+      "assignments": 8
+    },
+    {
+      "scenario": "defendant",
+      "assignments": 8
+    },
+    {
+      "scenario": "costs",
+      "assignments": 32
+    },
+    {
+      "scenario": "subsequent",
+      "assignments": 16
+    },
+    {
+      "scenario": "joinder",
+      "assignments": 4
+    },
+    {
+      "scenario": "single",
+      "assignments": 4
+    },
+    {
+      "scenario": "aggregate-cap",
+      "assignments": 4
+    },
+    {
+      "scenario": "rational-limit",
+      "assignments": 9
+    },
+    {
+      "scenario": "scheme",
+      "assignments": 2
+    }
+  ],
+  "draft_review": [
+    {
+      "provision": "12GNA",
+      "note": "Scheme timing and prescribed modifications require a separate snapshot."
+    },
+    {
+      "provision": "12GP",
+      "note": "The draft's scope needs the same-loss and concurrent-wrongdoer definitions."
+    },
+    {
+      "provision": "12GQ",
+      "note": "Intent and fraud each independently remove the benefit."
+    },
+    {
+      "provision": "12GR",
+      "note": "Court allocation, contributory negligence and non-party responsibility are distinct."
+    },
+    {
+      "provision": "12GS",
+      "note": "Costs require unnecessary costs caused by ignorance and remain discretionary."
+    },
+    {
+      "provision": "12GT",
+      "note": "Protection is confined to the specified judgment and claim."
+    },
+    {
+      "provision": "12GU",
+      "note": "A subsequent action is subject to the aggregate actual-loss cap."
+    },
+    {
+      "provision": "12GV",
+      "note": "Prior concluded proceedings prohibit joinder of that party."
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 4475,
+    "generated_tokens": 1351,
+    "load_duration_ns": 1058135302,
+    "total_duration_ns": 15756220290
+  },
+  "limits": "Court findings, legal shares, applicable professional standards law and discretion are supplied."
+}

@@ -501,3 +501,5 @@ import LeanAuLaw.Commonwealth.ASICCommissionCaps
 import LeanAuLaw.Commonwealth.ASICAttributionDefences
 
 import LeanAuLaw.Commonwealth.ASICTransferOrders
+
+import LeanAuLaw.Commonwealth.ASICProportionateLiability

@@ -5054,3 +5054,11 @@ require remedial power for the 12GK transfer and preserve the alternative
 related-proceeding route. They also require both adverse publicity limbs
 and show that non-punitive and adverse publicity eligibility may coincide.
 The Court retains the relevant discretion.
+## ASIC proportionate liability
+
+The [proportionate liability model](../docs/ASIC_PROPORTIONATE_LIABILITY.md)
+adds sections 12GNA and 12GP–12GV. The [interaction checks](rule_conflict_checks.json)
+exclude an intentional or fraudulent concurrent wrongdoer from the
+section 12GR limit, require the specified judgment for contribution
+protection, and screen aggregate compensation and prior-party joinder.
+The checks use supplied findings and do not establish a statutory contradiction.

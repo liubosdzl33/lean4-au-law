@@ -21,3 +21,20 @@ checkpoint does not represent every rule in the schedule.
 These are source-reading observations. They are not findings that the Act
 contains contradictions. Review each proposal against its surrounding clauses
 before promoting it into a formal model.
+
+## Clause 58 retry probe
+
+The [separate local retry](../reports/fair_work_schedule_1_clause58_retry_probe.jsonl)
+revisited the failed Schedule 1 clause 58 segment with specific validation
+feedback and the previous candidate supplied on retries. The successful
+proposal covers the alternatives in clause 58(2). It remains unreviewed and
+does not cover subclauses (1) and (3). The checkpoint records both calls and
+their token usage. The failed initial campaign record is preserved.
+
+```sh
+export PATH="$HOME/.elan/bin:$PATH"
+python3 -m tools.run_schedule_campaign --source fair-work-act-2009 \
+  --version C2026C00355 --schedule 1 --segmentation epub-clause \
+  --output reports/fair_work_schedule_1_clause58_retry_probe.jsonl \
+  --model qwen3:8b --check --verify-lean
+```

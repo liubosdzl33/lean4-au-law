@@ -200,6 +200,82 @@ theorem historicalCarerBoundary :
     carerStart15A true true 10 733680 = some 10 ∧
     carerStart15A true true 10 733681 = none := by decide
 
+/-- The DSP claim day is the day of the claim referred to by the cited provision. -/
+def dspLinkedStart (claimMade qualifiedUnderReferencedProvision : Bool) (dspClaimDay : Nat) : Option Nat :=
+  if claimMade && qualifiedUnderReferencedProvision then some dspClaimDay else none
+
+/-- Clause 29 distinguishes the PP-child date from the dependent-child date. -/
+def parentingChildStart29 (hasPPChild : Bool) (ppChildDay dependentChildDay claimDay : Nat)
+    (firstQualified : Option Nat) : Option Nat :=
+  if hasPPChild && withinDaysAfter ppChildDay claimDay 28
+  then qualifiedInRange firstQualified dependentChildDay claimDay else none
+
+def supplementStart30 (claimMade qualifiedOnClaimDay : Bool) (qualifiedDay claimDay : Nat) : Option Nat :=
+  if claimMade && qualifiedOnClaimDay && withinDaysAfter qualifiedDay claimDay 28
+  then some qualifiedDay else none
+
+/-- Calendar boundaries for the claim year are supplied as day indices. -/
+def supplementAprilStart31 (claimMade fullYearCourseStartsBeforeAprilInYear yearBegunAtClaim : Bool)
+    (janFirst aprilFirst claimDay : Nat) (firstQualifiedOnOrAfterJan : Option Nat) : Option Nat :=
+  if claimMade && fullYearCourseStartsBeforeAprilInYear && yearBegunAtClaim &&
+      janFirst ≤ claimDay && claimDay < aprilFirst
+  then firstQualifiedOnOrAfterJan.filter (fun day => janFirst ≤ day) else none
+
+def supplementAugustStart32 (claimMade fullYearCourseStartsInJulyOfYear yearBegunAtClaim : Bool)
+    (janFirst julyFirst augustFirst claimDay : Nat) (firstQualifiedOnOrAfterJuly : Option Nat) : Option Nat :=
+  if claimMade && fullYearCourseStartsInJulyOfYear && yearBegunAtClaim &&
+      janFirst ≤ claimDay && claimDay < augustFirst
+  then firstQualifiedOnOrAfterJuly.filter (fun day => julyFirst ≤ day) else none
+
+def youthIncapacityStart34 (fullTimeStudent medicallyIncapacitatedForStudy
+    conditionContinued : Bool) (onset claimDay : Nat) (firstQualified : Option Nat) : Option Nat :=
+  if fullTimeStudent && medicallyIncapacitatedForStudy && conditionContinued &&
+      withinDaysAfter onset claimDay 35 then qualifiedInRange firstQualified onset claimDay else none
+
+def youthInitialFamilyTaxBenefitStart36 (initialClaimMade qualifiedOnInitial
+    laterYouthClaimMade secretarySatisfiedReasonable : Bool) (initialDay youthClaimDay : Nat) : Option Nat :=
+  if initialClaimMade && qualifiedOnInitial && laterYouthClaimMade && secretarySatisfiedReasonable &&
+      initialDay < youthClaimDay then some initialDay else none
+
+/-- Clause 37 uses a 13-week inclusive period or a valid longer approved period.
+Dates are Gregorian ordinals, with 1 January 0001 numbered 1. -/
+def healthCardPeriodStart37 (claimDay : Nat) (approvedLongerStart : Option Nat) : Nat :=
+  let cutoff := 723424
+  let ordinary := max cutoff (claimDay + 1 - 91)
+  match approvedLongerStart with
+  | some day => if cutoff ≤ day && day < ordinary then day else ordinary
+  | none => ordinary
+
+structure HealthCardService where
+  day : Nat
+  qualifyingServiceOrTreatment : Bool
+  personOrDependant : Bool
+  qualifiedOnDay : Bool
+  remainedQualifiedToClaim : Bool
+  deriving DecidableEq, Repr
+
+def healthCardServiceApplies37 (start claimDay : Nat) (event : HealthCardService) : Bool :=
+  start ≤ event.day && event.day ≤ claimDay && event.qualifyingServiceOrTreatment &&
+    event.personOrDependant && event.qualifiedOnDay && event.remainedQualifiedToClaim
+
+def healthCardStart37 (claimUnderSpecifiedSubdivision : Bool) (claimDay : Nat)
+    (approvedLongerStart : Option Nat) (events : List HealthCardService) : Option Nat :=
+  if !claimUnderSpecifiedSubdivision then none else
+    let start := healthCardPeriodStart37 claimDay approvedLongerStart
+    let days := (events.filter (healthCardServiceApplies37 start claimDay)).map (·.day)
+    match days with
+    | [] => none
+    | first :: rest => some (rest.foldl min first)
+
+theorem healthCardCutoff : healthCardPeriodStart37 723450 (some 723423) = 723424 ∧
+    healthCardPeriodStart37 723600 (some 723450) = 723450 := by decide
+
+theorem parentingChildBoundary : parentingChildStart29 true 100 95 128 (some 96) = some 96 ∧
+    parentingChildStart29 true 100 95 129 (some 96) = none := by decide
+
+theorem supplementTimingBoundary : supplementStart30 true true 100 128 = some 100 ∧
+    supplementStart30 true true 100 129 = none := by decide
+
 theorem interviewTableBoundary : interviewTable4A 2 false 10 20 = 20 ∧
     interviewTable4A 3 false 10 20 = 10 ∧ interviewTable4A 3 true 10 20 = 20 := by decide
 

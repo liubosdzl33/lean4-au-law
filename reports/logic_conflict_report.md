@@ -13,13 +13,16 @@ quality findings and do not establish conflicts in the Act.
 ## Social Security start-day ordering
 
 The [start-day checks](ss_admin_start_day_checks.json) cover selected
-Schedule 2 clauses 2–5A, 8–13, 15, 15A, 18 and 19. A Part 3 day earlier than the Part 2 day can override
+Schedule 2 clauses 2–5A, 8–13, 15, 15A, 18, 19, 28–32 and 34–37. A Part 3 day earlier than the Part 2 day can override
 it for the same subject. Equal days and different subjects do not trigger
 that route. The model distinguishes 13-week and three-week early-claim
 windows, interview timing and supplied exclusion periods. Partner, transferee,
 childbirth and incapacity routes use separate findings. Further checks cover
 AGDRP follow-on claims, cancellation, the historical carer window and double
-orphan pension claims. Other start-day rules remain separate.
+orphan pension claims. Additional checks cover disability support pension
+links, parenting, education supplements, youth allowance and health-card
+service timing.
+Other start-day rules remain separate.
 The checks do not establish a conflict between the provisions.
 The [local draft review](../docs/SS_ADMIN_DRAFT_REVIEW.md) records examples
 where the proposed Boolean logic omits required conditions.

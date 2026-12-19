@@ -149,6 +149,62 @@ def cases():
         lines.append(f"example : orphanDeathStart19 {' '.join(map(b, flags))} 100 {100 + offset} "
                      f"{opt(first)} = {opt(expected)} := by decide")
         count += 1
+    for claim, qualified in product((False, True), repeat=2):
+        expected = 90 if claim and qualified else None
+        lines.append(f"example : dspLinkedStart {b(claim)} {b(qualified)} 90 = {opt(expected)} := by decide")
+        count += 1
+    for has_child, offset, first in product((False, True), (0, 1, 28, 29), (None, 94, 95, 96, 128, 129)):
+        expected = first if (has_child and 1 <= offset <= 28 and first is not None
+                             and 95 <= first <= 100 + offset) else None
+        lines.append(f"example : parentingChildStart29 {b(has_child)} 100 95 {100 + offset} {opt(first)} = "
+                     f"{opt(expected)} := by decide")
+        count += 1
+    for claim, qualified, offset in product((False, True), (False, True), (0, 1, 28, 29)):
+        expected = 100 if claim and qualified and 1 <= offset <= 28 else None
+        lines.append(f"example : supplementStart30 {b(claim)} {b(qualified)} 100 {100 + offset} = "
+                     f"{opt(expected)} := by decide")
+        count += 1
+    for flags, day, first in product(product((False, True), repeat=3),
+                                     (99, 100, 101, 189, 190, 280, 311, 312), (None, 99, 100, 280, 281, 312)):
+        active = all(flags) and day >= 100
+        april = first if active and day < 190 and first is not None and first >= 100 else None
+        august = first if active and day < 312 and first is not None and first >= 281 else None
+        lines.append(f"example : supplementAprilStart31 {' '.join(map(b, flags))} 100 190 {day} {opt(first)} = "
+                     f"{opt(april)} ∧ supplementAugustStart32 {' '.join(map(b, flags))} 100 281 312 {day} "
+                     f"{opt(first)} = {opt(august)} := by decide")
+        count += 1
+    for flags, offset, first in product(product((False, True), repeat=3), (0, 1, 35, 36),
+                                         (None, 99, 100, 101, 135, 136)):
+        expected = first if (all(flags) and 1 <= offset <= 35 and first is not None
+                             and 100 <= first <= 100 + offset) else None
+        lines.append(f"example : youthIncapacityStart34 {' '.join(map(b, flags))} 100 {100 + offset} "
+                     f"{opt(first)} = {opt(expected)} := by decide")
+        count += 1
+    for flags, offset in product(product((False, True), repeat=4), (0, 1)):
+        expected = 100 if all(flags) and offset else None
+        lines.append(f"example : youthInitialFamilyTaxBenefitStart36 {' '.join(map(b, flags))} 100 "
+                     f"{100 + offset} = {opt(expected)} := by decide")
+        count += 1
+    for claim_day, approved in product((723420, 723424, 723450, 723600),
+                                        (None, 723423, 723424, 723450, 723510, 723601)):
+        ordinary = max(723424, claim_day + 1 - 91)
+        expected = approved if approved is not None and 723424 <= approved < ordinary else ordinary
+        lines.append(f"example : healthCardPeriodStart37 {claim_day} {opt(approved)} = {expected} := by decide")
+        count += 1
+    for first_flags, second_flags, days in product(product((False, True), repeat=4),
+                                                    product((False, True), repeat=4),
+                                                    ((723509, 723510), (723599, 723550), (723601, 723600))):
+        first_day, second_day = days
+        start = 723510
+        eligible = [day for day, flags in zip(days, (first_flags, second_flags))
+                    if start <= day <= 723600 and all(flags)]
+        expected = min(eligible) if eligible else None
+        event = lambda day, flags: "⟨" + str(day) + ", " + ", ".join(map(b, flags)) + "⟩"
+        events = "[" + event(first_day, first_flags) + ", " + event(second_day, second_flags) + "]"
+        lines.append(f"example : healthCardStart37 true 723600 none {events} = {opt(expected)} := by decide")
+        count += 1
+    lines.append("example : healthCardStart37 false 723600 none [⟨723550, true, true, true, true⟩] = none := by decide")
+    count += 1
     return "\n".join(lines) + "\n", count
 
 

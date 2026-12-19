@@ -1,7 +1,7 @@
 # Social Security start days
 
 The [Lean model](../LeanAuLaw/Commonwealth/SocialSecurityStartDays.lean)
-covers selected clauses 2–5A, 8–13, 15, 15A, 18 and 19 of Schedule 2 to the
+covers selected clauses 2–5A, 8–13, 15, 15A, 18, 19, 28–32 and 34–37 of Schedule 2 to the
 [Social Security (Administration) Act](https://www.legislation.gov.au/C2004A00580/2026-09-19/2026-09-19/text/original/epub).
 The [source pins](../data/ss_admin_start_day_source.json) identify the
 compilation and clause hashes.
@@ -36,12 +36,23 @@ September 2009 carer claim window. Its dates use Gregorian ordinals with
 following birth and the death of a former recipient, with the first qualified
 day supplied for the applicable interval.
 
+Clauses 28 and 35 link jobseeker and youth claims to the relevant disability
+support pension claim. Clause 29 distinguishes the PP-child timing trigger
+from the dependent-child date used for qualification. Clauses 30–32 cover
+selected pensioner education supplement routes. Calendar boundaries and the
+course classification are supplied. Clauses 34 and 36 cover youth allowance
+incapacity and the initial family tax benefit claim route.
+Clause 37 checks qualifying health-card service days within the ordinary
+13-week period or a supplied approved longer period. It applies the
+1 September 1981 cutoff and selects the earliest qualifying service day.
+Service classification and continuing qualification are supplied findings.
+
 The early-claim functions return the deemed claim day. They do not by
 themselves determine the final start day. Dates are supplied as day indices
 in a common calendar. Qualification, detention, payment classification,
 forecast and other overriding rules require separate assessment.
 
-The [6,018 checks](../reports/ss_admin_start_day_checks.json) cover selected
+The [7,487 checks](../reports/ss_admin_start_day_checks.json) cover selected
 date boundaries and supplied fact combinations.
 
 ```sh

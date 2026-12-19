@@ -23,7 +23,13 @@ def build():
                 "Division 3 — Rules applying to particular social security payments",
                 "15 Certain persons subject to cancellation", "15A Carer payment claimed",
                 "18 Double orphan pension", "19 Double orphan pension—claim following death",
-                "Division 4 — Rules applying to health care cards")
+                "28 Jobseeker payment—claimant for disability support pension", "29 Parenting payment",
+                "30 Pensioner education supplement", "31 Pensioner education supplement: claim before 1 April",
+                "32 Pensioner education supplement: claim before 1 August", "34 Youth allowance: incapacitated claimant",
+                "35 Youth allowance—claimant for disability support pension",
+                "36 Youth allowance—initial claim for family tax benefit",
+                "Division 4 — Rules applying to health care cards",
+                "37 Health care cards, other than automatic issue health care cards")
     starts = []
     for heading in headings:
         hits = [i for i in range(len(text)) if (i == 0 or text[i - 1] == "\n") and text.startswith(heading, i)]
@@ -32,10 +38,13 @@ def build():
         starts.append(hits[0])
     if starts != sorted(starts):
         raise ValueError("start-day headings out of order")
+    starts.append(len(text))
     clauses = {}
     for label, i in (("2", 0), ("3", 1), ("4", 2), ("4A", 3), ("5", 4), ("5A", 5),
                      ("8", 7), ("9", 8), ("10", 9), ("11", 10), ("12", 11),
-                     ("13", 12), ("15", 14), ("15A", 15), ("18", 16), ("19", 17)):
+                     ("13", 12), ("15", 14), ("15A", 15), ("18", 16), ("19", 17),
+                     ("28", 18), ("29", 19), ("30", 20), ("31", 21), ("32", 22),
+                     ("34", 23), ("35", 24), ("36", 25), ("37", 27)):
         start, end = starts[i], starts[i + 1]
         clauses[label] = dict(text_sha256=sha256(text[start:end].rstrip().encode()).hexdigest())
     return dict(source_key=source["key"], version_id=source["version_id"], source_sha256=source["sha256"],

@@ -2,7 +2,7 @@
 
 Counts describe indexed versions and recorded status labels only. Selected models do not establish complete formalisation or legal fidelity. This index is not a national inventory.
 
-61 indexed versions and 94 supplementary Lean files.
+61 indexed versions and 95 supplementary Lean files.
 
 | Jurisdiction | Versions | Recorded stages |
 | --- | ---: | --- |
@@ -77,7 +77,7 @@ The [ACT Legislation Register](https://www.legislation.act.gov.au/a/2001-14/) is
 | [Interpretation Act 1987](https://legislation.nsw.gov.au/view/whole/pdf/inforce/2025-09-15/act-1987-015) | New South Wales | 2025-09-15 | provisional | 0 |
 | [Interpretation Act 1978](https://legislation.nt.gov.au/api/sitecore/Act/PDF?id=11865) | Northern Territory | REPI005 | selected model | 0 |
 | [Acts Interpretation Act 1954](https://www.legislation.qld.gov.au/view/whole/pdf/inforce/2024-02-01/act-1954-003) | Queensland | 2024-02-01 | selected model | 0 |
-| [Residential Tenancies and Rooming Accommodation Act 2008](https://www.legislation.qld.gov.au/view/whole/pdf/inforce/2026-08-17/act-2008-073) | Queensland | 2026-08-17 | selected model | 6 |
+| [Residential Tenancies and Rooming Accommodation Act 2008](https://www.legislation.qld.gov.au/view/whole/pdf/inforce/2026-08-17/act-2008-073) | Queensland | 2026-08-17 | selected model | 7 |
 | [Criminal Law Consolidation Act 1935](https://www.legislation.sa.gov.au/_legislation-documents/lz/c/a/criminal-law-consolidation-act-1935/current/1935.2252.auth.pdf) | South Australia | 3.12.2026 | selected model | 0 |
 | [Freedom of Information (Exempt Agency) Regulations 2023](https://www.legislation.sa.gov.au/_legislation-documents/lz/c/r/freedom-of-information-exempt-agency-regulations-2023/current/2023.80.auth.pdf) | South Australia | 9.7.2026 | selected model | 0 |
 | [Freedom of Information (Fees and Charges) Regulations 2018](https://www.legislation.sa.gov.au/_legislation-documents/lz/c/r/freedom-of-information-fees-and-charges-regulations-2018/current/2018.192.auth.pdf) | South Australia | 1.7.2020 | selected model | 0 |

@@ -973,3 +973,29 @@ Future Strata retries request shorter, consecutive evidence citations.
 python3 tools/draft_queensland.py --source tenancies --long-leases --backend strata --model qwen3.8-flash-next-gyro-gyro-s --output reports/qld_tenancies_long_leases_strata_drafts.json --check
 python3 -m tools.compare_queensland_long_leases --drafts reports/qld_tenancies_long_leases_strata_drafts.json --output reports/qld_long_leases_strata_comparisons.json --check --verify-lean
 ```
+
+## Notices and confidentiality
+
+[NoticeConfidentiality.lean](../LeanAuLaw/Queensland/NoticeConfidentiality.lean)
+models selected rules in sections 525–527 of the pinned 17 August 2026
+reprint. The [section pins](../data/qld_notice_confidentiality_source.json)
+bind the text. The model separates the appointed-person notice route from
+the written limited-capacity route, reporting duties from their exceptions,
+and confidential information from permitted uses. Knowledge, reasonable
+belief, lawful authority and external statutory classifications remain
+supplied findings. The two notice routes can coexist and require legal review.
+
+Three local Qwen3 8B jobs took ten attempts, 12,854 prompt tokens and
+4,492 generated tokens over 64.75 seconds of model-call time. The
+[restricted comparisons](../reports/qld_notice_confidentiality_comparisons.json)
+record 129 differences in 448 hypothetical assignments. The drafts conflate
+alternative routes, reporting conditions and permissions. They remain
+unapproved. The [interaction report](../reports/qld_notice_confidentiality_conflicts.json)
+checks six selected interactions. It does not resolve other legal conflicts.
+
+```sh
+python3 -m tools.verify_qld_notice_confidentiality
+python3 tools/draft_queensland.py --source tenancies --notice-confidentiality --check
+python3 -m tools.compare_queensland_notice_confidentiality --check --verify-lean
+python3 -m tools.check_qld_notice_confidentiality_conflicts --check --verify-lean
+```

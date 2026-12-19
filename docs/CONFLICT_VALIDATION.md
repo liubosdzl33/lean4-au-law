@@ -72,3 +72,8 @@ The [long-lease boundary checks](../reports/qld_long_leases_conflicts.json)
 test selected commencement and duration combinations for sections 521–524.
 A short sublease remains outside these exclusions even when its parent
 lease is long. Other provisions may independently affect application.
+
+The [notice and confidentiality interaction report](../reports/qld_notice_confidentiality_conflicts.json)
+checks the two notice routes, reporting exceptions and permitted disclosure.
+The [draft comparisons](../reports/qld_notice_confidentiality_comparisons.json)
+record disagreements separately from statutory interactions.

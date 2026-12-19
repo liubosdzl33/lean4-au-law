@@ -750,5 +750,13 @@
     "model_path": "LeanAuLaw/Queensland/LongTermLeases.lean",
     "label": "Residential tenancies long-term leases",
     "short_label": "Long leases"
+  },
+  {
+    "source_key": "qld-residential-tenancies-rooming-accommodation-act-2008",
+    "version_id": "2026-08-17",
+    "source_pins": "data/qld_notice_confidentiality_source.json",
+    "model_path": "LeanAuLaw/Queensland/NoticeConfidentiality.lean",
+    "label": "Residential tenancies notices and confidentiality",
+    "short_label": "Confidentiality"
   }
 ]

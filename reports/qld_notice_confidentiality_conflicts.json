@@ -1,0 +1,63 @@
+{
+  "model_sha256": "f9f614ccd744c51273655ee0f401439cb899e33ab0fc29a4340f497afd20957b",
+  "source_pins_sha256": "7873ffce4014b382654fef671ebbf9a44463e47934359354e3b9629ccf4b7c8d",
+  "scenarios": [
+    {
+      "scenario": "notice_routes_coexist",
+      "assignments": 32,
+      "expected": "overlap",
+      "overlaps": 1,
+      "witnesses": [
+        {
+          "administrator": true,
+          "written": true,
+          "from_resident": true,
+          "limited": true,
+          "appointed": true
+        }
+      ],
+      "interpretation": "The administrator and written-notice routes can both apply. The model retains both duties."
+    },
+    {
+      "scenario": "limited_notice_missing_recipient",
+      "assignments": 8,
+      "expected": "disjoint",
+      "overlaps": 0,
+      "witnesses": [],
+      "interpretation": "When the limited-capacity route is due, notice to the appointed person is required."
+    },
+    {
+      "scenario": "report_and_ce_knowledge",
+      "assignments": 4,
+      "expected": "disjoint",
+      "overlaps": 0,
+      "witnesses": [],
+      "interpretation": "Knowledge or reasonable supposition of chief executive awareness removes the report duty."
+    },
+    {
+      "scenario": "report_and_trivial_exception",
+      "assignments": 4,
+      "expected": "disjoint",
+      "overlaps": 0,
+      "witnesses": [],
+      "interpretation": "A reasonable belief in triviality or minor relevance removes the report duty."
+    },
+    {
+      "scenario": "consented_disclosure",
+      "assignments": 16,
+      "expected": "disjoint",
+      "overlaps": 0,
+      "witnesses": [],
+      "interpretation": "Consent is one of the permitted purposes for an otherwise prohibited action."
+    },
+    {
+      "scenario": "public_information_prohibited",
+      "assignments": 16,
+      "expected": "disjoint",
+      "overlaps": 0,
+      "witnesses": [],
+      "interpretation": "Publicly available information is excluded from the statutory definition."
+    }
+  ],
+  "limits": "Selected supplied findings only. Coexisting duties require legal review. No claim of absence of other legal conflicts."
+}

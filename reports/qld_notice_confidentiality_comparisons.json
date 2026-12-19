@@ -1,0 +1,353 @@
+{
+  "limits": "Restricted comparisons under supplied findings. Drafts remain unapproved.",
+  "draft_sha256": "fd2f126fd951ba91ee1d6c96c37063b0b226f11c911723e65a3efe31a7090e11",
+  "lean_sha256": "f9f614ccd744c51273655ee0f401439cb899e33ab0fc29a4340f497afd20957b",
+  "usage": {
+    "attempts": 10,
+    "missing_usage": 0,
+    "prompt_tokens": 12854,
+    "generated_tokens": 4492,
+    "model_elapsed_ms": 64750.81
+  },
+  "comparisons": [
+    {
+      "section": "525",
+      "status": "unreviewed",
+      "assumptions": "Compare subsection (2) only, with a notice required. Subsection (3) separately requires both recipients when its route applies.",
+      "assignments": 64,
+      "differences": 31,
+      "counterexamples": [
+        {
+          "findings": {
+            "provider_knows_appointed_administrators_l4": false,
+            "provider_reasonably_considers_impaired_l10": false,
+            "provider_knows_attorneys_appointed_l13": false,
+            "resident_or_agent_gives_notice_l17": true,
+            "resident_has_limited_capacity_l19": true,
+            "notice_appoints_person_l22": true
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "provider_knows_appointed_administrators_l4": false,
+            "provider_reasonably_considers_impaired_l10": false,
+            "provider_knows_attorneys_appointed_l13": true,
+            "resident_or_agent_gives_notice_l17": true,
+            "resident_has_limited_capacity_l19": true,
+            "notice_appoints_person_l22": true
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "provider_knows_appointed_administrators_l4": false,
+            "provider_reasonably_considers_impaired_l10": true,
+            "provider_knows_attorneys_appointed_l13": false,
+            "resident_or_agent_gives_notice_l17": true,
+            "resident_has_limited_capacity_l19": true,
+            "notice_appoints_person_l22": true
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "provider_knows_appointed_administrators_l4": false,
+            "provider_reasonably_considers_impaired_l10": true,
+            "provider_knows_attorneys_appointed_l13": true,
+            "resident_or_agent_gives_notice_l17": false,
+            "resident_has_limited_capacity_l19": false,
+            "notice_appoints_person_l22": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "provider_knows_appointed_administrators_l4": false,
+            "provider_reasonably_considers_impaired_l10": true,
+            "provider_knows_attorneys_appointed_l13": true,
+            "resident_or_agent_gives_notice_l17": false,
+            "resident_has_limited_capacity_l19": false,
+            "notice_appoints_person_l22": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "provider_knows_appointed_administrators_l4": false,
+            "provider_reasonably_considers_impaired_l10": true,
+            "provider_knows_attorneys_appointed_l13": true,
+            "resident_or_agent_gives_notice_l17": false,
+            "resident_has_limited_capacity_l19": true,
+            "notice_appoints_person_l22": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "provider_knows_appointed_administrators_l4": false,
+            "provider_reasonably_considers_impaired_l10": true,
+            "provider_knows_attorneys_appointed_l13": true,
+            "resident_or_agent_gives_notice_l17": false,
+            "resident_has_limited_capacity_l19": true,
+            "notice_appoints_person_l22": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "provider_knows_appointed_administrators_l4": false,
+            "provider_reasonably_considers_impaired_l10": true,
+            "provider_knows_attorneys_appointed_l13": true,
+            "resident_or_agent_gives_notice_l17": true,
+            "resident_has_limited_capacity_l19": false,
+            "notice_appoints_person_l22": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "section": "526",
+      "status": "unreviewed",
+      "assumptions": "Awareness is in the course of the function. Relevance without contravention, reasonable supposition of chief executive awareness, and minor relevance are absent.",
+      "assignments": 128,
+      "differences": 58,
+      "counterexamples": [
+        {
+          "findings": {
+            "authorised_person": false,
+            "public_service_officer": false,
+            "officer_of_authority": false,
+            "aware_of_matter": false,
+            "reasonably_believes_contradiction": false,
+            "not_know_chief_aware": true,
+            "not_reasonably_believes_trivial": true
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "authorised_person": false,
+            "public_service_officer": false,
+            "officer_of_authority": false,
+            "aware_of_matter": false,
+            "reasonably_believes_contradiction": true,
+            "not_know_chief_aware": true,
+            "not_reasonably_believes_trivial": true
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "authorised_person": false,
+            "public_service_officer": false,
+            "officer_of_authority": false,
+            "aware_of_matter": true,
+            "reasonably_believes_contradiction": false,
+            "not_know_chief_aware": true,
+            "not_reasonably_believes_trivial": true
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "authorised_person": false,
+            "public_service_officer": false,
+            "officer_of_authority": false,
+            "aware_of_matter": true,
+            "reasonably_believes_contradiction": true,
+            "not_know_chief_aware": false,
+            "not_reasonably_believes_trivial": false
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "authorised_person": false,
+            "public_service_officer": false,
+            "officer_of_authority": false,
+            "aware_of_matter": true,
+            "reasonably_believes_contradiction": true,
+            "not_know_chief_aware": false,
+            "not_reasonably_believes_trivial": true
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "authorised_person": false,
+            "public_service_officer": false,
+            "officer_of_authority": false,
+            "aware_of_matter": true,
+            "reasonably_believes_contradiction": true,
+            "not_know_chief_aware": true,
+            "not_reasonably_believes_trivial": false
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "authorised_person": false,
+            "public_service_officer": false,
+            "officer_of_authority": false,
+            "aware_of_matter": true,
+            "reasonably_believes_contradiction": true,
+            "not_know_chief_aware": true,
+            "not_reasonably_believes_trivial": true
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "authorised_person": false,
+            "public_service_officer": false,
+            "officer_of_authority": true,
+            "aware_of_matter": false,
+            "reasonably_believes_contradiction": false,
+            "not_know_chief_aware": true,
+            "not_reasonably_believes_trivial": true
+          },
+          "draft": true,
+          "reference": false
+        }
+      ]
+    },
+    {
+      "section": "527",
+      "status": "unreviewed",
+      "assumptions": "Information concerns another person and is confidential. Access is through administration. An action is proposed. Other statutory permissions are absent, and the Agents Financial Administration Act purpose meets the requirement of supporting its administration.",
+      "assignments": 256,
+      "differences": 40,
+      "counterexamples": [
+        {
+          "findings": {
+            "person_is_ceo_or_board_member_or_employee": false,
+            "acquired_confidential_info_about_another": false,
+            "accessed_document_with_confidential_info": false,
+            "for_purpose_of_act": true,
+            "for_admin_enforcement_of_act": true,
+            "with_consent_of_person": true,
+            "as_required_by_court_or_authority": true,
+            "for_agents_financial_administration_act_0ce46eb7": true
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "person_is_ceo_or_board_member_or_employee": false,
+            "acquired_confidential_info_about_another": false,
+            "accessed_document_with_confidential_info": true,
+            "for_purpose_of_act": true,
+            "for_admin_enforcement_of_act": true,
+            "with_consent_of_person": true,
+            "as_required_by_court_or_authority": true,
+            "for_agents_financial_administration_act_0ce46eb7": true
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "person_is_ceo_or_board_member_or_employee": false,
+            "acquired_confidential_info_about_another": true,
+            "accessed_document_with_confidential_info": false,
+            "for_purpose_of_act": true,
+            "for_admin_enforcement_of_act": true,
+            "with_consent_of_person": true,
+            "as_required_by_court_or_authority": true,
+            "for_agents_financial_administration_act_0ce46eb7": true
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "person_is_ceo_or_board_member_or_employee": false,
+            "acquired_confidential_info_about_another": true,
+            "accessed_document_with_confidential_info": true,
+            "for_purpose_of_act": true,
+            "for_admin_enforcement_of_act": true,
+            "with_consent_of_person": true,
+            "as_required_by_court_or_authority": true,
+            "for_agents_financial_administration_act_0ce46eb7": true
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "person_is_ceo_or_board_member_or_employee": true,
+            "acquired_confidential_info_about_another": false,
+            "accessed_document_with_confidential_info": false,
+            "for_purpose_of_act": true,
+            "for_admin_enforcement_of_act": true,
+            "with_consent_of_person": true,
+            "as_required_by_court_or_authority": true,
+            "for_agents_financial_administration_act_0ce46eb7": true
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "person_is_ceo_or_board_member_or_employee": true,
+            "acquired_confidential_info_about_another": false,
+            "accessed_document_with_confidential_info": true,
+            "for_purpose_of_act": false,
+            "for_admin_enforcement_of_act": false,
+            "with_consent_of_person": false,
+            "as_required_by_court_or_authority": false,
+            "for_agents_financial_administration_act_0ce46eb7": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "person_is_ceo_or_board_member_or_employee": true,
+            "acquired_confidential_info_about_another": false,
+            "accessed_document_with_confidential_info": true,
+            "for_purpose_of_act": true,
+            "for_admin_enforcement_of_act": true,
+            "with_consent_of_person": true,
+            "as_required_by_court_or_authority": true,
+            "for_agents_financial_administration_act_0ce46eb7": true
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "person_is_ceo_or_board_member_or_employee": true,
+            "acquired_confidential_info_about_another": true,
+            "accessed_document_with_confidential_info": false,
+            "for_purpose_of_act": false,
+            "for_admin_enforcement_of_act": false,
+            "with_consent_of_person": false,
+            "as_required_by_court_or_authority": false,
+            "for_agents_financial_administration_act_0ce46eb7": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    }
+  ]
+}

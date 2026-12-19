@@ -222,6 +222,13 @@ try {
   await page.getByRole('searchbox', { name: 'Find in this file' }).fill('theorem short_sublease_not_excluded');
   await page.getByRole('button', { name: 'Next match' }).click();
   await page.locator('.selected-line').getByText(/theorem short_sublease_not_excluded/).waitFor();
+  await page.goto(base + '#/laws/' + encodeURIComponent('qld-residential-tenancies-rooming-accommodation-act-2008:2026-08-17'));
+  const confidentiality = page.getByRole('link', { name: 'Lean — Residential tenancies notices and confidentiality', exact: true });
+  assert.equal(await confidentiality.innerText(), 'Confidentiality');
+  await confidentiality.click();
+  await page.getByRole('searchbox', { name: 'Find in this file' }).fill('theorem authorised_disclosure_not_prohibited');
+  await page.getByRole('button', { name: 'Next match' }).click();
+  await page.locator('.selected-line').getByText(/theorem authorised_disclosure_not_prohibited/).waitFor();
   await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Laws', exact: true }).click();
   await page.getByRole('searchbox', { name: 'Search laws' }).fill('Commonwealth Electoral Act 1918');
   await page.locator('.law-table tbody tr').getByRole('link', { name: 'Commonwealth Electoral Act 1918' }).click();

@@ -1,0 +1,841 @@
+{
+  "config": {
+    "source_key": "qld-residential-tenancies-rooming-accommodation-act-2008",
+    "version_id": "2026-08-17",
+    "source_sha256": "b15073986aed4da2faa5e61730a811f5627640939258392fbfdfb97a90f66a44",
+    "model": "qwen3:8b",
+    "jobs": {
+      "525": "When must a provider give a notice to the appointed person instead of the resident?",
+      "526": "When must the person report the matter to the relevant chief executive?",
+      "527": "When is recording or disclosing confidential information prohibited?"
+    }
+  },
+  "drafts": {
+    "525": {
+      "binding": {
+        "section": "525",
+        "text_sha256": "0806891057933c05e749487b6fe9aac8f197f56714c5a3945cc0ba48ad26de88"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 6933.69,
+            "prompt_sha256": "762b724e42cb3d78755de679be8349f49a8042c71469d1682059a25bac628fa2",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 1065,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 446,
+            "load_duration_ns": 129455903
+          },
+          "input_renames": {
+            "provider_knows_appointed_administrators_L4": "provider_knows_appointed_administrators_l4",
+            "provider_reasonably_considers_impaired_capacity_L10": "provider_reasonably_considers_impaired__7d195fe7",
+            "provider_knows_attorneys_appointed_L13": "provider_knows_attorneys_appointed_l13",
+            "resident_or_agent_gives_notice_L17": "resident_or_agent_gives_notice_l17",
+            "resident_has_limited_capacity_L19": "resident_has_limited_capacity_l19",
+            "notice_appoints_person_L22": "notice_appoints_person_l22"
+          },
+          "candidate": {
+            "name": "notice_to_appointed_person",
+            "meaning": "true means the provider must give notice to the appointed person instead of the resident",
+            "inputs": [
+              "provider_knows_appointed_administrators_l4",
+              "provider_reasonably_considers_impaired__7d195fe7",
+              "provider_knows_attorneys_appointed_l13",
+              "resident_or_agent_gives_notice_l17",
+              "resident_has_limited_capacity_l19",
+              "notice_appoints_person_l22"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "provider_knows_appointed_administrators_l4",
+                  "value": true
+                },
+                {
+                  "input": "provider_reasonably_considers_impaired__7d195fe7",
+                  "value": true
+                },
+                {
+                  "input": "provider_knows_attorneys_appointed_l13",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "resident_or_agent_gives_notice_l17",
+                  "value": true
+                },
+                {
+                  "input": "resident_has_limited_capacity_l19",
+                  "value": true
+                },
+                {
+                  "input": "notice_appoints_person_l22",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L24, L26, L27, L28, L29, L31, L32, L33, L34, L35, L36, L37, L38, L39, L40, L41, L42, L43, L44, L45, L46, L47, L48, L49, L50, L51",
+            "limitations": [
+              "the exact nature of the financial matter is not modeled",
+              "the definition of 'impaired capacity' is not fully captured in literals",
+              "the legal consequences of giving notice to the appointed person are not modeled",
+              "the role of the appointed person is not fully modeled",
+              "the process of appointing an agent is not modeled"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 5331.53,
+            "prompt_sha256": "c7060c4e101001d34c2a92d0be109b4efb5f55f518d9e83cd3d9d87f52ec3aa2",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 1523,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 383,
+            "load_duration_ns": 128333171
+          },
+          "candidate": {
+            "name": "notice_to_appointed_person",
+            "meaning": "true means the provider must give notice to the appointed person instead of the resident",
+            "inputs": [
+              "provider_knows_appointed_administrators_l4",
+              "provider_reasonably_considers_impaired_l10",
+              "provider_knows_attorneys_appointed_l13",
+              "resident_or_agent_gives_notice_l17",
+              "resident_has_limited_capacity_l19",
+              "notice_appoints_person_l22"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "provider_knows_appointed_administrators_l4",
+                  "value": true
+                },
+                {
+                  "input": "provider_reasonably_considers_impaired_l10",
+                  "value": true
+                },
+                {
+                  "input": "provider_knows_attorneys_appointed_l13",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "resident_or_agent_gives_notice_l17",
+                  "value": true
+                },
+                {
+                  "input": "resident_has_limited_capacity_l19",
+                  "value": true
+                },
+                {
+                  "input": "notice_appoints_person_l22",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L24, L26, L27, L28, L29, L31, L32, L38, L39, L40, L41",
+            "limitations": [
+              "the exact nature of the financial matter is not modeled",
+              "the definition of 'impaired capacity' is not fully captured in literals",
+              "the legal consequences of giving notice to the appointed person are not modeled",
+              "the role of the appointed person is not fully modeled",
+              "the process of appointing an agent is not modeled"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 5212.76,
+            "prompt_sha256": "f5109a5455f89167b490520b87507649dcc8a2fcf8c1a955b0bee40bdea22473",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 1453,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 383,
+            "load_duration_ns": 140417214
+          },
+          "candidate": {
+            "name": "notice_to_appointed_person",
+            "meaning": "true means the provider must give notice to the appointed person instead of the resident",
+            "inputs": [
+              "provider_knows_appointed_administrators_l4",
+              "provider_reasonably_considers_impaired_l10",
+              "provider_knows_attorneys_appointed_l13",
+              "resident_or_agent_gives_notice_l17",
+              "resident_has_limited_capacity_l19",
+              "notice_appoints_person_l22"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "provider_knows_appointed_administrators_l4",
+                  "value": true
+                },
+                {
+                  "input": "provider_reasonably_considers_impaired_l10",
+                  "value": true
+                },
+                {
+                  "input": "provider_knows_attorneys_appointed_l13",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "resident_or_agent_gives_notice_l17",
+                  "value": true
+                },
+                {
+                  "input": "resident_has_limited_capacity_l19",
+                  "value": true
+                },
+                {
+                  "input": "notice_appoints_person_l22",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L24, L26, L27, L28, L29, L31, L32, L38, L39, L40, L41",
+            "limitations": [
+              "the exact nature of the financial matter is not modeled",
+              "the definition of 'impaired capacity' is not fully captured in literals",
+              "the legal consequences of giving notice to the appointed person are not modeled",
+              "the role of the appointed person is not fully modeled",
+              "the process of appointing an agent is not modeled"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 4504.86,
+            "prompt_sha256": "aba8b3a186ad3f4b17e16ba56c22a8f199a32a3dcee2c50d3b4a7f9c2ed5ada8",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 1477,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 311,
+            "load_duration_ns": 127169249
+          }
+        }
+      ],
+      "candidate": {
+        "name": "notice_to_appointed_person",
+        "meaning": "true means the provider must give notice to the appointed person instead of the resident",
+        "inputs": [
+          "provider_knows_appointed_administrators_l4",
+          "provider_reasonably_considers_impaired_l10",
+          "provider_knows_attorneys_appointed_l13",
+          "resident_or_agent_gives_notice_l17",
+          "resident_has_limited_capacity_l19",
+          "notice_appoints_person_l22"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "provider_knows_appointed_administrators_l4",
+              "value": true
+            },
+            {
+              "input": "provider_reasonably_considers_impaired_l10",
+              "value": true
+            },
+            {
+              "input": "provider_knows_attorneys_appointed_l13",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "resident_or_agent_gives_notice_l17",
+              "value": true
+            },
+            {
+              "input": "resident_has_limited_capacity_l19",
+              "value": true
+            },
+            {
+              "input": "notice_appoints_person_l22",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L24, L25, L26",
+        "limitations": [
+          "the exact nature of the financial matter is not modeled",
+          "the definition of 'impaired capacity' is not fully captured in literals",
+          "the legal consequences of giving notice to the appointed person are not modeled",
+          "the role of the appointed person is not fully modeled",
+          "the process of appointing an agent is not modeled"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "provider_knows_appointed_administrators_l4"
+              },
+              {
+                "var": "provider_reasonably_considers_impaired_l10"
+              },
+              {
+                "var": "provider_knows_attorneys_appointed_l13"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "resident_or_agent_gives_notice_l17"
+              },
+              {
+                "var": "resident_has_limited_capacity_l19"
+              },
+              {
+                "var": "notice_appoints_person_l22"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 1485,
+        "end": 1709,
+        "sha256": "5b377a076e5a749b62487a6787a6a979c16aaead517b8fc38fa86d1b6d2677fd",
+        "truth_table_rows": 64,
+        "true_rows": 15,
+        "line_ids": [
+          "L24",
+          "L25",
+          "L26"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_notice_to_appointed_person (arg_provider_knows_appointed_administrators_l4 arg_provider_reasonably_considers_impaired_l10 arg_provider_knows_attorneys_appointed_l13 arg_resident_or_agent_gives_notice_l17 arg_resident_has_limited_capacity_l19 arg_notice_appoints_person_l22 : Bool) : Bool :=\n  ((arg_provider_knows_appointed_administrators_l4 && arg_provider_reasonably_considers_impaired_l10 && arg_provider_knows_attorneys_appointed_l13) || (arg_resident_or_agent_gives_notice_l17 && arg_resident_has_limited_capacity_l19 && arg_notice_appoints_person_l22))\ntheorem candidate_notice_to_appointed_person_has_true_case : candidate_notice_to_appointed_person false false false true true true = true := by decide\ntheorem candidate_notice_to_appointed_person_has_false_case : candidate_notice_to_appointed_person false false false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "526": {
+      "binding": {
+        "section": "526",
+        "text_sha256": "51055c834a24915c63e36516da79be8dca8de6a8ed4a6a949521f27febb7124a"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 4501.72,
+            "prompt_sha256": "a8f045b1ad3c66ce04611970b7d4bc034f41b5c4396613d6c6ff467b1d76d469",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 690,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 319,
+            "load_duration_ns": 133738014
+          }
+        }
+      ],
+      "candidate": {
+        "name": "report_matter",
+        "meaning": "true means the person must report the matter to the chief executive",
+        "inputs": [
+          "authorised_person",
+          "public_service_officer",
+          "officer_of_authority",
+          "aware_of_matter",
+          "reasonably_believes_contradiction",
+          "not_know_chief_aware",
+          "not_reasonably_believes_trivial"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "authorised_person",
+              "value": true
+            },
+            {
+              "input": "public_service_officer",
+              "value": true
+            },
+            {
+              "input": "officer_of_authority",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "aware_of_matter",
+              "value": true
+            },
+            {
+              "input": "reasonably_believes_contradiction",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "not_know_chief_aware",
+              "value": true
+            },
+            {
+              "input": "not_reasonably_believes_trivial",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L14, L16, L23",
+        "limitations": [
+          "the definition of 'contravention' is not modeled",
+          "the determination of 'trivial' or 'minor relevance' is not modeled",
+          "the exact role of the 'chief executive' is not modeled",
+          "the context of 'function or power under this Act' is not modeled"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "authorised_person"
+              },
+              {
+                "var": "public_service_officer"
+              },
+              {
+                "var": "officer_of_authority"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "aware_of_matter"
+              },
+              {
+                "var": "reasonably_believes_contradiction"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "not_know_chief_aware"
+              },
+              {
+                "var": "not_reasonably_believes_trivial"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 817,
+        "end": 1438,
+        "sha256": "4d6a76d625207c5ae864598bf3cd6c599feb7f22a5054b8c5b8d52ca5a61f026",
+        "truth_table_rows": 128,
+        "true_rows": 65,
+        "line_ids": [
+          "L14",
+          "L16",
+          "L23"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_report_matter (arg_authorised_person arg_public_service_officer arg_officer_of_authority arg_aware_of_matter arg_reasonably_believes_contradiction arg_not_know_chief_aware arg_not_reasonably_believes_trivial : Bool) : Bool :=\n  ((arg_authorised_person && arg_public_service_officer && arg_officer_of_authority) || (arg_aware_of_matter && arg_reasonably_believes_contradiction) || (arg_not_know_chief_aware && arg_not_reasonably_believes_trivial))\ntheorem candidate_report_matter_has_true_case : candidate_report_matter false false false false false true true = true := by decide\ntheorem candidate_report_matter_has_false_case : candidate_report_matter false false false false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "527": {
+      "binding": {
+        "section": "527",
+        "text_sha256": "9d7959f0baa9dfecc3ad2a7c6faaf72494d9fcc9827a58fac00448e8385d22dd"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 13641.76,
+            "prompt_sha256": "e3c60e6e84b8a279c5eb2fc13fb4b2cb79214f6afe0147faf8f82e8ea34c50f5",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 1056,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 900,
+            "load_duration_ns": 134554644
+          },
+          "candidate": null,
+          "error": "candidate fields do not match the schema"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 6800.67,
+            "prompt_sha256": "66f08c513c4b160d823c555022bd7c0854d89cc0e2ae24ff7049c92dbcefd440",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 1098,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 496,
+            "load_duration_ns": 136100735
+          },
+          "original_name": "recording_or_disclosing_confidential_info_prohibited",
+          "name_normalized": true,
+          "input_renames": {
+            "person_is_ceo_or_board_member_or_employee_or_authorised_person": "person_is_ceo_or_board_member_or_employ_85ceb6d4",
+            "not_for_agents_financial_administration_act_2014_administration_or_enforcement_or_rental_bonds_administration_or_receiving_holding_or_paying_rental_bonds_or_as_required_by_law_or_to_prevent_serious_risk_to_public_safety": "not_for_agents_financial_administration_5431910a"
+          },
+          "candidate": {
+            "name": "qld_section_527",
+            "meaning": "true means the person is prohibited from recording or disclosing confidential information under the conditions stated",
+            "inputs": [
+              "person_is_ceo_or_board_member_or_employ_85ceb6d4",
+              "acquired_confidential_info_about_another",
+              "accessed_document_with_confidential_info",
+              "not_for_purpose_of_act",
+              "not_for_admin_enforcement_of_act",
+              "not_with_consent_of_person",
+              "not_as_required_by_court_or_authority",
+              "not_for_agents_financial_administration_5431910a"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "person_is_ceo_or_board_member_or_employ_85ceb6d4",
+                  "value": true
+                },
+                {
+                  "input": "acquired_confidential_info_about_another",
+                  "value": true
+                },
+                {
+                  "input": "accessed_document_with_confidential_info",
+                  "value": true
+                },
+                {
+                  "input": "not_for_purpose_of_act",
+                  "value": false
+                },
+                {
+                  "input": "not_for_admin_enforcement_of_act",
+                  "value": false
+                },
+                {
+                  "input": "not_with_consent_of_person",
+                  "value": false
+                },
+                {
+                  "input": "not_as_required_by_court_or_authority",
+                  "value": false
+                },
+                {
+                  "input": "not_for_agents_financial_administration_5431910a",
+                  "value": false
+                }
+              ]
+            ],
+            "evidence": "L14, L17, L18, L19, L20, L22, L25, L27, L28, L35, L36, L37, L38",
+            "limitations": [
+              "does not model the definition of confidential information",
+              "does not model the exceptions for statistical or publicly available information",
+              "does not model the penalty for violation"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 4977.25,
+            "prompt_sha256": "002e622d0c49938df9a4fec4a336542d99f149b32a3a513ccbb928819ec0e735",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 1484,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 385,
+            "load_duration_ns": 131108458
+          },
+          "candidate": {
+            "name": "qld_section_527",
+            "meaning": "true means the person is prohibited from recording or disclosing confidential information under the conditions stated",
+            "inputs": [
+              "person_is_ceo_or_board_member_or_employee",
+              "acquired_confidential_info_about_another",
+              "accessed_document_with_confidential_info",
+              "for_purpose_of_act",
+              "for_admin_enforcement_of_act",
+              "with_consent_of_person",
+              "as_required_by_court_or_authority",
+              "for_agents_financial_administration_act_2014"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "person_is_ceo_or_board_member_or_employee",
+                  "value": true
+                },
+                {
+                  "input": "acquired_confidential_info_about_another",
+                  "value": true
+                },
+                {
+                  "input": "accessed_document_with_confidential_info",
+                  "value": true
+                },
+                {
+                  "input": "for_purpose_of_act",
+                  "value": false
+                },
+                {
+                  "input": "for_admin_enforcement_of_act",
+                  "value": false
+                },
+                {
+                  "input": "with_consent_of_person",
+                  "value": false
+                },
+                {
+                  "input": "as_required_by_court_or_authority",
+                  "value": false
+                },
+                {
+                  "input": "for_agents_financial_administration_act_2014",
+                  "value": false
+                }
+              ]
+            ],
+            "evidence": "L14, L17, L18, L19, L20, L22, L25, L27, L35, L36, L37, L38",
+            "limitations": [
+              "does not model the definition of confidential information",
+              "does not model the exceptions for statistical or publicly available information",
+              "does not model the penalty for violation"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 6960.71,
+            "prompt_sha256": "8d8722df49fd136196ce47ec6e6c4af3882655695dc6b949531753480dfbdfe9",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 1472,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 431,
+            "load_duration_ns": 129198520
+          },
+          "candidate": {
+            "name": "qld_section_527",
+            "meaning": "true means the person is prohibited from recording or disclosing confidential information unless one of the exceptions in subsection (2) applies",
+            "inputs": [
+              "person_is_ceo_or_board_member_or_employee",
+              "acquired_confidential_info_about_another",
+              "accessed_document_with_confidential_info",
+              "for_purpose_of_act",
+              "for_admin_enforcement_of_act",
+              "with_consent_of_person",
+              "as_required_by_court_or_authority",
+              "for_agents_financial_administration_act_2014"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "person_is_ceo_or_board_member_or_employee",
+                  "value": true
+                },
+                {
+                  "input": "acquired_confidential_info_about_another",
+                  "value": true
+                },
+                {
+                  "input": "accessed_document_with_confidential_info",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "for_purpose_of_act",
+                  "value": true
+                },
+                {
+                  "input": "for_admin_enforcement_of_act",
+                  "value": true
+                },
+                {
+                  "input": "with_consent_of_person",
+                  "value": true
+                },
+                {
+                  "input": "as_required_by_court_or_authority",
+                  "value": true
+                },
+                {
+                  "input": "for_agents_financial_administration_act_2014",
+                  "value": true
+                },
+                {
+                  "input": "for_property_occupations_act_2014",
+                  "value": true
+                },
+                {
+                  "input": "for_admin_rental_bonds",
+                  "value": true
+                },
+                {
+                  "input": "as_required_or_authorised_by_law",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "for_admin_rental_bonds",
+                  "value": true
+                },
+                {
+                  "input": "as_required_or_authorised_by_law",
+                  "value": true
+                },
+                {
+                  "input": "reasonably_considers_prevent_serious_risk_to_public_safety",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L14, L15, L16",
+            "limitations": [
+              "does not model the definition of confidential information",
+              "does not model the exceptions for statistical or publicly available information",
+              "does not model the penalty for violation"
+            ]
+          },
+          "error": "unknown or repeated input, or non-Boolean literal"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 5885.86,
+            "prompt_sha256": "99f4d78f6ed386fa2bd0505a0dc0728dc5ac57a253ae7e73d14a5cdd654f85fb",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 1536,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 438,
+            "load_duration_ns": 135664416
+          },
+          "input_renames": {
+            "for_agents_financial_administration_act_2014_or_property_occupations_act_2014_or_rental_bonds_administration_or_as_required_by_law_or_reasonably_considers_prevent_serious_risk_to_public_safety": "for_agents_financial_administration_act_0ce46eb7"
+          }
+        }
+      ],
+      "candidate": {
+        "name": "qld_section_527",
+        "meaning": "true means the person is prohibited from recording or disclosing confidential information unless one of the exceptions in subsection (2) applies",
+        "inputs": [
+          "person_is_ceo_or_board_member_or_employee",
+          "acquired_confidential_info_about_another",
+          "accessed_document_with_confidential_info",
+          "for_purpose_of_act",
+          "for_admin_enforcement_of_act",
+          "with_consent_of_person",
+          "as_required_by_court_or_authority",
+          "for_agents_financial_administration_act_0ce46eb7"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "person_is_ceo_or_board_member_or_employee",
+              "value": true
+            },
+            {
+              "input": "acquired_confidential_info_about_another",
+              "value": true
+            },
+            {
+              "input": "accessed_document_with_confidential_info",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "for_purpose_of_act",
+              "value": true
+            },
+            {
+              "input": "for_admin_enforcement_of_act",
+              "value": true
+            },
+            {
+              "input": "with_consent_of_person",
+              "value": true
+            },
+            {
+              "input": "as_required_by_court_or_authority",
+              "value": true
+            },
+            {
+              "input": "for_agents_financial_administration_act_0ce46eb7",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L14, L15, L16",
+        "limitations": [
+          "does not model the definition of confidential information",
+          "does not model the exceptions for statistical or publicly available information",
+          "does not model the penalty for violation"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "person_is_ceo_or_board_member_or_employee"
+              },
+              {
+                "var": "acquired_confidential_info_about_another"
+              },
+              {
+                "var": "accessed_document_with_confidential_info"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "for_purpose_of_act"
+              },
+              {
+                "var": "for_admin_enforcement_of_act"
+              },
+              {
+                "var": "with_consent_of_person"
+              },
+              {
+                "var": "as_required_by_court_or_authority"
+              },
+              {
+                "var": "for_agents_financial_administration_act_0ce46eb7"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 772,
+        "end": 987,
+        "sha256": "b41bb3026f09548a80de08ee39f4cb059bf1ef2f7abf3d5943160484f72460a3",
+        "truth_table_rows": 256,
+        "true_rows": 39,
+        "line_ids": [
+          "L14",
+          "L15",
+          "L16"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_qld_section_527 (arg_person_is_ceo_or_board_member_or_employee arg_acquired_confidential_info_about_another arg_accessed_document_with_confidential_info arg_for_purpose_of_act arg_for_admin_enforcement_of_act arg_with_consent_of_person arg_as_required_by_court_or_authority arg_for_agents_financial_administration_act_0ce46eb7 : Bool) : Bool :=\n  ((arg_person_is_ceo_or_board_member_or_employee && arg_acquired_confidential_info_about_another && arg_accessed_document_with_confidential_info) || (arg_for_purpose_of_act && arg_for_admin_enforcement_of_act && arg_with_consent_of_person && arg_as_required_by_court_or_authority && arg_for_agents_financial_administration_act_0ce46eb7))\ntheorem candidate_qld_section_527_has_true_case : candidate_qld_section_527 false false false true true true true true = true := by decide\ntheorem candidate_qld_section_527_has_false_case : candidate_qld_section_527 false false false false false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

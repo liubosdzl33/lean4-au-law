@@ -1124,6 +1124,12 @@ jobs:
           python3 -m tools.check_disability_preliminary --check --verify-lean
           python3 -m tools.draft_disability_preliminary --check --verify-lean
           python3 -m tools.report_disability_formal_scope --check --verify-lean
+      - name: Check additional disability interpretation rules
+        run: |
+          python3 -m tools.verify_disability_interpretation
+          python3 -m tools.check_disability_interpretation --check --verify-lean
+          python3 -m tools.draft_disability_interpretation --check --verify-lean
+          python3 -m tools.report_disability_formal_scope --check --verify-lean
       - name: Check Privacy Act principles and interactions
         run: |
           python3 -m tools.verify_privacy_principles

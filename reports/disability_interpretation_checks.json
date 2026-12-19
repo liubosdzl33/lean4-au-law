@@ -1,0 +1,33 @@
+{
+  "model_sha256": "8f336f8ac0f4fbcd14deae941867f00e3fbcc3f309b59ff517a09dc00bace992",
+  "pins_sha256": "0a91733a70ea37339d14113ff3610a33624705a67a1cff62d59f093b6e9e1ba0",
+  "cases_sha256": "ba05862daabe485ad779289fa90fcc47b4dc7cc48b75d70aba8effbefff269b2",
+  "counts": {
+    "accommodation4": 8,
+    "administrativeOffice4": 256,
+    "club4": 8,
+    "commonwealthEmployee4": 256,
+    "commonwealthLaw4": 8,
+    "commonwealthProgram4": 2,
+    "educationProvider4": 8,
+    "educationalAuthority4": 2,
+    "educationalInstitution4": 4,
+    "employment4": 32,
+    "publicAuthority4": 128,
+    "committeeOfManagement4": 8,
+    "registeredCharity4": 4,
+    "registeredOrganisation4": 4,
+    "function4": 2,
+    "discriminate4": 4,
+    "stateInstrumentality4": 4,
+    "principalCommission4": 2,
+    "principalContract4": 2,
+    "services4": 128,
+    "premises4": 16,
+    "state4": 8,
+    "territory4": 8,
+    "voluntaryBody4": 32
+  },
+  "total": 934,
+  "limits": "External statutory classifications are supplied. Inclusive definitions retain unlisted cases. Some section 4 definitions refer to other Acts and treaties."
+}

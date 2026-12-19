@@ -1,0 +1,575 @@
+{
+  "model": "qwen3:8b",
+  "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+  "drafts": {
+    "state_scope": {
+      "binding": {
+        "source_key": "disability-discrimination-act-1992",
+        "version_id": "C2026C00456",
+        "source_sha256": "1469aedd869583d7deec553c860748e4074d76dbf84775c0d4763d24dd45a2d6",
+        "provision_key": "v3:93724475c62a7e302343edfc3b4468195784c3fca9084856d05d87818ab5e2dc",
+        "section": "4",
+        "focus": "",
+        "start": 0,
+        "end": 11378,
+        "excerpt_sha256": "bfe63cdb1e16ce030b9060f82874fb4c426e5497cd46d7d31c87641db5a08dca"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "candidate": {
+            "name": "state_or_act_nt",
+            "meaning": "The term 'State' includes the Australian Capital Territory and the Northern Territory, except in subsections 12(11) and (12).",
+            "inputs": [
+              "state_or_act_nt",
+              "act_or_nt",
+              "exception_context"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "state_or_act_nt",
+                  "value": true
+                },
+                {
+                  "input": "exception_context",
+                  "value": false
+                }
+              ],
+              [
+                {
+                  "input": "act_or_nt",
+                  "value": true
+                },
+                {
+                  "input": "exception_context",
+                  "value": false
+                }
+              ]
+            ],
+            "evidence": "L110",
+            "limitations": [
+              "The definition does not cover all possible interpretations of 'State' in other contexts.",
+              "The exception in subsections 12(11) and (12) is not fully modeled.",
+              "The term 'Territory' is not fully modeled in relation to 'State'."
+            ]
+          },
+          "usage": {
+            "elapsed_ms": 3884.23,
+            "prompt_sha256": "f0d5007f241a8d176de64dddd3a114aa22ddcbb3cc9f3411a795a43b41fefe45",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 3303,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 247,
+            "load_duration_ns": 134863060,
+            "input_vocabulary": [
+              "state_or_act_nt",
+              "act_or_nt",
+              "exception_context"
+            ]
+          },
+          "evaluation": {
+            "formula": {
+              "or": [
+                {
+                  "and": [
+                    {
+                      "var": "state_or_act_nt"
+                    },
+                    {
+                      "not": {
+                        "var": "exception_context"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "and": [
+                    {
+                      "var": "act_or_nt"
+                    },
+                    {
+                      "not": {
+                        "var": "exception_context"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            "evidence": {
+              "start": 10444,
+              "end": 10560,
+              "sha256": "5b38d917a123c6011166289c5a03a7d3f5399a10c7826ec84d4d49cc9c56ef3d",
+              "truth_table_rows": 8,
+              "true_rows": 3
+            },
+            "assignments": 8,
+            "disagreements": [
+              {
+                "inputs": {
+                  "state_or_act_nt": false,
+                  "act_or_nt": true,
+                  "exception_context": false
+                },
+                "draft": true,
+                "reference": false
+              },
+              {
+                "inputs": {
+                  "state_or_act_nt": true,
+                  "act_or_nt": false,
+                  "exception_context": true
+                },
+                "draft": false,
+                "reference": true
+              }
+            ]
+          }
+        },
+        {
+          "candidate": {
+            "name": "state_or_act_nt",
+            "meaning": "The term 'State' includes the Australian Capital Territory and the Northern Territory, except in subsections 12(11) and (12).",
+            "inputs": [
+              "state_or_act_nt",
+              "act_or_nt",
+              "exception_context"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "state_or_act_nt",
+                  "value": true
+                },
+                {
+                  "input": "exception_context",
+                  "value": false
+                }
+              ],
+              [
+                {
+                  "input": "act_or_nt",
+                  "value": true
+                },
+                {
+                  "input": "exception_context",
+                  "value": false
+                }
+              ]
+            ],
+            "evidence": "L110, L111",
+            "limitations": [
+              "The definition does not cover all possible interpretations of 'State' in other contexts.",
+              "The exception in subsections 12(11) and (12) is not fully modeled.",
+              "The term 'Territory' is not fully modeled in relation to 'State'."
+            ]
+          },
+          "usage": {
+            "elapsed_ms": 2592.3,
+            "prompt_sha256": "b9a27395a0977101cdf73d88b37fa2273d53440f67c8d17faf7fa4e37e183470",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 3584,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 224,
+            "load_duration_ns": 136595065,
+            "input_vocabulary": [
+              "state_or_act_nt",
+              "act_or_nt",
+              "exception_context"
+            ]
+          },
+          "evaluation": {
+            "formula": {
+              "or": [
+                {
+                  "and": [
+                    {
+                      "var": "state_or_act_nt"
+                    },
+                    {
+                      "not": {
+                        "var": "exception_context"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "and": [
+                    {
+                      "var": "act_or_nt"
+                    },
+                    {
+                      "not": {
+                        "var": "exception_context"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            "evidence": {
+              "start": 10444,
+              "end": 10761,
+              "sha256": "1c3ba77b9acc59214f134ca557bbfbf6d545891151c7e425d39cb1b506978e7a",
+              "truth_table_rows": 8,
+              "true_rows": 3,
+              "line_ids": [
+                "L110",
+                "L111"
+              ]
+            },
+            "assignments": 8,
+            "disagreements": [
+              {
+                "inputs": {
+                  "state_or_act_nt": false,
+                  "act_or_nt": true,
+                  "exception_context": false
+                },
+                "draft": true,
+                "reference": false
+              },
+              {
+                "inputs": {
+                  "state_or_act_nt": true,
+                  "act_or_nt": false,
+                  "exception_context": true
+                },
+                "draft": false,
+                "reference": true
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "territory_scope": {
+      "binding": {
+        "source_key": "disability-discrimination-act-1992",
+        "version_id": "C2026C00456",
+        "source_sha256": "1469aedd869583d7deec553c860748e4074d76dbf84775c0d4763d24dd45a2d6",
+        "provision_key": "v3:93724475c62a7e302343edfc3b4468195784c3fca9084856d05d87818ab5e2dc",
+        "section": "4",
+        "focus": "",
+        "start": 0,
+        "end": 11378,
+        "excerpt_sha256": "bfe63cdb1e16ce030b9060f82874fb4c426e5497cd46d7d31c87641db5a08dca"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "candidate": {
+            "name": "territory_including_act_nt",
+            "meaning": "territory includes the act and nt",
+            "inputs": [
+              "act_or_nt",
+              "exception_context",
+              "territory_including_act_nt"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "act_or_nt",
+                  "value": true
+                },
+                {
+                  "input": "exception_context",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "territory_including_act_nt",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L111, L112",
+            "limitations": [
+              "the definition of territory does not apply to the act and nt in subsection 12(12) or paragraph (c) of the administrative office definition",
+              "the meaning of territory is not explicitly defined in the subsection",
+              "the exclusion of act and nt is not fully modeled in the gate"
+            ]
+          },
+          "usage": {
+            "elapsed_ms": 3563.54,
+            "prompt_sha256": "e534e3ee2e18ff6c727ba8afe3ed98cc6d45e7b9c307d55873ab29b6c7b0f363",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 3306,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 219,
+            "load_duration_ns": 128338364,
+            "input_vocabulary": [
+              "territory_including_act_nt",
+              "act_or_nt",
+              "exception_context"
+            ]
+          },
+          "evaluation": {
+            "formula": {
+              "or": [
+                {
+                  "and": [
+                    {
+                      "var": "act_or_nt"
+                    },
+                    {
+                      "var": "exception_context"
+                    }
+                  ]
+                },
+                {
+                  "var": "territory_including_act_nt"
+                }
+              ]
+            },
+            "evidence": {
+              "start": 10561,
+              "end": 10822,
+              "sha256": "5a56795594ab344b9a86cb63901afde59c7e1d03900de5d4aee848fbad88fb9f",
+              "truth_table_rows": 8,
+              "true_rows": 5,
+              "line_ids": [
+                "L111",
+                "L112"
+              ]
+            },
+            "assignments": 8,
+            "disagreements": [
+              {
+                "inputs": {
+                  "territory_including_act_nt": false,
+                  "act_or_nt": true,
+                  "exception_context": true
+                },
+                "draft": true,
+                "reference": false
+              },
+              {
+                "inputs": {
+                  "territory_including_act_nt": true,
+                  "act_or_nt": true,
+                  "exception_context": false
+                },
+                "draft": true,
+                "reference": false
+              }
+            ]
+          }
+        },
+        {
+          "candidate": {
+            "name": "territory_including_act_nt",
+            "meaning": "territory includes the act and nt",
+            "inputs": [
+              "act_or_nt",
+              "exception_context",
+              "territory_including_act_nt"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "act_or_nt",
+                  "value": true
+                },
+                {
+                  "input": "exception_context",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "territory_including_act_nt",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L111, L112",
+            "limitations": [
+              "the definition of territory does not apply to the act and nt in subsection 12(12) or paragraph (c) of the administrative office definition",
+              "the meaning of territory is not explicitly defined in the subsection",
+              "the exclusion of act and nt is not fully modeled in the gate"
+            ]
+          },
+          "usage": {
+            "elapsed_ms": 2381.48,
+            "prompt_sha256": "43aee9669b6d75cdab25b006853106bcf0da8b5c1fcbc32dd5e2e3bfb3d2d2fe",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 3568,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 196,
+            "load_duration_ns": 138078029,
+            "input_vocabulary": [
+              "territory_including_act_nt",
+              "act_or_nt",
+              "exception_context"
+            ]
+          },
+          "evaluation": {
+            "formula": {
+              "or": [
+                {
+                  "and": [
+                    {
+                      "var": "act_or_nt"
+                    },
+                    {
+                      "var": "exception_context"
+                    }
+                  ]
+                },
+                {
+                  "var": "territory_including_act_nt"
+                }
+              ]
+            },
+            "evidence": {
+              "start": 10561,
+              "end": 10822,
+              "sha256": "5a56795594ab344b9a86cb63901afde59c7e1d03900de5d4aee848fbad88fb9f",
+              "truth_table_rows": 8,
+              "true_rows": 5,
+              "line_ids": [
+                "L111",
+                "L112"
+              ]
+            },
+            "assignments": 8,
+            "disagreements": [
+              {
+                "inputs": {
+                  "territory_including_act_nt": false,
+                  "act_or_nt": true,
+                  "exception_context": true
+                },
+                "draft": true,
+                "reference": false
+              },
+              {
+                "inputs": {
+                  "territory_including_act_nt": true,
+                  "act_or_nt": true,
+                  "exception_context": false
+                },
+                "draft": true,
+                "reference": false
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "voluntary_body": {
+      "binding": {
+        "source_key": "disability-discrimination-act-1992",
+        "version_id": "C2026C00456",
+        "source_sha256": "1469aedd869583d7deec553c860748e4074d76dbf84775c0d4763d24dd45a2d6",
+        "provision_key": "v3:93724475c62a7e302343edfc3b4468195784c3fca9084856d05d87818ab5e2dc",
+        "section": "4",
+        "focus": "",
+        "start": 0,
+        "end": 11378,
+        "excerpt_sha256": "bfe63cdb1e16ce030b9060f82874fb4c426e5497cd46d7d31c87641db5a08dca"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "candidate": {
+            "name": "voluntary_body",
+            "meaning": "A voluntary body is an association or body whose activities are not for profit.",
+            "inputs": [
+              "association_or_body",
+              "not_for_profit",
+              "is_club",
+              "established_by_law",
+              "member_finance"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "association_or_body",
+                  "value": true
+                },
+                {
+                  "input": "not_for_profit",
+                  "value": true
+                },
+                {
+                  "input": "is_club",
+                  "value": false
+                },
+                {
+                  "input": "established_by_law",
+                  "value": false
+                },
+                {
+                  "input": "member_finance",
+                  "value": false
+                }
+              ]
+            ],
+            "evidence": "L113",
+            "limitations": [
+              "The definition does not explicitly address whether the body is incorporated or unincorporated.",
+              "The exclusion of a body established by law does not specify whether it is a Commonwealth, State, or Territory law.",
+              "The exclusion of an association providing grants, loans, credit or finance to members does not clarify whether this applies to all members or only certain members."
+            ]
+          },
+          "usage": {
+            "elapsed_ms": 3608.4,
+            "prompt_sha256": "a88852847bb70e41db3efd4cf41e616108a003c0416ef04c8b65645aac507e56",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 3329,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 250,
+            "load_duration_ns": 138375866,
+            "input_vocabulary": [
+              "association_or_body",
+              "not_for_profit",
+              "is_club",
+              "established_by_law",
+              "member_finance"
+            ]
+          },
+          "evaluation": {
+            "formula": {
+              "and": [
+                {
+                  "var": "association_or_body"
+                },
+                {
+                  "var": "not_for_profit"
+                },
+                {
+                  "not": {
+                    "var": "is_club"
+                  }
+                },
+                {
+                  "not": {
+                    "var": "established_by_law"
+                  }
+                },
+                {
+                  "not": {
+                    "var": "member_finance"
+                  }
+                }
+              ]
+            },
+            "evidence": {
+              "start": 10823,
+              "end": 11014,
+              "sha256": "f3a97617b0a36444d43231ad06b6e2bf0a457dab54ad7d6efd03c14fd5a40f06",
+              "truth_table_rows": 32,
+              "true_rows": 1
+            },
+            "assignments": 32,
+            "disagreements": []
+          }
+        }
+      ]
+    }
+  }
+}

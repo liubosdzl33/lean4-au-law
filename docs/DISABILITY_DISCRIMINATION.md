@@ -587,3 +587,27 @@ All 87 extracted sections now have a selected screen in the
 [scope registry](../data/disability_formal_scope.json). This is section
 coverage only. Complete provision-by-provision fidelity and legal review
 remain outstanding, and the report marks zero sections fully formalised.
+
+## Additional interpretation rules
+
+The [interpretation model](../LeanAuLaw/Commonwealth/DisabilityInterpretation.lean)
+adds section 4 definitions for administrative offices, Commonwealth
+employees and authorities, education, employment, services, premises,
+and voluntary bodies. It models the different State and Territory
+exceptions in section 12 and the administrative-office definition.
+External statutory classifications and treaty references require
+separate assessment.
+
+The [934 finite checks](../reports/disability_interpretation_checks.json)
+test the selected definitions. The [local drafts](../reports/disability_interpretation_local_drafts.json)
+matched the voluntary-body table. State and Territory scope drafts
+disagreed on two assignments each in both attempts. Recorded inference
+used 17,090 prompt tokens and 1,136 generated tokens over 16.030 seconds.
+Cached-token counts were unavailable.
+
+```sh
+python3 -m tools.verify_disability_interpretation
+python3 -m tools.check_disability_interpretation --check --verify-lean
+python3 -m tools.draft_disability_interpretation --check --verify-lean
+python3 -m tools.report_disability_formal_scope --check --verify-lean
+```

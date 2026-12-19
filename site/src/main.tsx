@@ -41,7 +41,7 @@ function Mark() {
   </svg>;
 }
 const nav = [
-  ['Home', '#/'], ['Laws', '#/laws'], ['Docs', '#/docs'], ['Benchmarks', '#/benchmarks'], ['Coverage', '#/coverage'],
+  ['Home', '#/'], ['Laws', '#/laws'], ['Docs', '#/docs'], ['Models', '#/benchmarks'], ['Coverage', '#/coverage'],
 ] as const;
 function getRoute() {
   const hash = window.location.hash.slice(1) || '/';
@@ -63,7 +63,7 @@ function Header({ path, onSearch, theme, onTheme }: { path: string; onSearch: ()
         {nav.map(([label, href]) => {
           const target = href.slice(1);
           const active = target === '/' ? path === '/' : path.startsWith(target) || (target === '/docs' && (path === '/learn' || path.startsWith('/guide/')));
-          return <a key={label} href={href} className={active ? 'active' : ''} aria-current={active ? 'page' : undefined}>{label}</a>;
+          return <a key={label} href={href} title={href === '#/benchmarks' ? 'Model benchmarks' : undefined} className={active ? 'active' : ''} aria-current={active ? 'page' : undefined}>{label}</a>;
         })}
       </nav>
       <div className="header-actions">
@@ -121,7 +121,7 @@ function SourceTrail() {
   const stages = [
     { label: 'Official source', detail: 'Read the pinned Evidence Act 1995 compilation and its surrounding provisions.', href: example.source.url, action: 'Law text' },
     { label: 'Reviewed interpretation', detail: 'Inspect the selected section 64(2) conditions and the assumptions recorded for them.', href: repo + '/blob/main/data/review_specs/evidence_64.json', action: 'Review' },
-    { label: 'Lean definition and proofs', detail: 'See the Boolean definition and the theorems checked for this encoding.', href: sourceHref(example.source.key, example.source.version_id, 'model', example.definitionLine), action: 'Lean code' },
+    { label: 'Lean definition and proofs', detail: 'See the Boolean definition and the theorems checked for this encoding.', href: sourceHref(example.source.key, example.source.version_id, 'model', example.definitionLine), action: 'Lean' },
   ];
   return <section id="trail" className="source-trail page-width" aria-labelledby="source-trail-heading">
     <div className="section-heading"><div>
@@ -244,8 +244,8 @@ function Home({ section }: { section: string | null }) {
           <h3>How local AI helps</h3>
           <p>The drafting pipeline uses locally hosted models to propose rules from bounded source segments. A proposal can compile and still miss a legal condition. Review the source and assumptions before treating it as a reviewed model.</p>
           <div className="walk-links">
-            <a className="text-link" href={docHref('segment_campaign')}>AI drafts <Icon name="arrow" size={16}/></a>
-            <a className="text-link" href="#/benchmarks">Benchmarks <Icon name="arrow" size={16}/></a>
+            <a className="text-link" href={docHref('segment_campaign')}>Drafts <Icon name="arrow" size={16}/></a>
+            <a className="text-link" href="#/benchmarks" title="Model benchmarks">Models <Icon name="arrow" size={16}/></a>
           </div>
         </div>
         <div className="method-measurements">
@@ -255,7 +255,7 @@ function Home({ section }: { section: string | null }) {
             <div><dt>Local matrix</dt><dd>{matrix.models} model tags across {matrix.sources} sources</dd></div>
           </dl>
           <p>JSON parsing measures output format. The benchmark also records a Luna CLI comparison with different usage accounting.</p>
-          <a className="text-link" href={docHref('benchmark')}>Models <Icon name="arrow" size={16}/></a>
+          <a className="text-link" href={docHref('benchmark')}>Model guide <Icon name="arrow" size={16}/></a>
         </div>
       </div>
     </section>
@@ -490,7 +490,7 @@ function DocsPage({ id, section }: { id?: string; section: string | null }) {
           const links = (items: Doc[]) => items.map(d => <a key={d.id} href={docHref(d.id)} className={doc?.id === d.id ? 'selected' : ''} aria-current={doc?.id === d.id ? 'page' : undefined}>{d.title}</a>);
           return <div className="doc-group" key={group}><h3>{group}</h3>
             {links(ordered.slice(0, 12))}
-            {ordered.length > 12 && <details open={!!filter || ordered.slice(12).some(d => d.id === doc?.id) || undefined}><summary>More documents ({ordered.length - 12})</summary>{links(ordered.slice(12))}</details>}
+            {ordered.length > 12 && <details open={!!filter || ordered.slice(12).some(d => d.id === doc?.id) || undefined}><summary>More docs ({ordered.length - 12})</summary>{links(ordered.slice(12))}</details>}
           </div>;
         })}
       </div>
@@ -551,7 +551,7 @@ function Coverage() {
       <div className="source-bar"><span style={{width: (100 * s.headings_with_matching_rules / s.extracted_headings) + '%'}}/></div>
       <code>{s.headings_with_matching_rules}/{s.extracted_headings}</code>
     </div>)}</div>
-    <p><a className="text-link" href={docHref('reports-comparison_review_index')}>Draft review</a></p>
+    <p><a className="text-link" href={docHref('reports-comparison_review_index')}>Reviews</a></p>
     <p><a className="text-link" href={docHref('formalization_gap')}>Coverage <Icon name="arrow" size={17}/></a></p>
   </div>;
 }

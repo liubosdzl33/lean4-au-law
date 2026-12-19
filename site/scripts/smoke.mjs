@@ -58,13 +58,14 @@ try {
   assert.equal(await trail.getByRole('listitem').count(), 3);
   assert.match(await trail.getByRole('link', { name: /Law text/ }).getAttribute('href'), /legislation\.gov\.au/);
   assert.match(await trail.getByRole('link', { name: /Review/ }).getAttribute('href'), /review_specs/);
-  assert.match(await trail.getByRole('link', { name: /Lean code/ }).getAttribute('href'), /#\/source\/evidence-act-1995%3A.*&line=\d+/);
+  assert.match(await trail.getByRole('link', { name: 'Lean' }).getAttribute('href'), /#\/source\/evidence-act-1995%3A.*&line=\d+/);
   await page.getByRole('heading', { name: 'Choose a reading path' }).waitFor();
   const method = page.locator('#method');
   await method.getByRole('heading', { name: 'How local AI helps' }).waitFor();
   await method.getByText('10/10 JSON responses parsed').waitFor();
-  assert.match(await method.getByRole('link', { name: 'AI drafts' }).getAttribute('href'), /#\/docs\/segment_campaign/);
-  assert.equal(await method.getByRole('link', { name: 'Benchmarks' }).getAttribute('href'), '#/benchmarks');
+  assert.match(await method.getByRole('link', { name: 'Drafts' }).getAttribute('href'), /#\/docs\/segment_campaign/);
+  assert.equal(await method.getByRole('link', { name: 'Models' }).getAttribute('href'), '#/benchmarks');
+  assert.equal(await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Models' }).getAttribute('href'), '#/benchmarks');
   await page.getByRole('navigation', { name: 'On this overview' }).getByRole('link', { name: 'Posters' }).click();
   assert.match(page.url(), /#\/\?section=posters/);
   await page.reload();
@@ -412,7 +413,7 @@ try {
   await page.getByRole('button', { name: 'Valid JSON' }).click();
   assert.equal(await page.locator('tbody tr').count(), 14);
   await page.goto(base + '#/coverage');
-  await page.getByRole('link', { name: 'Draft review' }).click();
+  await page.getByRole('link', { name: 'Reviews' }).click();
   await page.getByRole('heading', { name: 'Draft review index' }).waitFor();
   await page.goto(base + '#/coverage');
   await page.getByRole('heading', { name: 'Coverage explorer' }).waitFor();

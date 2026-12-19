@@ -64,7 +64,7 @@ export default function SourcePage({ lawKey, file, line }: { lawKey: string; fil
     {error ? <p role="alert">Could not load the source file. <a href={repo + '/blob/main/' + path}>GitHub</a>.</p> :
       !lines ? <p role="status">Loading source…</p> : <>
       <form className="reader-search" onSubmit={event => { event.preventDefault(); const n = nextMatch(); if (n) window.location.hash = href(n).slice(1); }}>
-        <label>Find in this file<input type="search" value={query} onChange={event => setQuery(event.target.value)} placeholder="Definition or theorem"/></label>
+        <label>Find<input type="search" aria-label="Find in this file" value={query} onChange={event => setQuery(event.target.value)} placeholder="Definition or theorem"/></label>
         <button className="filter-reset" aria-label="Next match" disabled={!matches.length}>Next</button>
         <span role="status">{query.trim() ? matches.length + ' matching lines' : lines.length.toLocaleString() + ' lines'}</span>
       </form>

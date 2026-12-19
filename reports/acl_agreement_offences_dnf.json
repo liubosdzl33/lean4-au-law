@@ -1,0 +1,124 @@
+{
+  "rules": [
+    {
+      "id": "acl_agreement_offences_recontact_applies",
+      "rule_sha256": "4c5a8d4537aadbd715bacd9bcaa6cdab0bbb0fab91c0aee5d7f8fe8c1bf296af",
+      "source_key": "competition-consumer-act-2010",
+      "provision": "172",
+      "provision_key": "v3:f65bb7f728e6426b7918b416aae4a8583535e87ffcdcbdc5550288aed0e624c9",
+      "inputs": [
+        "rawRecontact",
+        "dealerException"
+      ],
+      "dnf": {
+        "and": [
+          {
+            "var": "rawRecontact"
+          },
+          {
+            "not": {
+              "var": "dealerException"
+            }
+          }
+        ]
+      },
+      "assignments": 4
+    },
+    {
+      "id": "acl_agreement_offences_information_compliance",
+      "rule_sha256": "d2eb967261732f349b20b8aea6c4e052955d5e01c5d02c4f5d5949743a69dff0",
+      "source_key": "competition-consumer-act-2010",
+      "provision": "173",
+      "provision_key": "v3:eb85737598b87eeba7169b898546b3741b6c745c6ad324e43c054696fb4c363e",
+      "inputs": [
+        "preagreement",
+        "presenceWriting",
+        "telephoneInformation",
+        "formWayCompliant"
+      ],
+      "dnf": {
+        "and": [
+          {
+            "var": "preagreement"
+          },
+          {
+            "var": "presenceWriting"
+          },
+          {
+            "var": "telephoneInformation"
+          },
+          {
+            "var": "formWayCompliant"
+          }
+        ]
+      },
+      "assignments": 16
+    },
+    {
+      "id": "acl_agreement_offences_telephone_offence",
+      "rule_sha256": "5d456695762bc59ef4c0dfab81639d6d0c0855aaf8906859afb88dd4a47fd3e7",
+      "source_key": "competition-consumer-act-2010",
+      "provision": "174",
+      "provision_key": "v3:651cb666803c31910cf0847aa2c5a8e0fe72f344b6b57eab8855b3b6c0cacc90",
+      "inputs": [
+        "negotiatingDealer",
+        "telephone",
+        "evidencingDocument",
+        "inPeriod",
+        "validMethod"
+      ],
+      "dnf": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "negotiatingDealer"
+              },
+              {
+                "var": "telephone"
+              },
+              {
+                "not": {
+                  "var": "validMethod"
+                }
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "negotiatingDealer"
+              },
+              {
+                "var": "telephone"
+              },
+              {
+                "not": {
+                  "var": "inPeriod"
+                }
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "negotiatingDealer"
+              },
+              {
+                "var": "telephone"
+              },
+              {
+                "not": {
+                  "var": "evidencingDocument"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "assignments": 32
+    }
+  ],
+  "lean_sha256": "1b077996e41c3696813f11745861a9b6f57b770fdfabb6909a5e8953d08569f8",
+  "limits": "Deterministic translation of reviewed screens. Legal interpretation remains supplied."
+}

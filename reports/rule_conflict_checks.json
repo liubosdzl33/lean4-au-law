@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "7fbad7dcc11b4f76337ee94d40d45ab817d716eba21adc27f03ad9f4a14127a9",
+  "scenarios_sha256": "25506f2a0bb473831b09db0d1e16739d2f0d1071853529c12fbb2131e87a5683",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -35365,6 +35365,308 @@
           "source_key": "competition-consumer-act-2010",
           "provision": "171",
           "sha256": "078e68e55ff9b5f2471625fb793bef084807af83eb2898d74e95da5dd2899ebc"
+        }
+      ]
+    },
+    {
+      "id": "acl-agreements-departure",
+      "interpretation": "Immediate departure excludes the subsection 172(1) screen.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 1,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_agreement_offences_leave_offence",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "172",
+          "sha256": "5d05dd968dc0f3986e4c8f64001a6f50c48797b1c4c7585acfee8c781aa5963d"
+        }
+      ]
+    },
+    {
+      "id": "acl-agreements-recontact",
+      "interpretation": "Recontact requires the statutory period.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 1,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_agreement_offences_contact_window",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "172",
+          "sha256": "605c25594d56ca9b0210147af7f7efa26cdaf42caa3d2144e21f37ee1d4f1052"
+        },
+        {
+          "id": "acl_agreement_offences_recontact_offence",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "172",
+          "sha256": "eeb0972158a801b0fbb844766524151aeb8231944c3a814e5625c37da60d51d0"
+        }
+      ]
+    },
+    {
+      "id": "acl-agreements-dealer-exception",
+      "interpretation": "The other-supplier exception excludes the dealer recontact screen.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 3,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_agreement_offences_dealer_exception",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "172",
+          "sha256": "36fca004f518f46a5223da1ae3e63fe7603ea7d910ae0f9739404d320e5c30fc"
+        },
+        {
+          "id": "acl_agreement_offences_recontact_applies",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "172",
+          "sha256": "4c5a8d4537aadbd715bacd9bcaa6cdab0bbb0fab91c0aee5d7f8fe8c1bf296af"
+        }
+      ]
+    },
+    {
+      "id": "acl-agreements-supplier-independent",
+      "interpretation": "A dealer exception can coexist with the separate extension to a supplier or its agent.",
+      "expect": "overlap",
+      "assignments": 16,
+      "enabled": 4,
+      "barred": 6,
+      "overlap": 3,
+      "witnesses": [
+        {
+          "notSupplier": true,
+          "other": true,
+          "supplier": false,
+          "agent": true
+        },
+        {
+          "notSupplier": true,
+          "other": true,
+          "supplier": true,
+          "agent": false
+        },
+        {
+          "notSupplier": true,
+          "other": true,
+          "supplier": true,
+          "agent": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_agreement_offences_dealer_exception",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "172",
+          "sha256": "36fca004f518f46a5223da1ae3e63fe7603ea7d910ae0f9739404d320e5c30fc"
+        },
+        {
+          "id": "acl_agreement_offences_supplier_extension",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "172",
+          "sha256": "b9eb21267269b622e1adbcc337f4400d1bcee4de2093167e536ff24fb3e09c94"
+        }
+      ]
+    },
+    {
+      "id": "acl-agreements-presence",
+      "interpretation": "Presence requires written information.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 3,
+      "barred": 1,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_agreement_offences_presence_writing",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "173",
+          "sha256": "05c7013478668b7a70ad1cbde9c6352a56966fd822637de91ed5e0feb006778d"
+        }
+      ]
+    },
+    {
+      "id": "acl-agreements-telephone-writing",
+      "interpretation": "Telephone information must be followed by writing.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 5,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_agreement_offences_telephone_information",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "173",
+          "sha256": "0f9df6a34b5c8a16489344924aba8cd7ab1afd0a11e2b7dcbc3629df949a67c0"
+        }
+      ]
+    },
+    {
+      "id": "acl-agreements-supplier-deeming",
+      "interpretation": "Supplier deeming requires dealer contravention.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_agreement_offences_supplier_deeming",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "173",
+          "sha256": "4e16c8410d468c1f1c62ccd74259bd4fd3b01fa8d8915bf34fcf118739cc5b19"
+        }
+      ]
+    },
+    {
+      "id": "acl-agreements-electronic",
+      "interpretation": "Electronic delivery without consent cannot satisfy the method when no other route applies.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 13,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_agreement_offences_delivery_method",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "174",
+          "sha256": "5baec7405a718a5eb0c35955b597bd8733749cb82de9d47e35964f108e3f892c"
+        }
+      ]
+    },
+    {
+      "id": "acl-agreements-extension",
+      "interpretation": "After the ordinary period, an agreed longer period is required.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 5,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_agreement_offences_period",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "174",
+          "sha256": "4acd315f42cfdaa2a4c3e45fa44ee0f2e2dacebc14a9d42b137c893a6b0a23c6"
+        }
+      ]
+    },
+    {
+      "id": "acl-agreements-telephone-compliance",
+      "interpretation": "Timely valid delivery of the document excludes the telephone screen.",
+      "expect": "disjoint",
+      "assignments": 32,
+      "enabled": 7,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_agreement_offences_telephone_offence",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "174",
+          "sha256": "5d456695762bc59ef4c0dfab81639d6d0c0855aaf8906859afb88dd4a47fd3e7"
+        }
+      ]
+    },
+    {
+      "id": "acl-agreements-penalty-172",
+      "interpretation": "Corporate and non-corporate penalties are separate branches.",
+      "expect": "disjoint",
+      "assignments": 2,
+      "enabled": 1,
+      "barred": 1,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_agreement_offences_corporate_172",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "172",
+          "sha256": "bf0167b1af339c84482b619402011f6dd8e2b26c7072b4d7de45e22481de744b"
+        },
+        {
+          "id": "acl_agreement_offences_individual_172",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "172",
+          "sha256": "ddb7997287692c9a304054275f5479cf2731e224520c8e2137399b29a5f83e6a"
+        }
+      ]
+    },
+    {
+      "id": "acl-agreements-penalty-173",
+      "interpretation": "Corporate and non-corporate penalties are separate branches.",
+      "expect": "disjoint",
+      "assignments": 2,
+      "enabled": 1,
+      "barred": 1,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_agreement_offences_corporate_173",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "173",
+          "sha256": "588d3243540d573dd222ac5ebeec45f6af588ac047ce4144d0f3e0b4042a79c4"
+        },
+        {
+          "id": "acl_agreement_offences_individual_173",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "173",
+          "sha256": "186845e76945bdda9a1f5784774ddd1e1d92a6b0ac5eae1f881c18d472857d4d"
+        }
+      ]
+    },
+    {
+      "id": "acl-agreements-penalty-174",
+      "interpretation": "Corporate and non-corporate penalties are separate branches.",
+      "expect": "disjoint",
+      "assignments": 2,
+      "enabled": 1,
+      "barred": 1,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_agreement_offences_corporate_174",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "174",
+          "sha256": "4c9058a781a107f92cc4552259b452e6a153c3e7e520ba6c52af7cf7d1246f21"
+        },
+        {
+          "id": "acl_agreement_offences_individual_174",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "174",
+          "sha256": "c6877a4ca67a5a2ee61db78bd45a299d3775f0d2d5b9e6cf81d2a83ca8ea863d"
         }
       ]
     }

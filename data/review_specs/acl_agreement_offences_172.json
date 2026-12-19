@@ -1,0 +1,260 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "172",
+  "provision_key": "v3:f65bb7f728e6426b7918b416aae4a8583535e87ffcdcbdc5550288aed0e624c9",
+  "provision_sha256": "8d89bda6a03ca972561ee7835906c634da2cceef1748d68e0523b8b116235a12",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "172": {
+      "start": 0,
+      "end": 1638,
+      "sha256": "8d89bda6a03ca972561ee7835906c634da2cceef1748d68e0523b8b116235a12"
+    },
+    "172(1)": {
+      "start": 36,
+      "end": 609,
+      "sha256": "586c5cf7558b239f4f94d0a0954c3c8a4936485b60177310712bdcb79ab026c0"
+    },
+    "172(2)": {
+      "start": 610,
+      "end": 1063,
+      "sha256": "88604b049965e9534ad51ffaea69843b1795fc3247b6e3224d96984ba68f330a"
+    },
+    "172(3)": {
+      "start": 1064,
+      "end": 1315,
+      "sha256": "260fd13feba2ad2f20f612611887f9d86f475066ed88c14f569f9eb63b5f5533"
+    },
+    "172(4)": {
+      "start": 1316,
+      "end": 1576,
+      "sha256": "8144c324df89121f75b0e0b901de5afae758201d700d82c4739f32a24059d947"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_agreement_offences_requester",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "occupier",
+        "authorisedOccupierAgent",
+        "prospectiveConsumer"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "occupier"
+          },
+          {
+            "var": "authorisedOccupierAgent"
+          },
+          {
+            "var": "prospectiveConsumer"
+          }
+        ]
+      },
+      "review_note": "A request may come from the occupier, an actual or apparent authorised agent of the occupier, or the prospective consumer.",
+      "passage_ids": [
+        "172(1)"
+      ]
+    },
+    {
+      "id": "acl_agreement_offences_leave_offence",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "dealerCallAtPremises",
+        "negotiationPurpose",
+        "validRequest",
+        "leftImmediately"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "dealerCallAtPremises"
+          },
+          {
+            "var": "negotiationPurpose"
+          },
+          {
+            "var": "validRequest"
+          },
+          {
+            "not": {
+              "var": "leftImmediately"
+            }
+          }
+        ]
+      },
+      "review_note": "A dealer calling for the specified purpose must leave immediately on a qualifying request.",
+      "passage_ids": [
+        "172(1)"
+      ]
+    },
+    {
+      "id": "acl_agreement_offences_contact_window",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "afterRequest",
+        "withinThirtyDays"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "afterRequest"
+          },
+          {
+            "var": "withinThirtyDays"
+          }
+        ]
+      },
+      "review_note": "The later contact must be after the prospective consumer request and within the statutory 30-day period.",
+      "passage_ids": [
+        "172(2)"
+      ]
+    },
+    {
+      "id": "acl_agreement_offences_recontact_offence",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "consumerRequested",
+        "contactPurpose",
+        "inWindow"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "consumerRequested"
+          },
+          {
+            "var": "contactPurpose"
+          },
+          {
+            "var": "inWindow"
+          }
+        ]
+      },
+      "review_note": "The prospective consumer must have made the request, and the later contact must have the specified purpose within the period.",
+      "passage_ids": [
+        "172(2)"
+      ]
+    },
+    {
+      "id": "acl_agreement_offences_supplier_extension",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "dealerNotSupplier",
+        "supplier",
+        "supplierAgent"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "dealerNotSupplier"
+          },
+          {
+            "or": [
+              {
+                "var": "supplier"
+              },
+              {
+                "var": "supplierAgent"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Where the dealer is not the supplier, subsection 2 also applies to the supplier and persons acting for it.",
+      "passage_ids": [
+        "172(3)"
+      ]
+    },
+    {
+      "id": "acl_agreement_offences_dealer_exception",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "dealerNotSupplier",
+        "otherSupplierContact"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "dealerNotSupplier"
+          },
+          {
+            "var": "otherSupplierContact"
+          }
+        ]
+      },
+      "review_note": "Subsection 2 does not apply to the dealer contact when the dealer is not the supplier and the contact relates to another supplier.",
+      "passage_ids": [
+        "172(4)"
+      ]
+    },
+    {
+      "id": "acl_agreement_offences_recontact_applies",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "rawRecontact",
+        "dealerException"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "rawRecontact"
+          },
+          {
+            "not": {
+              "var": "dealerException"
+            }
+          }
+        ]
+      },
+      "review_note": "The dealer recontact screen is subject to subsection 4. The supplier extension is considered separately.",
+      "passage_ids": [
+        "172(2)"
+      ]
+    },
+    {
+      "id": "acl_agreement_offences_corporate_172",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "bodyCorporate"
+      ],
+      "formula": {
+        "var": "bodyCorporate"
+      },
+      "review_note": "The specified corporate penalty is $50,000.",
+      "passage_ids": [
+        "172(1)"
+      ]
+    },
+    {
+      "id": "acl_agreement_offences_individual_172",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "bodyCorporate"
+      ],
+      "formula": {
+        "not": {
+          "var": "bodyCorporate"
+        }
+      },
+      "review_note": "The specified non-corporate penalty is $10,000.",
+      "passage_ids": [
+        "172(1)"
+      ]
+    }
+  ]
+}

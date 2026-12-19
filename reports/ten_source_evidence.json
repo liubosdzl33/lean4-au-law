@@ -1,7 +1,7 @@
 {
-  "created_at_utc": "2026-12-19T04:52:23.296166+00:00",
+  "created_at_utc": "2026-12-19T05:00:28.568317+00:00",
   "matrix_sha256": "9e2a8ebecb0a3e375e22f1e3cda719f84a3b31a73ff47c63d89df7cfab94c1eb",
-  "ledger_sha256": "4063f2d67de0248a3696ed34d935df10ba2656be4db0bfade89c12e202761d5d",
+  "ledger_sha256": "5d5d9d36c328ba11b823e6c92d350792a28228ab807e9108b376aef86eec2211",
   "luna_report_sha256": "0fd49d1d22c1198d4dda8aae880092adadb344e89866950a12ac190fe13b9deb",
   "shared_account_quota_observation": {
     "path": "reports/luna_usage_observation.json",
@@ -21,7 +21,7 @@
       "source_check": {
         "transport": "hash-verified local cache",
         "bytes": 428854,
-        "analysis_ms": 553.12,
+        "analysis_ms": 567.41,
         "heading_candidates": 68,
         "reference_candidates": 120,
         "sample_hash_matches": true
@@ -206,7 +206,7 @@
       "source_check": {
         "transport": "hash-verified local cache",
         "bytes": 537652,
-        "analysis_ms": 87.88,
+        "analysis_ms": 86.65,
         "heading_candidates": 150,
         "reference_candidates": 140,
         "sample_hash_matches": true
@@ -386,7 +386,7 @@
       "source_check": {
         "transport": "hash-verified local cache",
         "bytes": 317736,
-        "analysis_ms": 28.37,
+        "analysis_ms": 26.89,
         "heading_candidates": 59,
         "reference_candidates": 63,
         "sample_hash_matches": true
@@ -563,7 +563,7 @@
       "source_check": {
         "transport": "hash-verified local cache",
         "bytes": 228228,
-        "analysis_ms": 252.62,
+        "analysis_ms": 259.19,
         "heading_candidates": 374,
         "reference_candidates": 1022,
         "sample_hash_matches": true
@@ -741,7 +741,7 @@
       "source_check": {
         "transport": "hash-verified local cache",
         "bytes": 558401,
-        "analysis_ms": 730.15,
+        "analysis_ms": 731.72,
         "heading_candidates": 959,
         "reference_candidates": 2577,
         "sample_hash_matches": true
@@ -921,7 +921,7 @@
       "source_check": {
         "transport": "hash-verified local cache",
         "bytes": 919919,
-        "analysis_ms": 1700.59,
+        "analysis_ms": 1715.64,
         "heading_candidates": 2429,
         "reference_candidates": 4126,
         "sample_hash_matches": true
@@ -1105,7 +1105,7 @@
       "source_check": {
         "transport": "hash-verified local cache",
         "bytes": 2352711,
-        "analysis_ms": 2648.1,
+        "analysis_ms": 2650.45,
         "heading_candidates": 4355,
         "reference_candidates": 12282,
         "sample_hash_matches": true
@@ -1287,7 +1287,7 @@
       "source_check": {
         "transport": "hash-verified local cache",
         "bytes": 2257748,
-        "analysis_ms": 1015.13,
+        "analysis_ms": 1011.92,
         "heading_candidates": 1449,
         "reference_candidates": 5326,
         "sample_hash_matches": true
@@ -1466,7 +1466,7 @@
       "source_check": {
         "transport": "hash-verified local cache",
         "bytes": 808371,
-        "analysis_ms": 830.94,
+        "analysis_ms": 834.65,
         "heading_candidates": 1696,
         "reference_candidates": 3324,
         "sample_hash_matches": true
@@ -1647,7 +1647,7 @@
       "source_check": {
         "transport": "hash-verified local cache",
         "bytes": 4525077,
-        "analysis_ms": 4180.15,
+        "analysis_ms": 4157.63,
         "heading_candidates": 4653,
         "reference_candidates": 13224,
         "sample_hash_matches": true
@@ -1823,8 +1823,8 @@
         "build"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 8.142,
-      "output": "/1092] Built LeanAuLaw.Commonwealth.AddOnInsurance (837ms)\n✔ [994/1092] Built LeanAuLaw.Commonwealth.FalseRepresentations (840ms)\n✔ [996/1092] Built LeanAuLaw.Commonwealth.ConsumerSupplierRemedies (1.3s)\n✔ [998/1092] Built LeanAuLaw.Commonwealth.TaxIncomeClassification (816ms)\n⚠ [1000/1092] Built LeanAuLaw.Commonwealth.FederalSentencing (1.0s)\nwarning: LeanAuLaw/Commonwealth/FederalSentencing.lean:109:42: Variable name `b` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _b\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\n✔ [1002/1092] Built LeanAuLaw.Commonwealth.CasualEmployeeChoice (774ms)\n✔ [1004/1092] Built LeanAuLaw.Commonwealth.CivilHearsay (497ms)\n✔ [1006/1092] Built LeanAuLaw.Commonwealth.FairWorkMisrepresentation (679ms)\n✔ [1008/1092] Built LeanAuLaw.Commonwealth.MigrationVisaStatus (1.0s)\n✔ [1010/1092] Built LeanAuLaw.Commonwealth.TaxLossCalculation (514ms)\n✔ [1012/1092] Built LeanAuLaw.Commonwealth.ConsumerRemedyOrders (1.4s)\n✔ [1014/1092] Built LeanAuLaw.Commonwealth.TaxStatutoryReceipts (466ms)\n✔ [1016/1092] Built LeanAuLaw.Commonwealth.TaxDepreciation (560ms)\n✔ [1018/1092] Built LeanAuLaw.Commonwealth.FairWorkAdverseAction (954ms)\n✔ [1020/1092] Built LeanAuLaw.Commonwealth.TaxDeductionInteractions (510ms)\n✔ [1022/1092] Built LeanAuLaw.Commonwealth.EvidenceTendency (618ms)\n✔ [1024/1092] Built LeanAuLaw.Commonwealth.UnsolicitedSupply (637ms)\n✔ [1026/1092] Built LeanAuLaw.Commonwealth.ConsumerManufacturerRemedies (639ms)\n✔ [1028/1092] Built LeanAuLaw.Commonwealth.CorporateInsolventTrading (1.6s)\n✔ [1030/1092] Built LeanAuLaw.Commonwealth.LeaveInteractions (1.5s)\n✔ [1032/1092] Built LeanAuLaw.Commonwealth.FinancialServicesConduct (1.6s)\n✔ [1034/1092] Built LeanAuLaw.Commonwealth.AddOnInsuranceExemptions (765ms)\n✔ [1036/1092] Built LeanAuLaw.Commonwealth.CapitalGainsOptionsAndTrusts (1.4s)\n✔ [1038/1092] Built LeanAuLaw.Commonwealth.ConsumerGiftCards (1.5s)\n✔ [1040/1092] Built LeanAuLaw.Commonwealth.CriminalHearsay (440ms)\n✔ [1042/1092] Built LeanAuLaw.Commonwealth.TaxRecoupments (403ms)\n✔ [1044/1092] Built LeanAuLaw.Commonwealth.EvidenceCredibility (426ms)\n✔ [1046/1092] Built LeanAuLaw.Commonwealth.EvidenceTendencyLinks (400ms)\n✔ [1048/1092] Built LeanAuLaw.Commonwealth.TaxDepreciationMethods (477ms)\n✔ [1050/1092] Built LeanAuLaw.Commonwealth.FairWorkInstrumentCoverage (436ms)\n✔ [1052/1092] Built LeanAuLaw.Commonwealth.MigrationVisaTravel (676ms)\n✔ [1054/1092] Built LeanAuLaw.Commonwealth.PyramidAndPricing (474ms)\n✔ [1056/1092] Built LeanAuLaw.Commonwealth.TaxRecoupmentTiming (311ms)\n✔ [1058/1092] Built LeanAuLaw.Commonwealth.EvidenceCredibilityLinks (305ms)\n✔ [1060/1092] Built LeanAuLaw.Commonwealth.TaxDepreciationCalculations (361ms)\n✔ [1062/1092] Built LeanAuLaw.Commonwealth.FinancialMarketConduct (623ms)\n✔ [1064/1092] Built LeanAuLaw.Commonwealth.GeneralProtections (289ms)\n✔ [1066/1092] Built LeanAuLaw.Commonwealth.FairWorkShamContracting (428ms)\n✔ [1068/1092] Built LeanAuLaw.Commonwealth.TaxEffectiveLife (394ms)\n✔ [1070/1092] Built LeanAuLaw.Commonwealth.ConsumerInterpretation (304ms)\n✔ [1072/1092] Built LeanAuLaw.Commonwealth.NationalDisabilityInsurance (5.7s)\n✔ [1074/1092] Built LeanAuLaw.Commonwealth.CapitalGainsCovenantsAndTrustDisposals (1.0s)\n✔ [1076/1092] Built LeanAuLaw.Commonwealth.FairWorkDisputeProcedure (447ms)\n✔ [1078/1092] Built LeanAuLaw.Commonwealth.ConsumerDefinitions (294ms)\n✔ [1080/1092] Built LeanAuLaw.Commonwealth.TaxRecoupmentListing (787ms)\n✔ [1082/1092] Built LeanAuLaw.Commonwealth.FairWorkCostsAndAppeals (358ms)\n✔ [1084/1092] Built LeanAuLaw.Commonwealth.ConsumerTurnoverPeriods (277ms)\n✔ [1086/1092] Built LeanAuLaw.Commonwealth.FairWorkUnfairDismissal (441ms)\n✔ [1088/1092] Built LeanAuLaw.Commonwealth.FairWorkUnfairDismissalProcedure (221ms)\n✔ [1090/1092] Built LeanAuLaw (830ms)\nBuild completed successfully (1092 jobs).\n"
+      "elapsed_seconds": 8.149,
+      "output": "ilt LeanAuLaw.Commonwealth.ConsumerSupplierRemedies (1.2s)\n✔ [996/1094] Built LeanAuLaw.Commonwealth.CorporateBooksAndAdministration (1.0s)\n⚠ [998/1094] Built LeanAuLaw.Commonwealth.FederalSentencing (884ms)\nwarning: LeanAuLaw/Commonwealth/FederalSentencing.lean:109:42: Variable name `b` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _b\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\n✔ [1000/1094] Built LeanAuLaw.Commonwealth.AddOnInsurance (910ms)\n✔ [1002/1094] Built LeanAuLaw.Commonwealth.FalseRepresentations (833ms)\n✔ [1004/1094] Built LeanAuLaw.Commonwealth.CasualEmployeeChoice (679ms)\n✔ [1006/1094] Built LeanAuLaw.Commonwealth.FairWorkMisrepresentation (654ms)\n✔ [1008/1094] Built LeanAuLaw.Commonwealth.CivilHearsay (518ms)\n✔ [1010/1094] Built LeanAuLaw.Commonwealth.MigrationVisaStatus (1.0s)\n✔ [1012/1094] Built LeanAuLaw.Commonwealth.TaxDeductionInteractions (510ms)\n✔ [1014/1094] Built LeanAuLaw.Commonwealth.ConsumerRemedyOrders (1.4s)\n✔ [1016/1094] Built LeanAuLaw.Commonwealth.TaxLossCalculation (520ms)\n✔ [1018/1094] Built LeanAuLaw.Commonwealth.TaxStatutoryReceipts (472ms)\n✔ [1020/1094] Built LeanAuLaw.Commonwealth.EvidenceTendency (600ms)\n✔ [1022/1094] Built LeanAuLaw.Commonwealth.TaxDepreciation (522ms)\n✔ [1024/1094] Built LeanAuLaw.Commonwealth.FairWorkAdverseAction (949ms)\n✔ [1026/1094] Built LeanAuLaw.Commonwealth.ConsumerManufacturerRemedies (644ms)\n✔ [1028/1094] Built LeanAuLaw.Commonwealth.CorporateInsolventTrading (1.6s)\n✔ [1030/1094] Built LeanAuLaw.Commonwealth.LeaveInteractions (1.5s)\n✔ [1032/1094] Built LeanAuLaw.Commonwealth.UnsolicitedSupply (604ms)\n✔ [1034/1094] Built LeanAuLaw.Commonwealth.CriminalHearsay (447ms)\n✔ [1036/1094] Built LeanAuLaw.Commonwealth.FinancialServicesConduct (1.6s)\n✔ [1038/1094] Built LeanAuLaw.Commonwealth.CapitalGainsOptionsAndTrusts (1.4s)\n✔ [1040/1094] Built LeanAuLaw.Commonwealth.ConsumerGiftCards (1.5s)\n✔ [1042/1094] Built LeanAuLaw.Commonwealth.AddOnInsuranceExemptions (749ms)\n✔ [1044/1094] Built LeanAuLaw.Commonwealth.EvidenceCredibility (471ms)\n✔ [1046/1094] Built LeanAuLaw.Commonwealth.EvidenceTendencyLinks (441ms)\n✔ [1048/1094] Built LeanAuLaw.Commonwealth.TaxDepreciationMethods (442ms)\n✔ [1050/1094] Built LeanAuLaw.Commonwealth.FairWorkInstrumentCoverage (422ms)\n✔ [1052/1094] Built LeanAuLaw.Commonwealth.TaxRecoupments (456ms)\n✔ [1054/1094] Built LeanAuLaw.Commonwealth.MigrationVisaTravel (710ms)\n✔ [1056/1094] Built LeanAuLaw.Commonwealth.PyramidAndPricing (456ms)\n✔ [1058/1094] Built LeanAuLaw.Commonwealth.EvidenceCredibilityLinks (300ms)\n✔ [1060/1094] Built LeanAuLaw.Commonwealth.TaxRecoupmentTiming (304ms)\n✔ [1062/1094] Built LeanAuLaw.Commonwealth.TaxDepreciationCalculations (384ms)\n✔ [1064/1094] Built LeanAuLaw.Commonwealth.FinancialMarketConduct (632ms)\n✔ [1066/1094] Built LeanAuLaw.Commonwealth.GeneralProtections (282ms)\n✔ [1068/1094] Built LeanAuLaw.Commonwealth.FairWorkShamContracting (435ms)\n✔ [1070/1094] Built LeanAuLaw.Commonwealth.TaxEffectiveLife (398ms)\n✔ [1072/1094] Built LeanAuLaw.Commonwealth.ConsumerInterpretation (307ms)\n✔ [1074/1094] Built LeanAuLaw.Commonwealth.CapitalGainsCovenantsAndTrustDisposals (1.0s)\n✔ [1076/1094] Built LeanAuLaw.Commonwealth.FairWorkDisputeProcedure (457ms)\n✔ [1078/1094] Built LeanAuLaw.Commonwealth.NationalDisabilityInsurance (5.8s)\n✔ [1080/1094] Built LeanAuLaw.Commonwealth.ConsumerDefinitions (291ms)\n✔ [1082/1094] Built LeanAuLaw.Commonwealth.TaxRecoupmentListing (784ms)\n✔ [1084/1094] Built LeanAuLaw.Commonwealth.FairWorkCostsAndAppeals (353ms)\n✔ [1086/1094] Built LeanAuLaw.Commonwealth.ConsumerTurnoverPeriods (281ms)\n✔ [1088/1094] Built LeanAuLaw.Commonwealth.FairWorkUnfairDismissal (439ms)\n✔ [1090/1094] Built LeanAuLaw.Commonwealth.FairWorkUnfairDismissalProcedure (223ms)\n✔ [1092/1094] Built LeanAuLaw (808ms)\nBuild completed successfully (1094 jobs).\n"
     },
     "axiom_audit": {
       "command": [
@@ -1832,8 +1832,8 @@
         "tools/audit_lean_axioms.py"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 15.219,
-      "output": "Audited 72747 public theorem declarations across LeanAuLaw modules.\nAxiom dependencies:\n  Classical.choice: 7109 theorem(s)\n  Quot.sound: 14216 theorem(s)\n  propext: 36493 theorem(s)\nPASS: no sorry, native_decide, or unapproved project axiom dependency found.\n"
+      "elapsed_seconds": 16.14,
+      "output": "Audited 72973 public theorem declarations across LeanAuLaw modules.\nAxiom dependencies:\n  Classical.choice: 7132 theorem(s)\n  Quot.sound: 14262 theorem(s)\n  propext: 36611 theorem(s)\nPASS: no sorry, native_decide, or unapproved project axiom dependency found.\n"
     }
   },
   "limits": [

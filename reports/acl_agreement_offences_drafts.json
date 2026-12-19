@@ -1,0 +1,444 @@
+{
+  "config": {
+    "source_key": "competition-consumer-act-2010",
+    "version_id": "C2026C00486",
+    "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+    "model": "qwen3:8b",
+    "jobs": {
+      "172_1": {
+        "task": "Evaluate the immediate departure offence. Name leave_offence.",
+        "inputs": [
+          "dealer_at_premises",
+          "negotiation_purpose",
+          "valid_request",
+          "left_immediately"
+        ]
+      },
+      "172_4": {
+        "task": "Evaluate the other supplier dealer exception. Name dealer_exception.",
+        "inputs": [
+          "dealer_not_supplier",
+          "other_supplier_contact"
+        ]
+      },
+      "173_1": {
+        "task": "Evaluate the information compliance conditions. Name information_compliance.",
+        "inputs": [
+          "preagreement",
+          "presence_writing",
+          "telephone_information",
+          "form_way_compliant"
+        ]
+      },
+      "174_2": {
+        "task": "Evaluate the telephone agreement offence. Name telephone_offence.",
+        "inputs": [
+          "negotiating_dealer",
+          "telephone",
+          "evidencing_document",
+          "in_period",
+          "valid_method"
+        ]
+      }
+    }
+  },
+  "drafts": {
+    "172_1": {
+      "binding": {
+        "section": "172",
+        "focus": "1",
+        "start": 36,
+        "end": 610,
+        "sha256": "879f19f5b0130e581289cfcd04df65a3bc3672b5411647225c28ec7b351c09e9"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2339.18,
+            "prompt_sha256": "e4c8b32dd76569f5ba2963892a6480710f796d6ee7f1705ea38cc513adca3668",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 464,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 194,
+            "load_duration_ns": 138686030,
+            "input_vocabulary": [
+              "dealer_at_premises",
+              "negotiation_purpose",
+              "valid_request",
+              "left_immediately"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "leave_offence",
+        "meaning": "true means the dealer did not leave the premises immediately on request",
+        "inputs": [
+          "dealer_at_premises",
+          "negotiation_purpose",
+          "valid_request",
+          "left_immediately"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "dealer_at_premises",
+              "value": true
+            },
+            {
+              "input": "negotiation_purpose",
+              "value": true
+            },
+            {
+              "input": "valid_request",
+              "value": true
+            },
+            {
+              "input": "left_immediately",
+              "value": false
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "the occupier's authority is not modeled",
+          "the nature of the request is not modeled",
+          "the incidental or related purpose is not modeled"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "dealer_at_premises"
+          },
+          {
+            "var": "negotiation_purpose"
+          },
+          {
+            "var": "valid_request"
+          },
+          {
+            "not": {
+              "var": "left_immediately"
+            }
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 258,
+        "sha256": "91844375ca837fc74e0f298ea018a7c7d8e6e6f33a2570eecbb0f0466445e9ca",
+        "truth_table_rows": 16,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_leave_offence (arg_dealer_at_premises arg_negotiation_purpose arg_valid_request arg_left_immediately : Bool) : Bool :=\n  (arg_dealer_at_premises && arg_negotiation_purpose && arg_valid_request && (!arg_left_immediately))\ntheorem candidate_leave_offence_has_true_case : candidate_leave_offence true true true false = true := by decide\ntheorem candidate_leave_offence_has_false_case : candidate_leave_offence false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "172_4": {
+      "binding": {
+        "section": "172",
+        "focus": "4",
+        "start": 1316,
+        "end": 1577,
+        "sha256": "5244aea6b8ccefbfc8accecaf1d4b853c643af7630c4ef750807b1885f83d866"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2042.32,
+            "prompt_sha256": "c861ecab046fea3711f588677d918d3cb226c48a9cd7b5e4a77a9e3612ce0e41",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 357,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 166,
+            "load_duration_ns": 130993294,
+            "input_vocabulary": [
+              "dealer_not_supplier",
+              "other_supplier_contact"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "dealer_exception",
+        "meaning": "true means the dealer is not, or is not to be, the supplier of the goods or services and the contact relates to a supply by another supplier",
+        "inputs": [
+          "dealer_not_supplier",
+          "other_supplier_contact"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "dealer_not_supplier",
+              "value": true
+            },
+            {
+              "input": "other_supplier_contact",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L2, L3",
+        "limitations": [
+          "Does not model the context of negotiations or prospective consumer",
+          "Does not model the application of subsection (2) in other scenarios"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "dealer_not_supplier"
+          },
+          {
+            "var": "other_supplier_contact"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 88,
+        "end": 260,
+        "sha256": "1524f99c99e8b24d727a4c099720b8c9f4f0d60871db9749582754d0af8bbaf4",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_dealer_exception (arg_dealer_not_supplier arg_other_supplier_contact : Bool) : Bool :=\n  (arg_dealer_not_supplier && arg_other_supplier_contact)\ntheorem candidate_dealer_exception_has_true_case : candidate_dealer_exception true true = true := by decide\ntheorem candidate_dealer_exception_has_false_case : candidate_dealer_exception false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "173_1": {
+      "binding": {
+        "section": "173",
+        "focus": "1",
+        "start": 48,
+        "end": 1085,
+        "sha256": "a3862c143ce4eec17dff5dc2925c9d7e4a3ac251d1af3e88185f9790497a3fac"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2277.53,
+            "prompt_sha256": "e6d0967b7f9e86207f9f51ff117348f2fb4242ab78670107143da3c53016f9b0",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 588,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 208,
+            "load_duration_ns": 140316385,
+            "input_vocabulary": [
+              "preagreement",
+              "presence_writing",
+              "telephone_information",
+              "form_way_compliant"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "information_compliance",
+        "meaning": "true means the information provided meets all the conditions for compliance under subsection (1) of section 173.",
+        "inputs": [
+          "preagreement",
+          "presence_writing",
+          "telephone_information",
+          "form_way_compliant"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "preagreement",
+              "value": false
+            },
+            {
+              "input": "presence_writing",
+              "value": false
+            },
+            {
+              "input": "telephone_information",
+              "value": false
+            },
+            {
+              "input": "form_way_compliant",
+              "value": false
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "the absence of a prescribed matter in L3 is not modeled",
+          "the absence of a prescribed requirement in L10 is not modeled",
+          "the presence of a body corporate or not is not modeled"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "not": {
+              "var": "preagreement"
+            }
+          },
+          {
+            "not": {
+              "var": "presence_writing"
+            }
+          },
+          {
+            "not": {
+              "var": "telephone_information"
+            }
+          },
+          {
+            "not": {
+              "var": "form_way_compliant"
+            }
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 277,
+        "sha256": "ce493f0971e82ae40f1eaa80e9fd28d5207e9982ef02308cd1c05afe0370342e",
+        "truth_table_rows": 16,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_information_compliance (arg_preagreement arg_presence_writing arg_telephone_information arg_form_way_compliant : Bool) : Bool :=\n  ((!arg_preagreement) && (!arg_presence_writing) && (!arg_telephone_information) && (!arg_form_way_compliant))\ntheorem candidate_information_compliance_has_true_case : candidate_information_compliance false false false false = true := by decide\ntheorem candidate_information_compliance_has_false_case : candidate_information_compliance false false false true = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "174_2": {
+      "binding": {
+        "section": "174",
+        "focus": "2",
+        "start": 442,
+        "end": 1001,
+        "sha256": "be33b6b839fb00c79e090801cb6be67452a5bf8972a1890cedc4d78d699d877d"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2493.33,
+            "prompt_sha256": "602303df364a415e4363771fe20d1928b176a584acb76ca799be38b57ce2822a",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 468,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 221,
+            "load_duration_ns": 135564964,
+            "input_vocabulary": [
+              "negotiating_dealer",
+              "telephone",
+              "evidencing_document",
+              "in_period",
+              "valid_method"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "telephone_offence",
+        "meaning": "true means the dealer negotiated an unsolicited consumer agreement by telephone and failed to provide the agreement document within the required time period.",
+        "inputs": [
+          "negotiating_dealer",
+          "telephone",
+          "evidencing_document",
+          "in_period",
+          "valid_method"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "negotiating_dealer",
+              "value": true
+            },
+            {
+              "input": "telephone",
+              "value": true
+            },
+            {
+              "input": "evidencing_document",
+              "value": false
+            },
+            {
+              "input": "in_period",
+              "value": false
+            },
+            {
+              "input": "valid_method",
+              "value": false
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "Does not model the penalty structure.",
+          "Does not model the distinction between body corporate and non-body corporate.",
+          "Does not model the possibility of agreement on a longer period."
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "negotiating_dealer"
+          },
+          {
+            "var": "telephone"
+          },
+          {
+            "not": {
+              "var": "evidencing_document"
+            }
+          },
+          {
+            "not": {
+              "var": "in_period"
+            }
+          },
+          {
+            "not": {
+              "var": "valid_method"
+            }
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 301,
+        "sha256": "5559b6176a09fd55c30531a6cedc4e4a3fcfc087a22893424788bd698080ab92",
+        "truth_table_rows": 32,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_telephone_offence (arg_negotiating_dealer arg_telephone arg_evidencing_document arg_in_period arg_valid_method : Bool) : Bool :=\n  (arg_negotiating_dealer && arg_telephone && (!arg_evidencing_document) && (!arg_in_period) && (!arg_valid_method))\ntheorem candidate_telephone_offence_has_true_case : candidate_telephone_offence true true false false false = true := by decide\ntheorem candidate_telephone_offence_has_false_case : candidate_telephone_offence false false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

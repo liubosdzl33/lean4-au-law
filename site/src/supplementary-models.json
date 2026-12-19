@@ -474,6 +474,14 @@
   {
     "source_key": "competition-consumer-act-2010",
     "version_id": "C2026C00486",
+    "source_pins": "data/acl_agreement_offences_source.json",
+    "model_path": "LeanAuLaw/Commonwealth/ConsumerAgreementOffences.lean",
+    "label": "Consumer agreement offences",
+    "short_label": "Agreements"
+  },
+  {
+    "source_key": "competition-consumer-act-2010",
+    "version_id": "C2026C00486",
     "source_pins": "data/acl_transaction_offences_source.json",
     "model_path": "LeanAuLaw/Commonwealth/ConsumerTransactionOffences.lean",
     "label": "Consumer transaction offences",

@@ -58048,6 +58048,486 @@
       },
       "expect": "disjoint",
       "interpretation": "Corporate and non-corporate penalties are separate branches."
+    },
+    {
+      "id": "acl-agreements-departure",
+      "variables": [
+        "call",
+        "purpose",
+        "request",
+        "left"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_agreement_offences_leave_offence",
+          "inputs": {
+            "dealerCallAtPremises": {
+              "var": "call"
+            },
+            "negotiationPurpose": {
+              "var": "purpose"
+            },
+            "validRequest": {
+              "var": "request"
+            },
+            "leftImmediately": {
+              "var": "left"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "left"
+      },
+      "expect": "disjoint",
+      "interpretation": "Immediate departure excludes the subsection 172(1) screen."
+    },
+    {
+      "id": "acl-agreements-recontact",
+      "variables": [
+        "requested",
+        "purpose",
+        "after",
+        "within"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_agreement_offences_recontact_offence",
+          "inputs": {
+            "consumerRequested": {
+              "var": "requested"
+            },
+            "contactPurpose": {
+              "var": "purpose"
+            },
+            "inWindow": {
+              "rule": {
+                "id": "acl_agreement_offences_contact_window",
+                "inputs": {
+                  "afterRequest": {
+                    "var": "after"
+                  },
+                  "withinThirtyDays": {
+                    "var": "within"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "within"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Recontact requires the statutory period."
+    },
+    {
+      "id": "acl-agreements-dealer-exception",
+      "variables": [
+        "raw",
+        "notSupplier",
+        "other"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_agreement_offences_recontact_applies",
+          "inputs": {
+            "rawRecontact": {
+              "var": "raw"
+            },
+            "dealerException": {
+              "rule": {
+                "id": "acl_agreement_offences_dealer_exception",
+                "inputs": {
+                  "dealerNotSupplier": {
+                    "var": "notSupplier"
+                  },
+                  "otherSupplierContact": {
+                    "var": "other"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "acl_agreement_offences_dealer_exception",
+          "inputs": {
+            "dealerNotSupplier": {
+              "var": "notSupplier"
+            },
+            "otherSupplierContact": {
+              "var": "other"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The other-supplier exception excludes the dealer recontact screen."
+    },
+    {
+      "id": "acl-agreements-supplier-independent",
+      "variables": [
+        "notSupplier",
+        "other",
+        "supplier",
+        "agent"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_agreement_offences_dealer_exception",
+          "inputs": {
+            "dealerNotSupplier": {
+              "var": "notSupplier"
+            },
+            "otherSupplierContact": {
+              "var": "other"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "acl_agreement_offences_supplier_extension",
+          "inputs": {
+            "dealerNotSupplier": {
+              "var": "notSupplier"
+            },
+            "supplier": {
+              "var": "supplier"
+            },
+            "supplierAgent": {
+              "var": "agent"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "A dealer exception can coexist with the separate extension to a supplier or its agent."
+    },
+    {
+      "id": "acl-agreements-presence",
+      "variables": [
+        "present",
+        "written"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_agreement_offences_presence_writing",
+          "inputs": {
+            "bothPresent": {
+              "var": "present"
+            },
+            "writtenInformation": {
+              "var": "written"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "var": "present"
+          },
+          {
+            "not": {
+              "var": "written"
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "Presence requires written information."
+    },
+    {
+      "id": "acl-agreements-telephone-writing",
+      "variables": [
+        "phone",
+        "given",
+        "written"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_agreement_offences_telephone_information",
+          "inputs": {
+            "telephone": {
+              "var": "phone"
+            },
+            "phoneInformation": {
+              "var": "given"
+            },
+            "subsequentWriting": {
+              "var": "written"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "var": "phone"
+          },
+          {
+            "not": {
+              "var": "written"
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "Telephone information must be followed by writing."
+    },
+    {
+      "id": "acl-agreements-supplier-deeming",
+      "variables": [
+        "contravenes",
+        "notSupplier"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_agreement_offences_supplier_deeming",
+          "inputs": {
+            "dealerContravenes": {
+              "var": "contravenes"
+            },
+            "dealerNotSupplier": {
+              "var": "notSupplier"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "contravenes"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Supplier deeming requires dealer contravention."
+    },
+    {
+      "id": "acl-agreements-electronic",
+      "variables": [
+        "personal",
+        "post",
+        "electronic",
+        "consent"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_agreement_offences_delivery_method",
+          "inputs": {
+            "personally": {
+              "var": "personal"
+            },
+            "post": {
+              "var": "post"
+            },
+            "electronic": {
+              "var": "electronic"
+            },
+            "electronicConsent": {
+              "var": "consent"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "not": {
+              "var": "personal"
+            }
+          },
+          {
+            "not": {
+              "var": "post"
+            }
+          },
+          {
+            "not": {
+              "var": "consent"
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "Electronic delivery without consent cannot satisfy the method when no other route applies."
+    },
+    {
+      "id": "acl-agreements-extension",
+      "variables": [
+        "five",
+        "longer",
+        "within"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_agreement_offences_period",
+          "inputs": {
+            "withinFiveBusinessDays": {
+              "var": "five"
+            },
+            "longerAgreed": {
+              "var": "longer"
+            },
+            "withinAgreedPeriod": {
+              "var": "within"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "not": {
+              "var": "five"
+            }
+          },
+          {
+            "not": {
+              "var": "longer"
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "After the ordinary period, an agreed longer period is required."
+    },
+    {
+      "id": "acl-agreements-telephone-compliance",
+      "variables": [
+        "dealer",
+        "phone",
+        "doc",
+        "period",
+        "method"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_agreement_offences_telephone_offence",
+          "inputs": {
+            "negotiatingDealer": {
+              "var": "dealer"
+            },
+            "telephone": {
+              "var": "phone"
+            },
+            "evidencingDocument": {
+              "var": "doc"
+            },
+            "inPeriod": {
+              "var": "period"
+            },
+            "validMethod": {
+              "var": "method"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "var": "doc"
+          },
+          {
+            "var": "period"
+          },
+          {
+            "var": "method"
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "Timely valid delivery of the document excludes the telephone screen."
+    },
+    {
+      "id": "acl-agreements-penalty-172",
+      "variables": [
+        "corporate"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_agreement_offences_corporate_172",
+          "inputs": {
+            "bodyCorporate": {
+              "var": "corporate"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "acl_agreement_offences_individual_172",
+          "inputs": {
+            "bodyCorporate": {
+              "var": "corporate"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Corporate and non-corporate penalties are separate branches."
+    },
+    {
+      "id": "acl-agreements-penalty-173",
+      "variables": [
+        "corporate"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_agreement_offences_corporate_173",
+          "inputs": {
+            "bodyCorporate": {
+              "var": "corporate"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "acl_agreement_offences_individual_173",
+          "inputs": {
+            "bodyCorporate": {
+              "var": "corporate"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Corporate and non-corporate penalties are separate branches."
+    },
+    {
+      "id": "acl-agreements-penalty-174",
+      "variables": [
+        "corporate"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_agreement_offences_corporate_174",
+          "inputs": {
+            "bodyCorporate": {
+              "var": "corporate"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "acl_agreement_offences_individual_174",
+          "inputs": {
+            "bodyCorporate": {
+              "var": "corporate"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Corporate and non-corporate penalties are separate branches."
     }
   ]
 }

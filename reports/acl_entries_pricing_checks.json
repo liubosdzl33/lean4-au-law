@@ -6,7 +6,7 @@
     "acl_entries_pricing_165.json": "e746dce9e261443999c731d5549e45b5e4b647db2558a3757511b5721873b2c8"
   },
   "model_sha256": "8199c7f7aa6996f58aaf0f633b7e141744944b621d9f2284f5c57f33f1c09559",
-  "generated_sha256": "7f74fd20acc759b781e2f56c2cea5a1ea32843022520badafa4bae6a858b8d41",
+  "generated_sha256": "daebcf04015f1fc37ce8fe1f6680fa784d18fdd0c1c8f45ee7bb7d5e8d0e689e",
   "cases": {
     "entry_assertion": 8,
     "entry_invoice": 32,

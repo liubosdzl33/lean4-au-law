@@ -1,0 +1,229 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "173",
+  "provision_key": "v3:eb85737598b87eeba7169b898546b3741b6c745c6ad324e43c054696fb4c363e",
+  "provision_sha256": "35f8469434a41bcffc66dfce291d09430ae3bd07d2b85c892fabfa700f27c562",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "173": {
+      "start": 0,
+      "end": 1467,
+      "sha256": "35f8469434a41bcffc66dfce291d09430ae3bd07d2b85c892fabfa700f27c562"
+    },
+    "173(1)": {
+      "start": 48,
+      "end": 1084,
+      "sha256": "9ab88d6523c611f53a376349f604f4db68bec2cbbe41e25271ff54ec786d0ada"
+    },
+    "173(2)": {
+      "start": 1085,
+      "end": 1413,
+      "sha256": "0470b041dcf2e548cfd7510801b2f820a4a44060faa00fdb06e33cdaefdbca92"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_agreement_offences_preagreement_info",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "beforeAgreement",
+        "terminationRight",
+        "exerciseMethod",
+        "prescribedMatters"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "beforeAgreement"
+          },
+          {
+            "var": "terminationRight"
+          },
+          {
+            "var": "exerciseMethod"
+          },
+          {
+            "var": "prescribedMatters"
+          }
+        ]
+      },
+      "review_note": "Before agreement, information must cover the termination right, its exercise and other prescribed matters.",
+      "passage_ids": [
+        "173(1)"
+      ]
+    },
+    {
+      "id": "acl_agreement_offences_presence_writing",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "bothPresent",
+        "writtenInformation"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "bothPresent"
+            }
+          },
+          {
+            "var": "writtenInformation"
+          }
+        ]
+      },
+      "review_note": "An agreement made in the presence of dealer and consumer requires the information in writing.",
+      "passage_ids": [
+        "173(1)"
+      ]
+    },
+    {
+      "id": "acl_agreement_offences_telephone_information",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "telephone",
+        "phoneInformation",
+        "subsequentWriting"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "telephone"
+            }
+          },
+          {
+            "and": [
+              {
+                "var": "phoneInformation"
+              },
+              {
+                "var": "subsequentWriting"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "For a telephone agreement, information is given by telephone and subsequently in writing.",
+      "passage_ids": [
+        "173(1)"
+      ]
+    },
+    {
+      "id": "acl_agreement_offences_information_compliance",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "preagreement",
+        "presenceWriting",
+        "telephoneInformation",
+        "formWayCompliant"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "preagreement"
+          },
+          {
+            "var": "presenceWriting"
+          },
+          {
+            "var": "telephoneInformation"
+          },
+          {
+            "var": "formWayCompliant"
+          }
+        ]
+      },
+      "review_note": "All applicable information and prescribed form and manner requirements must be met.",
+      "passage_ids": [
+        "173(1)"
+      ]
+    },
+    {
+      "id": "acl_agreement_offences_dealer_offence",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "dealerMakesAgreement",
+        "informationComplies"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "dealerMakesAgreement"
+          },
+          {
+            "not": {
+              "var": "informationComplies"
+            }
+          }
+        ]
+      },
+      "review_note": "A dealer making an unsolicited agreement meets this screen if a required information condition fails.",
+      "passage_ids": [
+        "173(1)"
+      ]
+    },
+    {
+      "id": "acl_agreement_offences_supplier_deeming",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "dealerContravenes",
+        "dealerNotSupplier"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "dealerContravenes"
+          },
+          {
+            "var": "dealerNotSupplier"
+          }
+        ]
+      },
+      "review_note": "The supplier is also taken to contravene subsection 1 when the dealer contravenes it and is not the supplier.",
+      "passage_ids": [
+        "173(2)"
+      ]
+    },
+    {
+      "id": "acl_agreement_offences_corporate_173",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "bodyCorporate"
+      ],
+      "formula": {
+        "var": "bodyCorporate"
+      },
+      "review_note": "The specified corporate penalty is $50,000.",
+      "passage_ids": [
+        "173(1)"
+      ]
+    },
+    {
+      "id": "acl_agreement_offences_individual_173",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "bodyCorporate"
+      ],
+      "formula": {
+        "not": {
+          "var": "bodyCorporate"
+        }
+      },
+      "review_note": "The specified non-corporate penalty is $10,000.",
+      "passage_ids": [
+        "173(1)"
+      ]
+    }
+  ]
+}

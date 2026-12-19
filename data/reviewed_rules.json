@@ -233136,6 +233136,666 @@
       "excerpt_sha256": "1b601b612342c5bd9f251b3a91dc610270dce0fd03164240c6fe59ea3057c389",
       "reviewed_on": "2026-12-19",
       "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision A—Negotiating unsolicited consumer agreements / section 171 Disclosing purpose and identity / subsection (1)"
+    },
+    {
+      "id": "acl_agreement_offences_requester",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A request may come from the occupier, an actual or apparent authorised agent of the occupier, or the prospective consumer.",
+      "boolean_inputs": [
+        "occupier",
+        "authorisedOccupierAgent",
+        "prospectiveConsumer"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "occupier"
+          },
+          {
+            "var": "authorisedOccupierAgent"
+          },
+          {
+            "var": "prospectiveConsumer"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "172",
+      "provision_key": "v3:f65bb7f728e6426b7918b416aae4a8583535e87ffcdcbdc5550288aed0e624c9",
+      "extractor_version": 5,
+      "excerpt_sha256": "8d89bda6a03ca972561ee7835906c634da2cceef1748d68e0523b8b116235a12",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision A—Negotiating unsolicited consumer agreements / section 172 Ceasing to negotiate on request / subsection (1)"
+    },
+    {
+      "id": "acl_agreement_offences_leave_offence",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A dealer calling for the specified purpose must leave immediately on a qualifying request.",
+      "boolean_inputs": [
+        "dealerCallAtPremises",
+        "negotiationPurpose",
+        "validRequest",
+        "leftImmediately"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "dealerCallAtPremises"
+          },
+          {
+            "var": "negotiationPurpose"
+          },
+          {
+            "var": "validRequest"
+          },
+          {
+            "not": {
+              "var": "leftImmediately"
+            }
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "172",
+      "provision_key": "v3:f65bb7f728e6426b7918b416aae4a8583535e87ffcdcbdc5550288aed0e624c9",
+      "extractor_version": 5,
+      "excerpt_sha256": "8d89bda6a03ca972561ee7835906c634da2cceef1748d68e0523b8b116235a12",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision A—Negotiating unsolicited consumer agreements / section 172 Ceasing to negotiate on request / subsection (1)"
+    },
+    {
+      "id": "acl_agreement_offences_contact_window",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The later contact must be after the prospective consumer request and within the statutory 30-day period.",
+      "boolean_inputs": [
+        "afterRequest",
+        "withinThirtyDays"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "afterRequest"
+          },
+          {
+            "var": "withinThirtyDays"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "172",
+      "provision_key": "v3:f65bb7f728e6426b7918b416aae4a8583535e87ffcdcbdc5550288aed0e624c9",
+      "extractor_version": 5,
+      "excerpt_sha256": "8d89bda6a03ca972561ee7835906c634da2cceef1748d68e0523b8b116235a12",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision A—Negotiating unsolicited consumer agreements / section 172 Ceasing to negotiate on request / subsection (2)"
+    },
+    {
+      "id": "acl_agreement_offences_recontact_offence",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The prospective consumer must have made the request, and the later contact must have the specified purpose within the period.",
+      "boolean_inputs": [
+        "consumerRequested",
+        "contactPurpose",
+        "inWindow"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "consumerRequested"
+          },
+          {
+            "var": "contactPurpose"
+          },
+          {
+            "var": "inWindow"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "172",
+      "provision_key": "v3:f65bb7f728e6426b7918b416aae4a8583535e87ffcdcbdc5550288aed0e624c9",
+      "extractor_version": 5,
+      "excerpt_sha256": "8d89bda6a03ca972561ee7835906c634da2cceef1748d68e0523b8b116235a12",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision A—Negotiating unsolicited consumer agreements / section 172 Ceasing to negotiate on request / subsection (2)"
+    },
+    {
+      "id": "acl_agreement_offences_supplier_extension",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Where the dealer is not the supplier, subsection 2 also applies to the supplier and persons acting for it.",
+      "boolean_inputs": [
+        "dealerNotSupplier",
+        "supplier",
+        "supplierAgent"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "dealerNotSupplier"
+          },
+          {
+            "or": [
+              {
+                "var": "supplier"
+              },
+              {
+                "var": "supplierAgent"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "172",
+      "provision_key": "v3:f65bb7f728e6426b7918b416aae4a8583535e87ffcdcbdc5550288aed0e624c9",
+      "extractor_version": 5,
+      "excerpt_sha256": "8d89bda6a03ca972561ee7835906c634da2cceef1748d68e0523b8b116235a12",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision A—Negotiating unsolicited consumer agreements / section 172 Ceasing to negotiate on request / subsection (3)"
+    },
+    {
+      "id": "acl_agreement_offences_dealer_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 2 does not apply to the dealer contact when the dealer is not the supplier and the contact relates to another supplier.",
+      "boolean_inputs": [
+        "dealerNotSupplier",
+        "otherSupplierContact"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "dealerNotSupplier"
+          },
+          {
+            "var": "otherSupplierContact"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "172",
+      "provision_key": "v3:f65bb7f728e6426b7918b416aae4a8583535e87ffcdcbdc5550288aed0e624c9",
+      "extractor_version": 5,
+      "excerpt_sha256": "8d89bda6a03ca972561ee7835906c634da2cceef1748d68e0523b8b116235a12",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision A—Negotiating unsolicited consumer agreements / section 172 Ceasing to negotiate on request / subsection (4)"
+    },
+    {
+      "id": "acl_agreement_offences_recontact_applies",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The dealer recontact screen is subject to subsection 4. The supplier extension is considered separately.",
+      "boolean_inputs": [
+        "rawRecontact",
+        "dealerException"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "rawRecontact"
+          },
+          {
+            "not": {
+              "var": "dealerException"
+            }
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "172",
+      "provision_key": "v3:f65bb7f728e6426b7918b416aae4a8583535e87ffcdcbdc5550288aed0e624c9",
+      "extractor_version": 5,
+      "excerpt_sha256": "8d89bda6a03ca972561ee7835906c634da2cceef1748d68e0523b8b116235a12",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision A—Negotiating unsolicited consumer agreements / section 172 Ceasing to negotiate on request / subsection (2)"
+    },
+    {
+      "id": "acl_agreement_offences_corporate_172",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The specified corporate penalty is $50,000.",
+      "boolean_inputs": [
+        "bodyCorporate"
+      ],
+      "formula": {
+        "var": "bodyCorporate"
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "172",
+      "provision_key": "v3:f65bb7f728e6426b7918b416aae4a8583535e87ffcdcbdc5550288aed0e624c9",
+      "extractor_version": 5,
+      "excerpt_sha256": "8d89bda6a03ca972561ee7835906c634da2cceef1748d68e0523b8b116235a12",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision A—Negotiating unsolicited consumer agreements / section 172 Ceasing to negotiate on request / subsection (1)"
+    },
+    {
+      "id": "acl_agreement_offences_individual_172",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The specified non-corporate penalty is $10,000.",
+      "boolean_inputs": [
+        "bodyCorporate"
+      ],
+      "formula": {
+        "not": {
+          "var": "bodyCorporate"
+        }
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "172",
+      "provision_key": "v3:f65bb7f728e6426b7918b416aae4a8583535e87ffcdcbdc5550288aed0e624c9",
+      "extractor_version": 5,
+      "excerpt_sha256": "8d89bda6a03ca972561ee7835906c634da2cceef1748d68e0523b8b116235a12",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision A—Negotiating unsolicited consumer agreements / section 172 Ceasing to negotiate on request / subsection (1)"
+    },
+    {
+      "id": "acl_agreement_offences_preagreement_info",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Before agreement, information must cover the termination right, its exercise and other prescribed matters.",
+      "boolean_inputs": [
+        "beforeAgreement",
+        "terminationRight",
+        "exerciseMethod",
+        "prescribedMatters"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "beforeAgreement"
+          },
+          {
+            "var": "terminationRight"
+          },
+          {
+            "var": "exerciseMethod"
+          },
+          {
+            "var": "prescribedMatters"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "173",
+      "provision_key": "v3:eb85737598b87eeba7169b898546b3741b6c745c6ad324e43c054696fb4c363e",
+      "extractor_version": 5,
+      "excerpt_sha256": "35f8469434a41bcffc66dfce291d09430ae3bd07d2b85c892fabfa700f27c562",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision A—Negotiating unsolicited consumer agreements / section 173 Informing person of termination period etc. / subsection (1)"
+    },
+    {
+      "id": "acl_agreement_offences_presence_writing",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An agreement made in the presence of dealer and consumer requires the information in writing.",
+      "boolean_inputs": [
+        "bothPresent",
+        "writtenInformation"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "bothPresent"
+            }
+          },
+          {
+            "var": "writtenInformation"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "173",
+      "provision_key": "v3:eb85737598b87eeba7169b898546b3741b6c745c6ad324e43c054696fb4c363e",
+      "extractor_version": 5,
+      "excerpt_sha256": "35f8469434a41bcffc66dfce291d09430ae3bd07d2b85c892fabfa700f27c562",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision A—Negotiating unsolicited consumer agreements / section 173 Informing person of termination period etc. / subsection (1)"
+    },
+    {
+      "id": "acl_agreement_offences_telephone_information",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For a telephone agreement, information is given by telephone and subsequently in writing.",
+      "boolean_inputs": [
+        "telephone",
+        "phoneInformation",
+        "subsequentWriting"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "telephone"
+            }
+          },
+          {
+            "and": [
+              {
+                "var": "phoneInformation"
+              },
+              {
+                "var": "subsequentWriting"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "173",
+      "provision_key": "v3:eb85737598b87eeba7169b898546b3741b6c745c6ad324e43c054696fb4c363e",
+      "extractor_version": 5,
+      "excerpt_sha256": "35f8469434a41bcffc66dfce291d09430ae3bd07d2b85c892fabfa700f27c562",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision A—Negotiating unsolicited consumer agreements / section 173 Informing person of termination period etc. / subsection (1)"
+    },
+    {
+      "id": "acl_agreement_offences_information_compliance",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "All applicable information and prescribed form and manner requirements must be met.",
+      "boolean_inputs": [
+        "preagreement",
+        "presenceWriting",
+        "telephoneInformation",
+        "formWayCompliant"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "preagreement"
+          },
+          {
+            "var": "presenceWriting"
+          },
+          {
+            "var": "telephoneInformation"
+          },
+          {
+            "var": "formWayCompliant"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "173",
+      "provision_key": "v3:eb85737598b87eeba7169b898546b3741b6c745c6ad324e43c054696fb4c363e",
+      "extractor_version": 5,
+      "excerpt_sha256": "35f8469434a41bcffc66dfce291d09430ae3bd07d2b85c892fabfa700f27c562",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision A—Negotiating unsolicited consumer agreements / section 173 Informing person of termination period etc. / subsection (1)"
+    },
+    {
+      "id": "acl_agreement_offences_dealer_offence",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A dealer making an unsolicited agreement meets this screen if a required information condition fails.",
+      "boolean_inputs": [
+        "dealerMakesAgreement",
+        "informationComplies"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "dealerMakesAgreement"
+          },
+          {
+            "not": {
+              "var": "informationComplies"
+            }
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "173",
+      "provision_key": "v3:eb85737598b87eeba7169b898546b3741b6c745c6ad324e43c054696fb4c363e",
+      "extractor_version": 5,
+      "excerpt_sha256": "35f8469434a41bcffc66dfce291d09430ae3bd07d2b85c892fabfa700f27c562",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision A—Negotiating unsolicited consumer agreements / section 173 Informing person of termination period etc. / subsection (1)"
+    },
+    {
+      "id": "acl_agreement_offences_supplier_deeming",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The supplier is also taken to contravene subsection 1 when the dealer contravenes it and is not the supplier.",
+      "boolean_inputs": [
+        "dealerContravenes",
+        "dealerNotSupplier"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "dealerContravenes"
+          },
+          {
+            "var": "dealerNotSupplier"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "173",
+      "provision_key": "v3:eb85737598b87eeba7169b898546b3741b6c745c6ad324e43c054696fb4c363e",
+      "extractor_version": 5,
+      "excerpt_sha256": "35f8469434a41bcffc66dfce291d09430ae3bd07d2b85c892fabfa700f27c562",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision A—Negotiating unsolicited consumer agreements / section 173 Informing person of termination period etc. / subsection (2)"
+    },
+    {
+      "id": "acl_agreement_offences_corporate_173",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The specified corporate penalty is $50,000.",
+      "boolean_inputs": [
+        "bodyCorporate"
+      ],
+      "formula": {
+        "var": "bodyCorporate"
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "173",
+      "provision_key": "v3:eb85737598b87eeba7169b898546b3741b6c745c6ad324e43c054696fb4c363e",
+      "extractor_version": 5,
+      "excerpt_sha256": "35f8469434a41bcffc66dfce291d09430ae3bd07d2b85c892fabfa700f27c562",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision A—Negotiating unsolicited consumer agreements / section 173 Informing person of termination period etc. / subsection (1)"
+    },
+    {
+      "id": "acl_agreement_offences_individual_173",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The specified non-corporate penalty is $10,000.",
+      "boolean_inputs": [
+        "bodyCorporate"
+      ],
+      "formula": {
+        "not": {
+          "var": "bodyCorporate"
+        }
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "173",
+      "provision_key": "v3:eb85737598b87eeba7169b898546b3741b6c745c6ad324e43c054696fb4c363e",
+      "extractor_version": 5,
+      "excerpt_sha256": "35f8469434a41bcffc66dfce291d09430ae3bd07d2b85c892fabfa700f27c562",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision A—Negotiating unsolicited consumer agreements / section 173 Informing person of termination period etc. / subsection (1)"
+    },
+    {
+      "id": "acl_agreement_offences_nontelephone_offence",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For a non-telephone agreement the negotiating dealer must give the consumer a copy immediately after signing.",
+      "boolean_inputs": [
+        "negotiatingDealer",
+        "telephone",
+        "immediateCopy"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "negotiatingDealer"
+          },
+          {
+            "not": {
+              "var": "telephone"
+            }
+          },
+          {
+            "not": {
+              "var": "immediateCopy"
+            }
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "174",
+      "provision_key": "v3:651cb666803c31910cf0847aa2c5a8e0fe72f344b6b57eab8855b3b6c0cacc90",
+      "extractor_version": 5,
+      "excerpt_sha256": "fc8251f2a39c0a2bbfa3647ae2f1fe6307f765e9f8d153b7e190913af1e73dae",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision B—Requirements for unsolicited consumer agreements etc. / section 174 Requirement to give document to the consumer / subsection (1)"
+    },
+    {
+      "id": "acl_agreement_offences_period",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The ordinary period is five business days after agreement, extended by a longer period agreed by the parties.",
+      "boolean_inputs": [
+        "withinFiveBusinessDays",
+        "longerAgreed",
+        "withinAgreedPeriod"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "withinFiveBusinessDays"
+          },
+          {
+            "and": [
+              {
+                "var": "longerAgreed"
+              },
+              {
+                "var": "withinAgreedPeriod"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "174",
+      "provision_key": "v3:651cb666803c31910cf0847aa2c5a8e0fe72f344b6b57eab8855b3b6c0cacc90",
+      "extractor_version": 5,
+      "excerpt_sha256": "fc8251f2a39c0a2bbfa3647ae2f1fe6307f765e9f8d153b7e190913af1e73dae",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision B—Requirements for unsolicited consumer agreements etc. / section 174 Requirement to give document to the consumer / subsection (2)"
+    },
+    {
+      "id": "acl_agreement_offences_delivery_method",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The document may be given personally or by post, or electronically with consumer consent.",
+      "boolean_inputs": [
+        "personally",
+        "post",
+        "electronic",
+        "electronicConsent"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "personally"
+          },
+          {
+            "var": "post"
+          },
+          {
+            "and": [
+              {
+                "var": "electronic"
+              },
+              {
+                "var": "electronicConsent"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "174",
+      "provision_key": "v3:651cb666803c31910cf0847aa2c5a8e0fe72f344b6b57eab8855b3b6c0cacc90",
+      "extractor_version": 5,
+      "excerpt_sha256": "fc8251f2a39c0a2bbfa3647ae2f1fe6307f765e9f8d153b7e190913af1e73dae",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision B—Requirements for unsolicited consumer agreements etc. / section 174 Requirement to give document to the consumer / subsection (2)"
+    },
+    {
+      "id": "acl_agreement_offences_telephone_offence",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For a telephone agreement the dealer must give an agreement document evidencing the agreement within the applicable period by a permitted method.",
+      "boolean_inputs": [
+        "negotiatingDealer",
+        "telephone",
+        "evidencingDocument",
+        "inPeriod",
+        "validMethod"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "negotiatingDealer"
+          },
+          {
+            "var": "telephone"
+          },
+          {
+            "not": {
+              "and": [
+                {
+                  "var": "evidencingDocument"
+                },
+                {
+                  "var": "inPeriod"
+                },
+                {
+                  "var": "validMethod"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "174",
+      "provision_key": "v3:651cb666803c31910cf0847aa2c5a8e0fe72f344b6b57eab8855b3b6c0cacc90",
+      "extractor_version": 5,
+      "excerpt_sha256": "fc8251f2a39c0a2bbfa3647ae2f1fe6307f765e9f8d153b7e190913af1e73dae",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision B—Requirements for unsolicited consumer agreements etc. / section 174 Requirement to give document to the consumer / subsection (2)"
+    },
+    {
+      "id": "acl_agreement_offences_corporate_174",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The specified corporate penalty is $50,000.",
+      "boolean_inputs": [
+        "bodyCorporate"
+      ],
+      "formula": {
+        "var": "bodyCorporate"
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "174",
+      "provision_key": "v3:651cb666803c31910cf0847aa2c5a8e0fe72f344b6b57eab8855b3b6c0cacc90",
+      "extractor_version": 5,
+      "excerpt_sha256": "fc8251f2a39c0a2bbfa3647ae2f1fe6307f765e9f8d153b7e190913af1e73dae",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision B—Requirements for unsolicited consumer agreements etc. / section 174 Requirement to give document to the consumer / subsection (1)"
+    },
+    {
+      "id": "acl_agreement_offences_individual_174",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The specified non-corporate penalty is $10,000.",
+      "boolean_inputs": [
+        "bodyCorporate"
+      ],
+      "formula": {
+        "not": {
+          "var": "bodyCorporate"
+        }
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "174",
+      "provision_key": "v3:651cb666803c31910cf0847aa2c5a8e0fe72f344b6b57eab8855b3b6c0cacc90",
+      "extractor_version": 5,
+      "excerpt_sha256": "fc8251f2a39c0a2bbfa3647ae2f1fe6307f765e9f8d153b7e190913af1e73dae",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision B—Requirements for unsolicited consumer agreements etc. / section 174 Requirement to give document to the consumer / subsection (1)"
     }
   ]
 }

@@ -1,0 +1,152 @@
+{
+  "drafts_sha256": "eabe8f082db906813bf8911117f37c3dcbe2b7a2270d6ebd11485cde4db36a94",
+  "model_sha256": "5c6a76ec2f4da469fc9ead9da3e0e0bb81c039f1a3b689bffe0ca68183bed6be",
+  "checks_sha256": "36818ad6f392996626a586d4b3ac79912099f10e65b7a79ab6a63d41897cbf11",
+  "comparisons": [
+    {
+      "section": "172_1",
+      "status": "compared",
+      "cases": 16,
+      "disagreements": 0,
+      "witnesses": [],
+      "usage": {
+        "attempts": 1,
+        "prompt_tokens": 464,
+        "generated_tokens": 194,
+        "elapsed_ms": 2339.18,
+        "attempts_without_usage": 0
+      }
+    },
+    {
+      "section": "172_4",
+      "status": "compared",
+      "cases": 4,
+      "disagreements": 0,
+      "witnesses": [],
+      "usage": {
+        "attempts": 1,
+        "prompt_tokens": 357,
+        "generated_tokens": 166,
+        "elapsed_ms": 2042.32,
+        "attempts_without_usage": 0
+      }
+    },
+    {
+      "section": "173_1",
+      "status": "compared",
+      "cases": 16,
+      "disagreements": 2,
+      "witnesses": [
+        {
+          "inputs": {
+            "preagreement": false,
+            "presence_writing": false,
+            "telephone_information": false,
+            "form_way_compliant": false
+          },
+          "draft": true,
+          "model": false
+        },
+        {
+          "inputs": {
+            "preagreement": true,
+            "presence_writing": true,
+            "telephone_information": true,
+            "form_way_compliant": true
+          },
+          "draft": false,
+          "model": true
+        }
+      ],
+      "usage": {
+        "attempts": 1,
+        "prompt_tokens": 588,
+        "generated_tokens": 208,
+        "elapsed_ms": 2277.53,
+        "attempts_without_usage": 0
+      }
+    },
+    {
+      "section": "174_2",
+      "status": "compared",
+      "cases": 32,
+      "disagreements": 6,
+      "witnesses": [
+        {
+          "inputs": {
+            "negotiating_dealer": true,
+            "telephone": true,
+            "evidencing_document": false,
+            "in_period": false,
+            "valid_method": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "negotiating_dealer": true,
+            "telephone": true,
+            "evidencing_document": false,
+            "in_period": true,
+            "valid_method": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "negotiating_dealer": true,
+            "telephone": true,
+            "evidencing_document": false,
+            "in_period": true,
+            "valid_method": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "negotiating_dealer": true,
+            "telephone": true,
+            "evidencing_document": true,
+            "in_period": false,
+            "valid_method": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "negotiating_dealer": true,
+            "telephone": true,
+            "evidencing_document": true,
+            "in_period": false,
+            "valid_method": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "negotiating_dealer": true,
+            "telephone": true,
+            "evidencing_document": true,
+            "in_period": true,
+            "valid_method": false
+          },
+          "draft": false,
+          "model": true
+        }
+      ],
+      "usage": {
+        "attempts": 1,
+        "prompt_tokens": 468,
+        "generated_tokens": 221,
+        "elapsed_ms": 2493.33,
+        "attempts_without_usage": 0
+      }
+    }
+  ],
+  "limits": "Inputs map to the named reviewed screens. Drafts remain unreviewed and legal findings are supplied."
+}

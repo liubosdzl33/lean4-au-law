@@ -1,0 +1,37 @@
+{
+  "evidence_sha256": "a8974dd0c108ed5c4506c9a6f5701ea27b1a63165126a3522d3c50c698c783d3",
+  "specs_sha256": {
+    "acl_agreement_offences_172.json": "02a232db695c7c8f4c5e3a6248b6805b3bb6469ee45cd315fb018501d8410929",
+    "acl_agreement_offences_173.json": "b617788f6c33a4ce90dda35b78be5fca7cfa0e0e17533abcae632197f491ac67",
+    "acl_agreement_offences_174.json": "60eece212aadd735fc3a22326893709b6194ab5cb3ead7af81f925edd3bccdd5"
+  },
+  "model_sha256": "5c6a76ec2f4da469fc9ead9da3e0e0bb81c039f1a3b689bffe0ca68183bed6be",
+  "generated_sha256": "daebcf04015f1fc37ce8fe1f6680fa784d18fdd0c1c8f45ee7bb7d5e8d0e689e",
+  "cases": {
+    "requester": 8,
+    "leave_offence": 16,
+    "contact_window": 4,
+    "recontact_offence": 8,
+    "supplier_extension": 8,
+    "dealer_exception": 4,
+    "recontact_applies": 4,
+    "preagreement_info": 16,
+    "presence_writing": 4,
+    "telephone_information": 8,
+    "information_compliance": 16,
+    "dealer_offence": 4,
+    "supplier_deeming": 4,
+    "nontelephone_offence": 8,
+    "period": 8,
+    "delivery_method": 16,
+    "telephone_offence": 32,
+    "corporate_172": 2,
+    "individual_172": 2,
+    "corporate_173": 2,
+    "individual_173": 2,
+    "corporate_174": 2,
+    "individual_174": 2
+  },
+  "assignments": 180,
+  "limits": "Selected ACL sections 172–174. Classifications, offence findings and penalty inputs are supplied."
+}

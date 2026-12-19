@@ -18496,6 +18496,453 @@ theorem acl_transaction_offences_individual_171_depends_on_bodyCorporate :
 theorem acl_transaction_offences_individual_171_rejecting_assignment :
     acl_transaction_offences_individual_171 true = false := rfl
 
+/- Reviewed on 2026-12-19. A request may come from the occupier, an actual or apparent authorised agent of the occupier, or the prospective consumer.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision A—Negotiating unsolicited consumer agreements / section 172 Ceasing to negotiate on request / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 8d89bda6a03ca972561ee7835906c634da2cceef1748d68e0523b8b116235a12. -/
+def acl_agreement_offences_requester (occupier authorisedOccupierAgent prospectiveConsumer : Bool) : Bool :=
+  (occupier || authorisedOccupierAgent || prospectiveConsumer)
+theorem acl_agreement_offences_requester_satisfying_assignment :
+    acl_agreement_offences_requester false false true = true := rfl
+theorem acl_agreement_offences_requester_depends_on_occupier :
+    (acl_agreement_offences_requester false false false = false) ∧
+      acl_agreement_offences_requester true false false = true := by constructor <;> rfl
+theorem acl_agreement_offences_requester_depends_on_authorisedOccupierAgent :
+    (acl_agreement_offences_requester false false false = false) ∧
+      acl_agreement_offences_requester false true false = true := by constructor <;> rfl
+theorem acl_agreement_offences_requester_depends_on_prospectiveConsumer :
+    (acl_agreement_offences_requester false false false = false) ∧
+      acl_agreement_offences_requester false false true = true := by constructor <;> rfl
+theorem acl_agreement_offences_requester_rejecting_assignment :
+    acl_agreement_offences_requester false false false = false := rfl
+
+/- Reviewed on 2026-12-19. A dealer calling for the specified purpose must leave immediately on a qualifying request.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision A—Negotiating unsolicited consumer agreements / section 172 Ceasing to negotiate on request / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 8d89bda6a03ca972561ee7835906c634da2cceef1748d68e0523b8b116235a12. -/
+def acl_agreement_offences_leave_offence (dealerCallAtPremises negotiationPurpose validRequest leftImmediately : Bool) : Bool :=
+  (dealerCallAtPremises && negotiationPurpose && validRequest && (!leftImmediately))
+theorem acl_agreement_offences_leave_offence_satisfying_assignment :
+    acl_agreement_offences_leave_offence true true true false = true := rfl
+theorem acl_agreement_offences_leave_offence_depends_on_dealerCallAtPremises :
+    (acl_agreement_offences_leave_offence false true true false = false) ∧
+      acl_agreement_offences_leave_offence true true true false = true := by constructor <;> rfl
+theorem acl_agreement_offences_leave_offence_depends_on_negotiationPurpose :
+    (acl_agreement_offences_leave_offence true false true false = false) ∧
+      acl_agreement_offences_leave_offence true true true false = true := by constructor <;> rfl
+theorem acl_agreement_offences_leave_offence_depends_on_validRequest :
+    (acl_agreement_offences_leave_offence true true false false = false) ∧
+      acl_agreement_offences_leave_offence true true true false = true := by constructor <;> rfl
+theorem acl_agreement_offences_leave_offence_depends_on_leftImmediately :
+    (acl_agreement_offences_leave_offence true true true false = true) ∧
+      acl_agreement_offences_leave_offence true true true true = false := by constructor <;> rfl
+theorem acl_agreement_offences_leave_offence_rejecting_assignment :
+    acl_agreement_offences_leave_offence false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The later contact must be after the prospective consumer request and within the statutory 30-day period.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision A—Negotiating unsolicited consumer agreements / section 172 Ceasing to negotiate on request / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 8d89bda6a03ca972561ee7835906c634da2cceef1748d68e0523b8b116235a12. -/
+def acl_agreement_offences_contact_window (afterRequest withinThirtyDays : Bool) : Bool :=
+  (afterRequest && withinThirtyDays)
+theorem acl_agreement_offences_contact_window_satisfying_assignment :
+    acl_agreement_offences_contact_window true true = true := rfl
+theorem acl_agreement_offences_contact_window_depends_on_afterRequest :
+    (acl_agreement_offences_contact_window false true = false) ∧
+      acl_agreement_offences_contact_window true true = true := by constructor <;> rfl
+theorem acl_agreement_offences_contact_window_depends_on_withinThirtyDays :
+    (acl_agreement_offences_contact_window true false = false) ∧
+      acl_agreement_offences_contact_window true true = true := by constructor <;> rfl
+theorem acl_agreement_offences_contact_window_rejecting_assignment :
+    acl_agreement_offences_contact_window false false = false := rfl
+
+/- Reviewed on 2026-12-19. The prospective consumer must have made the request, and the later contact must have the specified purpose within the period.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision A—Negotiating unsolicited consumer agreements / section 172 Ceasing to negotiate on request / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 8d89bda6a03ca972561ee7835906c634da2cceef1748d68e0523b8b116235a12. -/
+def acl_agreement_offences_recontact_offence (consumerRequested contactPurpose inWindow : Bool) : Bool :=
+  (consumerRequested && contactPurpose && inWindow)
+theorem acl_agreement_offences_recontact_offence_satisfying_assignment :
+    acl_agreement_offences_recontact_offence true true true = true := rfl
+theorem acl_agreement_offences_recontact_offence_depends_on_consumerRequested :
+    (acl_agreement_offences_recontact_offence false true true = false) ∧
+      acl_agreement_offences_recontact_offence true true true = true := by constructor <;> rfl
+theorem acl_agreement_offences_recontact_offence_depends_on_contactPurpose :
+    (acl_agreement_offences_recontact_offence true false true = false) ∧
+      acl_agreement_offences_recontact_offence true true true = true := by constructor <;> rfl
+theorem acl_agreement_offences_recontact_offence_depends_on_inWindow :
+    (acl_agreement_offences_recontact_offence true true false = false) ∧
+      acl_agreement_offences_recontact_offence true true true = true := by constructor <;> rfl
+theorem acl_agreement_offences_recontact_offence_rejecting_assignment :
+    acl_agreement_offences_recontact_offence false false false = false := rfl
+
+/- Reviewed on 2026-12-19. Where the dealer is not the supplier, subsection 2 also applies to the supplier and persons acting for it.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision A—Negotiating unsolicited consumer agreements / section 172 Ceasing to negotiate on request / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 8d89bda6a03ca972561ee7835906c634da2cceef1748d68e0523b8b116235a12. -/
+def acl_agreement_offences_supplier_extension (dealerNotSupplier supplier supplierAgent : Bool) : Bool :=
+  (dealerNotSupplier && (supplier || supplierAgent))
+theorem acl_agreement_offences_supplier_extension_satisfying_assignment :
+    acl_agreement_offences_supplier_extension true false true = true := rfl
+theorem acl_agreement_offences_supplier_extension_depends_on_dealerNotSupplier :
+    (acl_agreement_offences_supplier_extension false false true = false) ∧
+      acl_agreement_offences_supplier_extension true false true = true := by constructor <;> rfl
+theorem acl_agreement_offences_supplier_extension_depends_on_supplier :
+    (acl_agreement_offences_supplier_extension true false false = false) ∧
+      acl_agreement_offences_supplier_extension true true false = true := by constructor <;> rfl
+theorem acl_agreement_offences_supplier_extension_depends_on_supplierAgent :
+    (acl_agreement_offences_supplier_extension true false false = false) ∧
+      acl_agreement_offences_supplier_extension true false true = true := by constructor <;> rfl
+theorem acl_agreement_offences_supplier_extension_rejecting_assignment :
+    acl_agreement_offences_supplier_extension false false false = false := rfl
+
+/- Reviewed on 2026-12-19. Subsection 2 does not apply to the dealer contact when the dealer is not the supplier and the contact relates to another supplier.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision A—Negotiating unsolicited consumer agreements / section 172 Ceasing to negotiate on request / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 8d89bda6a03ca972561ee7835906c634da2cceef1748d68e0523b8b116235a12. -/
+def acl_agreement_offences_dealer_exception (dealerNotSupplier otherSupplierContact : Bool) : Bool :=
+  (dealerNotSupplier && otherSupplierContact)
+theorem acl_agreement_offences_dealer_exception_satisfying_assignment :
+    acl_agreement_offences_dealer_exception true true = true := rfl
+theorem acl_agreement_offences_dealer_exception_depends_on_dealerNotSupplier :
+    (acl_agreement_offences_dealer_exception false true = false) ∧
+      acl_agreement_offences_dealer_exception true true = true := by constructor <;> rfl
+theorem acl_agreement_offences_dealer_exception_depends_on_otherSupplierContact :
+    (acl_agreement_offences_dealer_exception true false = false) ∧
+      acl_agreement_offences_dealer_exception true true = true := by constructor <;> rfl
+theorem acl_agreement_offences_dealer_exception_rejecting_assignment :
+    acl_agreement_offences_dealer_exception false false = false := rfl
+
+/- Reviewed on 2026-12-19. The dealer recontact screen is subject to subsection 4. The supplier extension is considered separately.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision A—Negotiating unsolicited consumer agreements / section 172 Ceasing to negotiate on request / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 8d89bda6a03ca972561ee7835906c634da2cceef1748d68e0523b8b116235a12. -/
+def acl_agreement_offences_recontact_applies (rawRecontact dealerException : Bool) : Bool :=
+  (rawRecontact && (!dealerException))
+theorem acl_agreement_offences_recontact_applies_satisfying_assignment :
+    acl_agreement_offences_recontact_applies true false = true := rfl
+theorem acl_agreement_offences_recontact_applies_depends_on_rawRecontact :
+    (acl_agreement_offences_recontact_applies false false = false) ∧
+      acl_agreement_offences_recontact_applies true false = true := by constructor <;> rfl
+theorem acl_agreement_offences_recontact_applies_depends_on_dealerException :
+    (acl_agreement_offences_recontact_applies true false = true) ∧
+      acl_agreement_offences_recontact_applies true true = false := by constructor <;> rfl
+theorem acl_agreement_offences_recontact_applies_rejecting_assignment :
+    acl_agreement_offences_recontact_applies false false = false := rfl
+
+/- Reviewed on 2026-12-19. The specified corporate penalty is $50,000.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision A—Negotiating unsolicited consumer agreements / section 172 Ceasing to negotiate on request / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 8d89bda6a03ca972561ee7835906c634da2cceef1748d68e0523b8b116235a12. -/
+def acl_agreement_offences_corporate_172 (bodyCorporate : Bool) : Bool :=
+  bodyCorporate
+theorem acl_agreement_offences_corporate_172_satisfying_assignment :
+    acl_agreement_offences_corporate_172 true = true := rfl
+theorem acl_agreement_offences_corporate_172_depends_on_bodyCorporate :
+    (acl_agreement_offences_corporate_172 false = false) ∧
+      acl_agreement_offences_corporate_172 true = true := by constructor <;> rfl
+theorem acl_agreement_offences_corporate_172_rejecting_assignment :
+    acl_agreement_offences_corporate_172 false = false := rfl
+
+/- Reviewed on 2026-12-19. The specified non-corporate penalty is $10,000.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision A—Negotiating unsolicited consumer agreements / section 172 Ceasing to negotiate on request / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 8d89bda6a03ca972561ee7835906c634da2cceef1748d68e0523b8b116235a12. -/
+def acl_agreement_offences_individual_172 (bodyCorporate : Bool) : Bool :=
+  (!bodyCorporate)
+theorem acl_agreement_offences_individual_172_satisfying_assignment :
+    acl_agreement_offences_individual_172 false = true := rfl
+theorem acl_agreement_offences_individual_172_depends_on_bodyCorporate :
+    (acl_agreement_offences_individual_172 false = true) ∧
+      acl_agreement_offences_individual_172 true = false := by constructor <;> rfl
+theorem acl_agreement_offences_individual_172_rejecting_assignment :
+    acl_agreement_offences_individual_172 true = false := rfl
+
+/- Reviewed on 2026-12-19. Before agreement, information must cover the termination right, its exercise and other prescribed matters.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision A—Negotiating unsolicited consumer agreements / section 173 Informing person of termination period etc. / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 35f8469434a41bcffc66dfce291d09430ae3bd07d2b85c892fabfa700f27c562. -/
+def acl_agreement_offences_preagreement_info (beforeAgreement terminationRight exerciseMethod prescribedMatters : Bool) : Bool :=
+  (beforeAgreement && terminationRight && exerciseMethod && prescribedMatters)
+theorem acl_agreement_offences_preagreement_info_satisfying_assignment :
+    acl_agreement_offences_preagreement_info true true true true = true := rfl
+theorem acl_agreement_offences_preagreement_info_depends_on_beforeAgreement :
+    (acl_agreement_offences_preagreement_info false true true true = false) ∧
+      acl_agreement_offences_preagreement_info true true true true = true := by constructor <;> rfl
+theorem acl_agreement_offences_preagreement_info_depends_on_terminationRight :
+    (acl_agreement_offences_preagreement_info true false true true = false) ∧
+      acl_agreement_offences_preagreement_info true true true true = true := by constructor <;> rfl
+theorem acl_agreement_offences_preagreement_info_depends_on_exerciseMethod :
+    (acl_agreement_offences_preagreement_info true true false true = false) ∧
+      acl_agreement_offences_preagreement_info true true true true = true := by constructor <;> rfl
+theorem acl_agreement_offences_preagreement_info_depends_on_prescribedMatters :
+    (acl_agreement_offences_preagreement_info true true true false = false) ∧
+      acl_agreement_offences_preagreement_info true true true true = true := by constructor <;> rfl
+theorem acl_agreement_offences_preagreement_info_rejecting_assignment :
+    acl_agreement_offences_preagreement_info false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. An agreement made in the presence of dealer and consumer requires the information in writing.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision A—Negotiating unsolicited consumer agreements / section 173 Informing person of termination period etc. / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 35f8469434a41bcffc66dfce291d09430ae3bd07d2b85c892fabfa700f27c562. -/
+def acl_agreement_offences_presence_writing (bothPresent writtenInformation : Bool) : Bool :=
+  ((!bothPresent) || writtenInformation)
+theorem acl_agreement_offences_presence_writing_satisfying_assignment :
+    acl_agreement_offences_presence_writing false false = true := rfl
+theorem acl_agreement_offences_presence_writing_depends_on_bothPresent :
+    (acl_agreement_offences_presence_writing false false = true) ∧
+      acl_agreement_offences_presence_writing true false = false := by constructor <;> rfl
+theorem acl_agreement_offences_presence_writing_depends_on_writtenInformation :
+    (acl_agreement_offences_presence_writing true false = false) ∧
+      acl_agreement_offences_presence_writing true true = true := by constructor <;> rfl
+theorem acl_agreement_offences_presence_writing_rejecting_assignment :
+    acl_agreement_offences_presence_writing true false = false := rfl
+
+/- Reviewed on 2026-12-19. For a telephone agreement, information is given by telephone and subsequently in writing.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision A—Negotiating unsolicited consumer agreements / section 173 Informing person of termination period etc. / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 35f8469434a41bcffc66dfce291d09430ae3bd07d2b85c892fabfa700f27c562. -/
+def acl_agreement_offences_telephone_information (telephone phoneInformation subsequentWriting : Bool) : Bool :=
+  ((!telephone) || (phoneInformation && subsequentWriting))
+theorem acl_agreement_offences_telephone_information_satisfying_assignment :
+    acl_agreement_offences_telephone_information false false false = true := rfl
+theorem acl_agreement_offences_telephone_information_depends_on_telephone :
+    (acl_agreement_offences_telephone_information false false false = true) ∧
+      acl_agreement_offences_telephone_information true false false = false := by constructor <;> rfl
+theorem acl_agreement_offences_telephone_information_depends_on_phoneInformation :
+    (acl_agreement_offences_telephone_information true false true = false) ∧
+      acl_agreement_offences_telephone_information true true true = true := by constructor <;> rfl
+theorem acl_agreement_offences_telephone_information_depends_on_subsequentWriting :
+    (acl_agreement_offences_telephone_information true true false = false) ∧
+      acl_agreement_offences_telephone_information true true true = true := by constructor <;> rfl
+theorem acl_agreement_offences_telephone_information_rejecting_assignment :
+    acl_agreement_offences_telephone_information true false false = false := rfl
+
+/- Reviewed on 2026-12-19. All applicable information and prescribed form and manner requirements must be met.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision A—Negotiating unsolicited consumer agreements / section 173 Informing person of termination period etc. / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 35f8469434a41bcffc66dfce291d09430ae3bd07d2b85c892fabfa700f27c562. -/
+def acl_agreement_offences_information_compliance (preagreement presenceWriting telephoneInformation formWayCompliant : Bool) : Bool :=
+  (preagreement && presenceWriting && telephoneInformation && formWayCompliant)
+theorem acl_agreement_offences_information_compliance_satisfying_assignment :
+    acl_agreement_offences_information_compliance true true true true = true := rfl
+theorem acl_agreement_offences_information_compliance_depends_on_preagreement :
+    (acl_agreement_offences_information_compliance false true true true = false) ∧
+      acl_agreement_offences_information_compliance true true true true = true := by constructor <;> rfl
+theorem acl_agreement_offences_information_compliance_depends_on_presenceWriting :
+    (acl_agreement_offences_information_compliance true false true true = false) ∧
+      acl_agreement_offences_information_compliance true true true true = true := by constructor <;> rfl
+theorem acl_agreement_offences_information_compliance_depends_on_telephoneInformation :
+    (acl_agreement_offences_information_compliance true true false true = false) ∧
+      acl_agreement_offences_information_compliance true true true true = true := by constructor <;> rfl
+theorem acl_agreement_offences_information_compliance_depends_on_formWayCompliant :
+    (acl_agreement_offences_information_compliance true true true false = false) ∧
+      acl_agreement_offences_information_compliance true true true true = true := by constructor <;> rfl
+theorem acl_agreement_offences_information_compliance_rejecting_assignment :
+    acl_agreement_offences_information_compliance false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. A dealer making an unsolicited agreement meets this screen if a required information condition fails.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision A—Negotiating unsolicited consumer agreements / section 173 Informing person of termination period etc. / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 35f8469434a41bcffc66dfce291d09430ae3bd07d2b85c892fabfa700f27c562. -/
+def acl_agreement_offences_dealer_offence (dealerMakesAgreement informationComplies : Bool) : Bool :=
+  (dealerMakesAgreement && (!informationComplies))
+theorem acl_agreement_offences_dealer_offence_satisfying_assignment :
+    acl_agreement_offences_dealer_offence true false = true := rfl
+theorem acl_agreement_offences_dealer_offence_depends_on_dealerMakesAgreement :
+    (acl_agreement_offences_dealer_offence false false = false) ∧
+      acl_agreement_offences_dealer_offence true false = true := by constructor <;> rfl
+theorem acl_agreement_offences_dealer_offence_depends_on_informationComplies :
+    (acl_agreement_offences_dealer_offence true false = true) ∧
+      acl_agreement_offences_dealer_offence true true = false := by constructor <;> rfl
+theorem acl_agreement_offences_dealer_offence_rejecting_assignment :
+    acl_agreement_offences_dealer_offence false false = false := rfl
+
+/- Reviewed on 2026-12-19. The supplier is also taken to contravene subsection 1 when the dealer contravenes it and is not the supplier.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision A—Negotiating unsolicited consumer agreements / section 173 Informing person of termination period etc. / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 35f8469434a41bcffc66dfce291d09430ae3bd07d2b85c892fabfa700f27c562. -/
+def acl_agreement_offences_supplier_deeming (dealerContravenes dealerNotSupplier : Bool) : Bool :=
+  (dealerContravenes && dealerNotSupplier)
+theorem acl_agreement_offences_supplier_deeming_satisfying_assignment :
+    acl_agreement_offences_supplier_deeming true true = true := rfl
+theorem acl_agreement_offences_supplier_deeming_depends_on_dealerContravenes :
+    (acl_agreement_offences_supplier_deeming false true = false) ∧
+      acl_agreement_offences_supplier_deeming true true = true := by constructor <;> rfl
+theorem acl_agreement_offences_supplier_deeming_depends_on_dealerNotSupplier :
+    (acl_agreement_offences_supplier_deeming true false = false) ∧
+      acl_agreement_offences_supplier_deeming true true = true := by constructor <;> rfl
+theorem acl_agreement_offences_supplier_deeming_rejecting_assignment :
+    acl_agreement_offences_supplier_deeming false false = false := rfl
+
+/- Reviewed on 2026-12-19. The specified corporate penalty is $50,000.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision A—Negotiating unsolicited consumer agreements / section 173 Informing person of termination period etc. / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 35f8469434a41bcffc66dfce291d09430ae3bd07d2b85c892fabfa700f27c562. -/
+def acl_agreement_offences_corporate_173 (bodyCorporate : Bool) : Bool :=
+  bodyCorporate
+theorem acl_agreement_offences_corporate_173_satisfying_assignment :
+    acl_agreement_offences_corporate_173 true = true := rfl
+theorem acl_agreement_offences_corporate_173_depends_on_bodyCorporate :
+    (acl_agreement_offences_corporate_173 false = false) ∧
+      acl_agreement_offences_corporate_173 true = true := by constructor <;> rfl
+theorem acl_agreement_offences_corporate_173_rejecting_assignment :
+    acl_agreement_offences_corporate_173 false = false := rfl
+
+/- Reviewed on 2026-12-19. The specified non-corporate penalty is $10,000.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision A—Negotiating unsolicited consumer agreements / section 173 Informing person of termination period etc. / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 35f8469434a41bcffc66dfce291d09430ae3bd07d2b85c892fabfa700f27c562. -/
+def acl_agreement_offences_individual_173 (bodyCorporate : Bool) : Bool :=
+  (!bodyCorporate)
+theorem acl_agreement_offences_individual_173_satisfying_assignment :
+    acl_agreement_offences_individual_173 false = true := rfl
+theorem acl_agreement_offences_individual_173_depends_on_bodyCorporate :
+    (acl_agreement_offences_individual_173 false = true) ∧
+      acl_agreement_offences_individual_173 true = false := by constructor <;> rfl
+theorem acl_agreement_offences_individual_173_rejecting_assignment :
+    acl_agreement_offences_individual_173 true = false := rfl
+
+/- Reviewed on 2026-12-19. For a non-telephone agreement the negotiating dealer must give the consumer a copy immediately after signing.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision B—Requirements for unsolicited consumer agreements etc. / section 174 Requirement to give document to the consumer / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: fc8251f2a39c0a2bbfa3647ae2f1fe6307f765e9f8d153b7e190913af1e73dae. -/
+def acl_agreement_offences_nontelephone_offence (negotiatingDealer telephone immediateCopy : Bool) : Bool :=
+  (negotiatingDealer && (!telephone) && (!immediateCopy))
+theorem acl_agreement_offences_nontelephone_offence_satisfying_assignment :
+    acl_agreement_offences_nontelephone_offence true false false = true := rfl
+theorem acl_agreement_offences_nontelephone_offence_depends_on_negotiatingDealer :
+    (acl_agreement_offences_nontelephone_offence false false false = false) ∧
+      acl_agreement_offences_nontelephone_offence true false false = true := by constructor <;> rfl
+theorem acl_agreement_offences_nontelephone_offence_depends_on_telephone :
+    (acl_agreement_offences_nontelephone_offence true false false = true) ∧
+      acl_agreement_offences_nontelephone_offence true true false = false := by constructor <;> rfl
+theorem acl_agreement_offences_nontelephone_offence_depends_on_immediateCopy :
+    (acl_agreement_offences_nontelephone_offence true false false = true) ∧
+      acl_agreement_offences_nontelephone_offence true false true = false := by constructor <;> rfl
+theorem acl_agreement_offences_nontelephone_offence_rejecting_assignment :
+    acl_agreement_offences_nontelephone_offence false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The ordinary period is five business days after agreement, extended by a longer period agreed by the parties.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision B—Requirements for unsolicited consumer agreements etc. / section 174 Requirement to give document to the consumer / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: fc8251f2a39c0a2bbfa3647ae2f1fe6307f765e9f8d153b7e190913af1e73dae. -/
+def acl_agreement_offences_period (withinFiveBusinessDays longerAgreed withinAgreedPeriod : Bool) : Bool :=
+  (withinFiveBusinessDays || (longerAgreed && withinAgreedPeriod))
+theorem acl_agreement_offences_period_satisfying_assignment :
+    acl_agreement_offences_period false true true = true := rfl
+theorem acl_agreement_offences_period_depends_on_withinFiveBusinessDays :
+    (acl_agreement_offences_period false false false = false) ∧
+      acl_agreement_offences_period true false false = true := by constructor <;> rfl
+theorem acl_agreement_offences_period_depends_on_longerAgreed :
+    (acl_agreement_offences_period false false true = false) ∧
+      acl_agreement_offences_period false true true = true := by constructor <;> rfl
+theorem acl_agreement_offences_period_depends_on_withinAgreedPeriod :
+    (acl_agreement_offences_period false true false = false) ∧
+      acl_agreement_offences_period false true true = true := by constructor <;> rfl
+theorem acl_agreement_offences_period_rejecting_assignment :
+    acl_agreement_offences_period false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The document may be given personally or by post, or electronically with consumer consent.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision B—Requirements for unsolicited consumer agreements etc. / section 174 Requirement to give document to the consumer / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: fc8251f2a39c0a2bbfa3647ae2f1fe6307f765e9f8d153b7e190913af1e73dae. -/
+def acl_agreement_offences_delivery_method (personally post electronic electronicConsent : Bool) : Bool :=
+  (personally || post || (electronic && electronicConsent))
+theorem acl_agreement_offences_delivery_method_satisfying_assignment :
+    acl_agreement_offences_delivery_method false false true true = true := rfl
+theorem acl_agreement_offences_delivery_method_depends_on_personally :
+    (acl_agreement_offences_delivery_method false false false false = false) ∧
+      acl_agreement_offences_delivery_method true false false false = true := by constructor <;> rfl
+theorem acl_agreement_offences_delivery_method_depends_on_post :
+    (acl_agreement_offences_delivery_method false false false false = false) ∧
+      acl_agreement_offences_delivery_method false true false false = true := by constructor <;> rfl
+theorem acl_agreement_offences_delivery_method_depends_on_electronic :
+    (acl_agreement_offences_delivery_method false false false true = false) ∧
+      acl_agreement_offences_delivery_method false false true true = true := by constructor <;> rfl
+theorem acl_agreement_offences_delivery_method_depends_on_electronicConsent :
+    (acl_agreement_offences_delivery_method false false true false = false) ∧
+      acl_agreement_offences_delivery_method false false true true = true := by constructor <;> rfl
+theorem acl_agreement_offences_delivery_method_rejecting_assignment :
+    acl_agreement_offences_delivery_method false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. For a telephone agreement the dealer must give an agreement document evidencing the agreement within the applicable period by a permitted method.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision B—Requirements for unsolicited consumer agreements etc. / section 174 Requirement to give document to the consumer / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: fc8251f2a39c0a2bbfa3647ae2f1fe6307f765e9f8d153b7e190913af1e73dae. -/
+def acl_agreement_offences_telephone_offence (negotiatingDealer telephone evidencingDocument inPeriod validMethod : Bool) : Bool :=
+  (negotiatingDealer && telephone && (!(evidencingDocument && inPeriod && validMethod)))
+theorem acl_agreement_offences_telephone_offence_satisfying_assignment :
+    acl_agreement_offences_telephone_offence true true false false false = true := rfl
+theorem acl_agreement_offences_telephone_offence_depends_on_negotiatingDealer :
+    (acl_agreement_offences_telephone_offence false true false false false = false) ∧
+      acl_agreement_offences_telephone_offence true true false false false = true := by constructor <;> rfl
+theorem acl_agreement_offences_telephone_offence_depends_on_telephone :
+    (acl_agreement_offences_telephone_offence true false false false false = false) ∧
+      acl_agreement_offences_telephone_offence true true false false false = true := by constructor <;> rfl
+theorem acl_agreement_offences_telephone_offence_depends_on_evidencingDocument :
+    (acl_agreement_offences_telephone_offence true true false true true = true) ∧
+      acl_agreement_offences_telephone_offence true true true true true = false := by constructor <;> rfl
+theorem acl_agreement_offences_telephone_offence_depends_on_inPeriod :
+    (acl_agreement_offences_telephone_offence true true true false true = true) ∧
+      acl_agreement_offences_telephone_offence true true true true true = false := by constructor <;> rfl
+theorem acl_agreement_offences_telephone_offence_depends_on_validMethod :
+    (acl_agreement_offences_telephone_offence true true true true false = true) ∧
+      acl_agreement_offences_telephone_offence true true true true true = false := by constructor <;> rfl
+theorem acl_agreement_offences_telephone_offence_rejecting_assignment :
+    acl_agreement_offences_telephone_offence false false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The specified corporate penalty is $50,000.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision B—Requirements for unsolicited consumer agreements etc. / section 174 Requirement to give document to the consumer / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: fc8251f2a39c0a2bbfa3647ae2f1fe6307f765e9f8d153b7e190913af1e73dae. -/
+def acl_agreement_offences_corporate_174 (bodyCorporate : Bool) : Bool :=
+  bodyCorporate
+theorem acl_agreement_offences_corporate_174_satisfying_assignment :
+    acl_agreement_offences_corporate_174 true = true := rfl
+theorem acl_agreement_offences_corporate_174_depends_on_bodyCorporate :
+    (acl_agreement_offences_corporate_174 false = false) ∧
+      acl_agreement_offences_corporate_174 true = true := by constructor <;> rfl
+theorem acl_agreement_offences_corporate_174_rejecting_assignment :
+    acl_agreement_offences_corporate_174 false = false := rfl
+
+/- Reviewed on 2026-12-19. The specified non-corporate penalty is $10,000.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision B—Requirements for unsolicited consumer agreements etc. / section 174 Requirement to give document to the consumer / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: fc8251f2a39c0a2bbfa3647ae2f1fe6307f765e9f8d153b7e190913af1e73dae. -/
+def acl_agreement_offences_individual_174 (bodyCorporate : Bool) : Bool :=
+  (!bodyCorporate)
+theorem acl_agreement_offences_individual_174_satisfying_assignment :
+    acl_agreement_offences_individual_174 false = true := rfl
+theorem acl_agreement_offences_individual_174_depends_on_bodyCorporate :
+    (acl_agreement_offences_individual_174 false = true) ∧
+      acl_agreement_offences_individual_174 true = false := by constructor <;> rfl
+theorem acl_agreement_offences_individual_174_rejecting_assignment :
+    acl_agreement_offences_individual_174 true = false := rfl
+
 def acl_s3_goods_routes_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
     match inputs with
@@ -29151,5 +29598,281 @@ theorem acl_transaction_offences_individual_171_input_assignments_are_distinct :
 theorem acl_transaction_offences_individual_171_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
 theorem acl_transaction_offences_individual_171_truth_table_true_count : booleanTrueCount acl_transaction_offences_individual_171_truth_table = 1 := by decide
 theorem acl_transaction_offences_individual_171_truth_table_false_count : booleanFalseCount acl_transaction_offences_individual_171_truth_table = 1 := by decide
+
+def acl_agreement_offences_requester_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [occupier, authorisedOccupierAgent, prospectiveConsumer] =>
+        acl_agreement_offences_requester occupier authorisedOccupierAgent prospectiveConsumer
+    | _ => false)
+theorem acl_agreement_offences_requester_truth_table_row_count : acl_agreement_offences_requester_truth_table.length = 8 := by simp [acl_agreement_offences_requester_truth_table, booleanAssignments_length]
+theorem acl_agreement_offences_requester_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_agreement_offences_requester_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_agreement_offences_requester_truth_table_true_count : booleanTrueCount acl_agreement_offences_requester_truth_table = 7 := by decide
+theorem acl_agreement_offences_requester_truth_table_false_count : booleanFalseCount acl_agreement_offences_requester_truth_table = 1 := by decide
+
+def acl_agreement_offences_leave_offence_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [dealerCallAtPremises, negotiationPurpose, validRequest, leftImmediately] =>
+        acl_agreement_offences_leave_offence dealerCallAtPremises negotiationPurpose validRequest leftImmediately
+    | _ => false)
+theorem acl_agreement_offences_leave_offence_truth_table_row_count : acl_agreement_offences_leave_offence_truth_table.length = 16 := by simp [acl_agreement_offences_leave_offence_truth_table, booleanAssignments_length]
+theorem acl_agreement_offences_leave_offence_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_agreement_offences_leave_offence_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_agreement_offences_leave_offence_truth_table_true_count : booleanTrueCount acl_agreement_offences_leave_offence_truth_table = 1 := by decide
+theorem acl_agreement_offences_leave_offence_truth_table_false_count : booleanFalseCount acl_agreement_offences_leave_offence_truth_table = 15 := by decide
+
+def acl_agreement_offences_contact_window_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [afterRequest, withinThirtyDays] =>
+        acl_agreement_offences_contact_window afterRequest withinThirtyDays
+    | _ => false)
+theorem acl_agreement_offences_contact_window_truth_table_row_count : acl_agreement_offences_contact_window_truth_table.length = 4 := by simp [acl_agreement_offences_contact_window_truth_table, booleanAssignments_length]
+theorem acl_agreement_offences_contact_window_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_agreement_offences_contact_window_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_agreement_offences_contact_window_truth_table_true_count : booleanTrueCount acl_agreement_offences_contact_window_truth_table = 1 := by decide
+theorem acl_agreement_offences_contact_window_truth_table_false_count : booleanFalseCount acl_agreement_offences_contact_window_truth_table = 3 := by decide
+
+def acl_agreement_offences_recontact_offence_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [consumerRequested, contactPurpose, inWindow] =>
+        acl_agreement_offences_recontact_offence consumerRequested contactPurpose inWindow
+    | _ => false)
+theorem acl_agreement_offences_recontact_offence_truth_table_row_count : acl_agreement_offences_recontact_offence_truth_table.length = 8 := by simp [acl_agreement_offences_recontact_offence_truth_table, booleanAssignments_length]
+theorem acl_agreement_offences_recontact_offence_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_agreement_offences_recontact_offence_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_agreement_offences_recontact_offence_truth_table_true_count : booleanTrueCount acl_agreement_offences_recontact_offence_truth_table = 1 := by decide
+theorem acl_agreement_offences_recontact_offence_truth_table_false_count : booleanFalseCount acl_agreement_offences_recontact_offence_truth_table = 7 := by decide
+
+def acl_agreement_offences_supplier_extension_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [dealerNotSupplier, supplier, supplierAgent] =>
+        acl_agreement_offences_supplier_extension dealerNotSupplier supplier supplierAgent
+    | _ => false)
+theorem acl_agreement_offences_supplier_extension_truth_table_row_count : acl_agreement_offences_supplier_extension_truth_table.length = 8 := by simp [acl_agreement_offences_supplier_extension_truth_table, booleanAssignments_length]
+theorem acl_agreement_offences_supplier_extension_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_agreement_offences_supplier_extension_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_agreement_offences_supplier_extension_truth_table_true_count : booleanTrueCount acl_agreement_offences_supplier_extension_truth_table = 3 := by decide
+theorem acl_agreement_offences_supplier_extension_truth_table_false_count : booleanFalseCount acl_agreement_offences_supplier_extension_truth_table = 5 := by decide
+
+def acl_agreement_offences_dealer_exception_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [dealerNotSupplier, otherSupplierContact] =>
+        acl_agreement_offences_dealer_exception dealerNotSupplier otherSupplierContact
+    | _ => false)
+theorem acl_agreement_offences_dealer_exception_truth_table_row_count : acl_agreement_offences_dealer_exception_truth_table.length = 4 := by simp [acl_agreement_offences_dealer_exception_truth_table, booleanAssignments_length]
+theorem acl_agreement_offences_dealer_exception_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_agreement_offences_dealer_exception_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_agreement_offences_dealer_exception_truth_table_true_count : booleanTrueCount acl_agreement_offences_dealer_exception_truth_table = 1 := by decide
+theorem acl_agreement_offences_dealer_exception_truth_table_false_count : booleanFalseCount acl_agreement_offences_dealer_exception_truth_table = 3 := by decide
+
+def acl_agreement_offences_recontact_applies_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [rawRecontact, dealerException] =>
+        acl_agreement_offences_recontact_applies rawRecontact dealerException
+    | _ => false)
+theorem acl_agreement_offences_recontact_applies_truth_table_row_count : acl_agreement_offences_recontact_applies_truth_table.length = 4 := by simp [acl_agreement_offences_recontact_applies_truth_table, booleanAssignments_length]
+theorem acl_agreement_offences_recontact_applies_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_agreement_offences_recontact_applies_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_agreement_offences_recontact_applies_truth_table_true_count : booleanTrueCount acl_agreement_offences_recontact_applies_truth_table = 1 := by decide
+theorem acl_agreement_offences_recontact_applies_truth_table_false_count : booleanFalseCount acl_agreement_offences_recontact_applies_truth_table = 3 := by decide
+
+def acl_agreement_offences_corporate_172_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [bodyCorporate] =>
+        acl_agreement_offences_corporate_172 bodyCorporate
+    | _ => false)
+theorem acl_agreement_offences_corporate_172_truth_table_row_count : acl_agreement_offences_corporate_172_truth_table.length = 2 := by simp [acl_agreement_offences_corporate_172_truth_table, booleanAssignments_length]
+theorem acl_agreement_offences_corporate_172_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_agreement_offences_corporate_172_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_agreement_offences_corporate_172_truth_table_true_count : booleanTrueCount acl_agreement_offences_corporate_172_truth_table = 1 := by decide
+theorem acl_agreement_offences_corporate_172_truth_table_false_count : booleanFalseCount acl_agreement_offences_corporate_172_truth_table = 1 := by decide
+
+def acl_agreement_offences_individual_172_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [bodyCorporate] =>
+        acl_agreement_offences_individual_172 bodyCorporate
+    | _ => false)
+theorem acl_agreement_offences_individual_172_truth_table_row_count : acl_agreement_offences_individual_172_truth_table.length = 2 := by simp [acl_agreement_offences_individual_172_truth_table, booleanAssignments_length]
+theorem acl_agreement_offences_individual_172_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_agreement_offences_individual_172_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_agreement_offences_individual_172_truth_table_true_count : booleanTrueCount acl_agreement_offences_individual_172_truth_table = 1 := by decide
+theorem acl_agreement_offences_individual_172_truth_table_false_count : booleanFalseCount acl_agreement_offences_individual_172_truth_table = 1 := by decide
+
+def acl_agreement_offences_preagreement_info_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [beforeAgreement, terminationRight, exerciseMethod, prescribedMatters] =>
+        acl_agreement_offences_preagreement_info beforeAgreement terminationRight exerciseMethod prescribedMatters
+    | _ => false)
+theorem acl_agreement_offences_preagreement_info_truth_table_row_count : acl_agreement_offences_preagreement_info_truth_table.length = 16 := by simp [acl_agreement_offences_preagreement_info_truth_table, booleanAssignments_length]
+theorem acl_agreement_offences_preagreement_info_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_agreement_offences_preagreement_info_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_agreement_offences_preagreement_info_truth_table_true_count : booleanTrueCount acl_agreement_offences_preagreement_info_truth_table = 1 := by decide
+theorem acl_agreement_offences_preagreement_info_truth_table_false_count : booleanFalseCount acl_agreement_offences_preagreement_info_truth_table = 15 := by decide
+
+def acl_agreement_offences_presence_writing_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [bothPresent, writtenInformation] =>
+        acl_agreement_offences_presence_writing bothPresent writtenInformation
+    | _ => false)
+theorem acl_agreement_offences_presence_writing_truth_table_row_count : acl_agreement_offences_presence_writing_truth_table.length = 4 := by simp [acl_agreement_offences_presence_writing_truth_table, booleanAssignments_length]
+theorem acl_agreement_offences_presence_writing_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_agreement_offences_presence_writing_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_agreement_offences_presence_writing_truth_table_true_count : booleanTrueCount acl_agreement_offences_presence_writing_truth_table = 3 := by decide
+theorem acl_agreement_offences_presence_writing_truth_table_false_count : booleanFalseCount acl_agreement_offences_presence_writing_truth_table = 1 := by decide
+
+def acl_agreement_offences_telephone_information_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [telephone, phoneInformation, subsequentWriting] =>
+        acl_agreement_offences_telephone_information telephone phoneInformation subsequentWriting
+    | _ => false)
+theorem acl_agreement_offences_telephone_information_truth_table_row_count : acl_agreement_offences_telephone_information_truth_table.length = 8 := by simp [acl_agreement_offences_telephone_information_truth_table, booleanAssignments_length]
+theorem acl_agreement_offences_telephone_information_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_agreement_offences_telephone_information_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_agreement_offences_telephone_information_truth_table_true_count : booleanTrueCount acl_agreement_offences_telephone_information_truth_table = 5 := by decide
+theorem acl_agreement_offences_telephone_information_truth_table_false_count : booleanFalseCount acl_agreement_offences_telephone_information_truth_table = 3 := by decide
+
+def acl_agreement_offences_information_compliance_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [preagreement, presenceWriting, telephoneInformation, formWayCompliant] =>
+        acl_agreement_offences_information_compliance preagreement presenceWriting telephoneInformation formWayCompliant
+    | _ => false)
+theorem acl_agreement_offences_information_compliance_truth_table_row_count : acl_agreement_offences_information_compliance_truth_table.length = 16 := by simp [acl_agreement_offences_information_compliance_truth_table, booleanAssignments_length]
+theorem acl_agreement_offences_information_compliance_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_agreement_offences_information_compliance_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_agreement_offences_information_compliance_truth_table_true_count : booleanTrueCount acl_agreement_offences_information_compliance_truth_table = 1 := by decide
+theorem acl_agreement_offences_information_compliance_truth_table_false_count : booleanFalseCount acl_agreement_offences_information_compliance_truth_table = 15 := by decide
+
+def acl_agreement_offences_dealer_offence_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [dealerMakesAgreement, informationComplies] =>
+        acl_agreement_offences_dealer_offence dealerMakesAgreement informationComplies
+    | _ => false)
+theorem acl_agreement_offences_dealer_offence_truth_table_row_count : acl_agreement_offences_dealer_offence_truth_table.length = 4 := by simp [acl_agreement_offences_dealer_offence_truth_table, booleanAssignments_length]
+theorem acl_agreement_offences_dealer_offence_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_agreement_offences_dealer_offence_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_agreement_offences_dealer_offence_truth_table_true_count : booleanTrueCount acl_agreement_offences_dealer_offence_truth_table = 1 := by decide
+theorem acl_agreement_offences_dealer_offence_truth_table_false_count : booleanFalseCount acl_agreement_offences_dealer_offence_truth_table = 3 := by decide
+
+def acl_agreement_offences_supplier_deeming_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [dealerContravenes, dealerNotSupplier] =>
+        acl_agreement_offences_supplier_deeming dealerContravenes dealerNotSupplier
+    | _ => false)
+theorem acl_agreement_offences_supplier_deeming_truth_table_row_count : acl_agreement_offences_supplier_deeming_truth_table.length = 4 := by simp [acl_agreement_offences_supplier_deeming_truth_table, booleanAssignments_length]
+theorem acl_agreement_offences_supplier_deeming_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_agreement_offences_supplier_deeming_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_agreement_offences_supplier_deeming_truth_table_true_count : booleanTrueCount acl_agreement_offences_supplier_deeming_truth_table = 1 := by decide
+theorem acl_agreement_offences_supplier_deeming_truth_table_false_count : booleanFalseCount acl_agreement_offences_supplier_deeming_truth_table = 3 := by decide
+
+def acl_agreement_offences_corporate_173_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [bodyCorporate] =>
+        acl_agreement_offences_corporate_173 bodyCorporate
+    | _ => false)
+theorem acl_agreement_offences_corporate_173_truth_table_row_count : acl_agreement_offences_corporate_173_truth_table.length = 2 := by simp [acl_agreement_offences_corporate_173_truth_table, booleanAssignments_length]
+theorem acl_agreement_offences_corporate_173_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_agreement_offences_corporate_173_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_agreement_offences_corporate_173_truth_table_true_count : booleanTrueCount acl_agreement_offences_corporate_173_truth_table = 1 := by decide
+theorem acl_agreement_offences_corporate_173_truth_table_false_count : booleanFalseCount acl_agreement_offences_corporate_173_truth_table = 1 := by decide
+
+def acl_agreement_offences_individual_173_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [bodyCorporate] =>
+        acl_agreement_offences_individual_173 bodyCorporate
+    | _ => false)
+theorem acl_agreement_offences_individual_173_truth_table_row_count : acl_agreement_offences_individual_173_truth_table.length = 2 := by simp [acl_agreement_offences_individual_173_truth_table, booleanAssignments_length]
+theorem acl_agreement_offences_individual_173_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_agreement_offences_individual_173_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_agreement_offences_individual_173_truth_table_true_count : booleanTrueCount acl_agreement_offences_individual_173_truth_table = 1 := by decide
+theorem acl_agreement_offences_individual_173_truth_table_false_count : booleanFalseCount acl_agreement_offences_individual_173_truth_table = 1 := by decide
+
+def acl_agreement_offences_nontelephone_offence_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [negotiatingDealer, telephone, immediateCopy] =>
+        acl_agreement_offences_nontelephone_offence negotiatingDealer telephone immediateCopy
+    | _ => false)
+theorem acl_agreement_offences_nontelephone_offence_truth_table_row_count : acl_agreement_offences_nontelephone_offence_truth_table.length = 8 := by simp [acl_agreement_offences_nontelephone_offence_truth_table, booleanAssignments_length]
+theorem acl_agreement_offences_nontelephone_offence_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_agreement_offences_nontelephone_offence_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_agreement_offences_nontelephone_offence_truth_table_true_count : booleanTrueCount acl_agreement_offences_nontelephone_offence_truth_table = 1 := by decide
+theorem acl_agreement_offences_nontelephone_offence_truth_table_false_count : booleanFalseCount acl_agreement_offences_nontelephone_offence_truth_table = 7 := by decide
+
+def acl_agreement_offences_period_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [withinFiveBusinessDays, longerAgreed, withinAgreedPeriod] =>
+        acl_agreement_offences_period withinFiveBusinessDays longerAgreed withinAgreedPeriod
+    | _ => false)
+theorem acl_agreement_offences_period_truth_table_row_count : acl_agreement_offences_period_truth_table.length = 8 := by simp [acl_agreement_offences_period_truth_table, booleanAssignments_length]
+theorem acl_agreement_offences_period_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_agreement_offences_period_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_agreement_offences_period_truth_table_true_count : booleanTrueCount acl_agreement_offences_period_truth_table = 5 := by decide
+theorem acl_agreement_offences_period_truth_table_false_count : booleanFalseCount acl_agreement_offences_period_truth_table = 3 := by decide
+
+def acl_agreement_offences_delivery_method_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [personally, post, electronic, electronicConsent] =>
+        acl_agreement_offences_delivery_method personally post electronic electronicConsent
+    | _ => false)
+theorem acl_agreement_offences_delivery_method_truth_table_row_count : acl_agreement_offences_delivery_method_truth_table.length = 16 := by simp [acl_agreement_offences_delivery_method_truth_table, booleanAssignments_length]
+theorem acl_agreement_offences_delivery_method_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_agreement_offences_delivery_method_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_agreement_offences_delivery_method_truth_table_true_count : booleanTrueCount acl_agreement_offences_delivery_method_truth_table = 13 := by decide
+theorem acl_agreement_offences_delivery_method_truth_table_false_count : booleanFalseCount acl_agreement_offences_delivery_method_truth_table = 3 := by decide
+
+def acl_agreement_offences_telephone_offence_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [negotiatingDealer, telephone, evidencingDocument, inPeriod, validMethod] =>
+        acl_agreement_offences_telephone_offence negotiatingDealer telephone evidencingDocument inPeriod validMethod
+    | _ => false)
+theorem acl_agreement_offences_telephone_offence_truth_table_row_count : acl_agreement_offences_telephone_offence_truth_table.length = 32 := by simp [acl_agreement_offences_telephone_offence_truth_table, booleanAssignments_length]
+theorem acl_agreement_offences_telephone_offence_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem acl_agreement_offences_telephone_offence_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem acl_agreement_offences_telephone_offence_truth_table_true_count : booleanTrueCount acl_agreement_offences_telephone_offence_truth_table = 7 := by decide
+theorem acl_agreement_offences_telephone_offence_truth_table_false_count : booleanFalseCount acl_agreement_offences_telephone_offence_truth_table = 25 := by decide
+
+def acl_agreement_offences_corporate_174_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [bodyCorporate] =>
+        acl_agreement_offences_corporate_174 bodyCorporate
+    | _ => false)
+theorem acl_agreement_offences_corporate_174_truth_table_row_count : acl_agreement_offences_corporate_174_truth_table.length = 2 := by simp [acl_agreement_offences_corporate_174_truth_table, booleanAssignments_length]
+theorem acl_agreement_offences_corporate_174_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_agreement_offences_corporate_174_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_agreement_offences_corporate_174_truth_table_true_count : booleanTrueCount acl_agreement_offences_corporate_174_truth_table = 1 := by decide
+theorem acl_agreement_offences_corporate_174_truth_table_false_count : booleanFalseCount acl_agreement_offences_corporate_174_truth_table = 1 := by decide
+
+def acl_agreement_offences_individual_174_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [bodyCorporate] =>
+        acl_agreement_offences_individual_174 bodyCorporate
+    | _ => false)
+theorem acl_agreement_offences_individual_174_truth_table_row_count : acl_agreement_offences_individual_174_truth_table.length = 2 := by simp [acl_agreement_offences_individual_174_truth_table, booleanAssignments_length]
+theorem acl_agreement_offences_individual_174_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_agreement_offences_individual_174_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_agreement_offences_individual_174_truth_table_true_count : booleanTrueCount acl_agreement_offences_individual_174_truth_table = 1 := by decide
+theorem acl_agreement_offences_individual_174_truth_table_false_count : booleanFalseCount acl_agreement_offences_individual_174_truth_table = 1 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

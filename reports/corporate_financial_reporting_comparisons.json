@@ -1,0 +1,148 @@
+{
+  "drafts_sha256": "11762cbc4345ca37c4926bee46272313f7622b6a72bc906046601653f6983148",
+  "pins_sha256": "c4f07cd78eb508ce24fcf1fd1aad843f6ac113b776478d1b687e148d7f3243cf",
+  "model_sha256": "9f1a98475e1d0d032bf39b59ff968c51258c81667b37e156fdbbc419272d4e36",
+  "comparisons": [
+    {
+      "section": "292_2",
+      "status": "compared",
+      "assignments": 32,
+      "disagreements": 6,
+      "witnesses": [
+        {
+          "inputs": {
+            "direction_293": false,
+            "direction_294": true,
+            "foreign_control": false,
+            "consolidated": false,
+            "has_csf": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "inputs": {
+            "direction_293": false,
+            "direction_294": true,
+            "foreign_control": false,
+            "consolidated": true,
+            "has_csf": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "inputs": {
+            "direction_293": false,
+            "direction_294": true,
+            "foreign_control": true,
+            "consolidated": true,
+            "has_csf": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "inputs": {
+            "direction_293": true,
+            "direction_294": false,
+            "foreign_control": false,
+            "consolidated": false,
+            "has_csf": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "inputs": {
+            "direction_293": true,
+            "direction_294": false,
+            "foreign_control": false,
+            "consolidated": true,
+            "has_csf": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "inputs": {
+            "direction_293": true,
+            "direction_294": false,
+            "foreign_control": true,
+            "consolidated": true,
+            "has_csf": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "section": "296_1A",
+      "status": "compared",
+      "assignments": 8,
+      "disagreements": 0,
+      "witnesses": []
+    },
+    {
+      "section": "301_2",
+      "status": "compared",
+      "assignments": 32,
+      "disagreements": 4,
+      "witnesses": [
+        {
+          "inputs": {
+            "only_csf_or_293": true,
+            "has_csf": false,
+            "below_threshold": false,
+            "direction_293": true,
+            "asks_audit": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "inputs": {
+            "only_csf_or_293": true,
+            "has_csf": false,
+            "below_threshold": true,
+            "direction_293": true,
+            "asks_audit": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "inputs": {
+            "only_csf_or_293": true,
+            "has_csf": true,
+            "below_threshold": true,
+            "direction_293": false,
+            "asks_audit": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "inputs": {
+            "only_csf_or_293": true,
+            "has_csf": true,
+            "below_threshold": true,
+            "direction_293": false,
+            "asks_audit": true
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "section": "319_2",
+      "status": "compared",
+      "assignments": 4,
+      "disagreements": 0,
+      "witnesses": []
+    }
+  ],
+  "limits": "Selected Boolean screens only. Drafts remain unreviewed."
+}

@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "summary": {
-    "reports": 208,
-    "counted_rows": 1473,
-    "assignments": 32293,
-    "disagreements": 9771,
-    "reports_with_disagreements": 161,
+    "reports": 209,
+    "counted_rows": 1477,
+    "assignments": 32369,
+    "disagreements": 9781,
+    "reports_with_disagreements": 162,
     "uncounted_rows": 269,
     "unbound_rows": 29,
     "unsupported_containers": 0
@@ -1372,6 +1372,30 @@
           "label": "110K",
           "assignments": 4,
           "disagreements": 2
+        }
+      ],
+      "container": "list"
+    },
+    {
+      "file": "corporate_financial_reporting_comparisons.json",
+      "sha256": "f93d4f4d028cb2b0eeef272b97667eea7b91239c36a440e98306c635434bb07b",
+      "counted_rows": 4,
+      "assignments": 76,
+      "disagreements": 10,
+      "uncounted_rows": 0,
+      "unbound_rows": 0,
+      "disagreement_rows": [
+        {
+          "row": 1,
+          "label": "292_2",
+          "assignments": 32,
+          "disagreements": 6
+        },
+        {
+          "row": 3,
+          "label": "301_2",
+          "assignments": 32,
+          "disagreements": 4
         }
       ],
       "container": "list"

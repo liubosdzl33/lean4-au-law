@@ -662,5 +662,13 @@
     "model_path": "LeanAuLaw/Commonwealth/PrivacySmallBusiness.lean",
     "label": "Privacy small business scope",
     "short_label": "Small business"
+  },
+  {
+    "source_key": "corporations-act-2001",
+    "version_id": "C2026C00545",
+    "source_pins": "data/corporate_financial_reporting_source.json",
+    "model_path": "LeanAuLaw/Commonwealth/CorporateFinancialReporting.lean",
+    "label": "Corporate financial reporting",
+    "short_label": "Reporting"
   }
 ]

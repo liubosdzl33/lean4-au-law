@@ -1,0 +1,475 @@
+{
+  "config": {
+    "source_key": "corporations-act-2001",
+    "version_id": "C2026C00545",
+    "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+    "model": "qwen3:8b",
+    "jobs": {
+      "292_2": {
+        "focus": "2",
+        "task": "Screen annual report requirements for a small proprietary company.",
+        "inputs": [
+          "direction_293",
+          "direction_294",
+          "foreign_control",
+          "consolidated",
+          "has_csf"
+        ]
+      },
+      "296_1A": {
+        "focus": "1A",
+        "task": "Screen the specified standards exemption for a small proprietary company.",
+        "inputs": [
+          "response_293",
+          "specified_exempt",
+          "has_csf"
+        ]
+      },
+      "301_2": {
+        "focus": "2",
+        "task": "Screen the audit exemption for a small proprietary company.",
+        "inputs": [
+          "only_csf_or_293",
+          "has_csf",
+          "below_threshold",
+          "direction_293",
+          "asks_audit"
+        ]
+      },
+      "319_2": {
+        "focus": "2",
+        "task": "Screen the lodgment exemption for a small proprietary company under paragraph (a).",
+        "inputs": [
+          "direction_293_or_294",
+          "has_csf"
+        ]
+      }
+    }
+  },
+  "drafts": {
+    "292_2": {
+      "binding": {
+        "section": "292_2",
+        "focus": "2",
+        "start": 666,
+        "end": 1284,
+        "sha256": "f1068eef4f512bbe855f5d3bca518cadea0237ffebdc33974679bf644bf34b32"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 4345.46,
+            "prompt_sha256": "7b89d0d0f267591709668d297cf894d305d075625e5a3a0d3f8c6f5846cb5861",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 519,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 305,
+            "load_duration_ns": 129510999,
+            "input_vocabulary": [
+              "direction_293",
+              "direction_294",
+              "foreign_control",
+              "consolidated",
+              "has_csf"
+            ]
+          },
+          "error": "input does not affect the predicate: foreign_control"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 3117.81,
+            "prompt_sha256": "d122fb3792b6372f941e92ff1269122a51e05ef0bd64c11cab30f655f16b4765",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 801,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 229,
+            "load_duration_ns": 130523964,
+            "input_vocabulary": [
+              "direction_293",
+              "direction_294",
+              "foreign_control",
+              "consolidated",
+              "has_csf"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "screen_annual_report_requirements",
+        "meaning": "true means the small proprietary company must prepare the financial report and directors’ report",
+        "inputs": [
+          "direction_293",
+          "direction_294",
+          "foreign_control",
+          "consolidated",
+          "has_csf"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "direction_293",
+              "value": true
+            },
+            {
+              "input": "direction_294",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "foreign_control",
+              "value": true
+            },
+            {
+              "input": "consolidated",
+              "value": false
+            }
+          ],
+          [
+            {
+              "input": "has_csf",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "does not model the definition of 'small proprietary company'",
+          "does not model the definition of 'foreign company'",
+          "does not model the definition of 'CSF shareholders'",
+          "does not model the definition of 'consolidated'",
+          "does not model the definition of 'registered foreign company'",
+          "does not model the definition of 'company, registered scheme or disclosing entity'"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "direction_293"
+              },
+              {
+                "var": "direction_294"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "foreign_control"
+              },
+              {
+                "not": {
+                  "var": "consolidated"
+                }
+              }
+            ]
+          },
+          {
+            "var": "has_csf"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 328,
+        "sha256": "fe2ea7a414246125bc3a3f55a93a3ecbf5c3ed16c2e1680acb272602680fff9c",
+        "truth_table_rows": 32,
+        "true_rows": 23,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_screen_annual_report_requirements (arg_direction_293 arg_direction_294 arg_foreign_control arg_consolidated arg_has_csf : Bool) : Bool :=\n  ((arg_direction_293 && arg_direction_294) || (arg_foreign_control && (!arg_consolidated)) || arg_has_csf)\ntheorem candidate_screen_annual_report_requirements_has_true_case : candidate_screen_annual_report_requirements false false false false true = true := by decide\ntheorem candidate_screen_annual_report_requirements_has_false_case : candidate_screen_annual_report_requirements false false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "296_1A": {
+      "binding": {
+        "section": "296_1A",
+        "focus": "1A",
+        "start": 174,
+        "end": 650,
+        "sha256": "bdb01cfb23b163ca142dbf9c90519980f5d624d6fcd75d5e2322bc52f603ba01"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2237.35,
+            "prompt_sha256": "498a68401bfead3c6d6b1b61bc6d5c2d748c3811d023f8c68eccf6f3c77c11de",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 463,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 203,
+            "load_duration_ns": 129976704,
+            "input_vocabulary": [
+              "response_293",
+              "specified_exempt",
+              "has_csf"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "screen_specified_standards_exemption",
+        "meaning": "true means the small proprietary company is exempt from complying with particular accounting standards under subsection 1A of section 296",
+        "inputs": [
+          "response_293",
+          "specified_exempt",
+          "has_csf"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "response_293",
+              "value": true
+            },
+            {
+              "input": "specified_exempt",
+              "value": true
+            },
+            {
+              "input": "has_csf",
+              "value": false
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "does not model the application of subsection (1) of section 296",
+          "does not model the definition of 'small proprietary company'",
+          "does not model the full text of paragraph 292(2)(c)"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "response_293"
+          },
+          {
+            "var": "specified_exempt"
+          },
+          {
+            "not": {
+              "var": "has_csf"
+            }
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 328,
+        "sha256": "60ccc2c7736da1d60273e3a491d775b24f6884272ce82b76f1f6f5d15ea774e0",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_screen_specified_standards_exemption (arg_response_293 arg_specified_exempt arg_has_csf : Bool) : Bool :=\n  (arg_response_293 && arg_specified_exempt && (!arg_has_csf))\ntheorem candidate_screen_specified_standards_exemption_has_true_case : candidate_screen_specified_standards_exemption true true false = true := by decide\ntheorem candidate_screen_specified_standards_exemption_has_false_case : candidate_screen_specified_standards_exemption false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "301_2": {
+      "binding": {
+        "section": "301_2",
+        "focus": "2",
+        "start": 276,
+        "end": 953,
+        "sha256": "aebd608223b0a9e6b38d91626ce4365422461c4560594f8c58564f5d239bf51f"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2332.57,
+            "prompt_sha256": "4bfcc03e81cc1ee01c58b51ec18ebd1e5528e7060cd3450ec8d67743479da650",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 560,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 214,
+            "load_duration_ns": 131137966,
+            "input_vocabulary": [
+              "only_csf_or_293",
+              "has_csf",
+              "below_threshold",
+              "direction_293",
+              "asks_audit"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "screen_audit_exemption",
+        "meaning": "true means the audit exemption applies for a small proprietary company",
+        "inputs": [
+          "only_csf_or_293",
+          "has_csf",
+          "below_threshold",
+          "direction_293",
+          "asks_audit"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "only_csf_or_293",
+              "value": true
+            },
+            {
+              "input": "has_csf",
+              "value": true
+            },
+            {
+              "input": "below_threshold",
+              "value": true
+            },
+            {
+              "input": "direction_293",
+              "value": true
+            },
+            {
+              "input": "asks_audit",
+              "value": false
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "the legal interpretation of 'CSF shareholders' and 'CSF audit threshold' is not modeled",
+          "the interaction between subsections is not fully captured"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "only_csf_or_293"
+          },
+          {
+            "var": "has_csf"
+          },
+          {
+            "var": "below_threshold"
+          },
+          {
+            "var": "direction_293"
+          },
+          {
+            "not": {
+              "var": "asks_audit"
+            }
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 207,
+        "sha256": "d9e81a3bd1c80ac1de43962e4b6645b2d09b2084fd09339a4793b753646aad3b",
+        "truth_table_rows": 32,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_screen_audit_exemption (arg_only_csf_or_293 arg_has_csf arg_below_threshold arg_direction_293 arg_asks_audit : Bool) : Bool :=\n  (arg_only_csf_or_293 && arg_has_csf && arg_below_threshold && arg_direction_293 && (!arg_asks_audit))\ntheorem candidate_screen_audit_exemption_has_true_case : candidate_screen_audit_exemption true true true true false = true := by decide\ntheorem candidate_screen_audit_exemption_has_false_case : candidate_screen_audit_exemption false false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "319_2": {
+      "binding": {
+        "section": "319_2",
+        "focus": "2",
+        "start": 948,
+        "end": 1425,
+        "sha256": "799e2f2ca11a8079d425bea16369a5a28dbf5842aa0113fa17906e6b0d55128e"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2541.06,
+            "prompt_sha256": "46c765df3c036473bfa5dab384bfa51f7e128157bdb579918a1143c067218c64",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 486,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 212,
+            "load_duration_ns": 128508748,
+            "input_vocabulary": [
+              "direction_293_or_294",
+              "has_csf"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "screen_lodgment_exemption_small_company",
+        "meaning": "true means the small proprietary company is exempt from lodgment under subsection (2)(a) of section 319",
+        "inputs": [
+          "direction_293_or_294",
+          "has_csf"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "direction_293_or_294",
+              "value": true
+            },
+            {
+              "input": "has_csf",
+              "value": false
+            }
+          ]
+        ],
+        "evidence": "L2, L3, L4",
+        "limitations": [
+          "does not model the application of paragraph 292(2)(c) in other contexts",
+          "does not model the distinction between small proprietary company and small company limited by guarantee",
+          "does not model the application of subsection (1) in relation to the exemption"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "direction_293_or_294"
+          },
+          {
+            "not": {
+              "var": "has_csf"
+            }
+          }
+        ]
+      },
+      "evidence": {
+        "start": 38,
+        "end": 200,
+        "sha256": "aa838760f11f3e2a3dfd5cae19f1270014333e0bc40834f25b953ccd5dfebcf0",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L2",
+          "L3",
+          "L4"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_screen_lodgment_exemption_small_company (arg_direction_293_or_294 arg_has_csf : Bool) : Bool :=\n  (arg_direction_293_or_294 && (!arg_has_csf))\ntheorem candidate_screen_lodgment_exemption_small_company_has_true_case : candidate_screen_lodgment_exemption_small_company true false = true := by decide\ntheorem candidate_screen_lodgment_exemption_small_company_has_false_case : candidate_screen_lodgment_exemption_small_company false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

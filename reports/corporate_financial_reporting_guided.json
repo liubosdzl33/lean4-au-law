@@ -1,0 +1,837 @@
+{
+  "pins": {
+    "base_sha256": "11762cbc4345ca37c4926bee46272313f7622b6a72bc906046601653f6983148",
+    "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+    "model": "qwen3:8b"
+  },
+  "attempts": {
+    "292_2": [
+      {
+        "candidate": {
+          "name": "screen_annual_report_requirements",
+          "meaning": "true means the small proprietary company must prepare the financial report and directors’ report",
+          "inputs": [
+            "direction_293",
+            "direction_294",
+            "foreign_control",
+            "consolidated",
+            "has_csf"
+          ],
+          "any_of": [
+            [
+              {
+                "input": "direction_293",
+                "value": true
+              },
+              {
+                "input": "direction_294",
+                "value": true
+              }
+            ],
+            [
+              {
+                "input": "foreign_control",
+                "value": true
+              },
+              {
+                "input": "consolidated",
+                "value": false
+              }
+            ],
+            [
+              {
+                "input": "has_csf",
+                "value": true
+              }
+            ]
+          ],
+          "evidence": "L1, L2, L3",
+          "limitations": [
+            "does not model the definition of 'small proprietary company'",
+            "does not model the definition of 'foreign company'",
+            "does not model the definition of 'CSF shareholders'",
+            "does not model the definition of 'consolidated'",
+            "does not model the definition of 'registered foreign company'",
+            "does not model the definition of 'company, registered scheme or disclosing entity'"
+          ]
+        },
+        "usage": {
+          "elapsed_ms": 2702.77,
+          "prompt_sha256": "1fb30015e12368b51c2ff81c8d25ded4f9f7c8eb930820daabadeec8592a9534",
+          "prompt_variant": "boolean-exact-inputs-v1",
+          "prompt_tokens": 804,
+          "prompt_cached_tokens": null,
+          "generated_tokens": 249,
+          "load_duration_ns": 130835844,
+          "input_vocabulary": [
+            "direction_293",
+            "direction_294",
+            "foreign_control",
+            "consolidated",
+            "has_csf"
+          ]
+        },
+        "evaluation": {
+          "formula": {
+            "or": [
+              {
+                "and": [
+                  {
+                    "var": "direction_293"
+                  },
+                  {
+                    "var": "direction_294"
+                  }
+                ]
+              },
+              {
+                "and": [
+                  {
+                    "var": "foreign_control"
+                  },
+                  {
+                    "not": {
+                      "var": "consolidated"
+                    }
+                  }
+                ]
+              },
+              {
+                "var": "has_csf"
+              }
+            ]
+          },
+          "evidence": {
+            "start": 0,
+            "end": 328,
+            "sha256": "fe2ea7a414246125bc3a3f55a93a3ecbf5c3ed16c2e1680acb272602680fff9c",
+            "truth_table_rows": 32,
+            "true_rows": 23,
+            "line_ids": [
+              "L1",
+              "L2",
+              "L3"
+            ]
+          },
+          "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_screen_annual_report_requirements (arg_direction_293 arg_direction_294 arg_foreign_control arg_consolidated arg_has_csf : Bool) : Bool :=\n  ((arg_direction_293 && arg_direction_294) || (arg_foreign_control && (!arg_consolidated)) || arg_has_csf)\ntheorem candidate_screen_annual_report_requirements_has_true_case : candidate_screen_annual_report_requirements false false false false true = true := by decide\ntheorem candidate_screen_annual_report_requirements_has_false_case : candidate_screen_annual_report_requirements false false false false false = false := by decide\nend LeanAuLawCandidate\n",
+          "assignments": 32,
+          "disagreements": 6,
+          "witnesses": [
+            {
+              "inputs": {
+                "direction_293": false,
+                "direction_294": true,
+                "foreign_control": false,
+                "consolidated": false,
+                "has_csf": false
+              },
+              "draft": false,
+              "reference": true
+            },
+            {
+              "inputs": {
+                "direction_293": false,
+                "direction_294": true,
+                "foreign_control": false,
+                "consolidated": true,
+                "has_csf": false
+              },
+              "draft": false,
+              "reference": true
+            },
+            {
+              "inputs": {
+                "direction_293": false,
+                "direction_294": true,
+                "foreign_control": true,
+                "consolidated": true,
+                "has_csf": false
+              },
+              "draft": false,
+              "reference": true
+            },
+            {
+              "inputs": {
+                "direction_293": true,
+                "direction_294": false,
+                "foreign_control": false,
+                "consolidated": false,
+                "has_csf": false
+              },
+              "draft": false,
+              "reference": true
+            },
+            {
+              "inputs": {
+                "direction_293": true,
+                "direction_294": false,
+                "foreign_control": false,
+                "consolidated": true,
+                "has_csf": false
+              },
+              "draft": false,
+              "reference": true
+            },
+            {
+              "inputs": {
+                "direction_293": true,
+                "direction_294": false,
+                "foreign_control": true,
+                "consolidated": true,
+                "has_csf": false
+              },
+              "draft": false,
+              "reference": true
+            }
+          ]
+        }
+      },
+      {
+        "candidate": {
+          "name": "screen_annual_report_requirements",
+          "meaning": "true means the small proprietary company must prepare the financial report and directors’ report",
+          "inputs": [
+            "direction_293",
+            "direction_294",
+            "foreign_control",
+            "consolidated",
+            "has_csf"
+          ],
+          "any_of": [
+            [
+              {
+                "input": "direction_293",
+                "value": true
+              },
+              {
+                "input": "direction_294",
+                "value": true
+              }
+            ],
+            [
+              {
+                "input": "foreign_control",
+                "value": true
+              },
+              {
+                "input": "consolidated",
+                "value": false
+              }
+            ],
+            [
+              {
+                "input": "has_csf",
+                "value": true
+              }
+            ]
+          ],
+          "evidence": "L1, L2, L3",
+          "limitations": [
+            "does not model the definition of 'small proprietary company'",
+            "does not model the definition of 'foreign company'",
+            "does not model the definition of 'CSF shareholders'",
+            "does not model the definition of 'consolidated'",
+            "does not model the definition of 'registered foreign company'",
+            "does not model the definition of 'company, registered scheme or disclosing entity'"
+          ]
+        },
+        "usage": {
+          "elapsed_ms": 2622.17,
+          "prompt_sha256": "1fb30015e12368b51c2ff81c8d25ded4f9f7c8eb930820daabadeec8592a9534",
+          "prompt_variant": "boolean-exact-inputs-v1",
+          "prompt_tokens": 804,
+          "prompt_cached_tokens": null,
+          "generated_tokens": 249,
+          "load_duration_ns": 137015831,
+          "input_vocabulary": [
+            "direction_293",
+            "direction_294",
+            "foreign_control",
+            "consolidated",
+            "has_csf"
+          ]
+        },
+        "evaluation": {
+          "formula": {
+            "or": [
+              {
+                "and": [
+                  {
+                    "var": "direction_293"
+                  },
+                  {
+                    "var": "direction_294"
+                  }
+                ]
+              },
+              {
+                "and": [
+                  {
+                    "var": "foreign_control"
+                  },
+                  {
+                    "not": {
+                      "var": "consolidated"
+                    }
+                  }
+                ]
+              },
+              {
+                "var": "has_csf"
+              }
+            ]
+          },
+          "evidence": {
+            "start": 0,
+            "end": 328,
+            "sha256": "fe2ea7a414246125bc3a3f55a93a3ecbf5c3ed16c2e1680acb272602680fff9c",
+            "truth_table_rows": 32,
+            "true_rows": 23,
+            "line_ids": [
+              "L1",
+              "L2",
+              "L3"
+            ]
+          },
+          "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_screen_annual_report_requirements (arg_direction_293 arg_direction_294 arg_foreign_control arg_consolidated arg_has_csf : Bool) : Bool :=\n  ((arg_direction_293 && arg_direction_294) || (arg_foreign_control && (!arg_consolidated)) || arg_has_csf)\ntheorem candidate_screen_annual_report_requirements_has_true_case : candidate_screen_annual_report_requirements false false false false true = true := by decide\ntheorem candidate_screen_annual_report_requirements_has_false_case : candidate_screen_annual_report_requirements false false false false false = false := by decide\nend LeanAuLawCandidate\n",
+          "assignments": 32,
+          "disagreements": 6,
+          "witnesses": [
+            {
+              "inputs": {
+                "direction_293": false,
+                "direction_294": true,
+                "foreign_control": false,
+                "consolidated": false,
+                "has_csf": false
+              },
+              "draft": false,
+              "reference": true
+            },
+            {
+              "inputs": {
+                "direction_293": false,
+                "direction_294": true,
+                "foreign_control": false,
+                "consolidated": true,
+                "has_csf": false
+              },
+              "draft": false,
+              "reference": true
+            },
+            {
+              "inputs": {
+                "direction_293": false,
+                "direction_294": true,
+                "foreign_control": true,
+                "consolidated": true,
+                "has_csf": false
+              },
+              "draft": false,
+              "reference": true
+            },
+            {
+              "inputs": {
+                "direction_293": true,
+                "direction_294": false,
+                "foreign_control": false,
+                "consolidated": false,
+                "has_csf": false
+              },
+              "draft": false,
+              "reference": true
+            },
+            {
+              "inputs": {
+                "direction_293": true,
+                "direction_294": false,
+                "foreign_control": false,
+                "consolidated": true,
+                "has_csf": false
+              },
+              "draft": false,
+              "reference": true
+            },
+            {
+              "inputs": {
+                "direction_293": true,
+                "direction_294": false,
+                "foreign_control": true,
+                "consolidated": true,
+                "has_csf": false
+              },
+              "draft": false,
+              "reference": true
+            }
+          ]
+        }
+      }
+    ],
+    "301_2": [
+      {
+        "candidate": {
+          "name": "screen_audit_exemption",
+          "meaning": "true means the audit exemption applies for a small proprietary company",
+          "inputs": [
+            "only_csf_or_293",
+            "has_csf",
+            "below_threshold",
+            "direction_293",
+            "asks_audit"
+          ],
+          "any_of": [
+            [
+              {
+                "input": "only_csf_or_293",
+                "value": true
+              },
+              {
+                "input": "has_csf",
+                "value": true
+              },
+              {
+                "input": "below_threshold",
+                "value": true
+              },
+              {
+                "input": "direction_293",
+                "value": true
+              },
+              {
+                "input": "asks_audit",
+                "value": false
+              }
+            ],
+            [
+              {
+                "input": "only_csf_or_293",
+                "value": true
+              },
+              {
+                "input": "has_csf",
+                "value": true
+              },
+              {
+                "input": "below_threshold",
+                "value": true
+              },
+              {
+                "input": "direction_293",
+                "value": true
+              },
+              {
+                "input": "asks_audit",
+                "value": false
+              }
+            ],
+            [
+              {
+                "input": "only_csf_or_293",
+                "value": true
+              },
+              {
+                "input": "has_csf",
+                "value": true
+              },
+              {
+                "input": "below_threshold",
+                "value": true
+              },
+              {
+                "input": "direction_293",
+                "value": true
+              },
+              {
+                "input": "asks_audit",
+                "value": false
+              }
+            ]
+          ],
+          "evidence": "L1, L2, L3",
+          "limitations": [
+            "the legal interpretation of 'CSF shareholders' and 'CSF audit threshold' is not modeled",
+            "the interaction between subsections is not fully captured"
+          ]
+        },
+        "usage": {
+          "elapsed_ms": 3656.85,
+          "prompt_sha256": "505942f760f525715b857454fc06b8e17ccb3c4f347c9db427bee5e85cddf75f",
+          "prompt_variant": "boolean-exact-inputs-v1",
+          "prompt_tokens": 818,
+          "prompt_cached_tokens": null,
+          "generated_tokens": 324,
+          "load_duration_ns": 139088211,
+          "input_vocabulary": [
+            "only_csf_or_293",
+            "has_csf",
+            "below_threshold",
+            "direction_293",
+            "asks_audit"
+          ]
+        },
+        "evaluation": {
+          "formula": {
+            "or": [
+              {
+                "and": [
+                  {
+                    "var": "only_csf_or_293"
+                  },
+                  {
+                    "var": "has_csf"
+                  },
+                  {
+                    "var": "below_threshold"
+                  },
+                  {
+                    "var": "direction_293"
+                  },
+                  {
+                    "not": {
+                      "var": "asks_audit"
+                    }
+                  }
+                ]
+              },
+              {
+                "and": [
+                  {
+                    "var": "only_csf_or_293"
+                  },
+                  {
+                    "var": "has_csf"
+                  },
+                  {
+                    "var": "below_threshold"
+                  },
+                  {
+                    "var": "direction_293"
+                  },
+                  {
+                    "not": {
+                      "var": "asks_audit"
+                    }
+                  }
+                ]
+              },
+              {
+                "and": [
+                  {
+                    "var": "only_csf_or_293"
+                  },
+                  {
+                    "var": "has_csf"
+                  },
+                  {
+                    "var": "below_threshold"
+                  },
+                  {
+                    "var": "direction_293"
+                  },
+                  {
+                    "not": {
+                      "var": "asks_audit"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "evidence": {
+            "start": 0,
+            "end": 207,
+            "sha256": "d9e81a3bd1c80ac1de43962e4b6645b2d09b2084fd09339a4793b753646aad3b",
+            "truth_table_rows": 32,
+            "true_rows": 1,
+            "line_ids": [
+              "L1",
+              "L2",
+              "L3"
+            ]
+          },
+          "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_screen_audit_exemption (arg_only_csf_or_293 arg_has_csf arg_below_threshold arg_direction_293 arg_asks_audit : Bool) : Bool :=\n  ((arg_only_csf_or_293 && arg_has_csf && arg_below_threshold && arg_direction_293 && (!arg_asks_audit)) || (arg_only_csf_or_293 && arg_has_csf && arg_below_threshold && arg_direction_293 && (!arg_asks_audit)) || (arg_only_csf_or_293 && arg_has_csf && arg_below_threshold && arg_direction_293 && (!arg_asks_audit)))\ntheorem candidate_screen_audit_exemption_has_true_case : candidate_screen_audit_exemption true true true true false = true := by decide\ntheorem candidate_screen_audit_exemption_has_false_case : candidate_screen_audit_exemption false false false false false = false := by decide\nend LeanAuLawCandidate\n",
+          "assignments": 32,
+          "disagreements": 4,
+          "witnesses": [
+            {
+              "inputs": {
+                "only_csf_or_293": true,
+                "has_csf": false,
+                "below_threshold": false,
+                "direction_293": true,
+                "asks_audit": false
+              },
+              "draft": false,
+              "reference": true
+            },
+            {
+              "inputs": {
+                "only_csf_or_293": true,
+                "has_csf": false,
+                "below_threshold": true,
+                "direction_293": true,
+                "asks_audit": false
+              },
+              "draft": false,
+              "reference": true
+            },
+            {
+              "inputs": {
+                "only_csf_or_293": true,
+                "has_csf": true,
+                "below_threshold": true,
+                "direction_293": false,
+                "asks_audit": false
+              },
+              "draft": false,
+              "reference": true
+            },
+            {
+              "inputs": {
+                "only_csf_or_293": true,
+                "has_csf": true,
+                "below_threshold": true,
+                "direction_293": false,
+                "asks_audit": true
+              },
+              "draft": false,
+              "reference": true
+            }
+          ]
+        }
+      },
+      {
+        "candidate": {
+          "name": "screen_audit_exemption",
+          "meaning": "true means the audit exemption applies for a small proprietary company",
+          "inputs": [
+            "only_csf_or_293",
+            "has_csf",
+            "below_threshold",
+            "direction_293",
+            "asks_audit"
+          ],
+          "any_of": [
+            [
+              {
+                "input": "only_csf_or_293",
+                "value": true
+              },
+              {
+                "input": "has_csf",
+                "value": true
+              },
+              {
+                "input": "below_threshold",
+                "value": true
+              },
+              {
+                "input": "direction_293",
+                "value": true
+              },
+              {
+                "input": "asks_audit",
+                "value": false
+              }
+            ],
+            [
+              {
+                "input": "only_csf_or_293",
+                "value": true
+              },
+              {
+                "input": "has_csf",
+                "value": true
+              },
+              {
+                "input": "below_threshold",
+                "value": true
+              },
+              {
+                "input": "direction_293",
+                "value": true
+              },
+              {
+                "input": "asks_audit",
+                "value": false
+              }
+            ],
+            [
+              {
+                "input": "only_csf_or_293",
+                "value": true
+              },
+              {
+                "input": "has_csf",
+                "value": true
+              },
+              {
+                "input": "below_threshold",
+                "value": true
+              },
+              {
+                "input": "direction_293",
+                "value": true
+              },
+              {
+                "input": "asks_audit",
+                "value": false
+              }
+            ]
+          ],
+          "evidence": "L1, L2, L3",
+          "limitations": [
+            "the legal interpretation of 'CSF shareholders' and 'CSF audit threshold' is not modeled",
+            "the interaction between subsections is not fully captured"
+          ]
+        },
+        "usage": {
+          "elapsed_ms": 3690.16,
+          "prompt_sha256": "aadc2584d538069181783e356aa025589057a667b8ea0f7d2df9850903010fc8",
+          "prompt_variant": "boolean-exact-inputs-v1",
+          "prompt_tokens": 958,
+          "prompt_cached_tokens": null,
+          "generated_tokens": 324,
+          "load_duration_ns": 128893953,
+          "input_vocabulary": [
+            "only_csf_or_293",
+            "has_csf",
+            "below_threshold",
+            "direction_293",
+            "asks_audit"
+          ]
+        },
+        "evaluation": {
+          "formula": {
+            "or": [
+              {
+                "and": [
+                  {
+                    "var": "only_csf_or_293"
+                  },
+                  {
+                    "var": "has_csf"
+                  },
+                  {
+                    "var": "below_threshold"
+                  },
+                  {
+                    "var": "direction_293"
+                  },
+                  {
+                    "not": {
+                      "var": "asks_audit"
+                    }
+                  }
+                ]
+              },
+              {
+                "and": [
+                  {
+                    "var": "only_csf_or_293"
+                  },
+                  {
+                    "var": "has_csf"
+                  },
+                  {
+                    "var": "below_threshold"
+                  },
+                  {
+                    "var": "direction_293"
+                  },
+                  {
+                    "not": {
+                      "var": "asks_audit"
+                    }
+                  }
+                ]
+              },
+              {
+                "and": [
+                  {
+                    "var": "only_csf_or_293"
+                  },
+                  {
+                    "var": "has_csf"
+                  },
+                  {
+                    "var": "below_threshold"
+                  },
+                  {
+                    "var": "direction_293"
+                  },
+                  {
+                    "not": {
+                      "var": "asks_audit"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "evidence": {
+            "start": 0,
+            "end": 207,
+            "sha256": "d9e81a3bd1c80ac1de43962e4b6645b2d09b2084fd09339a4793b753646aad3b",
+            "truth_table_rows": 32,
+            "true_rows": 1,
+            "line_ids": [
+              "L1",
+              "L2",
+              "L3"
+            ]
+          },
+          "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_screen_audit_exemption (arg_only_csf_or_293 arg_has_csf arg_below_threshold arg_direction_293 arg_asks_audit : Bool) : Bool :=\n  ((arg_only_csf_or_293 && arg_has_csf && arg_below_threshold && arg_direction_293 && (!arg_asks_audit)) || (arg_only_csf_or_293 && arg_has_csf && arg_below_threshold && arg_direction_293 && (!arg_asks_audit)) || (arg_only_csf_or_293 && arg_has_csf && arg_below_threshold && arg_direction_293 && (!arg_asks_audit)))\ntheorem candidate_screen_audit_exemption_has_true_case : candidate_screen_audit_exemption true true true true false = true := by decide\ntheorem candidate_screen_audit_exemption_has_false_case : candidate_screen_audit_exemption false false false false false = false := by decide\nend LeanAuLawCandidate\n",
+          "assignments": 32,
+          "disagreements": 4,
+          "witnesses": [
+            {
+              "inputs": {
+                "only_csf_or_293": true,
+                "has_csf": false,
+                "below_threshold": false,
+                "direction_293": true,
+                "asks_audit": false
+              },
+              "draft": false,
+              "reference": true
+            },
+            {
+              "inputs": {
+                "only_csf_or_293": true,
+                "has_csf": false,
+                "below_threshold": true,
+                "direction_293": true,
+                "asks_audit": false
+              },
+              "draft": false,
+              "reference": true
+            },
+            {
+              "inputs": {
+                "only_csf_or_293": true,
+                "has_csf": true,
+                "below_threshold": true,
+                "direction_293": false,
+                "asks_audit": false
+              },
+              "draft": false,
+              "reference": true
+            },
+            {
+              "inputs": {
+                "only_csf_or_293": true,
+                "has_csf": true,
+                "below_threshold": true,
+                "direction_293": false,
+                "asks_audit": true
+              },
+              "draft": false,
+              "reference": true
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

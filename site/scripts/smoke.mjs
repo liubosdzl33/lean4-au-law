@@ -488,6 +488,10 @@ try {
   await page.getByRole('searchbox', { name: 'Find in this file' }).fill('theorem waDoesNotUseMaintenanceGround');
   await page.getByRole('button', { name: 'Next match' }).click();
   await page.locator('.selected-line').getByText(/theorem waDoesNotUseMaintenanceGround/).waitFor();
+  await page.goto(base + '#/laws/corporations-act-2001%3AC2026C00545');
+  await modelLink(page, 'Reporting').click();
+  await page.locator('.source-line').getByText(/def annualRequired/).waitFor();
+  assert.equal(await page.locator('.source-tabs').getByRole('link', { name: /Corporate financial reporting/ }).innerText(), 'Reporting');
   await page.goto(base + '#/laws/privacy-act-1988%3AC2026C00555');
   await modelLink(page, 'Small business').click();
   await page.locator('.source-line').getByText(/def smallBusinessFromYears/).waitFor();

@@ -1,0 +1,166 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "156",
+  "provision_key": "v3:ef00f41e4267530cb55ccf717c9ae3e8e17824127f035b9b94a9cd36f3d001fc",
+  "provision_sha256": "5cc328c341924819a4359ece354d8031ad8db0967c4c1cb2d589ad9024c8bad6",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "156": {
+      "start": 0,
+      "end": 1108,
+      "sha256": "5cc328c341924819a4359ece354d8031ad8db0967c4c1cb2d589ad9024c8bad6"
+    },
+    "156(1)": {
+      "start": 57,
+      "end": 287,
+      "sha256": "527407a5a9865b18cfc157276516399fbbf50717f368279cacc4d98d2859b2c2"
+    },
+    "156(2)": {
+      "start": 288,
+      "end": 349,
+      "sha256": "b5ad02707048c0945e77d4db819e9e4fcdf5a22397ddaeaff49b00cd5849cb03"
+    },
+    "156(3)": {
+      "start": 350,
+      "end": 953,
+      "sha256": "785db86243cf1c0a8d9b7e7f9316150962d89dfdd6378f218f95d4b0a701ca6b"
+    },
+    "156(4)": {
+      "start": 954,
+      "end": 1108,
+      "sha256": "8da019c6e1ce635a0f5c46beb5f308bd978408a75b6b416b9e21c5481ae20c4a"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_promotion_services_matter",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "nature",
+        "characteristics",
+        "suitability",
+        "quantity"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "nature"
+          },
+          {
+            "var": "characteristics"
+          },
+          {
+            "var": "suitability"
+          },
+          {
+            "var": "quantity"
+          }
+        ]
+      },
+      "review_note": "The conduct concerns at least one listed matter for services.",
+      "passage_ids": [
+        "156(1)"
+      ]
+    },
+    {
+      "id": "acl_promotion_services_screen",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "trade",
+        "conduct",
+        "liableToMisleadPublic",
+        "listedMatter"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "trade"
+          },
+          {
+            "var": "conduct"
+          },
+          {
+            "var": "liableToMisleadPublic"
+          },
+          {
+            "var": "listedMatter"
+          }
+        ]
+      },
+      "review_note": "The trade or commerce conduct is liable to mislead the public on a listed matter for services.",
+      "passage_ids": [
+        "156(1)"
+      ]
+    },
+    {
+      "id": "acl_promotion_benefit_156",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "bodyCorporate",
+        "benefitDetermined"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "bodyCorporate"
+          },
+          {
+            "var": "benefitDetermined"
+          }
+        ]
+      },
+      "review_note": "The corporate maximum uses the greater of $100 million and three times the attributable benefit when determinable.",
+      "passage_ids": [
+        "156(3)"
+      ]
+    },
+    {
+      "id": "acl_promotion_turnover_156",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "bodyCorporate",
+        "benefitDetermined"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "bodyCorporate"
+          },
+          {
+            "not": {
+              "var": "benefitDetermined"
+            }
+          }
+        ]
+      },
+      "review_note": "If the benefit cannot be determined, the corporate maximum uses the greater of $100 million and 30 percent of adjusted breach-period turnover.",
+      "passage_ids": [
+        "156(3)"
+      ]
+    },
+    {
+      "id": "acl_promotion_individual_156",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "bodyCorporate"
+      ],
+      "formula": {
+        "not": {
+          "var": "bodyCorporate"
+        }
+      },
+      "review_note": "The maximum fine for a convicted person other than a body corporate is $2.5 million.",
+      "passage_ids": [
+        "156(4)"
+      ]
+    }
+  ]
+}

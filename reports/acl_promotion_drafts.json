@@ -1,0 +1,755 @@
+{
+  "config": {
+    "source_key": "competition-consumer-act-2010",
+    "version_id": "C2026C00486",
+    "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+    "model": "qwen3:8b",
+    "jobs": {
+      "154_1": {
+        "task": "When does the intentional free-item non-supply offence screen apply? Name intent.",
+        "inputs": [
+          "trade",
+          "offers_free_item",
+          "connected",
+          "intends_not_provide",
+          "intends_different"
+        ]
+      },
+      "154_3": {
+        "task": "When does the external cause exception apply? Name external_exception.",
+        "inputs": [
+          "external_cause",
+          "reasonable_precautions",
+          "due_diligence"
+        ]
+      },
+      "155_1": {
+        "task": "When does the goods misleading conduct screen apply? Name goods_screen.",
+        "inputs": [
+          "trade",
+          "conduct",
+          "liable_public",
+          "listed_matter"
+        ]
+      },
+      "156_1": {
+        "task": "When does the services misleading conduct screen apply? Name services_screen.",
+        "inputs": [
+          "trade",
+          "conduct",
+          "liable_public",
+          "listed_matter"
+        ]
+      }
+    }
+  },
+  "drafts": {
+    "154_1": {
+      "binding": {
+        "section": "154",
+        "focus": "1",
+        "start": 41,
+        "end": 641,
+        "sha256": "54008e639f727048f40feb4d091abc43a4ab11e652c323bedfc17eb52434bdaf"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2245.78,
+            "prompt_sha256": "437bb27d4760016794f79b40209d67b1a4677105e047cb894ab57e8b7fb2eddb",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 464,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 131,
+            "load_duration_ns": 129225594,
+            "input_vocabulary": [
+              "trade",
+              "offers_free_item",
+              "connected",
+              "intends_not_provide",
+              "intends_different"
+            ]
+          },
+          "error": "declare exactly the supplied inputs",
+          "candidate": {
+            "name": "intent",
+            "meaning": "the offer is made with the intention of not providing the rebate, gift, prize or other free item, or of not providing it as offered",
+            "inputs": [
+              "intends_not_provide",
+              "intends_different"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "intends_not_provide",
+                  "value": true
+                },
+                {
+                  "input": "intends_different",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L8",
+            "limitations": [
+              "the offer must be in trade or commerce",
+              "the offer must be connected with supply, promotion, or sale of goods/services or land"
+            ]
+          }
+        },
+        {
+          "usage": {
+            "elapsed_ms": 1339.75,
+            "prompt_sha256": "82b6086916c42ba77f5f939a184d460f6e25dede8553c99b73d20f95b4765811",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 612,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 85,
+            "load_duration_ns": 129000860,
+            "input_vocabulary": [
+              "trade",
+              "offers_free_item",
+              "connected",
+              "intends_not_provide",
+              "intends_different"
+            ]
+          },
+          "error": "declare exactly the supplied inputs",
+          "candidate": {
+            "name": "intent",
+            "meaning": "the offer is made with the intention of not providing the rebate, gift, prize or other free item",
+            "inputs": [
+              "intends_not_provide"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "intends_not_provide",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L8",
+            "limitations": [
+              "trade",
+              "offers_free_item",
+              "connected"
+            ]
+          }
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2169.24,
+            "prompt_sha256": "e7763677443a5a240d29c3a1609428e6dbecf626c5d1a09919a3e1a43a700528",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 517,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 185,
+            "load_duration_ns": 144342946,
+            "input_vocabulary": [
+              "trade",
+              "offers_free_item",
+              "connected",
+              "intends_not_provide",
+              "intends_different"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "intent",
+        "meaning": "true means the offer is made with the intention of not providing the free item or of not providing it as offered",
+        "inputs": [
+          "trade",
+          "offers_free_item",
+          "connected",
+          "intends_not_provide",
+          "intends_different"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "trade",
+              "value": true
+            },
+            {
+              "input": "offers_free_item",
+              "value": true
+            },
+            {
+              "input": "connected",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "intends_not_provide",
+              "value": true
+            },
+            {
+              "input": "intends_different",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L8",
+        "limitations": [
+          "the intent must be specific to non-supply of the free item",
+          "the offer must be in trade or commerce",
+          "the connection must be to supply, promotion, or sale of goods/services or land"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "trade"
+              },
+              {
+                "var": "offers_free_item"
+              },
+              {
+                "var": "connected"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "intends_not_provide"
+              },
+              {
+                "var": "intends_different"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 463,
+        "end": 599,
+        "sha256": "0f894dc77304d2c7451fc1ae74628ad11fffd68e7207f7c1baba3b17da9189ac",
+        "truth_table_rows": 32,
+        "true_rows": 11
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_intent (arg_trade arg_offers_free_item arg_connected arg_intends_not_provide arg_intends_different : Bool) : Bool :=\n  ((arg_trade && arg_offers_free_item && arg_connected) || (arg_intends_not_provide && arg_intends_different))\ntheorem candidate_intent_has_true_case : candidate_intent false false false true true = true := by decide\ntheorem candidate_intent_has_false_case : candidate_intent false false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "154_3": {
+      "binding": {
+        "section": "154",
+        "focus": "3",
+        "start": 1332,
+        "end": 1677,
+        "sha256": "df50e073ca27f10c3ad06703b8a8e60be8b9dd31387eceb77ad2554d83ade151"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2225.27,
+            "prompt_sha256": "a8d93415ae7385e8d897310d1447ef22e0328262e75244dd8826574cc88a4a2f",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 366,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 174,
+            "load_duration_ns": 140172423,
+            "input_vocabulary": [
+              "external_cause",
+              "reasonable_precautions",
+              "due_diligence"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "external_exception",
+        "meaning": "true means the external cause exception applies",
+        "inputs": [
+          "external_cause",
+          "reasonable_precautions",
+          "due_diligence"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "external_cause",
+              "value": true
+            },
+            {
+              "input": "reasonable_precautions",
+              "value": true
+            },
+            {
+              "input": "due_diligence",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L2, L3",
+        "limitations": [
+          "the act or omission of another person is not modeled",
+          "the cause beyond the person’s control is not modeled",
+          "the definition of reasonable precautions is not modeled",
+          "the definition of due diligence is not modeled"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "external_cause"
+          },
+          {
+            "var": "reasonable_precautions"
+          },
+          {
+            "var": "due_diligence"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 38,
+        "end": 344,
+        "sha256": "cec9735f4e7ba0990fae778cee254e88f8437980a31c3822f995da718d50d11d",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_external_exception (arg_external_cause arg_reasonable_precautions arg_due_diligence : Bool) : Bool :=\n  (arg_external_cause && arg_reasonable_precautions && arg_due_diligence)\ntheorem candidate_external_exception_has_true_case : candidate_external_exception true true true = true := by decide\ntheorem candidate_external_exception_has_false_case : candidate_external_exception false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "155_1": {
+      "binding": {
+        "section": "155",
+        "focus": "1",
+        "start": 54,
+        "end": 309,
+        "sha256": "02d9b7572319423fbbbc049bb7de3b39d43c5e8021194ad9607f0acc6575d544"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1869.58,
+            "prompt_sha256": "4d45b173060429decbefc89bfa47b7ce31ac76424398fefdfaecd69bf12eed8d",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 332,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 150,
+            "load_duration_ns": 129637829,
+            "input_vocabulary": [
+              "trade",
+              "conduct",
+              "liable_public",
+              "listed_matter"
+            ]
+          },
+          "error": "declare exactly the supplied inputs",
+          "candidate": {
+            "name": "goods_screen",
+            "meaning": "true means the conduct is misleading and occurs in trade",
+            "inputs": [
+              "trade",
+              "conduct",
+              "liable_public"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "trade",
+                  "value": true
+                },
+                {
+                  "input": "conduct",
+                  "value": true
+                },
+                {
+                  "input": "liable_public",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1",
+            "limitations": [
+              "does not model the specific nature of the misleading information",
+              "does not model the specific characteristics or quantity of goods",
+              "does not model the legal consequences of the conduct"
+            ]
+          }
+        },
+        {
+          "usage": {
+            "elapsed_ms": 1765.63,
+            "prompt_sha256": "b060b3aefc1e47da3811832672979af5944facc9822256b016e9e1268dda15f2",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 473,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 122,
+            "load_duration_ns": 131086212,
+            "input_vocabulary": [
+              "trade",
+              "conduct",
+              "liable_public",
+              "listed_matter"
+            ]
+          },
+          "error": "declare exactly the supplied inputs",
+          "candidate": {
+            "name": "goods_screen",
+            "meaning": "true means the conduct is misleading and occurs in trade",
+            "inputs": [
+              "trade",
+              "conduct",
+              "liable_public"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "trade",
+                  "value": true
+                },
+                {
+                  "input": "conduct",
+                  "value": true
+                },
+                {
+                  "input": "liable_public",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1",
+            "limitations": [
+              "does not model the specific nature of the misleading information",
+              "does not model the specific characteristics or quantity of goods",
+              "does not model the legal consequences of the conduct"
+            ]
+          }
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2353.53,
+            "prompt_sha256": "41fe4e2900e2f0bbda584abf8e27ad0e965fad171a8950c78138c199263a9aaa",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 380,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 221,
+            "load_duration_ns": 137749393,
+            "input_vocabulary": [
+              "trade",
+              "conduct",
+              "liable_public",
+              "listed_matter"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "goods_screen",
+        "meaning": "true means the goods misleading conduct screen applies",
+        "inputs": [
+          "trade",
+          "conduct",
+          "liable_public",
+          "listed_matter"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "trade",
+              "value": true
+            },
+            {
+              "input": "conduct",
+              "value": true
+            },
+            {
+              "input": "liable_public",
+              "value": true
+            },
+            {
+              "input": "listed_matter",
+              "value": false
+            }
+          ],
+          [
+            {
+              "input": "trade",
+              "value": true
+            },
+            {
+              "input": "conduct",
+              "value": true
+            },
+            {
+              "input": "liable_public",
+              "value": false
+            },
+            {
+              "input": "listed_matter",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "does not model the specific listed matters in the Act",
+          "does not model the intent or knowledge of the person",
+          "does not model the consequences or penalties"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "trade"
+              },
+              {
+                "var": "conduct"
+              },
+              {
+                "var": "liable_public"
+              },
+              {
+                "not": {
+                  "var": "listed_matter"
+                }
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "trade"
+              },
+              {
+                "var": "conduct"
+              },
+              {
+                "not": {
+                  "var": "liable_public"
+                }
+              },
+              {
+                "var": "listed_matter"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 254,
+        "sha256": "28f4c4ce84b0c84471bbdb0695fe97350779601643db3e452bb19f3b338a411d",
+        "truth_table_rows": 16,
+        "true_rows": 2
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_goods_screen (arg_trade arg_conduct arg_liable_public arg_listed_matter : Bool) : Bool :=\n  ((arg_trade && arg_conduct && arg_liable_public && (!arg_listed_matter)) || (arg_trade && arg_conduct && (!arg_liable_public) && arg_listed_matter))\ntheorem candidate_goods_screen_has_true_case : candidate_goods_screen true true false true = true := by decide\ntheorem candidate_goods_screen_has_false_case : candidate_goods_screen false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "156_1": {
+      "binding": {
+        "section": "156",
+        "focus": "1",
+        "start": 57,
+        "end": 288,
+        "sha256": "787f12b4735e24f03326a7b195ab796eff0fe73ca56813c995dc7148a1507eea"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1735.1,
+            "prompt_sha256": "253a2c6dd2af00c7212b3181e330902f83f2ec7a16722af21525a11da6505fae",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 328,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 121,
+            "load_duration_ns": 136619546,
+            "input_vocabulary": [
+              "trade",
+              "conduct",
+              "liable_public",
+              "listed_matter"
+            ]
+          },
+          "error": "declare exactly the supplied inputs",
+          "candidate": {
+            "name": "services_screen",
+            "meaning": "true means the services misleading conduct screen applies",
+            "inputs": [
+              "trade",
+              "conduct",
+              "liable_public"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "trade",
+                  "value": true
+                },
+                {
+                  "input": "conduct",
+                  "value": true
+                },
+                {
+                  "input": "liable_public",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1",
+            "limitations": [
+              "listed_matter is not modeled"
+            ]
+          }
+        },
+        {
+          "usage": {
+            "elapsed_ms": 1618.24,
+            "prompt_sha256": "ee6cab2082d42e47b234a362593eadb926765d134c19fd875fc69d09528eba26",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 440,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 109,
+            "load_duration_ns": 135766404,
+            "input_vocabulary": [
+              "trade",
+              "conduct",
+              "liable_public",
+              "listed_matter"
+            ]
+          },
+          "error": "declare exactly the supplied inputs",
+          "candidate": {
+            "name": "services_screen",
+            "meaning": "true means the services misleading conduct screen applies",
+            "inputs": [
+              "trade",
+              "conduct",
+              "liable_public"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "trade",
+                  "value": true
+                },
+                {
+                  "input": "conduct",
+                  "value": true
+                },
+                {
+                  "input": "liable_public",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1",
+            "limitations": [
+              "listed_matter is not modeled"
+            ]
+          }
+        },
+        {
+          "usage": {
+            "elapsed_ms": 1972.96,
+            "prompt_sha256": "54068d0389ed60c644b4318b6dc26f56e08884fff6fdf528ccea97d844cc79fb",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 376,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 173,
+            "load_duration_ns": 149975502,
+            "input_vocabulary": [
+              "trade",
+              "conduct",
+              "liable_public",
+              "listed_matter"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "services_screen",
+        "meaning": "true means the services misleading conduct screen applies",
+        "inputs": [
+          "trade",
+          "conduct",
+          "liable_public",
+          "listed_matter"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "trade",
+              "value": true
+            },
+            {
+              "input": "conduct",
+              "value": true
+            },
+            {
+              "input": "liable_public",
+              "value": true
+            },
+            {
+              "input": "listed_matter",
+              "value": false
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "does not model the specific nature of the services",
+          "does not model the intent or knowledge of the person engaging in conduct",
+          "does not model the consequences or penalties for the offence"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "trade"
+          },
+          {
+            "var": "conduct"
+          },
+          {
+            "var": "liable_public"
+          },
+          {
+            "not": {
+              "var": "listed_matter"
+            }
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 230,
+        "sha256": "527407a5a9865b18cfc157276516399fbbf50717f368279cacc4d98d2859b2c2",
+        "truth_table_rows": 16,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_services_screen (arg_trade arg_conduct arg_liable_public arg_listed_matter : Bool) : Bool :=\n  (arg_trade && arg_conduct && arg_liable_public && (!arg_listed_matter))\ntheorem candidate_services_screen_has_true_case : candidate_services_screen true true true false = true := by decide\ntheorem candidate_services_screen_has_false_case : candidate_services_screen false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

@@ -446,5 +446,13 @@
     "model_path": "LeanAuLaw/Commonwealth/ConsumerRepresentationOffences.lean",
     "label": "Consumer representation offences",
     "short_label": "Representations"
+  },
+  {
+    "source_key": "competition-consumer-act-2010",
+    "version_id": "C2026C00486",
+    "source_pins": "data/acl_promotion_source.json",
+    "model_path": "LeanAuLaw/Commonwealth/ConsumerPromotionOffences.lean",
+    "label": "Consumer promotions and conduct",
+    "short_label": "Promotions"
   }
 ]

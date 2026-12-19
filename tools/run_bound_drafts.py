@@ -78,7 +78,7 @@ def run_drafts(load_inputs, output, description):
                 try:
                     candidate, usage = request_candidate(args.model, source, provision, bound["focus"], excerpt,
                         task, feedback, previous_candidate=previous, refine=True, constrain_evidence=True,
-                        input_vocabulary=names)
+                        input_vocabulary=names, require_all_inputs=True)
                 except Exception as exc:
                     result["attempts"].append(dict(error=f"{type(exc).__name__}: {exc}"))
                     break

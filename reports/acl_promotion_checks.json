@@ -1,0 +1,34 @@
+{
+  "evidence_sha256": "6b84bc55ab32c028002b602ca63c23f66bb7a3b2500fa7465f86174b4bd6a482",
+  "specs_sha256": {
+    "acl_promotion_154.json": "7b949927dcb039a8df61b23824f69450ee070ee72e00dbf79a69fe7ed6f1a704",
+    "acl_promotion_155.json": "94fdab32a531bd9729a7f2d01bcdef72e2b81db4192886fdb1c331364303c4d4",
+    "acl_promotion_156.json": "97da6b096430af8a5313eb19b82094a059b5a660ab8c73c0ba3c11118a9e0d72"
+  },
+  "model_sha256": "5a97ecb68bb762fde8bbab48e416f3a2fdd4831b9cc998710e0229446c4250f4",
+  "generated_sha256": "4e1768ce21afc28e312c057b5cddf223f724992e37cc8f28dc3ed587963d19f1",
+  "cases": {
+    "offer_connection": 16,
+    "intent": 32,
+    "time_missed": 8,
+    "failure_raw": 32,
+    "external_exception": 8,
+    "replacement_exception": 4,
+    "failure_applies": 8,
+    "goods_matter": 32,
+    "services_matter": 16,
+    "goods_screen": 16,
+    "services_screen": 16,
+    "benefit_154": 4,
+    "turnover_154": 4,
+    "individual_154": 2,
+    "benefit_155": 4,
+    "turnover_155": 4,
+    "individual_155": 2,
+    "benefit_156": 4,
+    "turnover_156": 4,
+    "individual_156": 2
+  },
+  "assignments": 218,
+  "limits": "Selected ACL sections 154–156. Classifications, offence findings and penalty inputs are supplied."
+}

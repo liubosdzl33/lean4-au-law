@@ -1,0 +1,380 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "154",
+  "provision_key": "v3:951ba13fb70ea7a5b4ae0006f98c69ea14b5f9aab6a2e062bba856160699c363",
+  "provision_sha256": "735b117f07219113ceb30870b711fe9d6919da724a5200784b8bb7ffe7a8d758",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "154": {
+      "start": 0,
+      "end": 3014,
+      "sha256": "735b117f07219113ceb30870b711fe9d6919da724a5200784b8bb7ffe7a8d758"
+    },
+    "154(1)": {
+      "start": 41,
+      "end": 640,
+      "sha256": "a4a277230033f186cd85831fc643520ac8cb48710b766bbbb20a9b1d8e8db437"
+    },
+    "154(1)(a)": {
+      "start": 77,
+      "end": 169,
+      "sha256": "b61a17447033a12fd66037266823f6c9a996235d0cc7c3e84bbe35e1197efb1b"
+    },
+    "154(1)(b)": {
+      "start": 170,
+      "end": 503,
+      "sha256": "fce1217b05363271afc05716a4e3984f206fff6f9f96e4fd1d57add93ce2a868"
+    },
+    "154(1)(c)": {
+      "start": 504,
+      "end": 640,
+      "sha256": "0f894dc77304d2c7451fc1ae74628ad11fffd68e7207f7c1baba3b17da9189ac"
+    },
+    "154(2)": {
+      "start": 641,
+      "end": 1331,
+      "sha256": "12b0e726f4654af9b07365a3109630da22ebf4acebe08d336da15c52cc5e33c7"
+    },
+    "154(2)(a)": {
+      "start": 677,
+      "end": 769,
+      "sha256": "b61a17447033a12fd66037266823f6c9a996235d0cc7c3e84bbe35e1197efb1b"
+    },
+    "154(2)(b)": {
+      "start": 770,
+      "end": 1103,
+      "sha256": "fce1217b05363271afc05716a4e3984f206fff6f9f96e4fd1d57add93ce2a868"
+    },
+    "154(2)(c)": {
+      "start": 1104,
+      "end": 1331,
+      "sha256": "8a521267ba7c687adf48be9176fed59de28fabcfa76a97c631e3f27b3345e6d1"
+    },
+    "154(3)": {
+      "start": 1332,
+      "end": 1676,
+      "sha256": "322fc455bbfefb49fd12f809c305a5f131b7fad62e286117e0b438e6b4ef6741"
+    },
+    "154(4)": {
+      "start": 1677,
+      "end": 1974,
+      "sha256": "214de7acbb14fdd5650f9c2bea73ceae78f48a352c1148225e536ffdfb1ceeb4"
+    },
+    "154(5)": {
+      "start": 1975,
+      "end": 2045,
+      "sha256": "9292f772a0c1748142fec24a4193b8f4e153b72dd1d0cea70aaaebf8468c5115"
+    },
+    "154(5A)": {
+      "start": 2046,
+      "end": 2657,
+      "sha256": "0597dafcff59b2db437f98832f4852aa2fe73f6429a311044a2ccd16eacdea39"
+    },
+    "154(5B)": {
+      "start": 2658,
+      "end": 2826,
+      "sha256": "02016d6e482883026ba3323c618e4230a443d1b608269ab3dd287da4b0812674"
+    },
+    "154(6)": {
+      "start": 2827,
+      "end": 3014,
+      "sha256": "baeea74b8705014cd2bc0b0329f8863d688397ec75a8d655d381faf2d1141333"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_promotion_offer_connection",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "supplyGoods",
+        "promotionGoods",
+        "saleLand",
+        "promotionLand"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "supplyGoods"
+          },
+          {
+            "var": "promotionGoods"
+          },
+          {
+            "var": "saleLand"
+          },
+          {
+            "var": "promotionLand"
+          }
+        ]
+      },
+      "review_note": "The offer must connect to one of the specified supply, promotion or land transactions.",
+      "passage_ids": [
+        "154(1)(b)"
+      ]
+    },
+    {
+      "id": "acl_promotion_intent",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "trade",
+        "offersFreeItem",
+        "connected",
+        "intendsNotProvide",
+        "intendsNotAsOffered"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "trade"
+          },
+          {
+            "var": "offersFreeItem"
+          },
+          {
+            "var": "connected"
+          },
+          {
+            "or": [
+              {
+                "var": "intendsNotProvide"
+              },
+              {
+                "var": "intendsNotAsOffered"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The offer is made in trade or commerce with the intention of not providing the item or not providing it as offered.",
+      "passage_ids": [
+        "154(1)"
+      ]
+    },
+    {
+      "id": "acl_promotion_time_missed",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "specifiedTime",
+        "missedSpecified",
+        "missedReasonable"
+      ],
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "specifiedTime"
+              },
+              {
+                "var": "missedSpecified"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "not": {
+                  "var": "specifiedTime"
+                }
+              },
+              {
+                "var": "missedReasonable"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Use the specified time, or a reasonable time after the offer if no time was specified.",
+      "passage_ids": [
+        "154(2)(c)"
+      ]
+    },
+    {
+      "id": "acl_promotion_failure_raw",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "trade",
+        "offersFreeItem",
+        "connected",
+        "failedAsOffered",
+        "timeMissed"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "trade"
+          },
+          {
+            "var": "offersFreeItem"
+          },
+          {
+            "var": "connected"
+          },
+          {
+            "var": "failedAsOffered"
+          },
+          {
+            "var": "timeMissed"
+          }
+        ]
+      },
+      "review_note": "Failure to provide in accordance with the offer by the applicable time satisfies the raw subsection (2) elements.",
+      "passage_ids": [
+        "154(2)"
+      ]
+    },
+    {
+      "id": "acl_promotion_external_exception",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "externalCause",
+        "reasonablePrecautions",
+        "dueDiligence"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "externalCause"
+          },
+          {
+            "var": "reasonablePrecautions"
+          },
+          {
+            "var": "dueDiligence"
+          }
+        ]
+      },
+      "review_note": "The failure must be due to another person or a cause beyond control, and reasonable precautions and due diligence must both be established.",
+      "passage_ids": [
+        "154(3)"
+      ]
+    },
+    {
+      "id": "acl_promotion_replacement_exception",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "replacementOffered",
+        "replacementAgreed"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "replacementOffered"
+          },
+          {
+            "var": "replacementAgreed"
+          }
+        ]
+      },
+      "review_note": "An offered different replacement agreed to by the recipient excludes subsection (2).",
+      "passage_ids": [
+        "154(4)"
+      ]
+    },
+    {
+      "id": "acl_promotion_failure_applies",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "rawFailure",
+        "externalException",
+        "replacementException"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "rawFailure"
+          },
+          {
+            "not": {
+              "var": "externalException"
+            }
+          },
+          {
+            "not": {
+              "var": "replacementException"
+            }
+          }
+        ]
+      },
+      "review_note": "Subsections (3) and (4) exclude the subsection (2) route when their conditions hold.",
+      "passage_ids": [
+        "154(2)"
+      ]
+    },
+    {
+      "id": "acl_promotion_benefit_154",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5A",
+      "boolean_inputs": [
+        "bodyCorporate",
+        "benefitDetermined"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "bodyCorporate"
+          },
+          {
+            "var": "benefitDetermined"
+          }
+        ]
+      },
+      "review_note": "The corporate maximum uses the greater of $100 million and three times the attributable benefit when determinable.",
+      "passage_ids": [
+        "154(5A)"
+      ]
+    },
+    {
+      "id": "acl_promotion_turnover_154",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5A",
+      "boolean_inputs": [
+        "bodyCorporate",
+        "benefitDetermined"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "bodyCorporate"
+          },
+          {
+            "not": {
+              "var": "benefitDetermined"
+            }
+          }
+        ]
+      },
+      "review_note": "If the benefit cannot be determined, the corporate maximum uses the greater of $100 million and 30 percent of adjusted breach-period turnover.",
+      "passage_ids": [
+        "154(5A)"
+      ]
+    },
+    {
+      "id": "acl_promotion_individual_154",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5B",
+      "boolean_inputs": [
+        "bodyCorporate"
+      ],
+      "formula": {
+        "not": {
+          "var": "bodyCorporate"
+        }
+      },
+      "review_note": "The maximum fine for a convicted person other than a body corporate is $2.5 million.",
+      "passage_ids": [
+        "154(5B)"
+      ]
+    }
+  ]
+}

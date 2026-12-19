@@ -55661,6 +55661,284 @@
       },
       "expect": "overlap",
       "interpretation": "These category inputs are independent supplied classifications; the screens can co-apply when both are supplied."
+    },
+    {
+      "id": "acl-promotion-replacement",
+      "variables": [
+        "raw",
+        "external",
+        "offered",
+        "agreed"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_promotion_failure_applies",
+          "inputs": {
+            "rawFailure": {
+              "var": "raw"
+            },
+            "externalException": {
+              "var": "external"
+            },
+            "replacementException": {
+              "rule": {
+                "id": "acl_promotion_replacement_exception",
+                "inputs": {
+                  "replacementOffered": {
+                    "var": "offered"
+                  },
+                  "replacementAgreed": {
+                    "var": "agreed"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "acl_promotion_replacement_exception",
+          "inputs": {
+            "replacementOffered": {
+              "var": "offered"
+            },
+            "replacementAgreed": {
+              "var": "agreed"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "An agreed replacement excludes subsection 154(2); this scenario supplies an agreed replacement as the exception finding."
+    },
+    {
+      "id": "acl-promotion-external",
+      "variables": [
+        "raw",
+        "cause",
+        "precautions",
+        "diligence"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_promotion_failure_applies",
+          "inputs": {
+            "rawFailure": {
+              "var": "raw"
+            },
+            "externalException": {
+              "rule": {
+                "id": "acl_promotion_external_exception",
+                "inputs": {
+                  "externalCause": {
+                    "var": "cause"
+                  },
+                  "reasonablePrecautions": {
+                    "var": "precautions"
+                  },
+                  "dueDiligence": {
+                    "var": "diligence"
+                  }
+                }
+              }
+            },
+            "replacementException": false
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "acl_promotion_external_exception",
+          "inputs": {
+            "externalCause": {
+              "var": "cause"
+            },
+            "reasonablePrecautions": {
+              "var": "precautions"
+            },
+            "dueDiligence": {
+              "var": "diligence"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "External cause alone is insufficient. The exclusion also requires precautions and diligence."
+    },
+    {
+      "id": "acl-promotion-intent-and-replacement",
+      "variables": [
+        "trade",
+        "item",
+        "connected",
+        "intent",
+        "different",
+        "offered",
+        "agreed"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_promotion_intent",
+          "inputs": {
+            "trade": {
+              "var": "trade"
+            },
+            "offersFreeItem": {
+              "var": "item"
+            },
+            "connected": {
+              "var": "connected"
+            },
+            "intendsNotProvide": {
+              "var": "intent"
+            },
+            "intendsNotAsOffered": {
+              "var": "different"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "acl_promotion_replacement_exception",
+          "inputs": {
+            "replacementOffered": {
+              "var": "offered"
+            },
+            "replacementAgreed": {
+              "var": "agreed"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "The replacement exception concerns subsection (2) and does not switch off the separate subsection (1) intent screen."
+    },
+    {
+      "id": "acl-promotion-timing",
+      "variables": [
+        "specified",
+        "missedSpecified",
+        "missedReasonable"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_promotion_time_missed",
+          "inputs": {
+            "specifiedTime": {
+              "var": "specified"
+            },
+            "missedSpecified": {
+              "var": "missedSpecified"
+            },
+            "missedReasonable": {
+              "var": "missedReasonable"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "not": {
+              "var": "specified"
+            }
+          },
+          {
+            "not": {
+              "var": "missedReasonable"
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "Without a specified time, failure is measured against a reasonable time."
+    },
+    {
+      "id": "acl-promotion-goods-services",
+      "variables": [
+        "trade",
+        "conduct",
+        "public",
+        "goods",
+        "services"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_promotion_goods_screen",
+          "inputs": {
+            "trade": {
+              "var": "trade"
+            },
+            "conduct": {
+              "var": "conduct"
+            },
+            "liableToMisleadPublic": {
+              "var": "public"
+            },
+            "listedMatter": {
+              "var": "goods"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "acl_promotion_services_screen",
+          "inputs": {
+            "trade": {
+              "var": "trade"
+            },
+            "conduct": {
+              "var": "conduct"
+            },
+            "liableToMisleadPublic": {
+              "var": "public"
+            },
+            "listedMatter": {
+              "var": "services"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "A supplied finding may concern both goods and services; the screens do not exclude each other."
+    },
+    {
+      "id": "acl-promotion-benefit-turnover",
+      "variables": [
+        "corporate",
+        "determined"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_promotion_benefit_154",
+          "inputs": {
+            "bodyCorporate": {
+              "var": "corporate"
+            },
+            "benefitDetermined": {
+              "var": "determined"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "acl_promotion_turnover_154",
+          "inputs": {
+            "bodyCorporate": {
+              "var": "corporate"
+            },
+            "benefitDetermined": {
+              "var": "determined"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The corporate benefit and turnover routes have opposite determinability conditions."
     }
   ]
 }

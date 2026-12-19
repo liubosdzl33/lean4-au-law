@@ -7,6 +7,7 @@ const root = dirname(site);
 const content = join(site, 'public/content');
 const leanSources = join(site, 'public/lean-source');
 const curated = {
+  'docs/ACL_PROMOTION_OFFENCES.md': ['Legal models', 'Consumer promotions and conduct', 'Explore free-item exceptions and misleading conduct.'],
   'docs/ACL_REPRESENTATION_OFFENCES.md': ['Legal models', 'Consumer representation offences', 'Explore representation screens and penalty routes.'],
   'docs/ACL_DEFECTIVE_ACTIONS.md': ['Legal models', 'Consumer defective actions', 'Explore joinder, consent and contract terms.'],
   'docs/ACL_DEFECTIVE_GOODS.md': ['Legal models', 'Consumer defective goods', 'Explore liability, defences and time limits.'],

@@ -1,0 +1,57 @@
+{
+  "rules": [
+    {
+      "id": "acl_promotion_intent",
+      "rule_sha256": "0009dbdfebf49e21f2e3e4699ebf2ce99ee99387eaa03ada3d73a93896234bb5",
+      "source_key": "competition-consumer-act-2010",
+      "provision": "154",
+      "provision_key": "v3:951ba13fb70ea7a5b4ae0006f98c69ea14b5f9aab6a2e062bba856160699c363",
+      "inputs": [
+        "trade",
+        "offersFreeItem",
+        "connected",
+        "intendsNotProvide",
+        "intendsNotAsOffered"
+      ],
+      "dnf": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "trade"
+              },
+              {
+                "var": "offersFreeItem"
+              },
+              {
+                "var": "connected"
+              },
+              {
+                "var": "intendsNotAsOffered"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "trade"
+              },
+              {
+                "var": "offersFreeItem"
+              },
+              {
+                "var": "connected"
+              },
+              {
+                "var": "intendsNotProvide"
+              }
+            ]
+          }
+        ]
+      },
+      "assignments": 32
+    }
+  ],
+  "lean_sha256": "ed4395b3bcd849a1a7ab63bac95d07aef577fd10419bbbedef071a8837fd10fc",
+  "limits": "Deterministic translation of reviewed screens. Legal interpretation remains supplied."
+}

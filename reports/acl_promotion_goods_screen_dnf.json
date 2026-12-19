@@ -1,0 +1,36 @@
+{
+  "rules": [
+    {
+      "id": "acl_promotion_goods_screen",
+      "rule_sha256": "8f47a4eb4f0e00d8f45285d91f1cfc3176fbe288fa67258624afac6caf739f76",
+      "source_key": "competition-consumer-act-2010",
+      "provision": "155",
+      "provision_key": "v3:a0ba310625e657ded3c82cc03514bd61f1504b790375058d91a93032d1de2ff5",
+      "inputs": [
+        "trade",
+        "conduct",
+        "liableToMisleadPublic",
+        "listedMatter"
+      ],
+      "dnf": {
+        "and": [
+          {
+            "var": "trade"
+          },
+          {
+            "var": "conduct"
+          },
+          {
+            "var": "liableToMisleadPublic"
+          },
+          {
+            "var": "listedMatter"
+          }
+        ]
+      },
+      "assignments": 16
+    }
+  ],
+  "lean_sha256": "64bc6354827168ca8a62150b8cf72b4e43cb621b2ec05a4b1d5ba88d49ae5754",
+  "limits": "Deterministic translation of reviewed screens. Legal interpretation remains supplied."
+}

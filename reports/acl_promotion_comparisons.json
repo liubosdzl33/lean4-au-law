@@ -1,0 +1,205 @@
+{
+  "drafts_sha256": "143e1f119bc83d48cb566cda494352b51fa06dfc3e2ab28d49d72182fe2c6f98",
+  "model_sha256": "5a97ecb68bb762fde8bbab48e416f3a2fdd4831b9cc998710e0229446c4250f4",
+  "checks_sha256": "435dca83f3745a6cda9fb39b7a21451d09416b63684a093138afbc13d4babfc4",
+  "comparisons": [
+    {
+      "section": "154_1",
+      "status": "compared",
+      "cases": 32,
+      "disagreements": 8,
+      "witnesses": [
+        {
+          "inputs": {
+            "trade": false,
+            "offers_free_item": false,
+            "connected": false,
+            "intends_not_provide": true,
+            "intends_different": true
+          },
+          "draft": true,
+          "model": false
+        },
+        {
+          "inputs": {
+            "trade": false,
+            "offers_free_item": false,
+            "connected": true,
+            "intends_not_provide": true,
+            "intends_different": true
+          },
+          "draft": true,
+          "model": false
+        },
+        {
+          "inputs": {
+            "trade": false,
+            "offers_free_item": true,
+            "connected": false,
+            "intends_not_provide": true,
+            "intends_different": true
+          },
+          "draft": true,
+          "model": false
+        },
+        {
+          "inputs": {
+            "trade": false,
+            "offers_free_item": true,
+            "connected": true,
+            "intends_not_provide": true,
+            "intends_different": true
+          },
+          "draft": true,
+          "model": false
+        },
+        {
+          "inputs": {
+            "trade": true,
+            "offers_free_item": false,
+            "connected": false,
+            "intends_not_provide": true,
+            "intends_different": true
+          },
+          "draft": true,
+          "model": false
+        },
+        {
+          "inputs": {
+            "trade": true,
+            "offers_free_item": false,
+            "connected": true,
+            "intends_not_provide": true,
+            "intends_different": true
+          },
+          "draft": true,
+          "model": false
+        },
+        {
+          "inputs": {
+            "trade": true,
+            "offers_free_item": true,
+            "connected": false,
+            "intends_not_provide": true,
+            "intends_different": true
+          },
+          "draft": true,
+          "model": false
+        },
+        {
+          "inputs": {
+            "trade": true,
+            "offers_free_item": true,
+            "connected": true,
+            "intends_not_provide": false,
+            "intends_different": false
+          },
+          "draft": true,
+          "model": false
+        }
+      ],
+      "usage": {
+        "attempts": 3,
+        "prompt_tokens": 1593,
+        "generated_tokens": 401,
+        "elapsed_ms": 5754.77,
+        "attempts_without_usage": 0
+      }
+    },
+    {
+      "section": "154_3",
+      "status": "compared",
+      "cases": 8,
+      "disagreements": 0,
+      "witnesses": [],
+      "usage": {
+        "attempts": 1,
+        "prompt_tokens": 366,
+        "generated_tokens": 174,
+        "elapsed_ms": 2225.27,
+        "attempts_without_usage": 0
+      }
+    },
+    {
+      "section": "155_1",
+      "status": "compared",
+      "cases": 16,
+      "disagreements": 3,
+      "witnesses": [
+        {
+          "inputs": {
+            "trade": true,
+            "conduct": true,
+            "liable_public": false,
+            "listed_matter": true
+          },
+          "draft": true,
+          "model": false
+        },
+        {
+          "inputs": {
+            "trade": true,
+            "conduct": true,
+            "liable_public": true,
+            "listed_matter": false
+          },
+          "draft": true,
+          "model": false
+        },
+        {
+          "inputs": {
+            "trade": true,
+            "conduct": true,
+            "liable_public": true,
+            "listed_matter": true
+          },
+          "draft": false,
+          "model": true
+        }
+      ],
+      "usage": {
+        "attempts": 3,
+        "prompt_tokens": 1185,
+        "generated_tokens": 493,
+        "elapsed_ms": 5988.74,
+        "attempts_without_usage": 0
+      }
+    },
+    {
+      "section": "156_1",
+      "status": "compared",
+      "cases": 16,
+      "disagreements": 2,
+      "witnesses": [
+        {
+          "inputs": {
+            "trade": true,
+            "conduct": true,
+            "liable_public": true,
+            "listed_matter": false
+          },
+          "draft": true,
+          "model": false
+        },
+        {
+          "inputs": {
+            "trade": true,
+            "conduct": true,
+            "liable_public": true,
+            "listed_matter": true
+          },
+          "draft": false,
+          "model": true
+        }
+      ],
+      "usage": {
+        "attempts": 3,
+        "prompt_tokens": 1144,
+        "generated_tokens": 403,
+        "elapsed_ms": 5326.3,
+        "attempts_without_usage": 0
+      }
+    }
+  ],
+  "limits": "Inputs map to the named reviewed screens. Drafts remain unreviewed and legal findings are supplied."
+}

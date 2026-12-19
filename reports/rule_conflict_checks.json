@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "c3ae477ea0448289fccbaf7c35c873bfd0108368f89afb08491e8913c78f67bc",
+  "scenarios_sha256": "185e7d19ba42dcee649759fb3ff62171aebda5185ecb7d912d4ec547d78ea7ab",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -33816,6 +33816,186 @@
           "source_key": "competition-consumer-act-2010",
           "provision": "152",
           "sha256": "1522eee2dcb181b75eb2787c89146a9fb134499fc9e6a100ab2670b98a28d0c0"
+        }
+      ]
+    },
+    {
+      "id": "acl-promotion-replacement",
+      "interpretation": "An agreed replacement excludes subsection 154(2); this scenario supplies an agreed replacement as the exception finding.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 3,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_promotion_failure_applies",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "154",
+          "sha256": "b8d86e8c46cb25ea232251b923ee92dc138c14464c635b786a9834660fe34a0b"
+        },
+        {
+          "id": "acl_promotion_replacement_exception",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "154",
+          "sha256": "896423f7902c24c9ded60b5d07550dd3590b9691fe466aa057abedf1b4af6a40"
+        }
+      ]
+    },
+    {
+      "id": "acl-promotion-external",
+      "interpretation": "External cause alone is insufficient. The exclusion also requires precautions and diligence.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 7,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_promotion_external_exception",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "154",
+          "sha256": "67b8ee05dc47996fa1521e07d571578836dbb0b11f0a910a6e44c1b77bacfb03"
+        },
+        {
+          "id": "acl_promotion_failure_applies",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "154",
+          "sha256": "b8d86e8c46cb25ea232251b923ee92dc138c14464c635b786a9834660fe34a0b"
+        }
+      ]
+    },
+    {
+      "id": "acl-promotion-intent-and-replacement",
+      "interpretation": "The replacement exception concerns subsection (2) and does not switch off the separate subsection (1) intent screen.",
+      "expect": "overlap",
+      "assignments": 128,
+      "enabled": 12,
+      "barred": 32,
+      "overlap": 3,
+      "witnesses": [
+        {
+          "trade": true,
+          "item": true,
+          "connected": true,
+          "intent": false,
+          "different": true,
+          "offered": true,
+          "agreed": true
+        },
+        {
+          "trade": true,
+          "item": true,
+          "connected": true,
+          "intent": true,
+          "different": false,
+          "offered": true,
+          "agreed": true
+        },
+        {
+          "trade": true,
+          "item": true,
+          "connected": true,
+          "intent": true,
+          "different": true,
+          "offered": true,
+          "agreed": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_promotion_intent",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "154",
+          "sha256": "0009dbdfebf49e21f2e3e4699ebf2ce99ee99387eaa03ada3d73a93896234bb5"
+        },
+        {
+          "id": "acl_promotion_replacement_exception",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "154",
+          "sha256": "896423f7902c24c9ded60b5d07550dd3590b9691fe466aa057abedf1b4af6a40"
+        }
+      ]
+    },
+    {
+      "id": "acl-promotion-timing",
+      "interpretation": "Without a specified time, failure is measured against a reasonable time.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 4,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_promotion_time_missed",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "154",
+          "sha256": "305f935d373ea8eb163fe8c68728d700567ea2f02a3845bbc984c392a2b22084"
+        }
+      ]
+    },
+    {
+      "id": "acl-promotion-goods-services",
+      "interpretation": "A supplied finding may concern both goods and services; the screens do not exclude each other.",
+      "expect": "overlap",
+      "assignments": 32,
+      "enabled": 2,
+      "barred": 2,
+      "overlap": 1,
+      "witnesses": [
+        {
+          "trade": true,
+          "conduct": true,
+          "public": true,
+          "goods": true,
+          "services": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_promotion_goods_screen",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "155",
+          "sha256": "8f47a4eb4f0e00d8f45285d91f1cfc3176fbe288fa67258624afac6caf739f76"
+        },
+        {
+          "id": "acl_promotion_services_screen",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "156",
+          "sha256": "0e1d49d2123cb64e01fc52cb3d819f939eedbeed21f5da76368ca6f56beaebed"
+        }
+      ]
+    },
+    {
+      "id": "acl-promotion-benefit-turnover",
+      "interpretation": "The corporate benefit and turnover routes have opposite determinability conditions.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 1,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_promotion_benefit_154",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "154",
+          "sha256": "957c21b169d324485f99b9ba37f880f66aad4c9fa1025d0bc6b2ad3f13c800ea"
+        },
+        {
+          "id": "acl_promotion_turnover_154",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "154",
+          "sha256": "33574c2ec9ceb369b0194a9cbd31e5774e6f61885a959f136bae9bd0b46c49ce"
         }
       ]
     }

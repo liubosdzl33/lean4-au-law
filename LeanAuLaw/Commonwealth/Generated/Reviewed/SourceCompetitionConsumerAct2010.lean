@@ -16102,6 +16102,417 @@ theorem acl_offences_individual_153_depends_on_bodyCorporate :
 theorem acl_offences_individual_153_rejecting_assignment :
     acl_offences_individual_153 true = false := rfl
 
+/- Reviewed on 2026-12-19. The offer must connect to one of the specified supply, promotion or land transactions.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 1 — False or misleading representations etc. / section 154 Offering rebates, gifts, prizes etc. / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 735b117f07219113ceb30870b711fe9d6919da724a5200784b8bb7ffe7a8d758. -/
+def acl_promotion_offer_connection (supplyGoods promotionGoods saleLand promotionLand : Bool) : Bool :=
+  (supplyGoods || promotionGoods || saleLand || promotionLand)
+theorem acl_promotion_offer_connection_satisfying_assignment :
+    acl_promotion_offer_connection false false false true = true := rfl
+theorem acl_promotion_offer_connection_depends_on_supplyGoods :
+    (acl_promotion_offer_connection false false false false = false) ∧
+      acl_promotion_offer_connection true false false false = true := by constructor <;> rfl
+theorem acl_promotion_offer_connection_depends_on_promotionGoods :
+    (acl_promotion_offer_connection false false false false = false) ∧
+      acl_promotion_offer_connection false true false false = true := by constructor <;> rfl
+theorem acl_promotion_offer_connection_depends_on_saleLand :
+    (acl_promotion_offer_connection false false false false = false) ∧
+      acl_promotion_offer_connection false false true false = true := by constructor <;> rfl
+theorem acl_promotion_offer_connection_depends_on_promotionLand :
+    (acl_promotion_offer_connection false false false false = false) ∧
+      acl_promotion_offer_connection false false false true = true := by constructor <;> rfl
+theorem acl_promotion_offer_connection_rejecting_assignment :
+    acl_promotion_offer_connection false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The offer is made in trade or commerce with the intention of not providing the item or not providing it as offered.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 1 — False or misleading representations etc. / section 154 Offering rebates, gifts, prizes etc. / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 735b117f07219113ceb30870b711fe9d6919da724a5200784b8bb7ffe7a8d758. -/
+def acl_promotion_intent (trade offersFreeItem connected intendsNotProvide intendsNotAsOffered : Bool) : Bool :=
+  (trade && offersFreeItem && connected && (intendsNotProvide || intendsNotAsOffered))
+theorem acl_promotion_intent_satisfying_assignment :
+    acl_promotion_intent true true true false true = true := rfl
+theorem acl_promotion_intent_depends_on_trade :
+    (acl_promotion_intent false true true false true = false) ∧
+      acl_promotion_intent true true true false true = true := by constructor <;> rfl
+theorem acl_promotion_intent_depends_on_offersFreeItem :
+    (acl_promotion_intent true false true false true = false) ∧
+      acl_promotion_intent true true true false true = true := by constructor <;> rfl
+theorem acl_promotion_intent_depends_on_connected :
+    (acl_promotion_intent true true false false true = false) ∧
+      acl_promotion_intent true true true false true = true := by constructor <;> rfl
+theorem acl_promotion_intent_depends_on_intendsNotProvide :
+    (acl_promotion_intent true true true false false = false) ∧
+      acl_promotion_intent true true true true false = true := by constructor <;> rfl
+theorem acl_promotion_intent_depends_on_intendsNotAsOffered :
+    (acl_promotion_intent true true true false false = false) ∧
+      acl_promotion_intent true true true false true = true := by constructor <;> rfl
+theorem acl_promotion_intent_rejecting_assignment :
+    acl_promotion_intent false false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. Use the specified time, or a reasonable time after the offer if no time was specified.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 1 — False or misleading representations etc. / section 154 Offering rebates, gifts, prizes etc. / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 735b117f07219113ceb30870b711fe9d6919da724a5200784b8bb7ffe7a8d758. -/
+def acl_promotion_time_missed (specifiedTime missedSpecified missedReasonable : Bool) : Bool :=
+  ((specifiedTime && missedSpecified) || ((!specifiedTime) && missedReasonable))
+theorem acl_promotion_time_missed_satisfying_assignment :
+    acl_promotion_time_missed false false true = true := rfl
+theorem acl_promotion_time_missed_depends_on_specifiedTime :
+    (acl_promotion_time_missed false false true = true) ∧
+      acl_promotion_time_missed true false true = false := by constructor <;> rfl
+theorem acl_promotion_time_missed_depends_on_missedSpecified :
+    (acl_promotion_time_missed true false false = false) ∧
+      acl_promotion_time_missed true true false = true := by constructor <;> rfl
+theorem acl_promotion_time_missed_depends_on_missedReasonable :
+    (acl_promotion_time_missed false false false = false) ∧
+      acl_promotion_time_missed false false true = true := by constructor <;> rfl
+theorem acl_promotion_time_missed_rejecting_assignment :
+    acl_promotion_time_missed false false false = false := rfl
+
+/- Reviewed on 2026-12-19. Failure to provide in accordance with the offer by the applicable time satisfies the raw subsection (2) elements.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 1 — False or misleading representations etc. / section 154 Offering rebates, gifts, prizes etc. / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 735b117f07219113ceb30870b711fe9d6919da724a5200784b8bb7ffe7a8d758. -/
+def acl_promotion_failure_raw (trade offersFreeItem connected failedAsOffered timeMissed : Bool) : Bool :=
+  (trade && offersFreeItem && connected && failedAsOffered && timeMissed)
+theorem acl_promotion_failure_raw_satisfying_assignment :
+    acl_promotion_failure_raw true true true true true = true := rfl
+theorem acl_promotion_failure_raw_depends_on_trade :
+    (acl_promotion_failure_raw false true true true true = false) ∧
+      acl_promotion_failure_raw true true true true true = true := by constructor <;> rfl
+theorem acl_promotion_failure_raw_depends_on_offersFreeItem :
+    (acl_promotion_failure_raw true false true true true = false) ∧
+      acl_promotion_failure_raw true true true true true = true := by constructor <;> rfl
+theorem acl_promotion_failure_raw_depends_on_connected :
+    (acl_promotion_failure_raw true true false true true = false) ∧
+      acl_promotion_failure_raw true true true true true = true := by constructor <;> rfl
+theorem acl_promotion_failure_raw_depends_on_failedAsOffered :
+    (acl_promotion_failure_raw true true true false true = false) ∧
+      acl_promotion_failure_raw true true true true true = true := by constructor <;> rfl
+theorem acl_promotion_failure_raw_depends_on_timeMissed :
+    (acl_promotion_failure_raw true true true true false = false) ∧
+      acl_promotion_failure_raw true true true true true = true := by constructor <;> rfl
+theorem acl_promotion_failure_raw_rejecting_assignment :
+    acl_promotion_failure_raw false false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The failure must be due to another person or a cause beyond control, and reasonable precautions and due diligence must both be established.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 1 — False or misleading representations etc. / section 154 Offering rebates, gifts, prizes etc. / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 735b117f07219113ceb30870b711fe9d6919da724a5200784b8bb7ffe7a8d758. -/
+def acl_promotion_external_exception (externalCause reasonablePrecautions dueDiligence : Bool) : Bool :=
+  (externalCause && reasonablePrecautions && dueDiligence)
+theorem acl_promotion_external_exception_satisfying_assignment :
+    acl_promotion_external_exception true true true = true := rfl
+theorem acl_promotion_external_exception_depends_on_externalCause :
+    (acl_promotion_external_exception false true true = false) ∧
+      acl_promotion_external_exception true true true = true := by constructor <;> rfl
+theorem acl_promotion_external_exception_depends_on_reasonablePrecautions :
+    (acl_promotion_external_exception true false true = false) ∧
+      acl_promotion_external_exception true true true = true := by constructor <;> rfl
+theorem acl_promotion_external_exception_depends_on_dueDiligence :
+    (acl_promotion_external_exception true true false = false) ∧
+      acl_promotion_external_exception true true true = true := by constructor <;> rfl
+theorem acl_promotion_external_exception_rejecting_assignment :
+    acl_promotion_external_exception false false false = false := rfl
+
+/- Reviewed on 2026-12-19. An offered different replacement agreed to by the recipient excludes subsection (2).
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 1 — False or misleading representations etc. / section 154 Offering rebates, gifts, prizes etc. / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 735b117f07219113ceb30870b711fe9d6919da724a5200784b8bb7ffe7a8d758. -/
+def acl_promotion_replacement_exception (replacementOffered replacementAgreed : Bool) : Bool :=
+  (replacementOffered && replacementAgreed)
+theorem acl_promotion_replacement_exception_satisfying_assignment :
+    acl_promotion_replacement_exception true true = true := rfl
+theorem acl_promotion_replacement_exception_depends_on_replacementOffered :
+    (acl_promotion_replacement_exception false true = false) ∧
+      acl_promotion_replacement_exception true true = true := by constructor <;> rfl
+theorem acl_promotion_replacement_exception_depends_on_replacementAgreed :
+    (acl_promotion_replacement_exception true false = false) ∧
+      acl_promotion_replacement_exception true true = true := by constructor <;> rfl
+theorem acl_promotion_replacement_exception_rejecting_assignment :
+    acl_promotion_replacement_exception false false = false := rfl
+
+/- Reviewed on 2026-12-19. Subsections (3) and (4) exclude the subsection (2) route when their conditions hold.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 1 — False or misleading representations etc. / section 154 Offering rebates, gifts, prizes etc. / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 735b117f07219113ceb30870b711fe9d6919da724a5200784b8bb7ffe7a8d758. -/
+def acl_promotion_failure_applies (rawFailure externalException replacementException : Bool) : Bool :=
+  (rawFailure && (!externalException) && (!replacementException))
+theorem acl_promotion_failure_applies_satisfying_assignment :
+    acl_promotion_failure_applies true false false = true := rfl
+theorem acl_promotion_failure_applies_depends_on_rawFailure :
+    (acl_promotion_failure_applies false false false = false) ∧
+      acl_promotion_failure_applies true false false = true := by constructor <;> rfl
+theorem acl_promotion_failure_applies_depends_on_externalException :
+    (acl_promotion_failure_applies true false false = true) ∧
+      acl_promotion_failure_applies true true false = false := by constructor <;> rfl
+theorem acl_promotion_failure_applies_depends_on_replacementException :
+    (acl_promotion_failure_applies true false false = true) ∧
+      acl_promotion_failure_applies true false true = false := by constructor <;> rfl
+theorem acl_promotion_failure_applies_rejecting_assignment :
+    acl_promotion_failure_applies false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The corporate maximum uses the greater of $100 million and three times the attributable benefit when determinable.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 1 — False or misleading representations etc. / section 154 Offering rebates, gifts, prizes etc. / subsection (5A).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 735b117f07219113ceb30870b711fe9d6919da724a5200784b8bb7ffe7a8d758. -/
+def acl_promotion_benefit_154 (bodyCorporate benefitDetermined : Bool) : Bool :=
+  (bodyCorporate && benefitDetermined)
+theorem acl_promotion_benefit_154_satisfying_assignment :
+    acl_promotion_benefit_154 true true = true := rfl
+theorem acl_promotion_benefit_154_depends_on_bodyCorporate :
+    (acl_promotion_benefit_154 false true = false) ∧
+      acl_promotion_benefit_154 true true = true := by constructor <;> rfl
+theorem acl_promotion_benefit_154_depends_on_benefitDetermined :
+    (acl_promotion_benefit_154 true false = false) ∧
+      acl_promotion_benefit_154 true true = true := by constructor <;> rfl
+theorem acl_promotion_benefit_154_rejecting_assignment :
+    acl_promotion_benefit_154 false false = false := rfl
+
+/- Reviewed on 2026-12-19. If the benefit cannot be determined, the corporate maximum uses the greater of $100 million and 30 percent of adjusted breach-period turnover.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 1 — False or misleading representations etc. / section 154 Offering rebates, gifts, prizes etc. / subsection (5A).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 735b117f07219113ceb30870b711fe9d6919da724a5200784b8bb7ffe7a8d758. -/
+def acl_promotion_turnover_154 (bodyCorporate benefitDetermined : Bool) : Bool :=
+  (bodyCorporate && (!benefitDetermined))
+theorem acl_promotion_turnover_154_satisfying_assignment :
+    acl_promotion_turnover_154 true false = true := rfl
+theorem acl_promotion_turnover_154_depends_on_bodyCorporate :
+    (acl_promotion_turnover_154 false false = false) ∧
+      acl_promotion_turnover_154 true false = true := by constructor <;> rfl
+theorem acl_promotion_turnover_154_depends_on_benefitDetermined :
+    (acl_promotion_turnover_154 true false = true) ∧
+      acl_promotion_turnover_154 true true = false := by constructor <;> rfl
+theorem acl_promotion_turnover_154_rejecting_assignment :
+    acl_promotion_turnover_154 false false = false := rfl
+
+/- Reviewed on 2026-12-19. The maximum fine for a convicted person other than a body corporate is $2.5 million.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 1 — False or misleading representations etc. / section 154 Offering rebates, gifts, prizes etc. / subsection (5B).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 735b117f07219113ceb30870b711fe9d6919da724a5200784b8bb7ffe7a8d758. -/
+def acl_promotion_individual_154 (bodyCorporate : Bool) : Bool :=
+  (!bodyCorporate)
+theorem acl_promotion_individual_154_satisfying_assignment :
+    acl_promotion_individual_154 false = true := rfl
+theorem acl_promotion_individual_154_depends_on_bodyCorporate :
+    (acl_promotion_individual_154 false = true) ∧
+      acl_promotion_individual_154 true = false := by constructor <;> rfl
+theorem acl_promotion_individual_154_rejecting_assignment :
+    acl_promotion_individual_154 true = false := rfl
+
+/- Reviewed on 2026-12-19. The conduct concerns at least one listed matter for goods.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 1 — False or misleading representations etc. / section 155 Misleading conduct as to the nature etc. of goods / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 0f772f807a85e388f4f9a1ac6c5739a060762e9edb668f42f643a44634fdc5eb. -/
+def acl_promotion_goods_matter (nature manufacturingProcess characteristics suitability quantity : Bool) : Bool :=
+  (nature || manufacturingProcess || characteristics || suitability || quantity)
+theorem acl_promotion_goods_matter_satisfying_assignment :
+    acl_promotion_goods_matter false false false false true = true := rfl
+theorem acl_promotion_goods_matter_depends_on_nature :
+    (acl_promotion_goods_matter false false false false false = false) ∧
+      acl_promotion_goods_matter true false false false false = true := by constructor <;> rfl
+theorem acl_promotion_goods_matter_depends_on_manufacturingProcess :
+    (acl_promotion_goods_matter false false false false false = false) ∧
+      acl_promotion_goods_matter false true false false false = true := by constructor <;> rfl
+theorem acl_promotion_goods_matter_depends_on_characteristics :
+    (acl_promotion_goods_matter false false false false false = false) ∧
+      acl_promotion_goods_matter false false true false false = true := by constructor <;> rfl
+theorem acl_promotion_goods_matter_depends_on_suitability :
+    (acl_promotion_goods_matter false false false false false = false) ∧
+      acl_promotion_goods_matter false false false true false = true := by constructor <;> rfl
+theorem acl_promotion_goods_matter_depends_on_quantity :
+    (acl_promotion_goods_matter false false false false false = false) ∧
+      acl_promotion_goods_matter false false false false true = true := by constructor <;> rfl
+theorem acl_promotion_goods_matter_rejecting_assignment :
+    acl_promotion_goods_matter false false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The trade or commerce conduct is liable to mislead the public on a listed matter for goods.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 1 — False or misleading representations etc. / section 155 Misleading conduct as to the nature etc. of goods / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 0f772f807a85e388f4f9a1ac6c5739a060762e9edb668f42f643a44634fdc5eb. -/
+def acl_promotion_goods_screen (trade conduct liableToMisleadPublic listedMatter : Bool) : Bool :=
+  (trade && conduct && liableToMisleadPublic && listedMatter)
+theorem acl_promotion_goods_screen_satisfying_assignment :
+    acl_promotion_goods_screen true true true true = true := rfl
+theorem acl_promotion_goods_screen_depends_on_trade :
+    (acl_promotion_goods_screen false true true true = false) ∧
+      acl_promotion_goods_screen true true true true = true := by constructor <;> rfl
+theorem acl_promotion_goods_screen_depends_on_conduct :
+    (acl_promotion_goods_screen true false true true = false) ∧
+      acl_promotion_goods_screen true true true true = true := by constructor <;> rfl
+theorem acl_promotion_goods_screen_depends_on_liableToMisleadPublic :
+    (acl_promotion_goods_screen true true false true = false) ∧
+      acl_promotion_goods_screen true true true true = true := by constructor <;> rfl
+theorem acl_promotion_goods_screen_depends_on_listedMatter :
+    (acl_promotion_goods_screen true true true false = false) ∧
+      acl_promotion_goods_screen true true true true = true := by constructor <;> rfl
+theorem acl_promotion_goods_screen_rejecting_assignment :
+    acl_promotion_goods_screen false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The corporate maximum uses the greater of $100 million and three times the attributable benefit when determinable.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 1 — False or misleading representations etc. / section 155 Misleading conduct as to the nature etc. of goods / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 0f772f807a85e388f4f9a1ac6c5739a060762e9edb668f42f643a44634fdc5eb. -/
+def acl_promotion_benefit_155 (bodyCorporate benefitDetermined : Bool) : Bool :=
+  (bodyCorporate && benefitDetermined)
+theorem acl_promotion_benefit_155_satisfying_assignment :
+    acl_promotion_benefit_155 true true = true := rfl
+theorem acl_promotion_benefit_155_depends_on_bodyCorporate :
+    (acl_promotion_benefit_155 false true = false) ∧
+      acl_promotion_benefit_155 true true = true := by constructor <;> rfl
+theorem acl_promotion_benefit_155_depends_on_benefitDetermined :
+    (acl_promotion_benefit_155 true false = false) ∧
+      acl_promotion_benefit_155 true true = true := by constructor <;> rfl
+theorem acl_promotion_benefit_155_rejecting_assignment :
+    acl_promotion_benefit_155 false false = false := rfl
+
+/- Reviewed on 2026-12-19. If the benefit cannot be determined, the corporate maximum uses the greater of $100 million and 30 percent of adjusted breach-period turnover.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 1 — False or misleading representations etc. / section 155 Misleading conduct as to the nature etc. of goods / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 0f772f807a85e388f4f9a1ac6c5739a060762e9edb668f42f643a44634fdc5eb. -/
+def acl_promotion_turnover_155 (bodyCorporate benefitDetermined : Bool) : Bool :=
+  (bodyCorporate && (!benefitDetermined))
+theorem acl_promotion_turnover_155_satisfying_assignment :
+    acl_promotion_turnover_155 true false = true := rfl
+theorem acl_promotion_turnover_155_depends_on_bodyCorporate :
+    (acl_promotion_turnover_155 false false = false) ∧
+      acl_promotion_turnover_155 true false = true := by constructor <;> rfl
+theorem acl_promotion_turnover_155_depends_on_benefitDetermined :
+    (acl_promotion_turnover_155 true false = true) ∧
+      acl_promotion_turnover_155 true true = false := by constructor <;> rfl
+theorem acl_promotion_turnover_155_rejecting_assignment :
+    acl_promotion_turnover_155 false false = false := rfl
+
+/- Reviewed on 2026-12-19. The maximum fine for a convicted person other than a body corporate is $2.5 million.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 1 — False or misleading representations etc. / section 155 Misleading conduct as to the nature etc. of goods / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 0f772f807a85e388f4f9a1ac6c5739a060762e9edb668f42f643a44634fdc5eb. -/
+def acl_promotion_individual_155 (bodyCorporate : Bool) : Bool :=
+  (!bodyCorporate)
+theorem acl_promotion_individual_155_satisfying_assignment :
+    acl_promotion_individual_155 false = true := rfl
+theorem acl_promotion_individual_155_depends_on_bodyCorporate :
+    (acl_promotion_individual_155 false = true) ∧
+      acl_promotion_individual_155 true = false := by constructor <;> rfl
+theorem acl_promotion_individual_155_rejecting_assignment :
+    acl_promotion_individual_155 true = false := rfl
+
+/- Reviewed on 2026-12-19. The conduct concerns at least one listed matter for services.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 1 — False or misleading representations etc. / section 156 Misleading conduct as to the nature etc. of services / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 5cc328c341924819a4359ece354d8031ad8db0967c4c1cb2d589ad9024c8bad6. -/
+def acl_promotion_services_matter (nature characteristics suitability quantity : Bool) : Bool :=
+  (nature || characteristics || suitability || quantity)
+theorem acl_promotion_services_matter_satisfying_assignment :
+    acl_promotion_services_matter false false false true = true := rfl
+theorem acl_promotion_services_matter_depends_on_nature :
+    (acl_promotion_services_matter false false false false = false) ∧
+      acl_promotion_services_matter true false false false = true := by constructor <;> rfl
+theorem acl_promotion_services_matter_depends_on_characteristics :
+    (acl_promotion_services_matter false false false false = false) ∧
+      acl_promotion_services_matter false true false false = true := by constructor <;> rfl
+theorem acl_promotion_services_matter_depends_on_suitability :
+    (acl_promotion_services_matter false false false false = false) ∧
+      acl_promotion_services_matter false false true false = true := by constructor <;> rfl
+theorem acl_promotion_services_matter_depends_on_quantity :
+    (acl_promotion_services_matter false false false false = false) ∧
+      acl_promotion_services_matter false false false true = true := by constructor <;> rfl
+theorem acl_promotion_services_matter_rejecting_assignment :
+    acl_promotion_services_matter false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The trade or commerce conduct is liable to mislead the public on a listed matter for services.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 1 — False or misleading representations etc. / section 156 Misleading conduct as to the nature etc. of services / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 5cc328c341924819a4359ece354d8031ad8db0967c4c1cb2d589ad9024c8bad6. -/
+def acl_promotion_services_screen (trade conduct liableToMisleadPublic listedMatter : Bool) : Bool :=
+  (trade && conduct && liableToMisleadPublic && listedMatter)
+theorem acl_promotion_services_screen_satisfying_assignment :
+    acl_promotion_services_screen true true true true = true := rfl
+theorem acl_promotion_services_screen_depends_on_trade :
+    (acl_promotion_services_screen false true true true = false) ∧
+      acl_promotion_services_screen true true true true = true := by constructor <;> rfl
+theorem acl_promotion_services_screen_depends_on_conduct :
+    (acl_promotion_services_screen true false true true = false) ∧
+      acl_promotion_services_screen true true true true = true := by constructor <;> rfl
+theorem acl_promotion_services_screen_depends_on_liableToMisleadPublic :
+    (acl_promotion_services_screen true true false true = false) ∧
+      acl_promotion_services_screen true true true true = true := by constructor <;> rfl
+theorem acl_promotion_services_screen_depends_on_listedMatter :
+    (acl_promotion_services_screen true true true false = false) ∧
+      acl_promotion_services_screen true true true true = true := by constructor <;> rfl
+theorem acl_promotion_services_screen_rejecting_assignment :
+    acl_promotion_services_screen false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The corporate maximum uses the greater of $100 million and three times the attributable benefit when determinable.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 1 — False or misleading representations etc. / section 156 Misleading conduct as to the nature etc. of services / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 5cc328c341924819a4359ece354d8031ad8db0967c4c1cb2d589ad9024c8bad6. -/
+def acl_promotion_benefit_156 (bodyCorporate benefitDetermined : Bool) : Bool :=
+  (bodyCorporate && benefitDetermined)
+theorem acl_promotion_benefit_156_satisfying_assignment :
+    acl_promotion_benefit_156 true true = true := rfl
+theorem acl_promotion_benefit_156_depends_on_bodyCorporate :
+    (acl_promotion_benefit_156 false true = false) ∧
+      acl_promotion_benefit_156 true true = true := by constructor <;> rfl
+theorem acl_promotion_benefit_156_depends_on_benefitDetermined :
+    (acl_promotion_benefit_156 true false = false) ∧
+      acl_promotion_benefit_156 true true = true := by constructor <;> rfl
+theorem acl_promotion_benefit_156_rejecting_assignment :
+    acl_promotion_benefit_156 false false = false := rfl
+
+/- Reviewed on 2026-12-19. If the benefit cannot be determined, the corporate maximum uses the greater of $100 million and 30 percent of adjusted breach-period turnover.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 1 — False or misleading representations etc. / section 156 Misleading conduct as to the nature etc. of services / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 5cc328c341924819a4359ece354d8031ad8db0967c4c1cb2d589ad9024c8bad6. -/
+def acl_promotion_turnover_156 (bodyCorporate benefitDetermined : Bool) : Bool :=
+  (bodyCorporate && (!benefitDetermined))
+theorem acl_promotion_turnover_156_satisfying_assignment :
+    acl_promotion_turnover_156 true false = true := rfl
+theorem acl_promotion_turnover_156_depends_on_bodyCorporate :
+    (acl_promotion_turnover_156 false false = false) ∧
+      acl_promotion_turnover_156 true false = true := by constructor <;> rfl
+theorem acl_promotion_turnover_156_depends_on_benefitDetermined :
+    (acl_promotion_turnover_156 true false = true) ∧
+      acl_promotion_turnover_156 true true = false := by constructor <;> rfl
+theorem acl_promotion_turnover_156_rejecting_assignment :
+    acl_promotion_turnover_156 false false = false := rfl
+
+/- Reviewed on 2026-12-19. The maximum fine for a convicted person other than a body corporate is $2.5 million.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 1 — Offences relating to unfair practices / Division 1 — False or misleading representations etc. / section 156 Misleading conduct as to the nature etc. of services / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 5cc328c341924819a4359ece354d8031ad8db0967c4c1cb2d589ad9024c8bad6. -/
+def acl_promotion_individual_156 (bodyCorporate : Bool) : Bool :=
+  (!bodyCorporate)
+theorem acl_promotion_individual_156_satisfying_assignment :
+    acl_promotion_individual_156 false = true := rfl
+theorem acl_promotion_individual_156_depends_on_bodyCorporate :
+    (acl_promotion_individual_156 false = true) ∧
+      acl_promotion_individual_156 true = false := by constructor <;> rfl
+theorem acl_promotion_individual_156_rejecting_assignment :
+    acl_promotion_individual_156 true = false := rfl
+
 def acl_s3_goods_routes_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
     match inputs with
@@ -25317,5 +25728,245 @@ theorem acl_offences_individual_153_input_assignments_are_distinct : (booleanAss
 theorem acl_offences_individual_153_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
 theorem acl_offences_individual_153_truth_table_true_count : booleanTrueCount acl_offences_individual_153_truth_table = 1 := by decide
 theorem acl_offences_individual_153_truth_table_false_count : booleanFalseCount acl_offences_individual_153_truth_table = 1 := by decide
+
+def acl_promotion_offer_connection_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [supplyGoods, promotionGoods, saleLand, promotionLand] =>
+        acl_promotion_offer_connection supplyGoods promotionGoods saleLand promotionLand
+    | _ => false)
+theorem acl_promotion_offer_connection_truth_table_row_count : acl_promotion_offer_connection_truth_table.length = 16 := by simp [acl_promotion_offer_connection_truth_table, booleanAssignments_length]
+theorem acl_promotion_offer_connection_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_promotion_offer_connection_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_promotion_offer_connection_truth_table_true_count : booleanTrueCount acl_promotion_offer_connection_truth_table = 15 := by decide
+theorem acl_promotion_offer_connection_truth_table_false_count : booleanFalseCount acl_promotion_offer_connection_truth_table = 1 := by decide
+
+def acl_promotion_intent_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [trade, offersFreeItem, connected, intendsNotProvide, intendsNotAsOffered] =>
+        acl_promotion_intent trade offersFreeItem connected intendsNotProvide intendsNotAsOffered
+    | _ => false)
+theorem acl_promotion_intent_truth_table_row_count : acl_promotion_intent_truth_table.length = 32 := by simp [acl_promotion_intent_truth_table, booleanAssignments_length]
+theorem acl_promotion_intent_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem acl_promotion_intent_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem acl_promotion_intent_truth_table_true_count : booleanTrueCount acl_promotion_intent_truth_table = 3 := by decide
+theorem acl_promotion_intent_truth_table_false_count : booleanFalseCount acl_promotion_intent_truth_table = 29 := by decide
+
+def acl_promotion_time_missed_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [specifiedTime, missedSpecified, missedReasonable] =>
+        acl_promotion_time_missed specifiedTime missedSpecified missedReasonable
+    | _ => false)
+theorem acl_promotion_time_missed_truth_table_row_count : acl_promotion_time_missed_truth_table.length = 8 := by simp [acl_promotion_time_missed_truth_table, booleanAssignments_length]
+theorem acl_promotion_time_missed_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_promotion_time_missed_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_promotion_time_missed_truth_table_true_count : booleanTrueCount acl_promotion_time_missed_truth_table = 4 := by decide
+theorem acl_promotion_time_missed_truth_table_false_count : booleanFalseCount acl_promotion_time_missed_truth_table = 4 := by decide
+
+def acl_promotion_failure_raw_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [trade, offersFreeItem, connected, failedAsOffered, timeMissed] =>
+        acl_promotion_failure_raw trade offersFreeItem connected failedAsOffered timeMissed
+    | _ => false)
+theorem acl_promotion_failure_raw_truth_table_row_count : acl_promotion_failure_raw_truth_table.length = 32 := by simp [acl_promotion_failure_raw_truth_table, booleanAssignments_length]
+theorem acl_promotion_failure_raw_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem acl_promotion_failure_raw_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem acl_promotion_failure_raw_truth_table_true_count : booleanTrueCount acl_promotion_failure_raw_truth_table = 1 := by decide
+theorem acl_promotion_failure_raw_truth_table_false_count : booleanFalseCount acl_promotion_failure_raw_truth_table = 31 := by decide
+
+def acl_promotion_external_exception_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [externalCause, reasonablePrecautions, dueDiligence] =>
+        acl_promotion_external_exception externalCause reasonablePrecautions dueDiligence
+    | _ => false)
+theorem acl_promotion_external_exception_truth_table_row_count : acl_promotion_external_exception_truth_table.length = 8 := by simp [acl_promotion_external_exception_truth_table, booleanAssignments_length]
+theorem acl_promotion_external_exception_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_promotion_external_exception_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_promotion_external_exception_truth_table_true_count : booleanTrueCount acl_promotion_external_exception_truth_table = 1 := by decide
+theorem acl_promotion_external_exception_truth_table_false_count : booleanFalseCount acl_promotion_external_exception_truth_table = 7 := by decide
+
+def acl_promotion_replacement_exception_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [replacementOffered, replacementAgreed] =>
+        acl_promotion_replacement_exception replacementOffered replacementAgreed
+    | _ => false)
+theorem acl_promotion_replacement_exception_truth_table_row_count : acl_promotion_replacement_exception_truth_table.length = 4 := by simp [acl_promotion_replacement_exception_truth_table, booleanAssignments_length]
+theorem acl_promotion_replacement_exception_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_promotion_replacement_exception_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_promotion_replacement_exception_truth_table_true_count : booleanTrueCount acl_promotion_replacement_exception_truth_table = 1 := by decide
+theorem acl_promotion_replacement_exception_truth_table_false_count : booleanFalseCount acl_promotion_replacement_exception_truth_table = 3 := by decide
+
+def acl_promotion_failure_applies_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [rawFailure, externalException, replacementException] =>
+        acl_promotion_failure_applies rawFailure externalException replacementException
+    | _ => false)
+theorem acl_promotion_failure_applies_truth_table_row_count : acl_promotion_failure_applies_truth_table.length = 8 := by simp [acl_promotion_failure_applies_truth_table, booleanAssignments_length]
+theorem acl_promotion_failure_applies_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_promotion_failure_applies_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_promotion_failure_applies_truth_table_true_count : booleanTrueCount acl_promotion_failure_applies_truth_table = 1 := by decide
+theorem acl_promotion_failure_applies_truth_table_false_count : booleanFalseCount acl_promotion_failure_applies_truth_table = 7 := by decide
+
+def acl_promotion_benefit_154_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [bodyCorporate, benefitDetermined] =>
+        acl_promotion_benefit_154 bodyCorporate benefitDetermined
+    | _ => false)
+theorem acl_promotion_benefit_154_truth_table_row_count : acl_promotion_benefit_154_truth_table.length = 4 := by simp [acl_promotion_benefit_154_truth_table, booleanAssignments_length]
+theorem acl_promotion_benefit_154_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_promotion_benefit_154_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_promotion_benefit_154_truth_table_true_count : booleanTrueCount acl_promotion_benefit_154_truth_table = 1 := by decide
+theorem acl_promotion_benefit_154_truth_table_false_count : booleanFalseCount acl_promotion_benefit_154_truth_table = 3 := by decide
+
+def acl_promotion_turnover_154_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [bodyCorporate, benefitDetermined] =>
+        acl_promotion_turnover_154 bodyCorporate benefitDetermined
+    | _ => false)
+theorem acl_promotion_turnover_154_truth_table_row_count : acl_promotion_turnover_154_truth_table.length = 4 := by simp [acl_promotion_turnover_154_truth_table, booleanAssignments_length]
+theorem acl_promotion_turnover_154_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_promotion_turnover_154_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_promotion_turnover_154_truth_table_true_count : booleanTrueCount acl_promotion_turnover_154_truth_table = 1 := by decide
+theorem acl_promotion_turnover_154_truth_table_false_count : booleanFalseCount acl_promotion_turnover_154_truth_table = 3 := by decide
+
+def acl_promotion_individual_154_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [bodyCorporate] =>
+        acl_promotion_individual_154 bodyCorporate
+    | _ => false)
+theorem acl_promotion_individual_154_truth_table_row_count : acl_promotion_individual_154_truth_table.length = 2 := by simp [acl_promotion_individual_154_truth_table, booleanAssignments_length]
+theorem acl_promotion_individual_154_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_promotion_individual_154_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_promotion_individual_154_truth_table_true_count : booleanTrueCount acl_promotion_individual_154_truth_table = 1 := by decide
+theorem acl_promotion_individual_154_truth_table_false_count : booleanFalseCount acl_promotion_individual_154_truth_table = 1 := by decide
+
+def acl_promotion_goods_matter_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [nature, manufacturingProcess, characteristics, suitability, quantity] =>
+        acl_promotion_goods_matter nature manufacturingProcess characteristics suitability quantity
+    | _ => false)
+theorem acl_promotion_goods_matter_truth_table_row_count : acl_promotion_goods_matter_truth_table.length = 32 := by simp [acl_promotion_goods_matter_truth_table, booleanAssignments_length]
+theorem acl_promotion_goods_matter_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem acl_promotion_goods_matter_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem acl_promotion_goods_matter_truth_table_true_count : booleanTrueCount acl_promotion_goods_matter_truth_table = 31 := by decide
+theorem acl_promotion_goods_matter_truth_table_false_count : booleanFalseCount acl_promotion_goods_matter_truth_table = 1 := by decide
+
+def acl_promotion_goods_screen_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [trade, conduct, liableToMisleadPublic, listedMatter] =>
+        acl_promotion_goods_screen trade conduct liableToMisleadPublic listedMatter
+    | _ => false)
+theorem acl_promotion_goods_screen_truth_table_row_count : acl_promotion_goods_screen_truth_table.length = 16 := by simp [acl_promotion_goods_screen_truth_table, booleanAssignments_length]
+theorem acl_promotion_goods_screen_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_promotion_goods_screen_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_promotion_goods_screen_truth_table_true_count : booleanTrueCount acl_promotion_goods_screen_truth_table = 1 := by decide
+theorem acl_promotion_goods_screen_truth_table_false_count : booleanFalseCount acl_promotion_goods_screen_truth_table = 15 := by decide
+
+def acl_promotion_benefit_155_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [bodyCorporate, benefitDetermined] =>
+        acl_promotion_benefit_155 bodyCorporate benefitDetermined
+    | _ => false)
+theorem acl_promotion_benefit_155_truth_table_row_count : acl_promotion_benefit_155_truth_table.length = 4 := by simp [acl_promotion_benefit_155_truth_table, booleanAssignments_length]
+theorem acl_promotion_benefit_155_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_promotion_benefit_155_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_promotion_benefit_155_truth_table_true_count : booleanTrueCount acl_promotion_benefit_155_truth_table = 1 := by decide
+theorem acl_promotion_benefit_155_truth_table_false_count : booleanFalseCount acl_promotion_benefit_155_truth_table = 3 := by decide
+
+def acl_promotion_turnover_155_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [bodyCorporate, benefitDetermined] =>
+        acl_promotion_turnover_155 bodyCorporate benefitDetermined
+    | _ => false)
+theorem acl_promotion_turnover_155_truth_table_row_count : acl_promotion_turnover_155_truth_table.length = 4 := by simp [acl_promotion_turnover_155_truth_table, booleanAssignments_length]
+theorem acl_promotion_turnover_155_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_promotion_turnover_155_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_promotion_turnover_155_truth_table_true_count : booleanTrueCount acl_promotion_turnover_155_truth_table = 1 := by decide
+theorem acl_promotion_turnover_155_truth_table_false_count : booleanFalseCount acl_promotion_turnover_155_truth_table = 3 := by decide
+
+def acl_promotion_individual_155_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [bodyCorporate] =>
+        acl_promotion_individual_155 bodyCorporate
+    | _ => false)
+theorem acl_promotion_individual_155_truth_table_row_count : acl_promotion_individual_155_truth_table.length = 2 := by simp [acl_promotion_individual_155_truth_table, booleanAssignments_length]
+theorem acl_promotion_individual_155_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_promotion_individual_155_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_promotion_individual_155_truth_table_true_count : booleanTrueCount acl_promotion_individual_155_truth_table = 1 := by decide
+theorem acl_promotion_individual_155_truth_table_false_count : booleanFalseCount acl_promotion_individual_155_truth_table = 1 := by decide
+
+def acl_promotion_services_matter_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [nature, characteristics, suitability, quantity] =>
+        acl_promotion_services_matter nature characteristics suitability quantity
+    | _ => false)
+theorem acl_promotion_services_matter_truth_table_row_count : acl_promotion_services_matter_truth_table.length = 16 := by simp [acl_promotion_services_matter_truth_table, booleanAssignments_length]
+theorem acl_promotion_services_matter_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_promotion_services_matter_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_promotion_services_matter_truth_table_true_count : booleanTrueCount acl_promotion_services_matter_truth_table = 15 := by decide
+theorem acl_promotion_services_matter_truth_table_false_count : booleanFalseCount acl_promotion_services_matter_truth_table = 1 := by decide
+
+def acl_promotion_services_screen_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [trade, conduct, liableToMisleadPublic, listedMatter] =>
+        acl_promotion_services_screen trade conduct liableToMisleadPublic listedMatter
+    | _ => false)
+theorem acl_promotion_services_screen_truth_table_row_count : acl_promotion_services_screen_truth_table.length = 16 := by simp [acl_promotion_services_screen_truth_table, booleanAssignments_length]
+theorem acl_promotion_services_screen_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_promotion_services_screen_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_promotion_services_screen_truth_table_true_count : booleanTrueCount acl_promotion_services_screen_truth_table = 1 := by decide
+theorem acl_promotion_services_screen_truth_table_false_count : booleanFalseCount acl_promotion_services_screen_truth_table = 15 := by decide
+
+def acl_promotion_benefit_156_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [bodyCorporate, benefitDetermined] =>
+        acl_promotion_benefit_156 bodyCorporate benefitDetermined
+    | _ => false)
+theorem acl_promotion_benefit_156_truth_table_row_count : acl_promotion_benefit_156_truth_table.length = 4 := by simp [acl_promotion_benefit_156_truth_table, booleanAssignments_length]
+theorem acl_promotion_benefit_156_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_promotion_benefit_156_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_promotion_benefit_156_truth_table_true_count : booleanTrueCount acl_promotion_benefit_156_truth_table = 1 := by decide
+theorem acl_promotion_benefit_156_truth_table_false_count : booleanFalseCount acl_promotion_benefit_156_truth_table = 3 := by decide
+
+def acl_promotion_turnover_156_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [bodyCorporate, benefitDetermined] =>
+        acl_promotion_turnover_156 bodyCorporate benefitDetermined
+    | _ => false)
+theorem acl_promotion_turnover_156_truth_table_row_count : acl_promotion_turnover_156_truth_table.length = 4 := by simp [acl_promotion_turnover_156_truth_table, booleanAssignments_length]
+theorem acl_promotion_turnover_156_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_promotion_turnover_156_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_promotion_turnover_156_truth_table_true_count : booleanTrueCount acl_promotion_turnover_156_truth_table = 1 := by decide
+theorem acl_promotion_turnover_156_truth_table_false_count : booleanFalseCount acl_promotion_turnover_156_truth_table = 3 := by decide
+
+def acl_promotion_individual_156_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [bodyCorporate] =>
+        acl_promotion_individual_156 bodyCorporate
+    | _ => false)
+theorem acl_promotion_individual_156_truth_table_row_count : acl_promotion_individual_156_truth_table.length = 2 := by simp [acl_promotion_individual_156_truth_table, booleanAssignments_length]
+theorem acl_promotion_individual_156_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_promotion_individual_156_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_promotion_individual_156_truth_table_true_count : booleanTrueCount acl_promotion_individual_156_truth_table = 1 := by decide
+theorem acl_promotion_individual_156_truth_table_false_count : booleanFalseCount acl_promotion_individual_156_truth_table = 1 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

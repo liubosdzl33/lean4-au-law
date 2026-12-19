@@ -574,6 +574,15 @@ jobs:
           python3 tools/compare_draft_bindings.py --bindings data/draft_bindings/tax_loss_calc.json --output reports/tax_loss_calculation_bindings.json --check
           python3 tools/audit_draft_usage.py --batch reports/tax_loss_calc_checkpoint.json,reports/candidates/tax_loss_calc --batch reports/tax_loss_calc_retry_checkpoint.json,reports/candidates/tax_loss_calc_retry --output reports/tax_loss_calculation_usage.json --check
           for candidate in reports/candidates/tax_loss_calc/*.lean reports/candidates/tax_loss_calc_retry/*.lean; do if test -f "$candidate"; then lake env lean "$candidate"; fi; done
+      - name: Check consumer promotions and conduct
+        run: |
+          python3 -m tools.check_acl_promotion --check --verify-source --verify-lean
+          python3 -m tools.draft_acl_promotion --check --verify-lean
+          python3 -m tools.compare_acl_promotion_drafts --check --verify-lean
+          python3 -m tools.compile_reviewed_dnf --rule acl_promotion_intent --output reports/acl_promotion_intent_dnf.json --lean-output examples/GeneratedPromotionIntentDnf.lean --check --verify-lean
+          python3 -m tools.compile_reviewed_dnf --rule acl_promotion_goods_screen --output reports/acl_promotion_goods_screen_dnf.json --lean-output examples/GeneratedPromotionGoodsDnf.lean --check --verify-lean
+          python3 -m tools.compile_reviewed_dnf --rule acl_promotion_services_screen --output reports/acl_promotion_services_screen_dnf.json --lean-output examples/GeneratedPromotionServicesDnf.lean --check --verify-lean
+          lake env lean examples/ConsumerPromotionOffences.lean
       - name: Check consumer representation offences
         run: |
           python3 -m tools.check_acl_offences --check --verify-source --verify-lean

@@ -4,9 +4,10 @@ from tempfile import TemporaryDirectory
 from unittest.mock import patch
 import json
 from hashlib import sha256
+from io import BytesIO
 
 from tools.propose_boolean_rule import (
-    SCHEMA, focused_span, focus_lines, lean_candidate, main, validate_candidate, vocabulary_schema,
+    SCHEMA, focused_span, focus_lines, lean_candidate, main, request_candidate, validate_candidate, vocabulary_schema,
 )
 from tools.run_candidate_batch import verify_record
 
@@ -27,6 +28,19 @@ def candidate():
 
 
 class BooleanCandidateTests(unittest.TestCase):
+    def test_bound_request_requires_all_inputs(self):
+        names = ("request_made", "hours_reasonable")
+        response = BytesIO(json.dumps({"message": {"content": "{}"}}).encode())
+        with patch("tools.propose_boolean_rule.urlopen", return_value=response) as send:
+            _, usage = request_candidate("local", {"title": "Act", "version_id": "v1"},
+                {"label": "1"}, "1", TEXT, "Test", input_vocabulary=names, require_all_inputs=True)
+        schema = json.loads(send.call_args.args[0].data)["format"]["properties"]["inputs"]
+        self.assertEqual((schema["minItems"], schema["maxItems"]), (2, 2))
+        self.assertTrue(schema["uniqueItems"])
+        self.assertEqual(usage["prompt_variant"], "boolean-exact-inputs-v1")
+        with self.assertRaises(ValueError):
+            request_candidate("local", {}, {}, "", TEXT, "Test", require_all_inputs=True)
+
     def test_subsections_after_interleaved_example(self):
         text = "(1) First.\nExample:\nAn illustration.\n(2) Second.\n(3) Third.\n"
         start, end = focused_span(text, "2")

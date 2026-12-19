@@ -50,10 +50,13 @@ export default function LawsPage({ lawKey }: { lawKey?: string }) {
       {!!extras.length && <section className="data-card supplementary-models">
         <span className="overline">MORE SELECTED MODELS</span><h2>Additional Lean files</h2>
         <ul>{extras.map((model, index) => <li key={model.model_path}>
-          <a className="text-link" title={model.label} aria-label={model.short_label === model.label ? model.label : model.short_label + ' — ' + model.label}
-            href={sourceHref(law.key, law.version, `extra-${index}`)}>{model.short_label} →</a>
-          <a className="supplementary-pins" href={repo + '/blob/main/' + model.source_pins}
-            aria-label={'Source pins for ' + model.label}>Sources ↗</a>
+          <span className="supplementary-title">{model.short_label}</span>
+          <div className="supplementary-actions">
+            <a className="text-link" title={model.label} aria-label={'Open model — ' + model.label}
+              href={sourceHref(law.key, law.version, `extra-${index}`)}>Open →</a>
+            <a className="supplementary-pins" href={repo + '/blob/main/' + model.source_pins}
+              aria-label={'Source pins for ' + model.label}>Sources ↗</a>
+          </div>
         </li>)}</ul>
       </section>}
       <div className="notice"><p>Models cover selected provisions and supplied assumptions. {law.status.includes('Provisional') && 'The source bytes for this provisional entry remain unverified. '}Read the <a href={repo + '/blob/main/' + law.manifest}>source manifest</a> and <a href={docHref('formalization_gap')}>coverage methodology</a> for context.</p></div>

@@ -1,0 +1,187 @@
+{
+  "source_key": "freedom-of-information-act-1982",
+  "version_id": "C2026C00433",
+  "source_sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e",
+  "source_url": "https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub",
+  "model_path": "LeanAuLaw/Commonwealth/FreedomOfInformationSecrecySchedule.lean",
+  "schedule_candidate_sha256": "4e6712368623b28ba111013c42cd7ea4e9b535addba39f372003add64a862697",
+  "section38_key": "v3:2e297ab25796e8f5473500d1fbd2b1979096514d0f3a88618f6172630bf9679c",
+  "section38_sha256": "fe0c8855ec95d7ed44201e42f36e6229f5088069395f493c3618b339595ff587",
+  "entries": [
+    {
+      "index": 0,
+      "text": "Australian Centre for Disease Control Act 2025 , section 71",
+      "sha256": "1e87330e881fe810e513642e90f3b323696349965fbae93f8740664e23fbee32"
+    },
+    {
+      "index": 1,
+      "text": "Australian Immunisation Register Act 2015 , section 23",
+      "sha256": "94bbf50dbb2e4b3cb50eb6933169f8e7560b3a21ae3b81d8970dd16a55c8231b"
+    },
+    {
+      "index": 2,
+      "text": "Australian Institute of Health Act 1987 , subsections 29(1) and (3)",
+      "sha256": "f6eca4fa1f366f70b7d329236d741c15748b6f74d067bc94581fd7de680de5db"
+    },
+    {
+      "index": 3,
+      "text": "Australian Security Intelligence Organisation Act 1979 , subsections 92(1) and 92A(1)",
+      "sha256": "09497342ec6a768b3b9e51df90244eaeb68810cbed1dc647aa7b287c8d495129"
+    },
+    {
+      "index": 4,
+      "text": "Banking Act 1959 , subsection 69A(2)",
+      "sha256": "83c02e940cb45c0e1777912446a710b77de9cbbd51383a17e4878b86fe07ae81"
+    },
+    {
+      "index": 5,
+      "text": "Broadcasting Act 1942 , paragraph 125(2)(a)",
+      "sha256": "d6bac21ec037315a8ebc121a8125d93dcaa648cd11987a9a0da5e37e06ac9fd7"
+    },
+    {
+      "index": 6,
+      "text": "Child Support (Registration and Collection) Act 1988 , paragraph 16(2)(b)",
+      "sha256": "3ed64b3f491a815b7a17f71eb534670d5b2f7a25f989582120c3b86ec1d6e119"
+    },
+    {
+      "index": 7,
+      "text": "Child Support (Assessment) Act 1989 , paragraph 150(2)(b)",
+      "sha256": "9066a4ef4d062dc351c881dd8c72dc15f44888d9c14b6ba0a3a924789eaf196f"
+    },
+    {
+      "index": 8,
+      "text": "Civil Aviation Act 1988 , subsections 32AP(1) and (2)",
+      "sha256": "ac81a20df94e223dcef0d5b7e4a6d24848c34f3e30efd37b7d78f35b7ac31e9d"
+    },
+    {
+      "index": 9,
+      "text": "Crimes (Taxation Offences) Act 1980 , section 4",
+      "sha256": "80ca5aa331a6244ecb70b54eef6a4e5bac284c87435732f123e203d6bc3a8ff3"
+    },
+    {
+      "index": 10,
+      "text": "Defence Act 1903 , section 70NA",
+      "sha256": "df07f05e2868169daf5e7830a80d05aad41c213ce8e90a1106c5b1152d3aea4f"
+    },
+    {
+      "index": 11,
+      "text": "Designs Act 2003 , paragraph 61(1)(a) and sections 108 and 109",
+      "sha256": "790f91f853842f1245c71e70504c935892bdbdd12f9f7a0a02c84f2724b10c2e"
+    },
+    {
+      "index": 12,
+      "text": "Disability Services and Inclusion Act 2023 , section 28",
+      "sha256": "5ea22ad6635f2fd02f2f27cd114b5ab36888a0acaae4ccf02417378e41badfda"
+    },
+    {
+      "index": 13,
+      "text": "Epidemiological Studies (Confidentiality) Act 1981 , sections 4 and 6",
+      "sha256": "de5b0e8e799e37364e7b656c0ce0e80d901bf6463707862bbce766b22cb7e7c0"
+    },
+    {
+      "index": 14,
+      "text": "Gene Technology Act 2000 , subsections 187(1) and (2)",
+      "sha256": "b535c1802895fc07524ccb977986d92d1fc89e6724d607bd99b1360c53bf02a2"
+    },
+    {
+      "index": 15,
+      "text": "Health Insurance Act 1973 , subsections 130(1), (4) and (9)",
+      "sha256": "7b7b8f6834216b2ebd9b064d5f28ead5e4741ba876355ea117a40bb8388a4914"
+    },
+    {
+      "index": 16,
+      "text": "Inspector ‑ General of Taxation Act 2003 , section 37",
+      "sha256": "f1aa124347af9d0526c2bd8195a99c1b51f44945eb2ff128051bae124a017c8a"
+    },
+    {
+      "index": 17,
+      "text": "Inspector of Transport Security Act 2006 , subsections 35(7), 36(7), 37(8), 49(2), 56(1), 56(3), 60(5), 63(3), 63(4), 63(5) and 67(1), paragraph 67(7)(a), subsections 68(2), 69(2) and 75(2), paragraph 75(8)(a) and subsection 77(9)",
+      "sha256": "265549338a555238f3525e8ecc9ac92252834a964c6603980178770edf14cdb2"
+    },
+    {
+      "index": 18,
+      "text": "Intelligence Services Act 2001 , subsection 41(1)",
+      "sha256": "f63906da5acc8f50d18f99daaba19c705069311873ea6118af2bb46578db2c28"
+    },
+    {
+      "index": 19,
+      "text": "Life Insurance Act 1995 , subsection 216A(2)",
+      "sha256": "0960648d929bfb83da86f7294cf631ec538136b52fea9c0dcd72ef54beaa4a5d"
+    },
+    {
+      "index": 20,
+      "text": "Migration Act 1958 , section 503A as affected by section 503D of that Act",
+      "sha256": "0e1cbc9ccfbc0b7717f2a5548950d28397613b5ce691f518a13aa5d8a25a5f32"
+    },
+    {
+      "index": 21,
+      "text": "National Cancer Screening Register Act 2016 , section 18",
+      "sha256": "bcf77ff02a30a8076e18413c822846b5a46272456900638a308e077eebdbe7e5"
+    },
+    {
+      "index": 22,
+      "text": "National Health Act 1953 , subsections 135A(1), (4) and (9)",
+      "sha256": "0d6fc9ef8c46bcb5e861377b1dbac1fce2d922a0da678a1c0df2bec39eedc4fa"
+    },
+    {
+      "index": 23,
+      "text": "National Occupational Respiratory Disease Registry Act 2023 , section 23",
+      "sha256": "6e64f874a1a6587e15beddc3581495b600ac4c157fb051490174a06ad81449a5"
+    },
+    {
+      "index": 24,
+      "text": "National Redress Scheme for Institutional Child Sexual Abuse Act 2018 , subsections 96(6), 96A(7), 99(1), 100(1) and 101(1) and (2) and section 104",
+      "sha256": "526eaba0c81243770d6e9d97584eb02245e7e22566cebdc5ff3612c8fed902a9"
+    },
+    {
+      "index": 25,
+      "text": "National Sports Tribunal Act 2019 , section 72",
+      "sha256": "6add6bf33d281073ecb69c34b0961f53461569d5cccf1e0319a9ab69854b9952"
+    },
+    {
+      "index": 26,
+      "text": "Patents Act 1990 , paragraph 56(1)(a) and subsection 173(2)",
+      "sha256": "5fe38c82132849999c36d95ef2c2f3fa625344a4510aebaed9b75e4b549b9882"
+    },
+    {
+      "index": 27,
+      "text": "Private Health Insurance Act 2007 , sections 323 ‑ 1 and 323 ‑ 40",
+      "sha256": "8cc98474f6365354d6006769298e92091c2320ce72a6ff67561696a3f73a4755"
+    },
+    {
+      "index": 28,
+      "text": "Research Involving Human Embryos Act 2002 , subsection 29A(7)",
+      "sha256": "e96b2cabb3fddb86cca502633dfd849a4d376a0f9d13913f6f9fa3aca3d11ce5"
+    },
+    {
+      "index": 29,
+      "text": "Sport Integrity Australia Act 2020 , section 67",
+      "sha256": "3167c02e9ae98981febd98feeca3dfa611f7a46a8d384edc3eae36cfc5c78275"
+    },
+    {
+      "index": 30,
+      "text": "Taxation Administration Act 1953 , sections 355 ‑ 25, 355 ‑ 155 and 355 ‑ 265 in Schedule 1",
+      "sha256": "04b10d3f6a7ed0bf6b005d7891d152cb301ca59fdeb296516a9791d618e09868"
+    },
+    {
+      "index": 31,
+      "text": "Taxation Administration Act 1953 , paragraph 8WB(1)(c)",
+      "sha256": "2546443a9a99854d451b7c75a2680b0e1ce419ee008ae00bc707dffe3b070ded"
+    },
+    {
+      "index": 32,
+      "text": "Telecommunications (Interception and Access) Act 1979 , sections 63 and 133 and clause 152 of Schedule 1",
+      "sha256": "ea06161f409de2ccfa6f4f825594e093bb79ab388aa51684d1164ef2dc5e3790"
+    },
+    {
+      "index": 33,
+      "text": "Transport Safety Investigation Act 2003 , subsections 53(1) and (2) and 60(1), (2) and (3)",
+      "sha256": "1ed9bf4f650c76ebf8060d5c031e231ec1c4a5185df6a707dbc9110ace4e156f"
+    },
+    {
+      "index": 34,
+      "text": "Defence (Inquiry) Regulations, subregulation 63(2)",
+      "sha256": "9d1d6aa0956e9bb2faaa98c792dcad9ca245e5ff22f7598c8198752702e520cf"
+    }
+  ]
+}

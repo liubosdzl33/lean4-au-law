@@ -1,0 +1,8 @@
+{
+  "index_sha256": "25982dc2a21f7bf0bab333842026ebc42f61d5ce8b1824df2057d40d3e0f08ba",
+  "model_sha256": "5dafdd3789f25e648a91c2c9c3a450a2f52e88b5df1e64644bdba423541991fa",
+  "cases_sha256": "5463333fb8eaef02b9e904ad3206cab0d8e17192e145d69a11a812085cb7eb14",
+  "entries": 35,
+  "cases": 421,
+  "limits": "Exact extracted rows are indexed. Matching a prohibited provision to a row, the prohibition and requester-specific findings are supplied separately."
+}

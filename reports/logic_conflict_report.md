@@ -10,6 +10,15 @@ The [Fair Work schedule draft review](../docs/FAIR_WORK_SCHEDULE_DRAFT_REVIEW.md
 identifies naming and context risks in the PC proposals. These are draft
 quality findings and do not establish conflicts in the Act.
 
+## FOI secrecy and requester access
+
+The [section 38 checks](foi_secrecy_schedule_checks.json) cover the indexed
+Schedule 3 rows and selected supplied findings. A secrecy classification
+can coexist with access preserved for a requester to whom disclosure is
+permitted. The model distinguishes the personal-information exception and
+its specified exclusions. It does not determine whether another enactment
+actually prohibits a disclosure. No statutory contradiction is established.
+
 ## FOI Schedule 2 scope review
 
 The [scope checks](foi_schedule_scope_checks.json) cover 697 selected cases.

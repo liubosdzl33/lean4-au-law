@@ -910,5 +910,13 @@
     "model_path": "LeanAuLaw/Commonwealth/FreedomOfInformationScheduleScope.lean",
     "label": "FOI Schedule 2 scope",
     "short_label": "FOI schedule scope"
+  },
+  {
+    "source_key": "freedom-of-information-act-1982",
+    "version_id": "C2026C00433",
+    "source_pins": "data/foi_schedule3_reference_index.json",
+    "model_path": "LeanAuLaw/Commonwealth/FreedomOfInformationSecrecySchedule.lean",
+    "label": "FOI secrecy schedule and access",
+    "short_label": "FOI secrecy schedule"
   }
 ]

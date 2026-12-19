@@ -874,6 +874,7 @@ try {
   await page.locator('.selected-line').getByText('def objectionScreen', { exact: false }).waitFor();
   for (const [record, topic, namespace] of [
     ['freedom-of-information-act-1982%3AC2026C00433', 'FOI schedule scope', 'FreedomOfInformationScheduleScope'],
+    ['freedom-of-information-act-1982%3AC2026C00433', 'FOI secrecy schedule', 'FreedomOfInformationSecrecySchedule'],
     ['fair-work-act-2009%3AC2026C00355', 'Schedule transitions', 'FairWorkScheduleTransitions'],
     ['fair-work-act-2009%3AC2026C00355', 'Default fund transitions', 'FairWorkDefaultFundTransitions'],
     ['fair-work-act-2009%3AC2026C00355', 'Enterprise transitions', 'FairWorkEnterpriseTransitions'],

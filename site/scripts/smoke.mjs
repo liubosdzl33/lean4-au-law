@@ -740,6 +740,15 @@ try {
   await page.getByRole('searchbox', { name: 'Find in this file' }).fill('theorem rounded_multiple');
   await page.getByRole('button', { name: 'Next match' }).click();
   await page.locator('.selected-line').getByText(/theorem rounded_multiple/).waitFor();
+  await page.locator('.source-tabs').getByRole('link', { name: /South Australian construction rules/ }).click();
+  await page.locator('.source-code').getByText('namespace LeanAuLaw.SouthAustralia.LegislationConstruction').waitFor();
+  await page.getByRole('searchbox', { name: 'Find in this file' }).fill('theorem newPanelMinimum');
+  await page.getByRole('button', { name: 'Next match' }).click();
+  await page.locator('.selected-line').getByText(/theorem newPanelMinimum/).waitFor();
+  await page.locator('.source-tabs').getByRole('link', { name: /South Australian standard definitions/ }).click();
+  await page.locator('.reader-filebar').getByText(/StandardDefinitions.lean/).waitFor();
+  await page.locator('.source-tabs').getByRole('link', { name: /South Australian profession references/ }).click();
+  await page.locator('.reader-filebar').getByText(/ProfessionReferences.lean/).waitFor();
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(base + '#/learn?section=experiment');
   await page.getByRole('heading', { name: 'Test the conditions' }).waitFor();

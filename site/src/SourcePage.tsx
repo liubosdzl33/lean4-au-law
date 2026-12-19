@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useState } from 'react';
 import laws from '../../data/law_index.json';
 import { additionalModels, asset, compactModelLabel, repo, sourceHref, type SourceFile } from './content';
 
@@ -23,7 +23,7 @@ export default function SourcePage({ lawKey, file, line }: { lawKey: string; fil
     if (!term || !lines) return [];
     return lines.flatMap((text, index) => text.toLocaleLowerCase('en-AU').includes(term) ? [index + 1] : []);
   }, [lines, query]);
-  useEffect(() => {
+  useLayoutEffect(() => {
     const controller = new AbortController();
     setLines(null); setError(false); setQuery('');
     if (path) {

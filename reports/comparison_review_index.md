@@ -2,7 +2,7 @@
 
 This index links recorded comparisons that contain disagreements. Open each report for the assumptions and counterexamples. It does not establish that statutes conflict.
 
-Across 205 reports, 1448 rows provide numeric counts. 156 reports record disagreements. 29 rows are explicitly unbound. 280 rows lack supported counts and 0 reports use an unsupported container.
+Across 206 reports, 1466 rows provide numeric counts. 159 reports record disagreements. 29 rows are explicitly unbound. 267 rows lack supported counts and 0 reports use an unsupported container.
 
 Counts may overlap and include hypothetical assignments. Each report uses its own scope and assumptions. The [machine-readable index](comparison_review_index.json) records input hashes and all report entries.
 
@@ -136,6 +136,8 @@ Counts may overlap and include hypothetical assignments. Each report uses its ow
 | [qld_termination_orders_comparisons.json](qld_termination_orders_comparisons.json) | 2 | 260 |
 | [qld_transfer_comparisons.json](qld_transfer_comparisons.json) | 2 | 4 |
 | [qld_tribunal_powers_comparisons.json](qld_tribunal_powers_comparisons.json) | 11 | 46 |
+| [sa_citations_comparisons.json](sa_citations_comparisons.json) | 4 | 10 |
+| [sa_construction_comparisons.json](sa_construction_comparisons.json) | 2 | 5 |
 | [sa_foi_comparisons.json](sa_foi_comparisons.json) | 6 | 19 |
 | [sa_foi_consultation_comparisons.json](sa_foi_consultation_comparisons.json) | 4 | 12 |
 | [sa_foi_fees_comparisons.json](sa_foi_fees_comparisons.json) | 4 | 12 |
@@ -152,6 +154,7 @@ Counts may overlap and include hypothetical assignments. Each report uses its ow
 | [tax_method_comparisons.json](tax_method_comparisons.json) | 2 | 4 |
 | [tax_receipts_comparisons.json](tax_receipts_comparisons.json) | 3 | 10 |
 | [vic_draft_comparisons.json](vic_draft_comparisons.json) | 111 | 4139 |
+| [vic_powers_comparisons.json](vic_powers_comparisons.json) | 4 | 15 |
 | [vic_room_building_comparisons.json](vic_room_building_comparisons.json) | 1 | 1 |
 | [vic_room_envelope_comparisons.json](vic_room_envelope_comparisons.json) | 2 | 4 |
 | [vic_room_exemptions_comparisons.json](vic_room_exemptions_comparisons.json) | 1 | 2 |

@@ -1,0 +1,497 @@
+{
+  "pins": {
+    "base_sha256": "b5e0071cc2488f534113fa79848256ba0f16f0d762a7bde939c108c8db3076b5",
+    "source_sha256": "d26c16a03beee01bdb01d125a0aff7f5518721154c6d92261c60cfbf54d93d44",
+    "model": "qwen3:8b"
+  },
+  "attempts": {
+    "7": [
+      {
+        "candidate": {
+          "name": "corresponding_meanings",
+          "meaning": "true means grammatical forms have meanings aligned with the defined word",
+          "inputs": [
+            "defined",
+            "contrary"
+          ],
+          "any_of": [
+            [
+              {
+                "input": "defined",
+                "value": true
+              },
+              {
+                "input": "contrary",
+                "value": false
+              }
+            ],
+            [
+              {
+                "input": "defined",
+                "value": false
+              },
+              {
+                "input": "contrary",
+                "value": true
+              }
+            ]
+          ],
+          "evidence": "L1",
+          "limitations": [
+            "does not model the scope of 'defined' or 'contrary' beyond the Boolean context"
+          ]
+        },
+        "usage": {
+          "elapsed_ms": 1361.44,
+          "prompt_sha256": "3538107bd0d2d3ea60c0b9b43e97e17f70f507fb94a67932e3df6ee58dc2d489",
+          "prompt_variant": "boolean-exact-inputs-v1",
+          "prompt_tokens": 474,
+          "prompt_cached_tokens": null,
+          "generated_tokens": 121,
+          "load_duration_ns": 134764452,
+          "input_vocabulary": [
+            "defined",
+            "contrary"
+          ]
+        },
+        "evaluation": {
+          "formula": {
+            "or": [
+              {
+                "and": [
+                  {
+                    "var": "defined"
+                  },
+                  {
+                    "not": {
+                      "var": "contrary"
+                    }
+                  }
+                ]
+              },
+              {
+                "and": [
+                  {
+                    "not": {
+                      "var": "defined"
+                    }
+                  },
+                  {
+                    "var": "contrary"
+                  }
+                ]
+              }
+            ]
+          },
+          "evidence": {
+            "start": 0,
+            "end": 206,
+            "sha256": "6326fb15e16d202a86eddf4c2a66210fb1aa61fbc97df007cd7c59be0334d54a",
+            "truth_table_rows": 4,
+            "true_rows": 2
+          },
+          "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_corresponding_meanings (arg_defined arg_contrary : Bool) : Bool :=\n  ((arg_defined && (!arg_contrary)) || ((!arg_defined) && arg_contrary))\ntheorem candidate_corresponding_meanings_has_true_case : candidate_corresponding_meanings false true = true := by decide\ntheorem candidate_corresponding_meanings_has_false_case : candidate_corresponding_meanings false false = false := by decide\nend LeanAuLawCandidate\n",
+          "assignments": 4,
+          "disagreements": 1,
+          "witnesses": [
+            {
+              "inputs": {
+                "defined": false,
+                "contrary": true
+              },
+              "draft": true,
+              "reference": false
+            }
+          ]
+        }
+      },
+      {
+        "candidate": {
+          "name": "corresponding_meanings",
+          "meaning": "true means grammatical forms have meanings aligned with the defined word",
+          "inputs": [
+            "defined",
+            "contrary"
+          ],
+          "any_of": [
+            [
+              {
+                "input": "defined",
+                "value": true
+              },
+              {
+                "input": "contrary",
+                "value": false
+              }
+            ],
+            [
+              {
+                "input": "defined",
+                "value": false
+              },
+              {
+                "input": "contrary",
+                "value": true
+              }
+            ]
+          ],
+          "evidence": "L1",
+          "limitations": [
+            "does not model the scope of 'defined' or 'contrary' beyond the Boolean context"
+          ]
+        },
+        "usage": {
+          "elapsed_ms": 1525.3,
+          "prompt_sha256": "3538107bd0d2d3ea60c0b9b43e97e17f70f507fb94a67932e3df6ee58dc2d489",
+          "prompt_variant": "boolean-exact-inputs-v1",
+          "prompt_tokens": 474,
+          "prompt_cached_tokens": null,
+          "generated_tokens": 121,
+          "load_duration_ns": 132749390,
+          "input_vocabulary": [
+            "defined",
+            "contrary"
+          ]
+        },
+        "evaluation": {
+          "formula": {
+            "or": [
+              {
+                "and": [
+                  {
+                    "var": "defined"
+                  },
+                  {
+                    "not": {
+                      "var": "contrary"
+                    }
+                  }
+                ]
+              },
+              {
+                "and": [
+                  {
+                    "not": {
+                      "var": "defined"
+                    }
+                  },
+                  {
+                    "var": "contrary"
+                  }
+                ]
+              }
+            ]
+          },
+          "evidence": {
+            "start": 0,
+            "end": 206,
+            "sha256": "6326fb15e16d202a86eddf4c2a66210fb1aa61fbc97df007cd7c59be0334d54a",
+            "truth_table_rows": 4,
+            "true_rows": 2
+          },
+          "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_corresponding_meanings (arg_defined arg_contrary : Bool) : Bool :=\n  ((arg_defined && (!arg_contrary)) || ((!arg_defined) && arg_contrary))\ntheorem candidate_corresponding_meanings_has_true_case : candidate_corresponding_meanings false true = true := by decide\ntheorem candidate_corresponding_meanings_has_false_case : candidate_corresponding_meanings false false = false := by decide\nend LeanAuLawCandidate\n",
+          "assignments": 4,
+          "disagreements": 1,
+          "witnesses": [
+            {
+              "inputs": {
+                "defined": false,
+                "contrary": true
+              },
+              "draft": true,
+              "reference": false
+            }
+          ]
+        }
+      }
+    ],
+    "8": [
+      {
+        "candidate": {
+          "name": "screen_inclusion_of_digital",
+          "meaning": "true means the digital material is included under the general rule of the word describing the physical form.",
+          "inputs": [
+            "capable_of_digital"
+          ],
+          "any_of": [
+            [
+              {
+                "input": "capable_of_digital",
+                "value": true
+              }
+            ]
+          ],
+          "evidence": "L1",
+          "limitations": [
+            "Does not model the specific type of information or material.",
+            "Does not model the act of producing in digital form."
+          ]
+        },
+        "usage": {
+          "elapsed_ms": 1708.2,
+          "prompt_sha256": "da1c513fcf1e9f65a82fc3d5c9de8577fa4f075a742f5ad2f484b67e9b5686e0",
+          "prompt_variant": "boolean-exact-inputs-v1",
+          "prompt_tokens": 359,
+          "prompt_cached_tokens": null,
+          "generated_tokens": 131,
+          "load_duration_ns": 131176774,
+          "input_vocabulary": [
+            "capable_of_digital"
+          ]
+        },
+        "evaluation": {
+          "formula": {
+            "var": "capable_of_digital"
+          },
+          "evidence": {
+            "start": 0,
+            "end": 232,
+            "sha256": "83c35b142572285372961945c4719973543361ef4e219a4eeea92e6fac82b81c",
+            "truth_table_rows": 2,
+            "true_rows": 1
+          },
+          "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_screen_inclusion_of_digital (arg_capable_of_digital : Bool) : Bool :=\n  arg_capable_of_digital\ntheorem candidate_screen_inclusion_of_digital_has_true_case : candidate_screen_inclusion_of_digital true = true := by decide\ntheorem candidate_screen_inclusion_of_digital_has_false_case : candidate_screen_inclusion_of_digital false = false := by decide\nend LeanAuLawCandidate\n",
+          "assignments": 2,
+          "disagreements": 0,
+          "witnesses": []
+        }
+      }
+    ],
+    "42": [
+      {
+        "candidate": {
+          "name": "screen_composition_requirements",
+          "meaning": "the nomination panel must include at least 1 woman and 1 man",
+          "inputs": [
+            "has_woman",
+            "has_man",
+            "balanced_as_practicable"
+          ],
+          "any_of": [
+            [
+              {
+                "input": "has_woman",
+                "value": true
+              },
+              {
+                "input": "has_man",
+                "value": true
+              }
+            ],
+            [
+              {
+                "input": "balanced_as_practicable",
+                "value": true
+              }
+            ]
+          ],
+          "evidence": "L1",
+          "limitations": [
+            "the requirement for equal numbers is not explicitly defined in the source text",
+            "the interpretation of 'as far as practicable' is not quantified in the source text",
+            "the source text does not define what 'as far as practicable' means in terms of numbers or proportion",
+            "the source text does not specify how to determine if the panel is balanced as far as practicable"
+          ]
+        },
+        "usage": {
+          "elapsed_ms": 1986.99,
+          "prompt_sha256": "9ab75373727933f3fd6f751aa8611986555cebc10be0738e9f430df3b1866cdd",
+          "prompt_variant": "boolean-exact-inputs-v1",
+          "prompt_tokens": 571,
+          "prompt_cached_tokens": null,
+          "generated_tokens": 184,
+          "load_duration_ns": 131822754,
+          "input_vocabulary": [
+            "has_woman",
+            "has_man",
+            "balanced_as_practicable"
+          ]
+        },
+        "evaluation": {
+          "formula": {
+            "or": [
+              {
+                "and": [
+                  {
+                    "var": "has_woman"
+                  },
+                  {
+                    "var": "has_man"
+                  }
+                ]
+              },
+              {
+                "var": "balanced_as_practicable"
+              }
+            ]
+          },
+          "evidence": {
+            "start": 0,
+            "end": 338,
+            "sha256": "2475c6cdbe2364b30d4f3830f005e15ed3c7509d53e77fa39315a1661de91274",
+            "truth_table_rows": 8,
+            "true_rows": 5
+          },
+          "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_screen_composition_requirements (arg_has_woman arg_has_man arg_balanced_as_practicable : Bool) : Bool :=\n  ((arg_has_woman && arg_has_man) || arg_balanced_as_practicable)\ntheorem candidate_screen_composition_requirements_has_true_case : candidate_screen_composition_requirements false false true = true := by decide\ntheorem candidate_screen_composition_requirements_has_false_case : candidate_screen_composition_requirements false false false = false := by decide\nend LeanAuLawCandidate\n",
+          "assignments": 8,
+          "disagreements": 4,
+          "witnesses": [
+            {
+              "inputs": {
+                "has_woman": false,
+                "has_man": false,
+                "balanced_as_practicable": true
+              },
+              "draft": true,
+              "reference": false
+            },
+            {
+              "inputs": {
+                "has_woman": false,
+                "has_man": true,
+                "balanced_as_practicable": true
+              },
+              "draft": true,
+              "reference": false
+            },
+            {
+              "inputs": {
+                "has_woman": true,
+                "has_man": false,
+                "balanced_as_practicable": true
+              },
+              "draft": true,
+              "reference": false
+            },
+            {
+              "inputs": {
+                "has_woman": true,
+                "has_man": true,
+                "balanced_as_practicable": false
+              },
+              "draft": true,
+              "reference": false
+            }
+          ]
+        }
+      },
+      {
+        "candidate": {
+          "name": "screen_composition_requirements",
+          "meaning": "the nomination panel must include at least 1 woman and 1 man",
+          "inputs": [
+            "has_woman",
+            "has_man",
+            "balanced_as_practicable"
+          ],
+          "any_of": [
+            [
+              {
+                "input": "has_woman",
+                "value": true
+              },
+              {
+                "input": "has_man",
+                "value": true
+              }
+            ],
+            [
+              {
+                "input": "balanced_as_practicable",
+                "value": true
+              }
+            ]
+          ],
+          "evidence": "L1",
+          "limitations": [
+            "the requirement for equal numbers is not explicitly defined in the source text",
+            "the interpretation of 'as far as practicable' is not quantified in the source text",
+            "the source text does not define what 'as far as practicable' means in terms of numbers or proportion",
+            "the source, text does not specify how to determine if the panel is balanced as far as practicable"
+          ]
+        },
+        "usage": {
+          "elapsed_ms": 2081.91,
+          "prompt_sha256": "e63fb4691e704bb83c4095059192a605d3dd29f2c0db53d381f5464dcf35ac7e",
+          "prompt_variant": "boolean-exact-inputs-v1",
+          "prompt_tokens": 596,
+          "prompt_cached_tokens": null,
+          "generated_tokens": 185,
+          "load_duration_ns": 136486458,
+          "input_vocabulary": [
+            "has_woman",
+            "has_man",
+            "balanced_as_practicable"
+          ]
+        },
+        "evaluation": {
+          "formula": {
+            "or": [
+              {
+                "and": [
+                  {
+                    "var": "has_woman"
+                  },
+                  {
+                    "var": "has_man"
+                  }
+                ]
+              },
+              {
+                "var": "balanced_as_practicable"
+              }
+            ]
+          },
+          "evidence": {
+            "start": 0,
+            "end": 338,
+            "sha256": "2475c6cdbe2364b30d4f3830f005e15ed3c7509d53e77fa39315a1661de91274",
+            "truth_table_rows": 8,
+            "true_rows": 5
+          },
+          "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_screen_composition_requirements (arg_has_woman arg_has_man arg_balanced_as_practicable : Bool) : Bool :=\n  ((arg_has_woman && arg_has_man) || arg_balanced_as_practicable)\ntheorem candidate_screen_composition_requirements_has_true_case : candidate_screen_composition_requirements false false true = true := by decide\ntheorem candidate_screen_composition_requirements_has_false_case : candidate_screen_composition_requirements false false false = false := by decide\nend LeanAuLawCandidate\n",
+          "assignments": 8,
+          "disagreements": 4,
+          "witnesses": [
+            {
+              "inputs": {
+                "has_woman": false,
+                "has_man": false,
+                "balanced_as_practicable": true
+              },
+              "draft": true,
+              "reference": false
+            },
+            {
+              "inputs": {
+                "has_woman": false,
+                "has_man": true,
+                "balanced_as_practicable": true
+              },
+              "draft": true,
+              "reference": false
+            },
+            {
+              "inputs": {
+                "has_woman": true,
+                "has_man": false,
+                "balanced_as_practicable": true
+              },
+              "draft": true,
+              "reference": false
+            },
+            {
+              "inputs": {
+                "has_woman": true,
+                "has_man": true,
+                "balanced_as_practicable": false
+              },
+              "draft": true,
+              "reference": false
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

@@ -50,6 +50,7 @@ const curated = {
   'docs/VIC_INTERPRETATION_REFERENCES.md': ['Legal models', 'Victorian references and service', 'Inspect references, postal service and multiple-law rules.'],
   'docs/SA_LEGISLATION_FUNCTIONS.md': ['Legal models', 'South Australian functions and service', 'Inspect powers, time, service and multiple-law rules.'],
   'docs/SA_LEGISLATION_CITATIONS.md': ['Legal models', 'South Australian citations and procedure', 'Inspect savings, citations, time and penalty scales.'],
+  'docs/SA_LEGISLATION_CONSTRUCTION.md': ['Legal models', 'South Australian construction and definitions', 'Inspect construction rules, definitions and profession references.'],
   'docs/JOBSEEKER_PAYABILITY.md': ['Legal models', 'Jobseeker payability', 'Explore prospective qualification, nil-rate and assets tests.'],
   'reports/jobseeker_payability_conflicts.md': ['Methods & evidence', 'Jobseeker interactions', 'Inspect payability boundaries and local draft counterexamples.'],
   'docs/TAX_GIFT_EDUCATION.md': ['Legal models', 'Education gift conditions', 'Explore tertiary-purpose and rural-hostel gift screens.'],

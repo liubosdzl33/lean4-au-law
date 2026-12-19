@@ -1,5 +1,10 @@
 # South Australian legislation interpretation
 
+The [construction and definitions extension](SA_LEGISLATION_CONSTRUCTION.md)
+covers additional interpretation rules and selected standard definitions.
+The [citations and procedure extension](SA_LEGISLATION_CITATIONS.md) covers
+further savings, time and penalty rules.
+
 The [functions and service extension](SA_LEGISLATION_FUNCTIONS.md) covers
 selected rules on appointments, delegation, time, documents and multiple laws.
 

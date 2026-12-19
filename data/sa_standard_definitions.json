@@ -1,0 +1,555 @@
+{
+  "source_key": "sa-legislation-interpretation-act-2021",
+  "version_id": "20.11.2025",
+  "source_sha256": "d26c16a03beee01bdb01d125a0aff7f5518721154c6d92261c60cfbf54d93d44",
+  "section": "4",
+  "extractor": "pdftotext-layout-top-level-semicolon-v1",
+  "entries": [
+    {
+      "ordinal": 1,
+      "lead_in": "Act",
+      "relation": "means",
+      "sha256": "60db73141eea88b0218320c372df90f1fcea516ee6d7f2c1bfad809edead5dae"
+    },
+    {
+      "ordinal": 2,
+      "lead_in": "ADI",
+      "relation": "means",
+      "sha256": "89423ad401a1b3bfc115fce959bab8efd37f95c1faa774a565e56c1d1f655754"
+    },
+    {
+      "ordinal": 3,
+      "lead_in": "administrative unit",
+      "relation": "has the same meaning",
+      "sha256": "6c0b0f3530f67332386dc4529520768169ef5ef85ae646d3aa504b48755f5509"
+    },
+    {
+      "ordinal": 4,
+      "lead_in": "affidavit, in all cases where persons are allowed by law to affirm or to declare instead of swearing,",
+      "relation": "includes",
+      "sha256": "0aa622ba32544c4b7091875b859589b2642bd473999e25d5e6ec99b4d8255dc0"
+    },
+    {
+      "ordinal": 5,
+      "lead_in": "amend",
+      "relation": "includes",
+      "sha256": "b9e2e653acb53655d400d7cff549642003d75d4e3d69e70ff8e89097b25c584a"
+    },
+    {
+      "ordinal": 6,
+      "lead_in": "appoint",
+      "relation": "includes",
+      "sha256": "d4b0fd7a42fa4c2b28d339996756c967fa9e08be153fc641d209a42f576d6fd1"
+    },
+    {
+      "ordinal": 7,
+      "lead_in": "AS or Australian Standard or AS/NZS or Australian/New Zealand Standard followed (in any of those cases) by a number, or a number accompanied by a reference to a calendar year,",
+      "relation": "means",
+      "sha256": "ae9ddaad9d407af527fbd6f99c506902f664bb8b72043f2c47f907cec763b187"
+    },
+    {
+      "ordinal": 8,
+      "lead_in": "Australia",
+      "relation": "means",
+      "sha256": "e4151c2efc9b2155651135f507dc9419edc62073657b2509810ea093896cb532"
+    },
+    {
+      "ordinal": 9,
+      "lead_in": "Australia Acts",
+      "relation": "means",
+      "sha256": "f03cce42e0b7fc3f500146398a9a94bf4a81777b93ad4eda6bbc967e06236700"
+    },
+    {
+      "ordinal": 10,
+      "lead_in": "Australian citizen",
+      "relation": "means",
+      "sha256": "d567ef2b2a932e118ee17e3ace85dc67c6a56f3508b28d1467d14d15814c1fbc"
+    },
+    {
+      "ordinal": 11,
+      "lead_in": "bank",
+      "relation": "means",
+      "sha256": "fbb7b9b3ac5d7bbb73c61da96030c8b495c2a35616c8dc4b396bc7a0d26573de"
+    },
+    {
+      "ordinal": 12,
+      "lead_in": "bank cheque or banker's cheque",
+      "relation": "means",
+      "sha256": "347777a58e39793f3207ef7bfa9150c30f1d5e0753b171cf1d75b09d2096a3a8"
+    },
+    {
+      "ordinal": 13,
+      "lead_in": "bank holiday",
+      "relation": "means",
+      "sha256": "5d0e714edd59c60b04dd1f911ec16e3da9d1a461743ab8eca07444966f5e7e25"
+    },
+    {
+      "ordinal": 14,
+      "lead_in": "Banking Act of the Commonwealth or Banking Act (Cwth)",
+      "relation": "means",
+      "sha256": "63c097dd4f9c43db7421c6acfa394fc114ab90ede5f8e4078a5827280d506f6c"
+    },
+    {
+      "ordinal": 15,
+      "lead_in": "building society",
+      "relation": "means",
+      "sha256": "5cb9157b6295a34b494031c094c6dfc269abda4b02e4263efdf76c06468f98e9"
+    },
+    {
+      "ordinal": 16,
+      "lead_in": "business day",
+      "relation": "means",
+      "sha256": "eecb51c70bcb7c24a71866a9ed43befe5baf9bdbc99808390e9a3f07ed7f5630"
+    },
+    {
+      "ordinal": 17,
+      "lead_in": "calendar month",
+      "relation": "means",
+      "sha256": "e778328bddfb0d5f0ad7deed31028a5c2cbac6b22c3413b36f610e90c3aaf5ec"
+    },
+    {
+      "ordinal": 18,
+      "lead_in": "calendar year",
+      "relation": "means",
+      "sha256": "bd3b28b357816be7d9cf4cd34b37debaed707918df7b885b458aab9fffd749ef"
+    },
+    {
+      "ordinal": 19,
+      "lead_in": "certified mail",
+      "relation": "includes",
+      "sha256": "a8e94264b45ededef3b90bb9145f1e64b60ca8bf33ce2620646d52216ca758d5"
+    },
+    {
+      "ordinal": 20,
+      "lead_in": "commencement, in relation to an Act or a legislative instrument, or a provision of an Act or a legislative instrument,",
+      "relation": "means",
+      "sha256": "510204d2f0657b96631188766e7c50aa05fa43a281ff76ae4a42f2278fd8d200"
+    },
+    {
+      "ordinal": 21,
+      "lead_in": "Commonwealth",
+      "relation": "means",
+      "sha256": "87e67b0a9664af974496f6ea484429a3cd54efd6819f9b6dc7539a67c0a36009"
+    },
+    {
+      "ordinal": 22,
+      "lead_in": "confer, in relation to a function,",
+      "relation": "includes",
+      "sha256": "d29506be829578eb0dfe8dfbf52f0d4930796ea32e285742cccf69013c1e14a9"
+    },
+    {
+      "ordinal": 23,
+      "lead_in": "contravene",
+      "relation": "includes",
+      "sha256": "f2a569db07d95216d11ceda3c581469c42d57a63b31a4ddb6b2599f39e8d7efd"
+    },
+    {
+      "ordinal": 24,
+      "lead_in": "council or local council",
+      "relation": "means",
+      "sha256": "5768baf243e6c116ebfd7ffdba3ff9dd51a0896c9ae2735fd54b7b630434a4b0"
+    },
+    {
+      "ordinal": 25,
+      "lead_in": "Court of Appeal",
+      "relation": "means",
+      "sha256": "1e328e92b0328cfd8ba553fb860734c9e9fa88ca005f75ff188decd1dea5c4a0"
+    },
+    {
+      "ordinal": 26,
+      "lead_in": "credit union",
+      "relation": "means",
+      "sha256": "eea5bb9af45e15b498ed350b27aa727a3d7c31737b1d8e852eafddd1f9841169"
+    },
+    {
+      "ordinal": 27,
+      "lead_in": "Crown",
+      "relation": "means",
+      "sha256": "1db7d15d8d0f7bb5b1c1c29d543d8fee356e9239701ee2c26d22ceac560da9ae"
+    },
+    {
+      "ordinal": 28,
+      "lead_in": "data storage device",
+      "relation": "means",
+      "sha256": "815952decd8db1b5590601f7ad3487350b1c584dcd885008c69ae04302aa2acd"
+    },
+    {
+      "ordinal": 29,
+      "lead_in": "day",
+      "relation": "means",
+      "sha256": "80af10cb69b6d8fcb0639b73f2228bc91aa3d8c9c9e30dac96e4596efde32e10"
+    },
+    {
+      "ordinal": 30,
+      "lead_in": "Department or department of a Minister or of the Public Service, government department or public department",
+      "relation": "means",
+      "sha256": "bceed0fdc96718d45a3c462bd09f69c6ff86933696af963660ead1111f96243a"
+    },
+    {
+      "ordinal": 31,
+      "lead_in": "District Court",
+      "relation": "means",
+      "sha256": "fa8402359a7a17cff975f464eb44168d715644883a987fccba61b5a754503370"
+    },
+    {
+      "ordinal": 32,
+      "lead_in": "document",
+      "relation": "includes",
+      "sha256": "aa3dea3bbba42a639e102658ef77939e1884b2c16ac0277c03a7110b62c52883"
+    },
+    {
+      "ordinal": 33,
+      "lead_in": "DPP",
+      "relation": "means",
+      "sha256": "e1ecd7cd360232c12ea94dd8046ac92b05c3e95a1afe2982485394a013c4e22b"
+    },
+    {
+      "ordinal": 34,
+      "lead_in": "entity",
+      "relation": "includes",
+      "sha256": "a06a3e56cc892f91844cdebb89c0f5c4524c1f1dd88a0ed07d8443716848348c"
+    },
+    {
+      "ordinal": 35,
+      "lead_in": "estate, in relation to land,",
+      "relation": "includes",
+      "sha256": "c5a69384d696782debc7d75f25f90180e99e143c6c6ada668ff24cc1dea6cd34"
+    },
+    {
+      "ordinal": 36,
+      "lead_in": "external Territory",
+      "relation": "means",
+      "sha256": "a71aed06ad2b8573ae1b667afc4b86483c82d3c8e0239bd8388004702dabd9f8"
+    },
+    {
+      "ordinal": 37,
+      "lead_in": "financial year",
+      "relation": "means",
+      "sha256": "5d8d41a7e05ff7a096dd5af52a17531af3b6287d27842023ea63d3e8a0642e4b"
+    },
+    {
+      "ordinal": 38,
+      "lead_in": "friendly society",
+      "relation": "means",
+      "sha256": "1708b0c3621063e9e9c431256f017896ffae1939080661bbaee45bc731fbc4bb"
+    },
+    {
+      "ordinal": 39,
+      "lead_in": "foreign country",
+      "relation": "means",
+      "sha256": "c3c78d105aed472eff8d0fc8899033382084f17fdf32d2b0ba5b9b1d570efa4c"
+    },
+    {
+      "ordinal": 40,
+      "lead_in": "function",
+      "relation": "includes",
+      "sha256": "5808a6ecb0a1c72d2943e3813d5027ca43d70d30187eb59b6e4051dfc8c3b128"
+    },
+    {
+      "ordinal": 41,
+      "lead_in": "Gazette, Government Gazette or South Australian Government Gazette",
+      "relation": "means",
+      "sha256": "c6c75b6b0a200685802cda96edb53bf06ee3214587c83eef06ac83de5a635b45"
+    },
+    {
+      "ordinal": 42,
+      "lead_in": "gender identity",
+      "relation": "means",
+      "sha256": "88f32c2ab2d6ae2a6305f7e661ddd8d1829712172e59fd1f6d4659c058446cb2"
+    },
+    {
+      "ordinal": 43,
+      "lead_in": "Governor-in-Chief, Governor or Lieutenant-Governor",
+      "relation": "means",
+      "sha256": "40967e836f5b3f231360a7e50e09c9ef07cb0c5ab5aaed8443ab36f941ea6b23"
+    },
+    {
+      "ordinal": 44,
+      "lead_in": "Health Practitioner Regulation National Law",
+      "relation": "means",
+      "sha256": "edf5fbec7463a04a48c03a299b7069873bf1bcebb6e4036fec4d3aee30da714d"
+    },
+    {
+      "ordinal": 45,
+      "lead_in": "His Majesty or Her Majesty, the King or the Queen",
+      "relation": "means",
+      "sha256": "b6c9941cc6265645cdab0d6f03c90c07be4bc8f9e1e478443f56acf0df6545fc"
+    },
+    {
+      "ordinal": 46,
+      "lead_in": "individual",
+      "relation": "means",
+      "sha256": "152ffd1f9f44b2c9798d43509cf8a61f9e5b2625610d2adcca75ebc2b9514a29"
+    },
+    {
+      "ordinal": 47,
+      "lead_in": "internal Territory",
+      "relation": "means",
+      "sha256": "8196e0696825a11a5840cd1b51ba5bc6e115ed74f397c8e43fdd9eb0d4482c33"
+    },
+    {
+      "ordinal": 48,
+      "lead_in": "intersex status",
+      "relation": "means",
+      "sha256": "dc7be171a9460a78ece875f311a950026e5d8d0c946a6f662aae731a195e502c"
+    },
+    {
+      "ordinal": 49,
+      "lead_in": "Jervis Bay Territory",
+      "relation": "means",
+      "sha256": "e1b5e91faaab990d56503e6df8710a5c4706af7278ae6651055eae2d4c7011ce"
+    },
+    {
+      "ordinal": 50,
+      "lead_in": "justice",
+      "relation": "means",
+      "sha256": "361d342406cd81d05a7fecd63820e3058853893265743477887639c37733c39b"
+    },
+    {
+      "ordinal": 51,
+      "lead_in": "land",
+      "relation": "includes",
+      "sha256": "2d5f7233f0c3dbc9cd753e59f6011ea9eb32c17e55a8dde3c07c7d9b651a8bb6"
+    },
+    {
+      "ordinal": 52,
+      "lead_in": "legislative instrument",
+      "relation": "means",
+      "sha256": "ea382796c0b27a929995bfcd93a12c318e2036dbece01de837838b6b37297f1f"
+    },
+    {
+      "ordinal": 53,
+      "lead_in": "Magistrates Court",
+      "relation": "means",
+      "sha256": "4d2edc10eb28ffe5c6e85cc9d7c1d678c1534c5efd6151730f9bed799fed0bd8"
+    },
+    {
+      "ordinal": 54,
+      "lead_in": "major indictable offence",
+      "relation": "means",
+      "sha256": "df3b00098c129c812b1bac3a0f90318465c22850b8a69777401b155a41db9c96"
+    },
+    {
+      "ordinal": 55,
+      "lead_in": "make, in relation to an instrument,",
+      "relation": "includes",
+      "sha256": "c208075da7881cae205f6b05bcf721f6e57fb681a7107c4a72bb8d3ae73f4fde"
+    },
+    {
+      "ordinal": 56,
+      "lead_in": "Minister",
+      "relation": "means",
+      "sha256": "aaa831346b378f8280067d2370fad4883ba840ec60e5a31c8d67b1e12485ac4b"
+    },
+    {
+      "ordinal": 57,
+      "lead_in": "minor indictable offence",
+      "relation": "means",
+      "sha256": "f2302b213a4ab2986e2da1dca3aa7657273da8aeec72ecd3364ca6d8e5c8c31b"
+    },
+    {
+      "ordinal": 58,
+      "lead_in": "month",
+      "relation": "means",
+      "sha256": "a4dca182dbe9c8903af70ae698c1d28f120cc78b541693b49718cf5550b44305"
+    },
+    {
+      "ordinal": 59,
+      "lead_in": "motor vehicle",
+      "relation": "has the same meaning",
+      "sha256": "762f8e717a6ea62639b61c3fd4feb77c5450a1348fcef6cb2011b446bca49ed8"
+    },
+    {
+      "ordinal": 60,
+      "lead_in": "Northern Territory",
+      "relation": "means",
+      "sha256": "6db55c401db6e9d4ea3f9a465d5f8019f234300a6e25970096949162457cdcbe"
+    },
+    {
+      "ordinal": 61,
+      "lead_in": "oath, in all cases where persons are allowed by law to affirm or to declare instead of swearing,",
+      "relation": "includes",
+      "sha256": "08f6c79d01a88dd9f3d6e1dcdc4cc828eaee940ea84e361dea71d7a7b0a0d649"
+    },
+    {
+      "ordinal": 62,
+      "lead_in": "office",
+      "relation": "includes",
+      "sha256": "1ee7231ca34b016a19d14a69f00416fc08c60c804d85a306fd8108fa00c64eda"
+    },
+    {
+      "ordinal": 63,
+      "lead_in": "Parliament",
+      "relation": "means",
+      "sha256": "b7186cfbb07aa705927cf4b3817155c9556b502e0904f91a9557017243a3a486"
+    },
+    {
+      "ordinal": 64,
+      "lead_in": "part-day public holiday",
+      "relation": "means",
+      "sha256": "acba7b241d6ccac33fbd818c3337dad7bb3159625171c4b6a2c91e6f7f29aeda"
+    },
+    {
+      "ordinal": 65,
+      "lead_in": "person",
+      "relation": "includes",
+      "sha256": "511980565f1a2f223c42f49d6eda8204c8e5cd448444117eea197649f7ed22e9"
+    },
+    {
+      "ordinal": 66,
+      "lead_in": "police force",
+      "relation": "means",
+      "sha256": "7f9530bdd41b75b3696e6d38690e68add798d4d0172c54187d1c5d3c7ef9dfd1"
+    },
+    {
+      "ordinal": 67,
+      "lead_in": "police officer",
+      "relation": "means",
+      "sha256": "c3e58ba4cb7a1acbf152b03f341d8d9dba6fd6470ea9d41b9c8086bcf1fb15a3"
+    },
+    {
+      "ordinal": 68,
+      "lead_in": "prescribed",
+      "relation": "means",
+      "sha256": "3c47e0f5f473807c470ef4be8b6d5f66fb2cd854bb1cf14a2afc458a05cebd20"
+    },
+    {
+      "ordinal": 69,
+      "lead_in": "proclamation",
+      "relation": "means",
+      "sha256": "c570a697010938f6b8f64bea3315c741f2fbfe15bbfcbc7bc4aef1de655c3c76"
+    },
+    {
+      "ordinal": 70,
+      "lead_in": "public holiday",
+      "relation": "means",
+      "sha256": "88fa2231488af681335b718f250a7ee6f4d132c72ed39cd1cd448d04bfa22685"
+    },
+    {
+      "ordinal": 71,
+      "lead_in": "Public Service or public service",
+      "relation": "means",
+      "sha256": "122359c62daa5c88753676cbc6f18b5304a60d6082322d411fa78b9b6b81c604"
+    },
+    {
+      "ordinal": 72,
+      "lead_in": "regulation, rule or by-law",
+      "relation": "means",
+      "sha256": "dd2c031355c8bc0466682fe245df225771dd2edc8024631343c79aeb09c735b8"
+    },
+    {
+      "ordinal": 73,
+      "lead_in": "repeal",
+      "relation": "includes",
+      "sha256": "2e4215241f8f54ee32604301f71bcd3701f1e84d60f99605585b87b018200331"
+    },
+    {
+      "ordinal": 74,
+      "lead_in": "SAPOL",
+      "relation": "means",
+      "sha256": "1af5b9357b678bdb3ead030dc2e9738be365d1a34a305caf51330ce5f8c58567"
+    },
+    {
+      "ordinal": 75,
+      "lead_in": "sitting day, in relation to a House of Parliament,",
+      "relation": "means",
+      "sha256": "ddcc69af404201114bcce1baf7b1cf452c239faf27b729d2e7f49bd0101c7852"
+    },
+    {
+      "ordinal": 76,
+      "lead_in": "South Australian Civil and Administrative Tribunal or SACAT",
+      "relation": "means",
+      "sha256": "6f858c9deb542749494188715fb7af6d066972e7bb878635fcefa4bee2f1f3b6"
+    },
+    {
+      "ordinal": 77,
+      "lead_in": "South Australian Employment Tribunal or SAET",
+      "relation": "means",
+      "sha256": "f14fe2ac6ad7a59edb77f54a3b5f39e65b480e1c851cbd07bb04ace9acd8c784"
+    },
+    {
+      "ordinal": 78,
+      "lead_in": "special justice",
+      "relation": "means",
+      "sha256": "b900d534d63a259a719bc402315ee2bc2b152745fa103131331c75f1f4eb98b9"
+    },
+    {
+      "ordinal": 79,
+      "lead_in": "Standards Association of Australia",
+      "relation": "includes",
+      "sha256": "adf1d40b1b0c5f28b736dfeec9ed45ff82f83672ef5e2b12f697c669c5537332"
+    },
+    {
+      "ordinal": 80,
+      "lead_in": "Standards Australia",
+      "relation": "means",
+      "sha256": "935fc3ee7ae06f043cf767fa2ac22998aab53dea4fc4c8268cfc83de5e636730"
+    },
+    {
+      "ordinal": 81,
+      "lead_in": "statutory declaration",
+      "relation": "means",
+      "sha256": "09d3c38895cbda27d46a4256f0671f99e399dba0fb1eb5bafac0f2880022f391"
+    },
+    {
+      "ordinal": 82,
+      "lead_in": "statutory instrument",
+      "relation": "has the same meaning",
+      "sha256": "cdc9c072cac903adab7acabeb6f803943e748ba71b5e8899ad61a56fdf7d3ea5"
+    },
+    {
+      "ordinal": 83,
+      "lead_in": "summary offence",
+      "relation": "means",
+      "sha256": "d9a935bbc11a228844196242957ead345bf61ae044e5d872c2b535d382d1403d"
+    },
+    {
+      "ordinal": 84,
+      "lead_in": "Supreme Court",
+      "relation": "means",
+      "sha256": "fb069536ea0ad404c6bb9af9ae340cf787573d439b2d159cccff49a9f4e86f0b"
+    },
+    {
+      "ordinal": 85,
+      "lead_in": "swear, in all cases where persons are allowed by law to affirm or to declare instead of swearing,",
+      "relation": "includes",
+      "sha256": "01062b3e1f79dc46d9a2a7a69b15462068ea70be275f4c5951741d9e4633774c"
+    },
+    {
+      "ordinal": 86,
+      "lead_in": "the State or this State",
+      "relation": "means",
+      "sha256": "4af39e790e9af00bc1cd66fd44ca04044de99ed97a63d4fc4c56cf0af0d3de7d"
+    },
+    {
+      "ordinal": 87,
+      "lead_in": "this Act, when used in an Act,",
+      "relation": "includes",
+      "sha256": "390f50e91306a1cc34e98d2157c458940c349e3e26e5d97d35f60b0128410bda"
+    },
+    {
+      "ordinal": 88,
+      "lead_in": "United Kingdom",
+      "relation": "means",
+      "sha256": "e5a2433231bf95be739fae40794f0cd4b4abbdb8562975acba8283c25ac9d30b"
+    },
+    {
+      "ordinal": 89,
+      "lead_in": "writing",
+      "relation": "includes",
+      "sha256": "b9fbc5d5f3eae2e464d97196c93f15ee58bdb72e2555ed1ecf47136d92e6cecd"
+    },
+    {
+      "ordinal": 90,
+      "lead_in": "year",
+      "relation": "means",
+      "sha256": "25781c161417662d8007855ebe168b184e621dd0614d152859708a4a9674166b"
+    },
+    {
+      "ordinal": 91,
+      "lead_in": "Youth Court",
+      "relation": "means",
+      "sha256": "10814980fe5562c381ffdfb8920c8549b37b724315ab1dc7708b12b134740ed8"
+    }
+  ]
+}

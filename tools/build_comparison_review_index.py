@@ -43,6 +43,8 @@ def summarize(path):
             result["unbound_rows"] += 1
         if "assignments" in row and "differences" in row:
             total, different = row["assignments"], row["differences"]
+        elif "assignments" in row and "disagreements" in row:
+            total, different = row["assignments"], row["disagreements"]
         elif "cases" in row and "differences" in row:
             total, different = row["cases"], row["differences"]
         else:

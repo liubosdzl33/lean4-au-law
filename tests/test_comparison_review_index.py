@@ -36,6 +36,12 @@ class ComparisonReviewIndexTests(unittest.TestCase):
         result = self.summarize_rows([{"assignments": True, "differences": False}])
         self.assertEqual(result["uncounted_rows"], 1)
 
+    def test_assignments_and_disagreements(self):
+        result = self.summarize_rows([{"section": "42", "assignments": 8, "disagreements": 4}])
+        self.assertEqual(result["assignments"], 8)
+        self.assertEqual(result["disagreements"], 4)
+        self.assertEqual(result["disagreement_rows"][0]["label"], "42")
+
 
 if __name__ == "__main__":
     unittest.main()

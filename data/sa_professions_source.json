@@ -1,0 +1,25 @@
+{
+  "source_key": "sa-legislation-interpretation-act-2021",
+  "version_id": "20.11.2025",
+  "source_sha256": "d26c16a03beee01bdb01d125a0aff7f5518721154c6d92261c60cfbf54d93d44",
+  "section": "5",
+  "section_sha256": "5ad9133c6e3422331c1865062f2e7734f43ae47399041577b5244c050666baba",
+  "table_labels": [
+    "chiropractor",
+    "dental practitioner",
+    "dentist",
+    "enrolled nurse",
+    "legally qualified medical practitioner",
+    "medical practitioner",
+    "midwife",
+    "nurse",
+    "occupational therapist",
+    "optometrist",
+    "osteopath",
+    "pharmacist",
+    "physiotherapist",
+    "podiatrist",
+    "psychologist",
+    "registered nurse"
+  ]
+}

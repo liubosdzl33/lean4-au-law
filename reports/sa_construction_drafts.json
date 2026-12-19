@@ -1,0 +1,474 @@
+{
+  "config": {
+    "source_key": "sa-legislation-interpretation-act-2021",
+    "version_id": "20.11.2025",
+    "source_sha256": "d26c16a03beee01bdb01d125a0aff7f5518721154c6d92261c60cfbf54d93d44",
+    "model": "qwen3:8b",
+    "jobs": {
+      "7": {
+        "task": "Screen corresponding meanings for a defined word's grammatical forms.",
+        "inputs": [
+          "defined",
+          "contrary"
+        ]
+      },
+      "8": {
+        "task": "Screen inclusion of digital material under the general rule.",
+        "inputs": [
+          "capable_of_digital"
+        ]
+      },
+      "13": {
+        "task": "Screen lawful corporate execution of a required or authorised document.",
+        "inputs": [
+          "corporate",
+          "required_or_authorised",
+          "incorporation_law_method",
+          "other_lawful_method"
+        ]
+      },
+      "21": {
+        "task": "Screen the Governor acting with Executive Council advice and consent.",
+        "inputs": [
+          "after_cutoff",
+          "authorised_or_required"
+        ]
+      },
+      "42": {
+        "task": "Screen the composition requirements for a nomination panel.",
+        "inputs": [
+          "has_woman",
+          "has_man",
+          "balanced_as_practicable"
+        ]
+      }
+    }
+  },
+  "drafts": {
+    "7": {
+      "binding": {
+        "section": "7",
+        "text_sha256": "6326fb15e16d202a86eddf4c2a66210fb1aa61fbc97df007cd7c59be0334d54a"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1675.62,
+            "prompt_sha256": "b0ea8dca273f7691e6feae576cd16822a407ae7ceaf62f377fd7bdfba52dd265",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 338,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 135,
+            "load_duration_ns": 134540831,
+            "input_vocabulary": [
+              "defined",
+              "contrary"
+            ]
+          },
+          "error": "input does not affect the predicate: contrary"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2491.85,
+            "prompt_sha256": "23c22ef688de4950c3d1af34f1268b56926dd0d8c49057667be49534a59e0828",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 356,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 134,
+            "load_duration_ns": 136392609,
+            "input_vocabulary": [
+              "defined",
+              "contrary"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "corresponding_meanings",
+        "meaning": "true means grammatical forms have meanings aligned with the defined word",
+        "inputs": [
+          "defined",
+          "contrary"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "defined",
+              "value": true
+            },
+            {
+              "input": "contrary",
+              "value": false
+            }
+          ],
+          [
+            {
+              "input": "defined",
+              "value": false
+            },
+            {
+              "input": "contrary",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "does not model the scope of 'defined' or 'contrary' beyond the Boolean context"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "defined"
+              },
+              {
+                "not": {
+                  "var": "contrary"
+                }
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "not": {
+                  "var": "defined"
+                }
+              },
+              {
+                "var": "contrary"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 206,
+        "sha256": "6326fb15e16d202a86eddf4c2a66210fb1aa61fbc97df007cd7c59be0334d54a",
+        "truth_table_rows": 4,
+        "true_rows": 2
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_corresponding_meanings (arg_defined arg_contrary : Bool) : Bool :=\n  ((arg_defined && (!arg_contrary)) || ((!arg_defined) && arg_contrary))\ntheorem candidate_corresponding_meanings_has_true_case : candidate_corresponding_meanings false true = true := by decide\ntheorem candidate_corresponding_meanings_has_false_case : candidate_corresponding_meanings false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "8": {
+      "binding": {
+        "section": "8",
+        "text_sha256": "83c35b142572285372961945c4719973543361ef4e219a4eeea92e6fac82b81c"
+      },
+      "status": "failed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1633.1,
+            "prompt_sha256": "baf19bf9c2a3c8948e4de0b85075849144b28d455cc0441eadf285b0f3446dd5",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 339,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 134,
+            "load_duration_ns": 134315027,
+            "input_vocabulary": [
+              "capable_of_digital"
+            ]
+          },
+          "error": "unknown or repeated input, or non-Boolean literal"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 1887.38,
+            "prompt_sha256": "b80eb31d3114bdab27f7219e3a32fe4b603c4f3b7dc6ae61b0a20698a7c960b8",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 359,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 133,
+            "load_duration_ns": 131605714,
+            "input_vocabulary": [
+              "capable_of_digital"
+            ]
+          },
+          "error": "unknown or repeated input, or non-Boolean literal"
+        }
+      ]
+    },
+    "13": {
+      "binding": {
+        "section": "13",
+        "text_sha256": "74d732735da78feb6460d679bd3c3f78c5bcbb810ccffa18714664c4999971a3"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3910.99,
+            "prompt_sha256": "34390a8d5eb86cabdd7da2920f18cf9ce062f3130f6b2bf78889cc53955cb7fe",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 453,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 268,
+            "load_duration_ns": 133532494,
+            "input_vocabulary": [
+              "corporate",
+              "required_or_authorised",
+              "incorporation_law_method",
+              "other_lawful_method"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "screen_lawful_corporate_execution",
+        "meaning": "true means the corporate execution of a required or authorised document is lawful under the provisions of the Legislation Interpretation Act 2021",
+        "inputs": [
+          "corporate",
+          "required_or_authorised",
+          "incorporation_law_method",
+          "other_lawful_method"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "corporate",
+              "value": true
+            },
+            {
+              "input": "required_or_authorised",
+              "value": true
+            },
+            {
+              "input": "incorporation_law_method",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "corporate",
+              "value": true
+            },
+            {
+              "input": "required_or_authorised",
+              "value": true
+            },
+            {
+              "input": "other_lawful_method",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "Does not model the specific legal requirements of the jurisdiction under which the body is incorporated",
+          "Does not model the definition of 'document' or 'signing' in the context of electronic communications",
+          "Does not model the interaction with the Electronic Communications Act 2000"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "corporate"
+              },
+              {
+                "var": "required_or_authorised"
+              },
+              {
+                "var": "incorporation_law_method"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "corporate"
+              },
+              {
+                "var": "required_or_authorised"
+              },
+              {
+                "var": "other_lawful_method"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 656,
+        "sha256": "74d732735da78feb6460d679bd3c3f78c5bcbb810ccffa18714664c4999971a3",
+        "truth_table_rows": 16,
+        "true_rows": 3
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_screen_lawful_corporate_execution (arg_corporate arg_required_or_authorised arg_incorporation_law_method arg_other_lawful_method : Bool) : Bool :=\n  ((arg_corporate && arg_required_or_authorised && arg_incorporation_law_method) || (arg_corporate && arg_required_or_authorised && arg_other_lawful_method))\ntheorem candidate_screen_lawful_corporate_execution_has_true_case : candidate_screen_lawful_corporate_execution true true false true = true := by decide\ntheorem candidate_screen_lawful_corporate_execution_has_false_case : candidate_screen_lawful_corporate_execution false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "21": {
+      "binding": {
+        "section": "21",
+        "text_sha256": "9bb83730acb6e31d184079477c822ef4703d797c8da6a36c595ad4245908eafd"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1891.8,
+            "prompt_sha256": "82a4aac4e3f04fe95de31e51cf254c28e1e7eb2562b505542b029ef43b5ef75a",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 388,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 167,
+            "load_duration_ns": 129995478,
+            "input_vocabulary": [
+              "after_cutoff",
+              "authorised_or_required"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "screen_governor_advice_consent",
+        "meaning": "true means the Governor must act with Executive Council advice and consent",
+        "inputs": [
+          "authorised_or_required",
+          "after_cutoff"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "authorised_or_required",
+              "value": true
+            },
+            {
+              "input": "after_cutoff",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "Does not model the nature of the act or the specific legislative instrument",
+          "Does not model the content of the advice or consent process",
+          "Does not model the legal consequences of acting without advice or consent"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "authorised_or_required"
+          },
+          {
+            "var": "after_cutoff"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 379,
+        "sha256": "9bb83730acb6e31d184079477c822ef4703d797c8da6a36c595ad4245908eafd",
+        "truth_table_rows": 4,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_screen_governor_advice_consent (arg_authorised_or_required arg_after_cutoff : Bool) : Bool :=\n  (arg_authorised_or_required && arg_after_cutoff)\ntheorem candidate_screen_governor_advice_consent_has_true_case : candidate_screen_governor_advice_consent true true = true := by decide\ntheorem candidate_screen_governor_advice_consent_has_false_case : candidate_screen_governor_advice_consent false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "42": {
+      "binding": {
+        "section": "42",
+        "text_sha256": "2475c6cdbe2364b30d4f3830f005e15ed3c7509d53e77fa39315a1661de91274"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2084.94,
+            "prompt_sha256": "4e29266d7f8be3455b52b614c42fa1e8679f0ae42b4c4cbc0e5bda67ed9262c6",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 384,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 161,
+            "load_duration_ns": 132649830,
+            "input_vocabulary": [
+              "has_woman",
+              "has_man",
+              "balanced_as_practicable"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "screen_composition_requirements",
+        "meaning": "the nomination panel must include at least 1 woman and 1 man, and must, as far as practicable, be comprised of equal numbers of women and men",
+        "inputs": [
+          "has_woman",
+          "has_man",
+          "balanced_as_practicable"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "has_woman",
+              "value": true
+            },
+            {
+              "input": "has_man",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "balanced_as_practicable",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "the requirement for equal numbers is not explicitly defined in the source text",
+          "the interpretation of 'as far as practicable' is not quantified in the source text"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "has_woman"
+              },
+              {
+                "var": "has_man"
+              }
+            ]
+          },
+          {
+            "var": "balanced_as_practicable"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 338,
+        "sha256": "2475c6cdbe2364b30d4f3830f005e15ed3c7509d53e77fa39315a1661de91274",
+        "truth_table_rows": 8,
+        "true_rows": 5
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_screen_composition_requirements (arg_has_woman arg_has_man arg_balanced_as_practicable : Bool) : Bool :=\n  ((arg_has_woman && arg_has_man) || arg_balanced_as_practicable)\ntheorem candidate_screen_composition_requirements_has_true_case : candidate_screen_composition_requirements false false true = true := by decide\ntheorem candidate_screen_composition_requirements_has_false_case : candidate_screen_composition_requirements false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

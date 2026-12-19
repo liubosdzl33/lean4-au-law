@@ -1,0 +1,86 @@
+{
+  "drafts_sha256": "b5e0071cc2488f534113fa79848256ba0f16f0d762a7bde939c108c8db3076b5",
+  "model_sha256": "a48e4d6a6c4539231597fd5915c77690e051fd69bc308f2c56d2306af7643bb9",
+  "pins_sha256": "acc5428fde3b4212a60ac182cc50c01582a189ef80af76164f849afdd9ad7aaa",
+  "comparisons": [
+    {
+      "section": "7",
+      "status": "compared",
+      "assignments": 4,
+      "disagreements": 1,
+      "witnesses": [
+        {
+          "inputs": {
+            "defined": false,
+            "contrary": true
+          },
+          "draft": true,
+          "reference": false
+        }
+      ]
+    },
+    {
+      "section": "8",
+      "status": "no valid draft"
+    },
+    {
+      "section": "13",
+      "status": "compared",
+      "assignments": 16,
+      "disagreements": 0,
+      "witnesses": []
+    },
+    {
+      "section": "21",
+      "status": "compared",
+      "assignments": 4,
+      "disagreements": 0,
+      "witnesses": []
+    },
+    {
+      "section": "42",
+      "status": "compared",
+      "assignments": 8,
+      "disagreements": 4,
+      "witnesses": [
+        {
+          "inputs": {
+            "has_woman": false,
+            "has_man": false,
+            "balanced_as_practicable": true
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "inputs": {
+            "has_woman": false,
+            "has_man": true,
+            "balanced_as_practicable": true
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "inputs": {
+            "has_woman": true,
+            "has_man": false,
+            "balanced_as_practicable": true
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "inputs": {
+            "has_woman": true,
+            "has_man": true,
+            "balanced_as_practicable": false
+          },
+          "draft": true,
+          "reference": false
+        }
+      ]
+    }
+  ],
+  "limits": "Selected Boolean screens only. Drafts remain unreviewed."
+}

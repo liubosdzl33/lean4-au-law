@@ -1,0 +1,25 @@
+{
+  "source_sha256": "d26c16a03beee01bdb01d125a0aff7f5518721154c6d92261c60cfbf54d93d44",
+  "inventory_sha256": "3dfcfb38d8d55626f89f5e3251568ae7662f02e2e071927693de7f5e42646a0d",
+  "professions_sha256": "c0d6d32a3ffec482fc9cf2d4f4b290c71f96670638b83bb3ab3a4c00e0c0623e",
+  "model_sha256": {
+    "LeanAuLaw/SouthAustralia/StandardDefinitions.lean": "e939ca360e9f0a7b611227a39e261e7e28b1c4ee4e68211db66a4b28e2189f5b",
+    "LeanAuLaw/SouthAustralia/ProfessionReferences.lean": "30c65bffd7f231344f87dbf0b18d50e88885a2884a8ae215ed359fc4a601558c"
+  },
+  "groups": {
+    "businessDay": 16,
+    "listedDocument": 6,
+    "listedLand": 7,
+    "listedAmendment": 6,
+    "listedFunction": 3,
+    "legislativeInstrument": 6,
+    "listedPerson": 4,
+    "prescribedBy": 24,
+    "periodEnds": 4,
+    "constants": 6,
+    "professionMatrix": 3264,
+    "registrationEligibility": 272
+  },
+  "assignments": 3618,
+  "limits": "Selected definitions only. Inclusive lists are not exhaustive. Registration and legal scope findings are supplied."
+}

@@ -622,5 +622,29 @@
     "model_path": "LeanAuLaw/SouthAustralia/LegislationCitations.lean",
     "label": "South Australian citations and procedure",
     "short_label": "Citations"
+  },
+  {
+    "source_key": "sa-legislation-interpretation-act-2021",
+    "version_id": "20.11.2025",
+    "source_pins": "data/sa_construction_source.json",
+    "model_path": "LeanAuLaw/SouthAustralia/LegislationConstruction.lean",
+    "label": "South Australian construction rules",
+    "short_label": "Construction"
+  },
+  {
+    "source_key": "sa-legislation-interpretation-act-2021",
+    "version_id": "20.11.2025",
+    "source_pins": "data/sa_definitions_source.json",
+    "model_path": "LeanAuLaw/SouthAustralia/StandardDefinitions.lean",
+    "label": "South Australian standard definitions",
+    "short_label": "Definitions"
+  },
+  {
+    "source_key": "sa-legislation-interpretation-act-2021",
+    "version_id": "20.11.2025",
+    "source_pins": "data/sa_profession_model_source.json",
+    "model_path": "LeanAuLaw/SouthAustralia/ProfessionReferences.lean",
+    "label": "South Australian profession references",
+    "short_label": "Professions"
   }
 ]

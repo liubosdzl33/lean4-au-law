@@ -1,0 +1,31 @@
+{
+  "model_sha256": "a48e4d6a6c4539231597fd5915c77690e051fd69bc308f2c56d2306af7643bb9",
+  "pins_sha256": "acc5428fde3b4212a60ac182cc50c01582a189ef80af76164f849afdd9ad7aaa",
+  "source_sha256": "d26c16a03beee01bdb01d125a0aff7f5518721154c6d92261c60cfbf54d93d44",
+  "groups": {
+    "3.applies": 8,
+    "6.contextualDefinition": 4,
+    "7.grammaticalMeaning": 4,
+    "8.includesDigital": 2,
+    "12.instrumentMeaningFromAct": 4,
+    "13.corporateExecution": 16,
+    "17.alwaysSpeaking": 2,
+    "18.approvalPresumed": 4,
+    "19A.readAmendmentTogether": 2,
+    "21.governorWithCouncil": 4,
+    "24.australiaActsAssumption": 4,
+    "25.publicAct": 2,
+    "42.panelComposition": 8,
+    "8.digitalExample": 5,
+    "8.digitalProduction": 16,
+    "9-10.expressionScopes": 15,
+    "11.functionEffect": 28,
+    "42.panelMeetsRequirements": 1536,
+    "60.regulationPower": 4,
+    "60.regulationFeatureWithinList": 5,
+    "23.date": 1,
+    "26.enactingWords": 1
+  },
+  "assignments": 1675,
+  "limits": "Selected defaults only. Legal classifications, contrary intentions, balance practicability and merit are supplied."
+}

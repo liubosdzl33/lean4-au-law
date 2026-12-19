@@ -28,6 +28,7 @@
     "data/campaign_manifests/commonwealth-electoral-act-1918-C2026C00260.json": "6caf5128987ab431713ef50dd6862e99be71ffe5aaef20ed5afced864f88e98b",
     "data/campaign_manifests/commonwealth-of-australia-constitution-act-C2013Q00005.json": "09efc460a002e38b167a6ec2167fb99e90bf558f3e335c683a7fad121f95735d",
     "data/campaign_manifests/competition-and-consumer-regulations-2010-F2026C01330.json": "8b2960422f191f3c4ba9a83a43b157681c66b095eaecc1f05caf8d593a25ec19",
+    "data/campaign_manifests/copyright-act-1968-C2026C00138.json": "a4228c3969364704e3a0f29ef589e8983a88feada645f536fe0e1798b164f25d",
     "data/campaign_manifests/corporations-act-2001-C2026C00553.json": "b3d27b04b435f4a2a71e069b411cc766f4fd89600dd7bb39c0347cc099cdeb67",
     "data/campaign_manifests/crimes-act-1914-c2026c00528.json": "eed82da596a2856e96d85dc8568c4afdcbb432ee4602ce75be216a0edf67d63d",
     "data/campaign_manifests/criminal-code-act-1995-C2026C00550.json": "385a9d727dd9c5aedf6176db8912b0d2653e8b8d33121ae35d67a21ec56bffa3",
@@ -65,17 +66,17 @@
   "stage_counts": {
     "current_version_missing": 27,
     "has_reviewed_rules": 18,
-    "pinned_needs_review": 14,
+    "pinned_needs_review": 15,
     "registered_version_missing": 269,
-    "source_pin_missing": 51369,
+    "source_pin_missing": 51368,
     "title_metadata_missing": 54
   },
   "collection_stage_counts": {
     "Act": {
       "has_reviewed_rules": 15,
-      "pinned_needs_review": 14,
+      "pinned_needs_review": 15,
       "registered_version_missing": 141,
-      "source_pin_missing": 4629
+      "source_pin_missing": 4628
     },
     "AdministrativeArrangementsOrder": {
       "source_pin_missing": 1
@@ -110,9 +111,9 @@
   },
   "principal_act_stage_counts": {
     "has_reviewed_rules": 15,
-    "pinned_needs_review": 14,
+    "pinned_needs_review": 15,
     "registered_version_missing": 17,
-    "source_pin_missing": 1218
+    "source_pin_missing": 1217
   },
   "first_queue_rows": [
     {
@@ -183,6 +184,30 @@
           "key": "national-health-act-1953",
           "version_id": "C2026C00540",
           "sha256": "9912cce972aaa09bc52205d2697da499eb31ced677d1203b2e40344bcd6c1bc4"
+        }
+      ],
+      "reviewed_rule_count": 0
+    },
+    {
+      "title_id": "C1968A00063",
+      "titles": [
+        "Copyright Act 1968"
+      ],
+      "collection": "Act",
+      "principal": true,
+      "stage": "pinned_needs_review",
+      "next_action": "Verify cached text and queue provisions for review.",
+      "current_versions": [
+        {
+          "register_id": "C2026C00138",
+          "start": "2026-04-02T00:00:00"
+        }
+      ],
+      "matching_pins": [
+        {
+          "key": "copyright-act-1968",
+          "version_id": "C2026C00138",
+          "sha256": "a23e254161017e46de3a4ae2fcd0eb855717e73eeb0aa1f3284ec0ee56fd09e0"
         }
       ],
       "reviewed_rule_count": 0
@@ -570,30 +595,6 @@
         }
       ],
       "reviewed_rule_count": 389
-    },
-    {
-      "title_id": "C1959A00006",
-      "titles": [
-        "Banking Act 1959"
-      ],
-      "collection": "Act",
-      "principal": true,
-      "stage": "has_reviewed_rules",
-      "next_action": "Audit remaining provisions and review gaps for this version.",
-      "current_versions": [
-        {
-          "register_id": "C2026C00104",
-          "start": "2026-03-31T00:00:00"
-        }
-      ],
-      "matching_pins": [
-        {
-          "key": "banking-act-1959",
-          "version_id": "C2026C00104",
-          "sha256": "fdf145ed2eaba8b555db1088740595d63f814cd077ab28103166c0f73a24338b"
-        }
-      ],
-      "reviewed_rule_count": 98
     }
   ],
   "limits": [

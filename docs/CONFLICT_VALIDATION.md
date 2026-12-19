@@ -157,3 +157,8 @@ damages while remaining excluded from fault and liability. Commissioner
 participation requires leave, and Territory jurisdiction requires the modeled
 constitutional and other jurisdictional limits. See
 [the procedure model](PRIVACY_REMEDIES_PROCEDURE.md).
+
+The [constitutional-route checks](../reports/privacy_constitutional_routes_checks.json)
+cover 280 combinations of selected supplied findings. An unavailable
+constitutional basis defeats the modeled tort screen. These checks do not
+determine constitutional validity.

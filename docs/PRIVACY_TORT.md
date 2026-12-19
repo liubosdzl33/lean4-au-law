@@ -69,3 +69,7 @@ establish that every condition in a segment is formalised.
 The [remedies and procedure model](PRIVACY_REMEDIES_PROCEDURE.md) checks
 injunction considerations, summary judgment, listed remedies, apologies,
 Commissioner participation and jurisdiction.
+
+The [constitutional routes model](PRIVACY_CONSTITUTIONAL_ROUTES.md) combines
+the supplied applicability findings under clauses 4 and 5 with the tort and
+exemption screens.

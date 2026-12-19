@@ -690,6 +690,7 @@ import LeanAuLaw.Commonwealth.FairWorkEntitlementTransitions
 import LeanAuLaw.Commonwealth.FamilyTaxBenefitRates
 import LeanAuLaw.Commonwealth.FamilyTaxBenefitAdjustments
 import LeanAuLaw.Commonwealth.FamilyTaxBenefitIncomeTests
+import LeanAuLaw.Commonwealth.FamilyTaxBenefitRentOffsets
 import LeanAuLaw.Commonwealth.FairWorkDefaultFundTransitions
 import LeanAuLaw.Commonwealth.FairWorkEnterpriseTransitions
 import LeanAuLaw.Commonwealth.FreedomOfInformationScheduleScope

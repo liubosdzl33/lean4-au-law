@@ -5841,3 +5841,11 @@ listed-payment and permanently blind exceptions, free-area boundaries,
 and maintenance income for couples. The free-area table uses actual receipt
 before partner income is added. No contradiction is established by these
 selected calculations. Annualisation and statutory disregards remain inputs.
+
+## Family Tax Benefit duplicate rent assistance
+
+The [offset checks](family_tax_benefit_rent_offset_checks.json) examine
+the order of clauses 38J and 38K, their different partner exclusions and
+annualisation factors, and the floor for a recalculation. No contradiction
+is established for the modeled cases. Payment rates and decision facts are
+supplied, and the checks reject inconsistent negative differences.

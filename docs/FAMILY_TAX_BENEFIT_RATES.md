@@ -60,3 +60,18 @@ available for review.
 ```sh
 python3 -m tools.check_family_tax_benefit_income_tests --check --verify-lean
 ```
+
+## Duplicate rent assistance
+
+The [rent-offset model](../LeanAuLaw/Commonwealth/FamilyTaxBenefitRentOffsets.lean)
+checks clauses 38J and 38K, including decision ordering, eligible partners,
+annualisation and the recalculation floor. Clause 38K follows clause 38J.
+The model takes the actual and notional daily payments as inputs. It rejects
+inconsistent negative differences and rates below the supplied floor.
+[Source pins](../data/family_tax_benefit_rent_offsets_source.json) and
+[157 finite checks](../reports/family_tax_benefit_rent_offset_checks.json)
+are available for review.
+
+```sh
+python3 -m tools.check_family_tax_benefit_rent_offsets --check --verify-lean
+```

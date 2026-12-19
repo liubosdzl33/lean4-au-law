@@ -1,0 +1,7 @@
+{
+  "model_sha256": "314ba4a6ef48b579d96bbe253aa58681bcf61ff09180972273a84ea6fa6aed1c",
+  "pins_sha256": "b961d74a905acedb0f98fd7332128d127f0097d5e382bb8910e12e01f14df217",
+  "cases_sha256": "4a459ae257113c22396ac2364a02e4f8e76b9652afbe2f31bd563e52ea4b97fe",
+  "cases": 157,
+  "limits": "Selected one-day offsets. Decisions and daily rates are supplied. Negative differences are rejected."
+}

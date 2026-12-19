@@ -96,7 +96,7 @@ function ExamplePreview() {
       <h2 id="example-heading">See a rule in action</h2>
       <p>Evidence Act 1995, section 64(2) supplies a useful example of a civil hearsay route. Try hypothetical findings and inspect the selected rule.</p>
       <div className="walk-links">
-        <a className="text-link" href={example.source.url}>Law text <Icon name="external" size={16}/></a>
+        <a className="text-link" href={example.source.url} aria-label="Law text">Law <Icon name="external" size={16}/></a>
         <a className="text-link" href="#/learn" aria-label="Learn with the tutorial">Learn <Icon name="arrow" size={17}/></a>
       </div>
     </div>
@@ -132,7 +132,9 @@ function SourceTrail() {
     <ol className="trail-stages">{stages.map((stage, i) => <li key={stage.label}>
       <span className="trail-number" aria-hidden="true">0{i + 1}</span>
       <h3>{stage.label}</h3><p>{stage.detail}</p>
-      <a className="text-link" href={stage.href}>{stage.action} <Icon name={stage.href.startsWith('#') ? 'arrow' : 'external'} size={15}/></a>
+      <a className="text-link" href={stage.href} aria-label={stage.action === 'Law text' ? 'Law text' : undefined}>
+        {stage.action === 'Law text' ? 'Law' : stage.action} <Icon name={stage.href.startsWith('#') ? 'arrow' : 'external'} size={15}/>
+      </a>
     </li>)}</ol>
     <p className="trail-limit">The project is a work in progress. A checked proof establishes a property of the encoded definition. Assessing its legal meaning requires review of the source and assumptions.</p>
   </section>;

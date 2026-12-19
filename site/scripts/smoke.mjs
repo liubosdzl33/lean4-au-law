@@ -54,6 +54,7 @@ try {
   await spotlight.getByRole('button', { name: 'GST' }).click();
   await spotlight.getByRole('heading', { name: /Goods and Services Tax/ }).waitFor();
   assert.match(await spotlight.getByRole('link', { name: 'Law text' }).getAttribute('href'), /legislation\.gov\.au/);
+  assert.match(await spotlight.getByRole('link', { name: 'Law text' }).innerText(), /^Law\s*↗/);
   await spotlight.getByRole('button', { name: 'Evidence' }).click();
   await spotlight.getByRole('link', { name: /Model/ }).waitFor();
   await spotlight.getByRole('link', { name: 'Laws', exact: true }).waitFor();
@@ -90,13 +91,13 @@ try {
   await page.locator('.hero-tutorial-link').click();
   await page.getByRole('heading', { name: 'From source to a Lean rule' }).waitFor();
   await page.getByRole('link', { name: 'Law text' }).waitFor();
-  await page.getByRole('checkbox', { name: /Civil proceeding/ }).uncheck();
+  await page.getByRole('checkbox', { name: /^Civil case/ }).uncheck();
   await page.getByText('Selected gate does not pass').waitFor();
   await page.getByRole('button', { name: 'Reset' }).click();
   await page.getByText('Selected gate passes').waitFor();
-  await page.getByRole('checkbox', { name: /Percipient witness/ }).uncheck();
+  await page.getByRole('checkbox', { name: /^Witness/ }).uncheck();
   await page.getByText('Selected gate does not pass').waitFor();
-  await page.getByRole('checkbox', { name: /Qualifying document/ }).check();
+  await page.getByRole('checkbox', { name: /^Document/ }).check();
   await page.getByText('Selected gate passes').waitFor();
   await page.getByRole('link', { name: /03 Lean/ }).click();
   assert.match(page.url(), /#\/learn\?section=definition/);
@@ -493,7 +494,7 @@ try {
   await page.goto(base + '#/laws/family-law-act-1975%3AC2025C00341');
   await page.locator('.supplementary-models .text-link, .source-tabs a').and(page.getByRole('link', { name: /Filing limits/ })).click();
   await page.locator('.source-line').getByText(/def marriageRoute/).waitFor();
-  assert.equal(await page.locator('.source-tabs').getByRole('link', { name: /Filing limits/ }).innerText(), 'Limits');
+  assert.equal(await page.locator('.source-tabs').getByRole('link', { name: /Filing limits/ }).innerText(), 'Filing');
   await page.getByRole('searchbox', { name: 'Find in this file' }).fill('theorem waDoesNotUseMaintenanceGround');
   await page.getByRole('button', { name: 'Next match' }).click();
   await page.locator('.selected-line').getByText(/theorem waDoesNotUseMaintenanceGround/).waitFor();
@@ -589,7 +590,7 @@ try {
   await page.locator('.selected-line').getByText(/theorem twoDayBoundary/).waitFor();
   await page.goto(base + '#/laws/competition-consumer-act-2010%3AC2026C00486');
   const reportingLink = modelLink(page, 'Safety reports');
-  assert.equal(await reportingLink.innerText(), 'Reports');
+  assert.equal(await reportingLink.innerText(), 'Safety');
   await reportingLink.click();
   await page.locator('.source-tabs').getByRole('link', { name: /Consumer safety reporting/ }).waitFor();
   await page.getByRole('searchbox', { name: 'Find in this file' }).fill('theorem codeRequirementDiffers');

@@ -3,13 +3,13 @@ import example from './generated-walkthrough.json';
 import { docHref, repo, sourceHref } from './content';
 
 const fields = [
-  ['Civil proceeding', 'The proceeding is civil.'],
+  ['Civil case', 'The proceeding is civil.'],
   ['Maker available', 'Availability is a supplied finding.'],
-  ['Percipient witness', 'The proposed witness is a qualifying percipient witness.'],
-  ['Qualifying document', 'The proposed document meets the relevant conditions.'],
+  ['Witness', 'The proposed witness is a qualifying percipient witness.'],
+  ['Document', 'The proposed document meets the relevant conditions.'],
   ['Undue expense', 'Calling the maker would cause undue expense.'],
   ['Undue delay', 'Calling the maker would cause undue delay.'],
-  ['Not reasonably practicable', 'Calling the maker would not be reasonably practicable.'],
+  ['Not practical', 'Calling the maker would not be reasonably practicable.'],
 ];
 const initial = [true, true, true, false, false, true, false];
 const leanPath = 'LeanAuLaw/Commonwealth/Generated/Reviewed/SourceEvidenceAct1995.lean';
@@ -43,7 +43,7 @@ export default function Walkthrough({ section }: { section: string | null }) {
       <div>
         <p>Section 64(2) concerns a selected civil hearsay route where the maker is available. Read the pinned compilation and the project’s review notes before interpreting the model.</p>
         <div className="walk-links">
-          <a className="text-link" href={example.source.url}>Law text</a>
+          <a className="text-link" href={example.source.url} aria-label="Law text">Law</a>
           <a className="text-link" href={docHref('civil_hearsay')}>Hearsay</a>
           <a className="text-link" href={repo + '/blob/main/data/review_specs/evidence_64.json'}>Review</a>
         </div>

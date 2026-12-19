@@ -41,7 +41,7 @@ export default function RecordSpotlight() {
         {law.date && <div><dt>Recorded date</dt><dd>{law.date}</dd></div>}</dl>
       <div className="spotlight-links">
         <a className="text-link" href={record}>Record <span aria-hidden="true">→</span></a>
-        <a className="text-link" href={law.official_url} target="_blank" rel="noreferrer">Law text ↗</a>
+        <a className="text-link" href={law.official_url} target="_blank" rel="noreferrer" aria-label="Law text">Law ↗</a>
         {(isStructure ? law.structure_path : law.model_path) &&
           <a className="text-link" href={reader}>{isStructure ? 'Structure' : 'Model'} <span aria-hidden="true">→</span></a>}
       </div>

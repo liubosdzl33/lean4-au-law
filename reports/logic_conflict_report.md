@@ -1,5 +1,25 @@
 # Preliminary Australian law logic conflict check
 
+## Social Security currency amendment
+
+The [selected Lean model](../LeanAuLaw/Commonwealth/SocialSecurityCurrencyAmendment.lean)
+uses the as-made [Regulatory Reform Omnibus Act 2026](https://www.legislation.gov.au/C2026A00087/asmade/2026-09-18/text/original/pdf)
+Schedule 2 items 30–35. The investment valuation route uses the claim
+determination day or the revaluation day respectively. Section 1100 uses the
+calculation day and section 1157V uses 1 July in the tax year. The model
+keeps these contexts separate and records the Secretary's instrument power.
+It does not determine a rate or whether a particular instrument is valid.
+
+The dated consolidated download returned 404 during this check. The
+[source record](../data/review_specs/social_security_currency_amendment.json)
+and [checks](social_security_currency_amendment_checks.json) therefore bind
+to the as-made amendment. They do not certify the whole current Act.
+No conflict between the separate date routes is established.
+
+```sh
+python3 -m tools.check_social_security_currency_amendment --check --verify-source --verify-lean
+```
+
 **Prepared:** 20 December 2026, with selected Commonwealth and State pilots
 **Scope:** selected, source-pinned Commonwealth provisions plus narrow South
 Australian, Western Australian, Victorian, Queensland, Tasmanian and

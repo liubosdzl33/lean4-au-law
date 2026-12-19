@@ -27,6 +27,8 @@ jobs:
         run: python3 tools/audit_lean_axioms.py
       - name: Check corporate transfer interaction
         run: python3 -m tools.check_corporate_transfer_replaceable_rules --check --verify-lean
+      - name: Check Social Security currency amendment
+        run: python3 -m tools.check_social_security_currency_amendment --check --verify-lean
 
   python:
     name: Python and index integrity
@@ -51,6 +53,7 @@ jobs:
           python3 -m tools.summarize_strata_benchmark --check
           python3 -m tools.benchmark_installed_matched --output reports/matched_installed_ollama_matrix.json --check --require-complete
           python3 -m tools.check_corporate_transfer_replaceable_rules --check
+          python3 -m tools.check_social_security_currency_amendment --check
 
   portal:
     name: Portal build and browser smoke test

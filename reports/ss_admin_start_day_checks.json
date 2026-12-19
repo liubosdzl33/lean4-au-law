@@ -1,7 +1,7 @@
 {
-  "model_sha256": "7a69ad65be991173bcbf4b4b588b7285409335c6ecb131342f0b2efef3430dc8",
-  "pins_sha256": "536caa169b15984e676a205faec5086d66430ce4225d65c7d76170c7c8a61d5b",
-  "cases_sha256": "6f96d4519580551c89c8d66f5101c15e08cde150689394aebdb1255f86d0be01",
-  "cases": 3918,
+  "model_sha256": "e4b82c33c03bde799f1db673ec1362b77c8e3e62313e1e913bbf0adfb22ad2af",
+  "pins_sha256": "c08ea81d3034a9a842c8a86ff9ab1c03dd13f749eec4d64cb2858e305d4ab81f",
+  "cases_sha256": "315aac93594bfcf8f95ba0426bb60b8c328e55380e5a3bc9318c3e02baa2af08",
+  "cases": 6018,
   "limits": "Selected clauses and supplied qualifications only. Date inputs are day indices. Other start-day rules and factual findings remain to be assessed."
 }

@@ -1,7 +1,7 @@
 # Social Security start days
 
 The [Lean model](../LeanAuLaw/Commonwealth/SocialSecurityStartDays.lean)
-covers selected clauses 2–5A and 8–12 of Schedule 2 to the
+covers selected clauses 2–5A, 8–13, 15, 15A, 18 and 19 of Schedule 2 to the
 [Social Security (Administration) Act](https://www.legislation.gov.au/C2004A00580/2026-09-19/2026-09-19/text/original/epub).
 The [source pins](../data/ss_admin_start_day_source.json) identify the
 compilation and clause hashes.
@@ -28,12 +28,20 @@ incapacity and a partner's death. The model checks the 14-day, five-week,
 first qualified day in the applicable interval and any required Secretary
 determinations. Claim-type and relationship findings remain separate.
 
+Clause 13 links a timely subsequent claim to AGDRP qualification. Clause 15
+checks the payment categories, cancellation grounds, excluded cancellation
+route and 14-day claim window. Clause 15A covers the historical July to
+September 2009 carer claim window. Its dates use Gregorian ordinals with
+1 January 0001 numbered 1. Clauses 18 and 19 check the 13-week windows
+following birth and the death of a former recipient, with the first qualified
+day supplied for the applicable interval.
+
 The early-claim functions return the deemed claim day. They do not by
 themselves determine the final start day. Dates are supplied as day indices
 in a common calendar. Qualification, detention, payment classification,
 forecast and other overriding rules require separate assessment.
 
-The [3,918 checks](../reports/ss_admin_start_day_checks.json) cover selected
+The [6,018 checks](../reports/ss_admin_start_day_checks.json) cover selected
 date boundaries and supplied fact combinations.
 
 ```sh

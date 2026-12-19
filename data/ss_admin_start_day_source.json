@@ -39,6 +39,21 @@
     },
     "12": {
       "text_sha256": "33ff348f42cfebf1751eda283e013ba0ff3cfed22202e8b31023765ff9126eaf"
+    },
+    "13": {
+      "text_sha256": "73d0eae60406b8fa4c69e8d695673733af1db3e1f2ae9e7eb55d13c4d260d769"
+    },
+    "15": {
+      "text_sha256": "09cc40bc49869765d36b4c8f078b2ad8498842f7a77fce4eee93056a4075acaa"
+    },
+    "15A": {
+      "text_sha256": "5f8ad89c9d6aa21e38e02ffa99522c90f21a81d3eb46a540854989cb2796813d"
+    },
+    "18": {
+      "text_sha256": "d6c1cf5da8796560436f3c308616a4dd8cf9ebeb7907e456a9f58cffcb83232a"
+    },
+    "19": {
+      "text_sha256": "e56814a8ce7f5b7a1d86fa87a71d539d89569ff4051bda0d4e1841a749f6bc75"
     }
   }
 }

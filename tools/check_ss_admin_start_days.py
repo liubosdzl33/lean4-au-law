@@ -116,6 +116,39 @@ def cases():
         lines.append(f"example : partnerClaim8 {b(granted)} {b(eligible)} {b(within)} 100 110 {opt(first)} = "
                      f"{opt(expected)} := by decide")
         count += 1
+    for flags in product((False, True), repeat=4):
+        for offset in (0, 1, 14, 15):
+            expected = 90 if all(flags) and 1 <= offset <= 14 else None
+            lines.append(f"example : agdrpFollowOn13 {' '.join(map(b, flags))} 90 100 {100 + offset} = "
+                         f"{opt(expected)} := by decide")
+            count += 1
+    payments = ("austudy", "jobseeker", "youthAllowance", "specialBenefit", "other")
+    for received, claimed, flags in product(payments, payments, product((False, True), repeat=4)):
+        not_payable, penalty, cancelled, under3aa = flags
+        for offset in (0, 1, 14, 15):
+            expected = 101 if (received != "other" and claimed != "other" and (not_payable or penalty)
+                               and cancelled and not under3aa and 1 <= offset <= 14) else None
+            lines.append(f"example : cancellationStart15 .{received} .{claimed} "
+                         f"{' '.join(map(b, flags))} 100 {100 + offset} = {opt(expected)} := by decide")
+            count += 1
+    for qualified, claim, day in product((False, True), (False, True), (733588, 733589, 733680, 733681)):
+        expected = 10 if qualified and claim and 733589 <= day < 733681 else None
+        lines.append(f"example : carerStart15A {b(qualified)} {b(claim)} 10 {day} = {opt(expected)} := by decide")
+        count += 1
+    for qualified, same, offset, first in product((False, True), (False, True),
+                                                   (0, 1, 90, 91, 92), (None, 99, 100, 101, 190, 191, 192)):
+        expected = first if (qualified and same and 1 <= offset <= 91 and first is not None
+                             and 100 <= first <= 100 + offset) else None
+        lines.append(f"example : orphanBirthStart18 {b(qualified)} {b(same)} 100 {100 + offset} "
+                     f"{opt(first)} = {opt(expected)} := by decide")
+        count += 1
+    for flags, offset, first in product(product((False, True), repeat=3),
+                                         (0, 1, 90, 91, 92), (None, 99, 100, 101, 190, 191, 192)):
+        expected = first if (all(flags) and 1 <= offset <= 91 and first is not None
+                             and 100 <= first <= 100 + offset) else None
+        lines.append(f"example : orphanDeathStart19 {' '.join(map(b, flags))} 100 {100 + offset} "
+                     f"{opt(first)} = {opt(expected)} := by decide")
+        count += 1
     return "\n".join(lines) + "\n", count
 
 

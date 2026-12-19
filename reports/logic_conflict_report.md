@@ -1,6 +1,6 @@
 # Preliminary Australian law logic conflict check
 
-**Prepared:** 18 December 2026, with corporate meeting and NT commencement pilots
+**Prepared:** 20 December 2026, with selected Commonwealth and State pilots
 **Scope:** selected, source-pinned Commonwealth provisions plus narrow South
 Australian, Western Australian, Victorian, Queensland, Tasmanian and
 Northern Territory pilots represented in Lean; this is not a review of all
@@ -13,12 +13,16 @@ quality findings and do not establish conflicts in the Act.
 ## Social Security start-day ordering
 
 The [start-day checks](ss_admin_start_day_checks.json) cover selected
-Schedule 2 clauses 2–5A and 8–12. A Part 3 day earlier than the Part 2 day can override
+Schedule 2 clauses 2–5A, 8–13, 15, 15A, 18 and 19. A Part 3 day earlier than the Part 2 day can override
 it for the same subject. Equal days and different subjects do not trigger
 that route. The model distinguishes 13-week and three-week early-claim
 windows, interview timing and supplied exclusion periods. Partner, transferee,
-childbirth and incapacity routes use separate findings. Other start-day rules remain separate.
+childbirth and incapacity routes use separate findings. Further checks cover
+AGDRP follow-on claims, cancellation, the historical carer window and double
+orphan pension claims. Other start-day rules remain separate.
 The checks do not establish a conflict between the provisions.
+The [local draft review](../docs/SS_ADMIN_DRAFT_REVIEW.md) records examples
+where the proposed Boolean logic omits required conditions.
 
 ## FOI secrecy and requester access
 

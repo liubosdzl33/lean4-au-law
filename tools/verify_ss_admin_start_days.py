@@ -19,7 +19,11 @@ def build():
                 "4 Start day—early claim", "4A Start day for jobseeker payment",
                 "5 Effect of exclusion period", "5A Start day for parenting payment", "6 Saving",
                 "8 Claim made soon after partner", "9 Claim by transferee", "10 Claim soon after childbirth",
-                "11 Incapacitated claimant", "12 Claim after death of partner", "13 Claim for social security payment")
+                "11 Incapacitated claimant", "12 Claim after death of partner", "13 Claim for social security payment",
+                "Division 3 — Rules applying to particular social security payments",
+                "15 Certain persons subject to cancellation", "15A Carer payment claimed",
+                "18 Double orphan pension", "19 Double orphan pension—claim following death",
+                "Division 4 — Rules applying to health care cards")
     starts = []
     for heading in headings:
         hits = [i for i in range(len(text)) if (i == 0 or text[i - 1] == "\n") and text.startswith(heading, i)]
@@ -30,7 +34,8 @@ def build():
         raise ValueError("start-day headings out of order")
     clauses = {}
     for label, i in (("2", 0), ("3", 1), ("4", 2), ("4A", 3), ("5", 4), ("5A", 5),
-                     ("8", 7), ("9", 8), ("10", 9), ("11", 10), ("12", 11)):
+                     ("8", 7), ("9", 8), ("10", 9), ("11", 10), ("12", 11),
+                     ("13", 12), ("15", 14), ("15A", 15), ("18", 16), ("19", 17)):
         start, end = starts[i], starts[i + 1]
         clauses[label] = dict(text_sha256=sha256(text[start:end].rstrip().encode()).hexdigest())
     return dict(source_key=source["key"], version_id=source["version_id"], source_sha256=source["sha256"],

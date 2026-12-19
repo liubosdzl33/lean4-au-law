@@ -152,6 +152,54 @@ def partnerDeathStart12 (claimWithinFourWeeksAfterPartnerDeath : Bool)
     (deathDay claimDay : Nat) (firstQualified : Option Nat) : Option Nat :=
   if claimWithinFourWeeksAfterPartnerDeath then qualifiedInRange firstQualified deathDay claimDay else none
 
+/-- Clause 13 links the other payment to the day of AGDRP qualification. -/
+def agdrpFollowOn13 (qualifiedForAgdrp agdrpClaimMade inAustraliaAtClaim
+    otherSocialSecurityClaim : Bool) (qualifiedDay agdrpClaimDay otherClaimDay : Nat) : Option Nat :=
+  if qualifiedForAgdrp && agdrpClaimMade && inAustraliaAtClaim && otherSocialSecurityClaim &&
+      withinDaysAfter agdrpClaimDay otherClaimDay 14 then some qualifiedDay else none
+
+inductive CancellationPayment where
+  | austudy | jobseeker | youthAllowance | specialBenefit | other
+  deriving DecidableEq, Repr
+
+def cancellationPaymentEligible : CancellationPayment → Bool
+  | .other => false
+  | _ => true
+
+/-- Clause 15 excludes cancellations under Division 3AA of Part 3. -/
+def cancellationStart15 (received claimed : CancellationPayment)
+    (notPayableUnder63Four compliancePenalty cancelled cancelledUnder3AA : Bool)
+    (cancellationDay claimDay : Nat) : Option Nat :=
+  if cancellationPaymentEligible received && cancellationPaymentEligible claimed &&
+      (notPayableUnder63Four || compliancePenalty) && cancelled && !cancelledUnder3AA &&
+      withinDaysAfter cancellationDay claimDay 14 then some (cancellationDay + 1) else none
+
+/-- Clause 15A uses Gregorian ordinal dates, with 0001-01-01 numbered 1. -/
+def carerStart15A (qualifiedOutside198 claimMade : Bool) (qualifiedDay claimDay : Nat) : Option Nat :=
+  if qualifiedOutside198 && claimMade && 733589 ≤ claimDay && claimDay < 733681
+  then some qualifiedDay else none
+
+def orphanBirthStart18 (qualified claimForSameYoungPerson : Bool) (birthDay claimDay : Nat)
+    (firstQualified : Option Nat) : Option Nat :=
+  if qualified && claimForSameYoungPerson && withinDaysAfter birthDay claimDay 91
+  then qualifiedInRange firstQualified birthDay claimDay else none
+
+def orphanDeathStart19 (recipientWasReceiving died otherPersonClaimForSameYoungPerson : Bool)
+    (deathDay claimDay : Nat) (firstQualified : Option Nat) : Option Nat :=
+  if recipientWasReceiving && died && otherPersonClaimForSameYoungPerson &&
+      withinDaysAfter deathDay claimDay 91
+  then qualifiedInRange firstQualified deathDay claimDay else none
+
+theorem specialStartBoundaries : withinDaysAfter 100 114 14 = true ∧
+    withinDaysAfter 100 115 14 = false ∧ withinDaysAfter 100 191 91 = true ∧
+    withinDaysAfter 100 192 91 = false := by decide
+
+theorem historicalCarerBoundary :
+    carerStart15A true true 10 733588 = none ∧
+    carerStart15A true true 10 733589 = some 10 ∧
+    carerStart15A true true 10 733680 = some 10 ∧
+    carerStart15A true true 10 733681 = none := by decide
+
 theorem interviewTableBoundary : interviewTable4A 2 false 10 20 = 20 ∧
     interviewTable4A 3 false 10 20 = 10 ∧ interviewTable4A 3 true 10 20 = 20 := by decide
 

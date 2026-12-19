@@ -1220,6 +1220,7 @@ jobs:
           python3 -m tools.compare_queensland_long_leases --check --verify-lean
           python3 -m tools.check_qld_long_leases_conflicts --check --verify-lean
           python3 -m tools.summarize_completion_estimate --check
+          python3 -m tools.summarize_strata_benchmark --check
           python3 -m tools.compare_queensland_employing_office --check --verify-lean
           python3 -m tools.check_qld_employing_office_conflicts --check --verify-lean
       - name: Check Victorian references and service

@@ -259,3 +259,29 @@ The new [FOI access](FOI_ACCESS.md) and
 [amendment and appointment](ACTS_AMENDMENTS_APPOINTMENTS.md) drafts used the
 resident local Qwen model. They are separate from the original ten-source
 benchmark and from the Luna comparison.
+
+## Second GPU round on 19 December 2026
+
+The [Strata checkpoint](../reports/strata_ten_source_benchmark.json) and
+[three-way comparison](../reports/strata_luna_local_comparison.json) cover
+the same ten pinned excerpts. Strata and Luna used identical prompts and
+source hashes. The earlier Qwen3 8B baseline used a different prompt.
+Strata's server-reported model ID was `qwen3.8-flash-next-gyro-gyro-s`.
+Its parameter count and backend revision were not independently verified.
+
+Strata produced 10 schema-valid JSON responses in 643.29 seconds of
+summed request time, with 6,492 prompt and 2,262 completion tokens.
+Server-reported generation speed ranged from 3.3 to 4.5 tokens per second.
+The earlier Qwen3 8B run recorded 20.31 seconds for ten responses.
+The Luna CLI recorded 108.74 seconds, including CLI overhead. Token counts,
+prompt settings and startup overhead differ across systems. Valid JSON
+does not establish legal accuracy or readiness for promotion.
+
+```sh
+python3 -m tools.summarize_strata_benchmark --check
+```
+
+The Strata round measured excerpts, not full formalisation. The
+[completion estimate](COMPLETION_ESTIMATE.md) uses actual campaign
+checkpoints and excludes this GPU from the rate until representative
+draft acceptance is measured.

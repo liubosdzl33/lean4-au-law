@@ -1,0 +1,395 @@
+{
+  "config": {
+    "model": "qwen3.8-flash-next-gyro-gyro-s",
+    "base_url": "http://127.0.0.1:18381/v1",
+    "temperature": 0,
+    "max_tokens": 700,
+    "disable_thinking": true,
+    "prompt": "luna-matched-v1",
+    "response_format": "json_object"
+  },
+  "created_at_utc": "2026-12-19T11:29:58.958028+00:00",
+  "limits": "Bounded samples only. Schema validity does not establish legal fidelity. Server-reported token counts may include reasoning.",
+  "sources": {
+    "governor-general-act-1974": {
+      "version_id": "C2026C00257",
+      "source_sha256": "c57a29d5eae63b671ec45363e8917fac217057e5696d015d765128719ee2351f",
+      "excerpt_sha256": "c1d6809fa359dc23738847b0f2b7ec6c9733a8cf5bb90e4922f44d15360e98da",
+      "provision": "4AA(1)",
+      "prompt_sha256": "cdda723e54465cd149ec844edb31a42ffd1e3612fd1d49b2ecf1f1e2a06252dc",
+      "elapsed_ms": 86168.81,
+      "usage": {
+        "prompt_tokens": 564,
+        "completion_tokens": 238,
+        "total_tokens": 802,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 564,
+        "prompt_ms": 14880.5,
+        "prompt_per_token_ms": 26.384,
+        "prompt_per_second": 37.9,
+        "predicted_n": 238,
+        "predicted_ms": 71191.6,
+        "predicted_per_token_ms": 299.124,
+        "predicted_per_second": 3.3,
+        "draft_n": 176,
+        "draft_n_accepted": 151
+      },
+      "returned_model": "qwen3.8-flash-next-gyro-gyro-s",
+      "finish_reason": "stop",
+      "response": "{\"citation\":[\"Governor-General Act 1974, C2026C00257, section 4AA(1)\"],\"conditions\":[\"Death of Governor-General or surviving spouse(s) on or after 1 July 2006\",\"Person was not a qualified employee on last day of office\"],\"consequence\":[\"Section applies (benefit context implied by heading)\"],\"exceptions_or_limits\":[\"Requires death of all spouses if multiple existed\",\"Excludes qualified employees under Superannuation Act 1988\"],\"unresolved_terms\":[\"Definition of 'qualified employee' not provided in excerpt\",\"Specific benefit amount or type not stated\"],\"lean_model_sketch\":\"If Governor-General or last surviving spouse dies post-2006, and person was not a qualified employee at end of office, section 4AA(1) applies.\"}",
+      "response_valid": true,
+      "reasoning_chars": 0,
+      "status": "completed"
+    },
+    "acts-interpretation-act-1901": {
+      "version_id": "C2026C00117",
+      "source_sha256": "ce42d36669a3371b30595673067ae972eb1c7f6ea3ee24cab8d295651c026383",
+      "excerpt_sha256": "b8e94e2cc2eb96fe022300979676e8a2bc5e94d59b48c626a6cf918a5e3f5f8c",
+      "provision": "15AA",
+      "prompt_sha256": "4aec8effd15846ec2db3ba36ed24783259d984a98bf8de7c9c97e11944afa5a8",
+      "elapsed_ms": 56315.93,
+      "usage": {
+        "prompt_tokens": 422,
+        "completion_tokens": 201,
+        "total_tokens": 623,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 422,
+        "prompt_ms": 8513.3,
+        "prompt_per_token_ms": 20.174,
+        "prompt_per_second": 49.6,
+        "predicted_n": 201,
+        "predicted_ms": 47739.2,
+        "predicted_per_token_ms": 237.508,
+        "predicted_per_second": 4.2,
+        "draft_n": 148,
+        "draft_n_accepted": 130
+      },
+      "returned_model": "qwen3.8-flash-next-gyro-gyro-s",
+      "finish_reason": "stop",
+      "response": "{\"citation\":[\"Acts Interpretation Act 1901, C2026C00117, section 15AA\"],\"conditions\":[\"Interpreting a provision of an Act\",\"Purpose or object may be expressly stated or not\"],\"consequence\":[\"Interpretation best achieving purpose/object is preferred\",\"Other interpretations are subordinate\"],\"exceptions_or_limits\":[\"No explicit exceptions stated in excerpt\",\"No limits on scope of purpose/object defined\"],\"unresolved_terms\":[\"Definition of 'purpose or object'\",\"Criteria for 'best achieve'\"],\"lean_model_sketch\":\"If interpreting Act provision, select interpretation maximizing Act's purpose/object (express or implied) over alternatives.\"}",
+      "response_valid": true,
+      "reasoning_chars": 0,
+      "status": "completed"
+    },
+    "ndis-supports-for-participants-rules-2013": {
+      "version_id": "F2025C00323",
+      "source_sha256": "90cc7a07cef371989890b2239fb414031ef3905c28441492687ac886dd7ed8b9",
+      "excerpt_sha256": "18cdd6f86024ead764ca501d4c55ff14772e1fd18bbb2c5aa1f8008da6861edb",
+      "provision": "5.1",
+      "prompt_sha256": "9847d8228e62bb29d684a7c535df64d23213a40cbaaf055aaa5f8687b3efd301",
+      "elapsed_ms": 56263.67,
+      "usage": {
+        "prompt_tokens": 477,
+        "completion_tokens": 214,
+        "total_tokens": 691,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 477,
+        "prompt_ms": 8623.0,
+        "prompt_per_token_ms": 18.078,
+        "prompt_per_second": 55.3,
+        "predicted_n": 214,
+        "predicted_ms": 47624.9,
+        "predicted_per_token_ms": 222.546,
+        "predicted_per_second": 4.5,
+        "draft_n": 167,
+        "draft_n_accepted": 154
+      },
+      "returned_model": "qwen3.8-flash-next-gyro-gyro-s",
+      "finish_reason": "stop",
+      "response": "{\"citation\":[\"National Disability Insurance Scheme (Supports for Participants) Rules 2013, F2025C00323, section 5.1\"],\"conditions\":[\"Support likely to cause harm or pose risk\",\"Support not related to participant's disability\"],\"consequence\":[\"Support will not be provided or funded under the NDIS\"],\"exceptions_or_limits\":[\"Day-to-day living costs not attributable to disability support needs\"],\"unresolved_terms\":[\"Definition of 'likely to cause harm'\",\"Scope of 'alternative funding through the NDIS'\"],\"lean_model_sketch\":\"If support causes harm, is unrelated to disability, duplicates other NDIS funding, or covers non-disability daily living costs, then it is excluded from NDIS provision or funding.\"}",
+      "response_valid": true,
+      "reasoning_chars": 0,
+      "status": "completed"
+    },
+    "national-disability-insurance-scheme-act-2013": {
+      "version_id": "C2026C00517",
+      "source_sha256": "e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def",
+      "excerpt_sha256": "6f62e426b181c19c53e099f545d927143e8671a7060b5f1826946e35c81f4a92",
+      "provision": "4",
+      "prompt_sha256": "913fa72150ff191a2d2ae7ec2c13b2e8cf1a2458e96ff5e3b40494a225bf4515",
+      "elapsed_ms": 63087.48,
+      "usage": {
+        "prompt_tokens": 1126,
+        "completion_tokens": 222,
+        "total_tokens": 1348,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 1126,
+        "prompt_ms": 9677.4,
+        "prompt_per_token_ms": 8.594,
+        "prompt_per_second": 116.4,
+        "predicted_n": 222,
+        "predicted_ms": 53341.6,
+        "predicted_per_token_ms": 240.277,
+        "predicted_per_second": 4.2,
+        "draft_n": 143,
+        "draft_n_accepted": 131
+      },
+      "returned_model": "qwen3.8-flash-next-gyro-gyro-s",
+      "finish_reason": "stop",
+      "response": "{\"citation\":[\"National Disability Insurance Scheme Act 2013, section 4\"],\"conditions\":[\"Functions and powers exercised by specified bodies (Ministerial Council, Minister, Board, CEO, Commissioner)\",\"Actions taken under the Act\"],\"consequence\":[\"Actions must align with listed general principles\",\"Financial sustainability of the Scheme must be considered\"],\"exceptions_or_limits\":[\"No explicit exceptions provided in this section\",\"Principles are guiding, not mandatory operational rules\"],\"unresolved_terms\":[\"Definition of 'reasonable and necessary supports'\",\"Scope of 'co-design capacity'\"],\"lean_model_sketch\":\"Model: Actions by NDIS bodies must follow principles (choice, dignity, sustainability). Constraint: Financial sustainability is a required consideration. Gap: No enforcement mechanism or penalty defined for non-compliance.\"}",
+      "response_valid": true,
+      "reasoning_chars": 0,
+      "status": "completed"
+    },
+    "migration-act-1958": {
+      "version_id": "C2026C00522",
+      "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+      "excerpt_sha256": "fc22673c5b35e05360eb15de5b8c972efcf938674700c36e40ba964f90fc1b5a",
+      "provision": "3A",
+      "prompt_sha256": "9f46dd658fefddfb72ef1bae7afd761a00f5d7220796d45c29ef0d9ec4e62636",
+      "elapsed_ms": 54961.96,
+      "usage": {
+        "prompt_tokens": 749,
+        "completion_tokens": 193,
+        "total_tokens": 942,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 749,
+        "prompt_ms": 9159.2,
+        "prompt_per_token_ms": 12.229,
+        "prompt_per_second": 81.8,
+        "predicted_n": 193,
+        "predicted_ms": 45745.1,
+        "predicted_per_token_ms": 237.021,
+        "predicted_per_second": 4.2,
+        "draft_n": 142,
+        "draft_n_accepted": 125
+      },
+      "returned_model": "qwen3.8-flash-next-gyro-gyro-s",
+      "finish_reason": "stop",
+      "response": "{\"citation\":[\"Migration Act 1958, C2026C00522, section 3A\"],\"conditions\":[\"Provision has both invalid and valid applications\",\"No contrary intention appears\"],\"consequence\":[\"Invalid applications are severed\",\"Valid applications remain operative\"],\"exceptions_or_limits\":[\"Contrary intention excludes severance\",\"Substantial operational difference excludes severance\"],\"unresolved_terms\":[\"Contrary intention\",\"Substantial respect\"],\"lean_model_sketch\":\"If a provision has mixed valid/invalid applications, sever invalid ones unless contrary intention or substantial operational difference exists. Definitions specify application scope and Commonwealth power limits.\"}",
+      "response_valid": true,
+      "reasoning_chars": 0,
+      "status": "completed"
+    },
+    "migration-regulations-1994": {
+      "version_id": "F2026C01289",
+      "source_sha256": "becfcc572b045a52c0a2e8de2ed3ce4982d9ae273143ce26ab67d1151887f16f",
+      "excerpt_sha256": "a7e2ee66f57bf674b53d65b1120b7b65829f3ed3d2c7da177a43b455947d5599",
+      "provision": "1.04",
+      "prompt_sha256": "f0805f06fbe0ff52fe03d23adf02ce09a2343abd03bde3683c775636d22e17c4",
+      "elapsed_ms": 65035.72,
+      "usage": {
+        "prompt_tokens": 722,
+        "completion_tokens": 236,
+        "total_tokens": 958,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 722,
+        "prompt_ms": 9259.1,
+        "prompt_per_token_ms": 12.824,
+        "prompt_per_second": 78.0,
+        "predicted_n": 236,
+        "predicted_ms": 55720.5,
+        "predicted_per_token_ms": 236.104,
+        "predicted_per_second": 4.2,
+        "draft_n": 180,
+        "draft_n_accepted": 157
+      },
+      "returned_model": "qwen3.8-flash-next-gyro-gyro-s",
+      "finish_reason": "stop",
+      "response": "{\"citation\":[\"Migration Regulations 1994, F2026C01289, section 1.04\"],\"conditions\":[\"Adoptee under 18 when adopter assumed parental role\",\"Arrangements under Australian law, foreign law, or recognized custom\"],\"consequence\":[\"Person is taken to have been adopted by the adopter\"],\"exceptions_or_limits\":[\"Custom arrangements require Minister satisfaction on availability/practicability\",\"Custom arrangements must not circumvent migration requirements\"],\"unresolved_terms\":[\"Definition of 'significantly closer' relationship\",\"Criteria for 'reasonably practicable' circumstances\"],\"lean_model_sketch\":\"Adoption status requires parental role assumption before age 18 via formal legal arrangements or recognized customs. Custom paths require Ministerial approval regarding legal availability, practicability, and non-circumvention of migration rules.\"}",
+      "response_valid": true,
+      "reasoning_chars": 0,
+      "status": "completed"
+    },
+    "corporations-act-2001": {
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "excerpt_sha256": "783a2f2d3c360af98ed5cb65b4e9c1c9ee44f17ca0d310a1bbfabb7a52bd0607",
+      "provision": "5A",
+      "prompt_sha256": "aece0ebf11cf83db49f5da61ca1dbb1d9bce7277dd99e6e591fd1c109c89b8be",
+      "elapsed_ms": 65303.64,
+      "usage": {
+        "prompt_tokens": 573,
+        "completion_tokens": 240,
+        "total_tokens": 813,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 573,
+        "prompt_ms": 8742.4,
+        "prompt_per_token_ms": 15.257,
+        "prompt_per_second": 65.5,
+        "predicted_n": 240,
+        "predicted_ms": 56507.2,
+        "predicted_per_token_ms": 235.447,
+        "predicted_per_second": 4.2,
+        "draft_n": 183,
+        "draft_n_accepted": 159
+      },
+      "returned_model": "qwen3.8-flash-next-gyro-gyro-s",
+      "finish_reason": "stop",
+      "response": "{\"citation\":[\"Corporations Act 2001, s 5A\"],\"conditions\":[\"Crown in right of Commonwealth/States/ACT/NT\",\"Specific chapters (5, 6, 6A-D)\"],\"consequence\":[\"Binding applies to specified chapters\",\"No liability for penalties/prosecution\"],\"exceptions_or_limits\":[\"Part 5.8 excluded from Chapter 5 binding\",\"Chapters 6-6D do not bind State/ACT/NT Crown\"],\"unresolved_terms\":[\"Regulations specifying Chapter 5D/6CA/7 capacity\",\"Definition of 'instrumentality or agency'\"],\"lean_model_sketch\":\"Binding scope varies by chapter and Crown right. Commonwealth binds Chapters 5-6D; States bind only Chapter 5 (minus 5.8). No pecuniary penalty or prosecution liability for any Crown right.\"}",
+      "response_valid": true,
+      "reasoning_chars": 0,
+      "status": "completed"
+    },
+    "corporations-regulations-2001": {
+      "version_id": "F2026C00854",
+      "source_sha256": "daf6e4010510d27ddbf2b61b2e5cb62a2314b8c989afb74a85b36f75b5eff340",
+      "excerpt_sha256": "5fb1c14bbb0a243decff45e96c6d75d333a9525384ffe067f7358cb8d041d1be",
+      "provision": "1.0.02AA",
+      "prompt_sha256": "48d0a7cb9bf8dea2bc4538808c190c6b0f29c416c1ce71d2cc9b00aac565d167",
+      "elapsed_ms": 60410.8,
+      "usage": {
+        "prompt_tokens": 526,
+        "completion_tokens": 226,
+        "total_tokens": 752,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 526,
+        "prompt_ms": 8820.9,
+        "prompt_per_token_ms": 16.77,
+        "prompt_per_second": 59.6,
+        "predicted_n": 226,
+        "predicted_ms": 51532.9,
+        "predicted_per_token_ms": 228.022,
+        "predicted_per_second": 4.4,
+        "draft_n": 159,
+        "draft_n_accepted": 149
+      },
+      "returned_model": "qwen3.8-flash-next-gyro-gyro-s",
+      "finish_reason": "stop",
+      "response": "{\"citation\":[\"Corporations Regulations 2001, F2026C00854, section 1.0.02AA\"],\"conditions\":[\"ADI is in specified class (credit union, society, co-operative, building society)\",\"Withdrawal or transfer of funds occurs\"],\"consequence\":[\"Prior notice requirement applies\",\"Notice period is not more than 7 days\"],\"exceptions_or_limits\":[\"Applies only to ADIs entitled under Banking Act 1959\",\"Limit is maximum 7 days notice\"],\"unresolved_terms\":[\"Definition of 'facility' not detailed\",\"Specific notice mechanism undefined\"],\"lean_model_sketch\":\"If ADI is credit union/society/co-op/building society, then prior notice for withdrawal/transfer must be <=7 days.\"}",
+      "response_valid": true,
+      "reasoning_chars": 0,
+      "status": "completed"
+    },
+    "fair-work-act-2009": {
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "excerpt_sha256": "4725f4f3b0150abd850ba5596fbac263a13b45e243f43bab62df803249829895",
+      "provision": "3",
+      "prompt_sha256": "59ccc9053ba5e981403bb267050df92eb58c8012565f46cc9945a868556fb144",
+      "elapsed_ms": 72408.36,
+      "usage": {
+        "prompt_tokens": 743,
+        "completion_tokens": 265,
+        "total_tokens": 1008,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 743,
+        "prompt_ms": 9153.2,
+        "prompt_per_token_ms": 12.319,
+        "prompt_per_second": 81.2,
+        "predicted_n": 265,
+        "predicted_ms": 63197.3,
+        "predicted_per_token_ms": 238.48,
+        "predicted_per_second": 4.2,
+        "draft_n": 176,
+        "draft_n_accepted": 162
+      },
+      "returned_model": "qwen3.8-flash-next-gyro-gyro-s",
+      "finish_reason": "stop",
+      "response": "{\"citation\":[\"Fair Work Act 2009, C2026C00355, section 3\"],\"conditions\":[\"Act aims to provide balanced framework for cooperative workplace relations\",\"Act aims to promote national economic prosperity and social inclusion\"],\"consequence\":[\"Establishes guaranteed safety net via National Employment Standards, modern awards, and minimum wage orders\",\"Prohibits statutory individual employment agreements from undermining the safety net\"],\"exceptions_or_limits\":[\"Acknowledges special circumstances of small and medium-sized businesses\",\"Includes specific safety nets for regulated workers and road transport contractual chains\"],\"unresolved_terms\":[\"Does not define specific penalties or enforcement mechanisms for violations\",\"Does not specify exact minimum wage amounts or detailed award conditions\"],\"lean_model_sketch\":\"Section 3 sets legislative objectives: balancing fairness, flexibility, and economic growth. It mandates minimum standards via NES/awards/wages, bans individual agreements undermining these, and addresses specific sectors (road transport, regulated workers) while acknowledging SME constraints.\"}",
+      "response_valid": true,
+      "reasoning_chars": 0,
+      "status": "completed"
+    },
+    "income-tax-assessment-act-1997": {
+      "version_id": "C2026C00471",
+      "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+      "excerpt_sha256": "752ccf4abc23767d266cd6520d6b66789bf19272b8db00e1b21cc6a3ca8056bd",
+      "provision": "6-5",
+      "prompt_sha256": "95a6d1e15f7a5f84ccbc914b5bc91678a9ab772901168870a3bf5a97eea61784",
+      "elapsed_ms": 63333.57,
+      "usage": {
+        "prompt_tokens": 590,
+        "completion_tokens": 227,
+        "total_tokens": 817,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 590,
+        "prompt_ms": 8983.4,
+        "prompt_per_token_ms": 15.226,
+        "prompt_per_second": 65.7,
+        "predicted_n": 227,
+        "predicted_ms": 54297.4,
+        "predicted_per_token_ms": 239.196,
+        "predicted_per_second": 4.2,
+        "draft_n": 172,
+        "draft_n_accepted": 150
+      },
+      "returned_model": "qwen3.8-flash-next-gyro-gyro-s",
+      "finish_reason": "stop",
+      "response": "{\"citation\":[\"Income Tax Assessment Act 1997, section 6-5\"],\"conditions\":[\"Taxpayer is an Australian resident or foreign resident\",\"Income is derived during the income year\"],\"consequence\":[\"Ordinary income is included in assessable income\",\"Derivation time is deemed upon application or direction\"],\"exceptions_or_limits\":[\"Foreign residents limited to Australian sources unless other provisions apply\",\"Section 10-5 provisions may affect treatment\"],\"unresolved_terms\":[\"Definition of 'ordinary concepts' not provided in excerpt\",\"Specific provisions in section 10-5 not listed\"],\"lean_model_sketch\":\"If resident, include all ordinary income from any source. If foreign resident, include ordinary income from Australian sources plus income included by other provisions. Deem derivation when income is applied or directed.\"}",
+      "response_valid": true,
+      "reasoning_chars": 0,
+      "status": "completed"
+    }
+  }
+}

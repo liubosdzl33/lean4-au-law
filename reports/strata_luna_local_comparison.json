@@ -1,0 +1,436 @@
+{
+  "strata_sha256": "3ee8c698fb46cc260d21026d1619415ca586bed46c0598ca8f9d0732548d3189",
+  "luna_sha256": "0fd49d1d22c1198d4dda8aae880092adadb344e89866950a12ac190fe13b9deb",
+  "local_sha256": "73da51c81ef40a6353549c797a0cabf99542a882e55553607f9a3f6ea121cd6f",
+  "config": {
+    "model": "qwen3.8-flash-next-gyro-gyro-s",
+    "base_url": "http://127.0.0.1:18381/v1",
+    "temperature": 0,
+    "max_tokens": 700,
+    "disable_thinking": true,
+    "prompt": "luna-matched-v1",
+    "response_format": "json_object"
+  },
+  "sources": [
+    {
+      "key": "governor-general-act-1974",
+      "version_id": "C2026C00257",
+      "provision": "4AA(1)",
+      "strata": {
+        "valid_json": true,
+        "prompt_tokens": 564,
+        "generated_tokens": 238,
+        "elapsed_ms": 86168.81,
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 564,
+          "prompt_ms": 14880.5,
+          "prompt_per_token_ms": 26.384,
+          "prompt_per_second": 37.9,
+          "predicted_n": 238,
+          "predicted_ms": 71191.6,
+          "predicted_per_token_ms": 299.124,
+          "predicted_per_second": 3.3,
+          "draft_n": 176,
+          "draft_n_accepted": 151
+        }
+      },
+      "qwen3_8b": {
+        "attempts": 1,
+        "valid_json": 1,
+        "prompt_tokens": 486,
+        "generated_tokens": 183,
+        "elapsed_ms": 1940.09
+      },
+      "luna": {
+        "valid_json": true,
+        "input_tokens": 19735,
+        "cached_input_tokens": 0,
+        "output_tokens": 254,
+        "reasoning_output_tokens": 50,
+        "elapsed_ms": 10451.17,
+        "citation_contains_version_id": true
+      }
+    },
+    {
+      "key": "acts-interpretation-act-1901",
+      "version_id": "C2026C00117",
+      "provision": "15AA",
+      "strata": {
+        "valid_json": true,
+        "prompt_tokens": 422,
+        "generated_tokens": 201,
+        "elapsed_ms": 56315.93,
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 422,
+          "prompt_ms": 8513.3,
+          "prompt_per_token_ms": 20.174,
+          "prompt_per_second": 49.6,
+          "predicted_n": 201,
+          "predicted_ms": 47739.2,
+          "predicted_per_token_ms": 237.508,
+          "predicted_per_second": 4.2,
+          "draft_n": 148,
+          "draft_n_accepted": 130
+        }
+      },
+      "qwen3_8b": {
+        "attempts": 1,
+        "valid_json": 1,
+        "prompt_tokens": 350,
+        "generated_tokens": 132,
+        "elapsed_ms": 4653.35
+      },
+      "luna": {
+        "valid_json": true,
+        "input_tokens": 19605,
+        "cached_input_tokens": 0,
+        "output_tokens": 187,
+        "reasoning_output_tokens": 28,
+        "elapsed_ms": 9354.2,
+        "citation_contains_version_id": true
+      }
+    },
+    {
+      "key": "ndis-supports-for-participants-rules-2013",
+      "version_id": "F2025C00323",
+      "provision": "5.1",
+      "strata": {
+        "valid_json": true,
+        "prompt_tokens": 477,
+        "generated_tokens": 214,
+        "elapsed_ms": 56263.67,
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 477,
+          "prompt_ms": 8623.0,
+          "prompt_per_token_ms": 18.078,
+          "prompt_per_second": 55.3,
+          "predicted_n": 214,
+          "predicted_ms": 47624.9,
+          "predicted_per_token_ms": 222.546,
+          "predicted_per_second": 4.5,
+          "draft_n": 167,
+          "draft_n_accepted": 154
+        }
+      },
+      "qwen3_8b": {
+        "attempts": 1,
+        "valid_json": 1,
+        "prompt_tokens": 402,
+        "generated_tokens": 176,
+        "elapsed_ms": 1802.46
+      },
+      "luna": {
+        "valid_json": true,
+        "input_tokens": 19661,
+        "cached_input_tokens": 0,
+        "output_tokens": 269,
+        "reasoning_output_tokens": 33,
+        "elapsed_ms": 10577.12,
+        "citation_contains_version_id": true
+      }
+    },
+    {
+      "key": "national-disability-insurance-scheme-act-2013",
+      "version_id": "C2026C00517",
+      "provision": "4",
+      "strata": {
+        "valid_json": true,
+        "prompt_tokens": 1126,
+        "generated_tokens": 222,
+        "elapsed_ms": 63087.48,
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 1126,
+          "prompt_ms": 9677.4,
+          "prompt_per_token_ms": 8.594,
+          "prompt_per_second": 116.4,
+          "predicted_n": 222,
+          "predicted_ms": 53341.6,
+          "predicted_per_token_ms": 240.277,
+          "predicted_per_second": 4.2,
+          "draft_n": 143,
+          "draft_n_accepted": 131
+        }
+      },
+      "qwen3_8b": {
+        "attempts": 1,
+        "valid_json": 1,
+        "prompt_tokens": 1034,
+        "generated_tokens": 128,
+        "elapsed_ms": 1558.77
+      },
+      "luna": {
+        "valid_json": true,
+        "input_tokens": 20269,
+        "cached_input_tokens": 18560,
+        "output_tokens": 224,
+        "reasoning_output_tokens": 18,
+        "elapsed_ms": 9613.78,
+        "citation_contains_version_id": true
+      }
+    },
+    {
+      "key": "migration-act-1958",
+      "version_id": "C2026C00522",
+      "provision": "3A",
+      "strata": {
+        "valid_json": true,
+        "prompt_tokens": 749,
+        "generated_tokens": 193,
+        "elapsed_ms": 54961.96,
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 749,
+          "prompt_ms": 9159.2,
+          "prompt_per_token_ms": 12.229,
+          "prompt_per_second": 81.8,
+          "predicted_n": 193,
+          "predicted_ms": 45745.1,
+          "predicted_per_token_ms": 237.021,
+          "predicted_per_second": 4.2,
+          "draft_n": 142,
+          "draft_n_accepted": 125
+        }
+      },
+      "qwen3_8b": {
+        "attempts": 1,
+        "valid_json": 1,
+        "prompt_tokens": 666,
+        "generated_tokens": 171,
+        "elapsed_ms": 1866.29
+      },
+      "luna": {
+        "valid_json": true,
+        "input_tokens": 19921,
+        "cached_input_tokens": 18560,
+        "output_tokens": 260,
+        "reasoning_output_tokens": 31,
+        "elapsed_ms": 10666.38,
+        "citation_contains_version_id": true
+      }
+    },
+    {
+      "key": "migration-regulations-1994",
+      "version_id": "F2026C01289",
+      "provision": "1.04",
+      "strata": {
+        "valid_json": true,
+        "prompt_tokens": 722,
+        "generated_tokens": 236,
+        "elapsed_ms": 65035.72,
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 722,
+          "prompt_ms": 9259.1,
+          "prompt_per_token_ms": 12.824,
+          "prompt_per_second": 78.0,
+          "predicted_n": 236,
+          "predicted_ms": 55720.5,
+          "predicted_per_token_ms": 236.104,
+          "predicted_per_second": 4.2,
+          "draft_n": 180,
+          "draft_n_accepted": 157
+        }
+      },
+      "qwen3_8b": {
+        "attempts": 1,
+        "valid_json": 1,
+        "prompt_tokens": 645,
+        "generated_tokens": 168,
+        "elapsed_ms": 1831.58
+      },
+      "luna": {
+        "valid_json": true,
+        "input_tokens": 19892,
+        "cached_input_tokens": 0,
+        "output_tokens": 302,
+        "reasoning_output_tokens": 51,
+        "elapsed_ms": 13095.2,
+        "citation_contains_version_id": true
+      }
+    },
+    {
+      "key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "provision": "5A",
+      "strata": {
+        "valid_json": true,
+        "prompt_tokens": 573,
+        "generated_tokens": 240,
+        "elapsed_ms": 65303.64,
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 573,
+          "prompt_ms": 8742.4,
+          "prompt_per_token_ms": 15.257,
+          "prompt_per_second": 65.5,
+          "predicted_n": 240,
+          "predicted_ms": 56507.2,
+          "predicted_per_token_ms": 235.447,
+          "predicted_per_second": 4.2,
+          "draft_n": 183,
+          "draft_n_accepted": 159
+        }
+      },
+      "qwen3_8b": {
+        "attempts": 1,
+        "valid_json": 1,
+        "prompt_tokens": 496,
+        "generated_tokens": 185,
+        "elapsed_ms": 1924.26
+      },
+      "luna": {
+        "valid_json": true,
+        "input_tokens": 19759,
+        "cached_input_tokens": 0,
+        "output_tokens": 327,
+        "reasoning_output_tokens": 69,
+        "elapsed_ms": 11915.09,
+        "citation_contains_version_id": true
+      }
+    },
+    {
+      "key": "corporations-regulations-2001",
+      "version_id": "F2026C00854",
+      "provision": "1.0.02AA",
+      "strata": {
+        "valid_json": true,
+        "prompt_tokens": 526,
+        "generated_tokens": 226,
+        "elapsed_ms": 60410.8,
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 526,
+          "prompt_ms": 8820.9,
+          "prompt_per_token_ms": 16.77,
+          "prompt_per_second": 59.6,
+          "predicted_n": 226,
+          "predicted_ms": 51532.9,
+          "predicted_per_token_ms": 228.022,
+          "predicted_per_second": 4.4,
+          "draft_n": 159,
+          "draft_n_accepted": 149
+        }
+      },
+      "qwen3_8b": {
+        "attempts": 1,
+        "valid_json": 1,
+        "prompt_tokens": 448,
+        "generated_tokens": 145,
+        "elapsed_ms": 1548.0
+      },
+      "luna": {
+        "valid_json": true,
+        "input_tokens": 19703,
+        "cached_input_tokens": 18560,
+        "output_tokens": 254,
+        "reasoning_output_tokens": 41,
+        "elapsed_ms": 11084.76,
+        "citation_contains_version_id": true
+      }
+    },
+    {
+      "key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "provision": "3",
+      "strata": {
+        "valid_json": true,
+        "prompt_tokens": 743,
+        "generated_tokens": 265,
+        "elapsed_ms": 72408.36,
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 743,
+          "prompt_ms": 9153.2,
+          "prompt_per_token_ms": 12.319,
+          "prompt_per_second": 81.2,
+          "predicted_n": 265,
+          "predicted_ms": 63197.3,
+          "predicted_per_token_ms": 238.48,
+          "predicted_per_second": 4.2,
+          "draft_n": 176,
+          "draft_n_accepted": 162
+        }
+      },
+      "qwen3_8b": {
+        "attempts": 1,
+        "valid_json": 1,
+        "prompt_tokens": 669,
+        "generated_tokens": 143,
+        "elapsed_ms": 1588.68
+      },
+      "luna": {
+        "valid_json": true,
+        "input_tokens": 19922,
+        "cached_input_tokens": 18560,
+        "output_tokens": 255,
+        "reasoning_output_tokens": 27,
+        "elapsed_ms": 11001.25,
+        "citation_contains_version_id": true
+      }
+    },
+    {
+      "key": "income-tax-assessment-act-1997",
+      "version_id": "C2026C00471",
+      "provision": "6-5",
+      "strata": {
+        "valid_json": true,
+        "prompt_tokens": 590,
+        "generated_tokens": 227,
+        "elapsed_ms": 63333.57,
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 590,
+          "prompt_ms": 8983.4,
+          "prompt_per_token_ms": 15.226,
+          "prompt_per_second": 65.7,
+          "predicted_n": 227,
+          "predicted_ms": 54297.4,
+          "predicted_per_token_ms": 239.196,
+          "predicted_per_second": 4.2,
+          "draft_n": 172,
+          "draft_n_accepted": 150
+        }
+      },
+      "qwen3_8b": {
+        "attempts": 1,
+        "valid_json": 1,
+        "prompt_tokens": 512,
+        "generated_tokens": 148,
+        "elapsed_ms": 1601.32
+      },
+      "luna": {
+        "valid_json": true,
+        "input_tokens": 19768,
+        "cached_input_tokens": 18560,
+        "output_tokens": 303,
+        "reasoning_output_tokens": 44,
+        "elapsed_ms": 10978.36,
+        "citation_contains_version_id": true
+      }
+    }
+  ],
+  "totals": {
+    "strata": {
+      "valid_json": 10,
+      "prompt_tokens": 6492,
+      "generated_tokens": 2262,
+      "elapsed_ms": 643289.94
+    },
+    "qwen3_8b": {
+      "valid_json": 10,
+      "prompt_tokens": 5708,
+      "generated_tokens": 1579,
+      "elapsed_ms": 20314.8
+    },
+    "luna": {
+      "input_tokens": 198235,
+      "output_tokens": 2635,
+      "elapsed_ms": 108737.31
+    }
+  },
+  "limits": "Strata and Luna use identical excerpt prompts. The local Qwen baseline uses a different prompt. Tokenizers, structured output, model settings and startup overhead differ. JSON validity is not legal fidelity. Server timings and model names are self-reported."
+}

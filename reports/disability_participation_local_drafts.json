@@ -1,0 +1,792 @@
+{
+  "model": "qwen3:8b",
+  "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+  "drafts": {
+    "land": {
+      "binding": {
+        "source_key": "disability-discrimination-act-1992",
+        "version_id": "C2026C00456",
+        "source_sha256": "1469aedd869583d7deec553c860748e4074d76dbf84775c0d4763d24dd45a2d6",
+        "provision_key": "v3:d3678c242374efb89f9037aa81060ac4a4180ecbf5acf553bf1fcf72e8771f2b",
+        "section": "26",
+        "focus": "2",
+        "start": 356,
+        "end": 473,
+        "excerpt_sha256": "695578af75cc2bc57941a1ad050249e27fd67239ba89a53ed9174330aa839b2c"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "candidate": {
+            "name": "disposal_by_will",
+            "meaning": "true means the disposal is made by will",
+            "inputs": [
+              "disposal_by_will",
+              "disposal_by_gift"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "disposal_by_will",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "disposal_by_gift",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1",
+            "limitations": [
+              "does not model the definition of 'disposal of an estate or interest in land'",
+              "does not model the scope of 'by will' or 'by way of gift'"
+            ]
+          },
+          "usage": {
+            "elapsed_ms": 1774.99,
+            "prompt_sha256": "c561cb82b12b0e6e255a9b13d8839c903d97081a321944f3f23e1b0fc2f7c7f9",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 369,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 162,
+            "load_duration_ns": 137166584,
+            "input_vocabulary": [
+              "disposal_by_will",
+              "disposal_by_gift"
+            ]
+          },
+          "evaluation": {
+            "formula": {
+              "or": [
+                {
+                  "var": "disposal_by_will"
+                },
+                {
+                  "var": "disposal_by_gift"
+                }
+              ]
+            },
+            "evidence": {
+              "start": 0,
+              "end": 117,
+              "sha256": "695578af75cc2bc57941a1ad050249e27fd67239ba89a53ed9174330aa839b2c",
+              "truth_table_rows": 4,
+              "true_rows": 3
+            },
+            "assignments": 4,
+            "disagreements": []
+          }
+        }
+      ]
+    },
+    "club": {
+      "binding": {
+        "source_key": "disability-discrimination-act-1992",
+        "version_id": "C2026C00456",
+        "source_sha256": "1469aedd869583d7deec553c860748e4074d76dbf84775c0d4763d24dd45a2d6",
+        "provision_key": "v3:8daa0404ce02198e59b3e5286453dcf271b57cf41baf1d4a698da3ac3defd89c",
+        "section": "27",
+        "focus": "4",
+        "start": 1274,
+        "end": 1603,
+        "excerpt_sha256": "1bb28f1b515270baf13c1b7976b7b4ddd3192b8efa0f7bf930ff05a3f460b19d"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "candidate": {
+            "name": "screen_section_27_4_exception",
+            "meaning": "true means the exception in section 27(4) applies",
+            "inputs": [
+              "membership_restricted",
+              "person_has_disability"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "membership_restricted",
+                  "value": true
+                },
+                {
+                  "input": "person_has_disability",
+                  "value": false
+                }
+              ]
+            ],
+            "evidence": "L1",
+            "limitations": [
+              "the subsection does not address other forms of discrimination",
+              "the definition of 'particular disability' is not modeled",
+              "the phrase 'first mentioned person' is not modeled"
+            ]
+          },
+          "usage": {
+            "elapsed_ms": 1782.46,
+            "prompt_sha256": "7dceac35000636765bed083043907b3177cf1279e393b8638021bf48e0667849",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 404,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 164,
+            "load_duration_ns": 135889134,
+            "input_vocabulary": [
+              "membership_restricted",
+              "person_has_disability"
+            ]
+          },
+          "evaluation": {
+            "formula": {
+              "and": [
+                {
+                  "var": "membership_restricted"
+                },
+                {
+                  "not": {
+                    "var": "person_has_disability"
+                  }
+                }
+              ]
+            },
+            "evidence": {
+              "start": 0,
+              "end": 329,
+              "sha256": "1bb28f1b515270baf13c1b7976b7b4ddd3192b8efa0f7bf930ff05a3f460b19d",
+              "truth_table_rows": 4,
+              "true_rows": 1
+            },
+            "assignments": 4,
+            "disagreements": []
+          }
+        }
+      ]
+    },
+    "sport": {
+      "binding": {
+        "source_key": "disability-discrimination-act-1992",
+        "version_id": "C2026C00456",
+        "source_sha256": "1469aedd869583d7deec553c860748e4074d76dbf84775c0d4763d24dd45a2d6",
+        "provision_key": "v3:27fe74898401bed5a7241d029b80231241dad7fdbdde52b2250d466e6c3daa26",
+        "section": "28",
+        "focus": "3",
+        "start": 331,
+        "end": 929,
+        "excerpt_sha256": "e16c98c2ed99cf1dffb44d6113e89c51ab09c33b395abbb7f0db87ed6c7dc1b6"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "candidate": {
+            "name": "screen_section_28_3_exception",
+            "meaning": "true means the person is not reasonably capable of required actions, or selection is reasonable based on relative relevant skills and abilities, or the activity is only for a particular disability and the person lacks it",
+            "inputs": [
+              "not_reasonably_capable",
+              "reasonable_selection",
+              "activity_restricted",
+              "person_has_disability"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "not_reasonably_capable",
+                  "value": true
+                },
+                {
+                  "input": "reasonable_selection",
+                  "value": true
+                },
+                {
+                  "input": "activity_restricted",
+                  "value": true
+                },
+                {
+                  "input": "person_has_disability",
+                  "value": false
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3",
+            "limitations": [
+              "Does not model the definition of 'reasonably required actions' or 'reasonable on the basis of skills and abilities'",
+              "Does not model the definition of 'sporting activity' or 'particular disability'"
+            ]
+          },
+          "usage": {
+            "elapsed_ms": 2796.5,
+            "prompt_sha256": "8a2fdb166f7f37309fd93d95beb7fbbf7b3f19159c862f5b879b024b69c3ec80",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 492,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 232,
+            "load_duration_ns": 140948750,
+            "input_vocabulary": [
+              "not_reasonably_capable",
+              "reasonable_selection",
+              "activity_restricted",
+              "person_has_disability"
+            ]
+          },
+          "evaluation": {
+            "formula": {
+              "and": [
+                {
+                  "var": "not_reasonably_capable"
+                },
+                {
+                  "var": "reasonable_selection"
+                },
+                {
+                  "var": "activity_restricted"
+                },
+                {
+                  "not": {
+                    "var": "person_has_disability"
+                  }
+                }
+              ]
+            },
+            "evidence": {
+              "start": 0,
+              "end": 444,
+              "sha256": "31f0d241fa65103fc84fba0a2e81d8b06e3a52fc2955702362df55201f5e75c4",
+              "truth_table_rows": 16,
+              "true_rows": 1,
+              "line_ids": [
+                "L1",
+                "L2",
+                "L3"
+              ]
+            },
+            "assignments": 16,
+            "disagreements": [
+              {
+                "inputs": {
+                  "not_reasonably_capable": false,
+                  "reasonable_selection": false,
+                  "activity_restricted": true,
+                  "person_has_disability": false
+                },
+                "draft": false,
+                "reference": true
+              },
+              {
+                "inputs": {
+                  "not_reasonably_capable": false,
+                  "reasonable_selection": true,
+                  "activity_restricted": false,
+                  "person_has_disability": false
+                },
+                "draft": false,
+                "reference": true
+              },
+              {
+                "inputs": {
+                  "not_reasonably_capable": false,
+                  "reasonable_selection": true,
+                  "activity_restricted": false,
+                  "person_has_disability": true
+                },
+                "draft": false,
+                "reference": true
+              },
+              {
+                "inputs": {
+                  "not_reasonably_capable": false,
+                  "reasonable_selection": true,
+                  "activity_restricted": true,
+                  "person_has_disability": false
+                },
+                "draft": false,
+                "reference": true
+              },
+              {
+                "inputs": {
+                  "not_reasonably_capable": false,
+                  "reasonable_selection": true,
+                  "activity_restricted": true,
+                  "person_has_disability": true
+                },
+                "draft": false,
+                "reference": true
+              },
+              {
+                "inputs": {
+                  "not_reasonably_capable": true,
+                  "reasonable_selection": false,
+                  "activity_restricted": false,
+                  "person_has_disability": false
+                },
+                "draft": false,
+                "reference": true
+              },
+              {
+                "inputs": {
+                  "not_reasonably_capable": true,
+                  "reasonable_selection": false,
+                  "activity_restricted": false,
+                  "person_has_disability": true
+                },
+                "draft": false,
+                "reference": true
+              },
+              {
+                "inputs": {
+                  "not_reasonably_capable": true,
+                  "reasonable_selection": false,
+                  "activity_restricted": true,
+                  "person_has_disability": false
+                },
+                "draft": false,
+                "reference": true
+              },
+              {
+                "inputs": {
+                  "not_reasonably_capable": true,
+                  "reasonable_selection": false,
+                  "activity_restricted": true,
+                  "person_has_disability": true
+                },
+                "draft": false,
+                "reference": true
+              },
+              {
+                "inputs": {
+                  "not_reasonably_capable": true,
+                  "reasonable_selection": true,
+                  "activity_restricted": false,
+                  "person_has_disability": false
+                },
+                "draft": false,
+                "reference": true
+              },
+              {
+                "inputs": {
+                  "not_reasonably_capable": true,
+                  "reasonable_selection": true,
+                  "activity_restricted": false,
+                  "person_has_disability": true
+                },
+                "draft": false,
+                "reference": true
+              },
+              {
+                "inputs": {
+                  "not_reasonably_capable": true,
+                  "reasonable_selection": true,
+                  "activity_restricted": true,
+                  "person_has_disability": true
+                },
+                "draft": false,
+                "reference": true
+              }
+            ]
+          }
+        },
+        {
+          "candidate": {
+            "name": "screen_section_28_3_exception",
+            "meaning": "true means the person is not reasonably capable of required actions, or selection is reasonable based on relative relevant skills and abilities, or the activity is only for a particular disability and the person lacks it",
+            "inputs": [
+              "not_reasonably_capable",
+              "reasonable_selection",
+              "activity_restricted",
+              "person_has_disability"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "not_reasonably_capable",
+                  "value": true
+                },
+                {
+                  "input": "reasonable_selection",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "activity_restricted",
+                  "value": true
+                },
+                {
+                  "input": "person_has_disability",
+                  "value": false
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3",
+            "limitations": [
+              "Does not model the definition of 'reasonably required actions' or 'reasonable on the basis of skills and abilities'",
+              "Does not model the definition of 'sporting activity' or 'particular disability'"
+            ]
+          },
+          "usage": {
+            "elapsed_ms": 2175.67,
+            "prompt_sha256": "4c51a501e69e8ce3547ac87576de6c0b3ada070bb53a3832368aba0030f052f3",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 886,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 202,
+            "load_duration_ns": 134012275,
+            "input_vocabulary": [
+              "not_reasonably_capable",
+              "reasonable_selection",
+              "activity_restricted",
+              "person_has_disability"
+            ]
+          },
+          "evaluation": {
+            "formula": {
+              "or": [
+                {
+                  "and": [
+                    {
+                      "var": "not_reasonably_capable"
+                    },
+                    {
+                      "var": "reasonable_selection"
+                    }
+                  ]
+                },
+                {
+                  "and": [
+                    {
+                      "var": "activity_restricted"
+                    },
+                    {
+                      "not": {
+                        "var": "person_has_disability"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            "evidence": {
+              "start": 0,
+              "end": 444,
+              "sha256": "31f0d241fa65103fc84fba0a2e81d8b06e3a52fc2955702362df55201f5e75c4",
+              "truth_table_rows": 16,
+              "true_rows": 7,
+              "line_ids": [
+                "L1",
+                "L2",
+                "L3"
+              ]
+            },
+            "assignments": 16,
+            "disagreements": [
+              {
+                "inputs": {
+                  "not_reasonably_capable": false,
+                  "reasonable_selection": true,
+                  "activity_restricted": false,
+                  "person_has_disability": false
+                },
+                "draft": false,
+                "reference": true
+              },
+              {
+                "inputs": {
+                  "not_reasonably_capable": false,
+                  "reasonable_selection": true,
+                  "activity_restricted": false,
+                  "person_has_disability": true
+                },
+                "draft": false,
+                "reference": true
+              },
+              {
+                "inputs": {
+                  "not_reasonably_capable": false,
+                  "reasonable_selection": true,
+                  "activity_restricted": true,
+                  "person_has_disability": true
+                },
+                "draft": false,
+                "reference": true
+              },
+              {
+                "inputs": {
+                  "not_reasonably_capable": true,
+                  "reasonable_selection": false,
+                  "activity_restricted": false,
+                  "person_has_disability": false
+                },
+                "draft": false,
+                "reference": true
+              },
+              {
+                "inputs": {
+                  "not_reasonably_capable": true,
+                  "reasonable_selection": false,
+                  "activity_restricted": false,
+                  "person_has_disability": true
+                },
+                "draft": false,
+                "reference": true
+              },
+              {
+                "inputs": {
+                  "not_reasonably_capable": true,
+                  "reasonable_selection": false,
+                  "activity_restricted": true,
+                  "person_has_disability": true
+                },
+                "draft": false,
+                "reference": true
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "sport_capacity": {
+      "binding": {
+        "source_key": "disability-discrimination-act-1992",
+        "version_id": "C2026C00456",
+        "source_sha256": "1469aedd869583d7deec553c860748e4074d76dbf84775c0d4763d24dd45a2d6",
+        "provision_key": "v3:27fe74898401bed5a7241d029b80231241dad7fdbdde52b2250d466e6c3daa26",
+        "section": "28",
+        "focus": "3(a)",
+        "start": 408,
+        "end": 539,
+        "excerpt_sha256": "7fa8f5ea39d511398c30bc62ebdb7c7dd12e2be54d035edadb4b12e6268e91d4"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "candidate": {
+            "name": "not_reasonably_capable",
+            "meaning": "the person is not reasonably capable of performing actions reasonably required in relation to the sporting activity",
+            "inputs": [
+              "not_reasonably_capable"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "not_reasonably_capable",
+                  "value": true
+                },
+                {
+                  "input": "not_reasonably_capable",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1",
+            "limitations": [
+              "reasonably required actions not explicitly defined",
+              "reasonableness not quantified"
+            ]
+          },
+          "usage": {
+            "elapsed_ms": 1296.41,
+            "prompt_sha256": "cbe869444a843090ed3f9761a968ea7bbf4165e253b47366a9ef5300f77c6745",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 350,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 107,
+            "load_duration_ns": 135099930,
+            "input_vocabulary": [
+              "not_reasonably_capable"
+            ]
+          },
+          "error": "unknown or repeated input, or non-Boolean literal"
+        },
+        {
+          "candidate": {
+            "name": "not_reasonably_capable",
+            "meaning": "the person is not reasonably capable of performing actions reasonably required in relation to the sporting activity",
+            "inputs": [
+              "not_reasonably_capable"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "not_reasonably_capable",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1",
+            "limitations": [
+              "reasonably required actions not explicitly defined",
+              "reasonableness not quantified"
+            ]
+          },
+          "usage": {
+            "elapsed_ms": 1090.66,
+            "prompt_sha256": "dad70951f137059b72ae074334852d910edd2ca0a1d82b67b849dbdfea2838cc",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 481,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 100,
+            "load_duration_ns": 131505766,
+            "input_vocabulary": [
+              "not_reasonably_capable"
+            ]
+          },
+          "evaluation": {
+            "formula": {
+              "var": "not_reasonably_capable"
+            },
+            "evidence": {
+              "start": 0,
+              "end": 130,
+              "sha256": "a2356589ab85970e22d4ecc9047ad54419467fbf90ebbc79824eff455dd6a92a",
+              "truth_table_rows": 2,
+              "true_rows": 1
+            },
+            "assignments": 2,
+            "disagreements": []
+          }
+        }
+      ]
+    },
+    "sport_selection": {
+      "binding": {
+        "source_key": "disability-discrimination-act-1992",
+        "version_id": "C2026C00456",
+        "source_sha256": "1469aedd869583d7deec553c860748e4074d76dbf84775c0d4763d24dd45a2d6",
+        "provision_key": "v3:27fe74898401bed5a7241d029b80231241dad7fdbdde52b2250d466e6c3daa26",
+        "section": "28",
+        "focus": "3(b)",
+        "start": 539,
+        "end": 776,
+        "excerpt_sha256": "1c9f3bb4a57cf0ecea290c438c943d9d753a8c36d7c45a47218170cc398b2a41"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "candidate": {
+            "name": "reasonable_selection",
+            "meaning": "true means the selection method is reasonable based on participants' skills and abilities relative to each other",
+            "inputs": [
+              "reasonable_selection"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "reasonable_selection",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1",
+            "limitations": [
+              "does not model what constitutes a 'reasonable method'",
+              "does not model the criteria for 'skills and abilities'",
+              "does not model the context of 'sporting activity'"
+            ]
+          },
+          "usage": {
+            "elapsed_ms": 1460.88,
+            "prompt_sha256": "29b5958e46e22d20c0296675c5ea921a3de6b7931d7506d42bb7cf0508d1fc5f",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 368,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 133,
+            "load_duration_ns": 127646177,
+            "input_vocabulary": [
+              "reasonable_selection"
+            ]
+          },
+          "evaluation": {
+            "formula": {
+              "var": "reasonable_selection"
+            },
+            "evidence": {
+              "start": 0,
+              "end": 236,
+              "sha256": "3fa606129681d63e8497fc941527f7359e1dd1fbc519e03d856aea5cd2f9726b",
+              "truth_table_rows": 2,
+              "true_rows": 1
+            },
+            "assignments": 2,
+            "disagreements": []
+          }
+        }
+      ]
+    },
+    "sport_disability": {
+      "binding": {
+        "source_key": "disability-discrimination-act-1992",
+        "version_id": "C2026C00456",
+        "source_sha256": "1469aedd869583d7deec553c860748e4074d76dbf84775c0d4763d24dd45a2d6",
+        "provision_key": "v3:27fe74898401bed5a7241d029b80231241dad7fdbdde52b2250d466e6c3daa26",
+        "section": "28",
+        "focus": "3(c)",
+        "start": 776,
+        "end": 929,
+        "excerpt_sha256": "5c0b5501aed985ec71b535799317515062bcb412645a4c42110be187b90da410"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "candidate": {
+            "name": "gate",
+            "meaning": "true means the activity is conducted only for persons with a particular disability and the person does not have that disability",
+            "inputs": [
+              "activity_restricted",
+              "person_has_disability"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "activity_restricted",
+                  "value": true
+                },
+                {
+                  "input": "person_has_disability",
+                  "value": false
+                }
+              ]
+            ],
+            "evidence": "L1",
+            "limitations": [
+              "the subsection does not specify how the activity is 'conducted only for persons with a particular disability' beyond the stated condition",
+              "the gate does not account for the nature of the disability or the specific sporting activity"
+            ]
+          },
+          "usage": {
+            "elapsed_ms": 1740.45,
+            "prompt_sha256": "fe9b8c9a77aa212dbe758b60183fcb57b476fa425f2f8097c1da935781219954",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 360,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 135,
+            "load_duration_ns": 129626087,
+            "input_vocabulary": [
+              "activity_restricted",
+              "person_has_disability"
+            ]
+          },
+          "evaluation": {
+            "formula": {
+              "and": [
+                {
+                  "var": "activity_restricted"
+                },
+                {
+                  "not": {
+                    "var": "person_has_disability"
+                  }
+                }
+              ]
+            },
+            "evidence": {
+              "start": 0,
+              "end": 153,
+              "sha256": "5c0b5501aed985ec71b535799317515062bcb412645a4c42110be187b90da410",
+              "truth_table_rows": 4,
+              "true_rows": 1
+            },
+            "assignments": 4,
+            "disagreements": []
+          }
+        }
+      ]
+    }
+  }
+}

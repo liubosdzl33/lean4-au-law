@@ -1,0 +1,42 @@
+{
+  "source_key": "disability-discrimination-act-1992",
+  "version_id": "C2026C00456",
+  "source_sha256": "1469aedd869583d7deec553c860748e4074d76dbf84775c0d4763d24dd45a2d6",
+  "source_url": "https://www.legislation.gov.au/C2004A04426/2026-10-08/2026-10-08/text/original/epub",
+  "model_path": "LeanAuLaw/Commonwealth/DisabilityParticipation.lean",
+  "extractor_version": 5,
+  "provisions": {
+    "23": {
+      "provision_key": "v3:fa02565199e45b4b5d878b7dfeef87862dea79675339f1ca6e78744c6aca196e",
+      "text_sha256": "71d93a52d783143939ae9bce7af825b5ccebf633ad2d0e971d02c69477f66fbe"
+    },
+    "24": {
+      "provision_key": "v3:196233683c43254e3f72a1e27d969db987cb1b08f3736a7a6abc849c5f07f360",
+      "text_sha256": "24504dfdfedbbda73bad1e84dc71acf3af4e35f167a5903ba338dd6166e41c59"
+    },
+    "25": {
+      "provision_key": "v3:733daf7782ca06d9456b8d24eb958aa1832ddf3c68db128e6ed3bab56fd5c350",
+      "text_sha256": "04c670881eca9ed47123d4b3f3445e88ae793c20b8432c368403a4a2a3fd2438"
+    },
+    "26": {
+      "provision_key": "v3:d3678c242374efb89f9037aa81060ac4a4180ecbf5acf553bf1fcf72e8771f2b",
+      "text_sha256": "e82960d5ca9014183ad8f1304bcba35086d966681fcb57f3696839e8f0f597fe"
+    },
+    "27": {
+      "provision_key": "v3:8daa0404ce02198e59b3e5286453dcf271b57cf41baf1d4a698da3ac3defd89c",
+      "text_sha256": "999b869320e6128e80a8584b6f9634390838860ae64af3f98f18678b80f9a3ee"
+    },
+    "28": {
+      "provision_key": "v3:27fe74898401bed5a7241d029b80231241dad7fdbdde52b2250d466e6c3daa26",
+      "text_sha256": "71f70ea1e061f6f020ff2731f6366ab044610da26c78b3e6df47abdfee07471f"
+    },
+    "29": {
+      "provision_key": "v3:1c1ca35ce1ca63512bd7a428b2030b612358d6dd9870f84a87613d5ed8fc9358",
+      "text_sha256": "41a2dd469b25db406db42bf62bf72caadcc2d31c124cc4a34df25f5cfdb09610"
+    },
+    "29A": {
+      "provision_key": "v3:a1ec142ef9d76bde6855d3e3e97d79b47bf84ef594c08a76b97fc88743e0cb5d",
+      "text_sha256": "19deff7dcb09d1375cf7c4929f143d1d7d7d47649fb7cb454bd2c1b0fa5b5b6a"
+    }
+  }
+}

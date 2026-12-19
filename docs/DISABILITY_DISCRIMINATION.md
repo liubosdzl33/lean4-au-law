@@ -80,3 +80,41 @@ python3 -m tools.verify_disability_information
 python3 -m tools.check_disability_information --check --verify-lean
 python3 -m tools.draft_disability_information --check --verify-lean
 ```
+
+## Participation, accommodation and administration
+
+The [participation model](../LeanAuLaw/Commonwealth/DisabilityParticipation.lean)
+adds selected routes under sections 23–29 and the section 29A hardship
+qualification. The [source pins](../data/disability_participation_source.json)
+identify eight sections in the same official compilation.
+
+The premises screen distinguishes public premises and public facilities.
+Accommodation offers and occupied accommodation have separate routes.
+Refusal of alterations requires all five section 25(2)(d) conditions.
+The small-residence and disability-specific charity exceptions are separate
+findings. Land disposals by will or gift are excluded. Club admission and
+membership are distinguished, and sport includes administration and coaching.
+The section 29 screen requires discrimination in the exercise of a covered
+Commonwealth function, power or responsibility.
+
+The [finite checks](../reports/disability_participation_checks.json) cover
+1,216 assignments, including composed hardship, alteration, club and sport
+screens. Section 29A concerns the hardship of avoiding the particular
+discrimination. Findings about scope, discrimination, reasonableness and
+hardship are supplied. Other applicable provisions and exceptions still
+require assessment. A false screen does not establish lawfulness.
+
+The [local draft evidence](../reports/disability_participation_local_drafts.json)
+records six Qwen3 8B tasks. Five matched their reference tables after splitting
+the sport exception into its three paragraphs. The combined sport draft
+disagreed on 12 of 16 assignments initially and six of 16 after feedback.
+One paragraph draft first failed input validation. Recorded inference usage
+was 3,710 prompt tokens and 1,235 generated tokens over 14.118 seconds.
+The server did not provide cached-token counts. These comparisons do not
+establish that the statutory interpretation is correct.
+
+```sh
+python3 -m tools.verify_disability_participation
+python3 -m tools.check_disability_participation --check --verify-lean
+python3 -m tools.draft_disability_participation --check --verify-lean
+```

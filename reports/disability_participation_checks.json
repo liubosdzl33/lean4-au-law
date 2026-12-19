@@ -1,0 +1,30 @@
+{
+  "model_sha256": "548530bddd5fb58b6e7daef3d125f0bd212101801eedd8f7eaa84d10488d9c39",
+  "pins_sha256": "1b087554af5079cd0943aa0ba95d9235e599c7efe246c0f2a7f421e9a96580bd",
+  "cases_sha256": "ed3eb5f0b29683590125dbff966ef1805156a99fd4d13daba0a65b1f5aafa5ff",
+  "counts": {
+    "alteration_and_hardship": 256,
+    "accommodation_exceptions": 128,
+    "club_membership_and_exception": 128,
+    "sport_coaching_and_exceptions": 128,
+    "premises_and_hardship": 16,
+    "premises_23": 96,
+    "supply_24": 12,
+    "small_25_3a": 8,
+    "disability_25_3b": 8,
+    "alterations_25_2d": 32,
+    "accommodation_25": 16,
+    "offer_25_1": 12,
+    "division_29a": 4,
+    "occupied_25_2": 32,
+    "club_exception_27_4": 4,
+    "land_26": 32,
+    "sport_exception_28_3": 16,
+    "admission_27_1": 64,
+    "membership_27_2": 160,
+    "sport_28": 48,
+    "administration_29": 16
+  },
+  "total": 1216,
+  "limits": "Selected statutory routes under supplied findings. Section 29A and other applicable exceptions require separate assessment."
+}

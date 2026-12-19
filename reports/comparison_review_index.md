@@ -2,7 +2,7 @@
 
 This index links recorded comparisons that contain disagreements. Open each report for the assumptions and counterexamples. It does not establish that statutes conflict.
 
-Across 209 reports, 1477 rows provide numeric counts. 162 reports record disagreements. 29 rows are explicitly unbound. 269 rows lack supported counts and 0 reports use an unsupported container.
+Across 210 reports, 1487 rows provide numeric counts. 163 reports record disagreements. 29 rows are explicitly unbound. 269 rows lack supported counts and 0 reports use an unsupported container.
 
 Counts may overlap and include hypothetical assignments. Each report uses its own scope and assumptions. The [machine-readable index](comparison_review_index.json) records input hashes and all report entries.
 
@@ -108,6 +108,7 @@ Counts may overlap and include hypothetical assignments. Each report uses its ow
 | [qld_entry_comparisons.json](qld_entry_comparisons.json) | 3 | 20 |
 | [qld_fixture_comparisons.json](qld_fixture_comparisons.json) | 4 | 6 |
 | [qld_followup_comparisons.json](qld_followup_comparisons.json) | 2 | 17 |
+| [qld_governance_comparisons.json](qld_governance_comparisons.json) | 3 | 4 |
 | [qld_house_rules_comparisons.json](qld_house_rules_comparisons.json) | 4 | 150 |
 | [qld_left_property_comparisons.json](qld_left_property_comparisons.json) | 2 | 15 |
 | [qld_locks_repairs_comparisons.json](qld_locks_repairs_comparisons.json) | 2 | 3 |

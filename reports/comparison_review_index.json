@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "summary": {
-    "reports": 209,
-    "counted_rows": 1477,
-    "assignments": 32369,
-    "disagreements": 9781,
-    "reports_with_disagreements": 162,
+    "reports": 210,
+    "counted_rows": 1487,
+    "assignments": 32481,
+    "disagreements": 9785,
+    "reports_with_disagreements": 163,
     "uncounted_rows": 269,
     "unbound_rows": 29,
     "unsupported_containers": 0
@@ -3506,6 +3506,36 @@
           "label": "93B",
           "assignments": 4,
           "disagreements": 2
+        }
+      ],
+      "container": "list"
+    },
+    {
+      "file": "qld_governance_comparisons.json",
+      "sha256": "bc618ce82dc59412850c02ba67912390df350519fd7fe6dc359e9415e7b4872b",
+      "counted_rows": 10,
+      "assignments": 112,
+      "disagreements": 4,
+      "uncounted_rows": 0,
+      "unbound_rows": 0,
+      "disagreement_rows": [
+        {
+          "row": 1,
+          "label": "466",
+          "assignments": 4,
+          "disagreements": 1
+        },
+        {
+          "row": 2,
+          "label": "469",
+          "assignments": 4,
+          "disagreements": 2
+        },
+        {
+          "row": 6,
+          "label": "475",
+          "assignments": 4,
+          "disagreements": 1
         }
       ],
       "container": "list"

@@ -1,0 +1,32 @@
+{
+  "model_sha256": "34afcd2bff576c9be01a1a7ca7667109e7f6ad1230add26fd5b39a1b8a89d32b",
+  "pins_sha256": "794d217d8fa9ab9ab0f538b12be864a850c7a5f1f3364c1b7be2d49ed59ad234",
+  "checks": {
+    "lateRequestComplete": 16,
+    "objectionFormComplete": 8,
+    "lodgedWithinTime": 4,
+    "objectionScreen": 16,
+    "groundWithinScope": 32,
+    "extensionDecisionNotice": 4,
+    "refusalReviewAvailable": 2,
+    "tribunalReview": 4,
+    "courtAppeal": 2,
+    "designatedCourtRoute": 4,
+    "groundAvailable": 4,
+    "burdenMet": 16,
+    "deemedDisallowance": 8,
+    "demandAvailable": 24,
+    "decisionAllowed": 36,
+    "affectedByPendingProceeding": 16,
+    "assessmentDeadline": 2,
+    "privateIncomeRulingDeadline": 6,
+    "privateIndirectRulingDeadline": 25,
+    "amendedDeadline": 50,
+    "lodgedBy": 25,
+    "penaltyDeadline": 16,
+    "originalDecisionEnd": 4,
+    "decisionDemandEnd": 24
+  },
+  "total": 348,
+  "limits": "Selected Part IVC rules. Statutory categories, calendar endpoints and decisions are supplied."
+}

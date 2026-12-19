@@ -1,0 +1,405 @@
+{
+  "model": "qwen3:8b",
+  "drafts": {
+    "late_request_reasons": {
+      "binding": {
+        "source_key": "taxation-administration-act-1953",
+        "version_id": "C2026C00516",
+        "source_sha256": "968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb",
+        "provision_key": "v3:1246dbc74ba619a29a71b3b6d99c7e3fb0ac6a6a8737edd08e67e872293771f2",
+        "section": "14ZW",
+        "focus": "3",
+        "start": 11054,
+        "end": 11246,
+        "sha256": "be82e25ce96369dd7be58ea39ea3321cb3b4e399c14a0bef84d4b6c80acb781d"
+      },
+      "attempts": [
+        {
+          "candidate": {
+            "name": "screen_content_requirements",
+            "meaning": "true means the request contains full and detailed circumstances and reasons",
+            "inputs": [
+              "written",
+              "detailed_circumstances",
+              "detailed_reasons"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "written",
+                  "value": true
+                },
+                {
+                  "input": "detailed_circumstances",
+                  "value": true
+                },
+                {
+                  "input": "detailed_reasons",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1",
+            "limitations": [
+              "does not model the timing of the objection",
+              "does not model the identity of the person making the objection",
+              "does not model the Commissioner's role in the objection process"
+            ]
+          },
+          "usage": {
+            "elapsed_ms": 1912.45,
+            "prompt_sha256": "e1c739de8a0b9714d6caa49971c05f67ef27796078255f55bd8829869b0d0d61",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 366,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 169,
+            "load_duration_ns": 129711370,
+            "input_vocabulary": [
+              "written",
+              "detailed_circumstances",
+              "detailed_reasons"
+            ]
+          },
+          "evaluation": {
+            "formula": {
+              "and": [
+                {
+                  "var": "written"
+                },
+                {
+                  "var": "detailed_circumstances"
+                },
+                {
+                  "var": "detailed_reasons"
+                }
+              ]
+            },
+            "evidence": {
+              "start": 0,
+              "end": 191,
+              "sha256": "88285a6b1148a7c6b5a7ab8f35cc82dd9afc67342e2623588ba9b0b8ec9bb6b7",
+              "truth_table_rows": 8,
+              "true_rows": 1
+            },
+            "assignments": 8,
+            "disagreements": []
+          }
+        }
+      ],
+      "status": "unreviewed"
+    },
+    "review_grounds": {
+      "binding": {
+        "source_key": "taxation-administration-act-1953",
+        "version_id": "C2026C00516",
+        "source_sha256": "968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb",
+        "provision_key": "v3:98b4616a317c57699eef4a69aaa151bbda04e19c70408deca0d1119bff2e45bf",
+        "section": "14ZZK",
+        "focus": "p:a",
+        "start": 112,
+        "end": 258,
+        "sha256": "ecd8507fa106e1213fe234e7703cb58007cd8d429bb9e50f5b40a1b0a5cfa51f"
+      },
+      "attempts": [
+        {
+          "candidate": {
+            "name": "art_orders_otherwise",
+            "meaning": "true means the ART has ordered that the applicant is not limited to the grounds stated in the taxation objection",
+            "inputs": [
+              "stated_in_objection",
+              "art_orders_otherwise"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "stated_in_objection",
+                  "value": true
+                },
+                {
+                  "input": "art_orders_otherwise",
+                  "value": false
+                }
+              ],
+              [
+                {
+                  "input": "stated_in_objection",
+                  "value": false
+                },
+                {
+                  "input": "art_orders_otherwise",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1",
+            "limitations": [
+              "the specific content of the taxation objection is not modeled",
+              "the nature of the ART's order is not fully captured beyond the boolean flag",
+              "the legal consequences of the boolean result are not modeled"
+            ]
+          },
+          "usage": {
+            "elapsed_ms": 2798.78,
+            "prompt_sha256": "99d6ab78ec82c3df3245f2b39df44b9d73b5a89f071750103dd6ab3765ba0c93",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 369,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 199,
+            "load_duration_ns": 138278554,
+            "input_vocabulary": [
+              "stated_in_objection",
+              "art_orders_otherwise"
+            ]
+          },
+          "evaluation": {
+            "formula": {
+              "or": [
+                {
+                  "and": [
+                    {
+                      "var": "stated_in_objection"
+                    },
+                    {
+                      "not": {
+                        "var": "art_orders_otherwise"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "and": [
+                    {
+                      "not": {
+                        "var": "stated_in_objection"
+                      }
+                    },
+                    {
+                      "var": "art_orders_otherwise"
+                    }
+                  ]
+                }
+              ]
+            },
+            "evidence": {
+              "start": 0,
+              "end": 145,
+              "sha256": "9513d958ef4fc10ed7b26ac271e0d782402365c2be3291d8bd2e8c4ec36c95b6",
+              "truth_table_rows": 4,
+              "true_rows": 2
+            },
+            "assignments": 4,
+            "disagreements": [
+              {
+                "inputs": {
+                  "stated_in_objection": true,
+                  "art_orders_otherwise": true
+                },
+                "draft": false,
+                "reference": true
+              }
+            ]
+          }
+        },
+        {
+          "candidate": {
+            "name": "art_orders_otherwise",
+            "meaning": "true means the ART has ordered that the applicant is not limited to the grounds stated in the taxation objection",
+            "inputs": [
+              "stated_in_objection",
+              "art_orders_otherwise"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "stated_in_objection",
+                  "value": true
+                },
+                {
+                  "input": "art_orders_otherwise",
+                  "value": false
+                }
+              ],
+              [
+                {
+                  "input": "stated_in_objection",
+                  "value": false
+                },
+                {
+                  "input": "art_orders_otherwise",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1",
+            "limitations": [
+              "the specific content of the taxation objection is not modeled",
+              "the nature of the ART's order is not fully captured beyond the boolean flag",
+              "the legal consequences of the boolean result are not modeled"
+            ]
+          },
+          "usage": {
+            "elapsed_ms": 1740.11,
+            "prompt_sha256": "67a42b2dccc0e39dc553ea3845f6ed4c7e45bb460ea3ef7083908248e949fc90",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 588,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 169,
+            "load_duration_ns": 127338676,
+            "input_vocabulary": [
+              "stated_in_objection",
+              "art_orders_otherwise"
+            ]
+          },
+          "evaluation": {
+            "formula": {
+              "or": [
+                {
+                  "and": [
+                    {
+                      "var": "stated_in_objection"
+                    },
+                    {
+                      "not": {
+                        "var": "art_orders_otherwise"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "and": [
+                    {
+                      "not": {
+                        "var": "stated_in_objection"
+                      }
+                    },
+                    {
+                      "var": "art_orders_otherwise"
+                    }
+                  ]
+                }
+              ]
+            },
+            "evidence": {
+              "start": 0,
+              "end": 145,
+              "sha256": "9513d958ef4fc10ed7b26ac271e0d782402365c2be3291d8bd2e8c4ec36c95b6",
+              "truth_table_rows": 4,
+              "true_rows": 2
+            },
+            "assignments": 4,
+            "disagreements": [
+              {
+                "inputs": {
+                  "stated_in_objection": true,
+                  "art_orders_otherwise": true
+                },
+                "draft": false,
+                "reference": true
+              }
+            ]
+          }
+        },
+        {
+          "candidate": {
+            "name": "art_orders_otherwise",
+            "meaning": "true means the ART has ordered that the applicant is not limited to the grounds stated in the taxation objection",
+            "inputs": [
+              "stated_in_objection",
+              "art_orders_otherwise"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "stated_in_objection",
+                  "value": true
+                },
+                {
+                  "input": "art_orders_otherwise",
+                  "value": false
+                }
+              ],
+              [
+                {
+                  "input": "stated_in_objection",
+                  "value": false
+                },
+                {
+                  "input": "art_orders_otherwise",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1",
+            "limitations": [
+              "the specific content of the taxation objection is not modeled",
+              "the nature of the ART's order is not fully captured beyond the boolean flag",
+              "the legal consequences of the boolean result are not modeled"
+            ]
+          },
+          "usage": {
+            "elapsed_ms": 2165.7,
+            "prompt_sha256": "67a42b2dccc0e39dc553ea3845f6ed4c7e45bb460ea3ef7083908248e949fc90",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 588,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 169,
+            "load_duration_ns": 137923914,
+            "input_vocabulary": [
+              "stated_in_objection",
+              "art_orders_otherwise"
+            ]
+          },
+          "evaluation": {
+            "formula": {
+              "or": [
+                {
+                  "and": [
+                    {
+                      "var": "stated_in_objection"
+                    },
+                    {
+                      "not": {
+                        "var": "art_orders_otherwise"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "and": [
+                    {
+                      "not": {
+                        "var": "stated_in_objection"
+                      }
+                    },
+                    {
+                      "var": "art_orders_otherwise"
+                    }
+                  ]
+                }
+              ]
+            },
+            "evidence": {
+              "start": 0,
+              "end": 145,
+              "sha256": "9513d958ef4fc10ed7b26ac271e0d782402365c2be3291d8bd2e8c4ec36c95b6",
+              "truth_table_rows": 4,
+              "true_rows": 2
+            },
+            "assignments": 4,
+            "disagreements": [
+              {
+                "inputs": {
+                  "stated_in_objection": true,
+                  "art_orders_otherwise": true
+                },
+                "draft": false,
+                "reference": true
+              }
+            ]
+          }
+        }
+      ],
+      "status": "unreviewed"
+    }
+  }
+}

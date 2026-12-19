@@ -614,6 +614,7 @@ import LeanAuLaw.Commonwealth.FamilyTaxBenefit
 import LeanAuLaw.Commonwealth.FamilyTaxBenefitClaims
 import LeanAuLaw.Commonwealth.AustralianCitizenship
 import LeanAuLaw.Commonwealth.HealthInsurance
+import LeanAuLaw.Commonwealth.TaxObjections
 import LeanAuLaw.Commonwealth.StructuralCorpus
 
 import LeanAuLaw.Kernel.StructureLookup

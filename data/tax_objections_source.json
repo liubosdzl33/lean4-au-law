@@ -1,0 +1,70 @@
+{
+  "source_key": "taxation-administration-act-1953",
+  "version_id": "C2026C00516",
+  "source_sha256": "968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb",
+  "source_url": "https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub",
+  "model_path": "LeanAuLaw/Commonwealth/TaxObjections.lean",
+  "extractor_version": 5,
+  "sections": {
+    "14ZU": {
+      "provision_key": "v3:91abb1553bfa24b0c9d8336868661fe84f6c32d57cdc1f921b2dc3378ea882be",
+      "locator": "Part IVC — Taxation objections, reviews and appeals / Division 3 — Taxation objections / section 14ZU How taxation objections are to be made",
+      "sha256": "9e31cbc8942c43bd41e6d600843b807201a006874a76ffefcc42befd618e69f8"
+    },
+    "14ZV": {
+      "provision_key": "v3:a18573fdc6a58cd52eadb4790525c1548be199e6576108635d5b4ed80344238e",
+      "locator": "Part IVC — Taxation objections, reviews and appeals / Division 3 — Taxation objections / section 14ZV Limited objection rights in the case of certain amended taxation decisions",
+      "sha256": "ab78f54dd7baba007c218d930a257f51498dfdc064a88d05b0ca22b5827d775b"
+    },
+    "14ZVA": {
+      "provision_key": "v3:c95c80dd1b73eb9f4dc27e1cb7f2c1e5bc4767391c54fbd2080fcb7a98f26975",
+      "locator": "Part IVC — Taxation objections, reviews and appeals / Division 3 — Taxation objections / section 14ZVA Limited objection rights because of other objections",
+      "sha256": "67cc6bc88013a5ef5c1ed69094fd300f174d4b284e8fc3b5243dede6957851e0"
+    },
+    "14ZW": {
+      "provision_key": "v3:1246dbc74ba619a29a71b3b6d99c7e3fb0ac6a6a8737edd08e67e872293771f2",
+      "locator": "Part IVC — Taxation objections, reviews and appeals / Division 3 — Taxation objections / section 14ZW When taxation objections are to be made",
+      "sha256": "f30e5832c27734f782d68c721a815b2b218206bb23fff4fb38398dfc002860a0"
+    },
+    "14ZX": {
+      "provision_key": "v3:045bb22d4e67977856b822e537c7d386f95cc076125c866d04ddad206deecd8c",
+      "locator": "Part IVC — Taxation objections, reviews and appeals / Division 3 — Taxation objections / section 14ZX Commissioner to consider applications for extension of time",
+      "sha256": "13a84b8e692aaf3e2faf2d76e91d2b84777d37daaa176ba9a0c809469bf01c5a"
+    },
+    "14ZY": {
+      "provision_key": "v3:8a7200c02de2c4c293d9a2a8a291532b1218c0145e60b66ff52faad2f04abc15",
+      "locator": "Part IVC — Taxation objections, reviews and appeals / Division 3 — Taxation objections / section 14ZY Commissioner to decide taxation objections",
+      "sha256": "2f7b68bff3ff184be118b2b4415b516a3e73a566c4cdc986952bef54b937baed"
+    },
+    "14ZYA": {
+      "provision_key": "v3:c52d0aa4e1c7d7f879901de008c05c2d17751f3ec48f0adf4b22dc1327670be3",
+      "locator": "Part IVC — Taxation objections, reviews and appeals / Division 3 — Taxation objections / section 14ZYA Person may require Commissioner to make an objection decision",
+      "sha256": "a4f7e3235257611531f856b9e9c3880fd927e1a738300750a7e37e316714dfbe"
+    },
+    "14ZZ": {
+      "provision_key": "v3:892ab910914cdac3eeacc06fa51dd750bd6e9760dbbc50cf6f8a945d98b05a5a",
+      "locator": "Part IVC — Taxation objections, reviews and appeals / Division 3 — Taxation objections / section 14ZZ Person may seek review of, or appeal against, Commissioner’s decision",
+      "sha256": "30a120b71c64d9fcb5d4680721bbf39ca998f38ec9682619b49f76a83a00dfa2"
+    },
+    "14ZZK": {
+      "provision_key": "v3:98b4616a317c57699eef4a69aaa151bbda04e19c70408deca0d1119bff2e45bf",
+      "locator": "Part IVC — Taxation objections, reviews and appeals / Division 4 — ART review of objection decisions and extension of time refusal decisions / section 14ZZK Grounds of objection and burden of proof",
+      "sha256": "f1eebdbe32edc3537a89c1bf4f745d4d41433c45f45c0df2a8528210ea567b73"
+    },
+    "14ZZM": {
+      "provision_key": "v3:a690716956f8edd8e5fbab701242c930ae511acecbc87f5d1ea0595704ae301a",
+      "locator": "Part IVC — Taxation objections, reviews and appeals / Division 4 — ART review of objection decisions and extension of time refusal decisions / section 14ZZM Pending review not to affect implementation of taxation decisions",
+      "sha256": "5753108a59cdc94982cd0b4d08ba51524e9d5c08ee2421f444ccede072c0a454"
+    },
+    "14ZZO": {
+      "provision_key": "v3:f6b6faa195b60f793c90f4ab6de13c28ec725715a57b1f4eb92e6ac6c1052397",
+      "locator": "Part IVC — Taxation objections, reviews and appeals / Division 5 — Court appeals against objection decisions / section 14ZZO Grounds of objection and burden of proof",
+      "sha256": "280cfcd7bfd0222bfb43d140b3406f6986e19d7b8728a1a364819a9cd9b15e07"
+    },
+    "14ZZR": {
+      "provision_key": "v3:5a5ebf884a3a144f340af9d2e230aa4d3d0be2cc33689be5e8e3ff34bae19823",
+      "locator": "Part IVC — Taxation objections, reviews and appeals / Division 5 — Court appeals against objection decisions / section 14ZZR Pending appeal not to affect implementation of taxation decisions",
+      "sha256": "fe9f4ef494c8a300ac66405b531c1184d3944de00cf008b7753ae61e408fccf1"
+    }
+  }
+}

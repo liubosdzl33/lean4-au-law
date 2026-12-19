@@ -838,6 +838,12 @@ jobs:
           python3 -m tools.compare_privacy_small_business_drafts --check --verify-lean
           python3 -m tools.refine_privacy_small_business_drafts --check --verify-lean
           lake env lean examples/PrivacySmallBusiness.lean
+      - name: Check tax objection rules
+        run: |
+          python3 -m tools.verify_tax_objections_source
+          python3 -m tools.check_tax_objections --check --verify-lean
+          python3 -m tools.draft_tax_objections --check --verify-lean
+          lake env lean examples/TaxObjections.lean
       - name: Check health insurance rules
         run: |
           python3 -m tools.verify_health_insurance_source

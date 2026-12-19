@@ -694,5 +694,13 @@
     "model_path": "LeanAuLaw/Commonwealth/CorporateReportDisclosures.lean",
     "label": "Corporate report disclosures",
     "short_label": "Disclosures"
+  },
+  {
+    "source_key": "taxation-administration-act-1953",
+    "version_id": "C2026C00516",
+    "source_pins": "data/tax_objections_source.json",
+    "model_path": "LeanAuLaw/Commonwealth/TaxObjections.lean",
+    "label": "Taxation objections and review",
+    "short_label": "Objections"
   }
 ]

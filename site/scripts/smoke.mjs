@@ -790,6 +790,11 @@ try {
     await page.getByRole('button', { name: 'Next match' }).click();
     await page.locator('.selected-line').getByText('def ' + definition, { exact: false }).waitFor();
   }
+  await page.goto(base + '#/laws/taxation-administration-act-1953%3AC2026C00516');
+  await page.getByRole('link', { name: 'Lean — Taxation objections and review', exact: true }).click();
+  await page.getByRole('searchbox', { name: 'Find in this file' }).fill('def objectionScreen');
+  await page.getByRole('button', { name: 'Next match' }).click();
+  await page.locator('.selected-line').getByText('def objectionScreen', { exact: false }).waitFor();
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(base + '#/learn?section=experiment');
   await page.getByRole('heading', { name: 'Test the conditions' }).waitFor();

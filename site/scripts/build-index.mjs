@@ -7,6 +7,7 @@ const root = dirname(site);
 const content = join(site, 'public/content');
 const leanSources = join(site, 'public/lean-source');
 const curated = {
+  'docs/TAX_OBJECTIONS.md': ['Legal models', 'Tax objections', 'Explore tax objection timing and review.'],
   'docs/HEALTH_INSURANCE.md': ['Legal models', 'Health insurance', 'Explore Medicare entitlement and payment rules.'],
   'docs/AUSTRALIAN_CITIZENSHIP.md': ['Legal models', 'Australian citizenship', 'Explore selected conferral and residence rules.'],
   'docs/FAMILY_TAX_BENEFIT.md': ['Legal models', 'Family tax benefit', 'Explore eligibility, care rules and claim requirements.'],

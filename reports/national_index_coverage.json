@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "index_sha256": "d373d0fc72a5a64e1eef06f38fe9eb7f9932db3e4e45048aa6115995eaf7a700",
-  "supplementary_sha256": "0077588ff4b99af678359f223a980788f5ab56f544ad53597fc8cd77d74932ec",
+  "supplementary_sha256": "ea83be2f89dab4ee4505d61070e2aa0fc653ec7af035709de2c7b8f050a4b0c6",
   "indexed_versions": 61,
-  "supplementary_models": 87,
+  "supplementary_models": 88,
   "jurisdictions": [
     {
       "name": "Commonwealth",
@@ -566,7 +566,7 @@
       "official_url": "https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub",
       "manifest": "data/manifest_reviewed_rules.json",
       "model_path": "LeanAuLaw/Commonwealth/Generated/Reviewed/SourceTaxationAdministrationAct1953.lean",
-      "supplementary_models": 0
+      "supplementary_models": 1
     },
     {
       "key": "nsw-interpretation-act-1987",

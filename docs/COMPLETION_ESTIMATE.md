@@ -1529,3 +1529,14 @@ discovery queue contains 51,740 current in-force metadata records and is
 largely unindexed. The two MacBooks have no measured throughput and are not
 included. The [remote worker guide](REMOTE_WORKERS.md#two-macbooks) explains
 how to configure separate idle-gated workers.
+
+## 20 December, 00:26 AEDT update
+
+The [checkpoint](../reports/segment_campaign_estimate_20261220_002551_aedt.json)
+records 34,748 unreviewed drafts, 3,940 failed segments and 5,117 pending
+segments across 43,805 segments in 45 pinned Commonwealth source versions.
+The [comparison](../reports/completion_estimate_20261220_002551_aedt.json)
+measures about 324 first-pass segments per hour across the baseline cohort.
+At that rate the pending first pass would take about 15.8 hours, reaching
+approximately 16:14 AEDT on 20 December with uninterrupted processing.
+Retries, legal review, Lean integration and future sources remain excluded.

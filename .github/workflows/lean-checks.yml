@@ -25,6 +25,7 @@ jobs:
         run: |
           python3 -m tools.cache_pinned_sources --key competition-consumer-act-2010
           python3 -m tools.cache_pinned_sources --key acts-interpretation-act-1901
+          python3 -m tools.cache_pinned_sources --key fair-work-act-2009
           python3 -m tools.cache_pinned_sources --manifest data/campaign_manifests/copyright-act-1968-C2026C00138.json --key copyright-act-1968
       - name: Check Corporations Act related-party classification
         run: |

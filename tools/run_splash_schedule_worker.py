@@ -1,0 +1,109 @@
+#!/usr/bin/env python3
+"""Run disjoint schedule jobs on a pinned, idle-gated Splash Mac."""
+import argparse
+import json
+import os
+from pathlib import Path
+import signal
+import socket
+import subprocess
+import sys
+import time
+
+from tools.ssh_gpu_tunnel import known_hosts_path, make_command
+from tools.worker_http import read_token, request_json
+
+ROOT = Path(__file__).resolve().parents[1]
+CONFIG = Path.home() / ".config/lean-au-law"
+ASSIGNMENTS = ROOT / "data/splash_schedule_assignments.json"
+
+
+def choose_model(models, configured=None):
+    ids = [row["id"] for row in models]
+    matches = [i for i in ids if i == configured] if configured else [i for i in ids if "qwen" in i.lower()]
+    if len(matches) != 1:
+        raise ValueError("configure one uniquely advertised Qwen model ID")
+    return matches[0]
+
+
+def validate_config(config, assignment):
+    if (config.get("local_port") != assignment["local_port"] or config.get("remote_port") != 8000
+            or type(config.get("idle_seconds")) is not int or config["idle_seconds"] < 60):
+        raise ValueError("SSH configuration must match the assigned port and include an idle threshold")
+
+
+def run_jobs(name, assignment, ssh_path, token_path):
+    config = json.loads(ssh_path.read_text())
+    validate_config(config, assignment)
+    if not read_token(token_path):
+        raise ValueError("missing worker token")
+    # Refuse to send credentials to an existing listener on the assigned port.
+    with socket.socket() as probe:
+        probe.bind(("127.0.0.1", assignment["local_port"]))
+    command = make_command(config, known_hosts_path(ssh_path))
+    tunnel = subprocess.Popen(command, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    base = f"http://127.0.0.1:{assignment['local_port']}/v1"
+    try:
+        for _ in range(30):
+            if tunnel.poll() is not None:
+                raise RuntimeError("SSH tunnel failed")
+            try:
+                models = request_json(base, "/models", timeout=5, token_file=token_path)["data"]
+                break
+            except OSError:
+                time.sleep(1)
+        else:
+            raise RuntimeError("Splash API did not become ready")
+        model = choose_model(models, config.get("model"))
+        env = dict(os.environ, LEAN_AU_LAW_WORKER_TOKEN_FILE=str(token_path))
+        for job in assignment["jobs"]:
+            output = ROOT / "reports" / f"splash-{name}-{job['source']}-s{job['schedule']}.jsonl"
+            command = [sys.executable, "-m", "tools.run_schedule_campaign", "--source", job["source"],
+                       "--version", job["version"], "--schedule", job["schedule"], "--output", str(output),
+                       "--backend", "splash", "--api-base", base, "--model", model,
+                       "--idle-worker-config", str(ssh_path), "--max-new", "20", "--retry-failed"]
+            while True:
+                result = subprocess.run(command, cwd=ROOT, env=env, capture_output=True, text=True)
+                if result.returncode:
+                    raise RuntimeError("schedule worker failed; checkpoint preserved")
+                summary = json.loads(result.stdout.splitlines()[-1])
+                print(json.dumps(dict(worker=name, job=job, **summary)), flush=True)
+                if not summary["pending"] and not summary["retryable_failed"]:
+                    break
+                if tunnel.poll() is not None:
+                    raise RuntimeError("SSH tunnel stopped")
+    finally:
+        tunnel.terminate()
+        try:
+            tunnel.wait(timeout=10)
+        except subprocess.TimeoutExpired:
+            tunnel.kill()
+            tunnel.wait()
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--worker", required=True)
+    args = parser.parse_args()
+    assignments = json.loads(ASSIGNMENTS.read_text())
+    if args.worker not in assignments:
+        parser.error("unknown worker")
+    ssh_path = CONFIG / "workers" / f"{args.worker}-ssh.json"
+    token_path = CONFIG / f"{args.worker}.token"
+    def stop(signum, frame):
+        raise KeyboardInterrupt
+    signal.signal(signal.SIGTERM, stop)
+    while True:
+        if not ssh_path.is_file() or not token_path.is_file():
+            print(f"{args.worker} waiting for private SSH configuration and token", flush=True)
+        else:
+            try:
+                run_jobs(args.worker, assignments[args.worker], ssh_path, token_path)
+                return
+            except (OSError, ValueError, KeyError, RuntimeError, subprocess.SubprocessError) as exc:
+                print(f"{args.worker} unavailable ({type(exc).__name__}); retrying", flush=True)
+        time.sleep(300)
+
+
+if __name__ == "__main__":
+    main()

@@ -293,6 +293,9 @@ def identifier_schema(schema: dict) -> dict:
     identifier = {"type": "string", "pattern": "^[a-z][a-z0-9_]{4,47}$"}
     properties = dict(schema["properties"])
     properties["name"] = identifier
+    properties["meaning"] = {**properties["meaning"], "minLength": 10, "maxLength": 400}
+    properties["limitations"] = {**properties["limitations"], "maxItems": 8,
+        "items": {"type": "string", "minLength": 1, "maxLength": 300}}
     properties["inputs"] = {**properties["inputs"], "items": identifier}
     clauses = properties["any_of"]
     literals = clauses["items"]

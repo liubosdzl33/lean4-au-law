@@ -121,7 +121,9 @@ def check_lean(lean: str) -> dict:
 
 def draft_segment(source: dict, provision: dict, segment: dict, model: str,
                   require_lean: bool, backend: str = "ollama", api_base: str | None = None,
-                  *, task: str = TASK, raise_transport_errors: bool = False) -> dict:
+                  *, task: str = TASK, raise_transport_errors: bool = False,
+                  refine: bool = False, constrain_evidence: bool = False,
+                  strict_identifiers: bool = False) -> dict:
     excerpt = provision["text"][segment["start"]:segment["end"]]
     attempts = []
     feedback = ""
@@ -136,7 +138,9 @@ def draft_segment(source: dict, provision: dict, segment: dict, model: str,
                 candidate, usage = request_candidate(
                     model, source, provision, "", excerpt, task, feedback,
                     context_label=f"characters {segment['start']}–{segment['end']}",
-                    backend=backend, **({"api_base": api_base} if api_base else {}))
+                    backend=backend, refine=refine, constrain_evidence=constrain_evidence,
+                    strict_identifiers=strict_identifiers,
+                    **({"api_base": api_base} if api_base else {}))
             except Exception as exc:
                 if backend in ("strata", "splash") or raise_transport_errors:
                     raise RuntimeError(f"Worker request failed ({type(exc).__name__}); checkpoint preserved") from exc

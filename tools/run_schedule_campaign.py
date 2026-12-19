@@ -1,0 +1,254 @@
+#!/usr/bin/env python3
+"""Draft source-bound schedule chunks locally, with resumable Lean checks."""
+import argparse
+import fcntl
+from hashlib import sha256
+import json
+import os
+from pathlib import Path
+import re
+
+from tools.benchmark_local import fetch_payload
+from tools.inventory_schedule_candidates import (
+    OUTPUT, DEFAULT_INBOX, DEFAULT_MANIFEST, canonical_digest, discover, extract,
+    extract_pdf_pages, pdf_pages, schedule_segments,
+)
+from tools.observe_ollama_model import observe
+from tools.plan_source_segments import check_lean, draft_segment, segment_text
+from tools.propose_boolean_rule import lean_candidate, validate_candidate
+
+TASK = ("Identify one explicit Boolean condition stated in this schedule segment. "
+        "Use only conditions supported by the cited lines. List missing context. "
+        "Do not infer a final entitlement or treat page furniture as law.")
+VERSION = "schedule-campaign-v1"
+
+
+def numbered_pdf_segments(source, candidate, max_chars):
+    """Split at numbered PDF paragraph headings before applying the size cap."""
+    if source["format"] != "pdf":
+        raise ValueError("numbered segmentation requires PDF layout")
+    text = "\n".join([candidate["heading"], *(p["text"] for p in candidate["paragraphs"])])
+    markers = list(re.finditer(r"(?m)^[ \t]*(\d+\.\d+)[ \t]+", text))
+    if not markers or len({m[1] for m in markers}) != len(markers):
+        raise ValueError("missing or repeated numbered PDF paragraph")
+    candidate_hash = canonical_digest(candidate)
+    result = []
+    for i, marker in enumerate(markers):
+        start = 0 if i == 0 else marker.start()
+        end = markers[i + 1].start() if i + 1 < len(markers) else len(text)
+        for a, b in segment_text(text[start:end], max_chars):
+            a, b = start + a, start + b
+            excerpt = text[a:b]
+            digest = sha256(excerpt.encode()).hexdigest()
+            identity = ["schedule-pdf-numbered-v1", source["sha256"], candidate_hash,
+                        max_chars, marker[1], a, b, digest]
+            result.append(dict(id=canonical_digest(identity), paragraph=marker[1], start=a,
+                               end=b, sha256=digest, text=excerpt))
+    return result
+
+
+def plan(key, version, label, max_chars, segmentation="fixed"):
+    sources = [s for _, s in discover([DEFAULT_MANIFEST, *sorted(DEFAULT_INBOX.glob("*.json"))])
+               if (s["key"], s["version_id"]) == (key, version)]
+    if len(sources) != 1:
+        raise ValueError("source version is missing or ambiguous")
+    source = sources[0]
+    payload = fetch_payload(source)
+    if sha256(payload).hexdigest() != source["sha256"]:
+        raise ValueError("source hash differs")
+    candidates = extract(payload) if source["format"] == "epub" else extract_pdf_pages(pdf_pages(payload))
+    matching = [c for c in candidates if c["label"] == label.upper()]
+    if len(matching) != 1:
+        raise ValueError("schedule candidate is missing or ambiguous")
+    candidate = matching[0]
+    inventory = json.loads(OUTPUT.read_text())
+    row, = [r for r in inventory["sources"] if (r["key"], r["version"]) == (key, version)]
+    entry, = [c for c in row["candidates"] if c["label"] == label.upper()]
+    digest = canonical_digest(candidate)
+    if row["source_sha256"] != source["sha256"] or entry["sha256"] != digest:
+        raise ValueError("schedule inventory differs")
+    text = "\n".join([candidate["heading"], *(p["text"] for p in candidate["paragraphs"])])
+    provision = dict(label="Schedule " + label.upper(), locator=candidate["heading"],
+                     provision_key="schedule-candidate-v1:" + digest, text=text)
+    segments = (numbered_pdf_segments(source, candidate, max_chars) if segmentation == "pdf-numbered"
+                else schedule_segments(source, candidate, max_chars))
+    return source, provision, segments, digest
+
+
+def metadata(segment):
+    return {k: v for k, v in segment.items() if k != "text"}
+
+
+def config_for(source, label, digest, chars, model, model_digest, segmentation="fixed", worker=None):
+    config = dict(version=VERSION, source_key=source["key"], source_version=source["version_id"],
+                source_sha256=source["sha256"], schedule=label.upper(), candidate_sha256=digest,
+                max_chars=chars, model=model, model_digest=model_digest, task=TASK, check_lean=True)
+    if segmentation != "fixed":
+        config["segmentation"] = segmentation
+    if worker:
+        config["worker"] = worker
+    return config
+
+
+def read_checkpoint(path, source, label, digest, chars, model, segments, segmentation="fixed", worker=None):
+    if not path.exists():
+        return None, {}, {}
+    expected = {s["id"]: s for s in segments}
+    latest, rounds = {}, {}
+    with path.open() as handle:
+        first = handle.readline()
+        if not first.endswith("\n"):
+            raise ValueError("incomplete checkpoint header")
+        config = json.loads(first)["config"]
+        model_digest = config.get("model_digest", "")
+        valid_digest = (model_digest is None if worker else
+                        isinstance(model_digest, str) and bool(re.fullmatch(r"[0-9a-f]{64}", model_digest)))
+        if not valid_digest or config != config_for(
+                source, label, digest, chars, model, model_digest, segmentation, worker):
+            raise ValueError("checkpoint configuration differs")
+        for line in handle:
+            if not line.endswith("\n"):
+                raise ValueError("incomplete checkpoint record")
+            row = json.loads(line)
+            segment = expected.get(row["segment"]["id"])
+            if segment is None or row["segment"] != metadata(segment):
+                raise ValueError("checkpoint segment differs")
+            sid = segment["id"]
+            if sid in latest and latest[sid] != "failed":
+                raise ValueError("duplicate completed segment")
+            if row["status"] == "unreviewed":
+                formula, evidence = validate_candidate(row["candidate"], segment["text"])
+                span = dict(start=segment["start"] + evidence["start"],
+                            end=segment["start"] + evidence["end"], sha256=evidence["sha256"])
+                if (row["formula"] != formula or row["evidence_span"] != span or
+                        row["lean"] != lean_candidate(row["candidate"]["name"], row["candidate"]["inputs"], formula)
+                        or (row.get("lean_check") or {}).get("exit_code") != 0):
+                    raise ValueError("draft evidence differs")
+            elif row["status"] != "failed":
+                raise ValueError("unknown draft status")
+            latest[sid] = row["status"]
+            rounds[sid] = rounds.get(sid, 0) + 1
+    return config, latest, rounds
+
+
+def append(path, value):
+    with path.open("a", encoding="utf-8") as handle:
+        handle.write(json.dumps(value, ensure_ascii=False) + "\n")
+        handle.flush()
+        import os
+        os.fsync(handle.fileno())
+
+
+def observe_remote(model, worker):
+    """Verify the advertised ID. The API does not attest the model weights."""
+    from tools.worker_http import request_json
+    models = request_json(worker["api_base"], "/models", timeout=20,
+                          use_token=worker["backend"] == "splash")["data"]
+    if sum(row.get("id") == model for row in models) != 1:
+        raise ValueError("requested model is not uniquely advertised by the worker")
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--source", required=True)
+    p.add_argument("--version", required=True)
+    p.add_argument("--schedule", required=True)
+    p.add_argument("--output", type=Path, required=True)
+    p.add_argument("--max-chars", type=int, default=6000)
+    p.add_argument("--model", default="qwen3:8b")
+    p.add_argument("--backend", choices=("ollama", "strata", "splash"), default="ollama")
+    p.add_argument("--api-base")
+    p.add_argument("--idle-worker-config", type=Path)
+    p.add_argument("--segmentation", choices=("fixed", "pdf-numbered"), default="fixed")
+    p.add_argument("--max-new", type=int, default=1)
+    p.add_argument("--start-index", type=int, default=0)
+    p.add_argument("--retry-failed", action="store_true")
+    p.add_argument("--check", action="store_true")
+    p.add_argument("--verify-lean", action="store_true")
+    args = p.parse_args()
+    if not 100 <= args.max_chars <= 12000 or args.max_new < 1 or args.start_index < 0:
+        p.error("invalid segment size or job limit")
+    if args.verify_lean and not args.check:
+        p.error("--verify-lean requires --check; generation always checks Lean")
+    worker = None
+    if args.backend != "ollama":
+        from tools.worker_http import endpoint, read_token
+        if not args.api_base:
+            p.error("remote backends require --api-base")
+        endpoint(args.api_base)
+        worker = {"backend": args.backend, "api_base": args.api_base}
+        if args.backend == "splash" and not args.check:
+            from tools.mac_idle_gate import validate_worker_route
+            if not args.idle_worker_config or not args.idle_worker_config.is_file():
+                p.error("Splash generation requires a pinned SSH idle configuration")
+            validate_worker_route(args.idle_worker_config, args.api_base)
+            if not read_token():
+                p.error("Splash generation requires a private worker token file")
+            os.environ["LEAN_AU_LAW_IDLE_WORKER_CONFIG"] = str(args.idle_worker_config.resolve())
+        elif args.idle_worker_config:
+            p.error("--idle-worker-config is only used for Splash generation")
+    elif args.api_base or args.idle_worker_config:
+        p.error("worker options require a remote backend")
+    source, provision, segments, digest = plan(args.source, args.version, args.schedule, args.max_chars,
+                                               args.segmentation)
+    if args.start_index >= len(segments):
+        p.error("start index exceeds the segment count")
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    with args.output.with_suffix(args.output.suffix + ".lock").open("a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        config, latest, rounds = read_checkpoint(args.output, source, args.schedule, digest,
+                                                  args.max_chars, args.model, segments, args.segmentation, worker)
+        if args.check:
+            if config is None:
+                raise ValueError("checkpoint missing")
+            if args.verify_lean:
+                with args.output.open() as handle:
+                    next(handle)
+                    for line in handle:
+                        row = json.loads(line)
+                        if row["status"] == "unreviewed" and check_lean(row["lean"])["exit_code"]:
+                            raise ValueError("Lean verification failed")
+        else:
+            if worker:
+                observe_remote(args.model, worker)
+                identity = None
+            else:
+                identity = observe(args.model)["digest"]
+            if config is None:
+                config = config_for(source, args.schedule, digest, args.max_chars, args.model, identity,
+                                    args.segmentation, worker)
+                append(args.output, dict(config=config))
+            elif config["model_digest"] != identity:
+                raise ValueError("model tag changed")
+            count = 0
+            for segment in segments[args.start_index:]:
+                sid = segment["id"]
+                if sid in latest and not (args.retry_failed and latest[sid] == "failed" and rounds[sid] < 2):
+                    continue
+                result = draft_segment(source, provision, segment, args.model, True, task=TASK,
+                                       raise_transport_errors=True, refine=True,
+                                       constrain_evidence=True, strict_identifiers=True,
+                                       backend=args.backend, api_base=args.api_base)
+                if worker:
+                    observe_remote(args.model, worker)
+                    if any((a.get("usage") or {}).get("returned_model") not in (None, args.model)
+                           for a in result["attempts"]):
+                        raise ValueError("worker returned a different model ID")
+                elif observe(args.model)["digest"] != identity:
+                    raise ValueError("model tag changed during drafting")
+                row = dict(segment=metadata(segment), strategy="constrained-v1", **result)
+                append(args.output, row)
+                latest[sid], rounds[sid] = result["status"], rounds.get(sid, 0) + 1
+                print(sid, result["status"], flush=True)
+                count += 1
+                if count >= args.max_new:
+                    break
+        print(json.dumps(dict(segments=len(segments), unreviewed=sum(v == "unreviewed" for v in latest.values()),
+                              failed=sum(v == "failed" for v in latest.values()),
+                              retryable_failed=sum(v == "failed" and rounds[sid] < 2
+                                                   for sid, v in latest.items()),
+                              pending=len(segments) - len(latest)), sort_keys=True))
+
+
+if __name__ == "__main__":
+    main()

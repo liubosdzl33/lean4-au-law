@@ -36,3 +36,65 @@ source-bound chunks with offsets and text hashes. Chunks use their own
 schedule identity and remain unreviewed. The existing section campaign
 does not automatically process these exports. Review boundaries and
 source context before drafting or accepting a rule.
+
+## Draft and verify a schedule
+
+The [schedule runner](../tools/run_schedule_campaign.py) binds each draft to
+the pinned source and inventory hash. It checks the generated Lean and saves
+attempts, usage and evidence in an append-only checkpoint. Resume with the
+same arguments. Use a new output file when changing the model, segmentation
+or source version.
+
+```sh
+python3 -m tools.run_schedule_campaign \
+  --source ndis-supports-for-participants-rules-2013 --version F2025C00323 \
+  --schedule 1 --segmentation pdf-numbered \
+  --output reports/ndis_schedule_paragraph_campaign.jsonl --max-new 25 --retry-failed
+
+python3 -m tools.run_schedule_campaign \
+  --source ndis-supports-for-participants-rules-2013 --version F2025C00323 \
+  --schedule 1 --segmentation pdf-numbered \
+  --output reports/ndis_schedule_paragraph_campaign.jsonl --check --verify-lean
+```
+
+The default mode splits by character count. `pdf-numbered` first splits at
+recognised numbered PDF paragraphs, then applies the size cap. Each segment
+requests one Boolean condition. A successful compilation does not establish
+that the condition correctly represents the law or covers the whole segment.
+Drafts require human review before promotion. `--retry-failed` permits one
+additional round per failed segment, with up to three model attempts per round.
+The [fixed-size pilot](../reports/ndis_schedule_campaign.jsonl) and numbered
+campaign preserve unsuccessful attempts as well as successful drafts.
+
+## Parallel Mac assignments
+
+The [assignment file](../data/splash_schedule_assignments.json) reserves the
+Privacy Act schedule for the M3 and GST schedules for the M1. The PC continues
+its separate source-section jobs. The Mac supervisor uses separate output
+files and a pinned SSH tunnel per machine. It checks input idle time before
+each inference request. A request already underway may finish after input
+resumes. Model IDs are checked against the API, but the API does not attest
+the model weights.
+
+The supervisor waits for a private token at
+`~/.config/lean-au-law/NAME.token` and SSH configuration at
+`~/.config/lean-au-law/workers/NAME-ssh.json`. Use `jenks-m3max` or
+`fil-m1max` for `NAME`. The configuration needs `host`, `user`, `ssh_port`,
+`fingerprint`, `identity`, `local_port`, `remote_port` and `idle_seconds`.
+Use the verified host fingerprint from the Mac, its dedicated public key,
+remote port 8000, and local ports 18383 and 18384 respectively. The optional
+`model` field selects an advertised ID when several Qwen models are listed.
+Keep tokens in owned regular files with mode 600. See the
+[Splash guide](SPLASH_WORKER.md) for setup. Never commit tokens or private keys.
+
+```sh
+systemctl --user link "$PWD/ops/systemd/lean-au-law-splash-schedule@.service"
+systemctl --user enable --now lean-au-law-splash-schedule@jenks-m3max.service
+systemctl --user enable --now lean-au-law-splash-schedule@fil-m1max.service
+journalctl --user -u 'lean-au-law-splash-schedule@*' -n 20 --no-pager
+```
+
+The services wait without making inference requests until access is configured.
+They stop after their assigned jobs finish. Verify the resulting checkpoints
+with the same source, version, schedule, model and backend options and
+`--check --verify-lean` before reviewing or publishing them.

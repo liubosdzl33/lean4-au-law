@@ -1,0 +1,17 @@
+[Unit]
+Description=Lean AU Law idle-gated Splash schedule worker %i
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/lean-au-law
+Environment=PATH=%h/.elan/bin:/home/linuxbrew/.linuxbrew/bin:/usr/local/bin:/usr/bin:/bin
+ExecStart=/usr/bin/env python3 -m tools.run_splash_schedule_worker --worker %i
+Restart=on-failure
+RestartSec=60
+Nice=10
+KillMode=control-group
+
+[Install]
+WantedBy=default.target

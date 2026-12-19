@@ -1130,6 +1130,8 @@ jobs:
           python3 -m tools.verify_marriage_consent_source
           python3 -m tools.inventory_schedule_candidates --source marriage-act-1961 --check
           python3 -m tools.inventory_schedule_candidates --source ndis-supports-for-participants-rules-2013 --check
+          python3 -m tools.run_schedule_campaign --source ndis-supports-for-participants-rules-2013 --version F2025C00323 --schedule 1 --output reports/ndis_schedule_campaign.jsonl --check --verify-lean
+          python3 -m tools.summarize_schedule_campaign reports/ndis_schedule_campaign.jsonl --output reports/ndis_schedule_campaign_summary.json --check
           python3 -m tools.verify_ndis_schedule_health_source
           python3 -m tools.check_ndis_schedule_health --check --verify-lean
           python3 -m tools.draft_ndis_schedule_health --check --verify-lean

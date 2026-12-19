@@ -1,0 +1,27 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provisions": {
+    "187": {
+      "provision_key": "v3:3ad87d53d9b0d0240e14466c6cb40ebf4ffe24a735fa60e6418bc13c235b7b12",
+      "text": "187 Application of this Division to certain conduct covered by the Corporations Act\nThis Division does not apply in relation to conduct to which section 992A of the Corporations Act 2001 applies.\nNote: Section 992A of the Corporations Act 2001 prohibits hawking of financial products."
+    },
+    "188": {
+      "provision_key": "v3:ebeadd3c71b0f274390f5685b090a97b97c045689edb9cdfc42b3bc579d1b9a4",
+      "text": "188 Lay ‑ by agreements must be in writing etc.\n(1) A supplier of goods who is a party to a lay ‑ by agreement commits an offence if:\n(a) the agreement is not in writing; or\n(b) a copy of the agreement is not given to the consumer to whom the goods are, or are to be, supplied.\nPenalty:\n(a) if the person is a body corporate—$30,000; or\n(b) if the person is not a body corporate—$6,000.\n(2) Subsection (1) is an offence of strict liability."
+    },
+    "189": {
+      "provision_key": "v3:34731110a0f845525ec00a5a076b37e2ec1e2ccc2ede48c379e347a4089f7083",
+      "text": "189 Termination charges\n(1) A supplier of goods who is a party to a lay ‑ by agreement commits an offence if the agreement requires the consumer to pay a termination charge.\nPenalty:\n(a) if the person is a body corporate—$30,000; or\n(b) if the person is not a body corporate—$6,000.\n(2) Subsection (1) does not apply if the termination charge is payable only if:\n(a) the agreement is terminated by the consumer; and\n(b) the supplier has not breached the agreement.\n(3) A supplier of goods who is a party to a lay ‑ by agreement commits an offence if:\n(a) the agreement provides that a termination charge is payable; and\n(b) the amount of the charge is more than the supplier’s reasonable costs in relation to the agreement.\nPenalty:\n(a) if the person is a body corporate—$30,000; or\n(b) if the person is not a body corporate—$6,000.\n(4) Subsections (1) and (3) are offences of strict liability."
+    },
+    "190": {
+      "provision_key": "v3:aaf8ff4d25f6bd99c2969a92ea90bd3a39a30dd928e32aa4c64a420e4bda41f7",
+      "text": "190 Termination of lay ‑ by agreements by suppliers\n(1) A supplier of goods who is a party to a lay ‑ by agreement commits an offence if the supplier terminates the agreement.\nPenalty:\n(a) if the person is a body corporate—$30,000; or\n(b) if the person is not a body corporate—$6,000.\n(2) Subsection (1) does not apply if:\n(a) the consumer who is a party to the agreement breached a term of the agreement; or\n(b) the supplier is no longer engaged in trade or commerce; or\n(c) the goods to which the agreement relates are no longer available.\n(3) Subsection (1) is an offence of strict liability."
+    },
+    "191": {
+      "provision_key": "v3:ca7923a97dc29771a64e0ae38aefafa71b4a7ac63346961e4369cc7ac4ff3234",
+      "text": "191 Refund of amounts\n(1) A supplier of goods who is a party to a lay ‑ by agreement commits an offence if:\n(a) the agreement is terminated by a party to the agreement; and\n(b) the supplier fails to refund to the consumer all the amounts paid by the consumer under the agreement (other than any termination charge that is payable under the agreement).\nPenalty:\n(a) if the person is a body corporate—$30,000; or\n(b) if the person is not a body corporate—$6,000.\n(2) Subsection (1) is an offence of strict liability."
+    }
+  }
+}

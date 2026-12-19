@@ -1,0 +1,119 @@
+{
+  "drafts_sha256": "040118402fe0f4e9d2928524ea7dd54920cf7ed7417a42df069f739259aaf311",
+  "model_sha256": "e86c05da8562e030b07d18f6100a2c64330ff01147cd366e5df07744c736a079",
+  "checks_sha256": "b2fbef12222fc60244278f572427ef3e6e085a1663757890ee7b77a7013ab2e1",
+  "comparisons": [
+    {
+      "section": "188_1",
+      "status": "compared",
+      "cases": 8,
+      "disagreements": 0,
+      "witnesses": [],
+      "usage": {
+        "attempts": 1,
+        "prompt_tokens": 407,
+        "generated_tokens": 195,
+        "elapsed_ms": 2542.47,
+        "attempts_without_usage": 0
+      }
+    },
+    {
+      "section": "189_2",
+      "status": "compared",
+      "cases": 4,
+      "disagreements": 0,
+      "witnesses": [],
+      "usage": {
+        "attempts": 1,
+        "prompt_tokens": 340,
+        "generated_tokens": 183,
+        "elapsed_ms": 2592.92,
+        "attempts_without_usage": 0
+      }
+    },
+    {
+      "section": "190_2",
+      "status": "compared",
+      "cases": 8,
+      "disagreements": 6,
+      "witnesses": [
+        {
+          "inputs": {
+            "consumer_breach": false,
+            "no_longer_in_trade": false,
+            "goods_unavailable": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "consumer_breach": false,
+            "no_longer_in_trade": true,
+            "goods_unavailable": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "consumer_breach": false,
+            "no_longer_in_trade": true,
+            "goods_unavailable": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "consumer_breach": true,
+            "no_longer_in_trade": false,
+            "goods_unavailable": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "consumer_breach": true,
+            "no_longer_in_trade": false,
+            "goods_unavailable": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "consumer_breach": true,
+            "no_longer_in_trade": true,
+            "goods_unavailable": false
+          },
+          "draft": false,
+          "model": true
+        }
+      ],
+      "usage": {
+        "attempts": 1,
+        "prompt_tokens": 367,
+        "generated_tokens": 188,
+        "elapsed_ms": 2474.53,
+        "attempts_without_usage": 0
+      }
+    },
+    {
+      "section": "191_1",
+      "status": "compared",
+      "cases": 8,
+      "disagreements": 0,
+      "witnesses": [],
+      "usage": {
+        "attempts": 1,
+        "prompt_tokens": 426,
+        "generated_tokens": 195,
+        "elapsed_ms": 2076.6,
+        "attempts_without_usage": 0
+      }
+    }
+  ],
+  "limits": "Inputs map to the named reviewed screens. Drafts remain unreviewed and legal findings are supplied."
+}

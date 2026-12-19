@@ -1,0 +1,145 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "189",
+  "provision_key": "v3:34731110a0f845525ec00a5a076b37e2ec1e2ccc2ede48c379e347a4089f7083",
+  "provision_sha256": "c72b71dd9dff9b837400f66b06b11c6060b1a8263e09b442b9f2bb1374a1f748",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "189": {
+      "start": 0,
+      "end": 894,
+      "sha256": "c72b71dd9dff9b837400f66b06b11c6060b1a8263e09b442b9f2bb1374a1f748"
+    },
+    "189(1)": {
+      "start": 24,
+      "end": 282,
+      "sha256": "5b39d79fec35592a8aec00b1aa52623b8f39014469e0baba5457cd1b9d6ff2fb"
+    },
+    "189(2)": {
+      "start": 283,
+      "end": 464,
+      "sha256": "0bfa431b19f105963fce506a2c25e79dfde964d72fabbdc68d06d6df962c07c1"
+    },
+    "189(3)": {
+      "start": 465,
+      "end": 832,
+      "sha256": "869ad230ed63e05abc1041ad4a7259046b44410c73aaa06ae820db3e573d1abc"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_layby_duties_charge_exception",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "onlyConsumerTermination",
+        "onlyNoSupplierBreach"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "onlyConsumerTermination"
+          },
+          {
+            "var": "onlyNoSupplierBreach"
+          }
+        ]
+      },
+      "review_note": "Subsection 1 does not apply if the charge is payable only on consumer termination and absence of supplier breach. These are terms of the charge.",
+      "passage_ids": [
+        "189(2)"
+      ]
+    },
+    {
+      "id": "acl_layby_duties_charge_offence",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "supplierParty",
+        "requiresCharge",
+        "exception"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "supplierParty"
+          },
+          {
+            "var": "requiresCharge"
+          },
+          {
+            "not": {
+              "var": "exception"
+            }
+          }
+        ]
+      },
+      "review_note": "A supplier party meets subsection 1 if the agreement requires a termination charge and subsection 2 does not exclude it.",
+      "passage_ids": [
+        "189(1)"
+      ]
+    },
+    {
+      "id": "acl_layby_duties_excess_charge",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "supplierParty",
+        "providesCharge",
+        "exceedsReasonableCosts"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "supplierParty"
+          },
+          {
+            "var": "providesCharge"
+          },
+          {
+            "var": "exceedsReasonableCosts"
+          }
+        ]
+      },
+      "review_note": "A charge provided for by the agreement must not exceed the supplier’s reasonable costs in relation to it. Subsection 2 only disapplies subsection 1.",
+      "passage_ids": [
+        "189(3)"
+      ]
+    },
+    {
+      "id": "acl_layby_duties_corporate_189",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "bodyCorporate"
+      ],
+      "formula": {
+        "var": "bodyCorporate"
+      },
+      "review_note": "The specified corporate penalty is $30,000.",
+      "passage_ids": [
+        "189(1)"
+      ]
+    },
+    {
+      "id": "acl_layby_duties_individual_189",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "bodyCorporate"
+      ],
+      "formula": {
+        "not": {
+          "var": "bodyCorporate"
+        }
+      },
+      "review_note": "The specified non-corporate penalty is $6,000.",
+      "passage_ids": [
+        "189(1)"
+      ]
+    }
+  ]
+}

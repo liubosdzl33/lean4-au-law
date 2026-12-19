@@ -59619,6 +59619,370 @@
       },
       "expect": "overlap",
       "interpretation": "Separate recovery actions can coexist. Their co-occurrence alone is not a legal contradiction."
+    },
+    {
+      "id": "acl-layby-duties-charge-exception",
+      "variables": [
+        "supplierParty",
+        "requiresCharge",
+        "onlyConsumerTermination",
+        "onlyNoSupplierBreach"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_layby_duties_charge_offence",
+          "inputs": {
+            "supplierParty": {
+              "var": "supplierParty"
+            },
+            "requiresCharge": {
+              "var": "requiresCharge"
+            },
+            "exception": {
+              "rule": {
+                "id": "acl_layby_duties_charge_exception",
+                "inputs": {
+                  "onlyConsumerTermination": {
+                    "var": "onlyConsumerTermination"
+                  },
+                  "onlyNoSupplierBreach": {
+                    "var": "onlyNoSupplierBreach"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "acl_layby_duties_charge_exception",
+          "inputs": {
+            "onlyConsumerTermination": {
+              "var": "onlyConsumerTermination"
+            },
+            "onlyNoSupplierBreach": {
+              "var": "onlyNoSupplierBreach"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The subsection 189(2) exception excludes the subsection 189(1) screen."
+    },
+    {
+      "id": "acl-layby-duties-excess-independent",
+      "variables": [
+        "onlyConsumerTermination",
+        "onlyNoSupplierBreach",
+        "supplierParty",
+        "providesCharge",
+        "exceedsReasonableCosts"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_layby_duties_charge_exception",
+          "inputs": {
+            "onlyConsumerTermination": {
+              "var": "onlyConsumerTermination"
+            },
+            "onlyNoSupplierBreach": {
+              "var": "onlyNoSupplierBreach"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "acl_layby_duties_excess_charge",
+          "inputs": {
+            "supplierParty": {
+              "var": "supplierParty"
+            },
+            "providesCharge": {
+              "var": "providesCharge"
+            },
+            "exceedsReasonableCosts": {
+              "var": "exceedsReasonableCosts"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "The subsection 189(2) exception does not disapply subsection 189(3)."
+    },
+    {
+      "id": "acl-layby-duties-termination-exception",
+      "variables": [
+        "supplierParty",
+        "supplierTerminates",
+        "consumerBreach",
+        "noLongerInTrade",
+        "goodsUnavailable"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_layby_duties_termination_offence",
+          "inputs": {
+            "supplierParty": {
+              "var": "supplierParty"
+            },
+            "supplierTerminates": {
+              "var": "supplierTerminates"
+            },
+            "exception": {
+              "rule": {
+                "id": "acl_layby_duties_termination_exception",
+                "inputs": {
+                  "consumerBreach": {
+                    "var": "consumerBreach"
+                  },
+                  "noLongerInTrade": {
+                    "var": "noLongerInTrade"
+                  },
+                  "goodsUnavailable": {
+                    "var": "goodsUnavailable"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "acl_layby_duties_termination_exception",
+          "inputs": {
+            "consumerBreach": {
+              "var": "consumerBreach"
+            },
+            "noLongerInTrade": {
+              "var": "noLongerInTrade"
+            },
+            "goodsUnavailable": {
+              "var": "goodsUnavailable"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Any listed exception excludes the section 190(1) screen."
+    },
+    {
+      "id": "acl-layby-duties-refund-complete",
+      "variables": [
+        "supplierParty",
+        "terminatedByParty",
+        "allRefundableAmountsRefunded"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_layby_duties_refund_offence",
+          "inputs": {
+            "supplierParty": {
+              "var": "supplierParty"
+            },
+            "terminatedByParty": {
+              "var": "terminatedByParty"
+            },
+            "allRefundableAmountsRefunded": {
+              "var": "allRefundableAmountsRefunded"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "allRefundableAmountsRefunded"
+      },
+      "expect": "disjoint",
+      "interpretation": "Refunding all refundable amounts excludes the section 191 failure screen."
+    },
+    {
+      "id": "acl-layby-duties-writing-complete",
+      "variables": [
+        "supplierParty",
+        "written",
+        "copyGiven"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_layby_duties_writing_offence",
+          "inputs": {
+            "supplierParty": {
+              "var": "supplierParty"
+            },
+            "written": {
+              "var": "written"
+            },
+            "copyGiven": {
+              "var": "copyGiven"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "var": "written"
+          },
+          {
+            "var": "copyGiven"
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "Both writing and copy delivery exclude the section 188 screen."
+    },
+    {
+      "id": "acl-layby-duties-division-boundary",
+      "variables": [
+        "conductCovered992A",
+        "supplierParty",
+        "written",
+        "copyGiven"
+      ],
+      "enabled": {
+        "not": {
+          "rule": {
+            "id": "acl_layby_duties_division2_not_excluded",
+            "inputs": {
+              "conductCovered992A": {
+                "var": "conductCovered992A"
+              }
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "acl_layby_duties_writing_offence",
+          "inputs": {
+            "supplierParty": {
+              "var": "supplierParty"
+            },
+            "written": {
+              "var": "written"
+            },
+            "copyGiven": {
+              "var": "copyGiven"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "Section 187 excludes Division 2 only. Its exclusion can coexist with a Division 3 writing screen."
+    },
+    {
+      "id": "acl-layby-duties-penalty-188",
+      "variables": [
+        "bodyCorporate"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_layby_duties_corporate_188",
+          "inputs": {
+            "bodyCorporate": {
+              "var": "bodyCorporate"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "acl_layby_duties_individual_188",
+          "inputs": {
+            "bodyCorporate": {
+              "var": "bodyCorporate"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Corporate and non-corporate penalty branches are mutually exclusive."
+    },
+    {
+      "id": "acl-layby-duties-penalty-189",
+      "variables": [
+        "bodyCorporate"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_layby_duties_corporate_189",
+          "inputs": {
+            "bodyCorporate": {
+              "var": "bodyCorporate"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "acl_layby_duties_individual_189",
+          "inputs": {
+            "bodyCorporate": {
+              "var": "bodyCorporate"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Corporate and non-corporate penalty branches are mutually exclusive."
+    },
+    {
+      "id": "acl-layby-duties-penalty-190",
+      "variables": [
+        "bodyCorporate"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_layby_duties_corporate_190",
+          "inputs": {
+            "bodyCorporate": {
+              "var": "bodyCorporate"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "acl_layby_duties_individual_190",
+          "inputs": {
+            "bodyCorporate": {
+              "var": "bodyCorporate"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Corporate and non-corporate penalty branches are mutually exclusive."
+    },
+    {
+      "id": "acl-layby-duties-penalty-191",
+      "variables": [
+        "bodyCorporate"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_layby_duties_corporate_191",
+          "inputs": {
+            "bodyCorporate": {
+              "var": "bodyCorporate"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "acl_layby_duties_individual_191",
+          "inputs": {
+            "bodyCorporate": {
+              "var": "bodyCorporate"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Corporate and non-corporate penalty branches are mutually exclusive."
     }
   ]
 }

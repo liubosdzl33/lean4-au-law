@@ -526,5 +526,13 @@
     "model_path": "LeanAuLaw/Commonwealth/ConsumerRecoveryScope.lean",
     "label": "Consumer recovery and scope",
     "short_label": "Recovery scope"
+  },
+  {
+    "source_key": "competition-consumer-act-2010",
+    "version_id": "C2026C00486",
+    "source_pins": "data/acl_layby_duties_source.json",
+    "model_path": "LeanAuLaw/Commonwealth/ConsumerLaybyDuties.lean",
+    "label": "Consumer lay-by duties",
+    "short_label": "Lay-by duties"
   }
 ]

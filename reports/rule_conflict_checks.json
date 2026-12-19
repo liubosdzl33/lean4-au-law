@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "ec97bd00e4d556eaf3614468d9404383aafc130a5408c18912c5ec89ba1bbbd0",
+  "scenarios_sha256": "d9906025310111d312a49d74beae931a95fc9d06fb39f12e4914fd018212301f",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -36313,6 +36313,271 @@
           "source_key": "competition-consumer-act-2010",
           "provision": "181",
           "sha256": "108ced65579124655b6008f7e28b67c5d50d36164cf6bf0a183070d64ac4a34d"
+        }
+      ]
+    },
+    {
+      "id": "acl-layby-duties-charge-exception",
+      "interpretation": "The subsection 189(2) exception excludes the subsection 189(1) screen.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 3,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_layby_duties_charge_exception",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "189",
+          "sha256": "224a00095bf2852fcbe1f2a43a04fbee2a648aa62f48144a2a4d118b4dbbb158"
+        },
+        {
+          "id": "acl_layby_duties_charge_offence",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "189",
+          "sha256": "ff6e58688bcf12e1028e5c741bbfc5ba2a6e62ea0ec580eae41ba6209e113556"
+        }
+      ]
+    },
+    {
+      "id": "acl-layby-duties-excess-independent",
+      "interpretation": "The subsection 189(2) exception does not disapply subsection 189(3).",
+      "expect": "overlap",
+      "assignments": 32,
+      "enabled": 8,
+      "barred": 4,
+      "overlap": 1,
+      "witnesses": [
+        {
+          "onlyConsumerTermination": true,
+          "onlyNoSupplierBreach": true,
+          "supplierParty": true,
+          "providesCharge": true,
+          "exceedsReasonableCosts": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_layby_duties_charge_exception",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "189",
+          "sha256": "224a00095bf2852fcbe1f2a43a04fbee2a648aa62f48144a2a4d118b4dbbb158"
+        },
+        {
+          "id": "acl_layby_duties_excess_charge",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "189",
+          "sha256": "c3f2ba9f7f428a0c860d2bf668701d81fe4a9f3faec5cf413c5700fc03304783"
+        }
+      ]
+    },
+    {
+      "id": "acl-layby-duties-termination-exception",
+      "interpretation": "Any listed exception excludes the section 190(1) screen.",
+      "expect": "disjoint",
+      "assignments": 32,
+      "enabled": 1,
+      "barred": 28,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_layby_duties_termination_exception",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "190",
+          "sha256": "123d88a92bf039c11cfd1222e3dfa7ec00d2860b6c2bbc6f99ce403812d6cab1"
+        },
+        {
+          "id": "acl_layby_duties_termination_offence",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "190",
+          "sha256": "dfea84a1719cb6d3e7d6772baab88ef4e654863a08de7163e994b1348be88708"
+        }
+      ]
+    },
+    {
+      "id": "acl-layby-duties-refund-complete",
+      "interpretation": "Refunding all refundable amounts excludes the section 191 failure screen.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_layby_duties_refund_offence",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "191",
+          "sha256": "e326a41f0891b0d159b5e6e7c3527daf93c246d80933e9a311a0d6c768218023"
+        }
+      ]
+    },
+    {
+      "id": "acl-layby-duties-writing-complete",
+      "interpretation": "Both writing and copy delivery exclude the section 188 screen.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 3,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_layby_duties_writing_offence",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "188",
+          "sha256": "b52f25add5148836986f6015a653e654a16d7f2236675bdbf2e28c0f89e5cee2"
+        }
+      ]
+    },
+    {
+      "id": "acl-layby-duties-division-boundary",
+      "interpretation": "Section 187 excludes Division 2 only. Its exclusion can coexist with a Division 3 writing screen.",
+      "expect": "overlap",
+      "assignments": 16,
+      "enabled": 8,
+      "barred": 6,
+      "overlap": 3,
+      "witnesses": [
+        {
+          "conductCovered992A": true,
+          "supplierParty": true,
+          "written": false,
+          "copyGiven": false
+        },
+        {
+          "conductCovered992A": true,
+          "supplierParty": true,
+          "written": false,
+          "copyGiven": true
+        },
+        {
+          "conductCovered992A": true,
+          "supplierParty": true,
+          "written": true,
+          "copyGiven": false
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_layby_duties_division2_not_excluded",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "187",
+          "sha256": "a44223a9822ab1dac7175df24ab445224159bde746b2a7bdecea2ba7b3b662f1"
+        },
+        {
+          "id": "acl_layby_duties_writing_offence",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "188",
+          "sha256": "b52f25add5148836986f6015a653e654a16d7f2236675bdbf2e28c0f89e5cee2"
+        }
+      ]
+    },
+    {
+      "id": "acl-layby-duties-penalty-188",
+      "interpretation": "Corporate and non-corporate penalty branches are mutually exclusive.",
+      "expect": "disjoint",
+      "assignments": 2,
+      "enabled": 1,
+      "barred": 1,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_layby_duties_corporate_188",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "188",
+          "sha256": "deb5c965ccba7a499fee9c4ae2ba7e2b97c284f27f83dcee7e461ad429a6b0cc"
+        },
+        {
+          "id": "acl_layby_duties_individual_188",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "188",
+          "sha256": "62fbd160f6870c2aef74566b157728c738c1445d9bbbef3d8eae4f9f874cc1b8"
+        }
+      ]
+    },
+    {
+      "id": "acl-layby-duties-penalty-189",
+      "interpretation": "Corporate and non-corporate penalty branches are mutually exclusive.",
+      "expect": "disjoint",
+      "assignments": 2,
+      "enabled": 1,
+      "barred": 1,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_layby_duties_corporate_189",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "189",
+          "sha256": "ec13f0fe45230d2f903f744cc9c09ac82358d2723388463f52c40536b05c700f"
+        },
+        {
+          "id": "acl_layby_duties_individual_189",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "189",
+          "sha256": "312306ec0a5a9ad6a70a2bd0a3a2ed0cbe34c0c1dd8d813c532ea627ccd08ba1"
+        }
+      ]
+    },
+    {
+      "id": "acl-layby-duties-penalty-190",
+      "interpretation": "Corporate and non-corporate penalty branches are mutually exclusive.",
+      "expect": "disjoint",
+      "assignments": 2,
+      "enabled": 1,
+      "barred": 1,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_layby_duties_corporate_190",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "190",
+          "sha256": "b7e84747ed1bfe665be8bfb25640037b504009d330c917544f2d8a439e3822c8"
+        },
+        {
+          "id": "acl_layby_duties_individual_190",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "190",
+          "sha256": "c1a619adbc83f6cf24876ff153fecb8b54f24f3d2bfef337b4700db63db50dcd"
+        }
+      ]
+    },
+    {
+      "id": "acl-layby-duties-penalty-191",
+      "interpretation": "Corporate and non-corporate penalty branches are mutually exclusive.",
+      "expect": "disjoint",
+      "assignments": 2,
+      "enabled": 1,
+      "barred": 1,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_layby_duties_corporate_191",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "191",
+          "sha256": "b9ccb5156000fd1faf7ff4e4627ee4b6ff15e7284c0951d035d1b92b075c1570"
+        },
+        {
+          "id": "acl_layby_duties_individual_191",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "191",
+          "sha256": "728f0c06f9fd04cb8ef2d194b090d520ab5d1529140a632ec0b9a67dc7d27788"
         }
       ]
     }

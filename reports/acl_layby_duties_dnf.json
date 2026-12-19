@@ -1,0 +1,90 @@
+{
+  "rules": [
+    {
+      "id": "acl_layby_duties_charge_offence",
+      "rule_sha256": "ff6e58688bcf12e1028e5c741bbfc5ba2a6e62ea0ec580eae41ba6209e113556",
+      "source_key": "competition-consumer-act-2010",
+      "provision": "189",
+      "provision_key": "v3:34731110a0f845525ec00a5a076b37e2ec1e2ccc2ede48c379e347a4089f7083",
+      "inputs": [
+        "supplierParty",
+        "requiresCharge",
+        "exception"
+      ],
+      "dnf": {
+        "and": [
+          {
+            "var": "supplierParty"
+          },
+          {
+            "var": "requiresCharge"
+          },
+          {
+            "not": {
+              "var": "exception"
+            }
+          }
+        ]
+      },
+      "assignments": 8
+    },
+    {
+      "id": "acl_layby_duties_termination_offence",
+      "rule_sha256": "dfea84a1719cb6d3e7d6772baab88ef4e654863a08de7163e994b1348be88708",
+      "source_key": "competition-consumer-act-2010",
+      "provision": "190",
+      "provision_key": "v3:aaf8ff4d25f6bd99c2969a92ea90bd3a39a30dd928e32aa4c64a420e4bda41f7",
+      "inputs": [
+        "supplierParty",
+        "supplierTerminates",
+        "exception"
+      ],
+      "dnf": {
+        "and": [
+          {
+            "var": "supplierParty"
+          },
+          {
+            "var": "supplierTerminates"
+          },
+          {
+            "not": {
+              "var": "exception"
+            }
+          }
+        ]
+      },
+      "assignments": 8
+    },
+    {
+      "id": "acl_layby_duties_refund_offence",
+      "rule_sha256": "e326a41f0891b0d159b5e6e7c3527daf93c246d80933e9a311a0d6c768218023",
+      "source_key": "competition-consumer-act-2010",
+      "provision": "191",
+      "provision_key": "v3:ca7923a97dc29771a64e0ae38aefafa71b4a7ac63346961e4369cc7ac4ff3234",
+      "inputs": [
+        "supplierParty",
+        "terminatedByParty",
+        "allRefundableAmountsRefunded"
+      ],
+      "dnf": {
+        "and": [
+          {
+            "var": "supplierParty"
+          },
+          {
+            "var": "terminatedByParty"
+          },
+          {
+            "not": {
+              "var": "allRefundableAmountsRefunded"
+            }
+          }
+        ]
+      },
+      "assignments": 8
+    }
+  ],
+  "lean_sha256": "da86d27c551627131c44743e067b54762a41bfc1416f77fc623a27ccd2bd1082",
+  "limits": "Deterministic translation of reviewed screens. Legal interpretation remains supplied."
+}

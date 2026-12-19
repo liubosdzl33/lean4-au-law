@@ -659,6 +659,12 @@ try {
   await page.getByRole('searchbox', { name: 'Find in this file' }).fill('theorem section170CannotBeExcluded');
   await page.getByRole('button', { name: 'Next match' }).click();
   await page.locator('.selected-line').getByText(/theorem section170CannotBeExcluded/).waitFor();
+  await page.goto(base + '#/laws/competition-consumer-act-2010%3AC2026C00486');
+  await modelLink(page, 'Lay-by duties').click();
+  await page.locator('.source-tabs').getByRole('link', { name: /Consumer lay-by duties/ }).waitFor();
+  await page.getByRole('searchbox', { name: 'Find in this file' }).fill('theorem chargeExceptionDoesNotClearExcess');
+  await page.getByRole('button', { name: 'Next match' }).click();
+  await page.locator('.selected-line').getByText(/theorem chargeExceptionDoesNotClearExcess/).waitFor();
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(base + '#/learn?section=experiment');
   await page.getByRole('heading', { name: 'Test the conditions' }).waitFor();

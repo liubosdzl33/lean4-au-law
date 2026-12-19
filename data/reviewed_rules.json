@@ -235361,6 +235361,398 @@
       "excerpt_sha256": "61b2b78767d5063ccd17231d41dcdae2bfd0fc1ef0f633274ceb78977f7f4500",
       "reviewed_on": "2026-12-19",
       "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision D—Miscellaneous / section 186 Regulations may limit the application of this Division"
+    },
+    {
+      "id": "acl_layby_duties_division2_not_excluded",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Division 2 does not apply to conduct to which Corporations Act section 992A applies. This exclusion does not extend to Division 3.",
+      "boolean_inputs": [
+        "conductCovered992A"
+      ],
+      "formula": {
+        "not": {
+          "var": "conductCovered992A"
+        }
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "187",
+      "provision_key": "v3:3ad87d53d9b0d0240e14466c6cb40ebf4ffe24a735fa60e6418bc13c235b7b12",
+      "extractor_version": 5,
+      "excerpt_sha256": "4c5740fd3d56d937dc4a06debb5e59a551a9f3536e43141d2a66913ad566fe04",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision D—Miscellaneous / section 187 Application of this Division to certain conduct covered by the Corporations Act"
+    },
+    {
+      "id": "acl_layby_duties_writing_offence",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A supplier party to a lay-by agreement meets the screen if it is not written or a copy is not given to the consumer supplied or to be supplied.",
+      "boolean_inputs": [
+        "supplierParty",
+        "written",
+        "copyGiven"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "supplierParty"
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "written"
+                }
+              },
+              {
+                "not": {
+                  "var": "copyGiven"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "188",
+      "provision_key": "v3:ebeadd3c71b0f274390f5685b090a97b97c045689edb9cdfc42b3bc579d1b9a4",
+      "extractor_version": 5,
+      "excerpt_sha256": "5c17970a880f18b193abee4b50a35f76709bb8a8325cea48cc8463156f5886b8",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Division 3 — Lay ‑ by agreements / section 188 Lay ‑ by agreements must be in writing etc. / subsection (1)"
+    },
+    {
+      "id": "acl_layby_duties_corporate_188",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The specified corporate penalty is $30,000.",
+      "boolean_inputs": [
+        "bodyCorporate"
+      ],
+      "formula": {
+        "var": "bodyCorporate"
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "188",
+      "provision_key": "v3:ebeadd3c71b0f274390f5685b090a97b97c045689edb9cdfc42b3bc579d1b9a4",
+      "extractor_version": 5,
+      "excerpt_sha256": "5c17970a880f18b193abee4b50a35f76709bb8a8325cea48cc8463156f5886b8",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Division 3 — Lay ‑ by agreements / section 188 Lay ‑ by agreements must be in writing etc. / subsection (1)"
+    },
+    {
+      "id": "acl_layby_duties_individual_188",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The specified non-corporate penalty is $6,000.",
+      "boolean_inputs": [
+        "bodyCorporate"
+      ],
+      "formula": {
+        "not": {
+          "var": "bodyCorporate"
+        }
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "188",
+      "provision_key": "v3:ebeadd3c71b0f274390f5685b090a97b97c045689edb9cdfc42b3bc579d1b9a4",
+      "extractor_version": 5,
+      "excerpt_sha256": "5c17970a880f18b193abee4b50a35f76709bb8a8325cea48cc8463156f5886b8",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Division 3 — Lay ‑ by agreements / section 188 Lay ‑ by agreements must be in writing etc. / subsection (1)"
+    },
+    {
+      "id": "acl_layby_duties_charge_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 1 does not apply if the charge is payable only on consumer termination and absence of supplier breach. These are terms of the charge.",
+      "boolean_inputs": [
+        "onlyConsumerTermination",
+        "onlyNoSupplierBreach"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "onlyConsumerTermination"
+          },
+          {
+            "var": "onlyNoSupplierBreach"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "189",
+      "provision_key": "v3:34731110a0f845525ec00a5a076b37e2ec1e2ccc2ede48c379e347a4089f7083",
+      "extractor_version": 5,
+      "excerpt_sha256": "c72b71dd9dff9b837400f66b06b11c6060b1a8263e09b442b9f2bb1374a1f748",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Division 3 — Lay ‑ by agreements / section 189 Termination charges / subsection (2)"
+    },
+    {
+      "id": "acl_layby_duties_charge_offence",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A supplier party meets subsection 1 if the agreement requires a termination charge and subsection 2 does not exclude it.",
+      "boolean_inputs": [
+        "supplierParty",
+        "requiresCharge",
+        "exception"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "supplierParty"
+          },
+          {
+            "var": "requiresCharge"
+          },
+          {
+            "not": {
+              "var": "exception"
+            }
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "189",
+      "provision_key": "v3:34731110a0f845525ec00a5a076b37e2ec1e2ccc2ede48c379e347a4089f7083",
+      "extractor_version": 5,
+      "excerpt_sha256": "c72b71dd9dff9b837400f66b06b11c6060b1a8263e09b442b9f2bb1374a1f748",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Division 3 — Lay ‑ by agreements / section 189 Termination charges / subsection (1)"
+    },
+    {
+      "id": "acl_layby_duties_excess_charge",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A charge provided for by the agreement must not exceed the supplier’s reasonable costs in relation to it. Subsection 2 only disapplies subsection 1.",
+      "boolean_inputs": [
+        "supplierParty",
+        "providesCharge",
+        "exceedsReasonableCosts"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "supplierParty"
+          },
+          {
+            "var": "providesCharge"
+          },
+          {
+            "var": "exceedsReasonableCosts"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "189",
+      "provision_key": "v3:34731110a0f845525ec00a5a076b37e2ec1e2ccc2ede48c379e347a4089f7083",
+      "extractor_version": 5,
+      "excerpt_sha256": "c72b71dd9dff9b837400f66b06b11c6060b1a8263e09b442b9f2bb1374a1f748",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Division 3 — Lay ‑ by agreements / section 189 Termination charges / subsection (3)"
+    },
+    {
+      "id": "acl_layby_duties_corporate_189",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The specified corporate penalty is $30,000.",
+      "boolean_inputs": [
+        "bodyCorporate"
+      ],
+      "formula": {
+        "var": "bodyCorporate"
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "189",
+      "provision_key": "v3:34731110a0f845525ec00a5a076b37e2ec1e2ccc2ede48c379e347a4089f7083",
+      "extractor_version": 5,
+      "excerpt_sha256": "c72b71dd9dff9b837400f66b06b11c6060b1a8263e09b442b9f2bb1374a1f748",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Division 3 — Lay ‑ by agreements / section 189 Termination charges / subsection (1)"
+    },
+    {
+      "id": "acl_layby_duties_individual_189",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The specified non-corporate penalty is $6,000.",
+      "boolean_inputs": [
+        "bodyCorporate"
+      ],
+      "formula": {
+        "not": {
+          "var": "bodyCorporate"
+        }
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "189",
+      "provision_key": "v3:34731110a0f845525ec00a5a076b37e2ec1e2ccc2ede48c379e347a4089f7083",
+      "extractor_version": 5,
+      "excerpt_sha256": "c72b71dd9dff9b837400f66b06b11c6060b1a8263e09b442b9f2bb1374a1f748",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Division 3 — Lay ‑ by agreements / section 189 Termination charges / subsection (1)"
+    },
+    {
+      "id": "acl_layby_duties_termination_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Any of consumer breach, supplier no longer in trade or commerce, or goods no longer available excludes subsection 1.",
+      "boolean_inputs": [
+        "consumerBreach",
+        "noLongerInTrade",
+        "goodsUnavailable"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "consumerBreach"
+          },
+          {
+            "var": "noLongerInTrade"
+          },
+          {
+            "var": "goodsUnavailable"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "190",
+      "provision_key": "v3:aaf8ff4d25f6bd99c2969a92ea90bd3a39a30dd928e32aa4c64a420e4bda41f7",
+      "extractor_version": 5,
+      "excerpt_sha256": "61e3947ec0801e13f28354513d83995b4bba3a17793eab05d993647a36652fd9",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Division 3 — Lay ‑ by agreements / section 190 Termination of lay ‑ by agreements by suppliers / subsection (2)"
+    },
+    {
+      "id": "acl_layby_duties_termination_offence",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A supplier party terminating the agreement meets the screen unless a subsection 2 exception applies.",
+      "boolean_inputs": [
+        "supplierParty",
+        "supplierTerminates",
+        "exception"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "supplierParty"
+          },
+          {
+            "var": "supplierTerminates"
+          },
+          {
+            "not": {
+              "var": "exception"
+            }
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "190",
+      "provision_key": "v3:aaf8ff4d25f6bd99c2969a92ea90bd3a39a30dd928e32aa4c64a420e4bda41f7",
+      "extractor_version": 5,
+      "excerpt_sha256": "61e3947ec0801e13f28354513d83995b4bba3a17793eab05d993647a36652fd9",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Division 3 — Lay ‑ by agreements / section 190 Termination of lay ‑ by agreements by suppliers / subsection (1)"
+    },
+    {
+      "id": "acl_layby_duties_corporate_190",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The specified corporate penalty is $30,000.",
+      "boolean_inputs": [
+        "bodyCorporate"
+      ],
+      "formula": {
+        "var": "bodyCorporate"
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "190",
+      "provision_key": "v3:aaf8ff4d25f6bd99c2969a92ea90bd3a39a30dd928e32aa4c64a420e4bda41f7",
+      "extractor_version": 5,
+      "excerpt_sha256": "61e3947ec0801e13f28354513d83995b4bba3a17793eab05d993647a36652fd9",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Division 3 — Lay ‑ by agreements / section 190 Termination of lay ‑ by agreements by suppliers / subsection (1)"
+    },
+    {
+      "id": "acl_layby_duties_individual_190",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The specified non-corporate penalty is $6,000.",
+      "boolean_inputs": [
+        "bodyCorporate"
+      ],
+      "formula": {
+        "not": {
+          "var": "bodyCorporate"
+        }
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "190",
+      "provision_key": "v3:aaf8ff4d25f6bd99c2969a92ea90bd3a39a30dd928e32aa4c64a420e4bda41f7",
+      "extractor_version": 5,
+      "excerpt_sha256": "61e3947ec0801e13f28354513d83995b4bba3a17793eab05d993647a36652fd9",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Division 3 — Lay ‑ by agreements / section 190 Termination of lay ‑ by agreements by suppliers / subsection (1)"
+    },
+    {
+      "id": "acl_layby_duties_refund_offence",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "After termination by a party, the supplier must refund all amounts paid by the consumer except a termination charge payable under the agreement.",
+      "boolean_inputs": [
+        "supplierParty",
+        "terminatedByParty",
+        "allRefundableAmountsRefunded"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "supplierParty"
+          },
+          {
+            "var": "terminatedByParty"
+          },
+          {
+            "not": {
+              "var": "allRefundableAmountsRefunded"
+            }
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "191",
+      "provision_key": "v3:ca7923a97dc29771a64e0ae38aefafa71b4a7ac63346961e4369cc7ac4ff3234",
+      "extractor_version": 5,
+      "excerpt_sha256": "db08158be3f8e280179721620533351e2ebda1e5d2f628ced4a673a156016561",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Division 3 — Lay ‑ by agreements / section 191 Refund of amounts / subsection (1)"
+    },
+    {
+      "id": "acl_layby_duties_corporate_191",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The specified corporate penalty is $30,000.",
+      "boolean_inputs": [
+        "bodyCorporate"
+      ],
+      "formula": {
+        "var": "bodyCorporate"
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "191",
+      "provision_key": "v3:ca7923a97dc29771a64e0ae38aefafa71b4a7ac63346961e4369cc7ac4ff3234",
+      "extractor_version": 5,
+      "excerpt_sha256": "db08158be3f8e280179721620533351e2ebda1e5d2f628ced4a673a156016561",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Division 3 — Lay ‑ by agreements / section 191 Refund of amounts / subsection (1)"
+    },
+    {
+      "id": "acl_layby_duties_individual_191",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The specified non-corporate penalty is $6,000.",
+      "boolean_inputs": [
+        "bodyCorporate"
+      ],
+      "formula": {
+        "not": {
+          "var": "bodyCorporate"
+        }
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "191",
+      "provision_key": "v3:ca7923a97dc29771a64e0ae38aefafa71b4a7ac63346961e4369cc7ac4ff3234",
+      "extractor_version": 5,
+      "excerpt_sha256": "db08158be3f8e280179721620533351e2ebda1e5d2f628ced4a673a156016561",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Division 3 — Lay ‑ by agreements / section 191 Refund of amounts / subsection (1)"
     }
   ]
 }

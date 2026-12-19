@@ -1,0 +1,117 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "190",
+  "provision_key": "v3:aaf8ff4d25f6bd99c2969a92ea90bd3a39a30dd928e32aa4c64a420e4bda41f7",
+  "provision_sha256": "61e3947ec0801e13f28354513d83995b4bba3a17793eab05d993647a36652fd9",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "190": {
+      "start": 0,
+      "end": 595,
+      "sha256": "61e3947ec0801e13f28354513d83995b4bba3a17793eab05d993647a36652fd9"
+    },
+    "190(1)": {
+      "start": 52,
+      "end": 284,
+      "sha256": "a6dd54f3961cfbc23996b653ea75d0b3a74222105da77a74837718418a7e6782"
+    },
+    "190(2)": {
+      "start": 285,
+      "end": 541,
+      "sha256": "d3e72d984e86400e825accb0689c474ad32cf199a34c96d4b4636280c71deaed"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_layby_duties_termination_exception",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "consumerBreach",
+        "noLongerInTrade",
+        "goodsUnavailable"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "consumerBreach"
+          },
+          {
+            "var": "noLongerInTrade"
+          },
+          {
+            "var": "goodsUnavailable"
+          }
+        ]
+      },
+      "review_note": "Any of consumer breach, supplier no longer in trade or commerce, or goods no longer available excludes subsection 1.",
+      "passage_ids": [
+        "190(2)"
+      ]
+    },
+    {
+      "id": "acl_layby_duties_termination_offence",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "supplierParty",
+        "supplierTerminates",
+        "exception"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "supplierParty"
+          },
+          {
+            "var": "supplierTerminates"
+          },
+          {
+            "not": {
+              "var": "exception"
+            }
+          }
+        ]
+      },
+      "review_note": "A supplier party terminating the agreement meets the screen unless a subsection 2 exception applies.",
+      "passage_ids": [
+        "190(1)"
+      ]
+    },
+    {
+      "id": "acl_layby_duties_corporate_190",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "bodyCorporate"
+      ],
+      "formula": {
+        "var": "bodyCorporate"
+      },
+      "review_note": "The specified corporate penalty is $30,000.",
+      "passage_ids": [
+        "190(1)"
+      ]
+    },
+    {
+      "id": "acl_layby_duties_individual_190",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "bodyCorporate"
+      ],
+      "formula": {
+        "not": {
+          "var": "bodyCorporate"
+        }
+      },
+      "review_note": "The specified non-corporate penalty is $6,000.",
+      "passage_ids": [
+        "190(1)"
+      ]
+    }
+  ]
+}

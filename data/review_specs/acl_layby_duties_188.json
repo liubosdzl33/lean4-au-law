@@ -1,0 +1,91 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "188",
+  "provision_key": "v3:ebeadd3c71b0f274390f5685b090a97b97c045689edb9cdfc42b3bc579d1b9a4",
+  "provision_sha256": "5c17970a880f18b193abee4b50a35f76709bb8a8325cea48cc8463156f5886b8",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "188": {
+      "start": 0,
+      "end": 440,
+      "sha256": "5c17970a880f18b193abee4b50a35f76709bb8a8325cea48cc8463156f5886b8"
+    },
+    "188(1)": {
+      "start": 48,
+      "end": 386,
+      "sha256": "fca7caf89f20500924b7e1314219e263d7e57fea4b745b137fab8311997a1b8c"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_layby_duties_writing_offence",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "supplierParty",
+        "written",
+        "copyGiven"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "supplierParty"
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "written"
+                }
+              },
+              {
+                "not": {
+                  "var": "copyGiven"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "A supplier party to a lay-by agreement meets the screen if it is not written or a copy is not given to the consumer supplied or to be supplied.",
+      "passage_ids": [
+        "188(1)"
+      ]
+    },
+    {
+      "id": "acl_layby_duties_corporate_188",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "bodyCorporate"
+      ],
+      "formula": {
+        "var": "bodyCorporate"
+      },
+      "review_note": "The specified corporate penalty is $30,000.",
+      "passage_ids": [
+        "188(1)"
+      ]
+    },
+    {
+      "id": "acl_layby_duties_individual_188",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "bodyCorporate"
+      ],
+      "formula": {
+        "not": {
+          "var": "bodyCorporate"
+        }
+      },
+      "review_note": "The specified non-corporate penalty is $6,000.",
+      "passage_ids": [
+        "188(1)"
+      ]
+    }
+  ]
+}

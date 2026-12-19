@@ -33500,6 +33500,96 @@
               "sha256": "61b2b78767d5063ccd17231d41dcdae2bfd0fc1ef0f633274ceb78977f7f4500"
             }
           }
+        },
+        "187": {
+          "provision_key": "v3:3ad87d53d9b0d0240e14466c6cb40ebf4ffe24a735fa60e6418bc13c235b7b12",
+          "text_sha256": "4c5740fd3d56d937dc4a06debb5e59a551a9f3536e43141d2a66913ad566fe04",
+          "passages": {
+            "187": {
+              "start": 0,
+              "end": 284,
+              "sha256": "4c5740fd3d56d937dc4a06debb5e59a551a9f3536e43141d2a66913ad566fe04"
+            }
+          }
+        },
+        "188": {
+          "provision_key": "v3:ebeadd3c71b0f274390f5685b090a97b97c045689edb9cdfc42b3bc579d1b9a4",
+          "text_sha256": "5c17970a880f18b193abee4b50a35f76709bb8a8325cea48cc8463156f5886b8",
+          "passages": {
+            "188": {
+              "start": 0,
+              "end": 440,
+              "sha256": "5c17970a880f18b193abee4b50a35f76709bb8a8325cea48cc8463156f5886b8"
+            },
+            "188(1)": {
+              "start": 48,
+              "end": 386,
+              "sha256": "fca7caf89f20500924b7e1314219e263d7e57fea4b745b137fab8311997a1b8c"
+            }
+          }
+        },
+        "189": {
+          "provision_key": "v3:34731110a0f845525ec00a5a076b37e2ec1e2ccc2ede48c379e347a4089f7083",
+          "text_sha256": "c72b71dd9dff9b837400f66b06b11c6060b1a8263e09b442b9f2bb1374a1f748",
+          "passages": {
+            "189": {
+              "start": 0,
+              "end": 894,
+              "sha256": "c72b71dd9dff9b837400f66b06b11c6060b1a8263e09b442b9f2bb1374a1f748"
+            },
+            "189(1)": {
+              "start": 24,
+              "end": 282,
+              "sha256": "5b39d79fec35592a8aec00b1aa52623b8f39014469e0baba5457cd1b9d6ff2fb"
+            },
+            "189(2)": {
+              "start": 283,
+              "end": 464,
+              "sha256": "0bfa431b19f105963fce506a2c25e79dfde964d72fabbdc68d06d6df962c07c1"
+            },
+            "189(3)": {
+              "start": 465,
+              "end": 832,
+              "sha256": "869ad230ed63e05abc1041ad4a7259046b44410c73aaa06ae820db3e573d1abc"
+            }
+          }
+        },
+        "190": {
+          "provision_key": "v3:aaf8ff4d25f6bd99c2969a92ea90bd3a39a30dd928e32aa4c64a420e4bda41f7",
+          "text_sha256": "61e3947ec0801e13f28354513d83995b4bba3a17793eab05d993647a36652fd9",
+          "passages": {
+            "190": {
+              "start": 0,
+              "end": 595,
+              "sha256": "61e3947ec0801e13f28354513d83995b4bba3a17793eab05d993647a36652fd9"
+            },
+            "190(1)": {
+              "start": 52,
+              "end": 284,
+              "sha256": "a6dd54f3961cfbc23996b653ea75d0b3a74222105da77a74837718418a7e6782"
+            },
+            "190(2)": {
+              "start": 285,
+              "end": 541,
+              "sha256": "d3e72d984e86400e825accb0689c474ad32cf199a34c96d4b4636280c71deaed"
+            }
+          }
+        },
+        "191": {
+          "provision_key": "v3:ca7923a97dc29771a64e0ae38aefafa71b4a7ac63346961e4369cc7ac4ff3234",
+          "text_sha256": "db08158be3f8e280179721620533351e2ebda1e5d2f628ced4a673a156016561",
+          "passages": {
+            "191": {
+              "start": 0,
+              "end": 514,
+              "sha256": "db08158be3f8e280179721620533351e2ebda1e5d2f628ced4a673a156016561"
+            },
+            "191(1)": {
+              "start": 22,
+              "end": 460,
+              "sha256": "332f88ffbc43fcdda2f3cd4298291226027570099fddb4fc4311af270eeabdfd"
+            }
+          }
         }
       },
       "rule_passages": {
@@ -36448,6 +36538,54 @@
         ],
         "acl_recovery_scope_reg_scope": [
           "186"
+        ],
+        "acl_layby_duties_division2_not_excluded": [
+          "187"
+        ],
+        "acl_layby_duties_writing_offence": [
+          "188(1)"
+        ],
+        "acl_layby_duties_corporate_188": [
+          "188(1)"
+        ],
+        "acl_layby_duties_individual_188": [
+          "188(1)"
+        ],
+        "acl_layby_duties_charge_exception": [
+          "189(2)"
+        ],
+        "acl_layby_duties_charge_offence": [
+          "189(1)"
+        ],
+        "acl_layby_duties_excess_charge": [
+          "189(3)"
+        ],
+        "acl_layby_duties_corporate_189": [
+          "189(1)"
+        ],
+        "acl_layby_duties_individual_189": [
+          "189(1)"
+        ],
+        "acl_layby_duties_termination_exception": [
+          "190(2)"
+        ],
+        "acl_layby_duties_termination_offence": [
+          "190(1)"
+        ],
+        "acl_layby_duties_corporate_190": [
+          "190(1)"
+        ],
+        "acl_layby_duties_individual_190": [
+          "190(1)"
+        ],
+        "acl_layby_duties_refund_offence": [
+          "191(1)"
+        ],
+        "acl_layby_duties_corporate_191": [
+          "191(1)"
+        ],
+        "acl_layby_duties_individual_191": [
+          "191(1)"
         ]
       }
     },

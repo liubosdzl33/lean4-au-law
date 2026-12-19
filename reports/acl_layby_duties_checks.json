@@ -1,0 +1,32 @@
+{
+  "evidence_sha256": "4c94133c556f80936572df4b3e3e594f9db408d9b3f4eb47ce3db466c0cc2878",
+  "specs_sha256": {
+    "acl_layby_duties_187.json": "4434ad1745207022e19f40b17889adfa915520744c0191b5e4f2f71bc9370305",
+    "acl_layby_duties_188.json": "221c86982788843ed9ef2099f44f81e070f347d7ae7c8f14205c7cf31615ece0",
+    "acl_layby_duties_189.json": "65134d22f7728b2cccc224ed225da7b319d42ca930f59008c7c443ceb2bd46a8",
+    "acl_layby_duties_190.json": "6b6b925276e2e9152868840d51128f2dfac05687ea11a6c0e9bf020abdce20af",
+    "acl_layby_duties_191.json": "24f82451220430920acc3e5f4c85c0e5e43796e87f82719ad4eee35f5a3afaf6"
+  },
+  "model_sha256": "e86c05da8562e030b07d18f6100a2c64330ff01147cd366e5df07744c736a079",
+  "generated_sha256": "446fdbc398c82c82f820f81d19926732a72462984d37108d7a6e593c8f2422bc",
+  "cases": {
+    "division2_not_excluded": 2,
+    "writing_offence": 8,
+    "charge_exception": 4,
+    "charge_offence": 8,
+    "excess_charge": 8,
+    "termination_exception": 8,
+    "termination_offence": 8,
+    "refund_offence": 8,
+    "corporate_188": 2,
+    "individual_188": 2,
+    "corporate_189": 2,
+    "individual_189": 2,
+    "corporate_190": 2,
+    "individual_190": 2,
+    "corporate_191": 2,
+    "individual_191": 2
+  },
+  "assignments": 70,
+  "limits": "Selected ACL sections 187–191. Classifications and charge findings are supplied."
+}

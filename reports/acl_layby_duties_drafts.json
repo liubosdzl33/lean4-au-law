@@ -1,0 +1,411 @@
+{
+  "config": {
+    "source_key": "competition-consumer-act-2010",
+    "version_id": "C2026C00486",
+    "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+    "model": "qwen3:8b",
+    "jobs": {
+      "188_1": {
+        "task": "Screen the writing offence. Name writing_offence.",
+        "inputs": [
+          "supplier_party",
+          "written",
+          "copy_given"
+        ]
+      },
+      "189_2": {
+        "task": "Screen the charge exception. Name charge_exception.",
+        "inputs": [
+          "only_consumer_termination",
+          "only_no_supplier_breach"
+        ]
+      },
+      "190_2": {
+        "task": "Screen the termination exceptions. Name termination_exception.",
+        "inputs": [
+          "consumer_breach",
+          "no_longer_in_trade",
+          "goods_unavailable"
+        ]
+      },
+      "191_1": {
+        "task": "Screen the refund offence. Name refund_offence.",
+        "inputs": [
+          "supplier_party",
+          "terminated_by_party",
+          "all_refundable_amounts_refunded"
+        ]
+      }
+    }
+  },
+  "drafts": {
+    "188_1": {
+      "binding": {
+        "section": "188",
+        "focus": "1",
+        "start": 48,
+        "end": 387,
+        "sha256": "c49805e66206c2f18cd121a8113d1755dd1647b5693e0e16267a89d37a64ff56"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2542.47,
+            "prompt_sha256": "394f8792784d425d3f6825df1804efec7122c45972b801f7eb0f7afe89f8f610",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 407,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 195,
+            "load_duration_ns": 136806722,
+            "input_vocabulary": [
+              "supplier_party",
+              "written",
+              "copy_given"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "writing_offence",
+        "meaning": "true means the supplier is a party to a lay-by agreement and either the agreement is not in writing or a copy is not given to the consumer.",
+        "inputs": [
+          "supplier_party",
+          "written",
+          "copy_given"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "supplier_party",
+              "value": true
+            },
+            {
+              "input": "written",
+              "value": false
+            }
+          ],
+          [
+            {
+              "input": "supplier_party",
+              "value": true
+            },
+            {
+              "input": "copy_given",
+              "value": false
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "Does not model the penalty structure or the distinction between body corporate and non-body corporate entities.",
+          "Does not model the specific context of a 'lay-by agreement'."
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "supplier_party"
+              },
+              {
+                "not": {
+                  "var": "written"
+                }
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "supplier_party"
+              },
+              {
+                "not": {
+                  "var": "copy_given"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 229,
+        "sha256": "ed5de1731bfa652ac02fe4c481165f306ace8a46cfe9f252f036d6af75445f78",
+        "truth_table_rows": 8,
+        "true_rows": 3,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_writing_offence (arg_supplier_party arg_written arg_copy_given : Bool) : Bool :=\n  ((arg_supplier_party && (!arg_written)) || (arg_supplier_party && (!arg_copy_given)))\ntheorem candidate_writing_offence_has_true_case : candidate_writing_offence true false false = true := by decide\ntheorem candidate_writing_offence_has_false_case : candidate_writing_offence false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "189_2": {
+      "binding": {
+        "section": "189",
+        "focus": "2",
+        "start": 283,
+        "end": 465,
+        "sha256": "a3702f373369192b2b93c192e88f7423844be690f25e5834dcd9eb7b6e3f58c8"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2592.92,
+            "prompt_sha256": "aefb462ee57f06f521c199f4d529d97c5abd2e4320fec3aad388e43b0f080fb5",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 340,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 183,
+            "load_duration_ns": 129704085,
+            "input_vocabulary": [
+              "only_consumer_termination",
+              "only_no_supplier_breach"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "charge_exception",
+        "meaning": "true means the termination charge is payable only if the consumer terminates the agreement and the supplier has not breached the agreement",
+        "inputs": [
+          "only_consumer_termination",
+          "only_no_supplier_breach"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "only_consumer_termination",
+              "value": true
+            },
+            {
+              "input": "only_no_supplier_breach",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "Does not model the application of subsection (1) in relation to other conditions",
+          "Does not model the full legal context of the Act",
+          "Does not model the interaction with other subsections or sections"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "only_consumer_termination"
+          },
+          {
+            "var": "only_no_supplier_breach"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 181,
+        "sha256": "0bfa431b19f105963fce506a2c25e79dfde964d72fabbdc68d06d6df962c07c1",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_charge_exception (arg_only_consumer_termination arg_only_no_supplier_breach : Bool) : Bool :=\n  (arg_only_consumer_termination && arg_only_no_supplier_breach)\ntheorem candidate_charge_exception_has_true_case : candidate_charge_exception true true = true := by decide\ntheorem candidate_charge_exception_has_false_case : candidate_charge_exception false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "190_2": {
+      "binding": {
+        "section": "190",
+        "focus": "2",
+        "start": 285,
+        "end": 542,
+        "sha256": "492bb75fb130409bb1c6369881f39f20611c7f770ecdd713cb5bbebf1af7ea9f"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2474.53,
+            "prompt_sha256": "2325ba34ad42c5b45668d11e8152a0e2fbfe1ae066243383532d18ca6172d97c",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 367,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 188,
+            "load_duration_ns": 129199668,
+            "input_vocabulary": [
+              "consumer_breach",
+              "no_longer_in_trade",
+              "goods_unavailable"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "termination_exception",
+        "meaning": "true means the agreement may be terminated despite the obligations in subsection (1)",
+        "inputs": [
+          "consumer_breach",
+          "no_longer_in_trade",
+          "goods_unavailable"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "consumer_breach",
+              "value": true
+            },
+            {
+              "input": "no_longer_in_trade",
+              "value": true
+            },
+            {
+              "input": "goods_unavailable",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L2, L3, L4",
+        "limitations": [
+          "Does not model the legal interpretation of 'breach' or 'no longer engaged in trade'",
+          "Does not model the context of the agreement or the nature of the breach",
+          "Does not model the intent behind the exception clauses"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "consumer_breach"
+          },
+          {
+            "var": "no_longer_in_trade"
+          },
+          {
+            "var": "goods_unavailable"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 38,
+        "end": 256,
+        "sha256": "5db2447a200a8f67d6e9c1ae4e6e8cbcf4c7d09afedd6c527d367bd28d399480",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L2",
+          "L3",
+          "L4"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_termination_exception (arg_consumer_breach arg_no_longer_in_trade arg_goods_unavailable : Bool) : Bool :=\n  (arg_consumer_breach && arg_no_longer_in_trade && arg_goods_unavailable)\ntheorem candidate_termination_exception_has_true_case : candidate_termination_exception true true true = true := by decide\ntheorem candidate_termination_exception_has_false_case : candidate_termination_exception false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "191_1": {
+      "binding": {
+        "section": "191",
+        "focus": "1",
+        "start": 22,
+        "end": 461,
+        "sha256": "35aa3d96c621ac95f3f1aa0c7a5403f1613a8f59007257f8ea6e1697d6e0e8ab"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2076.6,
+            "prompt_sha256": "70c5c27fb245f791e14c029300ebc27911424e289c4b4500a05ac2d1e12534a4",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 426,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 195,
+            "load_duration_ns": 132639215,
+            "input_vocabulary": [
+              "supplier_party",
+              "terminated_by_party",
+              "all_refundable_amounts_refunded"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "refund_offence",
+        "meaning": "true means the supplier has failed to refund all amounts paid by the consumer under the agreement, excluding termination charges, after the agreement was terminated by a party.",
+        "inputs": [
+          "supplier_party",
+          "terminated_by_party",
+          "all_refundable_amounts_refunded"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "supplier_party",
+              "value": true
+            },
+            {
+              "input": "terminated_by_party",
+              "value": true
+            },
+            {
+              "input": "all_refundable_amounts_refunded",
+              "value": false
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "Does not model the penalty amounts or the specific types of termination charges.",
+          "Does not model the legal consequences or the jurisdictional distinctions between body corporates and individuals."
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "supplier_party"
+          },
+          {
+            "var": "terminated_by_party"
+          },
+          {
+            "not": {
+              "var": "all_refundable_amounts_refunded"
+            }
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 329,
+        "sha256": "32cb71f6e748bf5bdd868da0629bce979a77d667ae55288bdd3b0f94c9082dca",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_refund_offence (arg_supplier_party arg_terminated_by_party arg_all_refundable_amounts_refunded : Bool) : Bool :=\n  (arg_supplier_party && arg_terminated_by_party && (!arg_all_refundable_amounts_refunded))\ntheorem candidate_refund_offence_has_true_case : candidate_refund_offence true true false = true := by decide\ntheorem candidate_refund_offence_has_false_case : candidate_refund_offence false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

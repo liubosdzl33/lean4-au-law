@@ -19984,6 +19984,285 @@ theorem acl_recovery_scope_reg_scope_depends_on_section170 :
 theorem acl_recovery_scope_reg_scope_rejecting_assignment :
     acl_recovery_scope_reg_scope false false false false false false false = false := rfl
 
+/- Reviewed on 2026-12-19. Division 2 does not apply to conduct to which Corporations Act section 992A applies. This exclusion does not extend to Division 3.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision D—Miscellaneous / section 187 Application of this Division to certain conduct covered by the Corporations Act.
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 4c5740fd3d56d937dc4a06debb5e59a551a9f3536e43141d2a66913ad566fe04. -/
+def acl_layby_duties_division2_not_excluded (conductCovered992A : Bool) : Bool :=
+  (!conductCovered992A)
+theorem acl_layby_duties_division2_not_excluded_satisfying_assignment :
+    acl_layby_duties_division2_not_excluded false = true := rfl
+theorem acl_layby_duties_division2_not_excluded_depends_on_conductCovered992A :
+    (acl_layby_duties_division2_not_excluded false = true) ∧
+      acl_layby_duties_division2_not_excluded true = false := by constructor <;> rfl
+theorem acl_layby_duties_division2_not_excluded_rejecting_assignment :
+    acl_layby_duties_division2_not_excluded true = false := rfl
+
+/- Reviewed on 2026-12-19. A supplier party to a lay-by agreement meets the screen if it is not written or a copy is not given to the consumer supplied or to be supplied.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Division 3 — Lay ‑ by agreements / section 188 Lay ‑ by agreements must be in writing etc. / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 5c17970a880f18b193abee4b50a35f76709bb8a8325cea48cc8463156f5886b8. -/
+def acl_layby_duties_writing_offence (supplierParty written copyGiven : Bool) : Bool :=
+  (supplierParty && ((!written) || (!copyGiven)))
+theorem acl_layby_duties_writing_offence_satisfying_assignment :
+    acl_layby_duties_writing_offence true false false = true := rfl
+theorem acl_layby_duties_writing_offence_depends_on_supplierParty :
+    (acl_layby_duties_writing_offence false false false = false) ∧
+      acl_layby_duties_writing_offence true false false = true := by constructor <;> rfl
+theorem acl_layby_duties_writing_offence_depends_on_written :
+    (acl_layby_duties_writing_offence true false true = true) ∧
+      acl_layby_duties_writing_offence true true true = false := by constructor <;> rfl
+theorem acl_layby_duties_writing_offence_depends_on_copyGiven :
+    (acl_layby_duties_writing_offence true true false = true) ∧
+      acl_layby_duties_writing_offence true true true = false := by constructor <;> rfl
+theorem acl_layby_duties_writing_offence_rejecting_assignment :
+    acl_layby_duties_writing_offence false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The specified corporate penalty is $30,000.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Division 3 — Lay ‑ by agreements / section 188 Lay ‑ by agreements must be in writing etc. / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 5c17970a880f18b193abee4b50a35f76709bb8a8325cea48cc8463156f5886b8. -/
+def acl_layby_duties_corporate_188 (bodyCorporate : Bool) : Bool :=
+  bodyCorporate
+theorem acl_layby_duties_corporate_188_satisfying_assignment :
+    acl_layby_duties_corporate_188 true = true := rfl
+theorem acl_layby_duties_corporate_188_depends_on_bodyCorporate :
+    (acl_layby_duties_corporate_188 false = false) ∧
+      acl_layby_duties_corporate_188 true = true := by constructor <;> rfl
+theorem acl_layby_duties_corporate_188_rejecting_assignment :
+    acl_layby_duties_corporate_188 false = false := rfl
+
+/- Reviewed on 2026-12-19. The specified non-corporate penalty is $6,000.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Division 3 — Lay ‑ by agreements / section 188 Lay ‑ by agreements must be in writing etc. / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 5c17970a880f18b193abee4b50a35f76709bb8a8325cea48cc8463156f5886b8. -/
+def acl_layby_duties_individual_188 (bodyCorporate : Bool) : Bool :=
+  (!bodyCorporate)
+theorem acl_layby_duties_individual_188_satisfying_assignment :
+    acl_layby_duties_individual_188 false = true := rfl
+theorem acl_layby_duties_individual_188_depends_on_bodyCorporate :
+    (acl_layby_duties_individual_188 false = true) ∧
+      acl_layby_duties_individual_188 true = false := by constructor <;> rfl
+theorem acl_layby_duties_individual_188_rejecting_assignment :
+    acl_layby_duties_individual_188 true = false := rfl
+
+/- Reviewed on 2026-12-19. Subsection 1 does not apply if the charge is payable only on consumer termination and absence of supplier breach. These are terms of the charge.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Division 3 — Lay ‑ by agreements / section 189 Termination charges / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: c72b71dd9dff9b837400f66b06b11c6060b1a8263e09b442b9f2bb1374a1f748. -/
+def acl_layby_duties_charge_exception (onlyConsumerTermination onlyNoSupplierBreach : Bool) : Bool :=
+  (onlyConsumerTermination && onlyNoSupplierBreach)
+theorem acl_layby_duties_charge_exception_satisfying_assignment :
+    acl_layby_duties_charge_exception true true = true := rfl
+theorem acl_layby_duties_charge_exception_depends_on_onlyConsumerTermination :
+    (acl_layby_duties_charge_exception false true = false) ∧
+      acl_layby_duties_charge_exception true true = true := by constructor <;> rfl
+theorem acl_layby_duties_charge_exception_depends_on_onlyNoSupplierBreach :
+    (acl_layby_duties_charge_exception true false = false) ∧
+      acl_layby_duties_charge_exception true true = true := by constructor <;> rfl
+theorem acl_layby_duties_charge_exception_rejecting_assignment :
+    acl_layby_duties_charge_exception false false = false := rfl
+
+/- Reviewed on 2026-12-19. A supplier party meets subsection 1 if the agreement requires a termination charge and subsection 2 does not exclude it.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Division 3 — Lay ‑ by agreements / section 189 Termination charges / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: c72b71dd9dff9b837400f66b06b11c6060b1a8263e09b442b9f2bb1374a1f748. -/
+def acl_layby_duties_charge_offence (supplierParty requiresCharge exception : Bool) : Bool :=
+  (supplierParty && requiresCharge && (!exception))
+theorem acl_layby_duties_charge_offence_satisfying_assignment :
+    acl_layby_duties_charge_offence true true false = true := rfl
+theorem acl_layby_duties_charge_offence_depends_on_supplierParty :
+    (acl_layby_duties_charge_offence false true false = false) ∧
+      acl_layby_duties_charge_offence true true false = true := by constructor <;> rfl
+theorem acl_layby_duties_charge_offence_depends_on_requiresCharge :
+    (acl_layby_duties_charge_offence true false false = false) ∧
+      acl_layby_duties_charge_offence true true false = true := by constructor <;> rfl
+theorem acl_layby_duties_charge_offence_depends_on_exception :
+    (acl_layby_duties_charge_offence true true false = true) ∧
+      acl_layby_duties_charge_offence true true true = false := by constructor <;> rfl
+theorem acl_layby_duties_charge_offence_rejecting_assignment :
+    acl_layby_duties_charge_offence false false false = false := rfl
+
+/- Reviewed on 2026-12-19. A charge provided for by the agreement must not exceed the supplier’s reasonable costs in relation to it. Subsection 2 only disapplies subsection 1.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Division 3 — Lay ‑ by agreements / section 189 Termination charges / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: c72b71dd9dff9b837400f66b06b11c6060b1a8263e09b442b9f2bb1374a1f748. -/
+def acl_layby_duties_excess_charge (supplierParty providesCharge exceedsReasonableCosts : Bool) : Bool :=
+  (supplierParty && providesCharge && exceedsReasonableCosts)
+theorem acl_layby_duties_excess_charge_satisfying_assignment :
+    acl_layby_duties_excess_charge true true true = true := rfl
+theorem acl_layby_duties_excess_charge_depends_on_supplierParty :
+    (acl_layby_duties_excess_charge false true true = false) ∧
+      acl_layby_duties_excess_charge true true true = true := by constructor <;> rfl
+theorem acl_layby_duties_excess_charge_depends_on_providesCharge :
+    (acl_layby_duties_excess_charge true false true = false) ∧
+      acl_layby_duties_excess_charge true true true = true := by constructor <;> rfl
+theorem acl_layby_duties_excess_charge_depends_on_exceedsReasonableCosts :
+    (acl_layby_duties_excess_charge true true false = false) ∧
+      acl_layby_duties_excess_charge true true true = true := by constructor <;> rfl
+theorem acl_layby_duties_excess_charge_rejecting_assignment :
+    acl_layby_duties_excess_charge false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The specified corporate penalty is $30,000.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Division 3 — Lay ‑ by agreements / section 189 Termination charges / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: c72b71dd9dff9b837400f66b06b11c6060b1a8263e09b442b9f2bb1374a1f748. -/
+def acl_layby_duties_corporate_189 (bodyCorporate : Bool) : Bool :=
+  bodyCorporate
+theorem acl_layby_duties_corporate_189_satisfying_assignment :
+    acl_layby_duties_corporate_189 true = true := rfl
+theorem acl_layby_duties_corporate_189_depends_on_bodyCorporate :
+    (acl_layby_duties_corporate_189 false = false) ∧
+      acl_layby_duties_corporate_189 true = true := by constructor <;> rfl
+theorem acl_layby_duties_corporate_189_rejecting_assignment :
+    acl_layby_duties_corporate_189 false = false := rfl
+
+/- Reviewed on 2026-12-19. The specified non-corporate penalty is $6,000.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Division 3 — Lay ‑ by agreements / section 189 Termination charges / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: c72b71dd9dff9b837400f66b06b11c6060b1a8263e09b442b9f2bb1374a1f748. -/
+def acl_layby_duties_individual_189 (bodyCorporate : Bool) : Bool :=
+  (!bodyCorporate)
+theorem acl_layby_duties_individual_189_satisfying_assignment :
+    acl_layby_duties_individual_189 false = true := rfl
+theorem acl_layby_duties_individual_189_depends_on_bodyCorporate :
+    (acl_layby_duties_individual_189 false = true) ∧
+      acl_layby_duties_individual_189 true = false := by constructor <;> rfl
+theorem acl_layby_duties_individual_189_rejecting_assignment :
+    acl_layby_duties_individual_189 true = false := rfl
+
+/- Reviewed on 2026-12-19. Any of consumer breach, supplier no longer in trade or commerce, or goods no longer available excludes subsection 1.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Division 3 — Lay ‑ by agreements / section 190 Termination of lay ‑ by agreements by suppliers / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 61e3947ec0801e13f28354513d83995b4bba3a17793eab05d993647a36652fd9. -/
+def acl_layby_duties_termination_exception (consumerBreach noLongerInTrade goodsUnavailable : Bool) : Bool :=
+  (consumerBreach || noLongerInTrade || goodsUnavailable)
+theorem acl_layby_duties_termination_exception_satisfying_assignment :
+    acl_layby_duties_termination_exception false false true = true := rfl
+theorem acl_layby_duties_termination_exception_depends_on_consumerBreach :
+    (acl_layby_duties_termination_exception false false false = false) ∧
+      acl_layby_duties_termination_exception true false false = true := by constructor <;> rfl
+theorem acl_layby_duties_termination_exception_depends_on_noLongerInTrade :
+    (acl_layby_duties_termination_exception false false false = false) ∧
+      acl_layby_duties_termination_exception false true false = true := by constructor <;> rfl
+theorem acl_layby_duties_termination_exception_depends_on_goodsUnavailable :
+    (acl_layby_duties_termination_exception false false false = false) ∧
+      acl_layby_duties_termination_exception false false true = true := by constructor <;> rfl
+theorem acl_layby_duties_termination_exception_rejecting_assignment :
+    acl_layby_duties_termination_exception false false false = false := rfl
+
+/- Reviewed on 2026-12-19. A supplier party terminating the agreement meets the screen unless a subsection 2 exception applies.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Division 3 — Lay ‑ by agreements / section 190 Termination of lay ‑ by agreements by suppliers / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 61e3947ec0801e13f28354513d83995b4bba3a17793eab05d993647a36652fd9. -/
+def acl_layby_duties_termination_offence (supplierParty supplierTerminates exception : Bool) : Bool :=
+  (supplierParty && supplierTerminates && (!exception))
+theorem acl_layby_duties_termination_offence_satisfying_assignment :
+    acl_layby_duties_termination_offence true true false = true := rfl
+theorem acl_layby_duties_termination_offence_depends_on_supplierParty :
+    (acl_layby_duties_termination_offence false true false = false) ∧
+      acl_layby_duties_termination_offence true true false = true := by constructor <;> rfl
+theorem acl_layby_duties_termination_offence_depends_on_supplierTerminates :
+    (acl_layby_duties_termination_offence true false false = false) ∧
+      acl_layby_duties_termination_offence true true false = true := by constructor <;> rfl
+theorem acl_layby_duties_termination_offence_depends_on_exception :
+    (acl_layby_duties_termination_offence true true false = true) ∧
+      acl_layby_duties_termination_offence true true true = false := by constructor <;> rfl
+theorem acl_layby_duties_termination_offence_rejecting_assignment :
+    acl_layby_duties_termination_offence false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The specified corporate penalty is $30,000.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Division 3 — Lay ‑ by agreements / section 190 Termination of lay ‑ by agreements by suppliers / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 61e3947ec0801e13f28354513d83995b4bba3a17793eab05d993647a36652fd9. -/
+def acl_layby_duties_corporate_190 (bodyCorporate : Bool) : Bool :=
+  bodyCorporate
+theorem acl_layby_duties_corporate_190_satisfying_assignment :
+    acl_layby_duties_corporate_190 true = true := rfl
+theorem acl_layby_duties_corporate_190_depends_on_bodyCorporate :
+    (acl_layby_duties_corporate_190 false = false) ∧
+      acl_layby_duties_corporate_190 true = true := by constructor <;> rfl
+theorem acl_layby_duties_corporate_190_rejecting_assignment :
+    acl_layby_duties_corporate_190 false = false := rfl
+
+/- Reviewed on 2026-12-19. The specified non-corporate penalty is $6,000.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Division 3 — Lay ‑ by agreements / section 190 Termination of lay ‑ by agreements by suppliers / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 61e3947ec0801e13f28354513d83995b4bba3a17793eab05d993647a36652fd9. -/
+def acl_layby_duties_individual_190 (bodyCorporate : Bool) : Bool :=
+  (!bodyCorporate)
+theorem acl_layby_duties_individual_190_satisfying_assignment :
+    acl_layby_duties_individual_190 false = true := rfl
+theorem acl_layby_duties_individual_190_depends_on_bodyCorporate :
+    (acl_layby_duties_individual_190 false = true) ∧
+      acl_layby_duties_individual_190 true = false := by constructor <;> rfl
+theorem acl_layby_duties_individual_190_rejecting_assignment :
+    acl_layby_duties_individual_190 true = false := rfl
+
+/- Reviewed on 2026-12-19. After termination by a party, the supplier must refund all amounts paid by the consumer except a termination charge payable under the agreement.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Division 3 — Lay ‑ by agreements / section 191 Refund of amounts / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: db08158be3f8e280179721620533351e2ebda1e5d2f628ced4a673a156016561. -/
+def acl_layby_duties_refund_offence (supplierParty terminatedByParty allRefundableAmountsRefunded : Bool) : Bool :=
+  (supplierParty && terminatedByParty && (!allRefundableAmountsRefunded))
+theorem acl_layby_duties_refund_offence_satisfying_assignment :
+    acl_layby_duties_refund_offence true true false = true := rfl
+theorem acl_layby_duties_refund_offence_depends_on_supplierParty :
+    (acl_layby_duties_refund_offence false true false = false) ∧
+      acl_layby_duties_refund_offence true true false = true := by constructor <;> rfl
+theorem acl_layby_duties_refund_offence_depends_on_terminatedByParty :
+    (acl_layby_duties_refund_offence true false false = false) ∧
+      acl_layby_duties_refund_offence true true false = true := by constructor <;> rfl
+theorem acl_layby_duties_refund_offence_depends_on_allRefundableAmountsRefunded :
+    (acl_layby_duties_refund_offence true true false = true) ∧
+      acl_layby_duties_refund_offence true true true = false := by constructor <;> rfl
+theorem acl_layby_duties_refund_offence_rejecting_assignment :
+    acl_layby_duties_refund_offence false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The specified corporate penalty is $30,000.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Division 3 — Lay ‑ by agreements / section 191 Refund of amounts / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: db08158be3f8e280179721620533351e2ebda1e5d2f628ced4a673a156016561. -/
+def acl_layby_duties_corporate_191 (bodyCorporate : Bool) : Bool :=
+  bodyCorporate
+theorem acl_layby_duties_corporate_191_satisfying_assignment :
+    acl_layby_duties_corporate_191 true = true := rfl
+theorem acl_layby_duties_corporate_191_depends_on_bodyCorporate :
+    (acl_layby_duties_corporate_191 false = false) ∧
+      acl_layby_duties_corporate_191 true = true := by constructor <;> rfl
+theorem acl_layby_duties_corporate_191_rejecting_assignment :
+    acl_layby_duties_corporate_191 false = false := rfl
+
+/- Reviewed on 2026-12-19. The specified non-corporate penalty is $6,000.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Division 3 — Lay ‑ by agreements / section 191 Refund of amounts / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: db08158be3f8e280179721620533351e2ebda1e5d2f628ced4a673a156016561. -/
+def acl_layby_duties_individual_191 (bodyCorporate : Bool) : Bool :=
+  (!bodyCorporate)
+theorem acl_layby_duties_individual_191_satisfying_assignment :
+    acl_layby_duties_individual_191 false = true := rfl
+theorem acl_layby_duties_individual_191_depends_on_bodyCorporate :
+    (acl_layby_duties_individual_191 false = true) ∧
+      acl_layby_duties_individual_191 true = false := by constructor <;> rfl
+theorem acl_layby_duties_individual_191_rejecting_assignment :
+    acl_layby_duties_individual_191 true = false := rfl
+
 def acl_s3_goods_routes_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
     match inputs with
@@ -31539,5 +31818,197 @@ theorem acl_recovery_scope_reg_scope_input_assignments_are_distinct : (booleanAs
 theorem acl_recovery_scope_reg_scope_input_rows_have_expected_width : (booleanAssignments 7).all (fun row => row.length == 7) = true := booleanAssignments_width_all 7
 theorem acl_recovery_scope_reg_scope_truth_table_true_count : booleanTrueCount acl_recovery_scope_reg_scope_truth_table = 21 := by decide
 theorem acl_recovery_scope_reg_scope_truth_table_false_count : booleanFalseCount acl_recovery_scope_reg_scope_truth_table = 107 := by decide
+
+def acl_layby_duties_division2_not_excluded_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [conductCovered992A] =>
+        acl_layby_duties_division2_not_excluded conductCovered992A
+    | _ => false)
+theorem acl_layby_duties_division2_not_excluded_truth_table_row_count : acl_layby_duties_division2_not_excluded_truth_table.length = 2 := by simp [acl_layby_duties_division2_not_excluded_truth_table, booleanAssignments_length]
+theorem acl_layby_duties_division2_not_excluded_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_layby_duties_division2_not_excluded_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_layby_duties_division2_not_excluded_truth_table_true_count : booleanTrueCount acl_layby_duties_division2_not_excluded_truth_table = 1 := by decide
+theorem acl_layby_duties_division2_not_excluded_truth_table_false_count : booleanFalseCount acl_layby_duties_division2_not_excluded_truth_table = 1 := by decide
+
+def acl_layby_duties_writing_offence_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [supplierParty, written, copyGiven] =>
+        acl_layby_duties_writing_offence supplierParty written copyGiven
+    | _ => false)
+theorem acl_layby_duties_writing_offence_truth_table_row_count : acl_layby_duties_writing_offence_truth_table.length = 8 := by simp [acl_layby_duties_writing_offence_truth_table, booleanAssignments_length]
+theorem acl_layby_duties_writing_offence_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_layby_duties_writing_offence_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_layby_duties_writing_offence_truth_table_true_count : booleanTrueCount acl_layby_duties_writing_offence_truth_table = 3 := by decide
+theorem acl_layby_duties_writing_offence_truth_table_false_count : booleanFalseCount acl_layby_duties_writing_offence_truth_table = 5 := by decide
+
+def acl_layby_duties_corporate_188_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [bodyCorporate] =>
+        acl_layby_duties_corporate_188 bodyCorporate
+    | _ => false)
+theorem acl_layby_duties_corporate_188_truth_table_row_count : acl_layby_duties_corporate_188_truth_table.length = 2 := by simp [acl_layby_duties_corporate_188_truth_table, booleanAssignments_length]
+theorem acl_layby_duties_corporate_188_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_layby_duties_corporate_188_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_layby_duties_corporate_188_truth_table_true_count : booleanTrueCount acl_layby_duties_corporate_188_truth_table = 1 := by decide
+theorem acl_layby_duties_corporate_188_truth_table_false_count : booleanFalseCount acl_layby_duties_corporate_188_truth_table = 1 := by decide
+
+def acl_layby_duties_individual_188_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [bodyCorporate] =>
+        acl_layby_duties_individual_188 bodyCorporate
+    | _ => false)
+theorem acl_layby_duties_individual_188_truth_table_row_count : acl_layby_duties_individual_188_truth_table.length = 2 := by simp [acl_layby_duties_individual_188_truth_table, booleanAssignments_length]
+theorem acl_layby_duties_individual_188_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_layby_duties_individual_188_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_layby_duties_individual_188_truth_table_true_count : booleanTrueCount acl_layby_duties_individual_188_truth_table = 1 := by decide
+theorem acl_layby_duties_individual_188_truth_table_false_count : booleanFalseCount acl_layby_duties_individual_188_truth_table = 1 := by decide
+
+def acl_layby_duties_charge_exception_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [onlyConsumerTermination, onlyNoSupplierBreach] =>
+        acl_layby_duties_charge_exception onlyConsumerTermination onlyNoSupplierBreach
+    | _ => false)
+theorem acl_layby_duties_charge_exception_truth_table_row_count : acl_layby_duties_charge_exception_truth_table.length = 4 := by simp [acl_layby_duties_charge_exception_truth_table, booleanAssignments_length]
+theorem acl_layby_duties_charge_exception_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_layby_duties_charge_exception_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_layby_duties_charge_exception_truth_table_true_count : booleanTrueCount acl_layby_duties_charge_exception_truth_table = 1 := by decide
+theorem acl_layby_duties_charge_exception_truth_table_false_count : booleanFalseCount acl_layby_duties_charge_exception_truth_table = 3 := by decide
+
+def acl_layby_duties_charge_offence_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [supplierParty, requiresCharge, exception] =>
+        acl_layby_duties_charge_offence supplierParty requiresCharge exception
+    | _ => false)
+theorem acl_layby_duties_charge_offence_truth_table_row_count : acl_layby_duties_charge_offence_truth_table.length = 8 := by simp [acl_layby_duties_charge_offence_truth_table, booleanAssignments_length]
+theorem acl_layby_duties_charge_offence_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_layby_duties_charge_offence_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_layby_duties_charge_offence_truth_table_true_count : booleanTrueCount acl_layby_duties_charge_offence_truth_table = 1 := by decide
+theorem acl_layby_duties_charge_offence_truth_table_false_count : booleanFalseCount acl_layby_duties_charge_offence_truth_table = 7 := by decide
+
+def acl_layby_duties_excess_charge_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [supplierParty, providesCharge, exceedsReasonableCosts] =>
+        acl_layby_duties_excess_charge supplierParty providesCharge exceedsReasonableCosts
+    | _ => false)
+theorem acl_layby_duties_excess_charge_truth_table_row_count : acl_layby_duties_excess_charge_truth_table.length = 8 := by simp [acl_layby_duties_excess_charge_truth_table, booleanAssignments_length]
+theorem acl_layby_duties_excess_charge_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_layby_duties_excess_charge_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_layby_duties_excess_charge_truth_table_true_count : booleanTrueCount acl_layby_duties_excess_charge_truth_table = 1 := by decide
+theorem acl_layby_duties_excess_charge_truth_table_false_count : booleanFalseCount acl_layby_duties_excess_charge_truth_table = 7 := by decide
+
+def acl_layby_duties_corporate_189_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [bodyCorporate] =>
+        acl_layby_duties_corporate_189 bodyCorporate
+    | _ => false)
+theorem acl_layby_duties_corporate_189_truth_table_row_count : acl_layby_duties_corporate_189_truth_table.length = 2 := by simp [acl_layby_duties_corporate_189_truth_table, booleanAssignments_length]
+theorem acl_layby_duties_corporate_189_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_layby_duties_corporate_189_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_layby_duties_corporate_189_truth_table_true_count : booleanTrueCount acl_layby_duties_corporate_189_truth_table = 1 := by decide
+theorem acl_layby_duties_corporate_189_truth_table_false_count : booleanFalseCount acl_layby_duties_corporate_189_truth_table = 1 := by decide
+
+def acl_layby_duties_individual_189_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [bodyCorporate] =>
+        acl_layby_duties_individual_189 bodyCorporate
+    | _ => false)
+theorem acl_layby_duties_individual_189_truth_table_row_count : acl_layby_duties_individual_189_truth_table.length = 2 := by simp [acl_layby_duties_individual_189_truth_table, booleanAssignments_length]
+theorem acl_layby_duties_individual_189_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_layby_duties_individual_189_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_layby_duties_individual_189_truth_table_true_count : booleanTrueCount acl_layby_duties_individual_189_truth_table = 1 := by decide
+theorem acl_layby_duties_individual_189_truth_table_false_count : booleanFalseCount acl_layby_duties_individual_189_truth_table = 1 := by decide
+
+def acl_layby_duties_termination_exception_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [consumerBreach, noLongerInTrade, goodsUnavailable] =>
+        acl_layby_duties_termination_exception consumerBreach noLongerInTrade goodsUnavailable
+    | _ => false)
+theorem acl_layby_duties_termination_exception_truth_table_row_count : acl_layby_duties_termination_exception_truth_table.length = 8 := by simp [acl_layby_duties_termination_exception_truth_table, booleanAssignments_length]
+theorem acl_layby_duties_termination_exception_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_layby_duties_termination_exception_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_layby_duties_termination_exception_truth_table_true_count : booleanTrueCount acl_layby_duties_termination_exception_truth_table = 7 := by decide
+theorem acl_layby_duties_termination_exception_truth_table_false_count : booleanFalseCount acl_layby_duties_termination_exception_truth_table = 1 := by decide
+
+def acl_layby_duties_termination_offence_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [supplierParty, supplierTerminates, exception] =>
+        acl_layby_duties_termination_offence supplierParty supplierTerminates exception
+    | _ => false)
+theorem acl_layby_duties_termination_offence_truth_table_row_count : acl_layby_duties_termination_offence_truth_table.length = 8 := by simp [acl_layby_duties_termination_offence_truth_table, booleanAssignments_length]
+theorem acl_layby_duties_termination_offence_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_layby_duties_termination_offence_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_layby_duties_termination_offence_truth_table_true_count : booleanTrueCount acl_layby_duties_termination_offence_truth_table = 1 := by decide
+theorem acl_layby_duties_termination_offence_truth_table_false_count : booleanFalseCount acl_layby_duties_termination_offence_truth_table = 7 := by decide
+
+def acl_layby_duties_corporate_190_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [bodyCorporate] =>
+        acl_layby_duties_corporate_190 bodyCorporate
+    | _ => false)
+theorem acl_layby_duties_corporate_190_truth_table_row_count : acl_layby_duties_corporate_190_truth_table.length = 2 := by simp [acl_layby_duties_corporate_190_truth_table, booleanAssignments_length]
+theorem acl_layby_duties_corporate_190_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_layby_duties_corporate_190_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_layby_duties_corporate_190_truth_table_true_count : booleanTrueCount acl_layby_duties_corporate_190_truth_table = 1 := by decide
+theorem acl_layby_duties_corporate_190_truth_table_false_count : booleanFalseCount acl_layby_duties_corporate_190_truth_table = 1 := by decide
+
+def acl_layby_duties_individual_190_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [bodyCorporate] =>
+        acl_layby_duties_individual_190 bodyCorporate
+    | _ => false)
+theorem acl_layby_duties_individual_190_truth_table_row_count : acl_layby_duties_individual_190_truth_table.length = 2 := by simp [acl_layby_duties_individual_190_truth_table, booleanAssignments_length]
+theorem acl_layby_duties_individual_190_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_layby_duties_individual_190_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_layby_duties_individual_190_truth_table_true_count : booleanTrueCount acl_layby_duties_individual_190_truth_table = 1 := by decide
+theorem acl_layby_duties_individual_190_truth_table_false_count : booleanFalseCount acl_layby_duties_individual_190_truth_table = 1 := by decide
+
+def acl_layby_duties_refund_offence_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [supplierParty, terminatedByParty, allRefundableAmountsRefunded] =>
+        acl_layby_duties_refund_offence supplierParty terminatedByParty allRefundableAmountsRefunded
+    | _ => false)
+theorem acl_layby_duties_refund_offence_truth_table_row_count : acl_layby_duties_refund_offence_truth_table.length = 8 := by simp [acl_layby_duties_refund_offence_truth_table, booleanAssignments_length]
+theorem acl_layby_duties_refund_offence_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_layby_duties_refund_offence_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_layby_duties_refund_offence_truth_table_true_count : booleanTrueCount acl_layby_duties_refund_offence_truth_table = 1 := by decide
+theorem acl_layby_duties_refund_offence_truth_table_false_count : booleanFalseCount acl_layby_duties_refund_offence_truth_table = 7 := by decide
+
+def acl_layby_duties_corporate_191_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [bodyCorporate] =>
+        acl_layby_duties_corporate_191 bodyCorporate
+    | _ => false)
+theorem acl_layby_duties_corporate_191_truth_table_row_count : acl_layby_duties_corporate_191_truth_table.length = 2 := by simp [acl_layby_duties_corporate_191_truth_table, booleanAssignments_length]
+theorem acl_layby_duties_corporate_191_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_layby_duties_corporate_191_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_layby_duties_corporate_191_truth_table_true_count : booleanTrueCount acl_layby_duties_corporate_191_truth_table = 1 := by decide
+theorem acl_layby_duties_corporate_191_truth_table_false_count : booleanFalseCount acl_layby_duties_corporate_191_truth_table = 1 := by decide
+
+def acl_layby_duties_individual_191_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [bodyCorporate] =>
+        acl_layby_duties_individual_191 bodyCorporate
+    | _ => false)
+theorem acl_layby_duties_individual_191_truth_table_row_count : acl_layby_duties_individual_191_truth_table.length = 2 := by simp [acl_layby_duties_individual_191_truth_table, booleanAssignments_length]
+theorem acl_layby_duties_individual_191_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_layby_duties_individual_191_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_layby_duties_individual_191_truth_table_true_count : booleanTrueCount acl_layby_duties_individual_191_truth_table = 1 := by decide
+theorem acl_layby_duties_individual_191_truth_table_false_count : booleanFalseCount acl_layby_duties_individual_191_truth_table = 1 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

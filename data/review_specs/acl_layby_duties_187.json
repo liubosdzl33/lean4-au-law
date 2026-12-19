@@ -1,0 +1,36 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "187",
+  "provision_key": "v3:3ad87d53d9b0d0240e14466c6cb40ebf4ffe24a735fa60e6418bc13c235b7b12",
+  "provision_sha256": "4c5740fd3d56d937dc4a06debb5e59a551a9f3536e43141d2a66913ad566fe04",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "187": {
+      "start": 0,
+      "end": 284,
+      "sha256": "4c5740fd3d56d937dc4a06debb5e59a551a9f3536e43141d2a66913ad566fe04"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_layby_duties_division2_not_excluded",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "conductCovered992A"
+      ],
+      "formula": {
+        "not": {
+          "var": "conductCovered992A"
+        }
+      },
+      "review_note": "Division 2 does not apply to conduct to which Corporations Act section 992A applies. This exclusion does not extend to Division 3.",
+      "passage_ids": [
+        "187"
+      ]
+    }
+  ]
+}

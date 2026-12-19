@@ -804,3 +804,5 @@ import LeanAuLaw.Commonwealth.ConsumerPenalties
 import LeanAuLaw.Commonwealth.ConsumerIndemnity
 import LeanAuLaw.Commonwealth.ActsPowers
 import LeanAuLaw.Victoria.InterpretationPowers
+
+import LeanAuLaw.Victoria.InterpretationReferences

@@ -721,6 +721,12 @@ try {
   await page.getByRole('searchbox', { name: 'Find in this file' }).fill('theorem nextNonHoliday_first');
   await page.getByRole('button', { name: 'Next match' }).click();
   await page.locator('.selected-line').getByText(/theorem nextNonHoliday_first/).waitFor();
+  await page.goto(base + '#/laws/vic-interpretation-of-legislation-act-1984%3A134');
+  await modelLink(page, 'References').click();
+  await page.locator('.source-tabs').getByRole('link', { name: /Victorian interpretation references and service/ }).waitFor();
+  await page.getByRole('searchbox', { name: 'Find in this file' }).fill('theorem prosecution_does_not_remove_punishment_bar');
+  await page.getByRole('button', { name: 'Next match' }).click();
+  await page.locator('.selected-line').getByText(/theorem prosecution_does_not_remove_punishment_bar/).waitFor();
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(base + '#/learn?section=experiment');
   await page.getByRole('heading', { name: 'Test the conditions' }).waitFor();

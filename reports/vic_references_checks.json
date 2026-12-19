@@ -1,0 +1,19 @@
+{
+  "pins_sha256": "c3f2c526ee51a92e4fd3287ba3e927ccf2aad6c4683c010325069b150e1f6c8d",
+  "model_sha256": "f92ea368684d9eb81b6bd675700744a8111ed19875a2b1f97e6238233071dc29",
+  "source_sha256": "c21cc4563c4fde7ce04a7cc94bad6e92627186042e7858df2a253c8ef5a02d7a",
+  "cases": {
+    "46.currentSovereign": 4,
+    "48.victorianReference": 4,
+    "49.postalManner": 64,
+    "49.presumedDelivery": 16,
+    "50.courtRulePower": 16,
+    "51.prosecutionDefault": 4,
+    "51.repeatPunishmentBar": 8,
+    "46.titleReference": 16,
+    "46A.crownStatus": 6,
+    "47.generalOfficeReference": 20
+  },
+  "assignments": 158,
+  "limits": "Selected defaults only. Legal classifications, service facts and contrary findings are supplied."
+}

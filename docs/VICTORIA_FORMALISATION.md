@@ -13,6 +13,9 @@ before reproducing source text.
 
 ## Models
 
+The [references and service model](VIC_INTERPRETATION_REFERENCES.md) covers
+selected defaults in sections 46–51 and records local draft and interaction checks.
+
 The [interpretation powers model](VIC_INTERPRETATION_POWERS.md) extends the
 Victorian interpretation work to selected appointments, delegations and time
 rules. Its checks and local drafting evidence are recorded separately.

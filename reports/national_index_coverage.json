@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "index_sha256": "5b3c18862b7554bb759a6299be79419af8fded7296e7853cf8f589e86ce28304",
-  "supplementary_sha256": "84f7e89b5a97dd22a20322277726877a92f5177e821abc4a0953d8878f9cfdb9",
+  "supplementary_sha256": "1c9c4da3e26ba4c344b29e8f22f109e8852d2a75c31da2404e4d6810db0c43b3",
   "indexed_versions": 57,
-  "supplementary_models": 75,
+  "supplementary_models": 76,
   "jurisdictions": [
     {
       "name": "Commonwealth",
@@ -654,7 +654,7 @@
       "official_url": "https://content.legislation.vic.gov.au/sites/default/files/2026-05/84-10096aa134-authorised.pdf",
       "manifest": "data/manifest_victoria.json",
       "model_path": "LeanAuLaw/Victoria/InterpretationOfLegislationAct1984.lean",
-      "supplementary_models": 1
+      "supplementary_models": 2
     },
     {
       "key": "vic-residential-tenancies-rooming-house-standards-regulations-2023",

@@ -598,5 +598,13 @@
     "model_path": "LeanAuLaw/Victoria/InterpretationPowers.lean",
     "label": "Victorian interpretation powers",
     "short_label": "Powers"
+  },
+  {
+    "source_key": "vic-interpretation-of-legislation-act-1984",
+    "version_id": "134",
+    "source_pins": "data/vic_references_source.json",
+    "model_path": "LeanAuLaw/Victoria/InterpretationReferences.lean",
+    "label": "Victorian interpretation references and service",
+    "short_label": "References"
   }
 ]

@@ -1,0 +1,265 @@
+{
+  "pins": {
+    "base_sha256": "954be92f487b78e2444f5c84a7f6f4da6ec9639eb2cb6118acd8f1fc836eae0f",
+    "source_sha256": "c21cc4563c4fde7ce04a7cc94bad6e92627186042e7858df2a253c8ef5a02d7a",
+    "model": "qwen3:8b"
+  },
+  "attempts": {
+    "49": [
+      {
+        "candidate": {
+          "name": "screen_manner_postal_service",
+          "meaning": "true means the service by post is deemed to be effected under the statutory default",
+          "inputs": [
+            "authorised",
+            "method_permitted",
+            "addressed",
+            "prepaid",
+            "posted",
+            "contrary"
+          ],
+          "any_of": [
+            [
+              {
+                "input": "authorised",
+                "value": true
+              },
+              {
+                "input": "method_permitted",
+                "value": true
+              },
+              {
+                "input": "addressed",
+                "value": true
+              },
+              {
+                "input": "prepaid",
+                "value": true
+              },
+              {
+                "input": "posted",
+                "value": true
+              },
+              {
+                "input": "contrary",
+                "value": false
+              }
+            ]
+          ],
+          "evidence": "L1, L2, L3",
+          "limitations": [
+            "Does not model the specific nature of the document or the recipient's location",
+            "Does not model the legal consequences of failure to meet the conditions",
+            "Does not model the distinction between ordinary post and registered/certified mail"
+          ]
+        },
+        "usage": {
+          "elapsed_ms": 2596.58,
+          "prompt_sha256": "47691dcd512bf6490882500ab601d33537376ff2e64d9d54ffad81a87db1ab3e",
+          "prompt_variant": "boolean-exact-inputs-v1",
+          "prompt_tokens": 904,
+          "prompt_cached_tokens": null,
+          "generated_tokens": 236,
+          "load_duration_ns": 139001066,
+          "input_vocabulary": [
+            "authorised",
+            "method_permitted",
+            "addressed",
+            "prepaid",
+            "posted",
+            "contrary"
+          ]
+        },
+        "evaluation": {
+          "formula": {
+            "and": [
+              {
+                "var": "authorised"
+              },
+              {
+                "var": "method_permitted"
+              },
+              {
+                "var": "addressed"
+              },
+              {
+                "var": "prepaid"
+              },
+              {
+                "var": "posted"
+              },
+              {
+                "not": {
+                  "var": "contrary"
+                }
+              }
+            ]
+          },
+          "evidence": {
+            "start": 0,
+            "end": 127,
+            "sha256": "a0ef3501955ca06dd10a7256c86285f488b97c074730a59dc38aa1da42a22265",
+            "truth_table_rows": 64,
+            "true_rows": 1,
+            "line_ids": [
+              "L1",
+              "L2",
+              "L3"
+            ]
+          },
+          "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_screen_manner_postal_service (arg_authorised arg_method_permitted arg_addressed arg_prepaid arg_posted arg_contrary : Bool) : Bool :=\n  (arg_authorised && arg_method_permitted && arg_addressed && arg_prepaid && arg_posted && (!arg_contrary))\ntheorem candidate_screen_manner_postal_service_has_true_case : candidate_screen_manner_postal_service true true true true true false = true := by decide\ntheorem candidate_screen_manner_postal_service_has_false_case : candidate_screen_manner_postal_service false false false false false false = false := by decide\nend LeanAuLawCandidate\n",
+          "assignments": 64,
+          "disagreements": 0,
+          "witnesses": []
+        }
+      }
+    ],
+    "51": [
+      {
+        "candidate": {
+          "name": "screen_default_liability_to_prosecution_under_multiple_laws",
+          "meaning": "true means the offender is liable to be prosecuted under either or any or all of the laws unless the contrary intention is expressly stated",
+          "inputs": [
+            "multiple_laws",
+            "express_contrary"
+          ],
+          "any_of": [
+            [
+              {
+                "input": "multiple_laws",
+                "value": true
+              },
+              {
+                "input": "express_contrary",
+                "value": false
+              }
+            ],
+            [
+              {
+                "input": "multiple_laws",
+                "value": true
+              },
+              {
+                "input": "express_contrary",
+                "value": false
+              }
+            ]
+          ],
+          "evidence": "L1, L2, L3",
+          "limitations": [
+            "the section does not address the consequences of being prosecuted under multiple laws beyond liability and non-duplication of punishment"
+          ]
+        },
+        "usage": {
+          "elapsed_ms": 1799.24,
+          "prompt_sha256": "1064e350fd68e1bfe6b8aad69159df085b4be8685a1666c4ad3e5e51d39c5178",
+          "prompt_variant": "boolean-exact-inputs-v1",
+          "prompt_tokens": 619,
+          "prompt_cached_tokens": null,
+          "generated_tokens": 162,
+          "load_duration_ns": 132284349,
+          "input_vocabulary": [
+            "multiple_laws",
+            "express_contrary"
+          ]
+        },
+        "error": "name must be a short lowercase identifier"
+      },
+      {
+        "candidate": {
+          "name": "screen_default_liability",
+          "meaning": "true means the offender is liable to be prosecuted under either or any or all of the laws unless the contrary intention is expressly stated",
+          "inputs": [
+            "multiple_laws",
+            "express_contrary"
+          ],
+          "any_of": [
+            [
+              {
+                "input": "multiple_laws",
+                "value": true
+              },
+              {
+                "input": "express_contrary",
+                "value": false
+              }
+            ],
+            [
+              {
+                "input": "multiple_laws",
+                "value": true
+              },
+              {
+                "input": "express_contrary",
+                "value": false
+              }
+            ]
+          ],
+          "evidence": "L1, L2, L3",
+          "limitations": [
+            "the section does not address the consequences of being prosecuted under multiple laws beyond liability and non-duplication of punishment"
+          ]
+        },
+        "usage": {
+          "elapsed_ms": 1657.15,
+          "prompt_sha256": "48af9e3585dce988e7d5ec7ff8e2e0df5acb58a7ed7eab9e1b40a4e4f73345b6",
+          "prompt_variant": "boolean-exact-inputs-v1",
+          "prompt_tokens": 791,
+          "prompt_cached_tokens": null,
+          "generated_tokens": 154,
+          "load_duration_ns": 127925167,
+          "input_vocabulary": [
+            "multiple_laws",
+            "express_contrary"
+          ]
+        },
+        "evaluation": {
+          "formula": {
+            "or": [
+              {
+                "and": [
+                  {
+                    "var": "multiple_laws"
+                  },
+                  {
+                    "not": {
+                      "var": "express_contrary"
+                    }
+                  }
+                ]
+              },
+              {
+                "and": [
+                  {
+                    "var": "multiple_laws"
+                  },
+                  {
+                    "not": {
+                      "var": "express_contrary"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "evidence": {
+            "start": 0,
+            "end": 170,
+            "sha256": "11d76014768c210c6e4c63c487b0122c07eb0f7ad5416acee985bbec9c205f77",
+            "truth_table_rows": 4,
+            "true_rows": 1,
+            "line_ids": [
+              "L1",
+              "L2",
+              "L3"
+            ]
+          },
+          "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_screen_default_liability (arg_multiple_laws arg_express_contrary : Bool) : Bool :=\n  ((arg_multiple_laws && (!arg_express_contrary)) || (arg_multiple_laws && (!arg_express_contrary)))\ntheorem candidate_screen_default_liability_has_true_case : candidate_screen_default_liability true false = true := by decide\ntheorem candidate_screen_default_liability_has_false_case : candidate_screen_default_liability false false = false := by decide\nend LeanAuLawCandidate\n",
+          "assignments": 4,
+          "disagreements": 0,
+          "witnesses": []
+        }
+      }
+    ]
+  }
+}

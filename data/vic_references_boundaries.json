@@ -1,0 +1,15 @@
+{
+  "source_key": "vic-interpretation-of-legislation-act-1984",
+  "version_id": "134",
+  "source_sha256": "c21cc4563c4fde7ce04a7cc94bad6e92627186042e7858df2a253c8ef5a02d7a",
+  "extractor": "pdftotext-layout-whitespace-v1",
+  "section_sha256": {
+    "46": "d64379e1a403e6106fd482e83c82b683161b558e5d0204ca66fedfd1737fe23d",
+    "46A": "b235f094421824899d14fcea88a779951ea22dadd34da377edb3ef45b49d0c90",
+    "47": "cc1c5363fb41c24b25265ee10ee8743bc6ffab20f2b1bd66f8c023a216777e5c",
+    "48": "4ef76ec14918ed888a28704427c04a0f1cc18825bf98e94f939574b5f658040f",
+    "49": "1e84e047c25eb6e38a31d04cd3574f18552f8c571cf550f326bae60023612765",
+    "50": "d4b47717a6663073125b512e349878bf58abb8937c25d717bc4d04e283726479",
+    "51": "aba52ad5f34b6f6ce89bc4379361e884dcde921dffee34145e52fd4b9be28c5d"
+  }
+}

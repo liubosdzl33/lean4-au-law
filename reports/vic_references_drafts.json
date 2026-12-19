@@ -1,0 +1,291 @@
+{
+  "config": {
+    "source_key": "vic-interpretation-of-legislation-act-1984",
+    "version_id": "134",
+    "source_sha256": "c21cc4563c4fde7ce04a7cc94bad6e92627186042e7858df2a253c8ef5a02d7a",
+    "model": "qwen3:8b",
+    "jobs": {
+      "46": {
+        "task": "Screen the default reference to the current Sovereign.",
+        "inputs": [
+          "reference_at_passing",
+          "contrary"
+        ]
+      },
+      "48": {
+        "task": "Screen the default Victorian reference for a local matter.",
+        "inputs": [
+          "local_reference",
+          "contrary"
+        ]
+      },
+      "49": {
+        "task": "Screen the manner of postal service under the statutory default.",
+        "inputs": [
+          "authorised",
+          "method_permitted",
+          "addressed",
+          "prepaid",
+          "posted",
+          "contrary"
+        ]
+      },
+      "51": {
+        "task": "Screen default liability to prosecution under multiple laws.",
+        "inputs": [
+          "multiple_laws",
+          "express_contrary"
+        ]
+      }
+    }
+  },
+  "drafts": {
+    "46": {
+      "binding": {
+        "section": "46",
+        "text_sha256": "524d75d45dd7beb44d215c27bc58ff16bfddb299cc0c3216a1503503369801f3"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1997.65,
+            "prompt_sha256": "d71ded87ed5a078f12d96bec70967cd292b3c7a7dfd97e7e82665eab6eb393d8",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 791,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 167,
+            "load_duration_ns": 132118867,
+            "input_vocabulary": [
+              "reference_at_passing",
+              "contrary"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "screen_default_reference",
+        "meaning": "true means the default reference to the current Sovereign is screened",
+        "inputs": [
+          "reference_at_passing",
+          "contrary"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "reference_at_passing",
+              "value": true
+            },
+            {
+              "input": "contrary",
+              "value": false
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "Does not model the specific historical context of the Sovereign's title",
+          "Does not model the mechanism of how the reference is interpreted in practice",
+          "Does not model the effect of the amendment by No. 25/2023"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "reference_at_passing"
+          },
+          {
+            "not": {
+              "var": "contrary"
+            }
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 232,
+        "sha256": "9a71f31cfaff53dc7bfc5b2aadc4b12714d85a57207c116370fc2b1be4faf648",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_screen_default_reference (arg_reference_at_passing arg_contrary : Bool) : Bool :=\n  (arg_reference_at_passing && (!arg_contrary))\ntheorem candidate_screen_default_reference_has_true_case : candidate_screen_default_reference true false = true := by decide\ntheorem candidate_screen_default_reference_has_false_case : candidate_screen_default_reference false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "48": {
+      "binding": {
+        "section": "48",
+        "text_sha256": "bb9bbb3befca6f7ad042ff1871e9bb0cff4093430832c0d013d6e4da1ac3e0fa"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1789.63,
+            "prompt_sha256": "af293403c9f5fbfd21e008bea4dfa45099a00df9328366cc6ac4a2518365385a",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 425,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 152,
+            "load_duration_ns": 132579035,
+            "input_vocabulary": [
+              "local_reference",
+              "contrary"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "screen_default_victorian_reference",
+        "meaning": "true means the default Victorian reference applies to a local matter",
+        "inputs": [
+          "local_reference",
+          "contrary"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "local_reference",
+              "value": true
+            },
+            {
+              "input": "contrary",
+              "value": false
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "does not model the specific nature of the local matter",
+          "does not model the exact scope of 'locality' or 'jurisdiction'"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "local_reference"
+          },
+          {
+            "not": {
+              "var": "contrary"
+            }
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 140,
+        "sha256": "44cafc5106e9b2ca34b1e119b9714e1b574e6453f58bf69f24b795734ed0e671",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_screen_default_victorian_reference (arg_local_reference arg_contrary : Bool) : Bool :=\n  (arg_local_reference && (!arg_contrary))\ntheorem candidate_screen_default_victorian_reference_has_true_case : candidate_screen_default_victorian_reference true false = true := by decide\ntheorem candidate_screen_default_victorian_reference_has_false_case : candidate_screen_default_victorian_reference false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "49": {
+      "binding": {
+        "section": "49",
+        "text_sha256": "12a493cb7a4f03dd26f968f34aeedb287868e6e8a2a2829109ede27ada9bee8e"
+      },
+      "status": "failed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 4322.59,
+            "prompt_sha256": "cc4b17dfddec7111f8c715c038af98b1da1022d4d8eed37905f51b58c7886a7c",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 865,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 331,
+            "load_duration_ns": 135606351,
+            "input_vocabulary": [
+              "authorised",
+              "method_permitted",
+              "addressed",
+              "prepaid",
+              "posted",
+              "contrary"
+            ]
+          },
+          "error": "input does not affect the predicate: contrary"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 4534.02,
+            "prompt_sha256": "e7853d114853973387d3635d6f618c0bddccc87a4d83085e330790196112254b",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 883,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 337,
+            "load_duration_ns": 135535701,
+            "input_vocabulary": [
+              "authorised",
+              "method_permitted",
+              "addressed",
+              "prepaid",
+              "posted",
+              "contrary"
+            ]
+          },
+          "error": "input does not affect the predicate: contrary"
+        }
+      ]
+    },
+    "51": {
+      "binding": {
+        "section": "51",
+        "text_sha256": "0c47487b0118f605aca738cbacd935f4b2fe6afba5b971a5dd5dbc017fdb972a"
+      },
+      "status": "failed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2228.44,
+            "prompt_sha256": "bad96fcb867fa0ec724bcdc2d735c05620a253e55da414dae9dcd46816c59361",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 587,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 187,
+            "load_duration_ns": 130162334,
+            "input_vocabulary": [
+              "multiple_laws",
+              "express_contrary"
+            ]
+          },
+          "error": "name must be a short lowercase identifier"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2268.93,
+            "prompt_sha256": "4541d8579e97596803d50def6b1f4b75482d574fb2761e5bb1c8b906dd3e8c7e",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 604,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 173,
+            "load_duration_ns": 127626398,
+            "input_vocabulary": [
+              "multiple_laws",
+              "express_contrary"
+            ]
+          },
+          "error": "input does not affect the predicate: express_contrary"
+        }
+      ]
+    }
+  }
+}

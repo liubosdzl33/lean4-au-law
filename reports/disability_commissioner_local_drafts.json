@@ -1,0 +1,930 @@
+{
+  "model": "qwen3:8b",
+  "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+  "drafts": {
+    "appointment": {
+      "binding": {
+        "source_key": "disability-discrimination-act-1992",
+        "version_id": "C2026C00456",
+        "source_sha256": "1469aedd869583d7deec553c860748e4074d76dbf84775c0d4763d24dd45a2d6",
+        "provision_key": "v3:f2137d4988dd52d8fbb65319fe32a3eb82288ce88b7e0568ba36f1ce2e4cc236",
+        "section": "113",
+        "focus": "",
+        "start": 0,
+        "end": 789,
+        "excerpt_sha256": "7be60d6118a854dc1b03655cdeeaedf2dd22326953c756ea34278eba9a73c87e"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "candidate": {
+            "name": "governor_general_appoints",
+            "meaning": "true means the Governor-General appoints the Disability Discrimination Commissioner",
+            "inputs": [
+              "appointed_by_gg",
+              "qualified",
+              "merit",
+              "advertised",
+              "incumbent",
+              "previous_113"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "appointed_by_gg",
+                  "value": true
+                },
+                {
+                  "input": "qualified",
+                  "value": true
+                },
+                {
+                  "input": "merit",
+                  "value": true
+                },
+                {
+                  "input": "advertised",
+                  "value": true
+                },
+                {
+                  "input": "incumbent",
+                  "value": false
+                },
+                {
+                  "input": "previous_113",
+                  "value": false
+                }
+              ],
+              [
+                {
+                  "input": "appointed_by_gg",
+                  "value": true
+                },
+                {
+                  "input": "qualified",
+                  "value": true
+                },
+                {
+                  "input": "merit",
+                  "value": true
+                },
+                {
+                  "input": "advertised",
+                  "value": false
+                },
+                {
+                  "input": "incumbent",
+                  "value": true
+                },
+                {
+                  "input": "previous_113",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L2, L3, L4",
+            "limitations": [
+              "Does not model the legal consequences of the appointment",
+              "Does not model the Minister's satisfaction process",
+              "Does not model the nature of the qualifications",
+              "Does not model the definition of 'merit-based' process"
+            ]
+          },
+          "usage": {
+            "elapsed_ms": 4145.19,
+            "prompt_sha256": "dbecaf36b940ac390b868e81aefd9a3d5115cd42c80f1ba75d4b1412dbac124e",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 540,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 330,
+            "load_duration_ns": 131635500,
+            "input_vocabulary": [
+              "appointed_by_gg",
+              "qualified",
+              "merit",
+              "advertised",
+              "incumbent",
+              "previous_113"
+            ]
+          },
+          "evaluation": {
+            "formula": {
+              "or": [
+                {
+                  "and": [
+                    {
+                      "var": "appointed_by_gg"
+                    },
+                    {
+                      "var": "qualified"
+                    },
+                    {
+                      "var": "merit"
+                    },
+                    {
+                      "var": "advertised"
+                    },
+                    {
+                      "not": {
+                        "var": "incumbent"
+                      }
+                    },
+                    {
+                      "not": {
+                        "var": "previous_113"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "and": [
+                    {
+                      "var": "appointed_by_gg"
+                    },
+                    {
+                      "var": "qualified"
+                    },
+                    {
+                      "var": "merit"
+                    },
+                    {
+                      "not": {
+                        "var": "advertised"
+                      }
+                    },
+                    {
+                      "var": "incumbent"
+                    },
+                    {
+                      "var": "previous_113"
+                    }
+                  ]
+                }
+              ]
+            },
+            "evidence": {
+              "start": 43,
+              "end": 370,
+              "sha256": "bfdd7a8f58534a6ce951c56c97e3d0e391c9d8a9db8b5251725dcb996066aae5",
+              "truth_table_rows": 64,
+              "true_rows": 2,
+              "line_ids": [
+                "L2",
+                "L3",
+                "L4"
+              ]
+            },
+            "assignments": 64,
+            "disagreements": [
+              {
+                "inputs": {
+                  "appointed_by_gg": true,
+                  "qualified": true,
+                  "merit": false,
+                  "advertised": false,
+                  "incumbent": true,
+                  "previous_113": true
+                },
+                "draft": false,
+                "reference": true
+              },
+              {
+                "inputs": {
+                  "appointed_by_gg": true,
+                  "qualified": true,
+                  "merit": false,
+                  "advertised": true,
+                  "incumbent": true,
+                  "previous_113": true
+                },
+                "draft": false,
+                "reference": true
+              },
+              {
+                "inputs": {
+                  "appointed_by_gg": true,
+                  "qualified": true,
+                  "merit": true,
+                  "advertised": true,
+                  "incumbent": false,
+                  "previous_113": true
+                },
+                "draft": false,
+                "reference": true
+              },
+              {
+                "inputs": {
+                  "appointed_by_gg": true,
+                  "qualified": true,
+                  "merit": true,
+                  "advertised": true,
+                  "incumbent": true,
+                  "previous_113": false
+                },
+                "draft": false,
+                "reference": true
+              },
+              {
+                "inputs": {
+                  "appointed_by_gg": true,
+                  "qualified": true,
+                  "merit": true,
+                  "advertised": true,
+                  "incumbent": true,
+                  "previous_113": true
+                },
+                "draft": false,
+                "reference": true
+              }
+            ]
+          }
+        },
+        {
+          "candidate": {
+            "name": "governor_general_appoints",
+            "meaning": "true means the Governor-General appoints the Disability Discrimination Commissioner",
+            "inputs": [
+              "appointed_by_gg",
+              "qualified",
+              "merit",
+              "advertised",
+              "incumbent",
+              "previous_113"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "appointed_by_gg",
+                  "value": true
+                },
+                {
+                  "input": "qualified",
+                  "value": true
+                },
+                {
+                  "input": "merit",
+                  "value": true
+                },
+                {
+                  "input": "advertised",
+                  "value": true
+                },
+                {
+                  "input": "incumbent",
+                  "value": false
+                },
+                {
+                  "input": "previous_113",
+                  "value": false
+                }
+              ],
+              [
+                {
+                  "input": "appointed_by_gg",
+                  "value": true
+                },
+                {
+                  "input": "qualified",
+                  "value": true
+                },
+                {
+                  "input": "merit",
+                  "value": true
+                },
+                {
+                  "input": "advertised",
+                  "value": false
+                },
+                {
+                  "input": "incumbent",
+                  "value": true
+                },
+                {
+                  "input": "previous_113",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L2, L3, L4",
+            "limitations": [
+              "Does not model the legal consequences of the appointment",
+              "Does not model the Minister's satisfaction process",
+              "Does not model the nature of the qualifications",
+              "Does not model the definition of 'merit-based' process"
+            ]
+          },
+          "usage": {
+            "elapsed_ms": 3608.21,
+            "prompt_sha256": "c97381e0c77eeded8d7b4aa0b803c3f77659358375de392fb26b092d06931536",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 1059,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 319,
+            "load_duration_ns": 137575426,
+            "input_vocabulary": [
+              "appointed_by_gg",
+              "qualified",
+              "merit",
+              "advertised",
+              "incumbent",
+              "previous_113"
+            ]
+          },
+          "evaluation": {
+            "formula": {
+              "or": [
+                {
+                  "and": [
+                    {
+                      "var": "appointed_by_gg"
+                    },
+                    {
+                      "var": "qualified"
+                    },
+                    {
+                      "var": "merit"
+                    },
+                    {
+                      "var": "advertised"
+                    },
+                    {
+                      "not": {
+                        "var": "incumbent"
+                      }
+                    },
+                    {
+                      "not": {
+                        "var": "previous_113"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "and": [
+                    {
+                      "var": "appointed_by_gg"
+                    },
+                    {
+                      "var": "qualified"
+                    },
+                    {
+                      "var": "merit"
+                    },
+                    {
+                      "not": {
+                        "var": "advertised"
+                      }
+                    },
+                    {
+                      "var": "incumbent"
+                    },
+                    {
+                      "var": "previous_113"
+                    }
+                  ]
+                }
+              ]
+            },
+            "evidence": {
+              "start": 43,
+              "end": 370,
+              "sha256": "bfdd7a8f58534a6ce951c56c97e3d0e391c9d8a9db8b5251725dcb996066aae5",
+              "truth_table_rows": 64,
+              "true_rows": 2,
+              "line_ids": [
+                "L2",
+                "L3",
+                "L4"
+              ]
+            },
+            "assignments": 64,
+            "disagreements": [
+              {
+                "inputs": {
+                  "appointed_by_gg": true,
+                  "qualified": true,
+                  "merit": false,
+                  "advertised": false,
+                  "incumbent": true,
+                  "previous_113": true
+                },
+                "draft": false,
+                "reference": true
+              },
+              {
+                "inputs": {
+                  "appointed_by_gg": true,
+                  "qualified": true,
+                  "merit": false,
+                  "advertised": true,
+                  "incumbent": true,
+                  "previous_113": true
+                },
+                "draft": false,
+                "reference": true
+              },
+              {
+                "inputs": {
+                  "appointed_by_gg": true,
+                  "qualified": true,
+                  "merit": true,
+                  "advertised": true,
+                  "incumbent": false,
+                  "previous_113": true
+                },
+                "draft": false,
+                "reference": true
+              },
+              {
+                "inputs": {
+                  "appointed_by_gg": true,
+                  "qualified": true,
+                  "merit": true,
+                  "advertised": true,
+                  "incumbent": true,
+                  "previous_113": false
+                },
+                "draft": false,
+                "reference": true
+              },
+              {
+                "inputs": {
+                  "appointed_by_gg": true,
+                  "qualified": true,
+                  "merit": true,
+                  "advertised": true,
+                  "incumbent": true,
+                  "previous_113": true
+                },
+                "draft": false,
+                "reference": true
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "termination": {
+      "binding": {
+        "source_key": "disability-discrimination-act-1992",
+        "version_id": "C2026C00456",
+        "source_sha256": "1469aedd869583d7deec553c860748e4074d76dbf84775c0d4763d24dd45a2d6",
+        "provision_key": "v3:b6f1335ed2e134e9088807c1ea543ad82551ecbe0ca35486e662feae8ce5b5ec",
+        "section": "119",
+        "focus": "1",
+        "start": 31,
+        "end": 254,
+        "excerpt_sha256": "fb8157f1be3bd166c2eeaf11e26bce0c0771d7b155d4e48793f22c645061eb79"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "candidate": {
+            "name": "termination_for_misbehaviour_or_disability",
+            "meaning": "true means the Governor-General may terminate the appointment for misbehaviour or disability causing inability to perform the inherent requirements of the office.",
+            "inputs": [
+              "misbehaviour",
+              "disability_incapacity"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "misbehaviour",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "disability_incapacity",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3",
+            "limitations": [
+              "does not model the specific nature of the disability or misbehaviour",
+              "does not model the process or criteria for determining misbehaviour or disability",
+              "does not model the inherent requirements of the office"
+            ]
+          },
+          "usage": {
+            "elapsed_ms": 2122.33,
+            "prompt_sha256": "0a1f7190f3b8798f5bda8415663938897cb032d5afa51711bdf8ccede7c2da87",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 369,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 193,
+            "load_duration_ns": 139691371,
+            "input_vocabulary": [
+              "misbehaviour",
+              "disability_incapacity"
+            ]
+          },
+          "evaluation": {
+            "formula": {
+              "or": [
+                {
+                  "var": "misbehaviour"
+                },
+                {
+                  "var": "disability_incapacity"
+                }
+              ]
+            },
+            "evidence": {
+              "start": 0,
+              "end": 222,
+              "sha256": "5e306c941ff154a90e7e02960c770d9084888a03c0ba9ed7ab007becd19278bd",
+              "truth_table_rows": 4,
+              "true_rows": 3,
+              "line_ids": [
+                "L1",
+                "L2",
+                "L3"
+              ]
+            },
+            "assignments": 4,
+            "disagreements": []
+          }
+        }
+      ]
+    },
+    "delegation": {
+      "binding": {
+        "source_key": "disability-discrimination-act-1992",
+        "version_id": "C2026C00456",
+        "source_sha256": "1469aedd869583d7deec553c860748e4074d76dbf84775c0d4763d24dd45a2d6",
+        "provision_key": "v3:bf38f25b9e2d9769717ac488cb2658e1729151ef8758a9e47596ef64ac8dd21c",
+        "section": "121",
+        "focus": "2",
+        "start": 458,
+        "end": 725,
+        "excerpt_sha256": "1284994e18c4d1e677c9b82b94464312a35b034c04326fce4798a5afb28cc45a"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "candidate": {
+            "name": "can_delegate_powers",
+            "meaning": "true means the Commissioner has the authority to delegate powers under the Act",
+            "inputs": [
+              "signed",
+              "eligible_recipient",
+              "approved",
+              "act_power"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "signed",
+                  "value": true
+                },
+                {
+                  "input": "eligible_recipient",
+                  "value": true
+                },
+                {
+                  "input": "approved",
+                  "value": true
+                },
+                {
+                  "input": "act_power",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3",
+            "limitations": [
+              "does not model the specific nature of the powers being delegated",
+              "does not model the scope of the delegation",
+              "does not model the legal consequences of delegation"
+            ]
+          },
+          "usage": {
+            "elapsed_ms": 2153.26,
+            "prompt_sha256": "ff4a589ebef8e1dea891ccac9d85ff83853aeed623c520ea79090f56e82c4d80",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 391,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 181,
+            "load_duration_ns": 138866222,
+            "input_vocabulary": [
+              "signed",
+              "eligible_recipient",
+              "approved",
+              "act_power"
+            ]
+          },
+          "evaluation": {
+            "formula": {
+              "and": [
+                {
+                  "var": "signed"
+                },
+                {
+                  "var": "eligible_recipient"
+                },
+                {
+                  "var": "approved"
+                },
+                {
+                  "var": "act_power"
+                }
+              ]
+            },
+            "evidence": {
+              "start": 0,
+              "end": 166,
+              "sha256": "28e8aa81796144650ce0c23ef3d7962a75508d53b1498f9cb4e2ab9d8de0ca17",
+              "truth_table_rows": 16,
+              "true_rows": 1,
+              "line_ids": [
+                "L1",
+                "L2",
+                "L3"
+              ]
+            },
+            "assignments": 16,
+            "disagreements": []
+          }
+        }
+      ]
+    },
+    "outside_employment": {
+      "binding": {
+        "source_key": "disability-discrimination-act-1992",
+        "version_id": "C2026C00456",
+        "source_sha256": "1469aedd869583d7deec553c860748e4074d76dbf84775c0d4763d24dd45a2d6",
+        "provision_key": "v3:be431142f73782878a81b99c0e0408df1c65c314ba2a7599e5d31dbd3c9af577",
+        "section": "117",
+        "focus": "",
+        "start": 0,
+        "end": 167,
+        "excerpt_sha256": "7e42021c418b026aefad0e57890579d01fd2ad4f57fa38873dd3c1ce6f2e9a78"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "candidate": {
+            "name": "screen_absence_of_prohibition",
+            "meaning": "true means the Commissioner is allowed to engage in paid employment outside the duties of the office of Commissioner without the Minister's approval.",
+            "inputs": [
+              "paid_employment",
+              "outside_duties",
+              "approved"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "paid_employment",
+                  "value": true
+                },
+                {
+                  "input": "outside_duties",
+                  "value": true
+                },
+                {
+                  "input": "approved",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "paid_employment",
+                  "value": true
+                },
+                {
+                  "input": "outside_duties",
+                  "value": true
+                },
+                {
+                  "input": "approved",
+                  "value": false
+                }
+              ],
+              [
+                {
+                  "input": "paid_employment",
+                  "value": true
+                },
+                {
+                  "input": "outside_duties",
+                  "value": false
+                },
+                {
+                  "input": "approved",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "paid_employment",
+                  "value": true
+                },
+                {
+                  "input": "outside_duties",
+                  "value": false
+                },
+                {
+                  "input": "approved",
+                  "value": false
+                }
+              ]
+            ],
+            "evidence": "L1, L2",
+            "limitations": [
+              "The text does not model the legal obligation to seek approval, only the prohibition on engaging in paid employment outside duties without it."
+            ]
+          },
+          "usage": {
+            "elapsed_ms": 2771.86,
+            "prompt_sha256": "7fe249fc9b8865f9493ce5af28deaad892674fe278e818e9fb32022c81252ac8",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 358,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 257,
+            "load_duration_ns": 127382480,
+            "input_vocabulary": [
+              "paid_employment",
+              "outside_duties",
+              "approved"
+            ]
+          },
+          "error": "input does not affect the predicate: outside_duties"
+        },
+        {
+          "candidate": {
+            "name": "screen_absence_of_prohibition",
+            "meaning": "true means the Commissioner is allowed to engage in paid employment outside the duties of the office of Commissioner without the Minister's approval.",
+            "inputs": [
+              "paid_employment",
+              "outside_duties",
+              "approved"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "paid_employment",
+                  "value": true
+                },
+                {
+                  "input": "outside_duties",
+                  "value": true
+                },
+                {
+                  "input": "approved",
+                  "value": false
+                }
+              ],
+              [
+                {
+                  "input": "paid_employment",
+                  "value": true
+                },
+                {
+                  "input": "outside_duties",
+                  "value": false
+                },
+                {
+                  "input": "approved",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2",
+            "limitations": [
+              "The text does not model the legal obligation to seek approval, only the prohibition on engaging in paid employment outside duties without it."
+            ]
+          },
+          "usage": {
+            "elapsed_ms": 2658.9,
+            "prompt_sha256": "232b45527476ad37e52f1078392e12182820de5f6ad416908936bd54ea908a7b",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 640,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 181,
+            "load_duration_ns": 131459290,
+            "input_vocabulary": [
+              "paid_employment",
+              "outside_duties",
+              "approved"
+            ]
+          },
+          "evaluation": {
+            "formula": {
+              "or": [
+                {
+                  "and": [
+                    {
+                      "var": "paid_employment"
+                    },
+                    {
+                      "var": "outside_duties"
+                    },
+                    {
+                      "not": {
+                        "var": "approved"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "and": [
+                    {
+                      "var": "paid_employment"
+                    },
+                    {
+                      "not": {
+                        "var": "outside_duties"
+                      }
+                    },
+                    {
+                      "var": "approved"
+                    }
+                  ]
+                }
+              ]
+            },
+            "evidence": {
+              "start": 0,
+              "end": 167,
+              "sha256": "7e42021c418b026aefad0e57890579d01fd2ad4f57fa38873dd3c1ce6f2e9a78",
+              "truth_table_rows": 8,
+              "true_rows": 2,
+              "line_ids": [
+                "L1",
+                "L2"
+              ]
+            },
+            "assignments": 8,
+            "disagreements": [
+              {
+                "inputs": {
+                  "paid_employment": false,
+                  "outside_duties": false,
+                  "approved": false
+                },
+                "draft": false,
+                "reference": true
+              },
+              {
+                "inputs": {
+                  "paid_employment": false,
+                  "outside_duties": false,
+                  "approved": true
+                },
+                "draft": false,
+                "reference": true
+              },
+              {
+                "inputs": {
+                  "paid_employment": false,
+                  "outside_duties": true,
+                  "approved": false
+                },
+                "draft": false,
+                "reference": true
+              },
+              {
+                "inputs": {
+                  "paid_employment": false,
+                  "outside_duties": true,
+                  "approved": true
+                },
+                "draft": false,
+                "reference": true
+              },
+              {
+                "inputs": {
+                  "paid_employment": true,
+                  "outside_duties": false,
+                  "approved": false
+                },
+                "draft": false,
+                "reference": true
+              },
+              {
+                "inputs": {
+                  "paid_employment": true,
+                  "outside_duties": true,
+                  "approved": false
+                },
+                "draft": true,
+                "reference": false
+              },
+              {
+                "inputs": {
+                  "paid_employment": true,
+                  "outside_duties": true,
+                  "approved": true
+                },
+                "draft": false,
+                "reference": true
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

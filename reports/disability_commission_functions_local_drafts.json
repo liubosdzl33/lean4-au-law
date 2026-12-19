@@ -1,0 +1,295 @@
+{
+  "model": "qwen3:8b",
+  "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+  "drafts": {
+    "examination": {
+      "binding": {
+        "source_key": "disability-discrimination-act-1992",
+        "version_id": "C2026C00456",
+        "source_sha256": "1469aedd869583d7deec553c860748e4074d76dbf84775c0d4763d24dd45a2d6",
+        "provision_key": "v3:52d8ae1d4d09b05477fe065570771f5a7d086816b62622a756596d17475c2df2",
+        "section": "67",
+        "focus": "",
+        "start": 0,
+        "end": 2224,
+        "excerpt_sha256": "8010e825d943ba5254cd58c3aaa2f1d9096f1775d505fb53adbfafbcd37fcff4"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "candidate": {
+            "name": "examine_enactments",
+            "meaning": "true means the Commission is required to examine enactments and proposed enactments for consistency with the objects of the Act when requested by the Minister",
+            "inputs": [
+              "enactment",
+              "proposed",
+              "minister_requested",
+              "purpose"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "enactment",
+                  "value": true
+                },
+                {
+                  "input": "purpose",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "proposed",
+                  "value": true
+                },
+                {
+                  "input": "minister_requested",
+                  "value": true
+                },
+                {
+                  "input": "purpose",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L9",
+            "limitations": [
+              "does not model the exclusion of special measures under subsection 45(1)",
+              "does not model the note in L15 about special measures"
+            ]
+          },
+          "usage": {
+            "elapsed_ms": 2387.47,
+            "prompt_sha256": "f26a323f84410ef4d3383fdb38aa82bf5a28ad7581fa8d8be129f9cf320f2558",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 844,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 205,
+            "load_duration_ns": 136013233,
+            "input_vocabulary": [
+              "enactment",
+              "proposed",
+              "minister_requested",
+              "purpose"
+            ]
+          },
+          "evaluation": {
+            "formula": {
+              "or": [
+                {
+                  "and": [
+                    {
+                      "var": "enactment"
+                    },
+                    {
+                      "var": "purpose"
+                    }
+                  ]
+                },
+                {
+                  "and": [
+                    {
+                      "var": "proposed"
+                    },
+                    {
+                      "var": "minister_requested"
+                    },
+                    {
+                      "var": "purpose"
+                    }
+                  ]
+                }
+              ]
+            },
+            "evidence": {
+              "start": 634,
+              "end": 948,
+              "sha256": "faaf20a65b16e15abbc80b2384f4bc4ce1eded1664e157201347206ef599ab32",
+              "truth_table_rows": 16,
+              "true_rows": 5
+            },
+            "assignments": 16,
+            "disagreements": []
+          }
+        }
+      ]
+    },
+    "intervention": {
+      "binding": {
+        "source_key": "disability-discrimination-act-1992",
+        "version_id": "C2026C00456",
+        "source_sha256": "1469aedd869583d7deec553c860748e4074d76dbf84775c0d4763d24dd45a2d6",
+        "provision_key": "v3:52d8ae1d4d09b05477fe065570771f5a7d086816b62622a756596d17475c2df2",
+        "section": "67",
+        "focus": "",
+        "start": 0,
+        "end": 2224,
+        "excerpt_sha256": "8010e825d943ba5254cd58c3aaa2f1d9096f1775d505fb53adbfafbcd37fcff4"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "candidate": {
+            "name": "intervene_in_proceedings",
+            "meaning": "true means the Commission thinks it appropriate to do so, with the leave of the court hearing the proceedings and subject to any conditions imposed by the court",
+            "inputs": [
+              "appropriate",
+              "court_leave",
+              "conditions_satisfied",
+              "discrimination_proceedings"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "appropriate",
+                  "value": true
+                },
+                {
+                  "input": "court_leave",
+                  "value": true
+                },
+                {
+                  "input": "conditions_satisfied",
+                  "value": true
+                },
+                {
+                  "input": "discrimination_proceedings",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L12",
+            "limitations": [
+              "the Commission's discretion in determining appropriateness is not modeled",
+              "the nature and scope of court conditions are not modeled",
+              "the process for obtaining court leave is not modeled"
+            ]
+          },
+          "usage": {
+            "elapsed_ms": 2643.15,
+            "prompt_sha256": "c983e28ea8bf2d04dd5e75b3a90a45c20d49aa2ba2691d2235c1a14afe9e1826",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 842,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 207,
+            "load_duration_ns": 130058398,
+            "input_vocabulary": [
+              "appropriate",
+              "court_leave",
+              "conditions_satisfied",
+              "discrimination_proceedings"
+            ]
+          },
+          "evaluation": {
+            "formula": {
+              "and": [
+                {
+                  "var": "appropriate"
+                },
+                {
+                  "var": "court_leave"
+                },
+                {
+                  "var": "conditions_satisfied"
+                },
+                {
+                  "var": "discrimination_proceedings"
+                }
+              ]
+            },
+            "evidence": {
+              "start": 1372,
+              "end": 1627,
+              "sha256": "7b0784928e722adef99dd257953c5a2154e6bb47ea16ff6fd76ee3fe49fa616b",
+              "truth_table_rows": 16,
+              "true_rows": 1
+            },
+            "assignments": 16,
+            "disagreements": []
+          }
+        }
+      ]
+    },
+    "special_measures": {
+      "binding": {
+        "source_key": "disability-discrimination-act-1992",
+        "version_id": "C2026C00456",
+        "source_sha256": "1469aedd869583d7deec553c860748e4074d76dbf84775c0d4763d24dd45a2d6",
+        "provision_key": "v3:52d8ae1d4d09b05477fe065570771f5a7d086816b62622a756596d17475c2df2",
+        "section": "67",
+        "focus": "2",
+        "start": 1904,
+        "end": 2224,
+        "excerpt_sha256": "a7087b077ba35a830b3c77114777cfb9d8ae5eb092e8c6e3417e28519b50f7e3"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "candidate": {
+            "name": "special_measures_only_reason",
+            "meaning": "true means the provision is included solely for the purpose referred to in subsection 45(1) (special measures)",
+            "inputs": [
+              "special_measures_only_reason",
+              "other_sufficient_ground"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "special_measures_only_reason",
+                  "value": false
+                },
+                {
+                  "input": "other_sufficient_ground",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1",
+            "limitations": [
+              "the absence of other sufficient grounds is not modeled",
+              "the presence of other sufficient grounds is not modeled",
+              "the interpretation of 'special measures' is not modeled",
+              "the interpretation of 'inconsistent with the Act's objects' is not modeled"
+            ]
+          },
+          "usage": {
+            "elapsed_ms": 2761.22,
+            "prompt_sha256": "79dc5954d25001c232ea07f58fce0cdfddb23ce6dd125e9cf4d0ecf9a49fb16b",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 405,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 179,
+            "load_duration_ns": 126315896,
+            "input_vocabulary": [
+              "special_measures_only_reason",
+              "other_sufficient_ground"
+            ]
+          },
+          "evaluation": {
+            "formula": {
+              "and": [
+                {
+                  "not": {
+                    "var": "special_measures_only_reason"
+                  }
+                },
+                {
+                  "var": "other_sufficient_ground"
+                }
+              ]
+            },
+            "evidence": {
+              "start": 0,
+              "end": 320,
+              "sha256": "a7087b077ba35a830b3c77114777cfb9d8ae5eb092e8c6e3417e28519b50f7e3",
+              "truth_table_rows": 4,
+              "true_rows": 1
+            },
+            "assignments": 4,
+            "disagreements": []
+          }
+        }
+      ]
+    }
+  }
+}

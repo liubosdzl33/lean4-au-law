@@ -1,0 +1,14 @@
+{
+  "model_sha256": "b64eaeeece1204078e6afc3c533eb6e216f506fcb90aece786c96e9c93d53522",
+  "pins_sha256": "7a412c4e94240d97160b7df867d0c62bd28fd430e214ef38c25f0c3bcb76ca68",
+  "cases_sha256": "05e976ceddddf6efb1905e7b5272258ec3ef85e368ec7bd03b2bdb7919b7182b",
+  "counts": {
+    "shortTitle1": 1,
+    "commencement2": 8,
+    "eliminationObject3A": 13,
+    "equalityObject3B": 2,
+    "recognitionObject3C": 2
+  },
+  "total": 26,
+  "limits": "Commencement dates require the assent and proclamation record. Objects do not independently establish liability."
+}

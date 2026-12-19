@@ -536,3 +536,54 @@ records three Qwen3 8B tasks. Compensation and ministerial comments
 matched their reference tables. Jurisdiction disagreed on two assignments
 in both attempts. Recorded inference used 1,781 prompt tokens and
 731 generated tokens over 8.525 seconds. Cached-token counts were unavailable.
+
+## Commissioner and Commission functions
+
+The [Commissioner model](../LeanAuLaw/Commonwealth/DisabilityCommissioner.lean)
+covers selected rules in sections 113–121. Appointment requires the
+Minister's qualification finding. The immediate-incumbent exception
+removes only the merit and advertising requirement. The model includes
+the cumulative seven-year limit, remuneration source, leave, outside
+employment, resignation, termination, acting appointments and delegation.
+Statutory time quantities and the effect of the Remuneration Tribunal Act
+require separate assessment.
+
+The [Commission functions model](../LeanAuLaw/Commonwealth/DisabilityCommissionFunctions.lean)
+screens section 67(1)(c)–(m) and the special-measures limitation in
+section 67(2). Powers under section 55 and findings about special
+measures under section 45 remain separate.
+
+The [Commissioner checks](../reports/disability_commissioner_checks.json)
+cover 242 cases. The [function checks](../reports/disability_commission_functions_checks.json)
+cover 110 cases. The Commissioner drafts matched two of four reference
+tables, with disagreements on appointment and outside employment.
+All three function drafts matched their reference tables. Recorded
+Qwen3 8B inference used 5,448 prompt tokens and 2,052 generated tokens
+over 25.252 seconds. Cached-token counts were unavailable.
+
+## Preliminary provisions
+
+The [preliminary model](../LeanAuLaw/Commonwealth/DisabilityPreliminary.lean)
+screens sections 1–3, including the fallback commencement rule and the
+listed objects. Actual commencement dates require the assent and
+proclamation record. Objects do not independently establish liability.
+The [26 checks](../reports/disability_preliminary_checks.json) passed.
+Both local drafts matched their reference tables. Recorded inference
+used 892 prompt tokens and 365 generated tokens over 4.362 seconds.
+
+```sh
+python3 -m tools.verify_disability_commissioner
+python3 -m tools.check_disability_commissioner --check --verify-lean
+python3 -m tools.draft_disability_commissioner --check --verify-lean
+python3 -m tools.check_disability_commission_functions --check --verify-lean
+python3 -m tools.draft_disability_commission_functions --check --verify-lean
+python3 -m tools.verify_disability_preliminary
+python3 -m tools.check_disability_preliminary --check --verify-lean
+python3 -m tools.draft_disability_preliminary --check --verify-lean
+python3 -m tools.report_disability_formal_scope --check --verify-lean
+```
+
+All 87 extracted sections now have a selected screen in the
+[scope registry](../data/disability_formal_scope.json). This is section
+coverage only. Complete provision-by-provision fidelity and legal review
+remain outstanding, and the report marks zero sections fully formalised.

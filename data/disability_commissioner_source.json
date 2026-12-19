@@ -1,0 +1,50 @@
+{
+  "source_key": "disability-discrimination-act-1992",
+  "version_id": "C2026C00456",
+  "source_sha256": "1469aedd869583d7deec553c860748e4074d76dbf84775c0d4763d24dd45a2d6",
+  "source_url": "https://www.legislation.gov.au/C2004A04426/2026-10-08/2026-10-08/text/original/epub",
+  "model_path": "LeanAuLaw/Commonwealth/DisabilityCommissioner.lean",
+  "extractor_version": 5,
+  "provisions": {
+    "113": {
+      "provision_key": "v3:f2137d4988dd52d8fbb65319fe32a3eb82288ce88b7e0568ba36f1ce2e4cc236",
+      "text_sha256": "7be60d6118a854dc1b03655cdeeaedf2dd22326953c756ea34278eba9a73c87e"
+    },
+    "114": {
+      "provision_key": "v3:ca5401e233caef90107f2aa03ab0dbcba7f6987dc26427756334df9f0dd8657a",
+      "text_sha256": "e732e22df00403617d1ea4c4027a1f2d40e43f15a0c6bbf0a0caeccc4d42b0d4"
+    },
+    "115": {
+      "provision_key": "v3:09289aed79dcb2ad9a01e9936ee8bd98c5ca2bd059dc88ba2cb04a56d7e7839b",
+      "text_sha256": "7fb9e1137989b254f9400dc19658f3becc4c1d1239848c0cc32d7e45d204b24d"
+    },
+    "116": {
+      "provision_key": "v3:de392f31c0277ce421a07a058328edf87bcef5b513864aabd4c916c453f2ff80",
+      "text_sha256": "1673c4d916ad572999edf39a861540446fb6e9402ba5515537616c5e4fadc64f"
+    },
+    "117": {
+      "provision_key": "v3:be431142f73782878a81b99c0e0408df1c65c314ba2a7599e5d31dbd3c9af577",
+      "text_sha256": "7e42021c418b026aefad0e57890579d01fd2ad4f57fa38873dd3c1ce6f2e9a78"
+    },
+    "118": {
+      "provision_key": "v3:0e861c3895c140c0eba66c685df84de37c0c4648b80e67ae1a21443dba04eaac",
+      "text_sha256": "6fd5e3fec9baaa720299fb4a55c37fcb1d298f6aae0bc47b30811e80138ca34e"
+    },
+    "119": {
+      "provision_key": "v3:b6f1335ed2e134e9088807c1ea543ad82551ecbe0ca35486e662feae8ce5b5ec",
+      "text_sha256": "58921f885c99e48d30308e5e09568c278bc77cb075650410ac14d4057176d026"
+    },
+    "120": {
+      "provision_key": "v3:102eea51e910ba3fff30a7b4a3c6809abefbf8e17d9d1ecd4140df83838a7497",
+      "text_sha256": "64a0ac0d9ae24c825b5e335bb07f52ed5826d06714db17aa4d4e5fefdf5ec4f1"
+    },
+    "121": {
+      "provision_key": "v3:bf38f25b9e2d9769717ac488cb2658e1729151ef8758a9e47596ef64ac8dd21c",
+      "text_sha256": "ecf24b5a98e6c533eaf4c7deeb3da64c7a0b4f16a7bf7e4204642b0ad3cf975e"
+    },
+    "67": {
+      "provision_key": "v3:52d8ae1d4d09b05477fe065570771f5a7d086816b62622a756596d17475c2df2",
+      "text_sha256": "8010e825d943ba5254cd58c3aaa2f1d9096f1775d505fb53adbfafbcd37fcff4"
+    }
+  }
+}

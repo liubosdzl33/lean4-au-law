@@ -1110,6 +1110,20 @@ jobs:
           python3 -m tools.check_disability_just_terms --check --verify-lean
           python3 -m tools.draft_disability_just_terms --check --verify-lean
           python3 -m tools.report_disability_formal_scope --check --verify-lean
+      - name: Check disability Commissioner and Commission functions
+        run: |
+          python3 -m tools.verify_disability_commissioner
+          python3 -m tools.check_disability_commissioner --check --verify-lean
+          python3 -m tools.draft_disability_commissioner --check --verify-lean
+          python3 -m tools.check_disability_commission_functions --check --verify-lean
+          python3 -m tools.draft_disability_commission_functions --check --verify-lean
+          python3 -m tools.report_disability_formal_scope --check --verify-lean
+      - name: Check disability preliminary provisions
+        run: |
+          python3 -m tools.verify_disability_preliminary
+          python3 -m tools.check_disability_preliminary --check --verify-lean
+          python3 -m tools.draft_disability_preliminary --check --verify-lean
+          python3 -m tools.report_disability_formal_scope --check --verify-lean
       - name: Check Privacy Act principles and interactions
         run: |
           python3 -m tools.verify_privacy_principles

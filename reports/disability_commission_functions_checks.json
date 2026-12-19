@@ -1,0 +1,22 @@
+{
+  "model_sha256": "e7a36ef01fd8dc885287c80469b6e480673f077a685b852ef7909934f664a3c2",
+  "pins_sha256": "e5533fe26971a594e0754277284502356f03e7ea1c5a449df06b8fa58d698ed2",
+  "cases_sha256": "a0f5fa45f3424b0ab031bc84c5d47fa6a31467c04905305b6bdeb00609db0667",
+  "counts": {
+    "exercisePower67C": 2,
+    "actionPlanReceipt67F": 2,
+    "incidental67M": 2,
+    "standardsReporting67D": 4,
+    "standardsMonitoring67E": 4,
+    "examinationReport67I": 4,
+    "promoteAct67G": 8,
+    "programs67H": 8,
+    "examination67I": 16,
+    "recommendations67J": 32,
+    "guidelines67K": 8,
+    "intervention67L": 16,
+    "inconsistency67Two": 4
+  },
+  "total": 110,
+  "limits": "Function descriptions use supplied findings. Section 55 powers and section 45 special measures require separate assessment."
+}

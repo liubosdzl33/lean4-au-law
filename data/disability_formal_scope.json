@@ -332,6 +332,67 @@
       "LeanAuLaw.Commonwealth.DisabilityJustTerms:transportConsultationBody132OneA",
       "LeanAuLaw.Commonwealth.DisabilityJustTerms:mustConsiderComments132Two",
       "LeanAuLaw.Commonwealth.DisabilityJustTerms:considerationSatisfied132Two"
+    ],
+    "113": [
+      "LeanAuLaw.Commonwealth.DisabilityCommissioner:appointment113"
+    ],
+    "114": [
+      "LeanAuLaw.Commonwealth.DisabilityCommissioner:termWithin114",
+      "LeanAuLaw.Commonwealth.DisabilityCommissioner:reappointmentWithinLimit114",
+      "LeanAuLaw.Commonwealth.DisabilityCommissioner:residualTerms114"
+    ],
+    "115": [
+      "LeanAuLaw.Commonwealth.DisabilityCommissioner:remunerationSource115",
+      "LeanAuLaw.Commonwealth.DisabilityCommissioner:allowances115"
+    ],
+    "116": [
+      "LeanAuLaw.Commonwealth.DisabilityCommissioner:recreationLeave116",
+      "LeanAuLaw.Commonwealth.DisabilityCommissioner:otherLeave116"
+    ],
+    "117": [
+      "LeanAuLaw.Commonwealth.DisabilityCommissioner:outsideEmploymentProhibited117"
+    ],
+    "118": [
+      "LeanAuLaw.Commonwealth.DisabilityCommissioner:resignation118"
+    ],
+    "119": [
+      "LeanAuLaw.Commonwealth.DisabilityCommissioner:mayTerminate119",
+      "LeanAuLaw.Commonwealth.DisabilityCommissioner:absence119",
+      "LeanAuLaw.Commonwealth.DisabilityCommissioner:financialGround119",
+      "LeanAuLaw.Commonwealth.DisabilityCommissioner:mustTerminate119"
+    ],
+    "120": [
+      "LeanAuLaw.Commonwealth.DisabilityCommissioner:mayAppointActing120"
+    ],
+    "121": [
+      "LeanAuLaw.Commonwealth.DisabilityCommissioner:commissionDelegation121",
+      "LeanAuLaw.Commonwealth.DisabilityCommissioner:commissionerDelegation121"
+    ],
+    "67": [
+      "LeanAuLaw.Commonwealth.DisabilityCommissionFunctions:exercisePower67C",
+      "LeanAuLaw.Commonwealth.DisabilityCommissionFunctions:standardsReporting67D",
+      "LeanAuLaw.Commonwealth.DisabilityCommissionFunctions:standardsMonitoring67E",
+      "LeanAuLaw.Commonwealth.DisabilityCommissionFunctions:actionPlanReceipt67F",
+      "LeanAuLaw.Commonwealth.DisabilityCommissionFunctions:promoteAct67G",
+      "LeanAuLaw.Commonwealth.DisabilityCommissionFunctions:programs67H",
+      "LeanAuLaw.Commonwealth.DisabilityCommissionFunctions:examination67I",
+      "LeanAuLaw.Commonwealth.DisabilityCommissionFunctions:examinationReport67I",
+      "LeanAuLaw.Commonwealth.DisabilityCommissionFunctions:recommendations67J",
+      "LeanAuLaw.Commonwealth.DisabilityCommissionFunctions:guidelines67K",
+      "LeanAuLaw.Commonwealth.DisabilityCommissionFunctions:intervention67L",
+      "LeanAuLaw.Commonwealth.DisabilityCommissionFunctions:incidental67M",
+      "LeanAuLaw.Commonwealth.DisabilityCommissionFunctions:inconsistency67Two"
+    ],
+    "1": [
+      "LeanAuLaw.Commonwealth.DisabilityPreliminary:shortTitle1"
+    ],
+    "2": [
+      "LeanAuLaw.Commonwealth.DisabilityPreliminary:commencement2"
+    ],
+    "3": [
+      "LeanAuLaw.Commonwealth.DisabilityPreliminary:eliminationObject3A",
+      "LeanAuLaw.Commonwealth.DisabilityPreliminary:equalityObject3B",
+      "LeanAuLaw.Commonwealth.DisabilityPreliminary:recognitionObject3C"
     ]
   }
 }

@@ -1,0 +1,170 @@
+{
+  "model": "qwen3:8b",
+  "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+  "drafts": {
+    "fallback": {
+      "binding": {
+        "source_key": "disability-discrimination-act-1992",
+        "version_id": "C2026C00456",
+        "source_sha256": "1469aedd869583d7deec553c860748e4074d76dbf84775c0d4763d24dd45a2d6",
+        "provision_key": "v3:7ab16095f1ec23313e2fec6ebd047a22b2e8071260ce6b15e0354fbfaf6de1bf",
+        "section": "2",
+        "focus": "3",
+        "start": 224,
+        "end": 450,
+        "excerpt_sha256": "ce31165962e27f159fedddb7cdca4617ae7882896821b02df1ac8b0265595ed7"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "candidate": {
+            "name": "screen_fallback_date",
+            "meaning": "true means the fallback date is screened under subsection 2(3) as per the condition stated",
+            "inputs": [
+              "not_commenced_within_period",
+              "date_is_first_day_after"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "not_commenced_within_period",
+                  "value": true
+                },
+                {
+                  "input": "date_is_first_day_after",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1",
+            "limitations": [
+              "Does not model the specific provision being referred to in the condition",
+              "Does not model the Royal Assent date or the 12-month period"
+            ]
+          },
+          "usage": {
+            "elapsed_ms": 2079.82,
+            "prompt_sha256": "26e57018ed0eadaab84a4ec1109464049d3995db70a8b05a38bfc55057557b8c",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 387,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 156,
+            "load_duration_ns": 135235928,
+            "input_vocabulary": [
+              "not_commenced_within_period",
+              "date_is_first_day_after"
+            ]
+          },
+          "evaluation": {
+            "formula": {
+              "and": [
+                {
+                  "var": "not_commenced_within_period"
+                },
+                {
+                  "var": "date_is_first_day_after"
+                }
+              ]
+            },
+            "evidence": {
+              "start": 0,
+              "end": 226,
+              "sha256": "ce31165962e27f159fedddb7cdca4617ae7882896821b02df1ac8b0265595ed7",
+              "truth_table_rows": 4,
+              "true_rows": 1
+            },
+            "assignments": 4,
+            "disagreements": []
+          }
+        }
+      ]
+    },
+    "objects": {
+      "binding": {
+        "source_key": "disability-discrimination-act-1992",
+        "version_id": "C2026C00456",
+        "source_sha256": "1469aedd869583d7deec553c860748e4074d76dbf84775c0d4763d24dd45a2d6",
+        "provision_key": "v3:549ec9a788983dd6d3af9c1305ca1a53d910ea9f27e5a9af2bb9459b5e391686",
+        "section": "3",
+        "focus": "",
+        "start": 0,
+        "end": 706,
+        "excerpt_sha256": "aab68f44480a25d463accf5d9d201efb59c00520679df264cdbd7b2ce5d0b37a"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "candidate": {
+            "name": "section_3_b_gate",
+            "meaning": "true means that the Act ensures, as far as practicable, that persons with disabilities have the same rights to equality before the law as the rest of the community.",
+            "inputs": [
+              "equality_before_law",
+              "same_rights",
+              "practicable"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "equality_before_law",
+                  "value": true
+                },
+                {
+                  "input": "same_rights",
+                  "value": true
+                },
+                {
+                  "input": "practicable",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L8",
+            "limitations": [
+              "the interpretation of 'as far as practicable' is not explicitly defined in the text",
+              "the scope of 'equality before the law' and 'same rights' may vary depending on legal context",
+              "the Act does not specify how the principle is to be implemented or enforced"
+            ]
+          },
+          "usage": {
+            "elapsed_ms": 2282.39,
+            "prompt_sha256": "4c6bc32a5c84a21f0b9ba81b299adb3c06e8d9e26177df1169cdd71521bc8060",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 505,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 209,
+            "load_duration_ns": 139438691,
+            "input_vocabulary": [
+              "equality_before_law",
+              "same_rights",
+              "practicable"
+            ]
+          },
+          "evaluation": {
+            "formula": {
+              "and": [
+                {
+                  "var": "equality_before_law"
+                },
+                {
+                  "var": "same_rights"
+                },
+                {
+                  "var": "practicable"
+                }
+              ]
+            },
+            "evidence": {
+              "start": 382,
+              "end": 532,
+              "sha256": "19c86ce2eda012695baa747391bdaa4f0e33be1785979d9f4954dbfcd212dda5",
+              "truth_table_rows": 8,
+              "true_rows": 1
+            },
+            "assignments": 8,
+            "disagreements": []
+          }
+        }
+      ]
+    }
+  }
+}

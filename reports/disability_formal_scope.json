@@ -4,13 +4,15 @@
   "source_sha256": "1469aedd869583d7deec553c860748e4074d76dbf84775c0d4763d24dd45a2d6",
   "source_url": "https://www.legislation.gov.au/C2004A04426/2026-10-08/2026-10-08/text/original/epub",
   "extractor_version": 5,
-  "registry_sha256": "488661dfa07817dc6c3b5cebdd6eb3059c52f4aed2a54d2aca03f4a181f928ac",
+  "registry_sha256": "13ee436fa555ffb3dae72ed37c504c56a39a738f493e2a03d067ef2b25f98349",
   "model_sha256": {
     "LeanAuLaw.Commonwealth.DisabilityActionPlans": "0f5e9e1336699a12c52fa7e4bb1a936dcec889b2462ef5f1ec3e6c4f6212317c",
     "LeanAuLaw.Commonwealth.DisabilityApplication": "6df23a0f66e114367b4b8d8aeee3bd3e5724726dada342fe8f18b903b2b07adb",
     "LeanAuLaw.Commonwealth.DisabilityAssistanceAnimals": "9486db99520f3d80bf36008c36dd56e39938273a813f9e3d4efcbe12dee024df",
     "LeanAuLaw.Commonwealth.DisabilityAttribution": "b36dbcd6c3c91483493b20e34032f11898405a4ae51d0ad10221ac46a79dff36",
     "LeanAuLaw.Commonwealth.DisabilityAuthorityExemptions": "51906972ffa391df7c90879677f8f4b5873cfda39312f3b5d92023dd8c1c04c3",
+    "LeanAuLaw.Commonwealth.DisabilityCommissionFunctions": "e7a36ef01fd8dc885287c80469b6e480673f077a685b852ef7909934f664a3c2",
+    "LeanAuLaw.Commonwealth.DisabilityCommissioner": "0fff3da96205dd9f38f3a38a95ef5a0d142c065c4256c3e4919e9003f412bc93",
     "LeanAuLaw.Commonwealth.DisabilityConfidentiality": "c7d0cf556d7f44a0bdd942224a8fc33d9e74ae503b45784e5a719d81f525ed1b",
     "LeanAuLaw.Commonwealth.DisabilityDataNotices": "8c79d39ba3769e187b30d3fa109726871e1cec582b93192de8c53650be524402",
     "LeanAuLaw.Commonwealth.DisabilityDefinitions": "71ac8edda12f57dcc932402d31dbe9c9e59277e1ad7ab3c4647691a77d2d7ba4",
@@ -19,14 +21,15 @@
     "LeanAuLaw.Commonwealth.DisabilityInformationRequests": "e567c01de2cdcdff5f6557aa30038263040e40deb0c6c7746c11447014bbd5fc",
     "LeanAuLaw.Commonwealth.DisabilityJustTerms": "bab53731493ef8e2da8103d2782130078af6a82f9042fd0d860b4e656e2bb90c",
     "LeanAuLaw.Commonwealth.DisabilityParticipation": "548530bddd5fb58b6e7daef3d125f0bd212101801eedd8f7eaa84d10488d9c39",
+    "LeanAuLaw.Commonwealth.DisabilityPreliminary": "b64eaeeece1204078e6afc3c533eb6e216f506fcb90aece786c96e9c93d53522",
     "LeanAuLaw.Commonwealth.DisabilityServiceExceptions": "017f4267f1a9f3eccb5136a54fcf3fca2a01e270a065c538909a8ddbe201e015",
     "LeanAuLaw.Commonwealth.DisabilityStandardsExceptions": "3e825ba0084674a2908a5e7524f41993b605e7f5da6d333d2b525711670c23e6",
     "LeanAuLaw.Commonwealth.DisabilityWorkRelationships": "6ff03bca9af24695f6583bd06378b1da4bd1b895af2b155926da4c2b47f21b2e"
   },
   "counts": {
     "extracted_sections": 87,
-    "selected_screen": 74,
-    "unmapped": 13,
+    "selected_screen": 87,
+    "unmapped": 0,
     "fully_formalised": 0
   },
   "limits": "Explicitly registered screens only. A declaration check proves existence, not legal fidelity or complete section coverage. Extraction may omit source material.",
@@ -35,22 +38,30 @@
       "section": "1",
       "provision_key": "v3:0636787c7b4e97bc65b4f2c665c94f44a8f84c8ec0f78a946f21d2f09526afec",
       "text_sha256": "4ab348e7e923b84b5f92b2963ab13d04b55dafbd162985fb40221189436a454e",
-      "status": "unmapped",
-      "declarations": []
+      "status": "selected_screen",
+      "declarations": [
+        "LeanAuLaw.Commonwealth.DisabilityPreliminary:shortTitle1"
+      ]
     },
     {
       "section": "2",
       "provision_key": "v3:7ab16095f1ec23313e2fec6ebd047a22b2e8071260ce6b15e0354fbfaf6de1bf",
       "text_sha256": "20c0312109f54eeb5d707e061c4473fd2eb5cef2726608cb9f681a620f82aafd",
-      "status": "unmapped",
-      "declarations": []
+      "status": "selected_screen",
+      "declarations": [
+        "LeanAuLaw.Commonwealth.DisabilityPreliminary:commencement2"
+      ]
     },
     {
       "section": "3",
       "provision_key": "v3:549ec9a788983dd6d3af9c1305ca1a53d910ea9f27e5a9af2bb9459b5e391686",
       "text_sha256": "aab68f44480a25d463accf5d9d201efb59c00520679df264cdbd7b2ce5d0b37a",
-      "status": "unmapped",
-      "declarations": []
+      "status": "selected_screen",
+      "declarations": [
+        "LeanAuLaw.Commonwealth.DisabilityPreliminary:eliminationObject3A",
+        "LeanAuLaw.Commonwealth.DisabilityPreliminary:equalityObject3B",
+        "LeanAuLaw.Commonwealth.DisabilityPreliminary:recognitionObject3C"
+      ]
     },
     {
       "section": "4",
@@ -706,8 +717,22 @@
       "section": "67",
       "provision_key": "v3:52d8ae1d4d09b05477fe065570771f5a7d086816b62622a756596d17475c2df2",
       "text_sha256": "8010e825d943ba5254cd58c3aaa2f1d9096f1775d505fb53adbfafbcd37fcff4",
-      "status": "unmapped",
-      "declarations": []
+      "status": "selected_screen",
+      "declarations": [
+        "LeanAuLaw.Commonwealth.DisabilityCommissionFunctions:exercisePower67C",
+        "LeanAuLaw.Commonwealth.DisabilityCommissionFunctions:standardsReporting67D",
+        "LeanAuLaw.Commonwealth.DisabilityCommissionFunctions:standardsMonitoring67E",
+        "LeanAuLaw.Commonwealth.DisabilityCommissionFunctions:actionPlanReceipt67F",
+        "LeanAuLaw.Commonwealth.DisabilityCommissionFunctions:promoteAct67G",
+        "LeanAuLaw.Commonwealth.DisabilityCommissionFunctions:programs67H",
+        "LeanAuLaw.Commonwealth.DisabilityCommissionFunctions:examination67I",
+        "LeanAuLaw.Commonwealth.DisabilityCommissionFunctions:examinationReport67I",
+        "LeanAuLaw.Commonwealth.DisabilityCommissionFunctions:recommendations67J",
+        "LeanAuLaw.Commonwealth.DisabilityCommissionFunctions:guidelines67K",
+        "LeanAuLaw.Commonwealth.DisabilityCommissionFunctions:intervention67L",
+        "LeanAuLaw.Commonwealth.DisabilityCommissionFunctions:incidental67M",
+        "LeanAuLaw.Commonwealth.DisabilityCommissionFunctions:inconsistency67Two"
+      ]
     },
     {
       "section": "107",
@@ -729,64 +754,90 @@
       "section": "113",
       "provision_key": "v3:f2137d4988dd52d8fbb65319fe32a3eb82288ce88b7e0568ba36f1ce2e4cc236",
       "text_sha256": "7be60d6118a854dc1b03655cdeeaedf2dd22326953c756ea34278eba9a73c87e",
-      "status": "unmapped",
-      "declarations": []
+      "status": "selected_screen",
+      "declarations": [
+        "LeanAuLaw.Commonwealth.DisabilityCommissioner:appointment113"
+      ]
     },
     {
       "section": "114",
       "provision_key": "v3:ca5401e233caef90107f2aa03ab0dbcba7f6987dc26427756334df9f0dd8657a",
       "text_sha256": "e732e22df00403617d1ea4c4027a1f2d40e43f15a0c6bbf0a0caeccc4d42b0d4",
-      "status": "unmapped",
-      "declarations": []
+      "status": "selected_screen",
+      "declarations": [
+        "LeanAuLaw.Commonwealth.DisabilityCommissioner:termWithin114",
+        "LeanAuLaw.Commonwealth.DisabilityCommissioner:reappointmentWithinLimit114",
+        "LeanAuLaw.Commonwealth.DisabilityCommissioner:residualTerms114"
+      ]
     },
     {
       "section": "115",
       "provision_key": "v3:09289aed79dcb2ad9a01e9936ee8bd98c5ca2bd059dc88ba2cb04a56d7e7839b",
       "text_sha256": "7fb9e1137989b254f9400dc19658f3becc4c1d1239848c0cc32d7e45d204b24d",
-      "status": "unmapped",
-      "declarations": []
+      "status": "selected_screen",
+      "declarations": [
+        "LeanAuLaw.Commonwealth.DisabilityCommissioner:remunerationSource115",
+        "LeanAuLaw.Commonwealth.DisabilityCommissioner:allowances115"
+      ]
     },
     {
       "section": "116",
       "provision_key": "v3:de392f31c0277ce421a07a058328edf87bcef5b513864aabd4c916c453f2ff80",
       "text_sha256": "1673c4d916ad572999edf39a861540446fb6e9402ba5515537616c5e4fadc64f",
-      "status": "unmapped",
-      "declarations": []
+      "status": "selected_screen",
+      "declarations": [
+        "LeanAuLaw.Commonwealth.DisabilityCommissioner:recreationLeave116",
+        "LeanAuLaw.Commonwealth.DisabilityCommissioner:otherLeave116"
+      ]
     },
     {
       "section": "117",
       "provision_key": "v3:be431142f73782878a81b99c0e0408df1c65c314ba2a7599e5d31dbd3c9af577",
       "text_sha256": "7e42021c418b026aefad0e57890579d01fd2ad4f57fa38873dd3c1ce6f2e9a78",
-      "status": "unmapped",
-      "declarations": []
+      "status": "selected_screen",
+      "declarations": [
+        "LeanAuLaw.Commonwealth.DisabilityCommissioner:outsideEmploymentProhibited117"
+      ]
     },
     {
       "section": "118",
       "provision_key": "v3:0e861c3895c140c0eba66c685df84de37c0c4648b80e67ae1a21443dba04eaac",
       "text_sha256": "6fd5e3fec9baaa720299fb4a55c37fcb1d298f6aae0bc47b30811e80138ca34e",
-      "status": "unmapped",
-      "declarations": []
+      "status": "selected_screen",
+      "declarations": [
+        "LeanAuLaw.Commonwealth.DisabilityCommissioner:resignation118"
+      ]
     },
     {
       "section": "119",
       "provision_key": "v3:b6f1335ed2e134e9088807c1ea543ad82551ecbe0ca35486e662feae8ce5b5ec",
       "text_sha256": "58921f885c99e48d30308e5e09568c278bc77cb075650410ac14d4057176d026",
-      "status": "unmapped",
-      "declarations": []
+      "status": "selected_screen",
+      "declarations": [
+        "LeanAuLaw.Commonwealth.DisabilityCommissioner:mayTerminate119",
+        "LeanAuLaw.Commonwealth.DisabilityCommissioner:absence119",
+        "LeanAuLaw.Commonwealth.DisabilityCommissioner:financialGround119",
+        "LeanAuLaw.Commonwealth.DisabilityCommissioner:mustTerminate119"
+      ]
     },
     {
       "section": "120",
       "provision_key": "v3:102eea51e910ba3fff30a7b4a3c6809abefbf8e17d9d1ecd4140df83838a7497",
       "text_sha256": "64a0ac0d9ae24c825b5e335bb07f52ed5826d06714db17aa4d4e5fefdf5ec4f1",
-      "status": "unmapped",
-      "declarations": []
+      "status": "selected_screen",
+      "declarations": [
+        "LeanAuLaw.Commonwealth.DisabilityCommissioner:mayAppointActing120"
+      ]
     },
     {
       "section": "121",
       "provision_key": "v3:bf38f25b9e2d9769717ac488cb2658e1729151ef8758a9e47596ef64ac8dd21c",
       "text_sha256": "ecf24b5a98e6c533eaf4c7deeb3da64c7a0b4f16a7bf7e4204642b0ad3cf975e",
-      "status": "unmapped",
-      "declarations": []
+      "status": "selected_screen",
+      "declarations": [
+        "LeanAuLaw.Commonwealth.DisabilityCommissioner:commissionDelegation121",
+        "LeanAuLaw.Commonwealth.DisabilityCommissioner:commissionerDelegation121"
+      ]
     },
     {
       "section": "122",

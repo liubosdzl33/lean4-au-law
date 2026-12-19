@@ -1,0 +1,26 @@
+{
+  "model_sha256": "0fff3da96205dd9f38f3a38a95ef5a0d142c065c4256c3e4919e9003f412bc93",
+  "pins_sha256": "e5533fe26971a594e0754277284502356f03e7ea1c5a449df06b8fa58d698ed2",
+  "cases_sha256": "597cde7b474be6da7a32c1db78421458e6e1fb5df24e2e71d1e3a9343cb05539",
+  "counts": {
+    "appointment113": 64,
+    "termWithin114": 20,
+    "reappointmentWithinLimit114": 40,
+    "residualTerms114": 4,
+    "remunerationSource115": 2,
+    "allowances115": 2,
+    "recreationLeave116": 2,
+    "otherLeave116": 4,
+    "outsideEmploymentProhibited117": 8,
+    "resignation118": 4,
+    "mayTerminate119": 4,
+    "absence119": 16,
+    "financialGround119": 16,
+    "mustTerminate119": 8,
+    "mayAppointActing120": 16,
+    "commissionDelegation121": 16,
+    "commissionerDelegation121": 16
+  },
+  "total": 242,
+  "limits": "Office findings and statutory time quantities are supplied. Tribunal Act effects, validity and delegation instruments require separate assessment."
+}

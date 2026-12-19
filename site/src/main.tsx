@@ -342,8 +342,8 @@ const guidePaths: GuidePath[] = [
 ];
 function guideLink(id: string) { return id === 'walkthrough' ? '#/learn' : id === 'law-index' ? '#/laws' : docHref(id); }
 const docsSections = [
-  ['first-steps', 'First steps'], ['guide-paths', 'Guide paths'],
-  ['evidence-guide', 'Source and proof'], ['maintainer-guide', 'Contributing'],
+  ['first-steps', 'Start'], ['guide-paths', 'Guides'],
+  ['evidence-guide', 'Evidence'], ['maintainer-guide', 'Contribute'],
 ] as const;
 function DocsIntro({ section }: { section: string | null }) {
   const [active, setActive] = useState(section || '');
@@ -527,7 +527,9 @@ function Benchmarks() {
     <div className="notice"><Icon name="chart"/><p>CLI time includes startup and agent overhead. Tokenization and settings differ. The requested Luna model name does not attest the backend revision. Valid JSON does not establish legal accuracy.</p></div>
     <div className="section-heading"><div><span className="overline">LOCAL MATRIX</span><h2>Installed model snapshot</h2></div></div>
     <div className="sort-row"><span>Sort by</span>{(['elapsed_ms', 'valid_json', 'model'] as const).map((k, i) =>
-      <button key={k} className={sort === k ? 'chosen' : ''} onClick={() => setSort(k)}>{['Time', 'Valid JSON', 'Model'][i]}</button>)}</div>
+      <button key={k} className={sort === k ? 'chosen' : ''} aria-pressed={sort === k}
+        title={k === 'valid_json' ? 'Sort by valid JSON responses' : undefined}
+        onClick={() => setSort(k)}>{['Time', 'JSON', 'Model'][i]}</button>)}</div>
     <div className="table-scroll"><table><thead><tr><th>Model</th><th>Valid JSON</th><th>Calls</th><th>Seconds</th></tr></thead>
       <tbody>{sorted.map(r => <tr key={r.model}><td><code>{r.model}</code></td><td>{r.valid_json}/{r.samples}</td><td>{r.calls}</td><td>{(r.elapsed_ms.sum / 1000).toFixed(2)}</td></tr>)}</tbody></table></div>
     <p><a className="text-link" href={docHref('benchmark')}>Models <Icon name="arrow" size={17}/></a></p>

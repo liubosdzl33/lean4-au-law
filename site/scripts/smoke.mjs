@@ -122,6 +122,16 @@ try {
   await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Laws', exact: true }).click();
   await page.getByRole('searchbox', { name: 'Search laws' }).fill('Constitution');
   await page.getByRole('button', { name: 'Reset filters' }).click();
+  await page.goto(base + '#/source/' + encodeURIComponent('goods-and-services-tax-act-1999:C2026C00081') + '?file=extra-0');
+  const gstTabs = page.locator('.source-tabs');
+  const registrationTab = gstTabs.getByRole('link', { name: /GST registration and cancellation/ });
+  assert.equal(await registrationTab.innerText(), 'Registration');
+  const periodsTab = gstTabs.getByRole('link', { name: /GST periods and attribution/ });
+  assert.equal(await periodsTab.innerText(), 'Periods');
+  await periodsTab.click();
+  await gstTabs.locator('a[aria-current="page"]').getByText('Periods', { exact: true }).waitFor();
+  assert.equal(await periodsTab.getAttribute('aria-current'), 'page');
+  await page.goto(base + '#/laws');
   await page.getByRole('searchbox', { name: 'Search laws' }).fill('Acts Interpretation Act 1901');
   await page.locator('.law-table tbody tr').filter({ hasText: 'C2026C00117' })
     .getByRole('link', { name: 'Acts Interpretation Act 1901' }).click();
@@ -284,14 +294,14 @@ try {
   assert.equal(await evidenceTrail.getByRole('listitem').count(), 3);
   assert.match(await evidenceTrail.getByRole('link', { name: 'Evidence Act compilation' }).getAttribute('href'), /legislation\.gov\.au/);
   assert.match(await evidenceTrail.getByRole('link', { name: 'Lean definition' }).getAttribute('href'), /#\/source\/evidence-act-1995/);
-  await docsSections.getByRole('link', { name: 'Source and proof' }).click();
+  await docsSections.getByRole('link', { name: 'Evidence' }).click();
   assert.match(page.url(), /#\/docs\?section=evidence-guide$/);
-  await docsSections.locator('a[aria-current="location"]').getByText('Source and proof').waitFor();
+  await docsSections.locator('a[aria-current="location"]').getByText('Evidence').waitFor();
   await page.reload();
   await page.getByRole('heading', { name: 'From source to proof' }).waitFor();
-  await docsSections.getByRole('link', { name: 'Contributing' }).click();
+  await docsSections.getByRole('link', { name: 'Contribute' }).click();
   await page.locator('#maintainer-guide').getByRole('link', { name: 'Build', exact: true }).waitFor();
-  await docsSections.getByRole('link', { name: 'Guide paths' }).click();
+  await docsSections.getByRole('link', { name: 'Guides' }).click();
   for (const name of ['Tutorials', 'How-to guides', 'Reference', 'Explanation']) {
     await page.getByRole('heading', { name, exact: true }).waitFor();
   }
@@ -418,7 +428,8 @@ try {
   await page.getByRole('button', { name: 'Use light theme' }).click();
   await page.goto(base + '#/benchmarks');
   await page.getByRole('heading', { name: 'Model benchmarks' }).waitFor();
-  await page.getByRole('button', { name: 'Valid JSON' }).click();
+  await page.getByRole('button', { name: 'JSON', exact: true }).click();
+  assert.equal(await page.getByRole('button', { name: 'JSON', exact: true }).getAttribute('aria-pressed'), 'true');
   assert.equal(await page.locator('tbody tr').count(), 14);
   await page.goto(base + '#/coverage');
   await page.getByRole('link', { name: 'Reviews' }).click();

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import laws from '../../data/law_index.json';
-import { additionalModels, asset, repo, sourceHref, type SourceFile } from './content';
+import { additionalModels, asset, compactModelLabel, repo, sourceHref, type SourceFile } from './content';
 
 const PAGE_SIZE = 100;
 export default function SourcePage({ lawKey, file, line }: { lawKey: string; file: string | null; line: string | null }) {
@@ -58,7 +58,7 @@ export default function SourcePage({ lawKey, file, line }: { lawKey: string; fil
       {extras.map((model, index) => <a key={model.model_path}
         href={sourceHref(law.key, law.version, `extra-${index}`)}
         title={model.label} aria-label={model.short_label === model.label ? model.label : model.short_label + ' — ' + model.label}
-        aria-current={kind === `extra-${index}` ? 'page' : undefined}>{model.short_label}</a>)}
+        aria-current={kind === `extra-${index}` ? 'page' : undefined}>{compactModelLabel(model.short_label)}</a>)}
     </div>
     <div className="reader-filebar"><code>{path}</code><a className="text-link" href={repo + '/blob/main/' + path}>GitHub ↗</a></div>
     {error ? <p role="alert">Could not load the source file. <a href={repo + '/blob/main/' + path}>GitHub</a>.</p> :

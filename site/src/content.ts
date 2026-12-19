@@ -29,6 +29,23 @@ export function additionalModels(key: string, version: string) {
   return supplementaryModels.filter(model => model.source_key === key && model.version_id === version);
 }
 
+// The surrounding law title supplies context in the source reader.
+export function compactModelLabel(label: string): string {
+  const labels: Record<string, string> = {
+    'GST registration': 'Registration',
+    'GST periods': 'Periods',
+    'GST returns': 'Returns',
+    'GST adjustments': 'Adjustments',
+    'Tax documents': 'Documents',
+    'Instrument powers': 'Instruments',
+    'Rooming rules': 'Rules',
+    'Rooming repairs': 'Repairs',
+    'Rooming entry': 'Entry',
+    'Rooming standards': 'Standards',
+  };
+  return labels[label] || label;
+}
+
 export function sourceHref(key: string, version: string, file: SourceFile, line?: number): string {
   return '#/source/' + encodeURIComponent(key + ':' + version) + '?file=' + file + (line ? '&line=' + line : '');
 }

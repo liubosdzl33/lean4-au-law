@@ -310,7 +310,7 @@ Commission's public-access duty.
 
 The [formal scope register](../reports/disability_formal_scope.json) binds
 explicitly listed Lean declarations to extracted sections of the pinned
-compilation. It currently lists 58 sections with selected screens and 29
+compilation. It currently lists 62 sections with selected screens and 25
 unmapped sections out of 87 extracted. No section is classified as fully
 formalised. A declaration's existence does not prove that it captures the
 whole section. Extraction may omit material. The
@@ -328,3 +328,34 @@ python3 -m tools.check_disability_action_plans --check --verify-lean
 python3 -m tools.draft_disability_action_plans --check --verify-lean
 python3 -m tools.report_disability_formal_scope --check --verify-lean
 ```
+
+## Definitions and extensions
+
+The [definitions model](../LeanAuLaw/Commonwealth/DisabilityDefinitions.lean)
+adds selected section 4 definitions, the sections 7 and 8 extensions, and
+section 9's carer, assistance-animal and aid tests. Section 7 excludes
+sections 53, 54 and 54A(2)–(3). Section 8 excludes section 48 and section
+54A. The combined screen respects both sets of exclusions.
+
+Section 9(2) allows the specified accreditation routes or training in both
+assistance and public hygiene and behaviour. Section 9(4) includes past,
+possible future and imputed accompaniment or possession. Section 10
+covers disability as one of multiple reasons without a dominance requirement.
+
+The [finite checks](../reports/disability_definitions_checks.json) cover
+348 assignments. Category, relationship and accreditation findings are
+supplied. Section 4 contains many additional definitions that remain
+unmodelled.
+
+```sh
+python3 -m tools.verify_disability_definitions
+python3 -m tools.check_disability_definitions --check --verify-lean
+python3 -m tools.draft_disability_definitions --check --verify-lean
+```
+
+The [local draft evidence](../reports/disability_definitions_local_drafts.json)
+records six Qwen3 8B tasks. Four matched their reference tables. The combined
+animal draft omitted a declared input, and the aid draft disagreed on two
+assignments. Separate accreditation and training drafts matched. Recorded
+inference used 4,134 prompt tokens and 1,448 generated tokens over 18.028
+seconds. Cached-token counts were unavailable.

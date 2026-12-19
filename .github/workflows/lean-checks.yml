@@ -1028,6 +1028,9 @@ jobs:
           python3 -m tools.check_disability_action_plans --check --verify-lean
           python3 -m tools.draft_disability_action_plans --check --verify-lean
           python3 -m tools.report_disability_formal_scope --check --verify-lean
+          python3 -m tools.verify_disability_definitions
+          python3 -m tools.check_disability_definitions --check --verify-lean
+          python3 -m tools.draft_disability_definitions --check --verify-lean
           python3 -m tools.verify_disability_attribution
           python3 -m tools.check_disability_attribution --check --verify-lean
           python3 -m tools.draft_disability_attribution --check --verify-lean
@@ -1038,6 +1041,9 @@ jobs:
           python3 -m tools.check_disability_action_plans --check --verify-lean
           python3 -m tools.draft_disability_action_plans --check --verify-lean
           python3 -m tools.report_disability_formal_scope --check --verify-lean
+          python3 -m tools.verify_disability_definitions
+          python3 -m tools.check_disability_definitions --check --verify-lean
+          python3 -m tools.draft_disability_definitions --check --verify-lean
           python3 -m tools.verify_disability_authority
           python3 -m tools.check_disability_authority --check --verify-lean
           python3 -m tools.draft_disability_authority --check --verify-lean
@@ -1051,6 +1057,9 @@ jobs:
           python3 -m tools.check_disability_action_plans --check --verify-lean
           python3 -m tools.draft_disability_action_plans --check --verify-lean
           python3 -m tools.report_disability_formal_scope --check --verify-lean
+          python3 -m tools.verify_disability_definitions
+          python3 -m tools.check_disability_definitions --check --verify-lean
+          python3 -m tools.draft_disability_definitions --check --verify-lean
           python3 -m tools.verify_disability_attribution
           python3 -m tools.check_disability_attribution --check --verify-lean
           python3 -m tools.draft_disability_attribution --check --verify-lean
@@ -1061,6 +1070,9 @@ jobs:
           python3 -m tools.check_disability_action_plans --check --verify-lean
           python3 -m tools.draft_disability_action_plans --check --verify-lean
           python3 -m tools.report_disability_formal_scope --check --verify-lean
+          python3 -m tools.verify_disability_definitions
+          python3 -m tools.check_disability_definitions --check --verify-lean
+          python3 -m tools.draft_disability_definitions --check --verify-lean
           for candidate in reports/candidates/disability_discrimination/*.lean; do lake env lean "$candidate"; done
       - name: Check Privacy Act principles and interactions
         run: |

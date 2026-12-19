@@ -1,0 +1,649 @@
+{
+  "model": "qwen3:8b",
+  "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+  "drafts": {
+    "associate": {
+      "binding": {
+        "source_key": "disability-discrimination-act-1992",
+        "version_id": "C2026C00456",
+        "source_sha256": "1469aedd869583d7deec553c860748e4074d76dbf84775c0d4763d24dd45a2d6",
+        "provision_key": "v3:eec3755886a67fbf7f3609181790a932ace602eb2607b8d5382d6b84397f0b39",
+        "section": "7",
+        "focus": "3",
+        "start": 832,
+        "end": 1228,
+        "excerpt_sha256": "e334ee393516607fa7c590fb36de6559fb836b317be2bcc0de9d646f3865f117"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "candidate": {
+            "name": "screen_section_7_extension_scope",
+            "meaning": "true means the person has an associate with a disability and the provision is not section 53, 54, 54A(2) or 54A(3)",
+            "inputs": [
+              "associate_with_disability",
+              "excluded_provision"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "associate_with_disability",
+                  "value": true
+                },
+                {
+                  "input": "excluded_provision",
+                  "value": false
+                }
+              ]
+            ],
+            "evidence": "L1",
+            "limitations": [
+              "excluded_provision is not explicitly defined in the source text",
+              "the interpretation of 'associate with a disability' is not fully modeled"
+            ]
+          },
+          "usage": {
+            "elapsed_ms": 1951.71,
+            "prompt_sha256": "a6677613cd63bb3c07662c2427ac724ff0ab70dfeb7feae5f0617f90595be3d7",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 438,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 171,
+            "load_duration_ns": 135211449,
+            "input_vocabulary": [
+              "associate_with_disability",
+              "excluded_provision"
+            ]
+          },
+          "evaluation": {
+            "formula": {
+              "and": [
+                {
+                  "var": "associate_with_disability"
+                },
+                {
+                  "not": {
+                    "var": "excluded_provision"
+                  }
+                }
+              ]
+            },
+            "evidence": {
+              "start": 0,
+              "end": 143,
+              "sha256": "c6d03bedb2b47f087b06c2f94bac5497aa2386e9af1365cfd568c506a9502861",
+              "truth_table_rows": 4,
+              "true_rows": 1
+            },
+            "assignments": 4,
+            "disagreements": []
+          }
+        }
+      ]
+    },
+    "animal": {
+      "binding": {
+        "source_key": "disability-discrimination-act-1992",
+        "version_id": "C2026C00456",
+        "source_sha256": "1469aedd869583d7deec553c860748e4074d76dbf84775c0d4763d24dd45a2d6",
+        "provision_key": "v3:67a73782d560259e4f5a6b32380f72ec0497fac727e08621f5f3f26225fc4505",
+        "section": "9",
+        "focus": "2",
+        "start": 405,
+        "end": 1101,
+        "excerpt_sha256": "bb0fdac1bfae4dd0c8a1dbe91d0b303d6bd98c76bda190946fae22e9d3178b4b"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "candidate": {
+            "name": "screen_section_9_2_definition",
+            "meaning": "true means the animal is an assistance animal under the definition in section 9(2) of the Disability Discrimination Act 1992",
+            "inputs": [
+              "animal_subject",
+              "state_accreditation",
+              "organisation_accreditation",
+              "trained_assist",
+              "trained_hygiene"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "state_accreditation",
+                  "value": true
+                },
+                {
+                  "input": "organisation_accreditation",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "trained_assist",
+                  "value": true
+                },
+                {
+                  "input": "trained_hygiene",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3",
+            "limitations": [
+              "Does not model the requirement that the animal must be a dog or other animal",
+              "Does not model the requirement that the animal must be trained to assist a person with a disability",
+              "Does not model the requirement that the animal must be trained to meet standards of hygiene and behaviour that are appropriate for an animal in a public place"
+            ]
+          },
+          "usage": {
+            "elapsed_ms": 2981.56,
+            "prompt_sha256": "065d3d676cda6b46a80dc830936bbe65a1c335f408892bf7ef49b76ae4fd9b0b",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 524,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 259,
+            "load_duration_ns": 138727499,
+            "input_vocabulary": [
+              "animal_subject",
+              "state_accreditation",
+              "organisation_accreditation",
+              "trained_assist",
+              "trained_hygiene"
+            ]
+          },
+          "error": "formula must reference every declared input; unused inputs: ['animal_subject']"
+        },
+        {
+          "candidate": {
+            "name": "screen_section_9_2_definition",
+            "meaning": "true means the animal is an assistance animal under the definition in section 9(2) of the Disability Discrimination Act 1992",
+            "inputs": [
+              "animal_subject",
+              "state_accreditation",
+              "organisation_accreditation",
+              "trained_assist",
+              "trained_hygiene"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "state_accreditation",
+                  "value": true
+                },
+                {
+                  "input": "organisation_accreditation",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "trained_assist",
+                  "value": true
+                },
+                {
+                  "input": "trained_hygiene",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3",
+            "limitations": [
+              "Does not model the requirement that the animal must be a dog or other animal",
+              "Does not model the requirement that the animal must be trained to assist a person with a disability",
+              "Does not model the requirement that the animal must be trained to meet standards of hygiene and behaviour that are appropriate for an animal in a public place"
+            ]
+          },
+          "usage": {
+            "elapsed_ms": 3546.94,
+            "prompt_sha256": "a5faad624d134c340cb8f39da574676800b17ef24df04b00b7b07dfd0370aab7",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 773,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 222,
+            "load_duration_ns": 135398820,
+            "input_vocabulary": [
+              "animal_subject",
+              "state_accreditation",
+              "organisation_accreditation",
+              "trained_assist",
+              "trained_hygiene"
+            ]
+          },
+          "error": "formula must reference every declared input; unused inputs: ['animal_subject']"
+        }
+      ]
+    },
+    "aid": {
+      "binding": {
+        "source_key": "disability-discrimination-act-1992",
+        "version_id": "C2026C00456",
+        "source_sha256": "1469aedd869583d7deec553c860748e4074d76dbf84775c0d4763d24dd45a2d6",
+        "provision_key": "v3:67a73782d560259e4f5a6b32380f72ec0497fac727e08621f5f3f26225fc4505",
+        "section": "9",
+        "focus": "3",
+        "start": 1101,
+        "end": 1424,
+        "excerpt_sha256": "2138b5415b7c388bb75b724dfa4bdcdec101897587c50c9ff5ffa73fe5bdcaaf"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "candidate": {
+            "name": "Screen section 9(3)",
+            "meaning": "equipment is used by the person and assists to alleviate the effect of the disability",
+            "inputs": [
+              "used_by_person",
+              "alleviates_disability",
+              "equipment"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "used_by_person",
+                  "value": true
+                },
+                {
+                  "input": "alleviates_disability",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "equipment",
+                  "value": true
+                },
+                {
+                  "input": "used_by_person",
+                  "value": true
+                },
+                {
+                  "input": "alleviates_disability",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L2, L3",
+            "limitations": [
+              "the definition does not address whether the equipment is reasonable or necessary",
+              "does not specify the type of disability or the nature of the equipment"
+            ]
+          },
+          "usage": {
+            "elapsed_ms": 2004.63,
+            "prompt_sha256": "c32e2341cdb8399e688490cf9f490924a9eb929477c3998d3cc647177accbbc3",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 404,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 168,
+            "load_duration_ns": 134652545,
+            "input_vocabulary": [
+              "equipment",
+              "used_by_person",
+              "alleviates_disability"
+            ]
+          },
+          "error": "name must be a short lowercase identifier"
+        },
+        {
+          "candidate": {
+            "name": "screen_section_9_3",
+            "meaning": "equipment is used by the person and assists to alleviate the effect of the disability",
+            "inputs": [
+              "equipment",
+              "used_by_person",
+              "alleviates_disability"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "equipment",
+                  "value": true
+                },
+                {
+                  "input": "used_by_person",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "equipment",
+                  "value": true
+                },
+                {
+                  "input": "alleviates_disability",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3",
+            "limitations": [
+              "does not address reasonableness or necessity of the equipment",
+              "does not specify the type of disability or the nature of the equipment"
+            ]
+          },
+          "usage": {
+            "elapsed_ms": 2010.59,
+            "prompt_sha256": "3e35cae91c352dc8eb9250906816c7dbfdecdf6c7a6b3e5ef1a9a4ece42b8681",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 591,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 151,
+            "load_duration_ns": 134988750,
+            "input_vocabulary": [
+              "equipment",
+              "used_by_person",
+              "alleviates_disability"
+            ]
+          },
+          "evaluation": {
+            "formula": {
+              "or": [
+                {
+                  "and": [
+                    {
+                      "var": "equipment"
+                    },
+                    {
+                      "var": "used_by_person"
+                    }
+                  ]
+                },
+                {
+                  "and": [
+                    {
+                      "var": "equipment"
+                    },
+                    {
+                      "var": "alleviates_disability"
+                    }
+                  ]
+                }
+              ]
+            },
+            "evidence": {
+              "start": 0,
+              "end": 259,
+              "sha256": "c1cf1cf1b861ce3ab4b1f7f0380174663ccb543d6e84af6100f52cedc3943339",
+              "truth_table_rows": 8,
+              "true_rows": 3,
+              "line_ids": [
+                "L1",
+                "L2",
+                "L3"
+              ]
+            },
+            "assignments": 8,
+            "disagreements": [
+              {
+                "inputs": {
+                  "equipment": true,
+                  "used_by_person": false,
+                  "alleviates_disability": true
+                },
+                "draft": true,
+                "reference": false
+              },
+              {
+                "inputs": {
+                  "equipment": true,
+                  "used_by_person": true,
+                  "alleviates_disability": false
+                },
+                "draft": true,
+                "reference": false
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "reasons": {
+      "binding": {
+        "source_key": "disability-discrimination-act-1992",
+        "version_id": "C2026C00456",
+        "source_sha256": "1469aedd869583d7deec553c860748e4074d76dbf84775c0d4763d24dd45a2d6",
+        "provision_key": "v3:3fe1e6e71876bfa4b78e4cfe9a0987c75d546ada2e680b490b2b210d9430fd26",
+        "section": "10",
+        "focus": "",
+        "start": 0,
+        "end": 317,
+        "excerpt_sha256": "3d1ed2e82e67a01997667ef1b9d5db19ccfe30957ae087237399780834ce8302"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "candidate": {
+            "name": "screen_section_10",
+            "meaning": "true means the act is done for disability as one of two or more reasons",
+            "inputs": [
+              "multiple_reasons",
+              "disability_reason"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "multiple_reasons",
+                  "value": true
+                },
+                {
+                  "input": "disability_reason",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L3, L4",
+            "limitations": [
+              "does not model the nature or extent of the disability",
+              "does not model the specific act or context",
+              "does not model the legal consequences of the act"
+            ]
+          },
+          "usage": {
+            "elapsed_ms": 1801.96,
+            "prompt_sha256": "ad1225ae08e4b83494ebc7f5e89b75783c0fde4562c356ff95e95e961c51c28f",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 417,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 151,
+            "load_duration_ns": 131576770,
+            "input_vocabulary": [
+              "multiple_reasons",
+              "disability_reason"
+            ]
+          },
+          "evaluation": {
+            "formula": {
+              "and": [
+                {
+                  "var": "multiple_reasons"
+                },
+                {
+                  "var": "disability_reason"
+                }
+              ]
+            },
+            "evidence": {
+              "start": 59,
+              "end": 236,
+              "sha256": "64fe25a792f5ba11630254303516a74d01214e7e5529a134fce3514a1f6d2c7c",
+              "truth_table_rows": 4,
+              "true_rows": 1,
+              "line_ids": [
+                "L3",
+                "L4"
+              ]
+            },
+            "assignments": 4,
+            "disagreements": []
+          }
+        }
+      ]
+    },
+    "animal_accreditation": {
+      "binding": {
+        "source_key": "disability-discrimination-act-1992",
+        "version_id": "C2026C00456",
+        "source_sha256": "1469aedd869583d7deec553c860748e4074d76dbf84775c0d4763d24dd45a2d6",
+        "provision_key": "v3:67a73782d560259e4f5a6b32380f72ec0497fac727e08621f5f3f26225fc4505",
+        "section": "9",
+        "focus": "2",
+        "start": 405,
+        "end": 1101,
+        "excerpt_sha256": "bb0fdac1bfae4dd0c8a1dbe91d0b303d6bd98c76bda190946fae22e9d3178b4b"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "candidate": {
+            "name": "assistance_animal_accreditation",
+            "meaning": "true means the animal is accredited under a State or Territory law or by a prescribed organisation",
+            "inputs": [
+              "state_accreditation",
+              "organisation_accreditation"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "state_accreditation",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "organisation_accreditation",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L2, L3",
+            "limitations": [
+              "training standards not modeled",
+              "definition of disability not modeled",
+              "public place behavior not modeled"
+            ]
+          },
+          "usage": {
+            "elapsed_ms": 1773.75,
+            "prompt_sha256": "118db5800efc1d0e955ad4f7fea6e5024a8ed13b45c55c06e5d5bb7c2d0169bb",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 500,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 160,
+            "load_duration_ns": 137840193,
+            "input_vocabulary": [
+              "state_accreditation",
+              "organisation_accreditation"
+            ]
+          },
+          "evaluation": {
+            "formula": {
+              "or": [
+                {
+                  "var": "state_accreditation"
+                },
+                {
+                  "var": "organisation_accreditation"
+                }
+              ]
+            },
+            "evidence": {
+              "start": 81,
+              "end": 388,
+              "sha256": "8ad97f96864a30e189a16a3c1a81d98dcbf92900ff826125332bd4697c6e7407",
+              "truth_table_rows": 4,
+              "true_rows": 3,
+              "line_ids": [
+                "L2",
+                "L3"
+              ]
+            },
+            "assignments": 4,
+            "disagreements": []
+          }
+        }
+      ]
+    },
+    "animal_training": {
+      "binding": {
+        "source_key": "disability-discrimination-act-1992",
+        "version_id": "C2026C00456",
+        "source_sha256": "1469aedd869583d7deec553c860748e4074d76dbf84775c0d4763d24dd45a2d6",
+        "provision_key": "v3:67a73782d560259e4f5a6b32380f72ec0497fac727e08621f5f3f26225fc4505",
+        "section": "9",
+        "focus": "2",
+        "start": 405,
+        "end": 1101,
+        "excerpt_sha256": "bb0fdac1bfae4dd0c8a1dbe91d0b303d6bd98c76bda190946fae22e9d3178b4b"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "candidate": {
+            "name": "trained_assist",
+            "meaning": "true means the animal is trained to assist a person with a disability to alleviate the effect of the disability",
+            "inputs": [
+              "trained_assist",
+              "trained_hygiene"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "trained_assist",
+                  "value": true
+                },
+                {
+                  "input": "trained_hygiene",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L5, L6",
+            "limitations": [
+              "the definition does not specify the type of disability",
+              "the definition does not specify the type of animal",
+              "the definition does not specify the standards of hygiene and behaviour"
+            ]
+          },
+          "usage": {
+            "elapsed_ms": 1956.75,
+            "prompt_sha256": "baee54357aeca296819de3a4f443cc0f3529d9dd80b6e78c358bd87488be9a0f",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 487,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 166,
+            "load_duration_ns": 134875859,
+            "input_vocabulary": [
+              "trained_assist",
+              "trained_hygiene"
+            ]
+          },
+          "evaluation": {
+            "formula": {
+              "and": [
+                {
+                  "var": "trained_assist"
+                },
+                {
+                  "var": "trained_hygiene"
+                }
+              ]
+            },
+            "evidence": {
+              "start": 402,
+              "end": 591,
+              "sha256": "01be80ac48ddab057ca9e76719d267359433a875db6c50fc0a37daa412807e8f",
+              "truth_table_rows": 4,
+              "true_rows": 1,
+              "line_ids": [
+                "L5",
+                "L6"
+              ]
+            },
+            "assignments": 4,
+            "disagreements": []
+          }
+        }
+      ]
+    }
+  }
+}

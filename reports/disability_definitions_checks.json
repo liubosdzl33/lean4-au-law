@@ -1,0 +1,27 @@
+{
+  "model_sha256": "71ac8edda12f57dcc932402d31dbe9c9e59277e1ad7ab3c4647691a77d2d7ba4",
+  "pins_sha256": "7e045dcac1021fd7b1dc1c3f5eb0eb71efb7e1687fac2598cdb83152718d7fe1",
+  "cases_sha256": "7cc08b111829e3cfcbc9c0e2c1b7e55a281173c46800864d1ca83507c4c43f31",
+  "counts": {
+    "associate_4": 64,
+    "relative_4": 16,
+    "act_4": 8,
+    "aid_9": 8,
+    "commission_agent_4": 8,
+    "employment_agency_4": 8,
+    "multipleReasons10": 4,
+    "symptomIncluded4": 4,
+    "animalScope54A": 4,
+    "contract_worker_4": 4,
+    "adjustment_4": 2,
+    "hasCarer9": 32,
+    "hasAnimalOrAid9": 32,
+    "animal_9": 32,
+    "disability_4": 56,
+    "associate_7": 22,
+    "support_8": 22,
+    "combined_7_8": 22
+  },
+  "total": 348,
+  "limits": "Selected definitions use supplied category findings. Inclusive lists and statutory exceptions require contextual assessment."
+}

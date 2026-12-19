@@ -14,7 +14,8 @@
       "LeanAuLaw.Commonwealth.DisabilityDiscrimination:indirectDiscrimination"
     ],
     "10": [
-      "LeanAuLaw.Commonwealth.DisabilityDiscrimination:disabilityReason"
+      "LeanAuLaw.Commonwealth.DisabilityDiscrimination:disabilityReason",
+      "LeanAuLaw.Commonwealth.DisabilityDefinitions:multipleReasons10"
     ],
     "11": [
       "LeanAuLaw.Commonwealth.DisabilityDiscrimination:hardship"
@@ -93,7 +94,8 @@
     ],
     "54A": [
       "LeanAuLaw.Commonwealth.DisabilityInformationRequests:animalEvidenceRequest54AFive",
-      "LeanAuLaw.Commonwealth.DisabilityInformationRequests:selectedDiscriminationScreen54ASix"
+      "LeanAuLaw.Commonwealth.DisabilityInformationRequests:selectedDiscriminationScreen54ASix",
+      "LeanAuLaw.Commonwealth.DisabilityDefinitions:animalScope54A"
     ],
     "31": [
       "LeanAuLaw.Commonwealth.DisabilityStandardsExceptions:standardPower31",
@@ -219,6 +221,33 @@
     "64": [
       "LeanAuLaw.Commonwealth.DisabilityActionPlans:mayGiveCopy64",
       "LeanAuLaw.Commonwealth.DisabilityActionPlans:publicCopyDuty64"
+    ],
+    "4": [
+      "LeanAuLaw.Commonwealth.DisabilityDefinitions:associate4",
+      "LeanAuLaw.Commonwealth.DisabilityDefinitions:relative4",
+      "LeanAuLaw.Commonwealth.DisabilityDefinitions:commissionAgent4",
+      "LeanAuLaw.Commonwealth.DisabilityDefinitions:contractWorker4",
+      "LeanAuLaw.Commonwealth.DisabilityDefinitions:employmentAgency4",
+      "LeanAuLaw.Commonwealth.DisabilityDefinitions:reasonableAdjustment4",
+      "LeanAuLaw.Commonwealth.DisabilityDefinitions:actIncludesFailure4",
+      "LeanAuLaw.Commonwealth.DisabilityDefinitions:disability4",
+      "LeanAuLaw.Commonwealth.DisabilityDefinitions:symptomIncluded4"
+    ],
+    "7": [
+      "LeanAuLaw.Commonwealth.DisabilityDefinitions:associateExtension7",
+      "LeanAuLaw.Commonwealth.DisabilityDefinitions:associateSection7",
+      "LeanAuLaw.Commonwealth.DisabilityDefinitions:associateSupport7And8"
+    ],
+    "8": [
+      "LeanAuLaw.Commonwealth.DisabilityDefinitions:supportExtension8",
+      "LeanAuLaw.Commonwealth.DisabilityDefinitions:supportSection8"
+    ],
+    "9": [
+      "LeanAuLaw.Commonwealth.DisabilityDefinitions:carerOrAssistant9",
+      "LeanAuLaw.Commonwealth.DisabilityDefinitions:assistanceAnimal9",
+      "LeanAuLaw.Commonwealth.DisabilityDefinitions:disabilityAid9",
+      "LeanAuLaw.Commonwealth.DisabilityDefinitions:hasCarer9",
+      "LeanAuLaw.Commonwealth.DisabilityDefinitions:hasAnimalOrAid9"
     ]
   }
 }

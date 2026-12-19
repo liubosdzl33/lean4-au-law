@@ -236759,6 +236759,596 @@
       "excerpt_sha256": "30b92066bbdbe44f4c8c9072b87a06082bc10546651bf02d56f4a700825bf9e5",
       "reviewed_on": "2026-12-19",
       "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 7 — Miscellaneous / section 217 Criminal proceedings not to be brought for contraventions of Chapter 2 or 3"
+    },
+    {
+      "id": "acl_regulator_notices_accept",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The regulator may accept a written undertaking for this section concerning a matter within its Schedule powers or functions.",
+      "boolean_inputs": [
+        "writtenUndertaking",
+        "forSection",
+        "withinRegulatorFunction"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "writtenUndertaking"
+          },
+          {
+            "var": "forSection"
+          },
+          {
+            "var": "withinRegulatorFunction"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "218",
+      "provision_key": "v3:462d7783e6858763cc4fda264d38b6358cec331b6971fa33baa6e6a027cb7c7e",
+      "extractor_version": 5,
+      "excerpt_sha256": "e4803fb4eca66bee32dc65854c610916b6ca4278bfc0db2e5026720c6f712423",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 1 — Enforcement / Division 1 — Undertakings / section 218 Regulator may accept undertakings / subsection (1)"
+    },
+    {
+      "id": "acl_regulator_notices_vary",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The giver may withdraw or vary the undertaking at any time with regulator consent.",
+      "boolean_inputs": [
+        "personGaveUndertaking",
+        "regulatorConsent"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "personGaveUndertaking"
+          },
+          {
+            "var": "regulatorConsent"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "218",
+      "provision_key": "v3:462d7783e6858763cc4fda264d38b6358cec331b6971fa33baa6e6a027cb7c7e",
+      "extractor_version": 5,
+      "excerpt_sha256": "e4803fb4eca66bee32dc65854c610916b6ca4278bfc0db2e5026720c6f712423",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 1 — Enforcement / Division 1 — Undertakings / section 218 Regulator may accept undertakings / subsection (2)"
+    },
+    {
+      "id": "acl_regulator_notices_apply",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "If the regulator considers a term breached, it may apply to a court under subsection 4.",
+      "boolean_inputs": [
+        "regulatorConsidersBreach"
+      ],
+      "formula": {
+        "var": "regulatorConsidersBreach"
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "218",
+      "provision_key": "v3:462d7783e6858763cc4fda264d38b6358cec331b6971fa33baa6e6a027cb7c7e",
+      "extractor_version": 5,
+      "excerpt_sha256": "e4803fb4eca66bee32dc65854c610916b6ca4278bfc0db2e5026720c6f712423",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 1 — Enforcement / Division 1 — Undertakings / section 218 Regulator may accept undertakings / subsection (3)"
+    },
+    {
+      "id": "acl_regulator_notices_court",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A court satisfied of breach may make one or more listed orders. Monetary relief is limited by attributable benefit under paragraph b.",
+      "boolean_inputs": [
+        "courtSatisfiedBreach"
+      ],
+      "formula": {
+        "var": "courtSatisfiedBreach"
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "218",
+      "provision_key": "v3:462d7783e6858763cc4fda264d38b6358cec331b6971fa33baa6e6a027cb7c7e",
+      "extractor_version": 5,
+      "excerpt_sha256": "e4803fb4eca66bee32dc65854c610916b6ca4278bfc0db2e5026720c6f712423",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 1 — Enforcement / Division 1 — Undertakings / section 218 Regulator may accept undertakings / subsection (4)"
+    },
+    {
+      "id": "acl_regulator_notices_promotion",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The claim promotes or apparently intends to promote a supply, land transaction or employment, including a possible one.",
+      "boolean_inputs": [
+        "goodsServicesPromotion",
+        "landPromotion",
+        "employmentPromotion"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "goodsServicesPromotion"
+          },
+          {
+            "var": "landPromotion"
+          },
+          {
+            "var": "employmentPromotion"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "219",
+      "provision_key": "v3:ec297a5744723c1fb0c0369020c6dcf963be732270bb98a3a01cbc28cb42c59e",
+      "extractor_version": 5,
+      "excerpt_sha256": "3ac2fad1c689c2d354502156a507af2f067d147e12217e41a8a6e75cdd6caf4a",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 1 — Enforcement / Division 2 — Substantiation notices / section 219 Regulator may require claims to be substantiated etc. / subsection (1)"
+    },
+    {
+      "id": "acl_regulator_notices_excluded_provider",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The information-provider exclusion requires publication for another in the information business and no commercial relationship beyond the permitted purposes.",
+      "boolean_inputs": [
+        "informationProvider",
+        "publishedForOtherInBusiness",
+        "commercialRelationshipBeyondPermitted"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "informationProvider"
+          },
+          {
+            "var": "publishedForOtherInBusiness"
+          },
+          {
+            "not": {
+              "var": "commercialRelationshipBeyondPermitted"
+            }
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "219",
+      "provision_key": "v3:ec297a5744723c1fb0c0369020c6dcf963be732270bb98a3a01cbc28cb42c59e",
+      "extractor_version": 5,
+      "excerpt_sha256": "3ac2fad1c689c2d354502156a507af2f067d147e12217e41a8a6e75cdd6caf4a",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 1 — Enforcement / Division 2 — Substantiation notices / section 219 Regulator may require claims to be substantiated etc. / subsection (6)"
+    },
+    {
+      "id": "acl_regulator_notices_applies",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The person must make a qualifying promotional claim in trade or commerce, subject to subsection 6.",
+      "boolean_inputs": [
+        "madeClaim",
+        "tradeOrCommerce",
+        "promotionalPurpose",
+        "excludedProvider"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "madeClaim"
+          },
+          {
+            "var": "tradeOrCommerce"
+          },
+          {
+            "var": "promotionalPurpose"
+          },
+          {
+            "not": {
+              "var": "excludedProvider"
+            }
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "219",
+      "provision_key": "v3:ec297a5744723c1fb0c0369020c6dcf963be732270bb98a3a01cbc28cb42c59e",
+      "extractor_version": 5,
+      "excerpt_sha256": "3ac2fad1c689c2d354502156a507af2f067d147e12217e41a8a6e75cdd6caf4a",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 1 — Enforcement / Division 2 — Substantiation notices / section 219 Regulator may require claims to be substantiated etc. / subsection (1)"
+    },
+    {
+      "id": "acl_regulator_notices_capacity_request",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A notice may request information or documents capable of substantiating quantities or periods of supply for a goods or services claim.",
+      "boolean_inputs": [
+        "goodsServicesSupply"
+      ],
+      "formula": {
+        "var": "goodsServicesSupply"
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "219",
+      "provision_key": "v3:ec297a5744723c1fb0c0369020c6dcf963be732270bb98a3a01cbc28cb42c59e",
+      "extractor_version": 5,
+      "excerpt_sha256": "3ac2fad1c689c2d354502156a507af2f067d147e12217e41a8a6e75cdd6caf4a",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 1 — Enforcement / Division 2 — Substantiation notices / section 219 Regulator may require claims to be substantiated etc. / subsection (2)"
+    },
+    {
+      "id": "acl_regulator_notices_specified_relevance",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Specified kinds must be relevant to the claim or, for a goods or services supply claim, to supply quantities or periods.",
+      "boolean_inputs": [
+        "claimRelevant",
+        "goodsServicesSupply",
+        "capacityRelevant"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "claimRelevant"
+          },
+          {
+            "and": [
+              {
+                "var": "goodsServicesSupply"
+              },
+              {
+                "var": "capacityRelevant"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "219",
+      "provision_key": "v3:ec297a5744723c1fb0c0369020c6dcf963be732270bb98a3a01cbc28cb42c59e",
+      "extractor_version": 5,
+      "excerpt_sha256": "3ac2fad1c689c2d354502156a507af2f067d147e12217e41a8a6e75cdd6caf4a",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 1 — Enforcement / Division 2 — Substantiation notices / section 219 Regulator may require claims to be substantiated etc. / subsection (3)"
+    },
+    {
+      "id": "acl_regulator_notices_notice_form",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The notice names the person, specifies the claim and explains sections 220–222. It may cover multiple claims.",
+      "boolean_inputs": [
+        "namesPerson",
+        "specifiesClaim",
+        "explainsEffects"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "namesPerson"
+          },
+          {
+            "var": "specifiesClaim"
+          },
+          {
+            "var": "explainsEffects"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "219",
+      "provision_key": "v3:ec297a5744723c1fb0c0369020c6dcf963be732270bb98a3a01cbc28cb42c59e",
+      "extractor_version": 5,
+      "excerpt_sha256": "3ac2fad1c689c2d354502156a507af2f067d147e12217e41a8a6e75cdd6caf4a",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 1 — Enforcement / Division 2 — Substantiation notices / section 219 Regulator may require claims to be substantiated etc. / subsection (4)"
+    },
+    {
+      "id": "acl_regulator_notices_issue",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The regulator may give the claim maker a written notice requiring one or more permitted responses within 21 days, subject to sections 220 and 221.",
+      "boolean_inputs": [
+        "sectionApplies",
+        "writtenToClaimMaker",
+        "permittedRequest",
+        "noticeForm"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "sectionApplies"
+          },
+          {
+            "var": "writtenToClaimMaker"
+          },
+          {
+            "var": "permittedRequest"
+          },
+          {
+            "var": "noticeForm"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "219",
+      "provision_key": "v3:ec297a5744723c1fb0c0369020c6dcf963be732270bb98a3a01cbc28cb42c59e",
+      "extractor_version": 5,
+      "excerpt_sha256": "3ac2fad1c689c2d354502156a507af2f067d147e12217e41a8a6e75cdd6caf4a",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 1 — Enforcement / Division 2 — Substantiation notices / section 219 Regulator may require claims to be substantiated etc. / subsection (2)"
+    },
+    {
+      "id": "acl_regulator_notices_apply_extension",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A recipient may apply in writing to the regulator within 21 days after the notice was given.",
+      "boolean_inputs": [
+        "givenNotice",
+        "writtenApplication",
+        "within21Days"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "givenNotice"
+          },
+          {
+            "var": "writtenApplication"
+          },
+          {
+            "var": "within21Days"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "220",
+      "provision_key": "v3:11d1a370920218c094d2fe6542d80957339f21cd802d49eec45f3cfb8f8276de",
+      "extractor_version": 5,
+      "excerpt_sha256": "93717f5062efd69bf0e18127919da61b0ce9306d21e6b58a8f20c92573d3271f",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 1 — Enforcement / Division 2 — Substantiation notices / section 220 Extending periods for complying with substantiation notices / subsection (1)"
+    },
+    {
+      "id": "acl_regulator_notices_extend",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The regulator may extend the compliance period by written notice given to the person.",
+      "boolean_inputs": [
+        "regulator",
+        "writtenNoticeGiven",
+        "extendsPeriod"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "regulator"
+          },
+          {
+            "var": "writtenNoticeGiven"
+          },
+          {
+            "var": "extendsPeriod"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "220",
+      "provision_key": "v3:11d1a370920218c094d2fe6542d80957339f21cd802d49eec45f3cfb8f8276de",
+      "extractor_version": 5,
+      "excerpt_sha256": "93717f5062efd69bf0e18127919da61b0ce9306d21e6b58a8f20c92573d3271f",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 1 — Enforcement / Division 2 — Substantiation notices / section 220 Extending periods for complying with substantiation notices / subsection (2)"
+    },
+    {
+      "id": "acl_regulator_notices_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An individual may refuse or fail to give particular information or a document on the specified incrimination or penalty ground.",
+      "boolean_inputs": [
+        "individual",
+        "particularInformationOrDocument",
+        "mightIncriminateOrPenalty"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "individual"
+          },
+          {
+            "var": "particularInformationOrDocument"
+          },
+          {
+            "var": "mightIncriminateOrPenalty"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "221",
+      "provision_key": "v3:a7854e6e0864be33eb706d01e90111ead7671862371fcec58d0c1308d5aafddb",
+      "extractor_version": 5,
+      "excerpt_sha256": "13a0e08575f924b7391fefe3e196136c8b0fba15642de7a44239e772da86642d",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 1 — Enforcement / Division 2 — Substantiation notices / section 221 Compliance with substantiation notices / subsection (3)"
+    },
+    {
+      "id": "acl_regulator_notices_compliance",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A notice recipient must comply within the period defined in subsection 2, subject to subsection 3. This is a failure screen.",
+      "boolean_inputs": [
+        "givenNotice",
+        "withinCompliancePeriod"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "givenNotice"
+          },
+          {
+            "not": {
+              "var": "withinCompliancePeriod"
+            }
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "221",
+      "provision_key": "v3:a7854e6e0864be33eb706d01e90111ead7671862371fcec58d0c1308d5aafddb",
+      "extractor_version": 5,
+      "excerpt_sha256": "13a0e08575f924b7391fefe3e196136c8b0fba15642de7a44239e772da86642d",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 1 — Enforcement / Division 2 — Substantiation notices / section 221 Compliance with substantiation notices / subsection (1)"
+    },
+    {
+      "id": "acl_regulator_notices_failure",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The failure screen excludes the particular information or document protected by subsection 3.",
+      "boolean_inputs": [
+        "rawFailure",
+        "exception"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "rawFailure"
+          },
+          {
+            "not": {
+              "var": "exception"
+            }
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "221",
+      "provision_key": "v3:a7854e6e0864be33eb706d01e90111ead7671862371fcec58d0c1308d5aafddb",
+      "extractor_version": 5,
+      "excerpt_sha256": "13a0e08575f924b7391fefe3e196136c8b0fba15642de7a44239e772da86642d",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 1 — Enforcement / Division 2 — Substantiation notices / section 221 Compliance with substantiation notices / subsection (1)"
+    },
+    {
+      "id": "acl_regulator_notices_information",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Information given in actual or purported compliance is prohibited subject to subsection 2(a).",
+      "boolean_inputs": [
+        "noticeCompliance",
+        "givesInformation",
+        "falseOrMisleading",
+        "couldNotKnow"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "noticeCompliance"
+          },
+          {
+            "var": "givesInformation"
+          },
+          {
+            "var": "falseOrMisleading"
+          },
+          {
+            "not": {
+              "var": "couldNotKnow"
+            }
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "222",
+      "provision_key": "v3:39f0daf5252bc6b2654977b947fd94973bd5e2b2aa1bfd29c73826b1708fabb6",
+      "extractor_version": 5,
+      "excerpt_sha256": "e9deb6be46fca6ae3870de49da7d219a5660691cf9935c4debd6a3ca9e96659b",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 1 — Enforcement / Division 2 — Substantiation notices / section 222 False or misleading information etc. / subsection (1)"
+    },
+    {
+      "id": "acl_regulator_notices_document",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Document production is subject to the knowledge exception and the accompanying statement in subsection 2(b).",
+      "boolean_inputs": [
+        "noticeCompliance",
+        "producesDocument",
+        "falseOrMisleading",
+        "couldNotKnow",
+        "accompanyingStatement"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "noticeCompliance"
+          },
+          {
+            "var": "producesDocument"
+          },
+          {
+            "var": "falseOrMisleading"
+          },
+          {
+            "not": {
+              "var": "couldNotKnow"
+            }
+          },
+          {
+            "not": {
+              "var": "accompanyingStatement"
+            }
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "222",
+      "provision_key": "v3:39f0daf5252bc6b2654977b947fd94973bd5e2b2aa1bfd29c73826b1708fabb6",
+      "extractor_version": 5,
+      "excerpt_sha256": "e9deb6be46fca6ae3870de49da7d219a5660691cf9935c4debd6a3ca9e96659b",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 1 — Enforcement / Division 2 — Substantiation notices / section 222 False or misleading information etc. / subsection (1)"
+    },
+    {
+      "id": "acl_regulator_notices_general_warning",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A written public warning may issue on reasonable grounds of possible Chapter 2–4 contravention, with detriment and public-interest satisfaction.",
+      "boolean_inputs": [
+        "reasonableSuspicion",
+        "chapter2or3or4",
+        "detrimentSatisfaction",
+        "publicInterest"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "reasonableSuspicion"
+          },
+          {
+            "var": "chapter2or3or4"
+          },
+          {
+            "var": "detrimentSatisfaction"
+          },
+          {
+            "var": "publicInterest"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "223",
+      "provision_key": "v3:cf5d2adf6504bcaf9603fa5337b650ab2315611b9472d1d086e62600998ff537",
+      "extractor_version": 5,
+      "excerpt_sha256": "0c9add156c2b94e434a09f35a1812feb5eb978d257f8ece105323d1f7f1aeeaf",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 1 — Enforcement / Division 3 — Public warning notices / section 223 Regulator may issue a public warning notice / subsection (1)"
+    },
+    {
+      "id": "acl_regulator_notices_notice_warning",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The regulator may issue a written public warning specifying the matter and the refusal or failure to respond to its substantiation notice within the period.",
+      "boolean_inputs": [
+        "refusedOrFailedInTime",
+        "publicInterest"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "refusedOrFailedInTime"
+          },
+          {
+            "var": "publicInterest"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "223",
+      "provision_key": "v3:cf5d2adf6504bcaf9603fa5337b650ab2315611b9472d1d086e62600998ff537",
+      "extractor_version": 5,
+      "excerpt_sha256": "0c9add156c2b94e434a09f35a1812feb5eb978d257f8ece105323d1f7f1aeeaf",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 1 — Enforcement / Division 3 — Public warning notices / section 223 Regulator may issue a public warning notice / subsection (2)"
     }
   ]
 }

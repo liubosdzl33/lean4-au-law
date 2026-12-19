@@ -798,3 +798,5 @@ import LeanAuLaw.Commonwealth.ConsumerWarrantyOffence
 import LeanAuLaw.Commonwealth.ConsumerNoticeDefences
 
 import LeanAuLaw.Commonwealth.ConsumerCourtOrders
+
+import LeanAuLaw.Commonwealth.ConsumerRegulatorNotices

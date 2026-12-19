@@ -55,10 +55,10 @@ try {
   assert.match(await spotlight.getByRole('link', { name: /Structure/ }).getAttribute('href'), /file=structure/);
   await spotlight.getByRole('button', { name: 'GST' }).click();
   await spotlight.getByRole('heading', { name: /Goods and Services Tax/ }).waitFor();
-  assert.match(await spotlight.getByRole('link', { name: 'Official text' }).getAttribute('href'), /legislation\.gov\.au/);
+  assert.match(await spotlight.getByRole('link', { name: 'Law text' }).getAttribute('href'), /legislation\.gov\.au/);
   await spotlight.getByRole('button', { name: 'Evidence' }).click();
   await spotlight.getByRole('link', { name: /Model/ }).waitFor();
-  await spotlight.getByRole('link', { name: 'All laws' }).waitFor();
+  await spotlight.getByRole('link', { name: 'Laws', exact: true }).waitFor();
   await page.getByText('Legal interpretation still requires review.', { exact: false }).waitFor();
   await page.getByRole('heading', { name: 'Follow one provision' }).waitFor();
   const trail = page.locator('.trail-stages');
@@ -91,7 +91,7 @@ try {
   await page.getByRole('button', { name: 'Witness' }).click();
   await page.locator('.hero-tutorial-link').click();
   await page.getByRole('heading', { name: 'From source to a Lean rule' }).waitFor();
-  await page.getByRole('link', { name: 'Official text' }).waitFor();
+  await page.getByRole('link', { name: 'Law text' }).waitFor();
   await page.getByRole('checkbox', { name: /Civil proceeding/ }).uncheck();
   await page.getByText('Selected gate does not pass').waitFor();
   await page.getByRole('button', { name: 'Reset' }).click();
@@ -257,7 +257,7 @@ try {
   await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Laws', exact: true }).click();
   await page.getByRole('searchbox', { name: 'Search laws' }).fill('Legislation Act 2003');
   await page.locator('.law-table tbody tr').getByRole('link', { name: 'Legislation Act 2003', exact: true }).click();
-  assert.match(await page.getByRole('link', { name: /Official text/ }).getAttribute('href'), /C2019|2019-02-24/);
+  assert.match(await page.getByRole('link', { name: /Law text/ }).getAttribute('href'), /C2019|2019-02-24/);
   await page.getByRole('link', { name: /^Model(?: |$)/ }).click();
   await page.getByRole('searchbox', { name: 'Find in this file' }).fill('def retrospectiveBar12');
   await page.getByRole('button', { name: 'Next match' }).click();
@@ -303,7 +303,7 @@ try {
     await page.getByRole('heading', { name: title, exact: true }).waitFor();
     await page.getByRole('heading', { name: 'Suggested reading' }).waitFor();
     assert.equal(await page.getByRole('navigation', { name: 'Documentation paths' }).getByRole('link').count(), 5);
-    await page.getByRole('link', { name: 'All docs' }).click();
+    await page.getByRole('navigation', { name: 'Documentation paths' }).getByRole('link', { name: 'Docs', exact: true }).click();
   }
   await page.goto(base + '#/guide/reference');
   await page.getByRole('link', { name: 'Credits' }).click();
@@ -430,7 +430,7 @@ try {
   assert.equal(await page.locator('.source-row').count(), gap.sources.length);
   await page.goto(base + '#/laws/vic-residential-tenancies-rooming-house-standards-regulations-2023%3A002');
   await page.getByRole('heading', { name: 'Residential Tenancies (Rooming House Standards) Regulations 2023' }).waitFor();
-  assert.match(await page.getByRole('link', { name: /Official text/ }).getAttribute('href'), /legislation.vic.gov.au/);
+  assert.match(await page.getByRole('link', { name: /Law text/ }).getAttribute('href'), /legislation.vic.gov.au/);
   await page.getByRole('link', { name: /^Model(?: |$)/ }).click();
   await page.getByRole('searchbox', { name: 'Find in this file' }).fill('theorem windowTransition');
   await page.getByRole('button', { name: 'Next match' }).click();
@@ -683,6 +683,12 @@ try {
   await page.getByRole('searchbox', { name: 'Find in this file' }).fill('theorem remainingFillsAvailableAmount');
   await page.getByRole('button', { name: 'Next match' }).click();
   await page.locator('.selected-line').getByText(/theorem remainingFillsAvailableAmount/).waitFor();
+  await page.goto(base + '#/laws/competition-consumer-act-2010%3AC2026C00486');
+  await modelLink(page, 'Regulator notices').click();
+  await page.locator('.source-tabs').getByRole('link', { name: /Consumer regulator notices/ }).waitFor();
+  await page.getByRole('searchbox', { name: 'Find in this file' }).fill('theorem pendingApplicationExtendsPastBase');
+  await page.getByRole('button', { name: 'Next match' }).click();
+  await page.locator('.selected-line').getByText(/theorem pendingApplicationExtendsPastBase/).waitFor();
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(base + '#/learn?section=experiment');
   await page.getByRole('heading', { name: 'Test the conditions' }).waitFor();

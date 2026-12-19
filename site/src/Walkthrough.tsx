@@ -43,8 +43,8 @@ export default function Walkthrough({ section }: { section: string | null }) {
       <div>
         <p>Section 64(2) concerns a selected civil hearsay route where the maker is available. Read the pinned compilation and the project’s review notes before interpreting the model.</p>
         <div className="walk-links">
-          <a className="text-link" href={example.source.url}>Official text</a>
-          <a className="text-link" href={docHref('civil_hearsay')}>Hearsay guide</a>
+          <a className="text-link" href={example.source.url}>Law text</a>
+          <a className="text-link" href={docHref('civil_hearsay')}>Hearsay</a>
           <a className="text-link" href={repo + '/blob/main/data/review_specs/evidence_64.json'}>Review</a>
         </div>
       </div>

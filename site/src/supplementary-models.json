@@ -558,5 +558,13 @@
     "model_path": "LeanAuLaw/Commonwealth/ConsumerCourtOrders.lean",
     "label": "Consumer court orders",
     "short_label": "Court orders"
+  },
+  {
+    "source_key": "competition-consumer-act-2010",
+    "version_id": "C2026C00486",
+    "source_pins": "data/acl_regulator_notices_source.json",
+    "model_path": "LeanAuLaw/Commonwealth/ConsumerRegulatorNotices.lean",
+    "label": "Consumer regulator notices",
+    "short_label": "Regulator notices"
   }
 ]

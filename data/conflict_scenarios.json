@@ -61012,6 +61012,524 @@
       },
       "expect": "disjoint",
       "interpretation": "Section 217 is limited to Chapters 2 and 3."
+    },
+    {
+      "id": "acl-regulator-notices-provider",
+      "variables": [
+        "madeClaim",
+        "tradeOrCommerce",
+        "promotionalPurpose",
+        "informationProvider",
+        "publishedForOtherInBusiness",
+        "commercialRelationshipBeyondPermitted"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_regulator_notices_applies",
+          "inputs": {
+            "madeClaim": {
+              "var": "madeClaim"
+            },
+            "tradeOrCommerce": {
+              "var": "tradeOrCommerce"
+            },
+            "promotionalPurpose": {
+              "var": "promotionalPurpose"
+            },
+            "excludedProvider": {
+              "rule": {
+                "id": "acl_regulator_notices_excluded_provider",
+                "inputs": {
+                  "informationProvider": {
+                    "var": "informationProvider"
+                  },
+                  "publishedForOtherInBusiness": {
+                    "var": "publishedForOtherInBusiness"
+                  },
+                  "commercialRelationshipBeyondPermitted": {
+                    "var": "commercialRelationshipBeyondPermitted"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "acl_regulator_notices_excluded_provider",
+          "inputs": {
+            "informationProvider": {
+              "var": "informationProvider"
+            },
+            "publishedForOtherInBusiness": {
+              "var": "publishedForOtherInBusiness"
+            },
+            "commercialRelationshipBeyondPermitted": {
+              "var": "commercialRelationshipBeyondPermitted"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The information-provider exception excludes section 219 application."
+    },
+    {
+      "id": "acl-regulator-notices-capacity",
+      "variables": [
+        "goodsServicesSupply",
+        "capacityRelevant"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_regulator_notices_specified_relevance",
+          "inputs": {
+            "claimRelevant": false,
+            "goodsServicesSupply": {
+              "var": "goodsServicesSupply"
+            },
+            "capacityRelevant": {
+              "var": "capacityRelevant"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "goodsServicesSupply"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Capacity relevance alone requires a goods or services supply claim."
+    },
+    {
+      "id": "acl-regulator-notices-extension",
+      "variables": [
+        "givenNotice",
+        "writtenApplication",
+        "within21Days"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_regulator_notices_apply_extension",
+          "inputs": {
+            "givenNotice": {
+              "var": "givenNotice"
+            },
+            "writtenApplication": {
+              "var": "writtenApplication"
+            },
+            "within21Days": {
+              "var": "within21Days"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "within21Days"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "An application under section 220(1) must be timely."
+    },
+    {
+      "id": "acl-regulator-notices-incrimination",
+      "variables": [
+        "givenNotice",
+        "withinCompliancePeriod",
+        "individual",
+        "particularInformationOrDocument",
+        "mightIncriminateOrPenalty"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_regulator_notices_failure",
+          "inputs": {
+            "rawFailure": {
+              "rule": {
+                "id": "acl_regulator_notices_compliance",
+                "inputs": {
+                  "givenNotice": {
+                    "var": "givenNotice"
+                  },
+                  "withinCompliancePeriod": {
+                    "var": "withinCompliancePeriod"
+                  }
+                }
+              }
+            },
+            "exception": {
+              "rule": {
+                "id": "acl_regulator_notices_exception",
+                "inputs": {
+                  "individual": {
+                    "var": "individual"
+                  },
+                  "particularInformationOrDocument": {
+                    "var": "particularInformationOrDocument"
+                  },
+                  "mightIncriminateOrPenalty": {
+                    "var": "mightIncriminateOrPenalty"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "acl_regulator_notices_exception",
+          "inputs": {
+            "individual": {
+              "var": "individual"
+            },
+            "particularInformationOrDocument": {
+              "var": "particularInformationOrDocument"
+            },
+            "mightIncriminateOrPenalty": {
+              "var": "mightIncriminateOrPenalty"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The individual exception excludes failure for the particular information or document."
+    },
+    {
+      "id": "acl-regulator-notices-disclosure",
+      "variables": [
+        "noticeCompliance",
+        "producesDocument",
+        "falseOrMisleading",
+        "couldNotKnow",
+        "accompanyingStatement"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_regulator_notices_document",
+          "inputs": {
+            "noticeCompliance": {
+              "var": "noticeCompliance"
+            },
+            "producesDocument": {
+              "var": "producesDocument"
+            },
+            "falseOrMisleading": {
+              "var": "falseOrMisleading"
+            },
+            "couldNotKnow": {
+              "var": "couldNotKnow"
+            },
+            "accompanyingStatement": {
+              "var": "accompanyingStatement"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "accompanyingStatement"
+      },
+      "expect": "disjoint",
+      "interpretation": "An accompanying statement excludes the document screen."
+    },
+    {
+      "id": "acl-regulator-notices-warning-interest",
+      "variables": [
+        "reasonableSuspicion",
+        "chapter2or3or4",
+        "detrimentSatisfaction",
+        "publicInterest"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_regulator_notices_general_warning",
+          "inputs": {
+            "reasonableSuspicion": {
+              "var": "reasonableSuspicion"
+            },
+            "chapter2or3or4": {
+              "var": "chapter2or3or4"
+            },
+            "detrimentSatisfaction": {
+              "var": "detrimentSatisfaction"
+            },
+            "publicInterest": {
+              "var": "publicInterest"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "publicInterest"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The general warning requires public-interest satisfaction."
+    },
+    {
+      "id": "acl-regulator-notices-warning-routes",
+      "variables": [
+        "reasonableSuspicion",
+        "chapter2or3or4",
+        "detrimentSatisfaction",
+        "publicInterest",
+        "refusedOrFailedInTime"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_regulator_notices_general_warning",
+          "inputs": {
+            "reasonableSuspicion": {
+              "var": "reasonableSuspicion"
+            },
+            "chapter2or3or4": {
+              "var": "chapter2or3or4"
+            },
+            "detrimentSatisfaction": {
+              "var": "detrimentSatisfaction"
+            },
+            "publicInterest": {
+              "var": "publicInterest"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "acl_regulator_notices_notice_warning",
+          "inputs": {
+            "refusedOrFailedInTime": {
+              "var": "refusedOrFailedInTime"
+            },
+            "publicInterest": {
+              "var": "publicInterest"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "The two warning powers may coexist."
+    },
+    {
+      "id": "acl-regulator-notices-information-forward",
+      "variables": [
+        "noticeCompliance",
+        "givesInformation",
+        "falseOrMisleading",
+        "couldNotKnow"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_regulator_notices_information",
+          "inputs": {
+            "noticeCompliance": {
+              "var": "noticeCompliance"
+            },
+            "givesInformation": {
+              "var": "givesInformation"
+            },
+            "falseOrMisleading": {
+              "var": "falseOrMisleading"
+            },
+            "couldNotKnow": {
+              "var": "couldNotKnow"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "rule": {
+            "id": "acl_notice_defences_information",
+            "inputs": {
+              "noticeCompliance": {
+                "var": "noticeCompliance"
+              },
+              "givesInformation": {
+                "var": "givesInformation"
+              },
+              "falseOrMisleading": {
+                "var": "falseOrMisleading"
+              },
+              "couldNotKnow": {
+                "var": "couldNotKnow"
+              }
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Sections 206 and 222 use matching false-information conditions on the supplied findings."
+    },
+    {
+      "id": "acl-regulator-notices-information-reverse",
+      "variables": [
+        "noticeCompliance",
+        "givesInformation",
+        "falseOrMisleading",
+        "couldNotKnow"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_notice_defences_information",
+          "inputs": {
+            "noticeCompliance": {
+              "var": "noticeCompliance"
+            },
+            "givesInformation": {
+              "var": "givesInformation"
+            },
+            "falseOrMisleading": {
+              "var": "falseOrMisleading"
+            },
+            "couldNotKnow": {
+              "var": "couldNotKnow"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "rule": {
+            "id": "acl_regulator_notices_information",
+            "inputs": {
+              "noticeCompliance": {
+                "var": "noticeCompliance"
+              },
+              "givesInformation": {
+                "var": "givesInformation"
+              },
+              "falseOrMisleading": {
+                "var": "falseOrMisleading"
+              },
+              "couldNotKnow": {
+                "var": "couldNotKnow"
+              }
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The corresponding section 206 screen implies the section 222 screen on the same findings."
+    },
+    {
+      "id": "acl-regulator-notices-document-forward",
+      "variables": [
+        "noticeCompliance",
+        "producesDocument",
+        "falseOrMisleading",
+        "couldNotKnow",
+        "accompanyingStatement"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_regulator_notices_document",
+          "inputs": {
+            "noticeCompliance": {
+              "var": "noticeCompliance"
+            },
+            "producesDocument": {
+              "var": "producesDocument"
+            },
+            "falseOrMisleading": {
+              "var": "falseOrMisleading"
+            },
+            "couldNotKnow": {
+              "var": "couldNotKnow"
+            },
+            "accompanyingStatement": {
+              "var": "accompanyingStatement"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "rule": {
+            "id": "acl_notice_defences_document",
+            "inputs": {
+              "noticeCompliance": {
+                "var": "noticeCompliance"
+              },
+              "producesDocument": {
+                "var": "producesDocument"
+              },
+              "falseOrMisleading": {
+                "var": "falseOrMisleading"
+              },
+              "couldNotKnow": {
+                "var": "couldNotKnow"
+              },
+              "accompanyingStatement": {
+                "var": "accompanyingStatement"
+              }
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Sections 206 and 222 use matching false-information conditions on the supplied findings."
+    },
+    {
+      "id": "acl-regulator-notices-document-reverse",
+      "variables": [
+        "noticeCompliance",
+        "producesDocument",
+        "falseOrMisleading",
+        "couldNotKnow",
+        "accompanyingStatement"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_notice_defences_document",
+          "inputs": {
+            "noticeCompliance": {
+              "var": "noticeCompliance"
+            },
+            "producesDocument": {
+              "var": "producesDocument"
+            },
+            "falseOrMisleading": {
+              "var": "falseOrMisleading"
+            },
+            "couldNotKnow": {
+              "var": "couldNotKnow"
+            },
+            "accompanyingStatement": {
+              "var": "accompanyingStatement"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "rule": {
+            "id": "acl_regulator_notices_document",
+            "inputs": {
+              "noticeCompliance": {
+                "var": "noticeCompliance"
+              },
+              "producesDocument": {
+                "var": "producesDocument"
+              },
+              "falseOrMisleading": {
+                "var": "falseOrMisleading"
+              },
+              "couldNotKnow": {
+                "var": "couldNotKnow"
+              },
+              "accompanyingStatement": {
+                "var": "accompanyingStatement"
+              }
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The corresponding section 206 screen implies the section 222 screen on the same findings."
     }
   ]
 }

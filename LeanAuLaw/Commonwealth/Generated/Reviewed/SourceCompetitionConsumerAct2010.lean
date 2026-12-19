@@ -20944,6 +20944,414 @@ theorem acl_court_orders_criminal_bar_depends_on_listedConduct :
 theorem acl_court_orders_criminal_bar_rejecting_assignment :
     acl_court_orders_criminal_bar false false false = false := rfl
 
+/- Reviewed on 2026-12-19. The regulator may accept a written undertaking for this section concerning a matter within its Schedule powers or functions.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 1 — Enforcement / Division 1 — Undertakings / section 218 Regulator may accept undertakings / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: e4803fb4eca66bee32dc65854c610916b6ca4278bfc0db2e5026720c6f712423. -/
+def acl_regulator_notices_accept (writtenUndertaking forSection withinRegulatorFunction : Bool) : Bool :=
+  (writtenUndertaking && forSection && withinRegulatorFunction)
+theorem acl_regulator_notices_accept_satisfying_assignment :
+    acl_regulator_notices_accept true true true = true := rfl
+theorem acl_regulator_notices_accept_depends_on_writtenUndertaking :
+    (acl_regulator_notices_accept false true true = false) ∧
+      acl_regulator_notices_accept true true true = true := by constructor <;> rfl
+theorem acl_regulator_notices_accept_depends_on_forSection :
+    (acl_regulator_notices_accept true false true = false) ∧
+      acl_regulator_notices_accept true true true = true := by constructor <;> rfl
+theorem acl_regulator_notices_accept_depends_on_withinRegulatorFunction :
+    (acl_regulator_notices_accept true true false = false) ∧
+      acl_regulator_notices_accept true true true = true := by constructor <;> rfl
+theorem acl_regulator_notices_accept_rejecting_assignment :
+    acl_regulator_notices_accept false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The giver may withdraw or vary the undertaking at any time with regulator consent.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 1 — Enforcement / Division 1 — Undertakings / section 218 Regulator may accept undertakings / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: e4803fb4eca66bee32dc65854c610916b6ca4278bfc0db2e5026720c6f712423. -/
+def acl_regulator_notices_vary (personGaveUndertaking regulatorConsent : Bool) : Bool :=
+  (personGaveUndertaking && regulatorConsent)
+theorem acl_regulator_notices_vary_satisfying_assignment :
+    acl_regulator_notices_vary true true = true := rfl
+theorem acl_regulator_notices_vary_depends_on_personGaveUndertaking :
+    (acl_regulator_notices_vary false true = false) ∧
+      acl_regulator_notices_vary true true = true := by constructor <;> rfl
+theorem acl_regulator_notices_vary_depends_on_regulatorConsent :
+    (acl_regulator_notices_vary true false = false) ∧
+      acl_regulator_notices_vary true true = true := by constructor <;> rfl
+theorem acl_regulator_notices_vary_rejecting_assignment :
+    acl_regulator_notices_vary false false = false := rfl
+
+/- Reviewed on 2026-12-19. If the regulator considers a term breached, it may apply to a court under subsection 4.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 1 — Enforcement / Division 1 — Undertakings / section 218 Regulator may accept undertakings / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: e4803fb4eca66bee32dc65854c610916b6ca4278bfc0db2e5026720c6f712423. -/
+def acl_regulator_notices_apply (regulatorConsidersBreach : Bool) : Bool :=
+  regulatorConsidersBreach
+theorem acl_regulator_notices_apply_satisfying_assignment :
+    acl_regulator_notices_apply true = true := rfl
+theorem acl_regulator_notices_apply_depends_on_regulatorConsidersBreach :
+    (acl_regulator_notices_apply false = false) ∧
+      acl_regulator_notices_apply true = true := by constructor <;> rfl
+theorem acl_regulator_notices_apply_rejecting_assignment :
+    acl_regulator_notices_apply false = false := rfl
+
+/- Reviewed on 2026-12-19. A court satisfied of breach may make one or more listed orders. Monetary relief is limited by attributable benefit under paragraph b.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 1 — Enforcement / Division 1 — Undertakings / section 218 Regulator may accept undertakings / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: e4803fb4eca66bee32dc65854c610916b6ca4278bfc0db2e5026720c6f712423. -/
+def acl_regulator_notices_court (courtSatisfiedBreach : Bool) : Bool :=
+  courtSatisfiedBreach
+theorem acl_regulator_notices_court_satisfying_assignment :
+    acl_regulator_notices_court true = true := rfl
+theorem acl_regulator_notices_court_depends_on_courtSatisfiedBreach :
+    (acl_regulator_notices_court false = false) ∧
+      acl_regulator_notices_court true = true := by constructor <;> rfl
+theorem acl_regulator_notices_court_rejecting_assignment :
+    acl_regulator_notices_court false = false := rfl
+
+/- Reviewed on 2026-12-19. The claim promotes or apparently intends to promote a supply, land transaction or employment, including a possible one.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 1 — Enforcement / Division 2 — Substantiation notices / section 219 Regulator may require claims to be substantiated etc. / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 3ac2fad1c689c2d354502156a507af2f067d147e12217e41a8a6e75cdd6caf4a. -/
+def acl_regulator_notices_promotion (goodsServicesPromotion landPromotion employmentPromotion : Bool) : Bool :=
+  (goodsServicesPromotion || landPromotion || employmentPromotion)
+theorem acl_regulator_notices_promotion_satisfying_assignment :
+    acl_regulator_notices_promotion false false true = true := rfl
+theorem acl_regulator_notices_promotion_depends_on_goodsServicesPromotion :
+    (acl_regulator_notices_promotion false false false = false) ∧
+      acl_regulator_notices_promotion true false false = true := by constructor <;> rfl
+theorem acl_regulator_notices_promotion_depends_on_landPromotion :
+    (acl_regulator_notices_promotion false false false = false) ∧
+      acl_regulator_notices_promotion false true false = true := by constructor <;> rfl
+theorem acl_regulator_notices_promotion_depends_on_employmentPromotion :
+    (acl_regulator_notices_promotion false false false = false) ∧
+      acl_regulator_notices_promotion false false true = true := by constructor <;> rfl
+theorem acl_regulator_notices_promotion_rejecting_assignment :
+    acl_regulator_notices_promotion false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The information-provider exclusion requires publication for another in the information business and no commercial relationship beyond the permitted purposes.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 1 — Enforcement / Division 2 — Substantiation notices / section 219 Regulator may require claims to be substantiated etc. / subsection (6).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 3ac2fad1c689c2d354502156a507af2f067d147e12217e41a8a6e75cdd6caf4a. -/
+def acl_regulator_notices_excluded_provider (informationProvider publishedForOtherInBusiness commercialRelationshipBeyondPermitted : Bool) : Bool :=
+  (informationProvider && publishedForOtherInBusiness && (!commercialRelationshipBeyondPermitted))
+theorem acl_regulator_notices_excluded_provider_satisfying_assignment :
+    acl_regulator_notices_excluded_provider true true false = true := rfl
+theorem acl_regulator_notices_excluded_provider_depends_on_informationProvider :
+    (acl_regulator_notices_excluded_provider false true false = false) ∧
+      acl_regulator_notices_excluded_provider true true false = true := by constructor <;> rfl
+theorem acl_regulator_notices_excluded_provider_depends_on_publishedForOtherInBusiness :
+    (acl_regulator_notices_excluded_provider true false false = false) ∧
+      acl_regulator_notices_excluded_provider true true false = true := by constructor <;> rfl
+theorem acl_regulator_notices_excluded_provider_depends_on_commercialRelationshipBeyondPermitted :
+    (acl_regulator_notices_excluded_provider true true false = true) ∧
+      acl_regulator_notices_excluded_provider true true true = false := by constructor <;> rfl
+theorem acl_regulator_notices_excluded_provider_rejecting_assignment :
+    acl_regulator_notices_excluded_provider false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The person must make a qualifying promotional claim in trade or commerce, subject to subsection 6.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 1 — Enforcement / Division 2 — Substantiation notices / section 219 Regulator may require claims to be substantiated etc. / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 3ac2fad1c689c2d354502156a507af2f067d147e12217e41a8a6e75cdd6caf4a. -/
+def acl_regulator_notices_applies (madeClaim tradeOrCommerce promotionalPurpose excludedProvider : Bool) : Bool :=
+  (madeClaim && tradeOrCommerce && promotionalPurpose && (!excludedProvider))
+theorem acl_regulator_notices_applies_satisfying_assignment :
+    acl_regulator_notices_applies true true true false = true := rfl
+theorem acl_regulator_notices_applies_depends_on_madeClaim :
+    (acl_regulator_notices_applies false true true false = false) ∧
+      acl_regulator_notices_applies true true true false = true := by constructor <;> rfl
+theorem acl_regulator_notices_applies_depends_on_tradeOrCommerce :
+    (acl_regulator_notices_applies true false true false = false) ∧
+      acl_regulator_notices_applies true true true false = true := by constructor <;> rfl
+theorem acl_regulator_notices_applies_depends_on_promotionalPurpose :
+    (acl_regulator_notices_applies true true false false = false) ∧
+      acl_regulator_notices_applies true true true false = true := by constructor <;> rfl
+theorem acl_regulator_notices_applies_depends_on_excludedProvider :
+    (acl_regulator_notices_applies true true true false = true) ∧
+      acl_regulator_notices_applies true true true true = false := by constructor <;> rfl
+theorem acl_regulator_notices_applies_rejecting_assignment :
+    acl_regulator_notices_applies false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. A notice may request information or documents capable of substantiating quantities or periods of supply for a goods or services claim.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 1 — Enforcement / Division 2 — Substantiation notices / section 219 Regulator may require claims to be substantiated etc. / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 3ac2fad1c689c2d354502156a507af2f067d147e12217e41a8a6e75cdd6caf4a. -/
+def acl_regulator_notices_capacity_request (goodsServicesSupply : Bool) : Bool :=
+  goodsServicesSupply
+theorem acl_regulator_notices_capacity_request_satisfying_assignment :
+    acl_regulator_notices_capacity_request true = true := rfl
+theorem acl_regulator_notices_capacity_request_depends_on_goodsServicesSupply :
+    (acl_regulator_notices_capacity_request false = false) ∧
+      acl_regulator_notices_capacity_request true = true := by constructor <;> rfl
+theorem acl_regulator_notices_capacity_request_rejecting_assignment :
+    acl_regulator_notices_capacity_request false = false := rfl
+
+/- Reviewed on 2026-12-19. Specified kinds must be relevant to the claim or, for a goods or services supply claim, to supply quantities or periods.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 1 — Enforcement / Division 2 — Substantiation notices / section 219 Regulator may require claims to be substantiated etc. / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 3ac2fad1c689c2d354502156a507af2f067d147e12217e41a8a6e75cdd6caf4a. -/
+def acl_regulator_notices_specified_relevance (claimRelevant goodsServicesSupply capacityRelevant : Bool) : Bool :=
+  (claimRelevant || (goodsServicesSupply && capacityRelevant))
+theorem acl_regulator_notices_specified_relevance_satisfying_assignment :
+    acl_regulator_notices_specified_relevance false true true = true := rfl
+theorem acl_regulator_notices_specified_relevance_depends_on_claimRelevant :
+    (acl_regulator_notices_specified_relevance false false false = false) ∧
+      acl_regulator_notices_specified_relevance true false false = true := by constructor <;> rfl
+theorem acl_regulator_notices_specified_relevance_depends_on_goodsServicesSupply :
+    (acl_regulator_notices_specified_relevance false false true = false) ∧
+      acl_regulator_notices_specified_relevance false true true = true := by constructor <;> rfl
+theorem acl_regulator_notices_specified_relevance_depends_on_capacityRelevant :
+    (acl_regulator_notices_specified_relevance false true false = false) ∧
+      acl_regulator_notices_specified_relevance false true true = true := by constructor <;> rfl
+theorem acl_regulator_notices_specified_relevance_rejecting_assignment :
+    acl_regulator_notices_specified_relevance false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The notice names the person, specifies the claim and explains sections 220–222. It may cover multiple claims.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 1 — Enforcement / Division 2 — Substantiation notices / section 219 Regulator may require claims to be substantiated etc. / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 3ac2fad1c689c2d354502156a507af2f067d147e12217e41a8a6e75cdd6caf4a. -/
+def acl_regulator_notices_notice_form (namesPerson specifiesClaim explainsEffects : Bool) : Bool :=
+  (namesPerson && specifiesClaim && explainsEffects)
+theorem acl_regulator_notices_notice_form_satisfying_assignment :
+    acl_regulator_notices_notice_form true true true = true := rfl
+theorem acl_regulator_notices_notice_form_depends_on_namesPerson :
+    (acl_regulator_notices_notice_form false true true = false) ∧
+      acl_regulator_notices_notice_form true true true = true := by constructor <;> rfl
+theorem acl_regulator_notices_notice_form_depends_on_specifiesClaim :
+    (acl_regulator_notices_notice_form true false true = false) ∧
+      acl_regulator_notices_notice_form true true true = true := by constructor <;> rfl
+theorem acl_regulator_notices_notice_form_depends_on_explainsEffects :
+    (acl_regulator_notices_notice_form true true false = false) ∧
+      acl_regulator_notices_notice_form true true true = true := by constructor <;> rfl
+theorem acl_regulator_notices_notice_form_rejecting_assignment :
+    acl_regulator_notices_notice_form false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The regulator may give the claim maker a written notice requiring one or more permitted responses within 21 days, subject to sections 220 and 221.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 1 — Enforcement / Division 2 — Substantiation notices / section 219 Regulator may require claims to be substantiated etc. / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 3ac2fad1c689c2d354502156a507af2f067d147e12217e41a8a6e75cdd6caf4a. -/
+def acl_regulator_notices_issue (sectionApplies writtenToClaimMaker permittedRequest noticeForm : Bool) : Bool :=
+  (sectionApplies && writtenToClaimMaker && permittedRequest && noticeForm)
+theorem acl_regulator_notices_issue_satisfying_assignment :
+    acl_regulator_notices_issue true true true true = true := rfl
+theorem acl_regulator_notices_issue_depends_on_sectionApplies :
+    (acl_regulator_notices_issue false true true true = false) ∧
+      acl_regulator_notices_issue true true true true = true := by constructor <;> rfl
+theorem acl_regulator_notices_issue_depends_on_writtenToClaimMaker :
+    (acl_regulator_notices_issue true false true true = false) ∧
+      acl_regulator_notices_issue true true true true = true := by constructor <;> rfl
+theorem acl_regulator_notices_issue_depends_on_permittedRequest :
+    (acl_regulator_notices_issue true true false true = false) ∧
+      acl_regulator_notices_issue true true true true = true := by constructor <;> rfl
+theorem acl_regulator_notices_issue_depends_on_noticeForm :
+    (acl_regulator_notices_issue true true true false = false) ∧
+      acl_regulator_notices_issue true true true true = true := by constructor <;> rfl
+theorem acl_regulator_notices_issue_rejecting_assignment :
+    acl_regulator_notices_issue false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. A recipient may apply in writing to the regulator within 21 days after the notice was given.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 1 — Enforcement / Division 2 — Substantiation notices / section 220 Extending periods for complying with substantiation notices / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 93717f5062efd69bf0e18127919da61b0ce9306d21e6b58a8f20c92573d3271f. -/
+def acl_regulator_notices_apply_extension (givenNotice writtenApplication within21Days : Bool) : Bool :=
+  (givenNotice && writtenApplication && within21Days)
+theorem acl_regulator_notices_apply_extension_satisfying_assignment :
+    acl_regulator_notices_apply_extension true true true = true := rfl
+theorem acl_regulator_notices_apply_extension_depends_on_givenNotice :
+    (acl_regulator_notices_apply_extension false true true = false) ∧
+      acl_regulator_notices_apply_extension true true true = true := by constructor <;> rfl
+theorem acl_regulator_notices_apply_extension_depends_on_writtenApplication :
+    (acl_regulator_notices_apply_extension true false true = false) ∧
+      acl_regulator_notices_apply_extension true true true = true := by constructor <;> rfl
+theorem acl_regulator_notices_apply_extension_depends_on_within21Days :
+    (acl_regulator_notices_apply_extension true true false = false) ∧
+      acl_regulator_notices_apply_extension true true true = true := by constructor <;> rfl
+theorem acl_regulator_notices_apply_extension_rejecting_assignment :
+    acl_regulator_notices_apply_extension false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The regulator may extend the compliance period by written notice given to the person.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 1 — Enforcement / Division 2 — Substantiation notices / section 220 Extending periods for complying with substantiation notices / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 93717f5062efd69bf0e18127919da61b0ce9306d21e6b58a8f20c92573d3271f. -/
+def acl_regulator_notices_extend (regulator writtenNoticeGiven extendsPeriod : Bool) : Bool :=
+  (regulator && writtenNoticeGiven && extendsPeriod)
+theorem acl_regulator_notices_extend_satisfying_assignment :
+    acl_regulator_notices_extend true true true = true := rfl
+theorem acl_regulator_notices_extend_depends_on_regulator :
+    (acl_regulator_notices_extend false true true = false) ∧
+      acl_regulator_notices_extend true true true = true := by constructor <;> rfl
+theorem acl_regulator_notices_extend_depends_on_writtenNoticeGiven :
+    (acl_regulator_notices_extend true false true = false) ∧
+      acl_regulator_notices_extend true true true = true := by constructor <;> rfl
+theorem acl_regulator_notices_extend_depends_on_extendsPeriod :
+    (acl_regulator_notices_extend true true false = false) ∧
+      acl_regulator_notices_extend true true true = true := by constructor <;> rfl
+theorem acl_regulator_notices_extend_rejecting_assignment :
+    acl_regulator_notices_extend false false false = false := rfl
+
+/- Reviewed on 2026-12-19. An individual may refuse or fail to give particular information or a document on the specified incrimination or penalty ground.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 1 — Enforcement / Division 2 — Substantiation notices / section 221 Compliance with substantiation notices / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 13a0e08575f924b7391fefe3e196136c8b0fba15642de7a44239e772da86642d. -/
+def acl_regulator_notices_exception (individual particularInformationOrDocument mightIncriminateOrPenalty : Bool) : Bool :=
+  (individual && particularInformationOrDocument && mightIncriminateOrPenalty)
+theorem acl_regulator_notices_exception_satisfying_assignment :
+    acl_regulator_notices_exception true true true = true := rfl
+theorem acl_regulator_notices_exception_depends_on_individual :
+    (acl_regulator_notices_exception false true true = false) ∧
+      acl_regulator_notices_exception true true true = true := by constructor <;> rfl
+theorem acl_regulator_notices_exception_depends_on_particularInformationOrDocument :
+    (acl_regulator_notices_exception true false true = false) ∧
+      acl_regulator_notices_exception true true true = true := by constructor <;> rfl
+theorem acl_regulator_notices_exception_depends_on_mightIncriminateOrPenalty :
+    (acl_regulator_notices_exception true true false = false) ∧
+      acl_regulator_notices_exception true true true = true := by constructor <;> rfl
+theorem acl_regulator_notices_exception_rejecting_assignment :
+    acl_regulator_notices_exception false false false = false := rfl
+
+/- Reviewed on 2026-12-19. A notice recipient must comply within the period defined in subsection 2, subject to subsection 3. This is a failure screen.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 1 — Enforcement / Division 2 — Substantiation notices / section 221 Compliance with substantiation notices / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 13a0e08575f924b7391fefe3e196136c8b0fba15642de7a44239e772da86642d. -/
+def acl_regulator_notices_compliance (givenNotice withinCompliancePeriod : Bool) : Bool :=
+  (givenNotice && (!withinCompliancePeriod))
+theorem acl_regulator_notices_compliance_satisfying_assignment :
+    acl_regulator_notices_compliance true false = true := rfl
+theorem acl_regulator_notices_compliance_depends_on_givenNotice :
+    (acl_regulator_notices_compliance false false = false) ∧
+      acl_regulator_notices_compliance true false = true := by constructor <;> rfl
+theorem acl_regulator_notices_compliance_depends_on_withinCompliancePeriod :
+    (acl_regulator_notices_compliance true false = true) ∧
+      acl_regulator_notices_compliance true true = false := by constructor <;> rfl
+theorem acl_regulator_notices_compliance_rejecting_assignment :
+    acl_regulator_notices_compliance false false = false := rfl
+
+/- Reviewed on 2026-12-19. The failure screen excludes the particular information or document protected by subsection 3.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 1 — Enforcement / Division 2 — Substantiation notices / section 221 Compliance with substantiation notices / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 13a0e08575f924b7391fefe3e196136c8b0fba15642de7a44239e772da86642d. -/
+def acl_regulator_notices_failure (rawFailure exception : Bool) : Bool :=
+  (rawFailure && (!exception))
+theorem acl_regulator_notices_failure_satisfying_assignment :
+    acl_regulator_notices_failure true false = true := rfl
+theorem acl_regulator_notices_failure_depends_on_rawFailure :
+    (acl_regulator_notices_failure false false = false) ∧
+      acl_regulator_notices_failure true false = true := by constructor <;> rfl
+theorem acl_regulator_notices_failure_depends_on_exception :
+    (acl_regulator_notices_failure true false = true) ∧
+      acl_regulator_notices_failure true true = false := by constructor <;> rfl
+theorem acl_regulator_notices_failure_rejecting_assignment :
+    acl_regulator_notices_failure false false = false := rfl
+
+/- Reviewed on 2026-12-19. Information given in actual or purported compliance is prohibited subject to subsection 2(a).
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 1 — Enforcement / Division 2 — Substantiation notices / section 222 False or misleading information etc. / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: e9deb6be46fca6ae3870de49da7d219a5660691cf9935c4debd6a3ca9e96659b. -/
+def acl_regulator_notices_information (noticeCompliance givesInformation falseOrMisleading couldNotKnow : Bool) : Bool :=
+  (noticeCompliance && givesInformation && falseOrMisleading && (!couldNotKnow))
+theorem acl_regulator_notices_information_satisfying_assignment :
+    acl_regulator_notices_information true true true false = true := rfl
+theorem acl_regulator_notices_information_depends_on_noticeCompliance :
+    (acl_regulator_notices_information false true true false = false) ∧
+      acl_regulator_notices_information true true true false = true := by constructor <;> rfl
+theorem acl_regulator_notices_information_depends_on_givesInformation :
+    (acl_regulator_notices_information true false true false = false) ∧
+      acl_regulator_notices_information true true true false = true := by constructor <;> rfl
+theorem acl_regulator_notices_information_depends_on_falseOrMisleading :
+    (acl_regulator_notices_information true true false false = false) ∧
+      acl_regulator_notices_information true true true false = true := by constructor <;> rfl
+theorem acl_regulator_notices_information_depends_on_couldNotKnow :
+    (acl_regulator_notices_information true true true false = true) ∧
+      acl_regulator_notices_information true true true true = false := by constructor <;> rfl
+theorem acl_regulator_notices_information_rejecting_assignment :
+    acl_regulator_notices_information false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. Document production is subject to the knowledge exception and the accompanying statement in subsection 2(b).
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 1 — Enforcement / Division 2 — Substantiation notices / section 222 False or misleading information etc. / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: e9deb6be46fca6ae3870de49da7d219a5660691cf9935c4debd6a3ca9e96659b. -/
+def acl_regulator_notices_document (noticeCompliance producesDocument falseOrMisleading couldNotKnow accompanyingStatement : Bool) : Bool :=
+  (noticeCompliance && producesDocument && falseOrMisleading && (!couldNotKnow) && (!accompanyingStatement))
+theorem acl_regulator_notices_document_satisfying_assignment :
+    acl_regulator_notices_document true true true false false = true := rfl
+theorem acl_regulator_notices_document_depends_on_noticeCompliance :
+    (acl_regulator_notices_document false true true false false = false) ∧
+      acl_regulator_notices_document true true true false false = true := by constructor <;> rfl
+theorem acl_regulator_notices_document_depends_on_producesDocument :
+    (acl_regulator_notices_document true false true false false = false) ∧
+      acl_regulator_notices_document true true true false false = true := by constructor <;> rfl
+theorem acl_regulator_notices_document_depends_on_falseOrMisleading :
+    (acl_regulator_notices_document true true false false false = false) ∧
+      acl_regulator_notices_document true true true false false = true := by constructor <;> rfl
+theorem acl_regulator_notices_document_depends_on_couldNotKnow :
+    (acl_regulator_notices_document true true true false false = true) ∧
+      acl_regulator_notices_document true true true true false = false := by constructor <;> rfl
+theorem acl_regulator_notices_document_depends_on_accompanyingStatement :
+    (acl_regulator_notices_document true true true false false = true) ∧
+      acl_regulator_notices_document true true true false true = false := by constructor <;> rfl
+theorem acl_regulator_notices_document_rejecting_assignment :
+    acl_regulator_notices_document false false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. A written public warning may issue on reasonable grounds of possible Chapter 2–4 contravention, with detriment and public-interest satisfaction.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 1 — Enforcement / Division 3 — Public warning notices / section 223 Regulator may issue a public warning notice / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 0c9add156c2b94e434a09f35a1812feb5eb978d257f8ece105323d1f7f1aeeaf. -/
+def acl_regulator_notices_general_warning (reasonableSuspicion chapter2or3or4 detrimentSatisfaction publicInterest : Bool) : Bool :=
+  (reasonableSuspicion && chapter2or3or4 && detrimentSatisfaction && publicInterest)
+theorem acl_regulator_notices_general_warning_satisfying_assignment :
+    acl_regulator_notices_general_warning true true true true = true := rfl
+theorem acl_regulator_notices_general_warning_depends_on_reasonableSuspicion :
+    (acl_regulator_notices_general_warning false true true true = false) ∧
+      acl_regulator_notices_general_warning true true true true = true := by constructor <;> rfl
+theorem acl_regulator_notices_general_warning_depends_on_chapter2or3or4 :
+    (acl_regulator_notices_general_warning true false true true = false) ∧
+      acl_regulator_notices_general_warning true true true true = true := by constructor <;> rfl
+theorem acl_regulator_notices_general_warning_depends_on_detrimentSatisfaction :
+    (acl_regulator_notices_general_warning true true false true = false) ∧
+      acl_regulator_notices_general_warning true true true true = true := by constructor <;> rfl
+theorem acl_regulator_notices_general_warning_depends_on_publicInterest :
+    (acl_regulator_notices_general_warning true true true false = false) ∧
+      acl_regulator_notices_general_warning true true true true = true := by constructor <;> rfl
+theorem acl_regulator_notices_general_warning_rejecting_assignment :
+    acl_regulator_notices_general_warning false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The regulator may issue a written public warning specifying the matter and the refusal or failure to respond to its substantiation notice within the period.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 1 — Enforcement / Division 3 — Public warning notices / section 223 Regulator may issue a public warning notice / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 0c9add156c2b94e434a09f35a1812feb5eb978d257f8ece105323d1f7f1aeeaf. -/
+def acl_regulator_notices_notice_warning (refusedOrFailedInTime publicInterest : Bool) : Bool :=
+  (refusedOrFailedInTime && publicInterest)
+theorem acl_regulator_notices_notice_warning_satisfying_assignment :
+    acl_regulator_notices_notice_warning true true = true := rfl
+theorem acl_regulator_notices_notice_warning_depends_on_refusedOrFailedInTime :
+    (acl_regulator_notices_notice_warning false true = false) ∧
+      acl_regulator_notices_notice_warning true true = true := by constructor <;> rfl
+theorem acl_regulator_notices_notice_warning_depends_on_publicInterest :
+    (acl_regulator_notices_notice_warning true false = false) ∧
+      acl_regulator_notices_notice_warning true true = true := by constructor <;> rfl
+theorem acl_regulator_notices_notice_warning_rejecting_assignment :
+    acl_regulator_notices_notice_warning false false = false := rfl
+
 def acl_s3_goods_routes_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
     match inputs with
@@ -33075,5 +33483,245 @@ theorem acl_court_orders_criminal_bar_input_assignments_are_distinct : (booleanA
 theorem acl_court_orders_criminal_bar_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
 theorem acl_court_orders_criminal_bar_truth_table_true_count : booleanTrueCount acl_court_orders_criminal_bar_truth_table = 1 := by decide
 theorem acl_court_orders_criminal_bar_truth_table_false_count : booleanFalseCount acl_court_orders_criminal_bar_truth_table = 7 := by decide
+
+def acl_regulator_notices_accept_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [writtenUndertaking, forSection, withinRegulatorFunction] =>
+        acl_regulator_notices_accept writtenUndertaking forSection withinRegulatorFunction
+    | _ => false)
+theorem acl_regulator_notices_accept_truth_table_row_count : acl_regulator_notices_accept_truth_table.length = 8 := by simp [acl_regulator_notices_accept_truth_table, booleanAssignments_length]
+theorem acl_regulator_notices_accept_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_regulator_notices_accept_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_regulator_notices_accept_truth_table_true_count : booleanTrueCount acl_regulator_notices_accept_truth_table = 1 := by decide
+theorem acl_regulator_notices_accept_truth_table_false_count : booleanFalseCount acl_regulator_notices_accept_truth_table = 7 := by decide
+
+def acl_regulator_notices_vary_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [personGaveUndertaking, regulatorConsent] =>
+        acl_regulator_notices_vary personGaveUndertaking regulatorConsent
+    | _ => false)
+theorem acl_regulator_notices_vary_truth_table_row_count : acl_regulator_notices_vary_truth_table.length = 4 := by simp [acl_regulator_notices_vary_truth_table, booleanAssignments_length]
+theorem acl_regulator_notices_vary_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_regulator_notices_vary_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_regulator_notices_vary_truth_table_true_count : booleanTrueCount acl_regulator_notices_vary_truth_table = 1 := by decide
+theorem acl_regulator_notices_vary_truth_table_false_count : booleanFalseCount acl_regulator_notices_vary_truth_table = 3 := by decide
+
+def acl_regulator_notices_apply_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [regulatorConsidersBreach] =>
+        acl_regulator_notices_apply regulatorConsidersBreach
+    | _ => false)
+theorem acl_regulator_notices_apply_truth_table_row_count : acl_regulator_notices_apply_truth_table.length = 2 := by simp [acl_regulator_notices_apply_truth_table, booleanAssignments_length]
+theorem acl_regulator_notices_apply_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_regulator_notices_apply_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_regulator_notices_apply_truth_table_true_count : booleanTrueCount acl_regulator_notices_apply_truth_table = 1 := by decide
+theorem acl_regulator_notices_apply_truth_table_false_count : booleanFalseCount acl_regulator_notices_apply_truth_table = 1 := by decide
+
+def acl_regulator_notices_court_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [courtSatisfiedBreach] =>
+        acl_regulator_notices_court courtSatisfiedBreach
+    | _ => false)
+theorem acl_regulator_notices_court_truth_table_row_count : acl_regulator_notices_court_truth_table.length = 2 := by simp [acl_regulator_notices_court_truth_table, booleanAssignments_length]
+theorem acl_regulator_notices_court_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_regulator_notices_court_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_regulator_notices_court_truth_table_true_count : booleanTrueCount acl_regulator_notices_court_truth_table = 1 := by decide
+theorem acl_regulator_notices_court_truth_table_false_count : booleanFalseCount acl_regulator_notices_court_truth_table = 1 := by decide
+
+def acl_regulator_notices_promotion_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [goodsServicesPromotion, landPromotion, employmentPromotion] =>
+        acl_regulator_notices_promotion goodsServicesPromotion landPromotion employmentPromotion
+    | _ => false)
+theorem acl_regulator_notices_promotion_truth_table_row_count : acl_regulator_notices_promotion_truth_table.length = 8 := by simp [acl_regulator_notices_promotion_truth_table, booleanAssignments_length]
+theorem acl_regulator_notices_promotion_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_regulator_notices_promotion_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_regulator_notices_promotion_truth_table_true_count : booleanTrueCount acl_regulator_notices_promotion_truth_table = 7 := by decide
+theorem acl_regulator_notices_promotion_truth_table_false_count : booleanFalseCount acl_regulator_notices_promotion_truth_table = 1 := by decide
+
+def acl_regulator_notices_excluded_provider_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [informationProvider, publishedForOtherInBusiness, commercialRelationshipBeyondPermitted] =>
+        acl_regulator_notices_excluded_provider informationProvider publishedForOtherInBusiness commercialRelationshipBeyondPermitted
+    | _ => false)
+theorem acl_regulator_notices_excluded_provider_truth_table_row_count : acl_regulator_notices_excluded_provider_truth_table.length = 8 := by simp [acl_regulator_notices_excluded_provider_truth_table, booleanAssignments_length]
+theorem acl_regulator_notices_excluded_provider_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_regulator_notices_excluded_provider_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_regulator_notices_excluded_provider_truth_table_true_count : booleanTrueCount acl_regulator_notices_excluded_provider_truth_table = 1 := by decide
+theorem acl_regulator_notices_excluded_provider_truth_table_false_count : booleanFalseCount acl_regulator_notices_excluded_provider_truth_table = 7 := by decide
+
+def acl_regulator_notices_applies_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [madeClaim, tradeOrCommerce, promotionalPurpose, excludedProvider] =>
+        acl_regulator_notices_applies madeClaim tradeOrCommerce promotionalPurpose excludedProvider
+    | _ => false)
+theorem acl_regulator_notices_applies_truth_table_row_count : acl_regulator_notices_applies_truth_table.length = 16 := by simp [acl_regulator_notices_applies_truth_table, booleanAssignments_length]
+theorem acl_regulator_notices_applies_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_regulator_notices_applies_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_regulator_notices_applies_truth_table_true_count : booleanTrueCount acl_regulator_notices_applies_truth_table = 1 := by decide
+theorem acl_regulator_notices_applies_truth_table_false_count : booleanFalseCount acl_regulator_notices_applies_truth_table = 15 := by decide
+
+def acl_regulator_notices_capacity_request_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [goodsServicesSupply] =>
+        acl_regulator_notices_capacity_request goodsServicesSupply
+    | _ => false)
+theorem acl_regulator_notices_capacity_request_truth_table_row_count : acl_regulator_notices_capacity_request_truth_table.length = 2 := by simp [acl_regulator_notices_capacity_request_truth_table, booleanAssignments_length]
+theorem acl_regulator_notices_capacity_request_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_regulator_notices_capacity_request_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_regulator_notices_capacity_request_truth_table_true_count : booleanTrueCount acl_regulator_notices_capacity_request_truth_table = 1 := by decide
+theorem acl_regulator_notices_capacity_request_truth_table_false_count : booleanFalseCount acl_regulator_notices_capacity_request_truth_table = 1 := by decide
+
+def acl_regulator_notices_specified_relevance_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [claimRelevant, goodsServicesSupply, capacityRelevant] =>
+        acl_regulator_notices_specified_relevance claimRelevant goodsServicesSupply capacityRelevant
+    | _ => false)
+theorem acl_regulator_notices_specified_relevance_truth_table_row_count : acl_regulator_notices_specified_relevance_truth_table.length = 8 := by simp [acl_regulator_notices_specified_relevance_truth_table, booleanAssignments_length]
+theorem acl_regulator_notices_specified_relevance_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_regulator_notices_specified_relevance_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_regulator_notices_specified_relevance_truth_table_true_count : booleanTrueCount acl_regulator_notices_specified_relevance_truth_table = 5 := by decide
+theorem acl_regulator_notices_specified_relevance_truth_table_false_count : booleanFalseCount acl_regulator_notices_specified_relevance_truth_table = 3 := by decide
+
+def acl_regulator_notices_notice_form_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [namesPerson, specifiesClaim, explainsEffects] =>
+        acl_regulator_notices_notice_form namesPerson specifiesClaim explainsEffects
+    | _ => false)
+theorem acl_regulator_notices_notice_form_truth_table_row_count : acl_regulator_notices_notice_form_truth_table.length = 8 := by simp [acl_regulator_notices_notice_form_truth_table, booleanAssignments_length]
+theorem acl_regulator_notices_notice_form_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_regulator_notices_notice_form_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_regulator_notices_notice_form_truth_table_true_count : booleanTrueCount acl_regulator_notices_notice_form_truth_table = 1 := by decide
+theorem acl_regulator_notices_notice_form_truth_table_false_count : booleanFalseCount acl_regulator_notices_notice_form_truth_table = 7 := by decide
+
+def acl_regulator_notices_issue_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [sectionApplies, writtenToClaimMaker, permittedRequest, noticeForm] =>
+        acl_regulator_notices_issue sectionApplies writtenToClaimMaker permittedRequest noticeForm
+    | _ => false)
+theorem acl_regulator_notices_issue_truth_table_row_count : acl_regulator_notices_issue_truth_table.length = 16 := by simp [acl_regulator_notices_issue_truth_table, booleanAssignments_length]
+theorem acl_regulator_notices_issue_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_regulator_notices_issue_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_regulator_notices_issue_truth_table_true_count : booleanTrueCount acl_regulator_notices_issue_truth_table = 1 := by decide
+theorem acl_regulator_notices_issue_truth_table_false_count : booleanFalseCount acl_regulator_notices_issue_truth_table = 15 := by decide
+
+def acl_regulator_notices_apply_extension_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [givenNotice, writtenApplication, within21Days] =>
+        acl_regulator_notices_apply_extension givenNotice writtenApplication within21Days
+    | _ => false)
+theorem acl_regulator_notices_apply_extension_truth_table_row_count : acl_regulator_notices_apply_extension_truth_table.length = 8 := by simp [acl_regulator_notices_apply_extension_truth_table, booleanAssignments_length]
+theorem acl_regulator_notices_apply_extension_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_regulator_notices_apply_extension_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_regulator_notices_apply_extension_truth_table_true_count : booleanTrueCount acl_regulator_notices_apply_extension_truth_table = 1 := by decide
+theorem acl_regulator_notices_apply_extension_truth_table_false_count : booleanFalseCount acl_regulator_notices_apply_extension_truth_table = 7 := by decide
+
+def acl_regulator_notices_extend_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [regulator, writtenNoticeGiven, extendsPeriod] =>
+        acl_regulator_notices_extend regulator writtenNoticeGiven extendsPeriod
+    | _ => false)
+theorem acl_regulator_notices_extend_truth_table_row_count : acl_regulator_notices_extend_truth_table.length = 8 := by simp [acl_regulator_notices_extend_truth_table, booleanAssignments_length]
+theorem acl_regulator_notices_extend_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_regulator_notices_extend_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_regulator_notices_extend_truth_table_true_count : booleanTrueCount acl_regulator_notices_extend_truth_table = 1 := by decide
+theorem acl_regulator_notices_extend_truth_table_false_count : booleanFalseCount acl_regulator_notices_extend_truth_table = 7 := by decide
+
+def acl_regulator_notices_exception_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [individual, particularInformationOrDocument, mightIncriminateOrPenalty] =>
+        acl_regulator_notices_exception individual particularInformationOrDocument mightIncriminateOrPenalty
+    | _ => false)
+theorem acl_regulator_notices_exception_truth_table_row_count : acl_regulator_notices_exception_truth_table.length = 8 := by simp [acl_regulator_notices_exception_truth_table, booleanAssignments_length]
+theorem acl_regulator_notices_exception_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_regulator_notices_exception_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_regulator_notices_exception_truth_table_true_count : booleanTrueCount acl_regulator_notices_exception_truth_table = 1 := by decide
+theorem acl_regulator_notices_exception_truth_table_false_count : booleanFalseCount acl_regulator_notices_exception_truth_table = 7 := by decide
+
+def acl_regulator_notices_compliance_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [givenNotice, withinCompliancePeriod] =>
+        acl_regulator_notices_compliance givenNotice withinCompliancePeriod
+    | _ => false)
+theorem acl_regulator_notices_compliance_truth_table_row_count : acl_regulator_notices_compliance_truth_table.length = 4 := by simp [acl_regulator_notices_compliance_truth_table, booleanAssignments_length]
+theorem acl_regulator_notices_compliance_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_regulator_notices_compliance_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_regulator_notices_compliance_truth_table_true_count : booleanTrueCount acl_regulator_notices_compliance_truth_table = 1 := by decide
+theorem acl_regulator_notices_compliance_truth_table_false_count : booleanFalseCount acl_regulator_notices_compliance_truth_table = 3 := by decide
+
+def acl_regulator_notices_failure_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [rawFailure, exception] =>
+        acl_regulator_notices_failure rawFailure exception
+    | _ => false)
+theorem acl_regulator_notices_failure_truth_table_row_count : acl_regulator_notices_failure_truth_table.length = 4 := by simp [acl_regulator_notices_failure_truth_table, booleanAssignments_length]
+theorem acl_regulator_notices_failure_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_regulator_notices_failure_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_regulator_notices_failure_truth_table_true_count : booleanTrueCount acl_regulator_notices_failure_truth_table = 1 := by decide
+theorem acl_regulator_notices_failure_truth_table_false_count : booleanFalseCount acl_regulator_notices_failure_truth_table = 3 := by decide
+
+def acl_regulator_notices_information_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [noticeCompliance, givesInformation, falseOrMisleading, couldNotKnow] =>
+        acl_regulator_notices_information noticeCompliance givesInformation falseOrMisleading couldNotKnow
+    | _ => false)
+theorem acl_regulator_notices_information_truth_table_row_count : acl_regulator_notices_information_truth_table.length = 16 := by simp [acl_regulator_notices_information_truth_table, booleanAssignments_length]
+theorem acl_regulator_notices_information_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_regulator_notices_information_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_regulator_notices_information_truth_table_true_count : booleanTrueCount acl_regulator_notices_information_truth_table = 1 := by decide
+theorem acl_regulator_notices_information_truth_table_false_count : booleanFalseCount acl_regulator_notices_information_truth_table = 15 := by decide
+
+def acl_regulator_notices_document_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [noticeCompliance, producesDocument, falseOrMisleading, couldNotKnow, accompanyingStatement] =>
+        acl_regulator_notices_document noticeCompliance producesDocument falseOrMisleading couldNotKnow accompanyingStatement
+    | _ => false)
+theorem acl_regulator_notices_document_truth_table_row_count : acl_regulator_notices_document_truth_table.length = 32 := by simp [acl_regulator_notices_document_truth_table, booleanAssignments_length]
+theorem acl_regulator_notices_document_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem acl_regulator_notices_document_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem acl_regulator_notices_document_truth_table_true_count : booleanTrueCount acl_regulator_notices_document_truth_table = 1 := by decide
+theorem acl_regulator_notices_document_truth_table_false_count : booleanFalseCount acl_regulator_notices_document_truth_table = 31 := by decide
+
+def acl_regulator_notices_general_warning_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [reasonableSuspicion, chapter2or3or4, detrimentSatisfaction, publicInterest] =>
+        acl_regulator_notices_general_warning reasonableSuspicion chapter2or3or4 detrimentSatisfaction publicInterest
+    | _ => false)
+theorem acl_regulator_notices_general_warning_truth_table_row_count : acl_regulator_notices_general_warning_truth_table.length = 16 := by simp [acl_regulator_notices_general_warning_truth_table, booleanAssignments_length]
+theorem acl_regulator_notices_general_warning_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_regulator_notices_general_warning_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_regulator_notices_general_warning_truth_table_true_count : booleanTrueCount acl_regulator_notices_general_warning_truth_table = 1 := by decide
+theorem acl_regulator_notices_general_warning_truth_table_false_count : booleanFalseCount acl_regulator_notices_general_warning_truth_table = 15 := by decide
+
+def acl_regulator_notices_notice_warning_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [refusedOrFailedInTime, publicInterest] =>
+        acl_regulator_notices_notice_warning refusedOrFailedInTime publicInterest
+    | _ => false)
+theorem acl_regulator_notices_notice_warning_truth_table_row_count : acl_regulator_notices_notice_warning_truth_table.length = 4 := by simp [acl_regulator_notices_notice_warning_truth_table, booleanAssignments_length]
+theorem acl_regulator_notices_notice_warning_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_regulator_notices_notice_warning_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_regulator_notices_notice_warning_truth_table_true_count : booleanTrueCount acl_regulator_notices_notice_warning_truth_table = 1 := by decide
+theorem acl_regulator_notices_notice_warning_truth_table_false_count : booleanFalseCount acl_regulator_notices_notice_warning_truth_table = 3 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

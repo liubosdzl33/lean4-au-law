@@ -1,0 +1,83 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "220",
+  "provision_key": "v3:11d1a370920218c094d2fe6542d80957339f21cd802d49eec45f3cfb8f8276de",
+  "provision_sha256": "93717f5062efd69bf0e18127919da61b0ce9306d21e6b58a8f20c92573d3271f",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "220": {
+      "start": 0,
+      "end": 439,
+      "sha256": "93717f5062efd69bf0e18127919da61b0ce9306d21e6b58a8f20c92573d3271f"
+    },
+    "220(1)": {
+      "start": 64,
+      "end": 306,
+      "sha256": "d747a863bca39c5ca24c71242954371864637dbe8b597b6b16493eb968829598"
+    },
+    "220(2)": {
+      "start": 307,
+      "end": 439,
+      "sha256": "718799cb1a1a1925efe931510a366c1962ebf76c110ba062b27cce5608933a12"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_regulator_notices_apply_extension",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "givenNotice",
+        "writtenApplication",
+        "within21Days"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "givenNotice"
+          },
+          {
+            "var": "writtenApplication"
+          },
+          {
+            "var": "within21Days"
+          }
+        ]
+      },
+      "review_note": "A recipient may apply in writing to the regulator within 21 days after the notice was given.",
+      "passage_ids": [
+        "220(1)"
+      ]
+    },
+    {
+      "id": "acl_regulator_notices_extend",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "regulator",
+        "writtenNoticeGiven",
+        "extendsPeriod"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "regulator"
+          },
+          {
+            "var": "writtenNoticeGiven"
+          },
+          {
+            "var": "extendsPeriod"
+          }
+        ]
+      },
+      "review_note": "The regulator may extend the compliance period by written notice given to the person.",
+      "passage_ids": [
+        "220(2)"
+      ]
+    }
+  ]
+}

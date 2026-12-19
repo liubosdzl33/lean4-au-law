@@ -1,0 +1,106 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "221",
+  "provision_key": "v3:a7854e6e0864be33eb706d01e90111ead7671862371fcec58d0c1308d5aafddb",
+  "provision_sha256": "13a0e08575f924b7391fefe3e196136c8b0fba15642de7a44239e772da86642d",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "221": {
+      "start": 0,
+      "end": 1062,
+      "sha256": "13a0e08575f924b7391fefe3e196136c8b0fba15642de7a44239e772da86642d"
+    },
+    "221(1)": {
+      "start": 43,
+      "end": 260,
+      "sha256": "4a5fb7abc7a3cc88d5179d3b4f912350b4d79ad1f197af492c505d9c1494a39c"
+    },
+    "221(3)": {
+      "start": 747,
+      "end": 1062,
+      "sha256": "712c54104cb73052f6dd3aff5111af6e44b893d0fcbcb7828b43d27e9c8ef6be"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_regulator_notices_exception",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "individual",
+        "particularInformationOrDocument",
+        "mightIncriminateOrPenalty"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "individual"
+          },
+          {
+            "var": "particularInformationOrDocument"
+          },
+          {
+            "var": "mightIncriminateOrPenalty"
+          }
+        ]
+      },
+      "review_note": "An individual may refuse or fail to give particular information or a document on the specified incrimination or penalty ground.",
+      "passage_ids": [
+        "221(3)"
+      ]
+    },
+    {
+      "id": "acl_regulator_notices_compliance",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "givenNotice",
+        "withinCompliancePeriod"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "givenNotice"
+          },
+          {
+            "not": {
+              "var": "withinCompliancePeriod"
+            }
+          }
+        ]
+      },
+      "review_note": "A notice recipient must comply within the period defined in subsection 2, subject to subsection 3. This is a failure screen.",
+      "passage_ids": [
+        "221(1)"
+      ]
+    },
+    {
+      "id": "acl_regulator_notices_failure",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "rawFailure",
+        "exception"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "rawFailure"
+          },
+          {
+            "not": {
+              "var": "exception"
+            }
+          }
+        ]
+      },
+      "review_note": "The failure screen excludes the particular information or document protected by subsection 3.",
+      "passage_ids": [
+        "221(1)"
+      ]
+    }
+  ]
+}

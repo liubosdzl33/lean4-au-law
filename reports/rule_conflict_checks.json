@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "226a675fad65b85edbe1c8a248368f7f4f4537e433155f09ea7045df28da9ada",
+  "scenarios_sha256": "2845111e223207657f9b81db20a25904f7200dec0059f587f57c03ba5ef80078",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -37162,6 +37162,271 @@
           "source_key": "competition-consumer-act-2010",
           "provision": "217",
           "sha256": "6ae6a9ec1a6710534c0cf0920290bf4e1a15fea84ec13bca408c23e5f28b80b1"
+        }
+      ]
+    },
+    {
+      "id": "acl-regulator-notices-provider",
+      "interpretation": "The information-provider exception excludes section 219 application.",
+      "expect": "disjoint",
+      "assignments": 64,
+      "enabled": 7,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_regulator_notices_applies",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "219",
+          "sha256": "2e69ab1833fac090b029d1eb5cfb329c9366fb064a961d271d5ac6bb706f0ae1"
+        },
+        {
+          "id": "acl_regulator_notices_excluded_provider",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "219",
+          "sha256": "c5b531686056f557935eac7feb0f0ab6a33180eea65fdbbe20fbf176465653d7"
+        }
+      ]
+    },
+    {
+      "id": "acl-regulator-notices-capacity",
+      "interpretation": "Capacity relevance alone requires a goods or services supply claim.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_regulator_notices_specified_relevance",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "219",
+          "sha256": "9c0614458d2691b8d49e0a58e69a80202b22441a50a6356d4a7175d01be39ffe"
+        }
+      ]
+    },
+    {
+      "id": "acl-regulator-notices-extension",
+      "interpretation": "An application under section 220(1) must be timely.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_regulator_notices_apply_extension",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "220",
+          "sha256": "c0d30269af3a28a5de6c71eb979bfb5c253742e77c9ef5bcc2fa398e91d572cf"
+        }
+      ]
+    },
+    {
+      "id": "acl-regulator-notices-incrimination",
+      "interpretation": "The individual exception excludes failure for the particular information or document.",
+      "expect": "disjoint",
+      "assignments": 32,
+      "enabled": 7,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_regulator_notices_compliance",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "221",
+          "sha256": "b1f648538e2d5b270d5ac724cdc3f4db0e54aa011cd82036ccc0e8b646e0be5d"
+        },
+        {
+          "id": "acl_regulator_notices_exception",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "221",
+          "sha256": "9344ba20f02697dd5a18f21e2ff7aef491cf4d18ad95da24f394d13cb37fddc4"
+        },
+        {
+          "id": "acl_regulator_notices_failure",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "221",
+          "sha256": "80f80c54d9f4d673d865773266708876cb91f056976b073f8571b8e392f10466"
+        }
+      ]
+    },
+    {
+      "id": "acl-regulator-notices-disclosure",
+      "interpretation": "An accompanying statement excludes the document screen.",
+      "expect": "disjoint",
+      "assignments": 32,
+      "enabled": 1,
+      "barred": 16,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_regulator_notices_document",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "222",
+          "sha256": "50942757b1ae0e77143469b9498cfdad38df3999f93c215a3b3a7b3b4f4ac47c"
+        }
+      ]
+    },
+    {
+      "id": "acl-regulator-notices-warning-interest",
+      "interpretation": "The general warning requires public-interest satisfaction.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 1,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_regulator_notices_general_warning",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "223",
+          "sha256": "964d1242315152e6233102842487c69e80b14313c3e40f7e714c74ea2c9d4368"
+        }
+      ]
+    },
+    {
+      "id": "acl-regulator-notices-warning-routes",
+      "interpretation": "The two warning powers may coexist.",
+      "expect": "overlap",
+      "assignments": 32,
+      "enabled": 2,
+      "barred": 8,
+      "overlap": 1,
+      "witnesses": [
+        {
+          "reasonableSuspicion": true,
+          "chapter2or3or4": true,
+          "detrimentSatisfaction": true,
+          "publicInterest": true,
+          "refusedOrFailedInTime": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_regulator_notices_general_warning",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "223",
+          "sha256": "964d1242315152e6233102842487c69e80b14313c3e40f7e714c74ea2c9d4368"
+        },
+        {
+          "id": "acl_regulator_notices_notice_warning",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "223",
+          "sha256": "802b89d94022da12178a930dd999c8bb2137d1abcb7527581378c91e765b409a"
+        }
+      ]
+    },
+    {
+      "id": "acl-regulator-notices-information-forward",
+      "interpretation": "Sections 206 and 222 use matching false-information conditions on the supplied findings.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 1,
+      "barred": 15,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_notice_defences_information",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "206",
+          "sha256": "d30138aa88637327cd16871faf0bfdacb99f70de554b57b12714ba1ed9542c12"
+        },
+        {
+          "id": "acl_regulator_notices_information",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "222",
+          "sha256": "ceec4807bb752f5f0266c2e4dff8aaa184fd46e88cd855fb8d153730cb1c8691"
+        }
+      ]
+    },
+    {
+      "id": "acl-regulator-notices-information-reverse",
+      "interpretation": "The corresponding section 206 screen implies the section 222 screen on the same findings.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 1,
+      "barred": 15,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_notice_defences_information",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "206",
+          "sha256": "d30138aa88637327cd16871faf0bfdacb99f70de554b57b12714ba1ed9542c12"
+        },
+        {
+          "id": "acl_regulator_notices_information",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "222",
+          "sha256": "ceec4807bb752f5f0266c2e4dff8aaa184fd46e88cd855fb8d153730cb1c8691"
+        }
+      ]
+    },
+    {
+      "id": "acl-regulator-notices-document-forward",
+      "interpretation": "Sections 206 and 222 use matching false-information conditions on the supplied findings.",
+      "expect": "disjoint",
+      "assignments": 32,
+      "enabled": 1,
+      "barred": 31,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_notice_defences_document",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "206",
+          "sha256": "beb2e35ff53b4e6817954b378a6d06df1b82b3b369b058004fac889d34e5e329"
+        },
+        {
+          "id": "acl_regulator_notices_document",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "222",
+          "sha256": "50942757b1ae0e77143469b9498cfdad38df3999f93c215a3b3a7b3b4f4ac47c"
+        }
+      ]
+    },
+    {
+      "id": "acl-regulator-notices-document-reverse",
+      "interpretation": "The corresponding section 206 screen implies the section 222 screen on the same findings.",
+      "expect": "disjoint",
+      "assignments": 32,
+      "enabled": 1,
+      "barred": 31,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_notice_defences_document",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "206",
+          "sha256": "beb2e35ff53b4e6817954b378a6d06df1b82b3b369b058004fac889d34e5e329"
+        },
+        {
+          "id": "acl_regulator_notices_document",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "222",
+          "sha256": "50942757b1ae0e77143469b9498cfdad38df3999f93c215a3b3a7b3b4f4ac47c"
         }
       ]
     }

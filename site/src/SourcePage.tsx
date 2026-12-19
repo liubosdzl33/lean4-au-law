@@ -69,7 +69,7 @@ export default function SourcePage({ lawKey, file, line }: { lawKey: string; fil
         <span role="status">{query.trim() ? matches.length + ' matching lines' : lines.length.toLocaleString() + ' lines'}</span>
       </form>
       <div className="reader-pagination">
-        {page > 0 ? <a href={href(page * PAGE_SIZE)}>← Previous</a> : <span>← Previous</span>}
+        {page > 0 ? <a href={href(page * PAGE_SIZE)}>← Prev</a> : <span>← Prev</span>}
         <span>Lines {page * PAGE_SIZE + 1}–{Math.min((page + 1) * PAGE_SIZE, lines.length)}</span>
         {(page + 1) * PAGE_SIZE < lines.length ? <a href={href((page + 1) * PAGE_SIZE + 1)}>Next →</a> : <span>Next →</span>}
       </div>

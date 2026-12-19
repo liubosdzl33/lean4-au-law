@@ -1,0 +1,402 @@
+{
+  "config": {
+    "source_key": "competition-consumer-act-2010",
+    "version_id": "C2026C00486",
+    "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+    "model": "qwen3:8b",
+    "jobs": {
+      "219_6": {
+        "task": "Screen the information provider exclusion. Name excluded_provider.",
+        "inputs": [
+          "information_provider",
+          "published_for_other_in_business",
+          "commercial_relationship_beyond_permitted"
+        ]
+      },
+      "220_1": {
+        "task": "Screen an application for extension. Name apply_extension.",
+        "inputs": [
+          "given_notice",
+          "written_application",
+          "within_21_days"
+        ]
+      },
+      "221_3": {
+        "task": "Screen the individual exception. Name exception.",
+        "inputs": [
+          "individual",
+          "particular_information_or_document",
+          "might_incriminate_or_penalty"
+        ]
+      },
+      "223_1": {
+        "task": "Screen the general public warning. Name general_warning.",
+        "inputs": [
+          "reasonable_suspicion",
+          "chapter_2_or_3_or_4",
+          "detriment_satisfaction",
+          "public_interest"
+        ]
+      }
+    }
+  },
+  "drafts": {
+    "219_6": {
+      "binding": {
+        "section": "219",
+        "focus": "6",
+        "start": 2186,
+        "end": 2812,
+        "sha256": "3e5418b697eb5a9710415b0ab5d5b7c332db93bf3c7557e2249af3280cf58831"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2307.08,
+            "prompt_sha256": "4841a21286b19b096f9f0c286218d75f4eef45dd27cb437071484b7e7403a777",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 440,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 188,
+            "load_duration_ns": 139489079,
+            "input_vocabulary": [
+              "information_provider",
+              "published_for_other_in_business",
+              "commercial_relationship_beyond_permitted"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "excluded_provider",
+        "meaning": "true means the information provider is excluded from the application of the section",
+        "inputs": [
+          "information_provider",
+          "published_for_other_in_business",
+          "commercial_relationship_beyond_permitted"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "information_provider",
+              "value": true
+            },
+            {
+              "input": "published_for_other_in_business",
+              "value": true
+            },
+            {
+              "input": "commercial_relationship_beyond_permitted",
+              "value": false
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "Does not model the exact nature of the commercial relationship beyond permitted",
+          "Does not model the intent to promote the other person’s business",
+          "Does not model the supply of goods or services or interests in land"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "information_provider"
+          },
+          {
+            "var": "published_for_other_in_business"
+          },
+          {
+            "not": {
+              "var": "commercial_relationship_beyond_permitted"
+            }
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 283,
+        "sha256": "b93395ec7935219459a372ab8579397395ac8480598502ecf4c6676ef6d7516f",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_excluded_provider (arg_information_provider arg_published_for_other_in_business arg_commercial_relationship_beyond_permitted : Bool) : Bool :=\n  (arg_information_provider && arg_published_for_other_in_business && (!arg_commercial_relationship_beyond_permitted))\ntheorem candidate_excluded_provider_has_true_case : candidate_excluded_provider true true false = true := by decide\ntheorem candidate_excluded_provider_has_false_case : candidate_excluded_provider false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "220_1": {
+      "binding": {
+        "section": "220",
+        "focus": "1",
+        "start": 64,
+        "end": 307,
+        "sha256": "546d851d32601c8477e9838ec80263510d5e2445aa950c267598cca01ccbba17"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2294.31,
+            "prompt_sha256": "49a513876b2c1b45ea26394816d8c405290f0ca09d768272339081b63846ace9",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 345,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 166,
+            "load_duration_ns": 133465177,
+            "input_vocabulary": [
+              "given_notice",
+              "written_application",
+              "within_21_days"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "apply_extension",
+        "meaning": "true means the application for extension is eligible for screening",
+        "inputs": [
+          "given_notice",
+          "written_application",
+          "within_21_days"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "given_notice",
+              "value": true
+            },
+            {
+              "input": "written_application",
+              "value": true
+            },
+            {
+              "input": "within_21_days",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "Does not model the regulator's discretion in granting the extension",
+          "Does not model the content or validity of the substantiation notice",
+          "Does not model the regulator's receipt of the application"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "given_notice"
+          },
+          {
+            "var": "written_application"
+          },
+          {
+            "var": "within_21_days"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 242,
+        "sha256": "d747a863bca39c5ca24c71242954371864637dbe8b597b6b16493eb968829598",
+        "truth_table_rows": 8,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_apply_extension (arg_given_notice arg_written_application arg_within_21_days : Bool) : Bool :=\n  (arg_given_notice && arg_written_application && arg_within_21_days)\ntheorem candidate_apply_extension_has_true_case : candidate_apply_extension true true true = true := by decide\ntheorem candidate_apply_extension_has_false_case : candidate_apply_extension false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "221_3": {
+      "binding": {
+        "section": "221",
+        "focus": "3",
+        "start": 747,
+        "end": 1062,
+        "sha256": "712c54104cb73052f6dd3aff5111af6e44b893d0fcbcb7828b43d27e9c8ef6be"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2570.15,
+            "prompt_sha256": "5e7e85e23bf1a54ac6811df2e936d6f42ff4341ef54e34960bf0d6aa088715c1",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 351,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 212,
+            "load_duration_ns": 132729470,
+            "input_vocabulary": [
+              "individual",
+              "particular_information_or_document",
+              "might_incriminate_or_penalty"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "exception",
+        "meaning": "true means the individual may refuse to give particular information or produce a particular document if it might tend to incriminate the individual or expose them to a penalty",
+        "inputs": [
+          "individual",
+          "particular_information_or_document",
+          "might_incriminate_or_penalty"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "individual",
+              "value": true
+            },
+            {
+              "input": "particular_information_or_document",
+              "value": true
+            },
+            {
+              "input": "might_incriminate_or_penalty",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "the refusal must be in response to a substantiation notice",
+          "the condition is limited to the specific context of subsection (1) of the same section",
+          "the legal interpretation of 'might tend to incriminate' or 'expose to a penalty' is not modeled"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "individual"
+          },
+          {
+            "var": "particular_information_or_document"
+          },
+          {
+            "var": "might_incriminate_or_penalty"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 315,
+        "sha256": "712c54104cb73052f6dd3aff5111af6e44b893d0fcbcb7828b43d27e9c8ef6be",
+        "truth_table_rows": 8,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_exception (arg_individual arg_particular_information_or_document arg_might_incriminate_or_penalty : Bool) : Bool :=\n  (arg_individual && arg_particular_information_or_document && arg_might_incriminate_or_penalty)\ntheorem candidate_exception_has_true_case : candidate_exception true true true = true := by decide\ntheorem candidate_exception_has_false_case : candidate_exception false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "223_1": {
+      "binding": {
+        "section": "223",
+        "focus": "1",
+        "start": 48,
+        "end": 531,
+        "sha256": "7d6afc82f43ac3e5f562ed420874773a353ba42707527a66414ac4fca4d28d68"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2627.02,
+            "prompt_sha256": "20f6a4b98f10ecb1151594f37954a59dee56a38f56eae32550620f104ff3f33a",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 421,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 210,
+            "load_duration_ns": 130559879,
+            "input_vocabulary": [
+              "reasonable_suspicion",
+              "chapter_2_or_3_or_4",
+              "detriment_satisfaction",
+              "public_interest"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "general_warning",
+        "meaning": "true means the regulator issues a public warning as per subsection 1",
+        "inputs": [
+          "reasonable_suspicion",
+          "chapter_2_or_3_or_4",
+          "detriment_satisfaction",
+          "public_interest"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "reasonable_suspicion",
+              "value": true
+            },
+            {
+              "input": "chapter_2_or_3_or_4",
+              "value": true
+            },
+            {
+              "input": "detriment_satisfaction",
+              "value": true
+            },
+            {
+              "input": "public_interest",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "does not model the regulator's discretion to issue or not issue the notice",
+          "does not model the content of the warning",
+          "does not model the legal consequences of issuing the warning"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "reasonable_suspicion"
+          },
+          {
+            "var": "chapter_2_or_3_or_4"
+          },
+          {
+            "var": "detriment_satisfaction"
+          },
+          {
+            "var": "public_interest"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 396,
+        "sha256": "1364e290084e9d024d55b44a4b2abe2fb1c1869a57ec9f8b2aba2dc6713f76a9",
+        "truth_table_rows": 16,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_general_warning (arg_reasonable_suspicion arg_chapter_2_or_3_or_4 arg_detriment_satisfaction arg_public_interest : Bool) : Bool :=\n  (arg_reasonable_suspicion && arg_chapter_2_or_3_or_4 && arg_detriment_satisfaction && arg_public_interest)\ntheorem candidate_general_warning_has_true_case : candidate_general_warning true true true true = true := by decide\ntheorem candidate_general_warning_has_false_case : candidate_general_warning false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

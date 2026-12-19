@@ -576,6 +576,13 @@ jobs:
           python3 tools/compare_draft_bindings.py --bindings data/draft_bindings/tax_loss_calc.json --output reports/tax_loss_calculation_bindings.json --check
           python3 tools/audit_draft_usage.py --batch reports/tax_loss_calc_checkpoint.json,reports/candidates/tax_loss_calc --batch reports/tax_loss_calc_retry_checkpoint.json,reports/candidates/tax_loss_calc_retry --output reports/tax_loss_calculation_usage.json --check
           for candidate in reports/candidates/tax_loss_calc/*.lean reports/candidates/tax_loss_calc_retry/*.lean; do if test -f "$candidate"; then lake env lean "$candidate"; fi; done
+      - name: Check consumer regulator notices
+        run: |
+          python3 -m tools.check_acl_regulator_notices --check --verify-source --verify-lean
+          python3 -m tools.draft_acl_regulator_notices --check --verify-lean
+          python3 -m tools.compare_acl_regulator_notices_drafts --check --verify-lean
+          python3 -m tools.compile_reviewed_dnf --rule acl_regulator_notices_applies --rule acl_regulator_notices_document --rule acl_regulator_notices_general_warning --output reports/acl_regulator_notices_dnf.json --lean-output examples/GeneratedRegulatorNoticesDnf.lean --check --verify-lean
+          lake env lean examples/ConsumerRegulatorNotices.lean
       - name: Check consumer court orders
         run: |
           python3 -m tools.check_acl_court_orders --check --verify-source --verify-lean

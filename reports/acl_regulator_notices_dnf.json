@@ -1,0 +1,106 @@
+{
+  "rules": [
+    {
+      "id": "acl_regulator_notices_applies",
+      "rule_sha256": "2e69ab1833fac090b029d1eb5cfb329c9366fb064a961d271d5ac6bb706f0ae1",
+      "source_key": "competition-consumer-act-2010",
+      "provision": "219",
+      "provision_key": "v3:ec297a5744723c1fb0c0369020c6dcf963be732270bb98a3a01cbc28cb42c59e",
+      "inputs": [
+        "madeClaim",
+        "tradeOrCommerce",
+        "promotionalPurpose",
+        "excludedProvider"
+      ],
+      "dnf": {
+        "and": [
+          {
+            "var": "madeClaim"
+          },
+          {
+            "var": "tradeOrCommerce"
+          },
+          {
+            "var": "promotionalPurpose"
+          },
+          {
+            "not": {
+              "var": "excludedProvider"
+            }
+          }
+        ]
+      },
+      "assignments": 16
+    },
+    {
+      "id": "acl_regulator_notices_document",
+      "rule_sha256": "50942757b1ae0e77143469b9498cfdad38df3999f93c215a3b3a7b3b4f4ac47c",
+      "source_key": "competition-consumer-act-2010",
+      "provision": "222",
+      "provision_key": "v3:39f0daf5252bc6b2654977b947fd94973bd5e2b2aa1bfd29c73826b1708fabb6",
+      "inputs": [
+        "noticeCompliance",
+        "producesDocument",
+        "falseOrMisleading",
+        "couldNotKnow",
+        "accompanyingStatement"
+      ],
+      "dnf": {
+        "and": [
+          {
+            "var": "noticeCompliance"
+          },
+          {
+            "var": "producesDocument"
+          },
+          {
+            "var": "falseOrMisleading"
+          },
+          {
+            "not": {
+              "var": "couldNotKnow"
+            }
+          },
+          {
+            "not": {
+              "var": "accompanyingStatement"
+            }
+          }
+        ]
+      },
+      "assignments": 32
+    },
+    {
+      "id": "acl_regulator_notices_general_warning",
+      "rule_sha256": "964d1242315152e6233102842487c69e80b14313c3e40f7e714c74ea2c9d4368",
+      "source_key": "competition-consumer-act-2010",
+      "provision": "223",
+      "provision_key": "v3:cf5d2adf6504bcaf9603fa5337b650ab2315611b9472d1d086e62600998ff537",
+      "inputs": [
+        "reasonableSuspicion",
+        "chapter2or3or4",
+        "detrimentSatisfaction",
+        "publicInterest"
+      ],
+      "dnf": {
+        "and": [
+          {
+            "var": "reasonableSuspicion"
+          },
+          {
+            "var": "chapter2or3or4"
+          },
+          {
+            "var": "detrimentSatisfaction"
+          },
+          {
+            "var": "publicInterest"
+          }
+        ]
+      },
+      "assignments": 16
+    }
+  ],
+  "lean_sha256": "c75f3ed0db68d1935e1cb85fddedc0ef888c2c3ad782883384d219a572fb4639",
+  "limits": "Deterministic translation of reviewed screens. Legal interpretation remains supplied."
+}

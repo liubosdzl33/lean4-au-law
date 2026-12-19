@@ -214,7 +214,7 @@ function Home({ section }: { section: string | null }) {
     <section id="reading-paths" className="reader-paths page-width" aria-labelledby="reader-paths-heading">
       <div className="section-heading"><div><div className="eyebrow"><span className="pixel-dot"/> DOCUMENTATION</div>
         <h2 id="reader-paths-heading">Choose a reading path</h2></div>
-        <a className="text-link" href="#/docs">All docs <Icon name="arrow" size={17}/></a>
+        <a className="text-link" href="#/docs">Docs <Icon name="arrow" size={17}/></a>
       </div>
       <p className="reader-intro">The guide follows <a href="https://diataxis.fr/">Diátaxis</a>. Choose the kind of help you need to explore the project.</p>
       <div className="reader-grid">{[
@@ -255,7 +255,7 @@ function Home({ section }: { section: string | null }) {
             <div><dt>Local matrix</dt><dd>{matrix.models} model tags across {matrix.sources} sources</dd></div>
           </dl>
           <p>JSON parsing measures output format. The benchmark also records a Luna CLI comparison with different usage accounting.</p>
-          <a className="text-link" href={docHref('benchmark')}>Model guide <Icon name="arrow" size={16}/></a>
+          <a className="text-link" href={docHref('benchmark')} aria-label="Model guide">Guide <Icon name="arrow" size={16}/></a>
         </div>
       </div>
     </section>
@@ -421,7 +421,7 @@ function DocsIntro({ section }: { section: string | null }) {
       <p>Some records contain only source structure. A checked theorem describes the encoded model and does not establish that the model captures every legal condition.</p>
       <div className="docs-detail-links">
         <a className="text-link" href="#/laws">Laws <Icon name="arrow" size={16}/></a>
-        <a className="text-link" href={docHref('portal_explanation')}>Explanation <Icon name="arrow" size={16}/></a>
+        <a className="text-link" href={docHref('portal_explanation')} aria-label="About the portal">About <Icon name="arrow" size={16}/></a>
       </div>
     </section>
     <section id="maintainer-guide" className="block docs-detail-block">
@@ -455,7 +455,7 @@ function GuidePage({ slug }: { slug: string }) {
       </section>
       <nav className="guide-switcher" aria-label="Documentation paths"><div className="overline">OTHER READING PATHS</div>
         {guidePaths.map(item => <a key={item.slug} href={'#/guide/' + item.slug} aria-current={item.slug === slug ? 'page' : undefined}>{item.title}</a>)}
-        <a href="#/docs">All docs</a>
+        <a href="#/docs">Docs</a>
       </nav>
     </div>
   </div>;
@@ -501,7 +501,7 @@ function DocsPage({ id, section }: { id?: string; section: string | null }) {
         <div className="eyebrow"><span className="pixel-dot"/> {doc.group}</div>
         <h1>{doc.title}</h1>
         {doc.summary && <p className="doc-lead">{doc.summary}</p>}
-        <div className="doc-source"><code>{doc.path}</code><a href={repo + '/blob/main/' + doc.path}>View source <Icon name="external" size={14}/></a></div>
+        <div className="doc-source"><code>{doc.path}</code><a href={repo + '/blob/main/' + doc.path} aria-label="View document source">Source <Icon name="external" size={14}/></a></div>
         <Suspense fallback={<p>Loading document…</p>}><MarkdownDoc key={doc.path} doc={doc} section={section}/></Suspense>
       </> : <><h1>Document not found</h1><a href="#/docs">Docs</a></>}
     </article>

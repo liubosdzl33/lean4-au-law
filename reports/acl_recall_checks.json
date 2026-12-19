@@ -8,7 +8,7 @@
     "acl_recall_123.json": "9a1d54629db298aba6840bdbebf76c30799883e777826bd9f536d6dcbbb01ba8"
   },
   "model_sha256": "6ab15714f0ad945256b7717bb1cabbbf536101e3cacdd056c8e013c6c4865310",
-  "generated_sha256": "3e73fd3066f8c2eb740838f5b66cc4e0537249b93d9fe3467a1b5e8ca77ccd0b",
+  "generated_sha256": "e48b5420c929b249c427c65cc974218a6307b8c7e9fa176fa1d50e79bee6f52e",
   "cases": {
     "services_bar": 8,
     "offer_bar": 4,

@@ -1,0 +1,37 @@
+{
+  "evidence_sha256": "2da9e3e5a990921c804d9d1835aab44537a485aec03cde8a41045fa488fb9961",
+  "specs_sha256": {
+    "acl_regulator_notices_218.json": "8a8054c5dd38efac011bafc6d57cc9784f5acca624ec29765a159832b782c3b4",
+    "acl_regulator_notices_219.json": "36b9231a20fd7a6773f68fcf9850c1cba7fffd5cf2a51333bdc303fbebb01214",
+    "acl_regulator_notices_220.json": "d77fbb2094772c88f07f458e88a142f2b18b7d6e95ae342f2628d1fd881abba2",
+    "acl_regulator_notices_221.json": "9878b42d51366ca5ec73f672d9383b335dc8d6e3f92abecdd23ceaa6b74ea8aa",
+    "acl_regulator_notices_222.json": "1d7e995727a288876b2c59b33384d02e1189685b5e909381018d8ca98ec66927",
+    "acl_regulator_notices_223.json": "7c1c72b231f866628459f1555be247b71a6df51a440fd740751d055cf0701962"
+  },
+  "model_sha256": "1ec7cb686580098c1db18245414bed56d83280f82bfdb43a402e6ecd611cf9dc",
+  "generated_sha256": "e48b5420c929b249c427c65cc974218a6307b8c7e9fa176fa1d50e79bee6f52e",
+  "cases": {
+    "accept": 8,
+    "vary": 4,
+    "apply": 2,
+    "court": 2,
+    "promotion": 8,
+    "excluded_provider": 8,
+    "applies": 16,
+    "capacity_request": 2,
+    "specified_relevance": 8,
+    "notice_form": 8,
+    "issue": 16,
+    "apply_extension": 8,
+    "extend": 8,
+    "exception": 8,
+    "compliance": 4,
+    "failure": 4,
+    "information": 16,
+    "document": 32,
+    "general_warning": 16,
+    "notice_warning": 4
+  },
+  "assignments": 182,
+  "limits": "Selected ACL sections 218–223. Regulatory findings and legal dates are supplied."
+}

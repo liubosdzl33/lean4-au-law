@@ -6,7 +6,7 @@
     "acl_termination_duties_180.json": "85c50d6c9ecb8ba9696b27087e479ff96533cbf546fcff42b433fd7b855d6f7c"
   },
   "model_sha256": "176ac3f423065b392eed40ed122906f9ac920b08d255f77b809f3487b95aa7e4",
-  "generated_sha256": "3e73fd3066f8c2eb740838f5b66cc4e0537249b93d9fe3467a1b5e8ca77ccd0b",
+  "generated_sha256": "e48b5420c929b249c427c65cc974218a6307b8c7e9fa176fa1d50e79bee6f52e",
   "cases": {
     "refund_failure": 32,
     "event": 8,

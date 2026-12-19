@@ -1,0 +1,237 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "219",
+  "provision_key": "v3:ec297a5744723c1fb0c0369020c6dcf963be732270bb98a3a01cbc28cb42c59e",
+  "provision_sha256": "3ac2fad1c689c2d354502156a507af2f067d147e12217e41a8a6e75cdd6caf4a",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "219": {
+      "start": 0,
+      "end": 2812,
+      "sha256": "3ac2fad1c689c2d354502156a507af2f067d147e12217e41a8a6e75cdd6caf4a"
+    },
+    "219(1)": {
+      "start": 58,
+      "end": 478,
+      "sha256": "3a770a6be99b90e588a1e4c4034c5f0864602b96ccfe03dcd4db6cf1e3945da8"
+    },
+    "219(2)": {
+      "start": 479,
+      "end": 1423,
+      "sha256": "ba0afb5d2590f09059f26c5dcfa271b613b95fb78d0e484741db837500731993"
+    },
+    "219(3)": {
+      "start": 1424,
+      "end": 1908,
+      "sha256": "e74ae9823745bb3081ae16cb39dd434bb60a5b4b1d5ee255be8a15ebba06b5a5"
+    },
+    "219(4)": {
+      "start": 1909,
+      "end": 2092,
+      "sha256": "31f4ccf5582cbc5a9e57e70de273504b295e3724d46a585c5c196ddac1f59e7c"
+    },
+    "219(6)": {
+      "start": 2186,
+      "end": 2812,
+      "sha256": "3e5418b697eb5a9710415b0ab5d5b7c332db93bf3c7557e2249af3280cf58831"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_regulator_notices_promotion",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "goodsServicesPromotion",
+        "landPromotion",
+        "employmentPromotion"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "goodsServicesPromotion"
+          },
+          {
+            "var": "landPromotion"
+          },
+          {
+            "var": "employmentPromotion"
+          }
+        ]
+      },
+      "review_note": "The claim promotes or apparently intends to promote a supply, land transaction or employment, including a possible one.",
+      "passage_ids": [
+        "219(1)"
+      ]
+    },
+    {
+      "id": "acl_regulator_notices_excluded_provider",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "6",
+      "boolean_inputs": [
+        "informationProvider",
+        "publishedForOtherInBusiness",
+        "commercialRelationshipBeyondPermitted"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "informationProvider"
+          },
+          {
+            "var": "publishedForOtherInBusiness"
+          },
+          {
+            "not": {
+              "var": "commercialRelationshipBeyondPermitted"
+            }
+          }
+        ]
+      },
+      "review_note": "The information-provider exclusion requires publication for another in the information business and no commercial relationship beyond the permitted purposes.",
+      "passage_ids": [
+        "219(6)"
+      ]
+    },
+    {
+      "id": "acl_regulator_notices_applies",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "madeClaim",
+        "tradeOrCommerce",
+        "promotionalPurpose",
+        "excludedProvider"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "madeClaim"
+          },
+          {
+            "var": "tradeOrCommerce"
+          },
+          {
+            "var": "promotionalPurpose"
+          },
+          {
+            "not": {
+              "var": "excludedProvider"
+            }
+          }
+        ]
+      },
+      "review_note": "The person must make a qualifying promotional claim in trade or commerce, subject to subsection 6.",
+      "passage_ids": [
+        "219(1)"
+      ]
+    },
+    {
+      "id": "acl_regulator_notices_capacity_request",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "goodsServicesSupply"
+      ],
+      "formula": {
+        "var": "goodsServicesSupply"
+      },
+      "review_note": "A notice may request information or documents capable of substantiating quantities or periods of supply for a goods or services claim.",
+      "passage_ids": [
+        "219(2)"
+      ]
+    },
+    {
+      "id": "acl_regulator_notices_specified_relevance",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "claimRelevant",
+        "goodsServicesSupply",
+        "capacityRelevant"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "claimRelevant"
+          },
+          {
+            "and": [
+              {
+                "var": "goodsServicesSupply"
+              },
+              {
+                "var": "capacityRelevant"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Specified kinds must be relevant to the claim or, for a goods or services supply claim, to supply quantities or periods.",
+      "passage_ids": [
+        "219(3)"
+      ]
+    },
+    {
+      "id": "acl_regulator_notices_notice_form",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "namesPerson",
+        "specifiesClaim",
+        "explainsEffects"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "namesPerson"
+          },
+          {
+            "var": "specifiesClaim"
+          },
+          {
+            "var": "explainsEffects"
+          }
+        ]
+      },
+      "review_note": "The notice names the person, specifies the claim and explains sections 220–222. It may cover multiple claims.",
+      "passage_ids": [
+        "219(4)"
+      ]
+    },
+    {
+      "id": "acl_regulator_notices_issue",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "sectionApplies",
+        "writtenToClaimMaker",
+        "permittedRequest",
+        "noticeForm"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "sectionApplies"
+          },
+          {
+            "var": "writtenToClaimMaker"
+          },
+          {
+            "var": "permittedRequest"
+          },
+          {
+            "var": "noticeForm"
+          }
+        ]
+      },
+      "review_note": "The regulator may give the claim maker a written notice requiring one or more permitted responses within 21 days, subject to sections 220 and 221.",
+      "passage_ids": [
+        "219(2)"
+      ]
+    }
+  ]
+}

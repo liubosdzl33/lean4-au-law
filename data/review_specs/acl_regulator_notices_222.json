@@ -1,0 +1,96 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "222",
+  "provision_key": "v3:39f0daf5252bc6b2654977b947fd94973bd5e2b2aa1bfd29c73826b1708fabb6",
+  "provision_sha256": "e9deb6be46fca6ae3870de49da7d219a5660691cf9935c4debd6a3ca9e96659b",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "222": {
+      "start": 0,
+      "end": 697,
+      "sha256": "e9deb6be46fca6ae3870de49da7d219a5660691cf9935c4debd6a3ca9e96659b"
+    },
+    "222(1)": {
+      "start": 41,
+      "end": 382,
+      "sha256": "f2981087778705eac696ae69482594679b3961943f93cbb8a862c90aca38288b"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_regulator_notices_information",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "noticeCompliance",
+        "givesInformation",
+        "falseOrMisleading",
+        "couldNotKnow"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "noticeCompliance"
+          },
+          {
+            "var": "givesInformation"
+          },
+          {
+            "var": "falseOrMisleading"
+          },
+          {
+            "not": {
+              "var": "couldNotKnow"
+            }
+          }
+        ]
+      },
+      "review_note": "Information given in actual or purported compliance is prohibited subject to subsection 2(a).",
+      "passage_ids": [
+        "222(1)"
+      ]
+    },
+    {
+      "id": "acl_regulator_notices_document",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "noticeCompliance",
+        "producesDocument",
+        "falseOrMisleading",
+        "couldNotKnow",
+        "accompanyingStatement"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "noticeCompliance"
+          },
+          {
+            "var": "producesDocument"
+          },
+          {
+            "var": "falseOrMisleading"
+          },
+          {
+            "not": {
+              "var": "couldNotKnow"
+            }
+          },
+          {
+            "not": {
+              "var": "accompanyingStatement"
+            }
+          }
+        ]
+      },
+      "review_note": "Document production is subject to the knowledge exception and the accompanying statement in subsection 2(b).",
+      "passage_ids": [
+        "222(1)"
+      ]
+    }
+  ]
+}

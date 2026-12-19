@@ -34,7 +34,7 @@ export default function LawsPage({ lawKey }: { lawKey?: string }) {
       <div className="record-grid">
         <section className="data-card"><span className="overline">01 · PRIMARY SOURCE</span><h2>Official legislation</h2>
           <p>Open the publisher’s recorded version. Check the compilation and source manifest for the version and any pinned hash.</p>
-          <div className="walk-links"><a className="text-link" href={law.official_url} target="_blank" rel="noreferrer">Official text ↗</a>
+          <div className="walk-links"><a className="text-link" href={law.official_url} target="_blank" rel="noreferrer">Law text ↗</a>
             {law.register_url !== law.official_url && <a className="text-link" href={law.register_url} target="_blank" rel="noreferrer">Publisher ↗</a>}</div>
         </section>
         <section className="data-card"><span className="overline">02 · FORMAL MODEL</span><h2>Lean representation</h2>

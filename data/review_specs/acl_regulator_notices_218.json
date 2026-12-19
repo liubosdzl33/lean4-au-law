@@ -1,0 +1,119 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "218",
+  "provision_key": "v3:462d7783e6858763cc4fda264d38b6358cec331b6971fa33baa6e6a027cb7c7e",
+  "provision_sha256": "e4803fb4eca66bee32dc65854c610916b6ca4278bfc0db2e5026720c6f712423",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "218": {
+      "start": 0,
+      "end": 1206,
+      "sha256": "e4803fb4eca66bee32dc65854c610916b6ca4278bfc0db2e5026720c6f712423"
+    },
+    "218(1)": {
+      "start": 38,
+      "end": 247,
+      "sha256": "62cc1774c9470f6f56bb862ef7dbc53ab772bbe3faeabf3749eb81d8e4604bca"
+    },
+    "218(2)": {
+      "start": 248,
+      "end": 348,
+      "sha256": "ba02fb18c209613ff68fe0d80373e53fc728f0d9dbedea4234617120b6810607"
+    },
+    "218(3)": {
+      "start": 349,
+      "end": 521,
+      "sha256": "25cfd1973f4ba5b432346362743e730e2091d0fa7b80b4d5af6f0c1ffc62e22d"
+    },
+    "218(4)": {
+      "start": 522,
+      "end": 1206,
+      "sha256": "a3c8890961e604b6fa5d0d953533bcd0acd27521142260c2b4ea304f12a827fa"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_regulator_notices_accept",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "writtenUndertaking",
+        "forSection",
+        "withinRegulatorFunction"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "writtenUndertaking"
+          },
+          {
+            "var": "forSection"
+          },
+          {
+            "var": "withinRegulatorFunction"
+          }
+        ]
+      },
+      "review_note": "The regulator may accept a written undertaking for this section concerning a matter within its Schedule powers or functions.",
+      "passage_ids": [
+        "218(1)"
+      ]
+    },
+    {
+      "id": "acl_regulator_notices_vary",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "personGaveUndertaking",
+        "regulatorConsent"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "personGaveUndertaking"
+          },
+          {
+            "var": "regulatorConsent"
+          }
+        ]
+      },
+      "review_note": "The giver may withdraw or vary the undertaking at any time with regulator consent.",
+      "passage_ids": [
+        "218(2)"
+      ]
+    },
+    {
+      "id": "acl_regulator_notices_apply",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "regulatorConsidersBreach"
+      ],
+      "formula": {
+        "var": "regulatorConsidersBreach"
+      },
+      "review_note": "If the regulator considers a term breached, it may apply to a court under subsection 4.",
+      "passage_ids": [
+        "218(3)"
+      ]
+    },
+    {
+      "id": "acl_regulator_notices_court",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "courtSatisfiedBreach"
+      ],
+      "formula": {
+        "var": "courtSatisfiedBreach"
+      },
+      "review_note": "A court satisfied of breach may make one or more listed orders. Monetary relief is limited by attributable benefit under paragraph b.",
+      "passage_ids": [
+        "218(4)"
+      ]
+    }
+  ]
+}

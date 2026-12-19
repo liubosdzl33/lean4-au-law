@@ -19,6 +19,8 @@ The model takes the legal validity of the order, identity of the other
 person, statutory calendar period and judicial findings as inputs. It does
 not decide whether circumstances are exceptional or calculate the deadline.
 It does not model all minor-consent or solemnisation requirements.
+The [consent model](MARRIAGE_CONSENT.md) covers selected sections 13–14 and
+Schedule 1 requirements separately.
 
 ## Evidence
 

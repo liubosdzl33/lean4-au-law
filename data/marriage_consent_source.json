@@ -1,0 +1,19 @@
+{
+  "source_key": "marriage-act-1961",
+  "version_id": "C2026C00129",
+  "source_sha256": "f7455e48c36e1cf0cc419cd96abb81ae253d132a3209f84e04b80dd6fce382e1",
+  "source_url": "https://www.legislation.gov.au/C1961A00012/2026-03-28/2026-03-28/text/original/epub",
+  "model_path": "LeanAuLaw/Commonwealth/MarriageConsent.lean",
+  "extractor_version": 5,
+  "schedule_1_sha256": "c1ee578b9e5335b83f6bd9ee547c13ec9ad32c981b3bbdeb619a124064b416e3",
+  "provisions": {
+    "13": {
+      "provision_key": "v3:6ac7949abad435919f0ab55967d81bc1eb8117aed05a88420608f9bac796522d",
+      "text_sha256": "087d0c6539a6753c2b8da6b8da3de172ac406e94960fba890ad46f6fa2d3ae8c"
+    },
+    "14": {
+      "provision_key": "v3:078410cbdcfce0e1541f5201c2f568165e4c05cb087adec6007a9ab781bd1683",
+      "text_sha256": "642ef2fbaf5aec651fa17c46de13f2ad3808906416a6fdf56461684f32be89e5"
+    }
+  }
+}

@@ -51,6 +51,8 @@ The [Marriage Act checks](marriage_void_checks.json) cover selected sections
 The checks use supplied legal findings and do not decide validity under all law.
 The [marriageable-age checks](marriage_age_checks.json) add sections 11 and 12
 and test their interaction with the age ground in section 23B.
+The [minor-consent checks](marriage_consent_checks.json) cover selected
+sections 13–14 and Schedule 1, including the separate section 48 saving.
 
 
 

@@ -1,0 +1,19 @@
+{
+  "model_sha256": "4c7c1704c314137fd97784e09636d517ccfb91e20b544241cf3e0b9ede941499",
+  "pins_sha256": "727911bff92440a3416d58307d4a79f47e9f7333f096fd8c65f4e7cfbe3ede7d",
+  "cases_sha256": "9bace6ccfb91b9e7836a93be1b4bcff89ecb1b64563cc264a293d2b9311f732d",
+  "counts": {
+    "scope13": 4,
+    "witnessSubscription13": 4,
+    "witnessRole13": 30,
+    "witnessSignature13": 60,
+    "ordinaryEvidence13": 256,
+    "personEvidence13": 256,
+    "belief13": 16,
+    "solemnisation13": 16,
+    "scheduleEvidence13": 16,
+    "schedule1PersonCases": 4096
+  },
+  "total": 4754,
+  "limits": "Selected screens use supplied findings about orders, roles, prescribed evidence and statutory authority. Finite cases include inconsistent fact combinations to test logic. Other solemnisation requirements remain separate."
+}

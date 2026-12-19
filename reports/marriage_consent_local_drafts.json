@@ -1,0 +1,676 @@
+{
+  "model": "qwen3:8b",
+  "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+  "drafts": {
+    "scope": {
+      "binding": {
+        "source_key": "marriage-act-1961",
+        "version_id": "C2026C00129",
+        "source_sha256": "f7455e48c36e1cf0cc419cd96abb81ae253d132a3209f84e04b80dd6fce382e1",
+        "provision_key": "v3:6ac7949abad435919f0ab55967d81bc1eb8117aed05a88420608f9bac796522d",
+        "section": "13",
+        "focus": "",
+        "start": 0,
+        "end": 3137,
+        "excerpt_sha256": "087d0c6539a6753c2b8da6b8da3de172ac406e94960fba890ad46f6fa2d3ae8c"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "candidate": {
+            "name": "screen_subsection_13_1_applies",
+            "meaning": "true means the party is a minor and has not previously been married",
+            "inputs": [
+              "is_minor",
+              "not_previously_married"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "is_minor",
+                  "value": true
+                },
+                {
+                  "input": "not_previously_married",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L2, L3",
+            "limitations": [
+              "does not model the requirement for written consent or the witnessing requirements",
+              "does not model the dispensation process",
+              "does not model the revocation or fraud provisions"
+            ]
+          },
+          "usage": {
+            "elapsed_ms": 2166.98,
+            "prompt_sha256": "a7de19527e3f0e5f9c27965d3157627fac18f8e3cf864385a885ff05d90d3f90",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 1165,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 167,
+            "load_duration_ns": 137929025,
+            "input_vocabulary": [
+              "is_minor",
+              "not_previously_married"
+            ]
+          },
+          "evaluation": {
+            "formula": {
+              "and": [
+                {
+                  "var": "is_minor"
+                },
+                {
+                  "var": "not_previously_married"
+                }
+              ]
+            },
+            "evidence": {
+              "start": 74,
+              "end": 452,
+              "sha256": "669d24dbbfae91ea637b915dff599ad76760a4c82fc1ad0230e6db5f5b1f873a",
+              "truth_table_rows": 4,
+              "true_rows": 1,
+              "line_ids": [
+                "L2",
+                "L3"
+              ]
+            },
+            "assignments": 4,
+            "disagreements": []
+          }
+        }
+      ]
+    },
+    "ordinary_evidence": {
+      "binding": {
+        "source_key": "marriage-act-1961",
+        "version_id": "C2026C00129",
+        "source_sha256": "f7455e48c36e1cf0cc419cd96abb81ae253d132a3209f84e04b80dd6fce382e1",
+        "provision_key": "v3:6ac7949abad435919f0ab55967d81bc1eb8117aed05a88420608f9bac796522d",
+        "section": "13",
+        "focus": "",
+        "start": 0,
+        "end": 3137,
+        "excerpt_sha256": "087d0c6539a6753c2b8da6b8da3de172ac406e94960fba890ad46f6fa2d3ae8c"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "candidate": {
+            "name": "gate_for_required_person_consent",
+            "meaning": "true means written consent is duly witnessed and dated within the three-month statutory period",
+            "inputs": [
+              "written_duly_witnessed",
+              "written_dated_in_period",
+              "prescribed_alternative_sufficient",
+              "alternative_consent_in_period",
+              "effective_judicial_consent_produced"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "written_duly_witnessed",
+                  "value": true
+                },
+                {
+                  "input": "written_dated_in_period",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "prescribed_alternative_sufficient",
+                  "value": true
+                },
+                {
+                  "input": "alternative_consent_in_period",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "effective_judicial_consent_produced",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L3, L4, L5",
+            "limitations": [
+              "Does not model the definition of 'duly witnessed' or 'dated within the three-month statutory period'",
+              "Does not model the definition of 'prescribed alternative evidence' or 'alternative consent in period'",
+              "Does not model the definition of 'effective judicial consent'"
+            ]
+          },
+          "usage": {
+            "elapsed_ms": 3799.92,
+            "prompt_sha256": "3ed336330976fea26016640c1bbd9b70008da177cd6029f64096046847256b99",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 1219,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 274,
+            "load_duration_ns": 127253070,
+            "input_vocabulary": [
+              "written_duly_witnessed",
+              "written_dated_in_period",
+              "prescribed_alternative_sufficient",
+              "alternative_consent_in_period",
+              "effective_judicial_consent_produced"
+            ]
+          },
+          "evaluation": {
+            "formula": {
+              "or": [
+                {
+                  "and": [
+                    {
+                      "var": "written_duly_witnessed"
+                    },
+                    {
+                      "var": "written_dated_in_period"
+                    }
+                  ]
+                },
+                {
+                  "and": [
+                    {
+                      "var": "prescribed_alternative_sufficient"
+                    },
+                    {
+                      "var": "alternative_consent_in_period"
+                    }
+                  ]
+                },
+                {
+                  "var": "effective_judicial_consent_produced"
+                }
+              ]
+            },
+            "evidence": {
+              "start": 299,
+              "end": 959,
+              "sha256": "e24c0682192e9d0441137a67b7725a2ec5d4631d56e46d2fbf56df0bd46918ad",
+              "truth_table_rows": 32,
+              "true_rows": 23,
+              "line_ids": [
+                "L3",
+                "L4",
+                "L5"
+              ]
+            },
+            "assignments": 32,
+            "disagreements": []
+          }
+        }
+      ]
+    },
+    "prohibition": {
+      "binding": {
+        "source_key": "marriage-act-1961",
+        "version_id": "C2026C00129",
+        "source_sha256": "f7455e48c36e1cf0cc419cd96abb81ae253d132a3209f84e04b80dd6fce382e1",
+        "provision_key": "v3:6ac7949abad435919f0ab55967d81bc1eb8117aed05a88420608f9bac796522d",
+        "section": "13",
+        "focus": "",
+        "start": 0,
+        "end": 3137,
+        "excerpt_sha256": "087d0c6539a6753c2b8da6b8da3de172ac406e94960fba890ad46f6fa2d3ae8c"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "candidate": {
+            "name": "gate_solemnise_marriage",
+            "meaning": "true means the person is permitted to solemnise the marriage",
+            "inputs": [
+              "reason_revoked",
+              "reason_forged_or_fraud",
+              "reason_unauthorised_material_alteration",
+              "reason_dispensation_ceased"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "reason_revoked",
+                  "value": true
+                },
+                {
+                  "input": "reason_forged_or_fraud",
+                  "value": true
+                },
+                {
+                  "input": "reason_unauthorised_material_alteration",
+                  "value": true
+                },
+                {
+                  "input": "reason_dispensation_ceased",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L27, L28, L29",
+            "limitations": [
+              "reason to believe is not explicitly modeled",
+              "legal interpretation not verified"
+            ]
+          },
+          "usage": {
+            "elapsed_ms": 2661.58,
+            "prompt_sha256": "033ff1e62ba3f2906b61f2793613181b78ac9abaa818044830d692f91b55c9cc",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 1211,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 195,
+            "load_duration_ns": 126234729,
+            "input_vocabulary": [
+              "reason_revoked",
+              "reason_forged_or_fraud",
+              "reason_unauthorised_material_alteration",
+              "reason_dispensation_ceased"
+            ]
+          },
+          "evaluation": {
+            "formula": {
+              "and": [
+                {
+                  "var": "reason_revoked"
+                },
+                {
+                  "var": "reason_forged_or_fraud"
+                },
+                {
+                  "var": "reason_unauthorised_material_alteration"
+                },
+                {
+                  "var": "reason_dispensation_ceased"
+                }
+              ]
+            },
+            "evidence": {
+              "start": 2515,
+              "end": 2891,
+              "sha256": "14f025c308f2a85da91b384495c38b6544608f9483aef5a0b0e9daa1a81e3a90",
+              "truth_table_rows": 16,
+              "true_rows": 1,
+              "line_ids": [
+                "L27",
+                "L28",
+                "L29"
+              ]
+            },
+            "assignments": 16,
+            "disagreements": [
+              {
+                "inputs": {
+                  "reason_revoked": false,
+                  "reason_forged_or_fraud": false,
+                  "reason_unauthorised_material_alteration": false,
+                  "reason_dispensation_ceased": true
+                },
+                "draft": false,
+                "reference": true
+              },
+              {
+                "inputs": {
+                  "reason_revoked": false,
+                  "reason_forged_or_fraud": false,
+                  "reason_unauthorised_material_alteration": true,
+                  "reason_dispensation_ceased": false
+                },
+                "draft": false,
+                "reference": true
+              },
+              {
+                "inputs": {
+                  "reason_revoked": false,
+                  "reason_forged_or_fraud": false,
+                  "reason_unauthorised_material_alteration": true,
+                  "reason_dispensation_ceased": true
+                },
+                "draft": false,
+                "reference": true
+              },
+              {
+                "inputs": {
+                  "reason_revoked": false,
+                  "reason_forged_or_fraud": true,
+                  "reason_unauthorised_material_alteration": false,
+                  "reason_dispensation_ceased": false
+                },
+                "draft": false,
+                "reference": true
+              },
+              {
+                "inputs": {
+                  "reason_revoked": false,
+                  "reason_forged_or_fraud": true,
+                  "reason_unauthorised_material_alteration": false,
+                  "reason_dispensation_ceased": true
+                },
+                "draft": false,
+                "reference": true
+              },
+              {
+                "inputs": {
+                  "reason_revoked": false,
+                  "reason_forged_or_fraud": true,
+                  "reason_unauthorised_material_alteration": true,
+                  "reason_dispensation_ceased": false
+                },
+                "draft": false,
+                "reference": true
+              },
+              {
+                "inputs": {
+                  "reason_revoked": false,
+                  "reason_forged_or_fraud": true,
+                  "reason_unauthorised_material_alteration": true,
+                  "reason_dispensation_ceased": true
+                },
+                "draft": false,
+                "reference": true
+              },
+              {
+                "inputs": {
+                  "reason_revoked": true,
+                  "reason_forged_or_fraud": false,
+                  "reason_unauthorised_material_alteration": false,
+                  "reason_dispensation_ceased": false
+                },
+                "draft": false,
+                "reference": true
+              },
+              {
+                "inputs": {
+                  "reason_revoked": true,
+                  "reason_forged_or_fraud": false,
+                  "reason_unauthorised_material_alteration": false,
+                  "reason_dispensation_ceased": true
+                },
+                "draft": false,
+                "reference": true
+              },
+              {
+                "inputs": {
+                  "reason_revoked": true,
+                  "reason_forged_or_fraud": false,
+                  "reason_unauthorised_material_alteration": true,
+                  "reason_dispensation_ceased": false
+                },
+                "draft": false,
+                "reference": true
+              },
+              {
+                "inputs": {
+                  "reason_revoked": true,
+                  "reason_forged_or_fraud": false,
+                  "reason_unauthorised_material_alteration": true,
+                  "reason_dispensation_ceased": true
+                },
+                "draft": false,
+                "reference": true
+              },
+              {
+                "inputs": {
+                  "reason_revoked": true,
+                  "reason_forged_or_fraud": true,
+                  "reason_unauthorised_material_alteration": false,
+                  "reason_dispensation_ceased": false
+                },
+                "draft": false,
+                "reference": true
+              },
+              {
+                "inputs": {
+                  "reason_revoked": true,
+                  "reason_forged_or_fraud": true,
+                  "reason_unauthorised_material_alteration": false,
+                  "reason_dispensation_ceased": true
+                },
+                "draft": false,
+                "reference": true
+              },
+              {
+                "inputs": {
+                  "reason_revoked": true,
+                  "reason_forged_or_fraud": true,
+                  "reason_unauthorised_material_alteration": true,
+                  "reason_dispensation_ceased": false
+                },
+                "draft": false,
+                "reference": true
+              }
+            ]
+          }
+        },
+        {
+          "candidate": {
+            "name": "gate_solemnise_marriage",
+            "meaning": "true means the person is permitted to solemnise the marriage",
+            "inputs": [
+              "reason_revoked",
+              "reason_forged_or_fraud",
+              "reason_unauthorised_material_alteration",
+              "reason_dispensation_ceased"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "reason_revoked",
+                  "value": true
+                },
+                {
+                  "input": "reason_forged_or_fraud",
+                  "value": true
+                },
+                {
+                  "input": "reason_unauthorised_material_alteration",
+                  "value": true
+                },
+                {
+                  "input": "reason_dispensation_ceased",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L27, L28, L29",
+            "limitations": [
+              "reason to believe is not explicitly modeled",
+              "legal interpretation not verified"
+            ]
+          },
+          "usage": {
+            "elapsed_ms": 2178.68,
+            "prompt_sha256": "6773f69d1559ced7d4e50517635f0f78ea7431c1c0f36ee125fa495e7dc13afb",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 1606,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 196,
+            "load_duration_ns": 138752611,
+            "input_vocabulary": [
+              "reason_revoked",
+              "reason_forged_or_fraud",
+              "reason_unauthorised_material_alteration",
+              "reason_dispensation_ceased"
+            ]
+          },
+          "evaluation": {
+            "formula": {
+              "and": [
+                {
+                  "var": "reason_revoked"
+                },
+                {
+                  "var": "reason_forged_or_fraud"
+                },
+                {
+                  "var": "reason_unauthorised_material_alteration"
+                },
+                {
+                  "var": "reason_dispensation_ceased"
+                }
+              ]
+            },
+            "evidence": {
+              "start": 2515,
+              "end": 2891,
+              "sha256": "14f025c308f2a85da91b384495c38b6544608f9483aef5a0b0e9daa1a81e3a90",
+              "truth_table_rows": 16,
+              "true_rows": 1,
+              "line_ids": [
+                "L27",
+                "L28",
+                "L29"
+              ]
+            },
+            "assignments": 16,
+            "disagreements": [
+              {
+                "inputs": {
+                  "reason_revoked": false,
+                  "reason_forged_or_fraud": false,
+                  "reason_unauthorised_material_alteration": false,
+                  "reason_dispensation_ceased": true
+                },
+                "draft": false,
+                "reference": true
+              },
+              {
+                "inputs": {
+                  "reason_revoked": false,
+                  "reason_forged_or_fraud": false,
+                  "reason_unauthorised_material_alteration": true,
+                  "reason_dispensation_ceased": false
+                },
+                "draft": false,
+                "reference": true
+              },
+              {
+                "inputs": {
+                  "reason_revoked": false,
+                  "reason_forged_or_fraud": false,
+                  "reason_unauthorised_material_alteration": true,
+                  "reason_dispensation_ceased": true
+                },
+                "draft": false,
+                "reference": true
+              },
+              {
+                "inputs": {
+                  "reason_revoked": false,
+                  "reason_forged_or_fraud": true,
+                  "reason_unauthorised_material_alteration": false,
+                  "reason_dispensation_ceased": false
+                },
+                "draft": false,
+                "reference": true
+              },
+              {
+                "inputs": {
+                  "reason_revoked": false,
+                  "reason_forged_or_fraud": true,
+                  "reason_unauthorised_material_alteration": false,
+                  "reason_dispensation_ceased": true
+                },
+                "draft": false,
+                "reference": true
+              },
+              {
+                "inputs": {
+                  "reason_revoked": false,
+                  "reason_forged_or_fraud": true,
+                  "reason_unauthorised_material_alteration": true,
+                  "reason_dispensation_ceased": false
+                },
+                "draft": false,
+                "reference": true
+              },
+              {
+                "inputs": {
+                  "reason_revoked": false,
+                  "reason_forged_or_fraud": true,
+                  "reason_unauthorised_material_alteration": true,
+                  "reason_dispensation_ceased": true
+                },
+                "draft": false,
+                "reference": true
+              },
+              {
+                "inputs": {
+                  "reason_revoked": true,
+                  "reason_forged_or_fraud": false,
+                  "reason_unauthorised_material_alteration": false,
+                  "reason_dispensation_ceased": false
+                },
+                "draft": false,
+                "reference": true
+              },
+              {
+                "inputs": {
+                  "reason_revoked": true,
+                  "reason_forged_or_fraud": false,
+                  "reason_unauthorised_material_alteration": false,
+                  "reason_dispensation_ceased": true
+                },
+                "draft": false,
+                "reference": true
+              },
+              {
+                "inputs": {
+                  "reason_revoked": true,
+                  "reason_forged_or_fraud": false,
+                  "reason_unauthorised_material_alteration": true,
+                  "reason_dispensation_ceased": false
+                },
+                "draft": false,
+                "reference": true
+              },
+              {
+                "inputs": {
+                  "reason_revoked": true,
+                  "reason_forged_or_fraud": false,
+                  "reason_unauthorised_material_alteration": true,
+                  "reason_dispensation_ceased": true
+                },
+                "draft": false,
+                "reference": true
+              },
+              {
+                "inputs": {
+                  "reason_revoked": true,
+                  "reason_forged_or_fraud": true,
+                  "reason_unauthorised_material_alteration": false,
+                  "reason_dispensation_ceased": false
+                },
+                "draft": false,
+                "reference": true
+              },
+              {
+                "inputs": {
+                  "reason_revoked": true,
+                  "reason_forged_or_fraud": true,
+                  "reason_unauthorised_material_alteration": false,
+                  "reason_dispensation_ceased": true
+                },
+                "draft": false,
+                "reference": true
+              },
+              {
+                "inputs": {
+                  "reason_revoked": true,
+                  "reason_forged_or_fraud": true,
+                  "reason_unauthorised_material_alteration": true,
+                  "reason_dispensation_ceased": false
+                },
+                "draft": false,
+                "reference": true
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

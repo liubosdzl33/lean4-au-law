@@ -1154,6 +1154,7 @@ jobs:
           python3 -m tools.compare_matched_benchmarks --check
           python3 -m tools.benchmark_installed_matched --output reports/matched_installed_ollama_matrix.json --check --require-complete
           python3 -m tools.summarize_installed_matched --check
+          python3 -m tools.review_qwen25_fidelity --check
           python3 -m tools.review_benchmark_fidelity --check
           python3 -m tools.check_ten_source_response_review --check
           python3 -m tools.compare_scoped_ollama --check

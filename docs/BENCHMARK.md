@@ -438,3 +438,14 @@ measured usage and elapsed time for the installed tags, PC and Luna.
 ```sh
 python3 -m tools.summarize_installed_matched --check
 ```
+
+The [Qwen2.5 14B feature review](../reports/qwen25_fidelity_review.json)
+uses the same 48 selected features as the earlier review. It records 13
+supported, 15 partial, 16 missing and 4 contradicted or materially
+mischaracterised features. The review is provisional and unweighted.
+Qwen3 8B remains a practical drafting candidate because its matched run
+was faster. Both require source-level review before any Lean model is accepted.
+
+```sh
+python3 -m tools.review_qwen25_fidelity --check
+```

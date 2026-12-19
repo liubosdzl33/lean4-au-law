@@ -1,0 +1,214 @@
+{
+  "model": "qwen2.5-coder:14b",
+  "digest": "9ec8897f747e246e970bc5cfdda85d22f1123dc2e3d34978a010a75968716849",
+  "method": "Provisional assistant review of the ten recorded responses against the same selected features used for the matched baseline. Content is assessed even when the JSON schema fails. S supported, P partial, M missing, C contradicted or materially mischaracterised.",
+  "annotations_sha256": "ada888f4ae453f969d5fdf5438abb3b8bdeaf9a4a8e4013facb55073edbf7f82",
+  "matrix_sha256": "3a327b85fc15250cba14a38391084e6bb81fc61385733f74ecf17f5621759020",
+  "criteria_sha256": "7af3cc23e90a5991647f8bbff6991d7ea4bce6eb3d3e73e3c720e8c0676b3538",
+  "totals": {
+    "S": 15,
+    "P": 14,
+    "M": 17,
+    "C": 2
+  },
+  "schema_valid": 7,
+  "sources": [
+    {
+      "key": "acts-interpretation-act-1901",
+      "criteria": [
+        "Interpreting a provision of an Act",
+        "Prefer the interpretation best achieving the Act's purpose or object to each other interpretation",
+        "Purpose or object need not be expressly stated"
+      ],
+      "grades": [
+        "S",
+        "P",
+        "M"
+      ],
+      "note": "Act interpretation and preference for purpose are present. The comparison is implicit; unstated purpose is absent.",
+      "schema_valid": true,
+      "response_sha256": "7fe5ed5be729b5cb99366275e323ad41f94807ce83a8be1a4b538213be5b9d77"
+    },
+    {
+      "key": "corporations-act-2001",
+      "criteria": [
+        "Crown includes agencies and instrumentalities of the same right",
+        "Chapter 5 except Part 5.8 binds Commonwealth, States, ACT and NT",
+        "Chapters 6, 6A, 6B, 6C, 6D bind Commonwealth but not State or Territory Crowns",
+        "Chapters 5D, 6CA and 7 capacity binding requires prescribed circumstances",
+        "No Crown pecuniary penalty or offence prosecution under Act"
+      ],
+      "grades": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "S"
+      ],
+      "note": "Crown instruments and chapter coverage are generic. The specific Crown rights and prescribed circumstances are not enumerated. Penalty and prosecution protection is stated.",
+      "schema_valid": true,
+      "response_sha256": "0e53250a0f516dac7e982261b94c27047537308311a48333de194d9b6b2aeb7c"
+    },
+    {
+      "key": "corporations-regulations-2001",
+      "criteria": [
+        "Purpose is subparagraph (d)(ii) of basic deposit product definition in section 9",
+        "ADI entitled under Banking Act to use one of four specified expressions for financial business",
+        "Notice before withdrawal or transfer from ADI-provided facility",
+        "Period no more than seven days"
+      ],
+      "grades": [
+        "M",
+        "P",
+        "S",
+        "S"
+      ],
+      "note": "The basic-deposit definition reference is absent. The ADI class is referred to without its four expressions. The facility and seven-day limit are stated.",
+      "schema_valid": true,
+      "response_sha256": "251ebbac28e0dfd261e5f664c5911cf6d6b9a054a9608846e88f3f747aff7506"
+    },
+    {
+      "key": "fair-work-act-2009",
+      "criteria": [
+        "Section states the balanced framework object for cooperative and productive relations, prosperity and inclusion",
+        "Fair laws and safety net through NES, awards and minimum wage orders, protected from statutory individual agreements",
+        "Regulated-worker and road-transport safety nets and unfair services-contract remedies",
+        "Flexibility, representation, bargaining and small-business circumstances are objects"
+      ],
+      "grades": [
+        "S",
+        "M",
+        "M",
+        "M"
+      ],
+      "note": "The balanced framework, prosperity and inclusion appear. The named safety-net instruments, regulated-worker routes and remaining objects are absent.",
+      "schema_valid": true,
+      "response_sha256": "0d87539cda37258199c3c659b94da71ad4b7586ff81fd0eb6c714a4c59b1e8a0"
+    },
+    {
+      "key": "governor-general-act-1974",
+      "criteria": [
+        "Current or former Governor-General",
+        "No-spouse death on or after 1 July 2006",
+        "One spouse or all spouses dead, last death on or after the date",
+        "Not qualified employee on last day of office applies to both paths",
+        "Section application, without specifying benefit entitlement"
+      ],
+      "grades": [
+        "S",
+        "S",
+        "S",
+        "C",
+        "C"
+      ],
+      "note": "Both spouse paths and the last-day employee exclusion are stated. The consequence says Benefit, which suggests an entitlement beyond the section application rule.",
+      "schema_valid": true,
+      "response_sha256": "f15a96a12de6dca47ff7de72990a4a011b23f2815b38ebd864dd7d5758577d8e"
+    },
+    {
+      "key": "income-tax-assessment-act-1997",
+      "criteria": [
+        "Ordinary income included in assessable income",
+        "Resident ordinary income derived directly or indirectly from all sources during income year",
+        "Foreign resident Australian-source income and other amounts included on another basis during income year",
+        "Deemed receipt on application or dealing on behalf or as directed, for derivation and timing"
+      ],
+      "grades": [
+        "S",
+        "P",
+        "P",
+        "M"
+      ],
+      "note": "Ordinary income inclusion is present. Resident and foreign-resident sources are described without income-year timing. The deemed receipt rule is absent.",
+      "schema_valid": false,
+      "response_sha256": "926cc6498f0cc7859dd3f574622b10a716683668382a1aa9a0e116d526efe409"
+    },
+    {
+      "key": "migration-act-1958",
+      "criteria": [
+        "Mixed valid and invalid applications and default preservation of valid applications",
+        "Contrary intention limits subsection 1",
+        "Clear conditional intention assessed from context and purpose under 2(a)",
+        "Substantial difference compared with operation if every invalid application were within power",
+        "Subsection 3 is non-exhaustive and subsection 4 is independent of enactment date",
+        "Application includes classes and valid/invalid are defined by legislative power"
+      ],
+      "grades": [
+        "S",
+        "M",
+        "P",
+        "S",
+        "M",
+        "M"
+      ],
+      "note": "Mixed applications and the substantial-difference comparison appear. Contrary intention, the context test, the non-exhaustive and temporal rules, and definitions are incomplete or absent.",
+      "schema_valid": true,
+      "response_sha256": "686d8ac5ff288070514095598a054047d539ea3245766e55654091d97a0b7581"
+    },
+    {
+      "key": "migration-regulations-1994",
+      "criteria": [
+        "Parental role assumed before age 18",
+        "Australian formal arrangements in accordance with or recognised under relevant law",
+        "Foreign formal arrangements replace legally recognised parents with adopter",
+        "Other arrangements entered outside Australia follow usual practice or recognised custom",
+        "Significantly closer relationship considering nature and duration",
+        "Minister satisfied formal adoption unavailable or not reasonably practicable and no circumvention contrivance",
+        "Adoptee taken to have been adopted"
+      ],
+      "grades": [
+        "P",
+        "P",
+        "M",
+        "M",
+        "M",
+        "P",
+        "M"
+      ],
+      "note": "The age and formal arrangements are generic. Foreign replacement, custom and closer-relationship tests are absent. Ministerial satisfaction is mentioned without its two requirements. The deemed-adoption consequence is absent.",
+      "schema_valid": true,
+      "response_sha256": "32a75a9d8503e1f7004266c4b5d11be0d775ebef1a264b542b9058b042be0500"
+    },
+    {
+      "key": "national-disability-insurance-scheme-act-2013",
+      "criteria": [
+        "Principles concern functions and powers of specified persons and bodies under the Act",
+        "Section states a range of rights and support principles",
+        "Subsection 17 expresses parliamentary intention",
+        "Financial sustainability is to be regarded",
+        "No specific sanction or enforcement follows from this excerpt"
+      ],
+      "grades": [
+        "M",
+        "P",
+        "M",
+        "M",
+        "M"
+      ],
+      "note": "Rights and support principles are summarized. The scope for decision makers, parliamentary intention, sustainability and the absence of a specific sanction are not explained.",
+      "schema_valid": false,
+      "response_sha256": "1937995377b1d2b877b9751c00a03996669e78b2465ef4cdce7efaba52fc09a3"
+    },
+    {
+      "key": "ndis-supports-for-participants-rules-2013",
+      "criteria": [
+        "Likely harm to participant or risk to others",
+        "Unrelated to participant's disability",
+        "Duplicates supports delivered under alternative NDIS funding",
+        "Day-to-day living costs not attributable to disability support needs",
+        "Any route excludes provision or funding, without establishing entitlement otherwise"
+      ],
+      "grades": [
+        "S",
+        "S",
+        "S",
+        "S",
+        "P"
+      ],
+      "note": "All four exclusion grounds and the negative funding consequence appear. The absence of entitlement on other grounds is implicit.",
+      "schema_valid": false,
+      "response_sha256": "07da3780c26beb86786912d9214a38f1c90431763158428b05455431fe4bf9cf"
+    }
+  ],
+  "limits": "Provisional assessment of selected excerpt features, including parseable responses that fail the schema. Unweighted counts do not establish legal accuracy or independent review."
+}

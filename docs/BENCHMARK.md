@@ -449,3 +449,19 @@ was faster. Both require source-level review before any Lean model is accepted.
 ```sh
 python3 -m tools.review_qwen25_fidelity --check
 ```
+
+The [Qwen2.5-Coder 14B review](../reports/qwen_coder14_fidelity_review.json)
+assesses the same 48 features across ten responses. It records 15 supported,
+14 partial, 17 missing and 2 materially mischaracterised features. Seven
+responses passed the strict schema. All ten were parseable and assessed for
+content. The [annotations](../data/qwen_coder14_fidelity_annotations.json)
+bind each grade to the recorded response and source pins.
+
+The matched run took about 140 seconds for Coder 14B and 19 seconds for
+Qwen3 8B. These measurements include inference time as recorded by the
+runner. The models' token counts and runtimes differ. The review does not
+establish a general legal accuracy ranking.
+
+```sh
+python3 -m tools.review_coder14_fidelity --check
+```

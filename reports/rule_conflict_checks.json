@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "4b8b3b05b185ccad3793b28346768834c88e80fa48481f0748ae3f7fd39cafd6",
+  "scenarios_sha256": "ec97bd00e4d556eaf3614468d9404383aafc130a5408c18912c5ec89ba1bbbd0",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -36137,6 +36137,182 @@
           "source_key": "competition-consumer-act-2010",
           "provision": "180",
           "sha256": "37bc0b508f5b50816c1b12579230e1a12125eb03d5c9ab845d3687f85525bb76"
+        }
+      ]
+    },
+    {
+      "id": "acl-recovery-scope-section170",
+      "interpretation": "Section 186 cannot exclude section 170.",
+      "expect": "disjoint",
+      "assignments": 128,
+      "enabled": 21,
+      "barred": 64,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_recovery_scope_reg_scope",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "186",
+          "sha256": "d73341adaf10940dcab8e09b6a8288b341c09b16c787aedd58c31520d541d15c"
+        }
+      ]
+    },
+    {
+      "id": "acl-recovery-scope-no-regulation",
+      "interpretation": "The exclusion requires a regulation under section 94.",
+      "expect": "disjoint",
+      "assignments": 128,
+      "enabled": 21,
+      "barred": 64,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_recovery_scope_reg_scope",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "186",
+          "sha256": "d73341adaf10940dcab8e09b6a8288b341c09b16c787aedd58c31520d541d15c"
+        }
+      ]
+    },
+    {
+      "id": "acl-recovery-scope-no-transfer",
+      "interpretation": "Consumer extension requires a transfer route.",
+      "expect": "disjoint",
+      "assignments": 32,
+      "enabled": 7,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_recovery_scope_consumer_extension",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "184",
+          "sha256": "f608a9d8dea8784334df27c4f3076ac841fa50136c2980a884e210e7669abd4b"
+        }
+      ]
+    },
+    {
+      "id": "acl-recovery-scope-no-waiver-inducement",
+      "interpretation": "The waiver screen requires inducement.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_recovery_scope_waiver",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "183",
+          "sha256": "d81235d48e1f1d24310a4112d8df3e5f75f2c44e4963203f468ad1e7a7c504fd"
+        }
+      ]
+    },
+    {
+      "id": "acl-recovery-scope-void-hypothetical",
+      "interpretation": "Inclusion requires actual or hypothetical invalidity under section 89(1).",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_recovery_scope_include_void",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "182",
+          "sha256": "df6f4bf05ecc222e8c94155924698400667ac5e3c7e152e387dac2d4027b6cf0"
+        }
+      ]
+    },
+    {
+      "id": "acl-recovery-scope-penalty",
+      "interpretation": "Penalty branches are mutually exclusive.",
+      "expect": "disjoint",
+      "assignments": 2,
+      "enabled": 1,
+      "barred": 1,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_recovery_scope_corporate_181",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "181",
+          "sha256": "a9bc2c9e08ef180f42a85cddf27c4c9544fce00d9921e832b7d6ddecc3439aaa"
+        },
+        {
+          "id": "acl_recovery_scope_individual_181",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "181",
+          "sha256": "ba50a4ef5020d6aeb5552bf54d1aa5945929272b097477cc51d633ec2b781d6d"
+        }
+      ]
+    },
+    {
+      "id": "acl-recovery-scope-distinct-actions",
+      "interpretation": "Separate recovery actions can coexist. Their co-occurrence alone is not a legal contradiction.",
+      "expect": "overlap",
+      "assignments": 256,
+      "enabled": 16,
+      "barred": 24,
+      "overlap": 3,
+      "witnesses": [
+        {
+          "terminatedUnder82": true,
+          "againstConsumer": true,
+          "relatedAllegedAmount": true,
+          "actionOrAssertion": true,
+          "recoveryPurpose": true,
+          "qualifyingList": true,
+          "placedOrCaused": false,
+          "assertPlacementIntention": true
+        },
+        {
+          "terminatedUnder82": true,
+          "againstConsumer": true,
+          "relatedAllegedAmount": true,
+          "actionOrAssertion": true,
+          "recoveryPurpose": true,
+          "qualifyingList": true,
+          "placedOrCaused": true,
+          "assertPlacementIntention": false
+        },
+        {
+          "terminatedUnder82": true,
+          "againstConsumer": true,
+          "relatedAllegedAmount": true,
+          "actionOrAssertion": true,
+          "recoveryPurpose": true,
+          "qualifyingList": true,
+          "placedOrCaused": true,
+          "assertPlacementIntention": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_recovery_scope_listing_offence",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "181",
+          "sha256": "b522c6cb6933492aee5ca5901c1868857a11a27fc6469b43257c8c984cd652a1"
+        },
+        {
+          "id": "acl_recovery_scope_recovery_offence",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "181",
+          "sha256": "108ced65579124655b6008f7e28b67c5d50d36164cf6bf0a183070d64ac4a34d"
         }
       ]
     }

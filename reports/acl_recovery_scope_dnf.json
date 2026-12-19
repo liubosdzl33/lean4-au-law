@@ -1,0 +1,244 @@
+{
+  "rules": [
+    {
+      "id": "acl_recovery_scope_listing_offence",
+      "rule_sha256": "b522c6cb6933492aee5ca5901c1868857a11a27fc6469b43257c8c984cd652a1",
+      "source_key": "competition-consumer-act-2010",
+      "provision": "181",
+      "provision_key": "v3:d3d5c5b5d780aec8b654b7b2675a211a68ab34d57acc00103fc930f6e0d31a43",
+      "inputs": [
+        "terminatedUnder82",
+        "recoveryPurpose",
+        "qualifyingList",
+        "placedOrCaused",
+        "assertPlacementIntention"
+      ],
+      "dnf": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "terminatedUnder82"
+              },
+              {
+                "var": "recoveryPurpose"
+              },
+              {
+                "var": "qualifyingList"
+              },
+              {
+                "var": "assertPlacementIntention"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "terminatedUnder82"
+              },
+              {
+                "var": "recoveryPurpose"
+              },
+              {
+                "var": "qualifyingList"
+              },
+              {
+                "var": "placedOrCaused"
+              }
+            ]
+          }
+        ]
+      },
+      "assignments": 32
+    },
+    {
+      "id": "acl_recovery_scope_consumer_extension",
+      "rule_sha256": "f608a9d8dea8784334df27c4f3076ac841fa50136c2980a884e210e7669abd4b",
+      "source_key": "competition-consumer-act-2010",
+      "provision": "184",
+      "provision_key": "v3:2760b0080ad71a58abf15941c5d5a4f70d46c6db47874a8cabbe5aaef6656afa",
+      "inputs": [
+        "contractSupply",
+        "consumerRights",
+        "assigned",
+        "transferred",
+        "passesByLaw"
+      ],
+      "dnf": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "contractSupply"
+              },
+              {
+                "var": "consumerRights"
+              },
+              {
+                "var": "passesByLaw"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "contractSupply"
+              },
+              {
+                "var": "consumerRights"
+              },
+              {
+                "var": "transferred"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "contractSupply"
+              },
+              {
+                "var": "consumerRights"
+              },
+              {
+                "var": "assigned"
+              }
+            ]
+          }
+        ]
+      },
+      "assignments": 32
+    },
+    {
+      "id": "acl_recovery_scope_reg_scope",
+      "rule_sha256": "d73341adaf10940dcab8e09b6a8288b341c09b16c787aedd58c31520d541d15c",
+      "source_key": "competition-consumer-act-2010",
+      "provision": "186",
+      "provision_key": "v3:06f409f560e5aec5fc927cc64b097ab10bcbe1fcd10ed22125c25ab26e7dc4b1",
+      "inputs": [
+        "underSection94",
+        "wholeDivision",
+        "provisionSpecified",
+        "circumstancesMatch",
+        "agreementMatch",
+        "businessConductMatch",
+        "section170"
+      ],
+      "dnf": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "underSection94"
+              },
+              {
+                "var": "provisionSpecified"
+              },
+              {
+                "var": "businessConductMatch"
+              },
+              {
+                "not": {
+                  "var": "section170"
+                }
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "underSection94"
+              },
+              {
+                "var": "wholeDivision"
+              },
+              {
+                "var": "agreementMatch"
+              },
+              {
+                "not": {
+                  "var": "section170"
+                }
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "underSection94"
+              },
+              {
+                "var": "provisionSpecified"
+              },
+              {
+                "var": "circumstancesMatch"
+              },
+              {
+                "not": {
+                  "var": "section170"
+                }
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "underSection94"
+              },
+              {
+                "var": "wholeDivision"
+              },
+              {
+                "var": "businessConductMatch"
+              },
+              {
+                "not": {
+                  "var": "section170"
+                }
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "underSection94"
+              },
+              {
+                "var": "provisionSpecified"
+              },
+              {
+                "var": "agreementMatch"
+              },
+              {
+                "not": {
+                  "var": "section170"
+                }
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "underSection94"
+              },
+              {
+                "var": "wholeDivision"
+              },
+              {
+                "var": "circumstancesMatch"
+              },
+              {
+                "not": {
+                  "var": "section170"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "assignments": 128
+    }
+  ],
+  "lean_sha256": "9d92f10c17ee147bd4287ff7baa1d3d2f950382deeb310fbb478afd008180164",
+  "limits": "Deterministic translation of reviewed screens. Legal interpretation remains supplied."
+}

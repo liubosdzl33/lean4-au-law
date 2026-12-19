@@ -6,7 +6,7 @@
     "acl_pricing_practices_168.json": "e9289644076143f80436fbdd49b2e0d517a49a9cda6fc7ed1e390445249abd03"
   },
   "model_sha256": "ea89fa9c043cb3b32419e29bbfa24d32b77d00ec1f058410a52e287a93064973",
-  "generated_sha256": "240dd86c738c2fc8274762a2434a676bb485a3c684d30601871a0446398398a0",
+  "generated_sha256": "98bc919ff47ba8a11dcb7e3e13144a88da9431a89320582a0ea739a6871b21f4",
   "cases": {
     "representation": 16,
     "shipping_may_be_omitted": 4,

@@ -1,0 +1,107 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "184",
+  "provision_key": "v3:2760b0080ad71a58abf15941c5d5a4f70d46c6db47874a8cabbe5aaef6656afa",
+  "provision_sha256": "97518980c90c7a1e282b486db9b5ab6c93252760b759706175e66a1d6fe0c620",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "184": {
+      "start": 0,
+      "end": 751,
+      "sha256": "97518980c90c7a1e282b486db9b5ab6c93252760b759706175e66a1d6fe0c620"
+    },
+    "184(1)": {
+      "start": 104,
+      "end": 427,
+      "sha256": "30dd6812d29858f6b3583fd8543797ef3c72888bfa6bb977f133bafe7822504e"
+    },
+    "184(2)": {
+      "start": 428,
+      "end": 751,
+      "sha256": "94a9d89c89887b73cb9e6ed066626ac0e41ea5e43d11603356a47679402c9154"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_recovery_scope_consumer_extension",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "contractSupply",
+        "consumerRights",
+        "assigned",
+        "transferred",
+        "passesByLaw"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "contractSupply"
+          },
+          {
+            "var": "consumerRights"
+          },
+          {
+            "or": [
+              {
+                "var": "assigned"
+              },
+              {
+                "var": "transferred"
+              },
+              {
+                "var": "passesByLaw"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The Division applies to a recipient of the original consumer's contract rights by assignment, transfer or operation of law, including through another person.",
+      "passage_ids": [
+        "184(1)"
+      ]
+    },
+    {
+      "id": "acl_recovery_scope_supplier_extension",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "contractSupply",
+        "supplierRights",
+        "assigned",
+        "transferred",
+        "passesByLaw"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "contractSupply"
+          },
+          {
+            "var": "supplierRights"
+          },
+          {
+            "or": [
+              {
+                "var": "assigned"
+              },
+              {
+                "var": "transferred"
+              },
+              {
+                "var": "passesByLaw"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The Division applies to a recipient of the original supplier's contract rights by assignment, transfer or operation of law, including through another person.",
+      "passage_ids": [
+        "184(2)"
+      ]
+    }
+  ]
+}

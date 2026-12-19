@@ -19651,6 +19651,339 @@ theorem acl_termination_duties_individual_180_depends_on_bodyCorporate :
 theorem acl_termination_duties_individual_180_rejecting_assignment :
     acl_termination_duties_individual_180 true = false := rfl
 
+/- Reviewed on 2026-12-19. Proceedings, other action, or an assertion of an intention to take either against the consumer.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision C—Terminating unsolicited consumer agreements / section 181 Prohibition on recovering amounts after termination / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: c958cae7aacdea004e397b91cd56e2024a89c73ef0ccbb8c76394c148ecc270d. -/
+def acl_recovery_scope_action (legalProceedings assertLegalIntention otherAction assertOtherIntention : Bool) : Bool :=
+  (legalProceedings || assertLegalIntention || otherAction || assertOtherIntention)
+theorem acl_recovery_scope_action_satisfying_assignment :
+    acl_recovery_scope_action false false false true = true := rfl
+theorem acl_recovery_scope_action_depends_on_legalProceedings :
+    (acl_recovery_scope_action false false false false = false) ∧
+      acl_recovery_scope_action true false false false = true := by constructor <;> rfl
+theorem acl_recovery_scope_action_depends_on_assertLegalIntention :
+    (acl_recovery_scope_action false false false false = false) ∧
+      acl_recovery_scope_action false true false false = true := by constructor <;> rfl
+theorem acl_recovery_scope_action_depends_on_otherAction :
+    (acl_recovery_scope_action false false false false = false) ∧
+      acl_recovery_scope_action false false true false = true := by constructor <;> rfl
+theorem acl_recovery_scope_action_depends_on_assertOtherIntention :
+    (acl_recovery_scope_action false false false false = false) ∧
+      acl_recovery_scope_action false false false true = true := by constructor <;> rfl
+theorem acl_recovery_scope_action_rejecting_assignment :
+    acl_recovery_scope_action false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The action or assertion must relate to an amount alleged payable by the consumer under the agreement or related instrument. Subsection 3 declares strict liability.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision C—Terminating unsolicited consumer agreements / section 181 Prohibition on recovering amounts after termination / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: c958cae7aacdea004e397b91cd56e2024a89c73ef0ccbb8c76394c148ecc270d. -/
+def acl_recovery_scope_recovery_offence (terminatedUnder82 againstConsumer relatedAllegedAmount actionOrAssertion : Bool) : Bool :=
+  (terminatedUnder82 && againstConsumer && relatedAllegedAmount && actionOrAssertion)
+theorem acl_recovery_scope_recovery_offence_satisfying_assignment :
+    acl_recovery_scope_recovery_offence true true true true = true := rfl
+theorem acl_recovery_scope_recovery_offence_depends_on_terminatedUnder82 :
+    (acl_recovery_scope_recovery_offence false true true true = false) ∧
+      acl_recovery_scope_recovery_offence true true true true = true := by constructor <;> rfl
+theorem acl_recovery_scope_recovery_offence_depends_on_againstConsumer :
+    (acl_recovery_scope_recovery_offence true false true true = false) ∧
+      acl_recovery_scope_recovery_offence true true true true = true := by constructor <;> rfl
+theorem acl_recovery_scope_recovery_offence_depends_on_relatedAllegedAmount :
+    (acl_recovery_scope_recovery_offence true true false true = false) ∧
+      acl_recovery_scope_recovery_offence true true true true = true := by constructor <;> rfl
+theorem acl_recovery_scope_recovery_offence_depends_on_actionOrAssertion :
+    (acl_recovery_scope_recovery_offence true true true false = false) ∧
+      acl_recovery_scope_recovery_offence true true true true = true := by constructor <;> rfl
+theorem acl_recovery_scope_recovery_offence_rejecting_assignment :
+    acl_recovery_scope_recovery_offence false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. For the purpose of recovering the alleged amount, placing or causing placement on a defaulter or debtor list, or asserting such an intention, is screened. Subsection 4 applies strict liability to paragraph 2(a).
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision C—Terminating unsolicited consumer agreements / section 181 Prohibition on recovering amounts after termination / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: c958cae7aacdea004e397b91cd56e2024a89c73ef0ccbb8c76394c148ecc270d. -/
+def acl_recovery_scope_listing_offence (terminatedUnder82 recoveryPurpose qualifyingList placedOrCaused assertPlacementIntention : Bool) : Bool :=
+  (terminatedUnder82 && recoveryPurpose && qualifyingList && (placedOrCaused || assertPlacementIntention))
+theorem acl_recovery_scope_listing_offence_satisfying_assignment :
+    acl_recovery_scope_listing_offence true true true false true = true := rfl
+theorem acl_recovery_scope_listing_offence_depends_on_terminatedUnder82 :
+    (acl_recovery_scope_listing_offence false true true false true = false) ∧
+      acl_recovery_scope_listing_offence true true true false true = true := by constructor <;> rfl
+theorem acl_recovery_scope_listing_offence_depends_on_recoveryPurpose :
+    (acl_recovery_scope_listing_offence true false true false true = false) ∧
+      acl_recovery_scope_listing_offence true true true false true = true := by constructor <;> rfl
+theorem acl_recovery_scope_listing_offence_depends_on_qualifyingList :
+    (acl_recovery_scope_listing_offence true true false false true = false) ∧
+      acl_recovery_scope_listing_offence true true true false true = true := by constructor <;> rfl
+theorem acl_recovery_scope_listing_offence_depends_on_placedOrCaused :
+    (acl_recovery_scope_listing_offence true true true false false = false) ∧
+      acl_recovery_scope_listing_offence true true true true false = true := by constructor <;> rfl
+theorem acl_recovery_scope_listing_offence_depends_on_assertPlacementIntention :
+    (acl_recovery_scope_listing_offence true true true false false = false) ∧
+      acl_recovery_scope_listing_offence true true true false true = true := by constructor <;> rfl
+theorem acl_recovery_scope_listing_offence_rejecting_assignment :
+    acl_recovery_scope_listing_offence false false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The specified corporate penalty is $50,000.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision C—Terminating unsolicited consumer agreements / section 181 Prohibition on recovering amounts after termination / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: c958cae7aacdea004e397b91cd56e2024a89c73ef0ccbb8c76394c148ecc270d. -/
+def acl_recovery_scope_corporate_181 (bodyCorporate : Bool) : Bool :=
+  bodyCorporate
+theorem acl_recovery_scope_corporate_181_satisfying_assignment :
+    acl_recovery_scope_corporate_181 true = true := rfl
+theorem acl_recovery_scope_corporate_181_depends_on_bodyCorporate :
+    (acl_recovery_scope_corporate_181 false = false) ∧
+      acl_recovery_scope_corporate_181 true = true := by constructor <;> rfl
+theorem acl_recovery_scope_corporate_181_rejecting_assignment :
+    acl_recovery_scope_corporate_181 false = false := rfl
+
+/- Reviewed on 2026-12-19. The specified non-corporate penalty is $10,000.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision C—Terminating unsolicited consumer agreements / section 181 Prohibition on recovering amounts after termination / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: c958cae7aacdea004e397b91cd56e2024a89c73ef0ccbb8c76394c148ecc270d. -/
+def acl_recovery_scope_individual_181 (bodyCorporate : Bool) : Bool :=
+  (!bodyCorporate)
+theorem acl_recovery_scope_individual_181_satisfying_assignment :
+    acl_recovery_scope_individual_181 false = true := rfl
+theorem acl_recovery_scope_individual_181_depends_on_bodyCorporate :
+    (acl_recovery_scope_individual_181 false = true) ∧
+      acl_recovery_scope_individual_181 true = false := by constructor <;> rfl
+theorem acl_recovery_scope_individual_181_rejecting_assignment :
+    acl_recovery_scope_individual_181 true = false := rfl
+
+/- Reviewed on 2026-12-19. A supplier agreement includes or purports to include a provision void or that would be void under section 89(1).
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision D—Miscellaneous / section 182 Certain provisions of unsolicited consumer agreements void / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 90592070c68a86e2526d22acac806120c3d89d0bdf06c71994e36d88b2408352. -/
+def acl_recovery_scope_include_void (supplierUnderAgreement includesOrPurports voidOrWouldBeUnder89 : Bool) : Bool :=
+  (supplierUnderAgreement && includesOrPurports && voidOrWouldBeUnder89)
+theorem acl_recovery_scope_include_void_satisfying_assignment :
+    acl_recovery_scope_include_void true true true = true := rfl
+theorem acl_recovery_scope_include_void_depends_on_supplierUnderAgreement :
+    (acl_recovery_scope_include_void false true true = false) ∧
+      acl_recovery_scope_include_void true true true = true := by constructor <;> rfl
+theorem acl_recovery_scope_include_void_depends_on_includesOrPurports :
+    (acl_recovery_scope_include_void true false true = false) ∧
+      acl_recovery_scope_include_void true true true = true := by constructor <;> rfl
+theorem acl_recovery_scope_include_void_depends_on_voidOrWouldBeUnder89 :
+    (acl_recovery_scope_include_void true true false = false) ∧
+      acl_recovery_scope_include_void true true true = true := by constructor <;> rfl
+theorem acl_recovery_scope_include_void_rejecting_assignment :
+    acl_recovery_scope_include_void false false false = false := rfl
+
+/- Reviewed on 2026-12-19. Attempted enforcement or reliance concerns a provision void under section 89(1). Subsection 3 declares both offences strict liability.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision D—Miscellaneous / section 182 Certain provisions of unsolicited consumer agreements void / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 90592070c68a86e2526d22acac806120c3d89d0bdf06c71994e36d88b2408352. -/
+def acl_recovery_scope_enforce_void (supplierUnderAgreement attemptEnforceOrRely voidUnder89 : Bool) : Bool :=
+  (supplierUnderAgreement && attemptEnforceOrRely && voidUnder89)
+theorem acl_recovery_scope_enforce_void_satisfying_assignment :
+    acl_recovery_scope_enforce_void true true true = true := rfl
+theorem acl_recovery_scope_enforce_void_depends_on_supplierUnderAgreement :
+    (acl_recovery_scope_enforce_void false true true = false) ∧
+      acl_recovery_scope_enforce_void true true true = true := by constructor <;> rfl
+theorem acl_recovery_scope_enforce_void_depends_on_attemptEnforceOrRely :
+    (acl_recovery_scope_enforce_void true false true = false) ∧
+      acl_recovery_scope_enforce_void true true true = true := by constructor <;> rfl
+theorem acl_recovery_scope_enforce_void_depends_on_voidUnder89 :
+    (acl_recovery_scope_enforce_void true true false = false) ∧
+      acl_recovery_scope_enforce_void true true true = true := by constructor <;> rfl
+theorem acl_recovery_scope_enforce_void_rejecting_assignment :
+    acl_recovery_scope_enforce_void false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The specified corporate penalty is $50,000.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision D—Miscellaneous / section 182 Certain provisions of unsolicited consumer agreements void / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 90592070c68a86e2526d22acac806120c3d89d0bdf06c71994e36d88b2408352. -/
+def acl_recovery_scope_corporate_182 (bodyCorporate : Bool) : Bool :=
+  bodyCorporate
+theorem acl_recovery_scope_corporate_182_satisfying_assignment :
+    acl_recovery_scope_corporate_182 true = true := rfl
+theorem acl_recovery_scope_corporate_182_depends_on_bodyCorporate :
+    (acl_recovery_scope_corporate_182 false = false) ∧
+      acl_recovery_scope_corporate_182 true = true := by constructor <;> rfl
+theorem acl_recovery_scope_corporate_182_rejecting_assignment :
+    acl_recovery_scope_corporate_182 false = false := rfl
+
+/- Reviewed on 2026-12-19. The specified non-corporate penalty is $10,000.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision D—Miscellaneous / section 182 Certain provisions of unsolicited consumer agreements void / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 90592070c68a86e2526d22acac806120c3d89d0bdf06c71994e36d88b2408352. -/
+def acl_recovery_scope_individual_182 (bodyCorporate : Bool) : Bool :=
+  (!bodyCorporate)
+theorem acl_recovery_scope_individual_182_satisfying_assignment :
+    acl_recovery_scope_individual_182 false = true := rfl
+theorem acl_recovery_scope_individual_182_depends_on_bodyCorporate :
+    (acl_recovery_scope_individual_182 false = true) ∧
+      acl_recovery_scope_individual_182 true = false := by constructor <;> rfl
+theorem acl_recovery_scope_individual_182_rejecting_assignment :
+    acl_recovery_scope_individual_182 true = false := rfl
+
+/- Reviewed on 2026-12-19. The supplier induces waiver of a right conferred by Division 2 of Part 3-2. Subsection 2 declares strict liability.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision D—Miscellaneous / section 183 Waiver of rights / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 489bce7dea1d4a1afc5cd1d17f6aee2bb2a04ce932299e549d87c5352bc42769. -/
+def acl_recovery_scope_waiver (supplierUnderAgreement inducesConsumer waiverOfDivision2Right : Bool) : Bool :=
+  (supplierUnderAgreement && inducesConsumer && waiverOfDivision2Right)
+theorem acl_recovery_scope_waiver_satisfying_assignment :
+    acl_recovery_scope_waiver true true true = true := rfl
+theorem acl_recovery_scope_waiver_depends_on_supplierUnderAgreement :
+    (acl_recovery_scope_waiver false true true = false) ∧
+      acl_recovery_scope_waiver true true true = true := by constructor <;> rfl
+theorem acl_recovery_scope_waiver_depends_on_inducesConsumer :
+    (acl_recovery_scope_waiver true false true = false) ∧
+      acl_recovery_scope_waiver true true true = true := by constructor <;> rfl
+theorem acl_recovery_scope_waiver_depends_on_waiverOfDivision2Right :
+    (acl_recovery_scope_waiver true true false = false) ∧
+      acl_recovery_scope_waiver true true true = true := by constructor <;> rfl
+theorem acl_recovery_scope_waiver_rejecting_assignment :
+    acl_recovery_scope_waiver false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The specified corporate penalty is $50,000.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision D—Miscellaneous / section 183 Waiver of rights / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 489bce7dea1d4a1afc5cd1d17f6aee2bb2a04ce932299e549d87c5352bc42769. -/
+def acl_recovery_scope_corporate_183 (bodyCorporate : Bool) : Bool :=
+  bodyCorporate
+theorem acl_recovery_scope_corporate_183_satisfying_assignment :
+    acl_recovery_scope_corporate_183 true = true := rfl
+theorem acl_recovery_scope_corporate_183_depends_on_bodyCorporate :
+    (acl_recovery_scope_corporate_183 false = false) ∧
+      acl_recovery_scope_corporate_183 true = true := by constructor <;> rfl
+theorem acl_recovery_scope_corporate_183_rejecting_assignment :
+    acl_recovery_scope_corporate_183 false = false := rfl
+
+/- Reviewed on 2026-12-19. The specified non-corporate penalty is $10,000.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision D—Miscellaneous / section 183 Waiver of rights / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 489bce7dea1d4a1afc5cd1d17f6aee2bb2a04ce932299e549d87c5352bc42769. -/
+def acl_recovery_scope_individual_183 (bodyCorporate : Bool) : Bool :=
+  (!bodyCorporate)
+theorem acl_recovery_scope_individual_183_satisfying_assignment :
+    acl_recovery_scope_individual_183 false = true := rfl
+theorem acl_recovery_scope_individual_183_depends_on_bodyCorporate :
+    (acl_recovery_scope_individual_183 false = true) ∧
+      acl_recovery_scope_individual_183 true = false := by constructor <;> rfl
+theorem acl_recovery_scope_individual_183_rejecting_assignment :
+    acl_recovery_scope_individual_183 true = false := rfl
+
+/- Reviewed on 2026-12-19. The Division applies to a recipient of the original consumer's contract rights by assignment, transfer or operation of law, including through another person.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision D—Miscellaneous / section 184 Application of this Division to persons to whom rights of consumers and suppliers are assigned etc. / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 97518980c90c7a1e282b486db9b5ab6c93252760b759706175e66a1d6fe0c620. -/
+def acl_recovery_scope_consumer_extension (contractSupply consumerRights assigned transferred passesByLaw : Bool) : Bool :=
+  (contractSupply && consumerRights && (assigned || transferred || passesByLaw))
+theorem acl_recovery_scope_consumer_extension_satisfying_assignment :
+    acl_recovery_scope_consumer_extension true true false false true = true := rfl
+theorem acl_recovery_scope_consumer_extension_depends_on_contractSupply :
+    (acl_recovery_scope_consumer_extension false true false false true = false) ∧
+      acl_recovery_scope_consumer_extension true true false false true = true := by constructor <;> rfl
+theorem acl_recovery_scope_consumer_extension_depends_on_consumerRights :
+    (acl_recovery_scope_consumer_extension true false false false true = false) ∧
+      acl_recovery_scope_consumer_extension true true false false true = true := by constructor <;> rfl
+theorem acl_recovery_scope_consumer_extension_depends_on_assigned :
+    (acl_recovery_scope_consumer_extension true true false false false = false) ∧
+      acl_recovery_scope_consumer_extension true true true false false = true := by constructor <;> rfl
+theorem acl_recovery_scope_consumer_extension_depends_on_transferred :
+    (acl_recovery_scope_consumer_extension true true false false false = false) ∧
+      acl_recovery_scope_consumer_extension true true false true false = true := by constructor <;> rfl
+theorem acl_recovery_scope_consumer_extension_depends_on_passesByLaw :
+    (acl_recovery_scope_consumer_extension true true false false false = false) ∧
+      acl_recovery_scope_consumer_extension true true false false true = true := by constructor <;> rfl
+theorem acl_recovery_scope_consumer_extension_rejecting_assignment :
+    acl_recovery_scope_consumer_extension false false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The Division applies to a recipient of the original supplier's contract rights by assignment, transfer or operation of law, including through another person.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision D—Miscellaneous / section 184 Application of this Division to persons to whom rights of consumers and suppliers are assigned etc. / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 97518980c90c7a1e282b486db9b5ab6c93252760b759706175e66a1d6fe0c620. -/
+def acl_recovery_scope_supplier_extension (contractSupply supplierRights assigned transferred passesByLaw : Bool) : Bool :=
+  (contractSupply && supplierRights && (assigned || transferred || passesByLaw))
+theorem acl_recovery_scope_supplier_extension_satisfying_assignment :
+    acl_recovery_scope_supplier_extension true true false false true = true := rfl
+theorem acl_recovery_scope_supplier_extension_depends_on_contractSupply :
+    (acl_recovery_scope_supplier_extension false true false false true = false) ∧
+      acl_recovery_scope_supplier_extension true true false false true = true := by constructor <;> rfl
+theorem acl_recovery_scope_supplier_extension_depends_on_supplierRights :
+    (acl_recovery_scope_supplier_extension true false false false true = false) ∧
+      acl_recovery_scope_supplier_extension true true false false true = true := by constructor <;> rfl
+theorem acl_recovery_scope_supplier_extension_depends_on_assigned :
+    (acl_recovery_scope_supplier_extension true true false false false = false) ∧
+      acl_recovery_scope_supplier_extension true true true false false = true := by constructor <;> rfl
+theorem acl_recovery_scope_supplier_extension_depends_on_transferred :
+    (acl_recovery_scope_supplier_extension true true false false false = false) ∧
+      acl_recovery_scope_supplier_extension true true false true false = true := by constructor <;> rfl
+theorem acl_recovery_scope_supplier_extension_depends_on_passesByLaw :
+    (acl_recovery_scope_supplier_extension true true false false false = false) ∧
+      acl_recovery_scope_supplier_extension true true false false true = true := by constructor <;> rfl
+theorem acl_recovery_scope_supplier_extension_rejecting_assignment :
+    acl_recovery_scope_supplier_extension false false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The other person ordering the supply is also treated as the consumer for this Division.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision D—Miscellaneous / section 185 Application of this Division to supplies to third parties.
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: f5515e8d67c845ebd77f44387e9b08d3c455be62acbb1fb0fc762f992172ae1d. -/
+def acl_recovery_scope_order_extension (contractSupplyToConsumer orderedByOther : Bool) : Bool :=
+  (contractSupplyToConsumer && orderedByOther)
+theorem acl_recovery_scope_order_extension_satisfying_assignment :
+    acl_recovery_scope_order_extension true true = true := rfl
+theorem acl_recovery_scope_order_extension_depends_on_contractSupplyToConsumer :
+    (acl_recovery_scope_order_extension false true = false) ∧
+      acl_recovery_scope_order_extension true true = true := by constructor <;> rfl
+theorem acl_recovery_scope_order_extension_depends_on_orderedByOther :
+    (acl_recovery_scope_order_extension true false = false) ∧
+      acl_recovery_scope_order_extension true true = true := by constructor <;> rfl
+theorem acl_recovery_scope_order_extension_rejecting_assignment :
+    acl_recovery_scope_order_extension false false = false := rfl
+
+/- Reviewed on 2026-12-19. A regulation under section 94 may exclude the Division or specified provisions for matching circumstances, agreements or business conduct. Section 170 is excepted.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision D—Miscellaneous / section 186 Regulations may limit the application of this Division.
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 61b2b78767d5063ccd17231d41dcdae2bfd0fc1ef0f633274ceb78977f7f4500. -/
+def acl_recovery_scope_reg_scope (underSection94 wholeDivision provisionSpecified circumstancesMatch agreementMatch businessConductMatch section170 : Bool) : Bool :=
+  (underSection94 && (wholeDivision || provisionSpecified) && (circumstancesMatch || agreementMatch || businessConductMatch) && (!section170))
+theorem acl_recovery_scope_reg_scope_satisfying_assignment :
+    acl_recovery_scope_reg_scope true false true false false true false = true := rfl
+theorem acl_recovery_scope_reg_scope_depends_on_underSection94 :
+    (acl_recovery_scope_reg_scope false false true false false true false = false) ∧
+      acl_recovery_scope_reg_scope true false true false false true false = true := by constructor <;> rfl
+theorem acl_recovery_scope_reg_scope_depends_on_wholeDivision :
+    (acl_recovery_scope_reg_scope true false false false false true false = false) ∧
+      acl_recovery_scope_reg_scope true true false false false true false = true := by constructor <;> rfl
+theorem acl_recovery_scope_reg_scope_depends_on_provisionSpecified :
+    (acl_recovery_scope_reg_scope true false false false false true false = false) ∧
+      acl_recovery_scope_reg_scope true false true false false true false = true := by constructor <;> rfl
+theorem acl_recovery_scope_reg_scope_depends_on_circumstancesMatch :
+    (acl_recovery_scope_reg_scope true false true false false false false = false) ∧
+      acl_recovery_scope_reg_scope true false true true false false false = true := by constructor <;> rfl
+theorem acl_recovery_scope_reg_scope_depends_on_agreementMatch :
+    (acl_recovery_scope_reg_scope true false true false false false false = false) ∧
+      acl_recovery_scope_reg_scope true false true false true false false = true := by constructor <;> rfl
+theorem acl_recovery_scope_reg_scope_depends_on_businessConductMatch :
+    (acl_recovery_scope_reg_scope true false true false false false false = false) ∧
+      acl_recovery_scope_reg_scope true false true false false true false = true := by constructor <;> rfl
+theorem acl_recovery_scope_reg_scope_depends_on_section170 :
+    (acl_recovery_scope_reg_scope true false true false false true false = true) ∧
+      acl_recovery_scope_reg_scope true false true false false true true = false := by constructor <;> rfl
+theorem acl_recovery_scope_reg_scope_rejecting_assignment :
+    acl_recovery_scope_reg_scope false false false false false false false = false := rfl
+
 def acl_s3_goods_routes_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
     match inputs with
@@ -31014,5 +31347,197 @@ theorem acl_termination_duties_individual_180_input_assignments_are_distinct : (
 theorem acl_termination_duties_individual_180_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
 theorem acl_termination_duties_individual_180_truth_table_true_count : booleanTrueCount acl_termination_duties_individual_180_truth_table = 1 := by decide
 theorem acl_termination_duties_individual_180_truth_table_false_count : booleanFalseCount acl_termination_duties_individual_180_truth_table = 1 := by decide
+
+def acl_recovery_scope_action_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [legalProceedings, assertLegalIntention, otherAction, assertOtherIntention] =>
+        acl_recovery_scope_action legalProceedings assertLegalIntention otherAction assertOtherIntention
+    | _ => false)
+theorem acl_recovery_scope_action_truth_table_row_count : acl_recovery_scope_action_truth_table.length = 16 := by simp [acl_recovery_scope_action_truth_table, booleanAssignments_length]
+theorem acl_recovery_scope_action_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_recovery_scope_action_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_recovery_scope_action_truth_table_true_count : booleanTrueCount acl_recovery_scope_action_truth_table = 15 := by decide
+theorem acl_recovery_scope_action_truth_table_false_count : booleanFalseCount acl_recovery_scope_action_truth_table = 1 := by decide
+
+def acl_recovery_scope_recovery_offence_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [terminatedUnder82, againstConsumer, relatedAllegedAmount, actionOrAssertion] =>
+        acl_recovery_scope_recovery_offence terminatedUnder82 againstConsumer relatedAllegedAmount actionOrAssertion
+    | _ => false)
+theorem acl_recovery_scope_recovery_offence_truth_table_row_count : acl_recovery_scope_recovery_offence_truth_table.length = 16 := by simp [acl_recovery_scope_recovery_offence_truth_table, booleanAssignments_length]
+theorem acl_recovery_scope_recovery_offence_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_recovery_scope_recovery_offence_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_recovery_scope_recovery_offence_truth_table_true_count : booleanTrueCount acl_recovery_scope_recovery_offence_truth_table = 1 := by decide
+theorem acl_recovery_scope_recovery_offence_truth_table_false_count : booleanFalseCount acl_recovery_scope_recovery_offence_truth_table = 15 := by decide
+
+def acl_recovery_scope_listing_offence_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [terminatedUnder82, recoveryPurpose, qualifyingList, placedOrCaused, assertPlacementIntention] =>
+        acl_recovery_scope_listing_offence terminatedUnder82 recoveryPurpose qualifyingList placedOrCaused assertPlacementIntention
+    | _ => false)
+theorem acl_recovery_scope_listing_offence_truth_table_row_count : acl_recovery_scope_listing_offence_truth_table.length = 32 := by simp [acl_recovery_scope_listing_offence_truth_table, booleanAssignments_length]
+theorem acl_recovery_scope_listing_offence_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem acl_recovery_scope_listing_offence_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem acl_recovery_scope_listing_offence_truth_table_true_count : booleanTrueCount acl_recovery_scope_listing_offence_truth_table = 3 := by decide
+theorem acl_recovery_scope_listing_offence_truth_table_false_count : booleanFalseCount acl_recovery_scope_listing_offence_truth_table = 29 := by decide
+
+def acl_recovery_scope_corporate_181_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [bodyCorporate] =>
+        acl_recovery_scope_corporate_181 bodyCorporate
+    | _ => false)
+theorem acl_recovery_scope_corporate_181_truth_table_row_count : acl_recovery_scope_corporate_181_truth_table.length = 2 := by simp [acl_recovery_scope_corporate_181_truth_table, booleanAssignments_length]
+theorem acl_recovery_scope_corporate_181_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_recovery_scope_corporate_181_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_recovery_scope_corporate_181_truth_table_true_count : booleanTrueCount acl_recovery_scope_corporate_181_truth_table = 1 := by decide
+theorem acl_recovery_scope_corporate_181_truth_table_false_count : booleanFalseCount acl_recovery_scope_corporate_181_truth_table = 1 := by decide
+
+def acl_recovery_scope_individual_181_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [bodyCorporate] =>
+        acl_recovery_scope_individual_181 bodyCorporate
+    | _ => false)
+theorem acl_recovery_scope_individual_181_truth_table_row_count : acl_recovery_scope_individual_181_truth_table.length = 2 := by simp [acl_recovery_scope_individual_181_truth_table, booleanAssignments_length]
+theorem acl_recovery_scope_individual_181_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_recovery_scope_individual_181_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_recovery_scope_individual_181_truth_table_true_count : booleanTrueCount acl_recovery_scope_individual_181_truth_table = 1 := by decide
+theorem acl_recovery_scope_individual_181_truth_table_false_count : booleanFalseCount acl_recovery_scope_individual_181_truth_table = 1 := by decide
+
+def acl_recovery_scope_include_void_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [supplierUnderAgreement, includesOrPurports, voidOrWouldBeUnder89] =>
+        acl_recovery_scope_include_void supplierUnderAgreement includesOrPurports voidOrWouldBeUnder89
+    | _ => false)
+theorem acl_recovery_scope_include_void_truth_table_row_count : acl_recovery_scope_include_void_truth_table.length = 8 := by simp [acl_recovery_scope_include_void_truth_table, booleanAssignments_length]
+theorem acl_recovery_scope_include_void_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_recovery_scope_include_void_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_recovery_scope_include_void_truth_table_true_count : booleanTrueCount acl_recovery_scope_include_void_truth_table = 1 := by decide
+theorem acl_recovery_scope_include_void_truth_table_false_count : booleanFalseCount acl_recovery_scope_include_void_truth_table = 7 := by decide
+
+def acl_recovery_scope_enforce_void_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [supplierUnderAgreement, attemptEnforceOrRely, voidUnder89] =>
+        acl_recovery_scope_enforce_void supplierUnderAgreement attemptEnforceOrRely voidUnder89
+    | _ => false)
+theorem acl_recovery_scope_enforce_void_truth_table_row_count : acl_recovery_scope_enforce_void_truth_table.length = 8 := by simp [acl_recovery_scope_enforce_void_truth_table, booleanAssignments_length]
+theorem acl_recovery_scope_enforce_void_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_recovery_scope_enforce_void_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_recovery_scope_enforce_void_truth_table_true_count : booleanTrueCount acl_recovery_scope_enforce_void_truth_table = 1 := by decide
+theorem acl_recovery_scope_enforce_void_truth_table_false_count : booleanFalseCount acl_recovery_scope_enforce_void_truth_table = 7 := by decide
+
+def acl_recovery_scope_corporate_182_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [bodyCorporate] =>
+        acl_recovery_scope_corporate_182 bodyCorporate
+    | _ => false)
+theorem acl_recovery_scope_corporate_182_truth_table_row_count : acl_recovery_scope_corporate_182_truth_table.length = 2 := by simp [acl_recovery_scope_corporate_182_truth_table, booleanAssignments_length]
+theorem acl_recovery_scope_corporate_182_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_recovery_scope_corporate_182_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_recovery_scope_corporate_182_truth_table_true_count : booleanTrueCount acl_recovery_scope_corporate_182_truth_table = 1 := by decide
+theorem acl_recovery_scope_corporate_182_truth_table_false_count : booleanFalseCount acl_recovery_scope_corporate_182_truth_table = 1 := by decide
+
+def acl_recovery_scope_individual_182_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [bodyCorporate] =>
+        acl_recovery_scope_individual_182 bodyCorporate
+    | _ => false)
+theorem acl_recovery_scope_individual_182_truth_table_row_count : acl_recovery_scope_individual_182_truth_table.length = 2 := by simp [acl_recovery_scope_individual_182_truth_table, booleanAssignments_length]
+theorem acl_recovery_scope_individual_182_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_recovery_scope_individual_182_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_recovery_scope_individual_182_truth_table_true_count : booleanTrueCount acl_recovery_scope_individual_182_truth_table = 1 := by decide
+theorem acl_recovery_scope_individual_182_truth_table_false_count : booleanFalseCount acl_recovery_scope_individual_182_truth_table = 1 := by decide
+
+def acl_recovery_scope_waiver_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [supplierUnderAgreement, inducesConsumer, waiverOfDivision2Right] =>
+        acl_recovery_scope_waiver supplierUnderAgreement inducesConsumer waiverOfDivision2Right
+    | _ => false)
+theorem acl_recovery_scope_waiver_truth_table_row_count : acl_recovery_scope_waiver_truth_table.length = 8 := by simp [acl_recovery_scope_waiver_truth_table, booleanAssignments_length]
+theorem acl_recovery_scope_waiver_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_recovery_scope_waiver_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_recovery_scope_waiver_truth_table_true_count : booleanTrueCount acl_recovery_scope_waiver_truth_table = 1 := by decide
+theorem acl_recovery_scope_waiver_truth_table_false_count : booleanFalseCount acl_recovery_scope_waiver_truth_table = 7 := by decide
+
+def acl_recovery_scope_corporate_183_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [bodyCorporate] =>
+        acl_recovery_scope_corporate_183 bodyCorporate
+    | _ => false)
+theorem acl_recovery_scope_corporate_183_truth_table_row_count : acl_recovery_scope_corporate_183_truth_table.length = 2 := by simp [acl_recovery_scope_corporate_183_truth_table, booleanAssignments_length]
+theorem acl_recovery_scope_corporate_183_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_recovery_scope_corporate_183_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_recovery_scope_corporate_183_truth_table_true_count : booleanTrueCount acl_recovery_scope_corporate_183_truth_table = 1 := by decide
+theorem acl_recovery_scope_corporate_183_truth_table_false_count : booleanFalseCount acl_recovery_scope_corporate_183_truth_table = 1 := by decide
+
+def acl_recovery_scope_individual_183_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [bodyCorporate] =>
+        acl_recovery_scope_individual_183 bodyCorporate
+    | _ => false)
+theorem acl_recovery_scope_individual_183_truth_table_row_count : acl_recovery_scope_individual_183_truth_table.length = 2 := by simp [acl_recovery_scope_individual_183_truth_table, booleanAssignments_length]
+theorem acl_recovery_scope_individual_183_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_recovery_scope_individual_183_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_recovery_scope_individual_183_truth_table_true_count : booleanTrueCount acl_recovery_scope_individual_183_truth_table = 1 := by decide
+theorem acl_recovery_scope_individual_183_truth_table_false_count : booleanFalseCount acl_recovery_scope_individual_183_truth_table = 1 := by decide
+
+def acl_recovery_scope_consumer_extension_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [contractSupply, consumerRights, assigned, transferred, passesByLaw] =>
+        acl_recovery_scope_consumer_extension contractSupply consumerRights assigned transferred passesByLaw
+    | _ => false)
+theorem acl_recovery_scope_consumer_extension_truth_table_row_count : acl_recovery_scope_consumer_extension_truth_table.length = 32 := by simp [acl_recovery_scope_consumer_extension_truth_table, booleanAssignments_length]
+theorem acl_recovery_scope_consumer_extension_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem acl_recovery_scope_consumer_extension_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem acl_recovery_scope_consumer_extension_truth_table_true_count : booleanTrueCount acl_recovery_scope_consumer_extension_truth_table = 7 := by decide
+theorem acl_recovery_scope_consumer_extension_truth_table_false_count : booleanFalseCount acl_recovery_scope_consumer_extension_truth_table = 25 := by decide
+
+def acl_recovery_scope_supplier_extension_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [contractSupply, supplierRights, assigned, transferred, passesByLaw] =>
+        acl_recovery_scope_supplier_extension contractSupply supplierRights assigned transferred passesByLaw
+    | _ => false)
+theorem acl_recovery_scope_supplier_extension_truth_table_row_count : acl_recovery_scope_supplier_extension_truth_table.length = 32 := by simp [acl_recovery_scope_supplier_extension_truth_table, booleanAssignments_length]
+theorem acl_recovery_scope_supplier_extension_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem acl_recovery_scope_supplier_extension_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem acl_recovery_scope_supplier_extension_truth_table_true_count : booleanTrueCount acl_recovery_scope_supplier_extension_truth_table = 7 := by decide
+theorem acl_recovery_scope_supplier_extension_truth_table_false_count : booleanFalseCount acl_recovery_scope_supplier_extension_truth_table = 25 := by decide
+
+def acl_recovery_scope_order_extension_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [contractSupplyToConsumer, orderedByOther] =>
+        acl_recovery_scope_order_extension contractSupplyToConsumer orderedByOther
+    | _ => false)
+theorem acl_recovery_scope_order_extension_truth_table_row_count : acl_recovery_scope_order_extension_truth_table.length = 4 := by simp [acl_recovery_scope_order_extension_truth_table, booleanAssignments_length]
+theorem acl_recovery_scope_order_extension_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_recovery_scope_order_extension_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_recovery_scope_order_extension_truth_table_true_count : booleanTrueCount acl_recovery_scope_order_extension_truth_table = 1 := by decide
+theorem acl_recovery_scope_order_extension_truth_table_false_count : booleanFalseCount acl_recovery_scope_order_extension_truth_table = 3 := by decide
+
+def acl_recovery_scope_reg_scope_truth_table : List Bool :=
+  (booleanAssignments 7).map (fun inputs =>
+    match inputs with
+    | [underSection94, wholeDivision, provisionSpecified, circumstancesMatch, agreementMatch, businessConductMatch, section170] =>
+        acl_recovery_scope_reg_scope underSection94 wholeDivision provisionSpecified circumstancesMatch agreementMatch businessConductMatch section170
+    | _ => false)
+theorem acl_recovery_scope_reg_scope_truth_table_row_count : acl_recovery_scope_reg_scope_truth_table.length = 128 := by simp [acl_recovery_scope_reg_scope_truth_table, booleanAssignments_length]
+theorem acl_recovery_scope_reg_scope_input_assignments_are_distinct : (booleanAssignments 7).Nodup := booleanAssignments_nodup 7
+theorem acl_recovery_scope_reg_scope_input_rows_have_expected_width : (booleanAssignments 7).all (fun row => row.length == 7) = true := booleanAssignments_width_all 7
+theorem acl_recovery_scope_reg_scope_truth_table_true_count : booleanTrueCount acl_recovery_scope_reg_scope_truth_table = 21 := by decide
+theorem acl_recovery_scope_reg_scope_truth_table_false_count : booleanFalseCount acl_recovery_scope_reg_scope_truth_table = 107 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

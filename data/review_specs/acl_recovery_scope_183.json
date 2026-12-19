@@ -1,0 +1,83 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "183",
+  "provision_key": "v3:2b2d011f68467dad3286ad62025a350c7ddbcfff8a73a702647fdba12244e299",
+  "provision_sha256": "489bce7dea1d4a1afc5cd1d17f6aee2bb2a04ce932299e549d87c5352bc42769",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "183": {
+      "start": 0,
+      "end": 355,
+      "sha256": "489bce7dea1d4a1afc5cd1d17f6aee2bb2a04ce932299e549d87c5352bc42769"
+    },
+    "183(1)": {
+      "start": 21,
+      "end": 301,
+      "sha256": "0a245e58bdba7f91261fafd7aa363eea8789a7e9d8563bf2a09bd232a4208a17"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_recovery_scope_waiver",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "supplierUnderAgreement",
+        "inducesConsumer",
+        "waiverOfDivision2Right"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "supplierUnderAgreement"
+          },
+          {
+            "var": "inducesConsumer"
+          },
+          {
+            "var": "waiverOfDivision2Right"
+          }
+        ]
+      },
+      "review_note": "The supplier induces waiver of a right conferred by Division 2 of Part 3-2. Subsection 2 declares strict liability.",
+      "passage_ids": [
+        "183(1)"
+      ]
+    },
+    {
+      "id": "acl_recovery_scope_corporate_183",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "bodyCorporate"
+      ],
+      "formula": {
+        "var": "bodyCorporate"
+      },
+      "review_note": "The specified corporate penalty is $50,000.",
+      "passage_ids": [
+        "183(1)"
+      ]
+    },
+    {
+      "id": "acl_recovery_scope_individual_183",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "bodyCorporate"
+      ],
+      "formula": {
+        "not": {
+          "var": "bodyCorporate"
+        }
+      },
+      "review_note": "The specified non-corporate penalty is $10,000.",
+      "passage_ids": [
+        "183(1)"
+      ]
+    }
+  ]
+}

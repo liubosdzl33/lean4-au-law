@@ -234881,6 +234881,486 @@
       "excerpt_sha256": "ef65345d84c2176fb7e6da9ac7617399f49fd516be6f4fe5ba1b78cbf638f5ab",
       "reviewed_on": "2026-12-19",
       "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision C—Terminating unsolicited consumer agreements / section 180 Repayment of payments received after termination / subsection (1)"
+    },
+    {
+      "id": "acl_recovery_scope_action",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Proceedings, other action, or an assertion of an intention to take either against the consumer.",
+      "boolean_inputs": [
+        "legalProceedings",
+        "assertLegalIntention",
+        "otherAction",
+        "assertOtherIntention"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "legalProceedings"
+          },
+          {
+            "var": "assertLegalIntention"
+          },
+          {
+            "var": "otherAction"
+          },
+          {
+            "var": "assertOtherIntention"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "181",
+      "provision_key": "v3:d3d5c5b5d780aec8b654b7b2675a211a68ab34d57acc00103fc930f6e0d31a43",
+      "extractor_version": 5,
+      "excerpt_sha256": "c958cae7aacdea004e397b91cd56e2024a89c73ef0ccbb8c76394c148ecc270d",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision C—Terminating unsolicited consumer agreements / section 181 Prohibition on recovering amounts after termination / subsection (1)"
+    },
+    {
+      "id": "acl_recovery_scope_recovery_offence",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The action or assertion must relate to an amount alleged payable by the consumer under the agreement or related instrument. Subsection 3 declares strict liability.",
+      "boolean_inputs": [
+        "terminatedUnder82",
+        "againstConsumer",
+        "relatedAllegedAmount",
+        "actionOrAssertion"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "terminatedUnder82"
+          },
+          {
+            "var": "againstConsumer"
+          },
+          {
+            "var": "relatedAllegedAmount"
+          },
+          {
+            "var": "actionOrAssertion"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "181",
+      "provision_key": "v3:d3d5c5b5d780aec8b654b7b2675a211a68ab34d57acc00103fc930f6e0d31a43",
+      "extractor_version": 5,
+      "excerpt_sha256": "c958cae7aacdea004e397b91cd56e2024a89c73ef0ccbb8c76394c148ecc270d",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision C—Terminating unsolicited consumer agreements / section 181 Prohibition on recovering amounts after termination / subsection (1)"
+    },
+    {
+      "id": "acl_recovery_scope_listing_offence",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For the purpose of recovering the alleged amount, placing or causing placement on a defaulter or debtor list, or asserting such an intention, is screened. Subsection 4 applies strict liability to paragraph 2(a).",
+      "boolean_inputs": [
+        "terminatedUnder82",
+        "recoveryPurpose",
+        "qualifyingList",
+        "placedOrCaused",
+        "assertPlacementIntention"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "terminatedUnder82"
+          },
+          {
+            "var": "recoveryPurpose"
+          },
+          {
+            "var": "qualifyingList"
+          },
+          {
+            "or": [
+              {
+                "var": "placedOrCaused"
+              },
+              {
+                "var": "assertPlacementIntention"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "181",
+      "provision_key": "v3:d3d5c5b5d780aec8b654b7b2675a211a68ab34d57acc00103fc930f6e0d31a43",
+      "extractor_version": 5,
+      "excerpt_sha256": "c958cae7aacdea004e397b91cd56e2024a89c73ef0ccbb8c76394c148ecc270d",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision C—Terminating unsolicited consumer agreements / section 181 Prohibition on recovering amounts after termination / subsection (2)"
+    },
+    {
+      "id": "acl_recovery_scope_corporate_181",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The specified corporate penalty is $50,000.",
+      "boolean_inputs": [
+        "bodyCorporate"
+      ],
+      "formula": {
+        "var": "bodyCorporate"
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "181",
+      "provision_key": "v3:d3d5c5b5d780aec8b654b7b2675a211a68ab34d57acc00103fc930f6e0d31a43",
+      "extractor_version": 5,
+      "excerpt_sha256": "c958cae7aacdea004e397b91cd56e2024a89c73ef0ccbb8c76394c148ecc270d",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision C—Terminating unsolicited consumer agreements / section 181 Prohibition on recovering amounts after termination / subsection (1)"
+    },
+    {
+      "id": "acl_recovery_scope_individual_181",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The specified non-corporate penalty is $10,000.",
+      "boolean_inputs": [
+        "bodyCorporate"
+      ],
+      "formula": {
+        "not": {
+          "var": "bodyCorporate"
+        }
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "181",
+      "provision_key": "v3:d3d5c5b5d780aec8b654b7b2675a211a68ab34d57acc00103fc930f6e0d31a43",
+      "extractor_version": 5,
+      "excerpt_sha256": "c958cae7aacdea004e397b91cd56e2024a89c73ef0ccbb8c76394c148ecc270d",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision C—Terminating unsolicited consumer agreements / section 181 Prohibition on recovering amounts after termination / subsection (1)"
+    },
+    {
+      "id": "acl_recovery_scope_include_void",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A supplier agreement includes or purports to include a provision void or that would be void under section 89(1).",
+      "boolean_inputs": [
+        "supplierUnderAgreement",
+        "includesOrPurports",
+        "voidOrWouldBeUnder89"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "supplierUnderAgreement"
+          },
+          {
+            "var": "includesOrPurports"
+          },
+          {
+            "var": "voidOrWouldBeUnder89"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "182",
+      "provision_key": "v3:2c168dbc27cae5ba2c2367a2bc9d96ffd8b167293c003a90f7b293da7d2edfd2",
+      "extractor_version": 5,
+      "excerpt_sha256": "90592070c68a86e2526d22acac806120c3d89d0bdf06c71994e36d88b2408352",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision D—Miscellaneous / section 182 Certain provisions of unsolicited consumer agreements void / subsection (1)"
+    },
+    {
+      "id": "acl_recovery_scope_enforce_void",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Attempted enforcement or reliance concerns a provision void under section 89(1). Subsection 3 declares both offences strict liability.",
+      "boolean_inputs": [
+        "supplierUnderAgreement",
+        "attemptEnforceOrRely",
+        "voidUnder89"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "supplierUnderAgreement"
+          },
+          {
+            "var": "attemptEnforceOrRely"
+          },
+          {
+            "var": "voidUnder89"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "182",
+      "provision_key": "v3:2c168dbc27cae5ba2c2367a2bc9d96ffd8b167293c003a90f7b293da7d2edfd2",
+      "extractor_version": 5,
+      "excerpt_sha256": "90592070c68a86e2526d22acac806120c3d89d0bdf06c71994e36d88b2408352",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision D—Miscellaneous / section 182 Certain provisions of unsolicited consumer agreements void / subsection (2)"
+    },
+    {
+      "id": "acl_recovery_scope_corporate_182",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The specified corporate penalty is $50,000.",
+      "boolean_inputs": [
+        "bodyCorporate"
+      ],
+      "formula": {
+        "var": "bodyCorporate"
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "182",
+      "provision_key": "v3:2c168dbc27cae5ba2c2367a2bc9d96ffd8b167293c003a90f7b293da7d2edfd2",
+      "extractor_version": 5,
+      "excerpt_sha256": "90592070c68a86e2526d22acac806120c3d89d0bdf06c71994e36d88b2408352",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision D—Miscellaneous / section 182 Certain provisions of unsolicited consumer agreements void / subsection (1)"
+    },
+    {
+      "id": "acl_recovery_scope_individual_182",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The specified non-corporate penalty is $10,000.",
+      "boolean_inputs": [
+        "bodyCorporate"
+      ],
+      "formula": {
+        "not": {
+          "var": "bodyCorporate"
+        }
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "182",
+      "provision_key": "v3:2c168dbc27cae5ba2c2367a2bc9d96ffd8b167293c003a90f7b293da7d2edfd2",
+      "extractor_version": 5,
+      "excerpt_sha256": "90592070c68a86e2526d22acac806120c3d89d0bdf06c71994e36d88b2408352",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision D—Miscellaneous / section 182 Certain provisions of unsolicited consumer agreements void / subsection (1)"
+    },
+    {
+      "id": "acl_recovery_scope_waiver",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The supplier induces waiver of a right conferred by Division 2 of Part 3-2. Subsection 2 declares strict liability.",
+      "boolean_inputs": [
+        "supplierUnderAgreement",
+        "inducesConsumer",
+        "waiverOfDivision2Right"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "supplierUnderAgreement"
+          },
+          {
+            "var": "inducesConsumer"
+          },
+          {
+            "var": "waiverOfDivision2Right"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "183",
+      "provision_key": "v3:2b2d011f68467dad3286ad62025a350c7ddbcfff8a73a702647fdba12244e299",
+      "extractor_version": 5,
+      "excerpt_sha256": "489bce7dea1d4a1afc5cd1d17f6aee2bb2a04ce932299e549d87c5352bc42769",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision D—Miscellaneous / section 183 Waiver of rights / subsection (1)"
+    },
+    {
+      "id": "acl_recovery_scope_corporate_183",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The specified corporate penalty is $50,000.",
+      "boolean_inputs": [
+        "bodyCorporate"
+      ],
+      "formula": {
+        "var": "bodyCorporate"
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "183",
+      "provision_key": "v3:2b2d011f68467dad3286ad62025a350c7ddbcfff8a73a702647fdba12244e299",
+      "extractor_version": 5,
+      "excerpt_sha256": "489bce7dea1d4a1afc5cd1d17f6aee2bb2a04ce932299e549d87c5352bc42769",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision D—Miscellaneous / section 183 Waiver of rights / subsection (1)"
+    },
+    {
+      "id": "acl_recovery_scope_individual_183",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The specified non-corporate penalty is $10,000.",
+      "boolean_inputs": [
+        "bodyCorporate"
+      ],
+      "formula": {
+        "not": {
+          "var": "bodyCorporate"
+        }
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "183",
+      "provision_key": "v3:2b2d011f68467dad3286ad62025a350c7ddbcfff8a73a702647fdba12244e299",
+      "extractor_version": 5,
+      "excerpt_sha256": "489bce7dea1d4a1afc5cd1d17f6aee2bb2a04ce932299e549d87c5352bc42769",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision D—Miscellaneous / section 183 Waiver of rights / subsection (1)"
+    },
+    {
+      "id": "acl_recovery_scope_consumer_extension",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Division applies to a recipient of the original consumer's contract rights by assignment, transfer or operation of law, including through another person.",
+      "boolean_inputs": [
+        "contractSupply",
+        "consumerRights",
+        "assigned",
+        "transferred",
+        "passesByLaw"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "contractSupply"
+          },
+          {
+            "var": "consumerRights"
+          },
+          {
+            "or": [
+              {
+                "var": "assigned"
+              },
+              {
+                "var": "transferred"
+              },
+              {
+                "var": "passesByLaw"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "184",
+      "provision_key": "v3:2760b0080ad71a58abf15941c5d5a4f70d46c6db47874a8cabbe5aaef6656afa",
+      "extractor_version": 5,
+      "excerpt_sha256": "97518980c90c7a1e282b486db9b5ab6c93252760b759706175e66a1d6fe0c620",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision D—Miscellaneous / section 184 Application of this Division to persons to whom rights of consumers and suppliers are assigned etc. / subsection (1)"
+    },
+    {
+      "id": "acl_recovery_scope_supplier_extension",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Division applies to a recipient of the original supplier's contract rights by assignment, transfer or operation of law, including through another person.",
+      "boolean_inputs": [
+        "contractSupply",
+        "supplierRights",
+        "assigned",
+        "transferred",
+        "passesByLaw"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "contractSupply"
+          },
+          {
+            "var": "supplierRights"
+          },
+          {
+            "or": [
+              {
+                "var": "assigned"
+              },
+              {
+                "var": "transferred"
+              },
+              {
+                "var": "passesByLaw"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "184",
+      "provision_key": "v3:2760b0080ad71a58abf15941c5d5a4f70d46c6db47874a8cabbe5aaef6656afa",
+      "extractor_version": 5,
+      "excerpt_sha256": "97518980c90c7a1e282b486db9b5ab6c93252760b759706175e66a1d6fe0c620",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision D—Miscellaneous / section 184 Application of this Division to persons to whom rights of consumers and suppliers are assigned etc. / subsection (2)"
+    },
+    {
+      "id": "acl_recovery_scope_order_extension",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The other person ordering the supply is also treated as the consumer for this Division.",
+      "boolean_inputs": [
+        "contractSupplyToConsumer",
+        "orderedByOther"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "contractSupplyToConsumer"
+          },
+          {
+            "var": "orderedByOther"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "185",
+      "provision_key": "v3:29a4fd6a7f2969be3be29ce11da20fd5bf098926d9269642dffba7691da4fb93",
+      "extractor_version": 5,
+      "excerpt_sha256": "f5515e8d67c845ebd77f44387e9b08d3c455be62acbb1fb0fc762f992172ae1d",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision D—Miscellaneous / section 185 Application of this Division to supplies to third parties"
+    },
+    {
+      "id": "acl_recovery_scope_reg_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A regulation under section 94 may exclude the Division or specified provisions for matching circumstances, agreements or business conduct. Section 170 is excepted.",
+      "boolean_inputs": [
+        "underSection94",
+        "wholeDivision",
+        "provisionSpecified",
+        "circumstancesMatch",
+        "agreementMatch",
+        "businessConductMatch",
+        "section170"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "underSection94"
+          },
+          {
+            "or": [
+              {
+                "var": "wholeDivision"
+              },
+              {
+                "var": "provisionSpecified"
+              }
+            ]
+          },
+          {
+            "or": [
+              {
+                "var": "circumstancesMatch"
+              },
+              {
+                "var": "agreementMatch"
+              },
+              {
+                "var": "businessConductMatch"
+              }
+            ]
+          },
+          {
+            "not": {
+              "var": "section170"
+            }
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "186",
+      "provision_key": "v3:06f409f560e5aec5fc927cc64b097ab10bcbe1fcd10ed22125c25ab26e7dc4b1",
+      "extractor_version": 5,
+      "excerpt_sha256": "61b2b78767d5063ccd17231d41dcdae2bfd0fc1ef0f633274ceb78977f7f4500",
+      "reviewed_on": "2026-12-19",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 4 — Offences / Part 4 ‑ 2 — Offences relating to consumer transactions / Subdivision D—Miscellaneous / section 186 Regulations may limit the application of this Division"
     }
   ]
 }

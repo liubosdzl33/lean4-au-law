@@ -1,0 +1,604 @@
+{
+  "config": {
+    "source_key": "competition-consumer-act-2010",
+    "version_id": "C2026C00486",
+    "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+    "model": "qwen3:8b",
+    "jobs": {
+      "181_2": {
+        "task": "Screen the listing offence. Name listing_offence.",
+        "inputs": [
+          "terminated_under_82",
+          "recovery_purpose",
+          "qualifying_list",
+          "placed_or_caused",
+          "assert_placement_intention"
+        ]
+      },
+      "182_2": {
+        "task": "Screen attempted enforcement. Name enforce_void.",
+        "inputs": [
+          "supplier_under_agreement",
+          "attempt_enforce_or_rely",
+          "void_under_89"
+        ]
+      },
+      "183_1": {
+        "task": "Screen the waiver offence. Name waiver.",
+        "inputs": [
+          "supplier_under_agreement",
+          "induces_consumer",
+          "waiver_of_division_right"
+        ]
+      },
+      "184_1": {
+        "task": "Screen extension to a recipient of consumer rights. Name consumer_extension.",
+        "inputs": [
+          "contract_supply",
+          "consumer_rights",
+          "assigned",
+          "transferred",
+          "passes_by_law"
+        ]
+      }
+    }
+  },
+  "drafts": {
+    "181_2": {
+      "binding": {
+        "section": "181",
+        "focus": "2",
+        "start": 620,
+        "end": 1259,
+        "sha256": "e36f00d53acc8d2a40d370d166c4647c9216eece86ccdf4fddf9772a0596d98b"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 4416.95,
+            "prompt_sha256": "72046ea4e59f71be9c89e3ad64dc0c69fff3d0a4a6f0dca6b3a8c2eed72adf83",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 492,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 312,
+            "load_duration_ns": 131134517,
+            "input_vocabulary": [
+              "terminated_under_82",
+              "recovery_purpose",
+              "qualifying_list",
+              "placed_or_caused",
+              "assert_placement_intention"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "listing_offence",
+        "meaning": "true means the person has placed or caused the consumer's name to be placed on a list of defaulters or debtors, or has asserted an intention to do so, for the purpose of recovering an amount alleged to be payable.",
+        "inputs": [
+          "terminated_under_82",
+          "recovery_purpose",
+          "placed_or_caused",
+          "assert_placement_intention",
+          "qualifying_list"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "terminated_under_82",
+              "value": true
+            },
+            {
+              "input": "recovery_purpose",
+              "value": true
+            },
+            {
+              "input": "placed_or_caused",
+              "value": true
+            },
+            {
+              "input": "qualifying_list",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "terminated_under_82",
+              "value": true
+            },
+            {
+              "input": "recovery_purpose",
+              "value": true
+            },
+            {
+              "input": "assert_placement_intention",
+              "value": true
+            },
+            {
+              "input": "qualifying_list",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "does not model the nature of the agreement or the amount alleged to be payable",
+          "does not model the relationship between the consumer and the person",
+          "does not model the specific contractual or legal context of the agreement"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "terminated_under_82"
+              },
+              {
+                "var": "recovery_purpose"
+              },
+              {
+                "var": "placed_or_caused"
+              },
+              {
+                "var": "qualifying_list"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "terminated_under_82"
+              },
+              {
+                "var": "recovery_purpose"
+              },
+              {
+                "var": "assert_placement_intention"
+              },
+              {
+                "var": "qualifying_list"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 295,
+        "sha256": "be4da63ddb6c98b55b5261c071d9ee01376d2fd3329df34d8103bae204ee2e02",
+        "truth_table_rows": 32,
+        "true_rows": 3,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_listing_offence (arg_terminated_under_82 arg_recovery_purpose arg_placed_or_caused arg_assert_placement_intention arg_qualifying_list : Bool) : Bool :=\n  ((arg_terminated_under_82 && arg_recovery_purpose && arg_placed_or_caused && arg_qualifying_list) || (arg_terminated_under_82 && arg_recovery_purpose && arg_assert_placement_intention && arg_qualifying_list))\ntheorem candidate_listing_offence_has_true_case : candidate_listing_offence true true false true true = true := by decide\ntheorem candidate_listing_offence_has_false_case : candidate_listing_offence false false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "182_2": {
+      "binding": {
+        "section": "182",
+        "focus": "2",
+        "start": 385,
+        "end": 689,
+        "sha256": "8c3dee8f51125c05337e000ae2ff679e41fe4a44feeaf76d98838f26801c2c65"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2832.67,
+            "prompt_sha256": "8b598dfab3c0bf49603092cfe0d512ebcce8771d34ba987c2f0c09acc05c3f07",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 389,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 203,
+            "load_duration_ns": 129839179,
+            "input_vocabulary": [
+              "supplier_under_agreement",
+              "attempt_enforce_or_rely",
+              "void_under_89"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "enforce_void",
+        "meaning": "true means the supplier attempts to enforce or rely on a void provision under section 89(1)",
+        "inputs": [
+          "supplier_under_agreement",
+          "attempt_enforce_or_rely",
+          "void_under_89"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "supplier_under_agreement",
+              "value": true
+            },
+            {
+              "input": "attempt_enforce_or_rely",
+              "value": true
+            },
+            {
+              "input": "void_under_89",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "does not model the penalty amounts or the distinction between body corporate and non-body corporate",
+          "does not model the requirement that the provision must be void because of section 89(1)",
+          "does not model the requirement that the agreement must be unsolicited"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "supplier_under_agreement"
+          },
+          {
+            "var": "attempt_enforce_or_rely"
+          },
+          {
+            "var": "void_under_89"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 193,
+        "sha256": "4a737a3a9018d86f2ce11086352f435ef169e1c715d3d0317967ccd1dc00a558",
+        "truth_table_rows": 8,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_enforce_void (arg_supplier_under_agreement arg_attempt_enforce_or_rely arg_void_under_89 : Bool) : Bool :=\n  (arg_supplier_under_agreement && arg_attempt_enforce_or_rely && arg_void_under_89)\ntheorem candidate_enforce_void_has_true_case : candidate_enforce_void true true true = true := by decide\ntheorem candidate_enforce_void_has_false_case : candidate_enforce_void false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "183_1": {
+      "binding": {
+        "section": "183",
+        "focus": "1",
+        "start": 21,
+        "end": 302,
+        "sha256": "933f993cd8184129d0da950a8bb16ad72ba6ec135a13cbaeeec9ee1e42cfddc8"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2424.29,
+            "prompt_sha256": "12bf80f1e0a457b1cd1eca23bd64a6f3f4ea090ba047905ddad81b5c39139e8c",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 382,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 183,
+            "load_duration_ns": 136398170,
+            "input_vocabulary": [
+              "supplier_under_agreement",
+              "induces_consumer",
+              "waiver_of_division_right"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "waiver",
+        "meaning": "true means the supplier induces the consumer to waive any right conferred by Division 2 of Part 3 ‑ 2",
+        "inputs": [
+          "supplier_under_agreement",
+          "induces_consumer",
+          "waiver_of_division_right"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "supplier_under_agreement",
+              "value": true
+            },
+            {
+              "input": "induces_consumer",
+              "value": true
+            },
+            {
+              "input": "waiver_of_division_right",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "the specific penalty amounts are not modeled",
+          "the legal consequences of the offence are not modeled",
+          "the definition of 'unsolicited consumer agreement' is not modeled"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "supplier_under_agreement"
+          },
+          {
+            "var": "induces_consumer"
+          },
+          {
+            "var": "waiver_of_division_right"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 170,
+        "sha256": "2e2aa06db524e740e05f226fbcd9360f9fdfc7d7f6e46bcb8d8c547ab5b8856c",
+        "truth_table_rows": 8,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_waiver (arg_supplier_under_agreement arg_induces_consumer arg_waiver_of_division_right : Bool) : Bool :=\n  (arg_supplier_under_agreement && arg_induces_consumer && arg_waiver_of_division_right)\ntheorem candidate_waiver_has_true_case : candidate_waiver true true true = true := by decide\ntheorem candidate_waiver_has_false_case : candidate_waiver false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "184_1": {
+      "binding": {
+        "section": "184",
+        "focus": "1",
+        "start": 104,
+        "end": 428,
+        "sha256": "c6d15feaddc88fe814ebe0b4eb9dc987dd12a0a3762eb13c8133eb5415d0bcea"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2483.11,
+            "prompt_sha256": "36995f4ad5d88a9a9d89c7384bd607750af1a50e9ebe59593166c65c380ca6d1",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 363,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 180,
+            "load_duration_ns": 137172111,
+            "input_vocabulary": [
+              "contract_supply",
+              "consumer_rights",
+              "assigned",
+              "transferred",
+              "passes_by_law"
+            ]
+          },
+          "error": "formula must reference every declared input; unused inputs: ['consumer_rights', 'contract_supply']",
+          "candidate": {
+            "name": "consumer_extension",
+            "meaning": "true means the rights of a consumer are extended to a recipient through assignment, transfer, or operation of law",
+            "inputs": [
+              "contract_supply",
+              "consumer_rights",
+              "assigned",
+              "transferred",
+              "passes_by_law"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "assigned",
+                  "value": true
+                },
+                {
+                  "input": "transferred",
+                  "value": true
+                },
+                {
+                  "input": "passes_by_law",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1",
+            "limitations": [
+              "does not model the specific terms of the contract for supply",
+              "does not model the nature of the goods or services",
+              "does not model the identity of the original consumer"
+            ]
+          }
+        },
+        {
+          "usage": {
+            "elapsed_ms": 1985.79,
+            "prompt_sha256": "c6350185d9c02784bf0a1bbfce9a9c69077c3f73eb73c2ca6a9093bc4857918c",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 542,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 164,
+            "load_duration_ns": 136113907,
+            "input_vocabulary": [
+              "contract_supply",
+              "consumer_rights",
+              "assigned",
+              "transferred",
+              "passes_by_law"
+            ]
+          },
+          "error": "formula must reference every declared input; unused inputs: ['consumer_rights', 'contract_supply']",
+          "candidate": {
+            "name": "consumer_extension",
+            "meaning": "true means the rights of a consumer are extended to a recipient through assignment, transfer, or operation of law",
+            "inputs": [
+              "contract_supply",
+              "consumer_rights",
+              "assigned",
+              "transferred",
+              "passes_by_law"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "assigned",
+                  "value": true
+                },
+                {
+                  "input": "transferred",
+                  "value": true
+                },
+                {
+                  "input": "passes_by_law",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1",
+            "limitations": [
+              "does not model the specific terms of the contract for supply",
+              "does not model the nature of the goods or services",
+              "does not model the identity of the original consumer"
+            ]
+          }
+        },
+        {
+          "usage": {
+            "elapsed_ms": 4644.65,
+            "prompt_sha256": "9d5a133bbe641031c9f2a4770ec73780bfbf9a4617c8c7b8a0f01f4f8060bb58",
+            "prompt_variant": "boolean-exact-inputs-v1",
+            "prompt_tokens": 401,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 292,
+            "load_duration_ns": 134114630,
+            "input_vocabulary": [
+              "contract_supply",
+              "consumer_rights",
+              "assigned",
+              "transferred",
+              "passes_by_law"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "consumer_extension",
+        "meaning": "true means the rights of a consumer are extended to a recipient under the conditions of subsection 1(1) of section 184.",
+        "inputs": [
+          "contract_supply",
+          "consumer_rights",
+          "assigned",
+          "transferred",
+          "passes_by_law"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "contract_supply",
+              "value": true
+            },
+            {
+              "input": "consumer_rights",
+              "value": true
+            },
+            {
+              "input": "assigned",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "contract_supply",
+              "value": true
+            },
+            {
+              "input": "consumer_rights",
+              "value": true
+            },
+            {
+              "input": "transferred",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "contract_supply",
+              "value": true
+            },
+            {
+              "input": "consumer_rights",
+              "value": true
+            },
+            {
+              "input": "passes_by_law",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "Does not model the specific legal effect of the extension (e.g., whether rights are enforceable or modified).",
+          "Does not model the relationship between the original consumer and the recipient.",
+          "Does not model the nature of the contract or the type of goods/services involved."
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "contract_supply"
+              },
+              {
+                "var": "consumer_rights"
+              },
+              {
+                "var": "assigned"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "contract_supply"
+              },
+              {
+                "var": "consumer_rights"
+              },
+              {
+                "var": "transferred"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "contract_supply"
+              },
+              {
+                "var": "consumer_rights"
+              },
+              {
+                "var": "passes_by_law"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 323,
+        "sha256": "30dd6812d29858f6b3583fd8543797ef3c72888bfa6bb977f133bafe7822504e",
+        "truth_table_rows": 32,
+        "true_rows": 7
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_consumer_extension (arg_contract_supply arg_consumer_rights arg_assigned arg_transferred arg_passes_by_law : Bool) : Bool :=\n  ((arg_contract_supply && arg_consumer_rights && arg_assigned) || (arg_contract_supply && arg_consumer_rights && arg_transferred) || (arg_contract_supply && arg_consumer_rights && arg_passes_by_law))\ntheorem candidate_consumer_extension_has_true_case : candidate_consumer_extension true true false false true = true := by decide\ntheorem candidate_consumer_extension_has_false_case : candidate_consumer_extension false false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

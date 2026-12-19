@@ -59328,6 +59328,297 @@
       },
       "expect": "disjoint",
       "interpretation": "Corporate and non-corporate penalty branches are mutually exclusive."
+    },
+    {
+      "id": "acl-recovery-scope-section170",
+      "variables": [
+        "underSection94",
+        "wholeDivision",
+        "provisionSpecified",
+        "circumstancesMatch",
+        "agreementMatch",
+        "businessConductMatch",
+        "section170"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_recovery_scope_reg_scope",
+          "inputs": {
+            "underSection94": {
+              "var": "underSection94"
+            },
+            "wholeDivision": {
+              "var": "wholeDivision"
+            },
+            "provisionSpecified": {
+              "var": "provisionSpecified"
+            },
+            "circumstancesMatch": {
+              "var": "circumstancesMatch"
+            },
+            "agreementMatch": {
+              "var": "agreementMatch"
+            },
+            "businessConductMatch": {
+              "var": "businessConductMatch"
+            },
+            "section170": {
+              "var": "section170"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "section170"
+      },
+      "expect": "disjoint",
+      "interpretation": "Section 186 cannot exclude section 170."
+    },
+    {
+      "id": "acl-recovery-scope-no-regulation",
+      "variables": [
+        "underSection94",
+        "wholeDivision",
+        "provisionSpecified",
+        "circumstancesMatch",
+        "agreementMatch",
+        "businessConductMatch",
+        "section170"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_recovery_scope_reg_scope",
+          "inputs": {
+            "underSection94": {
+              "var": "underSection94"
+            },
+            "wholeDivision": {
+              "var": "wholeDivision"
+            },
+            "provisionSpecified": {
+              "var": "provisionSpecified"
+            },
+            "circumstancesMatch": {
+              "var": "circumstancesMatch"
+            },
+            "agreementMatch": {
+              "var": "agreementMatch"
+            },
+            "businessConductMatch": {
+              "var": "businessConductMatch"
+            },
+            "section170": {
+              "var": "section170"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "underSection94"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The exclusion requires a regulation under section 94."
+    },
+    {
+      "id": "acl-recovery-scope-no-transfer",
+      "variables": [
+        "contractSupply",
+        "consumerRights",
+        "assigned",
+        "transferred",
+        "passesByLaw"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_recovery_scope_consumer_extension",
+          "inputs": {
+            "contractSupply": {
+              "var": "contractSupply"
+            },
+            "consumerRights": {
+              "var": "consumerRights"
+            },
+            "assigned": {
+              "var": "assigned"
+            },
+            "transferred": {
+              "var": "transferred"
+            },
+            "passesByLaw": {
+              "var": "passesByLaw"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "not": {
+              "var": "assigned"
+            }
+          },
+          {
+            "not": {
+              "var": "transferred"
+            }
+          },
+          {
+            "not": {
+              "var": "passesByLaw"
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "Consumer extension requires a transfer route."
+    },
+    {
+      "id": "acl-recovery-scope-no-waiver-inducement",
+      "variables": [
+        "supplierUnderAgreement",
+        "inducesConsumer",
+        "waiverOfDivision2Right"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_recovery_scope_waiver",
+          "inputs": {
+            "supplierUnderAgreement": {
+              "var": "supplierUnderAgreement"
+            },
+            "inducesConsumer": {
+              "var": "inducesConsumer"
+            },
+            "waiverOfDivision2Right": {
+              "var": "waiverOfDivision2Right"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "inducesConsumer"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The waiver screen requires inducement."
+    },
+    {
+      "id": "acl-recovery-scope-void-hypothetical",
+      "variables": [
+        "supplierUnderAgreement",
+        "includesOrPurports",
+        "voidOrWouldBeUnder89"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_recovery_scope_include_void",
+          "inputs": {
+            "supplierUnderAgreement": {
+              "var": "supplierUnderAgreement"
+            },
+            "includesOrPurports": {
+              "var": "includesOrPurports"
+            },
+            "voidOrWouldBeUnder89": {
+              "var": "voidOrWouldBeUnder89"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "voidOrWouldBeUnder89"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Inclusion requires actual or hypothetical invalidity under section 89(1)."
+    },
+    {
+      "id": "acl-recovery-scope-penalty",
+      "variables": [
+        "bodyCorporate"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_recovery_scope_corporate_181",
+          "inputs": {
+            "bodyCorporate": {
+              "var": "bodyCorporate"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "acl_recovery_scope_individual_181",
+          "inputs": {
+            "bodyCorporate": {
+              "var": "bodyCorporate"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Penalty branches are mutually exclusive."
+    },
+    {
+      "id": "acl-recovery-scope-distinct-actions",
+      "variables": [
+        "terminatedUnder82",
+        "againstConsumer",
+        "relatedAllegedAmount",
+        "actionOrAssertion",
+        "recoveryPurpose",
+        "qualifyingList",
+        "placedOrCaused",
+        "assertPlacementIntention"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_recovery_scope_recovery_offence",
+          "inputs": {
+            "terminatedUnder82": {
+              "var": "terminatedUnder82"
+            },
+            "againstConsumer": {
+              "var": "againstConsumer"
+            },
+            "relatedAllegedAmount": {
+              "var": "relatedAllegedAmount"
+            },
+            "actionOrAssertion": {
+              "var": "actionOrAssertion"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "acl_recovery_scope_listing_offence",
+          "inputs": {
+            "terminatedUnder82": {
+              "var": "terminatedUnder82"
+            },
+            "recoveryPurpose": {
+              "var": "recoveryPurpose"
+            },
+            "qualifyingList": {
+              "var": "qualifyingList"
+            },
+            "placedOrCaused": {
+              "var": "placedOrCaused"
+            },
+            "assertPlacementIntention": {
+              "var": "assertPlacementIntention"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "Separate recovery actions can coexist. Their co-occurrence alone is not a legal contradiction."
     }
   ]
 }

@@ -6,7 +6,7 @@
     "acl_provider_cards_162.json": "8edd670603a4d0aad4ce446685e363e965a5dada0d2103dcc825b06b1ab655c7"
   },
   "model_sha256": "b7bf0665a466fb740ba0507fbb1a372fc5bf0c58e9fd115002f5d236bb6ea799",
-  "generated_sha256": "240dd86c738c2fc8274762a2434a676bb485a3c684d30601871a0446398398a0",
+  "generated_sha256": "98bc919ff47ba8a11dcb7e3e13144a88da9431a89320582a0ea739a6871b21f4",
   "cases": {
     "provider_base": 16,
     "goods_exclusion": 8,

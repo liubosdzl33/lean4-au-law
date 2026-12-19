@@ -1,0 +1,42 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "185",
+  "provision_key": "v3:29a4fd6a7f2969be3be29ce11da20fd5bf098926d9269642dffba7691da4fb93",
+  "provision_sha256": "f5515e8d67c845ebd77f44387e9b08d3c455be62acbb1fb0fc762f992172ae1d",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "185": {
+      "start": 0,
+      "end": 262,
+      "sha256": "f5515e8d67c845ebd77f44387e9b08d3c455be62acbb1fb0fc762f992172ae1d"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_recovery_scope_order_extension",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "contractSupplyToConsumer",
+        "orderedByOther"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "contractSupplyToConsumer"
+          },
+          {
+            "var": "orderedByOther"
+          }
+        ]
+      },
+      "review_note": "The other person ordering the supply is also treated as the consumer for this Division.",
+      "passage_ids": [
+        "185"
+      ]
+    }
+  ]
+}

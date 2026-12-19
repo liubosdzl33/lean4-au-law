@@ -1,0 +1,33 @@
+{
+  "evidence_sha256": "bc959ae97156f922268dfa292c86ece5ebfad057c261fcdcadcb9e7f57b65b29",
+  "specs_sha256": {
+    "acl_recovery_scope_181.json": "01cdd1a835f36aa6a65b3a7f649196ae9b292ea0f9190d6653b66302caab0b71",
+    "acl_recovery_scope_182.json": "72fbfcb1c360c2f1fddce3efc90ea61c4407a201c6d1e2f5ff90f5b99d68a37e",
+    "acl_recovery_scope_183.json": "5c34afe6c6ffafc969971ceddc5f1b46c877d18c0cc3eb54c8f8a7320fad3d14",
+    "acl_recovery_scope_184.json": "61a33912246c099088e6800e39369f239b589429e50f6a031a3792c7f7e381ba",
+    "acl_recovery_scope_185.json": "cfebd02d6f1d54104f245cf891368650c5922a20dbcfb2f88c2a2669fff4bd67",
+    "acl_recovery_scope_186.json": "8f2e4fa1163afd195e41d8bdf394cc45728ee72caa31da42ab0fad5299b8a407"
+  },
+  "model_sha256": "23c3d66d56cb0f8c427b84737f170dd054a46ebab0014d7c1c5cd6ec803e4815",
+  "generated_sha256": "98bc919ff47ba8a11dcb7e3e13144a88da9431a89320582a0ea739a6871b21f4",
+  "cases": {
+    "action": 16,
+    "recovery_offence": 16,
+    "listing_offence": 32,
+    "include_void": 8,
+    "enforce_void": 8,
+    "waiver": 8,
+    "consumer_extension": 32,
+    "supplier_extension": 32,
+    "order_extension": 4,
+    "reg_scope": 128,
+    "corporate_181": 2,
+    "individual_181": 2,
+    "corporate_182": 2,
+    "individual_182": 2,
+    "corporate_183": 2,
+    "individual_183": 2
+  },
+  "assignments": 296,
+  "limits": "Selected ACL sections 181–186. Classifications, rights and regulatory findings are supplied."
+}

@@ -1,0 +1,31 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provisions": {
+    "181": {
+      "provision_key": "v3:d3d5c5b5d780aec8b654b7b2675a211a68ab34d57acc00103fc930f6e0d31a43",
+      "text": "181 Prohibition on recovering amounts after termination\n(1) A person commits an offence if:\n(a) an unsolicited consumer agreement is terminated in accordance with section 82; and\n(b) the person:\n(i) brings, or asserts an intention to bring, legal proceedings against the consumer; or\n(ii) takes, or asserts an intention to take, any other action against the consumer;\nin relation to an amount alleged to be payable, under the agreement or a related contract or instrument, by the consumer under the agreement.\nPenalty:\n(a) if the person is a body corporate—$50,000; or\n(b) if the person is not a body corporate—$10,000.\n(2) A person commits an offence if:\n(a) an unsolicited consumer agreement is terminated in accordance with section 82; and\n(b) for the purpose of recovering an amount alleged to be payable, under the agreement or a related contract or instrument, by the consumer under the agreement, the person:\n(i) places the consumer’s name, or causes the consumer’s name to be placed, on a list of defaulters or debtors; or\n(ii) asserts an intention to place the consumer’s name, or to cause the consumer’s name to be placed, on such a list.\nPenalty:\n(a) if the person is a body corporate—$50,000; or\n(b) if the person is not a body corporate—$10,000.\n(3) Subsection (1) is an offence of strict liability.\n(4) Strict liability applies to subsection (2)(a)."
+    },
+    "182": {
+      "provision_key": "v3:2c168dbc27cae5ba2c2367a2bc9d96ffd8b167293c003a90f7b293da7d2edfd2",
+      "text": "182 Certain provisions of unsolicited consumer agreements void\n(1) The supplier under an unsolicited consumer agreement commits an offence if the agreement includes, or purports to include, a provision (however described) that is, or would be, void because of section 89(1).\nPenalty:\n(a) if the person is a body corporate—$50,000; or\n(b) if the person is not a body corporate—$10,000.\n(2) The supplier under an unsolicited consumer agreement commits an offence if the supplier attempts to enforce or rely on a provision (however described) that is void because of section 89(1).\nPenalty:\n(a) if the person is a body corporate—$50,000; or\n(b) if the person is not a body corporate—$10,000.\n(3) Subsections (1) and (2) are offences of strict liability."
+    },
+    "183": {
+      "provision_key": "v3:2b2d011f68467dad3286ad62025a350c7ddbcfff8a73a702647fdba12244e299",
+      "text": "183 Waiver of rights\n(1) The supplier under an unsolicited consumer agreement commits an offence if the supplier induces the consumer to waive any right conferred by Division 2 of Part 3 ‑ 2.\nPenalty:\n(a) if the person is a body corporate—$50,000; or\n(b) if the person is not a body corporate—$10,000.\n(2) Subsection (1) is an offence of strict liability."
+    },
+    "184": {
+      "provision_key": "v3:2760b0080ad71a58abf15941c5d5a4f70d46c6db47874a8cabbe5aaef6656afa",
+      "text": "184 Application of this Division to persons to whom rights of consumers and suppliers are assigned etc.\n(1) This Division applies in relation to a person to whom the rights of a consumer (the original consumer ) under a contract for the supply of goods or services are assigned or transferred, or pass by operation of law, (whether from the original consumer or from another person) as if the person were the original consumer.\n(2) This Division applies in relation to a person to whom the rights of a supplier (the original supplier ) under a contract for the supply of goods or services are assigned or transferred, or pass by operation of law, (whether from the original supplier or from another person) as if the person were the original supplier."
+    },
+    "185": {
+      "provision_key": "v3:29a4fd6a7f2969be3be29ce11da20fd5bf098926d9269642dffba7691da4fb93",
+      "text": "185 Application of this Division to supplies to third parties\nThis Division applies in relation to a contract for the supply of goods or services to a consumer (the original consumer ) on the order of another person as if the other person were also the consumer."
+    },
+    "186": {
+      "provision_key": "v3:06f409f560e5aec5fc927cc64b097ab10bcbe1fcd10ed22125c25ab26e7dc4b1",
+      "text": "186 Regulations may limit the application of this Division\nThis Division (other than section 170) does not apply, or provisions of this Division (other than section 170) that are specified in regulations made for the purposes of section 94 do not apply, to or in relation to:\n(a) circumstances of a kind specified in those regulations; or\n(b) agreements of a kind specified in those regulations; or\n(c) the conduct of businesses of a kind specified in those regulations."
+    }
+  }
+}

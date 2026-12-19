@@ -1546,6 +1546,8 @@ jobs:
           python3 tools/verify_nt_interpretation.py --download --check-current
           python3 tools/verify_nt_residential_tenancies.py --download
           python3 tools/check_nt_residential_tenancies.py --check
+          python3 -m tools.verify_nt_criminal_code --download
+          python3 -m tools.check_nt_criminal_code --check
           python3 -m tools.generate_nt_interpretation --check --verify-source
           python3 -m tools.draft_nt_interpretation --check
       - name: Verify pinned Tasmanian interpretation source on manual runs

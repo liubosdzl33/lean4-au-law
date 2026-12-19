@@ -1,0 +1,16 @@
+{
+  "source_key": "nt-criminal-code-act-1983",
+  "version_id": "REPC038",
+  "source_sha256": "b9c8a95991f5fb7de6df2233f20a321006d835ff7fb992939df582ba1bf684a5",
+  "model_path": "LeanAuLaw/NorthernTerritory/CriminalCodeAct1983.lean",
+  "extractor": "nt-code-schedule-i-pdftotext-layout-v1",
+  "sections": {
+    "5": "0d843a1de769b0b6b6216f7bf8604e43a663ee4c19f9dc75c3de21afeaf5c79d",
+    "22": "12497b153ba1238635e3e8475017b48c417f0f11f1d02e785c095449c92d3054",
+    "23": "299f70c1cf36c266d84ad2e77d23862ecc2f064f6a979874407a616d39241164",
+    "24": "651d2bd02eb785ef920da58bb92342b1cabac6bfdc7543681d84c16c7a785a60",
+    "31": "e4b58b41fae91c30e35dc935d47b272db13f331af1bedff356e8716d304af057",
+    "32": "d5cdd04010184ba251b536c0a8d33cb1cf5d6660e869f64270cf16052914e5d3",
+    "38": "b124357fe33c51306df214ca1c7f0c350288d6a19fb73794383aacde66cb3942"
+  }
+}

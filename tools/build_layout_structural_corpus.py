@@ -2,7 +2,8 @@
 """Extract section headings from pinned state and territory publisher PDFs.
 
 The body headings must agree with labels in the publisher's contents. Schedules
-are excluded. The output is source structure, not a formal interpretation.
+are excluded except for the NT Criminal Code Schedule I. The output is source
+structure, not a formal interpretation.
 """
 import argparse
 from hashlib import sha256
@@ -26,6 +27,7 @@ MANIFESTS = ("data/manifest_northern_territory.json", "data/manifest_queensland.
              "data/manifest_victoria.json")
 SOURCES = {
     "nt-interpretation-act-1978": "NtInterpretation",
+    "nt-criminal-code-act-1983": "NtCriminalCode",
     "nt-residential-tenancies-act-1999": "NtResidentialTenancies",
     "qld-acts-interpretation-act-1954": "QldInterpretation",
     "qld-residential-tenancies-rooming-accommodation-act-2008": "QldResidentialTenancies",
@@ -39,7 +41,7 @@ SCHEDULE = re.compile(r"^Schedule(?: \d+)?[ \t]{2,}\S", re.M)
 HEADING = re.compile(r"^(\d+[A-Z]*)[ \t]+(\S[^\n]*)$", re.M)
 CONTENTS_LABEL = re.compile(r"^(\d+[A-Z]*)[ \t]+\S", re.M)
 CHUNK = 64
-VERSION = 1002
+VERSION = 1003
 
 
 def digest(text):
@@ -198,7 +200,59 @@ def victorian_sections(text, source):
     return rows
 
 
+def nt_criminal_code_sections(text, source):
+    start = START.search(text)
+    if not start:
+        raise ValueError("missing NT Code Act start")
+    schedule = re.search(r"^Schedule I[ \t]+Criminal Code", text[start.start():], re.M)
+    if not schedule:
+        raise ValueError("missing NT Code Schedule I")
+    split = start.start() + schedule.start()
+    end = re.search(r"^Schedule 1[ \t]+Provisions of Code", text[split:], re.M)
+    if not end:
+        raise ValueError("missing NT Code Schedule 1 boundary")
+    end = split + end.start()
+    toc = text[:start.start()]
+    toc_start = re.search(r"^Schedule I[ \t]+Criminal Code", toc, re.M)
+    toc_end = re.search(r"^Schedule 1[ \t]+Provisions of Code", toc, re.M)
+    if not toc_start or not toc_end:
+        raise ValueError("missing NT Code contents boundaries")
+    act_labels = CONTENTS_LABEL.findall(toc[:toc_start.start()])
+    code_labels = CONTENTS_LABEL.findall(toc[toc_start.start():toc_end.start()])
+    rows = []
+    for scope, body, expected in (("Act", text[start.start():split], act_labels),
+                                  ("Schedule I", text[split:end], code_labels)):
+        headings = list(HEADING.finditer(body))
+        labels = [m[1] for m in headings]
+        if not labels or labels != expected or len(labels) != len(set(labels)):
+            raise ValueError(f"NT Code {scope} contents and body differ")
+        for i, heading in enumerate(headings):
+            stop = headings[i + 1].start() if i + 1 < len(headings) else len(body)
+            raw = body[heading.start():stop]
+            title = heading[2].strip()
+            for line in raw.splitlines()[1:]:
+                continuation = re.fullmatch(r" {10,14}(\S.*)", line)
+                if not continuation or continuation[1].startswith(("(", "Note")):
+                    break
+                title += " " + continuation[1].strip()
+            lines = []
+            for line in raw.splitlines():
+                stripped = line.strip()
+                if (not stripped or re.fullmatch(r"\d+|Criminal Code Act 1983\s+\d+", stripped)
+                        or re.fullmatch(r"(?:Part|Division|Subdivision) [0-9IVX]+[ \t]+.+", stripped)):
+                    continue
+                lines.append(stripped)
+            normalized = " ".join(" ".join(lines).split())
+            label = heading[1]
+            rows.append(dict(key="layout-v1:" + digest(source["sha256"] + "|" + scope + "|" + label),
+                             label=label, title=title, locator=f"{scope} section {label}",
+                             text_sha256=digest(normalized), normalized_chars=len(normalized)))
+    return rows
+
+
 def extract_sections(text, source):
+    if source["key"] == "nt-criminal-code-act-1983":
+        return nt_criminal_code_sections(text, source)
     if source["key"].startswith("vic-"):
         return victorian_sections(text, source)
     if source["key"].startswith("tas-"):
@@ -339,7 +393,7 @@ def main():
     outputs[INDEX] = render_index(names)
     report = dict(manifest_sha256=manifest_hashes(), extractor_version=VERSION, sources=stats,
                   heading_candidates=sum(r["heading_candidates"] for r in stats),
-                  limits="Section heading candidates only. Schedules and legal rules are excluded.")
+                  limits="Section heading candidates only. Schedules are excluded except NT Criminal Code Schedule I. Legal rules are excluded.")
     outputs[REPORT] = json.dumps(report, indent=2, ensure_ascii=False) + "\n"
     if args.check:
         for path, content in outputs.items():

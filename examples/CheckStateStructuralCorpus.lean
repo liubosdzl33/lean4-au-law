@@ -7,11 +7,13 @@ def main : IO Unit := do
   for instrument in instruments do
     unless !instrument.provisions.isEmpty do
       throw <| IO.userError s!"Empty source structure: {instrument.sourceKey}"
-    let mut labels : Array String := #[]
+    let mut keys : Array String := #[]
+    let mut locators : Array String := #[]
     for provision in instrument.provisions do
-      if labels.contains provision.label then
-        throw <| IO.userError s!"Duplicate section: {instrument.sourceKey} {provision.label}"
-      labels := labels.push provision.label
+      if keys.contains provision.key || locators.contains provision.locator then
+        throw <| IO.userError s!"Duplicate section: {instrument.sourceKey} {provision.locator}"
+      keys := keys.push provision.key
+      locators := locators.push provision.locator
       unless provision.textSha256.length == 64 && provision.normalizedChars > 0 do
         throw <| IO.userError s!"Invalid fingerprint: {instrument.sourceKey} {provision.label}"
     count := count + instrument.provisions.size

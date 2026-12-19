@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "index_sha256": "677eddaa4b0c864620c3a21153dfb4518e198b18c6c7368fed5d82606f43e338",
+  "index_sha256": "d0499fbbfade0f4a1a20265eb7a15f2bfb396a382d425d073a29ca494744af00",
   "supplementary_sha256": "8b7691a5fb4e38044187744a64df37b8883d8bff414d6a557b78984e8afab7d7",
-  "indexed_versions": 69,
+  "indexed_versions": 70,
   "supplementary_models": 101,
   "jurisdictions": [
     {
@@ -31,9 +31,9 @@
     },
     {
       "name": "Northern Territory",
-      "indexed_versions": 2,
+      "indexed_versions": 3,
       "stages": {
-        "selected model": 2
+        "selected model": 3
       }
     },
     {
@@ -654,6 +654,17 @@
       "official_url": "https://legislation.nsw.gov.au/view/whole/pdf/inforce/2025-09-15/act-1987-015",
       "manifest": "data/nsw_interpretation_source.json",
       "model_path": "LeanAuLaw/NewSouthWales/InterpretationAct1987.lean",
+      "supplementary_models": 0
+    },
+    {
+      "key": "nt-criminal-code-act-1983",
+      "version": "REPC038",
+      "title": "Criminal Code Act 1983",
+      "jurisdiction": "Northern Territory",
+      "stage": "selected model",
+      "official_url": "https://legislation.nt.gov.au/api/sitecore/Act/PDF?id=11734",
+      "manifest": "data/manifest_northern_territory.json",
+      "model_path": "LeanAuLaw/NorthernTerritory/CriminalCodeAct1983.lean",
       "supplementary_models": 0
     },
     {

@@ -57,5 +57,5 @@ private def chunk0 : Array ProvisionStructure := #[
 
 def provisions : Array ProvisionStructure := #[chunk0].foldl (· ++ ·) #[]
 def instrument : InstrumentStructure :=
-  ⟨"tas-acts-interpretation-act-1931", "Acts Interpretation Act 1931", "authorised-2022-10-24", "https://www.legislation.tas.gov.au/view/whole/pdf/authorised/2022-10-24%202022-10-26/act-1931-059", "248094a04d1891bbddfffdb292a18710bbb416aca4e7cb0b3ddd3a4151fed3b5", 1002, provisions⟩
+  ⟨"tas-acts-interpretation-act-1931", "Acts Interpretation Act 1931", "authorised-2022-10-24", "https://www.legislation.tas.gov.au/view/whole/pdf/authorised/2022-10-24%202022-10-26/act-1931-059", "248094a04d1891bbddfffdb292a18710bbb416aca4e7cb0b3ddd3a4151fed3b5", 1003, provisions⟩
 end LeanAuLaw.LayoutStructure.TasInterpretation

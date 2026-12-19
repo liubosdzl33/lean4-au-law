@@ -205,5 +205,5 @@ private def chunk2 : Array ProvisionStructure := #[
 
 def provisions : Array ProvisionStructure := #[chunk0, chunk1, chunk2].foldl (· ++ ·) #[]
 def instrument : InstrumentStructure :=
-  ⟨"nt-residential-tenancies-act-1999", "Residential Tenancies Act 1999", "REPR031", "https://legislation.nt.gov.au/api/sitecore/Act/PDF?id=12173", "c60c601a5a0880f04f2a880b334e1e2920fe30181a376b6561425bde444b04ab", 1002, provisions⟩
+  ⟨"nt-residential-tenancies-act-1999", "Residential Tenancies Act 1999", "REPR031", "https://legislation.nt.gov.au/api/sitecore/Act/PDF?id=12173", "c60c601a5a0880f04f2a880b334e1e2920fe30181a376b6561425bde444b04ab", 1003, provisions⟩
 end LeanAuLaw.LayoutStructure.NtResidentialTenancies

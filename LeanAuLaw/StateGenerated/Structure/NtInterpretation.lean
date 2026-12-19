@@ -125,5 +125,5 @@ private def chunk1 : Array ProvisionStructure := #[
 
 def provisions : Array ProvisionStructure := #[chunk0, chunk1].foldl (· ++ ·) #[]
 def instrument : InstrumentStructure :=
-  ⟨"nt-interpretation-act-1978", "Interpretation Act 1978", "REPI005", "https://legislation.nt.gov.au/api/sitecore/Act/PDF?id=11865", "7f696bd365d4edf9e0a3c3dc113aaa3916bcd69884b4004d6f51a8c0c2273c78", 1002, provisions⟩
+  ⟨"nt-interpretation-act-1978", "Interpretation Act 1978", "REPI005", "https://legislation.nt.gov.au/api/sitecore/Act/PDF?id=11865", "7f696bd365d4edf9e0a3c3dc113aaa3916bcd69884b4004d6f51a8c0c2273c78", 1003, provisions⟩
 end LeanAuLaw.LayoutStructure.NtInterpretation

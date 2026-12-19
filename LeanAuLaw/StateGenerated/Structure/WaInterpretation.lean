@@ -96,5 +96,5 @@ private def chunk1 : Array ProvisionStructure := #[
 
 def provisions : Array ProvisionStructure := #[chunk0, chunk1].foldl (· ++ ·) #[]
 def instrument : InstrumentStructure :=
-  ⟨"wa-interpretation-act-1984", "Interpretation Act 1984", "07-k0-00", "https://www.legislation.wa.gov.au/legislation/prod/filestore.nsf/FileURL/mrdoc_49111.pdf/%24FILE/Interpretation%20Act%201984%20-%20%5B07-k0-00%5D.pdf?OpenElement", "e0a4b070044cab4cc397b789055823a5e1b14f1521052c60b6d7956863d32e82", 1002, provisions⟩
+  ⟨"wa-interpretation-act-1984", "Interpretation Act 1984", "07-k0-00", "https://www.legislation.wa.gov.au/legislation/prod/filestore.nsf/FileURL/mrdoc_49111.pdf/%24FILE/Interpretation%20Act%201984%20-%20%5B07-k0-00%5D.pdf?OpenElement", "e0a4b070044cab4cc397b789055823a5e1b14f1521052c60b6d7956863d32e82", 1003, provisions⟩
 end LeanAuLaw.LayoutStructure.WaInterpretation

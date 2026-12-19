@@ -1,4 +1,5 @@
 {
+  "nt-criminal-code-act-1983": ["REPC038", "LeanAuLaw/NorthernTerritory/CriminalCodeAct1983.lean"],
   "nt-interpretation-act-1978": ["REPI005", "LeanAuLaw/NorthernTerritory/InterpretationAct1978.lean"],
   "nt-residential-tenancies-act-1999": ["REPR031", "LeanAuLaw/NorthernTerritory/ResidentialTenanciesAct1999.lean"],
   "qld-acts-interpretation-act-1954": ["2024-02-01", "LeanAuLaw/Queensland/ActsInterpretationAct1954.lean"],

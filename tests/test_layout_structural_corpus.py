@@ -63,6 +63,25 @@ class LayoutStructureTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             extract_sections(self.text.replace("Schedule 1        Entries", "Entries"), self.source)
 
+    def test_nt_code_separates_act_and_schedule_labels(self):
+        text = ("1        Short title ........ 1\n"
+                "Schedule I       Criminal Code of the Northern Territory\n"
+                "1        Definitions ........ 3\n"
+                "2        Commission ........ 4\n"
+                "Schedule 1       Provisions of Code\n"
+                "1         Short title\n\n          Act text.\n"
+                "Schedule I       Criminal Code of the Northern Territory\n"
+                "1         Definitions\n\n          Code text.\n"
+                "2         Commission\n\n          More text.\n"
+                "Schedule 1       Provisions of Code\n1         Later schedule\n")
+        source = dict(self.source, key="nt-criminal-code-act-1983")
+        rows = extract_sections(text, source)
+        self.assertEqual([r["locator"] for r in rows],
+                         ["Act section 1", "Schedule I section 1", "Schedule I section 2"])
+        self.assertEqual(len({r["key"] for r in rows}), 3)
+        with self.assertRaises(ValueError):
+            extract_sections(text.replace("2         Commission", "3         Commission"), source)
+
 
 if __name__ == "__main__":
     unittest.main()

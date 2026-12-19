@@ -771,5 +771,5 @@ private def chunk11 : Array ProvisionStructure := #[
 
 def provisions : Array ProvisionStructure := #[chunk0, chunk1, chunk2, chunk3, chunk4, chunk5, chunk6, chunk7, chunk8, chunk9, chunk10, chunk11].foldl (· ++ ·) #[]
 def instrument : InstrumentStructure :=
-  ⟨"qld-residential-tenancies-rooming-accommodation-act-2008", "Residential Tenancies and Rooming Accommodation Act 2008", "2026-08-17", "https://www.legislation.qld.gov.au/view/whole/pdf/inforce/2026-08-17/act-2008-073", "b15073986aed4da2faa5e61730a811f5627640939258392fbfdfb97a90f66a44", 1002, provisions⟩
+  ⟨"qld-residential-tenancies-rooming-accommodation-act-2008", "Residential Tenancies and Rooming Accommodation Act 2008", "2026-08-17", "https://www.legislation.qld.gov.au/view/whole/pdf/inforce/2026-08-17/act-2008-073", "b15073986aed4da2faa5e61730a811f5627640939258392fbfdfb97a90f66a44", 1003, provisions⟩
 end LeanAuLaw.LayoutStructure.QldResidentialTenancies

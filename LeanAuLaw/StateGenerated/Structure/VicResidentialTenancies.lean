@@ -1070,5 +1070,5 @@ private def chunk15 : Array ProvisionStructure := #[
 
 def provisions : Array ProvisionStructure := #[chunk0, chunk1, chunk2, chunk3, chunk4, chunk5, chunk6, chunk7, chunk8, chunk9, chunk10, chunk11, chunk12, chunk13, chunk14, chunk15].foldl (· ++ ·) #[]
 def instrument : InstrumentStructure :=
-  ⟨"vic-residential-tenancies-act-1997", "Residential Tenancies Act 1997", "115", "https://content.legislation.vic.gov.au/sites/default/files/2026-10/97-109aa115-authorised.pdf", "a49d3c1204601c438e3e5866319b6ad95304bc20dc19790e314d8c8ede8c4d63", 1002, provisions⟩
+  ⟨"vic-residential-tenancies-act-1997", "Residential Tenancies Act 1997", "115", "https://content.legislation.vic.gov.au/sites/default/files/2026-10/97-109aa115-authorised.pdf", "a49d3c1204601c438e3e5866319b6ad95304bc20dc19790e314d8c8ede8c4d63", 1003, provisions⟩
 end LeanAuLaw.LayoutStructure.VicResidentialTenancies

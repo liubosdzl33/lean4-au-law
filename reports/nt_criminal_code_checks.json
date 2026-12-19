@@ -1,0 +1,18 @@
+{
+  "model_sha256": "e2573ed98117294d529ec159ec20de8e0df6acebfc425022ecf205a7debbf0a7",
+  "pins_sha256": "0ae64cbabc64db15a64e323c8f171140f1c33d7b60efb998b0d4a44ee30c1160",
+  "cases_sha256": "491f0443634d32c5d51018f99a85672ba254ab155a925c3549d82d3ad98506c9",
+  "counts": {
+    "presumption": 4,
+    "part_scope": 4,
+    "preserved_authorization": 4,
+    "preserved_age_rule": 4,
+    "not_guilty": 8,
+    "resulting_event": 8,
+    "unwilled_or_accident": 16,
+    "mistake_limit": 32,
+    "age_boundary": 21
+  },
+  "total": 101,
+  "limits": "Finite comparisons check the selected encoding against a separate reference. Applicability, legal findings and other law remain external."
+}

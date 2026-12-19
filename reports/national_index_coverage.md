@@ -2,14 +2,14 @@
 
 Counts describe indexed versions and recorded status labels only. Selected models do not establish complete formalisation or legal fidelity. This index is not a national inventory.
 
-69 indexed versions and 101 supplementary Lean files.
+70 indexed versions and 101 supplementary Lean files.
 
 | Jurisdiction | Versions | Recorded stages |
 | --- | ---: | --- |
 | Commonwealth | 52 | historical: 1, no model: 1, selected model: 21, source-linked: 25, structure only: 3, version-bridged: 1 |
 | Australian Capital Territory | 0 | No indexed versions |
 | New South Wales | 1 | provisional: 1 |
-| Northern Territory | 2 | selected model: 2 |
+| Northern Territory | 3 | selected model: 3 |
 | Queensland | 2 | selected model: 2 |
 | South Australia | 6 | selected model: 6 |
 | Tasmania | 1 | selected model: 1 |
@@ -82,6 +82,7 @@ The [ACT Legislation Register](https://www.legislation.act.gov.au/a/2001-14/) is
 | [Superannuation Guarantee (Administration) Act 1992](https://www.legislation.gov.au/C2004A04402/2026-07-01/2026-07-01/text/original/pdf) | Commonwealth | C2026C00272 | selected model | 1 |
 | [Taxation Administration Act 1953](https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub) | Commonwealth | C2026C00516 | source-linked | 1 |
 | [Interpretation Act 1987](https://legislation.nsw.gov.au/view/whole/pdf/inforce/2025-09-15/act-1987-015) | New South Wales | 2025-09-15 | provisional | 0 |
+| [Criminal Code Act 1983](https://legislation.nt.gov.au/api/sitecore/Act/PDF?id=11734) | Northern Territory | REPC038 | selected model | 0 |
 | [Interpretation Act 1978](https://legislation.nt.gov.au/api/sitecore/Act/PDF?id=11865) | Northern Territory | REPI005 | selected model | 0 |
 | [Residential Tenancies Act 1999](https://legislation.nt.gov.au/api/sitecore/Act/PDF?id=12173) | Northern Territory | REPR031 | selected model | 0 |
 | [Acts Interpretation Act 1954](https://www.legislation.qld.gov.au/view/whole/pdf/inforce/2024-02-01/act-1954-003) | Queensland | 2024-02-01 | selected model | 0 |

@@ -46,6 +46,29 @@
         "41"
       ],
       "lean_module": "LeanAuLaw/NorthernTerritory/ResidentialTenanciesAct1999.lean"
+    },
+    {
+      "key": "nt-criminal-code-act-1983",
+      "title": "Criminal Code Act 1983",
+      "official_item_url": "https://legislation.nt.gov.au/en/Legislation/CRIMINAL-CODE-ACT-1983",
+      "version_id": "REPC038",
+      "version_date": "2026-10-12",
+      "status": "In Force",
+      "status_as_at_darwin": "2026-12-20",
+      "url": "https://legislation.nt.gov.au/api/sitecore/Act/PDF?id=11734",
+      "sha256": "b9c8a95991f5fb7de6df2233f20a321006d835ff7fb992939df582ba1bf684a5",
+      "source_bytes": 1690970,
+      "local_cache_path": "~/.cache/lean-au-law/sources/northern-territory/criminal-code-act-1983/REPC038.pdf",
+      "source_provisions": [
+        "Schedule I s 5",
+        "Schedule I s 22",
+        "Schedule I s 23",
+        "Schedule I s 24",
+        "Schedule I s 31",
+        "Schedule I s 32",
+        "Schedule I s 38"
+      ],
+      "lean_module": "LeanAuLaw/NorthernTerritory/CriminalCodeAct1983.lean"
     }
   ]
 }

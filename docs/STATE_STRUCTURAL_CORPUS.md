@@ -1,20 +1,21 @@
 # State and territory source structure
 
-The [source report](../reports/layout_structural_corpus.json) records 2,398
-section heading candidates across eight pinned Acts in Queensland, the Northern
+The [source report](../reports/layout_structural_corpus.json) records 3,095
+section heading candidates across nine pinned Acts in Queensland, the Northern
 Territory, Tasmania, Victoria and Western Australia. The [Lean index](../LeanAuLaw/StateStructuralCorpus.lean)
 imports the generated records. Each record carries a source fingerprint and
 section locator. The [law index](../data/law_index.json) links selected legal
 models and source structure where available.
 
-The Queensland and NT extractor starts at the first section and stops at the
-first schedule or, for NT Acts without a schedule, at the endnotes. It checks
-body labels against the publisher's contents. The
+The Queensland and NT extractors check body labels against the publisher's
+contents. They stop at the first schedule or the NT endnotes, with an explicit
+exception for Schedule I of the NT Criminal Code Act. Its eight Act sections
+and 689 Code sections have separate locators. Later schedules are excluded. The
 Tasmanian and WA adapters also match the contents titles against body text.
 The Victorian adapter checks heading titles and order against the contents,
 including headings with marginal amendment notes.
-Schedules, subordinate legislation and omitted or repealed material are outside
-this extraction. PDF layout and running headers can affect fingerprints.
+Other schedules, subordinate legislation and omitted or repealed material are
+outside this extraction. PDF layout and running headers can affect fingerprints.
 These records do not establish legal meaning or resolve references. South
 Australian records have a separate [guide](SA_STRUCTURAL_CORPUS.md).
 
@@ -29,6 +30,14 @@ records 372 finite checks of notice, timing, exemptions, contracting out and
 tribunal conditions. These compare the model with a separate reference and
 do not establish the legal classifications.
 
+The [NT Criminal Code model](../LeanAuLaw/NorthernTerritory/CriminalCodeAct1983.lean)
+covers selected presumption, applicability, authorization, mistake and age
+rules. The [source pins](../data/nt_criminal_code_source.json) bind seven
+Schedule I sections to reprint REPC038. The [interaction report](../reports/nt_criminal_code_checks.json)
+records 101 finite checks. Legal findings and the applicability of other
+provisions remain external inputs. The [official register](https://legislation.nt.gov.au/en/Legislation/CRIMINAL-CODE-ACT-1983)
+identifies the source reprint.
+
 ## Reproduce
 
 With Python, Poppler's `pdftotext` and the pinned PDFs in the manifest cache, run
@@ -38,6 +47,8 @@ export PYTHONPATH=.
 python3 tools/build_layout_structural_corpus.py --check
 python3 tools/verify_nt_residential_tenancies.py --download --check-current
 python3 tools/check_nt_residential_tenancies.py --check
+python3 -m tools.verify_nt_criminal_code --download --check-current
+python3 -m tools.check_nt_criminal_code --check
 ```
 
 Add `--download` to fetch missing PDFs from the recorded publishers. The

@@ -137,5 +137,5 @@ private def chunk1 : Array ProvisionStructure := #[
 
 def provisions : Array ProvisionStructure := #[chunk0, chunk1].foldl (· ++ ·) #[]
 def instrument : InstrumentStructure :=
-  ⟨"qld-acts-interpretation-act-1954", "Acts Interpretation Act 1954", "2024-02-01", "https://www.legislation.qld.gov.au/view/whole/pdf/inforce/2024-02-01/act-1954-003", "8175d6711c37517cfe212fc7357d05a1ba98d38f3ac9f8a3a3b48e5c738ca69d", 1002, provisions⟩
+  ⟨"qld-acts-interpretation-act-1954", "Acts Interpretation Act 1954", "2024-02-01", "https://www.legislation.qld.gov.au/view/whole/pdf/inforce/2024-02-01/act-1954-003", "8175d6711c37517cfe212fc7357d05a1ba98d38f3ac9f8a3a3b48e5c738ca69d", 1003, provisions⟩
 end LeanAuLaw.LayoutStructure.QldInterpretation

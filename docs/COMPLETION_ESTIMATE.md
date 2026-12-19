@@ -1599,3 +1599,16 @@ The [long-window comparison](../reports/completion_estimate_20261220_013300_aedt
 measures approximately 316 segments per hour and projects a first-pass
 finish around 16:25 AEDT on 20 December. It excludes retries, legal review,
 integration and future sources.
+
+## 20 December, 03:42 AEDT update
+
+The [checkpoint](../reports/segment_campaign_estimate_20261220_034255_aedt.json)
+records 39,449 unreviewed drafts, 3,657 failed segments and 3,046 pending
+segments across 46,152 segments in 51 pinned Commonwealth source versions.
+The [long-window estimate](../reports/completion_estimate_20261220_034255_long.json)
+measures about 295 first-pass segments per hour and projects a first-pass finish
+around 14:02 AEDT. The [short window](../reports/completion_estimate_20261220_034255_aedt.json)
+measures about 348 per hour and projects around 12:28 AEDT. These estimates
+exclude retries, legal review, integration and new sources. The M3 Max is
+not included because authenticated inference has not been measured. A national
+formalisation completion date remains unknown.

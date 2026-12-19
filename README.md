@@ -120,6 +120,7 @@ to search and filter these entries.
 
 | Law | Official version | Lean version |
 | --- | --- | --- |
+| Criminal Code Act 1983 | [REPC038](https://legislation.nt.gov.au/api/sitecore/Act/PDF?id=11734) | [Selected Lean model](LeanAuLaw/NorthernTerritory/CriminalCodeAct1983.lean) · [Source structure](LeanAuLaw/StateGenerated/Structure/NtCriminalCode.lean) |
 | Interpretation Act 1978 | [REPI005](https://legislation.nt.gov.au/api/sitecore/Act/PDF?id=11865) | [Selected Lean model](LeanAuLaw/NorthernTerritory/InterpretationAct1978.lean) · [Source structure](LeanAuLaw/StateGenerated/Structure/NtInterpretation.lean) |
 | Residential Tenancies Act 1999 | [REPR031](https://legislation.nt.gov.au/api/sitecore/Act/PDF?id=12173) | [Selected Lean model](LeanAuLaw/NorthernTerritory/ResidentialTenanciesAct1999.lean) · [Source structure](LeanAuLaw/StateGenerated/Structure/NtResidentialTenancies.lean) |
 

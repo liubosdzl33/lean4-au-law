@@ -1,0 +1,80 @@
+{
+  "source_key": "income-tax-assessment-act-1997",
+  "version_id": "C2026C00471",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "provision": "40-60",
+  "provision_key": "v3:bc3f7993b4956501657a7315fa80e5643924c750770169b96dc6409f562340de",
+  "provision_sha256": "3568c4d67bf06c0d5fb52c3cfcc91d5984b1c85b2a4fc44ec3dfba2d7c996900",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "40-60": {
+      "start": 0,
+      "end": 629,
+      "sha256": "3568c4d67bf06c0d5fb52c3cfcc91d5984b1c85b2a4fc44ec3dfba2d7c996900"
+    },
+    "40-60(1)": {
+      "start": 61,
+      "end": 160,
+      "sha256": "c00c8dce92d9e796809a6bebbf1d61744cf2147a3bdb22e5a750fcd147a496cb"
+    },
+    "40-60(2)": {
+      "start": 161,
+      "end": 361,
+      "sha256": "7bbf1e589374892f015d6275736f89d74b5c7c35be48edbc447c19a8431ff263"
+    },
+    "40-60(3)": {
+      "start": 362,
+      "end": 629,
+      "sha256": "c21783a9fb2f5a50c24753f8a4927e54c96b90b14234fbbc24398c9ca42b0ccf"
+    }
+  },
+  "rules": [
+    {
+      "id": "tax_depreciation_start",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "firstUsed",
+        "installedReady"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "firstUsed"
+          },
+          {
+            "var": "installedReady"
+          }
+        ]
+      },
+      "review_note": "Start time is first use or installation ready for use for any purpose.",
+      "passage_ids": [
+        "40-60(2)"
+      ]
+    },
+    {
+      "id": "tax_depreciation_restart",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "balancingEvent295b",
+        "startsUsingAgain"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "balancingEvent295b"
+          },
+          {
+            "var": "startsUsingAgain"
+          }
+        ]
+      },
+      "review_note": "A specified balancing adjustment event followed by renewed use gives a second start time when use resumes.",
+      "passage_ids": [
+        "40-60(3)"
+      ]
+    }
+  ]
+}

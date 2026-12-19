@@ -1,0 +1,61 @@
+{
+  "source_key": "income-tax-assessment-act-1997",
+  "version_id": "C2026C00471",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "provision": "40-35",
+  "provision_key": "v3:10cac37e0007b21bb935f7c05f2284cded6a2db178ecebee93a93ed3cffa8caa",
+  "provision_sha256": "bafaa0f6360eaec124449a6513052ac80e06794d0ee50f9eee10bc1b66b43746",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "40-35": {
+      "start": 0,
+      "end": 1207,
+      "sha256": "bafaa0f6360eaec124449a6513052ac80e06794d0ee50f9eee10bc1b66b43746"
+    },
+    "40-35(1)": {
+      "start": 41,
+      "end": 379,
+      "sha256": "eedc6c3933a6d95a4ca522f090542ae856ee94c611b717a17b73856a650097fb"
+    },
+    "40-35(2)": {
+      "start": 380,
+      "end": 1056,
+      "sha256": "af4900a72825d72ec1d4b09b8f7eb0c8f1a988f56d345652f28ed2864db811c0"
+    },
+    "40-35(3)": {
+      "start": 1057,
+      "end": 1207,
+      "sha256": "762691086f8780d2fb9bd6ee802161eaed8d44f10547fddb824a47939c61c4a2"
+    }
+  },
+  "rules": [
+    {
+      "id": "tax_depreciation_joint",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "depreciatingAsset",
+        "heldByYou",
+        "heldByOthers"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "depreciatingAsset"
+          },
+          {
+            "var": "heldByYou"
+          },
+          {
+            "var": "heldByOthers"
+          }
+        ]
+      },
+      "review_note": "For a jointly held depreciating asset the Division applies as if the taxpayer\u2019s interest were the underlying asset.",
+      "passage_ids": [
+        "40-35(1)"
+      ]
+    }
+  ]
+}

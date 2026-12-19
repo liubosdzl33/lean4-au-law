@@ -328,6 +328,11 @@ try {
   await page.getByRole('searchbox', { name: 'Find in this file' }).fill('def holdingAfter34');
   await page.getByRole('button', { name: 'Next match' }).click();
   await page.locator('.selected-line').getByText(/def holdingAfter34/).waitFor();
+  await page.goto(base + '#/laws/income-tax-assessment-act-1997%3AC2026C00471');
+  await page.getByRole('link', { name: 'Capital allowances and depreciation →' }).click();
+  await page.getByRole('searchbox', { name: 'Find in this file' }).fill('def preliminaryDeduction');
+  await page.getByRole('button', { name: 'Next match' }).click();
+  await page.locator('.selected-line').getByText(/def preliminaryDeduction/).waitFor();
   await page.goto(base + '#/laws');
   await page.getByRole('searchbox', { name: 'Search laws' }).fill('Income Tax Assessment Act 1997');
   await page.locator('.law-table tbody').getByRole('link', { name: 'Income Tax Assessment Act 1997', exact: true }).first().click();

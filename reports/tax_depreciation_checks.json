@@ -1,0 +1,39 @@
+{
+  "evidence_sha256": "93a5c21992fa2bfe2d6d9b4d1df019c4515fb46acad81111a430560fd548a0ba",
+  "specs_sha256": {
+    "tax_depreciation_40-25.json": "6bc3b5fcae5304bfdf7dfbb901fecb7b939048f27d796344eeebe6689cb8ec66",
+    "tax_depreciation_40-30.json": "a388089d5f92f4a5c6f0aaa6ab0037d77fe2c3379ff695e13f7166456386dcf1",
+    "tax_depreciation_40-35.json": "395fadc54c8f88b21cecf35069949eb07ad3c3b3a3a7bf1cbde364dc0da0c0f4",
+    "tax_depreciation_40-45.json": "0c2971df6b3523b273d6d4be59367ff97c07a35009d46c396fbbe0c7f14b7d76",
+    "tax_depreciation_40-50.json": "f0efdd94f2f395880deb2db24572d8ae0eaf4c6b95c55a086cb9d90b26864962",
+    "tax_depreciation_40-55.json": "a855f80de08e26d425b745a1197c46ff1d01e12a1335dc4cee744c7090ac750b",
+    "tax_depreciation_40-60.json": "beb3ba29265cb668036ccdc5a388ac41764d07472cd149e4e429b905a7d951aa"
+  },
+  "model_sha256": "4264f70f5df6811eebd8ca791a4498a589a7055e818f0dea9748c97bb823baf9",
+  "generated_sha256": "3256df109631fd578c59a2598d240e1983406e9f9162bd27654daf59b1145be9",
+  "cases": {
+    "held": 4,
+    "non_taxable": 2,
+    "leisure": 16,
+    "pool": 2,
+    "purpose": 16,
+    "division250_full": 4,
+    "division250_part": 4,
+    "asset": 64,
+    "intangible": 4,
+    "separate": 4,
+    "renewal": 2,
+    "joint": 8,
+    "work_item": 8,
+    "capital_works": 8,
+    "film": 8,
+    "film_offset": 4,
+    "other_subdivision": 8,
+    "software_pool": 4,
+    "car_method": 4,
+    "start": 4,
+    "restart": 4
+  },
+  "assignments": 182,
+  "limits": "Selected Division 40 screens. Decline, attribution, classifications and other limits are supplied."
+}

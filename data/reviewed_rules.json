@@ -217306,6 +217306,608 @@
       "excerpt_sha256": "06ec09b656576d7269e46e45cade9c0818842eeff37dcb9067e5ec2693de195b",
       "reviewed_on": "2026-12-19",
       "locator": "Chapter 2F — Members’ rights and remedies / section 231 Membership of a company"
+    },
+    {
+      "id": "tax_depreciation_held",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The basic deduction concerns decline in value of a depreciating asset held at any time in the income year, subject to reductions and other rules.",
+      "boolean_inputs": [
+        "depreciatingAsset",
+        "heldDuringYear"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "depreciatingAsset"
+          },
+          {
+            "var": "heldDuringYear"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "40-25",
+      "provision_key": "v3:c89501c8b6817422ec9de684af89a9b3194202823656f59aee9bde45a423c358",
+      "extractor_version": 5,
+      "excerpt_sha256": "64a8b1ff48fe25d86c583a1654fdcbed112c083c3632372adc82925a0a46b775",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 10 — Capital allowances: rules about deductibility of capital expenditure / Division 40 — Capital allowances / Operative provisions / section 40-25 Deducting amounts for depreciating assets / subsection (1)"
+    },
+    {
+      "id": "tax_depreciation_non_taxable",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Reduce the deduction by decline attributable to use or installation ready for a non-taxable purpose, subject to subsection (5).",
+      "boolean_inputs": [
+        "useOrReadyForNonTaxablePurpose"
+      ],
+      "formula": {
+        "var": "useOrReadyForNonTaxablePurpose"
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "40-25",
+      "provision_key": "v3:c89501c8b6817422ec9de684af89a9b3194202823656f59aee9bde45a423c358",
+      "extractor_version": 5,
+      "excerpt_sha256": "64a8b1ff48fe25d86c583a1654fdcbed112c083c3632372adc82925a0a46b775",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 10 — Capital allowances: rules about deductibility of capital expenditure / Division 40 — Capital allowances / Operative provisions / section 40-25 Deducting amounts for depreciating assets / subsection (2)"
+    },
+    {
+      "id": "tax_depreciation_leisure",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A further reduction concerns the part attributable to leisure facility use or readiness at a time when either specified condition holds, subject to subsection (5).",
+      "boolean_inputs": [
+        "leisureFacility",
+        "taxableUseOrReady",
+        "notFringeBenefit",
+        "notSpecifiedBusinessUse"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "leisureFacility"
+          },
+          {
+            "var": "taxableUseOrReady"
+          },
+          {
+            "or": [
+              {
+                "var": "notFringeBenefit"
+              },
+              {
+                "var": "notSpecifiedBusinessUse"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "40-25",
+      "provision_key": "v3:c89501c8b6817422ec9de684af89a9b3194202823656f59aee9bde45a423c358",
+      "extractor_version": 5,
+      "excerpt_sha256": "64a8b1ff48fe25d86c583a1654fdcbed112c083c3632372adc82925a0a46b775",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 10 — Capital allowances: rules about deductibility of capital expenditure / Division 40 — Capital allowances / Operative provisions / section 40-25 Deducting amounts for depreciating assets / subsection (4)"
+    },
+    {
+      "id": "tax_depreciation_pool",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsections (2)–(4) do not apply to a low-value pool asset; the deduction may continue after holding ceases under the Division.",
+      "boolean_inputs": [
+        "allocatedLowValuePool"
+      ],
+      "formula": {
+        "var": "allocatedLowValuePool"
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "40-25",
+      "provision_key": "v3:c89501c8b6817422ec9de684af89a9b3194202823656f59aee9bde45a423c358",
+      "extractor_version": 5,
+      "excerpt_sha256": "64a8b1ff48fe25d86c583a1654fdcbed112c083c3632372adc82925a0a46b775",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 10 — Capital allowances: rules about deductibility of capital expenditure / Division 40 — Capital allowances / Operative provisions / section 40-25 Deducting amounts for depreciating assets / subsection (5)"
+    },
+    {
+      "id": "tax_depreciation_purpose",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "These are taxable purposes subject to subsection (8) and other applicable provisions.",
+      "boolean_inputs": [
+        "assessableIncomePurpose",
+        "explorationPurpose",
+        "rehabilitationPurpose",
+        "environmentalProtection"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "assessableIncomePurpose"
+          },
+          {
+            "var": "explorationPurpose"
+          },
+          {
+            "var": "rehabilitationPurpose"
+          },
+          {
+            "var": "environmentalProtection"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "40-25",
+      "provision_key": "v3:c89501c8b6817422ec9de684af89a9b3194202823656f59aee9bde45a423c358",
+      "extractor_version": 5,
+      "excerpt_sha256": "64a8b1ff48fe25d86c583a1654fdcbed112c083c3632372adc82925a0a46b775",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 10 — Capital allowances: rules about deductibility of capital expenditure / Division 40 — Capital allowances / Operative provisions / section 40-25 Deducting amounts for depreciating assets / subsection (7)"
+    },
+    {
+      "id": "tax_depreciation_division250_full",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Where Division 250 applies and section 250-150 does not, the asset is taken not to be used for a taxable purpose.",
+      "boolean_inputs": [
+        "division250Applies",
+        "section250150Applies"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "division250Applies"
+          },
+          {
+            "not": {
+              "var": "section250150Applies"
+            }
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "40-25",
+      "provision_key": "v3:c89501c8b6817422ec9de684af89a9b3194202823656f59aee9bde45a423c358",
+      "extractor_version": 5,
+      "excerpt_sha256": "64a8b1ff48fe25d86c583a1654fdcbed112c083c3632372adc82925a0a46b775",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 10 — Capital allowances: rules about deductibility of capital expenditure / Division 40 — Capital allowances / Operative provisions / section 40-25 Deducting amounts for depreciating assets / subsection (8)"
+    },
+    {
+      "id": "tax_depreciation_division250_part",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Where section 250-150 applies, the non-taxable extent is the disallowed capital allowance percentage.",
+      "boolean_inputs": [
+        "division250Applies",
+        "section250150Applies"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "division250Applies"
+          },
+          {
+            "var": "section250150Applies"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "40-25",
+      "provision_key": "v3:c89501c8b6817422ec9de684af89a9b3194202823656f59aee9bde45a423c358",
+      "extractor_version": 5,
+      "excerpt_sha256": "64a8b1ff48fe25d86c583a1654fdcbed112c083c3632372adc82925a0a46b775",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 10 — Capital allowances: rules about deductibility of capital expenditure / Division 40 — Capital allowances / Operative provisions / section 40-25 Deducting amounts for depreciating assets / subsection (8)"
+    },
+    {
+      "id": "tax_depreciation_asset",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An asset needs limited effective life and expected decline, excluding land, trading stock and intangibles except those in subsection (2).",
+      "boolean_inputs": [
+        "limitedEffectiveLife",
+        "expectedDecline",
+        "land",
+        "tradingStock",
+        "intangible",
+        "listedIntangible"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "limitedEffectiveLife"
+          },
+          {
+            "var": "expectedDecline"
+          },
+          {
+            "not": {
+              "or": [
+                {
+                  "var": "land"
+                },
+                {
+                  "var": "tradingStock"
+                }
+              ]
+            }
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "intangible"
+                }
+              },
+              {
+                "var": "listedIntangible"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "40-30",
+      "provision_key": "v3:1db01cf6379293b63950c039d91ac0e79ae8c2e7a4228952617abbb0d4a083d2",
+      "extractor_version": 5,
+      "excerpt_sha256": "9d0152c90f104ad49a2bb269f38e4dfa4e07f1f98bd4bb84e2bebb10e57a468f",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 10 — Capital allowances: rules about deductibility of capital expenditure / Division 40 — Capital allowances / Operative provisions / section 40-30 What a depreciating asset is / subsection (1)"
+    },
+    {
+      "id": "tax_depreciation_intangible",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The listed intangible categories qualify if not trading stock. Their legal classification is supplied.",
+      "boolean_inputs": [
+        "listedIntangible",
+        "tradingStock"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "listedIntangible"
+          },
+          {
+            "not": {
+              "var": "tradingStock"
+            }
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "40-30",
+      "provision_key": "v3:1db01cf6379293b63950c039d91ac0e79ae8c2e7a4228952617abbb0d4a083d2",
+      "extractor_version": 5,
+      "excerpt_sha256": "9d0152c90f104ad49a2bb269f38e4dfa4e07f1f98bd4bb84e2bebb10e57a468f",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 10 — Capital allowances: rules about deductibility of capital expenditure / Division 40 — Capital allowances / Operative provisions / section 40-30 What a depreciating asset is / subsection (2)"
+    },
+    {
+      "id": "tax_depreciation_separate",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Division treats an improvement or fixture as separate from land, whether removable or not. Asset status remains a separate question.",
+      "boolean_inputs": [
+        "improvementToLand",
+        "fixtureOnLand"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "improvementToLand"
+          },
+          {
+            "var": "fixtureOnLand"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "40-30",
+      "provision_key": "v3:1db01cf6379293b63950c039d91ac0e79ae8c2e7a4228952617abbb0d4a083d2",
+      "extractor_version": 5,
+      "excerpt_sha256": "9d0152c90f104ad49a2bb269f38e4dfa4e07f1f98bd4bb84e2bebb10e57a468f",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 10 — Capital allowances: rules about deductibility of capital expenditure / Division 40 — Capital allowances / Operative provisions / section 40-30 What a depreciating asset is / subsection (3)"
+    },
+    {
+      "id": "tax_depreciation_renewal",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A renewal or extension of a depreciating right is treated as a continuation of the original right.",
+      "boolean_inputs": [
+        "renewalOrExtensionOfDepreciatingRight"
+      ],
+      "formula": {
+        "var": "renewalOrExtensionOfDepreciatingRight"
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "40-30",
+      "provision_key": "v3:1db01cf6379293b63950c039d91ac0e79ae8c2e7a4228952617abbb0d4a083d2",
+      "extractor_version": 5,
+      "excerpt_sha256": "9d0152c90f104ad49a2bb269f38e4dfa4e07f1f98bd4bb84e2bebb10e57a468f",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 10 — Capital allowances: rules about deductibility of capital expenditure / Division 40 — Capital allowances / Operative provisions / section 40-30 What a depreciating asset is / subsection (5)"
+    },
+    {
+      "id": "tax_depreciation_joint",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For a jointly held depreciating asset the Division applies as if the taxpayer’s interest were the underlying asset.",
+      "boolean_inputs": [
+        "depreciatingAsset",
+        "heldByYou",
+        "heldByOthers"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "depreciatingAsset"
+          },
+          {
+            "var": "heldByYou"
+          },
+          {
+            "var": "heldByOthers"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "40-35",
+      "provision_key": "v3:10cac37e0007b21bb935f7c05f2284cded6a2db178ecebee93a93ed3cffa8caa",
+      "extractor_version": 5,
+      "excerpt_sha256": "bafaa0f6360eaec124449a6513052ac80e06794d0ee50f9eee10bc1b66b43746",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 10 — Capital allowances: rules about deductibility of capital expenditure / Division 40 — Capital allowances / Operative provisions / section 40-35 Jointly held depreciating assets / subsection (1)"
+    },
+    {
+      "id": "tax_depreciation_work_item",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Division does not apply to an eligible work-related item where the employer benefit is an expense payment or property benefit.",
+      "boolean_inputs": [
+        "eligibleWorkItem",
+        "expensePaymentBenefit",
+        "propertyBenefit"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "eligibleWorkItem"
+          },
+          {
+            "or": [
+              {
+                "var": "expensePaymentBenefit"
+              },
+              {
+                "var": "propertyBenefit"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "40-45",
+      "provision_key": "v3:9c4298f2765b51cfa8b26d3fbb3ba3908c6f4c899b25fb9bfc18909446e47b2f",
+      "extractor_version": 5,
+      "excerpt_sha256": "4657aed5d8377483302866f54c0e10d699f10c76adcc3cec9f5f4e38c17f3433",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 10 — Capital allowances: rules about deductibility of capital expenditure / Division 40 — Capital allowances / Operative provisions / section 40-45 Assets to which this Division does not apply / subsection (1)"
+    },
+    {
+      "id": "tax_depreciation_capital_works",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Capital works deductible under Division 43, or deductible but for the specified date or relevant-use conditions, are excluded.",
+      "boolean_inputs": [
+        "deductibleUnder43",
+        "wouldDeductButForDate",
+        "wouldDeductIfRelevantUse"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "deductibleUnder43"
+          },
+          {
+            "var": "wouldDeductButForDate"
+          },
+          {
+            "var": "wouldDeductIfRelevantUse"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "40-45",
+      "provision_key": "v3:9c4298f2765b51cfa8b26d3fbb3ba3908c6f4c899b25fb9bfc18909446e47b2f",
+      "extractor_version": 5,
+      "excerpt_sha256": "4657aed5d8377483302866f54c0e10d699f10c76adcc3cec9f5f4e38c17f3433",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 10 — Capital allowances: rules about deductibility of capital expenditure / Division 40 — Capital allowances / Operative provisions / section 40-45 Assets to which this Division does not apply / subsection (2)"
+    },
+    {
+      "id": "tax_depreciation_film",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Division excludes specified film assets deducted or deductible by the taxpayer or another taxpayer under former Division 10BA or 10B.",
+      "boolean_inputs": [
+        "deductedOrDeductible10BA",
+        "deductedOrDeductible10B",
+        "relatesToAustralianFilmCopyright"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "deductedOrDeductible10BA"
+          },
+          {
+            "and": [
+              {
+                "var": "deductedOrDeductible10B"
+              },
+              {
+                "var": "relatesToAustralianFilmCopyright"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "40-45",
+      "provision_key": "v3:9c4298f2765b51cfa8b26d3fbb3ba3908c6f4c899b25fb9bfc18909446e47b2f",
+      "extractor_version": 5,
+      "excerpt_sha256": "4657aed5d8377483302866f54c0e10d699f10c76adcc3cec9f5f4e38c17f3433",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 10 — Capital allowances: rules about deductibility of capital expenditure / Division 40 — Capital allowances / Operative provisions / section 40-45 Assets to which this Division does not apply / subsection (5)"
+    },
+    {
+      "id": "tax_depreciation_film_offset",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For qualifying film copyright, the asset cost is reduced by the section 376-55 offset.",
+      "boolean_inputs": [
+        "filmCopyright",
+        "companyEntitled37655"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "filmCopyright"
+          },
+          {
+            "var": "companyEntitled37655"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "40-45",
+      "provision_key": "v3:9c4298f2765b51cfa8b26d3fbb3ba3908c6f4c899b25fb9bfc18909446e47b2f",
+      "extractor_version": 5,
+      "excerpt_sha256": "4657aed5d8377483302866f54c0e10d699f10c76adcc3cec9f5f4e38c17f3433",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 10 — Capital allowances: rules about deductibility of capital expenditure / Division 40 — Capital allowances / Operative provisions / section 40-45 Assets to which this Division does not apply / subsection (6)"
+    },
+    {
+      "id": "tax_depreciation_other_subdivision",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A deduction or entitlement by the taxpayer or another taxpayer under the listed subdivisions prevents a deduction or decline calculation under this Subdivision.",
+      "boolean_inputs": [
+        "deductedOrDeductible40F",
+        "deductedOrDeductible40G",
+        "deductedOrDeductible40J"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "deductedOrDeductible40F"
+          },
+          {
+            "var": "deductedOrDeductible40G"
+          },
+          {
+            "var": "deductedOrDeductible40J"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "40-50",
+      "provision_key": "v3:46ab7fc952df6f800bf1dab74b0eb5268cb0e1548f552e67ba8a1a72f1cb7557",
+      "extractor_version": 5,
+      "excerpt_sha256": "d4c22e5e6028d2555fc23af83aaf94fad03c3797d4353fb31d26810191ba9bb9",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 10 — Capital allowances: rules about deductibility of capital expenditure / Division 40 — Capital allowances / Operative provisions / section 40-50 Assets for which you deduct under another Subdivision / subsection (1)"
+    },
+    {
+      "id": "tax_depreciation_software_pool",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "In-house software allocated to a software development pool cannot also be deducted or depreciated under this Subdivision.",
+      "boolean_inputs": [
+        "inHouseSoftware",
+        "allocatedToDevelopmentPool"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "inHouseSoftware"
+          },
+          {
+            "var": "allocatedToDevelopmentPool"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "40-50",
+      "provision_key": "v3:46ab7fc952df6f800bf1dab74b0eb5268cb0e1548f552e67ba8a1a72f1cb7557",
+      "extractor_version": 5,
+      "excerpt_sha256": "d4c22e5e6028d2555fc23af83aaf94fad03c3797d4353fb31d26810191ba9bb9",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 10 — Capital allowances: rules about deductibility of capital expenditure / Division 40 — Capital allowances / Operative provisions / section 40-50 Assets for which you deduct under another Subdivision / subsection (2)"
+    },
+    {
+      "id": "tax_depreciation_car_method",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The cents-per-kilometre method for a car in an income year prevents a decline-in-value deduction for that year.",
+      "boolean_inputs": [
+        "car",
+        "centsPerKilometreForYear"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "car"
+          },
+          {
+            "var": "centsPerKilometreForYear"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "40-55",
+      "provision_key": "v3:37f27e26f37f953bd3abd3f1a1b3aab5bca3c21eed03221b4f139ea813efad49",
+      "extractor_version": 5,
+      "excerpt_sha256": "09a24438dc20fb888b06ab11a55b8c8aeac7e395a14d2df150981eaf0a55a2cc",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 10 — Capital allowances: rules about deductibility of capital expenditure / Division 40 — Capital allowances / Operative provisions / section 40-55 Use of the “cents per kilometre” car expense deduction method"
+    },
+    {
+      "id": "tax_depreciation_start",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Start time is first use or installation ready for use for any purpose.",
+      "boolean_inputs": [
+        "firstUsed",
+        "installedReady"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "firstUsed"
+          },
+          {
+            "var": "installedReady"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "40-60",
+      "provision_key": "v3:bc3f7993b4956501657a7315fa80e5643924c750770169b96dc6409f562340de",
+      "extractor_version": 5,
+      "excerpt_sha256": "3568c4d67bf06c0d5fb52c3cfcc91d5984b1c85b2a4fc44ec3dfba2d7c996900",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 10 — Capital allowances: rules about deductibility of capital expenditure / Division 40 — Capital allowances / Operative provisions / section 40-60 When a depreciating asset starts to decline in value / subsection (2)"
+    },
+    {
+      "id": "tax_depreciation_restart",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A specified balancing adjustment event followed by renewed use gives a second start time when use resumes.",
+      "boolean_inputs": [
+        "balancingEvent295b",
+        "startsUsingAgain"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "balancingEvent295b"
+          },
+          {
+            "var": "startsUsingAgain"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "40-60",
+      "provision_key": "v3:bc3f7993b4956501657a7315fa80e5643924c750770169b96dc6409f562340de",
+      "extractor_version": 5,
+      "excerpt_sha256": "3568c4d67bf06c0d5fb52c3cfcc91d5984b1c85b2a4fc44ec3dfba2d7c996900",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 10 — Capital allowances: rules about deductibility of capital expenditure / Division 40 — Capital allowances / Operative provisions / section 40-60 When a depreciating asset starts to decline in value / subsection (3)"
     }
   ]
 }

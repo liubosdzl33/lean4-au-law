@@ -243,5 +243,12 @@
     "source_pins": "data/corporate_related_party_source.json",
     "model_path": "LeanAuLaw/Commonwealth/CorporateRelatedParty.lean",
     "label": "Related-party classification"
+  },
+  {
+    "source_key": "income-tax-assessment-act-1997",
+    "version_id": "C2026C00471",
+    "source_pins": "data/tax_depreciation_source.json",
+    "model_path": "LeanAuLaw/Commonwealth/TaxDepreciation.lean",
+    "label": "Capital allowances and depreciation"
   }
 ]

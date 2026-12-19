@@ -1,0 +1,81 @@
+{
+  "drafts_sha256": "7de0d460353a2978712f8a24ae5f671307b7b80a1e739ca9a2d7ce365c6571c8",
+  "model_sha256": "4264f70f5df6811eebd8ca791a4498a589a7055e818f0dea9748c97bb823baf9",
+  "checks_sha256": "b22f4786ed70e7fd9506128ef503342e59d7b64e8abd8d1cf990e53632d4a934",
+  "comparisons": [
+    {
+      "section": "40-25_4",
+      "status": "compared",
+      "cases": 16,
+      "disagreements": 0,
+      "witnesses": [],
+      "usage": {
+        "attempts": 3,
+        "prompt_tokens": 1447,
+        "generated_tokens": 545,
+        "elapsed_ms": 7391.4800000000005,
+        "attempts_without_usage": 0
+      }
+    },
+    {
+      "section": "40-45_1",
+      "status": "compared",
+      "cases": 8,
+      "disagreements": 0,
+      "witnesses": [],
+      "usage": {
+        "attempts": 1,
+        "prompt_tokens": 351,
+        "generated_tokens": 211,
+        "elapsed_ms": 2499.56,
+        "attempts_without_usage": 0
+      }
+    },
+    {
+      "section": "40-50_2",
+      "status": "compared",
+      "cases": 4,
+      "disagreements": 0,
+      "witnesses": [],
+      "usage": {
+        "attempts": 1,
+        "prompt_tokens": 329,
+        "generated_tokens": 154,
+        "elapsed_ms": 1887.76,
+        "attempts_without_usage": 0
+      }
+    },
+    {
+      "section": "40-60_2",
+      "status": "compared",
+      "cases": 4,
+      "disagreements": 2,
+      "witnesses": [
+        {
+          "inputs": {
+            "first_used": false,
+            "installed_ready": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "first_used": true,
+            "installed_ready": false
+          },
+          "draft": false,
+          "model": true
+        }
+      ],
+      "usage": {
+        "attempts": 1,
+        "prompt_tokens": 333,
+        "generated_tokens": 124,
+        "elapsed_ms": 1372.4,
+        "attempts_without_usage": 0
+      }
+    }
+  ],
+  "limits": "Inputs are mapped positionally to the named reviewed screens. Drafts remain unreviewed and legal findings are supplied."
+}

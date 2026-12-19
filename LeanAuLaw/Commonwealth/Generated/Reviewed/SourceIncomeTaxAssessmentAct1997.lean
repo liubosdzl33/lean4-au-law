@@ -7618,6 +7618,414 @@ theorem tax_benefit_car_reimbursement_depends_on_providedToYou :
 theorem tax_benefit_car_reimbursement_rejecting_assignment :
     tax_benefit_car_reimbursement false false false = false := rfl
 
+/- Reviewed on 2026-12-19. The basic deduction concerns decline in value of a depreciating asset held at any time in the income year, subject to reductions and other rules.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 10 — Capital allowances: rules about deductibility of capital expenditure / Division 40 — Capital allowances / Operative provisions / section 40-25 Deducting amounts for depreciating assets / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 64a8b1ff48fe25d86c583a1654fdcbed112c083c3632372adc82925a0a46b775. -/
+def tax_depreciation_held (depreciatingAsset heldDuringYear : Bool) : Bool :=
+  (depreciatingAsset && heldDuringYear)
+theorem tax_depreciation_held_satisfying_assignment :
+    tax_depreciation_held true true = true := rfl
+theorem tax_depreciation_held_depends_on_depreciatingAsset :
+    (tax_depreciation_held false true = false) ∧
+      tax_depreciation_held true true = true := by constructor <;> rfl
+theorem tax_depreciation_held_depends_on_heldDuringYear :
+    (tax_depreciation_held true false = false) ∧
+      tax_depreciation_held true true = true := by constructor <;> rfl
+theorem tax_depreciation_held_rejecting_assignment :
+    tax_depreciation_held false false = false := rfl
+
+/- Reviewed on 2026-12-19. Reduce the deduction by decline attributable to use or installation ready for a non-taxable purpose, subject to subsection (5).
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 10 — Capital allowances: rules about deductibility of capital expenditure / Division 40 — Capital allowances / Operative provisions / section 40-25 Deducting amounts for depreciating assets / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 64a8b1ff48fe25d86c583a1654fdcbed112c083c3632372adc82925a0a46b775. -/
+def tax_depreciation_non_taxable (useOrReadyForNonTaxablePurpose : Bool) : Bool :=
+  useOrReadyForNonTaxablePurpose
+theorem tax_depreciation_non_taxable_satisfying_assignment :
+    tax_depreciation_non_taxable true = true := rfl
+theorem tax_depreciation_non_taxable_depends_on_useOrReadyForNonTaxablePurpose :
+    (tax_depreciation_non_taxable false = false) ∧
+      tax_depreciation_non_taxable true = true := by constructor <;> rfl
+theorem tax_depreciation_non_taxable_rejecting_assignment :
+    tax_depreciation_non_taxable false = false := rfl
+
+/- Reviewed on 2026-12-19. A further reduction concerns the part attributable to leisure facility use or readiness at a time when either specified condition holds, subject to subsection (5).
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 10 — Capital allowances: rules about deductibility of capital expenditure / Division 40 — Capital allowances / Operative provisions / section 40-25 Deducting amounts for depreciating assets / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 64a8b1ff48fe25d86c583a1654fdcbed112c083c3632372adc82925a0a46b775. -/
+def tax_depreciation_leisure (leisureFacility taxableUseOrReady notFringeBenefit notSpecifiedBusinessUse : Bool) : Bool :=
+  (leisureFacility && taxableUseOrReady && (notFringeBenefit || notSpecifiedBusinessUse))
+theorem tax_depreciation_leisure_satisfying_assignment :
+    tax_depreciation_leisure true true false true = true := rfl
+theorem tax_depreciation_leisure_depends_on_leisureFacility :
+    (tax_depreciation_leisure false true false true = false) ∧
+      tax_depreciation_leisure true true false true = true := by constructor <;> rfl
+theorem tax_depreciation_leisure_depends_on_taxableUseOrReady :
+    (tax_depreciation_leisure true false false true = false) ∧
+      tax_depreciation_leisure true true false true = true := by constructor <;> rfl
+theorem tax_depreciation_leisure_depends_on_notFringeBenefit :
+    (tax_depreciation_leisure true true false false = false) ∧
+      tax_depreciation_leisure true true true false = true := by constructor <;> rfl
+theorem tax_depreciation_leisure_depends_on_notSpecifiedBusinessUse :
+    (tax_depreciation_leisure true true false false = false) ∧
+      tax_depreciation_leisure true true false true = true := by constructor <;> rfl
+theorem tax_depreciation_leisure_rejecting_assignment :
+    tax_depreciation_leisure false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. Subsections (2)–(4) do not apply to a low-value pool asset; the deduction may continue after holding ceases under the Division.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 10 — Capital allowances: rules about deductibility of capital expenditure / Division 40 — Capital allowances / Operative provisions / section 40-25 Deducting amounts for depreciating assets / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 64a8b1ff48fe25d86c583a1654fdcbed112c083c3632372adc82925a0a46b775. -/
+def tax_depreciation_pool (allocatedLowValuePool : Bool) : Bool :=
+  allocatedLowValuePool
+theorem tax_depreciation_pool_satisfying_assignment :
+    tax_depreciation_pool true = true := rfl
+theorem tax_depreciation_pool_depends_on_allocatedLowValuePool :
+    (tax_depreciation_pool false = false) ∧
+      tax_depreciation_pool true = true := by constructor <;> rfl
+theorem tax_depreciation_pool_rejecting_assignment :
+    tax_depreciation_pool false = false := rfl
+
+/- Reviewed on 2026-12-19. These are taxable purposes subject to subsection (8) and other applicable provisions.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 10 — Capital allowances: rules about deductibility of capital expenditure / Division 40 — Capital allowances / Operative provisions / section 40-25 Deducting amounts for depreciating assets / subsection (7).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 64a8b1ff48fe25d86c583a1654fdcbed112c083c3632372adc82925a0a46b775. -/
+def tax_depreciation_purpose (assessableIncomePurpose explorationPurpose rehabilitationPurpose environmentalProtection : Bool) : Bool :=
+  (assessableIncomePurpose || explorationPurpose || rehabilitationPurpose || environmentalProtection)
+theorem tax_depreciation_purpose_satisfying_assignment :
+    tax_depreciation_purpose false false false true = true := rfl
+theorem tax_depreciation_purpose_depends_on_assessableIncomePurpose :
+    (tax_depreciation_purpose false false false false = false) ∧
+      tax_depreciation_purpose true false false false = true := by constructor <;> rfl
+theorem tax_depreciation_purpose_depends_on_explorationPurpose :
+    (tax_depreciation_purpose false false false false = false) ∧
+      tax_depreciation_purpose false true false false = true := by constructor <;> rfl
+theorem tax_depreciation_purpose_depends_on_rehabilitationPurpose :
+    (tax_depreciation_purpose false false false false = false) ∧
+      tax_depreciation_purpose false false true false = true := by constructor <;> rfl
+theorem tax_depreciation_purpose_depends_on_environmentalProtection :
+    (tax_depreciation_purpose false false false false = false) ∧
+      tax_depreciation_purpose false false false true = true := by constructor <;> rfl
+theorem tax_depreciation_purpose_rejecting_assignment :
+    tax_depreciation_purpose false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. Where Division 250 applies and section 250-150 does not, the asset is taken not to be used for a taxable purpose.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 10 — Capital allowances: rules about deductibility of capital expenditure / Division 40 — Capital allowances / Operative provisions / section 40-25 Deducting amounts for depreciating assets / subsection (8).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 64a8b1ff48fe25d86c583a1654fdcbed112c083c3632372adc82925a0a46b775. -/
+def tax_depreciation_division250_full (division250Applies section250150Applies : Bool) : Bool :=
+  (division250Applies && (!section250150Applies))
+theorem tax_depreciation_division250_full_satisfying_assignment :
+    tax_depreciation_division250_full true false = true := rfl
+theorem tax_depreciation_division250_full_depends_on_division250Applies :
+    (tax_depreciation_division250_full false false = false) ∧
+      tax_depreciation_division250_full true false = true := by constructor <;> rfl
+theorem tax_depreciation_division250_full_depends_on_section250150Applies :
+    (tax_depreciation_division250_full true false = true) ∧
+      tax_depreciation_division250_full true true = false := by constructor <;> rfl
+theorem tax_depreciation_division250_full_rejecting_assignment :
+    tax_depreciation_division250_full false false = false := rfl
+
+/- Reviewed on 2026-12-19. Where section 250-150 applies, the non-taxable extent is the disallowed capital allowance percentage.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 10 — Capital allowances: rules about deductibility of capital expenditure / Division 40 — Capital allowances / Operative provisions / section 40-25 Deducting amounts for depreciating assets / subsection (8).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 64a8b1ff48fe25d86c583a1654fdcbed112c083c3632372adc82925a0a46b775. -/
+def tax_depreciation_division250_part (division250Applies section250150Applies : Bool) : Bool :=
+  (division250Applies && section250150Applies)
+theorem tax_depreciation_division250_part_satisfying_assignment :
+    tax_depreciation_division250_part true true = true := rfl
+theorem tax_depreciation_division250_part_depends_on_division250Applies :
+    (tax_depreciation_division250_part false true = false) ∧
+      tax_depreciation_division250_part true true = true := by constructor <;> rfl
+theorem tax_depreciation_division250_part_depends_on_section250150Applies :
+    (tax_depreciation_division250_part true false = false) ∧
+      tax_depreciation_division250_part true true = true := by constructor <;> rfl
+theorem tax_depreciation_division250_part_rejecting_assignment :
+    tax_depreciation_division250_part false false = false := rfl
+
+/- Reviewed on 2026-12-19. An asset needs limited effective life and expected decline, excluding land, trading stock and intangibles except those in subsection (2).
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 10 — Capital allowances: rules about deductibility of capital expenditure / Division 40 — Capital allowances / Operative provisions / section 40-30 What a depreciating asset is / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 9d0152c90f104ad49a2bb269f38e4dfa4e07f1f98bd4bb84e2bebb10e57a468f. -/
+def tax_depreciation_asset (limitedEffectiveLife expectedDecline land tradingStock intangible listedIntangible : Bool) : Bool :=
+  (limitedEffectiveLife && expectedDecline && (!(land || tradingStock)) && ((!intangible) || listedIntangible))
+theorem tax_depreciation_asset_satisfying_assignment :
+    tax_depreciation_asset true true false false false false = true := rfl
+theorem tax_depreciation_asset_depends_on_limitedEffectiveLife :
+    (tax_depreciation_asset false true false false false false = false) ∧
+      tax_depreciation_asset true true false false false false = true := by constructor <;> rfl
+theorem tax_depreciation_asset_depends_on_expectedDecline :
+    (tax_depreciation_asset true false false false false false = false) ∧
+      tax_depreciation_asset true true false false false false = true := by constructor <;> rfl
+theorem tax_depreciation_asset_depends_on_land :
+    (tax_depreciation_asset true true false false false false = true) ∧
+      tax_depreciation_asset true true true false false false = false := by constructor <;> rfl
+theorem tax_depreciation_asset_depends_on_tradingStock :
+    (tax_depreciation_asset true true false false false false = true) ∧
+      tax_depreciation_asset true true false true false false = false := by constructor <;> rfl
+theorem tax_depreciation_asset_depends_on_intangible :
+    (tax_depreciation_asset true true false false false false = true) ∧
+      tax_depreciation_asset true true false false true false = false := by constructor <;> rfl
+theorem tax_depreciation_asset_depends_on_listedIntangible :
+    (tax_depreciation_asset true true false false true false = false) ∧
+      tax_depreciation_asset true true false false true true = true := by constructor <;> rfl
+theorem tax_depreciation_asset_rejecting_assignment :
+    tax_depreciation_asset false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The listed intangible categories qualify if not trading stock. Their legal classification is supplied.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 10 — Capital allowances: rules about deductibility of capital expenditure / Division 40 — Capital allowances / Operative provisions / section 40-30 What a depreciating asset is / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 9d0152c90f104ad49a2bb269f38e4dfa4e07f1f98bd4bb84e2bebb10e57a468f. -/
+def tax_depreciation_intangible (listedIntangible tradingStock : Bool) : Bool :=
+  (listedIntangible && (!tradingStock))
+theorem tax_depreciation_intangible_satisfying_assignment :
+    tax_depreciation_intangible true false = true := rfl
+theorem tax_depreciation_intangible_depends_on_listedIntangible :
+    (tax_depreciation_intangible false false = false) ∧
+      tax_depreciation_intangible true false = true := by constructor <;> rfl
+theorem tax_depreciation_intangible_depends_on_tradingStock :
+    (tax_depreciation_intangible true false = true) ∧
+      tax_depreciation_intangible true true = false := by constructor <;> rfl
+theorem tax_depreciation_intangible_rejecting_assignment :
+    tax_depreciation_intangible false false = false := rfl
+
+/- Reviewed on 2026-12-19. The Division treats an improvement or fixture as separate from land, whether removable or not. Asset status remains a separate question.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 10 — Capital allowances: rules about deductibility of capital expenditure / Division 40 — Capital allowances / Operative provisions / section 40-30 What a depreciating asset is / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 9d0152c90f104ad49a2bb269f38e4dfa4e07f1f98bd4bb84e2bebb10e57a468f. -/
+def tax_depreciation_separate (improvementToLand fixtureOnLand : Bool) : Bool :=
+  (improvementToLand || fixtureOnLand)
+theorem tax_depreciation_separate_satisfying_assignment :
+    tax_depreciation_separate false true = true := rfl
+theorem tax_depreciation_separate_depends_on_improvementToLand :
+    (tax_depreciation_separate false false = false) ∧
+      tax_depreciation_separate true false = true := by constructor <;> rfl
+theorem tax_depreciation_separate_depends_on_fixtureOnLand :
+    (tax_depreciation_separate false false = false) ∧
+      tax_depreciation_separate false true = true := by constructor <;> rfl
+theorem tax_depreciation_separate_rejecting_assignment :
+    tax_depreciation_separate false false = false := rfl
+
+/- Reviewed on 2026-12-19. A renewal or extension of a depreciating right is treated as a continuation of the original right.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 10 — Capital allowances: rules about deductibility of capital expenditure / Division 40 — Capital allowances / Operative provisions / section 40-30 What a depreciating asset is / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 9d0152c90f104ad49a2bb269f38e4dfa4e07f1f98bd4bb84e2bebb10e57a468f. -/
+def tax_depreciation_renewal (renewalOrExtensionOfDepreciatingRight : Bool) : Bool :=
+  renewalOrExtensionOfDepreciatingRight
+theorem tax_depreciation_renewal_satisfying_assignment :
+    tax_depreciation_renewal true = true := rfl
+theorem tax_depreciation_renewal_depends_on_renewalOrExtensionOfDepreciatingRight :
+    (tax_depreciation_renewal false = false) ∧
+      tax_depreciation_renewal true = true := by constructor <;> rfl
+theorem tax_depreciation_renewal_rejecting_assignment :
+    tax_depreciation_renewal false = false := rfl
+
+/- Reviewed on 2026-12-19. For a jointly held depreciating asset the Division applies as if the taxpayer’s interest were the underlying asset.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 10 — Capital allowances: rules about deductibility of capital expenditure / Division 40 — Capital allowances / Operative provisions / section 40-35 Jointly held depreciating assets / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: bafaa0f6360eaec124449a6513052ac80e06794d0ee50f9eee10bc1b66b43746. -/
+def tax_depreciation_joint (depreciatingAsset heldByYou heldByOthers : Bool) : Bool :=
+  (depreciatingAsset && heldByYou && heldByOthers)
+theorem tax_depreciation_joint_satisfying_assignment :
+    tax_depreciation_joint true true true = true := rfl
+theorem tax_depreciation_joint_depends_on_depreciatingAsset :
+    (tax_depreciation_joint false true true = false) ∧
+      tax_depreciation_joint true true true = true := by constructor <;> rfl
+theorem tax_depreciation_joint_depends_on_heldByYou :
+    (tax_depreciation_joint true false true = false) ∧
+      tax_depreciation_joint true true true = true := by constructor <;> rfl
+theorem tax_depreciation_joint_depends_on_heldByOthers :
+    (tax_depreciation_joint true true false = false) ∧
+      tax_depreciation_joint true true true = true := by constructor <;> rfl
+theorem tax_depreciation_joint_rejecting_assignment :
+    tax_depreciation_joint false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The Division does not apply to an eligible work-related item where the employer benefit is an expense payment or property benefit.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 10 — Capital allowances: rules about deductibility of capital expenditure / Division 40 — Capital allowances / Operative provisions / section 40-45 Assets to which this Division does not apply / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 4657aed5d8377483302866f54c0e10d699f10c76adcc3cec9f5f4e38c17f3433. -/
+def tax_depreciation_work_item (eligibleWorkItem expensePaymentBenefit propertyBenefit : Bool) : Bool :=
+  (eligibleWorkItem && (expensePaymentBenefit || propertyBenefit))
+theorem tax_depreciation_work_item_satisfying_assignment :
+    tax_depreciation_work_item true false true = true := rfl
+theorem tax_depreciation_work_item_depends_on_eligibleWorkItem :
+    (tax_depreciation_work_item false false true = false) ∧
+      tax_depreciation_work_item true false true = true := by constructor <;> rfl
+theorem tax_depreciation_work_item_depends_on_expensePaymentBenefit :
+    (tax_depreciation_work_item true false false = false) ∧
+      tax_depreciation_work_item true true false = true := by constructor <;> rfl
+theorem tax_depreciation_work_item_depends_on_propertyBenefit :
+    (tax_depreciation_work_item true false false = false) ∧
+      tax_depreciation_work_item true false true = true := by constructor <;> rfl
+theorem tax_depreciation_work_item_rejecting_assignment :
+    tax_depreciation_work_item false false false = false := rfl
+
+/- Reviewed on 2026-12-19. Capital works deductible under Division 43, or deductible but for the specified date or relevant-use conditions, are excluded.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 10 — Capital allowances: rules about deductibility of capital expenditure / Division 40 — Capital allowances / Operative provisions / section 40-45 Assets to which this Division does not apply / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 4657aed5d8377483302866f54c0e10d699f10c76adcc3cec9f5f4e38c17f3433. -/
+def tax_depreciation_capital_works (deductibleUnder43 wouldDeductButForDate wouldDeductIfRelevantUse : Bool) : Bool :=
+  (deductibleUnder43 || wouldDeductButForDate || wouldDeductIfRelevantUse)
+theorem tax_depreciation_capital_works_satisfying_assignment :
+    tax_depreciation_capital_works false false true = true := rfl
+theorem tax_depreciation_capital_works_depends_on_deductibleUnder43 :
+    (tax_depreciation_capital_works false false false = false) ∧
+      tax_depreciation_capital_works true false false = true := by constructor <;> rfl
+theorem tax_depreciation_capital_works_depends_on_wouldDeductButForDate :
+    (tax_depreciation_capital_works false false false = false) ∧
+      tax_depreciation_capital_works false true false = true := by constructor <;> rfl
+theorem tax_depreciation_capital_works_depends_on_wouldDeductIfRelevantUse :
+    (tax_depreciation_capital_works false false false = false) ∧
+      tax_depreciation_capital_works false false true = true := by constructor <;> rfl
+theorem tax_depreciation_capital_works_rejecting_assignment :
+    tax_depreciation_capital_works false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The Division excludes specified film assets deducted or deductible by the taxpayer or another taxpayer under former Division 10BA or 10B.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 10 — Capital allowances: rules about deductibility of capital expenditure / Division 40 — Capital allowances / Operative provisions / section 40-45 Assets to which this Division does not apply / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 4657aed5d8377483302866f54c0e10d699f10c76adcc3cec9f5f4e38c17f3433. -/
+def tax_depreciation_film (deductedOrDeductible10BA deductedOrDeductible10B relatesToAustralianFilmCopyright : Bool) : Bool :=
+  (deductedOrDeductible10BA || (deductedOrDeductible10B && relatesToAustralianFilmCopyright))
+theorem tax_depreciation_film_satisfying_assignment :
+    tax_depreciation_film false true true = true := rfl
+theorem tax_depreciation_film_depends_on_deductedOrDeductible10BA :
+    (tax_depreciation_film false false false = false) ∧
+      tax_depreciation_film true false false = true := by constructor <;> rfl
+theorem tax_depreciation_film_depends_on_deductedOrDeductible10B :
+    (tax_depreciation_film false false true = false) ∧
+      tax_depreciation_film false true true = true := by constructor <;> rfl
+theorem tax_depreciation_film_depends_on_relatesToAustralianFilmCopyright :
+    (tax_depreciation_film false true false = false) ∧
+      tax_depreciation_film false true true = true := by constructor <;> rfl
+theorem tax_depreciation_film_rejecting_assignment :
+    tax_depreciation_film false false false = false := rfl
+
+/- Reviewed on 2026-12-19. For qualifying film copyright, the asset cost is reduced by the section 376-55 offset.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 10 — Capital allowances: rules about deductibility of capital expenditure / Division 40 — Capital allowances / Operative provisions / section 40-45 Assets to which this Division does not apply / subsection (6).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 4657aed5d8377483302866f54c0e10d699f10c76adcc3cec9f5f4e38c17f3433. -/
+def tax_depreciation_film_offset (filmCopyright companyEntitled37655 : Bool) : Bool :=
+  (filmCopyright && companyEntitled37655)
+theorem tax_depreciation_film_offset_satisfying_assignment :
+    tax_depreciation_film_offset true true = true := rfl
+theorem tax_depreciation_film_offset_depends_on_filmCopyright :
+    (tax_depreciation_film_offset false true = false) ∧
+      tax_depreciation_film_offset true true = true := by constructor <;> rfl
+theorem tax_depreciation_film_offset_depends_on_companyEntitled37655 :
+    (tax_depreciation_film_offset true false = false) ∧
+      tax_depreciation_film_offset true true = true := by constructor <;> rfl
+theorem tax_depreciation_film_offset_rejecting_assignment :
+    tax_depreciation_film_offset false false = false := rfl
+
+/- Reviewed on 2026-12-19. A deduction or entitlement by the taxpayer or another taxpayer under the listed subdivisions prevents a deduction or decline calculation under this Subdivision.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 10 — Capital allowances: rules about deductibility of capital expenditure / Division 40 — Capital allowances / Operative provisions / section 40-50 Assets for which you deduct under another Subdivision / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: d4c22e5e6028d2555fc23af83aaf94fad03c3797d4353fb31d26810191ba9bb9. -/
+def tax_depreciation_other_subdivision (deductedOrDeductible40F deductedOrDeductible40G deductedOrDeductible40J : Bool) : Bool :=
+  (deductedOrDeductible40F || deductedOrDeductible40G || deductedOrDeductible40J)
+theorem tax_depreciation_other_subdivision_satisfying_assignment :
+    tax_depreciation_other_subdivision false false true = true := rfl
+theorem tax_depreciation_other_subdivision_depends_on_deductedOrDeductible40F :
+    (tax_depreciation_other_subdivision false false false = false) ∧
+      tax_depreciation_other_subdivision true false false = true := by constructor <;> rfl
+theorem tax_depreciation_other_subdivision_depends_on_deductedOrDeductible40G :
+    (tax_depreciation_other_subdivision false false false = false) ∧
+      tax_depreciation_other_subdivision false true false = true := by constructor <;> rfl
+theorem tax_depreciation_other_subdivision_depends_on_deductedOrDeductible40J :
+    (tax_depreciation_other_subdivision false false false = false) ∧
+      tax_depreciation_other_subdivision false false true = true := by constructor <;> rfl
+theorem tax_depreciation_other_subdivision_rejecting_assignment :
+    tax_depreciation_other_subdivision false false false = false := rfl
+
+/- Reviewed on 2026-12-19. In-house software allocated to a software development pool cannot also be deducted or depreciated under this Subdivision.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 10 — Capital allowances: rules about deductibility of capital expenditure / Division 40 — Capital allowances / Operative provisions / section 40-50 Assets for which you deduct under another Subdivision / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: d4c22e5e6028d2555fc23af83aaf94fad03c3797d4353fb31d26810191ba9bb9. -/
+def tax_depreciation_software_pool (inHouseSoftware allocatedToDevelopmentPool : Bool) : Bool :=
+  (inHouseSoftware && allocatedToDevelopmentPool)
+theorem tax_depreciation_software_pool_satisfying_assignment :
+    tax_depreciation_software_pool true true = true := rfl
+theorem tax_depreciation_software_pool_depends_on_inHouseSoftware :
+    (tax_depreciation_software_pool false true = false) ∧
+      tax_depreciation_software_pool true true = true := by constructor <;> rfl
+theorem tax_depreciation_software_pool_depends_on_allocatedToDevelopmentPool :
+    (tax_depreciation_software_pool true false = false) ∧
+      tax_depreciation_software_pool true true = true := by constructor <;> rfl
+theorem tax_depreciation_software_pool_rejecting_assignment :
+    tax_depreciation_software_pool false false = false := rfl
+
+/- Reviewed on 2026-12-19. The cents-per-kilometre method for a car in an income year prevents a decline-in-value deduction for that year.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 10 — Capital allowances: rules about deductibility of capital expenditure / Division 40 — Capital allowances / Operative provisions / section 40-55 Use of the “cents per kilometre” car expense deduction method.
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 09a24438dc20fb888b06ab11a55b8c8aeac7e395a14d2df150981eaf0a55a2cc. -/
+def tax_depreciation_car_method (car centsPerKilometreForYear : Bool) : Bool :=
+  (car && centsPerKilometreForYear)
+theorem tax_depreciation_car_method_satisfying_assignment :
+    tax_depreciation_car_method true true = true := rfl
+theorem tax_depreciation_car_method_depends_on_car :
+    (tax_depreciation_car_method false true = false) ∧
+      tax_depreciation_car_method true true = true := by constructor <;> rfl
+theorem tax_depreciation_car_method_depends_on_centsPerKilometreForYear :
+    (tax_depreciation_car_method true false = false) ∧
+      tax_depreciation_car_method true true = true := by constructor <;> rfl
+theorem tax_depreciation_car_method_rejecting_assignment :
+    tax_depreciation_car_method false false = false := rfl
+
+/- Reviewed on 2026-12-19. Start time is first use or installation ready for use for any purpose.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 10 — Capital allowances: rules about deductibility of capital expenditure / Division 40 — Capital allowances / Operative provisions / section 40-60 When a depreciating asset starts to decline in value / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 3568c4d67bf06c0d5fb52c3cfcc91d5984b1c85b2a4fc44ec3dfba2d7c996900. -/
+def tax_depreciation_start (firstUsed installedReady : Bool) : Bool :=
+  (firstUsed || installedReady)
+theorem tax_depreciation_start_satisfying_assignment :
+    tax_depreciation_start false true = true := rfl
+theorem tax_depreciation_start_depends_on_firstUsed :
+    (tax_depreciation_start false false = false) ∧
+      tax_depreciation_start true false = true := by constructor <;> rfl
+theorem tax_depreciation_start_depends_on_installedReady :
+    (tax_depreciation_start false false = false) ∧
+      tax_depreciation_start false true = true := by constructor <;> rfl
+theorem tax_depreciation_start_rejecting_assignment :
+    tax_depreciation_start false false = false := rfl
+
+/- Reviewed on 2026-12-19. A specified balancing adjustment event followed by renewed use gives a second start time when use resumes.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 10 — Capital allowances: rules about deductibility of capital expenditure / Division 40 — Capital allowances / Operative provisions / section 40-60 When a depreciating asset starts to decline in value / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 3568c4d67bf06c0d5fb52c3cfcc91d5984b1c85b2a4fc44ec3dfba2d7c996900. -/
+def tax_depreciation_restart (balancingEvent295b startsUsingAgain : Bool) : Bool :=
+  (balancingEvent295b && startsUsingAgain)
+theorem tax_depreciation_restart_satisfying_assignment :
+    tax_depreciation_restart true true = true := rfl
+theorem tax_depreciation_restart_depends_on_balancingEvent295b :
+    (tax_depreciation_restart false true = false) ∧
+      tax_depreciation_restart true true = true := by constructor <;> rfl
+theorem tax_depreciation_restart_depends_on_startsUsingAgain :
+    (tax_depreciation_restart true false = false) ∧
+      tax_depreciation_restart true true = true := by constructor <;> rfl
+theorem tax_depreciation_restart_rejecting_assignment :
+    tax_depreciation_restart false false = false := rfl
+
 def income_tax_assessment_act_1997_section_6_5_scope_residency_choices : List IncomeTaxResidency :=
   [IncomeTaxResidency.australianResident, IncomeTaxResidency.foreignResident]
 theorem income_tax_assessment_act_1997_section_6_5_scope_residency_choices_are_distinct : income_tax_assessment_act_1997_section_6_5_scope_residency_choices.Nodup := by decide
@@ -12037,5 +12445,257 @@ theorem tax_benefit_car_reimbursement_input_assignments_are_distinct : (booleanA
 theorem tax_benefit_car_reimbursement_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
 theorem tax_benefit_car_reimbursement_truth_table_true_count : booleanTrueCount tax_benefit_car_reimbursement_truth_table = 1 := by decide
 theorem tax_benefit_car_reimbursement_truth_table_false_count : booleanFalseCount tax_benefit_car_reimbursement_truth_table = 7 := by decide
+
+def tax_depreciation_held_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [depreciatingAsset, heldDuringYear] =>
+        tax_depreciation_held depreciatingAsset heldDuringYear
+    | _ => false)
+theorem tax_depreciation_held_truth_table_row_count : tax_depreciation_held_truth_table.length = 4 := by simp [tax_depreciation_held_truth_table, booleanAssignments_length]
+theorem tax_depreciation_held_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem tax_depreciation_held_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem tax_depreciation_held_truth_table_true_count : booleanTrueCount tax_depreciation_held_truth_table = 1 := by decide
+theorem tax_depreciation_held_truth_table_false_count : booleanFalseCount tax_depreciation_held_truth_table = 3 := by decide
+
+def tax_depreciation_non_taxable_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [useOrReadyForNonTaxablePurpose] =>
+        tax_depreciation_non_taxable useOrReadyForNonTaxablePurpose
+    | _ => false)
+theorem tax_depreciation_non_taxable_truth_table_row_count : tax_depreciation_non_taxable_truth_table.length = 2 := by simp [tax_depreciation_non_taxable_truth_table, booleanAssignments_length]
+theorem tax_depreciation_non_taxable_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem tax_depreciation_non_taxable_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem tax_depreciation_non_taxable_truth_table_true_count : booleanTrueCount tax_depreciation_non_taxable_truth_table = 1 := by decide
+theorem tax_depreciation_non_taxable_truth_table_false_count : booleanFalseCount tax_depreciation_non_taxable_truth_table = 1 := by decide
+
+def tax_depreciation_leisure_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [leisureFacility, taxableUseOrReady, notFringeBenefit, notSpecifiedBusinessUse] =>
+        tax_depreciation_leisure leisureFacility taxableUseOrReady notFringeBenefit notSpecifiedBusinessUse
+    | _ => false)
+theorem tax_depreciation_leisure_truth_table_row_count : tax_depreciation_leisure_truth_table.length = 16 := by simp [tax_depreciation_leisure_truth_table, booleanAssignments_length]
+theorem tax_depreciation_leisure_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem tax_depreciation_leisure_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem tax_depreciation_leisure_truth_table_true_count : booleanTrueCount tax_depreciation_leisure_truth_table = 3 := by decide
+theorem tax_depreciation_leisure_truth_table_false_count : booleanFalseCount tax_depreciation_leisure_truth_table = 13 := by decide
+
+def tax_depreciation_pool_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [allocatedLowValuePool] =>
+        tax_depreciation_pool allocatedLowValuePool
+    | _ => false)
+theorem tax_depreciation_pool_truth_table_row_count : tax_depreciation_pool_truth_table.length = 2 := by simp [tax_depreciation_pool_truth_table, booleanAssignments_length]
+theorem tax_depreciation_pool_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem tax_depreciation_pool_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem tax_depreciation_pool_truth_table_true_count : booleanTrueCount tax_depreciation_pool_truth_table = 1 := by decide
+theorem tax_depreciation_pool_truth_table_false_count : booleanFalseCount tax_depreciation_pool_truth_table = 1 := by decide
+
+def tax_depreciation_purpose_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [assessableIncomePurpose, explorationPurpose, rehabilitationPurpose, environmentalProtection] =>
+        tax_depreciation_purpose assessableIncomePurpose explorationPurpose rehabilitationPurpose environmentalProtection
+    | _ => false)
+theorem tax_depreciation_purpose_truth_table_row_count : tax_depreciation_purpose_truth_table.length = 16 := by simp [tax_depreciation_purpose_truth_table, booleanAssignments_length]
+theorem tax_depreciation_purpose_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem tax_depreciation_purpose_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem tax_depreciation_purpose_truth_table_true_count : booleanTrueCount tax_depreciation_purpose_truth_table = 15 := by decide
+theorem tax_depreciation_purpose_truth_table_false_count : booleanFalseCount tax_depreciation_purpose_truth_table = 1 := by decide
+
+def tax_depreciation_division250_full_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [division250Applies, section250150Applies] =>
+        tax_depreciation_division250_full division250Applies section250150Applies
+    | _ => false)
+theorem tax_depreciation_division250_full_truth_table_row_count : tax_depreciation_division250_full_truth_table.length = 4 := by simp [tax_depreciation_division250_full_truth_table, booleanAssignments_length]
+theorem tax_depreciation_division250_full_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem tax_depreciation_division250_full_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem tax_depreciation_division250_full_truth_table_true_count : booleanTrueCount tax_depreciation_division250_full_truth_table = 1 := by decide
+theorem tax_depreciation_division250_full_truth_table_false_count : booleanFalseCount tax_depreciation_division250_full_truth_table = 3 := by decide
+
+def tax_depreciation_division250_part_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [division250Applies, section250150Applies] =>
+        tax_depreciation_division250_part division250Applies section250150Applies
+    | _ => false)
+theorem tax_depreciation_division250_part_truth_table_row_count : tax_depreciation_division250_part_truth_table.length = 4 := by simp [tax_depreciation_division250_part_truth_table, booleanAssignments_length]
+theorem tax_depreciation_division250_part_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem tax_depreciation_division250_part_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem tax_depreciation_division250_part_truth_table_true_count : booleanTrueCount tax_depreciation_division250_part_truth_table = 1 := by decide
+theorem tax_depreciation_division250_part_truth_table_false_count : booleanFalseCount tax_depreciation_division250_part_truth_table = 3 := by decide
+
+def tax_depreciation_asset_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [limitedEffectiveLife, expectedDecline, land, tradingStock, intangible, listedIntangible] =>
+        tax_depreciation_asset limitedEffectiveLife expectedDecline land tradingStock intangible listedIntangible
+    | _ => false)
+theorem tax_depreciation_asset_truth_table_row_count : tax_depreciation_asset_truth_table.length = 64 := by simp [tax_depreciation_asset_truth_table, booleanAssignments_length]
+theorem tax_depreciation_asset_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem tax_depreciation_asset_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem tax_depreciation_asset_truth_table_true_count : booleanTrueCount tax_depreciation_asset_truth_table = 3 := by decide
+theorem tax_depreciation_asset_truth_table_false_count : booleanFalseCount tax_depreciation_asset_truth_table = 61 := by decide
+
+def tax_depreciation_intangible_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [listedIntangible, tradingStock] =>
+        tax_depreciation_intangible listedIntangible tradingStock
+    | _ => false)
+theorem tax_depreciation_intangible_truth_table_row_count : tax_depreciation_intangible_truth_table.length = 4 := by simp [tax_depreciation_intangible_truth_table, booleanAssignments_length]
+theorem tax_depreciation_intangible_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem tax_depreciation_intangible_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem tax_depreciation_intangible_truth_table_true_count : booleanTrueCount tax_depreciation_intangible_truth_table = 1 := by decide
+theorem tax_depreciation_intangible_truth_table_false_count : booleanFalseCount tax_depreciation_intangible_truth_table = 3 := by decide
+
+def tax_depreciation_separate_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [improvementToLand, fixtureOnLand] =>
+        tax_depreciation_separate improvementToLand fixtureOnLand
+    | _ => false)
+theorem tax_depreciation_separate_truth_table_row_count : tax_depreciation_separate_truth_table.length = 4 := by simp [tax_depreciation_separate_truth_table, booleanAssignments_length]
+theorem tax_depreciation_separate_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem tax_depreciation_separate_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem tax_depreciation_separate_truth_table_true_count : booleanTrueCount tax_depreciation_separate_truth_table = 3 := by decide
+theorem tax_depreciation_separate_truth_table_false_count : booleanFalseCount tax_depreciation_separate_truth_table = 1 := by decide
+
+def tax_depreciation_renewal_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [renewalOrExtensionOfDepreciatingRight] =>
+        tax_depreciation_renewal renewalOrExtensionOfDepreciatingRight
+    | _ => false)
+theorem tax_depreciation_renewal_truth_table_row_count : tax_depreciation_renewal_truth_table.length = 2 := by simp [tax_depreciation_renewal_truth_table, booleanAssignments_length]
+theorem tax_depreciation_renewal_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem tax_depreciation_renewal_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem tax_depreciation_renewal_truth_table_true_count : booleanTrueCount tax_depreciation_renewal_truth_table = 1 := by decide
+theorem tax_depreciation_renewal_truth_table_false_count : booleanFalseCount tax_depreciation_renewal_truth_table = 1 := by decide
+
+def tax_depreciation_joint_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [depreciatingAsset, heldByYou, heldByOthers] =>
+        tax_depreciation_joint depreciatingAsset heldByYou heldByOthers
+    | _ => false)
+theorem tax_depreciation_joint_truth_table_row_count : tax_depreciation_joint_truth_table.length = 8 := by simp [tax_depreciation_joint_truth_table, booleanAssignments_length]
+theorem tax_depreciation_joint_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem tax_depreciation_joint_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem tax_depreciation_joint_truth_table_true_count : booleanTrueCount tax_depreciation_joint_truth_table = 1 := by decide
+theorem tax_depreciation_joint_truth_table_false_count : booleanFalseCount tax_depreciation_joint_truth_table = 7 := by decide
+
+def tax_depreciation_work_item_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [eligibleWorkItem, expensePaymentBenefit, propertyBenefit] =>
+        tax_depreciation_work_item eligibleWorkItem expensePaymentBenefit propertyBenefit
+    | _ => false)
+theorem tax_depreciation_work_item_truth_table_row_count : tax_depreciation_work_item_truth_table.length = 8 := by simp [tax_depreciation_work_item_truth_table, booleanAssignments_length]
+theorem tax_depreciation_work_item_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem tax_depreciation_work_item_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem tax_depreciation_work_item_truth_table_true_count : booleanTrueCount tax_depreciation_work_item_truth_table = 3 := by decide
+theorem tax_depreciation_work_item_truth_table_false_count : booleanFalseCount tax_depreciation_work_item_truth_table = 5 := by decide
+
+def tax_depreciation_capital_works_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [deductibleUnder43, wouldDeductButForDate, wouldDeductIfRelevantUse] =>
+        tax_depreciation_capital_works deductibleUnder43 wouldDeductButForDate wouldDeductIfRelevantUse
+    | _ => false)
+theorem tax_depreciation_capital_works_truth_table_row_count : tax_depreciation_capital_works_truth_table.length = 8 := by simp [tax_depreciation_capital_works_truth_table, booleanAssignments_length]
+theorem tax_depreciation_capital_works_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem tax_depreciation_capital_works_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem tax_depreciation_capital_works_truth_table_true_count : booleanTrueCount tax_depreciation_capital_works_truth_table = 7 := by decide
+theorem tax_depreciation_capital_works_truth_table_false_count : booleanFalseCount tax_depreciation_capital_works_truth_table = 1 := by decide
+
+def tax_depreciation_film_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [deductedOrDeductible10BA, deductedOrDeductible10B, relatesToAustralianFilmCopyright] =>
+        tax_depreciation_film deductedOrDeductible10BA deductedOrDeductible10B relatesToAustralianFilmCopyright
+    | _ => false)
+theorem tax_depreciation_film_truth_table_row_count : tax_depreciation_film_truth_table.length = 8 := by simp [tax_depreciation_film_truth_table, booleanAssignments_length]
+theorem tax_depreciation_film_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem tax_depreciation_film_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem tax_depreciation_film_truth_table_true_count : booleanTrueCount tax_depreciation_film_truth_table = 5 := by decide
+theorem tax_depreciation_film_truth_table_false_count : booleanFalseCount tax_depreciation_film_truth_table = 3 := by decide
+
+def tax_depreciation_film_offset_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [filmCopyright, companyEntitled37655] =>
+        tax_depreciation_film_offset filmCopyright companyEntitled37655
+    | _ => false)
+theorem tax_depreciation_film_offset_truth_table_row_count : tax_depreciation_film_offset_truth_table.length = 4 := by simp [tax_depreciation_film_offset_truth_table, booleanAssignments_length]
+theorem tax_depreciation_film_offset_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem tax_depreciation_film_offset_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem tax_depreciation_film_offset_truth_table_true_count : booleanTrueCount tax_depreciation_film_offset_truth_table = 1 := by decide
+theorem tax_depreciation_film_offset_truth_table_false_count : booleanFalseCount tax_depreciation_film_offset_truth_table = 3 := by decide
+
+def tax_depreciation_other_subdivision_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [deductedOrDeductible40F, deductedOrDeductible40G, deductedOrDeductible40J] =>
+        tax_depreciation_other_subdivision deductedOrDeductible40F deductedOrDeductible40G deductedOrDeductible40J
+    | _ => false)
+theorem tax_depreciation_other_subdivision_truth_table_row_count : tax_depreciation_other_subdivision_truth_table.length = 8 := by simp [tax_depreciation_other_subdivision_truth_table, booleanAssignments_length]
+theorem tax_depreciation_other_subdivision_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem tax_depreciation_other_subdivision_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem tax_depreciation_other_subdivision_truth_table_true_count : booleanTrueCount tax_depreciation_other_subdivision_truth_table = 7 := by decide
+theorem tax_depreciation_other_subdivision_truth_table_false_count : booleanFalseCount tax_depreciation_other_subdivision_truth_table = 1 := by decide
+
+def tax_depreciation_software_pool_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [inHouseSoftware, allocatedToDevelopmentPool] =>
+        tax_depreciation_software_pool inHouseSoftware allocatedToDevelopmentPool
+    | _ => false)
+theorem tax_depreciation_software_pool_truth_table_row_count : tax_depreciation_software_pool_truth_table.length = 4 := by simp [tax_depreciation_software_pool_truth_table, booleanAssignments_length]
+theorem tax_depreciation_software_pool_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem tax_depreciation_software_pool_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem tax_depreciation_software_pool_truth_table_true_count : booleanTrueCount tax_depreciation_software_pool_truth_table = 1 := by decide
+theorem tax_depreciation_software_pool_truth_table_false_count : booleanFalseCount tax_depreciation_software_pool_truth_table = 3 := by decide
+
+def tax_depreciation_car_method_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [car, centsPerKilometreForYear] =>
+        tax_depreciation_car_method car centsPerKilometreForYear
+    | _ => false)
+theorem tax_depreciation_car_method_truth_table_row_count : tax_depreciation_car_method_truth_table.length = 4 := by simp [tax_depreciation_car_method_truth_table, booleanAssignments_length]
+theorem tax_depreciation_car_method_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem tax_depreciation_car_method_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem tax_depreciation_car_method_truth_table_true_count : booleanTrueCount tax_depreciation_car_method_truth_table = 1 := by decide
+theorem tax_depreciation_car_method_truth_table_false_count : booleanFalseCount tax_depreciation_car_method_truth_table = 3 := by decide
+
+def tax_depreciation_start_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [firstUsed, installedReady] =>
+        tax_depreciation_start firstUsed installedReady
+    | _ => false)
+theorem tax_depreciation_start_truth_table_row_count : tax_depreciation_start_truth_table.length = 4 := by simp [tax_depreciation_start_truth_table, booleanAssignments_length]
+theorem tax_depreciation_start_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem tax_depreciation_start_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem tax_depreciation_start_truth_table_true_count : booleanTrueCount tax_depreciation_start_truth_table = 3 := by decide
+theorem tax_depreciation_start_truth_table_false_count : booleanFalseCount tax_depreciation_start_truth_table = 1 := by decide
+
+def tax_depreciation_restart_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [balancingEvent295b, startsUsingAgain] =>
+        tax_depreciation_restart balancingEvent295b startsUsingAgain
+    | _ => false)
+theorem tax_depreciation_restart_truth_table_row_count : tax_depreciation_restart_truth_table.length = 4 := by simp [tax_depreciation_restart_truth_table, booleanAssignments_length]
+theorem tax_depreciation_restart_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem tax_depreciation_restart_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem tax_depreciation_restart_truth_table_true_count : booleanTrueCount tax_depreciation_restart_truth_table = 1 := by decide
+theorem tax_depreciation_restart_truth_table_false_count : booleanFalseCount tax_depreciation_restart_truth_table = 3 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

@@ -1,0 +1,533 @@
+{
+  "config": {
+    "source_key": "income-tax-assessment-act-1997",
+    "version_id": "C2026C00471",
+    "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+    "model": "qwen3:8b",
+    "jobs": {
+      "40-25_4": {
+        "task": "When does the further leisure facility reduction apply?",
+        "inputs": [
+          "leisure_facility",
+          "taxable_use_or_ready",
+          "not_fringe_benefit",
+          "not_specified_business_use"
+        ]
+      },
+      "40-45_1": {
+        "task": "When does the work-related item exclusion apply?",
+        "inputs": [
+          "eligible_work_item",
+          "expense_payment_benefit",
+          "property_benefit"
+        ]
+      },
+      "40-50_2": {
+        "task": "When does the software development pool exclusion apply?",
+        "inputs": [
+          "in_house_software",
+          "allocated_to_development_pool"
+        ]
+      },
+      "40-60_2": {
+        "task": "What event establishes the start time of a depreciating asset?",
+        "inputs": [
+          "first_used",
+          "installed_ready"
+        ]
+      }
+    }
+  },
+  "drafts": {
+    "40-25_4": {
+      "binding": {
+        "section": "40-25",
+        "focus": "4",
+        "start": 1593,
+        "end": 2008,
+        "sha256": "8292b036147c134bd277f41d030938b1f5525ad310e6b1e78cbc5fd244585d4d"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2450.02,
+            "prompt_sha256": "f80c1475430459c62e762c66f03f2c5e4753d63dc4cc2949b58b31fff59a8405",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 407,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 179,
+            "load_duration_ns": 136165280,
+            "input_vocabulary": [
+              "leisure_facility",
+              "taxable_use_or_ready",
+              "not_fringe_benefit",
+              "not_specified_business_use"
+            ]
+          },
+          "error": "declare exactly the supplied inputs",
+          "candidate": {
+            "name": "leisure_facility_reduction_applies",
+            "meaning": "true means the further leisure facility reduction applies",
+            "inputs": [
+              "not_fringe_benefit",
+              "not_specified_business_use"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "not_fringe_benefit",
+                  "value": true
+                },
+                {
+                  "input": "not_specified_business_use",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3",
+            "limitations": [
+              "low-value pools exception not modeled",
+              "definition of 'leisure facility' not specified",
+              "definition of 'fringe benefit' not specified",
+              "definition of 'use in the course of business' not specified"
+            ]
+          }
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2259.84,
+            "prompt_sha256": "42a8fbc9842a2002c9954661d686c67ce03865b9c1c001622d932943ba897ac6",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 566,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 162,
+            "load_duration_ns": 136700808,
+            "input_vocabulary": [
+              "leisure_facility",
+              "taxable_use_or_ready",
+              "not_fringe_benefit",
+              "not_specified_business_use"
+            ]
+          },
+          "error": "declare exactly the supplied inputs",
+          "candidate": {
+            "name": "leisure_facility_reduction_applies",
+            "meaning": "true means the further leisure facility reduction applies",
+            "inputs": [
+              "not_fringe_benefit",
+              "not_specified_business_use",
+              "taxable_use_or_ready"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "not_fringe_benefit",
+                  "value": true
+                },
+                {
+                  "input": "not_specified_business_use",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "taxable_use_or_ready",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3",
+            "limitations": [
+              "low-value pools exception not modeled",
+              "definition of 'leisure facility' not specified",
+              "definition of 'fringe benefit' not specified",
+              "definition of 'use in the course of business' not specified"
+            ]
+          }
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2681.62,
+            "prompt_sha256": "58087946dc8666123e63369a21a59cf7355af36b5ba4208fcd99742b9fa121d4",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 474,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 204,
+            "load_duration_ns": 133622946,
+            "input_vocabulary": [
+              "leisure_facility",
+              "taxable_use_or_ready",
+              "not_fringe_benefit",
+              "not_specified_business_use"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "leisure_facility_reduction_applies",
+        "meaning": "true means the reduction applies when the conditions in subsection 4 are met",
+        "inputs": [
+          "leisure_facility",
+          "taxable_use_or_ready",
+          "not_fringe_benefit",
+          "not_specified_business_use"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "leisure_facility",
+              "value": true
+            },
+            {
+              "input": "taxable_use_or_ready",
+              "value": true
+            },
+            {
+              "input": "not_fringe_benefit",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "leisure_facility",
+              "value": true
+            },
+            {
+              "input": "taxable_use_or_ready",
+              "value": true
+            },
+            {
+              "input": "not_specified_business_use",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "exception for low-value pools not modeled",
+          "no modeling of 'installed ready for use' or 'use in the course of business'"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "leisure_facility"
+              },
+              {
+                "var": "taxable_use_or_ready"
+              },
+              {
+                "var": "not_fringe_benefit"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "leisure_facility"
+              },
+              {
+                "var": "taxable_use_or_ready"
+              },
+              {
+                "var": "not_specified_business_use"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 385,
+        "sha256": "3539673e1039520e792feacbda40f9dea6a1c2ed35e72e4ffb18a7d00f5b83d5",
+        "truth_table_rows": 16,
+        "true_rows": 3,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_leisure_facility_reduction_applies (arg_leisure_facility arg_taxable_use_or_ready arg_not_fringe_benefit arg_not_specified_business_use : Bool) : Bool :=\n  ((arg_leisure_facility && arg_taxable_use_or_ready && arg_not_fringe_benefit) || (arg_leisure_facility && arg_taxable_use_or_ready && arg_not_specified_business_use))\ntheorem candidate_leisure_facility_reduction_applies_has_true_case : candidate_leisure_facility_reduction_applies true true false true = true := by decide\ntheorem candidate_leisure_facility_reduction_applies_has_false_case : candidate_leisure_facility_reduction_applies false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "40-45_1": {
+      "binding": {
+        "section": "40-45",
+        "focus": "1",
+        "start": 81,
+        "end": 395,
+        "sha256": "8839e0959cfdfbf89ec6fee1c65514247aace05185d6cd3391dd87de57dc5562"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2499.56,
+            "prompt_sha256": "40224c2d3cd01a76f9b820f2918946d54e974174701461fbd405b26a0b129b5a",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 351,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 211,
+            "load_duration_ns": 137335044,
+            "input_vocabulary": [
+              "eligible_work_item",
+              "expense_payment_benefit",
+              "property_benefit"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "work_related_item_exclusion_applies",
+        "meaning": "true means the exclusion applies when the asset is an eligible work related item and the benefit is an expense payment benefit or a property benefit",
+        "inputs": [
+          "eligible_work_item",
+          "expense_payment_benefit",
+          "property_benefit"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "eligible_work_item",
+              "value": true
+            },
+            {
+              "input": "expense_payment_benefit",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "eligible_work_item",
+              "value": true
+            },
+            {
+              "input": "property_benefit",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "does not model the definition of 'eligible work related item' or 'relevant benefit'",
+          "does not model the interaction with section 58X of the Fringe Benefits Tax Assessment Act 1986"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "eligible_work_item"
+              },
+              {
+                "var": "expense_payment_benefit"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "eligible_work_item"
+              },
+              {
+                "var": "property_benefit"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 299,
+        "sha256": "95f10f3c1cacada0be0a98d24de85220592c49be86828182577bb87284c4d247",
+        "truth_table_rows": 8,
+        "true_rows": 3
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_work_related_item_exclusion_applies (arg_eligible_work_item arg_expense_payment_benefit arg_property_benefit : Bool) : Bool :=\n  ((arg_eligible_work_item && arg_expense_payment_benefit) || (arg_eligible_work_item && arg_property_benefit))\ntheorem candidate_work_related_item_exclusion_applies_has_true_case : candidate_work_related_item_exclusion_applies true false true = true := by decide\ntheorem candidate_work_related_item_exclusion_applies_has_false_case : candidate_work_related_item_exclusion_applies false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "40-50_2": {
+      "binding": {
+        "section": "40-50",
+        "focus": "2",
+        "start": 490,
+        "end": 710,
+        "sha256": "5d88d60c8b3552cb088916d84b483010bbd9b0b4c53727e91cbfb610d7f01a0b"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1887.76,
+            "prompt_sha256": "70673eaf78472d3525637b3648fc113bd60f496306080f0d855fccab1321213a",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 329,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 154,
+            "load_duration_ns": 134949502,
+            "input_vocabulary": [
+              "in_house_software",
+              "allocated_to_development_pool"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "software_development_pool_exclusion_applies",
+        "meaning": "true means the software development pool exclusion is applicable",
+        "inputs": [
+          "in_house_software",
+          "allocated_to_development_pool"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "in_house_software",
+              "value": true
+            },
+            {
+              "input": "allocated_to_development_pool",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "in_house_software",
+              "value": true
+            },
+            {
+              "input": "allocated_to_development_pool",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "the exclusion does not apply if the software is not in-house or not allocated to the development pool",
+          "the text does not address other potential conditions or exceptions"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "in_house_software"
+              },
+              {
+                "var": "allocated_to_development_pool"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "in_house_software"
+              },
+              {
+                "var": "allocated_to_development_pool"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 220,
+        "sha256": "5d88d60c8b3552cb088916d84b483010bbd9b0b4c53727e91cbfb610d7f01a0b",
+        "truth_table_rows": 4,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_software_development_pool_exclusion_applies (arg_in_house_software arg_allocated_to_development_pool : Bool) : Bool :=\n  ((arg_in_house_software && arg_allocated_to_development_pool) || (arg_in_house_software && arg_allocated_to_development_pool))\ntheorem candidate_software_development_pool_exclusion_applies_has_true_case : candidate_software_development_pool_exclusion_applies true true = true := by decide\ntheorem candidate_software_development_pool_exclusion_applies_has_false_case : candidate_software_development_pool_exclusion_applies false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "40-60_2": {
+      "binding": {
+        "section": "40-60",
+        "focus": "2",
+        "start": 161,
+        "end": 362,
+        "sha256": "75cc81a6990d91489bb16731b83808a9a3c166842d7398b4dba89b464397947b"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1372.4,
+            "prompt_sha256": "acbb2136f84fb0ecf38e9dec1e487b12827612088591e3403b4a66663864c4f9",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 333,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 124,
+            "load_duration_ns": 139586747,
+            "input_vocabulary": [
+              "first_used",
+              "installed_ready"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "start_time_established",
+        "meaning": "true means the start time of a depreciating asset is established by the event described in the condition",
+        "inputs": [
+          "first_used",
+          "installed_ready"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "first_used",
+              "value": true
+            },
+            {
+              "input": "installed_ready",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "previous_use_by_transition_entity",
+          "intent_of_use"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "first_used"
+          },
+          {
+            "var": "installed_ready"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 125,
+        "sha256": "1b994ce56892feba10b336bc9fda8c23897979e0ae06a4ee6ce62a6c18f2bd84",
+        "truth_table_rows": 4,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_start_time_established (arg_first_used arg_installed_ready : Bool) : Bool :=\n  (arg_first_used && arg_installed_ready)\ntheorem candidate_start_time_established_has_true_case : candidate_start_time_established true true = true := by decide\ntheorem candidate_start_time_established_has_false_case : candidate_start_time_established false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

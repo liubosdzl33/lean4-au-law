@@ -1,0 +1,79 @@
+{
+  "source_key": "income-tax-assessment-act-1997",
+  "version_id": "C2026C00471",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "provision": "40-50",
+  "provision_key": "v3:46ab7fc952df6f800bf1dab74b0eb5268cb0e1548f552e67ba8a1a72f1cb7557",
+  "provision_sha256": "d4c22e5e6028d2555fc23af83aaf94fad03c3797d4353fb31d26810191ba9bb9",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "40-50": {
+      "start": 0,
+      "end": 710,
+      "sha256": "d4c22e5e6028d2555fc23af83aaf94fad03c3797d4353fb31d26810191ba9bb9"
+    },
+    "40-50(1)": {
+      "start": 62,
+      "end": 489,
+      "sha256": "288e54840bff729fbad66430ef81b2945b426bb63b86a5a58111b58e8a8c4b76"
+    },
+    "40-50(2)": {
+      "start": 490,
+      "end": 710,
+      "sha256": "5d88d60c8b3552cb088916d84b483010bbd9b0b4c53727e91cbfb610d7f01a0b"
+    }
+  },
+  "rules": [
+    {
+      "id": "tax_depreciation_other_subdivision",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "deductedOrDeductible40F",
+        "deductedOrDeductible40G",
+        "deductedOrDeductible40J"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "deductedOrDeductible40F"
+          },
+          {
+            "var": "deductedOrDeductible40G"
+          },
+          {
+            "var": "deductedOrDeductible40J"
+          }
+        ]
+      },
+      "review_note": "A deduction or entitlement by the taxpayer or another taxpayer under the listed subdivisions prevents a deduction or decline calculation under this Subdivision.",
+      "passage_ids": [
+        "40-50(1)"
+      ]
+    },
+    {
+      "id": "tax_depreciation_software_pool",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "inHouseSoftware",
+        "allocatedToDevelopmentPool"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "inHouseSoftware"
+          },
+          {
+            "var": "allocatedToDevelopmentPool"
+          }
+        ]
+      },
+      "review_note": "In-house software allocated to a software development pool cannot also be deducted or depreciated under this Subdivision.",
+      "passage_ids": [
+        "40-50(2)"
+      ]
+    }
+  ]
+}

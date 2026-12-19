@@ -1,0 +1,168 @@
+{
+  "source_key": "income-tax-assessment-act-1997",
+  "version_id": "C2026C00471",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "provision": "40-30",
+  "provision_key": "v3:1db01cf6379293b63950c039d91ac0e79ae8c2e7a4228952617abbb0d4a083d2",
+  "provision_sha256": "9d0152c90f104ad49a2bb269f38e4dfa4e07f1f98bd4bb84e2bebb10e57a468f",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "40-30": {
+      "start": 0,
+      "end": 2590,
+      "sha256": "9d0152c90f104ad49a2bb269f38e4dfa4e07f1f98bd4bb84e2bebb10e57a468f"
+    },
+    "40-30(1)": {
+      "start": 37,
+      "end": 309,
+      "sha256": "94e5570f1e9bec2c7115828fd9a555c7fa1b6d0c006c74edc5bef49482184803"
+    },
+    "40-30(2)": {
+      "start": 310,
+      "end": 640,
+      "sha256": "a8c43e7afa45aacf6052721118de82ec932ba947ee519769f3e9415f9c78c5d9"
+    },
+    "40-30(3)": {
+      "start": 641,
+      "end": 1074,
+      "sha256": "ba23e5c8a1b90d40ae8d9b258b5e3777e61cad9165d1167546eb187dfa10d3d1"
+    },
+    "40-30(4)": {
+      "start": 1075,
+      "end": 1675,
+      "sha256": "64613ed0b28e9dc610b5c681cde84d4906b74f707f39120119f690d919e4ac27"
+    },
+    "40-30(5)": {
+      "start": 1676,
+      "end": 1843,
+      "sha256": "3b5d242b31d8a685f369364462b4b70f9618484a78bbfda91e789d1c3ba730fa"
+    },
+    "40-30(6)": {
+      "start": 1844,
+      "end": 2418,
+      "sha256": "0d295dea7e0b98c001ee743c8115b6f35167d4f7648974b39a6acb4911e083e9"
+    },
+    "40-30(7)": {
+      "start": 2419,
+      "end": 2590,
+      "sha256": "38da53f5ef061bec6d4c2bd8fb1e70f64834824e64733a05cfa24d12efd2bf73"
+    }
+  },
+  "rules": [
+    {
+      "id": "tax_depreciation_asset",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "limitedEffectiveLife",
+        "expectedDecline",
+        "land",
+        "tradingStock",
+        "intangible",
+        "listedIntangible"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "limitedEffectiveLife"
+          },
+          {
+            "var": "expectedDecline"
+          },
+          {
+            "not": {
+              "or": [
+                {
+                  "var": "land"
+                },
+                {
+                  "var": "tradingStock"
+                }
+              ]
+            }
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "intangible"
+                }
+              },
+              {
+                "var": "listedIntangible"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "An asset needs limited effective life and expected decline, excluding land, trading stock and intangibles except those in subsection (2).",
+      "passage_ids": [
+        "40-30(1)"
+      ]
+    },
+    {
+      "id": "tax_depreciation_intangible",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "listedIntangible",
+        "tradingStock"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "listedIntangible"
+          },
+          {
+            "not": {
+              "var": "tradingStock"
+            }
+          }
+        ]
+      },
+      "review_note": "The listed intangible categories qualify if not trading stock. Their legal classification is supplied.",
+      "passage_ids": [
+        "40-30(2)"
+      ]
+    },
+    {
+      "id": "tax_depreciation_separate",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "improvementToLand",
+        "fixtureOnLand"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "improvementToLand"
+          },
+          {
+            "var": "fixtureOnLand"
+          }
+        ]
+      },
+      "review_note": "The Division treats an improvement or fixture as separate from land, whether removable or not. Asset status remains a separate question.",
+      "passage_ids": [
+        "40-30(3)"
+      ]
+    },
+    {
+      "id": "tax_depreciation_renewal",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "renewalOrExtensionOfDepreciatingRight"
+      ],
+      "formula": {
+        "var": "renewalOrExtensionOfDepreciatingRight"
+      },
+      "review_note": "A renewal or extension of a depreciating right is treated as a continuation of the original right.",
+      "passage_ids": [
+        "40-30(5)"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "source_key": "income-tax-assessment-act-1997",
+  "version_id": "C2026C00471",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "provision": "40-55",
+  "provision_key": "v3:37f27e26f37f953bd3abd3f1a1b3aab5bca3c21eed03221b4f139ea813efad49",
+  "provision_sha256": "09a24438dc20fb888b06ab11a55b8c8aeac7e395a14d2df150981eaf0a55a2cc",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "40-55": {
+      "start": 0,
+      "end": 270,
+      "sha256": "09a24438dc20fb888b06ab11a55b8c8aeac7e395a14d2df150981eaf0a55a2cc"
+    }
+  },
+  "rules": [
+    {
+      "id": "tax_depreciation_car_method",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "car",
+        "centsPerKilometreForYear"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "car"
+          },
+          {
+            "var": "centsPerKilometreForYear"
+          }
+        ]
+      },
+      "review_note": "The cents-per-kilometre method for a car in an income year prevents a decline-in-value deduction for that year.",
+      "passage_ids": [
+        "40-55"
+      ]
+    }
+  ]
+}

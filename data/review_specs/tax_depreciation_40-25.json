@@ -1,0 +1,221 @@
+{
+  "source_key": "income-tax-assessment-act-1997",
+  "version_id": "C2026C00471",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "provision": "40-25",
+  "provision_key": "v3:c89501c8b6817422ec9de684af89a9b3194202823656f59aee9bde45a423c358",
+  "provision_sha256": "64a8b1ff48fe25d86c583a1654fdcbed112c083c3632372adc82925a0a46b775",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "40-25": {
+      "start": 0,
+      "end": 3388,
+      "sha256": "64a8b1ff48fe25d86c583a1654fdcbed112c083c3632372adc82925a0a46b775"
+    },
+    "40-25(1)": {
+      "start": 82,
+      "end": 808,
+      "sha256": "98675d6bf7cfa3c9575406dfa3c7661ea1dbce42e6a244a28ca4860e149418d0"
+    },
+    "40-25(2)": {
+      "start": 809,
+      "end": 1389,
+      "sha256": "097aba54a13f608c9329bb0690b18b219ddfef86bd0dc3c65051c194f27bdc80"
+    },
+    "40-25(3)": {
+      "start": 1390,
+      "end": 1592,
+      "sha256": "9cdd5de251b9529b68317e37325135381ac6c57fced7c6e75ced5fef00b9b608"
+    },
+    "40-25(4)": {
+      "start": 1593,
+      "end": 2007,
+      "sha256": "ac8eefc1d8ec86c49b79d3ebcd55d6e7fa8eefd857fb559d418040b264b550a3"
+    },
+    "40-25(5)": {
+      "start": 2008,
+      "end": 2407,
+      "sha256": "231962cc689b5718ca3801757ef9e62f972ea196f15f2fccf6ed72c7083b85cc"
+    },
+    "40-25(7)": {
+      "start": 2408,
+      "end": 3070,
+      "sha256": "602ce661262a5b8c950091736d30064fc3cf19aff6068653df5378ed53a82b31"
+    },
+    "40-25(8)": {
+      "start": 3071,
+      "end": 3388,
+      "sha256": "141c9d03827c8bfe964b42ac66e8bff897ba8144f4f42880a203c7b7bd1652fc"
+    }
+  },
+  "rules": [
+    {
+      "id": "tax_depreciation_held",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "depreciatingAsset",
+        "heldDuringYear"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "depreciatingAsset"
+          },
+          {
+            "var": "heldDuringYear"
+          }
+        ]
+      },
+      "review_note": "The basic deduction concerns decline in value of a depreciating asset held at any time in the income year, subject to reductions and other rules.",
+      "passage_ids": [
+        "40-25(1)"
+      ]
+    },
+    {
+      "id": "tax_depreciation_non_taxable",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "useOrReadyForNonTaxablePurpose"
+      ],
+      "formula": {
+        "var": "useOrReadyForNonTaxablePurpose"
+      },
+      "review_note": "Reduce the deduction by decline attributable to use or installation ready for a non-taxable purpose, subject to subsection (5).",
+      "passage_ids": [
+        "40-25(2)"
+      ]
+    },
+    {
+      "id": "tax_depreciation_leisure",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "leisureFacility",
+        "taxableUseOrReady",
+        "notFringeBenefit",
+        "notSpecifiedBusinessUse"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "leisureFacility"
+          },
+          {
+            "var": "taxableUseOrReady"
+          },
+          {
+            "or": [
+              {
+                "var": "notFringeBenefit"
+              },
+              {
+                "var": "notSpecifiedBusinessUse"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "A further reduction concerns the part attributable to leisure facility use or readiness at a time when either specified condition holds, subject to subsection (5).",
+      "passage_ids": [
+        "40-25(4)"
+      ]
+    },
+    {
+      "id": "tax_depreciation_pool",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "allocatedLowValuePool"
+      ],
+      "formula": {
+        "var": "allocatedLowValuePool"
+      },
+      "review_note": "Subsections (2)\u2013(4) do not apply to a low-value pool asset; the deduction may continue after holding ceases under the Division.",
+      "passage_ids": [
+        "40-25(5)"
+      ]
+    },
+    {
+      "id": "tax_depreciation_purpose",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "7",
+      "boolean_inputs": [
+        "assessableIncomePurpose",
+        "explorationPurpose",
+        "rehabilitationPurpose",
+        "environmentalProtection"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "assessableIncomePurpose"
+          },
+          {
+            "var": "explorationPurpose"
+          },
+          {
+            "var": "rehabilitationPurpose"
+          },
+          {
+            "var": "environmentalProtection"
+          }
+        ]
+      },
+      "review_note": "These are taxable purposes subject to subsection (8) and other applicable provisions.",
+      "passage_ids": [
+        "40-25(7)"
+      ]
+    },
+    {
+      "id": "tax_depreciation_division250_full",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "8",
+      "boolean_inputs": [
+        "division250Applies",
+        "section250150Applies"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "division250Applies"
+          },
+          {
+            "not": {
+              "var": "section250150Applies"
+            }
+          }
+        ]
+      },
+      "review_note": "Where Division 250 applies and section 250-150 does not, the asset is taken not to be used for a taxable purpose.",
+      "passage_ids": [
+        "40-25(8)"
+      ]
+    },
+    {
+      "id": "tax_depreciation_division250_part",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "8",
+      "boolean_inputs": [
+        "division250Applies",
+        "section250150Applies"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "division250Applies"
+          },
+          {
+            "var": "section250150Applies"
+          }
+        ]
+      },
+      "review_note": "Where section 250-150 applies, the non-taxable extent is the disallowed capital allowance percentage.",
+      "passage_ids": [
+        "40-25(8)"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,151 @@
+{
+  "source_key": "income-tax-assessment-act-1997",
+  "version_id": "C2026C00471",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "provision": "40-45",
+  "provision_key": "v3:9c4298f2765b51cfa8b26d3fbb3ba3908c6f4c899b25fb9bfc18909446e47b2f",
+  "provision_sha256": "4657aed5d8377483302866f54c0e10d699f10c76adcc3cec9f5f4e38c17f3433",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "40-45": {
+      "start": 0,
+      "end": 1481,
+      "sha256": "4657aed5d8377483302866f54c0e10d699f10c76adcc3cec9f5f4e38c17f3433"
+    },
+    "40-45(1)": {
+      "start": 81,
+      "end": 394,
+      "sha256": "ac92e6e464e0031a728d3cdc6b5719e83a1553d5f1f752013ff293af54e05e15"
+    },
+    "40-45(2)": {
+      "start": 395,
+      "end": 844,
+      "sha256": "f2303a4de4046147e9662c4733f744259af5a01145c26010d48a7d2d59030274"
+    },
+    "40-45(5)": {
+      "start": 845,
+      "end": 1239,
+      "sha256": "583c225a223bcc0395dc6af997c3c889bf3953e03542ee34a54cd392da1ab662"
+    },
+    "40-45(6)": {
+      "start": 1240,
+      "end": 1481,
+      "sha256": "d94c824f7a7ca601662653d2f2fc4cc37917b6a91733f8c17524ef183d0a37d0"
+    }
+  },
+  "rules": [
+    {
+      "id": "tax_depreciation_work_item",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "eligibleWorkItem",
+        "expensePaymentBenefit",
+        "propertyBenefit"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "eligibleWorkItem"
+          },
+          {
+            "or": [
+              {
+                "var": "expensePaymentBenefit"
+              },
+              {
+                "var": "propertyBenefit"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The Division does not apply to an eligible work-related item where the employer benefit is an expense payment or property benefit.",
+      "passage_ids": [
+        "40-45(1)"
+      ]
+    },
+    {
+      "id": "tax_depreciation_capital_works",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "deductibleUnder43",
+        "wouldDeductButForDate",
+        "wouldDeductIfRelevantUse"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "deductibleUnder43"
+          },
+          {
+            "var": "wouldDeductButForDate"
+          },
+          {
+            "var": "wouldDeductIfRelevantUse"
+          }
+        ]
+      },
+      "review_note": "Capital works deductible under Division 43, or deductible but for the specified date or relevant-use conditions, are excluded.",
+      "passage_ids": [
+        "40-45(2)"
+      ]
+    },
+    {
+      "id": "tax_depreciation_film",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "deductedOrDeductible10BA",
+        "deductedOrDeductible10B",
+        "relatesToAustralianFilmCopyright"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "deductedOrDeductible10BA"
+          },
+          {
+            "and": [
+              {
+                "var": "deductedOrDeductible10B"
+              },
+              {
+                "var": "relatesToAustralianFilmCopyright"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The Division excludes specified film assets deducted or deductible by the taxpayer or another taxpayer under former Division 10BA or 10B.",
+      "passage_ids": [
+        "40-45(5)"
+      ]
+    },
+    {
+      "id": "tax_depreciation_film_offset",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "6",
+      "boolean_inputs": [
+        "filmCopyright",
+        "companyEntitled37655"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "filmCopyright"
+          },
+          {
+            "var": "companyEntitled37655"
+          }
+        ]
+      },
+      "review_note": "For qualifying film copyright, the asset cost is reduced by the section 376-55 offset.",
+      "passage_ids": [
+        "40-45(6)"
+      ]
+    }
+  ]
+}

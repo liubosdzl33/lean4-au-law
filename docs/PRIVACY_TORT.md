@@ -65,3 +65,7 @@ records 25,512 extracted characters and 26 unreviewed proposals. The worker
 recorded 28,250 prompt tokens, 6,359 generated tokens and 901.36 seconds of
 model-call time. Each proposal covers one condition. The pass does not
 establish that every condition in a segment is formalised.
+
+The [remedies and procedure model](PRIVACY_REMEDIES_PROCEDURE.md) checks
+injunction considerations, summary judgment, listed remedies, apologies,
+Commissioner participation and jurisdiction.

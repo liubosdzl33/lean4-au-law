@@ -1197,6 +1197,7 @@ jobs:
           python3 -m tools.check_privacy_tort --check --verify-lean
           python3 -m tools.check_privacy_exemptions --check --verify-lean
           python3 -m tools.check_privacy_limitation --check --verify-lean
+          python3 -m tools.check_privacy_remedies_procedure --check --verify-lean
           python3 -m tools.check_consumer_guarantee_limitations --check --verify-lean
           python3 -m tools.audit_schedule_splitter --check
           python3 -m tools.pilot_schedule_identifier_repair --check

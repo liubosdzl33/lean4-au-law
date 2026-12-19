@@ -148,3 +148,12 @@ ordinary supply exception can coexist with a separate 137AA contravention.
 The overseas-goods exclusion does not remove the services prohibition. See
 [the model and its limits](ACL_INFORMATION_INTERACTIONS.md) for the supplied
 findings and the distinction between a prohibition and a defence.
+
+## Privacy tort remedies and procedure
+
+The [70 finite checks](../reports/privacy_remedies_procedure_checks.json)
+cover selected powers and limits. A connected apology can be considered for
+damages while remaining excluded from fault and liability. Commissioner
+participation requires leave, and Territory jurisdiction requires the modeled
+constitutional and other jurisdictional limits. See
+[the procedure model](PRIVACY_REMEDIES_PROCEDURE.md).

@@ -335,6 +335,31 @@ returned 10 in 643.29 seconds using 6,492 prompt and 2,262 generated
 tokens. Luna recorded 108.74 seconds, 198,235 input tokens and 2,635
 output tokens. These measurements have the limitations above.
 
+## Source-guided response review
+
+The [qualitative findings](../data/ten_source_response_review.json) assess
+all 30 saved responses against the matched excerpts. The
+[summary](../reports/ten_source_response_review.json) records the categories.
+The review classified Ollama as 0 narrowly supported, 1 unclear, 5 material
+omissions and 4 scope errors. Strata had 1, 2, 4 and 3 respectively. Luna had
+9, 0, 1 and 0 respectively. Each response receives one category for its
+principal finding. Narrow support does not establish complete coverage.
+
+These are assistant judgments on ten excerpts, without independent legal
+review. The prompt limited array lengths, which can contribute to omissions.
+The findings do not establish a general accuracy ranking or validate the
+generated Lean. The input and response hashes bind each finding to its run.
+
+Run the following with the ten pinned source files cached to reconstruct
+the excerpts and check the quoted source anchors.
+
+```sh
+python3 -m tools.check_ten_source_response_review --verify-sources --check
+```
+
+The ordinary `--check` verifies the saved response bindings and report
+without requiring source downloads.
+
 To reproduce with a resident Ollama model, run
 
 ```sh

@@ -1,0 +1,307 @@
+{
+  "method": "Assistant source-guided qualitative review of saved responses. Categories describe the noted issue or narrow support, not legal certification.",
+  "inputs": {
+    "ollama": {
+      "path": "reports/qwen3_8b_luna_matched_benchmark.json",
+      "sha256": "10f503335ec1725c89aebb703d8f6f26826f60fa17edb176b6fa6784b97482fb"
+    },
+    "strata": {
+      "path": "reports/strata_ten_source_benchmark.json",
+      "sha256": "3ee8c698fb46cc260d21026d1619415ca586bed46c0598ca8f9d0732548d3189"
+    },
+    "luna": {
+      "path": "reports/luna_benchmark.json",
+      "sha256": "0fd49d1d22c1198d4dda8aae880092adadb344e89866950a12ac190fe13b9deb"
+    }
+  },
+  "sources": {
+    "governor-general-act-1974": {
+      "version_id": "C2026C00257",
+      "source_sha256": "c57a29d5eae63b671ec45363e8917fac217057e5696d015d765128719ee2351f",
+      "excerpt_sha256": "c1d6809fa359dc23738847b0f2b7ec6c9733a8cf5bb90e4922f44d15360e98da",
+      "provision": "4AA(1)",
+      "source_anchors": [
+        "without leaving a spouse",
+        "death of the last surviving",
+        "the person was not a qualified employee"
+      ],
+      "responses": {
+        "ollama": {
+          "response_sha256": "2c16a28379569308781fe74ea51eac68d564eae722afe34c09e2633fdad365ac",
+          "finding": "scope_error",
+          "note": "Treats lack of qualification as the consequence and omits its last-day timing and the last-surviving-spouse date."
+        },
+        "strata": {
+          "response_sha256": "cfb4d9546ffc64d4b40d22b9134b5155597899899f9d2f0735b43dc4f8070872",
+          "finding": "scope_unclear",
+          "note": "Includes the shared qualification and all-spouses condition but blurs the two death paths and their dates."
+        },
+        "luna": {
+          "response_sha256": "668ac0ebffcbd0d573db3a7eca0e342f181396d5386f65a9441d4425687101b8",
+          "finding": "supported_narrow",
+          "note": "Preserves the two paths, last survivor date and shared last-day qualification; benefit details remain outside the excerpt."
+        }
+      }
+    },
+    "acts-interpretation-act-1901": {
+      "version_id": "C2026C00117",
+      "source_sha256": "ce42d36669a3371b30595673067ae972eb1c7f6ea3ee24cab8d295651c026383",
+      "excerpt_sha256": "b8e94e2cc2eb96fe022300979676e8a2bc5e94d59b48c626a6cf918a5e3f5f8c",
+      "provision": "15AA",
+      "source_anchors": [
+        "best achieve the purpose or object",
+        "whether or not that",
+        "to each other interpretation"
+      ],
+      "responses": {
+        "ollama": {
+          "response_sha256": "5a0265619455137d601e358f55df8041741a89db5b2d2d76d7d6fe29f3b5f41c",
+          "finding": "scope_unclear",
+          "note": "States the purpose preference but omits the explicit comparison with each other interpretation and the express-statement qualification."
+        },
+        "strata": {
+          "response_sha256": "cf745157f28fbfd7b63c8bb1a785465a150f32ea712eb5e3b6656401caa057b1",
+          "finding": "supported_narrow",
+          "note": "Captures purpose preference and that purpose need not be expressly stated. The meaning of best achievement remains open."
+        },
+        "luna": {
+          "response_sha256": "893ce5c5d2c6ac57da981d9e72ac9d331e4d51e48be7e2f96b056d4f754bef77",
+          "finding": "supported_narrow",
+          "note": "Captures the comparative preference and unstated purpose qualification."
+        }
+      }
+    },
+    "ndis-supports-for-participants-rules-2013": {
+      "version_id": "F2025C00323",
+      "source_sha256": "90cc7a07cef371989890b2239fb414031ef3905c28441492687ac886dd7ed8b9",
+      "excerpt_sha256": "18cdd6f86024ead764ca501d4c55ff14772e1fd18bbb2c5aa1f8008da6861edb",
+      "provision": "5.1",
+      "source_anchors": [
+        "likely to cause harm",
+        "duplicates other supports",
+        "day-to-day living costs",
+        "not attributable to a participant"
+      ],
+      "responses": {
+        "ollama": {
+          "response_sha256": "52f48f531d0ae0d2626d442bdbb3e7541fdbea6c8a029fdb31a53b491e1bf353",
+          "finding": "material_omission",
+          "note": "Lists harm and relatedness but omits duplication and the operative day-to-day-cost ground."
+        },
+        "strata": {
+          "response_sha256": "cb0da5c461eb53ace06e2aea35b278777a3d86b3de747d1f1e6312ac09d0da83",
+          "finding": "material_omission",
+          "note": "Lists two grounds and mentions living costs separately, but omits duplication and does not clearly state the full disjunction."
+        },
+        "luna": {
+          "response_sha256": "6b24b82204c3020170eea38cb48e71d8ba21df1702509ac81e153dce5641e5ca",
+          "finding": "supported_narrow",
+          "note": "Identifies all four alternative grounds and avoids inferring entitlement when none apply."
+        }
+      }
+    },
+    "national-disability-insurance-scheme-act-2013": {
+      "version_id": "C2026C00517",
+      "source_sha256": "e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def",
+      "excerpt_sha256": "6f62e426b181c19c53e099f545d927143e8671a7060b5f1826946e35c81f4a92",
+      "provision": "4",
+      "source_anchors": [
+        "People with disability should be supported",
+        "It is the intention of the Parliament",
+        "having regard to the need to ensure the financial sustainability"
+      ],
+      "responses": {
+        "ollama": {
+          "response_sha256": "1dd9bd73058d9a2dc6cf232c899b6ac24c4a1e19e6acaced4b36f46ccfeabd48",
+          "finding": "scope_error",
+          "note": "Introduces a non-compliance consequence and omits the specified actors and financial-sustainability consideration in subsection 17."
+        },
+        "strata": {
+          "response_sha256": "5d39d1a046fd40b0e0e685042bc5a31ea9930c201e14ed22132a70af2d58171c",
+          "finding": "scope_error",
+          "note": "Identifies the actors and sustainability, but describes a mandatory alignment rule and omits the express intention formulation and individual principles."
+        },
+        "luna": {
+          "response_sha256": "a5d396ff2c439c79a3a78d91ac413cb1e64a643cb2fd2f87c6391981d16f7c9d",
+          "finding": "material_omission",
+          "note": "Captures subsection 17 and sustainability but does not describe the individual principles in subsections 1–16."
+        }
+      }
+    },
+    "migration-act-1958": {
+      "version_id": "C2026C00522",
+      "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+      "excerpt_sha256": "fc22673c5b35e05360eb15de5b8c972efcf938674700c36e40ba964f90fc1b5a",
+      "provision": "3A",
+      "source_anchors": [
+        "would, apart from this section, have an invalid application",
+        "also has at least one valid application",
+        "a particular valid application",
+        "different in a substantial respect",
+        "does not limit the cases"
+      ],
+      "responses": {
+        "ollama": {
+          "response_sha256": "25587f8748a8e3dae15bc9eeb2556f9db971beccc3226b2f76c7c7fbc26bf3aa",
+          "finding": "scope_error",
+          "note": "Describes invalid application as a condition to exclude, without stating the mixed valid/invalid trigger and full exceptions to preserving valid applications."
+        },
+        "strata": {
+          "response_sha256": "684d61b475c0393c1cc0c023aae9d2afa76c89c28a908c442bf3f601d0398999",
+          "finding": "material_omission",
+          "note": "Captures the default but omits the clear conditional-intention exception and the non-exhaustive effect of subsection 3."
+        },
+        "luna": {
+          "response_sha256": "f59fb0f36da244c9d845d42ff3e24355cf256c4705ba09f7138374ecf4930d94",
+          "finding": "supported_narrow",
+          "note": "Captures the mixed trigger, both exceptions and the non-exhaustive contrary-intention qualification."
+        }
+      }
+    },
+    "migration-regulations-1994": {
+      "version_id": "F2026C01289",
+      "source_sha256": "becfcc572b045a52c0a2e8de2ed3ce4982d9ae273143ce26ab67d1151887f16f",
+      "excerpt_sha256": "a7e2ee66f57bf674b53d65b1120b7b65829f3ed3d2c7da177a43b455947d5599",
+      "provision": "1.04",
+      "source_anchors": [
+        "before the adoptee attained the age of 18 years",
+        "ceased to be so recognised",
+        "significantly closer",
+        "the arrangements have not been contrived"
+      ],
+      "responses": {
+        "ollama": {
+          "response_sha256": "87348dabfae2c54f333540d3befe505309e38e227bfc38a7a99e047411ff286e",
+          "finding": "material_omission",
+          "note": "Omits the foreign formal-adoption replacement condition and the significantly closer relationship requirement for other arrangements."
+        },
+        "strata": {
+          "response_sha256": "b654b3490a3ada06632d7f4da167d9256251bfdde78d2af90bc2f7a2686b1501",
+          "finding": "material_omission",
+          "note": "Identifies the three paths in general terms but omits foreign parent replacement and the significantly closer relationship condition."
+        },
+        "luna": {
+          "response_sha256": "cb67c0bf08b1ea0b311934f0583fb23444dc0b1353d716888335211c33d54386",
+          "finding": "supported_narrow",
+          "note": "Distinguishes formal and other arrangements, including replacement, closer relationship and both Ministerial requirements."
+        }
+      }
+    },
+    "corporations-act-2001": {
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "excerpt_sha256": "783a2f2d3c360af98ed5cb65b4e9c1c9ee44f17ca0d310a1bbfabb7a52bd0607",
+      "provision": "5A",
+      "source_anchors": [
+        "Chapter 5 (except Part 5.8)",
+        "do not bind the Crown in right of any State",
+        "only binds the Crown in a particular capacity",
+        "pecuniary penalty"
+      ],
+      "responses": {
+        "ollama": {
+          "response_sha256": "2a3bc99556e7f4a09b568aa686b28e045e54b9071eb67237ab8c19db4f7c4047",
+          "finding": "scope_error",
+          "note": "States Chapter 5 binding without the Part 5.8 exclusion and describes Commonwealth binding as a consequence without the capacity qualification."
+        },
+        "strata": {
+          "response_sha256": "a25ed892b7290f5ef5a3035a47f0d40e8c022802bbbeb6b1a6615961b671f1d6",
+          "finding": "scope_unclear",
+          "note": "States the Part 5.8 and territorial limits but omits the distinct capacity rule for Chapters 5D, 6CA and 7."
+        },
+        "luna": {
+          "response_sha256": "6673f5fb46f696a0d2dbf745ddeab4d7a8fc3e87d6b533a8145e0dac4917e8c8",
+          "finding": "supported_narrow",
+          "note": "Identifies the Chapter 5 exclusion, different Crown rights, capacity condition and penalty/prosecution limitation."
+        }
+      }
+    },
+    "corporations-regulations-2001": {
+      "version_id": "F2026C00854",
+      "source_sha256": "daf6e4010510d27ddbf2b61b2e5cb62a2314b8c989afb74a85b36f75b5eff340",
+      "excerpt_sha256": "5fb1c14bbb0a243decff45e96c6d75d333a9525384ffe067f7358cb8d041d1be",
+      "provision": "1.0.02AA",
+      "source_anchors": [
+        "for the purposes of subparagraph (d)(ii)",
+        "a period of not more than 7 days",
+        "entitled under the Banking Act 1959",
+        "building society"
+      ],
+      "responses": {
+        "ollama": {
+          "response_sha256": "535421dc76a8892c2d6c298088682f3dbe1141dd2cd199e5e80161dedb2d5072",
+          "finding": "material_omission",
+          "note": "Captures the seven-day cap but leaves the specified class and the withdrawal/transfer context implicit."
+        },
+        "strata": {
+          "response_sha256": "78fee7313aa8da7fa4c472933d9ece26540550848b806572eb31680186facaef",
+          "finding": "scope_error",
+          "note": "Describes withdrawal or transfer as an event condition; the provision defines the prior notice period for a class of ADIs."
+        },
+        "luna": {
+          "response_sha256": "b32ec56f9635774814e85aa92d515839fe179e499fd9e2b903ee0c4ef5e13fec",
+          "finding": "supported_narrow",
+          "note": "Identifies the specified class, definition reference and maximum period before withdrawal or transfer."
+        }
+      }
+    },
+    "fair-work-act-2009": {
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "excerpt_sha256": "4725f4f3b0150abd850ba5596fbac263a13b45e243f43bab62df803249829895",
+      "provision": "3",
+      "source_anchors": [
+        "balanced framework for cooperative and productive workplace relations",
+        "National Employment Standards, modern awards and national minimum wage orders",
+        "regulated workers",
+        "road transport contractual chain orders"
+      ],
+      "responses": {
+        "ollama": {
+          "response_sha256": "08c90b7d4abf819d15be6864188d216dc46fc347edff3c44c5b541cbe50a4400",
+          "finding": "material_omission",
+          "note": "Captures the overarching object but omits the listed means, including the safety nets and representation measures."
+        },
+        "strata": {
+          "response_sha256": "99fa448793ee24e02341d96500495c753b209e3993dd49b881ca383fc8712010",
+          "finding": "scope_error",
+          "note": "Describes object paragraphs as establishing or prohibiting operative rules, while omitting several listed means."
+        },
+        "luna": {
+          "response_sha256": "4c7cb8c0e949536b0850723463875ca0c8ae6a2bcf1173be6cad87704f56188f",
+          "finding": "supported_narrow",
+          "note": "Identifies the object and paragraph structure without treating it as an individual entitlement; it does not enumerate each means."
+        }
+      }
+    },
+    "income-tax-assessment-act-1997": {
+      "version_id": "C2026C00471",
+      "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+      "excerpt_sha256": "752ccf4abc23767d266cd6520d6b66789bf19272b8db00e1b21cc6a3ca8056bd",
+      "provision": "6-5",
+      "source_anchors": [
+        "from all sources, whether in or out of Australia",
+        "Australian sources during the income year",
+        "on some basis other than having an * Australian source",
+        "as soon as it is applied or dealt with"
+      ],
+      "responses": {
+        "ollama": {
+          "response_sha256": "8dcd9f9a3570b73114a7df720c7b0bd85c0e4785b295ab3e9822ce32da5dae38",
+          "finding": "material_omission",
+          "note": "Mentions residency and timing but does not distinguish worldwide resident income from the two foreign-resident inclusion routes."
+        },
+        "strata": {
+          "response_sha256": "451a8d9e61a78317c46d34534c09667fc91a67b314f69a09824f9fda9ab5d749",
+          "finding": "material_omission",
+          "note": "States the foreign-source exception generally but leaves the resident worldwide rule and the other-provision basis unclear."
+        },
+        "luna": {
+          "response_sha256": "1a83f044ef4f1b1d5e6a23f92da9b162aef019da6876154b9300b67bb730408e",
+          "finding": "supported_narrow",
+          "note": "Preserves worldwide resident income, both foreign-resident routes and the deemed receipt timing."
+        }
+      }
+    }
+  }
+}

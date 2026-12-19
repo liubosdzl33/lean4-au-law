@@ -1023,6 +1023,7 @@ jobs:
           python3 -m tools.check_semantic_review_calibration
           python3 -m tools.generate_norm_readings --check
           python3 -m tools.compare_matched_benchmarks --check
+          python3 -m tools.check_ten_source_response_review --check
           python3 -m tools.report_bundle_inventory_coverage --check
           python3 -m tools.check_release_order_scopes --check --verify-lean
           python3 -m tools.check_ordinary_income_routes --check --verify-lean
@@ -1442,6 +1443,15 @@ jobs:
           python3 tools/compare_draft_bindings.py --bindings data/draft_bindings/adverse_table.json --output reports/adverse_table_bindings.json --check
       - name: Run Python tests
         run: python3 -m unittest discover -s tests
+      - name: Reconstruct ten-source response review on manual runs
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          if ! command -v pdftotext; then sudo apt-get update && sudo apt-get install -y poppler-utils; fi
+          mapfile -t keys < <(python3 -c 'import json; print("\n".join(s["key"] for s in json.load(open("data/manifest.json"))["sources"]))')
+          args=()
+          for key in "${keys[@]}"; do args+=(--key "$key"); done
+          python3 -m tools.cache_pinned_sources --manifest data/manifest.json "${args[@]}"
+          python3 -m tools.check_ten_source_response_review --verify-sources --check
       - name: Verify pinned Queensland source documents on manual runs
         if: github.event_name == 'workflow_dispatch'
         run: |

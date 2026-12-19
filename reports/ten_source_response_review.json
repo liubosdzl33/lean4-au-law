@@ -1,0 +1,127 @@
+{
+  "review_sha256": "d19f2ca352a55b4ae1b170dfd850494e098766985257061337d6a419b5969a10",
+  "method": "Assistant source-guided qualitative review of saved responses. Categories describe the noted issue or narrow support, not legal certification.",
+  "counts": {
+    "ollama": {
+      "supported_narrow": 0,
+      "scope_unclear": 1,
+      "material_omission": 5,
+      "scope_error": 4
+    },
+    "strata": {
+      "supported_narrow": 1,
+      "scope_unclear": 2,
+      "material_omission": 4,
+      "scope_error": 3
+    },
+    "luna": {
+      "supported_narrow": 9,
+      "scope_unclear": 0,
+      "material_omission": 1,
+      "scope_error": 0
+    }
+  },
+  "sources": [
+    {
+      "key": "acts-interpretation-act-1901",
+      "version": "C2026C00117",
+      "provision": "15AA",
+      "findings": {
+        "ollama": "scope_unclear",
+        "strata": "supported_narrow",
+        "luna": "supported_narrow"
+      }
+    },
+    {
+      "key": "corporations-act-2001",
+      "version": "C2026C00545",
+      "provision": "5A",
+      "findings": {
+        "ollama": "scope_error",
+        "strata": "scope_unclear",
+        "luna": "supported_narrow"
+      }
+    },
+    {
+      "key": "corporations-regulations-2001",
+      "version": "F2026C00854",
+      "provision": "1.0.02AA",
+      "findings": {
+        "ollama": "material_omission",
+        "strata": "scope_error",
+        "luna": "supported_narrow"
+      }
+    },
+    {
+      "key": "fair-work-act-2009",
+      "version": "C2026C00355",
+      "provision": "3",
+      "findings": {
+        "ollama": "material_omission",
+        "strata": "scope_error",
+        "luna": "supported_narrow"
+      }
+    },
+    {
+      "key": "governor-general-act-1974",
+      "version": "C2026C00257",
+      "provision": "4AA(1)",
+      "findings": {
+        "ollama": "scope_error",
+        "strata": "scope_unclear",
+        "luna": "supported_narrow"
+      }
+    },
+    {
+      "key": "income-tax-assessment-act-1997",
+      "version": "C2026C00471",
+      "provision": "6-5",
+      "findings": {
+        "ollama": "material_omission",
+        "strata": "material_omission",
+        "luna": "supported_narrow"
+      }
+    },
+    {
+      "key": "migration-act-1958",
+      "version": "C2026C00522",
+      "provision": "3A",
+      "findings": {
+        "ollama": "scope_error",
+        "strata": "material_omission",
+        "luna": "supported_narrow"
+      }
+    },
+    {
+      "key": "migration-regulations-1994",
+      "version": "F2026C01289",
+      "provision": "1.04",
+      "findings": {
+        "ollama": "material_omission",
+        "strata": "material_omission",
+        "luna": "supported_narrow"
+      }
+    },
+    {
+      "key": "national-disability-insurance-scheme-act-2013",
+      "version": "C2026C00517",
+      "provision": "4",
+      "findings": {
+        "ollama": "scope_error",
+        "strata": "scope_error",
+        "luna": "material_omission"
+      }
+    },
+    {
+      "key": "ndis-supports-for-participants-rules-2013",
+      "version": "F2025C00323",
+      "provision": "5.1",
+      "findings": {
+        "ollama": "material_omission",
+        "strata": "material_omission",
+        "luna": "supported_narrow"
+      }
+    }
+  ],
+  "limits": "One assistant assessment per saved response. Findings are qualitative, not legal certification or a general model ranking. A supported narrow finding does not mean complete coverage. Token and timing totals are in the matched benchmark comparison."
+}

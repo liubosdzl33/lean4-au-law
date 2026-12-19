@@ -16,6 +16,12 @@ Counts describe indexed versions and recorded status labels only. Selected model
 | Victoria | 3 | selected model: 3 |
 | Western Australia | 2 | selected model: 2 |
 
+## Federal snapshot comparison
+
+The 2026-12-17 Federal Register metadata snapshot contains 51,724 current in-force version records. 30 of 41 indexed Commonwealth versions match a register ID in that snapshot. An unmatched ID may reflect a historical version or missing metadata. It requires source review.
+
+This comparison uses version IDs only. The snapshot includes instruments beyond Acts and does not contain law text or establish formalisation coverage.
+
 ## Indexed work queue
 
 Structure-only, unmodeled, provisional and historical entries need source or model work. Selected entries still need provision-by-provision review. Jurisdictions with no entries need source discovery.

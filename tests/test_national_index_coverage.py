@@ -22,7 +22,10 @@ class NationalIndexCoverageTests(unittest.TestCase):
                         model_path="structure.lean", structure_path="structure.lean")
         self.index.write_text(json.dumps([self.law]))
         self.extras.write_text("[]")
-        self.patch = patch.multiple(coverage, ROOT=self.root, INDEX=self.index, EXTRAS=self.extras)
+        self.snapshot = self.root / "snapshot.json"
+        self.snapshot.write_text(json.dumps(dict(status="complete", snapshot_date_melbourne="2026-12-17", records=[])))
+        self.patch = patch.multiple(coverage, ROOT=self.root, INDEX=self.index, EXTRAS=self.extras,
+                                    FEDERAL_SNAPSHOT=self.snapshot)
         self.patch.start()
         self.addCleanup(self.patch.stop)
 
@@ -49,6 +52,21 @@ class NationalIndexCoverageTests(unittest.TestCase):
         self.extras.write_text(json.dumps([{**extra, "version_id": "2"}]))
         with self.assertRaises(ValueError):
             coverage.build()
+
+    def test_federal_matches_are_exact_and_require_current_records(self):
+        record = dict(isCurrent=True, status="InForce", registerId="C1", titleId="T1")
+        snapshot = dict(status="complete", records=[record])
+        rows = [dict(jurisdiction="Commonwealth", key="a", version="C1"),
+                dict(jurisdiction="Commonwealth", key="b", version="C2")]
+        result = coverage.reconcile_federal(snapshot, rows)
+        self.assertEqual(result["exact_register_id_matches"], 1)
+        self.assertIsNone(result["versions"][1]["title_id"])
+        with self.assertRaises(ValueError):
+            coverage.reconcile_federal({**snapshot, "records": [record, record]}, rows)
+        with self.assertRaises(ValueError):
+            coverage.reconcile_federal({**snapshot, "records": [{**record, "isCurrent": False}]}, rows)
+        with self.assertRaises(ValueError):
+            coverage.reconcile_federal({**snapshot, "status": "incomplete"}, rows)
 
 
 if __name__ == "__main__":

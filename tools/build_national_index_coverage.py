@@ -9,6 +9,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 INDEX = ROOT / "data/law_index.json"
 EXTRAS = ROOT / "site/src/supplementary-models.json"
+FEDERAL_SNAPSHOT = ROOT / "data/inventory_snapshots/commonwealth_frl_current_in_force_versions_2026-12-17.json"
 OUTPUT = ROOT / "reports/national_index_coverage.json"
 MARKDOWN = ROOT / "reports/national_index_coverage.md"
 JURISDICTIONS = ("Commonwealth", "Australian Capital Territory", "New South Wales",
@@ -27,6 +28,27 @@ STAGES = {
 
 def digest(path):
     return sha256(path.read_bytes()).hexdigest()
+
+
+def reconcile_federal(snapshot, rows):
+    if snapshot.get("status") != "complete":
+        raise ValueError("federal inventory capture is incomplete")
+    by_version = {}
+    for record in snapshot["records"]:
+        if record.get("isCurrent") is not True or record.get("status") != "InForce":
+            raise ValueError("federal inventory contains a non-current or non-in-force record")
+        version = record.get("registerId")
+        if version:
+            if version in by_version:
+                raise ValueError("duplicate federal register version")
+            by_version[version] = record["titleId"]
+    indexed = [r for r in rows if r["jurisdiction"] == "Commonwealth"]
+    matches = [dict(key=r["key"], version=r["version"], title_id=by_version.get(r["version"]))
+               for r in indexed]
+    return dict(snapshot_date=snapshot.get("snapshot_date_melbourne"),
+                inventory_records=len(snapshot["records"]), indexed_versions=len(indexed),
+                exact_register_id_matches=sum(r["title_id"] is not None for r in matches),
+                versions=matches)
 
 
 def build():
@@ -68,9 +90,11 @@ def build():
         subset = [r for r in rows if r["jurisdiction"] == jurisdiction]
         jurisdictions.append(dict(name=jurisdiction, indexed_versions=len(subset),
                                   stages=dict(sorted(Counter(r["stage"] for r in subset).items()))))
+    federal = reconcile_federal(json.loads(FEDERAL_SNAPSHOT.read_text()), rows)
+    federal.update(snapshot_path=str(FEDERAL_SNAPSHOT.relative_to(ROOT)), snapshot_sha256=digest(FEDERAL_SNAPSHOT))
     return dict(schema_version=1, index_sha256=digest(INDEX), supplementary_sha256=digest(EXTRAS),
                 indexed_versions=len(rows), supplementary_models=len(extras),
-                jurisdictions=jurisdictions, records=rows,
+                jurisdictions=jurisdictions, records=rows, federal_metadata=federal,
                 limits="Counts describe indexed versions and recorded status labels only. Selected models do not "
                        "establish complete formalisation or legal fidelity. This index is not a national inventory.")
 
@@ -82,6 +106,15 @@ def render(report):
     for j in report["jurisdictions"]:
         stages = ", ".join(f"{k}: {v}" for k, v in j["stages"].items()) or "No indexed versions"
         lines.append(f"| {j['name']} | {j['indexed_versions']} | {stages} |")
+    federal = report["federal_metadata"]
+    lines += ["", "## Federal snapshot comparison", "",
+              f"The {federal['snapshot_date']} Federal Register metadata snapshot contains "
+              f"{federal['inventory_records']:,} current in-force version records. "
+              f"{federal['exact_register_id_matches']} of {federal['indexed_versions']} indexed Commonwealth "
+              "versions match a register ID in that snapshot. An unmatched ID may reflect a historical "
+              "version or missing metadata. It requires source review.", "",
+              "This comparison uses version IDs only. The snapshot includes instruments beyond Acts "
+              "and does not contain law text or establish formalisation coverage."]
     lines += ["", "## Indexed work queue", "",
               "Structure-only, unmodeled, provisional and historical entries need source or model work. "
               "Selected entries still need provision-by-provision review. Jurisdictions with no entries need source discovery.",

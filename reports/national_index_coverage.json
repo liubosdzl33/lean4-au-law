@@ -701,5 +701,220 @@
       "supplementary_models": 0
     }
   ],
+  "federal_metadata": {
+    "snapshot_date": "2026-12-17",
+    "inventory_records": 51724,
+    "indexed_versions": 41,
+    "exact_register_id_matches": 30,
+    "versions": [
+      {
+        "key": "goods-and-services-tax-act-1999",
+        "version": "C2026C00081",
+        "title_id": "C2004A00446"
+      },
+      {
+        "key": "acts-interpretation-act-1901-2008",
+        "version": "C2008C00640",
+        "title_id": null
+      },
+      {
+        "key": "acts-interpretation-act-1901",
+        "version": "C2026C00117",
+        "title_id": "C1901A00002"
+      },
+      {
+        "key": "administrative-decisions-judicial-review-act-1977",
+        "version": "C2026C00448",
+        "title_id": "C2004A01697"
+      },
+      {
+        "key": "administrative-review-tribunal-act-2024",
+        "version": "C2026C00529",
+        "title_id": "C2024A00040"
+      },
+      {
+        "key": "australian-securities-and-investments-commission-act-2001",
+        "version": "C2026C00504",
+        "title_id": "C2004A00819"
+      },
+      {
+        "key": "banking-act-1959",
+        "version": "C2026C00104",
+        "title_id": "C1959A00006"
+      },
+      {
+        "key": "biosecurity-act-2015",
+        "version": "C2026C00403",
+        "title_id": "C2015A00061"
+      },
+      {
+        "key": "commonwealth-electoral-act-1918",
+        "version": "C2026C00260",
+        "title_id": "C1918A00027"
+      },
+      {
+        "key": "commonwealth-of-australia-constitution-act",
+        "version": "C2013Q00005",
+        "title_id": "C2004Q00685"
+      },
+      {
+        "key": "competition-consumer-act-2010",
+        "version": "C2026C00486",
+        "title_id": "C2004A00109"
+      },
+      {
+        "key": "competition-and-consumer-regulations-2010",
+        "version": "F2026C01330",
+        "title_id": "F1996B01420"
+      },
+      {
+        "key": "corporations-act-2001",
+        "version": "C2026C00545",
+        "title_id": null
+      },
+      {
+        "key": "corporations-act-2001",
+        "version": "C2026C00553",
+        "title_id": "C2004A00818"
+      },
+      {
+        "key": "corporations-regulations-2001",
+        "version": "F2026C00854",
+        "title_id": null
+      },
+      {
+        "key": "crimes-act-1914",
+        "version": "C2026C00528",
+        "title_id": "C1914A00012"
+      },
+      {
+        "key": "criminal-code-act-1995",
+        "version": "C2026C00538",
+        "title_id": null
+      },
+      {
+        "key": "criminal-code-act-1995",
+        "version": "C2026C00550",
+        "title_id": "C2004A04868"
+      },
+      {
+        "key": "defence-act-1903",
+        "version": "C2026C00436",
+        "title_id": "C1903A00020"
+      },
+      {
+        "key": "environment-protection-and-biodiversity-conservation-act-1999",
+        "version": "C2026C00369",
+        "title_id": null
+      },
+      {
+        "key": "evidence-act-1995",
+        "version": "C2025C00340",
+        "title_id": "C2004A04858"
+      },
+      {
+        "key": "fair-work-act-2009",
+        "version": "C2026C00355",
+        "title_id": "C2009A00028"
+      },
+      {
+        "key": "fair-work-regulations-2009",
+        "version": "F2026C01347",
+        "title_id": null
+      },
+      {
+        "key": "family-law-act-1975",
+        "version": "C2025C00341",
+        "title_id": "C2004A00275"
+      },
+      {
+        "key": "freedom-of-information-act-1982",
+        "version": "C2026C00433",
+        "title_id": "C2004A02562"
+      },
+      {
+        "key": "governor-general-act-1974",
+        "version": "C2026C00257",
+        "title_id": "C2004A00075"
+      },
+      {
+        "key": "income-tax-assessment-act-1997",
+        "version": "C2026C00471",
+        "title_id": null
+      },
+      {
+        "key": "income-tax-assessment-act-1997",
+        "version": "C2026C00558",
+        "title_id": null
+      },
+      {
+        "key": "judiciary-act-1903",
+        "version": "C2024C00864",
+        "title_id": "C1903A00006"
+      },
+      {
+        "key": "legislation-act-2003",
+        "version": "C2019C00084",
+        "title_id": "C2004A01224"
+      },
+      {
+        "key": "migration-act-1958",
+        "version": "C2026C00522",
+        "title_id": "C1958A00062"
+      },
+      {
+        "key": "migration-regulations-1994",
+        "version": "F2026C01289",
+        "title_id": null
+      },
+      {
+        "key": "ndis-supports-for-participants-rules-2013",
+        "version": "F2025C00323",
+        "title_id": "F2013L01063"
+      },
+      {
+        "key": "national-disability-insurance-scheme-act-2013",
+        "version": "C2026C00517",
+        "title_id": "C2013A00020"
+      },
+      {
+        "key": "national-health-act-1953",
+        "version": "C2026C00540",
+        "title_id": "C1953A00095"
+      },
+      {
+        "key": "ombudsman-act-1976",
+        "version": "C2026C00475",
+        "title_id": "C2004A01611"
+      },
+      {
+        "key": "privacy-act-1988",
+        "version": "C2026C00555",
+        "title_id": null
+      },
+      {
+        "key": "public-governance-performance-and-accountability-act-2013",
+        "version": "C2026C00499",
+        "title_id": "C2013A00123"
+      },
+      {
+        "key": "public-governance-performance-and-accountability-rule-2014",
+        "version": "F2026C01353",
+        "title_id": null
+      },
+      {
+        "key": "social-security-act-1991",
+        "version": "C2026C00519",
+        "title_id": "C2004A04121"
+      },
+      {
+        "key": "taxation-administration-act-1953",
+        "version": "C2026C00516",
+        "title_id": "C1953A00001"
+      }
+    ],
+    "snapshot_path": "data/inventory_snapshots/commonwealth_frl_current_in_force_versions_2026-12-17.json",
+    "snapshot_sha256": "ba8fd1dc598488154b2e4feb5fbf17487b592284aaa4a1295d849c3e1ec2516c"
+  },
   "limits": "Counts describe indexed versions and recorded status labels only. Selected models do not establish complete formalisation or legal fidelity. This index is not a national inventory."
 }

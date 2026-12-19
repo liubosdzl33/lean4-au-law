@@ -40,6 +40,14 @@
     "short_label": "FTB supplements"
   },
   {
+    "source_key": "a-new-tax-system-family-assistance-act-1999",
+    "version_id": "C2026C00559",
+    "source_pins": "data/family_assistance_adjusted_income_source.json",
+    "model_path": "LeanAuLaw/Commonwealth/FamilyAssistanceAdjustedIncome.lean",
+    "label": "Family Assistance adjusted income",
+    "short_label": "Adjusted income"
+  },
+  {
     "source_key": "competition-consumer-act-2010",
     "version_id": "C2026C00486",
     "source_pins": "data/acl_neg_source.json",
@@ -926,6 +934,14 @@
     "model_path": "LeanAuLaw/Commonwealth/FairWorkScheduleTransitions.lean",
     "label": "Fair Work Schedule 1 transition timing",
     "short_label": "Schedule transitions"
+  },
+  {
+    "source_key": "fair-work-act-2009",
+    "version_id": "C2026C00355",
+    "source_pins": "data/fair_work_schedule4_transitions_source.json",
+    "model_path": "LeanAuLaw/Commonwealth/FairWorkSchedule4Transitions.lean",
+    "label": "Fair Work Schedule 4 transitions",
+    "short_label": "Schedule 4 transitions"
   },
   {
     "source_key": "fair-work-act-2009",

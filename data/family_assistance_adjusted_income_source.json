@@ -1,0 +1,19 @@
+{
+  "source_key": "a-new-tax-system-family-assistance-act-1999",
+  "version_id": "C2026C00559",
+  "source_sha256": "cfca1597866317273576adc0ea5937c2f9eb735c5b606fa7f618da55e3f9a3c0",
+  "source_url": "https://www.legislation.gov.au/C2004A00490/2026-12-18/2026-12-18/text/original/epub",
+  "schedule": "3",
+  "model_path": "LeanAuLaw/Commonwealth/FamilyAssistanceAdjustedIncome.lean",
+  "candidate_sha256": "7aab1a29278d8d5e886ae4aa1aece7880ed6e31136536322825f2f86f48f33fc",
+  "clause_sha256": {
+    "2": "97bc9cfb599d1dd191a54eaeb4a44fbd65ee1849510a71a9c276807f5faf9927",
+    "3": "f697b41d1ae138bb8a6841f83d24916f9dafb2fa8bce7458aaa3b85ef7d4523d",
+    "3AA": "ec731b80635e5e23d58843da5f16e0c9cceddf798091f8c7510eb45c26d1f2fe",
+    "3A": "e1b4e1f4f6aff79145ca1a76d9eba5aa0832352a52607a58057b9872ea3eaa57"
+  },
+  "death_formula": {
+    "alt_sha256": "8cf7021a246b0a8a2a6582390336cc75da141df404a5db944944519d9102ba67",
+    "image_sha256": "e04530e4d57618dd00c60431ed61e27c5ebc06fa853949de609acde6c0304319"
+  }
+}

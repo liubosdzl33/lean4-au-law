@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "index_sha256": "aeebc4bd139f153682726da161e6f999f80bdd672eef40297b049e84190e0d94",
-  "supplementary_sha256": "b7ad84df9261f48ee8f2ac96ba4b7b2a494852407fcdee376ce42ead411788f2",
+  "supplementary_sha256": "35bddbcf549c1eea35d3a972b3a015e19430112b806962e15c22f33c7aa447eb",
   "discovery_sha256": "ab7af942c00c948ff9604d20b0cc517abc9d46622a6c86ef17af351dc41884a5",
   "discovery": [
     {
@@ -36,7 +36,7 @@
     }
   ],
   "indexed_versions": 71,
-  "supplementary_models": 127,
+  "supplementary_models": 129,
   "jurisdictions": [
     {
       "name": "Commonwealth",
@@ -126,7 +126,7 @@
       "official_url": "https://www.legislation.gov.au/C2004A00490/2026-12-18/2026-12-18/text/original/epub",
       "manifest": "data/campaign_manifests/a-new-tax-system-family-assistance-act-1999-C2026C00559.json",
       "model_path": "LeanAuLaw/Commonwealth/FamilyTaxBenefit.lean",
-      "supplementary_models": 5
+      "supplementary_models": 6
     },
     {
       "key": "goods-and-services-tax-act-1999",
@@ -423,7 +423,7 @@
       "official_url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
       "manifest": "data/manifest_reviewed_rules.json",
       "model_path": "LeanAuLaw/Commonwealth/Generated/Reviewed/SourceFairWorkAct2009.lean",
-      "supplementary_models": 11
+      "supplementary_models": 12
     },
     {
       "key": "fair-work-regulations-2009",

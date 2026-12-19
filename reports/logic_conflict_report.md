@@ -5856,3 +5856,19 @@ The [supplement checks](family_tax_benefit_supplement_checks.json) cover
 multiple-birth counts, the section 59A determination route and the Part A
 income cutoff. The income cutoff takes precedence over the per-child
 calculation. The checks establish no contradiction for the modeled cases.
+
+## Fair Work Schedule 4 transitions
+
+The [Schedule 4 checks](fair_work_schedule4_transition_checks.json) distinguish
+strict post-commencement events, the 2014 award rule and the exclusion for
+earlier arrangements. Clause 8A leaves exact simultaneity open. No
+contradiction is established by these application-gate checks. The underlying
+substantive provisions require separate assessment.
+
+## Family Assistance adjusted income
+
+The [adjusted-income checks](family_assistance_adjusted_income_checks.json)
+cover the death-year formula, couple income selection and the separation
+override. The formula is pinned to the EPUB image and its alternative text.
+The entitlement comparison and component definitions remain supplied
+findings. No contradiction is established in the checked cases.

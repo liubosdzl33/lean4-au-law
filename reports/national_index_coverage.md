@@ -2,7 +2,7 @@
 
 Counts describe indexed versions and recorded status labels only. Selected models do not establish complete formalisation or legal fidelity. This index is not a national inventory.
 
-71 indexed versions and 127 supplementary Lean files.
+71 indexed versions and 129 supplementary Lean files.
 
 | Jurisdiction | Versions | Recorded stages |
 | --- | ---: | --- |
@@ -38,7 +38,7 @@ The [ACT Legislation Register](https://www.legislation.act.gov.au/a/2001-14/) is
 | Law | Jurisdiction | Version | Stage | Extra files |
 | --- | --- | --- | --- | ---: |
 | [A New Tax System (Family Assistance) (Administration) Act 1999](https://www.legislation.gov.au/C2004A00491/2026-11-27/2026-11-27/text/original/epub) | Commonwealth | C2026C00541 | selected model | 0 |
-| [A New Tax System (Family Assistance) Act 1999](https://www.legislation.gov.au/C2004A00490/2026-12-18/2026-12-18/text/original/epub) | Commonwealth | C2026C00559 | selected model | 5 |
+| [A New Tax System (Family Assistance) Act 1999](https://www.legislation.gov.au/C2004A00490/2026-12-18/2026-12-18/text/original/epub) | Commonwealth | C2026C00559 | selected model | 6 |
 | [A New Tax System (Goods and Services Tax) Act 1999](https://www.legislation.gov.au/C2004A00446/2026-01-01/2026-01-01/text/original/epub/OEBPS/document_1/document_1.html) | Commonwealth | C2026C00081 | selected model | 5 |
 | [Acts Interpretation Act 1901](https://www.legislation.gov.au/C1901A00002/2008-12-04/2008-12-04/text/original/epub) | Commonwealth | C2008C00640 | no model | 0 |
 | [Acts Interpretation Act 1901](https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub) | Commonwealth | C2026C00117 | source-linked | 3 |
@@ -65,7 +65,7 @@ The [ACT Legislation Register](https://www.legislation.act.gov.au/a/2001-14/) is
 | [Disability Discrimination Act 1992](https://www.legislation.gov.au/C2004A04426/2026-10-08/2026-10-08/text/original/epub) | Commonwealth | C2026C00456 | selected model | 3 |
 | [Environment Protection and Biodiversity Conservation Act 1999](https://www.legislation.gov.au/C2004A00485/2026-08-24/2026-08-24/text/original/epub) | Commonwealth | C2026C00369 | historical | 4 |
 | [Evidence Act 1995](https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub) | Commonwealth | C2025C00340 | source-linked | 2 |
-| [Fair Work Act 2009](https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub) | Commonwealth | C2026C00355 | source-linked | 11 |
+| [Fair Work Act 2009](https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub) | Commonwealth | C2026C00355 | source-linked | 12 |
 | [Fair Work Regulations 2009](https://www.legislation.gov.au/F2009L02356/2026-12-11/2026-12-11/text/original/epub) | Commonwealth | F2026C01347 | source-linked | 0 |
 | [Family Law Act 1975](https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub) | Commonwealth | C2025C00341 | source-linked | 2 |
 | [Freedom of Information Act 1982](https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub) | Commonwealth | C2026C00433 | source-linked | 2 |

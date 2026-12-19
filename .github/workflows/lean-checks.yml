@@ -1191,6 +1191,14 @@ jobs:
           python3 -m tools.check_family_tax_benefit_income_tests --check --verify-lean
           python3 -m tools.check_family_tax_benefit_rent_offsets --check --verify-lean
           python3 -m tools.check_family_tax_benefit_supplements --check --verify-lean
+          python3 -m tools.check_fair_work_schedule4_transitions --check --verify-lean
+          python3 -m tools.check_family_assistance_adjusted_income --check --verify-lean
+          python3 -m tools.run_schedule_campaign --source a-new-tax-system-family-assistance-act-1999 --version C2026C00559 --schedule 3 --segmentation epub-clause --output reports/family_tax_benefit_schedule_3_local_campaign.jsonl --model qwen3:8b --check --verify-lean
+          python3 -m tools.summarize_schedule_campaign reports/family_tax_benefit_schedule_3_local_campaign.jsonl --output reports/family_tax_benefit_schedule_3_local_summary.json --check
+          python3 -m tools.report_schedule_coverage reports/family_tax_benefit_schedule_3_local_campaign.jsonl --output reports/family_tax_benefit_schedule_3_local_coverage.json --check
+          python3 -m tools.run_schedule_campaign --source a-new-tax-system-family-assistance-act-1999 --version C2026C00559 --schedule 4 --segmentation epub-clause --output reports/family_tax_benefit_schedule_4_local_campaign.jsonl --model qwen3:8b --check --verify-lean
+          python3 -m tools.summarize_schedule_campaign reports/family_tax_benefit_schedule_4_local_campaign.jsonl --output reports/family_tax_benefit_schedule_4_local_summary.json --check
+          python3 -m tools.report_schedule_coverage reports/family_tax_benefit_schedule_4_local_campaign.jsonl --output reports/family_tax_benefit_schedule_4_local_coverage.json --check
           python3 -m tools.run_schedule_campaign --source a-new-tax-system-family-assistance-act-1999 --version C2026C00559 --schedule 1 --segmentation epub-clause --output reports/family_tax_benefit_schedule_1_local_campaign.jsonl --model qwen3:8b --check --verify-lean
           python3 -m tools.summarize_schedule_campaign reports/family_tax_benefit_schedule_1_local_campaign.jsonl --output reports/family_tax_benefit_schedule_1_local_summary.json --check
           python3 -m tools.report_schedule_coverage reports/family_tax_benefit_schedule_1_local_campaign.jsonl --output reports/family_tax_benefit_schedule_1_local_coverage.json --check

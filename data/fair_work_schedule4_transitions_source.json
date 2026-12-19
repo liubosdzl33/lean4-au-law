@@ -1,0 +1,23 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "source_url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+  "schedule": "4",
+  "model_path": "LeanAuLaw/Commonwealth/FairWorkSchedule4Transitions.lean",
+  "candidate_sha256": "d835b120737b62aa66ac2c6b84a45e96240f2716e492d0d0fe00873e539d08a3",
+  "clause_sha256": {
+    "1": "7bb2f28e30fc84649041663ca2d68e7d45134107ce63cee2926196cb5e8f1d14",
+    "2": "4427c1a150b83b3e40220a506ae94d006371d8925d2c2611b95b421eda57c966",
+    "3": "5a5c051f146c53d5c9e9604da48d80a3f89c428cbecaa8929e03c91ef672b5b8",
+    "4": "ad397e6269321bd75d74f6cf47dc9b36df44c4930d1d95d3571b3caef9f1527f",
+    "5": "f0e0e8a6c044142258ce147a838f8aad2e519f170985c0c4d3db9b20d8ab1f22",
+    "6": "40ccbe86386fc882bde91ce11a5f918368fdcc6ed767a04f39049b7b2d663251",
+    "7": "a0dbab429c0969159694e1c673ab26a0eb9d2b4ad06eb5ea613e1d1045809516",
+    "8": "06933888aa44a66198ddd9695a6fbf16318c8c8591faed030c69de7b7be5ce3e",
+    "8A": "31f1d7b746459f18ff0486e36ac9a5b26909fa0249805f0f30719dbbb57737d8",
+    "9": "d0a10c18be05e89487b155d736dbe84b8ad31260c05304f5d1dc0eb32bcf68dd",
+    "10": "b76a1d43130a26ed2930fd1b471afbf88d8f4d5ae3aad671cac0a7307407c65a",
+    "11": "7005e042ebe322f5856ab4bb0f632e28370d2c6cb3faf87859d1f523dba34264"
+  }
+}

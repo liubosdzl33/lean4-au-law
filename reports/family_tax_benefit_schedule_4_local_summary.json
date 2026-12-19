@@ -1,0 +1,20 @@
+{
+  "attempts": 7,
+  "attempts_with_incomplete_usage": 0,
+  "checkpoint": "family_tax_benefit_schedule_4_local_campaign.jsonl",
+  "elapsed_ms": 17276.75,
+  "failed": 0,
+  "generated_tokens": 1436,
+  "limits": "Elapsed time sums recorded model calls. Drafts remain unreviewed.",
+  "model": "qwen3:8b",
+  "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+  "processed_segments": 7,
+  "prompt_tokens": 7069,
+  "schedule": "4",
+  "segmentation": "epub-clause",
+  "sha256": "5e533a80cf8355a4aec6b47d13fe448d2ec23843809540ea79160becef793177",
+  "source_key": "a-new-tax-system-family-assistance-act-1999",
+  "source_sha256": "cfca1597866317273576adc0ea5937c2f9eb735c5b606fa7f618da55e3f9a3c0",
+  "source_version": "C2026C00559",
+  "unreviewed": 7
+}

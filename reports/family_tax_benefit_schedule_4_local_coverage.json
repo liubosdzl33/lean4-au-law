@@ -1,0 +1,18 @@
+{
+  "characters": 12663,
+  "characters_by_status": {
+    "unreviewed": 12663
+  },
+  "checkpoint": "family_tax_benefit_schedule_4_local_campaign.jsonl",
+  "clauses_with_all_segments_unreviewed": 7,
+  "limits": "Coverage measures extracted text segments with a draft status. Each draft proposes one condition. It does not establish clause or legal coverage.",
+  "recognized_clauses": 7,
+  "schedule": "4",
+  "segment_status": {
+    "unreviewed": 7
+  },
+  "segmentation": "epub-clause",
+  "segments": 7,
+  "source_key": "a-new-tax-system-family-assistance-act-1999",
+  "source_version": "C2026C00559"
+}

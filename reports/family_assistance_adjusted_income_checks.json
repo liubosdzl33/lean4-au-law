@@ -1,0 +1,7 @@
+{
+  "model_sha256": "b6d746b0f3a072597b1f6407429054c39d05108882762c36121de62233b5c7c0",
+  "pins_sha256": "b35003b95ea3e197d3320ea71662fbcbbf2079c78ad8e853c95f2c154aec5498",
+  "cases_sha256": "f503e6e2cb48d23185340d62cb805cefdf5d5cb03cdce07c0933d80a5c141023",
+  "cases": 745,
+  "limits": "Selected clauses 2, 3, 3AA and 3A. Component definitions and entitlement findings are supplied or require separate modelling."
+}

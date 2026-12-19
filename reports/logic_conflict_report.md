@@ -30,6 +30,8 @@ separate fixed dates from supplied proclamation and assent dates.
 The [aged care and bankruptcy checks](../docs/AGED_CARE_GOVERNANCE_AND_BANKRUPTCY.md)
 cover selected exclusions, prescribed incident overrides and State-law saving
 conditions. They depend on supplied legal classifications.
+The [NT residential tenancies interaction checks](nt_residential_tenancies_checks.json)
+cover 372 finite cases, including housing exclusions and rent-increase timing.
 
 The [GST adjustments report](gst_adjustments_conflicts.md) checks adjustment directions, bad debts and transitions.
 The [GST returns and payments report](gst_returns_payments_conflicts.md) checks deadlines and refund routes.

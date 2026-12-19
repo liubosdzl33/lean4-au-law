@@ -1,0 +1,15 @@
+{
+  "model_sha256": "33c71fb0bc46116a8ce2b022e2aca844740d6758561b6574f83a1172abdca103",
+  "pins_sha256": "a67cc05b79deb4738c5b1fd497f47d1188b84aedaf403f7c436e74c1a814a981",
+  "cases_sha256": "ae0c1e1ef1d557345b8cccedf39d08b13c22025bd7e361045a6ddc2e72cc7bc9",
+  "counts": {
+    "notice": 32,
+    "timing": 8,
+    "increase_requirements": 64,
+    "advance_interactions": 256,
+    "contracting_out": 4,
+    "tribunal_order": 8
+  },
+  "total": 372,
+  "limits": "Finite checks compare the encoded rules with a separate reference. They do not validate legal classifications or establish complete statutory coverage."
+}

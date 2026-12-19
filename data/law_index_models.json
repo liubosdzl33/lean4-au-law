@@ -1,5 +1,6 @@
 {
   "nt-interpretation-act-1978": ["REPI005", "LeanAuLaw/NorthernTerritory/InterpretationAct1978.lean"],
+  "nt-residential-tenancies-act-1999": ["REPR031", "LeanAuLaw/NorthernTerritory/ResidentialTenanciesAct1999.lean"],
   "qld-acts-interpretation-act-1954": ["2024-02-01", "LeanAuLaw/Queensland/ActsInterpretationAct1954.lean"],
   "qld-residential-tenancies-rooming-accommodation-act-2008": ["2026-08-17", "LeanAuLaw/Queensland/ResidentialTenanciesAndRoomingAccommodationAct2008.lean"],
   "sa-criminal-law-consolidation-act-1935": ["3.12.2026", "LeanAuLaw/SouthAustralia/CriminalLawConsolidation.lean"],

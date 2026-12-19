@@ -23,6 +23,12 @@ class LayoutStructureTests(unittest.TestCase):
         source = dict(self.source, key="nt-example")
         self.assertEqual(extract_sections(text, source)[1]["title"], "Another heading continued title")
 
+    def test_nt_without_schedule_stops_at_endnotes(self):
+        text = self.text.split("Schedule 1")[0] + "ENDNOTES\n3         Not a section\n"
+        self.assertEqual([r["label"] for r in extract_sections(text, dict(self.source, key="nt-example"))], ["1", "2A"])
+        with self.assertRaises(ValueError):
+            extract_sections(text, self.source)
+
     def test_rejects_unknown_or_duplicate_body_labels(self):
         for text in (self.text.replace("2A        Another heading", "3         Another heading"),
                      self.text.replace("2A        Another heading", "1         Another heading")):

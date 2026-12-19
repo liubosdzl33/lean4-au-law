@@ -26,6 +26,7 @@ MANIFESTS = ("data/manifest_northern_territory.json", "data/manifest_queensland.
              "data/manifest_victoria.json")
 SOURCES = {
     "nt-interpretation-act-1978": "NtInterpretation",
+    "nt-residential-tenancies-act-1999": "NtResidentialTenancies",
     "qld-acts-interpretation-act-1954": "QldInterpretation",
     "qld-residential-tenancies-rooming-accommodation-act-2008": "QldResidentialTenancies",
     "tas-acts-interpretation-act-1931": "TasInterpretation",
@@ -211,9 +212,12 @@ def extract_sections(text, source):
     contents_labels = set(CONTENTS_LABEL.findall(text[:start.start()]))
     body = text[start.start():]
     schedule = SCHEDULE.search(body)
-    if not schedule:
-        raise ValueError("missing schedule boundary")
-    body = body[:schedule.start()]
+    end = schedule
+    if end is None and source["key"].startswith("nt-"):
+        end = re.search(r"^ *ENDNOTES[ \t]*$", body, re.M)
+    if end is None:
+        raise ValueError("missing schedule or NT endnotes boundary")
+    body = body[:end.start()]
     headings = list(HEADING.finditer(body))
     labels = [m[1] for m in headings]
     if not labels or labels[0] != "1" or len(labels) != len(set(labels)):

@@ -18,8 +18,34 @@
       "sha256": "7f696bd365d4edf9e0a3c3dc113aaa3916bcd69884b4004d6f51a8c0c2273c78",
       "source_bytes": 463446,
       "local_cache_path": "~/.cache/lean-au-law/sources/northern-territory/interpretation-act-1978/REPI005.pdf",
-      "source_provisions": ["5(1)-(4)", "6", "6A", "6B"],
+      "source_provisions": [
+        "5(1)-(4)",
+        "6",
+        "6A",
+        "6B"
+      ],
       "lean_module": "LeanAuLaw/NorthernTerritory/InterpretationAct1978.lean"
+    },
+    {
+      "key": "nt-residential-tenancies-act-1999",
+      "title": "Residential Tenancies Act 1999",
+      "official_item_url": "https://legislation.nt.gov.au/en/Legislation/RESIDENTIAL-TENANCIES-ACT-1999",
+      "version_id": "REPR031",
+      "version_date": "2025-08-01",
+      "status": "In Force",
+      "status_as_at_darwin": "2026-12-20",
+      "url": "https://legislation.nt.gov.au/api/sitecore/Act/PDF?id=12173",
+      "sha256": "c60c601a5a0880f04f2a880b334e1e2920fe30181a376b6561425bde444b04ab",
+      "source_bytes": 594522,
+      "local_cache_path": "~/.cache/lean-au-law/sources/northern-territory/residential-tenancies-act-1999/REPR031.pdf",
+      "source_provisions": [
+        "7",
+        "20",
+        "22",
+        "39",
+        "41"
+      ],
+      "lean_module": "LeanAuLaw/NorthernTerritory/ResidentialTenanciesAct1999.lean"
     }
   ]
 }

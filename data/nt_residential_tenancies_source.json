@@ -1,0 +1,14 @@
+{
+  "source_key": "nt-residential-tenancies-act-1999",
+  "version_id": "REPR031",
+  "source_sha256": "c60c601a5a0880f04f2a880b334e1e2920fe30181a376b6561425bde444b04ab",
+  "model_path": "LeanAuLaw/NorthernTerritory/ResidentialTenanciesAct1999.lean",
+  "extractor": "nt-residential-pdftotext-layout-v1",
+  "sections": {
+    "7": "740574e51c923be86b5f21fdafe4872823fa4d475d2e02974e7977df3f6bcefb",
+    "20": "b152df3ec5d9bbdcd4697e481f5f8b016ea152881b6e4061d418b081c58d90f1",
+    "22": "fe79534db16852305e6cb4290e3747cdf4473eec8c5cbc5575237093da5afa92",
+    "39": "86a08d5a01f54e90f529d840883f874742bd4887205c8a669ac4b00ea3296234",
+    "41": "8b009dedba6eea8154934ea985d4b807a06ec5cef68eeba507f7b1cc9f3c22cb"
+  }
+}

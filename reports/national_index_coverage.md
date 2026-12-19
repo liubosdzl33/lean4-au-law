@@ -2,14 +2,14 @@
 
 Counts describe indexed versions and recorded status labels only. Selected models do not establish complete formalisation or legal fidelity. This index is not a national inventory.
 
-68 indexed versions and 101 supplementary Lean files.
+69 indexed versions and 101 supplementary Lean files.
 
 | Jurisdiction | Versions | Recorded stages |
 | --- | ---: | --- |
 | Commonwealth | 52 | historical: 1, no model: 1, selected model: 21, source-linked: 25, structure only: 3, version-bridged: 1 |
 | Australian Capital Territory | 0 | No indexed versions |
 | New South Wales | 1 | provisional: 1 |
-| Northern Territory | 1 | selected model: 1 |
+| Northern Territory | 2 | selected model: 2 |
 | Queensland | 2 | selected model: 2 |
 | South Australia | 6 | selected model: 6 |
 | Tasmania | 1 | selected model: 1 |
@@ -83,6 +83,7 @@ The [ACT Legislation Register](https://www.legislation.act.gov.au/a/2001-14/) is
 | [Taxation Administration Act 1953](https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub) | Commonwealth | C2026C00516 | source-linked | 1 |
 | [Interpretation Act 1987](https://legislation.nsw.gov.au/view/whole/pdf/inforce/2025-09-15/act-1987-015) | New South Wales | 2025-09-15 | provisional | 0 |
 | [Interpretation Act 1978](https://legislation.nt.gov.au/api/sitecore/Act/PDF?id=11865) | Northern Territory | REPI005 | selected model | 0 |
+| [Residential Tenancies Act 1999](https://legislation.nt.gov.au/api/sitecore/Act/PDF?id=12173) | Northern Territory | REPR031 | selected model | 0 |
 | [Acts Interpretation Act 1954](https://www.legislation.qld.gov.au/view/whole/pdf/inforce/2024-02-01/act-1954-003) | Queensland | 2024-02-01 | selected model | 0 |
 | [Residential Tenancies and Rooming Accommodation Act 2008](https://www.legislation.qld.gov.au/view/whole/pdf/inforce/2026-08-17/act-2008-073) | Queensland | 2026-08-17 | selected model | 8 |
 | [Criminal Law Consolidation Act 1935](https://www.legislation.sa.gov.au/_legislation-documents/lz/c/a/criminal-law-consolidation-act-1935/current/1935.2252.auth.pdf) | South Australia | 3.12.2026 | selected model | 0 |

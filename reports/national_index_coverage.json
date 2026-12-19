@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "index_sha256": "061f5a2d4e72f1a7da064bdbcb893bff2155836429f4438df624d2640b99b451",
+  "index_sha256": "677eddaa4b0c864620c3a21153dfb4518e198b18c6c7368fed5d82606f43e338",
   "supplementary_sha256": "8b7691a5fb4e38044187744a64df37b8883d8bff414d6a557b78984e8afab7d7",
-  "indexed_versions": 68,
+  "indexed_versions": 69,
   "supplementary_models": 101,
   "jurisdictions": [
     {
@@ -31,9 +31,9 @@
     },
     {
       "name": "Northern Territory",
-      "indexed_versions": 1,
+      "indexed_versions": 2,
       "stages": {
-        "selected model": 1
+        "selected model": 2
       }
     },
     {
@@ -665,6 +665,17 @@
       "official_url": "https://legislation.nt.gov.au/api/sitecore/Act/PDF?id=11865",
       "manifest": "data/manifest_northern_territory.json",
       "model_path": "LeanAuLaw/NorthernTerritory/InterpretationAct1978.lean",
+      "supplementary_models": 0
+    },
+    {
+      "key": "nt-residential-tenancies-act-1999",
+      "version": "REPR031",
+      "title": "Residential Tenancies Act 1999",
+      "jurisdiction": "Northern Territory",
+      "stage": "selected model",
+      "official_url": "https://legislation.nt.gov.au/api/sitecore/Act/PDF?id=12173",
+      "manifest": "data/manifest_northern_territory.json",
+      "model_path": "LeanAuLaw/NorthernTerritory/ResidentialTenanciesAct1999.lean",
       "supplementary_models": 0
     },
     {

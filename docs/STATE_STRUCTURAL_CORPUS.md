@@ -1,14 +1,15 @@
 # State and territory source structure
 
-The [source report](../reports/layout_structural_corpus.json) records 2,209
-section heading candidates across seven pinned Acts in Queensland, the Northern
+The [source report](../reports/layout_structural_corpus.json) records 2,398
+section heading candidates across eight pinned Acts in Queensland, the Northern
 Territory, Tasmania, Victoria and Western Australia. The [Lean index](../LeanAuLaw/StateStructuralCorpus.lean)
 imports the generated records. Each record carries a source fingerprint and
 section locator. The [law index](../data/law_index.json) links selected legal
 models and source structure where available.
 
 The Queensland and NT extractor starts at the first section and stops at the
-first schedule. It checks body labels against the publisher's contents. The
+first schedule or, for NT Acts without a schedule, at the endnotes. It checks
+body labels against the publisher's contents. The
 Tasmanian and WA adapters also match the contents titles against body text.
 The Victorian adapter checks heading titles and order against the contents,
 including headings with marginal amendment notes.
@@ -17,6 +18,17 @@ this extraction. PDF layout and running headers can affect fingerprints.
 These records do not establish legal meaning or resolve references. South
 Australian records have a separate [guide](SA_STRUCTURAL_CORPUS.md).
 
+The [NT residential tenancies model](../LeanAuLaw/NorthernTerritory/ResidentialTenanciesAct1999.lean)
+covers selected exemptions, contracting out and rent rules. The
+[source pins](../data/nt_residential_tenancies_source.json) bind five sections
+to reprint REPR031. The [official register](https://legislation.nt.gov.au/en/Legislation/RESIDENTIAL-TENANCIES-ACT-1999)
+identifies that reprint as in force. The model assumes supplied classifications,
+calendar comparisons and any other applicable exemptions.
+The [interaction report](../reports/nt_residential_tenancies_checks.json)
+records 372 finite checks of notice, timing, exemptions, contracting out and
+tribunal conditions. These compare the model with a separate reference and
+do not establish the legal classifications.
+
 ## Reproduce
 
 With Python, Poppler's `pdftotext` and the pinned PDFs in the manifest cache, run
@@ -24,6 +36,8 @@ With Python, Poppler's `pdftotext` and the pinned PDFs in the manifest cache, ru
 ```sh
 export PYTHONPATH=.
 python3 tools/build_layout_structural_corpus.py --check
+python3 tools/verify_nt_residential_tenancies.py --download --check-current
+python3 tools/check_nt_residential_tenancies.py --check
 ```
 
 Add `--download` to fetch missing PDFs from the recorded publishers. The

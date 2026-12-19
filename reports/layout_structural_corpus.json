@@ -1,6 +1,6 @@
 {
   "manifest_sha256": {
-    "data/manifest_northern_territory.json": "29519e6ee035b90b1626bc53bc0b03bd32aa05d5d0ae516ebb2f633c9881c66c",
+    "data/manifest_northern_territory.json": "61126bf1976ee42a46922dc5a5150534b8588cf2423e4f5cd4643ce52944d63c",
     "data/manifest_queensland.json": "421493735eede62a8a5e56ccc5a0909876dbc7e0ac6dd38d0968b2912c2d337c",
     "data/manifest_tasmania.json": "80107ce46ebcce517311e23aa18310febe9354c0c6d4d000c8870e1183f36ece",
     "data/manifest_western_australia.json": "531ef3c420b4bf8c67c7afeb15445e668c3c9c968a95bd60d041229ade96001a",
@@ -15,6 +15,14 @@
       "heading_candidates": 112,
       "lean_module": "LeanAuLaw/StateGenerated/Structure/NtInterpretation.lean",
       "lean_sha256": "0787c1370995f26c8b7671ccc4c5fbb3d672992145718f9dad9d47a9ac5c863b"
+    },
+    {
+      "source_key": "nt-residential-tenancies-act-1999",
+      "version_id": "REPR031",
+      "source_sha256": "c60c601a5a0880f04f2a880b334e1e2920fe30181a376b6561425bde444b04ab",
+      "heading_candidates": 189,
+      "lean_module": "LeanAuLaw/StateGenerated/Structure/NtResidentialTenancies.lean",
+      "lean_sha256": "93fe55c8ac71aaa568ac1875b763b3da2a67f5a2b2887f53119910ea20b191e8"
     },
     {
       "source_key": "qld-acts-interpretation-act-1954",
@@ -65,6 +73,6 @@
       "lean_sha256": "f56907fe4f445457a9c5f74f51e226fe0c7acd2d6c4809e65d833342946c4b87"
     }
   ],
-  "heading_candidates": 2209,
+  "heading_candidates": 2398,
   "limits": "Section heading candidates only. Schedules and legal rules are excluded."
 }

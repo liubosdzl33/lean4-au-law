@@ -1,0 +1,188 @@
+{
+  "model_sha256": "12af39a6542ec88938fcbbdf9276a0de6e2d524e721333716375e9eab7f5ae4a",
+  "spec_sha256": "5a8cbd36cda481c179666ffea75701810079db9cf0fa66cab3cebda07e22b29e",
+  "source_version": "C2026C00553",
+  "assignments": 16,
+  "bars": 2,
+  "ordinary_application_displaced": 1,
+  "simultaneous_bar_and_application": 0,
+  "scenarios": [
+    {
+      "findings": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "exception": false,
+      "bar": false,
+      "applies": false
+    },
+    {
+      "findings": [
+        false,
+        false,
+        false,
+        true
+      ],
+      "exception": false,
+      "bar": false,
+      "applies": true
+    },
+    {
+      "findings": [
+        false,
+        false,
+        true,
+        false
+      ],
+      "exception": true,
+      "bar": false,
+      "applies": false
+    },
+    {
+      "findings": [
+        false,
+        false,
+        true,
+        true
+      ],
+      "exception": true,
+      "bar": false,
+      "applies": true
+    },
+    {
+      "findings": [
+        false,
+        true,
+        false,
+        false
+      ],
+      "exception": true,
+      "bar": false,
+      "applies": false
+    },
+    {
+      "findings": [
+        false,
+        true,
+        false,
+        true
+      ],
+      "exception": true,
+      "bar": false,
+      "applies": true
+    },
+    {
+      "findings": [
+        false,
+        true,
+        true,
+        false
+      ],
+      "exception": true,
+      "bar": false,
+      "applies": false
+    },
+    {
+      "findings": [
+        false,
+        true,
+        true,
+        true
+      ],
+      "exception": true,
+      "bar": false,
+      "applies": true
+    },
+    {
+      "findings": [
+        true,
+        false,
+        false,
+        false
+      ],
+      "exception": false,
+      "bar": true,
+      "applies": false
+    },
+    {
+      "findings": [
+        true,
+        false,
+        false,
+        true
+      ],
+      "exception": false,
+      "bar": true,
+      "applies": false
+    },
+    {
+      "findings": [
+        true,
+        false,
+        true,
+        false
+      ],
+      "exception": true,
+      "bar": false,
+      "applies": false
+    },
+    {
+      "findings": [
+        true,
+        false,
+        true,
+        true
+      ],
+      "exception": true,
+      "bar": false,
+      "applies": true
+    },
+    {
+      "findings": [
+        true,
+        true,
+        false,
+        false
+      ],
+      "exception": true,
+      "bar": false,
+      "applies": false
+    },
+    {
+      "findings": [
+        true,
+        true,
+        false,
+        true
+      ],
+      "exception": true,
+      "bar": false,
+      "applies": true
+    },
+    {
+      "findings": [
+        true,
+        true,
+        true,
+        false
+      ],
+      "exception": true,
+      "bar": false,
+      "applies": false
+    },
+    {
+      "findings": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "exception": true,
+      "bar": false,
+      "applies": true
+    }
+  ],
+  "limits": "Scope and ordinary section 135 applicability are supplied findings. An express override is not a statutory contradiction."
+}

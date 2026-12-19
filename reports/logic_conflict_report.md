@@ -24,6 +24,27 @@ links, parenting, education supplements, youth allowance and health-card
 service timing.
 Other start-day rules remain separate.
 The checks do not establish a conflict between the provisions.
+
+## Corporations Act transfer and replaceable rules
+
+The [selected interaction checks](corporate_transfer_replaceable_rules_checks.json)
+compare Schedule 4 clause 4(3) with ordinary section 135 applicability in
+compilation C2026C00553. Clause 4(3) expressly displaces the ordinary rule
+for a company within clause 4's scope unless either specified constitution
+repeal condition holds. The exception removes that bar without independently
+establishing section 135 applicability.
+
+The [Lean model](../LeanAuLaw/Commonwealth/CorporateTransferReplaceableRules.lean)
+checks all 16 supplied Boolean combinations. One combination has ordinary
+applicability displaced by the bar. None has both the bar and final
+application. The displacement is an express override and does not establish
+a statutory contradiction. Scope and ordinary applicability are supplied
+findings. The [source excerpts](../data/review_specs/corporate_transfer_replaceable_rules.json)
+are bound to the pinned compilation.
+
+```sh
+python3 -m tools.check_corporate_transfer_replaceable_rules --check --verify-source --verify-lean
+```
 The [local draft review](../docs/SS_ADMIN_DRAFT_REVIEW.md) records examples
 where the proposed Boolean logic omits required conditions.
 

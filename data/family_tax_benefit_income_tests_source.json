@@ -1,0 +1,19 @@
+{
+  "source_key": "a-new-tax-system-family-assistance-act-1999",
+  "version_id": "C2026C00559",
+  "source_sha256": "cfca1597866317273576adc0ea5937c2f9eb735c5b606fa7f618da55e3f9a3c0",
+  "source_url": "https://www.legislation.gov.au/C2004A00490/2026-12-18/2026-12-18/text/original/epub",
+  "schedule": "1",
+  "model_path": "LeanAuLaw/Commonwealth/FamilyTaxBenefitIncomeTests.lean",
+  "candidate_sha256": "a65c7ea201706242b6fbfc8bbc6948e8b0859211d21f0e6dd5a4a658731afa3f",
+  "clause_sha256": {
+    "19B": "82cef00178bd9d79a64db47f885d44eed7be9ea5b102872762752d36d81099db",
+    "20": "63bff3ae4219f0e2945d37ff35d1519bd129c7ec491bb3ad7f8c3c0d78932768",
+    "21": "8ad8ed4c3560026c212e487ae0fd09b7dd2591b3d31640ce60cfe9b14ff1cc37",
+    "22": "674ef31d92b642a3da7b6aceceebbd89c320acce512a8f46297e263bd3c67caa",
+    "23": "48b4c81bdb4f4097c636bde364dec90778b63135577364cfe20c201247dabf35",
+    "38L": "2225c6ac2299534a077032794b5e9dc73b652762b52d69b24ba5e25ed85af078",
+    "38M": "d1ae576a7ae710d2c4837ea2be9eb6aca76652606d4249fb49175ce1c8266b7d",
+    "38N": "c36570efe21cca015772cf2d4ca4c13efc2e1991d828bceca3cd5e8c83fe6a68"
+  }
+}

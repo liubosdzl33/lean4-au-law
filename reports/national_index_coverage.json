@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "index_sha256": "aeebc4bd139f153682726da161e6f999f80bdd672eef40297b049e84190e0d94",
-  "supplementary_sha256": "6f6313b3b86960b97a5d78c0a479bf06432ba4ace35b164cbca8cabd395810e4",
+  "supplementary_sha256": "110c02e90890be109eefe6cab1a0a2918be246a8e91f2a2cc7c9683eac8e1f2b",
   "discovery_sha256": "ab7af942c00c948ff9604d20b0cc517abc9d46622a6c86ef17af351dc41884a5",
   "discovery": [
     {
@@ -36,7 +36,7 @@
     }
   ],
   "indexed_versions": 71,
-  "supplementary_models": 124,
+  "supplementary_models": 125,
   "jurisdictions": [
     {
       "name": "Commonwealth",
@@ -126,7 +126,7 @@
       "official_url": "https://www.legislation.gov.au/C2004A00490/2026-12-18/2026-12-18/text/original/epub",
       "manifest": "data/campaign_manifests/a-new-tax-system-family-assistance-act-1999-C2026C00559.json",
       "model_path": "LeanAuLaw/Commonwealth/FamilyTaxBenefit.lean",
-      "supplementary_models": 2
+      "supplementary_models": 3
     },
     {
       "key": "goods-and-services-tax-act-1999",

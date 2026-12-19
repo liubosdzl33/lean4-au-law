@@ -875,6 +875,7 @@ try {
   for (const [record, topic, namespace] of [
     ['a-new-tax-system-family-assistance-act-1999%3AC2026C00559', 'FTB rates', 'FamilyTaxBenefitRates'],
     ['a-new-tax-system-family-assistance-act-1999%3AC2026C00559', 'FTB adjustments', 'FamilyTaxBenefitAdjustments'],
+    ['a-new-tax-system-family-assistance-act-1999%3AC2026C00559', 'FTB income tests', 'FamilyTaxBenefitIncomeTests'],
     ['social-security-administration-act-1999%3AC2026C00442', 'Start days', 'SocialSecurityStartDays'],
     ['freedom-of-information-act-1982%3AC2026C00433', 'FOI schedule scope', 'FreedomOfInformationScheduleScope'],
     ['freedom-of-information-act-1982%3AC2026C00433', 'FOI secrecy schedule', 'FreedomOfInformationSecrecySchedule'],

@@ -5833,3 +5833,11 @@ the energy-supplement grandfathering rule and advance-repayment triggers.
 A disqualifying historical event prevents restoration in the model. The
 repayment exceptions are supplied findings and amounts remain unmodeled.
 These checks establish no statutory contradiction.
+
+## Family Tax Benefit income tests
+
+The [income checks](family_tax_benefit_income_checks.json) examine the
+listed-payment and permanently blind exceptions, free-area boundaries,
+and maintenance income for couples. The free-area table uses actual receipt
+before partner income is added. No contradiction is established by these
+selected calculations. Annualisation and statutory disregards remain inputs.

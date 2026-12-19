@@ -45,3 +45,18 @@ are available for review.
 ```sh
 python3 -m tools.check_family_tax_benefit_adjustments --check --verify-lean
 ```
+
+## Income tests
+
+The [income-test model](../LeanAuLaw/Commonwealth/FamilyTaxBenefitIncomeTests.lean)
+covers clauses 19B–23 and 38L–38N. It models the listed-payment exception,
+the 20% adjusted-income reduction, the blind-recipient maintenance exception,
+the 50% maintenance reduction and the family free-area table. Annualised
+amounts, statutory disregards and qualifying child counts are supplied.
+[Source pins](../data/family_tax_benefit_income_tests_source.json) and
+[77 finite checks](../reports/family_tax_benefit_income_checks.json) are
+available for review.
+
+```sh
+python3 -m tools.check_family_tax_benefit_income_tests --check --verify-lean
+```

@@ -1,0 +1,7 @@
+{
+  "model_sha256": "ffdea1ddbf883c309f38989c3c7d76a93372cc2f8a40686aa8c8da735559cf3a",
+  "pins_sha256": "1a3bf53541e929b833c6742efb94b8fa30ecba22ff66338272ed239cb0c25103",
+  "cases_sha256": "52c94df98698582ef84314e97927e2e780c445534d0f5c4ae2c2236f0fdae3dc",
+  "cases": 77,
+  "limits": "Selected income tests only. Annualisation, disregards and legal classifications are supplied."
+}

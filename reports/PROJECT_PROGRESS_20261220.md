@@ -37,9 +37,11 @@ these selected checks.
 
 The PC completed [Fair Work Schedule 4](fair_work_schedule_4_strata_full_summary.json)
 with 12 unreviewed drafts, using 9,674 prompt and 2,863 generated tokens
-in 404.2 seconds of model calls. The PC and local worker are drafting
-separate Family Assistance schedules. Their live checkpoints will be
-published after the runs finish and are checked.
+in 404.2 seconds of model calls. The [local Schedule 1 pass](family_tax_benefit_schedule_1_local_summary.json)
+finished with 96 unreviewed drafts and one failed segment after a retry.
+Its 116 attempts used 81,779 prompt and 25,715 generated tokens in 356.1
+seconds of model calls. The PC is drafting Schedule 2 and the local model
+is drafting Schedule 3. Their live checkpoints are unpublished.
 
 Both Mac Splash endpoints returned HTTP 401 during the latest probe. Their
 idle gates are not eligible from this workstation. Authenticated access
